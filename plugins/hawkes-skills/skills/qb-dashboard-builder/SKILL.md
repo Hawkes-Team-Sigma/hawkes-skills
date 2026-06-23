@@ -14,6 +14,8 @@ description: >-
 
 # Question-Bank Dashboard Builder
 
+> Both output dashboards are fully self-contained HTML files, so they can be opened directly in a browser and shared without any server.
+
 Produce two interactive, Hawkes-branded HTML dashboards from a question-bank JSON:
 1. `<Product>_Showcase_Structural.html` — difficulty led by the **Structural LOD** (formula).
 2. `<Product>_Showcase_System.html` — difficulty led by the **System LOD** (manual/curriculum), when that data is present.
@@ -38,4 +40,4 @@ Chapter, Section, Item label, Objective (+ Objective ID, Main/Sub objective when
 
 ## Notes
 - The Structural LOD is transparent and item-level (see formula); the System LOD is the manual/topical tag. Both are shown so reviewers can see where they diverge.
-- Each dashboard has KPI tiles, filters (chapter/section/field/cognitive/type/difficulty), donut charts (difficulty, cognitive, question type, Bloom), per-question cards with the difficulty bar, and a provenance footer.
+- Each dashboard has KPI tiles, filters (chapter/section/field/cognitive/type/diff
