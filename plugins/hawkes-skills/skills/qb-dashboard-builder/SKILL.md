@@ -40,4 +40,4 @@ Chapter, Section, Item label, Objective (+ Objective ID, Main/Sub objective when
 
 ## Notes
 - The Structural LOD is transparent and item-level (see formula); the System LOD is the manual/topical tag. Both are shown so reviewers can see where they diverge.
-- Each dashboard has KPI tiles, filters (chapter/section/field/cognitive/type/diff
+- Each dashboard has KPI tiles, filters (chapter/section/field/cognitive/type/difficulty), donut charts (difficulty, cognitive, question type, Bloom), per-question cards with the difficulty bar, and a provenance footer.
