@@ -1,6 +1,6 @@
 ---
 name: hawkes-qb-authoring
-description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
+description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11.39 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
 ---
 
 # Hawkes QB Authoring (Format B writer input)
