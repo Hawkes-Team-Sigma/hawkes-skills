@@ -1,0 +1,141 @@
+---
+name: hawkes-beg-authoring-rules
+description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, and descriptive-statistics items (Chapters 3 and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "build a BEG question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
+---
+
+# Hawkes BEG Authoring Rules (house conventions)
+
+Use this with `hawkes-qb-authoring` (which covers the Format B schema and the
+writer). This skill adds the conventions an SME has locked in for the BEG
+textbook. **Run `scripts/validate_format_b.py question.json` before every
+delivery — 0 errors required.** Deep-dive docs are in `references/`.
+
+## Quick rules (do all of these)
+
+### 1. Tutor header standard  (references/TUTOR_HEADER_STANDARD.md)
+- GEE / Hint / Solution / SBS header: open with **"You were asked to ..."** then
+  the **full statement INCLUDING the graph/table**, all kept ABOVE the first
+  `<br />\n<br />\n` divider.
+- Per-distractor EE: **no** "You were asked to", **no** graph/table; start
+  "Remember that ..." and end **"You may want to check your work and try again."**
+
+### 2. Expression Builder — STRICT  (references/EXPRESSION_BUILDER_RULE.md)
+- **Every number, percent, and equation** (stem, answers, tutor) is a top-level
+  `expressions[]` entry referenced inline as `@Expression[N]`. No raw numeric
+  HTML.
+- Variable columns hold **bare numbers only** (no `%`); add `%`, `=`, `( )` in
+  the expression `value` (escape `\%`).
+- Each entry: `id` (uuid4), `index` (= position = N), `value` (LaTeX, vars as
+  `\variable[VAR][COL]`), `mathml` (vars as `@Variable.VAR[COL]` in `<mtext>`).
+- Center a formula WITH its graph by wrapping BOTH in `<p class="text-center">...</p>`.
+- Exceptions: numbers baked inside an SVG figure (axis ticks); citation labels.
+
+### 3. Multi-step (multiStepMixed)
+- `_writerMode: "multiStepMixed"`. Shared scenario + graph in top-level
+  `questionHeader`. Each step keeps its own statement/answers/tutor +
+  `step`/`totalSteps`.
+- **Every step's tutor header STILL repeats "You were asked to ..." + the full
+  shared scenario + graph.** The header does not exempt the steps.
+
+### 4. Hawkes data-table
+Always `class="data-table"`, a `<caption>`, a `summary`, and `scope="col"` on
+each `<th>` (thead/tbody). Strip "Copy Data" buttons from any table that lives in
+a variable column. A table is a visual — it appears in the tutor Header like a
+graph.
+
+### 5. Separators (exact)
+- `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).
+- `BR  = "<br />\n"` — keep-together break (hold graph/table inside the Header).
+- `SEP_PARA = "<br /><br />"` — paragraph break, never a divider.
+
+### 6. UUIDs
+RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
+`expressions[].id`, `visuals[].graphId`. Non-UUID -> 400.
+
+### 7. SVG bell curves
+Gaussian path, **area-normalized heights** (wider = shorter). Dashed mean line,
+solid markers + ticks at key values. **No answer-giveaway labels** (don't print
+the percentage/area the student must find).
+
+### 8. Content rules
+- **Verify real data** against the cited source; values must match exactly.
+  Source line italic (`<em>`) at the **bottom** of the stem.
+- **Balanced answer lengths** — the correct answer is NOT the longest.
+- **No giveaways in the stem** — don't state the classification being tested;
+  put any leading term in the answer, not the stem.
+- **Diverse names** (Aisha, Mateo, Priya, Kwame, Mei, Diego, Fatima, Arjun,
+  Yuki, Tariq). Critique items: the correct answer leads with the variable
+  label, not the student's name.
+- Iterate >= 8-10; bake per-iteration SVG/table strings into variable columns,
+  inject with `@Variable.VAR[COL]`.
+
+### 9. Scenario fields — controlled vocabulary (use EXACTLY one)
+Every question's `field` (and the lesson doc "Field / Major:" line and the
+Question Overview table) MUST be one of these labels, verbatim. Do NOT invent
+others (e.g. NOT "Manufacturing", NOT "Health Science", NOT "Sports/Health").
+
+Business / Management; Economics; Finance; Psychology; Sociology;
+Political Science; Biology; Public Health; Nursing / Allied Health; Engineering;
+Computer Science; Data Science / Analytics; Education; Environmental Science;
+Agriculture / Food Science; Communications / Journalism;
+Criminal Justice / Criminology; Medicine / Pre-Med; General;
+Mixed (Iterated scenario); Sports.
+
+- Pick the single best academic field for the scenario's context.
+- Use **Mixed (Iterated scenario)** only when iterations span different fields.
+- Use **General** when no field clearly applies.
+- Common mappings: bottling / quality / process -> Engineering (or
+  Agriculture / Food Science for food & beverage); clinical vitals, birth weight,
+  screening -> Nursing / Allied Health or Medicine / Pre-Med; IQ / cognition ->
+  Psychology; test scores / scholarships / gifted programs -> Education.
+
+### 10. Objective writing (framework — at most TWO verbs)
+Every question `objective` uses **at most two action verbs**, drawn ONLY from the
+approved list, leading with the highest-tier verb. Keep it short. State the
+cognitive task, NOT the solution method (e.g. NOT "... and verify algebraically",
+NOT "... using tables and technology" unless the method itself IS the objective).
+
+**Approved verbs**
+- Understanding: Identify, Describe, Explain, Interpret, Distinguish, Classify
+- Application: Apply, Calculate, Compute, Construct, Perform, Estimate
+- Reasoning: Analyze, Compare, Determine, Assess, Verify, Differentiate, Evaluate,
+  Justify, Critique, Conclude, Decide, Defend, Combine
+
+**Never use (excluded):** Understand, Recognize, Discuss, Categorize, Choose,
+Define, Investigate, Solve, Read, Organize, State, Use (when vague), Find (vague
+- use Calculate / Compute), Reason (use Determine / Justify / Evaluate).
+
+**Patterns**
+- Critique / error item: "Critique a [calculation/solution] and identify the error."
+- Computation: "Calculate the [value] ..." (Calculate/Compute, never Find).
+- Reading a curve / area / z-score: "Interpret a [shaded region / z-score] ..." (never Read).
+- Reasoning / HOT: lead with Compare, Determine, Justify, Evaluate, or Decide.
+
+**Cognitive Type** = the tier of the most demanding verb. Do not bury the method
+in the objective; the objective is the learning target, not the worked steps.
+
+Examples (6.4 / 6.2):
+- "Compare percentile cutoffs across different standard deviations, and justify which is larger."
+- "Explain why complementary percentiles are equidistant from the mean."
+- "Determine how central-interval boundaries change with the captured percentage, and decide the effect on the proportion classified as typical."
+- "Critique an inverse-normal solution and identify the error."
+- "Interpret a shaded region under a normal curve as a percentage of values."
+
+## BEG scope notes (SME-confirmed)
+- **6.1 = reading/interpreting normal curves, NOT calculating** (no z-scores, no
+  probability computation; read area as a percentage, compare means/SDs).
+- **Empirical Rule (68-95-99.7) is in 3.2 (Measures of Dispersion), NOT 6.1.**
+- Verified SAT data: NCES Digest of Education Statistics, **Table 226.40**.
+
+## Deliverables per lesson
+1. Validated Format B JSON -> `.../json writer/Chapter N/`.
+2. Paired iteration `.xlsx` (one row per iteration; columns labeled to match
+   `@Variable.VAR[ ]`).
+3. Lesson **Word doc** styled like the 4.1 reference: Title -> "Concept Questions
+   (CQ)" -> per-question (Objective, Field/Major, Question with embedded
+   graph/table, Choices, Iterations) -> "Read-Data (RD) Questions". One
+   representative iteration; embed the rendered curve; render `@Variable` /
+   `@Expression` to concrete values.
+
+See `references/SESSION_HANDOFF_6.x.md` for the full Lesson 6.1 inventory,
+reusable objective strings, and open housekeeping items.

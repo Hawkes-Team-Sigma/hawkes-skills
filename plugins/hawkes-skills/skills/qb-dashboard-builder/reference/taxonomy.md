@@ -1,0 +1,28 @@
+# Taxonomy & field mappings
+
+## Cognitive type (audit "Question type")
+understanding | application | reasoning  -> C = 0 | 1 | 2
+
+## Question type (audit "Knowledge Type")
+"Conceptual Understanding" -> conceptual ; "Procedural Fluency" -> procedural ; "Mixed" -> mixed
+
+## Bloom's level (text -> 1-6)
+Remember 1 | Understand 2 | Apply 3 | Analyze 4 | Evaluate 5 | Create 6
+
+## GAISE (audit text -> label)
+"Analyze data" -> Analyze ; "Collect data" -> Collect ;
+"Formulate statistical questions" -> Formulate ; "Interpret results" -> Interpret
+
+## Field / Major (audit "Scenario Field")
+Used verbatim when present (Business, Education, Public Health, Medicine / Pre-Med,
+Nursing / Allied Health, Engineering, Computer Science, Finance, Economics, Biology,
+Psychology, Sociology, Political Science, Environmental Science, Agriculture / Food Science,
+Communications / Journalism, Criminal Justice / Criminology, Data Science / Analytics,
+General, Mixed (Iterated scenario)).
+When absent, inferred from scenario text by keyword; "General" is the default for bare,
+context-neutral items.
+
+## When raw text is the only input
+Cognitive type, question type, field, Bloom, GAISE, and the objective are inferred from
+the question text. Steps default to 1 unless a step structure is present. Structural LOD
+is then an estimate and is flagged in the dashboard footer.

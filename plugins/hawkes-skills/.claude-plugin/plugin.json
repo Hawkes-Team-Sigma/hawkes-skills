@@ -1,0 +1,7 @@
+{
+  "name": "hawkes-skills",
+  "description": "Hawkes question-bank skills: QB authoring, BEG authoring rules, method blocks, interactive HTML widgets, QB dashboards, question review, and question evaluation.",
+  "author": {
+    "name": "Sigme"
+  }
+}

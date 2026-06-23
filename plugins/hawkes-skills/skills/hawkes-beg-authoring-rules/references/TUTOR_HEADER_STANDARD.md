@@ -1,0 +1,69 @@
+# Tutor Header Standard (ENFORCED)
+
+This is the rule that kept getting missed by hand. It is now enforced by
+`validate_format_b.py` — a build that breaks it **fails validation** and is not
+shipped. Add this section to `references/HAWKES_TUTOR_RULES.md` (or SKILL.md) and
+replace the old `scripts/validate_format_b.py` with the upgraded one.
+
+## The rule
+
+A tutor field is split into a **Header** (above the first divider) and a **Body**
+(below it). The divider is the first `<br />\n<br />\n` (two `<br>` with a real
+newline between them).
+
+**GEE (step `explainError`), Hint, Solution, and SBS step header** — the Header
+must:
+
+1. Start with `"You were asked to <task>"` (a short paraphrase of the question,
+   lowercased first verb).
+2. Then carry the **full question context the student needs — including any data
+   table and any graph/image** — joined with single `<br />` or `<br /><br />`
+   breaks so it all stays *above* the divider.
+3. The single `<br />\n<br />\n` divider comes **only** between this Header and
+   the explanation Body. Everything before it — graph/table included — is the
+   Header.
+
+Do **not** put the graph/table below the divider. If it renders in the body, the
+Header/Body split was placed too early (a `<br />\n<br />\n` was used before the
+graph instead of a single break).
+
+**Per-distractor EE** (a wrong MC answer's `explainError`) — the opposite:
+
+1. **No** `"You were asked to"` header.
+2. **No** graph/table (it is already shown above in the GEE).
+3. State the misconception briefly (start with `"Remember that ..."`) and end
+   with `"You may want to check your work and try again."`
+
+## Why it breaks if you get the separator wrong
+
+The writer makes the **first** `<br />\n<br />\n` the Header/Body divider. So:
+
+- Single break `<br />` (or `<br /><br />` with no newline) = stays in the same
+  region. Use these *inside* the Header to keep the graph/table up top.
+- `<br />\n<br />\n` = the divider. Use it **once**, right before the body.
+
+## Enforced checks (validate_format_b.py)
+
+- ERROR — GEE/Hint/Solution/SBS-header Header does not start with `You were
+  asked to`.
+- ERROR — the field has no divider at all (Header would render blank).
+- ERROR — the question shows a graph/table but it is missing from the Header
+  (i.e. it leaked into the body).
+- ERROR — a per-distractor EE uses the `You were asked to` header, or repeats the
+  graph/table.
+- WARN — a per-distractor EE does not end with `... try again.`
+
+Run before every delivery: `python validate_format_b.py question.json`
+
+## Multi-step (multiStepMixed) addendum
+
+In a 2+ step question the shared scenario and graph/table live in the top-level
+`questionHeader` (rendered above every step). That does NOT exempt the steps:
+**each step's GEE/Hint/Solution header must still open with `You were asked to …`
+and carry the full statement + graph/table**, exactly like a single-step item.
+The graph therefore appears in both `questionHeader` (question display) and in
+every step's tutor header (tutor panel).
+
+`validate_format_b.py` now enforces this: it accepts
+`_writerMode: "multiStepMixed"`, treats `questionHeader` as a graph/table source,
+and flags any step whose tutor header is missing the shared graph/table.

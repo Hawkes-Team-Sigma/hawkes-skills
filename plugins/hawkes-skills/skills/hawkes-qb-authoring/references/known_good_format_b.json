@@ -1,0 +1,116 @@
+{
+  "questionId": "4ecfcc28-7a93-4d21-ba10-fb172ae743a4",
+  "name": "BEG 4e 1.1.RD2",
+  "folder": "BEG 4e Chapter 1 RD",
+  "difficulty": "Medium",
+  "scenario": "",
+  "answerType": "multipleChoice",
+  "questionStatement": "",
+  "_writerMode": "nativeSynthesis",
+  "variables": [
+    {
+      "id": "95879930-884b-447a-8b7a-ceae73c4067f",
+      "name": "VAR",
+      "type": "Set",
+      "set": [
+        [
+          "2021",
+          "10,260",
+          "November 2021",
+          "37",
+          "18",
+          "45",
+          "Growing Public Concern About the Role of Artificial Intelligence in Daily Life",
+          "2023",
+          "https://www.pewresearch.org/short-reads/2023/08/28/growing-public-concern-about-the-role-of-artificial-intelligence-in-daily-life/"
+        ],
+        [
+          "2022",
+          "11,004",
+          "December 12&ndash;18, 2022",
+          "38",
+          "15",
+          "46",
+          "Public Awareness of Artificial Intelligence in Everyday Activities",
+          "2023",
+          "https://www.pewresearch.org/science/2023/02/15/public-awareness-of-artificial-intelligence-in-everyday-activities/"
+        ],
+        [
+          "2023",
+          "11,201",
+          "July 31&ndash;August 6, 2023",
+          "52",
+          "10",
+          "36",
+          "Growing Public Concern About the Role of Artificial Intelligence in Daily Life",
+          "2023",
+          "https://www.pewresearch.org/short-reads/2023/08/28/growing-public-concern-about-the-role-of-artificial-intelligence-in-daily-life/"
+        ],
+        [
+          "2024",
+          "5,410",
+          "August 12&ndash;18, 2024",
+          "51",
+          "11",
+          "38",
+          "How the U.S. Public and AI Experts View Artificial Intelligence",
+          "2025",
+          "https://www.pewresearch.org/internet/2025/04/03/how-the-us-public-and-ai-experts-view-artificial-intelligence/"
+        ],
+        [
+          "2025",
+          "5,023",
+          "June 9&ndash;15, 2025",
+          "50",
+          "10",
+          "38",
+          "How Americans View AI and Its Impact on People and Society",
+          "2025",
+          "https://www.pewresearch.org/science/2025/09/17/how-americans-view-ai-and-its-impact-on-people-and-society/"
+        ]
+      ]
+    }
+  ],
+  "iterations": [],
+  "expressions": [],
+  "visuals": [],
+  "steps": [
+    {
+      "step": 1,
+      "totalSteps": 1,
+      "questionStatement": "In @Variable.VAR[A], the Pew Research Center surveyed @Variable.VAR[B] U.S. adults from @Variable.VAR[C], about their attitudes toward artificial intelligence. Participants were members of the American Trends Panel (ATP), a group recruited through national random sampling of residential addresses. The following are selected findings from this survey.<br />\n<br />\nSelected findings:<br />\n<br />\nOf those surveyed, @Variable.VAR[D]% said they are more concerned than excited about the increased use of AI in daily life, while only @Variable.VAR[E]% said they are more excited than concerned. The remaining @Variable.VAR[F]% said they are equally concerned and excited.<br />\n<br />\nThe Pew survey aimed to describe the views of all U.S. adults. Why is it important that the @Variable.VAR[B] respondents be representative of the full U.S. adult population?<br />\n<br />\n<em>Source: Pew Research Center, &ldquo;@Variable.VAR[G],&rdquo; @Variable.VAR[H].<br />\n@Variable.VAR[I]</em>",
+      "questionTemplate": "In @Variable.VAR[A], the Pew Research Center surveyed @Variable.VAR[B] U.S. adults from @Variable.VAR[C], about their attitudes toward artificial intelligence. Participants were members of the American Trends Panel (ATP), a group recruited through national random sampling of residential addresses. The following are selected findings from this survey.<br />\n<br />\nSelected findings:<br />\n<br />\nOf those surveyed, @Variable.VAR[D]% said they are more concerned than excited about the increased use of AI in daily life, while only @Variable.VAR[E]% said they are more excited than concerned. The remaining @Variable.VAR[F]% said they are equally concerned and excited.<br />\n<br />\nThe Pew survey aimed to describe the views of all U.S. adults. Why is it important that the @Variable.VAR[B] respondents be representative of the full U.S. adult population?<br />\n<br />\n<em>Source: Pew Research Center, &ldquo;@Variable.VAR[G],&rdquo; @Variable.VAR[H].<br />\n@Variable.VAR[I]</em>",
+      "answerType": "multipleChoice",
+      "answers": [
+        {
+          "text": "Because if the sample is not representative, the @Variable.VAR[D]% figure may not accurately describe what all U.S. adults think.",
+          "credit": 100,
+          "isCorrect": true,
+          "explainError": ""
+        },
+        {
+          "text": "Because a representative sample guarantees the @Variable.VAR[D]% figure is exactly correct for the population.",
+          "credit": 0,
+          "isCorrect": false,
+          "explainError": "The answer you submitted is incorrect.<br />\n<br />\nIt appears you believe representativeness eliminates all error. Remember that a representative sample reduces bias, but results from any sample still vary from the true population value \u2014 representativeness improves accuracy without guaranteeing it.<br />\n<br />\nYou may want to check your work and try again."
+        },
+        {
+          "text": "Because representative samples are always larger than non-representative ones.",
+          "credit": 0,
+          "isCorrect": false,
+          "explainError": "The answer you submitted is incorrect.<br />\n<br />\nIt appears you are equating representativeness with size. Remember that representativeness is about who is included in the sample, not how many \u2014 a small representative sample can describe a population better than a large biased one.<br />\n<br />\nYou may want to check your work and try again."
+        },
+        {
+          "text": "Because only representative samples can be used to calculate percentages.",
+          "credit": 0,
+          "isCorrect": false,
+          "explainError": "The answer you submitted is incorrect.<br />\n<br />\nIt appears you believe percentages require representative samples. Remember that percentages can be calculated from any sample \u2014 the question is whether those percentages can be trusted to describe the larger population they come from.<br />\n<br />\nYou may want to check your work and try again."
+        }
+      ],
+      "hint": "You were asked to identify why a representative sample is important when drawing conclusions about a population.<br />\n<br />\nRecall that the population is the entire group a study aims to describe, and the sample is the subset that actually participates. A value computed from the sample is a statistic; the same value for the entire population is a parameter.",
+      "solution": "You were asked to identify why a representative sample is important when drawing conclusions about a population.<br />\n<br />\nWe need to explain why it is important that a sample be representative of the population a study aims to describe.<br />\n<br />\nWe recall that the population is the entire group the study aims to describe \u2014 here, all U.S. adults \u2014 while the sample is the subset that actually participated. A value computed from the sample is a statistic; the corresponding value for the entire population is a parameter.<br />\n<br />\nBecause we only have information from the sample, any conclusion about the full population depends on how well the sample represents that population. If the sample is not representative, the statistic we compute (here, @Variable.VAR[D]%) may differ systematically from the true parameter value for all U.S. adults. That difference is called bias, and it cannot be corrected by increasing the sample size.<br />\n<br />\nTherefore, the correct answer is: \"Because if the sample is not representative, the @Variable.VAR[D]% figure may not accurately describe what all U.S. adults think.\"",
+      "explainError": "You were asked to identify why a representative sample is important when drawing conclusions about a population.<br />\n<br />\nThe answer you submitted is incorrect.<br />\n<br />\nIt appears you have made an error in working through identifying why a representative sample is important when drawing conclusions about a population.<br />\n<br />\nYou may want to check your work and try again.",
+      "stepByStep": []
+    }
+  ]
+}

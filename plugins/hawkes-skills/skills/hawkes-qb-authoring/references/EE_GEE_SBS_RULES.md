@@ -1,0 +1,419 @@
+# EE / GEE / SBS Rules for Hawkes QB Questions
+
+These rules are authoritative for how Tutor components (Explain Error,
+Solution, Hint, Step By Step) work in QB and how to author them.
+
+**Core principle: replicate Hawkes Tutor word-for-word, parameterize 
+iteration-specific values with variable refs. Do not invent or streamline.**
+
+---
+
+## Multiple Choice questions
+
+### Per-distractor `explainError`
+
+Triggers on selection. Each wrong answer choice has its OWN EE field
+specific to that choice.
+
+Body order (matches live Hawkes):
+1. Scenario prose (the questionStatement content)
+2. Preference table or other context table (variable reference)
+3. (blank line — `<br />\n<br />\n`)
+4. `<p>Your answer: @Variable.var[X]</p>` where X is the variable for THAT distractor's answer text
+5. Body content (the explanation text from the captured Hawkes EE)
+
+Example (Case 2 distractor 1 — wrong choice "Thai"):
+```html
+The planning committee... Why or why not?<br />
+<br />
+@Variable.var[C]<br />
+<br />
+<p>Your answer: @Variable.var[N]</p><p>You have either determined the wrong winner or drawn the wrong conclusion as to whether or not the Condorcet criterion has been satisfied—or you may have done both.</p><p>Using the pairwise method...</p>
+```
+
+### Top-level `explainError` (GEE)
+
+= filler. NEVER triggers because students always pick one of the choices.
+
+Use a short safety-net string:
+```html
+<p>The answer you submitted is incorrect. Review your work and try again.</p>
+```
+
+---
+
+## Free Response questions (top-level, not SBS)
+
+### Top-level `explainError` (GEE)
+
+= the REAL EE. Triggers for ANY wrong input. Should address general
+misconceptions, often covering multiple wrong-answer scenarios. This is the
+captured Hawkes EE from the source.
+
+For FR, **DO NOT include** a literal `<p>Your answer: ...</p>` line in the
+EE field — QB auto-renders the actual student submission above the body.
+Strip any sentinel values (e.g., the `999` used during scraping).
+
+Body order:
+1. Scenario prose
+2. Context table (variable reference)
+3. (blank line)
+4. Body content (Hawkes EE addressing misconceptions)
+
+### Per-distractor EEs
+
+n/a for FR. There are no answer choices.
+
+---
+
+## SBS (Step By Step) sub-steps
+
+### Sub-step `instruction` field
+
+A single block of text/HTML for that sub-step's prompt. NO scenario
+embedding (that's handled by `stepByStepHeader` at the parent step level).
+
+**Rule: SBS instructions must NOT begin with "Step N." prefix.**
+
+✗ Bad: `<strong>Step 2.</strong> The Completed Pairwise Comparison Grid is shown below...`
+✓ Good: `The Completed Pairwise Comparison Grid for Banquet Cuisine is shown below...`
+
+QB auto-numbers SBS sub-steps in the student view ("Step By Step 1 of 5",
+etc.). Don't author the numbering manually.
+
+### Sub-step `explainError`, `hint`, `solution`
+
+Each SBS sub-step has its own optional Hint, Solution, and General Explain
+Error fields. These are sub-step specific — they're the explanation for
+that one SBS step's task, not the whole question.
+
+For SBS sub-step EEs, follow MC or FR rules above based on the sub-step's
+answer type.
+
+### `stepByStepHeader` (parent step level)
+
+= the shared scenario rendered above EVERY SBS sub-step view. Equivalent
+to the "Step by Step Header (optional)" field in the QB editor UI. Should
+contain the same content as the question's `questionHeader` / scenario.
+
+```json
+{
+  "step": 1,
+  "stepByStepHeader": "<scenario prose with table reference>",
+  "stepByStep": [
+    {"sbsStep": 1, "instruction": "...", ...},
+    {"sbsStep": 2, "instruction": "...", ...}
+  ]
+}
+```
+
+The userscript v2.11.18 reads this field and writes it to
+`payload.Steps[0].StepByStep.Description`.
+
+---
+
+## Question-level fields
+
+### `questionHeader` (top-level)
+
+= the shared scenario rendered above ALL Tutor components (EE / Solution / Hint).
+Renders at the top of the question above the tabs.
+
+```json
+{
+  "questionId": "...",
+  "name": "...",
+  "questionHeader": "<scenario prose with table reference>",
+  "questionStatement": "<same content>",
+  "_writerMode": "nativeSynthesis",
+  ...
+}
+```
+
+The userscript v2.11.18 reads this field and writes it to `payload.Header`
+and `payload.QuestionHeader`.
+
+### `questionStatement` (top-level + step level)
+
+The question's main statement, including the table reference. Same content
+as `questionHeader`. Both at the document root and inside `steps[0]`.
+
+---
+
+## Body content rules for EE / Solution / Hint
+
+The body of each component should be structured as:
+- Scenario prose (the questionStatement content)
+- Context table (variable reference for the preference table or enrollment table)
+- (blank line)
+- Specific component content (the captured Hawkes Tutor body)
+
+**For Solution and Hint**, the captured Hawkes body typically opens with
+content like "We should first remember..." (Hawkes voice — not a "You were
+asked to..." opener). Keep the captured content verbatim.
+
+**For EE**, the captured Hawkes body typically opens with diagnostic content
+like "You have either determined the wrong winner..." (Hawkes voice). Keep
+the captured content verbatim, with the per-distractor "Your answer:" line
+inserted between the table and the body.
+
+---
+
+## Formatting rules (Sarah's Apr 28 review)
+
+### No bold, no italic
+- Do NOT wrap text in `<strong>` or `<em>` tags
+- Strip these from captured Hawkes content
+- Exception: if explicit AC says to bold/italicize specific text, only then add
+- Variable references like `@Variable.var[A]` should appear as plain text, not bolded
+
+### Calculations centered
+- Standalone calculations (formulas, equations) wrapped in `<p class="text-center">`
+- Inline math within sentences stays inline
+- Captured Hawkes content already has this; preserve it
+
+### Numbers in MathML / ExpressionBuilder
+- Numbers in formulas should be in `<math><mn>X</mn></math>` format
+- Captured Hawkes content already does this; preserve it
+
+### Apostrophes encoded as `&apos;`
+- Required by QB validation
+- The build pipeline does this automatically
+
+---
+
+## What changes between iterations
+
+The variable values change per iteration. Within one iteration:
+- Variable A might be "American" (the winner)
+- Variable B might be "plurality with elimination method"
+- Variable C might be the preference table HTML for that iteration's vote counts
+- Variable N, O, P might be specific wrong answer texts
+
+The scenario prose stays the same; only variable values rotate. Make sure
+all variable references in EE / Solution / Hint / SBS use `@Variable.var[X]`
+syntax so QB substitutes correctly per iteration.
+
+---
+
+End of rules.
+
+---
+
+## ExpressionBuilder / MathML rules (added Apr 29 evening)
+
+Sarah's rule "numbers should use ExpressionBuilder" applies to ALL numbers
+in the question, not just the captured Hawkes content.
+
+### Where this matters
+
+Captured Hawkes content already uses MathML correctly. The risk area is
+**AI-drafted SBS sub-step instructions** which often default to plain-text
+numbers and need explicit MathML wrapping.
+
+### What to wrap
+
+When a variable holds a NUMERIC value used in a formula or calculation,
+wrap each occurrence in `<math><mn>@Variable.var[X]</mn></math>`.
+
+✗ Plain text:
+```html
+@Variable.var[E] + @Variable.var[F] + @Variable.var[G] = ?
+```
+
+✓ MathML wrapped:
+```html
+<math><mn>@Variable.var[E]</mn></math> + <math><mn>@Variable.var[F]</mn></math> + <math><mn>@Variable.var[G]</mn></math> = ?
+```
+
+### What NOT to wrap
+
+Variables that hold STRINGS (names, methods, captions) stay as plain
+`@Variable.var[X]`. Examples:
+- Variable A holding a campus name like "Berkeley" → no math
+- Variable B holding a method name like "plurality with elimination method" → no math
+- Variable C holding a preference table HTML → no math
+
+### Centered formula blocks
+
+Standalone formula blocks must use `<p class="text-center">`, NOT inline
+styled divs.
+
+✗ Don't use:
+```html
+<div style="text-align:center;margin:0.5em 0;">SD = (Total Population) &divide; (Total to be Apportioned)</div>
+```
+
+✓ Use:
+```html
+<p class="text-center">SD = (Total Population) &divide; (Total to be Apportioned)</p>
+```
+
+This applies to BOTH AI-drafted SBS instructions AND any other authored
+content. Captured Hawkes content already uses `<p class="text-center">`.
+
+### Audit checklist for SBS sub-step instructions
+
+When drafting or reviewing SBS sub-step instructions, check:
+1. ☐ Every numeric variable wrapped in `<math><mn>@Variable.var[X]</mn></math>`
+2. ☐ Every formula block in `<p class="text-center">` (not styled divs)
+3. ☐ No `<strong>` or `<em>` tags
+4. ☐ No "Step N." prefix
+5. ☐ Variables that are NAMES (campus, method, etc.) stay plain text
+
+---
+
+## Deep MathML rule (added Apr 29 late evening, second pass)
+
+The "ExpressionBuilder" rule goes BEYOND wrapping individual numbers. **All
+calculation expressions and formula declarations must be in proper MathML,
+matching how Hawkes encodes them in captured content.**
+
+### Multi-operand expressions go in ONE math block
+
+✗ Don't do (separate math islands with plain-text operators):
+```html
+<math><mn>@Variable.var[E]</mn></math> + <math><mn>@Variable.var[F]</mn></math> + <math><mn>@Variable.var[G]</mn></math> = ?
+```
+
+✓ Do (single math block with operators inside):
+```html
+<math><mn>@Variable.var[E]</mn><mo>+</mo><mn>@Variable.var[F]</mn><mo>+</mo><mn>@Variable.var[G]</mn><mo>=</mo><mtext>?</mtext></math>
+```
+
+The single-block form renders consistently as a math expression. The
+multi-island form renders as math-text-math-text-math, which breaks the
+typesetting.
+
+### Formula declarations use mstyle + mfrac
+
+For declarative formulas like "SD = total population ÷ total to apportion":
+
+✗ Don't do (plain text):
+```html
+SD = (Total Population) &divide; (Total to be Apportioned)
+```
+
+✓ Do (MathML with displaystyle and mfrac):
+```html
+<math><mstyle displaystyle="true">
+  <mi>SD</mi>
+  <mo>=</mo>
+  <mfrac>
+    <mtext>total&#160;population&#160;in&#160;a&#160;group</mtext>
+    <mtext>total&#160;number&#160;of&#160;items&#160;to&#160;be&#160;apportioned</mtext>
+  </mfrac>
+</mstyle></math>
+```
+
+Note: use `&#160;` (non-breaking space) inside `<mtext>` blocks so the words
+don't break across lines mid-formula. Match Hawkes' phrasing exactly
+("total population in a group" not "Total Population").
+
+### Standard formula MathML for VLM2 13.3
+
+For reference, the Hawkes-canonical formulas as used in 13.3 cases:
+
+**Standard Divisor:**
+```html
+<math><mstyle displaystyle="true"><mi>SD</mi><mo>=</mo><mfrac><mtext>total&#160;population&#160;in&#160;a&#160;group</mtext><mtext>total&#160;number&#160;of&#160;items&#160;to&#160;be&#160;apportioned</mtext></mfrac></mstyle></math>
+```
+
+**Standard Quota:**
+```html
+<math><mstyle displaystyle="true"><mi>SQ</mi><mo>=</mo><mfrac><mtext>population&#160;of&#160;the&#160;subgroup</mtext><mtext>standard&#160;divisor</mtext></mfrac></mstyle></math>
+```
+
+**Division calculation (e.g., SD = X ÷ Y):**
+```html
+<math><mi>SD</mi><mo>=</mo><mn>@Variable.var[H]</mn><mo>&divide;</mo><mn>@Variable.var[I]</mn></math>
+```
+
+### Updated audit checklist for SBS sub-step instructions
+
+1. ☐ Every numeric variable wrapped in MathML
+2. ☐ Multi-operand expressions in a SINGLE `<math>` block (not separate islands)
+3. ☐ Formula declarations use `<math><mstyle displaystyle="true">...</mstyle></math>` with `<mfrac>` for fractions
+4. ☐ Variable names that are STRINGS (campus name, method) stay plain text
+5. ☐ Centered math wrapped in `<p class="text-center">`
+6. ☐ No `<strong>` or `<em>` tags
+7. ☐ No "Step N." prefix
+
+---
+
+## ExpressionBuilder format (added Apr 29 night, third pass — final)
+
+**ExpressionBuilder is NOT MathML.** It uses LaTeX-like syntax stored in
+the top-level `expressions` array, referenced inline as `@Expression[N]`.
+
+### Storage format
+
+Top-level `expressions` array entries:
+```json
+{
+  "id": "<UUID>",
+  "index": 0,
+  "value": "SD=\\dfrac{\\variable[var][H]}{\\variable[var][I]}",
+  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\">...</math>"
+}
+```
+
+- `value` = the LaTeX representation (the canonical source of truth for QB)
+- `mathml` = the rendered MathML (used for display)
+- `index` = the integer used in `@Expression[N]` refs
+- Variable references in LaTeX use `\variable[var][X]` (NOT `@Variable.var[X]`, NOT `VAR[X]`)
+- Variable references in MathML use `@Variable.var[X]` inside `<mtext>...</mtext>`
+
+### Inline reference
+
+In any field (instruction, solution, EE, hint, questionStatement) reference
+expressions as:
+```html
+<p class="text-center">@Expression[0]</p>
+```
+
+QB substitutes the rendered expression when displaying.
+
+### LaTeX macros used by Hawkes
+
+- `\dfrac{numerator}{denominator}` — display-style fraction
+- `\cdot` — multiplication dot
+- `\cancel{X}` — strikethrough
+- `\overset{X}{Y}` — X above Y
+- `\underset{X}{Y}` — X below Y
+- `\text{...}` — text inside math
+- `\variable[var][X]` — variable reference
+- `\unitapplication\unit{mL}` — unit notation
+- `\left(...\right)` — auto-sizing parens
+
+### Standard formulas for VLM2 13.3
+
+| Purpose | LaTeX `value` |
+|---|---|
+| SD formula declaration | `SD=\dfrac{\text{total population in a group}}{\text{total number of items to be apportioned}}` |
+| SQ formula declaration | `SQ=\dfrac{\text{population of the subgroup}}{\text{standard divisor}}` |
+| SD calculation | `SD=\dfrac{\variable[var][H]}{\variable[var][I]}` (vars depend on case) |
+| SQ calculation | `SQ=\dfrac{\variable[var][K]}{\variable[var][J]}` (vars depend on case) |
+| Addition | `\variable[var][E] + \variable[var][F] + \variable[var][G] = ?` |
+| Bare variable | `\variable[var][K]` |
+
+### Audit checklist (final, supersedes all earlier versions)
+
+When drafting SBS sub-step instructions:
+1. ☐ All formulas/expressions stored as entries in top-level `expressions` array
+2. ☐ Each entry has `id` (UUID), `index`, `value` (LaTeX with `\variable[var][X]`), `mathml`
+3. ☐ Inline references use `@Expression[N]` matching the index
+4. ☐ Bare variables that are NUMBERS in calculations also become expressions (e.g., "the SD is @Expression[N]")
+5. ☐ String variables (campus names, methods) stay as `@Variable.var[X]` plain text
+6. ☐ Centered formulas wrapped in `<p class="text-center">@Expression[N]</p>`
+7. ☐ No raw MathML in fields (it goes inside the expression entry's `mathml` field)
+8. ☐ No plain-text formulas like "SD = X / Y"
+9. ☐ No `<strong>`, `<em>`, `<div style>`
+10. ☐ No "Step N." prefix in SBS instructions
+
+### Why this matters
+
+QB's ExpressionBuilder treats expressions as first-class objects. Each
+expression has a single canonical LaTeX representation that QB can re-render
+as MathML, copy as LaTeX for export, validate, etc. Inline MathML breaks
+this — QB doesn't know it's a formula, just sees raw HTML.

@@ -1,0 +1,15 @@
+{
+  "name": "sigme-skills",
+  "owner": {
+    "name": "Sigme",
+    "email": "hala718@gmail.com"
+  },
+  "description": "Sigme internal skills for authoring and reviewing Hawkes question-bank content.",
+  "plugins": [
+    {
+      "name": "hawkes-skills",
+      "source": "./plugins/hawkes-skills",
+      "description": "Hawkes QB authoring, BEG rules, method blocks, interactive HTML, dashboards, review and evaluation skills."
+    }
+  ]
+}

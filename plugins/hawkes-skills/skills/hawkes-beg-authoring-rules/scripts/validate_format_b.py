@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Pre-flight validator for a Format B writer-input JSON.
+
+Catches the failure modes that cost the most time:
+  - array instead of single object (Format A confusion)
+  - missing required top-level fields
+  - non-UUID id-typed fields (-> 400 Bad Request)
+  - wrong/absent _writerMode
+  - non-empty iterations[] (Format B should ship empty)
+  - tutor-header STANDARD violations (see check_tutor_standard) -> these are the
+    rule that kept getting missed by hand; they are now hard ERRORS.
+
+Exit code 0 = clean (warnings allowed), 1 = errors found.
+
+Usage:
+    python validate_format_b.py question.json
+"""
+import json
+import re
+import sys
+
+UUID_RE = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I
+)
+REQUIRED = [
+    "questionId", "name", "folder", "difficulty", "scenario", "answerType",
+    "questionStatement", "_writerMode", "variables", "iterations",
+    "expressions", "visuals", "steps",
+]
+
+# The Header/Content DIVIDER Hawkes renders: two <br> with a newline between
+# them. The first one in a tutor field splits Header (above) from Body (below).
+DIVIDER = re.compile(r"<br\s*/?>\s*\n\s*<br\s*/?>")
+# A paragraph break with NO newline. Valid inside body content, but if it is the
+# ONLY separator in a tutor field there is no divider and the Header goes blank.
+PARA_NObr = re.compile(r"<br\s*/?>[^\S\n]*<br\s*/?>(?!\s*\n)")
+# Visual markup: a graph (SVG), a data table, or an image.
+VISUAL = re.compile(r"<svg\b|<table\b|<img\b", re.I)
+
+ASKED = "You were asked to"
+REDIRECT_TAIL = "try again."
+
+
+def check_uuid(errors, label, val):
+    if not (isinstance(val, str) and UUID_RE.match(val)):
+        errors.append(f"bad UUID: {label} = {val!r}")
+
+
+def tutor_header(value):
+    """Return the Header region (text before the first divider)."""
+    return DIVIDER.split(value, maxsplit=1)[0]
+
+
+def visual_ref_set(data):
+    """Refs like @Variable.VAR[E] for any variable column holding a graph/table/img."""
+    refs = set()
+    for v in data.get("variables", []) or []:
+        if not isinstance(v, dict):
+            continue
+        name = v.get("name")
+        cols = set()
+        for row in v.get("set") or []:
+            if isinstance(row, list):
+                for ci, cell in enumerate(row):
+                    if isinstance(cell, str) and VISUAL.search(cell):
+                        cols.add(ci)
+        for ci in cols:
+            refs.add(f"@Variable.{name}[{chr(ord('A') + ci)}]")
+    return refs
+
+
+def check_tutor_standard(data, errors, warnings):
+    """Enforce the Hawkes tutor STANDARD:
+
+    GEE / Hint / Solution / SBS header  ->  first paragraph (the Header) must
+        start with "You were asked to ..." AND, if the question shows a graph
+        or table, that graph/table must appear in the Header (not only the body).
+    Per-distractor EE  ->  must NOT carry the "You were asked to" header, must
+        NOT repeat the graph/table, and should close with "... try again."
+    """
+    vrefs = visual_ref_set(data)
+
+    def has_visual(text):
+        return bool(VISUAL.search(text)) or any(r in text for r in vrefs)
+
+    def check_header_field(label, value, stmt_has_visual):
+        if not (isinstance(value, str) and value.strip()):
+            return
+        if not DIVIDER.search(value):
+            errors.append(f"{label}: no Header/Body divider "
+                          f"('<br />\\n<br />\\n') — Header will be blank")
+        head = tutor_header(value)
+        if not head.lstrip().startswith(ASKED):
+            errors.append(f"{label}: Header must start with '{ASKED} ...'")
+        if stmt_has_visual and not has_visual(head):
+            errors.append(f"{label}: the graph/table must be IN the Header "
+                          f"(after '{ASKED} ...'), not only in the body")
+
+    def check_ee_field(label, value):
+        if not (isinstance(value, str) and value.strip()):
+            return
+        if value.lstrip().startswith(ASKED):
+            errors.append(f"{label}: per-distractor EE must NOT use the "
+                          f"'{ASKED}' header")
+        if has_visual(value):
+            errors.append(f"{label}: per-distractor EE must not repeat the "
+                          f"graph/table")
+        if not value.rstrip().endswith(REDIRECT_TAIL):
+            warnings.append(f"{label}: EE should end with '... {REDIRECT_TAIL}'")
+
+    # In multiStepMixed the shared scenario/graph lives in questionHeader (shown
+    # above every step's tutor panel), so a step's tutor header must still carry it.
+    qh_visual = has_visual(data.get("questionHeader", "") or "")
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        stmt = step.get("questionStatement", "") or ""
+        sv = has_visual(stmt) or qh_visual
+
+        for f in ("hint", "solution", "explainError"):  # explainError = GEE
+            check_header_field(f"steps[{si}].{f}", step.get(f), sv)
+
+        if step.get("stepByStepHeader"):
+            # Shared SBS header: carries the scenario/graph above every sub-step.
+            sbh = step["stepByStepHeader"]
+            if sv and not has_visual(tutor_header(sbh)):
+                errors.append(f"steps[{si}].stepByStepHeader: graph/table must "
+                              f"appear in the SBS header")
+
+        for ssi, ss in enumerate(step.get("stepByStep", []) or []):
+            if not isinstance(ss, dict):
+                continue
+            for f in ("hint", "solution", "explainError"):
+                check_header_field(f"steps[{si}].stepByStep[{ssi}].{f}",
+                                   ss.get(f), sv)
+            if ss.get("answerType") == "multipleChoice":
+                for ai, a in enumerate(ss.get("answers", []) or []):
+                    if isinstance(a, dict) and not a.get("isCorrect"):
+                        check_ee_field(
+                            f"steps[{si}].stepByStep[{ssi}].answers[{ai}].EE",
+                            a.get("explainError", ""))
+
+        if step.get("answerType") == "multipleChoice":
+            for ai, a in enumerate(step.get("answers", []) or []):
+                if isinstance(a, dict) and not a.get("isCorrect"):
+                    check_ee_field(f"steps[{si}].answers[{ai}].EE",
+                                   a.get("explainError", ""))
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit("usage: validate_format_b.py question.json")
+    with open(sys.argv[1]) as f:
+        data = json.load(f)
+
+    errors, warnings = [], []
+
+    if isinstance(data, list):
+        sys.exit("FAIL: top level is an array. Format B is a single object "
+                 "{...}. (This looks like Format A — scraped output.)")
+
+    for field in REQUIRED:
+        if field not in data:
+            errors.append(f"missing required field: {field}")
+
+    if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
+        errors.append(
+            f'_writerMode should be "nativeSynthesis" or "multiStepMixed", got '
+            f'{data.get("_writerMode")!r}')
+
+    if data.get("iterations"):
+        warnings.append("iterations[] is non-empty; Format B usually ships "
+                        "empty (writer populates iterations).")
+
+    check_uuid(errors, "questionId", data.get("questionId"))
+    for i, v in enumerate(data.get("variables", []) or []):
+        if isinstance(v, dict):
+            check_uuid(errors, f"variables[{i}].id", v.get("id"))
+    for i, vis in enumerate(data.get("visuals", []) or []):
+        if isinstance(vis, dict):
+            check_uuid(errors, f"visuals[{i}].graphId", vis.get("graphId"))
+    for i, e in enumerate(data.get("expressions", []) or []):
+        if isinstance(e, dict):
+            check_uuid(errors, f"expressions[{i}].id", e.get("id"))
+
+    # tutor-header standard (the rule that kept getting missed)
+    check_tutor_standard(data, errors, warnings)
+
+    for w in warnings:
+        print(f"WARN  {w}")
+    for e in errors:
+        print(f"ERROR {e}")
+
+    if errors:
+        print(f"\n{len(errors)} error(s), {len(warnings)} warning(s) — NOT ready to save.")
+        sys.exit(1)
+    print(f"\nOK — 0 errors, {len(warnings)} warning(s). Ready to load.")
+
+
+if __name__ == "__main__":
+    main()

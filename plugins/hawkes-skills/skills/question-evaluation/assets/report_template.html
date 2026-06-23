@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawkes Question Evaluation</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f0;--surface:#fff;--surface2:#f0efe9;--border:#e2e0d8;--border2:#cccab8;
+  --text:#1a1917;--text2:#6b6960;--text3:#9c9a8e;
+  --accent:#2d5be3;--accent-bg:#eef1fd;
+  --easy:#1a6b3c;--easy-bg:#e8f5ee;--med:#92400e;--med-bg:#fffbeb;--hard:#b91c1c;--hard-bg:#fef2f2;
+  --skip:#9a3b38;--skip-bg:#f7e6e5;
+  --mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14px;line-height:1.55;}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px;}
+header.top{margin-bottom:18px;}
+h1{font-size:20px;font-weight:700;letter-spacing:.02em;}
+.sub{color:var(--text2);font-size:12px;font-family:var(--mono);margin-top:3px;}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;min-width:96px;}
+.stat .n{font-size:20px;font-weight:700;font-family:var(--mono);}
+.stat .l{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-top:2px;}
+.lodbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;border:1px solid var(--border);}
+.lodbar i{display:block;}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0;}
+.controls input,.controls select{font-family:var(--sans);font-size:13px;padding:7px 10px;border:1px solid var(--border2);border-radius:6px;background:var(--surface);color:var(--text);}
+.controls input[type=search]{flex:1;min-width:200px;}
+.btn{padding:7px 14px;font-size:12px;font-weight:500;border:1px solid var(--border2);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--sans);}
+.btn:hover{background:var(--surface2);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px;}
+.card.skip{background:var(--skip-bg);border-color:#e3bdbb;}
+.chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.qid{font-weight:600;font-size:15px;}
+.badge{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;font-family:var(--mono);}
+.b-easy{background:var(--easy-bg);color:var(--easy);} .b-med{background:var(--med-bg);color:var(--med);} .b-hard{background:var(--hard-bg);color:var(--hard);}
+.b-skip{background:#efd6d4;color:var(--skip);}
+.b-tag{background:var(--accent-bg);color:var(--accent);}
+.b-neutral{background:var(--surface2);color:var(--text2);}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;}
+@media(max-width:720px){.grid{grid-template-columns:1fr;}}
+.field{border-top:1px solid var(--border);padding-top:8px;}
+.field .k{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:2px;}
+.field .v{font-size:13px;}
+.field .r{font-size:12px;color:var(--text2);margin-top:3px;}
+.score{font-family:var(--mono);font-weight:600;}
+.sc-hi{color:var(--easy);} .sc-mid{color:var(--med);} .sc-lo{color:var(--hard);}
+.lod{margin-top:12px;border-top:1px solid var(--border);padding-top:10px;}
+.lod .t{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:6px;}
+.comp{display:flex;flex-wrap:wrap;gap:6px;}
+.comp span{font-family:var(--mono);font-size:11px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:2px 7px;}
+.comp b{color:var(--accent);}
+.basebar{margin-top:8px;height:10px;background:var(--surface2);border-radius:5px;position:relative;border:1px solid var(--border);}
+.basebar i{position:absolute;top:0;left:0;bottom:0;border-radius:5px;background:var(--accent);}
+.basebar .mk{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--text3);}
+.empty{text-align:center;color:var(--text3);padding:40px;font-style:italic;}
+footer{margin-top:26px;color:var(--text3);font-size:11px;font-family:var(--mono);text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Question Evaluation Report</h1>
+    <div class="sub" id="sub"></div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search question ID, objective, rationale...">
+    <select id="flod"><option value="">All LOD (agent)</option><option value="0">LOD 0 - Easy</option><option value="1">LOD 1 - Medium</option><option value="2">LOD 2 - Hard</option></select>
+    <select id="fcog"><option value="">All cognitive types</option><option>understanding</option><option>application</option><option>reasoning</option></select>
+    <select id="fqt"><option value="">All question types</option><option>procedural</option><option>conceptual</option><option>mixed</option></select>
+    <button class="btn" id="csv">Export CSV</button>
+  </div>
+  <div id="cards"></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const LOD_LABEL = {0:["Easy","b-easy"],1:["Medium","b-med"],2:["Hard","b-hard"]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function scClass(v){return v>=8?"sc-hi":v>=5?"sc-mid":"sc-lo";}
+
+function renderStats(qs){
+  const live=qs.filter(q=>!q.skipped);
+  const n=qs.length, skipped=qs.length-live.length;
+  const avg=k=>live.length?(live.reduce((a,q)=>a+(q[k]||0),0)/live.length).toFixed(1):"-";
+  const dist=[0,0,0]; live.forEach(q=>{if([0,1,2].includes(q.lod_agent))dist[q.lod_agent]++;});
+  const tot=dist[0]+dist[1]+dist[2]||1;
+  const seg=(c,n)=>`<i style="width:${100*n/tot}%;background:var(--${c})" title="${n}"></i>`;
+  document.getElementById("stats").innerHTML=
+    `<div class="stat"><div class="n">${n}</div><div class="l">Questions</div></div>`+
+    `<div class="stat"><div class="n">${avg("quality_score")}</div><div class="l">Avg Quality</div></div>`+
+    `<div class="stat"><div class="n">${avg("udl_score")}</div><div class="l">Avg UDL</div></div>`+
+    `<div class="stat"><div class="n">${skipped}</div><div class="l">Skipped</div></div>`+
+    `<div class="stat" style="min-width:200px"><div class="l" style="margin:0 0 4px">LOD (agent) mix &middot; E ${dist[0]} / M ${dist[1]} / H ${dist[2]}</div>`+
+    `<div class="lodbar">${seg("easy",dist[0])}${seg("med",dist[1])}${seg("hard",dist[2])}</div></div>`;
+}
+
+function lodBlock(q){
+  const bd=q.lod_breakdown; if(!bd) return "";
+  const parts=["C","S","M","D","R","Q","K"].map(k=>`<span>${k} <b>${bd[k]}</b></span>`).join("");
+  const base=bd.base_score!=null?bd.base_score:
+    (0.2*bd.C+0.2*bd.S+0.2*bd.M+0.2*bd.D+0.1*bd.R+0.1*bd.Q+(bd.K?0.3:0));
+  const pct=Math.min(100,100*base/2.3);
+  return `<div class="lod"><div class="t">LOD (agent) breakdown &middot; Base Score ${Number(base).toFixed(2)} &rarr; LOD ${q.lod_agent}`+
+    (bd.scaffold_discount?` &middot; scaffolding discount applied`:"")+`</div>`+
+    `<div class="comp">${parts}</div>`+
+    `<div class="basebar"><i style="width:${pct}%"></i>`+
+    `<span class="mk" style="left:${100*0.66/2.3}%"></span><span class="mk" style="left:${100*1.36/2.3}%"></span></div></div>`;
+}
+
+function fld(k,v,r){return `<div class="field"><div class="k">${k}</div><div class="v">${v}</div>`+(r?`<div class="r">${esc(r)}</div>`:"")+`</div>`;}
+
+function card(q){
+  if(q.skipped){
+    return `<div class="card skip"><div class="chead"><span class="qid">${esc(q.question_id)}</span>`+
+      `<span class="badge b-skip">Skipped</span></div>`+
+      `<div class="r" style="color:var(--skip)">Record skipped - preview_disabled.</div></div>`;
+  }
+  const [ll,lc]=LOD_LABEL[q.lod_agent]||["?","b-neutral"];
+  const [il,ic]=LOD_LABEL[q.lod_instructional]||["?","b-neutral"];
+  return `<div class="card">
+    <div class="chead">
+      <span class="qid">${esc(q.question_id)}</span>
+      <span class="badge ${lc}">Agent LOD ${q.lod_agent} &middot; ${ll}</span>
+      <span class="badge ${ic}">Tags/Data LOD ${q.lod_instructional} &middot; ${il}</span>
+      <span class="badge b-tag">${esc(q.gaise)}</span>
+      <span class="badge b-neutral">${esc(q.cognitive_type)} &middot; ${esc(q.question_type)} &middot; Bloom ${q.bloom}</span>
+    </div>
+    <div class="grid">
+      ${fld("Quality",`<span class="score ${scClass(q.quality_score)}">${q.quality_score}/10</span>`,q.quality_rationale)}
+      ${fld("UDL",`<span class="score ${scClass(q.udl_score)}">${q.udl_score}/10</span>`,q.udl_rationale)}
+      ${fld("Skill / Objective",esc(q.skill_objective),"")}
+      ${fld("GAISE",esc(q.gaise),q.gaise_rationale)}
+    </div>
+    ${lodBlock(q)}
+    ${q.lod_rationale?`<div class="r" style="margin-top:6px">${esc(q.lod_rationale)}</div>`:""}
+  </div>`;
+}
+
+function apply(){
+  const term=document.getElementById("q").value.toLowerCase();
+  const fl=document.getElementById("flod").value, fc=document.getElementById("fcog").value, fq=document.getElementById("fqt").value;
+  const out=DATA.questions.filter(q=>{
+    if(fl!==""&&String(q.lod_agent)!==fl) return false;
+    if(fc&&q.cognitive_type!==fc) return false;
+    if(fq&&q.question_type!==fq) return false;
+    if(term){const blob=[q.question_id,q.skill_objective,q.quality_rationale,q.udl_rationale,q.gaise_rationale,q.lod_rationale].join(" ").toLowerCase();if(!blob.includes(term))return false;}
+    return true;
+  });
+  const el=document.getElementById("cards");
+  el.innerHTML=out.length?out.map(card).join(""):`<div class="empty">No questions match these filters.</div>`;
+}
+
+function toCSV(){
+  const cols=DATA.columns, keys=DATA.keys;
+  const rows=[cols].concat(DATA.questions.map(q=>keys.map(k=>{
+    let v=q[k]; if(q.skipped&&k!=="question_id"){v=(["quality_score","udl_score"].includes(k))?0:(["lod_agent","lod_instructional","bloom","gaise","cognitive_type","question_type"].includes(k)?"N/A":(v||"Record skipped - preview_disabled."));}
+    return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  })));
+  const blob=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="question_evaluation.csv";a.click();
+}
+
+(function init(){
+  if(!DATA){document.getElementById("cards").innerHTML='<div class="empty">No data injected.</div>';return;}
+  document.getElementById("sub").textContent=(DATA.meta&&DATA.meta.title?DATA.meta.title+" · ":"")+"Generated "+DATA.generated+" · "+DATA.questions.length+" questions";
+  document.getElementById("foot").textContent="Hawkes Question Evaluation · LOD base formula (no p-value) · "+DATA.generated;
+  renderStats(DATA.questions);
+  ["q","flod","fcog","fqt"].forEach(id=>document.getElementById(id).addEventListener("input",apply));
+  document.getElementById("csv").addEventListener("click",toCSV);
+  apply();
+})();
+</script>
+</body>
+</html>

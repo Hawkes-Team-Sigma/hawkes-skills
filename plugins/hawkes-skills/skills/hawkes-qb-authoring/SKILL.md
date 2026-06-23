@@ -1,0 +1,215 @@
+---
+name: hawkes-qb-authoring
+description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
+---
+
+# Hawkes QB Authoring (Format B writer input)
+
+Produce a single Format B JSON object that loads cleanly into the HQ Writer
+v2.11 extension and saves in the Hawkes QB editor without 400/500 errors.
+
+## Before building: intake
+
+Before generating a question, confirm these four things. If the user already
+specified some in their request (e.g. "a one-step MC question"), don't re-ask
+those — only fill the gaps. When asking, prefer tappable options over prose
+questions.
+
+1. **Number of steps** — 1 step (→ `_writerMode: "nativeSynthesis"`) or 2+
+   steps (→ `multiStepMixed`, never plain `multiStep`).
+2. **Answer type** — MC or FR. For multi-step, this can differ per step.
+3. **Tutor scaffolding** — which to include: Hint? Step-by-step (SBS)?
+   (Solution and step-level GEE are included by default unless the user opts
+   out.)
+4. **Who authors the content** — for each of distractors, per-distractor EE,
+   and solution: does the user want to supply the text, or should it be
+   AI-generated? Default to AI-generated if the user doesn't say.
+5. **Iteration** — is this a fixed (single-scenario) question or iterated? If
+   iterated: how many iterations, and what's the data source or value
+   ranges/notes for the columns? (Fixed → empty `variables`, literal numbers.
+   Iterated → values live in `variables[].set`; see Iteration below.)
+
+If the source material (a screenshot, pasted problem, or AC) already pins the
+scenario and the user just says "build it," still confirm steps + MC/FR if
+ambiguous, but don't stall — a single quick options prompt covers it.
+
+## Communication style for this user
+
+Work fast and concise. Show the diff or the fix; explain only when asked. No
+long preambles. Do not paste full JSON into chat replies — deliver files. After
+a save failure, do NOT iterate speculatively: ask for the actual DevTools
+Network → Response body, or for a known-working reference JSON to diff against.
+
+## The save workflow (browser: Chrome/Edge)
+
+Saving is a four-beat sequence. Skipping the disarm is the #1 cause of 500s:
+
+1. Load the Format B JSON into the writer.
+2. Click **Save** — the writer pastes into the editor.
+3. **Disarm** the writer.
+4. Click **Save** again.
+
+## Format B contract (writer input)
+
+- A **single object** `{...}`, never an array.
+- **Required top-level fields**: `questionId`, `name`, `folder`, `difficulty`,
+  `scenario`, `answerType`, `questionStatement`, `_writerMode:
+  "nativeSynthesis"`, `variables`, `iterations: []` (empty), `expressions`,
+  `visuals`, `steps`.
+- **Every id-typed field must be a real UUID** (`xxxxxxxx-xxxx-xxxx-xxxx-
+  xxxxxxxxxxxx`). Made-up strings → **400 Bad Request**. Applies to
+  `questionId`, every `variables[N].id`, every `visuals[N].graphId`, every
+  `expressions[N].id`. Generate with `uuid.uuid4()` — never hand-write them.
+- `difficulty` accepts a string (`"Low"`) or integer (`1`) — both save.
+- `scenario` accepts `""` or `null` — both save.
+- `stepByStep` is a **list of sub-step objects** with lowercase keys
+  (`sbsStep`, `instruction`, `answerType`, `answers`, optionally
+  `text`/`explainError`/`solution`/`hint`) — NOT a PascalCase nested object.
+  `answerType` is required on each sub-step; the optional fields may be dropped
+  to match the collector-scraped reference shape.
+- MC answers use a `text` field; FR answers use a `value` field.
+
+Always validate before delivering — run `scripts/validate_format_b.py` (it
+catches the array-vs-object, missing-field, bad-UUID, and separator mistakes).
+Use `scripts/build_format_b.py` to stamp fresh UUIDs into a draft.
+
+## Don't conflate the three formats
+
+- **Format A (scraped)**: an array `[{...}]`, has `_collector`, `_editUrl`, and
+  populated `iterations[]`. Comes OUT of Hawkes via the collector script.
+- **Format B (writer input)**: single object, `_writerMode:"nativeSynthesis"`,
+  empty `iterations[]`. Goes INTO the writer. **Default to this** unless the
+  user says otherwise.
+- **Format C (server payload)**: PascalCase, deeply nested, has `Metadata` and
+  `ExpressionServerOptions` blocks. The writer transforms B → C internally — do
+  not author C by hand.
+
+## Paragraph separator (critical, silent failure)
+
+Hint / Solution / GEE bodies must separate paragraphs with `<br />\n<br />\n`
+(with literal `\n`), NOT `<br /><br />`. The writer splits on a regex that
+expects `\n`: the first paragraph becomes the **Header**, the rest becomes
+**Content**. Without the `\n`, the saved question's Header is blank and there's
+no error to tell you why.
+
+## Expression conventions
+
+- Math beyond a bare single Roman letter goes in `@Expression[N]` refs, not raw
+  LaTeX in HTML. Bare `<em>x</em>`, `<em>c</em>`, `<em>f</em>` are fine inline.
+- `f(x)`, `f(c)`, and any non-trivial math get their own expression entries.
+
+For deeper authoring conventions (tutor field headers, per-distractor
+EE/SEE/GEE wording, data-table HTML, FR prefix/suffix rules) read the bundled
+references rather than reconstructing them from memory — see below.
+
+## Tutor field headers (hint / solution / GEE)
+
+Every tutor field (hint, solution, step-level GEE) opens with a header that is
+`"You were asked to "` + the **full restated question statement** — every given
+in the scenario plus the question itself, not a stripped paraphrase — followed
+by **exactly one** SEP divider (`<br />\n<br />\n`), then the body.
+
+Restating only the question and dropping the setup numbers is a recurring
+mistake — include the givens. For CB→QB clones, pull the header verbatim from
+the scrape's `tutorMeta.tutorHeaderDescription`; never invent it.
+
+Per-distractor EE (current format): drop the "The answer you submitted is
+incorrect." opener and the "It appears you…" sentence — start directly with
+`"Remember that …"` (misconception + ≤1 corrective sentence), keep the footer
+`"You may want to check your work and try again."` Step-level GEE keeps the old
+wrapper. See `references/EE_GEE_SBS_RULES.md`.
+
+## Iteration
+
+A fixed question has empty `variables` and literal numbers in the stem. An
+**iterated** question parameterizes the scenario so each student sees a
+different version:
+
+- All iteration values live in `variables[N].set` — an **array of rows**, one
+  row per iteration; columns are the per-iteration values. `iterations[]` stays
+  **empty** in Format B (the `.set` IS the iteration source; non-empty
+  `iterations[]` is Format A / scraped).
+- The stem, answers, and tutor fields reference cells with
+  `@Variable.<NAME>[<col>]` (e.g. `@Variable.VAR[A]`, `@Variable.VAR[D]`),
+  where `<NAME>` matches `variables[N].name` and `<col>` is the column letter.
+  See `references/known_good_format_b.json` for a live 5-iteration example.
+- Each variable needs `type: "Set"`. `variables[N].id` is not required (writer
+  assigns one) but stamp it anyway via `build_format_b.py`.
+- Pre-compute derived values into their own columns rather than concatenating
+  refs — multi-token answer values can crash the save.
+- Per-iteration **data tables and SVGs** must be baked as full HTML strings
+  inside a variable column and injected via the ref; `@Variable` resolves in
+  SVG text content but not SVG attributes, and form controls (checkboxes, Copy
+  Data buttons) get stripped from variable cells — keep those in the stem body.
+- Pull iteration data from authoritative sources (OWID, Ember, World Bank, Pew,
+  NCES, CDC, etc.) and validate the exact figures before building.
+- **Deliver the paired iteration XLSX** alongside the JSON so the values are
+  reviewable — an iterated question ships as both files, not JSON alone.
+
+## Graph architecture
+
+Prefer points-defined geometry over coefficient-based — it guarantees visual
+quality (a coefficient parabola can accidentally render flat):
+
+- `<parabola definedby="points">` with 3 explicit points: left endpoint, an
+  invisible vertex guide, right endpoint.
+- `<line definedby="twopoint">` with 2 explicit points.
+
+See `references/GRAPH_BUILDER_SCHEMA.md` for the full graph element schema.
+
+## When a save fails
+
+Diagnose, don't guess. Always read DevTools **Network tab → Response tab** for
+the real error message, not just the status code.
+
+- **400** = validation error. Usually a missing/wrong-format field — **check
+  UUIDs first**, then required top-level fields, then array-vs-object.
+- **500** = server crash. Almost always the writer-was-still-armed-during-save
+  issue — **disarm and retry** the four-beat sequence.
+
+If the cause isn't obvious, stop and ask the user for the Network Response body
+or a known-working reference JSON to diff against. Don't ship speculative
+rebuilds.
+
+### Ruled-out red herrings (don't re-investigate these)
+
+These were chased down already and are NOT causes of save failure:
+
+- `evaluator` field on an FR step — irrelevant to save success.
+- `\lim` / `\to` in MathML — not the cause of 400s (UUIDs are).
+- SBS sub-step extra fields (`text`, `explainError`, `solution`, `hint`) — all
+  optional.
+- `difficulty` integer vs string — both save fine.
+- Per-distractor `explainError` on SBS MC answers — the writer accepts them but
+  **silently drops them** when transmitting to Hawkes (data loss, not failure).
+- FR distractor `explainError` text — also dropped by the writer; re-add it in
+  the Hawkes UI after save if it matters.
+
+## Bundled references
+
+Read these when the task touches the relevant area — don't reconstruct their
+rules from memory:
+
+- `references/FORMAT_B_SCHEMA.md` — full field-by-field Format B schema from
+  writer v2.11.39.
+- `references/known_good_format_b.json` — a verified, loads-and-saves Format B
+  question. **Diff against this** when a build fails.
+- `references/ANATOMY.md` — anatomy of a complete question (statement, steps,
+  tutor fields, variables, expressions).
+- `references/EE_GEE_SBS_RULES.md` — explain-error, GEE, and step-by-step
+  wording rules (per-distractor EE/SEE, headers, brevity).
+- `references/HAWKES_TUTOR_RULES.md` — tutor content rules (hint/solution/GEE
+  structure, "You were asked to" headers, CB→QB verbatim sourcing).
+- `references/GRAPH_BUILDER_SCHEMA.md` — graph element schema (parabola, line,
+  points).
+- `references/STANDARDS_LOG.md` — running log of authoring standards/decisions.
+
+## Scripts
+
+- `scripts/build_format_b.py` — stamp fresh UUIDs into all id-typed fields of a
+  draft Format B JSON (questionId, variables, visuals, expressions). Run it
+  before delivery so no hand-written ids slip through.
+- `scripts/validate_format_b.py` — pre-flight validator: single-object check,
+  required top-level fields, UUID format on every id field, `_writerMode`,
+  empty `iterations[]`, and a warning if any hint/solution body uses
+  `<br /><br />` without the `\n` separator. Run before delivering any question.

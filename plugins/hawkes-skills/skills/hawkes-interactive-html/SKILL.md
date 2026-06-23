@@ -1,0 +1,121 @@
+---
+name: hawkes-interactive-html
+description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent.
+---
+
+# Hawkes Interactive HTML + QR
+
+Produce a Hawkes Stats "Learn Screen" interactive as a **single self-contained HTML file**, named to convention, plus a **print-ready QR code** pointing to where it will be hosted, plus the **embed snippet** for the GT CMS. These conventions were hard-won; follow them exactly to avoid the failure modes called out below.
+
+## Deliverables (per interactive)
+
+1. `Example_X.Y.Z_<descriptor>.html` — the widget (self-contained, responsive, embeddable).
+2. `Example_X.Y.Z_<descriptor>_QR.svg` and `.png` — print QR (run `scripts/make_qr.py`).
+3. The embed snippet (iframe + resize listener) for pasting into the GT CMS — see "Embed snippet" below.
+
+Save outputs to `/mnt/user-data/outputs/` and present them.
+
+## Naming
+
+`Example_<chapter>.<section>.<example>_<short-descriptor>.html`, e.g. `Example_6.1.1_explorer.html`.
+- Keep the filename **stable** — the hosted URL and the QR are derived from it. Renaming breaks the QR.
+- The `<title>` and the on-page `<h3>` use the full example title (see HTML rules), not the filename.
+- **Check Your Understanding widgets** use the descriptor `check_understanding`: `Example_<chapter>.<section>.<example>_check_understanding.html`, e.g. `Example_6.2.1_check_understanding.html`. The filename leads with the example number it follows — no invented descriptor.
+
+## Check Your Understanding (MC) widgets — ALWAYS ITERATED
+
+A "Check Your Understanding" (CYU) is the multiple-choice practice widget that follows a worked Example. Reference build: `Example_6.3.3_check_understanding.html`. Required format:
+
+- **Card / header:** teal card (`#0f8ea6` border + header bar); the header text is literally `Check Your Understanding` (NOT the example title, NOT the example number).
+- **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a bell-curve SVG figure, a 2-column `.choices` grid, and a feedback panel.
+- **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
+- **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
+
+**ITERATION IS MANDATORY — never hardcode the numbers.** A CYU must regenerate fresh values (mean, standard deviation, x-values, etc.) on every page load, and expose a **"New values"** control that rebuilds them on demand. The prompts, all four choices, the per-distractor error explanations, the worked solution, and the figure must ALL be derived from the generated values — nothing static. Generate so answers stay clean (e.g. pick σ and integer deviations that yield a ≤ 2-decimal z), keep the four displayed choices distinct, and shuffle their order. Verify with a many-iteration loop that the displayed answer always equals the recomputed value and every part always has four distinct options.
+
+## HTML build rules (non-negotiable)
+
+Start from `assets/skeleton.html` and fill it in. The skeleton already encodes the document shell, the example header, and the iframe auto-resize.
+
+**Document shell**
+- Full document: `<!DOCTYPE html>`, `<html lang="en">`, `<head>` with `<meta charset="utf-8">` AND `<meta name="viewport" content="width=device-width, initial-scale=1">`. The viewport tag is what makes it size correctly on phones — without it, mobile browsers render at ~980px and shrink everything (the "looks tiny on the phone" bug).
+- `<title>` = the example title.
+
+**PURE-ASCII source — critical.** Never put raw multibyte characters (μ, σ, ×, —, ·, en/em dashes) directly in the file. The GT CMS / hosts can serve as Windows-1252 and mangle them into mojibake ("Î¼ â€" Ïƒ"). Instead:
+- In HTML text: use entities — `&mu;` `&sigma;` `&middot;` `&mdash;` `&minus;` `&times;` (or numeric `&#956;` etc.).
+- In JavaScript / canvas strings: use `\uXXXX` escapes — `'μ − σ'` for "μ − σ".
+- After building, verify with: `grep -nP '[^\x00-\x7F]' file.html` → must return nothing.
+
+**Conformance to the Word-doc style guide** (the source of truth for Gutenberg HTML files)
+- Example title: `<h3>Example X.Y.Z: Title In Headline Caps</h3>` — colon after the number, headline-style caps. Wrap the widget in `class="example"`. (`class="example completion"` for completion examples.)
+- Lesson/section titles (`<h1>`/`<h2>`) carry NO numbering or lettering.
+- Solution: a SINGLE `<p class="solution">Solution</p>` for the whole example, even multi-part — never one per part, no colon, not plural. An interactive explorer usually has NO Solution block at all (its tabs/lenses are exploration, not a worked solution); if you must show the worked solution, it's one Solution header with parts beneath.
+- Other documented classes when they apply: `table-data`/`table-stat` (tables), `aside role="note"` (blue note), `div class="cautionBox"` (red caution), `<kbd>`/`<samp>` (calculator input/output), `<p class="source">` (citations).
+
+**Math**
+- Symbols in PROSE → native MathML, no MathJax dependency: `<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>&#956;</mi></math>`. Renders in all current browsers; degrades to showing the glyph as text otherwise.
+- Symbols painted on a `<canvas>` (axis labels, μ−σ markers) → **cannot** be MathML; draw them as `\uXXXX` glyph strings. They are part of the figure, like labels baked into an image.
+
+**Fonts** — web-safe / system only, no external font downloads:
+- Serif (body, prompt, figure labels): `Georgia, "Times New Roman", serif`.
+- Sans (UI, controls, title): `system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`.
+- If the platform standardizes on a specific face, set the widget text to match it or to `font-family: inherit` for embedded use (but keep an explicit stack for the standalone QR page).
+
+**Styling & responsiveness**
+- These self-contained files are exempt from the "no inline styles" Best-Practices rule (the Word doc governs them), so a scoped internal `<style>` is fine. Scope ALL CSS under a unique wrapper id (e.g. `#hw-explore`) so it can't collide with the host page.
+- Fluid widths (max-width container, `margin:0 auto`), a mobile breakpoint, and any `<canvas>` must redraw to its container width (read `clientWidth`, handle `resize`, scale by `devicePixelRatio` for crispness). Keep a fixed y-scale on data plots so heights stay comparable as sliders move.
+
+**iframe auto-resize** (already in the skeleton): the widget posts its content height to the parent so an embedding iframe can size itself. Guard with `if (window.parent === window) return;` so it's a no-op when opened standalone.
+
+**Verify before delivering**
+- `grep -nP '[^\x00-\x7F]' file.html` → clean (no output).
+- Extract the inline script and `node --check` it → no syntax errors.
+
+## Embed frame height limit (GT CMS) — HARD CONSTRAINT
+
+The GT CMS **Embed** and **HTML** blocks render the widget in a **fixed-size iframe** and do NOT honor a height field or the postMessage auto-resize. Inspect in F12 and you'll find the wrapper `div.gt-block.p-embed` / `.gt-el-edition-container` pinned to roughly **660 × 418 px** with `overflow:auto`. Anything taller than the frame gets an inner scrollbar the author cannot remove from the CMS side, and the Dimensions Width/Height fields silently do nothing for uploaded HTML.
+
+**Therefore: design every learn-screen widget to fit `≤ ~410 px` tall at `~640 px` wide in ALL interactive states** (every tab/mode/region, default values, and the moment an extra control row appears). Budget to ~410, not 418, for safety. Verify the real number after deploying:
+
+```js
+// in the browser console on the hosted page:
+document.querySelector('[id^=hw-]').getBoundingClientRect().height   // must be < ~410
+// also click through every mode/tab and re-check — two-input modes are the tallest.
+```
+
+Techniques that buy vertical space (use as needed):
+- Put mode/region buttons in a **column beside** the figure (a flex `.plot-row`), not stacked above it.
+- **Cap any `<canvas>` height** (e.g. `cssH = Math.min(Math.round(cssW*0.5), 188)`), and shrink it further in states that reveal an extra control row (e.g. two-value modes → cap ~148): `var twoVal = (mode==='between'||mode==='tails'); cssH = Math.min(Math.round(cssW*0.5), twoVal ? 148 : 188);`
+- Collapse the result/readout to a **single line** ("P(Z < 1.00) = 0.8413 (84.13%)"), not a tall stacked block.
+- Drop redundant elements (e.g. a payout table when an `E[X]` line already states the distribution), trim paddings/margins, and remove non-essential hint/tip lines.
+
+Keep the postMessage resize code anyway — it makes the widget perfect in a Custom-HTML/iframe embed that DOES listen — but never rely on it for the GT CMS Embed/HTML blocks. **Fit the fixed frame.**
+
+Reference build: the normal-curve and three-coin widgets were trimmed to **397–410 px** to fit this limit.
+
+## Hawkes learn-screen visual style (confirmed against live lessons)
+
+Both BEG chapters checked (6.2 Standard Normal, 5.1 Discrete Random Variables) use the SAME learn-screen styling — match it:
+- **Header bar:** blue `#1f5c9e`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title.
+- **Body / prompt / figure labels:** Georgia serif.
+- **Controls / buttons / title:** system sans.
+- **Curve & data figures:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target.)
+- Accent-dark for emphasis text / result value: `#174a80`. Neutral line/border: `#dfe2e6`. Page bg `#eef0ea`, card bg `#fff`.
+
+The older `Example_6.1.1_explorer.html` uses the coral `#d65f6e` skeleton-default header; the BLUE palette above is the verified current standard — prefer it for new builds unless a chapter specifies otherwise.
+
+## QR code
+
+Run the bundled script (it makes PNG + SVG at error-correction H and round-trip-verifies the decode):
+
+```bash
+pip install "qrcode[pil]" opencv-python-headless --break-system-packages
+python scripts/make_qr.py Example_X.Y.Z_descriptor.html --outdir /mnt/user-data/outputs
+```
+
+- URL defaults to `https://thankful-meadow-030410610.7.azurestaticapps.net/<filename>` (the current Azure Static Web Apps host). **This is moving to a company URL** — pass `--base https://NEW-HOST` (or `--url FULL_URL`) once migrated. Keep one base, change it in one place.
+- Hand the **SVG** to print layout (vector, scales cleanly); PNG is the raster backup. Print ≥ ~2 cm wide, keep the quiet-zone border, test-scan a printed proof.
+
+## Hosting
+
+The fi
