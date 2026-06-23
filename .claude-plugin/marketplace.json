@@ -1,10 +1,10 @@
 {
   "name": "sigme-skills",
   "owner": {
-    "name": "Sigme",
+    "name": "Sigma",
     "email": "hala718@gmail.com"
   },
-  "description": "Sigme internal skills for authoring and reviewing Hawkes question-bank content.",
+  "description": "Sigma internal skills for authoring and reviewing Hawkes question-bank content.",
   "plugins": [
     {
       "name": "hawkes-skills",
