@@ -118,4 +118,43 @@ python scripts/make_qr.py Example_X.Y.Z_descriptor.html --outdir /mnt/user-data/
 
 ## Hosting
 
-The fi
+The files are served as static assets from **Azure Static Web Apps**, currently at
+`https://thankful-meadow-030410610.7.azurestaticapps.net/<filename>`. Each interactive is
+reachable at the host root by its exact filename — `Example_X.Y.Z_<descriptor>.html` — which
+is why the filename must stay **stable**: the hosted URL, the QR code, and the GT CMS embed
+snippet are all derived from it. Renaming a file after the QR is printed breaks the scan.
+
+To publish a new or updated interactive:
+1. Drop the final `Example_X.Y.Z_<descriptor>.html` into the site's static-content root (the
+   same level the existing `Example_*.html` files live at) and deploy.
+2. Confirm it loads at `https://<host>/<filename>` and that `grep -nP '[^\x00-\x7F]'` was clean
+   before upload (mojibake only shows once it's served as Windows-1252).
+3. Generate the QR **after** the file is live so a test scan resolves to a real page
+   (`scripts/make_qr.py`, which round-trip-verifies the decode).
+
+**This host is moving to a company URL.** When it migrates, change the base in ONE place —
+pass `--base https://NEW-HOST` to `scripts/make_qr.py` (see the QR section) — so the QR, the
+embed snippet, and any printed references all stay in sync. Keep a single canonical base; never
+hardcode the full Azure URL in more than one spot.
+
+## Embed snippet
+
+Paste into a GT CMS **Custom HTML / iframe** block (NOT the fixed-size Embed/HTML block — see
+the frame-height limit above). The widget posts its height so a listening iframe can size itself:
+
+```html
+<iframe src="https://<host>/Example_X.Y.Z_<descriptor>.html"
+        style="width:100%; border:0;" scrolling="no" title="Example X.Y.Z"></iframe>
+<script>
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'hw-resize') {
+      document.querySelectorAll('iframe[src*="Example_X.Y.Z"]').forEach(function (f) {
+        f.style.height = e.data.height + 'px';
+      });
+    }
+  });
+</script>
+```
+
+Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to ~660 × 418 px,
+so the widget must still fit `≤ ~410 px` tall on its own (see the frame-height constraint).
