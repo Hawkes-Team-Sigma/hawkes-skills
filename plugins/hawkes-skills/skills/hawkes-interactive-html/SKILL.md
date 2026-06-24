@@ -156,5 +156,5 @@ the frame-height limit above). The widget posts its height so a listening iframe
 </script>
 ```
 
-Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to ~660 × 418 px,
+Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to ~712 × 418 px,
 so the widget must still fit `≤ ~410 px` tall on its own (see the frame-height constraint).
