@@ -2,26 +2,34 @@
 name: hawkes-qb-method-blocks
 description: >
   Build the "how to find the value" method block for a Hawkes QB question whose
-  solution or Step-By-Step shows a lookup — area under the normal curve, a
-  probability, a cumulative/critical value. ALWAYS use this when a BEG/DBS/CLC
-  stats question needs to show the table method, the technology method, or both.
-  It pins the house standard: ask the author "table instructions, technology, or
-  both"; then emit the proven HTML — a scrollable standard-normal table (with
-  textbook-style row/column/intersection highlighting in the solution), TI-84 /
-  Excel / Desmos formula-bar cards, and the both-methods layout — using only the
-  markup that survives the Hawkes student renderer. Triggers: "table or
-  technology", "using technology", "external technology software", "standard
-  normal table in the solution", "show both methods", "method tabs", "Table tab
-  / Technology tab", "normalcdf / NORM.S.DIST / Desmos cdf card", "collapsible
-  table", "6.2 area question with table and technology".
+  solution or Step-By-Step shows a lookup (area under the normal curve, a
+  probability, a cumulative or critical value). ALWAYS use this when a BEG/DBS/CLC
+  stats question needs the table method, the technology method, or both. House
+  standard: ask the author "table, technology, or both", then emit renderer-safe
+  HTML. Table method is a scrollable standard-normal table with textbook-style row,
+  column, and intersection highlighting in the solution. Technology method is the
+  embedded "Technology Instructions" tool filtered to the function (a compact op
+  iframe via tech_embed), NOT hand-built TI/Excel/Desmos cards (those are legacy).
+  Triggers: table or technology, using technology, Technology Instructions,
+  external technology software, standard normal table in the solution, show both
+  methods, method tabs, embed the function finder, filtered function, 6.2 area
+  question with table and technology.
 ---
 
 # Hawkes QB Method Blocks — table / technology / both
 
 Use this WITH `hawkes-qb-authoring` and `hawkes-beg-authoring-rules`. It owns one
 thing: the block in a Solution / SBS that shows **how** the student finds a value
-(an area, a probability, a critical value) — by reading a **table**, by
-**external technology software** (TI-84 / Excel / Desmos), or **both**.
+(an area, a probability, a critical value) — by reading a **table**, by the
+embedded **Technology Instructions** tool (the filtered function finder), or
+**both**.
+
+**Process change (current standard):** the technology method is now the embedded
+**Technology Instructions** tool filtered to the function — a compact iframe with
+`?op=<slug>` — **instead of** hand-built TI / Excel / Desmos formula cards. The old
+cards (`tech_cards`) are legacy, kept only for questions that still want
+value-filled cards. The section header reads **"Technology Instructions"** (not
+"external technology software").
 
 ## Step 0 — ALWAYS ask which tool(s)
 
@@ -29,8 +37,8 @@ Before writing any method block, ask the author with tappable options:
 
 > **Which tool should this question's instructions cover?**
 > - Table instructions
-> - External technology software
-> - Both (table + technology)
+> - Technology Instructions (embedded tool)
+> - Both (table + Technology Instructions)
 
 Do not assume. The objective wording follows the answer ("using a table",
 "using technology", or "using a table or technology").
@@ -42,12 +50,34 @@ Do not assume. The objective wording follows the answer ("using a table",
   looked-up row + column teal and the intersection cell(s) yellow, textbook-style.
   In the **SBS** (practice), show the table **plain** (no highlight) so the
   student reads the value themselves.
-- **Technology** -> three formula-bar cards: **TI-84 Plus** `normalcdf(...)`,
-  **Excel** `=NORM.S.DIST(...)`, **Desmos** `normaldist(0,1).cdf(...)`. Show the
-  **result** in the Solution; show the **function only** (no result) in the SBS.
+- **Technology** -> the embedded **Technology Instructions** tool filtered to the
+  function: `tech_embed("<op-slug>")` -> a compact `?op=<slug>` iframe showing
+  TI-84 / Excel / Desmos / Minitab / R / Rguroo / SPSS / JMP / Hawkes + their steps
+  for that one operation, with the filter bar hidden. It shows GENERIC syntax (no
+  plugged-in values), so it does not reveal the answer; state THIS question's
+  computed value in the solution prose. Same embed in Solution and SBS.
 - **Both** -> the two blocks together. Default layout = **two checkbox
-  collapsibles** ("Using a table" / "Using external technology software").
-  Radio "tabs" are an alternative the author may prefer -- but read Gotchas first.
+  collapsibles** ("Using a table" / "Technology Instructions"). Radio "tabs" are an
+  alternative the author may prefer -- but read Gotchas first.
+
+## The Technology Instructions embed (op slug + snippet)
+
+Find the slug in `Technology_Instructions_Embed_Links.xlsx` (Functions sheet, all
+55 operations) or build it from the operation name (lowercase, non-alphanumerics ->
+hyphens). Examples: Normal Probability (cdf) -> `normal-probability-cdf`; Inverse
+Normal -> `inverse-normal`; Confidence Interval: Proportion ->
+`confidence-interval-proportion`.
+
+`tech_embed("normal-probability-cdf")` emits:
+
+```html
+<iframe src="https://thankful-meadow-030410610.7.azurestaticapps.net/BEG_Function_Finder.html?op=normal-probability-cdf&compact=1" style="width:100%;max-width:640px;height:480px;border:1px solid #d0d7de;border-radius:8px;display:block;margin:8px 0" title="Technology Instructions: Normal Probability (cdf)" loading="lazy"></iframe>
+```
+
+Notes: the iframe lives on the tutor page (does not print -> Word-safe). For an
+exam question STATEMENT, link the tool instead of embedding (a hyperlink survives
+export). The host URL is temporary until the official Hawkes BEG4 site is ready --
+then update `_FINDER` in `scripts/method_blocks.py` and re-emit.
 
 ## RENDERING RULES — the student renderer is strict (read before building)
 
@@ -83,8 +113,11 @@ them as unconfirmed until tested in the live student view.
 
 `scripts/method_blocks.py` — importable, dependency-light (`statistics`):
 
-- `tech_cards(rows)` — TI/Excel/Desmos cards. `rows` = list of
-  `(z_arg, result_or_None)`; `None` -> SBS (function only).
+- `tech_embed(op_slug, title=None, height=480)` — **house standard**: the
+  Technology Instructions tool filtered to one function (compact `?op=` iframe).
+- `tech_cards(rows)` — **legacy** TI/Excel/Desmos formula cards (`rows` = list of
+  `(z_arg, result_or_None)`; `None` -> SBS, function only); kept only for
+  value-filled-card questions.
 - `normal_table()` / `ZTSTYLE` — static scrollable cumulative table + its CSS.
 - `table_highlight(zstr)` — per-iteration solution highlight `<style>` (bake into
   a variable column; inject inside a `.zthl` wrapper in the Solution only).
