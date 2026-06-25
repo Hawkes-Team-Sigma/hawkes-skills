@@ -1,4 +1,4 @@
-# Sigme Hawkes Skills
+# Sigma Hawkes Skills
 
 A private Claude plugin **marketplace** for Sigme's Hawkes question-bank skills.
 Instead of emailing `SKILL.md` files back and forth, the team edits skills here in
