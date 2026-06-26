@@ -18,6 +18,11 @@ designated folder below, and present it.
 
 ## Output location & naming
 
+**Finding the content repo:** save into the connected folder that contains the top-level
+`BEG/`, `DBS/`, and `DIS/` product folders (the content repo, e.g. `beg-evaluation`). If no such
+folder is connected, ask the user to connect it before saving — never leave the final file in the
+scratch/outputs folder.
+
 Save every learn-screen widget into the content repo, keyed by product family, version, type,
 and chapter — **never at the repo root**:
 

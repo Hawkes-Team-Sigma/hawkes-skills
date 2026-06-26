@@ -81,6 +81,11 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 
 ## Deliverables & output location
 
+**Finding the content repo:** save into the connected folder that contains the top-level
+`BEG/`, `DBS/`, and `DIS/` product folders (the content repo, e.g. `beg-evaluation`). If no such
+folder is connected, ask the user to connect it before saving — never leave the final file in the
+scratch/outputs folder.
+
 Save every Other-Technologies build into the content repo's learn-screen folder,
 keyed by product family, version, and chapter — **never at the repo root**:
 
