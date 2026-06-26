@@ -9,18 +9,43 @@ Produce a Hawkes Stats "Learn Screen" interactive as a **single self-contained H
 
 ## Deliverables (per interactive)
 
-1. `Example_X.Y.Z_<descriptor>.html` — the widget (self-contained, responsive, embeddable).
-2. `Example_X.Y.Z_<descriptor>_QR.svg` and `.png` — print QR (run `scripts/make_qr.py`).
+1. The widget HTML (self-contained, responsive, embeddable) — named + filed per **Output location & naming** below.
+2. `<name>_QR.svg` and `.png` — print QR (run `scripts/make_qr.py`), when a QR is requested.
 3. The embed snippet (iframe + resize listener) for pasting into the GT CMS — see "Embed snippet" below.
 
-Save outputs to `/mnt/user-data/outputs/` and present them.
+Build in `/mnt/user-data/outputs/` first, then save the final HTML into the content repo at the
+designated folder below, and present it.
+
+## Output location & naming
+
+Save every learn-screen widget into the content repo, keyed by product family, version, type,
+and chapter — **never at the repo root**:
+
+    <FAMILY>/<VERSION>/learn-screen/<TYPE>/ch<NN>/
+
+- `<FAMILY>/<VERSION>` = e.g. `BEG/BEG4`, `DBS/DBS2`, `DIS/DIS4`
+- `ch<NN>` = `ch` + two-digit chapter from the number (6.1.1 -> `ch06`; 5.1 -> `ch05`)
+- `<TYPE>`, folder, and filename depend on which of the three learn-screen types it is:
+
+| Type | Folder | Filename |
+|------|--------|----------|
+| Worked-example interactive | `Interactives/ch<NN>/` | `Example_<chapter.section.activity>_<descriptor>.html` |
+| Section-level interactive (not tied to one example; former lessons/tools) | `Interactives/ch<NN>/` | `Interactive_<section>_<Name>.html` |
+| Check Your Understanding | `Check_Your_Understanding/ch<NN>/` | `CYU_<section><letter>_<Topic>.html` |
+
+Examples:
+`BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`,
+`BEG/BEG4/learn-screen/Interactives/ch05/Interactive_5.1_Three_Coin_Game.html`,
+`BEG/BEG4/learn-screen/Check_Your_Understanding/ch06/CYU_6.4a_z_from_Area.html`.
 
 ## Naming
 
-`Example_<chapter>.<section>.<example>_<short-descriptor>.html`, e.g. `Example_6.1.1_explorer.html`.
+Filename pattern per type is in the **Output location & naming** table above. General rules:
 - Keep the filename **stable** — the hosted URL and the QR are derived from it. Renaming breaks the QR.
 - The `<title>` and the on-page `<h3>` use the full example title (see HTML rules), not the filename.
-- **Check Your Understanding widgets** use the descriptor `check_understanding`: `Example_<chapter>.<section>.<example>_check_understanding.html`, e.g. `Example_6.2.1_check_understanding.html`. The filename leads with the example number it follows — no invented descriptor.
+- **Worked-example interactive:** `Example_<chapter>.<section>.<example>_<short-descriptor>.html`, e.g. `Example_6.1.1_explorer.html`.
+- **Section-level interactive** (former lessons/tools, not tied to one example): `Interactive_<section>_<Name>.html`, e.g. `Interactive_6.2_Normal_Area.html`.
+- **Check Your Understanding widgets:** section-level, named `CYU_<section><letter>_<Topic>.html`, e.g. `CYU_6.4a_z_from_Area.html`. `<letter>` is `a/b/c` for the 1st/2nd/3rd CYU in that section — always include it (start at `a`) so adding a second never forces a rename. The on-page header is literally `Check Your Understanding` (not the example number/title).
 
 ## Check Your Understanding (MC) widgets — ALWAYS ITERATED
 
@@ -113,21 +138,23 @@ pip install "qrcode[pil]" opencv-python-headless --break-system-packages
 python scripts/make_qr.py Example_X.Y.Z_descriptor.html --outdir /mnt/user-data/outputs
 ```
 
-- URL defaults to `https://thankful-meadow-030410610.7.azurestaticapps.net/<filename>` (the current Azure Static Web Apps host). **This is moving to a company URL** — pass `--base https://NEW-HOST` (or `--url FULL_URL`) once migrated. Keep one base, change it in one place.
+- The QR encodes the full URL = host + the file's folder path + filename, e.g. `https://<host>/BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`. Default host is the current Azure Static Web Apps site. **This is moving to a company URL** — pass `--base https://NEW-HOST` (or `--url FULL_URL`) once migrated. Keep one base, change it in one place.
 - Hand the **SVG** to print layout (vector, scales cleanly); PNG is the raster backup. Print ≥ ~2 cm wide, keep the quiet-zone border, test-scan a printed proof.
 
 ## Hosting
 
 The files are served as static assets from **Azure Static Web Apps**, currently at
-`https://thankful-meadow-030410610.7.azurestaticapps.net/<filename>`. Each interactive is
-reachable at the host root by its exact filename — `Example_X.Y.Z_<descriptor>.html` — which
-is why the filename must stay **stable**: the hosted URL, the QR code, and the GT CMS embed
-snippet are all derived from it. Renaming a file after the QR is printed breaks the scan.
+`https://thankful-meadow-030410610.7.azurestaticapps.net/`. Each interactive is reachable at
+its **folder path + filename** — e.g.
+`https://<host>/BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`. The
+folder path and filename must stay **stable**: the hosted URL, the QR code, and the GT CMS
+embed snippet are all derived from them. On migration only the `<host>` changes — every
+sub-path stays the same. Renaming/moving a file after the QR is printed breaks the scan.
 
 To publish a new or updated interactive:
-1. Drop the final `Example_X.Y.Z_<descriptor>.html` into the site's static-content root (the
-   same level the existing `Example_*.html` files live at) and deploy.
-2. Confirm it loads at `https://<host>/<filename>` and that `grep -nP '[^\x00-\x7F]'` was clean
+1. Save the final HTML into its designated content-repo folder (`<FAMILY>/<VERSION>/learn-screen/<TYPE>/ch<NN>/`,
+   see **Output location & naming**) and deploy.
+2. Confirm it loads at `https://<host>/<folder-path>/<filename>` and that `grep -nP '[^\x00-\x7F]'` was clean
    before upload (mojibake only shows once it's served as Windows-1252).
 3. Generate the QR **after** the file is live so a test scan resolves to a real page
    (`scripts/make_qr.py`, which round-trip-verifies the decode).
@@ -143,7 +170,7 @@ Paste into a GT CMS **Custom HTML / iframe** block (NOT the fixed-size Embed/HTM
 the frame-height limit above). The widget posts its height so a listening iframe can size itself:
 
 ```html
-<iframe src="https://<host>/Example_X.Y.Z_<descriptor>.html"
+<iframe src="https://<host>/<FAMILY>/<VERSION>/learn-screen/<TYPE>/ch<NN>/<filename>.html"
         style="width:100%; border:0;" scrolling="no" title="Example X.Y.Z"></iframe>
 <script>
   window.addEventListener('message', function (e) {

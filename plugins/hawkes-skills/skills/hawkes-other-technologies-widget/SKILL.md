@@ -79,11 +79,23 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - Start each widget with a visually-hidden `<h2 class="sr-only">` one-line summary.
 - Web-safe fonts only: Georgia for prose/steps, system-ui for chips/badges.
 
-## Deliverables
+## Deliverables & output location
 
-1. `Example_X.Y.Z_other_technologies_inline.html` — GT upload (images baked in).
-2. `Example_X.Y.Z_other_technologies_v2.html` — external-image version for local editing.
-3. `Example_X.Y.Z_<tool>.png` — the eight screenshots (real or mock).
+Save every Other-Technologies build into the content repo's learn-screen folder,
+keyed by product family, version, and chapter — **never at the repo root**:
+
+    <FAMILY>/<VERSION>/learn-screen/Other_Technologies/ch<NN>/
+
+- `<FAMILY>/<VERSION>` = e.g. `BEG/BEG4`, `DBS/DBS2`, `DIS/DIS4`
+- `ch<NN>` = `ch` + two-digit chapter from the example number (6.4.1 -> `ch06`; 5.1.2 -> `ch05`)
+- Example 6.4.1 (BEG4)  ->  `BEG/BEG4/learn-screen/Other_Technologies/ch06/`
+
+Always name files off the example number (`Example_<chapter.section.activity>_...`),
+the identical pattern every time:
+
+1. `Example_X.Y.Z_other_technologies_v2.html` — external-image version for local editing.
+2. `Example_X.Y.Z_other_technologies_inline.html` — GT upload (images base64-inlined).
+3. `Example_X.Y.Z_<tool>.png` — the eight screenshots (`xl, ds, mt, r, rg, sp, jmp, hk`), real or mock.
 
 ## Scripts
 
