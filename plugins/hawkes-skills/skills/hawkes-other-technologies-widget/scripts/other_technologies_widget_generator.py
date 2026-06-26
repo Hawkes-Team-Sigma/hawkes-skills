@@ -106,9 +106,14 @@ chips=''.join('\n    <button class="chip" role="tab" data-k="%s" aria-selected="
 def pan(i,p):
     k,lbl,color,badge,lead,steps,res,stitle,slines,sres=p
     li=''.join('\n            <li>%s</li>'%s for s in steps)
-    svg=shot_svg(k,color,stitle,slines,sres)
-    img='<img src="%s_%s.png" alt="%s screenshot" onload="this.style.display=\'block\';this.parentNode.querySelector(\'svg\').style.display=\'none\'">'%(PREFIX,k,lbl)
-    shot='<div class="shot">%s%s<span class="cap">%s &mdash; drop in %s_%s.png</span></div>'%(img,svg,lbl,PREFIX,k)
+    # House rule: only Excel ('xl') carries a screenshot. All other tools are
+    # step-by-step instructions only (no .shot block, no PNG, no mock SVG).
+    if k=='xl':
+        svg=shot_svg(k,color,stitle,slines,sres)
+        img='<img src="%s_%s.png" alt="%s screenshot" onload="this.style.display=\'block\';this.parentNode.querySelector(\'svg\').style.display=\'none\'">'%(PREFIX,k,lbl)
+        shot='<div class="shot">%s%s<span class="cap">%s &mdash; drop in %s_%s.png</span></div>'%(img,svg,lbl,PREFIX,k)
+    else:
+        shot=''
     return ('\n    <div class="pan" data-k="%s" aria-hidden="%s">'
             '\n      <div class="card"><span class="badge" style="background:%s">%s</span>'
             '\n        <div class="body">'

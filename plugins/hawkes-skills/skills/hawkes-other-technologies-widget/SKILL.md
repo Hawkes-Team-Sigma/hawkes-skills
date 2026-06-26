@@ -3,8 +3,8 @@ name: hawkes-other-technologies-widget
 description: >
   Build the "Other Technologies" tab widget for a Hawkes GT Learn-Screen example — a
   self-contained, GT-frame-sized HTML picker of the non-TI technologies (Excel, Desmos,
-  Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions and a
-  screenshot, with all images base64-inlined for the GT CMS. Use WHENEVER building or
+  Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions; only Excel
+  also carries a screenshot, base64-inlined for the GT CMS. Use WHENEVER building or
   refreshing the third "Other Technologies" tab (next to Tables and TI-83/84 Plus) for a
   learn-screen example, a technology-instructions tool picker, or the
   Example_X.Y.Z_other_technologies HTML. Triggers: "other technologies tab", "tech picker
@@ -18,7 +18,8 @@ description: >
 A single, self-contained HTML widget for the **"Other Technologies"** tab of a GT
 Learn-Screen example (the third tab beside **Tables** and **TI-83/84 Plus**). It is a
 flat technology **picker**: a "Show:" chip row of the non-TI tools; each chip opens a
-panel with step-by-step instructions and a screenshot.
+panel with step-by-step instructions. **Only the Excel panel also shows a screenshot** —
+every other tool is instructions only.
 
 Sibling skill: `hawkes-interactive-html` (general learn-screen interactives + QR). Use
 THIS skill specifically for the Other-Technologies tab picker.
@@ -31,6 +32,9 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - Syntax tools (Excel, Desmos, R) carry authoritative copy-ready syntax.
 - Menu-path tools (Minitab, Rguroo, SPSS, JMP, Hawkes) are menu breadcrumbs + a short
   "how" — **verify these against the official Hawkes step pages** before shipping.
+- **Screenshot rule: Excel only.** Excel's panel shows a screenshot below its steps;
+  every other tool (Desmos, Minitab, R, Rguroo, SPSS, JMP, Hawkes) is step-by-step
+  instructions only — no screenshot, no mock SVG, no PNG slot.
 
 ## Frame + layout (locked, non-negotiable)
 
@@ -41,9 +45,10 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - **Prompt + chip row are pinned** (`flex:0 0 auto`). The **panel area scrolls**
   (`.panels{flex:1; min-height:0; overflow-y:auto}`) so the tabs stay visible and the GT
   frame itself never scrolls.
-- Each panel is **stacked**: instructions on top (`.steps-col`), screenshot centered
-  below (`.shot`). (Side-by-side squished the text; a height-capped stack shrank the
-  image — stacked + scroll is the answer.)
+- Each panel is **stacked**: instructions on top (`.steps-col`); the Excel panel adds a
+  screenshot centered below (`.shot`). Non-Excel panels omit the `.shot` block entirely
+  and are instructions only. (Side-by-side squished the text; a height-capped stack shrank
+  the image — stacked + scroll is the answer.)
 - Screenshot display: `img{max-width:520px; width:100%; margin:0 auto}` — "big but not
   extreme."
 - Keep the `postMessage` `hw-resize` (helps a Custom-HTML/iframe embed that listens) but
@@ -51,10 +56,10 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 
 ## Screenshots (the part that bites)
 
-- Real captures live in the folder as `Example_X.Y.Z_<tool>.png`
-  (`xl, ds, mt, r, rg, sp, jmp, hk`). Until a real one exists, a drawn mock stands in
-  (see `scripts/other_technologies_mock_screenshots.py`).
-- **Inline the images as base64 into ONE HTML for GT.** GT (and its CDN/browser) caches
+- **Excel only.** The widget ships exactly one screenshot — `Example_X.Y.Z_xl.png` for the
+  Excel panel. No other tool gets a capture. Until a real Excel capture exists, a drawn mock
+  stands in (see `scripts/other_technologies_mock_screenshots.py`).
+- **Inline the Excel image as base64 into ONE HTML for GT.** GT (and its CDN/browser) caches
   image URLs by filename, so re-uploading a changed PNG under the same name serves the
   stale one. Baking images into the HTML removes the separate cached URL — one upload,
   never stale. Deliver `..._other_technologies_inline.html` for GT; keep a `..._v2.html`
@@ -100,13 +105,13 @@ the identical pattern every time:
 
 1. `Example_X.Y.Z_other_technologies_v2.html` — external-image version for local editing.
 2. `Example_X.Y.Z_other_technologies_inline.html` — GT upload (images base64-inlined).
-3. `Example_X.Y.Z_<tool>.png` — the eight screenshots (`xl, ds, mt, r, rg, sp, jmp, hk`), real or mock.
+3. `Example_X.Y.Z_xl.png` — the single Excel screenshot (real or mock). No other tool gets a PNG.
 
 ## Scripts
 
 - `scripts/other_technologies_widget_generator.py` — builds the widget HTML from the
-  per-tool panel spec (lead + numbered steps + result + screenshot slot), then
-  base64-inlines the PNGs into the GT file.
+  per-tool panel spec (lead + numbered steps + result; screenshot slot for Excel only),
+  then base64-inlines the Excel PNG into the GT file.
 - `scripts/other_technologies_mock_screenshots.py` — draws the placeholder app
   screenshots (landscape) used until real captures arrive.
 
