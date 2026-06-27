@@ -57,6 +57,28 @@ section = method_section("both", table_inner=table_inner, tech_inner=tech,
                          layout="tabs", suf="sol")
 ```
 
+## D. Value-filled 9-tool tabs (BEG 4e 6.2.28 pattern)
+
+Per-tool, value-filled instructions in one tab bar (Table + TI-84, Excel, Desmos,
+R, Minitab, Rguroo, SPSS, JMP, Hawkes). Reference: `BEG_4e_6.2.28_RD_table_tech_tabs`;
+lesson 6.4 CQ2-CQ6 use it for `inverse-normal`. Desmos uses the latest forms
+(`inversecdf(area)`, `cdf(lower, upper)`).
+```python
+import re
+from method_blocks import normal_table, build_table_tab, tech_tabs
+table_html = re.search(r'<table class="zt">.*?</table>', normal_table(), re.S).group(0)
+readoff = ("In the body of the table, find the area @Expression[7] and read off "
+           "the matching z-score, z &asymp; @Expression[8].")
+tab_inner = build_table_tab("@Variable.V[K]", table_html, readoff)  # V[K] = table_highlight(...)
+# inverse-normal: area -> z
+section = tech_tabs("cq2solm", "inverse-normal", tab_inner,
+                    {"a": "@Expression[7]", "res": "@Expression[8]"})
+# normal cdf (bounds -> area): vals = {"lo","hi","z","res"}; Desmos = cdf(lo, hi)
+```
+Drop `section` into the Solution body after the "find the z-score" prose. One
+widget per field; give each a unique `suf`. SBS practice: omit the `res` reveal
+or keep the Table tab plain (no `.zthl`).
+
 ## Field assembly rules
 
 - Prepend `ZTSTYLE` once to any field that contains a table. Keep widget CSS with

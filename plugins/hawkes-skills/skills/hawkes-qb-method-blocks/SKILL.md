@@ -60,6 +60,36 @@ Do not assume. The objective wording follows the answer ("using a table",
   collapsibles** ("Using a table" / "Technology Instructions"). Radio "tabs" are an
   alternative the author may prefer -- but read Gotchas first.
 
+## Value-filled 9-tool tabs (the BEG 4e 6.2.28 house pattern)
+
+When the question wants **per-tool, value-filled instructions** (not the generic
+embed), use `tech_tabs()` -- one pill tab-bar with a **Table** tab plus a
+**Technology Instructions** group of nine tool tabs: TI-84, Excel, Desmos, R,
+Minitab, Rguroo, SPSS, JMP, Hawkes. Each tab is a card whose syntax/steps are
+filled with THIS iteration's values. Reference question:
+`BEG_4e_6.2.28_RD_table_tech_tabs.json`; lesson 6.4 CQ2-CQ6 use it for
+`inverse-normal`.
+
+```python
+from method_blocks import normal_table, table_highlight, build_table_tab, tech_tabs
+# build time, bake highlight into a variable column (Solution only):
+#   VARSET = [row + [table_highlight(row[zcol], both_tails=False)] for row in set]
+table_html = re.search(r'<table class="zt">.*?</table>', normal_table(), re.S).group(0)
+readoff = ("In the body of the table, find the area @Expression[7] and read off "
+           "the matching z-score, z &asymp; @Expression[8].")
+tab_inner = build_table_tab("@Variable.V[K]", table_html, readoff)
+section = tech_tabs("cq2solm", "inverse-normal", tab_inner,
+                    {"a": "@Expression[7]", "res": "@Expression[8]"})
+```
+
+- `suf` is a unique class token per widget (e.g. `cq2solm`); the editor keeps
+  class-based `:checked` selectors, and `@media print` expands every panel.
+- `op` is a `TAB_OPS` key: `"inverse-normal"` (area -> z) or
+  `"normal-probability-cdf"` (bounds -> area). `vals` supplies the card refs:
+  inverse-normal needs `{"a", "res"}`; the cdf op needs `{"lo", "hi", "z", "res"}`.
+- Confirmed on the live student screen. Two-arg `vals` only -- do not nest
+  collapsibles inside the tabs.
+
 ## The Technology Instructions embed (op slug + snippet)
 
 Find the slug in `Technology_Instructions_Embed_Links.xlsx` (Functions sheet, all
@@ -86,6 +116,19 @@ copy-ready syntax, numbered step-by-step instructions, the official Desmos help-
 link, and — for 32 of them — a Desmos help-center screenshot/GIF (stored under
 `BEG/BEG4/tools/img/desmos/`). So `tech_embed("<slug>")` surfaces Desmos
 automatically; never hand-build Desmos cards.
+
+**Latest Desmos syntax (use these exact forms in any value-filled card** — they
+match `syn.ds` in the Function Finder and the gap-filled `normaldist` object):
+
+| Operation | Desmos (standard normal) |
+|---|---|
+| Normal Probability (cdf) | `normaldist(0,1).cdf(lower, upper)` — two-arg interval; left tail uses `lower = -∞` |
+| Inverse Normal | `normaldist(0,1).inversecdf(area)` |
+| Inverse t | `tdist(df).inversecdf(area)` |
+
+`tech_tabs()` and the legacy `tech_cards`/`_f` in `scripts/method_blocks.py`
+already emit these. Help link for both normal ops:
+`https://help.desmos.com/hc/en-us/articles/360022401451-Distributions`.
 
 **Source of truth for Desmos** (use these, don't improvise): the reference doc
 `BEG/BEG4/docs/Desmos_Technology_Instructions.docx`, and the `STEPS.ds` (steps),
@@ -131,9 +174,15 @@ them as unconfirmed until tested in the live student view.
 
 - `tech_embed(op_slug, title=None, height=480)` — **house standard**: the
   Technology Instructions tool filtered to one function (compact `?op=` iframe).
+- `tech_tabs(suf, op, table_inner, vals, title=None)` — **the 9-tool value-filled
+  Table + Technology Instructions tab widget** (BEG 4e 6.2.28 pattern). `op` is a
+  `TAB_OPS` key (`inverse-normal` / `normal-probability-cdf`); Desmos uses the
+  latest two-arg `.cdf` / `.inversecdf` forms.
+- `build_table_tab(highlight_var, table_html, readoff)` — assembles the Table tab
+  inner (highlight ref + scoped table + read-off line) for `tech_tabs`.
 - `tech_cards(rows)` — **legacy** TI/Excel/Desmos formula cards (`rows` = list of
   `(z_arg, result_or_None)`; `None` -> SBS, function only); kept only for
-  value-filled-card questions.
+  value-filled-card questions. Desmos now emits the two-arg `.cdf(-∞, z)` form.
 - `normal_table()` / `ZTSTYLE` — static scrollable cumulative table + its CSS.
 - `table_highlight(zstr)` — per-iteration solution highlight `<style>` (bake into
   a variable column; inject inside a `.zthl` wrapper in the Solution only).

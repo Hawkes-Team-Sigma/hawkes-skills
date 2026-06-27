@@ -29,7 +29,8 @@ _PB = '<span style="color:#0550ae;">%s</span>'
 def _f(tool, z):
     if tool == "TI": return _FN % "normalcdf" + _PB % "(" + "-1E99, " + z + ", 0, 1" + _PB % ")"
     if tool == "XL": return _FN % "=NORM.S.DIST" + _PB % "(" + z + ", TRUE" + _PB % ")"
-    return _FN % "normaldist" + _PB % "(" + "0,1" + _PB % ")" + ".cdf" + _PB % "(" + z + _PB % ")"
+    # Desmos: latest two-arg cdf -> .cdf(lower, upper). Left area uses lower = -inf.
+    return _FN % "normaldist" + _PB % "(" + "0,1" + _PB % ")" + ".cdf" + _PB % "(" + "&#8722;&#8734;, " + z + _PB % ")"
 def _bar(tool, z, result):
     _, _, scr, gut = _TOOLS[tool]
     res = ' <span style="color:#1e7e34;font-weight:600;margin-left:8px;">= %s</span>' % result if result else ''
@@ -140,3 +141,149 @@ def _radio_tabs(S, table_inner, tech_inner):
      + '<div class="pans-%s"><div class="pan-%s pt-%s" id="%s_pt">%s</div>' % (S, S, S, S, table_inner)
      + '<div class="pan-%s px-%s" id="%s_px">%s</div></div></div>' % (S, S, S, tech_inner))
     return css + html
+
+# ============================================================================
+# Technology Instructions -- 9-tool tabbed "Table + Technology" layout
+# (the BEG 4e 6.2.28 house pattern). ONE pill tab-bar: a "Table" tab plus a
+# "Technology Instructions" group (TI-84, Excel, Desmos, R, Minitab, Rguroo,
+# SPSS, JMP, Hawkes); each tab is a value-filled card. Confirmed on the live
+# student screen (radios are siblings of the bar + panels; class-based
+# :checked selectors; @media print expands every panel). Build the Table tab
+# with build_table_tab(); pass per-iteration value refs in `vals`.
+#
+# Desmos uses the LATEST gap-filled syntax from the embedded Function Finder
+# (source of truth: BEG/BEG4/tools/BEG_Function_Finder.html, syn.ds):
+#   Inverse Normal -> normaldist(0,1).inversecdf(area)
+#   Normal cdf     -> normaldist(0,1).cdf(lower, upper)   (two-arg interval)
+# Help (both): https://help.desmos.com/hc/en-us/articles/360022401451-Distributions
+# ============================================================================
+DS_HELP = "https://help.desmos.com/hc/en-us/articles/360022401451-Distributions"
+_LABELS = {"ti": "TI-84", "xl": "Excel", "ds": "Desmos", "r": "R",
+           "mt": "Minitab", "rg": "Rguroo", "sp": "SPSS", "jmp": "JMP", "hk": "Hawkes"}
+
+# Per-operation card specs. {a}=area, {lo}/{hi}=lower/upper z bound, {z}=single z,
+# {res}=the answer shown after "=". syntax: (key, header, bg, func, args_tmpl).
+# menu: (key, header, bg, [chip, chip, ...], desc_tmpl).
+TAB_OPS = {
+  "inverse-normal": {
+    "title": "Find the z-Score",
+    "footer": "This gives z &asymp; <b>{res}</b>.",
+    "syntax": [
+      ("ti", "TI-84 Plus &middot; DISTR", "#3a3a3c", "invNorm",     "({a}, 0, 1)"),
+      ("xl", "Excel &middot; Function",   "#217346", "=NORM.S.INV", "({a})"),
+      ("ds", "Desmos &middot; inverse",   "#2f9e44", "normaldist",  "(0,1).inversecdf({a})"),
+      ("r",  "R &middot; console",        "#276DC3", "qnorm",       "({a})"),
+    ],
+    "menus": [
+      ("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Normal&hellip;"],
+       "Choose <b>Inverse cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; enter the left area {a}."),
+      ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Continuous", "Normal (inverse)"],
+       "Set Mean <b>0</b>, SD <b>1</b>; enter the left area {a}."),
+      ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
+       'Use <span style="font-family:Consolas,monospace;">IDF.NORMAL({a}, 0, 1)</span>.'),
+      ("jmp", "JMP &middot; formula", "#e36c0a", ["Cols", "New Formula Column", "Normal Quantile"],
+       'Use <span style="font-family:Consolas,monospace;">Normal Quantile({a}, 0, 1)</span>.'),
+      ("hk", "Hawkes &middot; menu", "#b8121b", ["Continuous Distributions", "Normal (inverse)"],
+       "Enter Mean <b>0</b>, SD <b>1</b>; read the z for cumulative area {a}."),
+    ],
+  },
+  "normal-probability-cdf": {
+    "title": "Find the Area",
+    "footer": "This gives an area of <b>{res}</b>.",
+    "syntax": [
+      ("ti", "TI-84 Plus &middot; DISTR", "#3a3a3c", "normalcdf",    "({lo}, {hi}, 0, 1)"),
+      ("xl", "Excel &middot; Function",   "#217346", "=NORM.S.DIST", "({z}, TRUE)"),
+      ("ds", "Desmos &middot; cdf",       "#2f9e44", "normaldist",   "(0,1).cdf({lo}, {hi})"),
+      ("r",  "R &middot; console",        "#276DC3", "pnorm",        "({z})"),
+    ],
+    "menus": [
+      ("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Normal&hellip;"],
+       "Choose <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; evaluate at the bound(s)."),
+      ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Continuous", "Normal"],
+       "Set Mean <b>0</b>, SD <b>1</b>; read the left area at the bound(s)."),
+      ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
+       'Use <span style="font-family:Consolas,monospace;">CDF.NORMAL(z, 0, 1)</span>.'),
+      ("jmp", "JMP &middot; formula", "#e36c0a", ["Cols", "New Formula Column", "Normal Distribution"],
+       'Use <span style="font-family:Consolas,monospace;">Normal Distribution(z, 0, 1)</span>.'),
+      ("hk", "Hawkes &middot; menu", "#b8121b", ["Continuous Distributions", "Normal"],
+       "Enter Mean <b>0</b>, SD <b>1</b>; read the area for the chosen region."),
+    ],
+  },
+}
+
+_CARD = ('<span style="display:block;border:1px solid #d0d7de;border-radius:6px;overflow:hidden;'
+         'font-family:Calibri,\'Segoe UI\',sans-serif;background:#fff;max-width:520px;margin:4px 0;">')
+def _hdr(bg, t):
+    return '<span style="display:block;background:%s;color:#fff;padding:4px 12px;font-weight:600;letter-spacing:.3px;">%s</span>' % (bg, t)
+def _foot(html):
+    return '<span style="display:block;padding:6px 12px 2px;color:#24292f;font-size:13px;">%s</span>' % html
+def _syncard(bg, header, fn, args, res, footer):
+    line = ('<span style="display:block;padding:7px 12px;background:#f6f8fa;border-bottom:1px solid #e1e4e8;'
+            'font-family:Consolas,monospace;color:#24292f;font-size:13px;">'
+            '<span style="display:inline-block;color:#9aa0a6;font-style:italic;margin-right:8px;'
+            'border-right:1px solid #e1e4e8;padding-right:8px;">&#8250;</span>'
+            '<span style="color:#8250df;font-weight:600;">%s</span>%s '
+            '<span style="color:#1e7e34;font-weight:600;">= %s</span></span>' % (fn, args, res))
+    return _CARD + _hdr(bg, header) + line + "</span>" + _foot(footer)
+def _menucard(bg, header, chips, desc, footer):
+    sep = ' <span style="color:#9aa0a6;">&rsaquo;</span> '
+    chip = '<span style="display:inline-block;background:#eef2f6;border:1px solid #dde3ea;border-radius:5px;padding:2px 8px;margin:2px 0;font-size:13px;color:#24323f;">%s</span>'
+    body = '<span style="display:block;padding:8px 12px;">' + sep.join(chip % c for c in chips) + '</span>'
+    dsc = '<span style="display:block;padding:4px 12px 8px;color:#57606a;font-size:12.5px;line-height:1.45;">%s</span>' % desc
+    return _CARD + _hdr(bg, header) + body + dsc + "</span>" + _foot(footer)
+
+def _tabcss(S, keys):
+    c = "<style>"
+    c += ".mp-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
+    c += '.mp-%s input[type="radio"]{display:none !important;}' % S
+    c += ".mp-%s .bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
+    c += ".mp-%s .bar-%s .lbl{font-weight:700;font-size:12px;color:#5b6b7b;margin-right:2px;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
+    c += ".mp-%s .bar-%s label{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}" % (S, S)
+    c += ".mp-%s .bar-%s label:hover{background:#eef3f8;}" % (S, S)
+    for k in keys:
+        c += ".mp-%s input.r-%s-%s:checked ~ .bar-%s label.l-%s-%s{background:#1f6fb2;color:#fff;border-color:#1f6fb2;}" % (S, S, k, S, S, k)
+    c += ".mp-%s .bar-%s .grp{font-weight:700;font-size:12px;color:#5b6b7b;margin:0 2px 0 8px;padding-left:10px;border-left:1px solid #cdd6df;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
+    c += ".mp-%s .pan-%s{display:none !important;padding:14px 16px;}" % (S, S)
+    for k in keys:
+        c += ".mp-%s input.r-%s-%s:checked ~ .pans-%s .p-%s-%s{display:block !important;}" % (S, S, k, S, S, k)
+    c += ".mp-%s .ph-%s{display:none;}" % (S, S)
+    c += "@media print{.mp-%s .pan-%s{display:block !important;border-top:1px solid #eef1f4;}.mp-%s .bar-%s{display:none !important;}.mp-%s .ph-%s{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}" % (S, S, S, S, S, S)
+    return c + "</style>"
+
+def build_table_tab(highlight_var, table_html, readoff):
+    """Table-tab inner: per-iteration highlight <style> ref + scoped table + read-off.
+    highlight_var: a variable ref whose column holds table_highlight(...) (Solution
+    only). table_html: the <table class="zt">...</table> from normal_table().
+    readoff: the 'find the area ... read off z' sentence."""
+    return (highlight_var + '<div class="zthl">'
+            '<span class="ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
+            '<div class="ztwrap">' + table_html + "</div></div><br />\n" + readoff)
+
+def tech_tabs(suf, op, table_inner, vals, title=None):
+    """The 9-tool Table + Technology Instructions tab widget (BEG 4e 6.2.28 house
+    standard). suf: unique class token (e.g. 'cq2solm'). op: a TAB_OPS key
+    ('inverse-normal' | 'normal-probability-cdf'). table_inner: from
+    build_table_tab(). vals: dict of value refs for the card templates, e.g.
+    {'a': '@Expression[7]', 'res': '@Expression[8]'} for inverse-normal, or
+    {'lo': '...', 'hi': '...', 'z': '...', 'res': '...'} for the cdf op."""
+    spec = TAB_OPS[op]
+    S = suf
+    title = title or spec["title"]
+    res = vals["res"]
+    keys = ["table"] + [t[0] for t in spec["syntax"]] + [m[0] for m in spec["menus"]]
+    css = _tabcss(S, keys)
+    inputs = "".join('<input type="radio" name="mp%s" class="r-%s-%s" id="mp-%s-%s"%s>'
+                     % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
+    bar = '<div class="bar-%s"><span class="lbl">Show:</span><label class="l-%s-table" for="mp-%s-table">Table</label><span class="grp">Technology Instructions:</span>' % (S, S, S)
+    for k in keys[1:]:
+        bar += '<label class="l-%s-%s" for="mp-%s-%s">%s</label>' % (S, k, S, k, _LABELS[k])
+    bar += "</div>"
+    pans = '<div class="pan-%s p-%s-table"><span class="ph-%s">Table</span>%s</div>' % (S, S, S, table_inner)
+    for k, header, bg, fn, args in spec["syntax"]:
+        pans += '<div class="pan-%s p-%s-%s"><span class="ph-%s">%s</span>%s</div>' % (
+            S, S, k, S, _LABELS[k], _syncard(bg, header, fn, args.format(**vals), res, spec["footer"].format(**vals)))
+    for k, header, bg, chips, desc in spec["menus"]:
+        pans += '<div class="pan-%s p-%s-%s"><span class="ph-%s">%s</span>%s</div>' % (
+            S, S, k, S, _LABELS[k], _menucard(bg, header, chips, desc.format(**vals), spec["footer"].format(**vals)))
+    head = '<div style="background:#1f4e78;color:#fff;font-weight:600;padding:8px 14px;border-top-left-radius:10px;border-top-right-radius:10px;">%s</div>' % title
+    return css + '<div class="mp-%s">%s%s%s<div class="pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
