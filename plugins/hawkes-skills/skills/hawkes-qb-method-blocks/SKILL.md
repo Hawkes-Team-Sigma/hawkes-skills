@@ -79,6 +79,22 @@ exam question STATEMENT, link the tool instead of embedding (a hyperlink survive
 export). The host URL is temporary until the official Hawkes BEG4 site is ready --
 then update `_FINDER` in `scripts/method_blocks.py` and re-emit.
 
+## Desmos coverage in the embed
+
+The embedded Function Finder now fully covers **Desmos** for all 46 operations:
+copy-ready syntax, numbered step-by-step instructions, the official Desmos help-page
+link, and — for 32 of them — a Desmos help-center screenshot/GIF (stored under
+`BEG/BEG4/tools/img/desmos/`). So `tech_embed("<slug>")` surfaces Desmos
+automatically; never hand-build Desmos cards.
+
+**Source of truth for Desmos** (use these, don't improvise): the reference doc
+`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`, and the `STEPS.ds` (steps),
+`syn.ds` (copy syntax), and `DS_LINK` (help link) data inside
+`BEG/BEG4/tools/BEG_Function_Finder.html`. Operations with no Desmos image (Poisson,
+chi-square cdf/critical, inverse t, descriptive stats, counting, variance/SD CI)
+correctly show Desmos as text steps + help link only — that is expected; do not
+fabricate a Desmos screenshot for them.
+
 ## RENDERING RULES — the student renderer is strict (read before building)
 
 Learned the hard way; breaking these ships a question that looks fine in the QB

@@ -35,6 +35,13 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - **Screenshot rule: Excel only.** Excel's panel shows a screenshot below its steps;
   every other tool (Desmos, Minitab, R, Rguroo, SPSS, JMP, Hawkes) is step-by-step
   instructions only — no screenshot, no mock SVG, no PNG slot.
+- **Desmos instructions source — don't write from scratch.** Pull the Desmos panel's
+  syntax + steps from the verified Function Finder content: `syn.ds` (copy syntax),
+  `STEPS.ds` (numbered steps), and `DS_LINK` (official Desmos help link) inside
+  `BEG/BEG4/tools/BEG_Function_Finder.html`, mirrored in the reference doc
+  `BEG/BEG4/docs/Desmos_Technology_Instructions.docx`. All 46 operations are covered.
+  (32 also have a Desmos help-center screenshot/GIF under `BEG/BEG4/tools/img/desmos/`
+  if you ever lift the Excel-only frame rule for Desmos.)
 
 ## Frame + layout (locked, non-negotiable)
 
