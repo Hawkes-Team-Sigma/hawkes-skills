@@ -6,8 +6,10 @@ description: Enforce the house conventions for authoring Hawkes BEG (Beginning S
 # Hawkes BEG Authoring Rules (house conventions)
 
 Use this with `hawkes-qb-authoring` (which covers the Format B schema and the
-writer). This skill adds the conventions an SME has locked in for the BEG
-textbook. **Run `scripts/validate_format_b.py question.json` before every
+writer), and `hawkes-qb-method-blocks` for any table/technology method block —
+which now carries the verified **Desmos** instructions (see
+`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`). This skill adds the
+conventions an SME has locked in for the BEG textbook. **Run `scripts/validate_format_b.py question.json` before every
 delivery — 0 errors required.** Deep-dive docs are in `references/`.
 
 ## Quick rules (do all of these)

@@ -8,6 +8,13 @@ description: Build Hawkes question-bank questions as writer-input ("Format B") J
 Produce a single Format B JSON object that loads cleanly into the HQ Writer
 v2.11 extension and saves in the Hawkes QB editor without 400/500 errors.
 
+> For the **table / technology method block** in a Solution or SBS, use the
+> `hawkes-qb-method-blocks` skill. Its embedded Technology Instructions tool now
+> includes the verified **Desmos** syntax, step-by-step instructions, help links,
+> and screenshots for all 46 operations — source of truth is
+> `BEG/BEG4/docs/Desmos_Technology_Instructions.docx` and the data in
+> `BEG/BEG4/tools/BEG_Function_Finder.html`. Don't hand-write Desmos instructions.
+
 ## Before building: intake
 
 Before generating a question, confirm these four things. If the user already
