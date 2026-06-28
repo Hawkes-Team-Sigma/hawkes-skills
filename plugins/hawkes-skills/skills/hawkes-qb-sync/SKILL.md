@@ -5,13 +5,15 @@ description: >
   QB-source repo, and manage the question status pipeline + the /qb-writer/
   library. Use this whenever the user uploads a scraped question JSON
   (hawkes_qb_*.json) or a "Copy as Writer" file (hawkes_writer_*.json) and wants
-  it synced/converted into the repo; mentions syncing an approved question, the
-  Hawkes QB Collector, "Copy as Writer", scrape_to_writer, json_to_iteration,
-  regenerating an iteration .xlsx, the QB writer library page, question status
-  (To do / In progress / SME review / Approved (needs sync) / Done), or why the
-  repo JSON is stale after an SME edited a question in QB. This is the
-  POST-APPROVAL sync side — distinct from hawkes-qb-authoring (building new
-  questions) and qb-question-review (proofing scraped questions).
+  it synced into the repo; mentions syncing an approved question, the Hawkes QB
+  Collector v4.12, the "⚡ Scrape current → Writer (B)" button, "🐛 Dump QB model",
+  scrape_to_writer, json_to_iteration, regenerating an iteration .xlsx, the QB
+  writer library page, question status (To do / In progress / SME review /
+  Approved (needs sync) / Done), why the repo JSON is stale after an SME edited a
+  question in QB, or extending the scraper to a question type (frPattern,
+  multipleTextBoxes, per-step Step-By-Step, graphing). This is the POST-APPROVAL
+  sync side — distinct from hawkes-qb-authoring (building new questions) and
+  qb-question-review (proofing scraped questions).
 ---
 
 # Hawkes QB Sync (approved question → repo)
@@ -26,11 +28,41 @@ Scripts (in `scripts/`): `scrape_to_writer.py`, `json_to_iteration.py`.
 ## When the user hands you a file
 
 - **`hawkes_writer_*.json`** — already Format B, from the Collector's
-  **"📝 Copy as Writer"** button. No conversion needed; it drops straight onto
-  the repo file.
-- **`hawkes_qb_*.json`** — a raw scrape (Format A: an array, has `iterations[]`,
-  `_collector`, `_editUrl`; no `_writerMode`). Convert it first with
-  `scrape_to_writer.py`.
+  **⚡ Scrape current → Writer (B)** button (one click; no Capture / Copy-as-Writer
+  / convert). It drops straight onto the repo file. **This is the normal path.**
+- **`hawkes_qb_*.json`** — a legacy raw scrape (Format A: an array, has
+  `iterations[]`, `_collector`, `_editUrl`; no `_writerMode`). Only old scrapes
+  look like this; convert with `scrape_to_writer.py`.
+- **`qb_model_dump_*.json`** — QB's raw internal model (from the **🐛 Dump QB
+  model** debug button). Not a question file — it's for *extending* the collector
+  to a new type (see below).
+
+## What the v4.12 collector reproduces faithfully
+
+The **⚡** button scrapes QB's current state straight to writer Format B, matching
+what the **HQ Writer** loader expects (its Tampermonkey source is the authoritative
+spec — read it when mapping a new field):
+
+- single- & multi-step (`nativeSynthesis` / `multiStepMixed`), `questionHeader`
+  from QB's `Question.Description`;
+- MC answers (`{text, isCorrect, credit, explainError}`) and free-response
+  (`{value, isCorrect, credit, …}`);
+- **frPattern** — `multipleAnswers` (1 correct + distractors-with-EE → one box)
+  vs `multipleTextBoxes` (one FR answer with N labeled boxes → expand each
+  `TextBox` to an answer with prefix/suffix);
+- **per-step Step-By-Step** — read from canonical `nc.Question.Steps[*].StepByStep`
+  (mixed MC/FR sub-steps; `stepByStepHeader` from its `Description`);
+- tutor Header/Body reconstruction (recap + statement/table above the divider).
+
+Because it reads QB's *current* state, the scrape can be **more complete than an
+older seed** (e.g. SBS the SME added in QB) — correct, not a bug.
+
+**Extending to a new type:** if a type comes back wrong, have the user click
+**🐛 Dump QB model** and send the dump. Diff QB's model fields against the authored
+seed and the HQ Writer loader, map them, patch the collector, and verify in Node
+against the dump. That's how multi-box, per-step SBS, and 5-step mixed questions
+were added. **Not yet supported:** graphing answers (`startingGraphXml` /
+per-answer `graphXml`, `Type='Graphing'`).
 
 ## Match the scrape to its repo file — by NAME, not id
 
@@ -50,7 +82,7 @@ any repo file. Match by the question **name/slot** (e.g. `BEG 4e 1.1.CQ3` →
    `nativeSynthesis`, 2+ → `multiStepMixed`), lifts `answerType` +
    `questionStatement` to the top, empties `iterations[]` (the `variables[].set`
    is the source), drops scraper artifacts, **keeps `_editUrl`**, and keeps the
-   expression `mathml` (collector v4.10 captures it; older scrapes get a
+   expression `mathml` (collector v4.12 captures it; older scrapes get a
    generated MathML for simple expressions).
 3. Overwrite the repo JSON with the converted/writer file.
 4. Validate: run `validate_format_b.py` (from `hawkes-beg-authoring-rules`) — 0
@@ -103,15 +135,41 @@ only a push does.** Most "nothing changed" reports are a missing push.
 - Always re-validate after converting, and regenerate the iteration `.xlsx`.
 - When a JSON's filename changes (e.g. a swap), archive its now-orphan
   iteration `.xlsx` too, or the library shows a phantom "no json" row.
-- **Multi-step questions:** the scraper emits the extra steps' Header/Body
-  divider as `<br /><br />` (newlines lost), which fails the house-rules
-  validator ("Header will be blank"). Collector **v4.11** repairs this in the
-  "Copy as Writer" export, and `scrape_to_writer.py` repairs it for raw scrapes;
-  for any file that slips through, run `scripts/fix_dividers.py <json>` (restores
-  the first `<br /><br />` after a "You were asked to" header to
-  `<br />\n<br />\n`). Validate with the **hawkes-beg-authoring-rules**
-  `validate_format_b.py` (the house-rules one), not the stricter qb-authoring
-  one whose `_writerMode` check false-flags valid `multiStepMixed` questions.
-- Collector lives at `QB-source/tools/Hawkes_QB_Collector_v4.11.user.js`
-  (captures MathML; "Copy as Writer" emits Format B and repairs multi-step
-  dividers).
+- **Tutor Header/Body divider (fixed at source in v4.12):** QB stores each
+  tutor field as a separate `Header` and `Content`. Collector **v4.12** joins
+  them with the canonical `<br />\n<br />\n` divider, so the writer splits
+  Header/Body correctly on reload (earlier versions joined with `\n\n`, which
+  dropped the header into the body). No post-hoc divider guessing is needed.
+  `scrape_to_writer.py` carries this through. Files scraped with an **older**
+  collector are unreliable — **re-scrape them with v4.12** rather than patching.
+  Validate with the **hawkes-beg-authoring-rules** `validate_format_b.py` (the
+  house-rules one), not the stricter qb-authoring one whose `_writerMode` check
+  false-flags valid `multiStepMixed` questions.
+- **Tutor header carries the statement (v4.12):** QB stores the tutor as a recap
+  (Header) + statement-plus-explanation (Content), so the question statement/data
+  table lands in the *body*. v4.12 reconstructs it: it moves the Header/Body
+  divider to *after* the question statement (detected by the data table block, or
+  by matching the question statement / `questionHeader` prefix, or the explanation
+  marker), so the recap **and** the full statement/table sit above the divider and
+  only the explanation is below. Same logic in `scrape_to_writer.py`
+  (`_apply_reconstruction`). Verify with `validate_format_b.py` — with the correct
+  statement it now flags a table left in the body. Multi-step textual-scenario
+  solution/hint depend on `questionHeader` being captured (v4.12 does) and are
+  best-effort on the exact split — spot-check those.
+- **Question statement & header (fixed in v4.12):** the statement now comes from
+  QB's Angular model (`Steps[].Statement`), not the rendered preview (which used
+  to capture the "Low/Medium/High Difficulty" tab labels), and the question
+  header is captured into `questionHeader`.
+- Collector lives at `QB-source/tools/Hawkes_QB_Collector_v4.12.user.js`. The
+  **⚡ Scrape current → Writer (B)** button emits faithful Format B in one click
+  (correct dividers, statement, question header, frPattern, per-step SBS, MC/FR).
+  The **🐛 Dump QB model** button is for extending to new types.
+- **tolerance / decimalAccuracy** come from QB's step `Metadata`, which may differ
+  from an older seed's authoring values (QB's `DecimalAccuracy` is comparison
+  precision, not display rounding). Exact round-trip would emit a per-step
+  `metadata` object (HQ Writer v2.11.39 copies it into `pStep.Metadata`) — a known
+  refinement, not yet implemented.
+- **Editing the collector:** OneDrive can serve the sandbox a truncated/padded
+  copy of the large `.user.js` (bash `node --check` may falsely fail). Edit via
+  the Edit tool (Windows side); verify logic by extracting the changed function and
+  running it in Node against a real dump, not by checking the whole file in bash.

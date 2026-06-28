@@ -36,6 +36,9 @@ DIVIDER = re.compile(r"<br\s*/?>\s*\n\s*<br\s*/?>")
 PARA_NObr = re.compile(r"<br\s*/?>[^\S\n]*<br\s*/?>(?!\s*\n)")
 # Visual markup: a graph (SVG), a data table, or an image.
 VISUAL = re.compile(r"<svg\b|<table\b|<img\b", re.I)
+# A centered data display that renders a table/data via an expression or variable ref
+# (e.g. <div style="text-align:center">@Expression[39]</div>). Counts as a visual.
+DATA_DIV = re.compile(r'<div[^>]*text-align:\s*center[^>]*>\s*@(?:Expression|Variable)', re.I)
 
 ASKED = "You were asked to"
 REDIRECT_TAIL = "try again."
@@ -81,7 +84,7 @@ def check_tutor_standard(data, errors, warnings):
     vrefs = visual_ref_set(data)
 
     def has_visual(text):
-        return bool(VISUAL.search(text)) or any(r in text for r in vrefs)
+        return bool(VISUAL.search(text)) or bool(DATA_DIV.search(text)) or any(r in text for r in vrefs)
 
     def check_header_field(label, value, stmt_has_visual):
         if not (isinstance(value, str) and value.strip()):
