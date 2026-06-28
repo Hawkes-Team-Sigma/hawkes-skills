@@ -173,3 +173,21 @@ only a push does.** Most "nothing changed" reports are a missing push.
   copy of the large `.user.js` (bash `node --check` may falsely fail). Edit via
   the Edit tool (Windows side); verify logic by extracting the changed function and
   running it in Node against a real dump, not by checking the whole file in bash.
+- **OneDrive ⇄ git phantom deletions (warn the user before any commit):** OneDrive
+  turns repo files into "cloud-only" placeholders, so `git status` can show `D `
+  deletions of files that still exist — often paired with `??` untracked copies of
+  the same name. Committing that would delete the collector / `build_library.py` /
+  `index.html` / docs. Before advising a commit, check `git status` for phantom
+  deletions; if present, have the user set the `GitHub` folder to "Always keep on
+  this device", run `git add -A` to reconcile the `D`+`??` pairs, and confirm no
+  `deleted:` lines for important files. Also verify the committed HEAD still
+  contains those files (`git cat-file -e HEAD:<path>`) and that the synced JSON in
+  HEAD is the fixed version before declaring success.
+- **Two QB-source checkouts:** edits/scrapes live in the standalone
+  `…/GitHub/QB-source`; the submodule `…/GitHub/beg-evaluation/qb-writer` is a
+  separate clone bumped only at publish time. A "nothing to commit" in a
+  `qb-writer`/`beg-evaluation` folder means the user is committing in the wrong
+  place — direct them to the standalone QB-source.
+- **Iteration `.xlsx` regen is mandatory after value edits** (`json_to_iteration.py`);
+  it's the most-forgotten step. If only tutor text changed, the `.xlsx` legitimately
+  won't change — confirm by comparing its contents to `variables[].set`, not its mtime.
