@@ -23,7 +23,41 @@ edit it there. The repo's writer JSON (the build seed) is then **stale** — QB 
 the source of truth. This skill pulls the approved version back into the repo in
 writer (Format B) form, regenerates the iteration table, and tracks status.
 
-Scripts (in `scripts/`): `scrape_to_writer.py`, `json_to_iteration.py`.
+Scripts (in `scripts/`): `scrape_to_writer.py`, `json_to_iteration.py`,
+`sync_one.py` (gated orchestrator).
+
+## Gated sync pipeline — hard AI-review gate (preferred)
+
+Run the full sync through `scripts/sync_one.py`, which chains the steps with a
+**hard AI-review gate**: the iteration `.xlsx` and the commit will **not** happen
+until the question passes review. Order:
+
+    scrape/convert -> save -> validate -> [AI REVIEW gate] -> iteration xlsx -> commit -> (you push)
+
+The AI review is **your** job via the `qb-question-review` skill (no API key — you
+are the reviewer). The gate is enforced with a marker file `<target>.review.json`,
+so a script alone can't bypass it.
+
+1. **prep** — convert (if a raw scrape) + save to the matched repo file + validate.
+   Stops on a clean validation; writes the `awaiting-review` marker. No xlsx, no commit.
+
+       python3 scripts/sync_one.py prep <scrape.json> --target "<...>/json writer/Chapter N/<name>_writer.json"
+
+2. **AI review (the gate)** — run `qb-question-review` on the target JSON. Read the
+   verdicts (Copy/Tutor, QB/Platform, SME/Stats). **If anything is a blocking issue,
+   STOP** — fix the JSON and re-run `prep`. Only when it genuinely passes:
+
+       python3 scripts/sync_one.py approve "<target>_writer.json" --reviewer Claude --notes "stats+tutor pass"
+
+3. **finish** — refuses to run unless the marker says `approved`. Re-validates,
+   builds the iteration xlsx, rebuilds the library page, and **commits**. It does
+   **NOT push** — review the diff, then push yourself (push is irreversible; never
+   auto-push).
+
+       python3 scripts/sync_one.py finish "<target>_writer.json"
+
+The manual steps below are exactly what `sync_one.py` automates — use them when you
+need to do a step by hand or debug.
 
 ## When the user hands you a file
 
