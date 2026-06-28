@@ -250,9 +250,28 @@ below.
 - **Two QB-source checkouts:** edits live in the standalone `…/GitHub/QB-source`;
   `…/GitHub/beg-evaluation/qb-writer` is the **submodule** (a second clone of the
   same repo) whose `.gitignore` is `*` — it ignores everything, so **never edit
-  question files there**, they're inert. To stop GitHub Desktop nagging that the
-  submodule is "dirty," run once inside `beg-evaluation`:
+  question files there**, they're inert. A "nothing to commit" in a
+  `qb-writer`/`beg-evaluation` folder means the user is committing in the wrong
+  place — direct them to the standalone QB-source. To stop GitHub Desktop nagging
+  that the submodule is "dirty," run once inside `beg-evaluation`:
   `git config submodule.qb-writer.ignore dirty`.
+- **Editing the collector:** OneDrive can serve the sandbox a truncated/padded
+  copy of the large `.user.js` (bash `node --check` may falsely fail). Edit via
+  the Edit tool (Windows side); verify logic by extracting the changed function and
+  running it in Node against a real dump, not by checking the whole file in bash.
+- **OneDrive ⇄ git phantom deletions (warn the user before any commit):** OneDrive
+  turns repo files into "cloud-only" placeholders, so `git status` can show `D `
+  deletions of files that still exist — often paired with `??` untracked copies of
+  the same name. Committing that would delete the collector / `build_library.py` /
+  `index.html` / docs. Before advising a commit, check `git status` for phantom
+  deletions; if present, have the user set the `GitHub` folder to "Always keep on
+  this device", run `git add -A` to reconcile the `D`+`??` pairs, and confirm no
+  `deleted:` lines for important files. Also verify the committed HEAD still
+  contains those files (`git cat-file -e HEAD:<path>`) and that the synced JSON in
+  HEAD is the fixed version before declaring success.
+- **Iteration `.xlsx` regen is mandatory after value edits** (`json_to_iteration.py`);
+  it's the most-forgotten step. If only tutor text changed, the `.xlsx` legitimately
+  won't change — confirm by comparing its contents to `variables[].set`, not its mtime.
 - **Editing the collector:** OneDrive can serve the sandbox a truncated/padded
   copy of the large `.user.js` (bash `node --check` may falsely fail). Edit via
   the Edit tool (Windows side); verify logic by extracting the changed function and
