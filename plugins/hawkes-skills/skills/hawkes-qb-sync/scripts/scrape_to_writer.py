@@ -36,6 +36,15 @@ def gen_mathml(value):
     return ('<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow>'
             + ''.join(toks) + '</mrow></math>')
 
+
+def _fix_div(o):
+    DIV, FLAT = '<br />\n<br />\n', '<br /><br />'
+    if isinstance(o, str):
+        return o.replace(FLAT, DIV, 1) if (o.lstrip().startswith('You were asked to') and DIV not in o and FLAT in o) else o
+    if isinstance(o, dict): return {k: _fix_div(v) for k, v in o.items()}
+    if isinstance(o, list): return [_fix_div(x) for x in o]
+    return o
+
 def convert(scraped):
     o = scraped[0] if isinstance(scraped, list) else scraped
     steps = o.get('steps', []) or []
@@ -66,7 +75,7 @@ def convert(scraped):
             b[k] = o[k]
     # stash QB linkage for later sync-by-id (harmless extra keys)
     if o.get('_editUrl'): b['_editUrl'] = o['_editUrl']
-    return b
+    return _fix_div(b)
 
 if __name__ == '__main__':
     src = json.load(open(sys.argv[1], encoding='utf-8'))

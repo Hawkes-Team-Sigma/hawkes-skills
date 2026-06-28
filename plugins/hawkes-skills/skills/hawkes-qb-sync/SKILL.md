@@ -103,5 +103,15 @@ only a push does.** Most "nothing changed" reports are a missing push.
 - Always re-validate after converting, and regenerate the iteration `.xlsx`.
 - When a JSON's filename changes (e.g. a swap), archive its now-orphan
   iteration `.xlsx` too, or the library shows a phantom "no json" row.
-- Collector edits live in `QB-source/tools/Hawkes_QB_Collector_v4.10.user.js`
-  (captures MathML; "Copy as Writer" emits Format B).
+- **Multi-step questions:** the scraper emits the extra steps' Header/Body
+  divider as `<br /><br />` (newlines lost), which fails the house-rules
+  validator ("Header will be blank"). Collector **v4.11** repairs this in the
+  "Copy as Writer" export, and `scrape_to_writer.py` repairs it for raw scrapes;
+  for any file that slips through, run `scripts/fix_dividers.py <json>` (restores
+  the first `<br /><br />` after a "You were asked to" header to
+  `<br />\n<br />\n`). Validate with the **hawkes-beg-authoring-rules**
+  `validate_format_b.py` (the house-rules one), not the stricter qb-authoring
+  one whose `_writerMode` check false-flags valid `multiStepMixed` questions.
+- Collector lives at `QB-source/tools/Hawkes_QB_Collector_v4.11.user.js`
+  (captures MathML; "Copy as Writer" emits Format B and repairs multi-step
+  dividers).
