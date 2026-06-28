@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Convert a Hawkes QB *scraped* JSON (Format A, from the Collector) into a
+*writer-input* (Format B) JSON that loads into the HQ Writer and matches the
+repo's authored files.
+
+Usage:  python3 scrape_to_writer.py scraped.json [out.json]
+
+Notes
+- The scrape is ~95% Format B already (it carries variables[].set). We:
+  unwrap the [ ] array, infer _writerMode from step count, lift answerType +
+  questionStatement to the top level, empty iterations[], drop scraper
+  artifacts, and carry expressions. MathML: use the scrape's if present
+  (updated collector), else generate it for simple expressions.
+"""
+import json, re, sys
+
+def gen_mathml(value):
+    """Minimal LaTeX->MathML for the simple expressions QB uses (variable refs,
+    %, $, invisible-times). Anything it can't map is wrapped verbatim in <mtext>."""
+    v = value.strip()
+    toks = []
+    i = 0
+    simple = True
+    while i < len(v):
+        m = re.match(r'\\variable\[([^\]]+)\]\[([^\]]+)\]', v[i:])
+        if m:
+            toks.append(f'<mn>@Variable.{m.group(1)}[{m.group(2)}]</mn>'); i += m.end(); continue
+        if v[i:i+2] == r'\%': toks.append('<mo>%</mo>'); i += 2; continue
+        if v[i:].startswith(r'\unit{$}'): toks.append('<mo>$</mo>'); i += len(r'\unit{$}'); continue
+        if v[i:].startswith(r'\invistimes'): toks.append('<mo>⁢</mo>'); i += len(r'\invistimes'); continue
+        if v[i] in ' \t': i += 1; continue
+        simple = False; break
+    if not simple or not toks:
+        return ('<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">'
+                f'<mtext>{value}</mtext></math>')
+    return ('<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow>'
+            + ''.join(toks) + '</mrow></math>')
+
+def convert(scraped):
+    o = scraped[0] if isinstance(scraped, list) else scraped
+    steps = o.get('steps', []) or []
+    s0 = steps[0] if steps else {}
+    wm = 'nativeSynthesis' if len(steps) <= 1 else 'multiStepMixed'
+    exprs = []
+    for e in o.get('expressions', []):
+        ne = {'id': e.get('id', ''), 'index': e.get('index'), 'value': e.get('value', '')}
+        ne['mathml'] = e.get('mathml') or gen_mathml(e.get('value', ''))
+        exprs.append(ne)
+    b = {
+        'questionId': o.get('questionId'),
+        'name': o.get('name', ''),
+        'folder': o.get('folder', ''),
+        'difficulty': o.get('difficulty', ''),
+        'scenario': o.get('scenario', ''),
+        'answerType': s0.get('answerType') or o.get('answerType') or 'multipleChoice',
+        'questionStatement': s0.get('questionStatement') or o.get('questionStatement', ''),
+        '_writerMode': wm,
+        'variables': o.get('variables', []),
+        'iterations': [],
+        'expressions': exprs,
+        'visuals': o.get('visuals', []),
+        'steps': steps,
+    }
+    for k in ('objective', 'field', 'questionHeader'):   # carry if present
+        if o.get(k) is not None:
+            b[k] = o[k]
+    # stash QB linkage for later sync-by-id (harmless extra keys)
+    if o.get('_editUrl'): b['_editUrl'] = o['_editUrl']
+    return b
+
+if __name__ == '__main__':
+    src = json.load(open(sys.argv[1], encoding='utf-8'))
+    out = convert(src)
+    dst = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].replace('.json', '_writer.json')
+    open(dst, 'w', encoding='utf-8').write(json.dumps(out, indent=2, ensure_ascii=False))
+    print('wrote', dst)
