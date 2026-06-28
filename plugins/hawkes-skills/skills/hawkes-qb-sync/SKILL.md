@@ -127,9 +127,11 @@ any repo file. Match by the question **name/slot** (e.g. `BEG 4e 1.1.CQ3` →
    ```
    Writes `<base>_iterations.xlsx` to the parallel `iteration tables/...` path
    (header `iter, A, B, …`; SVG/HTML columns shown as `[svg]`/`[style]`/`[html]`).
-6. Rebuild the library page: `python3 QB-source/build_library.py`.
-7. Tell the user to **push** (see below). The synced file carries `_editUrl`, so
-   the library auto-shows it as **Done**.
+6. **(Now automatic on push.)** The `publish-qb-library.yml` Action rebuilds
+   `index.html` and bumps the submodule for you — you only commit + push. Manual
+   fallback `python3 QB-source/build_library.py` is in Publishing below.
+7. Tell the user to **push QB-source `main`** (the Action does the rest). The
+   synced file carries `_editUrl`, so the library auto-shows it as **Done**.
 
 ## Status pipeline (the /qb-writer/ library)
 
@@ -147,21 +149,44 @@ synced → **Done**, else → **In progress** (synced overrides a manual status)
 Status is saved in the browser (`localStorage` key `qbLibStatus`), so it is
 per-browser; the page self-heals unknown/renamed saved values.
 
-## Publishing — REQUIRED, nothing is live until pushed
+## Publishing — AUTOMATED via GitHub Action (preferred)
 
-The live `/qb-writer/` only updates after a push + GitHub-Actions deploy of the
-`beg-evaluation` repo (which carries `QB-source` as the `qb-writer` submodule):
+Publishing is now hands-off. A GitHub Action in **QB-source**
+(`.github/workflows/publish-qb-library.yml`) runs on every push to `main` and:
+
+1. rebuilds `index.html` (`python3 build_library.py`) and commits it back with
+   `[skip ci]` so it doesn't re-trigger itself;
+2. checks out `beg-evaluation`, bumps the `qb-writer` submodule to the new
+   QB-source `main`, and pushes;
+3. that push fires `beg-evaluation`'s Azure Static Web Apps deploy, which
+   rebuilds the live `/qb-writer/` page.
+
+So the whole publish flow is just: **commit your question changes to QB-source
+and push.** No manual `build_library.py`, no submodule bump, no `git pull` dance.
+
+**One-time setup:** the Action writes to a *second* repo, so it needs a token.
+Create a PAT with **Contents: read+write on both `QB-source` and
+`beg-evaluation`** (classic `repo` scope is simplest; a fine-grained token must
+include both repos and be org-approved; authorize SSO if the org uses it). Store
+it in QB-source → Settings → Secrets and variables → Actions as
+**`BEG_EVAL_TOKEN`**. A `403 "Write access to repository not granted"` on the
+bump step means the token lacks **write** on `beg-evaluation` (it could read —
+the checkout passed — but not push); fix the token and **Re-run failed jobs**.
+
+**Manual fallback** (Action disabled or failing):
 
 ```powershell
-# 1. QB-source (questions, iteration tables, rebuilt page)
+# 1. QB-source: rebuild page + commit + push
 cd "<...>/QB-source"; python3 build_library.py; git add -A; git commit -m "..."; git push
 # 2. bump the submodule so the site rebuilds
 cd "<...>/beg-evaluation/qb-writer"; git checkout main; git pull origin main
 cd ..; git add qb-writer; git commit -m "Update QB Writer Library"; git push
 ```
 
-Always remind the user: **editing files locally does not change the live site —
-only a push does.** Most "nothing changed" reports are a missing push.
+Always remember: **editing files locally does not change the live site — only a
+push (which now triggers the Action) does.** Most "nothing changed" reports are a
+missing push, a stale `index.html` (now auto-rebuilt), or one of the git gotchas
+below.
 
 ## Gotchas
 - Match by name/slot, never `questionId`.
@@ -203,6 +228,31 @@ only a push does.** Most "nothing changed" reports are a missing push.
   precision, not display rounding). Exact round-trip would emit a per-step
   `metadata` object (HQ Writer v2.11.39 copies it into `pStep.Metadata`) — a known
   refinement, not yet implemented.
+- **`.gitignore` clobber silently eats NEW files (the worst trap):** if a bare
+  `*` line ends up in `QB-source/.gitignore` — e.g. the `qb-writer` submodule's
+  `.gitignore` (which *is* `*`) bleeds over, or a bad/UTF-16 encoding makes git
+  parse a line as `*` — git **ignores every new file** while still tracking
+  already-committed ones. So edits to existing questions commit fine and only
+  brand-new question files vanish: no error, just absent from `git status` and
+  GitHub Desktop. Diagnose with
+  `git check-ignore -v "BEG4/json writer/Chapter 1/ZZZ_test_writer.json"` — it
+  prints the offending `source:line:pattern`. Fix by rewriting `.gitignore` clean
+  in ASCII (PowerShell `Set-Content -Encoding ascii`), keeping only `~$*`,
+  `.DS_Store`, `Thumbs.db`, `desktop.ini`, `*.review.json`. Stop-gap to commit a
+  file right now: `git add -f <path>`.
+- **OneDrive cloud-only placeholders:** files written by an agent/tool may sit as
+  cloud-only stubs that git and GitHub Desktop don't list as changes (they exist
+  with real `Length` but won't show). Right-click the `GitHub` folder → **Always
+  keep on this device**, or open/read the file to materialize it. OneDrive also
+  sometimes serves a **truncated** copy of large files (`build_library.py`, the
+  collector `.user.js`) to a sandbox/agent — run or edit those on the real
+  machine, not the sandbox, or you'll get bogus syntax errors.
+- **Two QB-source checkouts:** edits live in the standalone `…/GitHub/QB-source`;
+  `…/GitHub/beg-evaluation/qb-writer` is the **submodule** (a second clone of the
+  same repo) whose `.gitignore` is `*` — it ignores everything, so **never edit
+  question files there**, they're inert. To stop GitHub Desktop nagging that the
+  submodule is "dirty," run once inside `beg-evaluation`:
+  `git config submodule.qb-writer.ignore dirty`.
 - **Editing the collector:** OneDrive can serve the sandbox a truncated/padded
   copy of the large `.user.js` (bash `node --check` may falsely fail). Edit via
   the Edit tool (Windows side); verify logic by extracting the changed function and
