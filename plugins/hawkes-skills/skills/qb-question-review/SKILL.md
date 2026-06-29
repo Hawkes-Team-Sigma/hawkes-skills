@@ -33,7 +33,7 @@ call over the API.
    reformat or "fix" it — the report app parses the raw text itself.
 
 2. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
-   platform rules, chapter-specific stats rules, and the **NEW EE/GEE wording rule**)
+   platform rules, chapter-specific stats rules, the **Chapter Content-Validity Layer** (variable type & probability model must match the chapter — e.g. Ch.6 normal questions must use a CONTINUOUS variable), and the **NEW EE/GEE wording rule**)
    and `reference/data_schema.md` (input + output shapes). The EE/GEE wording rule is
    the key recent change: EEs/GEEs must open with "Remember that…" (or similar) and
    close with "You may want to check your work and try again." — and you must FLAG any
@@ -43,7 +43,8 @@ call over the API.
    values and evaluate all three checklists:
    - `copy_all` — 22 items (idx 0–21)
    - `qb_all` — 15 items (idx 0–14)
-   - `sme_all` — 19 items (idx 0–18)
+   - `sme_all` — 19 items (idx 0–18) — also apply the **Chapter Content-Validity Layer**
+     here; a variable-type / model mismatch for the chapter is an SME `fail`
    For each item produce `{idx, status (pass|fail|na), note}`. Quote exact text for
    every `fail`. Mark items that genuinely need QB platform access as `na`. Do not
    hedge — cite a specific value/field or pass. Set each role's `verdict` and the

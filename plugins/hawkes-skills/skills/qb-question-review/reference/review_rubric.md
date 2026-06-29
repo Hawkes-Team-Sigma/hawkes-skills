@@ -251,6 +251,75 @@ text and state the corrected value — do not write vague notes.
 
 ---
 
+---
+
+## ★ CHAPTER CONTENT-VALIDITY LAYER ★  (variable type & model must match the chapter)
+
+Beyond the quick reference above, validate **content validity**: is the question faithful to
+the *random-variable type and probability model* its chapter teaches? This catches **topic
+drift** — a normal-distribution item built on a discrete count, a probability item that
+violates an axiom, a "continuous" variable shown in a value-by-value table. Apply inside the
+**SME role** after detecting the chapter from `folder` (secondarily `objective`). A violation
+is an SME **fail** — quote the offending text. When all invariants hold, note
+"content-valid for Ch.X" and pass.
+
+Each chapter is specified in four parts: **applies when -> variable/model invariants ->
+red flags that FAIL -> numeric cross-checks.**
+
+### Chapter 6 — Normal & Continuous Distributions  [FULLY SPECIFIED]
+- **Applies when** `folder` contains "Chapter 6", or objective mentions normal, standard
+  normal, z-score, empirical rule, uniform, or exponential.
+- **Variable & model invariants:**
+  - The variable under a normal/uniform/exponential curve **must be CONTINUOUS** (time,
+    weight, length, temperature, a score treated as a measure, percent return, BP change).
+  - For a continuous RV: **P(X = a) = 0**, probabilities are **areas over intervals**, total
+    **area = 1**, and it is shown with a **density curve, not a value-by-value table**.
+  - Standard normal mu=0, sigma=1; z=(x-mu)/sigma; symmetry P(Z<-z)=P(Z>z); inverse x=mu+z*sigma.
+  - Uniform mean (c+d)/2, SD (d-c)/sqrt(12); exponential mean 1/lambda, P(X>x)=e^(-lambda*x),
+    right-skewed (never call it symmetric / mean=median).
+  - **Acceptable nuance:** a discrete-but-fine-grained measure (SAT scores, rounded heights)
+    MAY be modeled as *approximately* normal — do not fail, but the stem should say
+    "approximately normal."
+- **Red flags -> FAIL** (quote the text):
+  - Normal/continuous model on an inherently **discrete count/category** (number of defects,
+    number of children, blood type) — UNLESS the lesson is 6.5 normal-approximation-to-the-
+    binomial, where a discrete count + continuity-correction context is expected.
+  - Treating **P(X = exact value) as nonzero** for a continuous model, or listing individual
+    values with probabilities in a table and calling it the continuous distribution. (A
+    question that asks students to *identify this as the error*, like 6.1.CQ8, is correct —
+    it teaches the invariant — and passes.)
+  - An **area/probability > 1 or < 0**, or complementary regions not summing to 1.
+  - **Sign-flipped z** = (mu-x)/sigma that changes the reported tail.
+  - **Empirical-rule** percentages misused (+/-1sigma called "95%", etc.).
+- **Numeric cross-checks** (recompute from iteration-1 values):
+  - Decimal<->percent area: percent = decimal x 100 (0.1587 -> 15.87%); complement = 100 - that.
+  - z at a stated cutoff matches the quoted area (one SD above mean => right tail ~ 0.1587).
+  - Inverse-normal value reproduces with x = mu + z*sigma.
+
+### Framework stubs — expand using the same four parts  [TO EXPAND]
+- **Ch.1 Data/Design:** qual vs quant and measurement level used consistently; population vs
+  sample and parameter vs statistic matched; study type matches collection. FAIL: ordinal
+  called "ratio"; parameter labeled a statistic; sampling method misnamed.
+- **Ch.2 Graphs:** graph type matches data type (bar/pie qualitative; histogram/stemplot
+  quantitative). FAIL: histogram for categorical data; skew direction reversed; relative
+  frequencies not totaling 1.
+- **Ch.3 Numerical:** measures suit data type (no mean for nominal); CV in percent form;
+  z=(x-mu)/sigma; outliers via 1.5*IQR. FAIL: mean for categorical; CV decimal<1 when formula
+  has x100; IQR as max-min.
+- **Ch.4 Probability:** every P in [0,1]; complement 1-P(A); addition subtracts P(A and B);
+  multiplication needs independence; mutually exclusive != independent. FAIL: P>1 or <0;
+  "mutually exclusive therefore independent."
+- **Ch.5 Discrete (the Ch.6 mirror):** variable **must be DISCRETE**, countable/integer
+  support, **P(X=k) nonzero**, value-by-value table is correct. Binomial/Poisson/geometric/
+  hypergeometric condition checks. FAIL: a continuous measurement forced into binomial/
+  Poisson; non-integer counts; Poisson with mean != variance.
+- **Ch.7 Sampling/CLT:** xbar mean mu, SE=sigma/sqrt(n); CLT approx-normal when n>=30 (or
+  normal pop for any n — that's "because the population is normal," NOT CLT); phat
+  SD=sqrt(p(1-p)/n), approx normal when np>=10 and n(1-p)>=10. FAIL: SE written as sigma
+  (no /sqrt(n)); CLT for n<30 non-normal; normal approx for phat when np or n(1-p) < 10.
+
+> Chapters 8-12 follow the same four-part pattern; add them as those banks come online.
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but
