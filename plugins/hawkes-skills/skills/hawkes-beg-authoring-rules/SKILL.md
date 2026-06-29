@@ -68,6 +68,14 @@ the percentage/area the student must find).
 - **Diverse names** (Aisha, Mateo, Priya, Kwame, Mei, Diego, Fatima, Arjun,
   Yuki, Tariq). Critique items: the correct answer leads with the variable
   label, not the student's name.
+- **SD ≤ 1/3 of the mean (non-negative quantities).** For a normal model of a
+  quantity that cannot be negative (time, weight, counts, prices, vitals, scores),
+  choose/iterate μ and σ so **σ ≤ μ/3** — then 0 sits ≥ 3 SD below the mean and
+  P(X<0) = Φ(−μ/σ) stays negligible (~0.13% at μ/3, ~2.3% at μ/2). Exempt quantities
+  that can legitimately be negative (returns, temperature changes, z-scores) and pure
+  standard-normal drills. Cited real data may exceed the ratio — flag for the SME
+  rather than distorting the source. (Review check: qb-question-review
+  `scripts/sd_ratio_check.py`.)
 - Iterate >= 8-10; bake per-iteration SVG/table strings into variable columns,
   inject with `@Variable.VAR[COL]`.
 

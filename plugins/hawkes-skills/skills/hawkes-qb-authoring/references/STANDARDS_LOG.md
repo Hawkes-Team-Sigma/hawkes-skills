@@ -81,6 +81,20 @@ These are SME-review responsibilities, not AI rules:
 
 ---
 
+## Jun 29, 2026 — SD-to-mean ratio for normal models
+
+### Standard established
+
+#### 7. SD ≤ one-third of the mean (non-negative quantities)
+When a normal model describes a quantity that cannot be negative (time, weight, counts,
+prices, vitals, scores), choose/iterate μ and σ so **σ ≤ μ/3**. Then 0 lies ≥ 3 SD below
+the mean and P(X<0) = Φ(−μ/σ) is negligible (~0.13% at μ/3, ~2.3% at μ/2, ~16% at μ).
+Exempt quantities that can legitimately be negative (investment returns, temperature
+changes, z-scores) and pure standard-normal (z) drills. Cited real data may exceed the
+ratio — flag for the SME rather than distorting the source. Enforced on the review side
+by qb-question-review (`scripts/sd_ratio_check.py`); see also hawkes-beg-authoring-rules
+§8 and hawkes-interactive-html.
+
 ## How to use this log
 
 When you encounter conflicting feedback or an unclear rule, find the entry that established it. The verbatim quote tells you what the SME actually said; the implementation note tells you how it was encoded; the "where encoded" lines tell you which docs to update if the rule changes.
