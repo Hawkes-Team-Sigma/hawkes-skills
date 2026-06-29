@@ -320,6 +320,27 @@ red flags that FAIL -> numeric cross-checks.**
 
 > Chapters 8-12 follow the same four-part pattern; add them as those banks come online.
 
+## SD-to-mean ratio (normal models of non-negative quantities)
+
+For any question that models a **non-negative** quantity with a normal distribution and
+states an explicit mean and SD, flag every iteration where **SD > mean / 3**
+(σ/μ > 0.333). At that ratio 0 sits fewer than 3 SD below the mean, so
+P(X<0) = Φ(−μ/σ) stops being negligible (≈0.13% at exactly μ/3, ≈2.3% at μ/2, ≈16% at μ),
+and the model — and the drawn bell curve — assign real probability to impossible negative
+values.
+
+- Record violations under `iterCheckResult.plausibilityIssues`, and note the offending
+  iteration in its `iterResults[].note` (e.g. `sd/mean = 0.50; P(X<0) ≈ 2.4%`).
+- **N/A** when no explicit mean/SD is stated (e.g. the z-score is handed to the student),
+  or when the quantity can legitimately be negative (investment returns, temperature
+  changes, z-scores). That applicability judgment is the reviewer's.
+- This is an iteration-quality flag, **not** an automatic question-level FAIL: when the
+  mean/SD are cited real data, fidelity to the source can outweigh the guideline — surface
+  it for the SME rather than silently shrinking the SD.
+- Tooling: `python scripts/sd_ratio_check.py question.json` auto-detects the mean/SD from
+  the "mean of …/standard deviation of …" wording and reports σ/μ per iteration
+  (override with `--mean-col` / `--sd-col`).
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but

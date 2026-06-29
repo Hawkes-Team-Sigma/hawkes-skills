@@ -97,6 +97,11 @@ question you reviewed.
   "issues": []
 }
 ```
+**SD-to-mean ratio:** when the question models a non-negative quantity with an explicit
+mean and SD, list any iteration with `SD > mean/3` in `plausibilityIssues` (e.g.
+`"sd/mean = 0.50 (iter 1); P(X<0) ≈ 2.4%"`) and flag that iteration's `note`. Use
+`scripts/sd_ratio_check.py` to compute it. See `review_rubric.md` → "SD-to-mean ratio".
+
 Provide exactly one `iterResults` entry per iteration. `status` ∈ `pass|fail|flag`;
 pass notes must be `""`; fail notes are one sentence citing the specific column+value.
 If you skip the iteration check, omit `iterCheckResult` entirely — the app handles its
