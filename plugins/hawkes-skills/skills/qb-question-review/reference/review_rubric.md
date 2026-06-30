@@ -341,6 +341,14 @@ values.
   the "mean of …/standard deviation of …" wording and reports σ/μ per iteration
   (override with `--mean-col` / `--sd-col`).
 
+## Money treated as continuous (state it)
+
+Prices, incomes, and dollar amounts are technically discrete (one-cent steps) but are
+modeled as continuous because the gap is negligible next to the values. If a question
+classifies money as continuous, or applies continuous/normal methods to it, the tutor
+should say so briefly. Flag an unqualified "money is continuous" claim as a content note
+(not a hard FAIL). See hawkes-beg-authoring-rules §8.
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but

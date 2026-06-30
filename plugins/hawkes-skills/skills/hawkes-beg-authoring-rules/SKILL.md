@@ -76,6 +76,12 @@ the percentage/area the student must find).
   standard-normal drills. Cited real data may exceed the ratio — flag for the SME
   rather than distorting the source. (Review check: qb-question-review
   `scripts/sd_ratio_check.py`.)
+- **Money is continuous-by-convention — say so.** Prices, incomes, and other dollar
+  amounts are technically discrete (they move in one-cent steps) but are modeled as
+  continuous because that gap is negligible next to the values. When a scenario leans
+  on this — classifying money as continuous, or applying continuous/normal methods to
+  it — add a brief note rather than calling money "continuous" unqualified, e.g.
+  "treated as continuous because the one-cent gap is tiny relative to the amounts."
 - Iterate >= 8-10; bake per-iteration SVG/table strings into variable columns,
   inject with `@Variable.VAR[COL]`.
 

@@ -113,30 +113,48 @@ then update `_FINDER` in `scripts/method_blocks.py` and re-emit.
 
 The embedded Function Finder now fully covers **Desmos** for all 46 operations:
 copy-ready syntax, numbered step-by-step instructions, the official Desmos help-page
-link, and — for 32 of them — a Desmos help-center screenshot/GIF (stored under
-`BEG/BEG4/tools/img/desmos/`). So `tech_embed("<slug>")` surfaces Desmos
+link, and a Desmos help-center screenshot/GIF for **all 46** — the original 32 plus
+14 generated to fill the gaps (chi-square, inverse t, Poisson, counting, descriptive
+stats, hypergeometric, and the variance/SD CIs), all stored under
+`BEG/BEG4/tools/img/desmos/`. So `tech_embed("<slug>")` surfaces Desmos
 automatically; never hand-build Desmos cards.
 
-**Latest Desmos syntax (use these exact forms in any value-filled card** — they
-match `syn.ds` in the Function Finder and the gap-filled `normaldist` object):
+**Correct Desmos syntax (use these exact forms in any value-filled card** — they
+match `syn.ds` / `STEPS.ds` in the Function Finder and Desmos's official Supported
+Functions list, May 2026):
 
-| Operation | Desmos (standard normal) |
+| Operation | Desmos |
 |---|---|
-| Normal Probability (cdf) | `normaldist(0,1).cdf(lower, upper)` — two-arg interval; left tail uses `lower = -∞` |
-| Inverse Normal | `normaldist(0,1).inversecdf(area)` |
+| Normal Probability (cdf) | `normaldist(mean, SD).cdf(lower, upper)` — two-arg interval; left tail `lower = -∞`, right tail `upper = ∞` |
+| Inverse Normal | `normaldist(mean, SD).inversecdf(area)` |
 | Inverse t | `tdist(df).inversecdf(area)` |
+| Chi-Square left-tail cdf | `chisqdist(df).cdf(x)` |
+| Chi-Square right-tail | `1 - chisqdist(df).cdf(x)` |
+| Chi-Square critical value | `chisqdist(df).inversecdf(area)` |
+| Binomial P(X = x) / P(X ≤ x) | `binomialdist(n, p).pdf(x)` / `.cdf(x)` |
+| Poisson P(X = x) / P(X ≤ x) | `poissondist(mean).pdf(x)` / `.cdf(x)` |
+| Descriptive statistics | `stats(L)`, `mean(L)`, `median(L)`, `stdev(L)` (sample) / `stdevp(L)` (pop.), `var(L)` |
+| Combination / Permutation / Factorial | `nCr(n, r)` / `nPr(n, r)` / `n!` |
+| Hypergeometric | `nCr(K,k)*nCr(N-K,n-k)/nCr(N,n)` |
+| Plots | `boxplot(L)`, `dotplot(L)`, `histogram(L)` |
+| Random sample | `random(L)` |
+
+**The chi-square distribution is `chisqdist(df)` — NOT `chisquaredist`.** The latter
+was a typo in older steps (now fixed in the Function Finder); confirmed against
+Desmos's official Supported Functions list. The geometric distribution, if ever
+needed, is `geodist(p)`.
 
 `tech_tabs()` and the legacy `tech_cards`/`_f` in `scripts/method_blocks.py`
-already emit these. Help link for both normal ops:
-`https://help.desmos.com/hc/en-us/articles/360022401451-Distributions`.
+already emit the normal forms. Help links — distributions:
+`https://help.desmos.com/hc/en-us/articles/360022401451-Distributions`; full
+function list: `https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions`.
 
-**Source of truth for Desmos** (use these, don't improvise): the reference doc
-`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`, and the `STEPS.ds` (steps),
-`syn.ds` (copy syntax), and `DS_LINK` (help link) data inside
-`BEG/BEG4/tools/BEG_Function_Finder.html`. Operations with no Desmos image (Poisson,
-chi-square cdf/critical, inverse t, descriptive stats, counting, variance/SD CI)
-correctly show Desmos as text steps + help link only — that is expected; do not
-fabricate a Desmos screenshot for them.
+**Source of truth for Desmos** (use these, don't improvise): the `STEPS.ds` (steps +
+images), `syn.ds` (copy syntax), and `DS_LINK` (help link) data inside
+`BEG/BEG4/tools/BEG_Function_Finder.html`, plus the reference doc
+`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`. Every operation now has a Desmos
+image, so `tech_embed` surfaces a screenshot/GIF for all of them — do not describe any
+operation as "text steps only."
 
 ## RENDERING RULES — the student renderer is strict (read before building)
 
