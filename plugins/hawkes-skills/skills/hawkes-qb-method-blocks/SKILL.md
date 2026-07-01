@@ -90,6 +90,47 @@ section = tech_tabs("cq2solm", "inverse-normal", tab_inner,
 - Confirmed on the live student screen. Two-arg `vals` only -- do not nest
   collapsibles inside the tabs.
 
+### Descriptive-statistics variant — mean / variance / SD / E(X) (no embed, no TAB_OPS)
+
+For the **mean, variance, and standard deviation (or expected value) of a discrete
+probability distribution** (Lesson 5.1) there is **no deployed `?op=` page and no
+`TAB_OPS` entry** — the Function Finder's only matching operation is the raw-data
+**"Descriptive Statistics: One Variable"** — so `tech_embed` / `tech_tabs` do not
+apply. Hand-build the `mp-solm` 9-tool widget instead (no Table tab; mean/SD has no
+lookup table). Reference: `BEG_4e_5_1_RD2_writer.json` + `build_rd2_risk.py`
+(`_TOOLS` / `_card` / `_row`).
+
+Each card = **colored header** (`Tool &middot; context`) + a **Setup** line (what to
+enter where) + **one labeled `&rsaquo;` row per step** — `Mean`, `Variance`,
+`Std. dev.` — each with the tool's syntax (monospace) and its **result in green**
+(`color:#1e7e34;font-weight:600`); for a two-case decision question, a closing line
+with the second case's `&mu;` / `&sigma;`. One step per row — never cram all three
+functions onto one line.
+
+**Weight by P(x)** — the mean is `&Sigma; x&middot;P(x)`, not the unweighted average.
+Pull per-tool syntax from the Function Finder "Descriptive Statistics: One Variable"
+(`STEPS` / `syn` / `sc` in `BEG_Function_Finder.html`):
+
+| Tool | Mean | Variance | Std. dev. |
+|---|---|---|---|
+| TI-84 | `L3=L1×L2`, 1-Var Stats L3 → Σx | `L4=(L1−μ)²×L2`, 1-Var Stats L4 → Σx | √variance |
+| Excel | `=SUMPRODUCT(A1:A7,B1:B7)` | `=SUMPRODUCT((A1:A7−μ)^2,B1:B7)` | `=SQRT(var)` |
+| Desmos | `total(L_1 L_2)` | `total((L_1−μ)^2 L_2)` | `sqrt(var)` |
+| R | `sum(x*p)` | `sum((x-μ)^2*p)` | `sqrt(var)` |
+| Minitab | `SUM(C1*C2)` (Calc ▸ Calculator) | `SUM((C1−μ)**2*C2)` | `SQRT(var)` |
+| Rguroo / SPSS | build product columns, then total/ΣΣ | `(x−μ)²·P(x)` column, total | √variance |
+| JMP | formula column `x×P(x)`, then Sum | formula column `(x−μ)²×P(x)`, Sum | √variance |
+| Hawkes | `Σ x·P(x)` (One-Variable Stats) | `Σ (x−μ)²·P(x)` | √variance |
+
+Lead the widget in the Solution with one sentence, e.g. *"You can also use technology
+to find the mean and standard deviation instead of building the table by hand. Choose
+a tool below."* Same rendering rules as the value-filled tabs: widget CSS in **one
+`<style>` at the top of the Solution** (the BEG validator's "Header must start with
+'You were asked to'" warning is expected here, as in 6.2.31); **class-based**
+`:checked ~` selectors; `@media print` expands every panel; place in the **Solution**
+(cards are value-filled). TODO: once a `descriptive-statistics-one-variable` page is
+deployed, add it to `TAB_OPS` so this can move to `tech_tabs()`.
+
 ## The Technology Instructions embed (op slug + snippet)
 
 Find the slug in `Technology_Instructions_Embed_Links.xlsx` (Functions sheet, all
