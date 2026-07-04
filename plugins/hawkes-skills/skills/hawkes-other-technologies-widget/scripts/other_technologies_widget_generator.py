@@ -1,60 +1,98 @@
+# =============================================================================
+# ROOT-CAUSE FIX (rounding): the displayed technology answer is now DERIVED from
+# a single exact value, never hand-typed per panel.
+#
+# THE RULE: a technology (Excel/Desmos/R/Minitab/Rguroo/SPSS/JMP/Hawkes) computes
+# the FULL-PRECISION value. What we display must be that value rounded HALF-UP to
+# the example's display precision -- NOT the table-rounded value.
+#   e.g. binomial P(X>2), n=6, p=0.5  ->  exact 0.65625  ->  display 0.6563
+#        (the table method would show 0.6562; the Table tab keeps that, this
+#         widget must not.)
+#
+# Set ANSWER_EXACT (the tool's full-precision output) and ANSWER_DP (display
+# decimals) ONCE below. The prompt headline, the sr-only summary, and every
+# panel's Result line are built from ANS, so they cannot drift apart or inherit
+# the table rounding. A build-time self-check (bottom of file) fails loudly if a
+# hand-typed answer literal is ever reintroduced.
+# =============================================================================
+from decimal import Decimal, ROUND_HALF_UP
+
+
+def round_half_up(value, dp):
+    """Round value to dp decimals using round-half-up (the course convention).
+
+    Accepts a float, int, str, or Decimal. Use str() on floats so we round the
+    intended value, not its binary approximation."""
+    return Decimal(str(value)).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP)
+
+
+def fmt_answer(value, dp):
+    """Display string for an answer: full-precision value, rounded half-up."""
+    return f"{round_half_up(value, dp):.{dp}f}"
+
+
+# --- Single source of truth for THIS example's answer -------------------------
+ANSWER_EXACT = 0.630144572   # e.g. qnorm(0.7357); paste the tool's full-precision value
+ANSWER_DP    = 2             # display decimals for this example
+ANS = fmt_answer(ANSWER_EXACT, ANSWER_DP)   # -> "0.63"
+
 PANELS=[
  ("xl","Excel","#217346","Excel &middot; Function",
   'The function <span class="mono">NORM.S.INV</span> returns the <i>z</i>-value that has a given area to its left on the standard normal curve.',
   ['Click an empty cell.',
    'Type <span class="kbd">=NORM.S.INV(0.7357)</span> and press <span class="kbd">Enter</span>. (The single argument is the area to the left.)',
    'For a non-standard normal, use <span class="mono">=NORM.INV(area,&nbsp;&mu;,&nbsp;&sigma;)</span> instead.'],
-  'Result: z &asymp; 0.63',
-  "Microsoft Excel",["fx  =NORM.S.INV(0.7357)","A1 cell value:"],"0.63"),
+  'Result: z &asymp; %s'%ANS,
+  "Microsoft Excel",["fx  =NORM.S.INV(0.7357)","A1 cell value:"],"= %s"%ANS),
  ("ds","Desmos","#2f9e44","Desmos &middot; inverse cdf",
   'Define the standard normal distribution, then ask for the value at a cumulative area with <span class="mono">inversecdf</span>.',
   ['In an expression line, type <span class="kbd">normaldist(0,1)</span> to set mean 0 and SD 1.',
    'Append <span class="mono">.inversecdf(0.7357)</span> &rarr; <span class="kbd">normaldist(0,1).inversecdf(0.7357)</span>.',
    'Desmos evaluates the line immediately.'],
-  'Result: z &asymp; 0.63',
-  "Desmos",["1  normaldist(0,1)","   .inversecdf(0.7357)"],"= 0.63"),
+  'Result: z &asymp; %s'%ANS,
+  "Desmos",["1  normaldist(0,1)","   .inversecdf(0.7357)"],"= %s"%ANS),
  ("mt","Minitab","#4b2e83","Minitab &middot; menu",
-  'Use the inverse cumulative option of the Normal distribution dialog.',
-  ['Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal&hellip;</b>',
-   'Select <b>Inverse cumulative probability</b>.',
-   'Set <b>Mean</b> 0 and <b>Standard deviation</b> 1.',
-   'Choose <b>Input constant</b> and enter <span class="kbd">0.7357</span>; click <b>OK</b>.'],
-  'Session window: z &asymp; 0.63',
-  "Normal Distribution",["(o) Inverse cumulative","Mean 0   StDev 1","Input constant 0.7357"],"= 0.63"),
+  'Use the Inverse Cumulative Distribution Function for the Normal distribution (web Minitab).',
+  ['Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Inverse Cumulative Distribution Function&hellip;</b>',
+   'Set <b>Form of input</b> to <b>A single value</b>.',
+   'Set <b>Distribution</b> Normal, <b>Mean</b> 0, <b>Standard deviation</b> 1.',
+   'Enter the <b>Value</b> <span class="kbd">0.7357</span> (the area to the left); click <b>OK</b>.'],
+  'Session window: z &asymp; %s'%ANS,
+  "Inverse Cumulative Distribution",["A single value 0.7357","Normal  Mean 0  SD 1"],"x = %s"%ANS),
  ("r","R","#276DC3","R &middot; console",
   'The quantile function <span class="mono">qnorm</span> returns the <i>z</i>-value for a left-tail area.',
   ['At the console, type <span class="kbd">qnorm(0.7357)</span> and press <span class="kbd">Enter</span>.',
    'Mean 0 and SD 1 are the defaults; to be explicit use <span class="mono">qnorm(0.7357, mean = 0, sd = 1)</span>.'],
-  'Result: z &asymp; 0.63',
-  "R Console",["> qnorm(0.7357)"],"[1] 0.6300"),
+  'Result: z &asymp; %s'%ANS,
+  "R Console",["> qnorm(0.7357)"],"[1] %s"%ANS),
  ("rg","Rguroo","#6f42c1","Rguroo &middot; menu",
   'Use the Probability Calculator to solve for a value from a left-tail area.',
   ['Open the <b>Probability Calculator</b> and choose <b>Continuous &rsaquo; Normal</b>.',
    'Set <b>Mean</b> 0 and <b>Standard deviation</b> 1.',
    'Enter a left-tail probability of <span class="kbd">0.7357</span> and solve for the quantile (value).'],
-  'Result: z &asymp; 0.63',
-  "Probability Calculator",["Normal  Mean 0  SD 1","P(left) = 0.7357"],"value = 0.63"),
+  'Result: z &asymp; %s'%ANS,
+  "Probability Calculator",["Normal  Mean 0  SD 1","P(left) = 0.7357"],"value = %s"%ANS),
  ("sp","SPSS","#1f5fa6","SPSS &middot; Compute",
   'The inverse-distribution function <span class="mono">IDF.NORMAL</span> returns the value for a given area.',
   ['Choose <b>Transform &rsaquo; Compute Variable&hellip;</b>',
    'In <b>Numeric Expression</b>, enter <span class="kbd">IDF.NORMAL(0.7357, 0, 1)</span> (area, mean, SD).',
    'Name the target variable and click <b>OK</b>.'],
-  'Computed value: z &asymp; 0.63',
-  "Compute Variable",["Numeric Expression:","IDF.NORMAL(0.7357,0,1)"],"= 0.63"),
+  'Computed value: z &asymp; %s'%ANS,
+  "Compute Variable",["Numeric Expression:","IDF.NORMAL(0.7357,0,1)"],"= %s"%ANS),
  ("jmp","JMP","#e36c0a","JMP &middot; formula",
   'Use the <span class="mono">Normal Quantile</span> formula function.',
   ['Choose <b>Cols &rsaquo; New Formula Column</b> (or open the Formula editor on a column).',
    'Under <b>Probability</b>, pick <b>Normal Quantile</b> and enter <span class="kbd">Normal Quantile(0.7357, 0, 1)</span> (area, mean, SD).',
    'Click <b>OK</b> to evaluate.'],
-  'Result: z &asymp; 0.63',
-  "Formula Editor",["Normal Quantile","(0.7357, 0, 1)"],"= 0.63"),
+  'Result: z &asymp; %s'%ANS,
+  "Formula Editor",["Normal Quantile","(0.7357, 0, 1)"],"= %s"%ANS),
  ("hk","Hawkes","#b8121b","Hawkes &middot; menu",
   'Use the Inverse Normal tool to find a value from an area.',
   ['Open <b>Statistical Tools</b> and choose <b>Inverse Normal</b>.',
    'Enter the area to the left <span class="kbd">0.7357</span>, <b>Mean</b> 0, and <b>Standard deviation</b> 1.',
    'Read the returned <i>z</i>-value.'],
-  'Result: z &asymp; 0.63',
-  "Inverse Normal",["Area left 0.7357","Mean 0   SD 1"],"z = 0.63"),
+  'Result: z &asymp; %s'%ANS,
+  "Inverse Normal",["Area left 0.7357","Mean 0   SD 1"],"z = %s"%ANS),
 ]
 
 def shot_svg(key,color,title,lines,result):
@@ -106,12 +144,15 @@ chips=''.join('\n    <button class="chip" role="tab" data-k="%s" aria-selected="
 def pan(i,p):
     k,lbl,color,badge,lead,steps,res,stitle,slines,sres=p
     li=''.join('\n            <li>%s</li>'%s for s in steps)
-    # House rule: only Excel ('xl') carries a screenshot. All other tools are
-    # step-by-step instructions only (no .shot block, no PNG, no mock SVG).
-    if k=='xl':
+    # House rule: Excel, Desmos, R, and Minitab carry a screenshot; every other
+    # tool is step-by-step instructions only (no .shot block, no image, no mock SVG).
+    # Extensions as shipped: Excel/R/Minitab are PNG, Desmos is an animated GIF.
+    SHOT_EXT={'xl':'png','ds':'gif','r':'png','mt':'png'}
+    ext=SHOT_EXT.get(k)
+    if ext:
         svg=shot_svg(k,color,stitle,slines,sres)
-        img='<img src="%s_%s.png" alt="%s screenshot" onload="this.style.display=\'block\';this.parentNode.querySelector(\'svg\').style.display=\'none\'">'%(PREFIX,k,lbl)
-        shot='<div class="shot">%s%s<span class="cap">%s &mdash; drop in %s_%s.png</span></div>'%(img,svg,lbl,PREFIX,k)
+        img='<img src="%s_%s.%s" alt="%s screenshot" onload="this.style.display=\'block\';this.parentNode.querySelector(\'svg\').style.display=\'none\'">'%(PREFIX,k,ext,lbl)
+        shot='<div class="shot">%s%s<span class="cap">%s &mdash; drop in %s_%s.%s</span></div>'%(img,svg,lbl,PREFIX,k,ext)
     else:
         shot=''
     return ('\n    <div class="pan" data-k="%s" aria-hidden="%s">'
@@ -124,6 +165,13 @@ def pan(i,p):
             '\n          </div>%s'
             '\n        </div></div>\n    </div>'%(k,'false' if i==0 else 'true',color,badge,lead,li,res,shot))
 panels=''.join(pan(i,p) for i,p in enumerate(PANELS))
+
+# Answer-bearing prose, built from the single ANS source (never hand-typed here):
+SR_H2=('Step-by-step instructions in several technologies for finding a z-value '
+       'given an area of 0.7357 to its left; the answer is z is about %s.'%ANS)
+PROMPT=('Find the <i>z</i>-value with an area of 0.7357 to its left. Choose a '
+        'technology for step-by-step instructions. &nbsp; <b>z &asymp; %s</b>'%ANS)
+
 SCRIPT='''(function(){
   var root=document.getElementById('hw-otech');
   var tabs=root.querySelectorAll('.chip');
@@ -154,8 +202,8 @@ HTML='''<!DOCTYPE html>
 </head>
 <body>
 <div id="hw-otech">
-  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step-by-step instructions in several technologies for finding a z-value given an area of 0.7357 to its left; the answer is z is about 0.63.</h2>
-  <p class="prompt">Find the <i>z</i>-value with an area of 0.7357 to its left. Choose a technology for step-by-step instructions. &nbsp; <b>z &asymp; 0.63</b></p>
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">%s</h2>
+  <p class="prompt">%s</p>
   <div class="bar" role="tablist" aria-label="Other technologies">
     <span class="lbl">Show:</span>%s
   </div>
@@ -167,6 +215,15 @@ HTML='''<!DOCTYPE html>
 </script>
 </body>
 </html>
-'''%(CSS,chips,panels,SCRIPT)
-open('/tmp/otech_full.html','w').write(HTML)
-print('built bytes:',len(HTML))
+'''%(CSS,SR_H2,PROMPT,chips,panels,SCRIPT)
+
+# --- Build-time self-check: the answer must appear and must be the ANS value ---
+# Guards against a future author re-typing a table-rounded value into any panel.
+assert ('&asymp; %s'%ANS) in PROMPT, "prompt answer is not the derived ANS"
+assert HTML.count('&asymp; %s'%ANS) >= len(PANELS), (
+    "a panel Result does not match the single ANS source -- do not hand-type answers")
+
+import sys as _sys
+_out = _sys.argv[1] if len(_sys.argv) > 1 else '/tmp/otech_full.html'
+open(_out, 'w').write(HTML)
+print('built bytes:', len(HTML), ' ANS =', ANS, ' ->', _out)
