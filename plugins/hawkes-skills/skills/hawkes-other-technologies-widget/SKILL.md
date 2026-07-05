@@ -35,13 +35,20 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - **Screenshot rule: Excel, Desmos, R, and Minitab.** Those panels show a screenshot below
   their steps; every other tool (Rguroo, SPSS, JMP, Hawkes) is step-by-step
   instructions only — no screenshot, no mock SVG, no PNG slot.
-- **Minitab uses the web menu path.** Steps read `Calc > Probability Distributions >
-  Cumulative Distribution Function / Inverse Cumulative Distribution Function / Probability
-  Density Function`, then set Form of input (A single value), Distribution (Normal), Mean,
-  Standard deviation, and Value in the dialog. The `_mt.png` capture is verified live against
-  Minitab web (see `Minitab_screenshot_automation_runbook.md`) and regenerated offline by the
-  content repo's `_build/minitab_shots.py` (reading `_build/minitab_ch<NN>.csv`), which renders
-  Minitab's output pane and re-checks every value with `statistics.NormalDist`.
+- **Minitab shows the REAL web dialog + output, behind a Dialog/Output toggle.** The Minitab
+  panel carries two live screenshots switched by a small "Dialog / Output" toggle: the filled
+  `Calc > Probability Distributions > Cumulative Distribution Function / Inverse Cumulative
+  Distribution Function / Probability Density Function` dialog, and the resulting output pane.
+  Steps set Form of input, Distribution (Normal), Mean, Standard deviation, and Value. These
+  are captured LIVE from Minitab web (app.minitab.com) by `_build/minitab_capture.py`
+  (Playwright + a persistent login profile) — NOT drawn (see "Regenerating captures").
+- **Between / sum-of-tails use Minitab's "column of values" method.** Minitab's "A single
+  value" box rejects two numbers, so for P(lo &lt; X &lt; hi) or a two-tail answer the capture
+  types BOTH bounds into worksheet column **C1**, sets **Form of input = "A column of values"**
+  and **Values in = C1**, and Minitab prints ONE table with a row per bound (both on one page).
+  The panel text then states the combine: between = `P(upper) - P(lower)`; tails =
+  `P(lower) + (1 - P(upper))`. This is Minitab's own documented method (the support.minitab.com
+  CDF example does exactly this with a two-value column).
 - **Desmos instructions source — don't write from scratch.** Pull the Desmos panel's
   syntax + steps from the verified Function Finder content: `syn.ds` (copy syntax),
   `STEPS.ds` (numbered steps), and `DS_LINK` (official Desmos help link) inside
@@ -64,6 +71,12 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   `.shot` block; the remaining panels (Rguroo, SPSS, JMP, Hawkes) omit it and are
   instructions only. (Side-by-side squished the text; a height-capped stack shrank
   the image — stacked + scroll is the answer.)
+- **Minitab's screenshot is a Dialog/Output toggle.** Its two captures sit in a `.mtwrap`
+  with a `.mttoggle` pill row (`.mttab` buttons `data-mt="dlg"|"out"`) that shows/hides the
+  two `.shot.mtview` images (`data-mtview`). JS toggles display + `aria-selected` and calls
+  `postHeight()`. The toggle CSS lives in the shared `style_block.css` (`.mttoggle/.mttab/
+  .mtview`), so ch5/ch6/ch7 all pick it up. Two tall images in one frame got cut — the toggle
+  is why (one image visible at a time).
 - Screenshot display: `img{max-width:520px; width:100%; margin:0 auto}` — "big but not
   extreme."
 - Keep the `postMessage` `hw-resize` (helps a Custom-HTML/iframe embed that listens) but
@@ -76,12 +89,28 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   `Example_X.Y.Z_r.png` (R), and `Example_X.Y.Z_mt.png` (Minitab). No other tool gets a
   capture. Until a real capture exists, a
   drawn mock stands in (see `scripts/other_technologies_mock_screenshots.py`).
-- **Regenerating captures (content repo).** Each screenshot tool has an offline generator
-  plus a per-chapter CSV under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`),
-  `r_console_shots.py` (`r_ch<NN>.csv`), `desmos_func_shots.py` (`desmos_ch<NN>.csv`), and
-  `minitab_shots.py` (`minitab_ch<NN>.csv`). Minitab's script renders the output pane from
-  the CSV and re-checks each value with `statistics.NormalDist` — no hand-drawn mock. Rerun a
+- **Regenerating captures (content repo).** Excel/R/Desmos each have an OFFLINE generator +
+  per-chapter CSV under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`),
+  `r_console_shots.py` (`r_ch<NN>.csv`), `desmos_func_shots.py` (`desmos_ch<NN>.csv`). Rerun a
   tool's script to rebuild its `<tool>_shots/` folder, then `build_ch<NN>_otech.py` inlines them.
+- **Minitab is a LIVE capture, not offline.** `_build/minitab_capture.py` drives Minitab web
+  with Playwright, reading `minitab_capture_ch<NN>.csv` (columns: `slug, function, distribution,
+  params, value, value2`; set `value2=hi` only for a between / sum-of-tails example so it uses
+  the column-of-values method). It writes `<slug>_dialog.png`, `<slug>_output.png`, and a
+  combined `<slug>.png` into `minitab_shots/`. Because it needs a real browser + your Minitab
+  login, it runs **only on a Windows machine**, via the double-click `.bat` files in `_build/`
+  (`Capture Minitab Ch<NN>`, and `Fix Between-Tails Ch<NN>` for just the between/two-tail rows):
+  each installs Playwright, does a one-time login into a gitignored `.minitab_profile/`,
+  captures, then **rebuilds the widgets ON THAT MACHINE** — the Linux sandbox truncates large
+  PNGs on read, so the base64 must be baked on Windows. The old `minitab_shots.py`
+  reconstruction renderer is kept only as an offline fallback.
+- **Minitab web selectors (verified live), for whoever maintains the capture:** the dialog
+  lives inside `iframe[src*="mssdialogs"]`; fields are `#formOfInput` ("A single value" /
+  "A column of values"), `#form-view` (distribution), `#mean`, `#standardDeviation`,
+  `#valuesMainFormOfInput` (single value), `#valuesInMainFormOfInput` (the "Values in" column
+  box); the worksheet is a real table `table.mtb-data-pane-table` (row 3 onward = data, first
+  `role=gridcell` per row = C1); values only register on real keystrokes; close a project via
+  the tab X then the **"Yes"** (discard unsaved) prompt to stay under the 10-open-project cap.
 - **Inline the images as base64 into ONE HTML for GT.** GT (and its CDN/browser) caches
   image URLs by filename, so re-uploading a changed PNG under the same name serves the
   stale one. Baking images into the HTML removes the separate cached URL — one upload,
@@ -149,8 +178,10 @@ the identical pattern every time:
 
 1. `Example_X.Y.Z_other_technologies_v2.html` — external-image version for local editing.
 2. `Example_X.Y.Z_other_technologies_inline.html` — GT upload (images base64-inlined).
-3. `Example_X.Y.Z_xl.png` (Excel), `Example_X.Y.Z_r.png` (R), and `Example_X.Y.Z_mt.png`
-   (Minitab) plus `Example_X.Y.Z_ds.gif` (Desmos). Rguroo/SPSS/JMP/Hawkes get no capture.
+3. `Example_X.Y.Z_xl.png` (Excel) and `Example_X.Y.Z_r.png` (R) plus `Example_X.Y.Z_ds.gif`
+   (Desmos). Minitab ships TWO captures behind the Dialog/Output toggle — `<slug>_dialog.png`
+   and `<slug>_output.png` (plus a combined `<slug>.png`) — produced by `minitab_capture.py`.
+   Rguroo/SPSS/JMP/Hawkes get no capture.
 
 ## Scripts
 
