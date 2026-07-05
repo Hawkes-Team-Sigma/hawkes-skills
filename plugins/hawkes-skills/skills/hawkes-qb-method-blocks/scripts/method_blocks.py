@@ -176,7 +176,7 @@ TAB_OPS = {
     ],
     "menus": [
       ("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Normal&hellip;"],
-       "Choose <b>Inverse cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; enter the left area {a}."),
+       "Choose <b>Inverse cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; enter the left area {a} as the <b>Input constant</b>."),
       ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Continuous", "Normal (inverse)"],
        "Set Mean <b>0</b>, SD <b>1</b>; enter the left area {a}."),
       ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
@@ -198,7 +198,7 @@ TAB_OPS = {
     ],
     "menus": [
       ("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Normal&hellip;"],
-       "Choose <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; evaluate at the bound(s)."),
+       "Choose <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; enter the bound as the <b>Input constant</b> (for a between-area, subtract two cumulative results)."),
       ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Continuous", "Normal"],
        "Set Mean <b>0</b>, SD <b>1</b>; read the left area at the bound(s)."),
       ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
