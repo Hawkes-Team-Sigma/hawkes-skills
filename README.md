@@ -9,7 +9,7 @@ Git and everyone syncs the latest version inside Claude Cowork.
 ```
 sigme-hawkes-skills/
 ├── .claude-plugin/
-│   └── marketplace.json          # the catalog (marketplace name: "sigme-skills")
+│   └── marketplace.json          # the catalog (marketplace name: "sigma-skills")
 ├── plugins/
 │   └── hawkes-skills/            # one plugin bundling all skills
 │       ├── .claude-plugin/
