@@ -118,9 +118,17 @@ any repo file. Match by the question **name/slot** (e.g. `BEG 4e 1.1.CQ3` →
    is the source), drops scraper artifacts, **keeps `_editUrl`**, and keeps the
    expression `mathml` (collector v4.12 captures it; older scrapes get a
    generated MathML for simple expressions).
-3. Overwrite the repo JSON with the converted/writer file.
+   **Tag preservation (critical):** QB has no place to store the pipeline tags,
+   so a scrape never carries them back. Because the converter writes to the
+   existing repo file, it now **preserves `objectiveId`, `objective`, `field`,
+   `realData`, and `dataSource` from that file** before overwriting — so an SME
+   edit + re-scrape never loses them. It prints a WARNING if a file ends up
+   without `objectiveId`/`field` (a genuinely new question with nothing to
+   preserve → re-tag it via `hawkes-qb-objectives` and set `field`).
+3. Overwrite the repo JSON with the converted/writer file (tags carried through).
 4. Validate: run `validate_format_b.py` (from `hawkes-beg-authoring-rules`) — 0
-   errors required.
+   errors required — and confirm `objectiveId` + `field` are present (the
+   converter warns if not).
 5. Regenerate the iteration table:
    ```
    python3 scripts/json_to_iteration.py <target_writer.json>

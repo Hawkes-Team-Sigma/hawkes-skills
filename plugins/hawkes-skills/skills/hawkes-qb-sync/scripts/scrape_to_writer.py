@@ -70,16 +70,35 @@ def convert(scraped):
         'visuals': o.get('visuals', []),
         'steps': steps,
     }
-    for k in ('objective', 'field', 'questionHeader'):   # carry if present
-        if o.get(k) is not None:
+    for k in ('objectiveId', 'objective', 'field', 'realData', 'dataSource', 'questionHeader'):
+        if o.get(k) is not None:   # carry if the scrape happens to have it
             b[k] = o[k]
     # stash QB linkage for later sync-by-id (harmless extra keys)
     if o.get('_editUrl'): b['_editUrl'] = o['_editUrl']
     return _fix_div(b)
 
+import os
+# Tags that live ONLY in the repo JSON — QB has no place for them, so a scrape
+# never carries them back. Preserve the existing repo file's values on overwrite.
+PRESERVE = ('objectiveId', 'objective', 'field', 'realData', 'dataSource')
+
 if __name__ == '__main__':
     src = json.load(open(sys.argv[1], encoding='utf-8'))
     out = convert(src)
     dst = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].replace('.json', '_writer.json')
+    # carry authored tags forward from the file we're about to overwrite
+    if os.path.exists(dst):
+        try:
+            prev = json.load(open(dst, encoding='utf-8'))
+            prev = prev[0] if isinstance(prev, list) else prev
+            for k in PRESERVE:
+                if prev.get(k) not in (None, ''):
+                    out[k] = prev[k]
+        except Exception:
+            pass
+    missing = [k for k in ('objectiveId', 'field') if not str(out.get(k) or '').strip()]
+    if missing:
+        sys.stderr.write(f"WARNING: {os.path.basename(dst)} has no {', '.join(missing)} "
+                         f"after conversion — re-tag it (nothing to preserve from).\n")
     open(dst, 'w', encoding='utf-8').write(json.dumps(out, indent=2, ensure_ascii=False))
     print('wrote', dst)
