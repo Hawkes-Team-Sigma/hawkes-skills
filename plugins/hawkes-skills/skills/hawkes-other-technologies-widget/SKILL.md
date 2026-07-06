@@ -58,6 +58,13 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   Rguroo covers Normal (ch6/ch7, the **Continuous** calculator) AND the discrete distributions
   binomial / Poisson / hypergeometric (ch5, the **Discrete** calculator). Was instructions-only
   before; now it is a full dialog+output tool like Minitab.
+- **R shows a REAL RStudio console screenshot (single image, no toggle).** The R panel's
+  screenshot is the ACTUAL RStudio console -- the typed `&gt; cmd` and R's `[1] result` --
+  captured LIVE from Posit Cloud's browser RStudio by `_build/r_capture.py` (Playwright + a
+  persistent `.posit_profile/` login), NOT drawn. R stays a SINGLE screenshot (one command, one
+  value), so it uses the plain `.shot` slot, not the Dialog/Output toggle. The old drawn
+  `r_console_shots.py` reconstruction is kept only as an offline fallback (see "Regenerating
+  captures").
 - **Desmos instructions source — don't write from scratch.** Pull the Desmos panel's
   syntax + steps from the verified Function Finder content: `syn.ds` (copy syntax),
   `STEPS.ds` (numbered steps), and `DS_LINK` (official Desmos help link) inside
@@ -118,10 +125,28 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   `Example_X.Y.Z_r.png` (R), and — for Minitab and Rguroo — a `_dialog.png` + `_output.png`
   pair (plus a combined `<slug>.png`). SPSS/JMP/Hawkes get no capture. Until a real capture
   exists, a drawn mock stands in (see `scripts/other_technologies_mock_screenshots.py`).
-- **Regenerating captures (content repo).** Excel/R/Desmos each have an OFFLINE generator +
-  per-chapter CSV under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`),
-  `r_console_shots.py` (`r_ch<NN>.csv`), `desmos_func_shots.py` (`desmos_ch<NN>.csv`). Rerun a
-  tool's script to rebuild its `<tool>_shots/` folder, then `build_ch<NN>_otech.py` inlines them.
+- **Regenerating captures (content repo).** Excel and Desmos each have an OFFLINE generator +
+  per-chapter CSV under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`) and
+  `desmos_func_shots.py` (`desmos_ch<NN>.csv`). Rerun a tool's script to rebuild its
+  `<tool>_shots/` folder, then `build_ch<NN>_otech.py` inlines them. **R, Minitab, and Rguroo
+  are LIVE browser captures, not offline generators -- see the three bullets below.**
+- **R is a LIVE RStudio capture via Posit Cloud -- real console, not drawn.** `_build/r_capture.py`
+  (Playwright, persistent `.posit_profile/` login) reads `r_ch<NN>.csv` (columns `slug, cmd, note`;
+  `cmd` = plain R, e.g. `pnorm(1.45)`, `qnorm(0.7357)`, `dbinom(6,10,0.5)`). RStudio is a server
+  IDE, not a plain web page, so the script drives **posit.cloud's browser RStudio**; the console
+  lives in a CROSS-ORIGIN iframe (`<id>.app.posit.cloud`). Per example it focuses the console,
+  `Ctrl+L` clears it, then **`page.keyboard.insert_text(cmd)` -- NOT `type()`** -- pastes the
+  command, presses Enter, waits, and screenshots. The `insert_text` rule is critical: typing
+  key-by-key triggers RStudio's auto-close of `(`, doubling the parens on nested commands like
+  `1 - (pnorm(2.5) - pnorm(-2.5))` and yielding `Error: unexpected ')'`; `insert_text` pastes as
+  one event so no auto-close fires. The shot is a `page.screenshot` clip derived from the iframe's
+  bounding box (menu bar + Console tab header `R x.y.z . /cloud/project/` + the `> cmd` /
+  `[1] result`), so it reads clearly as RStudio, displays big, and is window-size independent (no
+  tight trim -- the menu/header context is wanted). Writes `<slug>.png` (+ `<slug>.b64.txt`) into
+  `r_shots/`. R is a SINGLE screenshot (one command, one value) -- no Dialog/Output toggle. Runs
+  on Windows via `Capture R (double-click me).bat`: sign in to posit.cloud, OPEN your RStudio
+  project so the console shows, press Enter, and it captures every example then rebuilds. The old
+  drawn `r_console_shots.py` is kept only as an offline fallback.
 - **Minitab is a LIVE capture, not offline.** `_build/minitab_capture.py` drives Minitab web
   with Playwright, reading `minitab_capture_ch<NN>.csv` (columns: `slug, function, distribution,
   params, value, value2`; set `value2=hi` only for a between / sum-of-tails example so it uses
