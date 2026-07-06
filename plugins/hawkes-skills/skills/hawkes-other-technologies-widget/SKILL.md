@@ -17,7 +17,7 @@ description: >
 
 A single, self-contained HTML widget for the **"Other Technologies"** tab of a GT
 Learn-Screen example (the third tab beside **Tables** and **TI-83/84 Plus**). It is a
-flat technology **picker**: a "Show:" chip row of the non-TI tools; each chip opens a
+flat technology **picker**: a one-line chip row of the non-TI tools; each chip opens a
 panel with step-by-step instructions. **The Excel, Desmos, R, Minitab, and Rguroo panels also show a
 screenshot** — every other tool is instructions only.
 
@@ -75,6 +75,21 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - **Prompt + chip row are pinned** (`flex:0 0 auto`). The **panel area scrolls**
   (`.panels{flex:1; min-height:0; overflow-y:auto}`) so the tabs stay visible and the GT
   frame itself never scrolls.
+- **Top line = the blue answer only.** The visible `.prompt` shows just `<b>label &asymp; res</b>`
+  (rendered blue), NOT the restated question or a "choose a technology" line -- the question is
+  already shown above the widget in the GT lesson, so repeating it wastes the short frame. The
+  full description still lives in the sr-only `<h2>` for screen readers.
+- **Chip row: no "Show:" label, all tools on one line.** Just the tool chips (Excel, Desmos,
+  Minitab, R, Rguroo, SPSS, JMP, Hawkes) with compact `.chip` padding so all eight fit one row.
+- **Prose font is Times New Roman.** `.prompt/.lead/.steps/.result` use
+  `"Times New Roman",Times,Georgia,serif` to match the GT lesson body text; the chips and the
+  green tool-header badges stay system-ui (they are widget UI, not prose).
+- **Screenshots are click-to-enlarge.** Clicking any `.shot img` opens it FULL-SIZE in a new
+  browser tab (dark backdrop + an "x Close" button that calls `window.close()`). A new tab is the
+  ONLY way to beat GT's ~712x418 embed -- an in-iframe overlay (`position:fixed`) is clipped to
+  the frame and just fills it. If a browser blocks the pop-up, it falls back to an in-frame
+  overlay (closable via x / Esc / clicking the backdrop). The handler lives in the widget's inline
+  script inside `build_ch<NN>_otech.py` (attached to `.shot img` after the Dialog/Output toggle).
 - Each panel is **stacked**: instructions on top (`.steps-col`); the Excel panel adds a
   screenshot centered below (`.shot`). The Excel, Desmos, R, Minitab, and Rguroo panels carry the
   `.shot` block; the remaining panels (SPSS, JMP, Hawkes) omit it and are
