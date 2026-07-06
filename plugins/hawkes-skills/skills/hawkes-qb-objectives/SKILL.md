@@ -31,30 +31,38 @@ under review. Do not eyeball it.**
 
 ## Source of truth (read this first)
 
-The objective bank's source of truth is **`objectives_seed.json`** in QB-source,
-which is itself derived from the **question JSONs** (`"objective"` field). The old
+**The question JSON is the source of truth. The ID is assigned when the JSON is
+built, and the JSON carries it** in an `"objectiveId"` field alongside `"objective"`.
+Everything downstream — `objectives_seed.json`, the QB tracker, the BEG4 New TOC,
+and the **read-only** Objective Manager — is *derived* from the JSONs. The old
 `BEG4CQL.xlsx` is **archived — do not use it**. Refresh the matcher snapshot from
 the seed:
 ```
 python scripts/refresh_from_seed.py
 ```
 
-The **ObjectiveID is a formula, not a hand-typed value.** The publish pipeline
-computes it from each objective's classification via `assign_codes.py`:
+The **ObjectiveID is a formula, never hand-typed**:
 
 ```
 ID = <UnitCode>-<SubNum>-<CognitiveType>-<seq>
-     UnitCode/SubNum  <- topic + subtopic
-     CognitiveType    <- R / U / A
-     seq              <- anchored by the pipeline; existing codes NEVER renumber
+     UnitCode/SubNum  <- topic + subtopic (the framework slot)
+     CognitiveType    <- R / U / A (from the verb)
+     seq              <- next free in that series; existing codes NEVER renumber
 ```
 
-So your job — authoring or re-tagging — is to get the **topic, subtopic, and
-cognitive type** right. The code follows automatically and stays consistent
-across the objective bank, the QB tracker, the BEG4 New TOC, and the Objective
-Manager. Publishing runs `harvest -> prune_orphans -> dedup -> assign_codes ->
-sync_toc -> build`, so adding a question flows its objective in, and deleting or
-re-tagging one prunes the orphan — the JSONs stay the single source of truth.
+When authoring a question, **this skill assigns the code and the authoring skill
+writes it into the JSON**: match the objective against the bank — if it already
+exists, **reuse its `objectiveId`**; if it's new, pick the framework slot from the
+objective's meaning and **mint the next-in-series code**. Write `objective` +
+`objectiveId` into the question JSON. That's it — do not classify anything in the
+Manager (it's read-only), and do not tie the slot to the lesson (lessons move).
+
+Publishing then runs `harvest -> prune_orphans -> dedup -> assign_codes ->
+stamp_objective_ids -> question_index -> sync_toc -> build`. `harvest` reads each
+JSON's `objectiveId` and rebuilds the bank from it (deriving topic/subtopic/cog from
+the code); `assign_codes` anchors it so it never renumbers; `stamp_objective_ids`
+keeps the JSON's id in sync if a code ever changes. Add a question and its objective
+flows in with its code; delete one and its orphan is pruned — JSONs stay the truth.
 
 ## The rule
 
@@ -64,24 +72,24 @@ re-tagging one prunes the orphan — the JSONs stay the single source of truth.
    python scripts/match_objective.py "the candidate objective text"
    ```
 3. Act on the verdict:
-   - **EXACT / NEAR** → **reuse** the existing objective and its `ObjectiveID`.
-     Do not create a new one. If authoring, set the question's objective to the
-     matched wording verbatim.
+   - **EXACT / NEAR** → **reuse** the existing objective. Set the question's
+     `"objective"` to the matched wording verbatim and its `"objectiveId"` to the
+     matched objective's code.
    - **WEAK** → judgment call. If the existing objective means the same skill,
-     reuse it. If it's genuinely a different skill, draft a new one (next step).
-   - **NONE** → **draft a new objective from the framework** (below).
+     reuse it (and its code). If it's genuinely a different skill, mint a new one.
+   - **NONE** → **mint a new objective from the framework** (below).
 
-4. When drafting a new objective, pass the target slot:
+4. When minting a new objective, pass the target slot to get the next code:
    ```
-   python scripts/match_objective.py "..." --unit ND --sub 30 --cog U
+   python scripts/match_objective.py "..." --unit ND --sub 30 --cog U --json
    ```
-   Then write the objective using the framework slot's topic/subtopic,
-   recommended verb, question type, Bloom level, and GAISE component. Record the
-   **topic, subtopic, and cognitive type** — NOT a hand-picked ID. The proposed
-   ObjectiveID is a **preview**; the authoritative code is computed by the
-   pipeline's `assign_codes.py` (anchored, so it never renumbers existing codes).
+   Pick the slot from the objective's **meaning** (never from the lesson). Then
+   write into the question JSON both `"objective"` (the wording, using the slot's
+   recommended verb) and `"objectiveId"` (the code the matcher returns). The
+   sequence is the next free one in that unit-sub-cog series; the pipeline anchors
+   it so it never renumbers. You are done — nothing goes into the Manager.
 
-Use `--json` for machine-readable output when chaining into another step.
+Use `--json` for machine-readable output when chaining into the authoring step.
 
 ## ObjectiveID scheme (reference)
 
