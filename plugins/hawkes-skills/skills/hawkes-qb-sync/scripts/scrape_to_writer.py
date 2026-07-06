@@ -77,28 +77,54 @@ def convert(scraped):
     if o.get('_editUrl'): b['_editUrl'] = o['_editUrl']
     return _fix_div(b)
 
-import os
+import os, subprocess
 # Tags that live ONLY in the repo JSON — QB has no place for them, so a scrape
 # never carries them back. Preserve the existing repo file's values on overwrite.
 PRESERVE = ('objectiveId', 'objective', 'field', 'realData', 'dataSource')
+
+def _load_tags(path):
+    """Return the tags dict from a JSON file (or {} on any error)."""
+    try:
+        j = json.load(open(path, encoding='utf-8'))
+        j = j[0] if isinstance(j, list) else j
+        return j if isinstance(j, dict) else {}
+    except Exception:
+        return {}
+
+def _git_head_tags(dst):
+    """Recover the tags from the LAST COMMITTED version of dst — so a scrape that
+    was already saved over the working file (stripping the tags) can still be
+    re-tagged. This makes 'discard first' unnecessary."""
+    d = os.path.dirname(os.path.abspath(dst)) or '.'
+    try:
+        top = subprocess.check_output(['git', '-C', d, 'rev-parse', '--show-toplevel'],
+                                      text=True, stderr=subprocess.DEVNULL).strip()
+        rel = os.path.relpath(os.path.abspath(dst), top).replace(os.sep, '/')
+        blob = subprocess.check_output(['git', '-C', top, 'show', f'HEAD:{rel}'],
+                                       text=True, stderr=subprocess.DEVNULL)
+        j = json.loads(blob); j = j[0] if isinstance(j, list) else j
+        return j if isinstance(j, dict) else {}
+    except Exception:
+        return {}
 
 if __name__ == '__main__':
     src = json.load(open(sys.argv[1], encoding='utf-8'))
     out = convert(src)
     dst = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].replace('.json', '_writer.json')
-    # carry authored tags forward from the file we're about to overwrite
-    if os.path.exists(dst):
-        try:
-            prev = json.load(open(dst, encoding='utf-8'))
-            prev = prev[0] if isinstance(prev, list) else prev
-            for k in PRESERVE:
-                if prev.get(k) not in (None, ''):
-                    out[k] = prev[k]
-        except Exception:
-            pass
+    # carry authored tags forward: prefer the working file, then fall back to the
+    # last committed version (covers the case where the scrape was already saved
+    # over the working file and stripped the tags — no 'discard first' needed).
+    working = _load_tags(dst) if os.path.exists(dst) else {}
+    committed = _git_head_tags(dst)
+    for k in PRESERVE:
+        v = working.get(k)
+        if v in (None, ''):
+            v = committed.get(k)
+        if v not in (None, ''):
+            out[k] = v
     missing = [k for k in ('objectiveId', 'field') if not str(out.get(k) or '').strip()]
     if missing:
         sys.stderr.write(f"WARNING: {os.path.basename(dst)} has no {', '.join(missing)} "
-                         f"after conversion — re-tag it (nothing to preserve from).\n")
+                         f"after conversion — nothing in the working file or git HEAD to preserve; re-tag it.\n")
     open(dst, 'w', encoding='utf-8').write(json.dumps(out, indent=2, ensure_ascii=False))
     print('wrote', dst)
