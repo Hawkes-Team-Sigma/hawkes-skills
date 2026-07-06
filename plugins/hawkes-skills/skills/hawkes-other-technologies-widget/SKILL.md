@@ -75,12 +75,15 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - **Prompt + chip row are pinned** (`flex:0 0 auto`). The **panel area scrolls**
   (`.panels{flex:1; min-height:0; overflow-y:auto}`) so the tabs stay visible and the GT
   frame itself never scrolls.
-- **Top line = the blue answer only.** The visible `.prompt` shows just `<b>label &asymp; res</b>`
-  (rendered blue), NOT the restated question or a "choose a technology" line -- the question is
-  already shown above the widget in the GT lesson, so repeating it wastes the short frame. The
-  full description still lives in the sr-only `<h2>` for screen readers.
-- **Chip row: no "Show:" label, all tools on one line.** Just the tool chips (Excel, Desmos,
-  Minitab, R, Rguroo, SPSS, JMP, Hawkes) with compact `.chip` padding so all eight fit one row.
+- **No visible top line at all.** The prompt/answer/question line is removed entirely -- the
+  question is already shown above the widget in the GT lesson, and the answer sits on each panel's
+  `Result:` line, so a top line just wastes the short frame. The widget starts directly at the
+  chip row. (The full description still lives in the sr-only `<h2>` for screen readers; drop the
+  `.prompt` `<p>` from the template AND `prompt` from the format tuple.)
+- **Chip row: no "Show:" label, all tools on one line, no box.** Just the tool chips (Excel,
+  Desmos, Minitab, R, Rguroo, SPSS, JMP, Hawkes) with compact `.chip` padding so all eight fit one
+  row. The `.bar` is transparent (no grey fill or border) and `#hw-otech` has `background:#fff`, so
+  the widget blends seamlessly into the white GT box (only the white chip pills show).
 - **Prose font is Times New Roman.** `.prompt/.lead/.steps/.result` use
   `"Times New Roman",Times,Georgia,serif` to match the GT lesson body text; the chips and the
   green tool-header badges stay system-ui (they are widget UI, not prose).
