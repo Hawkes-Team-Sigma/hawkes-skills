@@ -40,6 +40,53 @@ If the source material (a screenshot, pasted problem, or AC) already pins the
 scenario and the user just says "build it," still confirm steps + MC/FR if
 ambiguous, but don't stall — a single quick options prompt covers it.
 
+## REQUIRED: objective, field, filename, and save location (QB pipeline)
+
+Every authored question MUST carry this metadata, be named exactly, and be saved
+in the right repo — otherwise it will NOT appear in the QB tracker, the BEG4 New
+TOC, or the Objective Manager. The JSON is the source of truth for all of it.
+
+**1. Objective + ObjectiveID.** Resolve the objective with the
+`hawkes-qb-objectives` skill (reuse an existing objective's code, or mint the
+next-in-series code from the framework). Write BOTH into the JSON — never
+hand-pick a code:
+```
+"objectiveId": "DP-50-U-03",
+"objective": "…the objective wording…",
+```
+The code encodes topic / subtopic / cognitive type, so nothing else needs
+tagging for the objective.
+
+**2. Field (scenario discipline) — REQUIRED.** Set `"field"` to the discipline
+of the scenario: `Education`, `Business`, `Medicine / Pre-Med`, `Public Health`,
+`Finance`, `Engineering`, `Sports`, `Technology`, `Communications / Journalism`,
+`Environmental Science`, `Sociology`, `Biology`, `Political Science`,
+`Agriculture / Food Science`, `Nursing / Allied Health`, `Economics`,
+`Psychology`, `Criminal Justice / Criminology`, `Manufacturing`, etc.
+- An abstract concept question with no real-world scenario → `"field": "General"`.
+- A scenario that rotates disciplines per iteration → `"Mixed (Iterated scenario)"`.
+- Do **NOT** use `Statistics` — abstract items are `General`.
+```
+"field": "Public Health",
+```
+
+**3. Filename — EXACT format.** Name the file exactly
+`BEG_4e_<chapter>_<lesson>_<CODE>.json`, where `<CODE>` is `CQ`, `RD`, or `TB`
+plus a number — e.g. `BEG_4e_5_3_CQ1.json`, `BEG_4e_5_3_RD2.json`,
+`BEG_4e_5_3_TB1.json`. The internal `"name"` uses the dotted form, e.g.
+`"name": "BEG 4e 5.3.CQ1"`. `sync_toc` only adds a TOC row when the name matches
+`BEG 4e <ch>.<les>.(CQ|RD|TB)<n>` — any other naming is invisible to the TOC.
+
+**4. Save location — the STANDALONE repo.** Save to
+`C:\dev\QB-source\BEG4\json writer\Chapter <chapter>` (the standalone QB-source
+checkout, NOT the beg-evaluation submodule) — the publish pipeline runs there.
+If you don't have access to that folder, request folder access before writing.
+
+**5. Publish.** After saving, commit + push, then run the **Publish QB library**
+GitHub Action (manual `workflow_dispatch`). That run harvests the objective into
+the bank, adds the TOC row, fills the Scenario Field from the JSON `field`, links
+the question in the Objective Manager, and rebuilds the tracker.
+
 ## Communication style for this user
 
 Work fast and concise. Show the diff or the fix; explain only when asked. No
@@ -63,6 +110,9 @@ Saving is a four-beat sequence. Skipping the disarm is the #1 cause of 500s:
   `scenario`, `answerType`, `questionStatement`, `_writerMode:
   "nativeSynthesis"`, `variables`, `iterations: []` (empty), `expressions`,
   `visuals`, `steps`.
+- **Plus the QB-pipeline metadata** (source of truth for the tracker / TOC /
+  Objective Manager): `objectiveId`, `objective`, and `field`. See the
+  "REQUIRED: objective, field, filename, and save location" section above.
 - **Every id-typed field must be a real UUID** (`xxxxxxxx-xxxx-xxxx-xxxx-
   xxxxxxxxxxxx`). Made-up strings → **400 Bad Request**. Applies to
   `questionId`, every `variables[N].id`, every `visuals[N].graphId`, every
