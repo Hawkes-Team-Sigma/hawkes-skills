@@ -4,7 +4,7 @@ description: >
   Build the "Other Technologies" tab widget for a Hawkes GT Learn-Screen example — a
   self-contained, GT-frame-sized HTML picker of the non-TI technologies (Excel, Desmos,
   Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions; Excel,
-  Desmos, R, and Minitab also carry a screenshot, base64-inlined for the GT CMS. Use WHENEVER building or
+  Desmos, R, Minitab, and Rguroo also carry a screenshot, base64-inlined for the GT CMS. Use WHENEVER building or
   refreshing the third "Other Technologies" tab (next to Tables and TI-83/84 Plus) for a
   learn-screen example, a technology-instructions tool picker, or the
   Example_X.Y.Z_other_technologies HTML. Triggers: "other technologies tab", "tech picker
@@ -18,7 +18,7 @@ description: >
 A single, self-contained HTML widget for the **"Other Technologies"** tab of a GT
 Learn-Screen example (the third tab beside **Tables** and **TI-83/84 Plus**). It is a
 flat technology **picker**: a "Show:" chip row of the non-TI tools; each chip opens a
-panel with step-by-step instructions. **The Excel, Desmos, R, and Minitab panels also show a
+panel with step-by-step instructions. **The Excel, Desmos, R, Minitab, and Rguroo panels also show a
 screenshot** — every other tool is instructions only.
 
 Sibling skill: `hawkes-interactive-html` (general learn-screen interactives + QR). Use
@@ -32,8 +32,8 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - Syntax tools (Excel, Desmos, R) carry authoritative copy-ready syntax.
 - Menu-path tools (Minitab, Rguroo, SPSS, JMP, Hawkes) are menu breadcrumbs + a short
   "how" — **verify these against the official Hawkes step pages** before shipping.
-- **Screenshot rule: Excel, Desmos, R, and Minitab.** Those panels show a screenshot below
-  their steps; every other tool (Rguroo, SPSS, JMP, Hawkes) is step-by-step
+- **Screenshot rule: Excel, Desmos, R, Minitab, and Rguroo.** Those panels show a screenshot
+  below their steps; every other tool (SPSS, JMP, Hawkes) is step-by-step
   instructions only — no screenshot, no mock SVG, no PNG slot.
 - **Minitab shows the REAL web dialog + output, behind a Dialog/Output toggle.** The Minitab
   panel carries two live screenshots switched by a small "Dialog / Output" toggle: the filled
@@ -49,6 +49,15 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   The panel text then states the combine: between = `P(upper) - P(lower)`; tails =
   `P(lower) + (1 - P(upper))`. This is Minitab's own documented method (the support.minitab.com
   CDF example does exactly this with a two-value column).
+- **Rguroo ALSO shows the REAL dialog + output, behind the same Dialog/Output toggle.** The
+  Rguroo panel carries two live screenshots switched by the same "Dialog / Output" toggle: the
+  filled **Probability Calculator** input panel (distribution + params + region + value) and the
+  resulting shaded normal curve or discrete bar chart. Captured LIVE from Rguroo web
+  (app.rguroo.com) by `_build/rguroo_capture.py`, which drives the app through its OWN
+  SmartClient objects (the `isc` API) rather than clicking pixels (see "Regenerating captures").
+  Rguroo covers Normal (ch6/ch7, the **Continuous** calculator) AND the discrete distributions
+  binomial / Poisson / hypergeometric (ch5, the **Discrete** calculator). Was instructions-only
+  before; now it is a full dialog+output tool like Minitab.
 - **Desmos instructions source — don't write from scratch.** Pull the Desmos panel's
   syntax + steps from the verified Function Finder content: `syn.ds` (copy syntax),
   `STEPS.ds` (numbered steps), and `DS_LINK` (official Desmos help link) inside
@@ -67,16 +76,18 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   (`.panels{flex:1; min-height:0; overflow-y:auto}`) so the tabs stay visible and the GT
   frame itself never scrolls.
 - Each panel is **stacked**: instructions on top (`.steps-col`); the Excel panel adds a
-  screenshot centered below (`.shot`). The Excel, Desmos, R, and Minitab panels carry the
-  `.shot` block; the remaining panels (Rguroo, SPSS, JMP, Hawkes) omit it and are
+  screenshot centered below (`.shot`). The Excel, Desmos, R, Minitab, and Rguroo panels carry the
+  `.shot` block; the remaining panels (SPSS, JMP, Hawkes) omit it and are
   instructions only. (Side-by-side squished the text; a height-capped stack shrank
   the image — stacked + scroll is the answer.)
-- **Minitab's screenshot is a Dialog/Output toggle.** Its two captures sit in a `.mtwrap`
-  with a `.mttoggle` pill row (`.mttab` buttons `data-mt="dlg"|"out"`) that shows/hides the
-  two `.shot.mtview` images (`data-mtview`). JS toggles display + `aria-selected` and calls
-  `postHeight()`. The toggle CSS lives in the shared `style_block.css` (`.mttoggle/.mttab/
-  .mtview`), so ch5/ch6/ch7 all pick it up. Two tall images in one frame got cut — the toggle
-  is why (one image visible at a time).
+- **Minitab's AND Rguroo's screenshots are a Dialog/Output toggle.** Each tool's two captures
+  sit in a `.mtwrap` with a `.mttoggle` pill row (`.mttab` buttons `data-mt="dlg"|"out"`) that
+  shows/hides the two `.shot.mtview` images (`data-mtview`). JS toggles display + `aria-selected`
+  and calls `postHeight()`. The toggle CSS lives in the shared `style_block.css`
+  (`.mttoggle/.mttab/.mtview`), so ch5/ch6/ch7 all pick it up — and Rguroo reuses the exact same
+  classes/markup as Minitab, so the one toggle script drives both panels independently
+  (each `.mttab` scopes to its own `.mtwrap` via `closest`). Two tall images in one frame got
+  cut — the toggle is why (one image visible at a time).
 - Screenshot display: `img{max-width:520px; width:100%; margin:0 auto}` — "big but not
   extreme."
 - Keep the `postMessage` `hw-resize` (helps a Custom-HTML/iframe embed that listens) but
@@ -84,11 +95,11 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 
 ## Screenshots (the part that bites)
 
-- **Excel, Desmos, R, and Minitab carry screenshots.** The widget ships four captures —
+- **Excel, Desmos, R, Minitab, and Rguroo carry screenshots.** The widget ships
   `Example_X.Y.Z_xl.png` (Excel), `Example_X.Y.Z_ds.gif` (Desmos, an animated GIF),
-  `Example_X.Y.Z_r.png` (R), and `Example_X.Y.Z_mt.png` (Minitab). No other tool gets a
-  capture. Until a real capture exists, a
-  drawn mock stands in (see `scripts/other_technologies_mock_screenshots.py`).
+  `Example_X.Y.Z_r.png` (R), and — for Minitab and Rguroo — a `_dialog.png` + `_output.png`
+  pair (plus a combined `<slug>.png`). SPSS/JMP/Hawkes get no capture. Until a real capture
+  exists, a drawn mock stands in (see `scripts/other_technologies_mock_screenshots.py`).
 - **Regenerating captures (content repo).** Excel/R/Desmos each have an OFFLINE generator +
   per-chapter CSV under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`),
   `r_console_shots.py` (`r_ch<NN>.csv`), `desmos_func_shots.py` (`desmos_ch<NN>.csv`). Rerun a
@@ -104,6 +115,27 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   captures, then **rebuilds the widgets ON THAT MACHINE** — the Linux sandbox truncates large
   PNGs on read, so the base64 must be baked on Windows. The old `minitab_shots.py`
   reconstruction renderer is kept only as an offline fallback.
+- **Rguroo is a LIVE capture driven through the SmartClient `isc` API — NOT pixel-clicking.**
+  `_build/rguroo_capture.py` (Playwright, persistent `.rguroo_profile/` login) reads
+  `rguroo_capture_ch<NN>.csv`. Rguroo's app has auto-generated, per-load element ids, so
+  clicking fields (or coordinates) is hopeless; instead the script finds each `DynamicForm`
+  by its **stable internal field name** and sets values through the app's own objects, firing
+  each item's `changed` handler: `IValProp` (mode cdf/inversecdf), `IDist`
+  (`norm`/`binom`/`pois`/`hyper`), `IParam1`/`IParam2`/`IParam3` (Mean/SD; or n/p; or mean
+  lambda; or Success/Failures/Draws), `IType` (`Below`/`Above`/`Between`/`Outside`; `Equal`
+  for a discrete pmf), `IValue1`/`IValue2`, `Include1`/`Include2` (discrete inclusive toggle:
+  `Below`+Include = `<=`, `Above` without Include = `>`), `BGraph`. It captures the **DIALOG**
+  by showing the input panel (native-click the toolbar's `basics2` ImgButton) and
+  `page.screenshot`-cropping a clip measured live from the fields' bounding boxes, and the
+  **OUTPUT** by clicking the Preview `ToolStripButton` and downloading the server PNG at
+  `<img class="reportImage">` inside the calculator iframe. Writes `<slug>_dialog.png`,
+  `<slug>_output.png`, `<slug>.png` into `rguroo_shots/`. Two robustness rules are baked in:
+  (1) the dialog shot is taken **after** Preview so the result box shows THIS example's answer
+  (not `0`/stale); (2) it retries if the first dialog frame comes back blank. Runs on Windows
+  via `Capture Rguroo Ch<NN> (double-click me).bat` — sign in, open ONE Probability Calculator
+  (**Continuous** for normal ch6/ch7; **Discrete** for ch5), and it captures every example then
+  rebuilds. CSV columns: continuous = `slug,mode,region,mean,sd,value,value2`; discrete =
+  `slug,dist,param1,param2,param3,region,value,include1`.
 - **Minitab web selectors (verified live), for whoever maintains the capture:** the dialog
   lives inside `iframe[src*="mssdialogs"]`; fields are `#formOfInput` ("A single value" /
   "A column of values"), `#form-view` (distribution), `#mean`, `#standardDeviation`,
@@ -179,9 +211,9 @@ the identical pattern every time:
 1. `Example_X.Y.Z_other_technologies_v2.html` — external-image version for local editing.
 2. `Example_X.Y.Z_other_technologies_inline.html` — GT upload (images base64-inlined).
 3. `Example_X.Y.Z_xl.png` (Excel) and `Example_X.Y.Z_r.png` (R) plus `Example_X.Y.Z_ds.gif`
-   (Desmos). Minitab ships TWO captures behind the Dialog/Output toggle — `<slug>_dialog.png`
-   and `<slug>_output.png` (plus a combined `<slug>.png`) — produced by `minitab_capture.py`.
-   Rguroo/SPSS/JMP/Hawkes get no capture.
+   (Desmos). Minitab AND Rguroo each ship TWO captures behind the Dialog/Output toggle —
+   `<slug>_dialog.png` and `<slug>_output.png` (plus a combined `<slug>.png`) — produced by
+   `minitab_capture.py` and `rguroo_capture.py` respectively. SPSS/JMP/Hawkes get no capture.
 
 ## Scripts
 
@@ -193,8 +225,11 @@ the identical pattern every time:
 - **Content-repo build pipeline (the operative one).** In `beg-evaluation`,
   `.../Other_Technologies/_build/build_ch<NN>_otech.py` is the builder actually used per
   chapter: it reads the per-tool shot folders (`excel_shots/`, `desmos_shots/`, `r_shots/`,
-  `minitab_shots/`) and base64-inlines them into the widgets. The per-tool shot generators +
-  CSVs (see Screenshots) regenerate those folders. The `other_technologies_widget_generator.py`
+  `minitab_shots/`, `rguroo_shots/`) and base64-inlines them into the widgets. The per-tool
+  shot generators + CSVs (see Screenshots) regenerate those folders. The Rguroo panel branch in
+  `build_ch<NN>_otech.py` renders the Dialog/Output toggle when both `<slug>_dialog.png` and
+  `<slug>_output.png` exist, a single image if only `<slug>.png` is present, else
+  instructions-only. The `other_technologies_widget_generator.py`
   here is the skill's standalone reference builder — keep the two in sync when tools change.
 
 See `references/Example_6.4.1_other_technologies.example.html` for a worked build
