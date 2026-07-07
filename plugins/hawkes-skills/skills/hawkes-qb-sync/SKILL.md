@@ -9,7 +9,7 @@ description: >
   Collector v4.12, the "⚡ Scrape current → Writer (B)" button, "🐛 Dump QB model",
   scrape_to_writer, json_to_iteration, regenerating an iteration .xlsx, the QB
   writer library page, question status (To do / In progress / SME review /
-  Approved (needs sync) / Done), why the repo JSON is stale after an SME edited a
+  Edits needed / Approved (needs sync) / Done), why the repo JSON is stale after an SME edited a
   question in QB, or extending the scraper to a question type (frPattern,
   multipleTextBoxes, per-step Step-By-Step, graphing). This is the POST-APPROVAL
   sync side — distinct from hawkes-qb-authoring (building new questions) and
@@ -143,19 +143,33 @@ any repo file. Match by the question **name/slot** (e.g. `BEG 4e 1.1.CQ3` →
 
 ## Status pipeline (the /qb-writer/ library)
 
-Statuses: `To do · In progress · SME review · Approved (needs sync) · Done`.
+Statuses: `To do · In progress · SME review · Edits needed · Approved (needs sync) · Done`.
 
 | Stage | Status | Set by |
 |---|---|---|
 | Build / AI review / fix | **In progress** | automatic default (not-yet-synced file) |
 | Ready for SME | **SME review** | user (manual) |
+| SME reviewed, wants changes | **Edits needed** | user/SME (manual) |
 | SME approved, repo not refreshed | **Approved (needs sync)** | user (manual) |
 | Synced back into repo | **Done** | automatic — a file with `_editUrl` shows Done |
 
 The page (`build_library.py`) detects `_editUrl` in each JSON to set the default:
 synced → **Done**, else → **In progress** (synced overrides a manual status).
-Status is saved in the browser (`localStorage` key `qbLibStatus`), so it is
-per-browser; the page self-heals unknown/renamed saved values.
+
+**Status + notes are shared team-wide, not per-browser.** The page reads/writes a
+server store via `GET`/`POST /api/statuses` (see `loadStatuses`/`postStatus`/
+`wireNotes` in the generated `index.html`), each record carrying `status`, `notes`,
+`updatedBy`, and `updatedAt`. So when an SME sets a status (e.g. **Edits needed**)
+or leaves a note, everyone sees it on their next page load/refresh — there is no
+live push, so it updates on refresh, not instantly. The store is the source of
+truth; the baked-in defaults only show until it loads. (Older builds used a
+per-browser `localStorage` key `qbLibStatus` — that is no longer how it works.)
+
+To add or reorder a status, edit the `STATUSES` list in `build_library.py` and its
+matching CSS/JS touchpoints: the `--<name>` color var, `.sumpill.s-<name>`, the two
+`li.row[data-status="…"]` rules (select border + box-shadow), the bulk-set
+`<option>`, the filter `.chip[data-f="…"]`, and the `cls` map in `updateSummary()`.
+Then rebuild (`python3 build_library.py`) and push so the Action redeploys.
 
 ## Publishing — AUTOMATED via GitHub Action (preferred)
 
