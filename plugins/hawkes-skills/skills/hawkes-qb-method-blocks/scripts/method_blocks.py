@@ -287,3 +287,127 @@ def tech_tabs(suf, op, table_inner, vals, title=None):
             S, S, k, S, _LABELS[k], _menucard(bg, header, chips, desc.format(**vals), spec["footer"].format(**vals)))
     head = '<div style="background:#1f4e78;color:#fff;font-weight:600;padding:8px 14px;border-top-left-radius:10px;border-top-right-radius:10px;">%s</div>' % title
     return css + '<div class="mp-%s">%s%s%s<div class="pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
+
+
+# ============================================================================
+# Binomial method blocks + table/technology answer validation  (house standard)
+# ----------------------------------------------------------------------------
+# The TABLE method reads an ALREADY-ROUNDED cumulative value and subtracts, so
+# its 4-dp answer can differ from TECHNOLOGY (which rounds the full-precision
+# result) by 0.0001 in the last place. Therefore, for every binomial cumulative
+# FR answer you MUST:
+#   1. attach TABLE_TECH_TOLERANCE to the FR step's `metadata` (accepts both), and
+#   2. show BOTH rounded answers in the Solution (table value in the Table tab,
+#      technology value in the tool cards) plus a one-line note.
+# Use binom_table_tech() to compute both answers + the tolerance metadata, and
+# drive the widget with tech_tabs() using op 'binomial-upper' | 'binomial-atleast'
+# | 'binomial-equal'. Build the Table tab from cum_binom_table().
+# ============================================================================
+import math as _math
+TABLE_TECH_TOLERANCE = {"Tolerance": "0.0001", "DecimalAccuracy": "4"}
+
+def _bpmf(k, n, p): return _math.comb(n, k) * p**k * (1 - p)**(n - k)
+def _bcdf(x, n, p): return sum(_bpmf(k, n, p) for k in range(0, int(x) + 1))
+def _r4f(v): return round(v + 1e-12, 4)
+def _s4(v): return "%.4f" % _r4f(v)
+
+def binom_table_tech(n, p, event, k):
+    """Validate a binomial cumulative FR answer for BOTH methods.
+    event: 'upper' -> P(X>k) | 'atleast' -> P(X>=k) | 'atmost' -> P(X<=k) |
+           'equal' -> P(X=k). Returns a dict:
+      ans_tech   : full-precision technology value, rounded 4 dp (store as the answer)
+      ans_table  : value obtained from the already-rounded table, 4 dp (also accepted)
+      cdf_table  : the rounded cumulative value the student reads from the table
+      cdf_arg    : the x looked up in the table (k, k-1, or k)
+      tolerance  : {"Tolerance":"0.0001","DecimalAccuracy":"4"} -> FR step metadata
+    ans_tech and ans_table can differ by 0.0001; the tolerance accepts both."""
+    T = dict(TABLE_TECH_TOLERANCE)
+    if event in ("upper", "atleast", "atmost"):
+        arg = k if event != "atleast" else k - 1
+        ct = _r4f(_bcdf(arg, n, p))
+        if event == "atmost":
+            return dict(ans_tech="%.4f" % ct, ans_table="%.4f" % ct,
+                        cdf_table="%.4f" % ct, cdf_arg=str(arg), tolerance=T)
+        return dict(ans_tech=_s4(1 - _bcdf(arg, n, p)), ans_table=_s4(1 - ct),
+                    cdf_table="%.4f" % ct, cdf_arg=str(arg), tolerance=T)
+    if event == "equal":
+        hi = _r4f(_bcdf(k, n, p)); lo = _r4f(_bcdf(k - 1, n, p))
+        return dict(ans_tech=_s4(_bpmf(k, n, p)), ans_table=_s4(hi - lo),
+                    cdf_table="%.4f" % hi, cdf_arg=str(k), tolerance=T)
+    raise ValueError("event must be upper/atleast/atmost/equal, got %r" % event)
+
+def cum_binom_table(n, p_used, x_look, pcols, caption):
+    """Excerpt of the cumulative binomial table for this n: rows x=0..n, columns
+    pcols (the cumulative P(X<=x)). Pre-highlighted for the Solution: the p_used
+    column and x_look row teal, their intersection yellow. Bake into a variable
+    column and inject via @Variable in the Solution only."""
+    TEAL = "background:#d4efe6"; YEL = "background:#fff3b0;font-weight:700"
+    th = '<th scope="col">x</th>' + ''.join(
+        ('<th scope="col" style="%s">%.2f</th>' % (TEAL, pc)) if abs(pc - p_used) < 1e-9
+        else ('<th scope="col">%.2f</th>' % pc) for pc in pcols)
+    body = ""
+    for x in range(0, n + 1):
+        rhl = (x == x_look)
+        cells = '<th scope="row"%s>%d</th>' % ((' style="%s"' % TEAL) if rhl else "", x)
+        for pc in pcols:
+            v = _s4(_bcdf(x, n, pc)); chl = abs(pc - p_used) < 1e-9
+            st = YEL if (rhl and chl) else (TEAL if (rhl or chl) else "")
+            cells += '<td%s>%s</td>' % ((' style="%s"' % st) if st else "", v)
+        body += "<tr>%s</tr>" % cells
+    return ('<table class="data-table" summary="Cumulative binomial probabilities '
+            'P(X at most x) for n=%d; rows x=0..%d, columns are p; highlighted cell is '
+            'the looked-up value."><caption>%s</caption><thead><tr>%s</tr></thead>'
+            '<tbody>%s</tbody></table>' % (n, n, caption, th, body))
+
+# --- binomial ops for tech_tabs() (same 9-tool widget as the normal ops) -----
+TAB_OPS["binomial-upper"] = {          # P(X>x) = 1 - P(X<=x); vals: n,p,x,res
+    "title": "Find the Probability", "footer": "This gives P(X &gt; {x}) = <b>{res}</b>.",
+    "syntax": [("ti", "TI-84 Plus &middot; DISTR", "#3a3a3c", "1 - binomcdf", "({n}, {p}, {x})"),
+               ("xl", "Excel &middot; Function", "#217346", "=1 - BINOM.DIST", "({x}, {n}, {p}, TRUE)"),
+               ("ds", "Desmos &middot; distribution", "#2f9e44", "1 - binomialdist", "({n}, {p}).cdf({x})"),
+               ("r", "R &middot; console", "#276DC3", "1 - pbinom", "({x}, {n}, {p})")],
+    "menus": [("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Binomial&hellip;"],
+               "Choose <b>Cumulative probability</b>, trials <b>{n}</b>, event probability <b>{p}</b>; enter <b>{x}</b> as the Input constant, then subtract from 1."),
+              ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Discrete", "Binomial"],
+               "Set trials <b>{n}</b>, success probability <b>{p}</b>; read the probability for X &gt; {x}."),
+              ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
+               'Use <span style="font-family:Consolas,monospace;">1 - CDF.BINOM({x}, {n}, {p})</span>.'),
+              ("jmp", "JMP &middot; formula", "#e36c0a", ["Cols", "New Formula Column", "Probability"],
+               'Use <span style="font-family:Consolas,monospace;">1 - Binomial Distribution({p}, {n}, {x})</span>.'),
+              ("hk", "Hawkes &middot; menu", "#b8121b", ["Discrete Distributions", "Binomial"],
+               "Enter trials <b>{n}</b>, success probability <b>{p}</b>; take cumulative P(X &le; {x}) and subtract from 1.")],
+}
+TAB_OPS["binomial-atleast"] = {        # P(X>=m) = 1 - P(X<=m-1); vals: n,p,xm1,m,res
+    "title": "Find the Probability", "footer": "This gives P(X &ge; {m}) = <b>{res}</b>.",
+    "syntax": [("ti", "TI-84 Plus &middot; DISTR", "#3a3a3c", "1 - binomcdf", "({n}, {p}, {xm1})"),
+               ("xl", "Excel &middot; Function", "#217346", "=1 - BINOM.DIST", "({xm1}, {n}, {p}, TRUE)"),
+               ("ds", "Desmos &middot; distribution", "#2f9e44", "1 - binomialdist", "({n}, {p}).cdf({xm1})"),
+               ("r", "R &middot; console", "#276DC3", "1 - pbinom", "({xm1}, {n}, {p})")],
+    "menus": [("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Binomial&hellip;"],
+               "Choose <b>Cumulative probability</b>, trials <b>{n}</b>, event probability <b>{p}</b>; enter <b>{xm1}</b> as the Input constant, then subtract from 1."),
+              ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Discrete", "Binomial"],
+               "Set trials <b>{n}</b>, success probability <b>{p}</b>; read the probability for X &ge; {m}."),
+              ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
+               'Use <span style="font-family:Consolas,monospace;">1 - CDF.BINOM({xm1}, {n}, {p})</span>.'),
+              ("jmp", "JMP &middot; formula", "#e36c0a", ["Cols", "New Formula Column", "Probability"],
+               'Use <span style="font-family:Consolas,monospace;">1 - Binomial Distribution({p}, {n}, {xm1})</span>.'),
+              ("hk", "Hawkes &middot; menu", "#b8121b", ["Discrete Distributions", "Binomial"],
+               "Enter trials <b>{n}</b>, success probability <b>{p}</b>; take cumulative P(X &le; {xm1}) and subtract from 1.")],
+}
+TAB_OPS["binomial-equal"] = {          # P(X=x); vals: n,p,x,res
+    "title": "Find the Probability", "footer": "This gives P(X = {x}) = <b>{res}</b>.",
+    "syntax": [("ti", "TI-84 Plus &middot; DISTR", "#3a3a3c", "binompdf", "({n}, {p}, {x})"),
+               ("xl", "Excel &middot; Function", "#217346", "=BINOM.DIST", "({x}, {n}, {p}, FALSE)"),
+               ("ds", "Desmos &middot; distribution", "#2f9e44", "binomialdist", "({n}, {p}).pdf({x})"),
+               ("r", "R &middot; console", "#276DC3", "dbinom", "({x}, {n}, {p})")],
+    "menus": [("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Binomial&hellip;"],
+               "Choose <b>Probability</b>, trials <b>{n}</b>, event probability <b>{p}</b>; enter <b>{x}</b> as the Input constant."),
+              ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Discrete", "Binomial"],
+               "Set trials <b>{n}</b>, success probability <b>{p}</b>; read the probability for X = {x}."),
+              ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
+               'Use <span style="font-family:Consolas,monospace;">PDF.BINOM({x}, {n}, {p})</span>.'),
+              ("jmp", "JMP &middot; formula", "#e36c0a", ["Cols", "New Formula Column", "Probability"],
+               'Use <span style="font-family:Consolas,monospace;">Binomial Probability({p}, {n}, {x})</span>.'),
+              ("hk", "Hawkes &middot; menu", "#b8121b", ["Discrete Distributions", "Binomial"],
+               "Enter trials <b>{n}</b>, success probability <b>{p}</b>; read P(X = {x}).")],
+}

@@ -1,5 +1,5 @@
 {
- "count": 603,
+ "count": 611,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -542,7 +542,7 @@
   },
   {
    "objective": "Determine key differences between independent and dependent samples and their implications for variance estimation",
-   "objectiveId": "CE-40-R-01",
+   "objectiveId": "CE-30-R-02",
    "unit": "CE",
    "topic": "Comparative Estimation",
    "subtopic": "Confidence Intervals for Two Independent Means",
@@ -773,8 +773,8 @@
   },
   {
    "objective": "Construct a confidence interval for two population proportions",
-   "objectiveId": "CE-50-A-04",
-   "unit": "CE",
+   "objectiveId": "CH-20-A-01",
+   "unit": "CH",
    "topic": "Comparative Hypothesis Testing",
    "subtopic": "Two-Sample Hypothesis Tests (Proportions)",
    "cognitiveType": "Application",
@@ -2356,6 +2356,17 @@
    "source": "seed"
   },
   {
+   "objective": "Apply the binomial mean and standard deviation to determine a usual range and classify an outcome",
+   "objectiveId": "DP-40-R-08",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate and compare expected values of discrete random variables to make a decision",
    "objectiveId": "DP-30-R-01",
    "unit": "DP",
@@ -2548,6 +2559,50 @@
    "unit": "DP",
    "topic": "Discrete Probability Models",
    "subtopic": "Validity and Construction of Discrete Probability Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare two binomial distributions and determine how the success probability affects the distribution",
+   "objectiveId": "DP-40-R-07",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Construct a binomial probability distribution and evaluate a claim based on a computed probability",
+   "objectiveId": "DP-40-R-06",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Critique a claim about a binomial expected value and distinguish it from the probability of an exact outcome",
+   "objectiveId": "DP-40-R-04",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Critique a conclusion drawn from a binomial probability and assess the limitations of a small sample",
+   "objectiveId": "DP-40-R-05",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
@@ -2768,6 +2823,39 @@
    "unit": "DP",
    "topic": "Discrete Probability Models",
    "subtopic": "Validity and Construction of Discrete Probability Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a Poisson probability in the context of a scenario",
+   "objectiveId": "DP-50-U-03",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Poisson Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a binomial probability in the context of a scenario",
+   "objectiveId": "DP-40-U-06",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a completed binomial probability distribution table to answer questions about likely outcomes",
+   "objectiveId": "DP-40-U-07",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
@@ -3325,8 +3413,8 @@
   },
   {
    "objective": "Interpret a confidence interval for the difference between two population means",
-   "objectiveId": "CE-30-U-04",
-   "unit": "CE",
+   "objectiveId": "EP-20-U-01",
+   "unit": "EP",
    "topic": "Estimation of Population Parameters",
    "subtopic": "Confidence Intervals for Variance and Standard Deviation",
    "cognitiveType": "Understanding",
@@ -5979,7 +6067,7 @@
    "objectiveId": "SM-50-A-02",
    "unit": "SM",
    "topic": "Statistical Modeling and Inference",
-   "subtopic": "Regression Inference",
+   "subtopic": "Multiple Regression",
    "cognitiveType": "Application",
    "gaise": "Interpret results",
    "questionType": "Application",
@@ -6009,7 +6097,7 @@
   },
   {
    "objective": "Assess claims about predictor usefulness in a multiple regression model",
-   "objectiveId": "SM-50-R-03",
+   "objectiveId": "SM-40-R-06",
    "unit": "SM",
    "topic": "Statistical Modeling and Inference",
    "subtopic": "Regression Inference",
@@ -6383,7 +6471,7 @@
   },
   {
    "objective": "Distinguish between interpretations from simple regression and multiple regression models",
-   "objectiveId": "SM-50-U-02",
+   "objectiveId": "SM-40-U-08",
    "unit": "SM",
    "topic": "Statistical Modeling and Inference",
    "subtopic": "Regression Inference",
@@ -6515,7 +6603,7 @@
   },
   {
    "objective": "Interpret adjusted R² in the context of adding explanatory variables",
-   "objectiveId": "SM-50-U-03",
+   "objectiveId": "SM-40-U-09",
    "unit": "SM",
    "topic": "Statistical Modeling and Inference",
    "subtopic": "Regression Inference",
@@ -6581,7 +6669,7 @@
   },
   {
    "objective": "Interpret the result of the overall F‑test in a multiple regression model",
-   "objectiveId": "SM-50-U-04",
+   "objectiveId": "SM-40-U-10",
    "unit": "SM",
    "topic": "Statistical Modeling and Inference",
    "subtopic": "Regression Inference",

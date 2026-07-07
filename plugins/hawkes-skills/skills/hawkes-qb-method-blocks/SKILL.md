@@ -257,3 +257,41 @@ z-arg/result conventions, and worked Solution vs SBS examples.
 - Question JSON -> `.../json writer/Chapter N/`, named like
   `BEG_4e_<section>_RD_<desc>.json`; keep a preview HTML alongside.
 - Validate with both `validate_format_b.py` scripts (0 errors) before delivery.
+
+## Binomial method blocks + table/technology answer tolerance (REQUIRED)
+
+Binomial cumulative questions now use `tech_tabs()` with a binomial op, the same
+9-tool widget as the normal ops. Ops available in `method_blocks.py`:
+
+- `binomial-upper`   → P(X > x) = 1 − P(X ≤ x)   · vals: `{n, p, x, res}`
+- `binomial-atleast` → P(X ≥ m) = 1 − P(X ≤ m−1) · vals: `{n, p, xm1, m, res}`
+- `binomial-equal`   → P(X = x)                   · vals: `{n, p, x, res}`
+
+Build the **Table** tab from `cum_binom_table(n, p_used, x_look, pcols, caption)`
+(cumulative P(X ≤ x), the looked-up cell pre-highlighted).
+
+**The table answer can differ from technology by 0.0001** — the table method reads
+an already-rounded cumulative value and subtracts, while technology rounds the
+full-precision result. So for EVERY binomial cumulative FR answer you MUST:
+
+1. Call `binom_table_tech(n, p, event, k)` to get both rounded answers plus the
+   tolerance metadata:
+   ```python
+   v = binom_table_tech(n, p, "upper", seats)
+   # v["ans_tech"], v["ans_table"], v["cdf_table"], v["cdf_arg"], v["tolerance"]
+   ```
+2. Store `ans_tech` as the FR answer value, and attach `v["tolerance"]`
+   (== `TABLE_TECH_TOLERANCE` = `{"Tolerance":"0.0001","DecimalAccuracy":"4"}`) to
+   the FR **step**'s `metadata`, so a student who used the table (`ans_table`) and
+   one who used technology (`ans_tech`) BOTH get full credit.
+3. In the Solution, show each method's own rounded result — the table-derived
+   answer (`1 − cdf_table = ans_table`) inside the Table tab read-off, and the
+   technology value (`ans_tech`) in the tool cards — plus a one-line note that the
+   two can differ by 0.0001 and either is accepted.
+4. Guard: reject any iteration where a distractor lands within the tolerance of the
+   correct answer (this also catches degenerate setups, e.g. an "all show up"
+   distractor that equals P(X > n−1)).
+
+This validation is not optional — a binomial cumulative FR answer without the
+tolerance will mark a correct table-read answer wrong whenever the two methods'
+last digit differs.
