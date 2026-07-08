@@ -62,7 +62,15 @@ the percentage/area the student must find).
 ### 8. Content rules
 - **Verify real data** against the cited source; values must match exactly.
   Source line italic (`<em>`) at the **bottom** of the stem.
-- **Balanced answer lengths** — the correct answer is NOT the longest.
+- **Balanced answer lengths & non-obvious correct answer** — the correct
+  answer (CA) and all distractors must be **about the same length** (within a
+  few words); the CA must **never be the longest** or the most detailed. Do
+  NOT pack the CA with extra justification, numbers, or hedging that gives it
+  away — keep it a concise assertion and move any supporting figures/derivation
+  into the Solution. Every distractor must be a **plausible** wrong choice that
+  reflects a real misconception a student could hold (not a throwaway or an
+  obviously-absurd option). This is a recurring rule — apply it to every
+  multiple-choice item, including each step of a multi-step question.
 - **No giveaways in the stem** — don't state the classification being tested;
   put any leading term in the answer, not the stem.
 - **Diverse names** (Aisha, Mateo, Priya, Kwame, Mei, Diego, Fatima, Arjun,
@@ -92,8 +100,8 @@ others (e.g. NOT "Manufacturing", NOT "Health Science", NOT "Sports/Health").
 
 Business / Management; Economics; Finance; Psychology; Sociology;
 Political Science; Biology; Public Health; Nursing / Allied Health; Engineering;
-Computer Science; Data Science / Analytics; Education; Environmental Science;
-Agriculture / Food Science; Communications / Journalism;
+Computer Science; Data Science / Analytics; Technology; Education;
+Environmental Science; Agriculture / Food Science; Communications / Journalism;
 Criminal Justice / Criminology; Medicine / Pre-Med; General;
 Mixed (Iterated scenario); Sports.
 
