@@ -15,6 +15,12 @@ v2.11 extension and saves in the Hawkes QB editor without 400/500 errors.
 > `BEG/BEG4/docs/Desmos_Technology_Instructions.docx` and the data in
 > `BEG/BEG4/tools/BEG_Function_Finder.html`. Don't hand-write Desmos instructions.
 
+> For the **answer VALUE of a calculation question** -- what each of the 9
+> technologies actually computes, the FR `Tolerance` / `DecimalAccuracy` (2-4 dp)
+> so every technology and table variant is accepted with no distractor collision,
+> and two 100%-credit answers when a by-hand method and technology diverge (e.g.
+> the 11.2 degrees of freedom) -- use the `hawkes-qb-tech-answers` skill.
+
 ## Before building: intake
 
 Before generating a question, confirm these four things. If the user already

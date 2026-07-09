@@ -31,6 +31,16 @@ cards (`tech_cards`) are legacy, kept only for questions that still want
 value-filled cards. The section header reads **"Technology Instructions"** (not
 "external technology software").
 
+> **Answer VALUE, tolerance & decimals live in `hawkes-qb-tech-answers`.** This
+> skill owns the *instructions* block (table / Technology Instructions). For the
+> ANSWER VALUE of a calculation question -- the real number each of the 9
+> technologies produces, the FR `Tolerance` / `DecimalAccuracy` (2-4 dp) that
+> accepts every technology and table variant with no distractor collision, and the
+> TWO 100%-credit answers when a by-hand method and technology diverge (e.g. the
+> 11.2 degrees of freedom) -- use `hawkes-qb-tech-answers` and its `tech_answers.py`
+> engine. The binomial table/tech 0.0001 tolerance below is the same idea,
+> generalized there.
+
 ## Step 0 — ALWAYS ask which tool(s)
 
 Before writing any method block, ask the author with tappable options:

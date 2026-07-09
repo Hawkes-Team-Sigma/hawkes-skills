@@ -1,0 +1,205 @@
+---
+name: hawkes-qb-tech-answers
+description: >
+  Guarantee calculation accuracy for a Hawkes QB question across all 9 solution
+  technologies (TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS, JMP, Hawkes).
+  ALWAYS use this when a BEG/DBS/CLC question's answer comes from a formula /
+  function and must be accepted no matter which tool (or by-hand table) the student
+  used. It (1) ACTUALLY COMPUTES the answer as each technology produces it -- not a
+  screenshot, the real number from each tool's own algorithm; (2) sets the FR
+  Tolerance + DecimalAccuracy so every technology variant and the table read-off are
+  accepted for ALL iterations with NO collision between the correct answer and a
+  distractor; (3) when a by-hand / table method diverges materially from technology
+  (e.g. the two-sample-t degrees of freedom in 11.2), emits TWO free-response
+  answers both at credit 100 so either route is accepted; (4) recommends the decimal
+  places (2-4). Triggers: technology answer, tolerance, decimal accuracy / places,
+  percentile method differs, Excel PERCENTILE, degrees of freedom 11.2, Welch df,
+  table vs technology, 0.0001 difference, accept all iterations, no collision with
+  distractor, dual correct answer, two 100% answers, which technology, verify the
+  answer, the 55 functions, function finder, method block answer value.
+---
+
+# Hawkes QB Tech Answers -- accuracy & tolerance across the 9 technologies
+
+Use this WITH `hawkes-qb-authoring` (which owns the Format B JSON) and
+`hawkes-qb-method-blocks` (which owns the *instructions* block). This skill owns one
+thing and owns it completely: **the answer VALUE of a calculation question, and the
+Tolerance / DecimalAccuracy / dual-answer settings that make it correct for every
+technology and every iteration.**
+
+The nine technologies, in house order:
+**TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS, JMP, Hawkes.**
+
+There are **55 functions** mapped to topics in the BEG Function Finder
+(`BEG/BEG4/tools/BEG_Function_Finder.html`). The full catalog, the copy-ready
+Excel/R/Desmos syntax, and the operations where tools numerically diverge are in the
+bundled references -- read them, don't reconstruct from memory.
+
+## The rule (non-negotiable)
+
+For EVERY question whose answer is produced by one of the 55 functions:
+
+1. **Compute the answer in each technology for real.** Do the actual math with each
+   tool's own algorithm -- never eyeball a screenshot, never assume all nine agree.
+   Use `scripts/tech_answers.py`. Most distribution lookups (normal, binomial, t,
+   chi-square, inverse-normal) agree to full float precision across all nine tools;
+   the ones that genuinely split are catalogued in `references/METHOD_DIFFERENCES.md`
+   (percentile/quartile, two-sample-t df, sample vs population SD).
+2. **Set Tolerance + DecimalAccuracy from the actual spread**, on the FR **step**'s
+   `metadata`, so every technology variant AND the by-hand / table value are accepted
+   for ALL iterations.
+3. **Prove no collision.** The tolerance band around the correct answer must never
+   swallow a distractor -- for every iteration. The engine checks this; if it fails,
+   raise the decimal accuracy, move the distractor, or reject the iteration.
+4. **Dual-CA when hand and technology truly differ.** If the by-hand / table method
+   lands on a different displayed number than technology (not just 1-ULP jitter),
+   emit **two** free-response answers, both `credit: 100`, via
+   `frPattern: "multipleAnswers"`. The 11.2 two-sample-t df is the canonical case.
+5. **Recommend 2-4 decimals** (never more than 4 without a reason). Probabilities and
+   areas default to **4**; large test statistics / df to **2-3**.
+
+Reference question for the value-filled 9-tool layout: **BEG 4e 6.2.28**
+(`BEG_4e_6.2.28_RD_table_tech_tabs.json`) -- it stores the technology answer with
+`DecimalAccuracy: "4"`, `Tolerance: "0.00005"`. This skill produces those numbers
+from the actual computation instead of by hand.
+
+## Step 0 -- ask which method(s) the answer can come from
+
+Before setting the answer, confirm with the author (tappable options):
+
+> **How can a student legitimately reach this answer?**
+> - Technology only (all nine agree)
+> - Table / by-hand only
+> - Both -- and they land on the same value (table jitter <= 0.0001)
+> - Both -- and they land on DIFFERENT values (needs dual 100% answers)
+
+Then run the engine and let it confirm or correct the choice from the real numbers.
+
+## The engine -- `scripts/tech_answers.py`
+
+Dependency-light (numpy + scipy.stats). Two ways in.
+
+**A. Compute a known operation** (it knows each tool's algorithm):
+
+```
+python3 tech_answers.py percentile --data 12,15,17,21,24,28,30 --p 25 --dp 2
+python3 tech_answers.py two-sample-t-df --n1 12 --s1 4.2 --n2 15 --s2 6.8
+python3 tech_answers.py normal-cdf --lo -2.09 --hi 2.09 --dp 4
+python3 tech_answers.py binomial-upper --n 6 --p 0.5 --x 2 --dp 4
+python3 tech_answers.py inverse-t --area 0.05 --df 15
+```
+
+Each prints every method, which of the 9 tools use it, the rounded value, AND a
+`plan` block: `decimal_accuracy`, `tolerance`, `dual_correct_answer`, the
+100%-credit `answers`, `step_metadata` (paste straight into the FR step), and a
+`collision_free` verdict. Pass `--distractors 0.5,0.0366` to run the collision check.
+
+Operations the CLI computes directly: `percentile`, `stdev`, `two-sample-t-df`,
+`normal-cdf`, `inverse-normal`, `binomial-equal|cdf|upper|atleast`, `inverse-t`,
+`chi-square-critical`. For any of the other 55 functions, compute the value(s)
+yourself (scipy / the tool's own formula from `references/FUNCTION_CATALOG.md`), then
+use the planner:
+
+**B. Plan the tolerance from values you already have** -- feed EVERY reachable value
+(each technology's result and the table / by-hand value) plus the distractors:
+
+```
+python3 tech_answers.py plan --values 0.9634,0.9634,0.9633 --distractors 0.5,0.0366 --dp 4
+```
+
+Or import:
+
+```python
+from tech_answers import compute, summarize, plan_answer
+res = compute("percentile", data=[12,15,17,21,24,28,30], p=25)
+print(summarize(res, dp=2, distractors=[10, 30]))
+
+plan = plan_answer(values=[0.65625, 0.6562],   # technology + table
+                   primary=0.65625,             # the value to STORE (technology)
+                   distractors=[0.3438], dp=4)
+# -> single answer 0.6563, Tolerance 0.0001, covers {0.6562, 0.6563}
+```
+
+## How the planner decides (so you can trust or override it)
+
+It rounds every value to `dp`, then groups the displayed values:
+
+- **All within ~1 ULP** (e.g. table 0.6562 vs technology 0.6563) -> **one** correct
+  answer (store the technology value), Tolerance widened to reach the table value
+  (typically `0.0001`). This is the documented table-vs-technology band.
+- **Exactly equal after rounding** (e.g. a pure normal area) -> **one** answer,
+  Tolerance = half a ULP (`0.00005` at 4 dp -- the 6.2.28 setting).
+- **Farther apart** (Q1 = 15 vs 16; Welch df 23.68 vs conservative 11) -> **one
+  100% answer per cluster** = dual (or triple) CA.
+
+Then it verifies the step-level Tolerance touches no distractor, for the values you
+gave. Feed it every iteration's values (or the worst-case pair) to cover all
+iterations at once.
+
+## Writing the result into Format B (see `hawkes-qb-authoring`)
+
+- Put `DecimalAccuracy` and `Tolerance` (both **strings**) on the FR **step**'s
+  `metadata` -- Hawkes applies them to every answer in that step. Defaults if absent
+  are `Tolerance:"0"`, `DecimalAccuracy:"6"`, which will reject valid technology
+  answers -- always set them explicitly for a calculation question.
+- Store the **technology full-precision value, rounded HALF-UP** to DecimalAccuracy,
+  as the correct answer's `value`. Not the table value. (`round_half_up` in the
+  engine; Python's default banker's rounding is wrong for the displayed answer.)
+- **Dual-CA:** two `answers` entries, both `isCorrect: true`, `credit: 100`, under
+  `frPattern: "multipleAnswers"`. Example shape (matches 6.2.28):
+  ```json
+  "frPattern": "multipleAnswers",
+  "answers": [
+    { "value": "23.68", "isCorrect": true,  "credit": 100 },
+    { "value": "11",    "isCorrect": true,  "credit": 100 }
+  ],
+  "metadata": { "DecimalAccuracy": "2", "Tolerance": "0.005" }
+  ```
+  Add a one-line Solution note that both the technology (Welch) and by-hand
+  (conservative) values are accepted.
+- **Iterated question:** run the engine on each iteration's inputs (or feed all
+  iterations' values into `plan`), and use ONE step-level Tolerance that clears the
+  collision check for every row. If one iteration collides, fix or drop that row.
+
+## Guardrails learned the hard way
+
+- **Never widen tolerance past half the distance to the nearest distractor.** A fat
+  tolerance that accepts every technology is worthless if it also accepts a wrong
+  answer. If you cannot fit both, the decimal accuracy is too low or the distractor
+  is too close -- fix one of those, don't ship the collision.
+- **The displayed answer is the technology value, not the table value.** Classic bug:
+  binomial `P(X>2)`, n=6, p=0.5 = `0.65625`; table -> `0.6562`, technology ->
+  `0.6563`. Store `0.6563`, Tolerance `0.0001` (accepts the table 0.6562 too). Storing
+  `0.6562` marks technology users wrong.
+- **Pooled df is a different procedure, not a co-valid answer.** For an unequal-
+  variance two-sample t, the two accepted answers are Welch (all tech) and the
+  conservative `min(n1-1,n2-1)` hand rule. `n1+n2-2` (pooled) belongs only to an
+  equal-variances question -- don't add it as a third 100% answer unless the item
+  explicitly assumes equal variances.
+- **Quartiles are not universal.** Excel `QUARTILE.EXC` (the form the Function Finder
+  hands out), Excel `.INC` / R default, and the TI-84 / textbook median-of-halves
+  rule give three different Q1/Q3 on the same data -> different IQR, fences, whiskers.
+  Decide which the question expects and set the accepted answer(s) accordingly.
+- **Sample vs population SD** differ by sqrt(n/(n-1)). Tools default to sample (n-1);
+  keep the question consistent and don't accept the population value by accident.
+
+## Bundled references
+
+- `references/FUNCTION_CATALOG.md` -- all 55 operations: slug, name, topic/chapter,
+  and the copy-ready Excel / R / Desmos syntax. The canonical map of what exists.
+- `references/METHOD_DIFFERENCES.md` -- the operations where the 9 tools produce
+  DIFFERENT numbers (not just different notation), with the nature of each split and
+  which tools land where. Read before setting any tolerance.
+- `references/TOLERANCE_DECIMALS.md` -- the tolerance ladder, decimal-place policy,
+  dual-CA policy, and the collision rule, with the exact Format B metadata to write.
+
+## Deliverable checklist
+
+- [ ] Ran `tech_answers.py` (or `plan`) on the real inputs -- for every iteration.
+- [ ] `collision_free: true` for every iteration.
+- [ ] `DecimalAccuracy` 2-4; `Tolerance` set from the actual spread (both strings) on
+      the step `metadata`.
+- [ ] Correct answer = technology value, rounded HALF-UP.
+- [ ] Dual-CA added (both `credit: 100`) iff the engine flagged
+      `dual_correct_answer: true` and both routes are legitimate for the item.
+- [ ] Solution names the accepted values when there are two.
