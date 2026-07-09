@@ -70,6 +70,20 @@ Do not assume. The objective wording follows the answer ("using a table",
   collapsibles** ("Using a table" / "Technology Instructions"). Radio "tabs" are an
   alternative the author may prefer -- but read Gotchas first.
 
+## Steps-driven cards (CURRENT standard for cdf-type questions)
+
+For area / probability questions (normal, and by extension t / chi-square / binomial),
+the Technology Instructions cards now show each tool's **actual documented steps**
+(from the Function Finder `STEPS`), **customized** with this iteration's values, with
+the extra `1 -` / difference step **inside** the card of any tool that has no direct
+region (Excel, Minitab, SPSS, JMP) -- never a blanket "subtract from 1" after the
+widget. Build with `scripts/steps_cards.py` `build_tech_steps(suf, tail, table_inner,
+refs)` (`tail` = right / left / between) and the bell curves with
+`scripts/normal_curve_svg.py`. Always pair with `hawkes-qb-tech-answers` so the table
+and technology values actually agree. Full spec + how to extend to more operations:
+`references/METHOD_STEPS.md`. The single-line value-filled tabs below are the prior
+pattern, kept for reference.
+
 ## Value-filled 9-tool tabs (the BEG 4e 6.2.28 house pattern)
 
 When the question wants **per-tool, value-filled instructions** (not the generic
