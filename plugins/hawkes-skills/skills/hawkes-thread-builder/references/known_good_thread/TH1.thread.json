@@ -1,0 +1,25 @@
+{
+  "thread": 1,
+  "name": "Warming or Weather?",
+  "emoji": "🌡️",
+  "field": "Environmental Science",
+  "folder": "BEG 4e Real Data Thread 1",
+  "drivingQuestion": "A regional planning board must decide whether to plan for a hotter climate: have U.S. cities actually gotten warmer between the 1990s and the 2010s, enough to act on, or is the apparent rise just year-to-year weather variation?",
+  "backbone": "For a single city the year-to-year swing (SD ~1-2F) is about as large as the ~1F decadal change, so one thermometer cannot settle it; pooling 12 cities (paired) cancels the shared noise and the signal emerges (d-bar ~1F, significant).",
+  "dataSpine": {
+    "source": "NOAA NCEI, Global Historical Climatology Network - Daily (GHCN-Daily)",
+    "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+    "accessDate": "2026-07",
+    "datasets": ["12 U.S. cities decade averages (1990s vs 2010s), paired", "NYC annual mean 1990-2019", "NYC by decade (1990s vs 2010s), 10 yrs each"]
+  },
+  "sections": [
+    {"caseSort": 1, "section": "1.1",  "gaise": "Formulate", "answerType": "multipleChoice", "objectiveId": "DS-10-U-04", "purpose": "parameter vs statistic for the average change across 12 cities", "dataset": "12 cities"},
+    {"caseSort": 2, "section": "1.2",  "gaise": "Collect",   "answerType": "multipleChoice", "objectiveId": "",           "purpose": "classify the temperature variable / level of measurement", "dataset": "12 cities"},
+    {"caseSort": 3, "section": "2.3",  "gaise": "Analyze",   "answerType": "multipleChoice", "objectiveId": "",           "purpose": "read a time-series display of the annual series", "dataset": "NYC annual"},
+    {"caseSort": 4, "section": "8.2",  "gaise": "Analyze",   "answerType": "freeResponse",   "objectiveId": "EP-40-U-03", "purpose": "t-based CI for a decade mean (sigma unknown)", "dataset": "NYC by decade (2010s)"},
+    {"caseSort": 5, "section": "9.2",  "gaise": "Analyze",   "answerType": "freeResponse",   "objectiveId": "CE-30-U-02", "purpose": "compare two decades (independent)", "dataset": "NYC by decade"},
+    {"caseSort": 6, "section": "9.3",  "gaise": "Analyze",   "answerType": "freeResponse",   "objectiveId": "CE-40-U-01", "purpose": "paired CI for the mean decade difference", "dataset": "12 cities"},
+    {"caseSort": 7, "section": "11.3", "gaise": "Interpret", "answerType": "freeResponse",   "objectiveId": "",           "purpose": "paired hypothesis test -> advise the board (the decision)", "dataset": "12 cities"}
+  ],
+  "gaiseCoverage": {"Formulate": 1, "Collect": 1, "Analyze": 4, "Interpret": 1, "endsOnInterpret": true}
+}

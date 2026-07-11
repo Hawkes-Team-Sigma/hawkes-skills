@@ -1,0 +1,224 @@
+[
+ {
+  "n": 1,
+  "emoji": "🌡️",
+  "name": "Climate / Paired Temperatures — “Warming or Weather?”",
+  "field": "Climate Science / Environmental Science",
+  "src": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+  "why": "A single station is too noisy to reveal warming—the year-to-year swing (SD ≈ 1–2°F) is about as large as the ≈ 1°F change between the decades—so one thermometer cannot settle the question.",
+  "secs": [
+   "1.1",
+   "1.2",
+   "2.3",
+   "8.2",
+   "9.2",
+   "9.3",
+   "11.3"
+  ],
+  "gaise": [
+   "1.1 Formulate",
+   "1.2 Collect",
+   "2.3 Display",
+   "8.2 Estimate",
+   "9.2 Compare",
+   "9.3 Aggregate",
+   "11.3 Decide"
+  ],
+  "built": true,
+  "count": 7,
+  "chrange": "Ch 1–11"
+ },
+ {
+  "n": 2,
+  "emoji": "🏠",
+  "name": "Texas Household Income",
+  "field": "Economics / Demographics",
+  "src": "https://data.census.gov/",
+  "why": "Income's skew makes it the ideal population for a dramatic CLT demonstration: the sampling distribution becomes visibly normal even though the population is obviously not.",
+  "secs": [
+   "3.1",
+   "7.1",
+   "7.2",
+   "7.3",
+   "8.3"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 5,
+  "chrange": "Ch 3–8"
+ },
+ {
+  "n": 3,
+  "emoji": "📈",
+  "name": "Stock Market Volatility (S&P 500)",
+  "field": "Finance",
+  "src": "https://fred.stlouisfed.org/series/SP500",
+  "why": "In finance, 'risk' literally means standard deviation of returns.",
+  "secs": [
+   "3.2",
+   "8.5",
+   "10.5"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 3,
+  "chrange": "Ch 3–10"
+ },
+ {
+  "n": 4,
+  "emoji": "🏥",
+  "name": "NHANES Body Measurements",
+  "field": "Public Health",
+  "src": "https://www.cdc.gov/nchs/nhanes/",
+  "why": "Real human measurements that students can relate their own values to.",
+  "secs": [
+   "3.3",
+   "6.1",
+   "6.3",
+   "6.4",
+   "10.1"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 5,
+  "chrange": "Ch 3–10"
+ },
+ {
+  "n": 5,
+  "emoji": "💉",
+  "name": "Vaccination Coverage",
+  "field": "Public Health",
+  "src": "https://data.cdc.gov/",
+  "why": "A small two-lesson thread that links probability rules directly to a policy-relevant hypothesis test.",
+  "secs": [
+   "4.3",
+   "10.4"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 2,
+  "chrange": "Ch 4–10"
+ },
+ {
+  "n": 6,
+  "emoji": "🎰",
+  "name": "Lottery / Counting (Powerball)",
+  "field": "Games / Combinatorics",
+  "src": "https://www.powerball.com/",
+  "why": "Students compute the published odds themselves and then compute expected value.",
+  "secs": [
+   "4.5",
+   "4.6"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 2,
+  "chrange": "Ch 4"
+ },
+ {
+  "n": 7,
+  "emoji": "🗳️",
+  "name": "Pew Policy-Support Polling",
+  "field": "Public Opinion / Politics",
+  "src": "https://www.pewresearch.org/",
+  "why": "Pew's published methodology makes the same poll legitimate source material for three different techniques—exact binomial, normal approximation, and CI—so students see how the same numbers support multiple approaches.",
+  "secs": [
+   "5.2",
+   "6.5",
+   "8.4"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 3,
+  "chrange": "Ch 5–8"
+ },
+ {
+  "n": 8,
+  "emoji": "📚",
+  "name": "SAT Scores",
+  "field": "Education",
+  "src": "https://reports.collegeboard.org/sat-suite-program-results",
+  "why": "SAT is one of the few real datasets where σ is reasonably treated as known, because the College Board publishes historical SDs.",
+  "secs": [
+   "6.2",
+   "6.3",
+   "6.4",
+   "8.1",
+   "9.1",
+   "10.2",
+   "11.1"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 7,
+  "chrange": "Ch 6–11"
+ },
+ {
+  "n": 9,
+  "emoji": "💼",
+  "name": "Wages—Accountants vs. Financial Analysts ★",
+  "field": "Labor Economics",
+  "src": "https://www.bls.gov/oes/",
+  "why": "Two professional occupations with genuinely different wage distributions.",
+  "secs": [
+   "9.2",
+   "9.5",
+   "11.2",
+   "11.5"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 4,
+  "chrange": "Ch 9–11"
+ },
+ {
+  "n": 10,
+  "emoji": "🎓",
+  "name": "Gender Gap in Bachelor's Degree Attainment",
+  "field": "Education / Demographics",
+  "src": "https://data.census.gov/",
+  "why": "A straightforward CI-test pair on a socially relevant variable.",
+  "secs": [
+   "9.4",
+   "11.4"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 2,
+  "chrange": "Ch 9–11"
+ },
+ {
+  "n": 11,
+  "emoji": "🌍",
+  "name": "Life Expectancy Across Countries",
+  "field": "Global Health / Development",
+  "src": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+  "why": "The same fundamental question—what drives life expectancy?",
+  "secs": [
+   "10.3",
+   "11.6",
+   "12.1",
+   "12.2",
+   "12.4"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 5,
+  "chrange": "Ch 10–12"
+ },
+ {
+  "n": 12,
+  "emoji": "🏘️",
+  "name": "Housing (Zillow + ACS)",
+  "field": "Real Estate / Economics",
+  "src": "https://www.zillow.com/research/data/",
+  "why": "Anchors the capstone regression analysis lesson with relatable data.",
+  "secs": [
+   "12.3"
+  ],
+  "gaise": null,
+  "built": false,
+  "count": 1,
+  "chrange": "Ch 12"
+ }
+]

@@ -1,0 +1,195 @@
+---
+name: hawkes-thread-builder
+description: Build a complete Hawkes "threaded dataset" — one real dataset carried across several lessons through the full GAISE cycle (Formulate → Collect → Analyze → Interpret) to reach a decision, not skill-drill practice. Use this WHENEVER building, updating, planning, or reviewing a BEG/stats thread (TH1…TH12), a "threaded project/investigation", a multi-lesson dataset spine, the Student/Instructor Thread Guides, the per-thread dataset Excel, or appending TH rows to the BEG4 TOC. Triggers: "build a thread", "threaded dataset", "TH2"…"TH12", "Warming or Weather", "thread guide", "GAISE arc", "carry one dataset across lessons", "thread blueprint", "dataset workbook for a thread", "update TH2 to the new process". This is the THREAD layer that ORCHESTRATES the per-question skills — it composes hawkes-qb-authoring (Format B JSON), hawkes-qb-objectives, hawkes-qb-method-blocks, and hawkes-qb-tech-answers rather than replacing them.
+---
+
+# Hawkes Thread Builder
+
+Build one **threaded dataset**: a single real dataset carried across several
+lessons so a student walks a whole statistical investigation and reaches a
+**decision**. A thread is a project, not single-skill practice — the reasoning
+is the point, and the data is fixed and shared across every question.
+
+Reference implementation: **Thread 1 "Warming or Weather?"** (Climate, NOAA
+GHCN-Daily), fully built under `BEG4/json writer/Threads/TH1/`. Study it before
+building a new thread; it is the worked example for every convention here.
+
+## Rule 0 — GAISE coverage is the framing (HARD requirement)
+
+Every thread walks the full GAISE investigative cycle and MUST contain **at
+least one question in each stage: Formulate, Collect, Analyze, Interpret**
+(Analyze may hold several). A spec that misses a stage is invalid — flag it and
+fix the section list before doing anything else. Tag every question with its
+stage. Validate with `scripts/validate_thread.py`.
+_TH1: Formulate ×1 (§1.1), Collect ×1 (§1.2), Analyze ×4 (§2.3, 8.2, 9.2, 9.3), Interpret ×1 (§11.3)._
+
+## The pipeline (staged and GATED — do not skip the gates)
+
+```
+design-check ──▶ author JSONs ──▶ build review ──▶ [JSON APPROVAL]
+   (gate 9,11)     (rules A+B)      (gate 10)            │
+                                                         ▼
+              objectives ─▶ guides + Excel ─▶ update main guide ─▶ push
+                 (12)           (13)          (placeholder→built)   (14: auto-populates
+                                                                     tracker/TOC/manager)
+```
+
+1. **Design check — ASK FIRST (gate, rules 9 & 11).** Before designing any
+   question, confirm with the author: *does the question and its process make
+   sense — is this really the appropriate procedure to answer it?* Check the
+   topic's conditions and limitations (is the variable right for the test, are
+   the assumptions met). Do not generate JSON until the approach is signed off.
+2. **Author the section JSONs** to the content rules (see *Authoring rules*).
+   Each is a Format B question — build it via `hawkes-qb-authoring`. **Every
+   thread question is ALSO a full QB question:** it must satisfy the
+   `hawkes-qb-authoring` + `hawkes-beg-authoring-rules` conventions and pass
+   `validate_format_b.py`. The thread rules are ADDITIONAL to — never a
+   replacement for — the QB authoring rules.
+3. **Build review (gate, rule 10).** Read the finished scaffolding as BOTH a
+   student and an instructor; hunt for inconsistencies and contradictions.
+   Resolve them before approval.
+4. **JSON approval.** Author signs off on the questions.
+5. **Objectives (rule 12).** Match each question's objective; mint a new one
+   only if none fits — via `hawkes-qb-objectives` (never hand-pick a code).
+6. **Guides + Excel (rule 13).** Build the Student Guide, Instructor Guide, and
+   the dataset Excel — values verified and cited from the source.
+7. **Update the main Instructor Guide.** Move the thread from placeholder to
+   built: set `built: true` (and its GAISE map) for this thread in
+   `_build/datasets2.json`, then rerun `build_general_guide.js` so
+   `BEG_4e_Threaded_Datasets_Instructor_Guide.docx` shows the new thread as
+   built (out of the "recommendations" placeholders). See *Main guide update*.
+8. **Push (rule 14).** Commit + push; the pipeline auto-populates the QB
+   tracker, the BEG4 TOC, and the objective manager. See *TOC & push*.
+
+## Authoring rules (the content contract)
+
+Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–14). In brief:
+
+- **Scenario & purpose.** A shared main scenario opens EVERY question, then
+  question-specific context that continues it ("*As part of this
+  investigation…*"). State the goal up front (the payoff). Every question has a
+  purpose; multi-step is fine but the FINAL step carries the decision.
+- **Answer craft.** Solutions detailed for every step. Hints, EE, GEE, and step
+  prompts are brief, non-redundant, and give nothing away. Correct answer and
+  distractors are ~ equal length; the CA is not obvious and does not
+  over-explain (keep the detail for the solution); distractors are plausible and
+  target common misconceptions.
+- **Integrity.** Inference must be load-bearing — the data must not answer the
+  question by inspection. Answers are derived from the DISPLAYED (rounded) data
+  so by-hand work matches.
+- **Verified, cited real data (required).** Every number is verified against its
+  primary source before use and cited with an access date — in the scenario
+  text, in the JSON (`realData: "Yes"`, `dataSource`), and in the Excel. No
+  invented or unverified values; if a figure can't be traced to the source, it
+  doesn't ship.
+
+For per-question mechanics (Format B schema, tutor headers, EE/GEE wording,
+data-table HTML, separators) defer to **`hawkes-qb-authoring`** and its
+references — do not restate them here.
+
+## Structure, naming & files
+
+Full conventions: **`references/THREADS_WORKFLOW.md`**. Essentials:
+
+- One folder per thread: `BEG4/json writer/Threads/THn/`. `Threads/` also holds
+  the general `BEG_4e_Threaded_Datasets_Instructor_Guide.docx` and `_build/`.
+- Each `THn/` holds: the section JSONs, `BEG_4e_THn_Student_Thread_Guide.docx`,
+  `BEG_4e_THn_Instructor_Guide.docx`, `BEG_4e_THn_Dataset.xlsx`, and a `_build/`.
+- Case name **and** TOC `BaseCase`: `BEG 4e <section>.THn` (e.g. `BEG 4e 1.1.TH1`).
+  Section JSON file: `BEG_4e_<section>_THn.json`. QB folder: `BEG 4e Thread n`.
+
+## Dataset Excel (rule 13)
+
+`BEG_4e_THn_Dataset.xlsx`: a **Summary** tab (thread name, source, lesson→dataset
+map, key stats as live formulas) plus **one tab per distinct dataset**. Blue
+cells = source values, black = formulas; use `AVERAGE`/`STDEV` (LibreOffice-safe,
+per the `xlsx` skill); cite the source on each tab; every displayed value must be
+traceable to the source with an access date. Build with
+`scripts/build_dataset_xlsx.py`.
+
+## Objectives, TOC & push (rules 12–14)
+
+- **Objectives** flow through the objective manager: `harvest_objectives.py` →
+  `stamp_objective_ids.py` → overrides baked in CI. Resolve via
+  `hawkes-qb-objectives`; write `objectiveId` + `objective` into each JSON.
+- **TOC rows** (`beg4_toc.json`, sheet "BEG4 New TOC", 33 cols), one per case:
+  `Chapter="TH"`, `Lesson Prefix="TH.n"`, `LessonName`=thread name, `Lesson="TH.n
+  <name>"`, `LessonID=""` (blank for now), `CaseSort`=1..k in GAISE order,
+  `BaseCase="BEG 4e <section>.THn"`; also fill `ObjectiveID/ObjectiveName/GAISE/
+  Scenario Field/Real data=Yes/Data Source` from the JSON.
+- ⚠️ **`sync_toc.py` currently recognizes only `CQ|RD|TB` names, NOT `TH`.** To
+  make push truly auto-populate thread rows, extend the sync (see
+  `scripts/sync_toc_threads.py`) to emit the `TH`/CaseSort convention above.
+  Until then, thread rows are appended by the skill; sync never removes CaseSort
+  rows, so they are safe.
+
+## Main guide update (placeholder → built)
+
+The general `BEG_4e_Threaded_Datasets_Instructor_Guide.docx` lists all 12
+threads; unbuilt ones render as "recommendations" placeholders. When a thread is
+finished, edit its entry in `_build/datasets2.json` — set `"built": true`, add
+its `gaise` array (section → stage), and confirm `secs`, `field`, `src`, `why`,
+`count`, `chrange` — then rerun `scripts/build_general_guide.js`. The thread then
+shows as built with its GAISE mapping instead of a placeholder. Never hand-edit
+the .docx; it is regenerated.
+
+## Composition — lean on the sibling skills, don't duplicate
+
+- `hawkes-qb-authoring` — the Format B JSON for each question (schema, save flow).
+- `hawkes-beg-authoring-rules` — BEG house conventions (tutor header, expression
+  builder, data-table design, SVG bell curves).
+- `hawkes-qb-objectives` — match/mint the objective + ObjectiveID.
+- `hawkes-qb-method-blocks` — table/technology method blocks in a solution.
+- `hawkes-qb-tech-answers` — the answer value across all 9 technologies + FR
+  tolerance / decimal accuracy.
+
+## Bundled references
+
+- `references/THREAD_AUTHORING_RULES.md` — the 15 rules (0–14): GAISE coverage,
+  scenario/purpose, answer craft, integrity gates, and the build pipeline.
+- `references/THREADS_WORKFLOW.md` — folder layout, naming, Excel & TOC specs,
+  per-thread build pipeline, objective/push handoff.
+- `references/GAISE_ARC.md` — how to lay one dataset across sections so each
+  GAISE stage gets a purposeful question (with the TH1 arc as the model).
+- `references/THREAD_SPEC_TEMPLATE.md` — the per-thread input the author fills
+  (identity, driving question, backbone, dataset spine + source + access date,
+  section→GAISE map, intake choices). Start every new thread by filling this.
+- `references/DESIGN_BRIEF.md` — the gate-9 brief (one per question) the author
+  signs off before any JSON is authored.
+- `references/CONDITIONS.md` — Rule 11 as a lookup: each technique's conditions
+  and how to confirm the data meets them, plus how to pick the test.
+- `references/REVIEW_RUBRIC.md` — Rule 10 dual student+instructor review checklist
+  (run before the JSON-approval gate).
+- `references/PUBLISH_CHECKLIST.md` — the one-clean-push checklist (Rule 14).
+- `references/known_good_thread/TH1.thread.json` — the golden TH1 spec; the
+  regression/worked example a new spec is modeled on.
+- `references/TH1_Blueprint.docx` — the Thread 1 blueprint (narrative example).
+
+## Scripts
+
+All present and tested against golden TH1 (see `references/known_good_thread/`):
+- `scripts/validate_thread.py` — Rule 0 GAISE coverage + naming + verified/cited
+  data + per-step solutions. Run at the design gate and before approval.
+  (Calibrated so golden TH1 passes.)
+- `scripts/lint_answers.py` — answer-craft linter (rules 5–8): correct-answer
+  length-tell / over-explain, give-away phrasing in hints/EE/step prompts,
+  over-length hints. Advisory (exit 0) unless `--strict`.
+- `scripts/precompute_thread.py` — item 1: computes every answer at displayed +
+  full precision (one-sample t, paired t, Welch two-sample) and flags distractor
+  collisions, so the numbers are LOCKED before authoring. Reproduces TH1
+  (d̄=1.05, s_d=0.45, paired t=8.08, df=11). Needs numpy + scipy.
+- `scripts/build_dataset_xlsx.py` — spec-driven dataset workbook (Summary +
+  per-dataset tabs, blue source cells, live AVERAGE/STDEV). Reproduces the TH1
+  workbook (green recalc). Recalc with the `xlsx` skill's `recalc.py` after.
+- `scripts/sync_toc_threads.py` — emits `Chapter="TH"` rows with CaseSort in
+  GAISE order and merges into `beg4_toc.json` idempotently (never edits/removes
+  existing rows). Reproduces TH1's 7 rows. Pairs with the repo's `sync_toc.py`
+  (which only sees `CQ|RD|TB`).
+- `scripts/engine/` — the working build engine from `TH1/_build`: `exprlib.py`,
+  `widgets.py`, `rules.py`, `ttable.py` (generic helpers), `build_guides.js`
+  (parametrized: reads `thread`/`threadName`/`folder` from `content.json`),
+  `build_general_guide.js`, `datasets2.json`, `names.json`.
+
+Golden specs: `references/known_good_thread/TH1.thread.json` (thread arc) and
+`TH1.dataset.json` (workbook spec) — model a new thread on these and re-run the
+scripts as a regression.

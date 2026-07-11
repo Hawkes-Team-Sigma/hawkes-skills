@@ -1,0 +1,406 @@
+{
+ "thread": 1,
+ "name": "Warming or Weather?",
+ "field": "Environmental Science",
+ "source": "NOAA NCEI, Global Historical Climatology Network - Daily (GHCN-Daily)",
+ "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+ "access": "2026-07",
+ "lessonMap": [
+  [
+   "1.1",
+   "Formulate",
+   "Language of Statistics",
+   "12 Cities (Decades)"
+  ],
+  [
+   "1.2",
+   "Collect",
+   "Data Classification",
+   "12 Cities (Decades)"
+  ],
+  [
+   "2.3",
+   "Analyze · Display",
+   "Other Displays",
+   "NYC Annual 1990-2019"
+  ],
+  [
+   "8.2",
+   "Analyze · Estimate",
+   "Student t",
+   "NYC by Decade"
+  ],
+  [
+   "9.2",
+   "Analyze · Compare",
+   "Two Means (indep)",
+   "NYC by Decade"
+  ],
+  [
+   "9.3",
+   "Analyze · Aggregate",
+   "Two Means (dep)",
+   "12 Cities (Decades)"
+  ],
+  [
+   "11.3",
+   "Interpret · Decide",
+   "Paired Test",
+   "12 Cities (Decades)"
+  ]
+ ],
+ "summaryStats": [
+  [
+   "n (cities)",
+   "='12 Cities (Decades)'!E17",
+   "0"
+  ],
+  [
+   "Mean difference d̄ (°F)",
+   "='12 Cities (Decades)'!E18",
+   "0.00"
+  ],
+  [
+   "Std dev s_d (°F)",
+   "='12 Cities (Decades)'!E19",
+   "0.00"
+  ]
+ ],
+ "tabs": [
+  {
+   "name": "12 Cities (Decades)",
+   "title": "Average annual temperature (°F) for 12 U.S. cities, by decade",
+   "note": "Paired: same city, 1990s vs 2010s decade average. Used by §1.1, 1.2, 9.3, 11.3.",
+   "headers": [
+    "City",
+    "1990s avg (°F)",
+    "2010s avg (°F)",
+    "Difference (2010s−1990s)"
+   ],
+   "sourceFrom": 1,
+   "numfmt": "0.0",
+   "data": [
+    [
+     "New York (LaGuardia)",
+     56.2,
+     57.1
+    ],
+    [
+     "Los Angeles (LAX)",
+     63.6,
+     64.2
+    ],
+    [
+     "Chicago (O’Hare)",
+     50.0,
+     51.0
+    ],
+    [
+     "Houston (Bush Intercontinental)",
+     69.6,
+     70.8
+    ],
+    [
+     "Phoenix (Sky Harbor)",
+     74.5,
+     76.3
+    ],
+    [
+     "Seattle–Tacoma",
+     52.9,
+     53.8
+    ],
+    [
+     "Miami",
+     77.4,
+     78.0
+    ],
+    [
+     "Atlanta",
+     63.2,
+     64.4
+    ],
+    [
+     "Dallas–Fort Worth",
+     66.4,
+     67.8
+    ],
+    [
+     "Minneapolis–St. Paul",
+     45.7,
+     47.5
+    ],
+    [
+     "Boston (Logan)",
+     52.1,
+     52.9
+    ],
+    [
+     "Portland, OR",
+     54.8,
+     55.2
+    ]
+   ],
+   "computed": [
+    {
+     "col": 3,
+     "expr": "=C{r}-B{r}",
+     "fmt": "0.0"
+    }
+   ],
+   "stats": [
+    {
+     "label": "n",
+     "col": 4,
+     "expr": "=COUNT(D5:D{last})",
+     "fmt": "0"
+    },
+    {
+     "label": "Mean difference d̄",
+     "col": 4,
+     "expr": "=AVERAGE(D5:D{last})",
+     "fmt": "0.00"
+    },
+    {
+     "label": "Std dev s_d",
+     "col": 4,
+     "expr": "=STDEV(D5:D{last})",
+     "fmt": "0.00"
+    }
+   ]
+  },
+  {
+   "name": "NYC Annual 1990-2019",
+   "title": "New York (LaGuardia) mean annual temperature, 1990-2019",
+   "note": "30-year series. Used by §2.3.",
+   "headers": [
+    "Year",
+    "Mean annual temp (°F)"
+   ],
+   "sourceFrom": 1,
+   "numfmt": "0.0",
+   "firstAlign": "center",
+   "data": [
+    [
+     1990,
+     57.6
+    ],
+    [
+     1991,
+     58.0
+    ],
+    [
+     1992,
+     54.5
+    ],
+    [
+     1993,
+     55.5
+    ],
+    [
+     1994,
+     55.7
+    ],
+    [
+     1995,
+     56.1
+    ],
+    [
+     1996,
+     54.7
+    ],
+    [
+     1997,
+     55.4
+    ],
+    [
+     1998,
+     57.9
+    ],
+    [
+     1999,
+     57.0
+    ],
+    [
+     2000,
+     54.8
+    ],
+    [
+     2001,
+     57.1
+    ],
+    [
+     2002,
+     57.0
+    ],
+    [
+     2003,
+     54.2
+    ],
+    [
+     2004,
+     55.1
+    ],
+    [
+     2005,
+     56.3
+    ],
+    [
+     2006,
+     58.6
+    ],
+    [
+     2007,
+     57.0
+    ],
+    [
+     2008,
+     56.4
+    ],
+    [
+     2009,
+     54.9
+    ],
+    [
+     2010,
+     57.9
+    ],
+    [
+     2011,
+     56.8
+    ],
+    [
+     2012,
+     58.5
+    ],
+    [
+     2013,
+     56.0
+    ],
+    [
+     2014,
+     54.6
+    ],
+    [
+     2015,
+     56.8
+    ],
+    [
+     2016,
+     58.7
+    ],
+    [
+     2017,
+     57.8
+    ],
+    [
+     2018,
+     57.1
+    ],
+    [
+     2019,
+     56.4
+    ]
+   ],
+   "stats": [
+    {
+     "label": "Mean",
+     "col": 4,
+     "expr": "=AVERAGE(B5:B{last})",
+     "fmt": "0.00"
+    },
+    {
+     "label": "Std dev",
+     "col": 4,
+     "expr": "=STDEV(B5:B{last})",
+     "fmt": "0.00"
+    },
+    {
+     "label": "n",
+     "col": 4,
+     "expr": "=COUNT(B5:B{last})",
+     "fmt": "0"
+    }
+   ]
+  },
+  {
+   "name": "NYC by Decade",
+   "title": "New York (LaGuardia) two decades, year by year",
+   "note": "§8.2 uses 2010s; §9.2 compares 1990s vs 2010s (independent).",
+   "headers": [
+    "#",
+    "1990s temp (°F)",
+    "2010s temp (°F)"
+   ],
+   "sourceFrom": 1,
+   "numfmt": "0.0",
+   "firstAlign": "center",
+   "data": [
+    [
+     1,
+     57.6,
+     57.9
+    ],
+    [
+     2,
+     58.0,
+     56.8
+    ],
+    [
+     3,
+     54.5,
+     58.5
+    ],
+    [
+     4,
+     55.5,
+     56.0
+    ],
+    [
+     5,
+     55.7,
+     54.6
+    ],
+    [
+     6,
+     56.1,
+     56.8
+    ],
+    [
+     7,
+     54.7,
+     58.7
+    ],
+    [
+     8,
+     55.4,
+     57.8
+    ],
+    [
+     9,
+     57.9,
+     57.1
+    ],
+    [
+     10,
+     57.0,
+     56.4
+    ]
+   ],
+   "stats": [
+    {
+     "label": "Mean 1990s",
+     "col": 2,
+     "expr": "=AVERAGE(B5:B{last})",
+     "fmt": "0.00"
+    },
+    {
+     "label": "Mean 2010s",
+     "col": 3,
+     "expr": "=AVERAGE(C5:C{last})",
+     "fmt": "0.00"
+    }
+   ]
+  }
+ ]
+}
