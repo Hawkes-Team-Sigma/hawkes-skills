@@ -54,3 +54,11 @@ Append one row **per case** at the bottom:
 
 ## Backups
 - Pre-thread TOC snapshot: `beg4_toc.json.bak9`.
+
+## SharePoint doc publishing
+
+Each thread's Student Guide, Teacher Guide, and dataset Excel are also written to
+the SharePoint synced folder so the tracker's doc links resolve automatically:
+`…\Team Sigma - Documents\Projects\BEG4\Threads ACs and Docs\THn\` (same filenames).
+The tracker (`build_library.py`, `SHAREPOINT_DOCS_BASE`) derives each link as
+`<base>/THn/<filename>?web=1` — no per-file GUIDs or manual link sharing.

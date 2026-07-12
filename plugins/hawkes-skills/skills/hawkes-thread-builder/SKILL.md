@@ -52,7 +52,9 @@ design-check ──▶ author JSONs ──▶ build review ──▶ [JSON APPRO
 5. **Objectives (rule 12).** Match each question's objective; mint a new one
    only if none fits — via `hawkes-qb-objectives` (never hand-pick a code).
 6. **Guides + Excel (rule 13).** Build the Student Guide, Instructor Guide, and
-   the dataset Excel — values verified and cited from the source.
+   the dataset Excel — values verified and cited from the source. **Also save all
+   three into the SharePoint synced folder** (see *SharePoint doc publishing*) so
+   they auto-upload and the tracker links resolve.
 7. **Update the main Instructor Guide.** Move the thread from placeholder to
    built: set `built: true` (and its GAISE map) for this thread in
    `_build/datasets2.json`, then rerun `build_general_guide.js` so
@@ -106,6 +108,31 @@ cells = source values, black = formulas; use `AVERAGE`/`STDEV` (LibreOffice-safe
 per the `xlsx` skill); cite the source on each tab; every displayed value must be
 traceable to the source with an access date. Build with
 `scripts/build_dataset_xlsx.py`.
+
+## SharePoint doc publishing (auto-links in the tracker)
+
+The tracker (`build_library.py`) links each thread's Student Guide, Teacher Guide,
+and dataset Excel to SharePoint, **derived from the filename** — no per-file link
+sharing, no GUIDs:
+
+```
+<SHAREPOINT_DOCS_BASE>/THn/<filename>?web=1
+SHAREPOINT_DOCS_BASE = https://hawkeslearning.sharepoint.com/sites/statistics/Shared%20Documents/Projects/BEG4/Threads%20ACs%20and%20Docs
+```
+
+So when a thread's guides + Excel are built, **also write the three files into the
+SharePoint synced folder** (a OneDrive-synced SharePoint library on the desktop):
+
+```
+…\Team Sigma - Documents\Projects\BEG4\Threads ACs and Docs\THn\
+   BEG_4e_THn_Student_Thread_Guide.docx
+   BEG_4e_THn_Instructor_Guide.docx
+   BEG_4e_THn_Dataset.xlsx
+```
+
+Keep the exact filenames — the tracker URL is derived from them, and the file
+auto-uploads to SharePoint on sync. Nothing to record. (If the library ever moves,
+update `SHAREPOINT_DOCS_BASE` at the top of `build_library.py`.)
 
 ## Objectives, TOC & push (rules 12–14)
 
