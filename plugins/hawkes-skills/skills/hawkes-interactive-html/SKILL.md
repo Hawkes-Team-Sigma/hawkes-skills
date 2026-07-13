@@ -62,12 +62,57 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 - **Size — fit the GT fixed frame:** the whole widget must be **712 &times; 418 px max** (design to ~700 wide &times; ~414 tall, keep every part/state &le; ~410 tall). The navigator swaps parts in place so height stays constant; verify the tallest part (longest choices + feedback open) still fits.
 - **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
+- **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the teal header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
 
 **ITERATION IS MANDATORY — never hardcode the numbers.** A CYU must regenerate fresh values (mean, standard deviation, x-values, etc.) on every page load, and expose a **"New values"** control that rebuilds them on demand. The prompts, all four choices, the per-distractor error explanations, the worked solution, and the figure must ALL be derived from the generated values — nothing static. Generate so answers stay clean (e.g. pick σ and integer deviations that yield a ≤ 2-decimal z), keep the four displayed choices distinct, and shuffle their order. Verify with a many-iteration loop that the displayed answer always equals the recomputed value and every part always has four distinct options. For values sampled from N(μ,σ) for a **non-negative** quantity, also keep **σ ≤ μ/3** so the curve never crosses 0 — after choosing μ and σ, resample when `sigma * 3 > mu` (e.g. `if (sigma * 3 > mu) return genVals();`). This is exempt for pure standard-normal (z) drills and quantities that can legitimately be negative (returns, temperature changes, z-scores).
 
+## Technology Instructions button (Function Finder popup)
+
+CYU and worked-example widgets whose answer comes from a **calculator function** carry a
+`Technology Instructions` button in the teal header. Clicking it pops up the hosted **Function
+Finder** (the "Technology Instructions" tool) filtered to the exact function the widget practices,
+so a student who forgets the TI-84 / Excel / Desmos / R / Minitab / … syntax can get it without
+leaving the question.
+
+**Include it** whenever the answer is produced by a tool function. **Omit it** for concept-only
+checks with no computation (e.g. "is this normal / Poisson / hypergeometric or not?",
+identify-the-distribution, or a pure z-score formula conversion) — there is no function to show.
+
+**How to add:** paste `assets/tech_instructions_button.html` just before `</body>` and set the one
+`QUERY` variable near the top of its script. Everything else — button, modal, scoped styles,
+open/close, Esc + backdrop-close — is in the partial. It renders a white pill with navy text in the
+header and is **frame-safe**: the popup is `position:fixed` and fills the iframe's own viewport, so
+it fits the GT CMS fixed frame, a resize-listening iframe, and a from-disk open alike WITHOUT
+growing the widget past the ~410 px frame limit (verified: a 396 px modal inside a 420 px frame).
+Do NOT grow the widget or post a taller height to open the popup — that would violate the fixed-frame
+constraint above.
+
+**Set `QUERY` to the function or topic the widget uses:**
+- One function → `QUERY = "op=<slug>"` (the finder hides its search bar and shows just that card).
+- A whole distribution → `QUERY = "topic=<Topic>"` (shows every tool in that family — use when the
+  widget mixes P(X = x), P(X &le; x), tables, etc.).
+
+Common mappings (BEG ch. 5–6):
+
+| Widget covers | `QUERY` |
+|---|---|
+| Standard-normal area, normal probability, continuity correction | `op=normal-probability-cdf` |
+| z from a given area | `op=inverse-normal` |
+| Binomial probability (any of P(X = x) / P(X &le; x) / table) | `topic=Binomial` |
+| Poisson probability | `topic=Poisson` |
+| Hypergeometric probability, mean &amp; SD | `op=hypergeometric-distribution` |
+| Expected value &amp; SD of a discrete distribution (1-Var stats with probabilities) | `op=descriptive-statistics-one-variable` |
+
+Slugs are `slugOf(function name)` (lowercase, non-alphanumeric → `-`); when two functions share a
+slug the finder appends `-2` (e.g. binomial P(X &le; x) = `binomial-probability-p-x-x-2`). Prefer a
+single-function `op=` unless the widget genuinely spans a whole family. The finder's host is the same
+canonical Azure host as the **Hosting** section — the partial keeps it in ONE constant, and the popup
+URL appends `&compact=1` (compact embed mode). Change the host in one place on migration, exactly like
+the QR base.
+
 ## HTML build rules (non-negotiable)
 
-Start from `assets/skeleton.html` and fill it in. The skeleton already encodes the document shell, the example header, and the iframe auto-resize.
+Start from `assets/skeleton.html` and fill it in. The skeleton already encodes the document shell, the example header, and the iframe auto-resize. For a CYU/example that uses a calculator function, also append `assets/tech_instructions_button.html` before `</body>` (see **Technology Instructions button** above).
 
 **Document shell**
 - Full document: `<!DOCTYPE html>`, `<html lang="en">`, `<head>` with `<meta charset="utf-8">` AND `<meta name="viewport" content="width=device-width, initial-scale=1">`. The viewport tag is what makes it size correctly on phones — without it, mobile browsers render at ~980px and shrink everything (the "looks tiny on the phone" bug).
@@ -131,64 +176,4 @@ Both BEG chapters checked (6.2 Standard Normal, 5.1 Discrete Random Variables) u
 - **Header bar:** blue `#1f5c9e`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title.
 - **Body / prompt / figure labels:** Georgia serif.
 - **Controls / buttons / title:** system sans.
-- **Curve & data figures:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target.)
-- Accent-dark for emphasis text / result value: `#174a80`. Neutral line/border: `#dfe2e6`. Page bg `#eef0ea`, card bg `#fff`.
-
-The older `Example_6.1.1_explorer.html` uses the coral `#d65f6e` skeleton-default header; the BLUE palette above is the verified current standard — prefer it for new builds unless a chapter specifies otherwise.
-
-## QR code
-
-Run the bundled script (it makes PNG + SVG at error-correction H and round-trip-verifies the decode):
-
-```bash
-pip install "qrcode[pil]" opencv-python-headless --break-system-packages
-python scripts/make_qr.py Example_X.Y.Z_descriptor.html --outdir /mnt/user-data/outputs
-```
-
-- The QR encodes the full URL = host + the file's folder path + filename, e.g. `https://<host>/BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`. Default host is the current Azure Static Web Apps site. **This is moving to a company URL** — pass `--base https://NEW-HOST` (or `--url FULL_URL`) once migrated. Keep one base, change it in one place.
-- Hand the **SVG** to print layout (vector, scales cleanly); PNG is the raster backup. Print ≥ ~2 cm wide, keep the quiet-zone border, test-scan a printed proof.
-
-## Hosting
-
-The files are served as static assets from **Azure Static Web Apps**, currently at
-`https://thankful-meadow-030410610.7.azurestaticapps.net/`. Each interactive is reachable at
-its **folder path + filename** — e.g.
-`https://<host>/BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`. The
-folder path and filename must stay **stable**: the hosted URL, the QR code, and the GT CMS
-embed snippet are all derived from them. On migration only the `<host>` changes — every
-sub-path stays the same. Renaming/moving a file after the QR is printed breaks the scan.
-
-To publish a new or updated interactive:
-1. Save the final HTML into its designated content-repo folder (`<FAMILY>/<VERSION>/learn-screen/<TYPE>/ch<NN>/`,
-   see **Output location & naming**) and deploy.
-2. Confirm it loads at `https://<host>/<folder-path>/<filename>` and that `grep -nP '[^\x00-\x7F]'` was clean
-   before upload (mojibake only shows once it's served as Windows-1252).
-3. Generate the QR **after** the file is live so a test scan resolves to a real page
-   (`scripts/make_qr.py`, which round-trip-verifies the decode).
-
-**This host is moving to a company URL.** When it migrates, change the base in ONE place —
-pass `--base https://NEW-HOST` to `scripts/make_qr.py` (see the QR section) — so the QR, the
-embed snippet, and any printed references all stay in sync. Keep a single canonical base; never
-hardcode the full Azure URL in more than one spot.
-
-## Embed snippet
-
-Paste into a GT CMS **Custom HTML / iframe** block (NOT the fixed-size Embed/HTML block — see
-the frame-height limit above). The widget posts its height so a listening iframe can size itself:
-
-```html
-<iframe src="https://<host>/<FAMILY>/<VERSION>/learn-screen/<TYPE>/ch<NN>/<filename>.html"
-        style="width:100%; border:0;" scrolling="no" title="Example X.Y.Z"></iframe>
-<script>
-  window.addEventListener('message', function (e) {
-    if (e.data && e.data.type === 'hw-resize') {
-      document.querySelectorAll('iframe[src*="Example_X.Y.Z"]').forEach(function (f) {
-        f.style.height = e.data.height + 'px';
-      });
-    }
-  });
-</script>
-```
-
-Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to ~712 × 418 px,
-so the widget must still fit `≤ ~410 px` tall on its own (see the frame-height constraint).
+- **Curve & data figures:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/sa
