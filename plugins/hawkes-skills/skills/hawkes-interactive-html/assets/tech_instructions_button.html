@@ -62,7 +62,7 @@
 <script>
 (function(){
   // Canonical Function Finder host (keep in sync with the Hosting section of SKILL.md; change in ONE place on migration).
-  var FINDER = "https://thankful-meadow-030410610.7.azurestaticapps.net/BEG_Function_Finder.html";
+  var FINDER = "https://thankful-meadow-030410610.7.azurestaticapps.net/BEG/BEG4/tools/BEG_Function_Finder.html";
   var QUERY  = "op=normal-probability-cdf";   // <-- set per widget: "op=<slug>" or "topic=<Topic>"
   var root = document.getElementById('hw-cyu'); if(!root) return;
   var hdr = root.querySelector('.hdr');
@@ -80,5 +80,4 @@
   btn.addEventListener('click', open);
   document.getElementById('ti-close').addEventListener('click', close);
   ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
-})();
-</script>
+}

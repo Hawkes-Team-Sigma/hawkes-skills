@@ -176,4 +176,64 @@ Both BEG chapters checked (6.2 Standard Normal, 5.1 Discrete Random Variables) u
 - **Header bar:** blue `#1f5c9e`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title.
 - **Body / prompt / figure labels:** Georgia serif.
 - **Controls / buttons / title:** system sans.
-- **Curve & data figures:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/sa
+- **Curve & data figures:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target.)
+- Accent-dark for emphasis text / result value: `#174a80`. Neutral line/border: `#dfe2e6`. Page bg `#eef0ea`, card bg `#fff`.
+
+The older `Example_6.1.1_explorer.html` uses the coral `#d65f6e` skeleton-default header; the BLUE palette above is the verified current standard — prefer it for new builds unless a chapter specifies otherwise.
+
+## QR code
+
+Run the bundled script (it makes PNG + SVG at error-correction H and round-trip-verifies the decode):
+
+```bash
+pip install "qrcode[pil]" opencv-python-headless --break-system-packages
+python scripts/make_qr.py Example_X.Y.Z_descriptor.html --outdir /mnt/user-data/outputs
+```
+
+- The QR encodes the full URL = host + the file's folder path + filename, e.g. `https://<host>/BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`. Default host is the current Azure Static Web Apps site. **This is moving to a company URL** — pass `--base https://NEW-HOST` (or `--url FULL_URL`) once migrated. Keep one base, change it in one place.
+- Hand the **SVG** to print layout (vector, scales cleanly); PNG is the raster backup. Print ≥ ~2 cm wide, keep the quiet-zone border, test-scan a printed proof.
+
+## Hosting
+
+The files are served as static assets from **Azure Static Web Apps**, currently at
+`https://thankful-meadow-030410610.7.azurestaticapps.net/`. Each interactive is reachable at
+its **folder path + filename** — e.g.
+`https://<host>/BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`. The
+folder path and filename must stay **stable**: the hosted URL, the QR code, and the GT CMS
+embed snippet are all derived from them. On migration only the `<host>` changes — every
+sub-path stays the same. Renaming/moving a file after the QR is printed breaks the scan.
+
+To publish a new or updated interactive:
+1. Save the final HTML into its designated content-repo folder (`<FAMILY>/<VERSION>/learn-screen/<TYPE>/ch<NN>/`,
+   see **Output location & naming**) and deploy.
+2. Confirm it loads at `https://<host>/<folder-path>/<filename>` and that `grep -nP '[^\x00-\x7F]'` was clean
+   before upload (mojibake only shows once it's served as Windows-1252).
+3. Generate the QR **after** the file is live so a test scan resolves to a real page
+   (`scripts/make_qr.py`, which round-trip-verifies the decode).
+
+**This host is moving to a company URL.** When it migrates, change the base in ONE place —
+pass `--base https://NEW-HOST` to `scripts/make_qr.py` (see the QR section) — so the QR, the
+embed snippet, and any printed references all stay in sync. Keep a single canonical base; never
+hardcode the full Azure URL in more than one spot.
+
+## Embed snippet
+
+Paste into a GT CMS **Custom HTML / iframe** block (NOT the fixed-size Embed/HTML block — see
+the frame-height limit above). The widget posts its height so a listening iframe can size itself:
+
+```html
+<iframe src="https://<host>/<FAMILY>/<VERSION>/learn-screen/<TYPE>/ch<NN>/<filename>.html"
+        style="width:100%; border:0;" scrolling="no" title="Example X.Y.Z"></iframe>
+<script>
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'hw-resize') {
+      document.querySelectorAll('iframe[src*="Example_X.Y.Z"]').forEach(function (f) {
+        f.style.height = e.data.height + 'px';
+      });
+    }
+  });
+</script>
+```
+
+Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to ~712 × 418 px,
+so the widget must still fit `≤ ~410 px` tall on its own (see the frame-height constraint).
