@@ -1,0 +1,84 @@
+<!-- =============================================================
+     Technology Instructions button + Function Finder popup
+     Drop-in partial for CYU / worked-example widgets that use a
+     calculator function. Paste this block just before </body>.
+
+     TO CONFIGURE: set QUERY to the function/topic this widget uses:
+       - single function:  var QUERY = "op=<slug>";        e.g. op=inverse-normal
+       - whole topic:       var QUERY = "topic=<Topic>";    e.g. topic=Binomial
+     (op/topic slugs: see the "Technology Instructions button" section
+      of SKILL.md. Leave FINDER pointing at the canonical host.)
+
+     Frame-safe: the popup is position:fixed and fills the iframe's
+     own viewport, so it works in the GT CMS fixed frame, in a
+     resize-listening iframe, and when opened straight from disk,
+     WITHOUT growing the widget past the ~410px frame limit.
+     ============================================================= -->
+<style>
+#hw-cyu .hdr.ti-flex{ display:flex; align-items:center; gap:10px; }
+#hw-cyu .ti-btn{
+  margin-left:auto; display:inline-flex; align-items:center; gap:6px;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:12.5px; font-weight:700; color:#1f5c9e; background:#fff;
+  border:none; border-radius:20px; padding:5px 15px; cursor:pointer;
+  line-height:1.2; white-space:nowrap;
+  box-shadow:0 2px 7px rgba(0,0,0,.22);
+  animation: tiPulse 2.6s ease-in-out infinite;
+}
+#hw-cyu .ti-btn:hover{ background:#eef4fb; transform:translateY(-1px); box-shadow:0 5px 14px rgba(0,0,0,.28); animation:none; }
+#hw-cyu .ti-btn:active{ transform:translateY(0); }
+#hw-cyu .ti-btn .ti-ic{ font-size:14px; }
+@keyframes tiPulse{
+  0%,100%{ box-shadow:0 2px 7px rgba(0,0,0,.22), 0 0 0 0 rgba(255,255,255,.7); }
+  50%{     box-shadow:0 2px 7px rgba(0,0,0,.22), 0 0 0 7px rgba(255,255,255,0); }
+}
+@media (prefers-reduced-motion: reduce){ #hw-cyu .ti-btn{ animation:none; } }
+#hw-cyu .ti-overlay{
+  position:fixed; inset:0; z-index:2147483000; display:grid; place-items:center;
+  background:rgba(15,23,32,.5); padding:12px;
+}
+#hw-cyu .ti-overlay[hidden]{ display:none; }
+#hw-cyu .ti-modal{
+  width:min(680px,100%); height:min(560px,100%);
+  display:flex; flex-direction:column; background:#fff;
+  border-radius:10px; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.32);
+}
+#hw-cyu .ti-mhead{
+  flex:none; display:flex; align-items:center; justify-content:space-between;
+  background:#0f8ea6; color:#fff; padding:8px 14px;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:14px; font-weight:700;
+}
+#hw-cyu .ti-close{ background:none; border:none; color:#fff; font-size:22px; line-height:1; cursor:pointer; padding:0 4px; }
+#hw-cyu .ti-frame{ flex:1 1 auto; width:100%; border:0; background:#eef0ea; }
+</style>
+<div class="ti-overlay" id="ti-overlay" hidden>
+  <div class="ti-modal" role="dialog" aria-modal="true" aria-label="Technology Instructions">
+    <div class="ti-mhead"><span>Technology Instructions</span>
+      <button type="button" class="ti-close" id="ti-close" aria-label="Close">&times;</button></div>
+    <iframe class="ti-frame" id="ti-frame" title="Technology Instructions" loading="lazy"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  // Canonical Function Finder host (keep in sync with the Hosting section of SKILL.md; change in ONE place on migration).
+  var FINDER = "https://thankful-meadow-030410610.7.azurestaticapps.net/BEG_Function_Finder.html";
+  var QUERY  = "op=normal-probability-cdf";   // <-- set per widget: "op=<slug>" or "topic=<Topic>"
+  var root = document.getElementById('hw-cyu'); if(!root) return;
+  var hdr = root.querySelector('.hdr');
+  var ov  = document.getElementById('ti-overlay');
+  var frame = document.getElementById('ti-frame');
+  root.appendChild(ov); // keep overlay inside #hw-cyu so its scoped styles apply
+  var btn = document.createElement('button');
+  btn.type='button'; btn.className='ti-btn';
+  btn.innerHTML='<span class="ti-ic">&#128295;</span>Technology Instructions';
+  if(hdr){ hdr.classList.add('ti-flex'); hdr.appendChild(btn); }
+  function open(){ if(!frame.getAttribute('src')) frame.setAttribute('src', FINDER+'?'+QUERY+'&compact=1');
+    ov.hidden=false; document.addEventListener('keydown', onKey); }
+  function close(){ ov.hidden=true; document.removeEventListener('keydown', onKey); }
+  function onKey(e){ if(e.key==='Escape') close(); }
+  btn.addEventListener('click', open);
+  document.getElementById('ti-close').addEventListener('click', close);
+  ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+})();
+</script>
