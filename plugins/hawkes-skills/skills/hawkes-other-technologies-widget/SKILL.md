@@ -179,44 +179,58 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   (**Continuous** for normal ch6/ch7; **Discrete** for ch5), and it captures every example then
   rebuilds. CSV columns: continuous = `slug,mode,region,mean,sd,value,value2`; discrete =
   `slug,dist,param1,param2,param3,region,value,include1`.
-- **SPSS is a LIVE capture of the DESKTOP app (not web) — verified per value.**
-  `_build/spss_shots_capture.py` drives real IBM SPSS Statistics with **pywinauto**, reading the
-  same `spss_capture_ch<NN>.csv` as the other tools (ch5 discrete = `slug,target,expr` with a
-  literal expression like `PDF.BINOM(6,10,0.5)`; ch6/ch7 normal = `slug,mode,mean,sd,value,value2`,
-  `mode` = `cdf`/`idf`, `value2` set only for a between/two-tail case). It writes `<slug>_dialog.png`
-  (the filled **Transform &rsaquo; Compute Variable** dialog — the INPUT), `<slug>_output.png`
-  (the Data Editor showing the computed answer — the RESULT), and a stacked `<slug>.png` into
-  `spss_shots/`. SPSS launches **once** for the whole run. Five hard-won rules are baked in, each
-  from a real failure:
-  1. **Verify every value before shipping it.** The per-example syntax also does
-     `SAVE TRANSLATE … /TYPE=CSV`; the script reads that back and compares it to the SAME answer
-     computed in pure Python (`expected_values`, mirroring `PDF/CDF/IDF`; two values for a
-     between case). A mismatch means the syntax paste silently didn't take (the bug that once
-     showed ex_5_2_6 as ex_5_2_4's 0.26690) — it re-runs and never captures a wrong number.
-  2. **Screenshot BY WINDOW HANDLE (PrintWindow), never `capture_as_image()`.** SPSS's UIA
-     `CurrentBoundingRectangle`/`CurrentWindowVisualState` throw `COMError -2147220991`, so both
-     the capture and every menu/field click (`click_rel`: Win32 `SetForegroundWindow` + absolute
-     mouse click) avoid pywinauto's UIA path entirely.
-  3. **Grab the NEWEST Data Editor.** `NEW FILE` spawns a fresh `*UntitledN` window; picking the
-     highest N (skipping any 0×0/closing window) avoids screenshotting a stale window (the bug
-     that showed ex_5_4_5 with ex_5_4_3's value). Reuse ONE dataset when the source var + data
-     values are unchanged (ch5's constant `v=1`) so no new window is spawned at all.
-  4. **The dialog fields are Java-painted** (a UIA probe finds 0 Edit controls), so they're filled
-     by clicking measured, DPI-correct coords in the already-open dialog and typing. The dialog is
-     opened ONCE via a self-correcting sweep over candidate `Transform`/`Compute Variable` coords
-     that stops as soon as the dialog appears. A same-expression dialog repeating across examples
-     (e.g. all `CDF.NORMAL(z,0,1)`) is EXPECTED, not a failed retype.
-  5. **Output crop** is a fixed top-left box (`OUTPUT_BOX`, physical px) on the Win32-maximized
-     Data Editor — the `z`/`v` and target columns plus a few rows of grid context (not a zoomed
-     single row). Re-measure it from `probe_windows.py`'s `_probe_win_*.png` if the DPI changes.
-  Runs on Windows via the double-click `.bat` files (`Capture SPSS Ch<NN>`): install pywinauto,
-  prove one example, capture all, `spss_audit_outputs.py` re-checks every value, then rebuild.
-  Diagnostics: `probe_edit_fields.py` (are the dialog fields typeable?) and `probe_windows.py`
-  (which window holds the grid?). The `spss_shots/` captures also feed the **Function Finder**'s
-  SPSS images (`BEG/BEG4/tools/img/spss/<func>_dlg.png` + `_out.png`) — copy a representative
-  example per function (binom/poisson/hyper pdf+cdf, normal cdf, inverse normal). The old
-  `spss_capture.py` / `spss_capture_clean.py` / `spss_batch.py` (per-example relaunch + the
-  crashing UIA capture) are retired.
+- **SPSS is a LIVE capture of the DESKTOP app (not web), driven by the LESSON's own answer data.**
+  `_build/spss_shots_capture.py` drives real IBM SPSS Statistics with **pywinauto**, launching it
+  ONCE. It writes `<slug>_dialog.png` (the filled **Transform &rsaquo; Compute Variable** dialog —
+  the INPUT), `<slug>_output.png` (the Data Editor showing the answer — the RESULT), and a stacked
+  `<slug>.png` into `spss_shots/`. The `.bat`s pass a `spss_capture_ch<NN>.csv`, but that file is
+  used ONLY to pick the chapter number — the examples come from `spss_spec.py`. Every hard rule
+  below came from a real shipped-wrong-image failure on 2026-07-15; read them before touching this.
+  1. **The expression + answer are the LESSON's, via `spss_spec.py` (single source of truth).**
+     `spss_spec.spec_for_chapter(nn)` parses the `EX` list out of `build_ch<NN>_otech.py` (by regex,
+     so importing it — which would rebuild all widgets — is avoided) and, per example, emits the
+     exact `expr` to type and the exact `expected` value(s). This is non-negotiable because the op
+     determines the expression: a **right tail** (`op` `sR`/`nR`) MUST type `1 - CDF.NORMAL(z,m,s)`,
+     NOT the bare CDF; `sL`/`nL` = `CDF.NORMAL`, `sB/sT/nB/nT` = `CDF.NORMAL` with TWO data rows
+     (output shows both CDFs; the widget text combines them), `sinv`/`ninv` = `IDF.NORMAL(a,m,s)`
+     (Target `x`). A hand-made CSV that only carried `mode=cdf` (no region) is exactly why every
+     right tail shipped the base CDF (6.2.10b as 0.0853 instead of 0.9147). Never reintroduce it.
+  2. **VERIFY THE PICTURE, not just the computed value.** The per-example syntax also does
+     `SAVE TRANSLATE … /TYPE=CSV`; the script reads that back and compares to `spss_spec`'s expected
+     value before it even screenshots. BUT a correct CSV value does NOT mean a correct screenshot —
+     SPSS can compute right yet the Data Editor shows a STALE frame. So after building, ALWAYS run
+     `make_contact_sheet.py <nn> output` and `… dialog`, open the sheets, and check EVERY tile's
+     picture against the printed expected value. The CSV-only `spss_audit_outputs.py` is necessary
+     but NOT sufficient; the frozen-frame bugs all passed the CSV audit.
+  3. **The frozen-frame trap (the big one).** SPSS's Data Editor does NOT repaint the grid when only
+     the computed column changed and the window isn't focused, so `PrintWindow` returns a STALE
+     cached bitmap — every ch5 shot once froze on the first example's `.20508`. Before each capture,
+     force a real `WM_PAINT`: `RedrawWindow(INVALIDATE|ERASE|ALLCHILDREN|UPDATENOW)` and, on retry,
+     a `ShowWindow` minimize→maximize toggle. Then a hard guard: hash each output crop and if it is
+     pixel-identical to the PREVIOUS example's (all lesson values are distinct, so a legit shot
+     always differs) treat it as stale, repaint, and retry — and if still stale, **FAIL (drop the
+     image), never force-save it.** A missing image is fine (re-run just that one, isolated, with
+     `--only <slug> --force`); a wrong image is not.
+  4. **FRESH per example — no dataset reuse.** Each example runs `NEW FILE` and is screenshotted
+     from the NEWEST Data Editor (`find_data_hwnd` = highest `*UntitledN`, skipping 0×0 windows).
+     The earlier "reuse ONE dataset when data is constant" optimization is what made ch5 stale — do
+     not bring it back.
+  5. **Capture + click without UIA.** Screenshot BY WINDOW HANDLE (`PrintWindow`), never
+     `capture_as_image()`; every menu/field click is `click_rel` (Win32 `SetForegroundWindow` +
+     absolute mouse click). SPSS's UIA `CurrentBoundingRectangle`/`CurrentWindowVisualState` throw
+     `COMError -2147220991`. The dialog fields are Java-painted (a UIA probe finds 0 Edit controls),
+     so they're filled by clicking measured DPI-correct coords and typing; the dialog is opened once
+     via a candidate-coord sweep that stops when it appears.
+  6. **Flaky paste.** The clipboard paste of the syntax occasionally drops the leading `1 - ` of a
+     right-tail expression, so SPSS computes the base CDF; rule 2's value-verify catches it and
+     re-runs (up to 10x). `OUTPUT_BOX` (physical px, top-left) crops the input + target columns with
+     a few grid rows of context; re-measure from `probe_windows.py`'s captures if the DPI changes.
+  Runs on Windows via the `.bat` files (`Capture SPSS Ch<NN>`): capture all, then `build_ch<NN>_otech.py`
+  rebuilds the widgets ON THAT MACHINE (base64-inlining the corrected images). Diagnostics:
+  `probe_edit_fields.py`, `probe_windows.py`, and `make_contact_sheet.py` (the verification sheet).
+  The `spss_shots/` captures also feed the **Function Finder** images
+  (`BEG/BEG4/tools/img/spss/<func>_dlg.png` + `_out.png`) — copy a representative example per
+  function. The old `spss_capture.py` / `spss_capture_clean.py` / `spss_batch.py` are retired.
 - **Minitab web selectors (verified live), for whoever maintains the capture:** the dialog
   lives inside `iframe[src*="mssdialogs"]`; fields are `#formOfInput` ("A single value" /
   "A column of values"), `#form-view` (distribution), `#mean`, `#standardDeviation`,
