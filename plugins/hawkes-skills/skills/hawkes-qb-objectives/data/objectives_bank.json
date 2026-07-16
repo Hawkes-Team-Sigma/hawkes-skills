@@ -1,5 +1,5 @@
 {
- "count": 611,
+ "count": 637,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -1190,6 +1190,17 @@
    "source": "seed"
   },
   {
+   "objective": "Perform and interpret a hypothesis test for two means from dependent samples.",
+   "objectiveId": "CH-10-U-17",
+   "unit": "CH",
+   "topic": "Comparative Hypothesis Testing",
+   "subtopic": "Two-Sample Hypothesis Tests (Means)",
+   "cognitiveType": "Understanding",
+   "gaise": "Interpret results",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Perform and interpret a hypothesis test for two means when sigma is known (Rejection Region method)",
    "objectiveId": "CH-10-U-02",
    "unit": "CH",
@@ -1465,6 +1476,17 @@
    "source": "seed"
   },
   {
+   "objective": "Compare a normal approximation with the exact binomial probability and determine the consequence of relying on it",
+   "objectiveId": "CP-50-R-05",
+   "unit": "CP",
+   "topic": "Continuous Probability Models",
+   "subtopic": "Normal Approximation to the Binomial",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Compare percentile cutoffs across different standard deviations, and justify which is larger.",
    "objectiveId": "CP-30-R-05",
    "unit": "CP",
@@ -1599,6 +1621,28 @@
   {
    "objective": "Evaluate the effect of changing the mean and standard deviation on the shape of a normal distribution using properties of normal curves",
    "objectiveId": "CP-10-R-04",
+   "unit": "CP",
+   "topic": "Continuous Probability Models",
+   "subtopic": "Normal Distribution Concepts & Properties",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate the effect of changing the mean on the shape of a normal distribution using properties of normal curves",
+   "objectiveId": "CP-10-R-08",
+   "unit": "CP",
+   "topic": "Continuous Probability Models",
+   "subtopic": "Normal Distribution Concepts & Properties",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate the effect of changing the standard deviation on the shape of a normal distribution using properties of normal curves",
+   "objectiveId": "CP-10-R-09",
    "unit": "CP",
    "topic": "Continuous Probability Models",
    "subtopic": "Normal Distribution Concepts & Properties",
@@ -1949,6 +1993,39 @@
    "source": "seed"
   },
   {
+   "objective": "Classify a variable by its qualitative/quantitative type, discrete/continuous nature, and level of measurement, and explain why that classification matters for choosing appropriate statistical methods and displays",
+   "objectiveId": "DS-10-U-15",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "cognitiveType": "Understanding",
+   "gaise": "Formulate statistical questions",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Classify a variable by its qualitative/quantitative type, discrete/continuous nature, and level of measurement, and explain why that classification matters for choosing appropriate statistical methods and displays.",
+   "objectiveId": "DS-10-U-15",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "cognitiveType": "Understanding",
+   "gaise": "Formulate statistical questions",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Classify a variable by type and level of measurement, and explain the consequence of misclassifying it",
+   "objectiveId": "DS-10-R-06",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "cognitiveType": "Reasoning",
+   "gaise": "Formulate statistical questions",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Classify data as discrete or continuous",
    "objectiveId": "DS-10-U-07",
    "unit": "DS",
@@ -1966,6 +2043,17 @@
    "topic": "Descriptive Statistics",
    "subtopic": "Populations, Samples, and Statistical Concepts",
    "cognitiveType": "Understanding",
+   "gaise": "Formulate statistical questions",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Classify data by type and level of measurement and identify the limitation of a sampling method",
+   "objectiveId": "DS-10-R-07",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "cognitiveType": "Reasoning",
    "gaise": "Formulate statistical questions",
    "questionType": "Understanding",
    "source": "seed"
@@ -2367,6 +2455,39 @@
    "source": "seed"
   },
   {
+   "objective": "Assess whether an outcome is unusual using a Poisson probability",
+   "objectiveId": "DP-50-R-05",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Poisson Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate a cumulative binomial probability and assess whether an observed result is surprising",
+   "objectiveId": "DP-40-R-10",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate a cumulative binomial probability and evaluate a claim based on the result",
+   "objectiveId": "DP-40-R-09",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate and compare expected values of discrete random variables to make a decision",
    "objectiveId": "DP-30-R-01",
    "unit": "DP",
@@ -2386,6 +2507,17 @@
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate and interpret the expected value of a discrete random variable in real-world contexts",
+   "objectiveId": "DP-30-U-04",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Numerical Measures for Discrete Random Variables",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -2488,6 +2620,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the mean and standard deviation of a Poisson random variable over a given time interval",
+   "objectiveId": "DP-50-A-01",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Poisson Distributions",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the mean and standard deviation of a hypergeometric distribution",
    "objectiveId": "DP-60-A-01",
    "unit": "DP",
@@ -2565,8 +2708,30 @@
    "source": "seed"
   },
   {
+   "objective": "Compare the standard deviations of two binomial distributions with equal means to determine which outcome is more consistent",
+   "objectiveId": "DP-40-R-12",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Compare two binomial distributions and determine how the success probability affects the distribution",
    "objectiveId": "DP-40-R-07",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare two binomial probabilities and determine which option is more likely to succeed",
+   "objectiveId": "DP-40-R-11",
    "unit": "DP",
    "topic": "Discrete Probability Models",
    "subtopic": "Binomial Distributions",
@@ -2639,6 +2804,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate a claim about how rare an outcome is using a cumulative Poisson probability",
+   "objectiveId": "DP-50-R-04",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Poisson Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -2793,6 +2969,17 @@
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the Poisson condition that a given scenario violates",
+   "objectiveId": "DP-50-U-04",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Poisson Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -3676,11 +3863,33 @@
    "source": "seed"
   },
   {
+   "objective": "Determine and construct an appropriate graphical display for a two-way table of qualitative data",
+   "objectiveId": "GD-10-R-02",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Categorical",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine appropriate class count for a frequency distribution",
    "objectiveId": "GD-20-R-01",
    "unit": "GD",
    "topic": "Graphical Data Representation",
    "subtopic": "Frequency Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine the appropriate graph for quantitative data observed over time and interpret what it shows.",
+   "objectiveId": "GD-30-R-03",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Quantitative",
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
@@ -4091,6 +4300,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Interpret results",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate which of the Type I and Type II errors is more consequential in a real-world decision",
+   "objectiveId": "HT-10-R-02",
+   "unit": "HT",
+   "topic": "Hypothesis Testing",
+   "subtopic": "Hypothesis Testing Foundations",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -4523,6 +4743,28 @@
    "source": "seed"
   },
   {
+   "objective": "Perform a one-sample t-test for a population mean and decide in context",
+   "objectiveId": "HT-30-R-02",
+   "unit": "HT",
+   "topic": "Hypothesis Testing",
+   "subtopic": "One‑Sample Mean — σ Unknown",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Perform a one-sample z-test for a population proportion and interpret the conclusion in context",
+   "objectiveId": "HT-50-A-01",
+   "unit": "HT",
+   "topic": "Hypothesis Testing",
+   "subtopic": "One‑Sample Proportion",
+   "cognitiveType": "Application",
+   "gaise": "Interpret results",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Perform and interpret a chi-square test for association (Rejection Region method)",
    "objectiveId": "HT-70-U-03",
    "unit": "HT",
@@ -4721,6 +4963,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate and interpret the standard deviation of a sample data set in context",
+   "objectiveId": "ND-20-A-05",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate measures of central tendency and dispersion",
    "objectiveId": "ND-30-A-01",
    "unit": "ND",
@@ -4883,6 +5136,17 @@
    "cognitiveType": "Application",
    "gaise": "Analyze data",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare measures of center and dispersion across groups and apply the Empirical Rule",
+   "objectiveId": "ND-20-R-09",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -5436,6 +5700,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate conditional probabilities from a two-way table and interpret them in context",
+   "objectiveId": "PR-30-A-02",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Conditional Probability",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate conditional probabilities in scenarios involving sampling without replacement",
    "objectiveId": "PR-30-A-01",
    "unit": "PR",
@@ -5785,6 +6060,17 @@
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Apply the Central Limit Theorem to approximate a probability for a sample mean",
+   "objectiveId": "SD-30-A-02",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
    "source": "seed"
   },
   {
