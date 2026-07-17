@@ -4,7 +4,7 @@ description: >
   Build the "Other Technologies" tab widget for a Hawkes GT Learn-Screen example — a
   self-contained, GT-frame-sized HTML picker of the non-TI technologies (Excel, Desmos,
   Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions; Excel,
-  Desmos, R, Minitab, and Rguroo also carry a screenshot, base64-inlined for the GT CMS. Use WHENEVER building or
+  Desmos, R, Minitab, Rguroo, and SPSS also carry a screenshot, base64-inlined for the GT CMS. Use WHENEVER building or
   refreshing the third "Other Technologies" tab (next to Tables and TI-83/84 Plus) for a
   learn-screen example, a technology-instructions tool picker, or the
   Example_X.Y.Z_other_technologies HTML. Triggers: "other technologies tab", "tech picker
@@ -18,7 +18,7 @@ description: >
 A single, self-contained HTML widget for the **"Other Technologies"** tab of a GT
 Learn-Screen example (the third tab beside **Tables** and **TI-83/84 Plus**). It is a
 flat technology **picker**: a one-line chip row of the non-TI tools; each chip opens a
-panel with step-by-step instructions. **The Excel, Desmos, R, Minitab, and Rguroo panels also show a
+panel with step-by-step instructions. **The Excel, Desmos, R, Minitab, Rguroo, and SPSS panels also show a
 screenshot** — every other tool is instructions only.
 
 Sibling skill: `hawkes-interactive-html` (general learn-screen interactives + QR). Use
@@ -32,8 +32,8 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - Syntax tools (Excel, Desmos, R) carry authoritative copy-ready syntax.
 - Menu-path tools (Minitab, Rguroo, SPSS, JMP, Hawkes) are menu breadcrumbs + a short
   "how" — **verify these against the official Hawkes step pages** before shipping.
-- **Screenshot rule: Excel, Desmos, R, Minitab, and Rguroo.** Those panels show a screenshot
-  below their steps; every other tool (SPSS, JMP, Hawkes) is step-by-step
+- **Screenshot rule: Excel, Desmos, R, Minitab, Rguroo, and SPSS.** Those panels show a screenshot
+  below their steps; every other tool (JMP, Hawkes) is step-by-step
   instructions only — no screenshot, no mock SVG, no PNG slot.
 - **Minitab shows the REAL web dialog + output, behind a Dialog/Output toggle.** The Minitab
   panel carries two live screenshots switched by a small "Dialog / Output" toggle: the filled
@@ -101,11 +101,11 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   overlay (closable via x / Esc / clicking the backdrop). The handler lives in the widget's inline
   script inside `build_ch<NN>_otech.py` (attached to `.shot img` after the Dialog/Output toggle).
 - Each panel is **stacked**: instructions on top (`.steps-col`); the Excel panel adds a
-  screenshot centered below (`.shot`). The Excel, Desmos, R, Minitab, and Rguroo panels carry the
-  `.shot` block; the remaining panels (SPSS, JMP, Hawkes) omit it and are
+  screenshot centered below (`.shot`). The Excel, Desmos, R, Minitab, Rguroo, and SPSS panels carry
+  the `.shot` block; the remaining panels (JMP, Hawkes) omit it and are
   instructions only. (Side-by-side squished the text; a height-capped stack shrank
   the image — stacked + scroll is the answer.)
-- **Minitab's AND Rguroo's screenshots are a Dialog/Output toggle.** Each tool's two captures
+- **Minitab's, Rguroo's, AND SPSS's screenshots are a Dialog/Output toggle.** Each tool's two captures
   sit in a `.mtwrap` with a `.mttoggle` pill row (`.mttab` buttons `data-mt="dlg"|"out"`) that
   shows/hides the two `.shot.mtview` images (`data-mtview`). JS toggles display + `aria-selected`
   and calls `postHeight()`. The toggle CSS lives in the shared `style_block.css`
@@ -120,11 +120,11 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 
 ## Screenshots (the part that bites)
 
-- **Excel, Desmos, R, Minitab, and Rguroo carry screenshots.** The widget ships
+- **Excel, Desmos, R, Minitab, Rguroo, and SPSS carry screenshots.** The widget ships
   `Example_X.Y.Z_xl.png` (Excel), `Example_X.Y.Z_ds.gif` (Desmos, an animated GIF),
-  `Example_X.Y.Z_r.png` (R), and — for Minitab and Rguroo — a `_dialog.png` + `_output.png`
-  pair (plus a combined `<slug>.png`). SPSS/JMP/Hawkes get no capture. Until a real capture
-  exists, a drawn mock stands in (see `scripts/other_technologies_mock_screenshots.py`).
+  `Example_X.Y.Z_r.png` (R), and — for Minitab, Rguroo, and SPSS — a `_dialog.png` +
+  `_output.png` pair (plus a combined `<slug>.png`). JMP/Hawkes get no capture. Until a real
+  capture exists, a drawn mock stands in (see `scripts/other_technologies_mock_screenshots.py`).
 - **Regenerating captures (content repo).** Excel and Desmos each have an OFFLINE generator +
   per-chapter CSV under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`) and
   `desmos_func_shots.py` (`desmos_ch<NN>.csv`). Rerun a tool's script to rebuild its
@@ -179,6 +179,58 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   (**Continuous** for normal ch6/ch7; **Discrete** for ch5), and it captures every example then
   rebuilds. CSV columns: continuous = `slug,mode,region,mean,sd,value,value2`; discrete =
   `slug,dist,param1,param2,param3,region,value,include1`.
+- **SPSS is a LIVE capture of the DESKTOP app (not web), driven by the LESSON's own answer data.**
+  `_build/spss_shots_capture.py` drives real IBM SPSS Statistics with **pywinauto**, launching it
+  ONCE. It writes `<slug>_dialog.png` (the filled **Transform &rsaquo; Compute Variable** dialog —
+  the INPUT), `<slug>_output.png` (the Data Editor showing the answer — the RESULT), and a stacked
+  `<slug>.png` into `spss_shots/`. The `.bat`s pass a `spss_capture_ch<NN>.csv`, but that file is
+  used ONLY to pick the chapter number — the examples come from `spss_spec.py`. Every hard rule
+  below came from a real shipped-wrong-image failure on 2026-07-15; read them before touching this.
+  1. **The expression + answer are the LESSON's, via `spss_spec.py` (single source of truth).**
+     `spss_spec.spec_for_chapter(nn)` parses the `EX` list out of `build_ch<NN>_otech.py` (by regex,
+     so importing it — which would rebuild all widgets — is avoided) and, per example, emits the
+     exact `expr` to type and the exact `expected` value(s). This is non-negotiable because the op
+     determines the expression: a **right tail** (`op` `sR`/`nR`) MUST type `1 - CDF.NORMAL(z,m,s)`,
+     NOT the bare CDF; `sL`/`nL` = `CDF.NORMAL`, `sB/sT/nB/nT` = `CDF.NORMAL` with TWO data rows
+     (output shows both CDFs; the widget text combines them), `sinv`/`ninv` = `IDF.NORMAL(a,m,s)`
+     (Target `x`). A hand-made CSV that only carried `mode=cdf` (no region) is exactly why every
+     right tail shipped the base CDF (6.2.10b as 0.0853 instead of 0.9147). Never reintroduce it.
+  2. **VERIFY THE PICTURE, not just the computed value.** The per-example syntax also does
+     `SAVE TRANSLATE … /TYPE=CSV`; the script reads that back and compares to `spss_spec`'s expected
+     value before it even screenshots. BUT a correct CSV value does NOT mean a correct screenshot —
+     SPSS can compute right yet the Data Editor shows a STALE frame. So after building, ALWAYS run
+     `make_contact_sheet.py <nn> output` and `… dialog`, open the sheets, and check EVERY tile's
+     picture against the printed expected value. The CSV-only `spss_audit_outputs.py` is necessary
+     but NOT sufficient; the frozen-frame bugs all passed the CSV audit.
+  3. **The frozen-frame trap (the big one).** SPSS's Data Editor does NOT repaint the grid when only
+     the computed column changed and the window isn't focused, so `PrintWindow` returns a STALE
+     cached bitmap — every ch5 shot once froze on the first example's `.20508`. Before each capture,
+     force a real `WM_PAINT`: `RedrawWindow(INVALIDATE|ERASE|ALLCHILDREN|UPDATENOW)` and, on retry,
+     a `ShowWindow` minimize→maximize toggle. Then a hard guard: hash each output crop and if it is
+     pixel-identical to the PREVIOUS example's (all lesson values are distinct, so a legit shot
+     always differs) treat it as stale, repaint, and retry — and if still stale, **FAIL (drop the
+     image), never force-save it.** A missing image is fine (re-run just that one, isolated, with
+     `--only <slug> --force`); a wrong image is not.
+  4. **FRESH per example — no dataset reuse.** Each example runs `NEW FILE` and is screenshotted
+     from the NEWEST Data Editor (`find_data_hwnd` = highest `*UntitledN`, skipping 0×0 windows).
+     The earlier "reuse ONE dataset when data is constant" optimization is what made ch5 stale — do
+     not bring it back.
+  5. **Capture + click without UIA.** Screenshot BY WINDOW HANDLE (`PrintWindow`), never
+     `capture_as_image()`; every menu/field click is `click_rel` (Win32 `SetForegroundWindow` +
+     absolute mouse click). SPSS's UIA `CurrentBoundingRectangle`/`CurrentWindowVisualState` throw
+     `COMError -2147220991`. The dialog fields are Java-painted (a UIA probe finds 0 Edit controls),
+     so they're filled by clicking measured DPI-correct coords and typing; the dialog is opened once
+     via a candidate-coord sweep that stops when it appears.
+  6. **Flaky paste.** The clipboard paste of the syntax occasionally drops the leading `1 - ` of a
+     right-tail expression, so SPSS computes the base CDF; rule 2's value-verify catches it and
+     re-runs (up to 10x). `OUTPUT_BOX` (physical px, top-left) crops the input + target columns with
+     a few grid rows of context; re-measure from `probe_windows.py`'s captures if the DPI changes.
+  Runs on Windows via the `.bat` files (`Capture SPSS Ch<NN>`): capture all, then `build_ch<NN>_otech.py`
+  rebuilds the widgets ON THAT MACHINE (base64-inlining the corrected images). Diagnostics:
+  `probe_edit_fields.py`, `probe_windows.py`, and `make_contact_sheet.py` (the verification sheet).
+  The `spss_shots/` captures also feed the **Function Finder** images
+  (`BEG/BEG4/tools/img/spss/<func>_dlg.png` + `_out.png`) — copy a representative example per
+  function. The old `spss_capture.py` / `spss_capture_clean.py` / `spss_batch.py` are retired.
 - **Minitab web selectors (verified live), for whoever maintains the capture:** the dialog
   lives inside `iframe[src*="mssdialogs"]`; fields are `#formOfInput` ("A single value" /
   "A column of values"), `#form-view` (distribution), `#mean`, `#standardDeviation`,
@@ -254,9 +306,10 @@ the identical pattern every time:
 1. `Example_X.Y.Z_other_technologies_v2.html` — external-image version for local editing.
 2. `Example_X.Y.Z_other_technologies_inline.html` — GT upload (images base64-inlined).
 3. `Example_X.Y.Z_xl.png` (Excel) and `Example_X.Y.Z_r.png` (R) plus `Example_X.Y.Z_ds.gif`
-   (Desmos). Minitab AND Rguroo each ship TWO captures behind the Dialog/Output toggle —
+   (Desmos). Minitab, Rguroo, AND SPSS each ship TWO captures behind the Dialog/Output toggle —
    `<slug>_dialog.png` and `<slug>_output.png` (plus a combined `<slug>.png`) — produced by
-   `minitab_capture.py` and `rguroo_capture.py` respectively. SPSS/JMP/Hawkes get no capture.
+   `minitab_capture.py`, `rguroo_capture.py`, and `spss_shots_capture.py` respectively.
+   JMP/Hawkes get no capture.
 
 ## Scripts
 

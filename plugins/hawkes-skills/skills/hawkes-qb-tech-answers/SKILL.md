@@ -57,6 +57,17 @@ For EVERY question whose answer is produced by one of the 55 functions:
    `frPattern: "multipleAnswers"`. The 11.2 two-sample-t df is the canonical case.
 5. **Recommend 2-4 decimals** (never more than 4 without a reason). Probabilities and
    areas default to **4**; large test statistics / df to **2-3**.
+6. **Full precision in the tool cards, rounded everywhere else.** The Technology
+   Instructions cards (the "box") display each tool's **full-precision** result -- the
+   un-rounded value the tool actually shows (TI-84 ~10 digits; Excel / R / Desmos ~15).
+   The **solution prose** and the **accepted FR answer** use the ROUNDED value
+   (`DecimalAccuracy`, 2-4 dp). Implementation for an iterated question: bake a
+   full-precision column per step/iteration (computed from the same displayed z the
+   card instructs, so the box matches its own steps), add one bare-variable expression
+   for it, and reference that expression **only inside the widget** -- keep the rounded
+   `@Expression` in the solution sentence and the rounded `\variable` as the answer
+   `value`. Never round the number printed inside a tool card to the answer's decimals;
+   that is the single most-missed step.
 
 Reference question for the value-filled 9-tool layout: **BEG 4e 6.2.28**
 (`BEG_4e_6.2.28_RD_table_tech_tabs.json`) -- it stores the technology answer with
