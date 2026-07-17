@@ -223,6 +223,68 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .expr-row-input:focus{outline:none;border-color:var(--expr);}
 .expr-row-preview{font-size:12px;min-width:60px;padding:3px 6px;background:#fff;border:1px solid #e9d5ff;border-radius:3px;color:var(--expr);}
 .expr-hint{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5;}
+
+/* ── FINDINGS ── */
+.btn-log{background:#fdf4ff;color:#7c3aed;border-color:#d8b4fe;font-size:11px;padding:3px 9px;}
+.btn-log:hover{background:#f5e8ff;}
+.btn-findings{background:#f0fdf4;color:#14532d;border-color:#a7d4b8;font-size:12px;padding:6px 12px;}
+.btn-findings:hover{background:#dcfce7;}
+.reviewer-input{padding:5px 9px;font-size:12px;font-family:var(--sans);border:1px solid var(--border2);border-radius:4px;background:var(--surface);color:var(--text);width:160px;}
+.reviewer-input:focus{outline:none;border-color:var(--accent);}
+/* Modal overlay */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:center;justify-content:center;}
+.modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:20px 22px;width:440px;max-width:95vw;box-shadow:0 8px 32px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px;}
+.modal-title{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text);}
+.modal-row{display:flex;flex-direction:column;gap:4px;}
+.modal-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);}
+.modal-select,.modal-textarea{width:100%;padding:7px 10px;font-size:13px;font-family:var(--sans);border:1px solid var(--border2);border-radius:4px;background:#fff;color:var(--text);}
+.modal-select:focus,.modal-textarea:focus{outline:none;border-color:var(--accent);}
+.modal-textarea{resize:vertical;min-height:62px;}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px;}
+/* Findings panel */
+.findings-panel{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding-top:40px;}
+.findings-box{background:var(--surface);border:1px solid var(--border2);border-radius:8px;width:820px;max-width:96vw;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,.18);}
+.findings-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.findings-title{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;flex:1;}
+.findings-body{overflow-y:auto;flex:1;padding:10px 14px;}
+.finding-row{padding:9px 10px;border:1px solid var(--border);border-radius:5px;margin-bottom:6px;font-size:12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;}
+.finding-row:hover{background:var(--surface2);}
+.fr-qname{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fr-meta{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/2;}
+.fr-chip{font-size:10px;padding:2px 7px;border-radius:3px;font-family:var(--mono);font-weight:600;}
+.fr-type-math{background:#fef3c7;color:#92400e;} .fr-type-iteration{background:#ede9fe;color:#5b21b6;}
+.fr-type-typo{background:#fee2e2;color:#991b1b;} .fr-type-pedagogy{background:#e0f2fe;color:#0369a1;}
+.fr-type-formatting{background:#f0fdf4;color:#14532d;} .fr-type-other{background:var(--surface2);color:var(--text2);}
+.fr-sev-urgent{background:#7f1d1d;color:#fff;font-weight:700;} .fr-sev-critical{background:#fee2e2;color:#991b1b;font-weight:600;} .fr-sev-moderate{background:#fef3c7;color:#92400e;} .fr-sev-minor{background:#f0fdf4;color:#14532d;} .fr-sev-cosmetic{background:#f0fdf4;color:#14532d;}
+.fr-cl{background:var(--accent-bg);color:var(--accent);}
+.fr-note{font-size:12px;color:var(--text2);grid-column:1/-1;font-style:italic;}
+.fr-date{font-size:10px;color:var(--text3);white-space:nowrap;}
+.fr-reviewer{font-size:10px;color:var(--text3);}
+.findings-empty{padding:32px;text-align:center;color:var(--text3);font-size:13px;}
+.findings-summary{display:flex;gap:12px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--border);background:var(--surface2);font-size:12px;flex-shrink:0;}
+.fs-stat{color:var(--text2);} .fs-stat span{font-weight:700;font-family:var(--mono);color:var(--text);}
+
+/* Batch log modal */
+.batch-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding-top:40px;}
+.batch-modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:8px;width:700px;max-width:96vw;max-height:82vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,.18);}
+.batch-modal-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.batch-modal-title{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;flex:1;}
+.batch-modal-body{overflow-y:auto;flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:8px;}
+.batch-row{border:1px solid var(--border);border-radius:5px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:var(--surface);}
+.batch-row:hover{background:var(--surface2);}
+.batch-row-item{font-size:12px;color:var(--text);line-height:1.4;}
+.batch-row-group{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:2px;}
+.batch-row-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.batch-row-controls select{padding:4px 8px;font-size:12px;font-family:var(--sans);border:1px solid var(--border2);border-radius:4px;background:#fff;color:var(--text);cursor:pointer;}
+.batch-row-controls input[type=text]{flex:1;min-width:140px;padding:4px 8px;font-size:12px;font-family:var(--sans);border:1px solid var(--border2);border-radius:4px;background:#fff;color:var(--text);}
+.batch-row-controls input[type=text]::placeholder{color:var(--text3);}
+.batch-row-remove{margin-left:auto;font-size:10px;padding:3px 8px;color:var(--fail);border-color:#fca5a5;background:var(--fail-bg);}
+.batch-row-remove:hover{background:#fee2e2;}
+.batch-modal-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.batch-count{font-size:12px;color:var(--text2);}
+.btn-log-confirmed{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd;font-size:11px;padding:3px 9px;}
+.btn-log-confirmed:hover{background:#ddd6fe;}
+
 /* MathJax inline display fix */
 mjx-container{display:inline !important;vertical-align:middle;} mjx-container svg{vertical-align:middle;display:inline-block;}
 </style>
@@ -247,8 +309,8 @@ window.MathJax = {
 <body>
 
 <div class="api-banner" id="api-banner" style="display:none">
-  <span id="api-status">⚠ Enter your Azure OpenAI API key to enable AI review:</span>
-  <input type="password" id="api-key-input" placeholder="Azure OpenAI key" oninput="saveApiKey(this.value)" autocomplete="off">
+  <span id="api-status">⚠ Enter your Anthropic API key (from console.anthropic.com) to enable AI review:</span>
+  <input type="password" id="api-key-input" placeholder="Anthropic API key (sk-ant-...)" oninput="saveApiKey(this.value)" autocomplete="off">
   <button class="btn" style="font-size:11px;padding:4px 10px" onclick="clearApiKey()">Clear</button>
   <button class="btn" id="check-models-btn" style="font-size:11px;padding:4px 10px;margin-left:4px" onclick="checkAvailableModels()">🔍 Check Models</button>
 </div>
@@ -284,6 +346,9 @@ window.MathJax = {
   <button class="btn btn-green" id="full-analysis-btn" onclick="runFullAnalysis()" style="display:none" title="Runs all 3 checklists + iteration checker for every question">⚡ Full Analysis</button>
   <div class="tsp"></div>
   <span class="tprog" id="tprog"></span>
+  <div class="tdiv"></div>
+  <input class="reviewer-input" id="reviewer-input" placeholder="Your name (reviewer)" oninput="saveReviewerName(this.value)" title="Your name — logged with each finding">
+  <button class="btn btn-findings" id="findings-btn" onclick="showFindingsPanel()">📋 Findings (<span id="findings-count">0</span>)</button>
   <div class="tdiv"></div>
   <button class="btn" onclick="exportCSV()">Export CSV</button>
   <button class="btn btn-primary" style="background:#2d6a4f;border-color:#2d6a4f" onclick="exportReport()">Export Report</button>
@@ -335,7 +400,7 @@ const CL = {
       {text:'Explain Errors follow the approved format and tone', field:'explainError'},
       {text:'Step-list format uses "-ing" verbs when appropriate', field:'explainError'},
       {text:'Punctuation and spacing are consistent', field:'hint,solution,explainError'},
-      {text:'Feedback is clear, specific, and non-misleading', field:'explainError'},
+      {text:'EE feedback does not contradict or restate language from the solution — if the solution text could lead a student toward a wrong answer, the EE must not blame that same reasoning without acknowledging it', field:'explainError'},
     ]},
     {title:'Hint vs Step-by-Step', items:[
       {text:'Only one is present — Hint OR Step-by-Step (not both)', field:'hint,stepByStep'},
@@ -351,12 +416,10 @@ const CL = {
       {text:'Fractions use proper EB fraction formatting (not horizontal fractions or manual formatting)', field:'answers,solution'},
       {text:'Exponents are properly grouped and never empty', field:'answers,solution'},
       {text:'Numbers with 5+ digits include commas entered as {,}', field:'questionStatement,answers'},
-      {text:'No horizontal fractions or manual formatting', field:'answers,solution'},
     ]},
     {title:'Evaluation & Answer Boxes', items:[
       {text:'Correct evaluation type is selected for the answer format', field:'answerType'},
       {text:'Multiple valid answer forms are accepted when needed', field:'answers'},
-      {text:'No answers require full words or repeated-letter acronyms', field:'answers'},
       {text:'Prefixes and suffixes are formatted correctly (units, spacing, EB usage)', field:'answers'},
     ]},
     {title:'Iteration Table (Technical Match)', items:[
@@ -386,7 +449,7 @@ const CL = {
     ]},
     {title:'Iteration Table (Targeted Review)', items:[
       {text:'Iteration values fall within intended constraints', field:'iterTable'},
-      {text:'At least 3–5 iterations reviewed (beginning, middle, end) — no division by zero, invalid radicals/logs, or undefined operations', field:'iterTable'},
+      {text:'All iterations reviewed — no division by zero, invalid radicals/logs, or undefined operations in any iteration', field:'iterTable'},
       {text:'No unintended display of coefficients, denominators, or exponents equal to ±1', field:'iterTable'},
       {text:'Negative values do not introduce sign errors or misleading expressions', field:'iterTable'},
     ]},
@@ -397,7 +460,9 @@ const CL = {
     ]},
     {title:'Explain Errors (Conceptual Validity)', items:[
       {text:'Each Specific Explain Error represents a real, common student mistake', field:'answers,explainError'},
-      {text:'Incorrect answers can only be obtained by the mistake described — no overlap with correct answer (considering tolerance)', field:'answers,explainError'},
+      {text:'Each EE answer is the same type and format as the correct answer — if the question asks for a scalar/point/set of values, EE answers must also be that type, not intervals, expressions, or a different answer type', field:'answers,explainError'},
+      {text:'Each EE feedback diagnosis is specific to THAT wrong answer\'s mistake — not a generic misconception that could apply equally to any wrong answer or that contradicts the solution text', field:'answers,explainError'},
+      {text:'No wrong answer value matches the correct answer in any iteration — checked automatically in Iteration Quality Check below', field:'answers,explainError', aiSkip:true},
     ]},
   ]},
 };
@@ -406,15 +471,30 @@ const CL = {
 // ── STATE ─────────────────────────────────────────────────────────────────────
 let questions=[], reviews={}, curIdx=null, curStep=0, curSec='hint';
 let curIter = 0; // 0-based index into iterations array
+let _pendingFinding = null; // holds {qName, checklist} for the Log Finding modal
 
-const AZURE_ENDPOINT_DEFAULT = 'https://ai-evaluator-resource.services.ai.azure.com/models/chat/completions?api-version=2024-05-01-preview';
+const AZURE_ENDPOINT_DEFAULT = 'https://api.anthropic.com/v1/messages';
 let AZURE_ENDPOINT = localStorage.getItem('azure_endpoint') || AZURE_ENDPOINT_DEFAULT;
-let AZURE_DEPLOYMENT = localStorage.getItem('azure_deployment') || 'Llama-3.3-70B-Instruct';
+let AZURE_DEPLOYMENT = localStorage.getItem('azure_deployment') || 'claude-haiku-4-5-20251001';
+
+// Migration (April 2026): if stored config points at the old Azure-hosted endpoints
+// (now unavailable after subscription cancellation), auto-migrate to Anthropic direct.
+// Also force-reset Claude model to Haiku since that's the cost-effective default for
+// checklist review work.
+if (/hassaf-5283-resource|ai-evaluator-resource/.test(AZURE_ENDPOINT)) {
+  console.log('[Migration] Stored Azure endpoint is no longer available. Migrating to Anthropic direct API with Haiku.');
+  AZURE_ENDPOINT = 'https://api.anthropic.com/v1/messages';
+  AZURE_DEPLOYMENT = 'claude-haiku-4-5-20251001';
+  localStorage.setItem('azure_endpoint', AZURE_ENDPOINT);
+  localStorage.setItem('azure_deployment', AZURE_DEPLOYMENT);
+  // The old Azure API keys won't work on Anthropic direct — clear so user gets prompted fresh
+  localStorage.removeItem('azure_openai_api_key');
+}
 
 let apiKey = localStorage.getItem('azure_openai_api_key') || '';
 
 const KNOWN_MODELS = [
-  'claude-opus-4-6', 'claude-sonnet-4-6',
+  'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-haiku-4-5-20251001',
   'gpt-5.4', 'gpt-5.4-pro', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4o-mini',
   'Phi-4', 'Phi-3.5-MoE-instruct',
   'Llama-3.3-70B-Instruct', 'Llama-3.1-8B-Instruct',
@@ -422,10 +502,10 @@ const KNOWN_MODELS = [
 ];
 const ENDPOINT_MAAS   = 'https://ai-evaluator-resource.services.ai.azure.com/models/chat/completions?api-version=2024-05-01-preview';
 const ENDPOINT_OPENAI = 'https://ai-evaluator-resource.services.ai.azure.com/api/projects/ai-evaluator/openai/v1/chat/completions';
-const ENDPOINT_CLAUDE = 'https://hassaf-5283-resource.services.ai.azure.com/anthropic/v1/messages';
+const ENDPOINT_ANTHROPIC_DIRECT = 'https://api.anthropic.com/v1/messages';
 
 function getEndpointForModel(name) {
-  if (/^claude/i.test(name)) return ENDPOINT_CLAUDE;
+  if (/^claude/i.test(name)) return ENDPOINT_ANTHROPIC_DIRECT;
   if (/^(gpt-|o1|o3)/i.test(name)) return ENDPOINT_OPENAI;
   return ENDPOINT_MAAS;
 }
@@ -461,7 +541,7 @@ function onModelNameInput(name) {
 function updateEndpointHint(name) {
   const hint = document.getElementById('endpoint-hint');
   if (/^claude/i.test(name))
-    hint.textContent = '↑ Anthropic Messages endpoint (for Claude models) — uses x-api-key header';
+    hint.textContent = '↑ Anthropic direct API (api.anthropic.com) — use an Anthropic API key from console.anthropic.com';
   else if (/^(gpt-|o1|o3)/i.test(name))
     hint.textContent = '↑ Azure AI Foundry OpenAI project endpoint (for GPT / o-series models)';
   else
@@ -476,9 +556,11 @@ function applyModelSwitch() {
   localStorage.setItem('azure_deployment', name);
   localStorage.setItem('azure_endpoint', endpoint);
   document.getElementById('models-popup').style.display = 'none';
-  const note = /^claude/i.test(name) ? ' <span style="font-size:11px;color:var(--text3)">(remember: use the hassaf-5283 key, not ai-evaluator key)</span>' : '';
+  const note = /^claude/i.test(name)
+    ? ' <span style="font-size:11px;color:var(--text3)">(uses Anthropic direct API — your key from console.anthropic.com)</span>'
+    : '';
   document.getElementById('api-status').innerHTML =
-    `<span class="api-ok">✓ Azure API key set</span> — Model: <strong>${name}</strong>${note}`;
+    `<span class="api-ok">✓ API key set</span> — Model: <strong>${name}</strong>${note}`;
 }
 
 // ── API KEY ───────────────────────────────────────────────────────────────────
@@ -494,15 +576,15 @@ function saveApiKey(v){
 function setKeyStatus(k){
   const s = document.getElementById('api-status');
   if(k && k.length>10)
-    s.innerHTML = '<span class="api-ok">✓ Azure API key set</span> — Model: <strong>' + AZURE_DEPLOYMENT + '</strong>. Stored locally in your browser.';
+    s.innerHTML = '<span class="api-ok">✓ API key set</span> — Model: <strong>' + AZURE_DEPLOYMENT + '</strong>. Stored locally in your browser.';
   else
-    s.textContent = '⚠ Enter your Azure OpenAI API key to enable AI review:';
+    s.textContent = '⚠ Enter your Anthropic API key (from console.anthropic.com) to enable AI review:';
 }
 function clearApiKey(){
   apiKey = '';
   localStorage.removeItem('azure_openai_api_key');
   document.getElementById('api-key-input').value = '';
-  document.getElementById('api-status').textContent = '⚠ Enter your Azure OpenAI API key to enable AI review:';
+  document.getElementById('api-status').textContent = '⚠ Enter your Anthropic API key (from console.anthropic.com) to enable AI review:';
 }
 
 // ── VARIABLE & EXPRESSION RESOLUTION ─────────────────────────────────────
@@ -517,13 +599,33 @@ function clearApiKey(){
 function resolveText(rawHtml, iterValues, exprMap) {
   if (!rawHtml) return '';
 
+  // 0. Pre-extract inline <graph>…</graph> XML BEFORE any other processing.
+  // Hawkes embeds graph XML directly in question statement HTML. If left in the
+  // string, the browser HTML parser strips the unknown <graph> tags and dumps
+  // their raw text content ("truemedium80…"). Replace with safe placeholders,
+  // render to SVG, and restore at the end via _graphStore.
+  const _graphStore = {};
+  let _igIdx = 0;
+  let html = rawHtml.replace(/<graph[\s\S]*?<\/graph>/gi, graphXml => {
+    const key = `__IGRAPH_${_igIdx++}__`;
+    try {
+      const rendered = renderGraphFromXml(graphXml, iterValues, 100 + _igIdx);
+      _graphStore[key] = (rendered && !rendered.includes('render unavailable'))
+        ? rendered
+        : `<div style="text-align:center;margin:8px 0"><span class="graph-badge">[graph]</span></div>`;
+    } catch(e) {
+      _graphStore[key] = `<div style="text-align:center;margin:8px 0"><span class="graph-badge">[graph]</span></div>`;
+    }
+    return key;
+  });
+
   // 1. Resolve \variable[varName][Letter] tokens
   // Tries: exact key "varName[letter]", then any variable name from q.variables[], then "var[letter]"
   const _allVarNames = (() => {
     if (curIdx === null) return [];
     return (questions[curIdx].variables || []).map(v => v.name || v.Name || 'var').filter(Boolean);
   })();
-  let html = rawHtml.replace(/\\variable\[([^\]]+)\]\[([A-Z]{1,2})\]/gi, (m, varName, letter) => {
+  html = html.replace(/\\variable\[([^\]]+)\]\[([A-Z]{1,2})\]/gi, (m, varName, letter) => {
     // Try the exact variable name first
     let val = iterValues && iterValues[`${varName}[${letter}]`];
     // If not found, try all known variable names for this question (handles name mismatch)
@@ -604,7 +706,7 @@ function resolveText(rawHtml, iterValues, exprMap) {
   });
 
   // 3. Replace @Graph[N] → safe placeholder first, restore SVG at the end
-  const _graphStore = {};
+  // (Note: _graphStore is declared at step 0 above)
   html = html.replace(/@Graph\[(\d+)\]/gi, (m, n) => {
     const gIdx = parseInt(n, 10);
     const q = curIdx !== null ? questions[curIdx] : null;
@@ -638,6 +740,11 @@ function resolveText(rawHtml, iterValues, exprMap) {
       const svgMatch = val.match(/<svg[\s\S]*?<\/svg>/i);
       return svgMatch ? `<span class="tex2jax_ignore" style="display:inline-block;max-width:200px;vertical-align:middle">${svgMatch[0]}</span>` : '';
     }
+    // If value contains an <img> tag (e.g. image stored as variable), render it directly
+    if (/<img\s/i.test(val)) {
+      const imgHtml = val.replace(/<div[^>]*class="[^"]*sr-only[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '').trim();
+      return `<span class="tex2jax_ignore" style="display:block;text-align:center">${imgHtml}</span>`;
+    }
     // Strip HTML/entities before rendering
     const valClean2 = stripMathML(val);
     // Detect SVG/CSS content — replace with placeholder
@@ -665,6 +772,10 @@ function resolveText(rawHtml, iterValues, exprMap) {
   html = html.replace(/\\degrees\b/g, '°');
   html = html.replace(/\\cents\b/g, '¢');
   // Hawkes invisible/formatting macros — strip silently
+  // IMPORTANT: strip compound macros BEFORE simple \unit to avoid leaving 'application' etc.
+  html = html.replace(/\\unitapplication/g, '');         // \unitapplication → strip
+  html = html.replace(/\\funcapp/g, '');                  // \funcapp → strip
+  html = html.replace(/\\invisadd/g, '');                 // \invisadd → strip
   // Note: no \b after invistimes — it's followed directly by digits (e.g. \invistimes92,000)
   html = html.replace(/\\unit\$\\invistimes/g, '$'); // \unit$\invistimes → keep $ as unit
   html = html.replace(/\\unit\\invistimes/g, '');      // \unit\invistimes (no $) → strip
@@ -947,12 +1058,22 @@ function resolveTextPlain(raw, iterValues, exprMap) {
       return m.replace(/<[^>]+>/g, '').trim();
     })
     .replace(/&nbsp;/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+    // Convert ordered list items to numbered text BEFORE stripping tags
+    // so AI prompt receives '1. Item 2. Item' instead of stripped plain text with no numbers
+    .replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_, content) => {
+      let n = 0;
+      return content.replace(/<li[^>]*>/gi, () => `\n${++n}. `);
+    })
+    .replace(/<ul[^>]*>([\s\S]*?)<\/ul>/gi, (_, content) =>
+      content.replace(/<li[^>]*>/gi, () => '\n- ')
+    )
+    .replace(/<[/!]?[a-zA-Z][^>]*>/g, ' ')  // strip real HTML tags only (not math < symbols)
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/&rsquo;/gi, "'").replace(/&lsquo;/gi, "'")
     .replace(/&rdquo;/gi, '"').replace(/&ldquo;/gi, '"')
-    .replace(/&amp;/gi, '&').replace(/&apos;/gi, "'").replace(/&#39;/gi, "'").replace(/&#8217;/gi, "'");
+    .replace(/&amp;/gi, '&').replace(/&apos;/gi, "'").replace(/&#39;/gi, "'").replace(/&#8217;/gi, "'")
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&le;/gi, '≤').replace(/&ge;/gi, '≥');
 }
 
 // ── HTML UTILITIES ─────────────────────────────────────────────────────────
@@ -1193,6 +1314,9 @@ function renderContent(){
   const answers = step.answers || [];
   const isFR = step.answerType === 'freeResponse';
   const correctCount = answers.filter(a=>a.isCorrect).length;
+  // Checkbox MC = multiple correct answers. Per-answer EEs only fire on single-choice
+  // submissions — checkbox MC uses General EE only, so per-answer EEs are not required.
+  const isCheckboxMC = !isFR && correctCount > 1;
   const wrongWithEE = answers.filter(a=>!a.isCorrect && a.explainError && a.explainError.trim()).length;
   const wrongWithoutEE = answers.filter(a=>!a.isCorrect && (!a.explainError || !a.explainError.trim())).length;
 
@@ -1213,7 +1337,14 @@ function renderContent(){
         Other → general EE below.
       </div>`) : '';
 
-  const ahtml = frBanner + answers.map((a, i) => {
+  const checkboxBanner = isCheckboxMC
+    ? `<div style="margin-bottom:10px;padding:9px 12px;background:#fffbeb;border:1px solid #fcd34d;border-radius:5px;font-size:12px;line-height:1.7;color:#78350f">
+        <strong>Checkbox MC:</strong> This question has <strong>${correctCount} correct answers</strong> — students select all that apply.
+        Per-answer EEs are <strong>not required</strong> for checkbox MC: specific EEs only fire on single-choice submissions, so the General EE covers all multi-selection cases.
+      </div>`
+    : '';
+
+  const ahtml = (frBanner || checkboxBanner) + answers.map((a, i) => {
     const eeId = `ee_${curIdx}_${curStep}_${i}`;
     // Build raw answer text: if a.text is just a bare suffix expression (@Expression[N])
     // but a._template has real content (e.g. \variable[VAR][G]), combine them: value + suffix
@@ -1221,7 +1352,8 @@ function renderContent(){
       const txt = a.text || '';
       const tpl = a._template || '';
       if (/^@Expression\[\d+\]$/.test(txt.trim()) && tpl.trim()) {
-        return tpl + ' ' + txt; // e.g. '\variable[VAR][G] @Expression[0]' → '115.9 %'
+        // txt is a prefix label reference (e.g. 'c='), not a suffix — just use the template value
+        return tpl;
       }
       return txt || tpl;
     })();
@@ -1344,7 +1476,7 @@ function renderContent(){
           }
 
                     const hasEE = a.explainError && a.explainError.trim();
-          const frTag = !a.isCorrect ? (hasEE
+          const frTag = !a.isCorrect && !isCheckboxMC ? (hasEE
             ? '<span style="font-size:10px;background:var(--fail-bg);color:var(--fail);padding:1px 6px;border-radius:3px;margin-left:6px">specific EE \u2193</span>'
             : '<span style="font-size:10px;background:var(--flag-bg);color:var(--flag);padding:1px 6px;border-radius:3px;margin-left:6px">\u26a0 missing EE</span>') : '';
           const eeHtml = hasEE ? `
@@ -1389,7 +1521,7 @@ function renderContent(){
       }
     }
     const hasEE = a.explainError && a.explainError.trim();
-    const frTag = !a.isCorrect ? (hasEE
+    const frTag = !a.isCorrect && !isCheckboxMC ? (hasEE
       ? '<span style="font-size:10px;background:var(--fail-bg);color:var(--fail);padding:1px 6px;border-radius:3px;margin-left:6px">specific EE \u2193</span>'
       : '<span style="font-size:10px;background:var(--flag-bg);color:var(--flag);padding:1px 6px;border-radius:3px;margin-left:6px">\u26a0 missing EE</span>') : '';
     const eeHtml = hasEE ? `
@@ -1532,7 +1664,25 @@ function renderContent(){
     let effFail = 0, effFi = 0;
     for (const g of CL[role2].groups) { for (const item of g.items) { const ai2=(air.items||[]).find(x=>x.idx===effFi); const aiSt=ai2?ai2.status:'pending'; const effSt=overrides[effFi]||aiSt; if(effSt==='fail'||effSt==='flag') effFail++; effFi++; } }
     const hasOverrides = Object.keys(overrides).length > 0;
-    aiHtml = `<div class="card"><div class="ch">AI Review — ${CL[role2].label}<span class="avp ${vc}">${air.verdict}</span>${effFail>0?`<span style="font-size:11px;color:var(--fail);font-family:monospace">${effFail} issue${effFail>1?'s':''}</span>`:''}${hasOverrides?`<span style="font-size:10px;color:var(--accent);margin-left:6px">✎ overrides</span>`:''}<div class="chr"><button class="btn btn-ai" style="font-size:11px;padding:3px 9px" onclick="runAISingle(${curIdx})">Re-run</button></div></div><div class="ai-sum">${esc(air.summary||'')}</div>${rows}<div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px"><div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px">Reviewer Notes</div><textarea class="review-notes" placeholder="Add notes for contributor (included in report)..." oninput="saveNotes(this.value)">${esc(r.notes||'')}</textarea></div></div>`;
+    // Build confirmed failures list for batch log
+    const confirmedFailures = [];
+    let _bfi = 0;
+    for (const g of CL[role2].groups) {
+      for (const item of g.items) {
+        const ai2 = (air.items||[]).find(x => x.idx === _bfi);
+        const aiSt = ai2 ? ai2.status : 'pending';
+        const effSt = overrides[_bfi] || aiSt;
+        if (effSt === 'fail' || effSt === 'flag') {
+          confirmedFailures.push({ itemText: item.text, groupTitle: g.title, aiNote: ai2 ? ai2.note : '' });
+        }
+        _bfi++;
+      }
+    }
+    _pendingFinding = { qName: q.name, checklist: CL[role2].label, failures: confirmedFailures };
+    const batchBtn = confirmedFailures.length > 0
+      ? `<button class="btn btn-log-confirmed" onclick="openBatchLog()">✓ Log Confirmed (${confirmedFailures.length})</button>`
+      : '';
+    aiHtml = `<div class="card"><div class="ch">AI Review — ${CL[role2].label}<span class="avp ${vc}">${air.verdict}</span>${effFail>0?`<span style="font-size:11px;color:var(--fail);font-family:monospace">${effFail} issue${effFail>1?'s':''}</span>`:''}${hasOverrides?`<span style="font-size:10px;color:var(--accent);margin-left:6px">✎ overrides</span>`:''}<div class="chr">${batchBtn}<button class="btn btn-log" onclick="openLogFinding()">📋 Manual</button><button class="btn btn-ai" style="font-size:11px;padding:3px 9px" onclick="runAISingle(${curIdx})">Re-run</button></div></div><div class="ai-sum">${esc(air.summary||'')}</div>${rows}<div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px"><div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px">Reviewer Notes</div><textarea class="review-notes" placeholder="Add notes for contributor (included in report)..." oninput="saveNotes(this.value)">${esc(r.notes||'')}</textarea></div></div>`;
   } else {
     aiHtml = `<div class="card"><div class="ch">AI Review</div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0"><span style="font-size:13px;color:var(--text2)">Check against the ${CL[role2].label} checklist.</span><button class="btn btn-ai" onclick="runAISingle(${curIdx})">Run AI Review</button></div></div>`;
   }
@@ -1727,21 +1877,55 @@ function renderAnswerMath(tpl, iterValues, exprMap) {
       const num = inner.replace(/<[^>]+>/g, '').trim().replace(/#/g, '\\#');
       return num ? `\\(${num}\\)` : '';
     });
+    // Remove sr-only alt-text description divs (screen-reader only, not for visual display)
+    resolved = resolved.replace(/<div[^>]*class="[^"]*sr-only[^"]*"[^>]*>[\s\S]*?<\/div>/gi, '');
+    // Preserve <img> tags through the HTML strip by placeholder-ing them
+    const _imgTags = [];
+    resolved = resolved.replace(/<img[^>]*>/gi, m => { _imgTags.push(m); return `\x00IMG${_imgTags.length - 1}\x00`; });
     // Strip remaining HTML tags, preserve spaces, decode entities
     resolved = resolved.replace(/&nbsp;/gi, ' ').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    // Restore <img> tags
+    resolved = resolved.replace(/\x00IMG(\d+)\x00/g, (m, i) => _imgTags[parseInt(i)]);
     resolved = resolved.replace(/&rsquo;/gi, "'").replace(/&lsquo;/gi, "'")
       .replace(/&rdquo;/gi, '"').replace(/&ldquo;/gi, '"')
       .replace(/&amp;/gi, '&').replace(/&apos;/gi, "'").replace(/&#39;/gi, "'").replace(/&#8217;/gi, "'");
     // Replace Hawkes unit macros before LaTeX detection
     resolved = resolved.replace(/\\percent\b/g, '%').replace(/\\dollar\b/g, '$')
       .replace(/\\degrees?\b/g, '°').replace(/\\cents\b/g, '¢')
+      .replace(/\\unitapplication/g, '').replace(/\\funcapp/g, '').replace(/\\invisadd/g, '')
       .replace(/\\unit\$\\invistimes/g, '$').replace(/\\unit\\invistimes/g, '')
       .replace(/\$\\invistimes/g, '$').replace(/\\invistimes/g, '')
       .replace(/\\invis/g, '').replace(/\\unit\$/g, '$').replace(/\\unit(?![\$])/g, '')
       .replace(/\\minormA\b/g, 'M_A').replace(/\\minormB\b/g, 'M_B').replace(/\\minorm\b/g, 'M')
       .replace(/\\sdnormA\b/g, 's_A').replace(/\\sdnormB\b/g, 's_B').replace(/\\sdnorm\b/g, 's')
       .replace(/\\cvnormA\b/g, 'CV_A').replace(/\\cvnormB\b/g, 'CV_B').replace(/\\cvnorm\b/g, 'CV');
-          // Wrap in MathJax if it looks like LaTeX OR a math expression (equation with variables)
+
+    // If the resolved string contains <img> tags, handle text and image parts separately
+    // to prevent MathJax wrapping from swallowing the img tags
+    if (_imgTags.length > 0) {
+      const imgSplitRe = /<img[^>]*>/gi;
+      const imgPieces = resolved.match(imgSplitRe) || [];
+      const textParts = resolved.split(imgSplitRe);
+      function wrapLatex(s) {
+        s = s.trim();
+        if (!s) return '';
+        if (/\\\(/.test(s)) return s;
+        if (/\\[a-zA-Z]|[{}^_]/.test(s)) return '\\(' + s + '\\)';
+        if (/[0-9][a-zA-Z]|[a-zA-Z][0-9]/.test(s) && /[=+\-]/.test(s)) return '\\(' + s + '\\)';
+        return esc(s);
+      }
+      let out = '';
+      textParts.forEach((part, i) => {
+        out += wrapLatex(part);
+        if (imgPieces[i]) out += imgPieces[i];
+      });
+      return out;
+    }
+
+    // If text already has inline \( \) math delimiters (e.g. MC answer text with embedded LaTeX),
+    // return as-is — wrapping again creates nested math mode which collapses spaces and breaks rendering
+    if (/\\\(/.test(resolved)) return resolved;
+    // Wrap in MathJax if it looks like raw LaTeX OR a math expression (equation with variables)
     if (/\\[a-zA-Z]|[{}^_]/.test(resolved)) return '\\(' + resolved + '\\)';
     // Also wrap if it looks like a math equation: contains = with numbers/variables, or operators between terms
     if (/[0-9][a-zA-Z]|[a-zA-Z][0-9]/.test(resolved) && /[=+\-]/.test(resolved)) return '\\(' + resolved + '\\)';
@@ -1815,6 +1999,9 @@ function stripMathML(text) {
     .replace(/<[^>]+>/g, '');
   // Strip Hawkes custom macros first
   text = text
+    .replace(/\\unitapplication/g, '')       // \unitapplication → strip before \unit handler
+    .replace(/\\funcapp/g, '')                  // \funcapp → strip
+    .replace(/\\invisadd/g, '')                 // \invisadd → strip
     .replace(/\\unit\$\\invistimes/g, '$')   // \unit$\invistimes → keep $ as unit
     .replace(/\\unit\\invistimes/g, '')        // \unit\invistimes (no $) → strip
     .replace(/\$\\invistimes/g, '$')            // $\invistimes → keep $
@@ -1966,16 +2153,35 @@ function renderIterTable(q, iters) {
 //           point objects. @Variable.var[X] tokens resolved via iterValues.
 function renderGraphFromXml(xml, iterValues, graphIndex) {
   try {
-    // Resolve @Variable.var[X] tokens in XML
-    const resolvedXml = xml.replace(/@Variable\.var\[([A-Z]{1,2})\]/gi, (m, letter) => {
-      const val = iterValues && iterValues[`var[${letter}]`];
+    // Resolve @Variable.ANYNAME[X] tokens in XML (broader than just var[X])
+    const resolvedXml = xml.replace(/@Variable\.(\w+)\[([A-Z]{1,2})\]/gi, (m, vn, letter) => {
+      const val = iterValues && (iterValues[`${vn}[${letter}]`] || iterValues[`var[${letter}]`]);
       return (val !== undefined && val !== null && val !== '') ? val : m;
     });
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(resolvedXml, 'text/xml');
 
-    // Grid bounds
+    // ── Route: Normal distribution ────────────────────────────────────────
+    const rootTag = doc.documentElement?.tagName?.toLowerCase() || '';
+    const typeText = (doc.querySelector('type')?.textContent || '').toLowerCase();
+    const isNormal = rootTag === 'normaldistribution' || rootTag === 'normal' || rootTag === 'standardnormal' ||
+      typeText.includes('normal') || typeText === 'z01' || typeText === 'z' ||
+      doc.querySelector('region,regions') !== null ||
+      doc.querySelector('curvebaseline') !== null ||
+      doc.querySelector('areaundercurve') !== null;
+    if (isNormal) return renderNormalDistSvg(doc, iterValues, graphIndex);
+
+    // ── Route: Bar / statistical chart ───────────────────────────────────
+    const isBarChart = doc.querySelector('chart') !== null ||
+                       doc.querySelector('chartobjects') !== null ||
+                       doc.querySelector('bargraph') !== null;
+    if (isBarChart) {
+      const rendered = renderBarChartSvg(doc, graphIndex);
+      if (rendered) return rendered;
+    }
+
+    // Grid bounds (cartesian coordinate graph)
     const xmin = parseFloat(doc.querySelector('cartesian > xmin')?.textContent ?? -1);
     const xmax = parseFloat(doc.querySelector('cartesian > xmax')?.textContent ?? 10);
     const ymin = parseFloat(doc.querySelector('cartesian > ymin')?.textContent ?? 0);
@@ -2153,6 +2359,201 @@ function renderGraphFromXml(xml, iterValues, graphIndex) {
 }
 // ──────────────────────────────────────────────────────────────────────────
 
+// ── Bar chart renderer (statistics-style questions) ──────────────────────
+function renderBarChartSvg(doc, graphIndex) {
+  const txt = el => el?.textContent?.trim() || '';
+  const title    = txt(doc.querySelector('chartcaption script, chartcaption'));
+  const xCaption = txt(doc.querySelector('horizontal > axiscaption script, horizontal > axiscaption'));
+  const yCaption = txt(doc.querySelector('vertical > axiscaption script, vertical > axiscaption'));
+  const yMin = parseFloat(doc.querySelector('vertical > minvalue')?.textContent ?? 0);
+  const yMax = parseFloat(doc.querySelector('vertical > maxvalue')?.textContent ?? 100);
+  const classWidth = parseFloat(doc.querySelector('vertical > classwidth')?.textContent ?? 20);
+  const xLabels = [...doc.querySelectorAll('horizontal > labels > label')].map(el => txt(el));
+  const barValues = [...doc.querySelectorAll('bargroup')].map(bg => {
+    const v = bg.querySelector('bar > value')?.textContent;
+    return v !== undefined ? parseFloat(v) : null;
+  }).filter(v => v !== null);
+  if (barValues.length === 0) return null;
+  const W=360,H=280,ML=60,MR=20,MT=title?40:16,MB=xCaption?64:48;
+  const pw=W-ML-MR, ph=H-MT-MB;
+  const tx=(i,n)=>ML+(i+0.5)*pw/n;
+  const ty=y=>MT+ph-(y-yMin)/(yMax-yMin)*ph;
+  const barW=pw/barValues.length*0.65;
+  const axisY=ty(yMin);
+  let svg='';
+  if(title) svg+=`<text x="${W/2}" y="20" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a5f">${esc(title)}</text>`;
+  if(yCaption) svg+=`<text transform="rotate(-90,14,${MT+ph/2})" x="14" y="${MT+ph/2}" text-anchor="middle" font-size="9" fill="#6b7280">${esc(yCaption.length>30?yCaption.slice(0,28)+'…':yCaption)}</text>`;
+  if(xCaption) svg+=`<text x="${ML+pw/2}" y="${H-6}" text-anchor="middle" font-size="9" fill="#6b7280">${esc(xCaption)}</text>`;
+  for(let y=yMin;y<=yMax+0.001;y+=classWidth){
+    const py=ty(y).toFixed(1);
+    svg+=`<line x1="${ML}" y1="${py}" x2="${ML+pw}" y2="${py}" stroke="#e5e7eb" stroke-width="0.8"/>`;
+    svg+=`<text x="${ML-5}" y="${parseFloat(py)+3}" text-anchor="end" font-size="9" fill="#6b7280">${Math.round(y*1000)/1000}</text>`;
+  }
+  svg+=`<line x1="${ML}" y1="${MT}" x2="${ML}" y2="${axisY}" stroke="#374151" stroke-width="1.2"/>`;
+  svg+=`<line x1="${ML}" y1="${axisY}" x2="${ML+pw}" y2="${axisY}" stroke="#374151" stroke-width="1.2"/>`;
+  const n=barValues.length;
+  barValues.forEach((val,i)=>{
+    const cx=tx(i,n), barH=Math.max(0,(val-yMin)/(yMax-yMin)*ph), barTop=axisY-barH;
+    svg+=`<rect x="${(cx-barW/2).toFixed(1)}" y="${barTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="#3b82f6" fill-opacity="0.85" rx="1"/>`;
+    const label=(xLabels[i]||String(i+1));
+    const shortLabel=label.length>8?label.slice(0,7)+'…':label;
+    svg+=`<text x="${cx.toFixed(1)}" y="${(axisY+13).toFixed(1)}" text-anchor="middle" font-size="9" fill="#374151">${esc(shortLabel)}</text>`;
+  });
+  const ariaDesc=`Bar chart: ${title}. ${xCaption} vs ${yCaption}. Values: ${barValues.join(', ')}.`;
+  return `<div class="tex2jax_ignore" style="margin:8px auto;text-align:center">
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="border:1px solid #d1d5db;border-radius:5px;background:#fff;max-width:100%" aria-label="${esc(ariaDesc)}" role="img">${svg}</svg>
+    <div style="font-size:10px;color:#6b7280;margin-top:3px">${esc(ariaDesc)}</div></div>`;
+}
+
+// ── Normal distribution renderer ─────────────────────────────────────────
+function _renderNormalCurve(regions, xmin, xmax, graphIndex) {
+  const phi=x=>Math.exp(-0.5*x*x)/Math.sqrt(2*Math.PI);
+  const yPeak=phi(0);
+  const W=340,H=200,PL=28,PR=28,PT=18,PB=36;
+  const pw=W-PL-PR, ph=H-PT-PB;
+  const tx=x=>PL+(x-xmin)/(xmax-xmin)*pw;
+  const ty=y=>PT+ph-(y/(yPeak*1.15))*ph;
+  const axisY=ty(0);
+  const COLORS=[{fill:'#3b82f6',shade:'#bfdbfe'},{fill:'#f97316',shade:'#fed7aa'},{fill:'#10b981',shade:'#a7f3d0'},{fill:'#8b5cf6',shade:'#ddd6fe'}];
+  const STEPS=200;
+  let svgParts='';
+  regions.forEach((r,ri)=>{
+    const clr=COLORS[ri%COLORS.length];
+    const l=Math.max(r.left,xmin), rr=Math.min(r.right,xmax);
+    let sp=`M${tx(l).toFixed(2)},${axisY.toFixed(2)}`;
+    const ss=Math.round(STEPS*(rr-l)/(xmax-xmin));
+    for(let i=0;i<=ss;i++){const x=l+(rr-l)*i/ss; sp+=`L${tx(x).toFixed(2)},${ty(phi(x)).toFixed(2)}`;}
+    sp+=`L${tx(rr).toFixed(2)},${axisY.toFixed(2)}Z`;
+    svgParts+=`<path d="${sp}" fill="${clr.shade}" stroke="${clr.fill}" stroke-width="1" opacity="0.9"/>`;
+  });
+  let cp='';
+  for(let i=0;i<=STEPS;i++){const x=xmin+(xmax-xmin)*i/STEPS; cp+=(i===0?'M':'L')+`${tx(x).toFixed(2)},${ty(phi(x)).toFixed(2)}`;}
+  svgParts+=`<path d="${cp}" stroke="#1e3a5f" stroke-width="1.8" fill="none"/>`;
+  svgParts+=`<line x1="${PL}" y1="${axisY.toFixed(2)}" x2="${W-PR}" y2="${axisY.toFixed(2)}" stroke="#374151" stroke-width="1.2"/>`;
+  for(let z=Math.ceil(xmin);z<=Math.floor(xmax);z++){
+    const px=tx(z).toFixed(2);
+    svgParts+=`<line x1="${px}" y1="${(axisY-3).toFixed(2)}" x2="${px}" y2="${(axisY+3).toFixed(2)}" stroke="#374151" stroke-width="1"/>`;
+    svgParts+=`<text x="${px}" y="${(axisY+13).toFixed(2)}" text-anchor="middle" font-size="9" fill="#6b7280">${z}</text>`;
+  }
+  regions.forEach((r,ri)=>{
+    if(!r.label)return;
+    const clr=COLORS[ri%COLORS.length];
+    const cx=tx((r.left+r.right)/2).toFixed(2);
+    const labelY=Math.max(PT+12,ty(phi((r.left+r.right)/2))-10);
+    svgParts+=`<text x="${cx}" y="${labelY.toFixed(2)}" text-anchor="middle" font-size="9" font-weight="600" fill="${clr.fill}">${esc(r.label)}</text>`;
+  });
+  svgParts+=`<text x="${(W/2).toFixed(2)}" y="${(H-4).toFixed(2)}" text-anchor="middle" font-size="9" fill="#9ca3af" font-style="italic">z</text>`;
+  if(regions.length>=2){
+    let lx=PL; const ly=PT+4;
+    regions.forEach((r,ri)=>{
+      if(!r.label)return;
+      const clr=COLORS[ri%COLORS.length];
+      const label=r.label.length>22?r.label.slice(0,20)+'…':r.label;
+      svgParts+=`<rect x="${lx}" y="${ly}" width="8" height="8" rx="2" fill="${clr.shade}" stroke="${clr.fill}" stroke-width="1"/>`;
+      svgParts+=`<text x="${lx+11}" y="${ly+7}" font-size="8" fill="#374151">${esc(label)}</text>`;
+      lx+=10+label.length*5+8;
+    });
+  }
+  const regionDesc=regions.map(r=>`${r.label||''} (z=${r.left} to z=${r.right})`).join('; ');
+  const ariaDesc=`Standard normal distribution.${regionDesc?' Shaded: '+regionDesc:''}`;
+  return `<div class="tex2jax_ignore" style="margin:8px auto;text-align:center">
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="border:1px solid #d1d5db;border-radius:5px;background:#fff;max-width:100%" aria-label="${esc(ariaDesc)}" role="img">${svgParts}</svg>
+    <div style="font-size:10px;color:#6b7280;margin-top:3px">${esc(ariaDesc)}</div></div>`;
+}
+
+function renderNormalDistSvg(doc, iterValues, graphIndex) {
+  const orderMap={first:0,second:1,third:2,fourth:3};
+  const xmin=parseFloat(doc.querySelector('curvebaseline > minvalue,minvalue')?.textContent??doc.querySelector('xmin')?.textContent??'-4');
+  const xmax=parseFloat(doc.querySelector('curvebaseline > maxvalue,maxvalue')?.textContent??doc.querySelector('xmax')?.textContent??'4');
+  const areaEls=[...doc.querySelectorAll('areaundercurve')];
+  if(areaEls.length>0){
+    const regions=areaEls.map((el,i)=>({
+      label:el.querySelector('n')?.textContent?.trim()||'',
+      left:parseFloat(el.querySelector('start')?.textContent??NaN),
+      right:parseFloat(el.querySelector('end')?.textContent??NaN),
+      order:el.querySelector('shadestyle')?.textContent?.trim()||String(i),
+      visible:el.querySelector('visible')?.textContent!=='false', i
+    })).filter(r=>r.visible&&!isNaN(r.left)&&!isNaN(r.right));
+    regions.sort((a,b)=>(orderMap[a.order]??a.i)-(orderMap[b.order]??b.i));
+    return _renderNormalCurve(regions,xmin,xmax,graphIndex);
+  }
+  const regionEls=[...new Set([...doc.querySelectorAll('regions > region'),...doc.querySelectorAll('region')])];
+  const regions=regionEls.map((el,i)=>({
+    label:el.querySelector('label')?.textContent?.trim()||'',
+    left:parseFloat(el.querySelector('leftbound,left,lowerbound,lower')?.textContent??NaN),
+    right:parseFloat(el.querySelector('rightbound,right,upperbound,upper')?.textContent??NaN),
+    order:el.querySelector('order')?.textContent?.trim()||String(i),
+    visible:el.querySelector('visible')?.textContent!=='false', i
+  })).filter(r=>r.visible&&!isNaN(r.left)&&!isNaN(r.right));
+  regions.sort((a,b)=>{const oa=orderMap[a.order]??parseInt(a.order)??a.i;const ob=orderMap[b.order]??parseInt(b.order)??b.i;return oa-ob;});
+  return _renderNormalCurve(regions,xmin,xmax,graphIndex);
+}
+
+// ── SVG → PNG base64 (for AI image input) ────────────────────────────────
+async function svgToPngBase64(svgMarkup) {
+  const svgMatch = svgMarkup.match(/<svg[\s\S]*?<\/svg>/i);
+  if (!svgMatch) return null;
+  const svgStr = svgMatch[0]
+    .replace(/var\(--border\)/g, '#d1d5db')
+    .replace(/var\(--text2\)/g, '#4b5563')
+    .replace(/var\(--text3\)/g, '#9ca3af');
+  const wM = svgStr.match(/\bwidth="(\d+)"/), hM = svgStr.match(/\bheight="(\d+)"/);
+  const W = wM ? +wM[1] : 400, H = hM ? +hM[1] : 300;
+  return new Promise(resolve => {
+    try {
+      const blob = new Blob([svgStr], {type: 'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = W * 2; canvas.height = H * 2;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.scale(2, 2);
+          ctx.drawImage(img, 0, 0, W, H);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/png').split(',')[1]);
+        } catch(e) { URL.revokeObjectURL(url); resolve(null); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    } catch(e) { resolve(null); }
+  });
+}
+
+// ── Collect all graph images from a question → PNG base64 array ───────────
+async function collectGraphImages(q) {
+  const iterValues = q.iterations?.[0]?.iterationValues || {};
+  const svgMarkups = [];
+  const seenXml = new Set();
+
+  function tryCollect(xml) {
+    if (!xml || seenXml.has(xml)) return;
+    seenXml.add(xml);
+    try {
+      const rendered = renderGraphFromXml(xml, iterValues, svgMarkups.length + 65);
+      if (rendered && rendered.includes('<svg')) svgMarkups.push(rendered);
+    } catch(e) {}
+  }
+
+  Object.values(iterValues).forEach(val => {
+    if (typeof val === 'string' && /<graph[\s>]/i.test(val)) {
+      const m = val.match(/<graph[\s\S]*?<\/graph>/i);
+      if (m) tryCollect(m[0]);
+    }
+  });
+  (q.visuals || []).forEach(v => { if (v.xml) tryCollect(v.xml); });
+  (q.steps || []).forEach(s => {
+    for (const m of (s.questionStatement || '').matchAll(/<graph[\s\S]*?<\/graph>/gi))
+      tryCollect(m[0]);
+  });
+
+  const pngs = await Promise.all(svgMarkups.map(svgToPngBase64));
+  return pngs.filter(Boolean);
+}
+
 // ── MATHJAX ────────────────────────────────────────────────────────────────
 function typesetMath(container) {
   if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
@@ -2160,29 +2561,68 @@ function typesetMath(container) {
   }
 }
 
-// ── AZURE API — supports both OpenAI (Azure) and Anthropic (Azure) formats ──
+// ── API — supports Anthropic direct, Anthropic via Azure, and Azure OpenAI formats ──
 function isAnthropicEndpoint() {
-  return AZURE_ENDPOINT.includes('/anthropic/');
+  return AZURE_ENDPOINT.includes('/anthropic/') || AZURE_ENDPOINT.includes('api.anthropic.com');
 }
 
-async function callAPI(prompt) {
-  if (!apiKey) throw new Error('No API key — enter your Azure API key in the banner above.');
+async function callAPI(prompt, images = []) {
+  if (!apiKey) throw new Error('No API key — enter your Anthropic API key in the banner above.');
+
+  function buildAnthropicContent() {
+    if (!images.length) return prompt;
+    const parts = [];
+    images.forEach(b64 => parts.push({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: b64 } }));
+    parts.push({ type: 'text', text: prompt });
+    return parts;
+  }
+  function buildOpenAIContent() {
+    if (!images.length) return prompt;
+    const parts = [];
+    images.forEach(b64 => parts.push({ type: 'image_url', image_url: { url: `data:image/png;base64,${b64}` } }));
+    parts.push({ type: 'text', text: prompt });
+    return parts;
+  }
+
   if (isAnthropicEndpoint()) {
-    const resp = await fetch(AZURE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: AZURE_DEPLOYMENT, max_tokens: 4000, temperature: 0,
-        system: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON. Your response must start with { and end with }.',
-        messages: [{ role: 'user', content: prompt }] })
-    });
-    const data = await resp.json();
-    if (!resp.ok) throw new Error(data.error?.message || `API error ${resp.status}`);
-    return data.content?.[0]?.text || '';
+    const isDirectAnthropic = AZURE_ENDPOINT.includes('api.anthropic.com');
+    async function _anthropicCall(usePrefill) {
+      const msgs = [{ role: 'user', content: buildAnthropicContent() }];
+      if (usePrefill) msgs.push({ role: 'assistant', content: '{' });
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01'
+      };
+      // Direct Anthropic API from a browser requires this opt-in header (added by Anthropic
+      // in 2024 specifically to enable client-side apps). Azure-proxied endpoint doesn't need it.
+      if (isDirectAnthropic) headers['anthropic-dangerous-direct-browser-access'] = 'true';
+      const resp = await fetch(AZURE_ENDPOINT, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ model: AZURE_DEPLOYMENT, max_tokens: 4000, temperature: 0,
+          system: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON. Your response must start with { and end with }.',
+          messages: msgs })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error?.message || `API error ${resp.status}`);
+      const text = data.content?.[0]?.text || '';
+      return usePrefill ? (text.startsWith('{') ? text : '{' + text) : text;
+    }
+    try {
+      return await _anthropicCall(true);
+    } catch(e) {
+      if (e.message && e.message.includes('prefill')) return await _anthropicCall(false);
+      throw e;
+    }
   } else {
     const resp = await fetch(AZURE_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'api-key': apiKey },
-      body: JSON.stringify({ model: AZURE_DEPLOYMENT, messages: [{role:'user', content: prompt}], max_tokens: 4000, temperature: 0 })
+      body: JSON.stringify({ model: AZURE_DEPLOYMENT, messages: [
+        { role: 'system', content: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON. Your response must start with { and end with }. Do not think out loud. Do not say "Let me" or "I need to". Output only the JSON.' },
+        { role: 'user', content: buildOpenAIContent() }
+      ], max_tokens: 4000, temperature: 0 })
     });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.error?.message || `API error ${resp.status}`);
@@ -2193,23 +2633,45 @@ async function callAPI(prompt) {
 }
 
 async function callAPIRaw(prompt, max_tokens) {
-  if (!apiKey) throw new Error('No API key — enter your Azure API key in the banner above.');
+  if (!apiKey) throw new Error('No API key — enter your Anthropic API key in the banner above.');
   if (isAnthropicEndpoint()) {
-    const resp = await fetch(AZURE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: AZURE_DEPLOYMENT, max_tokens: max_tokens || 6000, temperature: 0,
-        system: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON.',
-        messages: [{ role: 'user', content: prompt }] })
-    });
-    const data = await resp.json();
-    if (!resp.ok) throw new Error(data.error?.message || `API error ${resp.status}`);
-    return data.content?.[0]?.text || '';
+    const isDirectAnthropic = AZURE_ENDPOINT.includes('api.anthropic.com');
+    async function _anthropicRaw(usePrefill) {
+      const msgs = [{ role: 'user', content: prompt }];
+      if (usePrefill) msgs.push({ role: 'assistant', content: '{' });
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01'
+      };
+      // Direct Anthropic API from a browser requires this opt-in header.
+      if (isDirectAnthropic) headers['anthropic-dangerous-direct-browser-access'] = 'true';
+      const resp = await fetch(AZURE_ENDPOINT, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ model: AZURE_DEPLOYMENT, max_tokens: max_tokens || 6000, temperature: 0,
+          system: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON.',
+          messages: msgs })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error?.message || `API error ${resp.status}`);
+      const text = data.content?.[0]?.text || '';
+      return usePrefill ? (text.startsWith('{') ? text : '{' + text) : text;
+    }
+    try {
+      return await _anthropicRaw(true);
+    } catch(e) {
+      if (e.message && e.message.includes('prefill')) return await _anthropicRaw(false);
+      throw e;
+    }
   } else {
     const resp = await fetch(AZURE_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'api-key': apiKey },
-      body: JSON.stringify({ model: AZURE_DEPLOYMENT, messages: [{ role: 'user', content: prompt }], max_tokens: max_tokens || 6000, temperature: 0 })
+      body: JSON.stringify({ model: AZURE_DEPLOYMENT, messages: [
+        { role: 'system', content: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON. Your response must start with { and end with }. Do not think out loud. Do not say "Let me" or "I need to". Output only the JSON.' },
+        { role: 'user', content: prompt }
+      ], max_tokens: max_tokens || 6000, temperature: 0 })
     });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.error?.message || 'API error');
@@ -2223,27 +2685,60 @@ async function callAPIRaw(prompt, max_tokens) {
 function extractJSON(text) {
   if (!text) return '{}';
   let s = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-  const start = s.indexOf('{');
-  if (start === -1) return s.trim();
-  let depth = 0, inStr = false, escape = false, end = -1;
-  for (let i = start; i < s.length; i++) {
-    const ch = s[i];
-    if (escape) { escape = false; continue; }
-    if (ch === '\\' && inStr) { escape = true; continue; }
-    if (ch === '"') { inStr = !inStr; continue; }
-    if (!inStr) {
-      if (ch === '{') depth++;
-      else if (ch === '}') { depth--; if (depth === 0) { end = i; break; } }
+
+  // Find the best-candidate JSON object: skip math fragments like {π/2} by
+  // requiring the first non-whitespace character after { to be " (a key) or }
+  function findBalancedAt(src, pos) {
+    let depth = 0, inStr = false, esc = false, end = -1;
+    for (let i = pos; i < src.length; i++) {
+      const ch = src[i];
+      if (esc) { esc = false; continue; }
+      if (ch === '\\' && inStr) { esc = true; continue; }
+      if (ch === '"') { inStr = !inStr; continue; }
+      if (!inStr) {
+        if (ch === '{') depth++;
+        else if (ch === '}') { depth--; if (depth === 0) { end = i; break; } }
+      }
     }
+    return end >= 0 ? src.slice(pos, end + 1) : src.slice(pos);
   }
-  return end >= 0 ? s.slice(start, end + 1) : s.slice(start);
+
+  let start = -1, searchFrom = 0;
+  while (true) {
+    const idx = s.indexOf('{', searchFrom);
+    if (idx === -1) break;
+    // Accept only if the char after { (ignoring whitespace) is " or } — real JSON
+    const after = s.slice(idx + 1).trimStart();
+    if (after.startsWith('"') || after.startsWith('}')) { start = idx; break; }
+    searchFrom = idx + 1;
+  }
+  if (start === -1) start = s.indexOf('{');   // fallback: take first {
+  if (start === -1) return s.trim();
+
+  let candidate = findBalancedAt(s, start);
+
+  // ── Repair pass: fix common model output malformations ──
+  // 1. Remove trailing commas before } or ]  (e.g. {"a":1,})
+  candidate = candidate.replace(/,\s*([}\]])/g, '$1');
+  // 2. If char at index 1 is not " or }, strip leading junk after opening brace
+  //    e.g. {, "key":... → { "key":...
+  candidate = candidate.replace(/^\{[\s,]+/, '{');
+  // 3. Remove any NUL / control characters that confuse the parser
+  candidate = candidate.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+
+  return candidate;
 }
 
 // ── PROMPT BUILDER ─────────────────────────────────────────────────────────
 function buildPrompt(q, role) {
   const cl = CL[role];
   const allItems = cl.groups.flatMap(g => g.items);
-  const lines = allItems.map((item, i) => `${i}. [${item.field.toUpperCase()}] ${item.text}`).join('\n');
+  // aiSkip items are handled by deterministic JS — tell AI to mark them na
+  const lines = allItems.map((item, i) =>
+    item.aiSkip
+      ? `${i}. [AUTO-CHECKED] Mark as na — this item is verified by a deterministic JavaScript check, not by AI. Do not evaluate it.`
+      : `${i}. [${item.field.toUpperCase()}] ${item.text}`
+  ).join('\n');
 
   // Use iteration 1 values for the prompt
   const iterValues = (q.iterations && q.iterations.length > 0)
@@ -2290,14 +2785,18 @@ function buildPrompt(q, role) {
     while ((m = re.exec(raw)) !== null) tokens.add(m[1] + '[' + m[2] + ']');
     const re2 = /@Variable\.(\w+)\[([A-Z]{1,2})\]/gi;
     while ((m = re2.exec(raw)) !== null) tokens.add(m[1] + '[' + m[2] + ']');
-    if (!tokens.size) return '';
-    return ` [VARIABLIZED — contains ${[...tokens].join(', ')} — text changes each iteration, do NOT flag as hardcoded]`;
+    const hasExprTokens = /@Expression\[/i.test(raw);
+    if (!tokens.size && !hasExprTokens) return '';
+    const parts = [];
+    if (tokens.size) parts.push(`contains ${[...tokens].join(', ')} — text changes each iteration, do NOT flag as hardcoded`);
+    if (hasExprTokens) parts.push(`contains @Expression[N] references — all numeric values shown are resolved for iteration 1 only and will differ in other iterations, do NOT flag any of these values as hardcoded`);
+    return ` [VARIABLIZED — ${parts.join('; ')}]`;
   }
 
   function stepText(s) {
     const answers = (s.answers||[]).map((a,i) => {
       const rawVal = resolveAnswerForPrompt(a);
-      const ee = a.explainError ? resolveForPrompt(a.explainError).slice(0,400) + varTokenNote(a.explainError) : '';
+      const ee = a.explainError ? resolveForPrompt(a.explainError).slice(0,800) + varTokenNote(a.explainError) : '';
       return `  [${i+1}] "${rawVal}" — ${a.isCorrect?'CORRECT':'wrong'} (credit:${a.credit})${ee?`\n       Per-Answer EE: "${ee}"` : ''}`;
     }).join('\n');
 
@@ -2307,16 +2806,24 @@ function buildPrompt(q, role) {
       const parts = ['  \u250c\u2500 SBS STEPS:'];
       for (const sb of s.stepByStep) {
         parts.push(`  \u2502 Sub-step ${sb.sbsStep}:`);
-        const instr = resolveForPrompt(sb.instruction || sb.text || '').slice(0,600);
+        const instr = resolveForPrompt(sb.instruction || sb.text || '').slice(0,2000);
         if (instr) parts.push(`  \u2502   Instruction: ${instr}`);
         if ((sb.answers||[]).length) {
-          parts.push('  \u2502   Expected answers: ' + sb.answers.map(a=>resolveForPrompt(a.value||'')).join(' | '));
+          const sbHasCredit = sb.answers.some(a => a.credit != null);
+          if (sbHasCredit) {
+            const sbCorrect = sb.answers.filter(a => a.credit === 100);
+            const sbWrong   = sb.answers.filter(a => a.credit !== 100);
+            if (sbCorrect.length) parts.push('  \u2502   Correct answer(s) [100% credit]: ' + sbCorrect.map(a=>resolveForPrompt(a.value||'')).join(' | '));
+            if (sbWrong.length)   parts.push('  \u2502   Distractor(s) [0% credit, wrong — do NOT treat as accepted]: ' + sbWrong.map(a=>resolveForPrompt(a.value||'')).join(' | '));
+          } else {
+            parts.push('  \u2502   Answers (credit unknown — all listed, verify manually which is correct): ' + sb.answers.map(a=>resolveForPrompt(a.value||'')).join(' | '));
+          }
         }
         if (sb.explainError && sb.explainError.trim()) {
-          parts.push('  \u2502   EE: ' + resolveForPrompt(sb.explainError).slice(0,300));
+          parts.push('  \u2502   EE: ' + resolveForPrompt(sb.explainError).slice(0,1200));
         }
         if (sb.solution && sb.solution.trim()) {
-          parts.push('  \u2502   Solution: ' + resolveForPrompt(sb.solution).slice(0,300));
+          parts.push('  \u2502   Solution: ' + resolveForPrompt(sb.solution).slice(0,1200));
         }
       }
       parts.push('  \u2514\u2500');
@@ -2349,8 +2856,7 @@ Hint: ${resolveForPrompt(s.hint || (hasSBS ? '(empty — SBS present)' : '(empty
   const stepBlocks = q.steps.map(s => stepText(s)).join('\n');
   const nIters = q.iterations ? q.iterations.length : 0;
   const iterSection = (role === 'sme' && nIters > 0) ? (() => {
-    // Send ALL iterations with full variable values and resolved wrong answers
-    // so the AI can verify math correctness for every row
+    // Send ALL iterations — tool reviews every iteration, not a sample
     const rows = q.iterations.map(it => {
       const iv = it.iterationValues || {};
       const ca = (it.correctAnswers||[]).map(a => a.text).join(' | ');
@@ -2385,12 +2891,14 @@ The variable table is pre-computed by the question author. Each column holds pre
 The correct answer template (e.g. \variable[var][F]) simply points to the answer column — var[F] IS
 the correct answer by construction. You do NOT re-derive it.
 
-YOUR ONLY JOBS for the 4 iteration checklist items:
+YOUR ONLY JOBS for the 3 iteration checklist items:
 
-ITEM 1 "Correct answer is valid for ALL iterations":
-  - Look at every iteration row in the ITERATIONS section above.
-  - For each row, do any WRONG answer values equal the CA value? If yes → fail and name the specific iter and values.
-  - If no wrong answer equals the CA in any row → PASS. Do not flag anything else.
+ITEM 1 "No wrong answer equals the correct answer in any iteration":
+  - Go through EVERY iteration row. For each row, compare each wrong answer value to the CA value.
+  - If ANY wrong answer value exactly matches the CA value in ANY row → FAIL. Name the exact iteration number and the matching values.
+  - For multi-step questions, check EACH step independently (S1, S2, S3 etc.).
+  - If no wrong answer equals the CA in any row across all steps → PASS.
+  - Only fail for identical values. Do not fail for values that are close but not equal.
 
 ITEM 2 "No iteration produces an undefined expression":
   - Only check the VARIABLE VALUES themselves for undefined math — not the question's symbolic expressions.
@@ -2403,14 +2911,9 @@ ITEM 2 "No iteration produces an undefined expression":
   - If you cannot find a variable value (a specific number like 0 or -3) that makes a denominator
     exactly 0 or a log argument ≤ 0 → PASS immediately.
 
-ITEM 3 "Wrong answers remain genuinely wrong":
-  - Already covered in Item 1. If no wrong answer value equals the CA value in any row → PASS.
-
-ITEM 4 "Variable range covers small, medium, and large":
-  - This checks whether the question covers a variety of difficulty levels, not a specific numeric range.
+ITEM 3 "Variable range covers meaningful variation":
   - If var[A] takes at least 3 different values across iterations → PASS.
   - Only fail if ALL iterations use the exact same variable values (no variation at all).
-
 STRICT RULE: If you cannot name a SPECIFIC iteration number and SPECIFIC variable value that causes
 the problem, you MUST mark the item as pass. Vague statements like "some iterations may..." are
 NOT acceptable and must be treated as pass. No hedging allowed.
@@ -2421,20 +2924,37 @@ Role: ${cl.label}
 
 === PLATFORM RULES ===
 FR questions: ≥1 answer at 100% credit. 0% answers each need per-answer EE. General EE required (unless SBS present).
-MC questions: exactly 1 at 100%. Each wrong choice needs per-answer EE. General EE required (unless SBS present).
+MC questions (radio — exactly 1 correct): Each wrong choice needs per-answer EE. General EE required (unless SBS present).
+MC questions (checkbox — more than 1 correct, shown in question data as multiple answers at 100%): Per-answer EEs are NOT required and must NOT be flagged as missing. Students can select multiple combinations; specific EEs only fire on single-answer submissions. Only a General EE is needed. Do NOT flag missing per-answer EEs for checkbox MC questions.
 Hint structure: HEADER (line 1) = "You were asked to [restate question exactly]." BODY = guiding language only ("recall that…", "think about…") — must NOT reveal the method or answer steps.
 Solution structure: HEADER (line 1) = "You were asked to [restate question exactly]." BODY = full working in "we" language (not "you"), logical steps, FINAL LINE clearly states the answer.
-General EE structure (FR questions): HEADER = "You were asked to [restate question exactly]." BODY = numbered list of steps where student may have erred. FOOTER = "You may want to check your work and try again."
+General EE structure (FR questions): HEADER = "You were asked to [restate question exactly]." BODY = intro line "The answer you submitted is incorrect." + "It appears you made a mistake in one or more of the following areas:" (or similar) + numbered list of -ing verb steps where student may have erred (e.g. "1. Recalling the definition... 2. Substituting the value... 3. Finding the limit..."). Optional "Note that..." clarifying sentence after the list is ACCEPTABLE. FOOTER = "You may want to check your work and try again." — A GEE that contains this numbered list IS the approved format — do NOT flag it as semicolon-delimited or paragraph format.
 General EE structure (MC questions): Students NEVER see the General EE for MC questions — the platform only shows per-answer EEs. For MC, the General EE just needs to be non-blank. A simple statement is FULLY ACCEPTABLE — do NOT require a numbered list. Mark as pass if any text is present.
 Per-answer EE: FIRST sentence = "The answer you submitted is incorrect." MIDDLE = specific diagnosis of THAT wrong answer's mistake. LAST sentence = "You may want to check your work and try again."
 General EE vs Per-answer EE: General EE covers ALL unexpected responses. Per-answer EE is specific to ONE wrong answer's mistake and must differ from all other EEs.
+
+EE ANSWER TYPE CHECK — ENFORCE THIS EXPLICITLY:
+For every 0% answer, compare its VALUE TYPE against the correct answer's value type.
+- If the correct answer is a discrete value, scalar, or set of points (e.g. "0, -1" or "3.5" or "x = 2"), then every 0% answer must also be a discrete value/scalar/set of points.
+- If a 0% answer is an interval (e.g. "(-∞, ∞)", "[0, 5)", "(a, b]") when the correct answer is NOT an interval, that is a type mismatch — flag the SME "EE answer type" checklist item as FAIL and quote the mismatched value.
+- The reverse also applies: if the correct answer is an interval, a 0% answer that is a scalar is a type mismatch.
+
+EE FEEDBACK vs SOLUTION CONFLICT — ENFORCE THIS EXPLICITLY:
+Read the solution text AND the per-answer EE feedback for each 0% answer together.
+- If the solution uses language (terminology, framing, or phrasing) that could naturally lead a student to the wrong answer that the EE penalizes, that is a conflict — flag the Copy "EE feedback contradiction" checklist item as FAIL, quote the specific solution phrase and the EE diagnosis that contradicts it.
+- Example: if the solution says "the function is defined on (-∞, ∞)" and a 0% EE penalizes a student for answering "(-∞, ∞)", the solution language primed that exact misconception — flag it.
 SBS present → Hint and General EE are NOT required — mark those checklist items as na.
 "We" language rule: applies to SOLUTION body only. Solution should use "we" throughout.
 Hint body should use guiding language ("Recall that...", "Keep in mind...", "Think about...") — this is correct and does NOT need "we".
 EEs correctly address the student as "you" — do NOT flag "you" in hints or EEs as errors.
 Blank line check: the blank line at bottom of GEE header is a visual/whitespace check that cannot be verified from text — always mark as na.
 Platform UI artifacts: ONLY flag this if the text literally contains the words "Cancel", "New Values", "Save", "Edit", "Delete", or other QB interface button labels that clearly don't belong in math content. Do NOT flag this item based on mathematical content, solution steps, or anything else — only literal UI button text.
-Graphs/visuals checklist item: CANNOT verify graph rendering from text — only flag if graph XML is visibly corrupted or completely missing when the question references a graph. Do NOT flag based on solution content or any non-graph reason.
+Graphs/visuals checklist item: CANNOT verify graph rendering from text — only flag if graph XML is visibly corrupted or completely missing when the question references a graph. Do NOT flag this item for ANY other reason — not for solution "we" language, not for HTML entities, not for EE content, not for any non-graph issue. If you found issues in the solution or EE text, put them in the correct solution or EE checklist items instead.
+
+EXPRESSION BUILDER RENDERING CAVEAT:
+- Text fields may contain content authored in QB's Expression Builder. Raw collected text may show spacing that looks inconsistent (e.g. 'y -axis', gaps around operators) but renders correctly in QB. Do NOT flag spacing or punctuation issues that could be caused by Expression Builder rendering differences.
+- HTML entities such as &amp;quot; (&quot;), &amp;amp; (&amp;), &amp;lt; (&lt;), &amp;gt; (&gt;) in raw collected text are normal artifacts of QB's Expression Builder and render correctly as the corresponding characters in QB. Do NOT flag the presence of HTML entities as an error.
+- Words appearing immediately adjacent to a backslash-LaTeX command (e.g. 'Since\displaystyle', 'Therefore\frac', 'where\left') are a rendering artifact of how QB concatenates prose and math — there IS a space in QB. Do NOT flag missing spaces between a word and a LaTeX command.
 QB Tracker, iteration table source match, alt-text: these require platform access — mark as na with a brief reason.
 Multi-step questions: when flagging an issue, always name which step it's in (e.g. "Step 1 solution missing final line" or "Step 2 answer 3 EE incomplete").
 
@@ -2444,6 +2964,7 @@ CALCULUS-SPECIFIC RULES:
 - This is a CALCULUS question. Focus on mathematical correctness of each solution step.
 - Do not flag stylistic choices (e.g. which integration technique is used) if the math is correct.
 - Fractions appearing in INTERMEDIATE steps make an iteration genuinely harder — not just the final answer.
+- IMPORTANT: This checklist uses ITERATION 1 values only. Do NOT attempt to verify mathematics across all iterations — that is the job of the separate Iteration Quality Check. Only evaluate the question as shown with iteration 1 values substituted. Do NOT write "I need to verify all N iterations" or show multi-iteration working.
 
 SOLUTION STEP-BY-STEP CONSISTENCY — CHECK CAREFULLY (applies to Solution AND all SBS sub-step solutions):
 - Every step in the solution must follow logically from the previous one. If a step claims "therefore X" but X does not follow from what was shown, flag "Solution correctly applies statistical reasoning step by step" (or the equivalent SME solution item) as FAIL with the specific step quoted.
@@ -2460,8 +2981,21 @@ Some fields may end with "[...PROMPT TRUNCATED FOR TOKEN LIMIT — actual GEE co
 UNVERIFIABLE REQUIRED ELEMENTS — CRITICAL:
 If a required content element (such as per-answer EEs, GEE body, hint body) is referenced but not visible in the provided data, the correct status is FAIL — not na, not a soft disclaimer, and not a passing note. The burden of proof is on the question to demonstrate compliance. "Cannot verify from provided data" is NOT a passing condition for required structural content. Mark na ONLY for items that explicitly require live platform access (QB Tracker status, graph rendering, alt-text verification). For all content elements that should appear in the question data — if the data does not show them, treat them as absent and mark FAIL. Exception: if the field ends with the PROMPT TRUNCATED marker above, treat it as complete.
 
+BLANK/SUPPRESSED COEFFICIENT VARIABLES — CRITICAL:
+In Hawkes QB, a variable used as a coefficient (e.g. var[B] directly before \displaystyle, \int, \dfrac, or an expression) may intentionally be stored as "" (empty string) OR as "0" to suppress display of a coefficient of 1. Both "" and "0" in a coefficient position mean "display nothing here — the coefficient is 1." This is a deliberate authoring choice and is NOT a mathematical error.
+
+THEREFORE: Do NOT flag solution or SBS steps where a variable resolves to "" or "0" in a coefficient position. Do NOT treat this as "multiplying by 0" or "incorrect intermediate step." The resolved form "=0\displaystyle\int..." or "=0x..." means the coefficient placeholder is suppressed — read it as "=\displaystyle\int..." or "=x...". Evaluate mathematical correctness of the FINAL answer only, not intermediate template steps where a coefficient token is blank or zero.
+
 VARIABLIZED CONTENT RULE — CRITICAL:
 Any answer text, question text, or tutor content tagged [VARIABLIZED] in the question data is NOT hardcoded — it comes from the variable table and changes correctly each iteration. You MUST NOT flag variablized content as "hardcoded", "static", or "incorrect for other iterations". The variable system handles that automatically. Only flag content as hardcoded if it is literal plain text with NO variable reference.
+
+CRITICAL — DO NOT cross-reference solution/SBS text against the iteration table to infer hardcoding. The prompt shows you iteration 1's resolved values; you cannot determine from this whether other iterations use the same values. Detecting cross-iteration hardcoding requires platform access — mark any such concern as na.
+
+CRITICAL — EE (Explain Error) text contains specific numbers or expressions that describe a particular student mistake. These numbers are intentional and correct for the wrong answer they diagnose — they are NOT hardcoded errors. Do NOT flag numbers, values, or expressions in EE text as hardcoded or incorrect for other iterations.
+
+CRITICAL — EE text that is tagged [VARIABLIZED] uses the same variable system as the question and wrong answers — every number in a variablized EE (e.g. "you lost the factor of 2") changes each iteration in sync with the wrong answer it diagnoses. Do NOT cross-reference an EE's resolved iter-1 value against other iterations to claim a mismatch. If the EE is tagged [VARIABLIZED], assume the diagnosis is correct for all iterations and mark as pass.
+
+CRITICAL — The checklist item "The correct answer uses the same variables as the Solution and final SBS step" checks only that variable NAMES are consistent (e.g. the answer uses x but the solution uses t — that is a mismatch). It does NOT ask you to audit whether solution numeric values match the iteration table. Do NOT flag this item based on specific numeric values seen in the solution differing across iterations.
 
 BROKEN GRAPH DETECTION — check ALL text fields (question, solution, hint, EEs):
 If any field contains a long string of concatenated lowercase words with no spaces that includes graph configuration keywords such as "norole", "truenorole", "center", "default", "large", "small" (e.g. "truelarge40401525-44-404truez01default2center3centersecondtruenorole"), this is a broken graph XML reference leaking as plain text. Flag the affected field as FAIL and note: "Broken graph XML detected in [field name] — re-insert graph using QB graph builder." 
@@ -2474,12 +3008,13 @@ ${stepBlocks}${iterSection}${iterInstructions}
 ${lines}
 
 === RESPONSE ===
+CRITICAL: Return ONLY valid JSON. Do NOT write "Let me", "I need to", "I will", or ANY reasoning text before {. No math working. No self-correction. Start your response with { immediately.
 Return ONLY valid JSON, no markdown:
 {
   "summary": "2-3 sentences identifying the specific issues found — name the step, quote the exact text, and state what is wrong. Do not write vague summaries.",
   "verdict": "pass or fail or flag",
   "items": [
-    {"idx":0,"status":"pass or fail or na","note":"REQUIRED FORMAT for fail: quote the EXACT problematic text from the question, then explain why it is wrong. Example: 'Step 1 solution defines u = x² then writes du = x dx — this is incorrect; du must be 2x dx'. Never write vague notes like 'does not correctly apply reasoning' or 'some steps have issues' — always cite the specific formula, variable, or sentence that is wrong. For na: state why platform access is needed."}
+    {"idx":0,"status":"pass or fail or na","note":"REQUIRED FORMAT for fail: quote the EXACT problematic text, then state the specific error in one conclusive sentence. Example: 'Step 1 solution defines u = x² then writes du = x dx — this is incorrect; du must be 2x dx'. STRICT RULES: (1) State your conclusion directly — do NOT show reasoning steps, self-corrections, or 'actually...' mid-note. (2) Never write vague notes like 'does not correctly apply reasoning' — always cite the specific formula, variable, or sentence. (3) Do not contradict yourself within a single note. For na: state why platform access is needed."}
   ]
 }
 Return exactly ${allItems.length} items (idx 0 to ${allItems.length-1}).
@@ -2495,9 +3030,24 @@ async function runAISingle(idx) {
   reviews[idx].aiResults[key] = {loading: true};
   if (curIdx === idx) renderContent();
   try {
-    const text = await callAPI(buildPrompt(q, role));
+    const graphImages = await collectGraphImages(q);
+    let prompt = buildPrompt(q, role);
+    if (graphImages.length > 0) {
+      prompt = `NOTE: ${graphImages.length} graph image${graphImages.length > 1 ? 's are' : ' is'} attached. Examine them carefully as part of your review — the actual graph data, axis labels, and visual patterns are all visible to you.\n\n` + prompt;
+    }
+    const text = await callAPI(prompt, graphImages);
     const clean = extractJSON(text);
-    const parsed = JSON.parse(clean);
+    let parsed;
+    try {
+      parsed = JSON.parse(clean);
+    } catch(parseErr) {
+      // Show first 300 chars of raw model output to aid diagnosis
+      const preview = (text||'').slice(0,300).replace(/</g,'&lt;');
+      reviews[idx].aiResults[key] = {loading:false, summary:`JSON parse error: ${parseErr.message}\n\nModel returned: "${preview}${text&&text.length>300?'…':''}"`, verdict:'flag', items:[]};
+      updateStats(); renderSidebar();
+      if (curIdx === idx) renderContent();
+      return;
+    }
     reviews[idx].aiResults[key] = {loading: false, ...parsed};
     if (!reviews[idx].verdict && parsed.verdict) reviews[idx].verdict = parsed.verdict;
     // Auto-check passing items
@@ -2524,7 +3074,7 @@ async function runAISingle(idx) {
 // Runs all 3 checklists + iteration checker for every loaded question.
 // Shows progress in the toolbar. Safe to cancel mid-way (just reload).
 async function runFullAnalysis() {
-  if (!apiKey) { alert('Enter your Azure API key first.'); return; }
+  if (!apiKey) { alert('Enter your Anthropic API key first.'); return; }
   if (!questions.length) { alert('Load a JSON file first.'); return; }
 
   const btn = document.getElementById('full-analysis-btn');
@@ -2547,7 +3097,12 @@ async function runFullAnalysis() {
       reviews[qi].aiResults[key] = { loading: true };
       if (curIdx === qi) renderContent();
       try {
-        const text = await callAPI(buildPrompt(q, role));
+        const graphImages = await collectGraphImages(q);
+        let prompt = buildPrompt(q, role);
+        if (graphImages.length > 0) {
+          prompt = `NOTE: ${graphImages.length} graph image${graphImages.length > 1 ? 's are' : ' is'} attached. Examine them carefully as part of your review — the actual graph data, axis labels, and visual patterns are all visible to you.\n\n` + prompt;
+        }
+        const text = await callAPI(prompt, graphImages);
         const clean = extractJSON(text);
         const parsed = JSON.parse(clean);
         reviews[qi].aiResults[key] = { loading: false, ...parsed };
@@ -2567,8 +3122,8 @@ async function runFullAnalysis() {
       reviews[qi].iterCheckResult = { loading: true };
       if (curIdx === qi) renderContent();
       try {
-        const raw = await callAPIRaw(buildIterCheckPrompt(q), 6000);
-        const clean2 = raw.replace(/```json|```/g, '').trim();
+        const raw = await callAPIRaw(buildIterCheckPrompt(q), 14000);
+        const clean2 = extractJSON(raw);
         let parsed2;
         try { parsed2 = JSON.parse(clean2); }
         catch(e) {
@@ -2601,7 +3156,7 @@ async function runFullAnalysis() {
 // ──────────────────────────────────────────────────────────────────────────
 
 async function runAIAll() {
-  if (!apiKey) { alert('Enter your Azure OpenAI API key in the banner above first.'); return; }
+  if (!apiKey) { alert('Enter your Anthropic API key in the banner above first.'); return; }
   const btn = document.getElementById('ai-all-btn');
   const prog = document.getElementById('tprog');
   btn.disabled = true;
@@ -2675,7 +3230,7 @@ function buildIterCheckPrompt(q) {
   const iter1iv = (source[0] && source[0].iterationValues) || {};
   // Build question template for all steps
   const qStmtTemplate = allSteps.map((st, si) =>
-    `Step ${si+1} (${st.answerType}): ${resolveForIter(st.questionStatement, iter1iv).replace(/<[^>]+>/g,'').slice(0, 200)}`
+    `Step ${si+1} (${st.answerType}): ${resolveForIter(st.questionStatement, {}).replace(/\\variable\[(\w+)\]\[([A-Z]+)\]/g, 'var[$2]').replace(/<[^>]+>/g,'').slice(0, 200)}`
   ).join('\n');
 
   source.forEach(it => {
@@ -2706,36 +3261,86 @@ function buildIterCheckPrompt(q) {
       const truncated = valStr.length > 50 ? valStr.slice(0, 47) + '…' : valStr;
       return `${col}=${truncated}`;
     }).join(', ');
-    rows.push(`Iter ${it.iteration}: [${varSummary}] CA=${caList}${wrongList ? ` | Wrong=${wrongList}` : ''}`);
+    // For multi-step questions, append per-step CA/wrong for steps 2+
+    if (allSteps.length > 1) {
+      const stepParts = [`S1:CA=${caList}${wrongList ? ` W=${wrongList}` : ''}`];
+      for (let si = 1; si < allSteps.length; si++) {
+        const st = allSteps[si];
+        const stCA = (st.answers || []).filter(a => a.isCorrect)
+          .map(a => resolveAnswerForIter(a, iv)).join(' | ');
+        const stWrong = (st.answers || []).filter(a => !a.isCorrect)
+          .map(a => resolveAnswerForIter(a, iv)).join(' | ');
+        stepParts.push(`S${si+1}:CA=${stCA}${stWrong ? ` W=${stWrong}` : ''}`);
+      }
+      rows.push(`Iter ${it.iteration}: [${varSummary}] | ${stepParts.join(' | ')}`);
+    } else {
+      rows.push(`Iter ${it.iteration}: [${varSummary}] CA=${caList}${wrongList ? ` | Wrong=${wrongList}` : ''}`);
+    }
   });
 
   const nIters = rows.length;
-  // Guard against token limit: if total rows text is very large, show first 20 and summarise rest
-  const rowsText = rows.join('\n\n');
-  const MAX_SHOW = Math.min(nIters, 15);
-  const iterBlock = rowsText.length > 6000
-    ? rows.slice(0, MAX_SHOW).join('\n\n') +
-      `\n\n[... ${nIters - MAX_SHOW} more iterations not shown to stay within token limits. Apply the same checks to all remaining iterations based on the patterns above ...]`
-    : rowsText;
-  return `Calculus iteration reviewer. Return JSON only.
+  const isMultiStep = allSteps.length > 1;
+  // Always send ALL iterations — compact single-line format keeps token usage low.
+  const rowsText = rows.join('\n');
+
+  const stepGuide = isMultiStep
+    ? `This is a ${allSteps.length}-step question. Verify EACH step's CA independently:\n` +
+      allSteps.map((st, si) =>
+        `  Step ${si+1} (${st.answerType}): ${resolveForIter(st.questionStatement, {}).replace(/\\variable\[(\w+)\]\[([A-Z]+)\]/g, 'var[$2]').replace(/<[^>]+>/g,'').slice(0, 120)}`
+      ).join('\n') + '\n'
+    : '';
+
+  // Pre-compute CA vs wrong answer overlaps deterministically so AI just confirms them
+  const _preExprMap = {};
+  (q.expressions || []).forEach(e => { _preExprMap[e.index != null ? e.index : e.Index] = e.value || e.Value || ''; });
+  const preComputedOverlaps = [];
+  for (const it of (q.iterations || [])) {
+    const iv = it.iterationValues || {};
+    for (let si = 0; si < allSteps.length; si++) {
+      const st = allSteps[si];
+      const cas   = (st.answers || []).filter(a => a.isCorrect);
+      const wrongs = (st.answers || []).filter(a => !a.isCorrect);
+      for (const ca of cas) {
+        const caVal = resolveTextPlain(ca._template || ca.text || '', iv, _preExprMap).trim();
+        if (!caVal) continue;
+        for (let wi = 0; wi < wrongs.length; wi++) {
+          const wVal = resolveTextPlain(wrongs[wi]._template || wrongs[wi].text || '', iv, _preExprMap).trim();
+          if (!wVal) continue;
+          const match = caVal === wVal || (!isNaN(parseFloat(caVal)) && !isNaN(parseFloat(wVal)) && Math.abs(parseFloat(caVal) - parseFloat(wVal)) < 1e-9);
+          if (match) {
+            const sl = allSteps.length > 1 ? ` Step ${si+1}` : '';
+            preComputedOverlaps.push(`Iter ${it.iteration}${sl}: CA=${caVal} = wrong[${wi+1}]=${wVal}`);
+          }
+        }
+      }
+    }
+  }
+  const overlapBlock = preComputedOverlaps.length
+    ? `\nPRE-COMPUTED CA OVERLAP FAILURES (JS-verified — mark these iterations as fail in iterResults):\n${preComputedOverlaps.join('\n')}\n`
+    : '\nPRE-COMPUTED CA OVERLAP: none found — all wrong answers differ from CA in all iterations.\n';
+
+  return `CRITICAL: Return ONLY valid JSON. Do NOT write "Let me", "I need to", or ANY text before {. No math reasoning. No working. Start your response with { immediately.
+
+Calculus iteration reviewer.
 
 Q: ${q.name} | ${q.difficulty||'?'} | ${step.answerType}
 Template: ${qStmtTemplate}
-
-ITERATIONS (${nIters} total):
-${iterBlock}
-
-For EACH iteration return a status (pass/fail/flag), difficulty (Low/Medium/High), and a 1-sentence difficultyReason.
-- Status: pass unless SPECIFIC provable math error (cite column+value).
-- Difficulty: Low = whole numbers, clean arithmetic. Medium = fractions in intermediate steps. High = complex fractions throughout, multi-technique. Same structure = same rating.
-- Math accuracy: verify CA= values are correct given the variable values.
-
-Return ONLY this JSON:
+NOTE: Tokens like "var[B]" in the template are variable placeholders — their values change each iteration as shown below. Never treat a resolved iter-1 value as a fixed constant for all iterations. A blank/empty variable value (e.g. var[B]="" or var[B]="0") in a coefficient position is intentional — the coefficient is 1 and the author suppressed it so "1x" renders as just "x". Both "" and "0" serve as coefficient-suppression values. Do NOT flag them as math errors or treat them as multiplying by zero.
+${stepGuide}
+ITERATIONS (${nIters} total — check ALL of them, none skipped):
+${rowsText}
+${overlapBlock}
+For EACH of the ${nIters} iterations return a status, difficulty, and reason.
+- status: "pass" unless you can cite a SPECIFIC provable math error (iter number, column, value). ANY iteration listed in PRE-COMPUTED CA OVERLAP FAILURES above MUST be marked "fail".
+- difficulty: "Low" (whole numbers, clean arithmetic) | "Medium" (fractions in intermediate steps) | "High" (complex fractions or multi-technique). Same structure = same rating.
+- difficultyReason: max 6 words.
+- note: empty string "" when pass; specific error only when fail/flag.
+${isMultiStep ? `- Multi-step rows show S1/S2/... — verify each step's CA against the variable values.\n` : ''}Return ONLY this JSON (exactly ${nIters} entries in iterResults — one per iteration, none skipped):
 {
   "overallVerdict": "pass or fail or flag",
   "summary": "2-3 sentences",
   "iterResults": [
-    {"iter": 1, "status": "pass", "difficulty": "Medium", "difficultyReason": "1 sentence", "note": ""}
+    {"iter": 1, "status": "pass", "difficulty": "Medium", "difficultyReason": "max 8 words", "note": ""}
   ],
   "difficultySummary": {
     "dominant": "Low or Medium or High",
@@ -2745,12 +3350,11 @@ Return ONLY this JSON:
   "plausibilityIssues": [],
   "issues": []
 }
-Return exactly ${nIters} entries in iterResults.
 `;
 }
 
 async function runIterCheck() {
-  if (!apiKey) { alert('Enter your Azure API key first.'); return; }
+  if (!apiKey) { alert('Enter your Anthropic API key first.'); return; }
   if (curIdx === null) return;
   const q = questions[curIdx];
   const nIters = (q.iterations && q.iterations.length > 1 ? q.iterations : q.variables?.[0]?.set || []).length;
@@ -2759,8 +3363,8 @@ async function runIterCheck() {
   renderContent();
   try {
     // Use higher token limit for iteration check — 50 iterations needs more response space
-    const raw = await callAPIRaw(buildIterCheckPrompt(q), 6000);
-    const clean2 = raw.replace(/```json|```/g, '').trim();
+    const raw = await callAPIRaw(buildIterCheckPrompt(q), 14000);
+    const clean2 = extractJSON(raw);
     // If JSON is truncated, try to recover by closing open structures
     let parsed;
     try {
@@ -2842,10 +3446,89 @@ function renderIterCheckCard(r, q) {
       return `<div style="padding:2px 0;color:${ok ? 'var(--pass)' : 'var(--fail)'}">${esc(iss)}</div>`;
     }).join('') + '</div>' : '';
   const issueRows = (ic.issues || []).length ? `<div class="cgt" style="margin-top:10px">Issues</div>` + ic.issues.map(iss => `<div style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border);color:var(--fail)">${esc(iss)}</div>`).join('') : '';
+  // ── Local EE collision detection (JS, deterministic) ──────────────────────
+  const collisionHtml = (() => {
+    const wrongAnswers = (q.steps[0].answers || []).filter(a => !a.isCorrect);
+    if (wrongAnswers.length < 2) return '';
+    const _exprMap = {};
+    (q.expressions || []).forEach(e => { _exprMap[e.index != null ? e.index : e.Index] = e.value || e.Value || ''; });
+    const collisions = [];
+    for (const it of (q.iterations || [])) {
+      const iv = it.iterationValues || {};
+      const resolved = wrongAnswers.map((a, i) => ({
+        idx: i + 1,
+        val: resolveTextPlain(a._template || a.text || '', iv, _exprMap).trim()
+      })).filter(a => a.val !== '');
+      const seen = {};
+      for (const a of resolved) {
+        if (seen[a.val] !== undefined) {
+          collisions.push(`Iter ${it.iteration}: wrong[${seen[a.val]}] and wrong[${a.idx}] both = ${a.val}`);
+          break; // one collision report per iteration is enough
+        }
+        seen[a.val] = a.idx;
+      }
+    }
+    if (!collisions.length) return '';
+    return `<div style="margin-bottom:10px;padding:10px 12px;background:var(--fail-bg);border:1px solid #f87171;border-radius:5px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fail);margin-bottom:6px">⚠ EE Collision — Wrong Answers Resolve to Same Value</div>
+      <div style="font-size:11px;font-family:monospace;color:var(--fail);line-height:1.8">${collisions.map(c => esc(c)).join('<br>')}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px">Platform cannot determine which EE to show when two wrong answers have the same value.</div>
+    </div>`;
+  })();
+
+  // ── Deterministic CA vs wrong answer overlap detection ────────────────────
+  // Checks every iteration for any wrong answer that resolves to the same value
+  // as the correct answer. Pure JS — no AI involved, no false positives.
+  const caOverlapHtml = (() => {
+    const _exprMap = {};
+    (q.expressions || []).forEach(e => { _exprMap[e.index != null ? e.index : e.Index] = e.value || e.Value || ''; });
+    const allSteps = q.steps || [];
+    const overlaps = [];
+    for (const it of (q.iterations || [])) {
+      const iv = it.iterationValues || {};
+      for (let si = 0; si < allSteps.length; si++) {
+        const st = allSteps[si];
+        const correctAnswers = (st.answers || []).filter(a => a.isCorrect);
+        const wrongAnswers   = (st.answers || []).filter(a => !a.isCorrect);
+        if (!correctAnswers.length || !wrongAnswers.length) continue;
+        for (const ca of correctAnswers) {
+          const caVal = resolveTextPlain(ca._template || ca.text || '', iv, _exprMap).trim();
+          if (!caVal) continue;
+          for (let wi = 0; wi < wrongAnswers.length; wi++) {
+            const wVal = resolveTextPlain(wrongAnswers[wi]._template || wrongAnswers[wi].text || '', iv, _exprMap).trim();
+            if (!wVal) continue;
+            // Exact string match
+            if (caVal === wVal) {
+              const stepLabel = allSteps.length > 1 ? ` Step ${si+1}` : '';
+              overlaps.push(`Iter ${it.iteration}${stepLabel}: CA = ${caVal} matches wrong answer [${wi+1}]`);
+            }
+            // Also compare numerically to catch formatting differences (e.g. "6" vs "6.0")
+            else {
+              const caNum = parseFloat(caVal.replace(/,/g, ''));
+              const wNum  = parseFloat(wVal.replace(/,/g, ''));
+              if (!isNaN(caNum) && !isNaN(wNum) && Math.abs(caNum - wNum) < 1e-9) {
+                const stepLabel = allSteps.length > 1 ? ` Step ${si+1}` : '';
+                overlaps.push(`Iter ${it.iteration}${stepLabel}: CA = ${caVal} matches wrong answer [${wi+1}] = ${wVal} (numeric)`);
+              }
+            }
+          }
+        }
+      }
+    }
+    if (!overlaps.length) return '';
+    return `<div style="margin-bottom:10px;padding:10px 12px;background:var(--fail-bg);border:1px solid #f87171;border-radius:5px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fail);margin-bottom:6px">⚠ CA = Wrong Answer — ${overlaps.length} Iteration${overlaps.length>1?'s':''} Affected</div>
+      <div style="font-size:11px;font-family:monospace;color:var(--fail);line-height:1.8">${overlaps.map(o => esc(o)).join('<br>')}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px">Students selecting this wrong answer will receive 0% credit even though it equals the correct answer. Fix the wrong answer value or the tolerance for the affected iterations.</div>
+    </div>`;
+  })();
+
   return `<div class="card">
     <div class="ch">Iteration Quality Check <span class="avp ${vc}">${ic.overallVerdict}</span><span class="chip">${nIters} iterations</span>${failCount > 0 ? `<span style="font-size:11px;color:var(--fail);font-family:monospace">${failCount} issue${failCount>1?'s':''}</span>` : ''}<div class="chr"><button class="btn btn-green" style="font-size:11px;padding:3px 9px" onclick="runIterCheck()">Re-run</button></div></div>
     ${ic._truncated ? '<div style="font-size:11px;color:var(--flag);background:var(--flag-bg);padding:6px 10px;border-radius:4px;margin-bottom:8px">⚠ Response was truncated — some iterations may not have been checked. Consider splitting into batches.</div>' : ''}
     <div class="ai-sum">${esc(ic.summary || '')}</div>
+    ${collisionHtml}
+    ${caOverlapHtml}
     ${diffSummaryHtml}
     ${mathPlausRows}
     ${issueRows}
@@ -3198,8 +3881,383 @@ function exportReport() {
   a.click();
 }
 
+// ── FINDINGS TRACKER ───────────────────────────────────────────────────────
+const FINDINGS_KEY = 'prooflab_findings_calculus';
+
+function getFindings() {
+  try { return JSON.parse(localStorage.getItem(FINDINGS_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveFindings(arr) {
+  localStorage.setItem(FINDINGS_KEY, JSON.stringify(arr));
+  updateFindingsCount();
+}
+function updateFindingsCount() {
+  const el = document.getElementById('findings-count');
+  if (el) el.textContent = getFindings().length;
+}
+function saveReviewerName(v) {
+  localStorage.setItem('prooflab_reviewer', v.trim());
+}
+function initReviewer() {
+  const name = localStorage.getItem('prooflab_reviewer') || '';
+  const inp = document.getElementById('reviewer-input');
+  if (inp && name) inp.value = name;
+  updateFindingsCount();
+}
+
+function openLogFinding() {
+  const qName = (_pendingFinding && _pendingFinding.qName) || '';
+  const checklistLabel = (_pendingFinding && _pendingFinding.checklist) || '';
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'log-finding-overlay';
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-title">📋 Log a Finding</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:-4px">
+        <strong>${esc(qName)}</strong> — ${esc(checklistLabel)}
+      </div>
+      <div class="modal-row">
+        <label class="modal-label">Error Type</label>
+        <select class="modal-select" id="lf-type">
+          <option value="math">Math / Calculation Error</option>
+          <option value="iteration">Iteration / Variable Error</option>
+          <option value="typo">Typo / Grammar</option>
+          <option value="pedagogy">Pedagogy / Instruction</option>
+          <option value="formatting">Formatting / Layout</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <label class="modal-label">Severity</label>
+        <select class="modal-select" id="lf-severity">
+          <option value="urgent">Urgent — incorrect math, wrong answer, or student-side grading error (correct answer rejected / wrong answer accepted). Fix immediately.</option>
+          <option value="critical">Critical — misleads or blocks learning, but grading still works.</option>
+          <option value="moderate">Moderate — noticeable, should fix (e.g. iteration-table issues); not blocking.</option>
+          <option value="minor">Minor — cosmetic / wording / formatting polish.</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <label class="modal-label">Caught by</label>
+        <select class="modal-select" id="lf-caught">
+          <option value="ai_only">AI only (human missed it)</option>
+          <option value="human_only">Human only (AI missed it)</option>
+          <option value="both">Both AI and human caught it</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <label class="modal-label">Note <span style="font-weight:400;text-transform:none;letter-spacing:0">(describe the issue)</span></label>
+        <textarea class="modal-textarea" id="lf-note" placeholder="e.g. Solution Step 2 defines u = x² then writes du = x dx — should be 2x dx"></textarea>
+      </div>
+      <div class="modal-btns">
+        <button class="btn" onclick="document.getElementById('log-finding-overlay').remove()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitFinding()">Save Finding</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+
+function submitFinding() {
+  const qName = (_pendingFinding && _pendingFinding.qName) || '';
+  const checklistLabel = (_pendingFinding && _pendingFinding.checklist) || '';
+  const type     = document.getElementById('lf-type').value;
+  const severity = document.getElementById('lf-severity').value;
+  const caught   = document.getElementById('lf-caught').value;
+  const note     = document.getElementById('lf-note').value.trim();
+  const reviewer = localStorage.getItem('prooflab_reviewer') || '(unnamed)';
+
+  const finding = {
+    id: Date.now(),
+    ts: new Date().toISOString(),
+    reviewer,
+    questionName: qName,
+    checklist: checklistLabel,
+    type,
+    severity,
+    caught,
+    note
+  };
+
+  const arr = getFindings();
+  arr.push(finding);
+  saveFindings(arr);
+  document.getElementById('log-finding-overlay').remove();
+
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#1a1917;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;z-index:2000;box-shadow:0 4px 16px rgba(0,0,0,.3)';
+  toast.textContent = '✓ Finding logged';
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2200);
+}
+
+function showFindingsPanel() {
+  const findings = getFindings();
+  const typeColors  = {math:'fr-type-math',iteration:'fr-type-iteration',typo:'fr-type-typo',pedagogy:'fr-type-pedagogy',formatting:'fr-type-formatting',other:'fr-type-other'};
+  const sevColors   = {urgent:'fr-sev-urgent',critical:'fr-sev-critical',moderate:'fr-sev-moderate',minor:'fr-sev-minor',cosmetic:'fr-sev-cosmetic'};
+  const typeLabels  = {math:'Math',iteration:'Iteration',typo:'Typo',pedagogy:'Pedagogy',formatting:'Formatting',other:'Other'};
+  const sevLabels   = {urgent:'Urgent',critical:'Critical',moderate:'Moderate',minor:'Minor',cosmetic:'Cosmetic'};
+  const caughtLabels= {ai_only:'AI only',human_only:'Human only',both:'Both'};
+
+  const byType = {}; const bySev = {}; const byCaught = {};
+  findings.forEach(f => {
+    byType[f.type]    = (byType[f.type]   || 0) + 1;
+    bySev[f.severity] = (bySev[f.severity]|| 0) + 1;
+    byCaught[f.caught]= (byCaught[f.caught]||0) + 1;
+  });
+
+  const summaryHtml = findings.length ? `
+    <div class="findings-summary">
+      <span class="fs-stat">Total: <span>${findings.length}</span></span>
+      ${Object.entries(byType).map(([k,v])=>`<span class="fs-stat">${typeLabels[k]||k}: <span>${v}</span></span>`).join('')}
+      <span style="border-left:1px solid var(--border);margin:0 4px"></span>
+      ${Object.entries(bySev).map(([k,v])=>`<span class="fs-stat">${sevLabels[k]||k}: <span>${v}</span></span>`).join('')}
+      <span style="border-left:1px solid var(--border);margin:0 4px"></span>
+      <span class="fs-stat" style="color:var(--fail)">AI-only: <span style="color:var(--fail)">${byCaught['ai_only']||0}</span></span>
+      <span class="fs-stat" style="color:var(--pass)">Human-only: <span style="color:var(--pass)">${byCaught['human_only']||0}</span></span>
+    </div>` : '';
+
+  const rowsHtml = findings.length === 0
+    ? `<div class="findings-empty">No findings logged yet.<br>Use the <strong>📋 Log Finding</strong> button on any AI Review card.</div>`
+    : [...findings].reverse().map((f, i) => {
+        const realIdx = findings.length - 1 - i;
+        const d = new Date(f.ts);
+        const dStr = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+        return `<div class="finding-row">
+          <span class="fr-qname">${esc(f.questionName)}</span>
+          <span class="fr-date">${dStr}</span>
+          <div class="fr-meta">
+            <span class="fr-chip ${typeColors[f.type]||'fr-type-other'}">${typeLabels[f.type]||f.type}</span>
+            <span class="fr-chip ${sevColors[f.severity]||''}">${sevLabels[f.severity]||f.severity}</span>
+            <span class="fr-chip fr-cl">${esc(f.checklist)}</span>
+            <span class="fr-chip" style="background:var(--surface2);color:var(--text2)">${caughtLabels[f.caught]||f.caught}</span>
+            <span class="fr-reviewer">${esc(f.reviewer)}</span>
+          </div>
+          ${f.note ? `<div class="fr-note">"${esc(f.note)}"</div>` : ''}
+          <div style="text-align:right">
+            <button class="btn" style="font-size:10px;padding:2px 7px;color:var(--fail)" onclick="deleteFinding(${realIdx})">Delete</button>
+          </div>
+        </div>`;
+      }).join('');
+
+  const overlay = document.createElement('div');
+  overlay.className = 'findings-panel';
+  overlay.id = 'findings-panel-overlay';
+  overlay.innerHTML = `
+    <div class="findings-box">
+      <div class="findings-header">
+        <span class="findings-title">📋 Findings Log <span style="font-weight:400;font-family:var(--mono)">(${findings.length})</span></span>
+        <button class="btn btn-primary" style="font-size:11px;padding:4px 10px" onclick="exportFindingsCSV()">Export CSV</button>
+        <button class="btn" style="font-size:11px;padding:4px 10px" onclick="document.getElementById('findings-panel-overlay').remove()">Close</button>
+      </div>
+      ${summaryHtml}
+      <div class="findings-body">${rowsHtml}</div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+
+function deleteFinding(idx) {
+  if (!confirm('Delete this finding?')) return;
+  const arr = getFindings();
+  arr.splice(idx, 1);
+  saveFindings(arr);
+  document.getElementById('findings-panel-overlay').remove();
+  showFindingsPanel();
+}
+
+function exportFindingsCSV() {
+  const findings = getFindings();
+  if (!findings.length) { alert('No findings to export.'); return; }
+  const caughtLabels = {ai_only:'AI only',human_only:'Human only',both:'Both'};
+  const headers = ['Date','Reviewer','Question Name','Checklist','Error Type','Severity','Caught By','Note'];
+  const rows = [headers.map(csvCell).join(',')];
+  findings.forEach(f => {
+    rows.push([
+      f.ts ? new Date(f.ts).toLocaleString() : '',
+      f.reviewer || '',
+      f.questionName || '',
+      f.checklist || '',
+      f.type || '',
+      f.severity || '',
+      caughtLabels[f.caught] || f.caught || '',
+      f.note || ''
+    ].map(csvCell).join(','));
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rows.join('\n')], {type:'text/csv'}));
+  a.download = 'prooflab_findings_calculus_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+// Group title → default error type
+const GROUP_TYPE_MAP = {
+  'Question Wording & Directions':       'typo',
+  'Tutor Headers & Consistency':         'pedagogy',
+  'Explain Errors (Language & Structure)':'pedagogy',
+  'Hint vs Step-by-Step':                'pedagogy',
+  'Expression Builder & Formatting':     'formatting',
+  'Evaluation & Answer Boxes':           'formatting',
+  'Iteration Table (Technical Match)':   'iteration',
+  'Platform Settings':                   'formatting',
+  'Images, Graphs, SVGs':                'formatting',
+  'Question & Answer Logic':             'math',
+  'Iteration Table (Targeted Review)':   'iteration',
+  'Solution (Math-Focused)':             'math',
+  'Explain Errors (Conceptual Validity)':'math',
+};
+
+function openBatchLog() {
+  const failures = (_pendingFinding && _pendingFinding.failures) || [];
+  const qName = (_pendingFinding && _pendingFinding.qName) || '';
+  const checklist = (_pendingFinding && _pendingFinding.checklist) || '';
+  if (!failures.length) { alert('No confirmed failures to log.'); return; }
+
+  const typeOpts = [
+    ['math','Math / Calculation'],['iteration','Iteration / Variable'],
+    ['typo','Typo / Grammar'],['pedagogy','Pedagogy / Instruction'],
+    ['formatting','Formatting / Layout'],['other','Other']
+  ];
+  const sevOpts = [
+    ['urgent','Urgent'],['critical','Critical'],['moderate','Moderate'],['minor','Minor']
+  ];
+  const caughtOpts = [
+    ['ai_only','AI only (human missed it)'],
+    ['human_only','Human only (AI missed it)'],
+    ['both','Both caught it']
+  ];
+
+  const buildSelect = (id, opts, selected) =>
+    `<select id="${id}">${opts.map(([v,l]) => `<option value="${v}"${v===selected?' selected':''}>${l}</option>`).join('')}</select>`;
+
+  const rowsHtml = failures.map((f, i) => {
+    const autoType = GROUP_TYPE_MAP[f.groupTitle] || 'other';
+    return `<div class="batch-row" id="batch-row-${i}">
+      <div class="batch-row-group">${esc(f.groupTitle)}</div>
+      <div class="batch-row-item">${esc(f.itemText)}</div>
+      <div class="batch-row-controls">
+        ${buildSelect(`bf-type-${i}`, typeOpts, autoType)}
+        ${buildSelect(`bf-sev-${i}`, sevOpts, f.aiSeverity || 'moderate')}
+        ${buildSelect(`bf-caught-${i}`, caughtOpts, 'ai_only')}
+        <input type="text" id="bf-note-${i}" placeholder="Note (optional)" value="${esc(f.aiNote||'')}">
+        <button class="btn batch-row-remove" onclick="removeBatchRow(${i})">✕ Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const overlay = document.createElement('div');
+  overlay.className = 'batch-modal-overlay';
+  overlay.id = 'batch-log-overlay';
+  overlay.innerHTML = `
+    <div class="batch-modal-box">
+      <div class="batch-modal-header">
+        <span class="batch-modal-title">✓ Log Confirmed Findings</span>
+        <span style="font-size:12px;color:var(--text2)">${esc(qName)} — ${esc(checklist)}</span>
+      </div>
+      <div class="batch-modal-body" id="batch-modal-body">${rowsHtml}</div>
+      <div class="batch-modal-footer">
+        <span class="batch-count" id="batch-remaining">${failures.length} finding${failures.length>1?'s':''} to log</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="document.getElementById('batch-log-overlay').remove()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveBatchFindings(${failures.length})">Save All</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+
+function removeBatchRow(i) {
+  const row = document.getElementById(`batch-row-${i}`);
+  if (row) {
+    row.style.opacity = '0.35';
+    row.style.pointerEvents = 'none';
+    row.dataset.removed = '1';
+    // update remaining count
+    const remaining = document.querySelectorAll('.batch-row:not([data-removed="1"])').length;
+    const el = document.getElementById('batch-remaining');
+    if (el) el.textContent = `${remaining} finding${remaining!==1?'s':''} to log`;
+  }
+}
+
+function saveBatchFindings(total) {
+  const qName = (_pendingFinding && _pendingFinding.qName) || '';
+  const checklist = (_pendingFinding && _pendingFinding.checklist) || '';
+  const reviewer = localStorage.getItem('prooflab_reviewer') || '(unnamed)';
+  const arr = getFindings();
+  let saved = 0;
+  for (let i = 0; i < total; i++) {
+    const row = document.getElementById(`batch-row-${i}`);
+    if (!row || row.dataset.removed === '1') continue;
+    const typeEl   = document.getElementById(`bf-type-${i}`);
+    const sevEl    = document.getElementById(`bf-sev-${i}`);
+    const caughtEl = document.getElementById(`bf-caught-${i}`);
+    const noteEl   = document.getElementById(`bf-note-${i}`);
+    if (!typeEl) continue;
+    arr.push({
+      id: Date.now() + i,
+      ts: new Date().toISOString(),
+      reviewer,
+      questionName: qName,
+      checklist,
+      type:     typeEl.value,
+      severity: sevEl.value,
+      caught:   caughtEl.value,
+      note:     noteEl ? noteEl.value.trim() : ''
+    });
+    saved++;
+  }
+  saveFindings(arr);
+  document.getElementById('batch-log-overlay').remove();
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#1a1917;color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;z-index:2000;box-shadow:0 4px 16px rgba(0,0,0,.3)';
+  toast.textContent = `✓ ${saved} finding${saved!==1?'s':''} logged`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2200);
+}
+
+// AUTO-SEED FINDINGS FROM A BAKED REVIEW
+// Turns every fail item in the baked reviews into a logged finding (with its
+// severity) so the Findings panel + CSV export populate with no manual clicking.
+// Idempotent: re-running replaces prior baked findings, keeps hand-logged ones.
+function seedBakedFindings() {
+  if (typeof questions === 'undefined' || !Array.isArray(questions) || !questions.length) return;
+  if (typeof reviews === 'undefined' || !reviews) return;
+  const roleKeys = { copy: 'copy_all', qb: 'qb_all', sme: 'sme_all' };
+  const kept = getFindings().filter(f => f.source !== 'baked');
+  const seeded = [];
+  questions.forEach((q, qi) => {
+    const rv = reviews[qi] || reviews[String(qi)];
+    if (!rv || !rv.aiResults) return;
+    Object.keys(roleKeys).forEach(role => {
+      const res = rv.aiResults[roleKeys[role]];
+      if (!res || !Array.isArray(res.items) || !CL[role]) return;
+      const flat = [];
+      (CL[role].groups || []).forEach(g => (g.items || []).forEach(it => flat.push({ group: g.title, text: it.text })));
+      res.items.forEach(item => {
+        if (item.status !== 'fail') return;
+        const meta = flat[item.idx] || { group: '', text: '' };
+        seeded.push({
+          id: 'baked-' + qi + '-' + role + '-' + item.idx,
+          source: 'baked',
+          ts: new Date().toISOString(),
+          reviewer: localStorage.getItem('prooflab_reviewer') || 'AI review',
+          questionName: q.name || ('Question ' + (qi + 1)),
+          checklist: CL[role].label,
+          type: GROUP_TYPE_MAP[meta.group] || 'other',
+          severity: item.severity || 'critical',
+          caught: 'ai_only',
+          note: item.note || meta.text
+        });
+      });
+    });
+  });
+  saveFindings(kept.concat(seeded));
+}
+
 // ── INIT ──────────────────────────────────────────────────────────────────
 initKey();
+initReviewer();
 </script>
 <!-- __BAKED_DATA_INJECTION_POINT__ -->
 </body>

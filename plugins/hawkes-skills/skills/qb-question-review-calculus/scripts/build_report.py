@@ -22,7 +22,7 @@ import argparse, json, os, sys
 VALID_STATUS = {"pass", "fail", "na", "flag"}
 VALID_VERDICT = {"pass", "fail", "flag"}
 # Number of checklist items per role — must match the CL definition in the app.
-ROLE_ITEM_COUNTS = {"copy_all": 20, "qb_all": 19, "sme_all": 13}
+ROLE_ITEM_COUNTS = {"copy_all": 20, "qb_all": 17, "sme_all": 15}
 
 
 def warn(msg):
@@ -114,6 +114,7 @@ def main():
         f"    var BAKED_REVIEWS = {reviews_js};\n"
         "    questions = parseJSON(RAW_QUESTIONS);\n"
         "    reviews = BAKED_REVIEWS;\n"
+        "    if (typeof seedBakedFindings === 'function') seedBakedFindings();\n"
         "    if (typeof renderSidebar === 'function') renderSidebar();\n"
         "    if (typeof updateStats === 'function') updateStats();\n"
         "    if (questions.length && typeof selectQ === 'function') selectQ(0);\n"
