@@ -55,6 +55,17 @@ The writer makes the **first** `<br />\n<br />\n` the Header/Body divider. So:
 
 Run before every delivery: `python validate_format_b.py question.json`
 
+## The restatement itself must not contain a divider (SME 6.1.CQ8)
+
+The whole problem — statement, question, and any reminder — belongs in the first
+prompt box (the Header); only the Hint/Solution/GEE verbiage belongs in the
+second (the Body). Because the writer splits on the **first** `<br />\n<br />\n`,
+a stray divider *inside* the restatement splits the problem across both boxes —
+the exact defect flagged in 6.1.CQ8, where the setup landed half in the prompt
+box and half in the answer box. Inside the restatement use single `<br />`
+breaks only; spend the one `<br />\n<br />\n` divider solely between the full
+restatement and the body.
+
 ## Multi-step (multiStepMixed) addendum
 
 In a 2+ step question the shared scenario and graph/table live in the top-level

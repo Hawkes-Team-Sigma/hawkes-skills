@@ -145,6 +145,63 @@ Examples (6.4 / 6.2):
 - "Critique an inverse-normal solution and identify the error."
 - "Interpret a shaded region under a normal curve as a percentage of values."
 
+## Critique / conceptual (CQ) item design — one misconception (SME-locked, 6.1.CQ8)
+
+Conceptual "spot-the-error" items live or die on focus. From the 6.1.CQ8 SME
+review (a continuous RV displayed in a probability table):
+
+- **One misconception per item.** Target a single error and build the stem,
+  distractors, and solution around only it. Do NOT stack incidental
+  incorrectness — 6.1.CQ8 originally had a character record the *exact* value of
+  a continuous RV (itself impossible, and untested) on top of the real point.
+  Multiple wrong elements "are difficult to wrangle and mitigate."
+- **Language must respect the concept.** For a continuous RV, never say a value
+  was recorded "exactly"; use aggregate/plural phrasing ("the times, in minutes,
+  that customers waited"). Captured continuous values are always rounded estimates.
+- **Keep the setup realistic — students notice.** Check the numbers aren't
+  "obviously improbable in reality" (e.g. a table implying several people hit the
+  identical continuous value, or an N forced by the listed probabilities). A
+  contrived setup invites the student to distrust the whole item.
+- **Give characters a motivated role, not a generic persona.** A coffee-shop
+  manager building a wait-time table is believable; "an intro stats student" as a
+  relatability hook does not land. Tie the role to the scenario (still drawing
+  names from the diverse-names list).
+- **Every distractor must answer the exact prompt.** A distractor that would
+  *justify* the approach is wrong for an "explain the error" stem even when marked
+  incorrect. Each option must be a candidate explanation of *an error*.
+- **Distractors/EEs must not expose an unintended flaw.** An EE that nudges the
+  student to re-examine the data (and notice a contrived table) is a defect.
+  Correct the target misconception without opening new doubts.
+- **EEs must be consistent with the stem.** Don't tell the student to do
+  something the stem already did — 6.1.CQ8's "round to whole numbers" EE ignored
+  that the table had already rounded the CRV.
+- **Prefer a non-presupposing stem.** Ask "Is there an error in X's approach? If
+  so, which statement best explains it?" rather than "Which statement best
+  explains the error…" — the latter telegraphs that an error exists (a stem
+  giveaway) and blocks a legitimate "no error" distractor.
+- **"No-error" distractor pattern (CRV table):** assert no error and quote the
+  range's probability as if it were P(X = x). Read the value from the constructed
+  ranges and verify it programmatically — do NOT trust an example number in the
+  AC (the 6.1.CQ8 note said 0.10 where the ranges give 0.20).
+
+**Reusable canonical wording (CRV displayed in a table).**
+- Correct answer: "[X] is a continuous random variable; individual probabilities
+  cannot be gleaned from a table because the probability of observing a specific
+  [X], P(X = x), is zero."
+- SME-endorsed technique: build the table *correctly* as a relative-frequency
+  distribution over **non-overlapping, mutually exclusive ranges** (first class
+  lower limit below the first value, at a clean x.0/x.5 cutoff), then use it
+  *incorrectly* (reading a single value's probability). This revisits the
+  relative-frequency distribution and contrasts what the table IS (an estimate of
+  P(a < X ≤ b)) with what it is NOT (a source of P(X = x)) — without conflating
+  misconceptions.
+
+**Iterated worked examples must be parameterized.** A concrete example inside a
+shared Solution (e.g. "a captured value of 4.2 minutes might have been
+4.20001…") is wrong for every other iteration. Move the value, its unit, and any
+± illustration into variable columns and inject them — never hardcode one
+iteration's numbers into shared tutor text.
+
 ## BEG scope notes (SME-confirmed)
 - **6.1 = reading/interpreting normal curves, NOT calculating** (no z-scores, no
   probability computation; read area as a percentage, compare means/SDs).

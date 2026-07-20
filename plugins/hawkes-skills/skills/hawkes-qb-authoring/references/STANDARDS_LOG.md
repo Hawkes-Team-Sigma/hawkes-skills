@@ -95,6 +95,64 @@ ratio — flag for the SME rather than distorting the source. Enforced on the re
 by qb-question-review (`scripts/sd_ratio_check.py`); see also hawkes-beg-authoring-rules
 §8 and hawkes-interactive-html.
 
+## Jul 20, 2026 — SME, BEG4 6.1.CQ8 review (continuous RV in a probability table)
+
+Source: SME rationale on 6.1.CQ8, a "spot-the-error" item where a character built
+a probability table pairing single continuous values with probabilities. The
+core complaint: "The pedagogical goal is confusing … multiple incorrect elements
+of a problem are difficult to wrangle and mitigate."
+
+### Standards established
+
+#### 8. One misconception per conceptual (CQ) item
+
+> *"There should not be this additional element of incorrectness included because
+> multiple incorrect elements of a problem are difficult to wrangle and mitigate."*
+
+Target a single error; build stem, distractors, and solution around only it. Do
+not add incidental incorrectness (6.1.CQ8 called a continuous measurement
+"exact," which is impossible and untested). Language must respect the concept —
+for a continuous RV, use plural/aggregate phrasing, never "the exact value."
+
+#### 9. Setups must be realistic; distractors must answer the exact prompt
+
+> *"It's not just impossible due to the nature of the RV, it's completely and
+> obviously improbable in reality, and a student might notice such a setup."*
+
+Sanity-check that listed probabilities/counts don't imply an absurd scenario
+(several people hitting the identical continuous value). Every distractor must be
+a candidate answer to the exact prompt — a statement that would *justify* the
+approach is wrong for an "explain the error" stem. Distractors and their EEs must
+not steer a student toward an unintended flaw, and an EE must not contradict what
+the stem already did (the "round to whole numbers" EE ignored that the table had
+already rounded the CRV).
+
+#### 10. Non-presupposing stem + "no-error" distractor
+
+Prefer "Is there an error in X's approach? If so, which statement best explains
+it?" over "Which statement best explains the error…" (the latter is a stem
+giveaway and blocks a legitimate "no error" option). Canonical CRV-table wording:
+"[X] is a continuous random variable; individual probabilities cannot be gleaned
+from a table because the probability of observing a specific [X], P(X = x), is
+zero." Endorsed technique: build the table correctly as a relative-frequency
+distribution over non-overlapping ranges, then use it incorrectly (reading a
+single value's probability). Read the "no-error" distractor's probability from
+the constructed ranges and verify programmatically — the AC's example number
+(0.10) disagreed with the ranges (0.20).
+
+#### 11. Iterated worked examples must be parameterized
+
+A concrete number inside a shared Solution ("a captured value of 4.2 minutes…")
+is wrong for every other iteration. Move the value, unit, and any ± illustration
+into variable columns and inject them.
+
+**Where encoded:** `hawkes-beg-authoring-rules/SKILL.md` (§ "Critique /
+conceptual (CQ) item design") · `hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md`
+(restatement-divider note) · `qb-question-review/reference/review_rubric.md`
+(§ "Conceptual / critique (error-spotting) item checks" — the review-side mirror).
+
+---
+
 ## How to use this log
 
 When you encounter conflicting feedback or an unclear rule, find the entry that established it. The verbatim quote tells you what the SME actually said; the implementation note tells you how it was encoded; the "where encoded" lines tell you which docs to update if the rule changes.

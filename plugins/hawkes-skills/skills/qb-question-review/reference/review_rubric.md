@@ -349,6 +349,38 @@ classifies money as continuous, or applies continuous/normal methods to it, the 
 should say so briefly. Flag an unqualified "money is continuous" claim as a content note
 (not a hard FAIL). See hawkes-beg-authoring-rules §8.
 
+## Conceptual / critique (error-spotting) item checks  (SME 6.1.CQ8)
+
+Apply to any "spot / explain the error" or concept-classification item (the stem
+asks the student to judge an approach or identify a misconception). These mirror
+the authoring rules in hawkes-beg-authoring-rules § "Critique / conceptual (CQ)
+item design." Route wording defects through the copy role, statistical/logic
+defects through the SME role; quote the exact offending text on any fail.
+
+- **One misconception only (SME FAIL).** The item must isolate a single error.
+  FAIL if the stem carries an incidental, untested falsehood on top of the
+  concept being tested — e.g. a continuous value described as recorded "exactly,"
+  or an "exact"/singular measurement of a continuous RV. "Multiple incorrect
+  elements … are difficult to wrangle and mitigate."
+- **Every distractor answers the exact prompt (SME FAIL).** For an "explain the
+  error" stem, a distractor that would *justify* the approach — or otherwise
+  answers a different question than the one asked — is a fail even though it is
+  marked incorrect. Extends Role 3 #4 (don't just check that no wrong answer is
+  arguably correct; check that each one is a candidate answer to the actual prompt).
+- **EE must be consistent with the stem (copy + SME FAIL).** FAIL an EE that
+  tells the student to do something the stem already did, or that nudges the
+  student to re-examine the setup and notice a contrived element. Extends Role 1
+  #17 / Role 3 #12 beyond "don't contradict the solution."
+- **Error-spotting stems should not presuppose the error (copy flag).** Prefer
+  "Is there an error … ? If so, which statement best explains it?" over "Which
+  statement best explains the error …" — a stem that asserts an error exists is a
+  giveaway. Flag it, and require a legitimate "no error" option when one is offered.
+- **Restatement not split across boxes (copy FAIL).** The full problem —
+  statement, question, reminder, and any table — must sit in the tutor Header
+  (first prompt box); only the Hint/Solution/GEE verbiage belongs in the Body. A
+  premature `<br />\n<br />\n` inside the restatement leaks the setup into the
+  body box (same divider rule as the tutor-header checks).
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but
