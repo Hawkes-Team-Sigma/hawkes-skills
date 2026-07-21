@@ -1,5 +1,5 @@
 {
- "count": 637,
+ "count": 645,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -2466,6 +2466,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate a Poisson probability for a given value of the random variable",
+   "objectiveId": "DP-50-A-02",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Poisson Distributions",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate a cumulative binomial probability and assess whether an observed result is surprising",
    "objectiveId": "DP-40-R-10",
    "unit": "DP",
@@ -2741,11 +2752,33 @@
    "source": "seed"
   },
   {
+   "objective": "Compare two capture-recapture estimates by the coefficient of variation of the recapture count, and decide which is more reliable.",
+   "objectiveId": "DP-60-R-02",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Hypergeometric Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Construct a binomial probability distribution and evaluate a claim based on a computed probability",
    "objectiveId": "DP-40-R-06",
    "unit": "DP",
    "topic": "Discrete Probability Models",
    "subtopic": "Binomial Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Critique a binomial approximation of a hypergeometric probability and calculate the correct value.",
+   "objectiveId": "DP-60-R-03",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Hypergeometric Distributions",
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
@@ -2774,6 +2807,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine a population size in a hypergeometric setting and interpret the estimate in context.",
+   "objectiveId": "DP-60-R-01",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Hypergeometric Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine the appropriate rate parameter for a Poisson distribution and calculate the probability of a specific outcome",
    "objectiveId": "DP-50-R-03",
    "unit": "DP",
@@ -2793,6 +2837,28 @@
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine whether approximating a hypergeometric probability with the binomial overestimates or underestimates it.",
+   "objectiveId": "DP-60-R-04",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Hypergeometric Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Distinguish a hypergeometric setting from other discrete probability models.",
+   "objectiveId": "DP-60-U-04",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Hypergeometric Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -3005,6 +3071,17 @@
    "source": "seed"
   },
   {
+   "objective": "Identify the population size, sample size, and number of successes for a hypergeometric setting.",
+   "objectiveId": "DP-60-U-02",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Hypergeometric Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Identify the random variable and construct its discrete probability distribution",
    "objectiveId": "DP-20-U-01",
    "unit": "DP",
@@ -3043,6 +3120,17 @@
    "unit": "DP",
    "topic": "Discrete Probability Models",
    "subtopic": "Binomial Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a hypergeometric probability in the context of a scenario.",
+   "objectiveId": "DP-60-U-03",
+   "unit": "DP",
+   "topic": "Discrete Probability Models",
+   "subtopic": "Hypergeometric Distributions",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",

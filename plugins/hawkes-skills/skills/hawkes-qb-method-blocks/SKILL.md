@@ -8,28 +8,45 @@ description: >
   standard: ask the author "table, technology, or both", then emit renderer-safe
   HTML. Table method is a scrollable standard-normal table with textbook-style row,
   column, and intersection highlighting in the solution. Technology method is the
-  embedded "Technology Instructions" tool filtered to the function (a compact op
-  iframe via tech_embed), NOT hand-built TI/Excel/Desmos cards (those are legacy).
-  Triggers: table or technology, using technology, Technology Instructions,
-  external technology software, standard normal table in the solution, show both
-  methods, method tabs, embed the function finder, filtered function, 6.2 area
-  question with table and technology.
+  value-filled 9-tool tab widget (TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS,
+  JMP, Hawkes) — steps-only cards, each showing the value THAT tool displays —
+  NEVER an iframe embed (tech_embed/iframes are retired). Triggers: table or
+  technology, using technology, Technology Instructions, tech block, 9-tool
+  widget, standard normal table in the solution, show both methods, method tabs,
+  filtered function, 6.2 area question with table and technology, quartile/IQR
+  tech block.
 ---
 
 # Hawkes QB Method Blocks — table / technology / both
 
 Use this WITH `hawkes-qb-authoring` and `hawkes-beg-authoring-rules`. It owns one
 thing: the block in a Solution / SBS that shows **how** the student finds a value
-(an area, a probability, a critical value) — by reading a **table**, by the
-embedded **Technology Instructions** tool (the filtered function finder), or
-**both**.
+(an area, a probability, a critical value, a quartile) — by reading a **table**,
+by the **Technology Instructions 9-tool widget**, or **both**.
 
-**Process change (current standard):** the technology method is now the embedded
-**Technology Instructions** tool filtered to the function — a compact iframe with
-`?op=<slug>` — **instead of** hand-built TI / Excel / Desmos formula cards. The old
-cards (`tech_cards`) are legacy, kept only for questions that still want
-value-filled cards. The section header reads **"Technology Instructions"** (not
-"external technology software").
+**Process change (CURRENT standard):** the technology method is the **value-filled
+9-tool tab widget** — one pill tab-bar over nine steps-only cards (TI-84, Excel,
+Desmos, R, Minitab, Rguroo, SPSS, JMP, Hawkes), each card showing that tool's own
+steps and the value **exactly as that tool displays it**. **NO IFRAMES — EVER.**
+The Function Finder iframe embed (`tech_embed` / `?op=<slug>`) is **retired**: do
+not emit an `<iframe>` in any question field, Solution, SBS, or statement. The old
+single-line formula cards (`tech_cards`) are also legacy. The section header reads
+**"Technology Instructions"** (not "external technology software").
+
+**Card content rules (the TH6 3.3 standard):**
+
+- **Steps only** — a Setup line plus one labeled `&rsaquo;` row per step. Do NOT
+  add prose explaining or comparing the tools inside or around the cards.
+- **Each card shows what the student would SEE in that tool** — the tool's own
+  displayed full-precision value in green (e.g. Excel `QUARTILE.EXC` shows
+  `555.35` / `801.075`, R `quantile()` shows `559.475` / `766.25`, SPSS shows
+  `555.3500` / `801.0750`) — never the rounded answer.
+- **The Solution prose uses the ROUNDED answer**; the accepted FR answers come
+  from `hawkes-qb-tech-answers` (multi-CA per method cluster, per-answer
+  `textBoxes` when a step has several boxes).
+- When tools legitimately disagree (quartiles, IQR, Welch df), close the widget
+  with ONE line: values vary with the tool's convention and each
+  method-consistent answer is accepted.
 
 > **Answer VALUE, tolerance & decimals live in `hawkes-qb-tech-answers`.** This
 > skill owns the *instructions* block (table / Technology Instructions). For the
@@ -47,7 +64,7 @@ Before writing any method block, ask the author with tappable options:
 
 > **Which tool should this question's instructions cover?**
 > - Table instructions
-> - Technology Instructions (embedded tool)
+> - Technology Instructions (9-tool widget)
 > - Both (table + Technology Instructions)
 
 Do not assume. The objective wording follows the answer ("using a table",
@@ -60,15 +77,16 @@ Do not assume. The objective wording follows the answer ("using a table",
   looked-up row + column teal and the intersection cell(s) yellow, textbook-style.
   In the **SBS** (practice), show the table **plain** (no highlight) so the
   student reads the value themselves.
-- **Technology** -> the embedded **Technology Instructions** tool filtered to the
-  function: `tech_embed("<op-slug>")` -> a compact `?op=<slug>` iframe showing
-  TI-84 / Excel / Desmos / Minitab / R / Rguroo / SPSS / JMP / Hawkes + their steps
-  for that one operation, with the filter bar hidden. It shows GENERIC syntax (no
-  plugged-in values), so it does not reveal the answer; state THIS question's
-  computed value in the solution prose. Same embed in Solution and SBS.
-- **Both** -> the two blocks together. Default layout = **two checkbox
-  collapsibles** ("Using a table" / "Technology Instructions"). Radio "tabs" are an
-  alternative the author may prefer -- but read Gotchas first.
+- **Technology** -> the **value-filled 9-tool tab widget**: a pill tab-bar
+  (Technology Instructions: TI-84 / Excel / Desmos / R / Minitab / Rguroo / SPSS /
+  JMP / Hawkes) over one steps-only card per tool, each filled with THIS
+  question's values and the result exactly as that tool displays it. Build with
+  `tech_tabs()` when the operation has a `TAB_OPS` entry, otherwise hand-build
+  with `scripts/solm_widget.py` (`scard` + `solm_tech_only`). **Never an iframe.**
+- **Both** -> one widget whose first tab is **Table** followed by the nine tool
+  tabs (the 6.2.28 layout), or two top-level checkbox collapsibles. If the
+  operation has no lookup table (quartiles, descriptive stats), use the
+  technology-only widget — no Table tab.
 
 ## Steps-driven cards (CURRENT standard for cdf-type questions)
 
@@ -114,15 +132,23 @@ section = tech_tabs("cq2solm", "inverse-normal", tab_inner,
 - Confirmed on the live student screen. Two-arg `vals` only -- do not nest
   collapsibles inside the tabs.
 
-### Descriptive-statistics variant — mean / variance / SD / E(X) (no embed, no TAB_OPS)
+### Descriptive-statistics variant — mean / SD / quartiles / IQR (no TAB_OPS)
 
-For the **mean, variance, and standard deviation (or expected value) of a discrete
-probability distribution** (Lesson 5.1) there is **no deployed `?op=` page and no
-`TAB_OPS` entry** — the Function Finder's only matching operation is the raw-data
-**"Descriptive Statistics: One Variable"** — so `tech_embed` / `tech_tabs` do not
-apply. Hand-build the `mp-solm` 9-tool widget instead (no Table tab; mean/SD has no
-lookup table). Reference: `BEG_4e_5_1_RD2_writer.json` + `build_rd2_risk.py`
-(`_TOOLS` / `_card` / `_row`).
+For operations with **no `TAB_OPS` entry** — mean/variance/SD of a discrete
+distribution (5.1), and **quartiles / IQR** (3.3) via "Descriptive Statistics: One
+Variable" — hand-build the `mp-` 9-tool widget with `scripts/solm_widget.py`
+(`scard` + `solm_tech_only`; no Table tab — these have no lookup table).
+References: `BEG_4e_3_3_TH6.json` (quartile widget `q33qrt` + IQR widget `q33iqr`)
+and `BEG_4e_5_1_RD2_writer.json` + `build_rd2_risk.py`.
+
+**Quartiles/IQR specifics (the TH6 3.3 standard):** each tool's card shows ITS OWN
+displayed values — TI-84/Hawkes give the median-of-halves quartiles, Excel
+`QUARTILE.EXC`/Minitab/SPSS the exclusive ones, Desmos/R/Rguroo/JMP the
+interpolated ones. Pair with `hawkes-qb-tech-answers` `percentile` to plan one
+100%-credit answer (box) per method cluster — for a Q1+Q3 step that is **3 answer
+boxes with 2 `textBoxes` each** (method-consistent pairs, never mixed), for IQR
+3 answer boxes of 1. Close the widget with the one-line "values vary by tool
+convention; each method-consistent answer is accepted."
 
 Each card = **colored header** (`Tool &middot; context`) + a **Setup** line (what to
 enter where) + **one labeled `&rsaquo;` row per step** — `Mean`, `Variance`,
@@ -155,34 +181,25 @@ a tool below."* Same rendering rules as the value-filled tabs: widget CSS in **o
 (cards are value-filled). TODO: once a `descriptive-statistics-one-variable` page is
 deployed, add it to `TAB_OPS` so this can move to `tech_tabs()`.
 
-## The Technology Instructions embed (op slug + snippet)
+## NO IFRAMES — retired pattern
 
-Find the slug in `Technology_Instructions_Embed_Links.xlsx` (Functions sheet, all
-55 operations) or build it from the operation name (lowercase, non-alphanumerics ->
-hyphens). Examples: Normal Probability (cdf) -> `normal-probability-cdf`; Inverse
-Normal -> `inverse-normal`; Confidence Interval: Proportion ->
-`confidence-interval-proportion`.
+The Function Finder iframe embed (`tech_embed("<op-slug>")` -> `?op=<slug>&compact=1`)
+is **retired and must not be used**. Do not emit `<iframe>` anywhere in a question —
+not in the Solution, not in the SBS, not in the statement. Every technology method
+block is the value-filled 9-tool tab widget instead. If you find `tech_embed` or an
+`<iframe>` in an existing question during review, replace it with the widget. (The
+Function Finder itself remains the **source of truth for each tool's steps/syntax** —
+pull from its `DATA`/`STEPS`/`syn`/`sc`, but render the steps into cards.)
 
-`tech_embed("normal-probability-cdf")` emits:
-
-```html
-<iframe src="https://thankful-meadow-030410610.7.azurestaticapps.net/BEG_Function_Finder.html?op=normal-probability-cdf&compact=1" style="width:100%;max-width:640px;height:480px;border:1px solid #d0d7de;border-radius:8px;display:block;margin:8px 0" title="Technology Instructions: Normal Probability (cdf)" loading="lazy"></iframe>
-```
-
-Notes: the iframe lives on the tutor page (does not print -> Word-safe). For an
-exam question STATEMENT, link the tool instead of embedding (a hyperlink survives
-export). The host URL is temporary until the official Hawkes BEG4 site is ready --
-then update `_FINDER` in `scripts/method_blocks.py` and re-emit.
-
-## Desmos coverage in the embed
+## Desmos coverage
 
 The embedded Function Finder now fully covers **Desmos** for all 46 operations:
 copy-ready syntax, numbered step-by-step instructions, the official Desmos help-page
 link, and a Desmos help-center screenshot/GIF for **all 46** — the original 32 plus
 14 generated to fill the gaps (chi-square, inverse t, Poisson, counting, descriptive
 stats, hypergeometric, and the variance/SD CIs), all stored under
-`BEG/BEG4/tools/img/desmos/`. So `tech_embed("<slug>")` surfaces Desmos
-automatically; never hand-build Desmos cards.
+`BEG/BEG4/tools/img/desmos/`. Pull Desmos card steps/syntax from that data; do not
+improvise Desmos syntax.
 
 **Correct Desmos syntax (use these exact forms in any value-filled card** — they
 match `syn.ds` / `STEPS.ds` in the Function Finder and Desmos's official Supported
@@ -217,9 +234,8 @@ function list: `https://help.desmos.com/hc/en-us/articles/212235786-Supported-Fu
 **Source of truth for Desmos** (use these, don't improvise): the `STEPS.ds` (steps +
 images), `syn.ds` (copy syntax), and `DS_LINK` (help link) data inside
 `BEG/BEG4/tools/BEG_Function_Finder.html`, plus the reference doc
-`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`. Every operation now has a Desmos
-image, so `tech_embed` surfaces a screenshot/GIF for all of them — do not describe any
-operation as "text steps only."
+`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`. Every operation has a Desmos
+image there — do not describe any operation as "text steps only."
 
 ## RENDERING RULES — the student renderer is strict (read before building)
 
@@ -253,10 +269,20 @@ them as unconfirmed until tested in the live student view.
 
 ## Scripts
 
+`scripts/solm_widget.py` — importable, no dependencies. **The house widget
+builder for any operation without a `TAB_OPS` entry** (and the reference
+implementation of the card/tab HTML):
+
+- `scard(header, bg, setup, rows)` — steps-only tool card: colored header
+  (`Tool &middot; context`), Setup line, one `&rsaquo;` row per step
+  (`(label, monospace_syntax, displayed_result_or_None)`), results in green.
+- `solm_tech_only(suf, title, tools)` — the 9-tool tab widget with no Table tab
+  (`tools` = ordered `(key, card_html)`; keys ti/xl/ds/r/mt/rg/sp/jmp/hk).
+- `solm(suf, title, table_inner, tools)` — same widget with a leading Table tab
+  (the 6.2.28 layout) for operations that DO have a lookup table.
+
 `scripts/method_blocks.py` — importable, dependency-light (`statistics`):
 
-- `tech_embed(op_slug, title=None, height=480)` — **house standard**: the
-  Technology Instructions tool filtered to one function (compact `?op=` iframe).
 - `tech_tabs(suf, op, table_inner, vals, title=None)` — **the 9-tool value-filled
   Table + Technology Instructions tab widget** (BEG 4e 6.2.28 pattern). `op` is a
   `TAB_OPS` key (`inverse-normal` / `normal-probability-cdf`); Desmos uses the
