@@ -417,3 +417,47 @@ QB's ExpressionBuilder treats expressions as first-class objects. Each
 expression has a single canonical LaTeX representation that QB can re-render
 as MathML, copy as LaTeX for export, validate, etc. Inline MathML breaks
 this — QB doesn't know it's a formula, just sees raw HTML.
+
+---
+
+## FR wrong-answer EEs + FR GEE format (added Jul 20 2026, TH6 review — BINDING)
+
+FR calculation steps should carry a few **wrong-answer entries** (credit 0)
+for the common misconceptions, each with its own `explainError` — plus a
+full GEE. Two hard rules learned the hard way in TH6:
+
+### FR wrong-answer EE = SAME format as the MC per-distractor EE
+
+One "Remember that ..." reminder sentence (Hawkes voice, states the correct
+concept), inline `@Expression[N]` refs for every number, then the closer.
+Nothing else.
+
+```html
+Remember that the sample standard deviation divides by n minus @Expression[5], not by n.<br /><br />You may want to check your work and try again.
+```
+
+- **NO scenario / question stem / data table** — the tutor header already
+  renders above every EE. The stem lives ONLY in the tutor header.
+- **NO "The answer you submitted is incorrect." opener** (that phrase is only
+  the MC filler GEE / captured-content contexts — never authored FR EEs).
+- **NO `<p>Your answer: ...</p>` line** (QB auto-renders the student input).
+- **NO centered `<p class="text-center">` blocks** — keep expression refs inline.
+- Never attach an `explainError` to a credit-100 answer.
+- Wrong values must clear the step Tolerance band around every correct answer
+  (collision check via `hawkes-qb-tech-answers`).
+
+### FR GEE = header + "mistake in one of the following" list
+
+The FR step's `explainError` (the GEE, which fires on any unmatched wrong
+input) is NOT one phrase. Structure:
+
+1. The standard header block ("You were asked to ..." + scenario + data
+   table — same as Hint/Solution), then a blank line;
+2. `You may have made a mistake in one of the following:` followed by a
+   `<ul>` of the step's common errors (numbers via `@Expression[N]`);
+3. `You may want to check your work and try again.`
+
+Reference implementation: **TH6** `BEG_4e_3_1/3_2/3_3/12_1/12_2_TH6.json`
+(all eight FR steps). Grouped answer boxes (e.g. three method-consistent
+(Q1, Q3) pairs) use per-answer `textBoxes` with `frPattern:
+"multipleAnswers"` — see FORMAT_B_SCHEMA §3.
