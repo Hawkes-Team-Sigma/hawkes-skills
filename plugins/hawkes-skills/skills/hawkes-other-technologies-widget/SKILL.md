@@ -4,13 +4,15 @@ description: >
   Build the "Other Technologies" tab widget for a Hawkes GT Learn-Screen example — a
   self-contained, GT-frame-sized HTML picker of the non-TI technologies (Excel, Desmos,
   Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions; Excel,
-  Desmos, R, Minitab, Rguroo, and SPSS also carry a screenshot, base64-inlined for the GT CMS. Use WHENEVER building or
-  refreshing the third "Other Technologies" tab (next to Tables and TI-83/84 Plus) for a
-  learn-screen example, a technology-instructions tool picker, or the
-  Example_X.Y.Z_other_technologies HTML. Triggers: "other technologies tab", "tech picker
-  widget", "learn screen technology instructions", "inline screenshots for GT", "build the
-  other-technologies HTML", "Example X.Y.Z other technologies", "tool picker with steps and
-  screenshots".
+  R, Minitab, Rguroo, and SPSS carry a screenshot and Desmos carries a LIVE-SESSION MP4
+  recording (cursor moves, clicks, types in the real calculator), base64-inlined for the
+  GT CMS. Use WHENEVER building or refreshing the third "Other Technologies" tab (next to
+  Tables and TI-83/84 Plus) for a learn-screen example, a technology-instructions tool
+  picker, or the Example_X.Y.Z_other_technologies HTML. Triggers: "other technologies tab",
+  "tech picker widget", "learn screen technology instructions", "inline screenshots for GT",
+  "build the other-technologies HTML", "Example X.Y.Z other technologies", "tool picker with
+  steps and screenshots", "desmos live recording", "animated desmos video", "record the
+  desmos session".
 ---
 
 # Hawkes "Other Technologies" Learn-Screen widget
@@ -32,8 +34,9 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - Syntax tools (Excel, Desmos, R) carry authoritative copy-ready syntax.
 - Menu-path tools (Minitab, Rguroo, SPSS, JMP, Hawkes) are menu breadcrumbs + a short
   "how" — **verify these against the official Hawkes step pages** before shipping.
-- **Screenshot rule: Excel, Desmos, R, Minitab, Rguroo, and SPSS.** Those panels show a screenshot
-  below their steps; every other tool (JMP, Hawkes) is step-by-step
+- **Media rule: Excel, R, Minitab, Rguroo, and SPSS show a screenshot; Desmos shows a
+  LIVE-SESSION VIDEO** (an MP4 recording of the calculator being used — see the Desmos
+  pipeline under "Screenshots"). Every other tool (JMP, Hawkes) is step-by-step
   instructions only — no screenshot, no mock SVG, no PNG slot.
 - **Minitab shows the REAL web dialog + output, behind a Dialog/Output toggle.** The Minitab
   panel carries two live screenshots switched by a small "Dialog / Output" toggle: the filled
@@ -70,8 +73,16 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   `STEPS.ds` (numbered steps), and `DS_LINK` (official Desmos help link) inside
   `BEG/BEG4/tools/BEG_Function_Finder.html`, mirrored in the reference doc
   `BEG/BEG4/docs/Desmos_Technology_Instructions.docx`. All 46 operations are covered.
-  (32 also have a Desmos help-center screenshot/GIF under `BEG/BEG4/tools/img/desmos/`
-  if you ever lift the Excel-only frame rule for Desmos.)
+- **Desmos media is a LIVE-SESSION MP4 VIDEO, not a static shot (since 2026-07-23).**
+  The Desmos `.shot` slot holds a `<video autoplay loop muted playsinline>` with a
+  base64 `data:video/mp4` source: a recorded session in the FULL calculator chrome
+  (top toolbar, keypad button, wrench/zoom) where a synthetic cursor glides, click-rips,
+  and TYPES the expressions character by character, with the result appearing live.
+  Recordings play at 120 ms/frame with a 2.5 s hold on the final answer. MP4 (h264
+  crf 26, yuv420p, faststart) is ~50x smaller than the equivalent GIF at FULL frame
+  rate and resolution — a whole chapter of videos is a few MB, which is what keeps the
+  Azure Static Web App under its 500 MB TOTAL app-size limit. Keep the GIF pipeline
+  only as a fallback for a host that strips `<video>`.
 
 ## Frame + layout (locked, non-negotiable)
 
@@ -100,6 +111,14 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   the frame and just fills it. If a browser blocks the pop-up, it falls back to an in-frame
   overlay (closable via x / Esc / clicking the backdrop). The handler lives in the widget's inline
   script inside `build_ch<NN>_otech.py` (attached to `.shot img` after the Dialog/Output toggle).
+- **The Desmos VIDEO is ALSO click-to-enlarge, but via the in-frame overlay ONLY (never a new
+  tab).** A multi-MB `data:video/mp4` URI inside `window.open`+`document.write` is unreliable
+  and pop-ups are often blocked inside the CMS iframe, so `.shot video` gets its own overlay:
+  a fixed dark backdrop with a `<video autoplay loop muted controls playsinline>` clone,
+  closable via x / Esc / backdrop click; `closeV()` must `pause()` + `removeAttribute('src')`
+  + `load()` or the hidden video keeps playing. Set `cursor:zoom-in` + a "Click to enlarge"
+  title on the inline video. The handler is a self-contained IIFE inserted just before
+  `function postHeight(){` in the widget script (see `_build/` patcher usage in the repo).
 - Each panel is **stacked**: instructions on top (`.steps-col`); the Excel panel adds a
   screenshot centered below (`.shot`). The Excel, Desmos, R, Minitab, Rguroo, and SPSS panels carry
   the `.shot` block; the remaining panels (JMP, Hawkes) omit it and are
@@ -120,16 +139,48 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 
 ## Screenshots (the part that bites)
 
-- **Excel, Desmos, R, Minitab, Rguroo, and SPSS carry screenshots.** The widget ships
-  `Example_X.Y.Z_xl.png` (Excel), `Example_X.Y.Z_ds.gif` (Desmos, an animated GIF),
-  `Example_X.Y.Z_r.png` (R), and — for Minitab, Rguroo, and SPSS — a `_dialog.png` +
-  `_output.png` pair (plus a combined `<slug>.png`). JMP/Hawkes get no capture. Until a real
-  capture exists, a drawn mock stands in (see `scripts/other_technologies_mock_screenshots.py`).
-- **Regenerating captures (content repo).** Excel and Desmos each have an OFFLINE generator +
-  per-chapter CSV under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`) and
-  `desmos_func_shots.py` (`desmos_ch<NN>.csv`). Rerun a tool's script to rebuild its
-  `<tool>_shots/` folder, then `build_ch<NN>_otech.py` inlines them. **R, Minitab, and Rguroo
-  are LIVE browser captures, not offline generators -- see the three bullets below.**
+- **Excel, R, Minitab, Rguroo, and SPSS carry screenshots; Desmos carries a LIVE MP4.** The
+  widget ships `Example_X.Y.Z_xl.png` (Excel), an inline live-session MP4 for Desmos (see the
+  Desmos pipeline bullet), `Example_X.Y.Z_r.png` (R), and — for Minitab, Rguroo, and SPSS — a
+  `_dialog.png` + `_output.png` pair (plus a combined `<slug>.png`). JMP/Hawkes get no capture.
+  Until a real capture exists, a drawn mock stands in (see
+  `scripts/other_technologies_mock_screenshots.py`).
+- **Regenerating captures (content repo).** Excel has an OFFLINE generator + per-chapter CSV
+  under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`). Rerun it to rebuild
+  `excel_shots/`, then `build_ch<NN>_otech.py` inlines them. **Desmos is the live-session
+  video pipeline (next bullet); R, Minitab, and Rguroo are LIVE browser captures — see their
+  bullets below.**
+- **Desmos: the LIVE-SESSION VIDEO pipeline (the 2026-07-23 standard).** Per chapter, author
+  a spec CSV `desmos_ch<NN>.csv`: EXPRESSION rows are `slug, lines, note` (plain Desmos
+  syntax, ` | `-separated lines); CURVE rows are `slug, mu, sigma, mode, lo, hi, area, note`
+  with mode `left|right|between|outside|invleft`. A generator converts the spec into an
+  ACTIONS CSV (`newline | type:... | enter | additem:table | cell:.. | key:.. | expand:.. |
+  bounds | wait:..`) consumed by `_build/desmos_live_shots.py` (Playwright + the Desmos API
+  in full chrome; synthetic cursor with click-ripple; frames ~14 fps). Then
+  `_build/convert_live_videos.py` (pip `imageio-ffmpeg`; run with `python -m pip`) turns the
+  full-res `.gif.orig` masters into `<slug>.mp4` + `.mp4.b64.txt` (~50x smaller), and
+  `_build/embed_live_videos.py` swaps each widget's Desmos media for the `<video>` embed.
+  All three are resume-safe. HARD-WON TYPING RULES (each cost a re-record — do not relearn):
+  1. After every typed `_N` subscript or `^N` exponent that is NOT followed by `=`, emit
+     `{right}` (ArrowRight) or MathQuill traps the rest of the formula inside it.
+  2. A typed `/` builds a fraction whose denominator GRABS everything after it — emit
+     `{right}` to exit before typing `+ ...`, or restructure into helper lines.
+  3. `r` (polar) and `t` (parametric) are RESERVED — use `k`, `t_1`. Typing `sigma` does
+     NOT convert to a greek sigma in the embed (it becomes an undefined multi-letter
+     variable) — use `s_1`, `s_2` and say so in the step text.
+  4. Shade one-sided regions with ONE-SIDED restrictions — `{x<a}` / `{x>a}` — never a
+     viewport-edge lower bound (a `{-4<x<-4.01}` inversion once shaded nothing); widen the
+     viewport when a boundary sits at/past mu +/- 4 sigma so the sliver is visible.
+  5. Tables: type ROW-WISE (`x Tab y Enter Shift+Tab`); extra literal columns and
+     post-table model lines go in via `Calc.setExpression` (raw setState kills the plot);
+     force focus after clicking a blank line (a synthetic click alone does not give Desmos
+     keyboard focus).
+  6. `ttest(m)` renders the Inference sections — click open ONLY the section the op
+     teaches, and re-pin `setMathBounds` AFTER any section click (clicks can re-zoom).
+  7. Long ops need taller frames (per-row `vh`) so every step stays on screen — students
+     must be able to read the whole panel in the final hold.
+  Verify every recording against a hand-computed value (keep it in the CSV `note`); the
+  rig prints a `state:` line of what actually landed in the calculator per recording.
 - **R is a LIVE RStudio capture via Posit Cloud -- real console, not drawn.** `_build/r_capture.py`
   (Playwright, persistent `.posit_profile/` login) reads `r_ch<NN>.csv` (columns `slug, cmd, note`;
   `cmd` = plain R, e.g. `pnorm(1.45)`, `qnorm(0.7357)`, `dbinom(6,10,0.5)`). RStudio is a server
@@ -305,11 +356,12 @@ the identical pattern every time:
 
 1. `Example_X.Y.Z_other_technologies_v2.html` — external-image version for local editing.
 2. `Example_X.Y.Z_other_technologies_inline.html` — GT upload (images base64-inlined).
-3. `Example_X.Y.Z_xl.png` (Excel) and `Example_X.Y.Z_r.png` (R) plus `Example_X.Y.Z_ds.gif`
-   (Desmos). Minitab, Rguroo, AND SPSS each ship TWO captures behind the Dialog/Output toggle —
-   `<slug>_dialog.png` and `<slug>_output.png` (plus a combined `<slug>.png`) — produced by
-   `minitab_capture.py`, `rguroo_capture.py`, and `spss_shots_capture.py` respectively.
-   JMP/Hawkes get no capture.
+3. `Example_X.Y.Z_xl.png` (Excel) and `Example_X.Y.Z_r.png` (R). Desmos ships an inline
+   live-session MP4 (`ex_<c>_<s>_<n>.mp4` from `_build/desmos_live_video/`, embedded as
+   `data:video/mp4` — see the Desmos pipeline). Minitab, Rguroo, AND SPSS each ship TWO
+   captures behind the Dialog/Output toggle — `<slug>_dialog.png` and `<slug>_output.png`
+   (plus a combined `<slug>.png`) — produced by `minitab_capture.py`, `rguroo_capture.py`,
+   and `spss_shots_capture.py` respectively. JMP/Hawkes get no capture.
 
 ## Scripts
 
@@ -320,13 +372,24 @@ the identical pattern every time:
   screenshots (landscape) used until real captures arrive.
 - **Content-repo build pipeline (the operative one).** In `beg-evaluation`,
   `.../Other_Technologies/_build/build_ch<NN>_otech.py` is the builder actually used per
-  chapter: it reads the per-tool shot folders (`excel_shots/`, `desmos_shots/`, `r_shots/`,
+  chapter: it reads the per-tool shot folders (`excel_shots/`, `r_shots/`,
   `minitab_shots/`, `rguroo_shots/`) and base64-inlines them into the widgets. The per-tool
   shot generators + CSVs (see Screenshots) regenerate those folders. The Rguroo panel branch in
   `build_ch<NN>_otech.py` renders the Dialog/Output toggle when both `<slug>_dialog.png` and
   `<slug>_output.png` exist, a single image if only `<slug>.png` is present, else
   instructions-only. The `other_technologies_widget_generator.py`
   here is the skill's standalone reference builder — keep the two in sync when tools change.
+- **Desmos live-video pipeline scripts (content repo `_build/`).** `desmos_live_shots.py`
+  (the recorder; actions CSV in, gif master + png + b64 out), `convert_live_videos.py`
+  (masters -> `desmos_live_video/<slug>.mp4` + `.mp4.b64.txt`), `embed_live_videos.py`
+  (swaps the widgets' Desmos media for the `<video>` embed). New chapter flow:
+  author `desmos_ch<NN>.csv` -> generate the actions CSV -> record (`--headed`, watch it)
+  -> convert -> embed -> spot-check frames against the noted hand values.
+- **Repo hygiene: keep capture folders OUT of the deploy.** `_build/desmos_live_shots/`,
+  `_build/desmos_graph_shots/`, and `_build/_widget_baks/` are gitignored — raw masters
+  and b64 twins are ~600 MB and once pushed the Azure Static Web App (500 MB TOTAL limit)
+  rejected the deploy. Never commit capture folders; never re-run a failed Azure deploy
+  (push a fresh commit instead).
 
 See `references/Example_6.4.1_other_technologies.example.html` for a worked build
 (inverse normal: area to the left 0.7357 -> z = 0.63).
