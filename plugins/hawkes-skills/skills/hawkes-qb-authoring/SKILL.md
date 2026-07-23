@@ -21,6 +21,16 @@ v2.11 extension and saves in the Hawkes QB editor without 400/500 errors.
 > and two 100%-credit answers when a by-hand method and technology diverge (e.g.
 > the 11.2 degrees of freedom) -- use the `hawkes-qb-tech-answers` skill.
 
+> For **classification / conceptual (CQ)** items — discrete vs. continuous,
+> spot-the-error — follow the CQ rules in `hawkes-beg-authoring-rules`
+> (§ "Critique / conceptual (CQ) item design" and § "Discrete vs. continuous
+> classification CQ"). Recurring traps: never define discrete as "whole-number
+> values only" (money is discrete yet has decimals); don't tie a variable's type
+> to how it is measured/recorded (the type is intrinsic); every distractor and EE
+> must reference the *exact* quantity the stem asks about; and offer an
+> "It is impossible to determine from the information provided" option when the
+> stem names no specific value or quantity.
+
 ## Before building: intake
 
 Before generating a question, confirm these four things. If the user already

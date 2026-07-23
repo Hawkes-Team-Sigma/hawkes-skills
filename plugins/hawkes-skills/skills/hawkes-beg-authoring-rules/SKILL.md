@@ -1,6 +1,6 @@
 ---
 name: hawkes-beg-authoring-rules
-description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, and descriptive-statistics items (Chapters 3 and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "build a BEG question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
+description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
 ---
 
 # Hawkes BEG Authoring Rules (house conventions)
@@ -202,7 +202,61 @@ shared Solution (e.g. "a captured value of 4.2 minutes might have been
 ± illustration into variable columns and inject them — never hardcode one
 iteration's numbers into shared tutor text.
 
+## Discrete vs. continuous classification CQ (SME-locked, 5.1.CQ1)
+
+For "Does this quantity represent a discrete random variable? Why or why not?"
+items — and any discrete/continuous classification CQ.
+
+**Correctness rules (conceptual defects, not style):**
+- **Never define discrete as "whole-number values only."** Discreteness = *a
+  count of occurrences with gaps between the feasible values* (countable,
+  separated values). Whole numbers are the common case, not the definition —
+  money is discrete yet has decimals. Ban "can only take whole-number values,"
+  "must be whole numbers," and "discrete variables must be averages, not counts"
+  from correct answers, distractors, AND explain-errors.
+- **A variable's type is intrinsic; do not conflate it with the act of
+  measuring.** The RV exists on its own — measuring/recording is only how we
+  capture it. Never write "being able to record to several decimal places is a
+  sign of measurement, which produces a continuous variable." Recording
+  precision does not create the type.
+- **Every distractor and EE must reference the exact quantity in the stem.** A
+  distractor about "completion time" when the stem asks about a *count* is a
+  mismatch (extends the CQ "every distractor answers the exact prompt" rule).
+- **EEs must be internally consistent.** Read each end-to-end: no EE may claim
+  the student both "assumed how the values are obtained" AND "did not consider
+  how the values are obtained."
+
+**Structure (SME-locked layout):**
+- Three answer options per iteration — correct + 2 distractors — drawn from one
+  shared, period-less vocabulary, reassigned by type (all variable-driven):
+  - discrete → "Yes, because it is a count of occurrences with gaps between the feasible values"
+  - continuous → "No, because it's a measurement that can fall anywhere in the range of feasible values"
+  - impossible → "It is impossible to determine from the information provided"
+- **Include the "impossible to determine" type.** When the stem names no
+  specific value/quantity (e.g. "Swimming at the pool," "the biggest
+  intersection in your town"), the correct answer is that it cannot be
+  determined; each distractor's EE supplies a clarifying quantity ("such as
+  number of laps … → discrete" / "such as amount of time … → continuous").
+- Cut framing that adds no context — if the quantity stands on its own, drop the
+  scenario preamble and just ask the question.
+
+**Reusable EE voice:**
+- describe-it heuristic — "Think about how you would describe this quantity to
+  someone. [VarA] is a count, not a measurement." (mirror: "… is a measurement,
+  not a count—even if we round off to minutes or seconds.")
+- impossible-type — "Just because no value is listed doesn't mean we can't
+  deduce the type of values this example could take on."
+
+**Re-audit stock iterations when wording changes.** When a correct-answer
+rationale changes, re-check every iteration for ones that no longer fit — e.g.
+an "average score" row breaks once the correct answer says "because it's a
+measurement" (an average is not one); swap it for a cleanly measured quantity.
+
 ## BEG scope notes (SME-confirmed)
+- **5.1 = classifying random variables as discrete vs. continuous** — discrete is
+  a count with gaps between the feasible values (not "whole numbers only");
+  continuous is a measurement over a range. See the 5.1.CQ1 classification-CQ
+  rules above.
 - **6.1 = reading/interpreting normal curves, NOT calculating** (no z-scores, no
   probability computation; read area as a percentage, compare means/SDs).
 - **Empirical Rule (68-95-99.7) is in 3.2 (Measures of Dispersion), NOT 6.1.**

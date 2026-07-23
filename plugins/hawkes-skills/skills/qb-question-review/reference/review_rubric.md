@@ -381,6 +381,30 @@ defects through the SME role; quote the exact offending text on any fail.
   premature `<br />\n<br />\n` inside the restatement leaks the setup into the
   body box (same divider rule as the tutor-header checks).
 
+### Discrete/continuous classification CQ (SME 5.1.CQ1)
+
+Also apply to classification items ("Does this quantity represent a discrete
+random variable? Why or why not?"). Mirrors hawkes-beg-authoring-rules §
+"Discrete vs. continuous classification CQ."
+
+- **"Whole-number" definition of discrete (SME FAIL).** FAIL any correct answer,
+  distractor, or EE that defines discrete as taking "only whole-number values,"
+  "must be whole numbers," or "must be averages, not counts." Discrete = a count
+  with gaps between the feasible values; money is discrete yet has decimals. The
+  endorsed correct wording is "…a count of occurrences with gaps between the
+  feasible values."
+- **Type conflated with measurement (SME FAIL).** FAIL wording that ties the
+  variable's type to how it is recorded — e.g. "being able to record to several
+  decimals is a sign of measurement, which produces a continuous variable." The
+  RV's type is intrinsic; measuring only captures it.
+- **Distractor/EE references a different quantity (SME + copy FAIL).** FAIL a
+  distractor or EE that argues about a quantity other than the one in the stem
+  (e.g. "completion time" when the stem asks about a count).
+- **"Impossible to determine" coverage (flag).** When the stem names no specific
+  value/quantity (e.g. "Swimming at the pool"), the defensible answer is
+  "It is impossible to determine from the information provided"; flag items that
+  force a Yes/No classification onto an under-specified prompt.
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but
