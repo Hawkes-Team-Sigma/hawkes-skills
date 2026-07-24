@@ -63,7 +63,7 @@ def scard(header, bg, setup, rows):
             '<span style="font-weight:700;color:#5b6b7b;">Setup:</span> %s</span>' % setup)
     for label, syn, res in rows:
         row = ('<span style="display:block;padding:5px 12px;border-top:1px solid #f0f3f6;font-size:13px;">'
-               '<span style="display:inline-block;color:#9aa0a6;font-style:italic;margin-right:8px;">&rsaquo;</span>'
+               '<span style="display:inline-block;color:#9aa0a6;margin-right:8px;">&rsaquo;</span>'
                '<span style="font-weight:700;color:#5b6b7b;margin-right:8px;">%s</span>'
                '<span style="font-family:Consolas,monospace;color:#24292f;">%s</span>' % (label, syn))
         if res:

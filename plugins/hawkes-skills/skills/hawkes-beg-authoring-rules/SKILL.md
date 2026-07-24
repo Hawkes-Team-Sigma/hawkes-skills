@@ -40,10 +40,31 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   shared scenario + graph.** The header does not exempt the steps.
 
 ### 4. Hawkes data-table
-Always `class="data-table"`, a `<caption>`, a `summary`, and `scope="col"` on
-each `<th>` (thead/tbody). Strip "Copy Data" buttons from any table that lives in
-a variable column. A table is a visual — it appears in the tutor Header like a
-graph.
+Always `class="data-table"`, a `<caption>`, a `summary`, `style="width: 500px;"`
+on the `<table>`, and `scope="col"` on each `<th>` (thead/tbody; `scope="row"` on
+row-header `<th>`s). Attribute order: `class`, `data-clipboard-source`, `style`,
+`summary`. **KEEP the "Copy Data" button** — it goes directly after `</table>`,
+followed by `&nbsp;`, even when the table lives in a variable column; place it in
+the question statement / shared `questionHeader` (not repeated in every tutor
+field). A table is a visual — it appears in the tutor Header like a graph.
+
+```html
+<table class="data-table" data-clipboard-source="questionStatementTable1" style="width: 500px;" summary="...">
+  <caption>...</caption>
+  <thead><tr><th scope="col">...</th><th scope="col">...</th></tr></thead>
+  <tbody><tr><th scope="row">...</th><td>...</td></tr></tbody>
+</table>
+<button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button>&nbsp;
+```
+
+**Table numbers go through the Expression Builder too** — a data-table is NOT
+exempt from the strict rule (only SVG-baked numbers and citation labels are).
+In a baked variable-column table each numeric `<td>` holds the expression
+MathML: `<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.
+Text cells (addresses, labels) stay plain.
+
+The Solution/Hint technology sentence is "**You may** also use technology…"
+(not "You can also use…").
 
 ### 5. Separators (exact)
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).

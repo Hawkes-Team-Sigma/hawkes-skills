@@ -22,6 +22,12 @@ each one as a top-level `expressions[]` entry and reference it inline with
 3. Truly incidental small integers in prose where ExpressionBuilder would hurt
    readability (e.g. "multiply by 100", "two places"). When in doubt, expression.
 
+**Data-tables are NOT exempt.** Every numeric `<td>` in a Hawkes data-table goes
+through the Expression Builder. In a baked variable-column table that means the
+cell holds the expression MathML directly:
+`<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.
+Text cells (addresses, category labels) stay plain HTML.
+
 ## Variable columns hold BARE NUMBERS only
 
 Put the raw number in the variable set (no `%`, no surrounding math). Add the

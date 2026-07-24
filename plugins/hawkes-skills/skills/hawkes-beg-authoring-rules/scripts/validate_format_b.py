@@ -150,6 +150,77 @@ def check_tutor_standard(data, errors, warnings):
                                    a.get("explainError", ""))
 
 
+def _iter_text_fields(data):
+    """Yield (label, text) for every authored HTML field, plus variable cells."""
+    for k in ("questionStatement", "questionHeader"):
+        if isinstance(data.get(k), str):
+            yield k, data[k]
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        for k in ("questionStatement", "hint", "solution", "explainError"):
+            if isinstance(step.get(k), str):
+                yield f"steps[{si}].{k}", step[k]
+        for ai, a in enumerate(step.get("answers", []) or []):
+            if isinstance(a, dict) and isinstance(a.get("explainError"), str):
+                yield f"steps[{si}].answers[{ai}].EE", a["explainError"]
+    for vi, v in enumerate(data.get("variables", []) or []):
+        for ri, row in enumerate((v or {}).get("set", []) or []):
+            for ci, cell in enumerate(row or []):
+                if isinstance(cell, str) and "<table" in cell:
+                    yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
+
+
+DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>',
+                      re.S)
+RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
+BTN_BELOW_DIVIDER = re.compile(
+    r'</table>\s*(?:<br\s*/?>\s*)+<button[^>]*data-clipboard-target')
+
+
+def check_house_conventions(data, errors, warnings):
+    """Hard-enforce the SME-locked conventions that kept getting missed:
+    data-table format (width 500px, caption, Copy Data button directly after
+    </table>), Expression-Builder MathML in numeric <td> cells, the
+    'You may also use technology' wording, and no font-style:italic."""
+    for label, text in _iter_text_fields(data):
+        # -- data-table blocks --------------------------------------------
+        for m in DT_BLOCK.finditer(text):
+            tbl = m.group(0)
+            tag = tbl[:tbl.index(">") + 1]
+            if not re.search(r'width:\s*500px', tag):
+                errors.append(f'{label}: data-table missing style="width: 500px;"')
+            if "<caption>" not in tbl:
+                errors.append(f"{label}: data-table missing <caption>")
+            if "summary=" not in tag:
+                warnings.append(f"{label}: data-table missing summary attribute")
+            if RAW_TD_NUM.search(tbl):
+                errors.append(f"{label}: raw number in a data-table <td> — wrap "
+                              f"it in Expression Builder MathML "
+                              f"(<td><math ...><mn>value</mn></math></td>)")
+        # -- Copy Data button placement -----------------------------------
+        if BTN_BELOW_DIVIDER.search(text):
+            errors.append(f"{label}: Copy Data button fell BELOW the divider — "
+                          f"it must sit directly after </table> "
+                          f"(</table><button ...>Copy Data</button>&nbsp;)")
+        if (label in ("questionStatement", "questionHeader")
+                and DT_BLOCK.search(text) and "Copy Data" not in text):
+            errors.append(f"{label}: data-table has no Copy Data button — the "
+                          f"button is REQUIRED (after </table>, then &nbsp;)")
+        # -- technology sentence wording ----------------------------------
+        if "You can also use" in text:
+            errors.append(f'{label}: use "You may also use technology…" — '
+                          f'never "You can also use"')
+        # -- no italic styling (widget markers etc.) ----------------------
+        if "font-style:italic" in text:
+            errors.append(f"{label}: font-style:italic is banned (widget "
+                          f"markers and cards are upright)")
+        # -- tech widget must ride with the technology link ---------------
+        if ".mp-" in text and "technology-table.html" not in text:
+            warnings.append(f"{label}: 9-tool widget present but no "
+                            f"'You may also use technology' link sentence")
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("usage: validate_format_b.py question.json")
@@ -188,6 +259,9 @@ def main():
 
     # tutor-header standard (the rule that kept getting missed)
     check_tutor_standard(data, errors, warnings)
+
+    # house conventions: table format, Copy Data placement, wording, no italics
+    check_house_conventions(data, errors, warnings)
 
     for w in warnings:
         print(f"WARN  {w}")

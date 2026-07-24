@@ -44,16 +44,23 @@ in this folder: `TUTOR_HEADER_STANDARD.md`, `EXPRESSION_BUILDER_RULE.md`,
 
 ## 4. Data-table design (Hawkes `data-table`)
 ```html
-<table class="data-table" style="width:40%" summary="<one-sentence description>">
+<table class="data-table" data-clipboard-source="questionStatementTable1" style="width: 500px;" summary="<one-sentence description>">
   <caption><caption text></caption>
   <thead><tr><th scope="col">Header A</th><th scope="col">Header B</th></tr></thead>
-  <tbody><tr><td>…</td><td>…</td></tr> … </tbody>
+  <tbody><tr><th scope="row">…</th><td>…</td></tr> … </tbody>
 </table>
+<button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button>&nbsp;
 ```
-- Always `class="data-table"`, a `<caption>`, a `summary`, and `scope="col"` on
-  every `<th>`.
-- If a table lives in a **variable column**, strip any "Copy Data" buttons from
-  that cell (keep them only in the static stem body if needed).
+- Always `class="data-table"`, a `<caption>`, a `summary`, `style="width: 500px;"`,
+  and `scope="col"` on every header `<th>` (`scope="row"` on row-header `<th>`s).
+  Attribute order: `class`, `data-clipboard-source`, `style`, `summary`.
+- **KEEP the "Copy Data" button** — directly after `</table>`, followed by `&nbsp;`,
+  even when the table lives in a variable column. Place it in the question
+  statement / shared `questionHeader` (not repeated in every tutor field).
+- **Numeric `<td>` cells go through the Expression Builder** — in a baked
+  variable-column table each value cell holds the expression MathML:
+  `<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.
+  Text cells (addresses, labels) stay plain.
 - The table is a visual: it must appear in the tutor Header just like a graph.
 
 ## 5. Separators (exact)

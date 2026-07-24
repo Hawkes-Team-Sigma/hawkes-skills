@@ -213,6 +213,21 @@ below.
 ## Gotchas
 - Match by name/slot, never `questionId`.
 - Convert raw `hawkes_qb_*` scrapes; `hawkes_writer_*` files are already Format B.
+- **Copy Data button falls BELOW the divider on scrape (v4.12 reconstruction):**
+  QB stores the tutor recap/statement split, and the collector re-places the
+  Header/Body divider right after `</table>` — orphaning the Copy Data button
+  into the body (`</table><br />\n<br />\n<button …>Copy Data</button>`).
+  After every merge, move the button back up: `</table><button …>Copy Data</button>&nbsp;`
+  then the divider. The house-rules `validate_format_b.py` now FAILS on this
+  pattern (and on missing `width: 500px`, raw numbers in data-table `<td>`s,
+  "You can also use" wording, and `font-style:italic`) — so always validate with
+  the **hawkes-beg-authoring-rules** validator after a merge; it catches QB's
+  markup drift automatically.
+- **A scrape can be OLDER than the repo.** Repo-side work added after the last
+  QB paste (tech widgets, precision columns, new variable columns) is absent
+  from the scrape. Never blind-overwrite: diff first, use the scrape as base
+  (QB truth + SME edits), then re-apply repo-only additions, then remind the
+  user to re-paste the merged version into QB.
 - Always re-validate after converting, and regenerate the iteration `.xlsx`.
 - When a JSON's filename changes (e.g. a swap), archive its now-orphan
   iteration `.xlsx` too, or the library shows a phantom "no json" row.
