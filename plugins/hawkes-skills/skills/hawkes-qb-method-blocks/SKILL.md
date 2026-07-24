@@ -14,7 +14,7 @@ description: >
   technology, using technology, Technology Instructions, tech block, 9-tool
   widget, standard normal table in the solution, show both methods, method tabs,
   filtered function, 6.2 area question with table and technology, quartile/IQR
-  tech block.
+  tech block, mode tech block, 3.1 mode question, method-disagreement note.
 ---
 
 # Hawkes QB Method Blocks — table / technology / both
@@ -44,8 +44,10 @@ single-line formula cards (`tech_cards`) are also legacy. The section header rea
 - **The Solution prose uses the ROUNDED answer**; the accepted FR answers come
   from `hawkes-qb-tech-answers` (multi-CA per method cluster, per-answer
   `textBoxes` when a step has several boxes).
-- When tools legitimately disagree (quartiles, IQR, Welch df), close the widget
-  with ONE line: values vary with the tool's convention and each
+- When tools legitimately disagree (quartiles, IQR, mode, Welch df), close the
+  widget with a note. For **quartiles / IQR (3.3) and mode (3.1)** paste the full
+  method-breakdown block from `references/METHOD_NOTES.md`; for other cases (Welch
+  df, etc.) one line is fine: values vary with the tool's convention and each
   method-consistent answer is accepted.
 
 > **Answer VALUE, tolerance & decimals live in `hawkes-qb-tech-answers`.** This
@@ -132,7 +134,7 @@ section = tech_tabs("cq2solm", "inverse-normal", tab_inner,
 - Confirmed on the live student screen. Two-arg `vals` only -- do not nest
   collapsibles inside the tabs.
 
-### Descriptive-statistics variant — mean / SD / quartiles / IQR (no TAB_OPS)
+### Descriptive-statistics variant — mean / SD / quartiles / IQR / mode (no TAB_OPS)
 
 For operations with **no `TAB_OPS` entry** — mean/variance/SD of a discrete
 distribution (5.1), and **quartiles / IQR** (3.3) via "Descriptive Statistics: One
@@ -142,13 +144,32 @@ References: `BEG_4e_3_3_TH6.json` (quartile widget `q33qrt` + IQR widget `q33iqr
 and `BEG_4e_5_1_RD2_writer.json` + `build_rd2_risk.py`.
 
 **Quartiles/IQR specifics (the TH6 3.3 standard):** each tool's card shows ITS OWN
-displayed values — TI-84/Hawkes give the median-of-halves quartiles, Excel
-`QUARTILE.EXC`/Minitab/SPSS the exclusive ones, Desmos/R/Rguroo/JMP the
-interpolated ones. Pair with `hawkes-qb-tech-answers` `percentile` to plan one
-100%-credit answer (box) per method cluster — for a Q1+Q3 step that is **3 answer
-boxes with 2 `textBoxes` each** (method-consistent pairs, never mixed), for IQR
-3 answer boxes of 1. Close the widget with the one-line "values vary by tool
-convention; each method-consistent answer is accepted."
+displayed values. **Three method clusters** — see `references/METHOD_NOTES.md`, the
+source of truth (verified against the live tools, 2026-07):
+
+- **Exclude the median** (median-of-halves, drop the middle value for odd n): this
+  textbook, TI-83/84 Plus, Hawkes, **Desmos**.
+- **Include the median (Tukey hinges)** (median in BOTH halves for odd n):
+  **Rguroo**, R `fivenum()`.
+- **Interpolate** (position formula): Excel `QUARTILE.EXC` **and** `QUARTILE.INC`,
+  Minitab, SPSS, R `quantile()`. (JMP: verify Q1/Q3 on the data before assigning.)
+
+Exclude vs include agree for even n but differ for odd n; `QUARTILE.EXC` (n+1)·p and
+`QUARTILE.INC` (n−1)·p+1 also differ — **do NOT treat "EXC/exclusive" as the
+exclude-the-median method; it is an interpolator.** Pair with
+`hawkes-qb-tech-answers` `percentile` to plan one 100%-credit answer (box) per
+DISTINCT value that appears across the nine tools for this data — a Q1+Q3 step is
+answer boxes with 2 `textBoxes` each (method-consistent pairs, never mixed), IQR is
+answer boxes of 1. **Close the widget with the full quartile closing-note block
+from `references/METHOD_NOTES.md`** (the 3-method list, not a one-liner) so the
+method breakdown shows on the tech block.
+
+**Mode (3.3's sibling in 3.1):** mode is not a lookup — build the same `mp-` 9-tool
+widget (no Table tab). **Rguroo's Summary Statistic has no mode output**, so its
+card must say so (never invent a value); Excel splits into `MODE.SNGL` (#N/A when
+nothing repeats) and `MODE.MULT` (lists every tie); SPSS shows the smallest with a
+"multiple modes" footnote. Close the widget with the **mode closing-note block from
+`references/METHOD_NOTES.md`**.
 
 Each card = **colored header** (`Tool &middot; context`) + a **Setup** line (what to
 enter where) + **one labeled `&rsaquo;` row per step** — `Mean`, `Variance`,
