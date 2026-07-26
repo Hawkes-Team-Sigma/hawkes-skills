@@ -1,0 +1,22 @@
+slug,function,region,profile,params,expected,label,labels
+ex_6_3_1,normal,lt,x,x=150;mean=250;sd=60,0.04779035227,,
+ex_6_2_10a,normal,lt,z,x=1.45,0.9264707404,,
+ex_6_2_10b,normal,ge,z,x=-1.37,0.9146565492,,
+ex_6_2_10c,normal,between,z,lo=1.25;hi=2.31,0.0952056966,,
+ex_6_2_10d,normal,outside,z,lo=-2.5;hi=2.5,0.01241933065,,
+ex_6_2_10e,normal,lt,z,x=-4.01,3.035937393e-05,,
+ex_6_2_10f,normal,le,z,x=3.98,0.9999655424,,
+ex_6_3_2,normal,gt,x,x=40;mean=45;sd=2,0.9937903347,,
+ex_6_3_3a,normal,between,x,lo=98;hi=99;mean=98.6;sd=0.73,0.5025733978,,
+ex_6_3_3b,normal,outside,x,lo=97;hi=100;mean=98.6;sd=0.73,0.04176533488,,
+ex_6_3_3c,normal,outside,x,lo=97.6;hi=99.6;mean=98.6;sd=0.73,0.1707296672,,
+ex_6_4_1,norminv,,,area=0.7357,0.630144572,z-value,
+ex_6_4_2,norminv,,,area=0.9000,1.281551566,z (90th percentile),
+ex_6_4_3,norminv,,,area=0.9904,2.34162491,z-value,
+ex_6_4_4,norminv,,,area=0.05,-1.644853627,-z value,area to left (one tail)
+ex_6_4_5,norminv,,,area=0.0808,-1.399710594,-z value,area to left (one tail)
+ex_6_4_6,norminv,,,area=0.6000;mean=189.1;sd=37.8,198.6765205,x value (60th pct),
+ex_6_4_7,norminv,,,area=0.7500;mean=20;sd=1.2,20.8093877,x value (75th pct),
+ex_6_5_3,normal,gt,cc,x=100.5;mean=100.8;sd=3.17,0.537698509,,
+ex_6_5_4,normal,lt,cc,x=25.5;mean=37.5;sd=3.061862,4.442466745e-05,,
+ex_6_5_5,normal,between,cc,lo=299.5;hi=300.5;mean=300;sd=8.660254,0.04604030743,,

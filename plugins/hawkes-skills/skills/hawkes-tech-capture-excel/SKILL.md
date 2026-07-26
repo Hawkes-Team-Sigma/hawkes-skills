@@ -1,0 +1,198 @@
+---
+name: hawkes-tech-capture-excel
+description: >
+  Produce NEW Excel screenshots for Hawkes stats lessons. Takes a chapter's question list
+  (PDF, Word, Excel, or an existing build_ch<NN>_otech.py) and emits a ready-to-run capture
+  CSV plus the double-click .bat, with the region-to-formula translation done for you. Use
+  for "make the Excel screenshots for chapter 6", "which Excel formula for a right-tail
+  normal", "build functions_ch07.csv", "Excel shots for DBS chapter 3", "the Excel
+  screenshot shows the wrong value", "generate the Capture Excel bat". Tool #1 of the
+  nine-tool capture family (Excel, R, Minitab, Rguroo, Desmos, SPSS, JMP, Hawkes, TI-84);
+  the widget it feeds is built by hawkes-other-technologies-widget.
+---
+
+# Excel screenshot production
+
+**Question list in → capture CSV + runner out.** The capture driver already exists
+(`excel_func_shots.py`, real desktop Excel over COM). This skill produces its input, because
+hand-typing that input is where every wrong image has come from.
+
+Works for any function, including ones nobody has captured before. That is the point — it is
+built for the next title, not for the existing library.
+
+## The pipeline
+
+```
+  question list (PDF / Word / Excel / build_ch<NN>_otech.py)
+        |   you read it, one row per example
+        v
+  spec_ch<NN>.csv        slug, function, region, params, expected
+        |   python make_excel_csv.py spec_ch06.csv --bat 06
+        v
+  functions_ch06.csv  +  Capture Excel Ch06 (double-click me).bat
+        |   run on Windows with desktop Excel
+        v
+  excel_shots/<slug>.png  ->  build_ch<NN>_otech.py inlines it into the widget
+```
+
+Everything downstream of the spec is generated. You never hand-write a formula.
+
+## Step 1 — Read the question list into a spec
+
+One spec row per example. Columns:
+
+| Column | What goes in it |
+|---|---|
+| `slug` | `ex_6_2_10b` — `ex_<chapter>_<section>_<item>[letter]`, lowercase |
+| `function` | `normal`, `norminv`, `binomial`, `poisson`, `hypergeometric` |
+| `region` | `lt` `le` `gt` `ge` `eq` `between` `outside` — **as the lesson writes it** |
+| `profile` | normal only: `z` `x` `xbar` `phat` `cc` (blank = inferred) |
+| `params` | `key=value;key=value` — see the function table below |
+| `expected` | the answer at full precision. Required. |
+| `label` | optional override of the result wording (`two tails`, `z-value`) |
+| `labels` | optional `;`-separated overrides of the input labels in column A |
+
+```
+slug,function,region,profile,params,expected,label,labels
+ex_6_2_10b,normal,ge,z,x=-1.37,0.9146565,,
+ex_6_3_1,normal,lt,x,x=150;mean=250;sd=60,0.0477904,,
+ex_5_2_7,binomial,ge,,x=4;n=8;p=0.2,0.0562816,,
+ex_6_4_4,norminv,,,area=0.05,-1.6448536,-z value,area to left (one tail)
+```
+
+A worked example ships as `scripts/spec_example.csv`.
+
+### Reading the region correctly is the whole job
+
+**Record the region as the lesson states it.** `P(X >= 4)` is `region=ge, x=4` — do not
+pre-convert it to `P(X <= 3)`, and do not infer the region from the numbers. If the source
+document is ambiguous about the tail, **ask**. This is the one judgement the generator cannot
+make for you, and it is exactly what went wrong on 2026-07-15: a spec carrying only `mode=cdf`
+with no region shipped every right tail as its complement, and Example 6.2.10b went out as
+`0.0853` instead of `0.9147`.
+
+### Function reference
+
+| function | `params` keys | regions |
+|---|---|---|
+| `normal` (one bound) | `x`, `mean`, `sd` — omit `mean`/`sd` for standard z | `lt le gt ge` |
+| `normal` (two bounds) | `lo`, `hi`, `mean`, `sd` | `between outside` |
+| `norminv` | `area`, `mean`, `sd` — omit `mean`/`sd` for standard z | none; `label` required |
+| `binomial` | `x`, `n`, `p` | `eq lt le gt ge` |
+| `poisson` | `x`, `mean` | `eq lt le gt ge` |
+| `hypergeometric` | `x`, `n`, `k`, `N` | `eq lt le gt ge` |
+
+Normal profiles control how the quantity is named in the worksheet and label:
+
+| profile | input labels | label symbol |
+|---|---|---|
+| `z` | `z` | `z` |
+| `x` | `x`, `mean`, `standard deviation` | `X` |
+| `cc` | `x (cc)`, `mean`, `standard deviation` | `X` (continuity correction) |
+| `xbar` | `sample mean (x-bar)`, `pop. mean (mu)`, `standard error` | `X-bar` |
+| `phat` | `sample prop (p-hat)`, `pop. proportion (p)`, `standard error` | `p-hat` |
+
+`python make_excel_csv.py --functions` prints this at the terminal.
+
+## Step 2 — Generate
+
+```
+cd BEG/<TITLE>/learn-screen/Other_Technologies/_build
+python make_excel_csv.py spec_ch06.csv --bat 06
+```
+
+Writes `functions_ch06.csv` and `Capture Excel Ch06 (double-click me).bat`.
+
+**It refuses to write anything unless every row verifies.** For each row it computes the
+probability two independent ways — directly from the region as stated, and by evaluating the
+Excel formula it just generated — and requires agreement. A region error or a botched discrete
+boundary makes them disagree. Neither side uses an answer key, so this works for functions that
+have never been captured.
+
+It also handles the discrete boundary shift, which is easy to get wrong by hand: Excel's
+cumulative is always `P(X <= k)`, so a lesson's `P(X >= 4)` becomes `1 - P(X <= 3)` — the number
+in the worksheet is 3 while the label still reads `P(X >= 4)`. Continuous distributions are not
+shifted.
+
+Cross-check the file if you want a second opinion:
+
+```
+python validate_excel_csv.py functions_ch06.csv
+```
+
+## Step 3 — Capture
+
+Double-click the `.bat` on **Windows with desktop Excel** (Excel for the web will not work).
+Excel opens, works through every row, and the widgets rebuild.
+
+This skill cannot run the capture — say so plainly rather than implying otherwise.
+
+## Step 4 — Check the pictures
+
+```
+python make_contact_sheet.py <nn> output
+```
+
+Look at every tile: labels right, answer visible and not cut off, value matching the lesson.
+A value check is not a picture check — a correct number can still sit in a stale or clipped
+frame. A missing image is acceptable (the panel falls back to instructions-only). A wrong image
+is not.
+
+## Data-form examples
+
+When the lesson hands you a **column of data** rather than named parameters (descriptive
+statistics, weighted mean, quartiles), it's the other Excel script:
+
+- input `functions_ch<NN>_data.csv`, driver `excel_data_shots.py`
+- columns `slug, data1..data4, r1_label, r1_formula, exp1, ... r5_label, r5_formula, exp5`
+- `data1..data4` are semicolon-separated values, one worksheet column each (A–D)
+- `rK_formula` references the ranges directly (`=AVERAGE(A1:A7)`); the range must match the
+  number of values in `dataK`
+- `expK` is verified before the screenshot and aborts the run on mismatch — always fill it in
+
+Formulas seen in use: `AVERAGE`, `MEDIAN`, `MODE.SNGL`, `MODE.MULT`, `MIN`, `MAX`,
+`QUARTILE.EXC(range,k)`, `SUMPRODUCT(x,w)/SUM(w)`, and IQR/fence arithmetic referencing earlier
+result cells (`=D2-D1`, `=D1-1.5*D3`, `=D2+1.5*D3`).
+
+**`QUARTILE.EXC`, not `QUARTILE.INC`** — they disagree and EXC is the lesson standard. When a
+lesson deliberately shows both, the row label must say which is which.
+
+`make_excel_csv.py` covers the parameter form only. Write the data form by hand for now, or
+extend the generator when a title needs it in volume.
+
+## Environment notes
+
+- Windows + desktop Excel. No login, no browser.
+- Run on a local folder. OneDrive Files On-Demand placeholders read back empty and cause
+  "image file is truncated" during base64 inlining.
+- `MODE.MULT` spills downward; formula rows are spaced (`rstep=4`) so a spill never collides.
+- `PrintWindow` can return a blank frame; the driver tries three render modes then BitBlt.
+- `excel_data_shots.py` sets per-monitor DPI awareness first — don't mix virtualized and
+  physical coordinates on a scaled display.
+- Excel failing to come to the foreground is harmless.
+
+## Adding a function the generator doesn't know
+
+Add it to the registry in `make_excel_csv.py`:
+
+1. Its `params` keys and input labels.
+2. Its Excel formula per region, including the complement form for upper tails.
+3. Its direct-probability computation in `_direct()`, so the verification still has two
+   independent routes.
+
+Without step 3 the row cannot be verified, which defeats the guard. Do all three or none.
+
+## Known gaps
+
+1. `excel_func_shots.py` has no expected-value check of its own. The spec's `expected` is
+   recorded and used by the generator's verification, but nothing re-reads the cell at capture
+   time the way `excel_data_shots.py` does. Porting `check()` from `excel_data_shots.py`
+   (lines 152–164) would close it.
+2. The data form has no generator.
+
+## Family
+
+Tool #1 of nine, and the template for the rest: **one spec, thin per-tool adapters, verify
+before capture.** The same `spec_ch<NN>.csv` should feed R, Minitab, Rguroo, Desmos and SPSS
+adapters as they are built — that is what stops nine hand-typed CSVs producing nine different
+wrong answers. The widget these feed is built by `hawkes-other-technologies-widget`.

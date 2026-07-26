@@ -1,0 +1,14 @@
+slug,function,region,profile,params,expected,label,labels
+ex_6_2_10a,normal,lt,z,x=1.45,0.9264707404,,
+ex_6_2_10b,normal,ge,z,x=-1.37,0.9146565492,,
+ex_6_2_10c,normal,between,z,lo=1.25;hi=2.31,0.0952056966,,
+ex_6_2_10d,normal,outside,z,lo=-2.5;hi=2.5,0.01241933065,,
+ex_6_3_1,normal,lt,x,x=150;mean=250;sd=60,0.04779035227,,
+ex_6_3_2,normal,gt,x,x=40;mean=45;sd=2,0.9937903347,,
+ex_6_4_1,norminv,,,area=0.7357,0.630144572,z-value,
+ex_6_4_4,norminv,,,area=0.05,-1.644853627,-z value,area to left (one tail)
+ex_6_4_6,norminv,,,area=0.6000;mean=189.1;sd=37.8,198.6765205,x value (60th pct),
+ex_5_2_2,binomial,eq,,x=6;n=10;p=0.5,0.205078125,,
+ex_5_2_7,binomial,ge,,x=4;n=8;p=0.2,0.0562816,,
+ex_5_3_7,poisson,lt,,x=10;mean=20,0.004995412308,,
+ex_5_4_5,hypergeometric,ge,,x=3;n=4;k=8;N=17,0.2411764706,,

@@ -48,7 +48,7 @@ git push -u origin main
 
 1. In the Claude desktop app, open **Settings → Capabilities → Plugins** (or run
    `/plugin` in a Cowork session).
-2. **Add marketplace** → point it at `sigme/hawkes-skills`
+2. **Add marketplace** → point it at `Hawkes-Team-Sigma/hawkes-skills`
    (GitHub `owner/repo` shorthand).
 3. **Install** the `hawkes-skills` plugin from the `sigme-skills` marketplace.
 4. The seven skills now appear, namespaced as `hawkes-skills:<skill-name>`.

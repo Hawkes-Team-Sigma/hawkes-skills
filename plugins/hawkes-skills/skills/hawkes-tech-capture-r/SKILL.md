@@ -1,0 +1,124 @@
+---
+name: hawkes-tech-capture-r
+description: >
+  Produce NEW R (RStudio console) screenshots for Hawkes stats lessons. Takes a chapter's
+  question list (PDF, Word, Excel, or an existing spec_ch<NN>.csv) and emits a ready-to-run
+  r_ch<NN>.csv plus the double-click .bat, with the region-to-command translation done for
+  you. Use for "make the R screenshots for chapter 6", "which R command for a right-tail
+  normal", "build r_ch07.csv", "R shots for DBS chapter 3", "the R console shows the wrong
+  value". Tool #2 of the nine-tool capture family; the widget it feeds is built by
+  hawkes-other-technologies-widget.
+---
+
+# R screenshot production
+
+**Question list in → capture CSV + runner out.** The capture driver already exists
+(`r_capture.py`, Playwright against the real RStudio console on posit.cloud). This skill
+produces its input.
+
+Works for any function, including ones nobody has captured before.
+
+## The pipeline
+
+```
+  question list (PDF / Word / Excel)   OR   an existing spec_ch<NN>.csv
+        |
+        v
+  spec_ch<NN>.csv        slug, function, region, params, expected
+        |   python make_r_csv.py spec_ch06.csv --bat 06 --build build_ch6_otech.py
+        v
+  r_ch06.csv  +  Capture R Ch06 (double-click me).bat
+        |   run on Windows, sign in to posit.cloud, open the RStudio project
+        v
+  r_shots/<slug>.png  ->  build_ch<NN>_otech.py inlines it into the widget
+```
+
+## The spec is shared — check before you write one
+
+`spec_ch<NN>.csv` is **tool-neutral**. If Excel, Minitab or Rguroo already did this chapter,
+that file exists — use it rather than re-reading the questions. Same spec means the answers
+cannot disagree between tools.
+
+| Column | What goes in it |
+|---|---|
+| `slug` | `ex_6_2_10b` |
+| `function` | `normal`, `norminv`, `binomial`, `poisson`, `hypergeometric` |
+| `region` | `lt` `le` `gt` `ge` `eq` `between` `outside` — **as the lesson writes it** |
+| `profile` | normal only: `z` `x` `xbar` `phat` `cc` (affects note wording only) |
+| `params` | `key=value;key=value` |
+| `expected` | the answer at full precision |
+| `label` | optional wording override |
+
+## The rule that matters most
+
+**Read the region off the lesson, then let the generator pick the command.** An upper tail is
+a complement — `1 - pnorm(-1.37)`, never the bare `pnorm`. That mistake shipped Example
+6.2.10b as `0.0853` instead of `0.9147`. If the source is ambiguous about the tail, **ask**.
+
+## Command map
+
+| Function | R | Notes |
+|---|---|---|
+| normal, standard | `pnorm(z)` | `1 - pnorm(z)` for an upper tail |
+| normal | `pnorm(x, mean, sd)` | |
+| normal, between | `pnorm(hi, m, s) - pnorm(lo, m, s)` | wrap in `1 - (...)` for outside |
+| inverse normal | `qnorm(area)` / `qnorm(area, mean, sd)` | |
+| binomial | `dbinom(x, n, p)` / `pbinom(x, n, p)` | |
+| poisson | `dpois(x, lambda=m)` / `ppois(x, lambda=m)` | keyword `lambda=` is the house style |
+| hypergeometric | `dhyper(x, k, N-k, n)` / `phyper(...)` | see the trap below |
+
+**Two traps the generator handles:**
+
+1. **Discrete boundaries.** `pbinom`/`ppois`/`phyper` are all `P(X <= k)`. So `P(X >= 4)`
+   becomes `1 - pbinom(3, ...)` — the number drops by one, the note still reads `P(X >= 4)`.
+   Continuous distributions are never shifted.
+2. **Hypergeometric argument order.** R's `dhyper(x, m, n, k)` is x, successes-in-population,
+   **failures**, draws. The spec carries `N` (population) and `k` (successes), so the second
+   argument is `k` and the third is `N - k`. Getting this backwards is silent and wrong.
+
+## Generate
+
+```
+cd BEG/<TITLE>/learn-screen/Other_Technologies/_build
+python make_r_csv.py spec_ch06.csv --bat 06 --build build_ch6_otech.py
+```
+
+**It refuses to write unless every row verifies.** Each probability is computed twice — from
+the region as stated, and by evaluating the generated R command — and must agree. Neither
+route uses an answer key, so it works for functions never captured before.
+
+## Capture
+
+Double-click `Capture R Ch06 (double-click me).bat` on **Windows**. A browser opens; sign in
+to posit.cloud, **open your RStudio project so the console is showing**, then press Enter.
+This skill cannot run the capture — say so plainly.
+
+## After the run
+
+- Output: `r_shots/<slug>.png` plus a `<slug>.b64.txt` twin.
+- **Look at the contact sheet** — `python make_contact_sheet.py <nn> output`. R has **no
+  automatic value check** at capture time; the console output is the evidence.
+- **Long commands get clipped.** The screenshot is a fixed-width crop, so a long command runs
+  off the edge. Split it across short lines — that is what `Fix R cutoffs Ch3` did for
+  3.3.4a/3.3.4b/3.3.8.
+- `r_capture.py` uses `keyboard.insert_text`, not `type`, so RStudio's auto-close brackets
+  don't double the parens on nested commands. Don't change that.
+- 3.3.6 is skipped on purpose — a box plot from a five-number summary has no raw data.
+
+## Environment notes
+
+- Windows, a posit.cloud account, and the RStudio project opened by hand before the run.
+- Cannot run in a Linux sandbox — the app is login-gated.
+- Set the console theme once in Tools > Global Options > Appearance to match the house look.
+
+## Adding a function the generator doesn't know
+
+Add three things to `make_r_csv.py`: its `params` keys, its R command per region including the
+complement form, and its direct-probability calculation in `_direct()`. Skip the third and the
+row can't be verified — do all three or none.
+
+## Family
+
+Tool #2 of nine. Shares `spec_ch<NN>.csv` with `hawkes-tech-capture-excel`,
+`hawkes-tech-capture-minitab` and `hawkes-tech-capture-rguroo`. Shared contract:
+`Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`.
