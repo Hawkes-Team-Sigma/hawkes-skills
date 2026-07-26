@@ -57,6 +57,20 @@ expected value without writing anything. **Read that before spending a capture r
 | discrete, exactly | `PDF.BINOM/POISSON/HYPER(...)` | `p` |
 | discrete, cumulative | `CDF.…(...)` | `p` |
 | discrete, upper tail | `1 - CDF.…(...)` | `p` |
+| combination / permutation / factorial | `RND(EXP(LNGAMMA(…)))` — see below | `c` |
+
+**Counting has no built-in function in SPSS.** No `nCr`, `nPr` or factorial. The Function
+Finder's documented route is a log-gamma expression, since `LNGAMMA(n+1)` is `ln(n!)`,
+wrapped in `RND()` to land on the exact integer:
+
+```
+C(7,3)      RND(EXP(LNGAMMA(7+1) - LNGAMMA(3+1) - LNGAMMA(7-3+1)))       = 35
+P(18,3)     RND(EXP(LNGAMMA(18+1) - LNGAMMA(18-3+1)))                    = 4896
+9!/(1!4!2!2!)  RND(EXP(LNGAMMA(9+1) - LNGAMMA(1+1) - LNGAMMA(4+1)
+                      - LNGAMMA(2+1) - LNGAMMA(2+1)))                    = 3780
+```
+
+A `favorable` in the spec turns the count into a probability: `1/RND(EXP(...))`.
 
 **A right tail must be the complement.** On 2026-07-15 a hand-made CSV carrying only
 `mode=cdf` with no region shipped every right tail as the bare CDF — Example 6.2.10b went out
@@ -75,6 +89,61 @@ Chapter 3 answers come from **Analyze** procedures and land in pivot tables, not
 Variable. It has its own `spss_spec_ch03.py` and `spss_ch03_capture.py`, and the shared spec
 does not apply. Don't try to route ch3 through this flow.
 
+## THE RULE: keyboard accelerators, never pixel coordinates
+
+**This is settled. Do not reopen it.** Every dialog interaction goes through a documented
+keyboard accelerator. Pixel coordinates are forbidden for reaching controls, because they
+are wrong on any display that differs from the one they were measured on — which is every
+other machine.
+
+If an accelerator is unknown, **read it off the rendered label at 5x zoom**. Do not infer
+it from a full-size screenshot, do not count Tab presses, and do not fall back to a click.
+
+## Driving the dialog
+
+The dialog is opened and filled entirely by keyboard accelerators. All three were read off
+the rendered labels at 5x zoom, not inferred:
+
+| Action | Keys |
+|---|---|
+| Open Compute Variable | `Alt+T` then `C` — **send as one call**, e.g. `send_keys("%tc")` |
+| Target Variable | `Alt+T` |
+| Numeric Expression | `Alt+E` — the **e** in "Num**e**ric" |
+
+**Why not pixel coordinates.** The shipped `TARGET_XY`/`EXPR_XY` constants were measured on
+a 150%-scaled display. On a 100% display the same dialog is 745x618 rather than ~1118x927,
+so `EXPR_XY` lands outside the expression box and the formula is typed over the target name.
+Accelerators do not depend on DPI, resolution or window size. Do not reintroduce coordinates
+for these fields.
+
+**Three wrong turns, so nobody repeats them:**
+
+1. `Alt+R`, misread from an unzoomed screenshot. No such accelerator, so focus stayed in
+   Target Variable and the following `Ctrl+A`/`Backspace` wiped the target and typed the
+   formula into it. Zoom the label before trusting an underline.
+2. `{TAB 3}`, mapped from an **empty** dialog. Once a target name is typed the focus order
+   shifts and the expression lands on a control that swallows it.
+3. Sending `Alt` and the menu letter as separate events — Alt is released first, so the
+   letter is taken as **cell data entry** and lands in the Data Editor.
+
+## `+` is Shift: escape before typing
+
+`send_keys` treats `+ ^ % ~ ( ) { }` as modifiers or syntax. The old code escaped only the
+parentheses, which was fine while every expression looked like `CDF.NORMAL(z,0,1)`. The
+chapter-4 counting work introduced the first expressions containing `+`, and
+`LNGAMMA(18+1)` went in as `LNGAMMA(18!)` — `+1` read as Shift+1. Use
+`escape_for_send_keys()`; it escapes braces first so the added ones aren't double-escaped.
+
+**Neither failure was caught by the value check**, because the answer comes from pasted
+syntax rather than from the dialog: SPSS computed 4896 correctly while the picture showed
+nonsense. `dialog_has_expression()` now guards that specific hole.
+
+## Counts need a wide format
+
+`FORMATS` was hard-coded to `F8.5` — eight characters, five decimals. Fine for a
+probability, but `4896` needs `4896.00000` and 9! is 362880, so an 8-wide field renders
+asterisks. The spec now carries `tgt_fmt`: `F12.0` for counts, `F10.8` for probabilities.
+
 ## After the run — the traps that actually bite
 
 SPSS is the most fragile of the drivers. These rules each came from a shipped-wrong image:
@@ -90,9 +159,9 @@ SPSS is the most fragile of the drivers. These rules each came from a shipped-wr
    expression, so SPSS computes the base CDF. The value-verify catches it and re-runs.
 4. **Fresh per example.** Each runs `NEW FILE` and is shot from the newest Data Editor. Do not
    reintroduce dataset reuse — that is what made ch5 stale.
-5. **No UIA.** Screenshot by window handle; every click is `click_rel`. SPSS's UIA throws
-   `COMError -2147220991`, and the dialog fields are Java-painted, so they are filled by
-   clicking measured DPI-correct coordinates.
+5. **No UIA.** Screenshot by window handle. SPSS's UIA throws `COMError -2147220991`, and
+   the dialog fields are Java-painted, so pywinauto cannot address them as controls. That
+   is *why* the accelerators above matter — it does not mean "use coordinates".
 
 A missing image is fine — the panel falls back to instructions-only. A wrong image is not.
 

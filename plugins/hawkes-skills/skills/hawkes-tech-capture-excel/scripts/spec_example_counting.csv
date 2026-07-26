@@ -1,0 +1,8 @@
+slug,function,region,profile,params,expected,label,labels
+ex_4_4_2a,permutation,,,n=3;r=3,6,ways to stand in line,
+ex_4_4_2b,combination,,,n=3;r=2,3,ways to choose two,
+ex_4_4_3,permutation,,,n=18;r=3,4896,number of ways officers can be elected,
+ex_4_4_4,combination,,,n=7;r=3,35,ways to prepare the plate,
+ex_4_4_5,permutation,,,n=9;r=9;favorable=1,0.000002755731922,P(same batting order),
+ex_4_4_6,combination,,,n=15;r=3;favorable=1,0.002197802198,P(one of each color),
+ex_4_4_7,special_permutation,,,n=9;groups=1|4|2|2,3780,arrangements of TENNESSEE,

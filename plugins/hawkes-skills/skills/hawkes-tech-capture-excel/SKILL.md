@@ -81,6 +81,17 @@ with no region shipped every right tail as its complement, and Example 6.2.10b w
 | `binomial` | `x`, `n`, `p` | `eq lt le gt ge` |
 | `poisson` | `x`, `mean` | `eq lt le gt ge` |
 | `hypergeometric` | `x`, `n`, `k`, `N` | `eq lt le gt ge` |
+| `combination` | `n`, `r` (+ optional `favorable`) | none |
+| `permutation` | `n`, `r` (+ optional `favorable`) | none |
+| `factorial` | `n` (+ optional `favorable`) | none |
+| `special_permutation` | `n`, `groups=1\|4\|2\|2` | none |
+
+**Counting (chapter 4).** A count has no region. Add `favorable=1` to turn it into a
+probability — `=B3/PERMUT(B1,B2)` — which is how 4.4.5 and 4.4.6 are stated.
+`special_permutation` writes the group factorials into the formula rather than into cells
+(`=FACT(B1)/(FACT(1)*FACT(4)*FACT(2)*FACT(2))`), because a word like TENNESSEE has four
+letter-groups and the parameter form holds only four inputs. Note `groups` uses **pipes**,
+not commas — a comma would break the CSV field.
 
 Normal profiles control how the quantity is named in the worksheet and label:
 
@@ -159,6 +170,24 @@ lesson deliberately shows both, the row label must say which is which.
 
 `make_excel_csv.py` covers the parameter form only. Write the data form by hand for now, or
 extend the generator when a title needs it in volume.
+
+## Legibility rules the driver now enforces
+
+Three defects were found only by *looking at the pictures* — the value check cannot see any
+of them. `excel_func_shots.py` handles all three; don't undo them:
+
+1. **The formula bar is clipped by the WINDOW, not by a column.** Only ~33 characters fit at
+   the default 560pt, so every between/two-tail formula (42–54 chars) came out cut —
+   `ex_6_2_10c` shipped reading `=NORM.S.DIST(B2,TRUE)-NORM.S.DIST` and stopping. The window
+   now widens past 33 characters (~264pt to the bar, ~9pt/char, capped at 820).
+2. **Small answers default to scientific notation**, which contradicts the panel text: the
+   widget says `≈ 0.0000005` beside a picture reading `4.81678E-07`. Answers below 1e-4 get a
+   plain decimal format.
+3. **Column A clipped long labels** at a fixed 24 characters. It now sizes to the longest
+   label, floored at 24 so existing chapters keep their layout, capped at 46.
+
+When you add a function whose formula is long or whose answer is tiny, these apply
+automatically — but check the contact sheet anyway.
 
 ## Environment notes
 

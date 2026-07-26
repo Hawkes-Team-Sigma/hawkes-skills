@@ -77,6 +77,17 @@ PROFILES = {
              "tail": ["pop. proportion (p)", "standard error"], "var": "p-hat"},
 }
 
+# Counting (ch4). No region: a count is a count. An optional `favorable` turns the count
+# into a probability -- P(exact batting order) = 1/PERMUT(9,9) - which is how the lesson
+# states 4.4.5 and 4.4.6.
+COUNTING = {
+    "combination": {"fn": "COMBIN", "keys": ["n", "r"],
+                    "labels": ["n (group size)", "r (chosen)"]},
+    "permutation": {"fn": "PERMUT", "keys": ["n", "r"],
+                    "labels": ["n (group size)", "r (chosen)"]},
+    "factorial":   {"fn": "FACT", "keys": ["n"], "labels": ["n"]},
+}
+
 # Discrete families: Excel's cumulative is P(X <= k), so lt/ge need the boundary shifted.
 DISCRETE = {
     "binomial": {
@@ -261,7 +272,51 @@ def build_discrete(slug, family, region, params, label):
 
 # ------------------------------------------------------------------- driver
 
-BUILDERS = {"normal", "norminv"} | set(DISCRETE)
+def build_counting(slug, family, params, label):
+    """COMBIN / PERMUT / FACT, optionally as a probability via `favorable`."""
+    spec = COUNTING[family]
+    vals = need(params, spec["keys"], slug, family)
+    pairs = list(zip(spec["labels"], vals))
+    refs = ",".join("B%d" % (i + 1) for i in range(len(vals)))
+    core = "%s(%s)" % (spec["fn"], refs)
+
+    fav = params.get("favorable")
+    if fav is None:
+        auto = {"combination": "number of combinations",
+                "permutation": "number of permutations",
+                "factorial": "number of arrangements"}[family]
+        return pairs, "=" + core, label or auto
+
+    pairs.append(("favorable outcomes", fav))
+    return (pairs, "=B%d/%s" % (len(pairs), core),
+            label or "probability")
+
+
+def build_special_permutation(slug, params, label):
+    """Arrangements of a word with repeated letters: n! / (a! b! c! ...)."""
+    (n,) = need(params, ["n"], slug, "a special permutation")
+    raw = params.get("groups")
+    if not raw:
+        raise SpecError(f"{slug}: special_permutation needs groups=1,4,2,2 "
+                        f"(the size of each repeated group)")
+    groups = [g.strip() for g in raw.replace("|", ",").split(",") if g.strip()]
+    try:
+        if sum(int(g) for g in groups) != int(float(n)):
+            raise SpecError(f"{slug}: groups {groups} sum to "
+                            f"{sum(int(g) for g in groups)}, not n={n}")
+    except ValueError:
+        raise SpecError(f"{slug}: groups must be whole numbers, got {groups}")
+    # The group sizes are the word's own structure rather than separate inputs, and a word
+    # like TENNESSEE has four of them - more than the four cells the parameter form holds.
+    # Writing them literally into the formula keeps any number of groups working, and the
+    # screenshot then shows the whole calculation instead of hiding it behind cell refs.
+    denom = "*".join("FACT(%s)" % g for g in groups)
+    pairs = [("n (total items)", n)]
+    return pairs, "=FACT(B1)/(%s)" % denom, label or "number of arrangements"
+
+
+BUILDERS = ({"normal", "norminv", "special_permutation"}
+            | set(DISCRETE) | set(COUNTING))
 
 
 def build_row(spec):
@@ -288,6 +343,10 @@ def build_row(spec):
         pairs, formula, result = build_normal(slug, region, profile, params, label)
     elif function == "norminv":
         pairs, formula, result = build_norminv(slug, region, params, label)
+    elif function in COUNTING:
+        pairs, formula, result = build_counting(slug, function, params, label)
+    elif function == "special_permutation":
+        pairs, formula, result = build_special_permutation(slug, params, label)
     else:
         pairs, formula, result = build_discrete(slug, function, region, params, label)
 
@@ -357,6 +416,18 @@ def _pmf(family, k, args):
 def _direct(function, region, params):
     """Probability implied by the region AS THE LESSON WRITES IT."""
     f = lambda key: float(params[key])
+    if function in COUNTING:
+        n = int(f("n"))
+        count = (math.comb(n, int(f("r"))) if function == "combination" else
+                 math.perm(n, int(f("r"))) if function == "permutation" else
+                 math.factorial(n))
+        return float(params["favorable"]) / count if "favorable" in params else float(count)
+    if function == "special_permutation":
+        groups = [int(g) for g in params["groups"].replace("|", ",").split(",") if g.strip()]
+        d = 1
+        for g in groups:
+            d *= math.factorial(g)
+        return math.factorial(int(f("n"))) / d
     if function == "normal":
         std = "mean" not in params
         m = 0.0 if std else f("mean")
@@ -396,7 +467,8 @@ def _direct(function, region, params):
 
 _XLFN = {"NORM.S.DIST": "_x_nsd", "NORM.DIST": "_x_nd", "NORM.S.INV": "_x_nsi",
          "NORM.INV": "_x_ni", "BINOM.DIST": "_x_bd", "POISSON.DIST": "_x_pd",
-         "HYPGEOM.DIST": "_x_hd"}
+         "HYPGEOM.DIST": "_x_hd", "COMBIN": "_x_cb", "PERMUT": "_x_pm",
+         "FACT": "_x_ft"}
 
 
 def _from_formula(formula, vals):
@@ -415,6 +487,9 @@ def _from_formula(formula, vals):
         "_x_hd": lambda x, n, k, N, c: (sum(_pmf("hypergeometric", i, (n, k, N))
                                             for i in range(int(x) + 1)) if c
                                         else _pmf("hypergeometric", int(x), (n, k, N))),
+        "_x_cb": lambda n, r: float(math.comb(int(n), int(r))),
+        "_x_pm": lambda n, r: float(math.perm(int(n), int(r))),
+        "_x_ft": lambda n: float(math.factorial(int(n))),
         "True": True, "False": False,
     }
     e = formula.lstrip("=")
@@ -516,6 +591,13 @@ def print_functions():
     for fam, s in DISCRETE.items():
         print(f"  {fam:15} {', '.join(s['keys'])}")
         print(f"  {'':15} regions: eq lt le gt ge   (lt/ge shift the boundary by 1)")
+    print()
+    print("  COUNTING (no region - a count is a count)")
+    for fam, s in COUNTING.items():
+        print(f"  {fam:15} {', '.join(s['keys'])}")
+    print(f"  {'special_permutation':15} n, groups=1|4|2|2   (pipes, not commas)")
+    print(f"  {'':15} add favorable=1 to any of the first three to get a")
+    print(f"  {'':15} probability instead of a count: =B3/PERMUT(B1,B2)")
     print()
 
 
