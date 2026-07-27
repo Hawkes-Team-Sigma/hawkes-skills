@@ -258,31 +258,122 @@ images), `syn.ds` (copy syntax), and `DS_LINK` (help link) data inside
 `BEG/BEG4/docs/Desmos_Technology_Instructions.docx`. Every operation has a Desmos
 image there — do not describe any operation as "text steps only."
 
+## CSS POLICY — READ `references/CSS_POLICY.md` BEFORE EMITTING ANY `<style>`
+
+Engineering ruled 2026-07-27 that **inline CSS in question content is not an
+officially supported path.** It renders, but QC and upkeep are ours; a platform
+change that breaks custom styling is a **content** fix, not an engineering bug.
+Two beliefs this skill previously relied on are false: CSS pass-through is
+**CKEditor config in the editor, not a server-side guarantee** (nothing on the
+server protects CSS, and that can change), and the global CSS is **mid Bootstrap
+4 → 5 migration**, so "renders fine today" guarantees very little.
+
+**THE HARD RULE — CSS may enhance content, never gate it.** The default
+no-interaction state must show everything a student needs to answer.
+
+- **Never put a reveal, tab, or `<style>` block in a pre-answer field** —
+  `questionStatement`, `questionHeader`, `steps[].questionStatement`,
+  `questionTemplate`, `directions`, answer-choice text. Method blocks belong in
+  the **Solution / SBS / hint / explainError**, which is where this skill already
+  puts them — keep it that way.
+- **Check the variable channel.** A `<style>` block reaches the stem through
+  `@Variable.var[X]`. `table_highlight()` output is baked into a variable column —
+  make sure that column is only ever referenced from the Solution.
+- **Mirror fields.** `questionHeader` / `questionTemplate` duplicate the stem, so
+  a widget can exist in 2–3 copies. Fix every copy.
+
+**Every class you emit must be `qbx-` prefixed and scoped to a container div.**
+Never reuse `card`, `btn`, `badge`, `collapse`, `fade`, `show`, `active`,
+`hidden`, `d-none` — or names derived from them (`collapse-label`,
+`collapse-content` → use `qbx-toggle`, `qbx-body`). No bare tag selectors, no
+`*` / `:root` / `:has()`, prefix `@keyframes`, no `@import` or external `url()`,
+avoid `!important`, never style `qml_*` or `hotword`. Leave platform classes
+(`btn`, `btn-default`, `data-table`, `qml_*`) alone. Full table: `CSS_POLICY.md` §4.
+
+**Test scope depends on the field.** Tutor fields (`solution`, `stepByStep`,
+`hint`, `explainError`) **do not print and do not go to Word export**, so a method
+block there needs **two** checks: **student view** and **styles disabled**.
+**Stem-resident** CSS needs all **four**: student view, paper-test print preview,
+**Word export**, styles disabled. Either way this is authoring-side QC per
+question now, not a one-time pattern check.
+
+> **Legacy note:** `collapsible()`, `tech_tabs()`, `normal_table()`,
+> `table_highlight()` and `solm_widget.py`'s `scard()`/`solm_tech_only()`/`solm()`
+> still emit the pre-policy class families (`qbcoll_*`, `collapse-label`,
+> `collapse-content`, `mp-`/`bar-`/`l-`/`pan-`, `zt`/`zthl`/`ztwrap`/`ztcap`) with
+> heavy `!important`. 133 shipped questions inherit those names. Re-prefix the
+> generators before authoring new questions; see
+> `QB_CSS_Remediation_Worklist.xlsx` for the affected list.
+
 ## RENDERING RULES — the student renderer is strict (read before building)
 
 Learned the hard way; breaking these ships a question that looks fine in the QB
 editor but is blank/broken for students.
 
-1. **`<details>` / `<summary>` are STRIPPED.** Never use them for collapsibles.
-2. **`<input type="checkbox">` collapsibles work** — the `qbcoll` pattern
-   (hidden checkbox + `label[for]` + `.collapse-content`, class-based
-   `:checked ~` selectors) placed at the **top level of the tutor field**.
-3. **Do NOT nest an interactive widget inside another.** A checkbox-collapsible
-   placed *inside* a radio-tab panel does **not** render for students. If you use
+1. **`<details>` / `<summary>` render fine for students but are STRIPPED ON
+   EXPORT.** They work on screen — this is *not* a student-view problem. What they
+   do not survive is **Word export**, and on paper they print **closed**. So:
+   - **Tutor fields (`solution`, `stepByStep`, `hint`, `explainError`): fine.**
+     Those fields never print and never export, so there is nothing to lose. 14
+     BEG3 Ch1/Ch3 PCN questions use `<details>` this way and are correct as built —
+     **do not "fix" them.**
+   - **Stems: never.** A `<details>` in student-facing content vanishes in Word
+     export and prints collapsed, so anything inside it is lost.
+   - For a *method block* prefer the checkbox collapse anyway — it is the pattern
+     the rest of this skill builds on and it degrades more predictably.
+2. **`<input type="checkbox">` collapsibles work** — hidden checkbox +
+   `label[for]` + a `qbx-body` region, class-based `:checked ~` selectors, placed
+   at the **top level of the tutor field**. (Historically `qbcoll` +
+   `.collapse-content`; both names are now retired — see the CSS policy above.)
+3. **Do NOT nest an interactive widget inside another — CHILD vs SIBLING is the
+   whole distinction.** A checkbox-collapsible placed *inside* a radio-tab panel
+   or inside another collapse's body does **not** render for students. If you use
    tabs, put the table **directly** in the tab (the tab itself hides it until
-   clicked) -- no inner collapse.
+   clicked) — no inner collapse.
+   - **Sibling is fine and is the house pattern.** A second widget placed *after*
+     the panels, as a sibling inside the outer container, works — that is how the
+     TH6 3.3 "Important — methods differ!" note is built, and why it renders. The
+     rule is not "no collapse near a widget," it is "no collapse **inside a
+     panel**."
+   - **Why child nesting breaks.** `:checked ~` is a *sibling* combinator, but the
+     descendant part after it is not scoped: `.qbx-tech input:checked ~ .qbx-tbl
+     tbody tr` matches a `.qbx-tbl` at **any** depth inside the container,
+     including one belonging to an inner widget. Two widgets sharing class names
+     means the outer input silently drives the inner widget's elements. Nesting
+     also multiplies `label[for]` / `id` collisions, which the editor worsens by
+     rewriting ids in SBS sub-steps.
+   - **Current bank: 0 of 137 interactive questions nest a widget inside a panel or
+     reveal body.** You are compliant — keep it that way.
+   - **Under the inverted default (see the CSS policy) the stakes drop.** With
+     nothing hidden by default, a broken inner toggle leaves its content
+     **visible** rather than permanently invisible — the failure becomes cosmetic
+     instead of information-losing. Still avoid nesting; it just stops being a
+     correctness risk.
+   - **Practical rule: one level of interactivity per field.** Need a second
+     control? Make it a sibling, not a child.
 4. **Do NOT hoist a pile of `<style>` blocks before the `You were asked to`
    header.** It can break the whole field. One leading table-CSS block is fine;
    keep widget CSS with its widget.
-5. **Always add `@media print { ... display:block ... }`** so every collapsible /
-   tab expands for Word/PDF export.
+5. **`@media print { ... display:block ... }` — know which field you're in.**
+   **Tutor fields (`solution`, `stepByStep`, `hint`, `explainError`) do not print
+   and do not go to Word export**, so a method-block widget there has **no
+   print/export exposure**; keep the `@media print` block as cheap insurance, but
+   its absence is not a defect. **On a stem-resident reveal it is mandatory** — it
+   **does** rescue the paper test (which otherwise renders the unrevealed state),
+   and it does **nothing** for Word export, which **drops CSS entirely** before any
+   media query is considered: panels dump in raw markup order, inline SVG flattens
+   to a static image, and the `<style>` block itself can appear as **visible text**
+   in the document. The only Word protection is not hiding stem content. Never
+   infer the Word result from `@media print` — check it by hand.
 6. **Per-iteration highlight = position, not id.** The editor rewrites element
    ids, so target cells with `nth-child(row)`/`nth-child(col)`, bake the tiny
    `<style>` into a variable column, inject it **only in the Solution**, and
-   **scope it** with a wrapper class (`.zthl`) so it never bleeds into SBS tables.
+   **scope it** with a wrapper class (historically `.zthl`, now `qbx-`) so it
+   never bleeds into SBS tables.
 7. **Class-based selectors only** in any `:checked ~` rule
-   (`.mt input.rt:checked ~ .pans .pt`), never id-based (`#x:checked`) -- id
-   selectors break in SBS sub-steps (the editor re-ids those elements).
+   (`.qbx-tabs input.qbx-r-table:checked ~ .qbx-panels .qbx-p-table`), never
+   id-based (`#x:checked`) -- id selectors break in SBS sub-steps (the editor
+   re-ids those elements).
 
 The safest "both" layout fully confirmed on the student screen is **two top-level
 checkbox collapsibles**. Radio tabs render in the editor and look nicer, but treat

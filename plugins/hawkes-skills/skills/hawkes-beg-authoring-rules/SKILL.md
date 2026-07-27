@@ -66,6 +66,46 @@ Text cells (addresses, labels) stay plain.
 The Solution/Hint technology sentence is "**You may** also use technology…"
 (not "You can also use…").
 
+### 4b. Inline CSS & reveals — engineering ruling, 2026-07-27  (`hawkes-qb-method-blocks/references/CSS_POLICY.md`)
+
+Inline CSS in question content is **not an engineering-supported path**. It
+renders, but QC and upkeep are ours: a platform change that breaks custom styling
+is a **content** fix, not an engineering bug. Pass-through is CKEditor config in
+the editor, **not a server-side guarantee**, and global CSS is mid Bootstrap
+4 → 5 migration.
+
+- **THE HARD RULE — CSS may enhance content, never gate it.** The default
+  no-interaction state must show everything a student needs to answer.
+- **A data-table or SVG figure in a stem is NEVER behind a reveal.** This is where
+  it bites §4 and §7 directly: a table the student needs to compute from must
+  render by default. (`BEG_4e_3_2_RD1_v1` hid both temperature tables behind
+  click-to-expand while asking which city was more *consistent* — now fixed.)
+- Interactive markup belongs in `solution` / `stepByStep` / `hint` /
+  `explainError` only — never `questionStatement`, `questionHeader`,
+  `steps[].questionStatement`, `questionTemplate` or answer text. Watch the
+  variable channel (`@Variable.var[X]` can smuggle a `<style>` block into a stem)
+  and the mirror fields (`questionHeader` / `questionTemplate` duplicate the stem).
+- **Class naming:** every class `qbx-` prefixed and scoped to a container div.
+  Never reuse `card`, `btn`, `badge`, `collapse`, `fade`, `show`, `active`,
+  `hidden`, `d-none` or names derived from them. No bare tag selectors, no `*` /
+  `:root` / `:has()`, prefix `@keyframes`, no `@import` / external `url()`, avoid
+  `!important`, never style `qml_*` or `hotword`. Platform classes (`btn`,
+  `btn-default`, `data-table`, `qml_*`) stay untouched.
+- **`<details>` / `<summary>`: never.** Stripped by the student renderer, and
+  prints closed.
+- **SVG bell curves (§7):** Word export flattens inline SVG to a static image, so
+  keep fills/strokes as **presentation attributes on the elements**, not in a
+  `<style>` block. Generic `.st0`…`.stNN` Illustrator classes are banned — they
+  collide and their fills vanish if flattening fails.
+- **Test scope follows the field.** Print and Word export cover **student-facing
+  content only** — tutor fields (`solution`, `stepByStep`, `hint`, `explainError`)
+  do **not** print and do **not** export. **Stem CSS → four places** (student view,
+  paper-test print preview, **Word export**, styles disabled): `@media print`
+  rescues paper printing and does **nothing** for Word, which drops CSS entirely
+  and can render the `<style>` block as visible text. **Tutor CSS → two places**
+  (student view, styles disabled); its risks are on-screen collision and possible
+  future server-side sanitization, not print.
+
 ### 5. Separators (exact)
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).
 - `BR  = "<br />\n"` — keep-together break (hold graph/table inside the Header).

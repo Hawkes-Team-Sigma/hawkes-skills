@@ -51,6 +51,52 @@ call over the API.
    question's top-level `verdict` (worst of the three). Optionally add
    `iterCheckResult` for the per-iteration quality check.
 
+3b. **Inline-CSS check (mandatory when the question carries a `<style>` block, a
+   click-to-reveal, or a tab widget).** Per engineering's 2026-07-27 ruling,
+   custom CSS is **not an engineering-supported path** — QC is ours. Read
+   `hawkes-qb-method-blocks/references/CSS_POLICY.md`, then record these as
+   **QB checklist findings**:
+
+   - **`fail` — gating (the hard rule).** Any reveal, tab, or `display:none`
+     container in a **pre-answer** field (`questionStatement`, `questionHeader`,
+     `steps[].questionStatement`, `questionTemplate`, `directions`, answer text)
+     that hides a data table, figure, or values the student needs to answer. *CSS
+     may enhance content, never gate it.* Resolve `@Variable.var[X]` references
+     before clearing a stem — a `<style>` block can arrive through a variable —
+     and remember `questionHeader` / `questionTemplate` usually mirror the stem.
+   **First, establish the field.** Print and export cover **student-facing content
+   only**. `questionStatement` / `questionHeader` / `questionTemplate` /
+   `steps[].questionStatement` / `directions` / answer text **do** print and **do**
+   go to Word export. `solution` / `stepByStep` / `hint` / `explainError` render on
+   the tutor page and **do not print and do not export**. A widget in a tutor field
+   therefore has **no print/export exposure** — do not raise export findings
+   against it. Its risks are on-screen collision, future server-side sanitization,
+   and maintenance.
+
+   - **`fail` — `<details>` / `<summary>`.** Stripped by the student renderer, so
+     it shows the student nothing **in any field, tutor included**. (It also prints
+     closed, but that only compounds it in a stem.)
+   - **`fail` — class naming.** Any class not `qbx-` prefixed and scoped to a
+     container div; any reuse of `card`, `btn`, `badge`, `collapse`, `fade`,
+     `show`, `active`, `hidden`, `d-none` or names derived from them
+     (`collapse-label`, `collapse-content`); bare tag selectors; `*` / `:root` /
+     `:has()`; unprefixed `@keyframes`; `@import`; external `url()`;
+     `position:fixed`; large `z-index`; styling on `qml_*` or `hotword`. Platform
+     classes (`btn`, `btn-default`, `data-table`, `qml_*`) are exempt.
+   - **`fail` — missing `@media print` on a STEM-resident reveal only.** Without it
+     the paper test renders the unrevealed state. In a tutor field its absence is
+     **not** a finding (that content never prints).
+   - **Note, don't fail — `!important`.** Flag the count and recommend container
+     scoping, but don't fail on it alone; the portal's global CSS is mid Bootstrap
+     4 → 5 migration and `!important` may currently be load-bearing.
+   - **Export exposure — only for stem-resident CSS.** There, Word export drops
+     CSS entirely, flattens inline SVG to a static image, dumps every reveal panel
+     in raw markup order, and can render the `<style>` block as **visible text**;
+     `@media print` does **not** help Word. State in the finding that the author
+     owes the **four-place check** — student view, paper-test print preview, Word
+     export, styles disabled — before SME sign-off. For a **tutor-field** widget
+     the owed check is **two places**: student view and styles disabled.
+
 4. **Write `reviews.json`** to `outputs/reviews.json`, keyed by question index,
    following `reference/data_schema.md` exactly (item counts and idx order must match
    the checklists, or the report will misalign rows).

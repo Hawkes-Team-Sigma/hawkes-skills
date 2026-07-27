@@ -157,6 +157,48 @@ Use `scripts/build_format_b.py` to stamp fresh UUIDs into a draft.
   `ExpressionServerOptions` blocks. The writer transforms B → C internally — do
   not author C by hand.
 
+## Inline CSS / interactive elements (engineering ruling, 2026-07-27)
+
+Any question that carries a `<style>` block, a click-to-reveal, or a tab widget is
+governed by
+`hawkes-qb-method-blocks/references/CSS_POLICY.md` — **read it before emitting
+CSS.** Engineering's position: inline CSS in question content is **not an
+officially supported path.** It renders, but QC and upkeep are the authoring
+team's; a platform change that breaks custom styling is a **content** fix, not an
+engineering bug. CSS pass-through is CKEditor config in the editor, **not a
+server-side guarantee**, and the global CSS is mid Bootstrap 4 → 5 migration.
+
+The three things that must be true of every question you author:
+
+1. **THE HARD RULE — CSS may enhance content, never gate it.** The default
+   no-interaction state must show everything a student needs to answer. So: **no
+   reveal, tab, or `<style>` block in a pre-answer field** —
+   `questionStatement`, `questionHeader`, `steps[].questionStatement`,
+   `questionTemplate`, `directions`, answer-choice text. Interactive markup lives
+   in `solution` / `stepByStep` / `hint` / `explainError` only.
+   *Two traps:* a `<style>` block can reach the stem through `@Variable.var[X]`,
+   and `questionHeader` / `questionTemplate` are usually stem copies, so a widget
+   exists in 2–3 places.
+2. **Every class `qbx-` prefixed and scoped to a container div.** Never reuse
+   `card`, `btn`, `badge`, `collapse`, `fade`, `show`, `active`, `hidden`,
+   `d-none`, or names derived from them. No bare tag selectors, no `*` / `:root` /
+   `:has()`, prefix `@keyframes`, no `@import` or external `url()`, avoid
+   `!important`, never style `qml_*` or `hotword`. Leave platform classes (`btn`,
+   `btn-default`, `data-table`, `qml_*`) alone.
+3. **Test before SME review — scope depends on the field.** Print and export cover
+   **student-facing content only**; tutor fields (`solution`, `stepByStep`, `hint`,
+   `explainError`) **do not print and do not go to Word export**.
+   - **Stem-resident CSS → four places:** student view, paper-test print preview,
+     **Word export**, styles disabled. Word drops CSS entirely and the `<style>`
+     block can appear as **visible text**; `@media print` rescues paper printing
+     and does **nothing** for Word.
+   - **Tutor-field CSS → two places:** student view and styles disabled. No print
+     or export exposure; the live risks are on-screen collision with the portal's
+     global CSS (mid Bootstrap 4 → 5) and possible future server-side sanitization.
+
+`<details>` / `<summary>` are stripped by the student renderer and print closed —
+never use them.
+
 ## Paragraph separator (critical, silent failure)
 
 Hint / Solution / GEE bodies must separate paragraphs with `<br />\n<br />\n`
