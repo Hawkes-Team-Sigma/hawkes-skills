@@ -13,19 +13,38 @@ The tool groupings here are the **source of truth** for planning method-consiste
 
 ## Quartiles / IQR (lesson 3.3)
 
-**Three methods** — they differ only in how they treat the median when splitting
-the data:
+Directions split into two drop-downs: **Using Formulas** (the three by-hand
+methods) and **Using Technology**.
 
-| Cluster | Method | Odd-n behavior | Tools |
-|---|---|---|---|
-| A | Exclude the median (median-of-halves) | drop the middle value | this textbook, TI-83/84 Plus, Hawkes, **Desmos** |
-| B | Include the median (Tukey hinges) | median goes in BOTH halves | **Rguroo**, R `fivenum()` |
-| C | Interpolate (position formula) | between the two nearest values | Excel `QUARTILE.EXC` **and** `QUARTILE.INC`, Minitab, SPSS, R `quantile()` |
+**Using Formulas**
 
-Clusters A and B give the SAME values for even n but DIFFERENT values for odd n
-(the median is dropped vs shared). Within C, `QUARTILE.EXC` uses (n+1)·p and
-`QUARTILE.INC` uses (n−1)·p+1, so they too differ. Plan one 100%-credit answer box
-per distinct value that actually appears across the nine tools for THIS data set.
+| Method | Definition | Notes |
+|---|---|---|
+| **Locator Method** | l = n(P/100); if l is a whole number average positions l and l+1, else round l up | **the textbook's method** — used for percentiles AND quartiles (Q1 = P25, Q3 = P75). Its value is the one the Solution walks through. |
+| **Median-split, excluded** | drop the middle value when n is odd; each quartile is the median of its half | the textbook's "approximation method" (BEG3 wrongly called this the Tukey hinge; BEG4 removes that) |
+| **Median-split, included** | the median goes into BOTH halves when n is odd | Tukey hinge |
+
+**Using Technology** — TI-83/84 Plus, Hawkes, and Desmos use median-split
+excluded; Rguroo and R's `fivenum()` / `boxplot()` use the Tukey hinge; other
+technologies interpolate (Excel `QUARTILE.EXC` uses (n+1)·p, `QUARTILE.INC` uses
+(n−1)·p+1, plus Minitab, SPSS, R `quantile()`).
+
+**Which by-hand value the Locator Method equals — it alternates:**
+
+| n | Locator equals |
+|---|---|
+| even | both median-split methods (all three by-hand agree) |
+| odd, n ≡ 1 (mod 4) — 5, 9, 13, 17 | **median-split, included** (Tukey) |
+| odd, n ≡ 3 (mod 4) — 7, 11, 15, 19 | **median-split, excluded** |
+
+There is never a three-way by-hand disagreement — at most two distinct values.
+
+**Answer boxes.** For **odd n** the interpolating tools collapse exactly onto the
+two by-hand values ((n+1)·p ≡ excluded, (n−1)·p+1 ≡ Tukey), so **two** 100%-credit
+boxes cover all nine tools. For **even n** all three by-hand methods agree on one
+value but neither interpolation matches it, so you need **three**. Even n looks
+safe and is the worse case. Prefer n ≡ 3 (mod 4) — there the Locator answer, the
+approximation method, and TI-84/Desmos/Hawkes all print the same number.
 
 **JMP:** not re-verified in the 3.3 capture — confirm its Q1/Q3 on the actual data
 before assigning it to a cluster (historically grouped with the interpolators).
@@ -49,13 +68,15 @@ per instance. Keep the small 11px font.
 <input type="checkbox" id="dm-{SFX}" class="dmt" style="display:none">
 <label for="dm-{SFX}" class="dmh" style="display:block;padding:8px 16px;font-size:11.5px;font-weight:800;color:#9a3412;letter-spacing:.2px;cursor:pointer;user-select:none;">Important &mdash; methods differ!</label>
 <div class="dmb" style="padding:0 16px 11px;font-size:11px;color:#3a444f;line-height:1.4;">
-<i>The tools differ only in how they treat the median when splitting the data.</i>
+<b>Using Formulas</b>
 <ul style="margin:5px 0 3px;padding-left:18px">
-<li><b>Exclude the median</b> &mdash; split the data into halves and drop the middle value when <i>n</i> is odd; each quartile is the median of its half. <i>Tools: this textbook, TI-83/84 Plus, Hawkes, Desmos.</i></li>
-<li><b>Include the median (Tukey hinges)</b> &mdash; the median goes into <i>both</i> halves when <i>n</i> is odd. <i>Tools: Rguroo, R&rsquo;s fivenum().</i></li>
-<li><b>Interpolate between values</b> &mdash; a position formula slides between the two nearest data points. <i>Tools: Excel (QUARTILE.EXC and QUARTILE.INC), Minitab, SPSS, R&rsquo;s quantile().</i></li>
+<li><b>Locator Method</b> &mdash; l = n(P/100); if l is a whole number, average the values in positions l and l + 1, otherwise round l up and take that position. <i>This textbook&rsquo;s method, for percentiles and quartiles alike.</i></li>
+<li><b>Median-split, excluded</b> (approximation method) &mdash; split the data into halves and drop the middle value when <i>n</i> is odd; each quartile is the median of its half.</li>
+<li><b>Median-split, included</b> (Tukey hinge) &mdash; the median goes into <i>both</i> halves when <i>n</i> is odd.</li>
 </ul>
-<b>Careful with the names:</b> Excel&rsquo;s QUARTILE.<b>EXC</b> and QUARTILE.<b>INC</b> are <i>both</i> interpolation formulas &mdash; &ldquo;EXC/exclusive&rdquo; does <i>not</i> mean the exclude-the-median method. Each tool&rsquo;s method-consistent value is accepted as correct.</div>
+<b>Using Technology</b>
+<div style="margin:3px 0">TI-83/84 Plus, Hawkes, and Desmos use <b>median-split, excluded</b>; Rguroo and R&rsquo;s fivenum() and boxplot() use the <b>Tukey hinge</b>; other technologies use <b>interpolation</b> methods (Excel QUARTILE.EXC and QUARTILE.INC, Minitab, SPSS, R&rsquo;s quantile()).</div>
+<b>Careful with the names:</b> Excel&rsquo;s QUARTILE.<b>EXC</b> and QUARTILE.<b>INC</b> are <i>both</i> interpolation formulas &mdash; &ldquo;EXC/exclusive&rdquo; does <i>not</i> mean the <b>median-split, excluded</b> method. Each tool&rsquo;s method-consistent value is accepted as correct.</div>
 </div>
 ```
 
