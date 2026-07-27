@@ -42,7 +42,7 @@ cannot disagree between tools.
 | Column | What goes in it |
 |---|---|
 | `slug` | `ex_6_2_10b` |
-| `function` | `normal`, `norminv`, `binomial`, `poisson`, `hypergeometric` |
+| `function` | `normal`, `norminv`, `binomial`, `poisson`, `hypergeometric`, the counting and confidence-interval families — run `--functions` for the full list |
 | `region` | `lt` `le` `gt` `ge` `eq` `between` `outside` — **as the lesson writes it** |
 | `profile` | normal only: `z` `x` `xbar` `phat` `cc` (affects note wording only) |
 | `params` | `key=value;key=value` |
@@ -66,6 +66,25 @@ a complement — `1 - pnorm(-1.37)`, never the bare `pnorm`. That mistake shippe
 | binomial | `dbinom(x, n, p)` / `pbinom(x, n, p)` | |
 | poisson | `dpois(x, lambda=m)` / `ppois(x, lambda=m)` | keyword `lambda=` is the house style |
 | hypergeometric | `dhyper(x, k, N-k, n)` / `phyper(...)` | see the trap below |
+| combination / factorial | `choose(n, r)` / `factorial(n)` | a permutation is written `n!/(n-r)!` — R has no `nPr` |
+| `invt` | `qt(area, df)` | `lower.tail=FALSE` for a right tail |
+| `moe` | `qnorm(1-(1-c)/2) * sigma/sqrt(n)` | `qt(..., n-1)` when `s=` is given instead |
+| `meanci` | `xbar -/+ <the moe expression>` | `side=lower\|upper` |
+| `propmoe` | `qnorm(1-(1-c)/2) * sqrt(p*(1-p)/n)` | |
+| `pointest` | `x/n` | |
+| `minn` / `minnmean` | `ceiling(...)` | rounding up is part of the answer |
+| `chisqcrit` | `qchisq(area, df, lower.tail=FALSE)` | |
+| `varci` | `(n-1)*s2/qchisq(tail, n-1, lower.tail=FALSE)` | wrapped in `sqrt()` when `sd=yes` |
+
+**Confidence intervals (chapter 8).** R has no `CONFIDENCE.NORM`/`CONFIDENCE.T`, so a
+margin of error is written out as *critical value × standard error* — which is the
+expression the lesson itself shows. Two things follow from that:
+
+- `qnorm`, `qt` and `qchisq` all take the area to the **left** by default. The book states
+  chi-square critical values as the area to the **right**, so those carry
+  `lower.tail=FALSE` rather than being rewritten as `1 - area`: the number in the command
+  then matches the number in the lesson.
+- A `varci` interval is asymmetric — **one spec row per endpoint**, not one per interval.
 
 **Two traps the generator handles:**
 
