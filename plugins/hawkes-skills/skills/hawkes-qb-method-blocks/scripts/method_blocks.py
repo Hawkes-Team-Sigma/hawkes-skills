@@ -85,26 +85,32 @@ def table_highlight(zstr, both_tails=True):
     s += "%s{background:%s !important;font-weight:700;color:#1e5631;}" % (cells, yel)
     return s + "</style>"
 
-# ---------------------------------------------------------- checkbox collapse
-def collapsible(suf, label, content):
-    """qbcoll checkbox collapsible (proven on the student screen at top level)."""
-    C = "qbx-coll-" + suf
-    css = ("<style>"
-     + ".%s{float:none !important;clear:both !important;width:auto !important;display:block !important;margin:10px 0 !important;padding:0 !important;position:static !important;}" % C
-     + '.%s input[type="checkbox"]{display:none !important;}' % C
-     + ".%s label.qbx-toggle{display:inline-block !important;padding:4px 0 !important;color:#1f6fb2 !important;font-weight:600 !important;font-size:14px !important;cursor:pointer !important;user-select:none !important;}" % C
-     + ".%s label.qbx-toggle:hover{text-decoration:underline !important;}" % C
-     + ".%s .qbx-body{display:none !important;}" % C
-     + '.%s input[type="checkbox"]:checked ~ .qbx-body{display:block !important;}' % C
-     + ".%s .qbx-ico-open{display:none;}" % C
-     + '.%s input[type="checkbox"]:checked ~ label.qbx-toggle .qbx-ico-closed{display:none;}' % C
-     + '.%s input[type="checkbox"]:checked ~ label.qbx-toggle .qbx-ico-open{display:inline;}' % C
-     + "@media print{.%s label.qbx-toggle{display:none !important;}.%s .qbx-body{display:block !important;}}" % (C, C)
-     + "</style>")
-    html = ('<div class="%s"><input id="%s_check" type="checkbox" />' % (C, C)
-     + '<label class="qbx-toggle" for="%s_check"><span class="qbx-ico-closed">&#9654;</span><span class="qbx-ico-open">&#9660;</span> %s</label>' % (C, label)
-     + '<div class="qbx-body">%s</div></div>' % content)
-    return css + html
+# ---------------------------------------------------------------- reveal
+def collapsible(suf=None, label="Show more", content=""):
+    """A tutor-field reveal, built on native <details>/<summary>.
+
+    ZERO CSS: no <style> block, no class names, no !important, no @media print.
+    Engineering's guardrails G1-G8 govern *inline CSS*; a built-in HTML element
+    is outside them entirely -- nothing to collide with during the Bootstrap
+    4->5 migration, nothing a future server-side sanitizer could strip, and no
+    style block that could leak into a Word document as visible text.
+
+    Verified on the live student view 2026-07-27 (BEG 3e 3.2.PCN2): <details>
+    renders and works for students. The old house note that it was "STRIPPED"
+    referred to the EXPORT pipeline, not the renderer.
+
+    TUTOR FIELDS ONLY -- solution / stepByStep / hint / explainError. <details>
+    does not survive Word export and prints collapsed, which is exactly why it
+    is safe here (those fields never print or export) and unusable in a stem.
+
+    This replaces the old qbcoll checkbox pattern (15 lines of scoped CSS with
+    ~10 !important declarations). Use the radio widget in solm_widget.py only
+    when you need real one-of-N TABS; <details> cannot do that.
+
+    `suf` is accepted and ignored -- kept so existing callers don't break. There
+    are no ids or class names left to make unique.
+    """
+    return "<details><summary>%s</summary>%s</details>" % (label, content)
 
 # ------------------------------------------------------------- assembly
 def method_section(method, table_inner=None, tech_inner=None, layout="collapsibles", suf="m"):
