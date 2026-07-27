@@ -75,21 +75,21 @@ def scard(header, bg, setup, rows):
 
 def _solm_css(S, keys):
     c = "<style>"
-    c += ".mp-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
-    c += '.mp-%s input[type="radio"]{display:none !important;}' % S
-    c += ".mp-%s .bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
-    c += ".mp-%s .bar-%s .lbl{font-weight:700;font-size:12px;color:#5b6b7b;margin-right:2px;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
-    c += ".mp-%s .bar-%s .grp{font-weight:700;font-size:12px;color:#5b6b7b;margin:0 2px 0 8px;padding-left:10px;border-left:1px solid #cdd6df;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
-    c += ".mp-%s .bar-%s label{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}" % (S, S)
-    c += ".mp-%s .bar-%s label:hover{background:#eef3f8;}" % (S, S)
+    c += ".qbx-w-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
+    c += '.qbx-w-%s input[type="radio"]{display:none !important;}' % S
+    c += ".qbx-w-%s .qbx-bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
+    c += ".qbx-w-%s .qbx-bar-%s .qbx-lbl{font-weight:700;font-size:12px;color:#5b6b7b;margin-right:2px;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
+    c += ".qbx-w-%s .qbx-bar-%s .qbx-grp{font-weight:700;font-size:12px;color:#5b6b7b;margin:0 2px 0 8px;padding-left:10px;border-left:1px solid #cdd6df;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
+    c += ".qbx-w-%s .qbx-bar-%s label{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}" % (S, S)
+    c += ".qbx-w-%s .qbx-bar-%s label:hover{background:#eef3f8;}" % (S, S)
     for k in keys:
-        c += ".mp-%s input.r-%s-%s:checked ~ .bar-%s label.l-%s-%s{background:#1f6fb2;color:#fff;border-color:#1f6fb2;}" % (S, S, k, S, S, k)
-    c += ".mp-%s .pan-%s{display:none !important;padding:14px 16px;}" % (S, S)
+        c += ".qbx-w-%s input.qbx-r-%s-%s:checked ~ .qbx-bar-%s label.qbx-l-%s-%s{background:#1f6fb2;color:#fff;border-color:#1f6fb2;}" % (S, S, k, S, S, k)
+    c += ".qbx-w-%s .qbx-pan-%s{display:none !important;padding:14px 16px;}" % (S, S)
     for k in keys:
-        c += ".mp-%s input.r-%s-%s:checked ~ .pans-%s .p-%s-%s{display:block !important;}" % (S, S, k, S, S, k)
-    c += ".mp-%s .ph-%s{display:none;}" % (S, S)
-    c += ("@media print{.mp-%s .pan-%s{display:block !important;}.mp-%s .bar-%s{display:none !important;}"
-          ".mp-%s .ph-%s{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}" % (S, S, S, S, S, S))
+        c += ".qbx-w-%s input.qbx-r-%s-%s:checked ~ .qbx-pans-%s .qbx-p-%s-%s{display:block !important;}" % (S, S, k, S, S, k)
+    c += ".qbx-w-%s .qbx-ph-%s{display:none;}" % (S, S)
+    c += ("@media print{.qbx-w-%s .qbx-pan-%s{display:block !important;}.qbx-w-%s .qbx-bar-%s{display:none !important;}"
+          ".qbx-w-%s .qbx-ph-%s{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}" % (S, S, S, S, S, S))
     return c + "</style>"
 
 
@@ -106,16 +106,16 @@ def solm_tech_only(suf, title, tools):
     S = suf
     keys = [k for k, _ in tools]
     css = _solm_css(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="r-%s-%s" id="mp-%s-%s"%s>'
+    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
                      % (S, S, k, S, k, " checked" if k == keys[0] else "") for k in keys)
-    bar = '<div class="bar-%s"><span class="lbl">Technology Instructions:</span>' % S
+    bar = '<div class="qbx-bar-%s"><span class="qbx-lbl">Technology Instructions:</span>' % S
     for k, _ in tools:
-        bar += '<label class="l-%s-%s" for="mp-%s-%s">%s</label>' % (S, k, S, k, TOOL_LABEL[k])
+        bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, TOOL_LABEL[k])
     bar += "</div>"
     pans = ""
     for k, card in tools:
-        pans += '<div class="pan-%s p-%s-%s"><span class="ph-%s">%s</span>%s</div>' % (S, S, k, S, TOOL_LABEL[k], card)
-    return css + '<div class="mp-%s">%s%s%s<div class="pans-%s">%s</div></div>' % (
+        pans += '<div class="qbx-pan-%s qbx-p-%s-%s"><span class="qbx-ph-%s">%s</span>%s</div>' % (S, S, k, S, TOOL_LABEL[k], card)
+    return css + '<div class="qbx-w-%s">%s%s%s<div class="qbx-pans-%s">%s</div></div>' % (
         S, _title_bar(title), inputs, bar, S, pans)
 
 
@@ -125,16 +125,16 @@ def solm(suf, title, table_inner, tools):
     S = suf
     keys = ["table"] + [k for k, _ in tools]
     css = _solm_css(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="r-%s-%s" id="mp-%s-%s"%s>'
+    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
                      % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
-    bar = ('<div class="bar-%s"><span class="lbl">Show:</span>'
-           '<label class="l-%s-table" for="mp-%s-table">Table</label>'
-           '<span class="grp">Technology Instructions:</span>' % (S, S, S))
+    bar = ('<div class="qbx-bar-%s"><span class="qbx-lbl">Show:</span>'
+           '<label class="qbx-l-%s-table" for="qbx-%s-table">Table</label>'
+           '<span class="qbx-grp">Technology Instructions:</span>' % (S, S, S))
     for k, _ in tools:
-        bar += '<label class="l-%s-%s" for="mp-%s-%s">%s</label>' % (S, k, S, k, TOOL_LABEL[k])
+        bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, TOOL_LABEL[k])
     bar += "</div>"
-    pans = '<div class="pan-%s p-%s-table"><span class="ph-%s">Table</span>%s</div>' % (S, S, S, table_inner)
+    pans = '<div class="qbx-pan-%s qbx-p-%s-table"><span class="qbx-ph-%s">Table</span>%s</div>' % (S, S, S, table_inner)
     for k, card in tools:
-        pans += '<div class="pan-%s p-%s-%s"><span class="ph-%s">%s</span>%s</div>' % (S, S, k, S, TOOL_LABEL[k], card)
-    return css + '<div class="mp-%s">%s%s%s<div class="pans-%s">%s</div></div>' % (
+        pans += '<div class="qbx-pan-%s qbx-p-%s-%s"><span class="qbx-ph-%s">%s</span>%s</div>' % (S, S, k, S, TOOL_LABEL[k], card)
+    return css + '<div class="qbx-w-%s">%s%s%s<div class="qbx-pans-%s">%s</div></div>' % (
         S, _title_bar(title), inputs, bar, S, pans)

@@ -52,13 +52,13 @@ def tech_cards(rows):
     return "".join(out)
 
 # ----------------------------------------------------------- standard table
-ZTSTYLE = ("<style>.ztcap{display:block;font-size:11px;color:#64748b;margin:6px 0 3px;font-family:'Segoe UI',Arial,sans-serif;}"
- ".ztwrap{max-height:260px;overflow:auto;border:1px solid #d0d7de;border-radius:6px;display:inline-block;max-width:100%;margin-bottom:4px;}"
- "table.zt{border-collapse:collapse;font-size:12px;font-family:Consolas,monospace;}"
- "table.zt th,table.zt td{border:1px solid #e6e9ee;padding:3px 8px;text-align:center;white-space:nowrap;}"
- "table.zt thead th{position:sticky;top:0;background:#eef2f6;z-index:2;}"
- "table.zt tbody th{position:sticky;left:0;background:#eef2f6;font-weight:600;}"
- "@media print{.ztwrap{max-height:none !important;overflow:visible !important;}}</style>")
+ZTSTYLE = ("<style>.qbx-ztcap{display:block;font-size:11px;color:#64748b;margin:6px 0 3px;font-family:'Segoe UI',Arial,sans-serif;}"
+ ".qbx-ztwrap{max-height:260px;overflow:auto;border:1px solid #d0d7de;border-radius:6px;display:inline-block;max-width:100%;margin-bottom:4px;}"
+ "table.qbx-zt{border-collapse:collapse;font-size:12px;font-family:Consolas,monospace;}"
+ "table.qbx-zt th,table.qbx-zt td{border:1px solid #e6e9ee;padding:3px 8px;text-align:center;white-space:nowrap;}"
+ "table.qbx-zt thead th{position:sticky;top:0;background:#eef2f6;z-index:2;}"
+ "table.qbx-zt tbody th{position:sticky;left:0;background:#eef2f6;font-weight:600;}"
+ "@media print{.qbx-ztwrap{max-height:none !important;overflow:visible !important;}}</style>")
 def normal_table():
     """Static scrollable cumulative standard-normal table (z = -3.4..3.4)."""
     head = '<th scope="col">z</th>' + ''.join('<th scope="col">.0%d</th>' % c for c in range(10))
@@ -68,42 +68,42 @@ def normal_table():
         cells = ''.join('<td>%.4f</td>' % _N.cdf(R + (c / 100.0 if R >= 0 else -c / 100.0)) for c in range(10))
         lab = ('&#8722;%.1f' % abs(R)) if R < 0 else ('%.1f' % R)
         rows += '<tr><th scope="row">%s</th>%s</tr>' % (lab, cells)
-    return ('<span class="ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
-            '<div class="ztwrap"><table class="zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
+    return ('<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
+            '<div class="qbx-ztwrap"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
 def table_highlight(zstr, both_tails=True):
-    """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .zthl.
+    """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .qbx-zthl.
     both_tails=True highlights -z and +z rows (area-between style); False = +z only."""
     r = round(float(zstr[:3]) * 10); c = int(zstr[3]); col = c + 2
     rp, rn = r + 35, -r + 35
     teal, yel = "#cfe6ec", "#fff2a6"
-    s = "<style>" + ".zthl .zt thead th:nth-child(%d){background:%s !important;}" % (col, teal)
-    s += ".zthl .zt tbody td:nth-child(%d){background:%s !important;}" % (col, teal)
+    s = "<style>" + ".qbx-zthl .qbx-zt thead th:nth-child(%d){background:%s !important;}" % (col, teal)
+    s += ".qbx-zthl .qbx-zt tbody td:nth-child(%d){background:%s !important;}" % (col, teal)
     rowset = [rp, rn] if both_tails else [rp]
     for rr in rowset:
-        s += ".zthl .zt tbody tr:nth-child(%d) th,.zthl .zt tbody tr:nth-child(%d) td{background:%s !important;}" % (rr, rr, teal)
-    cells = ",".join(".zthl .zt tbody tr:nth-child(%d) td:nth-child(%d)" % (rr, col) for rr in rowset)
+        s += ".qbx-zthl .qbx-zt tbody tr:nth-child(%d) th,.qbx-zthl .qbx-zt tbody tr:nth-child(%d) td{background:%s !important;}" % (rr, rr, teal)
+    cells = ",".join(".qbx-zthl .qbx-zt tbody tr:nth-child(%d) td:nth-child(%d)" % (rr, col) for rr in rowset)
     s += "%s{background:%s !important;font-weight:700;color:#1e5631;}" % (cells, yel)
     return s + "</style>"
 
 # ---------------------------------------------------------- checkbox collapse
 def collapsible(suf, label, content):
     """qbcoll checkbox collapsible (proven on the student screen at top level)."""
-    C = "qbcoll_" + suf
+    C = "qbx-coll-" + suf
     css = ("<style>"
      + ".%s{float:none !important;clear:both !important;width:auto !important;display:block !important;margin:10px 0 !important;padding:0 !important;position:static !important;}" % C
      + '.%s input[type="checkbox"]{display:none !important;}' % C
-     + ".%s label.collapse-label{display:inline-block !important;padding:4px 0 !important;color:#1f6fb2 !important;font-weight:600 !important;font-size:14px !important;cursor:pointer !important;user-select:none !important;}" % C
-     + ".%s label.collapse-label:hover{text-decoration:underline !important;}" % C
-     + ".%s .collapse-content{display:none !important;}" % C
-     + '.%s input[type="checkbox"]:checked ~ .collapse-content{display:block !important;}' % C
-     + ".%s .icon-expanded{display:none;}" % C
-     + '.%s input[type="checkbox"]:checked ~ label.collapse-label .icon-collapsed{display:none;}' % C
-     + '.%s input[type="checkbox"]:checked ~ label.collapse-label .icon-expanded{display:inline;}' % C
-     + "@media print{.%s label.collapse-label{display:none !important;}.%s .collapse-content{display:block !important;}}" % (C, C)
+     + ".%s label.qbx-toggle{display:inline-block !important;padding:4px 0 !important;color:#1f6fb2 !important;font-weight:600 !important;font-size:14px !important;cursor:pointer !important;user-select:none !important;}" % C
+     + ".%s label.qbx-toggle:hover{text-decoration:underline !important;}" % C
+     + ".%s .qbx-body{display:none !important;}" % C
+     + '.%s input[type="checkbox"]:checked ~ .qbx-body{display:block !important;}' % C
+     + ".%s .qbx-ico-open{display:none;}" % C
+     + '.%s input[type="checkbox"]:checked ~ label.qbx-toggle .qbx-ico-closed{display:none;}' % C
+     + '.%s input[type="checkbox"]:checked ~ label.qbx-toggle .qbx-ico-open{display:inline;}' % C
+     + "@media print{.%s label.qbx-toggle{display:none !important;}.%s .qbx-body{display:block !important;}}" % (C, C)
      + "</style>")
     html = ('<div class="%s"><input id="%s_check" type="checkbox" />' % (C, C)
-     + '<label class="collapse-label" for="%s_check"><span class="icon-collapsed">&#9654;</span><span class="icon-expanded">&#9660;</span> %s</label>' % (C, label)
-     + '<div class="collapse-content">%s</div></div>' % content)
+     + '<label class="qbx-toggle" for="%s_check"><span class="qbx-ico-closed">&#9654;</span><span class="qbx-ico-open">&#9660;</span> %s</label>' % (C, label)
+     + '<div class="qbx-body">%s</div></div>' % content)
     return css + html
 
 # ------------------------------------------------------------- assembly
@@ -126,20 +126,20 @@ def _radio_tabs(S, table_inner, tech_inner):
     editor; confirm on the live student screen. Put the table DIRECTLY in the
     Table tab -- do NOT nest a collapsible here."""
     css = ("<style>"
-     + '.mt-%s{display:block !important;float:none !important;clear:both !important;width:auto !important;position:static !important;margin:14px 0 !important;padding:0 !important;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;}' % S
-     + '.mt-%s input[type="radio"]{display:none !important;}' % S
-     + '.mt-%s .bar-%s{display:flex;background:#f2f5f8;border-bottom:1px solid #d7dee6;}' % (S, S)
-     + '.mt-%s .bar-%s label{flex:1;text-align:center;padding:10px 14px;font-weight:600;font-size:14px;color:#5b6b7b;cursor:pointer;user-select:none;border-bottom:3px solid transparent;}' % (S, S)
-     + '.mt-%s input.rt-%s:checked ~ .bar-%s label.lt-%s,.mt-%s input.rx-%s:checked ~ .bar-%s label.lx-%s{color:#1f6fb2;background:#fff;border-bottom-color:#1f6fb2;}' % (S, S, S, S, S, S, S, S)
-     + '.mt-%s .pan-%s{display:none !important;padding:14px 16px;}' % (S, S)
-     + '.mt-%s input.rt-%s:checked ~ .pans-%s .pt-%s{display:block !important;}' % (S, S, S, S)
-     + '.mt-%s input.rx-%s:checked ~ .pans-%s .px-%s{display:block !important;}' % (S, S, S, S)
-     + '@media print{.mt-%s .pan-%s{display:block !important;}.mt-%s .bar-%s{display:none !important;}}' % (S, S, S, S)
+     + '.qbx-mt-%s{display:block !important;float:none !important;clear:both !important;width:auto !important;position:static !important;margin:14px 0 !important;padding:0 !important;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;}' % S
+     + '.qbx-mt-%s input[type="radio"]{display:none !important;}' % S
+     + '.qbx-mt-%s .qbx-bar-%s{display:flex;background:#f2f5f8;border-bottom:1px solid #d7dee6;}' % (S, S)
+     + '.qbx-mt-%s .qbx-bar-%s label{flex:1;text-align:center;padding:10px 14px;font-weight:600;font-size:14px;color:#5b6b7b;cursor:pointer;user-select:none;border-bottom:3px solid transparent;}' % (S, S)
+     + '.qbx-mt-%s input.qbx-rt-%s:checked ~ .qbx-bar-%s label.qbx-lt-%s,.qbx-mt-%s input.qbx-rx-%s:checked ~ .qbx-bar-%s label.qbx-lx-%s{color:#1f6fb2;background:#fff;border-bottom-color:#1f6fb2;}' % (S, S, S, S, S, S, S, S)
+     + '.qbx-mt-%s .qbx-pan-%s{display:none !important;padding:14px 16px;}' % (S, S)
+     + '.qbx-mt-%s input.qbx-rt-%s:checked ~ .qbx-pans-%s .qbx-pt-%s{display:block !important;}' % (S, S, S, S)
+     + '.qbx-mt-%s input.qbx-rx-%s:checked ~ .qbx-pans-%s .qbx-px-%s{display:block !important;}' % (S, S, S, S)
+     + '@media print{.qbx-mt-%s .qbx-pan-%s{display:block !important;}.qbx-mt-%s .qbx-bar-%s{display:none !important;}}' % (S, S, S, S)
      + "</style>")
-    html = ('<div class="mt-%s"><input type="radio" name="%s" class="rt-%s" id="%s_t" checked><input type="radio" name="%s" class="rx-%s" id="%s_x">' % (S, S, S, S, S, S, S)
-     + '<div class="bar-%s"><label class="lt-%s" for="%s_t">Table</label><label class="lx-%s" for="%s_x">External technology software</label></div>' % (S, S, S, S, S)
-     + '<div class="pans-%s"><div class="pan-%s pt-%s" id="%s_pt">%s</div>' % (S, S, S, S, table_inner)
-     + '<div class="pan-%s px-%s" id="%s_px">%s</div></div></div>' % (S, S, S, tech_inner))
+    html = ('<div class="qbx-mt-%s"><input type="radio" name="%s" class="qbx-rt-%s" id="%s_t" checked><input type="radio" name="%s" class="qbx-rx-%s" id="%s_x">' % (S, S, S, S, S, S, S)
+     + '<div class="qbx-bar-%s"><label class="qbx-lt-%s" for="%s_t">Table</label><label class="qbx-lx-%s" for="%s_x">External technology software</label></div>' % (S, S, S, S, S)
+     + '<div class="qbx-pans-%s"><div class="qbx-pan-%s qbx-pt-%s" id="%s_pt">%s</div>' % (S, S, S, S, table_inner)
+     + '<div class="qbx-pan-%s qbx-px-%s" id="%s_px">%s</div></div></div>' % (S, S, S, tech_inner))
     return css + html
 
 # ============================================================================
@@ -234,30 +234,30 @@ def _menucard(bg, header, chips, desc, footer):
 
 def _tabcss(S, keys):
     c = "<style>"
-    c += ".mp-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
-    c += '.mp-%s input[type="radio"]{display:none !important;}' % S
-    c += ".mp-%s .bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
-    c += ".mp-%s .bar-%s .lbl{font-weight:700;font-size:12px;color:#5b6b7b;margin-right:2px;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
-    c += ".mp-%s .bar-%s label{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}" % (S, S)
-    c += ".mp-%s .bar-%s label:hover{background:#eef3f8;}" % (S, S)
+    c += ".qbx-w-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
+    c += '.qbx-w-%s input[type="radio"]{display:none !important;}' % S
+    c += ".qbx-w-%s .qbx-bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
+    c += ".qbx-w-%s .qbx-bar-%s .qbx-lbl{font-weight:700;font-size:12px;color:#5b6b7b;margin-right:2px;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
+    c += ".qbx-w-%s .qbx-bar-%s label{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}" % (S, S)
+    c += ".qbx-w-%s .qbx-bar-%s label:hover{background:#eef3f8;}" % (S, S)
     for k in keys:
-        c += ".mp-%s input.r-%s-%s:checked ~ .bar-%s label.l-%s-%s{background:#1f6fb2;color:#fff;border-color:#1f6fb2;}" % (S, S, k, S, S, k)
-    c += ".mp-%s .bar-%s .grp{font-weight:700;font-size:12px;color:#5b6b7b;margin:0 2px 0 8px;padding-left:10px;border-left:1px solid #cdd6df;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
-    c += ".mp-%s .pan-%s{display:none !important;padding:14px 16px;}" % (S, S)
+        c += ".qbx-w-%s input.qbx-r-%s-%s:checked ~ .qbx-bar-%s label.qbx-l-%s-%s{background:#1f6fb2;color:#fff;border-color:#1f6fb2;}" % (S, S, k, S, S, k)
+    c += ".qbx-w-%s .qbx-bar-%s .qbx-grp{font-weight:700;font-size:12px;color:#5b6b7b;margin:0 2px 0 8px;padding-left:10px;border-left:1px solid #cdd6df;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
+    c += ".qbx-w-%s .qbx-pan-%s{display:none !important;padding:14px 16px;}" % (S, S)
     for k in keys:
-        c += ".mp-%s input.r-%s-%s:checked ~ .pans-%s .p-%s-%s{display:block !important;}" % (S, S, k, S, S, k)
-    c += ".mp-%s .ph-%s{display:none;}" % (S, S)
-    c += "@media print{.mp-%s .pan-%s{display:block !important;border-top:1px solid #eef1f4;}.mp-%s .bar-%s{display:none !important;}.mp-%s .ph-%s{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}" % (S, S, S, S, S, S)
+        c += ".qbx-w-%s input.qbx-r-%s-%s:checked ~ .qbx-pans-%s .qbx-p-%s-%s{display:block !important;}" % (S, S, k, S, S, k)
+    c += ".qbx-w-%s .qbx-ph-%s{display:none;}" % (S, S)
+    c += "@media print{.qbx-w-%s .qbx-pan-%s{display:block !important;border-top:1px solid #eef1f4;}.qbx-w-%s .qbx-bar-%s{display:none !important;}.qbx-w-%s .qbx-ph-%s{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}" % (S, S, S, S, S, S)
     return c + "</style>"
 
 def build_table_tab(highlight_var, table_html, readoff):
     """Table-tab inner: per-iteration highlight <style> ref + scoped table + read-off.
     highlight_var: a variable ref whose column holds table_highlight(...) (Solution
-    only). table_html: the <table class="zt">...</table> from normal_table().
+    only). table_html: the <table class="qbx-zt">...</table> from normal_table().
     readoff: the 'find the area ... read off z' sentence."""
-    return (highlight_var + '<div class="zthl">'
-            '<span class="ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
-            '<div class="ztwrap">' + table_html + "</div></div><br />\n" + readoff)
+    return (highlight_var + '<div class="qbx-zthl">'
+            '<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
+            '<div class="qbx-ztwrap">' + table_html + "</div></div><br />\n" + readoff)
 
 def tech_tabs(suf, op, table_inner, vals, title=None):
     """The 9-tool Table + Technology Instructions tab widget (BEG 4e 6.2.28 house
@@ -272,21 +272,21 @@ def tech_tabs(suf, op, table_inner, vals, title=None):
     res = vals["res"]
     keys = ["table"] + [t[0] for t in spec["syntax"]] + [m[0] for m in spec["menus"]]
     css = _tabcss(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="r-%s-%s" id="mp-%s-%s"%s>'
+    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
                      % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
-    bar = '<div class="bar-%s"><span class="lbl">Show:</span><label class="l-%s-table" for="mp-%s-table">Table</label><span class="grp">Technology Instructions:</span>' % (S, S, S)
+    bar = '<div class="qbx-bar-%s"><span class="qbx-lbl">Show:</span><label class="qbx-l-%s-table" for="qbx-%s-table">Table</label><span class="qbx-grp">Technology Instructions:</span>' % (S, S, S)
     for k in keys[1:]:
-        bar += '<label class="l-%s-%s" for="mp-%s-%s">%s</label>' % (S, k, S, k, _LABELS[k])
+        bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, _LABELS[k])
     bar += "</div>"
-    pans = '<div class="pan-%s p-%s-table"><span class="ph-%s">Table</span>%s</div>' % (S, S, S, table_inner)
+    pans = '<div class="qbx-pan-%s qbx-p-%s-table"><span class="qbx-ph-%s">Table</span>%s</div>' % (S, S, S, table_inner)
     for k, header, bg, fn, args in spec["syntax"]:
-        pans += '<div class="pan-%s p-%s-%s"><span class="ph-%s">%s</span>%s</div>' % (
+        pans += '<div class="qbx-pan-%s qbx-p-%s-%s"><span class="qbx-ph-%s">%s</span>%s</div>' % (
             S, S, k, S, _LABELS[k], _syncard(bg, header, fn, args.format(**vals), res, spec["footer"].format(**vals)))
     for k, header, bg, chips, desc in spec["menus"]:
-        pans += '<div class="pan-%s p-%s-%s"><span class="ph-%s">%s</span>%s</div>' % (
+        pans += '<div class="qbx-pan-%s qbx-p-%s-%s"><span class="qbx-ph-%s">%s</span>%s</div>' % (
             S, S, k, S, _LABELS[k], _menucard(bg, header, chips, desc.format(**vals), spec["footer"].format(**vals)))
     head = '<div style="background:#1f4e78;color:#fff;font-weight:600;padding:8px 14px;border-top-left-radius:10px;border-top-right-radius:10px;">%s</div>' % title
-    return css + '<div class="mp-%s">%s%s%s<div class="pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
+    return css + '<div class="qbx-w-%s">%s%s%s<div class="qbx-pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
 
 
 # ============================================================================

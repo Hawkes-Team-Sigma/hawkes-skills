@@ -70,21 +70,21 @@ def build_tech_steps(suf, tail, table_inner, refs, title="Find the Area"):
     S = suf
     keys = ["table"] + TOOLKEYS
     css = mb._tabcss(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="r-%s-%s" id="mp-%s-%s"%s>'
+    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
                      % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
-    bar = ('<div class="bar-%s"><span class="lbl">Show:</span>'
-           '<label class="l-%s-table" for="mp-%s-table">Table</label>'
-           '<span class="grp">Technology Instructions:</span>' % (S, S, S))
+    bar = ('<div class="qbx-bar-%s"><span class="qbx-lbl">Show:</span>'
+           '<label class="qbx-l-%s-table" for="qbx-%s-table">Table</label>'
+           '<span class="qbx-grp">Technology Instructions:</span>' % (S, S, S))
     for k in TOOLKEYS:
-        bar += '<label class="l-%s-%s" for="mp-%s-%s">%s</label>' % (S, k, S, k, mb._LABELS[k])
+        bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, mb._LABELS[k])
     bar += "</div>"
-    pans = '<div class="pan-%s p-%s-table"><span class="ph-%s">Table</span>%s</div>' % (S, S, S, table_inner)
+    pans = '<div class="qbx-pan-%s qbx-p-%s-table"><span class="qbx-ph-%s">Table</span>%s</div>' % (S, S, S, table_inner)
     for k in TOOLKEYS:
-        pans += '<div class="pan-%s p-%s-%s"><span class="ph-%s">%s</span>%s</div>' % (
+        pans += '<div class="qbx-pan-%s qbx-p-%s-%s"><span class="qbx-ph-%s">%s</span>%s</div>' % (
             S, S, k, S, mb._LABELS[k], _stepcard(k, tail, refs))
     head = ('<div style="background:#1f4e78;color:#fff;font-weight:600;padding:8px 14px;'
             'border-top-left-radius:10px;border-top-right-radius:10px;">%s</div>' % title)
-    return css + '<div class="mp-%s">%s%s%s<div class="pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
+    return css + '<div class="qbx-w-%s">%s%s%s<div class="qbx-pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
 
 STEP['between'] = {
  'ti': ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">normalcdf(</code>.' % C,
