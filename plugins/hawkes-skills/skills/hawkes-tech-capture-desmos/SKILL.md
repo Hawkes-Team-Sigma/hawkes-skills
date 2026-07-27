@@ -19,9 +19,31 @@ Playwright driving the real Desmos UI with a synthetic cursor). This skill produ
 Desmos is the one tool whose output is a **video, not a screenshot** — since 2026-07-23 the
 panel carries an autoplaying `data:video/mp4` of the calculator being used.
 
+## Video or screenshot? Ask what is hidden
+
+**A video exists to show a MENU CLICK.** Desmos hides things — the Inference menu, the
+Cumulative Probability dropdown, the region selector — and a still frame cannot show a
+reader where those live or that they were used at all. That is what the recording is for.
+
+**If the example is only typing, take a screenshot.** Nothing is concealed in
+`tdist(19).inversecdf(0.99)*15.86/sqrt(20)`; the expression is the whole method and it is
+visible in one frame. A recording of it costs minutes a run and shows the reader nothing
+extra.
+
+```
+python desmos_live_shots.py desmos_live_ch08.csv --headed --stills
+```
+
+`--stills` types the expression and takes one screenshot: no frame capture, no GIF, no
+conversion step. Chapter 8 is entirely typed expressions and uses it. Chapters 6 and 7
+stay video, and so should anything that reaches for a menu.
+
+Decide this per chapter, before recording — re-recording is the expensive mistake.
+
 ## Scope: normal curves
 
-`make_desmos_csv.py` covers `normal` and `norminv` — the shaded bell curves of ch6/ch7.
+`make_desmos_csv.py` covers `normal` and `norminv` — the shaded bell curves of ch6/ch7,
+and (from ch8) `invt` plus the arithmetic families.
 
 **Discrete distributions and the ch3/ch5.1 data examples are still hand-authored.** Those are
 typed as list expressions (`X=[5,6,8,10]`, `total(X*P)`, `binomialdist(...)`) rather than a
