@@ -44,7 +44,7 @@ One spec row per example. Columns:
 | Column | What goes in it |
 |---|---|
 | `slug` | `ex_6_2_10b` — `ex_<chapter>_<section>_<item>[letter]`, lowercase |
-| `function` | `normal`, `norminv`, `binomial`, `poisson`, `hypergeometric` |
+| `function` | `normal`, `norminv`, `binomial`, `poisson`, `hypergeometric`, the counting and confidence-interval families — see the function table below |
 | `region` | `lt` `le` `gt` `ge` `eq` `between` `outside` — **as the lesson writes it** |
 | `profile` | normal only: `z` `x` `xbar` `phat` `cc` (blank = inferred) |
 | `params` | `key=value;key=value` — see the function table below |
@@ -85,6 +85,15 @@ with no region shipped every right tail as its complement, and Example 6.2.10b w
 | `permutation` | `n`, `r` (+ optional `favorable`) | none |
 | `factorial` | `n` (+ optional `favorable`) | none |
 | `special_permutation` | `n`, `groups=1\|4\|2\|2` | none |
+| `invt` | `area`, `df` | `left right two between conf` |
+| `moe` | `c`, `n`, and exactly one of `sigma=` (z) or `s=` (t) | none |
+| `meanci` | `xbar`, `c`, `side=lower\|upper`, one of `E=` / `sigma=` / `s=` (+ `n=` unless `E=`) | none |
+| `propmoe` | `c`, `p`, `n` | none |
+| `pointest` | `x`, `n` | none |
+| `minn` | `p`, `c`, `E` — proportion, ROUNDUP | none |
+| `minnmean` | `sigma`, `c`, `E` — mean, ROUNDUP | none |
+| `chisqcrit` | `area` (to the **right**), `df` | none |
+| `varci` | `n`, `c`, `side=lower\|upper`, one of `s2=` or `s=`; add `sd=yes` for a std-dev interval | none |
 
 **Counting (chapter 4).** A count has no region. Add `favorable=1` to turn it into a
 probability — `=B3/PERMUT(B1,B2)` — which is how 4.4.5 and 4.4.6 are stated.
@@ -92,6 +101,15 @@ probability — `=B3/PERMUT(B1,B2)` — which is how 4.4.5 and 4.4.6 are stated.
 (`=FACT(B1)/(FACT(1)*FACT(4)*FACT(2)*FACT(2))`), because a word like TENNESSEE has four
 letter-groups and the parameter form holds only four inputs. Note `groups` uses **pipes**,
 not commas — a comma would break the CSV field.
+
+**Confidence intervals (chapter 8).** A `varci` interval is asymmetric, so it is **one spec
+row per endpoint** (`ex_8_5_2a` lower, `ex_8_5_2b` upper), not one row for the whole interval.
+
+**Expect the book and the technology to disagree here, and record both.** The book reads
+critical values off a 2-decimal table; Excel computes them exactly. Put the book's answer in
+`expected` — the generator's 0.5% band lets it through as a note, and the gap becomes the
+widget's method-disagreement note. Integer answers (`minn`, `minnmean`, counting) are checked
+**exactly**, because a 0.5% band on 4121 is ±20 and hid the 4118-vs-4121 gap in 8.4.5.
 
 Normal profiles control how the quantity is named in the worksheet and label:
 
