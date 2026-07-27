@@ -66,8 +66,17 @@ widens when something actually needs it, so the older chapters' files stay as th
 **Which calculator a row belongs to is decided by the distribution, by name.** The driver
 used to test `dist && dist !== 'normal'`, which would have sent *every* continuous
 distribution except the normal down the discrete branch and set binomial parameters on it.
-It only ever worked because nothing but the normal had been used. The discrete set is
-exactly `binom`, `pois`, `hyper`.
+It only ever worked because nothing but the normal had been used.
+
+**The discrete set is NOT just `binom`, `pois`, `hyper`.** The User's Guide §25 lists seven
+discrete distributions: Bernoulli, Binomial, Discrete Uniform, Geometric, Hypergeometric,
+Negative Binomial, Poisson. Only three have ever been driven, and `rguroo_distributions.json`
+was probed from the *Continuous* calculator, so the app never contradicted the short list.
+
+That makes `DISCRETE_DISTS` in `rguroo_capture.py` a latent bug in the other direction: it
+gates on those three, so a `geom` or `nbinom` row falls through to the **continuous** branch
+and has normal parameters set on it — silently, exactly like the `dist !== 'normal'` bug
+above. Probe the Discrete calculator and widen the set before driving a fourth distribution.
 
 ## Beyond the Probability Calculator: the inference procedures
 
@@ -124,6 +133,29 @@ chapter, and the widget leaves their Rguroo panel instructions-only.
 **Rguroo's "Scientific Calculator" is the Desmos scientific calculator, embedded.** Driving
 it would duplicate the Desmos work and show the reader the same calculator in two of the
 nine panels. Use the Desmos tool for those examples instead.
+
+### Counting: factorial, combination, permutation (chapters 3-4)
+
+Do not report these as "Rguroo cannot do it" — that claim is false and the vendor's own
+guide contradicts it. The precise, defensible statement:
+
+> Rguroo has no native combinatorics function. Its Probability Calculator computes
+> probabilities and quantiles for named distributions only and has no expression field.
+> For factorial, combination and permutation, Rguroo's User's Guide §28.1-28.3 directs the
+> user to the **Desmos Scientific Calculator embedded in the Applets-Calculators toolbox** —
+> the same calculator already shown in the Desmos panel.
+
+§28.1-28.3 (<http://files.rguroo.com/guides/applets.html>) each open with "Expand
+`Calculators (Desmos)`, and choose the *Scientific Calculator*", with worked screenshots of
+10!, 15C5 and 15P5. So the operations ARE supported and documented; what is absent is a
+*native* Rguroo procedure.
+
+`make_rguroo_csv.py` refuses `permutation`, `combination` and `special_permutation` with
+"unknown function", which is the right outcome — but the reason is duplication, not
+inability. BEG ch4 (7 of 7 rows) is instructions-only on those grounds.
+
+§28.4-28.5 confirm the sample-size finding below: those are ArtofStat applets, not Rguroo
+procedures.
 
 Confirmed dead ends, from Hawkes' Rguroo documentation rather than assumption:
 
