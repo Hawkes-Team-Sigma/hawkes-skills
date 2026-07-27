@@ -95,15 +95,34 @@ Verified against the 29 recorded ch6/ch7 examples in `finder_desmos_live_curves2
 actions string, viewport bound and graph setting reproduces, with two viewport values differing
 only in the sixth significant figure.
 
-## Hard-won typing rules — for anything you author by hand
+## Hard-won typing rules — these apply to the GENERATOR too
 
-Each of these cost a re-record. They apply to the list-expression examples the generator
-doesn't cover:
+**These rules were written for hand-authored rows and the generator then broke every one
+of them.** Chapter 8 was the first chapter whose generated expressions contained `/` and
+`^`, and it cost three re-runs: `^{2}` rendered as a literal restriction, then `^2`
+trapped the rest of the formula in the exponent, then `)` failed to leave a fraction and
+squared the denominator instead of the bracket. That last one produced **no warning
+triangle at all** — just a plausible wrong number.
+
+So `make_desmos_csv.py` marks every escape point with `@` and `type_actions()` turns each
+into a `key:ArrowRight`:
+
+```
+ceil(0.54(1-0.54)(normaldist(0,1).inversecdf(0.995)/0.02@)^2@)
+                                                       ^      ^
+                                          leave the denominator, then the exponent
+```
+
+If you add a function whose expression contains `/` or `^`, put the `@` in. The
+verifier strips them, so it cannot tell you that one is missing — only the picture can.
 
 1. After a typed `_N` subscript or `^N` exponent **not** followed by `=`, emit `{right}` or
-   MathQuill traps the rest of the formula inside it.
+   MathQuill traps the rest of the formula inside it. `^{2}` is not a workaround: `{`
+   opens a **restriction** (the `{x<3}` used for shading) and renders literally.
 2. A typed `/` builds a fraction whose denominator **grabs everything after it** — emit
-   `{right}` to exit before continuing, or restructure into helper lines.
+   `{right}` to exit before continuing, or restructure into helper lines. **Typing `)`
+   does not leave a fraction**; it wraps the denominator, so `(a/b)^2` becomes `a/((b)^2)`.
+   Bracket a numerator that is more than one term, or the fraction takes only the last.
 3. `r` and `t` are reserved (polar, parametric). Use `k`, `t_1`. Typing `sigma` does **not**
    become a greek sigma — it becomes an undefined multi-letter variable. Use `s_1`, `s_2` and
    say so in the step text.
@@ -114,6 +133,16 @@ doesn't cover:
 6. `ttest(m)` renders the Inference sections — open only the section the op teaches, and
    re-pin `setMathBounds` **after** any section click, since clicks can re-zoom.
 7. Long ops need taller frames (per-row `vh`) so every step stays readable in the final hold.
+
+## The `graph` column is the graph-paper switch
+
+`graph=0` sets `graphpaper:false` in the harness — the grid disappears and you are left
+with the expression panel. It is **still Desmos's GraphingCalculator**, so every
+distribution keeps working; only the grid goes.
+
+Use `0` for a row that computes a number and draws nothing, `1` for a row with a curve.
+Widening the expression panel with `pw` is *not* the same thing: the empty grid carries on
+being drawn behind it.
 
 ## After the run
 

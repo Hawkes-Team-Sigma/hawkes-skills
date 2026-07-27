@@ -69,18 +69,82 @@ distribution except the normal down the discrete branch and set binomial paramet
 It only ever worked because nothing but the normal had been used. The discrete set is
 exactly `binom`, `pois`, `hyper`.
 
+## Beyond the Probability Calculator: the inference procedures
+
+The calculator has no expression field, but Rguroo's **inference procedures** do the
+arithmetic themselves. Three of them, each a separate dialog and so a separate file and
+a separate run:
+
+| Procedure | Menu | Fields |
+|---|---|---|
+| Mean CI | Analytics › Analysis › **Mean Inference › One Population** | `R82` label · `R83` Sample Mean · `R84` Sample S.d. · `R85` Pop. S.d. · `R86` Sample Size · `R510` Level · `BA4` t / `BA5` z |
+| Proportion CI | Analytics › Analysis › **Proportion Inference › One Population** | `R92` label · `R64` Factor label · `R72` Success label · `R76` Failure label · `R88` Sample Size · `R89` # of Success · `R90` Prop. of Success · `R77` Level · `B11` Large Sample z |
+| Variance CI | Analytics › Analysis › **Variance Inference › One Population** | `RM4` label · `RM1` Sample S.d. · `RM2` Sample Size · `RM3` Population Parameter {sigma, sigma2} · `RM5` Level · `BM8` Chi-Square |
+
+**Variance Inference is missing from the Rguroo User's Guide contents.** It was written
+off as impossible on that basis; Hawkes documents it and the dialog is there. Check
+Hawkes' Rguroo page as well as the User's Guide before declaring a procedure absent.
+
+Four things these dialogs will punish you for:
+
+1. **They refuse to run without a label**, one missing field at a time — the parameter
+   label, then the Factor label, then the category labels. Fill them all from the spec's
+   `unit=`, `factor=`, `success=`, `failure=`, and name the lesson's real categories:
+   "not enough / enough" reads far better in the finished panel than "Yes / No".
+2. **Always write BOTH standard-deviation fields**, blanking the unused one. Setting only
+   the one you need leaves the *previous* example's value in the other and Rguroo prints
+   it: 8.3.2 and 8.3.3 reported "Pop Std Dev 1.4", left behind by 8.1.5. The interval was
+   still right, because only the t method was ticked — which is exactly why it would have
+   shipped.
+3. **An interval reports BOTH endpoints, so an a/b pair of spec rows is ONE run.** Sending
+   identical inputs twice makes Rguroo say "nothing changed" and re-capture the previous
+   report. The generator folds identical rows and records the dropped slug as an alias
+   for the driver to copy to.
+4. **Variance Inference takes the standard DEVIATION** even where the lesson states a
+   variance, so 8.5.2 goes in as √3.4. It prints Sample Variance beside Sample S.d., so
+   nothing is hidden from the reader.
+
+**Crop the report, not the window.** Taking the biggest element on the page captures the
+whole of Rguroo — including the account name and the user's own private report list. Find
+the report heading and walk up to the content pane. Match the heading loosely: the
+variance report titles its summary "Data Summary: tomato weight", not "Data Summary".
+
 ## What Rguroo cannot do at all
 
 The Probability Calculator takes a distribution and returns a probability or a quantile.
-There is **no expression field**. So an example that is arithmetic on top of a critical
-value — a margin of error, a confidence-interval endpoint, a point estimate `x/n`, a
-minimum sample size — cannot be entered, and no amount of spec work changes that. In
-chapter 8 this is 21 of the 27 examples; only the six critical-t rows (8.2.1–8.2.6) are
-Rguroo work.
+There is **no expression field**, so nothing arithmetic can be typed into it — that is
+what the inference procedures above are for.
+
+Chapter 8 ends at **22 of 27**: 6 critical-t in the calculator, 4 mean CI, 4 proportion
+CI, 8 variance CI. The remaining five are genuinely out of reach, not merely unbuilt.
 
 The generator lists those rows with a reason and skips them instead of failing the
-chapter. The widget leaves their Rguroo panel instructions-only. Rguroo's separate
-Scientific Calculator applet could do the arithmetic, but nothing drives it yet.
+chapter, and the widget leaves their Rguroo panel instructions-only.
+
+**Rguroo's "Scientific Calculator" is the Desmos scientific calculator, embedded.** Driving
+it would duplicate the Desmos work and show the reader the same calculator in two of the
+nine panels. Use the Desmos tool for those examples instead.
+
+Confirmed dead ends, from Hawkes' Rguroo documentation rather than assumption:
+
+- **A margin of error alone.** Every documented mean-CI path requires a Sample Mean and no
+  step yields E on its own, so an example that stops at E and never states a mean — BEG
+  8.1.3, 8.3.1 — cannot be done without inventing a number that then appears on screen.
+- **Minimum sample size** is not a Rguroo procedure. It is the ArtofStat applet, a
+  third-party page embedded in Rguroo with no SmartClient fields, so it needs a driver of
+  its own.
+
+## Probing a dialog you have not driven before
+
+```
+python rguroo_capture.py --probe-dialog     # describe whatever dialog is open
+python rguroo_capture.py --probe-dists      # the Continuous calculator's distributions
+```
+
+Rguroo is login-gated, so none of this is discoverable from a build machine. Open the
+dialog, run the probe, write the generator against the names it reports. `--probe-dialog`
+also lists the iframes and says so explicitly when it finds no SmartClient forms, which is
+how you learn a panel is a third-party applet rather than a broken probe.
 
 ## The rule that matters most
 
