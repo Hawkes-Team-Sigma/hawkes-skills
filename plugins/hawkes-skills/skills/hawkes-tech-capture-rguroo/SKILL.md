@@ -42,6 +42,46 @@ kinds writes both files, and you run them separately — one calculator open per
 | `pois` | mean | — | — |
 | `hyper` | successes k | **failures N − k** | draws n |
 
+## Non-normal continuous distributions (chapter 8 onward)
+
+The Continuous calculator carries thirteen distributions, not one. Selecting a
+distribution **re-labels the parameter fields**, so they are positional:
+
+| `dist` | param1 | param2 | param3 |
+|---|---|---|---|
+| `norm` | Mean (μ) | SD (σ) | — |
+| `t` | **DF (ν)** | NCP → `0` | Center → `0` |
+| `chisq` | **DF (ν)** | NCP → `0` | — |
+| `f` | Num. DF | Denom. DF | NCP |
+
+Full list of keys: `beta cauchy chisq exp f gamma logis lnorm norm t tri unif weibull`.
+Re-read them at any time with `python rguroo_capture.py --probe-dists`, which asks the
+live app rather than trusting this table — Rguroo is login-gated, so nothing about it is
+discoverable from the build machine.
+
+A chapter that needs one of these gets the wide continuous header —
+`slug, mode, region, dist, param1, param2, param3, value, value2` — and the generator only
+widens when something actually needs it, so the older chapters' files stay as they are.
+
+**Which calculator a row belongs to is decided by the distribution, by name.** The driver
+used to test `dist && dist !== 'normal'`, which would have sent *every* continuous
+distribution except the normal down the discrete branch and set binomial parameters on it.
+It only ever worked because nothing but the normal had been used. The discrete set is
+exactly `binom`, `pois`, `hyper`.
+
+## What Rguroo cannot do at all
+
+The Probability Calculator takes a distribution and returns a probability or a quantile.
+There is **no expression field**. So an example that is arithmetic on top of a critical
+value — a margin of error, a confidence-interval endpoint, a point estimate `x/n`, a
+minimum sample size — cannot be entered, and no amount of spec work changes that. In
+chapter 8 this is 21 of the 27 examples; only the six critical-t rows (8.2.1–8.2.6) are
+Rguroo work.
+
+The generator lists those rows with a reason and skips them instead of failing the
+chapter. The widget leaves their Rguroo panel instructions-only. Rguroo's separate
+Scientific Calculator applet could do the arithmetic, but nothing drives it yet.
+
 ## The rule that matters most
 
 **Read the region off the lesson.** Unlike Minitab, Rguroo *does* have a native `Above`, so a
