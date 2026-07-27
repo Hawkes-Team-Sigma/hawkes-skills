@@ -58,6 +58,30 @@ expected value without writing anything. **Read that before spending a capture r
 | discrete, cumulative | `CDF.…(...)` | `p` |
 | discrete, upper tail | `1 - CDF.…(...)` | `p` |
 | combination / permutation / factorial | `RND(EXP(LNGAMMA(…)))` — see below | `c` |
+| critical t (`invt`) | `IDF.T(1-(1-c)/2, df)` | `t` |
+| critical chi-square (`chisqcrit`) | `IDF.CHISQ(1-(area), df)` | `chisq` |
+| margin of error (`moe`, `propmoe`) | `IDF.NORMAL(…)*sd/SQRT(n)`, or `IDF.T(…)` when `s` is given | `E` |
+| interval endpoint (`meanci`, `varci`) | `xbar ± E`, or `(n-1)*s2/IDF.CHISQ(…)` | `endpoint` |
+| point estimate (`pointest`) | `x/n` | `phat` |
+| minimum sample size (`minn`, `minnmean`) | raw value, **not** rounded — see below | `n` |
+
+**Every SPSS inverse function takes the area to the LEFT.** `IDF.T(prob, df)` and
+`IDF.CHISQ(prob, df)` both want the cumulative probability
+([IBM](https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution)),
+while the textbook states t criticals as a tail area and chi-square criticals as the area
+to the **right**. The generator converts in one place. **Parenthesise the converted area** —
+`area_right` is itself an expression, so `"1-" + "1-(1-0.95)/2"` reads as
+`1-1-(1-0.95)/2 = -0.025`, a different critical value entirely. That exact bug was
+generated on 2026-07-26 and is why the expression evaluator below exists.
+
+**SPSS has no ceiling function.** `TRUNC` rounds toward zero, so the only exact idiom is
+`TRUNC(e) + (e > TRUNC(e))` — which repeats the whole expression three times and is
+illegible in the cropped dialog
+([IBM](https://www.ibm.com/support/pages/ceiling-or-round-upwards-function-spss-data-transformations)).
+So a minimum-sample-size example shows the **raw** value and the widget text carries the
+round-up, the way the lesson does: "47.734281 … so at least 48." Excel's `ROUNDUP` and R's
+`ceiling()` are single tokens, so those panels show the integer. The difference is
+deliberate and belongs in the widget's method note.
 
 **Counting has no built-in function in SPSS.** No `nCr`, `nPr` or factorial. The Function
 Finder's documented route is a log-gamma expression, since `LNGAMMA(n+1)` is `ln(n!)`,
@@ -82,6 +106,23 @@ text does the combining. Discrete lower bounds shift as everywhere else: `P(X >=
 
 **Hypergeometric argument order is SPSS's own:**
 `PDF.HYPER(quantity, total N, sample n, successes k)` — not the same order as R's `dhyper`.
+
+## The expression is evaluated before anything is written
+
+`spss_spec.verify()` parses the generated SPSS expression and computes it the way SPSS
+would; `make_spss_csv.py` writes nothing if it disagrees with the expected value.
+
+This exists because SPSS was for a long time the one tool **without** a second route.
+Excel and R compute the answer twice — from the region, and by evaluating the command
+they just generated — so a typo in the command text cannot survive. SPSS's `expected` was
+computed *alongside* the expression from the same variables, so the expression text itself
+was never checked. The first ch8 run produced `IDF.CHISQ(1-1-(1-0.95)/2,14)` and nothing
+objected; it was caught by reading the output. Don't rely on that.
+
+SPSS and Python agree on `**` and on operator precedence, so the evaluator only has to
+rename the dotted function names. If you add an SPSS function, add it to `_SPSS_FNS` in
+the same commit — an unknown name makes `verify()` fail loudly, which is the right way
+round.
 
 ## Chapter 3 is a separate path
 
