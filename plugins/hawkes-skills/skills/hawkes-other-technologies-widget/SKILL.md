@@ -304,6 +304,27 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   "Always keep on this device." Fallback when cropping a partly-materialized file:
   `from PIL import ImageFile; ImageFile.LOAD_TRUNCATED_IMAGES = True`.
 
+## Method notes — the quartile note (verbatim, non-negotiable)
+
+Any widget whose answer is built from quartiles — **quartiles, five-number
+summary, box plot, IQR/outliers** — carries the house quartile note, and it is
+the SAME words every time. Read
+`references/QUARTILE_METHOD_NOTE.md` before touching one. In brief:
+
+- The three bullets (**Exclude the median** / **Include the median (Tukey
+  hinges)** / **Interpolation**, each with its `Tools:` line) plus the closing
+  `Note:` about Excel's QUARTILE.EXC/INC are **verbatim author copy**. Do not
+  reword, re-order, or re-punctuate. Bold/`<br>`/entities are fine; the words are
+  fixed. The old "Locator Method / Median-split / Using Formulas / Using
+  Technology" taxonomy is retired — do not reintroduce it.
+- **Never** append a `(see <vendor doc>)` citation to a note line.
+- Sources go in ONE short sentence inside a `<details class="qsrc">` —
+  **default collapsed**, no `open` attribute — with the links woven into the
+  prose via `tool_docs.a(key, text)`, not `tool_docs.cite(key)`. Wire the
+  `toggle` event to `postHeight()`.
+- Check every panel's lead/result against the bullets. `QUARTILE.EXC` does NOT
+  exclude the median; both Excel quartile functions interpolate.
+
 ## The answer value — rounding rule (non-negotiable)
 
 The answer shown in the prompt headline, the sr-only `<h2>`, and every panel's

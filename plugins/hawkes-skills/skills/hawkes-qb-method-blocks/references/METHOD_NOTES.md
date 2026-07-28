@@ -46,17 +46,39 @@ value but neither interpolation matches it, so you need **three**. Even n looks
 safe and is the worse case. Prefer n ≡ 3 (mod 4) — there the Locator answer, the
 approximation method, and TI-84/Desmos/Hawkes all print the same number.
 
-**JMP:** not re-verified in the 3.3 capture — confirm its Q1/Q3 on the actual data
-before assigning it to a cluster (historically grouped with the interpolators).
+**JMP:** grouped with the **interpolators** as of 2026-07-28 — its Q1/Q3 match the
+type-6 values in every ch03 capture (3.3.3 → 19.8/25.3, 3.3.4a → 64.5/78.25,
+3.3.4b → 67/79). That is agreement with recorded values, not a fresh live capture;
+re-verify on new data before planning answer boxes around it.
+
+**Box plots are a separate question from the numeric quartiles.** A tool can
+interpolate its Q1/Q3 report and still draw a **hinge** box. Verified 2026-07-28:
+R's `boxplot()` / `boxplot.stats()` use `fivenum` hinges, and SPSS box plots
+(EXAMINE) use Tukey hinges even though Explore's IQR row is the interpolated
+Weighted Average. Hawkes and Desmos box plots follow exclude-the-median. If a step
+asks about the box or an outlier flag rather than the printed quartile, cluster the
+tool by its BOX method.
 
 ### Closing-note HTML — collapsible footer INSIDE the widget box
 
+**Everything above this line is INTERNAL build guidance** (which by-hand value the
+Locator Method equals, how many answer boxes to plan). **The student-facing text
+below is VERBATIM author copy, locked 2026-07-28** — the identical three bullets
+used by the Other-Technologies learn-screen widgets
+(`hawkes-other-technologies-widget/references/QUARTILE_METHOD_NOTE.md`). Do not
+reword, re-order, or re-punctuate it, and do not append a `(see <vendor doc>)`
+citation to any line; a student meets these same words in the lesson and in the
+question. The retired "Locator Method / Median-split / Using Formulas / Using
+Technology" wording must not appear in the student-facing note.
+
 Insert this as the LAST child inside the `.mp-*` widget box (after the last tool
 panel, before the box's closing `</div>`) so it reads as part of the card. It is
-a **collapsible** footer: a hidden checkbox + `<label>` header "Important —
-methods differ!" (warning-amber) that expands the explanation on click
-(renderer-safe — uses the same `input:checked ~` CSS trick as the widget tabs;
-never `<details>/<summary>`).
+a **collapsible** footer, **default collapsed**: a hidden checkbox + `<label>`
+header "Important — methods differ!" (warning-amber) that expands the explanation
+on click (renderer-safe — uses the same `input:checked ~` CSS trick as the widget
+tabs; **never `<details>/<summary>`**, which the QB renderer strips. The
+learn-screen widgets are NOT the QB renderer and do use `<details class="qsrc">`
+there — do not copy that markup into a QB question).
 
 Replace `{SFX}` with the widget's own suffix (e.g. `q33qrt` for the quartile
 widget, `q33iqr` for the IQR widget) so the checkbox id and scoped CSS are unique
@@ -68,15 +90,14 @@ per instance. Keep the small 11px font.
 <input type="checkbox" id="dm-{SFX}" class="dmt" style="display:none">
 <label for="dm-{SFX}" class="dmh" style="display:block;padding:8px 16px;font-size:11.5px;font-weight:800;color:#9a3412;letter-spacing:.2px;cursor:pointer;user-select:none;">Important &mdash; methods differ!</label>
 <div class="dmb" style="padding:0 16px 11px;font-size:11px;color:#3a444f;line-height:1.4;">
-<b>Using Formulas</b>
+Different technologies calculate quartiles differently.
 <ul style="margin:5px 0 3px;padding-left:18px">
-<li><b>Locator Method</b> &mdash; l = n(P/100); if l is a whole number, average the values in positions l and l + 1, otherwise round l up and take that position. <i>This textbook&rsquo;s method, for percentiles and quartiles alike.</i></li>
-<li><b>Median-split, excluded</b> (approximation method) &mdash; split the data into halves and drop the middle value when <i>n</i> is odd; each quartile is the median of its half.</li>
-<li><b>Median-split, included</b> (Tukey hinge) &mdash; the median goes into <i>both</i> halves when <i>n</i> is odd.</li>
+<li><b>Exclude the median:</b> splits the data into halves and drops the middle value when n is odd; each quartile is the median of its half.<br><i>Tools: this textbook, TI-83/84 Plus, Hawkes, Desmos.</i></li>
+<li><b>Include the median (Tukey hinges):</b> splits the data into halves and keeps the middle value when n is odd.<br><i>Tools: Rguroo, R&rsquo;s fivenum() and box plot.</i></li>
+<li><b>Interpolation:</b> a position formula slides between the two nearest data points, so quartiles need not be actual data values.<br><i>Tools: Excel (QUARTILE.EXC and QUARTILE.INC), Minitab, SPSS, JMP, R&rsquo;s quantile().</i></li>
 </ul>
-<b>Using Technology</b>
-<div style="margin:3px 0">TI-83/84 Plus, Hawkes, and Desmos use <b>median-split, excluded</b>; Rguroo and R&rsquo;s fivenum() and boxplot() use the <b>Tukey hinge</b>; other technologies use <b>interpolation</b> methods (Excel QUARTILE.EXC and QUARTILE.INC, Minitab, SPSS, R&rsquo;s quantile()).</div>
-<b>Careful with the names:</b> Excel&rsquo;s QUARTILE.<b>EXC</b> and QUARTILE.<b>INC</b> are <i>both</i> interpolation formulas &mdash; &ldquo;EXC/exclusive&rdquo; does <i>not</i> mean the <b>median-split, excluded</b> method. Each tool&rsquo;s method-consistent value is accepted as correct.</div>
+<div style="margin:3px 0"><b>Note:</b> Excel&rsquo;s QUARTILE.EXC and QUARTILE.INC are interpolation formulas; &ldquo;EXC/exclusive&rdquo; does not mean the exclude-the-median method in the first bullet.</div>
+<div style="margin:3px 0">Each tool&rsquo;s method-consistent value is accepted as correct.</div></div>
 </div>
 ```
 
