@@ -84,6 +84,40 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   Azure Static Web App under its 500 MB TOTAL app-size limit. Keep the GIF pipeline
   only as a fallback for a host that strips `<video>`.
 
+## One method per tool per chapter
+
+A student meets these panels example after example. If Rguroo's steps say
+*Summary Statistic* in 3.1.1 and *Numerical Summaries* in 3.1.6, the reader has to
+relearn the tool mid-chapter. **Pick the ONE function that covers every op in the
+chapter and use it everywhere**, even where a narrower function would also work.
+
+Settled for BEG4 ch03 (2026-07-28): every Rguroo summary statistic comes from
+**Analytics › Analysis › Numerical Summaries › Univariate**. Summary Statistic
+lost because it has no Mode checkbox and its unlabelled `Std. Deviation` /
+`Variance` are the SAMPLE values, forcing a hand conversion on a population
+example. Numerical Summaries carries mean, median, **mode**, Q1/Q3, min/max,
+range, IQR, and both the population and sample spread statistics, and takes a
+`Frequency` weight variable for weighted means.
+
+Consequences to honour when you switch a chapter onto one function:
+
+- **The checkbox vocabulary changes.** Numerical Summaries says `Q1` / `Q3`, not
+  `Quartile 1` / `Quartile 3`, and splits `Population`/`Sample` Variance and
+  Std. Dev. Panel copy and the capture spec (`ALL_STATS`) must both follow.
+- **The capture rig is dialog-specific.** A different dialog shape means new
+  driver entries — Numerical Summaries hides its checkboxes behind a `Univariate`
+  button and uses a Selected/Available picker instead of a dropdown. Probe the
+  live dialog before a capture run; do not assume the old selectors carry over.
+- **Recapture every screenshot in the chapter.** Steps that name a function the
+  screenshot doesn't show is the exact defect this rule exists to prevent.
+- **Re-verify any method claim that was read off the old captures.** Rguroo's
+  place in the quartile note (Tukey hinges) came from Summary Statistic output;
+  whether Numerical Summaries' Q1/Q3 agree is a question the recapture answers.
+
+Ops that legitimately sit outside the chosen function — a box plot from the Plots
+toolbox, a z-score from Transform — stay where they are. The rule is about the
+summary-statistic family, not about forcing every op through one menu.
+
 ## Capability claims — never say a tool "cannot" from prose alone
 
 Every claim that a tool lacks a feature carries a `tool_docs` citation to the
