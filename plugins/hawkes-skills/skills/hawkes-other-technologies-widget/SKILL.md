@@ -84,6 +84,32 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   Azure Static Web App under its 500 MB TOTAL app-size limit. Keep the GIF pipeline
   only as a fallback for a host that strips `<video>`.
 
+## Capability claims — never say a tool "cannot" from prose alone
+
+Every claim that a tool lacks a feature carries a `tool_docs` citation to the
+vendor's own documentation. Two corrections are already on the record, and both
+were the same mistake:
+
+- **Rguroo permutations (BEG ch4).** Nearly shipped "Rguroo cannot compute a
+  permutation." It can — via the Desmos calculator in its own toolbox (§28.1–28.3).
+- **Rguroo mode (ch03, fixed 2026-07-28).** Shipped "no mode output at all."
+  Rguroo reports the mode in **Analytics › Numerical Summaries › Univariate ›
+  Mode**; only the Data toolbox's *Summary Statistic* lacks the checkbox. The same
+  dialog also offers **Population Std. Dev.** and **Population Variance**, so the
+  panel telling students to hand-convert the sample SD was wrong too.
+
+The trap both times: **the guide's prose describes a function without enumerating
+its options.** Rguroo's §7.3 never lists the Univariate checkboxes — they are
+legible only in Figure 7.4. "Not mentioned in the text" is not evidence of absence.
+Before writing that a tool cannot do something:
+
+1. Open the figure, or the dialog itself, and read the actual option list.
+2. Scope the claim to the FUNCTION, not the product — "Summary Statistic has no
+   Mode checkbox", never "Rguroo has no mode".
+3. Lead the panel with the function that ANSWERS the question. If Numerical
+   Summaries gives the population SD directly, do not send the reader to Summary
+   Statistic's sample value plus a conversion.
+
 ## Frame + layout (locked, non-negotiable)
 
 - GT Embed/HTML block renders in a fixed iframe ~**712 × 418 px** and ignores height

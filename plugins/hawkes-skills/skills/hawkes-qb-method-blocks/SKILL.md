@@ -165,8 +165,9 @@ from `references/METHOD_NOTES.md`** (the 3-method list, not a one-liner) so the
 method breakdown shows on the tech block.
 
 **Mode (3.3's sibling in 3.1):** mode is not a lookup — build the same `mp-` 9-tool
-widget (no Table tab). **Rguroo's Summary Statistic has no mode output**, so its
-card must say so (never invent a value); Excel splits into `MODE.SNGL` (#N/A when
+widget (no Table tab). **Rguroo's Summary Statistic has no Mode checkbox, but Rguroo
+does report the mode** - Analytics > Numerical Summaries > Univariate > Mode - so its
+card must send the reader there (never say Rguroo lacks a mode, never invent a value); Excel splits into `MODE.SNGL` (#N/A when
 nothing repeats) and `MODE.MULT` (lists every tie); SPSS shows the smallest with a
 "multiple modes" footnote. Close the widget with the **mode closing-note block from
 `references/METHOD_NOTES.md`**.
