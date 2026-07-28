@@ -17,6 +17,41 @@ description: >
 
 # Hawkes "Other Technologies" Learn-Screen widget
 
+## STOP — before ANY capture or automation work, read the established process
+
+Chapters 3, 5, 6, 7 and 8 are built and nine tools are automated. **The workflow
+is solved and written down. Do not re-derive it, do not probe what is already
+recorded, do not invent a new approach.**
+
+Open these FIRST, every session, before writing or debugging a single line of
+capture code:
+
+| File | What it holds |
+|---|---|
+| `_build/CAPTURE_PLAYBOOK.md` | the patterns that transfer across all nine tools |
+| `_build/rguroo_auto/RGUROO_CH3_RUNBOOK.md` | the Rguroo ch3 process, step by step |
+| `_build/rguroo_auto/rguroo_univariate_map.py` | the confirmed field/checkbox names |
+| the target script's own docstring | the per-tool hard-won rules |
+
+**The three rules that get skipped and cost hours each time:**
+
+1. **Click for REAL.** SmartClient `.click()` does not fire `ImgButton` or
+   `ToolStripButton` — it returns success and does nothing. Click by
+   `eventproxy` id through Playwright, or press the accelerator (Rguroo Preview
+   is `Alt+P`). This was documented at ch6 and skipped at ch3; the result was
+   steps reporting OK against an empty dialog.
+2. **`insert_text`, not `type`,** into anything editor-like (RStudio auto-closes
+   parens and doubles them).
+3. **Wait on conditions, retry until the state stuck, verify the VALUE** — not
+   that a call returned. Fixed sleeps and single attempts captured zero files.
+
+**When something is not in those files, or contradicts them:** find out once,
+then WRITE IT BACK into the playbook or the map. A session that learns something
+about a tool and does not record it has failed, however good its output looks.
+The next chapter must read, not rediscover.
+
+---
+
 A single, self-contained HTML widget for the **"Other Technologies"** tab of a GT
 Learn-Screen example (the third tab beside **Tables** and **TI-83/84 Plus**). It is a
 flat technology **picker**: a one-line chip row of the non-TI tools; each chip opens a

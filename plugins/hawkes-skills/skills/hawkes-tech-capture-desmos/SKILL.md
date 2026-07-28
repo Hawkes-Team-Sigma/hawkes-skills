@@ -13,6 +13,23 @@ description: >
 
 # Desmos recording production
 
+
+## STOP — the process is already established; do not re-derive it
+
+Read BEFORE writing or debugging any capture code:
+
+- `_build/CAPTURE_PLAYBOOK.md` — the patterns that transfer across all nine tools
+- this tool's own script docstring — its hard-won rules
+- the tool's map file where one exists (e.g. `rguroo_univariate_map.py`, `spss_spec.py`)
+
+Most-skipped rules: **click for REAL** (SmartClient/`.click()` is a no-op on
+`ImgButton`/`ToolStripButton` — use the `eventproxy` id or the accelerator);
+**`insert_text` not `type`** into editor-like targets; **wait on conditions and
+verify the VALUE**, never a fixed sleep or "the call returned".
+
+Learn something new about the tool? **Write it back** into the playbook or the
+map. The next chapter must read it, not rediscover it.
+
 **Question list in → actions CSV out.** The recorder already exists (`desmos_live_shots.py`,
 Playwright driving the real Desmos UI with a synthetic cursor). This skill produces its input.
 
