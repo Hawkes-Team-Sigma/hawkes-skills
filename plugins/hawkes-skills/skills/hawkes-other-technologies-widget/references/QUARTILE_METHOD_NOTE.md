@@ -84,7 +84,25 @@ box is NOT automatically the textbook's quartiles:
 - SPSS box plots (EXAMINE) also use **Tukey hinges**, even though Explore's
   numeric IQR row is the interpolated Weighted Average. One panel, two methods —
   say which is which.
-- Hawkes and Desmos box plots do follow exclude-the-median.
+- **Excel's Box and Whisker chart** (added 2026-07-28) draws an **interpolated**
+  box. Its `Format Data Series` options *look* like the median-split choice —
+  Microsoft describes "Exclusive median" as excluding the median when N is odd —
+  but they are simply **QUARTILE.EXC and QUARTILE.INC**, proven numerically
+  against a live chart by Ken Puls. The two descriptions agree for ODD n and
+  diverge for EVEN n (1..10 → 3 by median-split, 2.75 by QUARTILE.EXC). The ch03
+  panel used to say "pick Exclusive median so the quartiles match the book's
+  method." It does not. **The word "exclusive" is a trap twice in Excel: in the
+  function name and in the chart option.**
+- Hawkes and Desmos box plots do follow exclude-the-median. Desmos is confirmed
+  by its own doc — `boxplot` uses the **Moore and McCabe** method, "which
+  discards the median in odd-length data sets." Desmos is the tidy case: its box
+  plot and its `quartile` function agree with each other and with the book.
+- **`boxplot`/chart functions need RAW data.** Desmos's `boxplot(L)` takes a
+  list and Excel's chart takes a selected column, so neither can draw an example
+  that supplies only the five-number summary — construct it instead (Desmos:
+  `polygon`, four vertices for the box and two points for each line). A panel
+  that says "enter the raw values" in a five-number-summary example contradicts
+  its own lead.
 
 So a tool can sit in the interpolation bullet for its *numeric* quartile output
 and still draw a *hinge* box. Where they differ, name both.
