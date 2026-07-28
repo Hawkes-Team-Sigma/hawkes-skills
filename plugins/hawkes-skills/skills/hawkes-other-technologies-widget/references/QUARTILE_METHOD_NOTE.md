@@ -94,6 +94,24 @@ type-6 interpolators in every ch03 capture (3.3.3 → 19.8/25.3, 3.3.4a →
 64.5/78.25, 3.3.4b → 67/79). That is agreement with the recorded values, not a
 fresh live JMP capture — re-verify on new data before relying on it.
 
+**Rguroo — VERIFIED LIVE 2026-07-28, both dialogs agree.** Rguroo's placement in
+the include-the-median bullet had only ever been read off the Data toolbox's
+*Summary Statistic*. When ch03 moved every summary statistic to **Analytics ›
+Analysis › Numerical Summaries › Univariate**, that placement was an open
+question. The full ch03 recapture answered it — Q1/Q3 are identical in the two
+dialogs:
+
+| Example | n | Q1 | Median | Q3 |
+|---|---|---|---|---|
+| 3.3.3 `mpg` | 135 | 19.85 | 23.6 | 25.3 |
+| 3.3.4a `wind_speed` | 14 | 65 | 70.5 | 78 |
+| 3.3.4b `wind_speed` | 15 | 69.5 | 75 | 78.5 |
+
+So Rguroo stays in the include-the-median bullet and the note is unchanged.
+**The transferable rule: a tool's bullet is a claim about ONE function.** Moving
+a chapter to a different dialog of the same tool re-opens it — verify against a
+capture before assuming the placement carries over.
+
 **Wording.** Panels use the note's own labels: "exclude-the-median method",
 "include the median / Tukey hinges", "interpolation". The older phrase
 "the exclusion method" is retired.
