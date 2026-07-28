@@ -246,6 +246,30 @@ were the same mistake:
   dialog also offers **Population Std. Dev.** and **Population Variance**, so the
   panel telling students to hand-convert the sample SD was wrong too.
 
+**A CAPTURE IS EVIDENCE.** Corrected 2026-07-28, after I flagged four ch03
+claims as "uncited" and three of them turned out to be visible in our own
+screenshots. What a tool PRINTS is observable, and a shot we took is *stronger*
+evidence than a vendor page. "SPSS prints two quartile rows" was sitting in
+`spss_shots/ex_3_3_5_output.png` the whole time.
+
+The citation rule exists for claims of **ABSENCE** — "tool X cannot do Y" —
+which no single screenshot can establish, because not seeing a feature is not
+evidence it is missing. Split the two:
+
+| Claim | What settles it |
+|---|---|
+| "SPSS prints two quartile rows" | the capture |
+| "Explore reports the IQR directly" | the capture |
+| "Rguroo has no mode" | vendor docs — and it was WRONG |
+| "Excel's chart cannot take a summary" | vendor docs |
+
+`tool_docs` entries with an empty `url` are capture evidence; `cite()` renders
+them as plain text since there is nothing to link. Do not flag an observable,
+captured behaviour as uncited — cite the capture, and name the file.
+
+And note what a capture does NOT cover: the same two SPSS shots show no box
+plot, so "its box plot flags outliers from a Tukey-hinge box" stays open.
+
 The trap both times: **the guide's prose describes a function without enumerating
 its options.** Rguroo's §7.3 never lists the Univariate checkboxes — they are
 legible only in Figure 7.4. "Not mentioned in the text" is not evidence of absence.
