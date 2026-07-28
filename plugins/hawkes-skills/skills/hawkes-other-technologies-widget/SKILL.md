@@ -258,6 +258,35 @@ Before writing that a tool cannot do something:
    Summaries gives the population SD directly, do not send the reader to Summary
    Statistic's sample value plus a conversion.
 
+A third correction, same mistake, different shape — **ch03 3.3.6, 2026-07-28.**
+The box plot panels assumed every tool needs raw observations. **R does not:**
+`bxp()` draws straight from a five-number summary, and its manual page is titled
+"Draw Box Plots from Summaries". The example had shipped with no tool answering
+the question the book asked, because nobody looked for the summary-input
+function. Search for it before writing "this tool cannot".
+
+## When the example gives a SUMMARY and asks for a PLOT
+
+An example that prints a five-number summary and asks for a box plot cannot be
+built by most tools, and the panels will quietly imply otherwise unless you make
+them say so. It also needs a dataset invented for it, and inventing one has two
+traps: quartile methods disagreeing, and the summary implying an outlier the
+lesson has not taught yet.
+
+**Read `references/SUMMARY_ONLY_EXAMPLES.md` before building one.** It carries
+the verified per-tool table, the plateau technique for a dataset every quartile
+method agrees on, the 1.5*IQR fence check, and the capture traps.
+
+The two headlines:
+
+- **Put each quartile on a PLATEAU of identical values** spanning every position
+  a method could land on, so exclude-the-median, Tukey hinges and interpolation
+  types 6 and 7 all return the same value. Verified across five tools.
+- **Check the fences.** If the book's own five numbers put a value outside
+  Q3 + 1.5*IQR, every default box plot marks it as an outlier. **Do not switch
+  outlier display off to hide it** — that shows students a plot they cannot
+  reproduce. Change the data or explain the point.
+
 ## Frame + layout (locked, non-negotiable)
 
 - GT Embed/HTML block renders in a fixed iframe ~**712 × 418 px** and ignores height
