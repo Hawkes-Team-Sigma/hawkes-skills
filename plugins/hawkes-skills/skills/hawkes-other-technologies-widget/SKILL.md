@@ -118,6 +118,85 @@ Ops that legitimately sit outside the chosen function — a box plot from the Pl
 toolbox, a z-score from Transform — stay where they are. The rule is about the
 summary-statistic family, not about forcing every op through one menu.
 
+## Capture automation — READ THE PLAYBOOK, do not re-derive
+
+Chapters 3, 5, 6, 7 and 8 are built and nine tools are automated. The recurring
+patterns are written down in **`_build/CAPTURE_PLAYBOOK.md`** — classification
+(public / login-gated / desktop), persistent profiles, element-vs-viewport
+screenshots, the keyboard and typing traps, fresh-per-example, value
+verification, wait/retry/fail, probe-then-record, and delivery. **Read it before
+writing or debugging any capture script.**
+
+The rule this exists to enforce: **when a chapter teaches something new about a
+tool's behaviour, add it to the playbook and apply it to the other functions —
+never start over.** Re-exploring a solved problem is the failure mode, and it has
+cost real days.
+
+The four that catch people most often:
+
+- **`insert_text`, not `type`, into anything editor-like.** RStudio auto-closes
+  `(`, so key-by-key typing doubles parens on nested calls. The same reflex applies
+  to any console or formula field with autocomplete or auto-pairing.
+- **Screenshot the element or window, never the viewport** — otherwise the shot
+  depends on window size and DPI.
+- **Fresh per example.** Reusing a dataset or a dialog is how a previous example's
+  value ends up in this example's screenshot.
+- **Verify the value AND the picture.** A correct computed value does not prove a
+  correct screenshot — a stale window repaint passes every programmatic check.
+
+## Rguroo automation — behaviour that holds for EVERY function
+
+Rguroo is one SmartGWT app. What is learned driving one of its dialogs applies to
+all of them. **Read this before automating any new Rguroo function; do not
+re-derive it per chapter.** The per-chapter specifics live in
+`_build/rguroo_auto/RGUROO_CH3_RUNBOOK.md` — this is the part that transfers.
+
+**First: there are two rigs. Check which one already does your job.**
+
+| Rig | Drives | Output mechanism |
+|---|---|---|
+| `_build/rguroo_capture.py` | Probability Calculator, Inference dialogs (ch5–ch9) | server PNG at `<img class="reportImage">` in the calculator iframe — download it |
+| `_build/rguroo_auto/` | dataset analyses: Summary Statistic, Numerical Summaries (ch3, ch5.1) | an HTML report in the tab body — crop it |
+
+Confusing the two costs a day. `reportImage` is the Probability Calculator's
+mechanism *only*; a dataset analysis returns `None` for it.
+
+**SmartGWT facts, true of every Rguroo dialog:**
+
+- **Element ids are generated per load.** Never click coordinates, never match on
+  id. Drive the widget objects (`window.RG`, the `isc` API).
+- **Panels and grids are often unnamed and untitled.** Identify by CONTENT —
+  which grid holds the values you asked for — never by left-to-right position.
+  Hidden grids overlap visible ones, so "the next one to the right" must mean
+  past the source's *right edge*.
+- **Records hide their display value in a generated key.** No `.name`, no
+  `.title`. Read the first non-internal field.
+- **Checkboxes are `cls: "CheckboxItem"`, `type: "boolean"`** — testing for
+  `type === 'checkbox'` silently finds zero.
+- **Titles are not unique** within a panel. `itemByTitle` returns the first match.
+- **Typos are load-bearing**: match the app's own string ("Continous").
+
+**An analysis is an OBJECT you add, then configure.** Rguroo refuses to run while
+any added object is unconfigured, and the refusal names the *first* offender, not
+the one you just touched — so a leftover from an earlier run blocks a
+correctly-configured new one. Consequences: one fresh dialog per example, and add
+only when none exists rather than blind-clicking `+`.
+
+**Verify the right thing happened, not that something happened.** "A row
+appeared" passed while the wrong record had been moved. Check the value you asked
+for is present.
+
+**Keep the robustness patterns that already work:** condition-based
+`wait_until(page, "<js predicate>")` rather than fixed sleeps; retry loops that
+re-check the state stuck; `RuntimeError` never `SystemExit` (the latter inherits
+`BaseException` and escapes the per-example `except Exception`, killing the run);
+and a transcript file so a failed run is read off disk.
+
+**Adding a new Rguroo function to any chapter:** probe it once, record the field
+names and option list in a map file next to the rig (see
+`rguroo_univariate_map.py`), and note anything that contradicts the list above.
+That map is the deliverable — the next chapter reads it instead of probing.
+
 ## Capability claims — never say a tool "cannot" from prose alone
 
 Every claim that a tool lacks a feature carries a `tool_docs` citation to the
