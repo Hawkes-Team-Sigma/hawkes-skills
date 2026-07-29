@@ -204,6 +204,31 @@ Chapter 3 answers come from **Analyze** procedures and land in pivot tables, not
 Variable. It has its own `spss_spec_ch03.py` and `spss_ch03_capture.py`, and the shared spec
 does not apply. Don't try to route ch3 through this flow.
 
+Procedures the ch3 engine drives: Frequencies, Descriptives, Explore, Weight Cases, Compute
+Variable, Paired-Samples T Test, the two Proportions dialogs, and — added 2026-07-28 —
+**Population Descriptives** (`proc="popdesc"`). 3.2.3 (population SD) uses it; so does
+section 5.1 via `SPSS_SPEC=spss_spec_ch5_1`.
+
+### Adding Population Descriptives took four engine fixes — each from a real failure
+
+Anyone wiring another example to this procedure inherits all four, so they are listed with
+the symptom that produced them:
+
+| Symptom in the log / picture | Cause | Fix, now in the engine |
+|---|---|---|
+| checks fail with the n−1 values on a correct run; a Mean-only check PASSES and keeps the wrong table | the extension runs a plain DESCRIPTIVES internally and OMS intercepts *that* table; the population table escapes to the Viewer | spec sets `picture="viewer"`; `picture_syntax` writes no PDF and instead **swallows** the internal table into a scratch file so it never reaches the Viewer |
+| kept image is the whole window with two or three tables stacked and the outline pane | the Viewer accumulates across the verify pass, the picture pass and any retry | `last_block()` keeps the newest band of content, measuring ink only in the middle 20–85% of the width (the outline pane and window border have ink on every row, so a full-width scan makes the screenshot one unbroken block) |
+| `dialog attempt N failed: window rect empty (0x0)` | this dialog's buttons are **Run** / Paste / Reset / Cancel, so the engine's habitual `Alt+R` reset presses **Run** and closes it | `fill_dialog` skips the reset for `popdesc`; nothing needs resetting anyway, as the dialog has no Statistics sub-dialog |
+| dialog photographs with the variable highlighted in the SOURCE list and "Variables to Summarize" empty and outlined red | `Alt+End`/`Home`/`Space` select correctly but the following `Tab` does not reach this dialog's move-arrow | click the measured `arrow` from `spss_ch03_coords.json`, as Frequencies/Descriptives already do; keyboard stays as the fallback |
+
+`MENU_KEYS["popdesc"] = ["%a", "e", "{DOWN}", "{DOWN}", "{ENTER}"]`, observed with
+`probe_popdesc_open.py` (Frequencies and Descriptives as controls at 0 and 1). Do not
+re-derive it from a screenshot of the menu: that scan also showed **Load Extension** at
+leaf 4, where the rendered menu shows Normality Analysis.
+
+The probe WRITES its findings to `spss_popdesc_menu.txt` and `spss_popdesc_syntax.txt`. It
+used to only print them, and the first run's result was lost with the console window.
+
 ## THE RULE: keyboard accelerators, never pixel coordinates
 
 **This is settled. Do not reopen it.** Every dialog interaction goes through a documented
