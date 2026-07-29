@@ -246,6 +246,67 @@ This skill cannot run the capture.
   Rguroo's element ids are regenerated per load, so clicking fields or coordinates is hopeless
   — don't "simplify" it back to clicking.
 
+## Chapter 3 uses Numerical Summaries, and its datasets must be SEEDED first
+
+Ch3 summary statistics come from **Analytics › Analysis › Numerical Summaries › Univariate**
+(`rguroo_auto/examples_ch03.py`, `rguroo_capture.py`), not the Probability Calculator.
+
+**A capture is only as right as its dataset.** Rguroo datasets live in the ACCOUNT, not in
+the repo, so the rig can only select columns that already exist there. Seeding used to be a
+sentence in the README, and it cost a wrong screenshot: `ex_3_1_6` had been seeded as ONE
+column of 33 values — all four districts stacked — so Example 3.1.6 reported a single mode
+for the pooled data, which is not any district's answer.
+
+    python rguroo_seed.py --list      # what is in datasets/, columns and row counts
+    python rguroo_seed.py --check     # what the ACCOUNT holds: names AND columns, compared
+    python rguroo_seed.py <name>      # import one; verifies once at the end
+
+Everything goes to `rguroo_seed.log`; failures screenshot and list the on-screen buttons.
+
+Four traps this path already paid for, all fixed by making the script report rather than
+assume:
+
+- **Data Import is a MENU BUTTON in the Data toolbox**, beside `f(x) Functions` — not an
+  f(x) function. `openFunction()` searches the f(x) menu and will never find it.
+- **Pick the menu item by EXACT title.** Matching on the word "file" chose
+  `Import RGR file (.rgr)`, Rguroo's own binary format, which is why every CSV raised
+  *"does not have the Rguroo extension 'rgr'"*. The menu offers: Import Dataset |
+  Import Tabulated Data | Dataset Repository | Create New Dataset | Create New Table (New) |
+  Import RGR file (.rgr) | Add Folder to Root | Collapse All | Expand All.
+- **The confirm button is `Upload`**, not OK.
+- **`listDatasets()` reads the Dataset DROPDOWN**, which only exists inside an analysis
+  dialog. On the bare workspace it returns nothing — that produced two false readings
+  ("0 datasets", and "no new dataset appeared" from a before/after diff taken during
+  import, when both lists were empty by construction). Verify with Numerical Summaries
+  open, once, at the end.
+
+**Importing over an existing name does NOT replace the dataset.** Re-importing `ex_3_1_6`
+left the old single-column version in place, confirmed by reading its columns back. Seed a
+changed dataset under a NEW name (`ex_3_1_6_districts`) and point `examples_ch03.py` at it;
+the `slug` still controls the output filename, so the widget is unaffected.
+
+### Multiple variables in one report
+
+`numerical` may be a LIST. Numerical Summaries prints one row per selected variable — that
+is what its "Variable" column is for — so an example about four districts selects all four
+(`["D1","D2","D3","D4"]`) rather than being captured four times.
+
+### Rguroo's Mode column cannot say "no mode"
+
+Measured on 3.1.6: it prints ONE value per variable, and prints one even when every value
+ties.
+
+| | Rguroo prints | The answer |
+|---|---|---|
+| D1 | 7 | 7 |
+| D2 | NaN | no mode — nothing repeats |
+| D3 | 2 | **2 and 7** (bimodal); only the smaller is shown |
+| D4 | 2 | **no mode**; every value occurs twice |
+
+SPSS has the same one-value limit but footnotes it ("Multiple modes exist"); Rguroo does
+not. A panel that shows this column must say so, or a student answers two of four
+districts wrong.
+
 ## Adding a function the generator doesn't know
 
 Add its `dist` code and parameter order, its region mapping including `include1`, and its

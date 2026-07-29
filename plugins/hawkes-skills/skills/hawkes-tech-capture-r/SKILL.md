@@ -141,6 +141,35 @@ This skill cannot run the capture — say so plainly.
   don't double the parens on nested commands. Don't change that.
 - 3.3.6 is skipped on purpose — a box plot from a five-number summary has no raw data.
 
+### R QUEUES ITS WARNINGS — flush before clearing (2026-07-28)
+
+R prints pending warnings at the **next top-level command**, not when they occur. Clearing
+the console and typing immediately therefore puts the *previous* example's warnings above
+this example's output, inside the shot. 3.3.8 came back twice as nothing but
+
+```
+Warning messages:
+1: In doTryCatch(...) : display list redraw incomplete
+2: In doTryCatch(...) : invalid graphics state
+```
+
+with its `IQR` and `quantile` results pushed out of frame — left over from an earlier
+`boxplot` call. Retrying cannot fix it; it reproduces exactly.
+
+`capture()` now sends a throwaway `invisible(NULL)` **before** `Ctrl+L`, so R prints and
+drops whatever it is holding and the clear wipes it. Harmless when nothing is queued. If a
+shot ever comes back as warnings, this is the mechanism — do not blame focus.
+
+### `--only`, and shot height from the command
+
+- `python r_capture.py r_ch03.csv --headed --only ex_3_1_6,ex_3_1_7` re-shoots just those.
+  Fixing three commands used to mean sitting through all seventeen and re-writing every
+  PNG, which also bloats the diff.
+- The shot used to be a fixed 604x178 box. It is now `178 + 20*newlines + 26*(statements-1)
+  + 34*(table() calls - 1)`, because four `table()` outputs need ~12 lines and were simply
+  cut off. Long single lines still wrap in the console, so **split a long command across
+  short lines** — that also matches how a student types it.
+
 ## Environment notes
 
 - Windows, a posit.cloud account, and the RStudio project opened by hand before the run.

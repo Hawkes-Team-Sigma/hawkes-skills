@@ -209,6 +209,36 @@ Variable, Paired-Samples T Test, the two Proportions dialogs, and — added 2026
 **Population Descriptives** (`proc="popdesc"`). 3.2.3 (population SD) uses it; so does
 section 5.1 via `SPSS_SPEC=spss_spec_ch5_1`.
 
+### Explore: tick the boxes AND set the radio
+
+`Explore: Statistics` needs Descriptives and Percentiles ticked — and its Percentiles radio
+defaults to **Default (5,10,25,50,75,90,95)**, so the table came out seven columns wide
+where every ch3 lesson reads three. `fill_dialog` now also sends **Alt+Q** for
+**Quartiles (25,50,75)**.
+
+That accelerator was READ OFF the rendered label at 4x zoom, not inferred — the underline
+sits under the Q, and its neighbours are Def(**a**)ult = Alt+A and Cus(**t**)om = Alt+T, so
+nothing collides. Same rule as everywhere else in this engine: zoom the label.
+
+A ticked checkbox is not the whole state of a dialog. If a table has more columns or rows
+than the lesson quotes, look for a radio or a dropdown that nobody set.
+
+### The Percentiles table prints TWO quartile rows
+
+**Weighted Average(Definition 1)** and **Tukey's Hinges**. Panels must say which to read —
+the Weighted Average row, since that is the one SPSS builds its Interquartile Range from.
+
+Weighted Average is type-6 interpolation: R's `quantile` documentation names type 6 as the
+type "used by Minitab and by SPSS", and Microsoft documents `QUARTILE.EXC` on the same
+`(n+1)p` positions. **Cite those**, not our own agreement check. (For the record the check
+holds — SPSS's Weighted Average row equals `QUARTILE.EXC` to the digit on 3.3.3, 3.3.4a,
+3.3.4b, 3.3.5 and 3.3.8, and differs from the textbook on 3.3.4a and 3.3.8, which is
+exactly where it decides whether a borderline value is an outlier — but a check we ran is
+not a source, and it does not belong in student copy.)
+
+Related: do not cite our own screenshots to the student. A `tool_docs` entry with an empty
+URL renders as a parenthetical with nothing to click, next to the very screenshot it cites.
+
 ### Adding Population Descriptives took four engine fixes — each from a real failure
 
 Anyone wiring another example to this procedure inherits all four, so they are listed with
