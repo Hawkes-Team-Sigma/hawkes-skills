@@ -148,7 +148,9 @@ displayed values. **Three method clusters** — see `references/METHOD_NOTES.md`
 source of truth (verified against the live tools, 2026-07):
 
 - **Exclude the median** (median-of-halves, drop the middle value for odd n): this
-  textbook, TI-83/84 Plus, Hawkes, **Desmos**.
+  textbook, TI-83/84 Plus, Hawkes, **Desmos**. Desmos's `quartile(L, k)` is the
+  function that does this — it is NOT in the generic `stats(L)` output, so a quartile card
+  must call it explicitly.
 - **Include the median (Tukey hinges)** (median in BOTH halves for odd n):
   **Rguroo**, R `fivenum()`.
 - **Interpolate** (position formula): Excel `QUARTILE.EXC` **and** `QUARTILE.INC`,
@@ -238,6 +240,7 @@ Functions list, May 2026):
 | Binomial P(X = x) / P(X ≤ x) | `binomialdist(n, p).pdf(x)` / `.cdf(x)` |
 | Poisson P(X = x) / P(X ≤ x) | `poissondist(mean).pdf(x)` / `.cdf(x)` |
 | Descriptive statistics | `stats(L)`, `mean(L)`, `median(L)`, `stdev(L)` (sample) / `stdevp(L)` (pop.), `var(L)` |
+| Quartiles / five-number | `quartile(L, 1)`, `quartile(L, 2)`, `quartile(L, 3)`, `min(L)`, `max(L)` |
 | Combination / Permutation / Factorial | `nCr(n, r)` / `nPr(n, r)` / `n!` |
 | Hypergeometric | `nCr(K,k)*nCr(N-K,n-k)/nCr(N,n)` |
 | Plots | `boxplot(L)`, `dotplot(L)`, `histogram(L)` |

@@ -69,6 +69,17 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
 - Syntax tools (Excel, Desmos, R) carry authoritative copy-ready syntax.
 - Menu-path tools (Minitab, Rguroo, SPSS, JMP, Hawkes) are menu breadcrumbs + a short
   "how" — **verify these against the official Hawkes step pages** before shipping.
+- **Excel may carry TWO methods and a Functions / ToolPak toggle.** For a
+  single-statistic descriptive example (mean, median, mode, variance, SD) the Excel panel
+  shows `—— METHOD 1: worksheet function ——` then `—— METHOD 2: Data Analysis ToolPak ——`.
+  When `excel_shots/<slug>_toolpak.png` exists the panel renders a **Functions / ToolPak**
+  frame toggle (the same control as Minitab's Dialog/Output); when it does not, it falls
+  back to the single Method 1 still, so ToolPak captures can land one at a time.
+  **Do NOT offer Method 2 for weighted-mean, quartile, five-number, box-plot, IQR or
+  z-score examples** — the ToolPak cannot weight and its summary has no quartile rows.
+  Where the ToolPak's limits bite, say so in the panel rather than omitting it: 3.2.3
+  flags that its Standard Deviation is the SAMPLE s and cannot answer a population-σ
+  question; 3.1.6 flags that it prints only one mode per column.
 - **Media rule: Excel, R, Minitab, Rguroo, and SPSS show a screenshot; Desmos shows a
   LIVE-SESSION VIDEO** (an MP4 recording of the calculator being used — see the Desmos
   pipeline under "Screenshots"). Every other tool (JMP, Hawkes) is step-by-step
@@ -372,6 +383,11 @@ The two headlines:
   `_dialog.png` + `_output.png` pair (plus a combined `<slug>.png`). JMP/Hawkes get no capture.
   Until a real capture exists, a drawn mock stands in (see
   `scripts/other_technologies_mock_screenshots.py`).
+- **The ToolPak capture is its own path**: spec `toolpak_ch<NN>.csv`, driver
+  `excel_toolpak_shots.py`, runner `Capture Excel ToolPak Ch3 (double-click me).bat`. Its
+  `highlight` column names the output rows to fill and bold, so a mean question highlights
+  only the Mean row. See `hawkes-tech-capture-excel` for the spec and the two traps
+  (add-ins do not load in a COM automation instance; `Descr` takes five arguments).
 - **Regenerating captures (content repo).** Excel has an OFFLINE generator + per-chapter CSV
   under `_build/`: `excel_func_shots.py` (`functions_ch<NN>.csv`). Rerun it to rebuild
   `excel_shots/`, then `build_ch<NN>_otech.py` inlines them. **Desmos is the live-session

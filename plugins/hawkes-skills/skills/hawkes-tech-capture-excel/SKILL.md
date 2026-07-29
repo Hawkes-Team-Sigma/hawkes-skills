@@ -1,12 +1,14 @@
 ---
 name: hawkes-tech-capture-excel
 description: >
-  Produce NEW Excel screenshots for Hawkes stats lessons. Takes a chapter's question list
+  Produce NEW Excel screenshots for Hawkes stats lessons - both the worksheet-formula
+  path and the Data Analysis ToolPak path. Takes a chapter's question list
   (PDF, Word, Excel, or an existing build_ch<NN>_otech.py) and emits a ready-to-run capture
   CSV plus the double-click .bat, with the region-to-formula translation done for you. Use
   for "make the Excel screenshots for chapter 6", "which Excel formula for a right-tail
   normal", "build functions_ch07.csv", "Excel shots for DBS chapter 3", "the Excel
-  screenshot shows the wrong value", "generate the Capture Excel bat". Tool #1 of the
+  screenshot shows the wrong value", "generate the Capture Excel bat", "capture the Data Analysis ToolPak output",
+  "highlight the mean row in the ToolPak table". Tool #1 of the
   nine-tool capture family (Excel, R, Minitab, Rguroo, Desmos, SPSS, JMP, Hawkes, TI-84);
   the widget it feeds is built by hawkes-other-technologies-widget.
 ---
@@ -36,6 +38,20 @@ hand-typing that input is where every wrong image has come from.
 
 Works for any function, including ones nobody has captured before. That is the point — it is
 built for the next title, not for the existing library.
+
+## Excel has THREE capture paths — pick by the shape of the example
+
+| | parameter form | data form | ToolPak form |
+|---|---|---|---|
+| lesson gives you | named parameters (x, mean, sd) | a column of data | a column of data |
+| driver | `excel_func_shots.py` | `excel_data_shots.py` | `excel_toolpak_shots.py` |
+| spec | `functions_ch<NN>.csv` | `functions_ch<NN>_data.csv` | `toolpak_ch<NN>.csv` |
+| generator | `make_excel_csv.py` | hand-written | hand-written |
+| output | `excel_shots/<slug>.png` | `excel_shots/<slug>.png` | `excel_shots/<slug>_toolpak.png` |
+
+The first two are **Method 1** in the lesson (worksheet functions). The third is **Method 2**
+(the Data Analysis ToolPak summary table). A descriptive-statistics example can carry both;
+the widget then shows a Functions / ToolPak toggle.
 
 ## The pipeline
 
@@ -206,6 +222,77 @@ lesson deliberately shows both, the row label must say which is which.
 `make_excel_csv.py` covers the parameter form only. Write the data form by hand for now, or
 extend the generator when a title needs it in volume.
 
+## ToolPak form — Method 2 for descriptive statistics
+
+Ch3's descriptive-statistics examples teach **two** Excel routes, so both are captured. The
+ToolPak driver runs the real `Data ▸ Data Analysis ▸ Descriptive Statistics` and highlights the
+row the lesson asks about.
+
+```
+toolpak_ch<NN>.csv  ->  excel_toolpak_shots.py  ->  excel_shots/<slug>_toolpak.png
+runner: "Capture Excel ToolPak Ch3 (double-click me).bat"
+```
+
+**Spec columns** — `slug, data1..data4, labels, highlight, expect, note`
+
+- `data1..data4` — semicolon-separated, one worksheet column each. A header from `labels` goes
+  in row 1 so the ToolPak names each output block; this is what makes a four-column example
+  (3.1.6, four districts) readable.
+- **`highlight`** — the output rows to fill, bold and box, named exactly as the ToolPak writes
+  them: `Mean`, `Standard Error`, `Median`, `Mode`, `Standard Deviation`, `Sample Variance`,
+  `Kurtosis`, `Skewness`, `Range`, `Minimum`, `Maximum`, `Sum`, `Count`. A question about the
+  mean highlights only the Mean row. Names are validated when the CSV is read, so a typo fails
+  **before** Excel opens.
+- `expect` — `Label=value` checks verified before the screenshot; `Label@N=value` targets block
+  *N* of a multi-column example; `NA` means an `#N/A` cell. A mismatch aborts the run.
+
+**Capture the tool's LIMITS, don't hide them.** The ToolPak is sample-only and reports no
+quartiles, so it is used for mean / median / mode / variance / SD examples and deliberately NOT
+for quartile, five-number, box-plot, IQR or weighted-mean ones. Two Ch3 examples exist to show
+the boundary, and their `note` column says so:
+
+- **3.1.6** — highlights Mode across four blocks; District 3's second mode is visibly absent,
+  demonstrating "one mode per column" instead of asserting it.
+- **3.2.3** — highlights Standard Deviation, which is the *sample* s. The example asks for the
+  population σ, so the shot deliberately shows the wrong answer and the panel says why.
+
+### The two findings that cost an afternoon — do not rediscover them
+
+**ADD-INS DO NOT LOAD IN A COM AUTOMATION INSTANCE.** Excel started by
+`EnsureDispatch("Excel.Application")` does not load registered add-ins at all. Open Excel by
+hand and *Data Analysis* is on the Data tab; let a script open it and the button is absent.
+`AddIns(i).Installed` reports the **registry** setting, so it reads `True` throughout and hides
+this — and assigning `True` when it already reads `True` loads nothing.
+
+One cause, four different-looking errors, each of which sends you somewhere useless:
+
+| Symptom | The wrong conclusion it invites |
+|---|---|
+| `Sorry, we couldn't find …\Documents\ATPVBAEN.XLAM` | OneDrive moved the add-in |
+| `Cannot run the macro …` | macro security is blocking VBA |
+| `DISP_E_BADPARAMCOUNT` at 9 arguments | pywin32 caps `Run`'s arguments |
+| `Method 'Run' of object '_Application' failed` | the `Descr` signature is wrong |
+
+Fix: `RegisterXLL` the `.xll` and toggle `Installed = False` then `True` on **both** add-ins
+(`ANALYS32.XLL` and `ATPVBAEN.XLAM`). The toggle *is* the load — do not optimise it away.
+**Diagnostic worth reaching for early: open the app by hand and compare it with the automated
+one.** No property on the add-in object reveals the difference.
+
+**`Descr` takes FIVE arguments**, not the eleven every published example shows:
+`Descr(InpRng, OutRng, Grouping, Labels, Summary)` — confirmed on Excel 16.0 build 20228.0. The
+11-argument form returns `DISP_E_BADPARAMCOUNT` under both early and late binding. Verify a
+signature by running it and reading the sheet, not by trusting documentation.
+
+`probe_toolpak.py` walks seven stages (modules → COM → add-in inventory → force-load → macro
+reachable → argument order → output shape) and prints a verdict. **Run it before debugging the
+driver.** Two rules it enforces, both learned the hard way: never call an ATP macro with no
+arguments to "test" it (it fails inside VBA and raises a modal box that hangs the run until a
+human clicks End), and an add-in's VB project lives in `VBE.VBProjects`, never in `Workbooks`.
+
+`excel_toolpak_ui.py` is the fallback for machines where VBA is blocked by policy: it drives the
+real dialog with pywinauto while COM still writes the data, verifies, highlights and captures.
+Try the macro route first — it is faster and has no UI timing.
+
 ## Legibility rules the driver now enforces
 
 Three defects were found only by *looking at the pictures* — the value check cannot see any
@@ -221,6 +308,9 @@ of them. `excel_func_shots.py` handles all three; don't undo them:
 3. **Column A clipped long labels** at a fixed 24 characters. It now sizes to the longest
    label, floored at 24 so existing chapters keep their layout, capped at 46.
 
+For the ToolPak driver the equivalent is the **label column**: `AutoFit` leaves it too tight
+for "Standard Deviation", which is the whole point of the shot, so its width is floored at 19.
+
 When you add a function whose formula is long or whose answer is tiny, these apply
 automatically — but check the contact sheet anyway.
 
@@ -234,6 +324,8 @@ automatically — but check the contact sheet anyway.
 - `excel_data_shots.py` sets per-monitor DPI awareness first — don't mix virtualized and
   physical coordinates on a scaled display.
 - Excel failing to come to the foreground is harmless.
+- A module that reads `sys.argv` at import time will swallow the *caller's* flags when another
+  driver imports it. Guard it with `if __name__ == "__main__"`.
 
 ## Adding a function the generator doesn't know
 
@@ -252,7 +344,7 @@ Without step 3 the row cannot be verified, which defeats the guard. Do all three
    recorded and used by the generator's verification, but nothing re-reads the cell at capture
    time the way `excel_data_shots.py` does. Porting `check()` from `excel_data_shots.py`
    (lines 152–164) would close it.
-2. The data form has no generator.
+2. The data form and the ToolPak form have no generator — both specs are hand-written.
 
 ## Family
 
