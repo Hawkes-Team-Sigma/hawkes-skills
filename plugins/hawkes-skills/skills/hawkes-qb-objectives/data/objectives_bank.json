@@ -1,5 +1,5 @@
 {
- "count": 645,
+ "count": 651,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -1957,6 +1957,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Collect data",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Classify a statistical study and determine the conclusions it supports",
+   "objectiveId": "DS-20-R-02",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Study Designs and Experimental Components",
+   "cognitiveType": "Reasoning",
+   "gaise": "Collect data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -5018,6 +5029,17 @@
    "source": "seed"
   },
   {
+   "objective": "Assess the limitations of the mean in describing a distribution",
+   "objectiveId": "ND-10-R-06",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Central Tendency",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate a percentile value from a data set",
    "objectiveId": "ND-30-A-02",
    "unit": "ND",
@@ -5139,6 +5161,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the mean and median and determine the appropriate measure of center for a skewed distribution",
+   "objectiveId": "ND-10-R-05",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Central Tendency",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the mean and variance of grouped data",
    "objectiveId": "ND-20-A-04",
    "unit": "ND",
@@ -5161,6 +5194,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the quartiles and interquartile range and apply the 1.5 IQR rule to identify outliers",
+   "objectiveId": "ND-70-R-03",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Boxplots & Graphical Interpretation of Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the quartiles given a data set",
    "objectiveId": "ND-30-A-03",
    "unit": "ND",
@@ -5172,7 +5216,18 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate the range, variance, and standard deviation",
+   "objective": "Calculate the range, population standard deviation, and population variance",
+   "objectiveId": "ND-20-A-06",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the range, sample standard deviation, and sample variance",
    "objectiveId": "ND-20-A-01",
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
@@ -5180,6 +5235,17 @@
    "cognitiveType": "Application",
    "gaise": "Analyze data",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the standard deviation and coefficient of variation and critique a misuse of the Empirical Rule",
+   "objectiveId": "ND-20-R-10",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
