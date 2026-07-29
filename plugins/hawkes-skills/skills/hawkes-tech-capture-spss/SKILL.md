@@ -239,6 +239,26 @@ not a source, and it does not belong in student copy.)
 Related: do not cite our own screenshots to the student. A `tool_docs` entry with an empty
 URL renders as a parenthetical with nothing to click, next to the very screenshot it cites.
 
+IBM's docs ARE fetchable at `ibm.com/docs/en/spss-statistics/<version>?topic=<slug>` — the
+mode behaviour was sourced that way on 2026-07-28 (`spss_frequencies_mode`: *"If several
+values share the greatest frequency of occurrence, each of them is a mode. The Frequencies
+procedure reports only the smallest of such multiple modes."*). Try that URL shape before
+concluding a claim cannot be sourced.
+
+### Audit the panels, not just the pictures
+
+A review of the built ch3 widgets before commit found four things the captures could never
+reveal, all in generated text:
+
+- the same dialog step written three ways across five examples (checkbox order, a missing
+  clause, "Continue" vs "click Continue") — put shared wording in ONE constant;
+- a step saying "read the Weighted Average row" followed by one saying "read both rows",
+  with the lead stating the two-row fact a third time;
+- steps that clicked OK **before** opening the sub-dialog they then told you to use;
+- a Result line asserting a convention where five sibling panels cited one.
+
+None of these break a capture, so nothing in the rig complains. Read the rendered panels.
+
 ### Adding Population Descriptives took four engine fixes — each from a real failure
 
 Anyone wiring another example to this procedure inherits all four, so they are listed with

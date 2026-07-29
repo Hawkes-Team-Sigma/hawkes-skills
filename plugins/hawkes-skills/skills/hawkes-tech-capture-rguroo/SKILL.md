@@ -307,6 +307,14 @@ SPSS has the same one-value limit but footnotes it ("Multiple modes exist"); Rgu
 not. A panel that shows this column must say so, or a student answers two of four
 districts wrong.
 
+**But do not publish that as a characterisation of Rguroo without a source.** The vendor
+guide (§7.3, `rguroo_numerical_summaries`) documents the ROUTE — Analytics ▸ Analysis ▸
+Numerical Summaries ▸ Univariate — and every ch3 Rguroo panel now links it. It does NOT
+enumerate the Univariate statistics; that list is only legible in its Figure 7.4, which is
+exactly how an earlier note came to claim Rguroo had no mode at all. Describe what the
+captured output shows, cite the guide for the route, and do not turn an absence in the
+prose into an absence in the product.
+
 ## Adding a function the generator doesn't know
 
 Add its `dist` code and parameter order, its region mapping including `include1`, and its

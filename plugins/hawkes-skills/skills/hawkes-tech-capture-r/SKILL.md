@@ -160,6 +160,14 @@ with its `IQR` and `quantile` results pushed out of frame — left over from an 
 drops whatever it is holding and the clear wipes it. Harmless when nothing is queued. If a
 shot ever comes back as warnings, this is the mechanism — do not blame focus.
 
+### Claims about R belong to R's documentation
+
+A panel that says what a function does cites the vendor. `r_quantile_types` and
+`r_fivenum_tukey` already exist in `tool_docs.py`; R's `quantile` page is also what sources
+SPSS's and Minitab's interpolation type, so one link often settles an argument about three
+tools. What does NOT count as a source: our own agreement check across the chapter's
+examples. Run it, keep it in a code comment, cite the vendor.
+
 ### `--only`, and shot height from the command
 
 - `python r_capture.py r_ch03.csv --headed --only ex_3_1_6,ex_3_1_7` re-shoots just those.
