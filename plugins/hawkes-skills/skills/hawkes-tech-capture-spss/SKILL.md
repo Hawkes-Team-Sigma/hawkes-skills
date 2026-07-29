@@ -141,6 +141,63 @@ rename the dotted function names. If you add an SPSS function, add it to `_SPSS_
 the same commit — an unknown name makes `verify()` fail loudly, which is the right way
 round.
 
+## SPSS DOES report a population sigma — never write that it doesn't
+
+**Settled 2026-07-28 (Hala), verified in SPSS 31 on the author's machine. Do not reopen.**
+
+`Analyze › Descriptive Statistics › **Population Descriptives**` is a real procedure. Its
+dialog says *"Statistics are calculated assuming a population rather than a sample"* and its
+output table carries the footnote *"Standard Deviation and Variance use N, not N-1, in the
+denominator."* The status bar shows it running as `STATS POP DESCRIPTIVES`.
+
+So the following sentences are **banned** from any panel, lead, or step:
+
+* "SPSS Base has no population-σ option"
+* "SPSS computes only the sample standard deviation"
+* anything else that treats *the DESCRIPTIVES procedure divides by n−1* as *SPSS cannot do
+  population sigma*. The n−1 fact is true of **DESCRIPTIVES only** and is not evidence about
+  SPSS as a whole.
+
+This is a specific instance of the general rule already in
+`SPSS_builtin_vs_formula_AUDIT.md`: **confirm absence against SPSS's own menus before
+claiming it.** A panel that says SPSS *can't* do something is a claim requiring a screenshot,
+not an assumption.
+
+### The weighting caveat (also verified, same day)
+
+Population Descriptives counts **weighted** cases. For a discrete probability distribution
+the tempting move is `Data › Weight Cases` by `P(x)`, but weights summing to 1 collapse the
+procedure to N = 1: it prints Mean correctly and **SD = 0**. Plain DESCRIPTIVES under the
+same weights prints SD as blank (`.`), since n−1 = 0.
+
+Two routes work. Measured on the 5.1 Plan B distribution
+(1500/800/−100/−250/−690 at .3/.1/.2/.2/.2 — μ = 322, σ² = 745,036, σ = 863.15):
+
+| Route | What SPSS prints |
+|---|---|
+| Weight by an **integer** count, `P(x)×100`, then Population Descriptives | N = 100, Mean 322.0000, SD **863**, Variance **745036**, with the N-not-N−1 footnote |
+| `Transform › Compute Variable` + `Data › Aggregate` on the definition | σ = **863.1546790697482**, full precision |
+
+Section 5.1 ships the **Population Descriptives** route (two dialogs: Weight Cases, then
+the procedure), because a discrete random variable needs the population sigma and this is
+the procedure that reports it. Two things about it are settled by measurement:
+
+* **It prints the SD rounded.** The output shows `863`, not `863.15`, while Mean shows
+  `322.0000` and Variance shows the exact `745036`. Changing the variable's **Decimals**
+  (already 2) and its **Width** (tried 12) does NOT change it — it is how the procedure
+  formats that column. So a panel using this route must tell the student to take the square
+  root of the Variance for the stated value, rather than promising decimals that never
+  appear.
+* **It cannot be captured through OMS.** The procedure is an extension command that runs a
+  plain DESCRIPTIVES internally; an active OMS request intercepts THAT sample-statistics
+  table while the population table the student sees escapes to the Viewer. Proved by a
+  capture run on 2026-07-28: the OMS dump and the exported PDF both held
+  `867.50309288 / 752561.616` (the n-1 values, and no footnote) while the Viewer showed
+  `863 / 745036` with the footnote. A value check written against the population numbers
+  therefore FAILS on a correct run, and — worse — a check written only against the Mean
+  PASSES and ships the wrong table, which is exactly what happened to Example 5.1.3 that
+  day. Photograph the Viewer for this procedure; do not trust the OMS/PDF route.
+
 ## Chapter 3 is a separate path
 
 Chapter 3 answers come from **Analyze** procedures and land in pivot tables, not from Compute
