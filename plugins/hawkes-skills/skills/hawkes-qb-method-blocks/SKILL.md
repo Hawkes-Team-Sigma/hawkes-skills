@@ -215,6 +215,108 @@ block is the value-filled 9-tool tab widget instead. If you find `tech_embed` or
 Function Finder itself remains the **source of truth for each tool's steps/syntax** —
 pull from its `DATA`/`STEPS`/`syn`/`sc`, but render the steps into cards.)
 
+## FUNCTION FINDER SYNC — never write a card from memory
+
+The Function Finder is the source of truth and it is edited **independently of this
+skill**, so anything hardcoded here goes stale silently. Three scripts close that
+loop. Use them; do not retype a menu path you remember.
+
+**1. Snapshot it** — `scripts/ff_snapshot.py` parses the live
+`BEG_Function_Finder.html` into `references/ff_snapshot.json` (every operation's
+`syn`, `sc`, `hk`, `link` and full per-tool `STEPS`). It finds the file by walking
+up from the cwd and **rejects the 1 KB redirect stub** at `BEG/BEG4/tools/` in
+favour of the deployed `stat-tools/` copy.
+
+```bash
+python scripts/ff_snapshot.py            # refresh the snapshot
+python scripts/ff_snapshot.py --diff     # what moved since last time; writes nothing
+```
+
+Run `--diff` at the start of any tech-block work. It prints per-operation,
+per-tool changes (`CHANGED  Descriptive Statistics: One Variable [sc.rg] was:… now:…`)
+and exits 1 when the FF has moved — so it drops straight into a pre-commit hook.
+
+**2. Author from it** — `scripts/ff_cards.py` reads the snapshot and hands you the
+taught route for each tool, so the card starts from the FF's own words:
+
+```python
+from ff_cards import op_routes, op_steps, precision, build_cards, report
+print(report("Descriptive Statistics: One Variable"))   # read this BEFORE writing cards
+routes = op_routes("Weighted Mean")     # routes["rg"] -> the taught Rguroo path
+cards  = build_cards(op="Weighted Mean", setup={...}, rows={...})
+```
+
+`build_cards()` defaults each card header to the tool name + the FF's own route, so
+a card cannot silently name a tool the student was never shown. `precision(x)`
+renders a value the way each of the nine tools displays it (see below).
+
+**3. Check what already shipped** — `scripts/ff_drift.py` walks question JSON,
+pulls every card out of the rendered HTML (both the legacy `pan-` and the
+CSS-policy `qbx-pan-` class families) and reports:
+
+| kind | meaning |
+|---|---|
+| `ROUTE` | the card uses a route in `DEPRECATED_ROUTES` — a path we have positively established the FF does not teach |
+| `ANCHOR` | the card never names the taught route at all |
+| `FUNCTION` | a function token absent from the FF syntax for that tool (`QUARTILE.INC` vs `.EXC`, `STDEV.S` vs `.P`) |
+| `LEGACY` | retired markup: `<iframe>`/`tech_embed`, pre-CSS-policy class names, the retired quartile-note wording |
+
+```bash
+python scripts/ff_drift.py "<QB-source>/BEG4/json writer/Chapter 3"
+python scripts/ff_drift.py <path> --csv drift.csv --quiet   # exit 1 if anything found
+```
+
+A lesson often maps to several FF operations (3.1 is Descriptive Statistics **and**
+Weighted Mean **and** Grouped Data); the checker keeps only findings that hold
+against *every* candidate operation, so a correct weighted-mean card is not flagged
+for failing to look like a mean/median card.
+
+**Why `ROUTE` uses an explicit deprecation list instead of inference.** The FF step
+prose often *mentions* a wrong route in order to warn students off it — "the Data
+toolbox's Summary Statistic has none". A substring test against the steps therefore
+accepts the exact route the FF is steering away from, which is how the Chapter 3
+Rguroo cards passed an earlier, looser check. `ANCHOR` matches against the route
+fields (`sc`/`syn`) **only**, and known-wrong paths live in `DEPRECATED_ROUTES` in
+`ff_drift.py`. **Add a row there whenever a review turns up another** — that list is
+the skill's memory of routes we have already got wrong once.
+
+### Live tool behaviour lives in the other-technologies skill — check it first
+
+When a card and a method note disagree about what a tool *does*, do not open the
+tool and do not guess. **`hawkes-other-technologies-widget/references/QUARTILE_METHOD_NOTE.md`
+is the live-capture record** — dated, per-tool, with the observed values (Rguroo,
+JMP, R's `boxplot()`, SPSS EXAMINE, Excel's Box and Whisker chart). The per-tool
+capture skills (`hawkes-tech-capture-rguroo`, `-minitab`, `-spss`, …) hold the CSVs
+and screenshots behind it. The 3.3.TH6 Rguroo quartile conflict was resolved
+entirely from that file.
+
+Its transferable rule, worth repeating here: **a tool's method bullet is a claim
+about ONE function.** Moving a chapter to a different dialog of the same tool
+re-opens the question and needs a fresh capture — which is exactly why the Rguroo
+placement was re-verified when ch03 moved to Numerical Summaries.
+
+Anything still genuinely unverified is tracked in `references/OPEN_LIVE_CAPTURES.md`.
+
+### Per-tool display precision
+
+Cards show the value **as that tool prints it**. `ff_cards.precision(x)` applies:
+
+| tools | rendering |
+|---|---|
+| TI-84, Excel, Desmos | 10 significant digits |
+| R | 7 significant digits (R's default `options(digits = 7)`) |
+| Minitab | 5 significant digits |
+| Rguroo, Hawkes | 4 decimal places |
+| SPSS, JMP | 5 decimal places |
+
+Reverse-engineered from the live 3.2.TH6 capture (s = 406.90794160 printed as
+406.9079416 / 406.9079 / 406.91 / 406.9079 / 406.90794) — the rule reproduces all
+nine captured values exactly. It is a sound **default, not a substitute for a live
+capture**: a tool that switches to scientific notation or prints a fixed width
+regardless of magnitude will break it. Re-verify when the magnitude is far from the
+captured case, and never let a card show the *rounded answer* in place of the tool's
+own display.
+
 ## Desmos coverage
 
 The embedded Function Finder now fully covers **Desmos** for all 46 operations:
@@ -384,6 +486,21 @@ checkbox collapsibles**. Radio tabs render in the editor and look nicer, but tre
 them as unconfirmed until tested in the live student view.
 
 ## Scripts
+
+`scripts/ff_snapshot.py` — parses the live `BEG_Function_Finder.html` into
+`references/ff_snapshot.json`. `--diff` reports what moved and exits 1. Run it
+first; everything below reads the snapshot.
+
+`scripts/ff_cards.py` — the Function Finder as an API. `op_routes(op)` (taught
+route per tool), `op_steps(op, tool)`, `ops_for_section("3.3")`, `report(op)`
+(read before hand-writing any card), `precision(x)` (per-tool display rendering),
+`build_cards(op, setup, rows)` (FF-defaulted headers, ready for
+`solm_tech_only`).
+
+`scripts/ff_drift.py` — audits shipped questions against the snapshot; emits
+`ROUTE` / `ANCHOR` / `FUNCTION` / `LEGACY` findings, `--csv`, exit 1 when any.
+Known-wrong routes live in its `DEPRECATED_ROUTES` table — extend it as reviews
+find more.
 
 `scripts/solm_widget.py` — importable, no dependencies. **The house widget
 builder for any operation without a `TAB_OPS` entry** (and the reference

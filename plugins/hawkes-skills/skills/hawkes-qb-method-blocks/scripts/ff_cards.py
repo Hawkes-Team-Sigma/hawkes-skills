@@ -1,0 +1,216 @@
+# -*- coding: utf-8 -*-
+"""ff_cards.py — start a 9-tool tech block FROM the Function Finder, not from memory.
+
+``solm_widget.py`` renders cards; this module decides what goes IN them. It reads
+``references/ff_snapshot.json`` (written by ``ff_snapshot.py``) so the menu path
+and function syntax on every card are the ones the student was actually taught.
+
+Typical authoring call:
+
+    from ff_cards import op_routes, precision, build_cards
+    from solm_widget import solm_tech_only
+
+    routes = op_routes("Descriptive Statistics: One Variable")
+    # routes["rg"] -> "Analytics > Analysis > Numerical Summaries > Univariate: ..."
+
+    cards = build_cards(
+        op="Descriptive Statistics: One Variable",
+        setup={"ti": "STAT &rsaquo; Edit &rsaquo; enter the sale prices in L1", ...},
+        rows={"ti": [("Mean", "read x&#772;", "@Variable.var[M]")], ...},
+    )
+    html = solm_tech_only("rd1s1m", "Calculate the Mean and the Median", cards)
+
+and to fill the green values at each tool's own display precision:
+
+    vals = precision(1.1126972805)
+    vals["ti"]  -> "1.112697281"     vals["r"]   -> "1.112697"
+    vals["mt"]  -> "1.1127"          vals["sp"]  -> "1.11270"
+
+DISPLAY PRECISION — where the rule set comes from
+-------------------------------------------------
+Reverse-engineered from the live 3.2.TH6 capture, where s = 406.90794160 and the
+nine tools printed: TI/Excel/Desmos 406.9079416, R 406.9079, Minitab 406.91,
+Rguroo 406.9079, SPSS 406.90794, JMP 406.90794, Hawkes 406.9079. That is:
+
+    ti, xl, ds : 10 significant digits
+    r          :  7 significant digits   (R's default options(digits = 7))
+    mt         :  5 significant digits
+    rg, hk     :  4 decimal places
+    sp, jmp    :  5 decimal places
+
+The rule reproduces all nine captured values exactly. It is a good default, NOT a
+substitute for a live capture on a new statistic — a tool that switches to
+scientific notation, or prints a fixed width regardless of magnitude, will break
+it. Re-verify when the magnitude is far from the captured case.
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from ff_snapshot import DEFAULT_OUT, TOOLS, load_snapshot  # noqa: E402
+from solm_widget import TOOL_COLOR, scard                  # noqa: E402
+
+# Tool label used in a card header, e.g. "Excel &middot; STDEV.S"
+TOOL_NAME = {"ti": "TI-84 Plus", "xl": "Excel", "ds": "Desmos", "r": "R",
+             "mt": "Minitab", "rg": "Rguroo", "sp": "SPSS", "jmp": "JMP",
+             "hk": "Hawkes"}
+
+ORDER = ["ti", "xl", "ds", "r", "mt", "rg", "sp", "jmp", "hk"]
+
+# Expression tools read best from `syn`; menu tools from `sc`.
+EXPRESSION_TOOLS = {"ti", "xl", "ds", "r"}
+
+_SNAP = None
+
+
+def snapshot(path: str = DEFAULT_OUT) -> dict:
+    global _SNAP
+    if _SNAP is None:
+        _SNAP = load_snapshot(path)
+    return _SNAP
+
+
+def operations() -> list[str]:
+    return sorted(snapshot()["operations"])
+
+
+def find_op(fragment: str) -> str:
+    """Resolve a partial operation name, e.g. "descriptive stat" -> the full key."""
+    frag = fragment.lower()
+    hits = [k for k in snapshot()["operations"] if frag in k.lower()]
+    if len(hits) == 1:
+        return hits[0]
+    if not hits:
+        raise KeyError("no Function Finder operation matching %r" % fragment)
+    raise KeyError("ambiguous: %r matches %s" % (fragment, hits))
+
+
+def op_routes(op: str) -> dict[str, str]:
+    """{tool: the taught route/syntax}. Menu tools get `sc`, expression tools `syn`,
+    each falling back to the other, then to the first line of `steps`."""
+    rec = snapshot()["operations"].get(op) or snapshot()["operations"][find_op(op)]
+    out = {}
+    for tool in TOOLS:
+        syn, sc = rec["syn"].get(tool), rec["sc"].get(tool)
+        primary, secondary = (syn, sc) if tool in EXPRESSION_TOOLS else (sc, syn)
+        val = primary or secondary
+        if not val and tool == "hk":
+            val = rec.get("hk") or ""
+        if not val:
+            first = (rec["steps"].get(tool) or [{}])[0].get("t", "")
+            val = first
+        if val:
+            out[tool] = val
+    return out
+
+
+def op_steps(op: str, tool: str) -> list[str]:
+    """The numbered instruction text the Function Finder shows for one tool."""
+    rec = snapshot()["operations"].get(op) or snapshot()["operations"][find_op(op)]
+    return [s.get("t", "") for s in (rec["steps"].get(tool) or [])]
+
+
+def op_sections(op: str) -> list[str]:
+    rec = snapshot()["operations"].get(op) or snapshot()["operations"][find_op(op)]
+    return rec.get("sec", [])
+
+
+def ops_for_section(sec: str) -> list[str]:
+    """Every Function Finder operation tagged to a lesson, e.g. "3.3"."""
+    return sorted(k for k, v in snapshot()["operations"].items() if sec in (v.get("sec") or []))
+
+
+# --------------------------------------------------------------- display precision
+def _sig(x: float, n: int) -> str:
+    """x to n significant digits, in FIXED notation.
+
+    Not `%g`: that flips to scientific past the precision (5 sig figs of
+    104166.6667 gives '1.0417e+05'), and no stats tool prints a mean that way —
+    Minitab shows 104167. Compute the decimal places from the magnitude instead.
+    """
+    if x == 0:
+        return "0"
+    import math
+    places = n - 1 - math.floor(math.log10(abs(x)))
+    if places < 0:
+        places = 0
+    s = "%.*f" % (places, x)
+    return s.rstrip("0").rstrip(".") if "." in s else s
+
+
+def _dp(x: float, n: int) -> str:
+    return "%.*f" % (n, x)
+
+
+PRECISION_RULE = {"ti": ("sig", 10), "xl": ("sig", 10), "ds": ("sig", 10),
+                  "r": ("sig", 7), "mt": ("sig", 5),
+                  "rg": ("dp", 4), "hk": ("dp", 4),
+                  "sp": ("dp", 5), "jmp": ("dp", 5)}
+
+
+def precision(x: float) -> dict[str, str]:
+    """{tool: x rendered the way that tool displays it}. See the module docstring
+    for provenance — verify against a live capture for unusual magnitudes."""
+    out = {}
+    for tool, (kind, n) in PRECISION_RULE.items():
+        out[tool] = _sig(x, n) if kind == "sig" else _dp(x, n)
+    return out
+
+
+# ------------------------------------------------------------------- card assembly
+def build_cards(op: str, setup: dict[str, str], rows: dict[str, list],
+                headers: dict[str, str] | None = None,
+                order: list[str] | None = None) -> list[tuple[str, str]]:
+    """Assemble the ``(tool, card_html)`` list ``solm_tech_only`` expects.
+
+    ``setup`` and ``rows`` are per-tool and question-specific — this function does
+    not invent them. What it DOES do is default the card header to the tool name
+    plus the Function Finder's own short route, so a card cannot silently drift to
+    a tool or menu the student was never shown.
+
+    rows[tool] = [(label, monospace_syntax, displayed_value_or_None), ...]
+    """
+    routes = op_routes(op)
+    headers = headers or {}
+    out = []
+    for tool in (order or ORDER):
+        if tool not in rows:
+            continue
+        hdr = headers.get(tool)
+        if not hdr:
+            tag = routes.get(tool, "")
+            # keep headers short: first menu segment or first function
+            tag = tag.split("·")[0].split(",")[0].strip()
+            if len(tag) > 46:
+                tag = tag[:43].rstrip() + "&hellip;"
+            hdr = "%s &middot; %s" % (TOOL_NAME[tool], tag) if tag else TOOL_NAME[tool]
+        out.append((tool, scard(hdr, TOOL_COLOR[tool], setup.get(tool, ""), rows[tool])))
+    return out
+
+
+def report(op: str) -> str:
+    """Human-readable dump of everything the Function Finder says about an operation —
+    read this BEFORE writing a card by hand."""
+    name = op if op in snapshot()["operations"] else find_op(op)
+    rec = snapshot()["operations"][name]
+    lines = ["=" * 78, name, "  sections: %s   chapters: %s" % (rec.get("sec"), rec.get("ch")),
+             "  what: %s" % rec.get("what", ""), "-" * 78]
+    for tool in ORDER:
+        route = op_routes(name).get(tool, "(nothing in the Function Finder)")
+        lines.append("[%s] %s" % (TOOL_NAME[tool], route))
+        for i, step in enumerate(op_steps(name, tool), 1):
+            lines.append("      %d. %s" % (i, step))
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        print(report(" ".join(sys.argv[1:])))
+    else:
+        snap = snapshot()
+        print("ff_snapshot generated %s — %d operations" % (snap["generated"], snap["operation_count"]))
+        for name in operations():
+            print("  %-52s %s" % (name, snap["operations"][name].get("sec")))

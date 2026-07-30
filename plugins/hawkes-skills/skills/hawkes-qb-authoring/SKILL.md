@@ -286,6 +286,37 @@ If the cause isn't obvious, stop and ask the user for the Network Response body
 or a known-working reference JSON to diff against. Don't ship speculative
 rebuilds.
 
+### Known 400: "Only one answer can be marked correct in Radio mode"
+
+```json
+{"message": "The request is invalid.",
+ "modelState": {"question.Steps[4].Mode":
+   ["Only one answer can be marked correct in Radio mode."]}}
+```
+
+**Cause — a writer limitation, not a defect in your JSON.** The step is
+select-all-that-apply: two or more `answers` with `isCorrect: true` / `credit:
+100`. The QB requires that step's `Mode` to be **`Checkbox`**, but the HQ Writer
+**cannot emit Checkbox** — the string does not appear anywhere in v2.11.40, and
+all four `Mode:` literals in the script are `'Radio'`. `patchPayloadMultiStepMixed`
+patches the existing payload and never writes `Mode` at all, so the step keeps
+whatever the editor already had, which defaults to Radio.
+
+**Fix:** in the QB editor, switch that step's answer mode from Radio to
+**Checkbox**, then arm / paste / disarm / save as normal. Because the writer never
+touches `Mode`, setting it **before** the paste survives. Do not "fix" the JSON —
+splitting the credit 50/50 or dropping a correct answer changes the pedagogy to
+work around a tooling gap.
+
+**Reading the index:** `Steps[N]` is **0-based**, so `Steps[4]` is the step the
+editor labels 5.
+
+**Affects every select-all step in the bank.** As of 30 Jul 2026, BEG4 has seven:
+3.2.TH6 s5, 1.2.TH1 s3, 7.1.CQ1 s1 + s2, 8.3.CQ1 s1, 11.3.CQ2 s2, 11.3.CQ3 s1.
+Each needs the Checkbox flip by hand on first save. An FR step with several
+100-credit answers is unaffected — Radio/Checkbox is a multiple-choice concept
+only, which is why 3.2.TH6 step 3 saves while step 5 does not.
+
 ### Ruled-out red herrings (don't re-investigate these)
 
 These were chased down already and are NOT causes of save failure:
