@@ -104,6 +104,18 @@ prints what it matched — Desmos churns class names between builds.
 P(X = k) is Inner k..k and **P(X > k) is Right at k+1**. The generator computes the
 probability itself and refuses any row whose `expected` column disagrees by >5e-4.
 
+**Discrete distributions ARE available** -- `Discrete distribution` (Values / Weights
+table -> `discretedist([...],[...])`, with Cumulative Probability AND Summary) sits
+BELOW THE FOLD in a scrolling drop-down. The first survey missed it and wrongly
+concluded ch5.1 could not use the builder. `probe_desmos_dist.py` now scrolls before
+scraping; never scrape a scrollable popup without scrolling it. The `disttable:v=w;v=w`
+verb fills that table row-wise (value Tab weight Enter Shift+Tab).
+
+**Function Finder: one screen when one video covers the whole procedure** -- the
+stepper shows one step per screen, so a video on step 5 of 6 is invisible until the
+reader clicks four times. Collapse those ops to a single step (compact `<ol>` + the
+video). Keep the multi-step stepper only where the visuals are per step.
+
 **`pw=native` on any graph=1 row.** Desmos's graph pane is fixed at left=397 px no
 matter what the panel CSS says, and its native panel is 396, so a forced width covers
 `pw - 396` px of graph -- 620 hid the whole y-axis. `Calc.resize()` does not help.
