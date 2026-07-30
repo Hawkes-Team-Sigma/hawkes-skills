@@ -40,6 +40,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from ff_cards import ORDER, TOOL_NAME, op_routes, op_steps, ops_for_section  # noqa: E402
 from ff_snapshot import load_snapshot  # noqa: E402
+from ff_cards import snapshot as _ff_snap  # noqa: E402
+
+
+def ff_snapshot_ops(op: str) -> dict:
+    """The raw FF record for an operation — used to ask whether a tool has a real
+    sc/syn entry, as distinct from op_routes()'s first-step fallback."""
+    return _ff_snap()["operations"].get(op, {})
 
 # A card panel in either class family: legacy `pan-<sfx> p-<sfx>-<tool>` or the
 # CSS-policy `qbx-pan-<sfx> qbx-p-<sfx>-<tool>`.
@@ -87,33 +94,53 @@ ROUTE_WORDS = {
 # accepts the very route the FF is steering away from. Seeded from the Chapter 3
 # audit of 30 Jul 2026. Add a row whenever a review turns up another.
 #
-#   tool -> [(phrase the card must not use, what to use instead), ...]
+# A deprecation is ALWAYS scoped to the operations it was derived from — never
+# global to a tool. The same route is right in one lesson and wrong in another:
+#   Rguroo "Summary Statistic"  wrong for Descriptive Statistics (3.1-3.3, where
+#     Numerical Summaries is taught), RIGHT for Discrete Random Variable (5.1) —
+#     FF's own sc says so.
+#   SPSS "Transform > Compute Variable"  wrong for the weighted mean (Weight Cases
+#     is the route), RIGHT for every ch5 distribution — FF's sp steps use it.
+#   JMP "formula column"  wrong for the weighted mean (the Weight/Freq role is the
+#     route), RIGHT for binomial and hypergeometric in ch5.
+# Un-scoped, these produced 14 false ROUTE findings on Chapter 5 alone.
+#
+#   tool -> [(phrase, what to use instead, {operation-name substrings it applies to}), ...]
+#   An empty set means "every operation".
 DEPRECATED_ROUTES = {
     "rg": [
         ("summary statistic",
          "Analytics > Analysis > Numerical Summaries > Univariate "
-         "(the Data toolbox's Summary Statistic has no Mode and is not the taught route)"),
+         "(the Data toolbox's Summary Statistic has no Mode and is not the taught route)",
+         {"descriptive statistics"}),
         ("f(x) functions",
-         "Analytics > Analysis > Numerical Summaries"),
+         "Analytics > Analysis > Numerical Summaries",
+         {"descriptive statistics"}),
         ("product column",
-         "Numerical Summaries with the weights in the Frequency slot"),
+         "Numerical Summaries with the weights in the Frequency slot",
+         {"weighted mean", "grouped data"}),
     ],
     "sp": [
         ("transform",
          "Data > Weight Cases, then Frequencies or Descriptives — "
-         "do not build a product column by hand"),
+         "do not build a product column by hand",
+         {"weighted mean", "grouped data"}),
         ("compute variable",
-         "Data > Weight Cases, then Frequencies or Descriptives"),
+         "Data > Weight Cases, then Frequencies or Descriptives",
+         {"weighted mean", "grouped data"}),
     ],
     "jmp": [
         ("formula column",
-         "Analyze > Distribution with the weights in the Weight or Freq role"),
+         "Analyze > Distribution with the weights in the Weight or Freq role",
+         {"weighted mean", "grouped data"}),
         ("tables > summary",
-         "Analyze > Distribution with the weights in the Weight or Freq role"),
+         "Analyze > Distribution with the weights in the Weight or Freq role",
+         {"weighted mean", "grouped data"}),
     ],
     "hk": [
         ("one-variable statistics",
-         "One Variable Stats (the Function Finder's spelling)"),
+         "One Variable Stats (the Function Finder's spelling)",
+         set()),
     ],
 }
 
@@ -201,7 +228,7 @@ FUNC_STOPWORDS = {
 }
 
 
-def check_card(card: dict, op: str) -> list[tuple[str, str]]:
+def check_card(card: dict, op: str, ops: list[str] | None = None) -> list[tuple[str, str]]:
     tool = card["tool"]
     if tool not in ROUTE_WORDS:
         return []
@@ -211,14 +238,41 @@ def check_card(card: dict, op: str) -> list[tuple[str, str]]:
     said = card.get("said", "").lower()
     out = []
 
+    ops = ops or [op]
     route_blob = ff_route_blob(op, tool)
     taught = [w for w in ROUTE_WORDS[tool] if w in route_blob]
 
-    # (a) the card uses a route we have established the Function Finder does not teach
-    for phrase, instead in DEPRECATED_ROUTES.get(tool, []):
-        if phrase in said and phrase not in route_blob:
-            out.append(("ROUTE", '%s card uses "%s" — use %s'
-                        % (TOOL_NAME[tool], phrase, instead)))
+    # (a) the card uses a route we have established the Function Finder does not
+    # teach — but ONLY if the FF does not teach it for THIS operation.
+    #
+    # A deprecation is never global to a tool. "Summary Statistic" is the wrong
+    # Rguroo route for Descriptive Statistics (3.1-3.3, where Numerical Summaries
+    # is taught) and the RIGHT one for Discrete Random Variable (5.1, expected
+    # value with frequency weights) — FF's own sc says so. Likewise JMP's
+    # "formula column" is wrong for the weighted mean, where the Weight/Freq role
+    # is the taught route, and right for binomial and hypergeometric in ch5.
+    #
+    # Which text to guard against is not obvious, and both simple choices fail:
+    #   route only  -> JMP documents its route ONLY in steps, so every correct ch5
+    #                  JMP "formula column" card is flagged
+    #   route+steps -> FF's Descriptive Statistics steps MENTION Summary Statistic
+    #                  in order to warn against it, which suppresses the real ch3
+    #                  Rguroo finding
+    # So: prefer route text, and fall back to steps only for a tool that has no
+    # route text at all. Rguroo has sc, so its cautionary steps cannot mask the
+    # finding; JMP has none, so its steps are the only evidence available.
+    # Scoped: a deprecation only applies to the operations it was derived from.
+    for entry in DEPRECATED_ROUTES.get(tool, []):
+        phrase, instead = entry[0], entry[1]
+        scope = entry[2] if len(entry) > 2 else set()
+        if phrase not in said:
+            continue
+        if scope and not any(s in o.lower() for o in ops for s in scope):
+            continue                      # not one of the operations this applies to
+        if phrase in route_blob:
+            continue                      # FF teaches it here after all
+        out.append(("ROUTE", '%s card uses "%s" — use %s'
+                    % (TOOL_NAME[tool], phrase, instead)))
 
     # (b) the card never names the route the Function Finder DOES teach
     if taught and not any(w in said for w in taught):
@@ -242,7 +296,7 @@ def check_card_any(card: dict, ops: list[str]) -> list[tuple[str, str]]:
     one of them is not drift, it is the card using that other operation."""
     if not ops:
         return []
-    sets = [set(check_card(card, op)) for op in ops]
+    sets = [set(check_card(card, op, ops)) for op in ops]
     return sorted(set.intersection(*sets))
 
 
