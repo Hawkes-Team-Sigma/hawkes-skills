@@ -336,6 +336,24 @@ def _evidence(build_dir: str, tool: str, slug: str) -> tuple[str, list[str]]:
     return ("screenshot" if hits else "vendor-doc", hits[:6])
 
 
+def lesson_and_num(e: dict, chapter: str) -> tuple[str, str]:
+    """(lesson, example number) e.g. ("6.2", "6.2.10a").
+
+    ch3/5/6/7 carry ``num`` directly. ch4/8/9 build their examples from CSV specs
+    and carry only a ``slug`` — ``ex_4_4_2a`` — so derive it from that rather than
+    leaving 62 of 127 examples unjoinable to the Function Finder.
+    """
+    num = str(e.get("num") or "").strip()
+    if re.match(r"^\d+\.\d+", num):
+        m = re.match(r"^(\d+)\.(\d+)", num)
+        return "%s.%s" % (m.group(1), m.group(2)), num
+    slug = str(e.get("slug") or "")
+    m = re.match(r"^ex_(\d+)_(\d+)_(.+)$", slug)
+    if m:
+        return "%s.%s" % (m.group(1), m.group(2)), "%s.%s.%s" % (m.group(1), m.group(2), m.group(3))
+    return (chapter or "?"), (num or slug or "?")
+
+
 def _media_of(panel: dict) -> list[str]:
     media = []
     if panel.get("video"):
@@ -359,9 +377,10 @@ def snapshot_builder(mod: types.ModuleType, chapter: str, build_dir: str = "") -
                 fn(e)
             except Exception:
                 pass
-        num = str(e.get("num") or e.get("slug") or e.get("label") or "?")
+        lesson, num = lesson_and_num(e, chapter)
         rec = {
             "chapter": chapter,
+            "lesson": lesson,
             "slug": e.get("slug"),
             "op": e.get("op"),
             "res": e.get("res"),

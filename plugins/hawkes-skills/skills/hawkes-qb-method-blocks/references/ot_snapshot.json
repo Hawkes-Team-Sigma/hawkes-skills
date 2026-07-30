@@ -127,6 +127,7 @@
  "examples": {
   "3.1.1": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_1",
    "op": "mean",
    "res": "mean &asymp; 6.9",
@@ -344,6 +345,7 @@
   },
   "3.1.3a": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_3a",
    "op": "wmean",
    "res": "weighted mean &asymp; 87.9",
@@ -577,6 +579,7 @@
   },
   "3.1.3b": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_3b",
    "op": "wmean",
    "res": "weighted mean &asymp; 89.0",
@@ -810,6 +813,7 @@
   },
   "3.1.5a": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_5a",
    "op": "median",
    "res": "median = 6",
@@ -1027,6 +1031,7 @@
   },
   "3.1.5b": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_5b",
    "op": "median",
    "res": "median = 7.5",
@@ -1245,6 +1250,7 @@
   },
   "3.1.6": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_6",
    "op": "mode",
    "res": "District 1: mode 7 (unimodal); District 2: no mode; District 3: modes 2 and 7 (bimodal); District 4: no mode (every value occurs equally often)",
@@ -1571,6 +1577,7 @@
   },
   "3.1.7": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_7",
    "op": "all3",
    "res": "mean &asymp; 5.99, median = 5.9, mode = 6.5 and 4.8 (bimodal)",
@@ -1831,6 +1838,7 @@
   },
   "3.1.8": {
    "chapter": "3",
+   "lesson": "3.1",
    "slug": "ex_3_1_8",
    "op": "all3",
    "res": "mean &asymp; 75.3, median = 79.5, mode = 80",
@@ -2083,6 +2091,7 @@
   },
   "3.2.2": {
    "chapter": "3",
+   "lesson": "3.2",
    "slug": "ex_3_2_2",
    "op": "var",
    "res": "s&sup2; = 2.5",
@@ -2302,6 +2311,7 @@
   },
   "3.2.3": {
    "chapter": "3",
+   "lesson": "3.2",
    "slug": "ex_3_2_3",
    "op": "sdpop",
    "res": "&sigma; &asymp; 15.2",
@@ -2541,6 +2551,7 @@
   },
   "3.3.3": {
    "chapter": "3",
+   "lesson": "3.3",
    "slug": "ex_3_3_3",
    "op": "quartiles",
    "res": "Q<sub>1</sub> = 19.8, Q<sub>2</sub> = 23.6, Q<sub>3</sub> = 25.3",
@@ -2951,6 +2962,7 @@
   },
   "3.3.4a": {
    "chapter": "3",
+   "lesson": "3.3",
    "slug": "ex_3_3_4a",
    "op": "quartiles",
    "res": "Q<sub>1</sub> = 65, Q<sub>2</sub> = 70.5, Q<sub>3</sub> = 78",
@@ -3236,6 +3248,7 @@
   },
   "3.3.4b": {
    "chapter": "3",
+   "lesson": "3.3",
    "slug": "ex_3_3_4b",
    "op": "quartiles",
    "res": "Q<sub>1</sub> = 67, Q<sub>2</sub> = 75, Q<sub>3</sub> = 79",
@@ -3528,6 +3541,7 @@
   },
   "3.3.5": {
    "chapter": "3",
+   "lesson": "3.3",
    "slug": "ex_3_3_5",
    "op": "fivenum",
    "res": "12.1, 19.8, 23.6, 25.3, 35.9",
@@ -3943,6 +3957,7 @@
   },
   "3.3.6": {
    "chapter": "3",
+   "lesson": "3.3",
    "slug": "ex_3_3_6",
    "op": "boxplot",
    "res": "box plot from the five-number summary 9, 15.8, 19.5, 23.6, 34",
@@ -4281,6 +4296,7 @@
   },
   "3.3.8": {
    "chapter": "3",
+   "lesson": "3.3",
    "slug": "ex_3_3_8",
    "op": "iqr",
    "res": "IQR = 18.2; outlier: 49.6 (above the upper threshold 49.4)",
@@ -4559,6 +4575,7 @@
   },
   "3.3.10": {
    "chapter": "3",
+   "lesson": "3.3",
    "slug": "ex_3_3_10",
    "op": "zcomp",
    "res": "Jodi: z = 1.4; Ashley: z = 1.5 &mdash; Ashley has the larger z-score, so she did better relative to her class",
@@ -4770,8 +4787,9 @@
     }
    }
   },
-  "ex_4_4_2a": {
+  "4.4.2a": {
    "chapter": "4",
+   "lesson": "4.4",
    "slug": "ex_4_4_2a",
    "op": null,
    "res": null,
@@ -4926,8 +4944,9 @@
     }
    }
   },
-  "ex_4_4_2b": {
+  "4.4.2b": {
    "chapter": "4",
+   "lesson": "4.4",
    "slug": "ex_4_4_2b",
    "op": null,
    "res": null,
@@ -5082,8 +5101,9 @@
     }
    }
   },
-  "ex_4_4_3": {
+  "4.4.3": {
    "chapter": "4",
+   "lesson": "4.4",
    "slug": "ex_4_4_3",
    "op": null,
    "res": null,
@@ -5238,8 +5258,9 @@
     }
    }
   },
-  "ex_4_4_4": {
+  "4.4.4": {
    "chapter": "4",
+   "lesson": "4.4",
    "slug": "ex_4_4_4",
    "op": null,
    "res": null,
@@ -5394,8 +5415,9 @@
     }
    }
   },
-  "ex_4_4_5": {
+  "4.4.5": {
    "chapter": "4",
+   "lesson": "4.4",
    "slug": "ex_4_4_5",
    "op": null,
    "res": null,
@@ -5551,8 +5573,9 @@
     }
    }
   },
-  "ex_4_4_6": {
+  "4.4.6": {
    "chapter": "4",
+   "lesson": "4.4",
    "slug": "ex_4_4_6",
    "op": null,
    "res": null,
@@ -5708,8 +5731,9 @@
     }
    }
   },
-  "ex_4_4_7": {
+  "4.4.7": {
    "chapter": "4",
+   "lesson": "4.4",
    "slug": "ex_4_4_7",
    "op": null,
    "res": null,
@@ -5861,8 +5885,9 @@
     }
    }
   },
-  "ex_8_1_3": {
+  "8.1.3": {
    "chapter": "8",
+   "lesson": "8.1",
    "slug": "ex_8_1_3",
    "op": null,
    "res": null,
@@ -6019,8 +6044,9 @@
     }
    }
   },
-  "ex_8_1_4": {
+  "8.1.4": {
    "chapter": "8",
+   "lesson": "8.1",
    "slug": "ex_8_1_4",
    "op": null,
    "res": null,
@@ -6193,8 +6219,9 @@
     }
    }
   },
-  "ex_8_1_5": {
+  "8.1.5": {
    "chapter": "8",
+   "lesson": "8.1",
    "slug": "ex_8_1_5",
    "op": null,
    "res": null,
@@ -6367,8 +6394,9 @@
     }
    }
   },
-  "ex_8_1_8": {
+  "8.1.8": {
    "chapter": "8",
+   "lesson": "8.1",
    "slug": "ex_8_1_8",
    "op": null,
    "res": null,
@@ -6525,8 +6553,9 @@
     }
    }
   },
-  "ex_8_3_1": {
+  "8.3.1": {
    "chapter": "8",
+   "lesson": "8.3",
    "slug": "ex_8_3_1",
    "op": null,
    "res": null,
@@ -6683,8 +6712,9 @@
     }
    }
   },
-  "ex_8_3_2": {
+  "8.3.2": {
    "chapter": "8",
+   "lesson": "8.3",
    "slug": "ex_8_3_2",
    "op": null,
    "res": null,
@@ -6857,8 +6887,9 @@
     }
    }
   },
-  "ex_8_3_3": {
+  "8.3.3": {
    "chapter": "8",
+   "lesson": "8.3",
    "slug": "ex_8_3_3",
    "op": null,
    "res": null,
@@ -7031,8 +7062,9 @@
     }
    }
   },
-  "ex_8_2_1": {
+  "8.2.1": {
    "chapter": "8",
+   "lesson": "8.2",
    "slug": "ex_8_2_1",
    "op": null,
    "res": null,
@@ -7209,8 +7241,9 @@
     }
    }
   },
-  "ex_8_2_2": {
+  "8.2.2": {
    "chapter": "8",
+   "lesson": "8.2",
    "slug": "ex_8_2_2",
    "op": null,
    "res": null,
@@ -7387,8 +7420,9 @@
     }
    }
   },
-  "ex_8_2_3": {
+  "8.2.3": {
    "chapter": "8",
+   "lesson": "8.2",
    "slug": "ex_8_2_3",
    "op": null,
    "res": null,
@@ -7565,8 +7599,9 @@
     }
    }
   },
-  "ex_8_2_4": {
+  "8.2.4": {
    "chapter": "8",
+   "lesson": "8.2",
    "slug": "ex_8_2_4",
    "op": null,
    "res": null,
@@ -7743,8 +7778,9 @@
     }
    }
   },
-  "ex_8_2_5": {
+  "8.2.5": {
    "chapter": "8",
+   "lesson": "8.2",
    "slug": "ex_8_2_5",
    "op": null,
    "res": null,
@@ -7921,8 +7957,9 @@
     }
    }
   },
-  "ex_8_2_6": {
+  "8.2.6": {
    "chapter": "8",
+   "lesson": "8.2",
    "slug": "ex_8_2_6",
    "op": null,
    "res": null,
@@ -8099,8 +8136,9 @@
     }
    }
   },
-  "ex_8_4_1": {
+  "8.4.1": {
    "chapter": "8",
+   "lesson": "8.4",
    "slug": "ex_8_4_1",
    "op": null,
    "res": null,
@@ -8271,8 +8309,9 @@
     }
    }
   },
-  "ex_8_4_3": {
+  "8.4.3": {
    "chapter": "8",
+   "lesson": "8.4",
    "slug": "ex_8_4_3",
    "op": null,
    "res": null,
@@ -8445,8 +8484,9 @@
     }
    }
   },
-  "ex_8_4_5": {
+  "8.4.5": {
    "chapter": "8",
+   "lesson": "8.4",
    "slug": "ex_8_4_5",
    "op": null,
    "res": null,
@@ -8603,8 +8643,9 @@
     }
    }
   },
-  "ex_8_4_6a": {
+  "8.4.6a": {
    "chapter": "8",
+   "lesson": "8.4",
    "slug": "ex_8_4_6a",
    "op": null,
    "res": null,
@@ -8761,8 +8802,9 @@
     }
    }
   },
-  "ex_8_4_6b": {
+  "8.4.6b": {
    "chapter": "8",
+   "lesson": "8.4",
    "slug": "ex_8_4_6b",
    "op": null,
    "res": null,
@@ -8933,8 +8975,9 @@
     }
    }
   },
-  "ex_8_4_6c": {
+  "8.4.6c": {
    "chapter": "8",
+   "lesson": "8.4",
    "slug": "ex_8_4_6c",
    "op": null,
    "res": null,
@@ -9107,8 +9150,9 @@
     }
    }
   },
-  "ex_8_5_2a": {
+  "8.5.2a": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_2a",
    "op": null,
    "res": null,
@@ -9281,8 +9325,9 @@
     }
    }
   },
-  "ex_8_5_2b": {
+  "8.5.2b": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_2b",
    "op": null,
    "res": null,
@@ -9455,8 +9500,9 @@
     }
    }
   },
-  "ex_8_5_3a": {
+  "8.5.3a": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_3a",
    "op": null,
    "res": null,
@@ -9629,8 +9675,9 @@
     }
    }
   },
-  "ex_8_5_3b": {
+  "8.5.3b": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_3b",
    "op": null,
    "res": null,
@@ -9803,8 +9850,9 @@
     }
    }
   },
-  "ex_8_5_4a": {
+  "8.5.4a": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_4a",
    "op": null,
    "res": null,
@@ -9977,8 +10025,9 @@
     }
    }
   },
-  "ex_8_5_4b": {
+  "8.5.4b": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_4b",
    "op": null,
    "res": null,
@@ -10151,8 +10200,9 @@
     }
    }
   },
-  "ex_8_5_5a": {
+  "8.5.5a": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_5a",
    "op": null,
    "res": null,
@@ -10325,8 +10375,9 @@
     }
    }
   },
-  "ex_8_5_5b": {
+  "8.5.5b": {
    "chapter": "8",
+   "lesson": "8.5",
    "slug": "ex_8_5_5b",
    "op": null,
    "res": null,
@@ -10499,8 +10550,9 @@
     }
    }
   },
-  "ex_9_1_1a": {
+  "9.1.1a": {
    "chapter": "9",
+   "lesson": "9.1",
    "slug": "ex_9_1_1a",
    "op": null,
    "res": null,
@@ -10640,8 +10692,9 @@
     }
    }
   },
-  "ex_9_1_1b": {
+  "9.1.1b": {
    "chapter": "9",
+   "lesson": "9.1",
    "slug": "ex_9_1_1b",
    "op": null,
    "res": null,
@@ -10777,8 +10830,9 @@
     }
    }
   },
-  "ex_9_1_2": {
+  "9.1.2": {
    "chapter": "9",
+   "lesson": "9.1",
    "slug": "ex_9_1_2",
    "op": null,
    "res": null,
@@ -10931,8 +10985,9 @@
     }
    }
   },
-  "ex_9_1_3": {
+  "9.1.3": {
    "chapter": "9",
+   "lesson": "9.1",
    "slug": "ex_9_1_3",
    "op": null,
    "res": null,
@@ -11085,8 +11140,9 @@
     }
    }
   },
-  "ex_9_2_1": {
+  "9.2.1": {
    "chapter": "9",
+   "lesson": "9.2",
    "slug": "ex_9_2_1",
    "op": null,
    "res": null,
@@ -11230,8 +11286,9 @@
     }
    }
   },
-  "ex_9_2_2": {
+  "9.2.2": {
    "chapter": "9",
+   "lesson": "9.2",
    "slug": "ex_9_2_2",
    "op": null,
    "res": null,
@@ -11393,8 +11450,9 @@
     }
    }
   },
-  "ex_9_2_3": {
+  "9.2.3": {
    "chapter": "9",
+   "lesson": "9.2",
    "slug": "ex_9_2_3",
    "op": null,
    "res": null,
@@ -11564,8 +11622,9 @@
     }
    }
   },
-  "ex_9_3_1": {
+  "9.3.1": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_1",
    "op": null,
    "res": null,
@@ -11744,8 +11803,9 @@
     }
    }
   },
-  "ex_9_3_2": {
+  "9.3.2": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_2",
    "op": null,
    "res": null,
@@ -11887,8 +11947,9 @@
     }
    }
   },
-  "ex_9_3_3a": {
+  "9.3.3a": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_3a",
    "op": null,
    "res": null,
@@ -12038,8 +12099,9 @@
     }
    }
   },
-  "ex_9_3_3b": {
+  "9.3.3b": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_3b",
    "op": null,
    "res": null,
@@ -12201,8 +12263,9 @@
     }
    }
   },
-  "ex_9_3_3c": {
+  "9.3.3c": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_3c",
    "op": null,
    "res": null,
@@ -12337,8 +12400,9 @@
     }
    }
   },
-  "ex_9_3_4a": {
+  "9.3.4a": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_4a",
    "op": null,
    "res": null,
@@ -12488,8 +12552,9 @@
     }
    }
   },
-  "ex_9_3_4b": {
+  "9.3.4b": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_4b",
    "op": null,
    "res": null,
@@ -12652,8 +12717,9 @@
     }
    }
   },
-  "ex_9_3_4c": {
+  "9.3.4c": {
    "chapter": "9",
+   "lesson": "9.3",
    "slug": "ex_9_3_4c",
    "op": null,
    "res": null,
@@ -12788,8 +12854,9 @@
     }
    }
   },
-  "ex_9_4_1a": {
+  "9.4.1a": {
    "chapter": "9",
+   "lesson": "9.4",
    "slug": "ex_9_4_1a",
    "op": null,
    "res": null,
@@ -12943,8 +13010,9 @@
     }
    }
   },
-  "ex_9_4_1b": {
+  "9.4.1b": {
    "chapter": "9",
+   "lesson": "9.4",
    "slug": "ex_9_4_1b",
    "op": null,
    "res": null,
@@ -13098,8 +13166,9 @@
     }
    }
   },
-  "ex_9_4_2a": {
+  "9.4.2a": {
    "chapter": "9",
+   "lesson": "9.4",
    "slug": "ex_9_4_2a",
    "op": null,
    "res": null,
@@ -13239,8 +13308,9 @@
     }
    }
   },
-  "ex_9_4_2b": {
+  "9.4.2b": {
    "chapter": "9",
+   "lesson": "9.4",
    "slug": "ex_9_4_2b",
    "op": null,
    "res": null,
@@ -13396,8 +13466,9 @@
     }
    }
   },
-  "ex_9_4_3a": {
+  "9.4.3a": {
    "chapter": "9",
+   "lesson": "9.4",
    "slug": "ex_9_4_3a",
    "op": null,
    "res": null,
@@ -13537,8 +13608,9 @@
     }
    }
   },
-  "ex_9_4_3b": {
+  "9.4.3b": {
    "chapter": "9",
+   "lesson": "9.4",
    "slug": "ex_9_4_3b",
    "op": null,
    "res": null,
@@ -13694,8 +13766,9 @@
     }
    }
   },
-  "ex_9_5_1a": {
+  "9.5.1a": {
    "chapter": "9",
+   "lesson": "9.5",
    "slug": "ex_9_5_1a",
    "op": null,
    "res": null,
@@ -13841,8 +13914,9 @@
     }
    }
   },
-  "ex_9_5_1b": {
+  "9.5.1b": {
    "chapter": "9",
+   "lesson": "9.5",
    "slug": "ex_9_5_1b",
    "op": null,
    "res": null,
@@ -13997,8 +14071,9 @@
     }
    }
   },
-  "ex_9_5_1c": {
+  "9.5.1c": {
    "chapter": "9",
+   "lesson": "9.5",
    "slug": "ex_9_5_1c",
    "op": null,
    "res": null,
@@ -14157,8 +14232,9 @@
     }
    }
   },
-  "ex_9_5_2a": {
+  "9.5.2a": {
    "chapter": "9",
+   "lesson": "9.5",
    "slug": "ex_9_5_2a",
    "op": null,
    "res": null,
@@ -14298,8 +14374,9 @@
     }
    }
   },
-  "ex_9_5_2b": {
+  "9.5.2b": {
    "chapter": "9",
+   "lesson": "9.5",
    "slug": "ex_9_5_2b",
    "op": null,
    "res": null,
@@ -14439,8 +14516,9 @@
     }
    }
   },
-  "ex_9_5_3a": {
+  "9.5.3a": {
    "chapter": "9",
+   "lesson": "9.5",
    "slug": "ex_9_5_3a",
    "op": null,
    "res": null,
@@ -14580,8 +14658,9 @@
     }
    }
   },
-  "ex_9_5_3b": {
+  "9.5.3b": {
    "chapter": "9",
+   "lesson": "9.5",
    "slug": "ex_9_5_3b",
    "op": null,
    "res": null,
@@ -14723,6 +14802,7 @@
   },
   "5.1.3": {
    "chapter": "5",
+   "lesson": "5.1",
    "slug": "ex_5_1_3",
    "op": "evalue",
    "res": "E(X) &asymp; 322",
@@ -14964,6 +15044,7 @@
   },
   "5.1.4": {
    "chapter": "5",
+   "lesson": "5.1",
    "slug": "ex_5_1_4",
    "op": "evsd",
    "res": "&sigma;&sup2; &asymp; 745036, &sigma; &asymp; 863.15",
@@ -15225,6 +15306,7 @@
   },
   "5.2.2": {
    "chapter": "5",
+   "lesson": "5.2",
    "slug": "ex_5_2_2",
    "op": "pmf",
    "res": "0.2051",
@@ -15471,6 +15553,7 @@
   },
   "5.2.3": {
    "chapter": "5",
+   "lesson": "5.2",
    "slug": "ex_5_2_3",
    "op": "pmf",
    "res": "0.0439",
@@ -15717,6 +15800,7 @@
   },
   "5.2.4": {
    "chapter": "5",
+   "lesson": "5.2",
    "slug": "ex_5_2_4",
    "op": "pmf",
    "res": "0.2669",
@@ -15963,6 +16047,7 @@
   },
   "5.2.5": {
    "chapter": "5",
+   "lesson": "5.2",
    "slug": "ex_5_2_5",
    "op": "cdf",
    "res": "0.8891",
@@ -16215,6 +16300,7 @@
   },
   "5.2.6": {
    "chapter": "5",
+   "lesson": "5.2",
    "slug": "ex_5_2_6",
    "op": "comp",
    "res": "0.6563",
@@ -16471,6 +16557,7 @@
   },
   "5.2.7": {
    "chapter": "5",
+   "lesson": "5.2",
    "slug": "ex_5_2_7",
    "op": "comp",
    "res": "0.0563",
@@ -16727,6 +16814,7 @@
   },
   "5.3.1": {
    "chapter": "5",
+   "lesson": "5.3",
    "slug": "ex_5_3_1",
    "op": "pmf",
    "res": "0.1042",
@@ -16972,6 +17060,7 @@
   },
   "5.3.2": {
    "chapter": "5",
+   "lesson": "5.3",
    "slug": "ex_5_3_2",
    "op": "pmf",
    "res": "0.2231",
@@ -17217,6 +17306,7 @@
   },
   "5.3.3": {
    "chapter": "5",
+   "lesson": "5.3",
    "slug": "ex_5_3_3",
    "op": "pmf",
    "res": "0.1494",
@@ -17462,6 +17552,7 @@
   },
   "5.3.4": {
    "chapter": "5",
+   "lesson": "5.3",
    "slug": "ex_5_3_4",
    "op": "pmf",
    "res": "0.0672",
@@ -17707,6 +17798,7 @@
   },
   "5.3.5": {
    "chapter": "5",
+   "lesson": "5.3",
    "slug": "ex_5_3_5",
    "op": "cdf",
    "res": "0.8571",
@@ -17958,6 +18050,7 @@
   },
   "5.3.6": {
    "chapter": "5",
+   "lesson": "5.3",
    "slug": "ex_5_3_6",
    "op": "comp",
    "res": "0.1574",
@@ -18213,6 +18306,7 @@
   },
   "5.3.7": {
    "chapter": "5",
+   "lesson": "5.3",
    "slug": "ex_5_3_7",
    "op": "cdf",
    "res": "0.0050",
@@ -18464,6 +18558,7 @@
   },
   "5.4.2": {
    "chapter": "5",
+   "lesson": "5.4",
    "slug": "ex_5_4_2",
    "op": "pmf",
    "res": "0.1053",
@@ -18693,6 +18788,7 @@
   },
   "5.4.3": {
    "chapter": "5",
+   "lesson": "5.4",
    "slug": "ex_5_4_3",
    "op": "pmf",
    "res": "0.2885",
@@ -18922,6 +19018,7 @@
   },
   "5.4.4": {
    "chapter": "5",
+   "lesson": "5.4",
    "slug": "ex_5_4_4",
    "op": "cdf",
    "res": "0.9087",
@@ -19159,6 +19256,7 @@
   },
   "5.4.5": {
    "chapter": "5",
+   "lesson": "5.4",
    "slug": "ex_5_4_5",
    "op": "comp",
    "res": "0.2412",
@@ -19400,6 +19498,7 @@
   },
   "6.2.10a": {
    "chapter": "6",
+   "lesson": "6.2",
    "slug": "ex_6_2_10a",
    "op": "sL",
    "res": "0.9265",
@@ -19621,6 +19720,7 @@
   },
   "6.2.10b": {
    "chapter": "6",
+   "lesson": "6.2",
    "slug": "ex_6_2_10b",
    "op": "sR",
    "res": "0.9147",
@@ -19845,6 +19945,7 @@
   },
   "6.2.10c": {
    "chapter": "6",
+   "lesson": "6.2",
    "slug": "ex_6_2_10c",
    "op": "sB",
    "res": "0.0952",
@@ -20079,6 +20180,7 @@
   },
   "6.2.10d": {
    "chapter": "6",
+   "lesson": "6.2",
    "slug": "ex_6_2_10d",
    "op": "sT",
    "res": "0.0124",
@@ -20306,6 +20408,7 @@
   },
   "6.2.10e": {
    "chapter": "6",
+   "lesson": "6.2",
    "slug": "ex_6_2_10e",
    "op": "sL",
    "res": "0.00003",
@@ -20527,6 +20630,7 @@
   },
   "6.2.10f": {
    "chapter": "6",
+   "lesson": "6.2",
    "slug": "ex_6_2_10f",
    "op": "sL",
    "res": "0.99997",
@@ -20748,6 +20852,7 @@
   },
   "6.3.1": {
    "chapter": "6",
+   "lesson": "6.3",
    "slug": "ex_6_3_1",
    "op": "nL",
    "res": "0.0478",
@@ -20971,6 +21076,7 @@
   },
   "6.3.2": {
    "chapter": "6",
+   "lesson": "6.3",
    "slug": "ex_6_3_2",
    "op": "nR",
    "res": "0.9938",
@@ -21197,6 +21303,7 @@
   },
   "6.3.3a": {
    "chapter": "6",
+   "lesson": "6.3",
    "slug": "ex_6_3_3a",
    "op": "nB",
    "res": "0.5026",
@@ -21433,6 +21540,7 @@
   },
   "6.3.3b": {
    "chapter": "6",
+   "lesson": "6.3",
    "slug": "ex_6_3_3b",
    "op": "nT",
    "res": "0.0418",
@@ -21662,6 +21770,7 @@
   },
   "6.3.3c": {
    "chapter": "6",
+   "lesson": "6.3",
    "slug": "ex_6_3_3c",
    "op": "nT",
    "res": "0.1707",
@@ -21891,6 +22000,7 @@
   },
   "6.4.1": {
    "chapter": "6",
+   "lesson": "6.4",
    "slug": "ex_6_4_1",
    "op": "sinv",
    "res": "0.63",
@@ -22107,6 +22217,7 @@
   },
   "6.4.2": {
    "chapter": "6",
+   "lesson": "6.4",
    "slug": "ex_6_4_2",
    "op": "sinv",
    "res": "1.28",
@@ -22330,6 +22441,7 @@
   },
   "6.4.3": {
    "chapter": "6",
+   "lesson": "6.4",
    "slug": "ex_6_4_3",
    "op": "sinv",
    "res": "2.34",
@@ -22546,6 +22658,7 @@
   },
   "6.4.4": {
    "chapter": "6",
+   "lesson": "6.4",
    "slug": "ex_6_4_4",
    "op": "sinv",
    "res": "-1.64",
@@ -22762,6 +22875,7 @@
   },
   "6.4.5": {
    "chapter": "6",
+   "lesson": "6.4",
    "slug": "ex_6_4_5",
    "op": "sinv",
    "res": "-1.40",
@@ -22978,6 +23092,7 @@
   },
   "6.4.6": {
    "chapter": "6",
+   "lesson": "6.4",
    "slug": "ex_6_4_6",
    "op": "ninv",
    "res": "198.7",
@@ -23203,6 +23318,7 @@
   },
   "6.4.7": {
    "chapter": "6",
+   "lesson": "6.4",
    "slug": "ex_6_4_7",
    "op": "ninv",
    "res": "20.8",
@@ -23428,6 +23544,7 @@
   },
   "6.5.3": {
    "chapter": "6",
+   "lesson": "6.5",
    "slug": "ex_6_5_3",
    "op": "nR",
    "res": "0.5377",
@@ -23655,6 +23772,7 @@
   },
   "6.5.4": {
    "chapter": "6",
+   "lesson": "6.5",
    "slug": "ex_6_5_4",
    "op": "nL",
    "res": "0.00004",
@@ -23879,6 +23997,7 @@
   },
   "6.5.5": {
    "chapter": "6",
+   "lesson": "6.5",
    "slug": "ex_6_5_5",
    "op": "nB",
    "res": "0.0460",
@@ -24116,6 +24235,7 @@
   },
   "7.2.1": {
    "chapter": "7",
+   "lesson": "7.2",
    "slug": "ex_7_2_1",
    "op": "nL",
    "res": "0.0000005",
@@ -24340,6 +24460,7 @@
   },
   "7.2.2": {
    "chapter": "7",
+   "lesson": "7.2",
    "slug": "ex_7_2_2",
    "op": "nR",
    "res": "0.3002",
@@ -24567,6 +24688,7 @@
   },
   "7.2.3": {
    "chapter": "7",
+   "lesson": "7.2",
    "slug": "ex_7_2_3",
    "op": "nB",
    "res": "0.9519",
@@ -24804,6 +24926,7 @@
   },
   "7.2.4": {
    "chapter": "7",
+   "lesson": "7.2",
    "slug": "ex_7_2_4",
    "op": "nT",
    "res": "0.0047",
@@ -25034,6 +25157,7 @@
   },
   "7.3.1": {
    "chapter": "7",
+   "lesson": "7.3",
    "slug": "ex_7_3_1",
    "op": "nR",
    "res": "0.9965",
@@ -25261,6 +25385,7 @@
   },
   "7.3.2": {
    "chapter": "7",
+   "lesson": "7.3",
    "slug": "ex_7_3_2",
    "op": "nL",
    "res": "0.3994",
@@ -25485,6 +25610,7 @@
   },
   "7.3.3": {
    "chapter": "7",
+   "lesson": "7.3",
    "slug": "ex_7_3_3",
    "op": "nB",
    "res": "0.2448",
@@ -25722,6 +25848,7 @@
   },
   "7.3.4": {
    "chapter": "7",
+   "lesson": "7.3",
    "slug": "ex_7_3_4",
    "op": "nT",
    "res": "0.4892",
