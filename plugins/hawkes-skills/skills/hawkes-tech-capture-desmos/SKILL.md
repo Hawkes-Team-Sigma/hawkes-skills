@@ -67,6 +67,67 @@ typed as list expressions (`X=[5,6,8,10]`, `total(X*P)`, `binomialdist(...)`) ra
 shaded curve, and the generator refuses them rather than guessing. Use `--skip-unsupported` to
 leave them out of a mixed chapter.
 
+## The Distribution builder (discrete, `make_desmos_dist_csv.py`)
+
+**ONE Desmos method, not two (SME decision 2026-07-29).** A discrete example ships
+the Distribution-builder recording; the typed command is a copyable line at the end
+of the steps ("Prefer to type it? …" + a Copy button), never a parallel procedure.
+So: no `Command | Distribution builder` tab pair, and `embed_dist_videos.py` is
+retired — the widget builder inlines the video itself. In the Function Finder,
+`wire_desmos_dist_finder.py` REPLACES `STEPS.ds[op]` and its last step points at the
+Copy button the finder already renders from `syn.ds`. Examples with no builder
+recording keep the typed panel verbatim (`desmos_typed()`).
+
+| | typed command (a step) | the builder (the video) |
+|---|---|---|
+| what happens | types `binomialdist(15,0.1).cdf(2)` | `+` ▸ **inference** ▸ *Probability Distribution* ▸ *Binomial distribution* ▸ trials / success probability ▸ **Create Distribution** ▸ **Cumulative Probability** ▸ region ▸ bounds |
+| generator | `make_desmos_csv.py` | `make_desmos_dist_csv.py` |
+| media | a still is enough | **video, always** — seven hidden controls |
+
+**Recordings are click-to-enlarge via an in-frame overlay with `controls`** — never
+`window.open` for a `data:video/mp4`.
+
+The builder is the video rule in its purest form: it is nothing but menu clicks. It also
+kills the `1 - cdf` complement (the **Right** region answers "more than" directly) and
+hands you the mean / median / SD / variance in the **Summary** panel.
+
+**New recorder verbs** (`desmos_live_shots.py`): `distmenu`, `distpick:<name>`,
+`distparam:a,b`, `distcreate`, `distregion:inner|outer|left|right`,
+`distbounds:lo[,hi]`, `distsummary`.
+
+**Run `probe_desmos_dist.py --headed` before the first method-2 recording on a machine
+or after a Desmos API bump.** It drives all seven verbs and prints PASS/FAIL per control
+in ~20 seconds. Every verb looks controls up by class first and visible TEXT second, and
+prints what it matched — Desmos churns class names between builds.
+
+**Inner is inclusive at both ends** (n=15, p=0.1, Inner 1–2 → 0.61 = P(1)+P(2)), so
+P(X = k) is Inner k..k and **P(X > k) is Right at k+1**. The generator computes the
+probability itself and refuses any row whose `expected` column disagrees by >5e-4.
+
+**`pw=native` on any graph=1 row.** Desmos's graph pane is fixed at left=397 px no
+matter what the panel CSS says, and its native panel is 396, so a forced width covers
+`pw - 396` px of graph -- 620 hid the whole y-axis. `Calc.resize()` does not help.
+`probe_desmos_layout.py` measures it. (The ch6/ch7 curve masters at pw=560 carry a
+164 px overlap; left alone pending a deliberate re-record.)
+
+**The + menu item is `inference`, and the builder is TWO clicks in** -- past the
+wizard start screen. The wizard has no `<select>` and no `<input>`: the picker is
+`.dcg-select-dropdown-container` and every field is MathQuill. The whole menu,
+including the five test entries for ch8-ch10, is mapped once in
+`docs/desmos_inference_map.json`.
+
+**Method-2 slugs get a `_dist` suffix** (`ex_5_2_2_dist`) or the recording overwrites
+method 1's `.gif`. The generator does this for any `ex_*` slug automatically.
+
+Function Finder: **it reuses the example recordings — never record a generic one.**
+The steps are generic (n, p, x); the video is one concrete instance, so the four
+binomial ops point at `ex_5_2_4_dist` (Inner), `ex_5_2_5_dist` (Left) and
+`ex_5_2_6_dist` (Right, showing the k+1 shift). `wire_desmos_dist_finder.py` puts the
+method-2 steps into
+`STEPS.ds[<op>]` with the `.mp4` in the step's `img` — `buildStepper()` already renders
+an `.mp4` `img` as an inline `<video>`, so no renderer change. Runbook:
+`_build/docs/DESMOS_METHOD2_DISTRIBUTION_BUILDER.md`.
+
 ## The pipeline
 
 ```

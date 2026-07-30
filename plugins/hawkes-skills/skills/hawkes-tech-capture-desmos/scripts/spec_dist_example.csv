@@ -1,0 +1,7 @@
+slug,dist,op,n,p,lam,x,lo,hi,expected,label,summary
+ex_5_2_2,binom,pmf,10,0.5,,6,,,0.2051,P(X = 6),
+ex_5_2_3,binom,pmf,10,0.5,,8,,,0.0439,P(X = 8),
+ex_5_2_4,binom,pmf,15,0.1,,2,,,0.2669,P(X = 2),
+ex_5_2_5,binom,cdf,12,0.1,,2,,,0.8891,P(X <= 2),
+ex_5_2_6,binom,comp,6,0.5,,2,,,0.6563,P(X > 2),
+ex_5_2_7,binom,ge,8,0.2,,4,,,0.0563,P(X >= 4),

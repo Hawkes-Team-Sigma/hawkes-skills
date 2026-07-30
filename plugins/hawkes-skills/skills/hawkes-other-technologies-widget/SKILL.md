@@ -129,6 +129,30 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   rate and resolution — a whole chapter of videos is a few MB, which is what keeps the
   Azure Static Web App under its 500 MB TOTAL app-size limit. Keep the GIF pipeline
   only as a fallback for a host that strips `<video>`.
+- **Discrete distributions: ONE Desmos method, the Distribution builder (since
+  2026-07-29).** The Desmos panel of a binomial example shows the builder recording
+  (`+` ▸ **inference** ▸ *Probability Distribution* ▸ *Binomial distribution* ▸
+  trials / success probability ▸ **Create Distribution** ▸ **Cumulative Probability** ▸
+  region ▸ bounds ▸ **Summary**) and the typed command is demoted to a single copyable
+  step: *"Prefer to type it? Enter `binomialdist(15,0.1).pdf(2)` in an expression
+  line instead."* There is NO `Command | Distribution builder` tab pair — one method,
+  one video. The builder script inlines the video itself
+  (`build_ch5_otech.py` → `ds_video_b64()` reads `desmos_live_video/<slug>_dist.mp4.b64.txt`),
+  so a single rebuild produces the panel. An example with no builder recording keeps
+  the typed panel verbatim via `desmos_typed()`.
+- **The panel has a copy button now (`.copybtn`).** Its first copy affordance, added
+  for that "prefer to type it?" line: clipboard API with a hidden-textarea fallback,
+  because `navigator.clipboard` is missing on `file://` previews and in some CMS
+  iframes. Concrete numbers in the widget, generic `n, p, x` in the Function Finder.
+- **A `.shot` video is click-to-enlarge, in-frame, with `controls`.** The widget's
+  overlay handled `<img>` only; it now carries a `<video>` as well and unloads it on
+  close. NEVER `window.open` a `data:video/mp4` — unreliable, and pop-ups are blocked
+  in the CMS iframe.
+- **Panel leads state what the tool does** — e.g. "The `inference` menu builds the
+  binomial distribution and plots it." No commentary on how the reader gets the answer.
+- **`pw=native` for any recording with a graph.** Desmos's graph pane is fixed at
+  left=397 px whatever the panel CSS says, so a forced width covers `pw - 396` px of
+  the plot. See the `hawkes-tech-capture-desmos` skill.
 
 ## One method per tool per chapter
 
