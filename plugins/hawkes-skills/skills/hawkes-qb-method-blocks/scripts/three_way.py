@@ -248,6 +248,21 @@ def main(argv=None):
     rows = reconcile(ot, ff, qb, set(args.tool) if args.tool else None)
 
     order = {"DRIFT": 0, "OT-ABSENT": 1, "FF-GAP": 2, "PROVISIONAL": 3}
+    # A QB-side finding depends on the question and tool, not on which OT example
+    # in the lesson it was matched against — so it would otherwise be repeated
+    # once per example (5.4.CQ7's four cards reported 16 times across 5.4's four
+    # OT examples). Collapse those; OT-side findings stay per example.
+    seen = set()
+    deduped = []
+    for r in rows:
+        key = (r["check"], r["verdict"], r["tool"], r["qb"]) if r.get("qb") else None
+        if key is not None:
+            if key in seen:
+                continue
+            seen.add(key)
+        deduped.append(r)
+    rows = deduped
+
     rows.sort(key=lambda r: (order.get(r["verdict"], 9), r["lesson"], r["example"], r["tool"]))
 
     cur = None
