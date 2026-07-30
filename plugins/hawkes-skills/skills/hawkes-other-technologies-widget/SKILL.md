@@ -140,6 +140,13 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   (`build_ch5_otech.py` → `ds_video_b64()` reads `desmos_live_video/<slug>_dist.mp4.b64.txt`),
   so a single rebuild produces the panel. An example with no builder recording keeps
   the typed panel verbatim via `desmos_typed()`.
+- **Every chapter's builder script carries its OWN widget `<script>` block.** The
+  `.copybtn` handler and the video click-to-enlarge overlay must be added per script --
+  patching `build_ch5_otech.py` did nothing for ch6/ch7, which each needed the same two
+  edits. Present now in ch5, ch6, ch7 and `build_ch03_otech.py` (which renders 5.1). A new
+  chapter needs them again; the `.mttab` handler is already everywhere.
+- **`embed_dist_videos.py` is retired**: the builders inline the recording, so the embed
+  step IS the rebuild (`build_ch<NN>_otech.py`).
 - **The panel has a copy button now (`.copybtn`).** Its first copy affordance, added
   for that "prefer to type it?" line: clipboard API with a hidden-textarea fallback,
   because `navigator.clipboard` is missing on `file://` previews and in some CMS

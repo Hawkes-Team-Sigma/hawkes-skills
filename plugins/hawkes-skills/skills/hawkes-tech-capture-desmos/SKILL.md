@@ -104,6 +104,22 @@ prints what it matched — Desmos churns class names between builds.
 P(X = k) is Inner k..k and **P(X > k) is Right at k+1**. The generator computes the
 probability itself and refuses any row whose `expected` column disagrees by >5e-4.
 
+**The builder runs BACKWARDS too.** The Cumulative Probability row carries a second
+toggle beside REGION: `COMPUTE  Area | Bounds`. In `Bounds` mode you type the AREA and
+Desmos returns the BOUND -- that is ch6.4's inverse with no `inversecdf`. Verbs:
+`distcompute:Area|Bounds`, `distarea:<value>`. So chapter 6 is entirely builder-based
+(14 region rows + 7 inverse rows from `spec_ch06.csv`).
+
+**Displayed values are ROUNDED -- end every value row with `distreveal`.** The row shows
+`0.012` where the lesson says `0.0124`, `0.63` for `0.630145`. The caret beside the value
+pops up the full number. Summary rows round too; use `distexport:<rows>` there (the
+insert icon adds `var(D_1)`/`stdev(D_1)` at full precision).
+
+**LOOK AT THE SCREENSHOT before declaring a capability missing.** Two wrong "Desmos
+cannot do this" calls were made from class-name scrapes while the probe's own screenshot
+showed otherwise -- `Discrete distribution` below the fold of a scrolling drop-down, and
+the `Area | Bounds` toggle. A DOM dump is evidence about selectors, not about the UI.
+
 **Discrete distributions ARE available** -- `Discrete distribution` (Values / Weights
 table -> `discretedist([...],[...])`, with Cumulative Probability AND Summary) sits
 BELOW THE FOLD in a scrolling drop-down. The first survey missed it and wrongly
@@ -127,6 +143,11 @@ wizard start screen. The wizard has no `<select>` and no `<input>`: the picker i
 `.dcg-select-dropdown-container` and every field is MathQuill. The whole menu,
 including the five test entries for ch8-ch10, is mapped once in
 `docs/desmos_inference_map.json`.
+
+**ch6 and ch7 reuse the existing `spec_ch<NN>.csv`** -- same file the typed generator
+reads (`function`/`region`/`profile`/`params`), so nothing is re-keyed. ch6 = 14 region
+rows + 7 inverse rows; ch7 = 8 sampling rows and needed NO code change. ch7's only
+wrinkle is wording: its stdev cell takes the STANDARD ERROR, not the population sigma.
 
 **Method-2 slugs get a `_dist` suffix** (`ex_5_2_2_dist`) or the recording overwrites
 method 1's `.gif`. The generator does this for any `ex_*` slug automatically.
