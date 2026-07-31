@@ -8,8 +8,9 @@ description: >
   it synced into the repo; mentions syncing an approved question, the Hawkes QB
   Collector v4.12, the "⚡ Scrape current → Writer (B)" button, "🐛 Dump QB model",
   scrape_to_writer, json_to_iteration, regenerating an iteration .xlsx, the QB
-  writer library page, question status (To do / In progress / SME review /
-  Edits needed / Approved (needs sync) / Done), why the repo JSON is stale after an SME edited a
+  writer library page, question status (To do / In progress / Elite review /
+  Sigma review / Edits needed / Approved (needs sync) / Done), why a synced
+  question did not flip to Done, why the repo JSON is stale after an SME edited a
   question in QB, or extending the scraper to a question type (frPattern,
   multipleTextBoxes, per-step Step-By-Step, graphing). This is the POST-APPROVAL
   sync side — distinct from hawkes-qb-authoring (building new questions) and
@@ -139,22 +140,50 @@ any repo file. Match by the question **name/slot** (e.g. `BEG 4e 1.1.CQ3` →
    `index.html` and bumps the submodule for you — you only commit + push. Manual
    fallback `python3 QB-source/build_library.py` is in Publishing below.
 7. Tell the user to **push QB-source `main`** (the Action does the rest). The
-   synced file carries `_editUrl`, so the library auto-shows it as **Done**.
+   synced file carries `_editUrl`, so the library knows it is synced — but do
+   **not** promise it will show **Done**. For a CQ/RD it lands on **Sigma
+   review**, and any stored status wins over both. See the pipeline below.
 
 ## Status pipeline (the /qb-writer/ library)
 
-Statuses: `To do · In progress · SME review · Edits needed · Approved (needs sync) · Done`.
+Statuses: `To do · In progress · Elite review · Sigma review · Edits needed ·
+Approved (needs sync) · Done`. (**`SME review` is gone** — it split into Elite
+review and Sigma review. The page migrates a stored `"SME review"` record to
+`"Sigma review"` on load, so old records still resolve.)
 
 | Stage | Status | Set by |
 |---|---|---|
 | Build / AI review / fix | **In progress** | automatic default (not-yet-synced file) |
-| Ready for SME | **SME review** | user (manual) |
-| SME reviewed, wants changes | **Edits needed** | user/SME (manual) |
+| Ready for Team Elite | **Elite review** | user (manual) |
+| Ready for Team Sigma | **Sigma review** | user (manual), or automatic on a synced CQ/RD |
+| Reviewer wants changes | **Edits needed** | user/SME (manual) |
 | SME approved, repo not refreshed | **Approved (needs sync)** | user (manual) |
-| Synced back into repo | **Done** | automatic — a file with `_editUrl` shows Done |
+| Reviewed and finished | **Done** | **user (manual)** — never automatic for a CQ/RD |
 
-The page (`build_library.py`) detects `_editUrl` in each JSON to set the default:
-synced → **Done**, else → **In progress** (synced overrides a manual status).
+**Done is not automatic. Say so when you finish a sync.** The old rule
+("a file with `_editUrl` shows Done") is dead; two things now override it.
+
+*The baked default* (`build_library.py`, the `defstat` ladder ~line 270) is
+resolved in this order — first match wins:
+
+1. `placeholder` → **To do**
+2. lesson in `LESSON_STATUS` → that value (currently `1.1` → Done, `6.2`/`6.4`
+   → Sigma review). Baked so real progress survives a rebuild.
+3. `elite` in the key → **Sigma review**
+4. `synced` (has `_editUrl`) → **Sigma review** if the key matches
+   `[._-](cq|rd)\d`, else **Done**
+5. otherwise → **In progress**
+
+So step 4 is the trap: a synced **CQ or RD never defaults to Done**, by design —
+a conceptual question coming back from QB still wants Sigma's eyes. Only
+non-CQ/RD questions reach Done automatically.
+
+*The shared store then overrides the default unconditionally.* `loadStatuses`
+sets `sel.value = rec.status` for any row with a stored record whose status is
+in `STATUSES` — there is **no** "synced wins" check. A question left at
+**Approved (needs sync)** before the sync still reads that afterwards. Nothing
+clears a stale status on sync; the user re-sets it on the page (bulk-select
+works).
 
 **Status + notes are shared team-wide, not per-browser.** The page reads/writes a
 server store via `GET`/`POST /api/statuses` (see `loadStatuses`/`postStatus`/
