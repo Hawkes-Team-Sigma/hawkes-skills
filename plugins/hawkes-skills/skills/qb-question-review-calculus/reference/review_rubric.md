@@ -58,8 +58,32 @@ Cross-iteration math is handled separately by the optional Iteration Quality Che
   final answer.
 - When SBS is present, Hint and General EE are NOT required — mark those items `na`.
 
-**Blank-line / whitespace checks:** the blank line at the bottom of the GEE header is a
-visual/whitespace check that cannot be verified from text — always mark `na`.
+**Blank-line / whitespace checks:** the blank line at the bottom of the GEE header
+**is now verifiable and is an active check.** The house form is concrete: the GEE
+header ends with `<br />&nbsp;` immediately before the `<br />\n<br />\n`
+Header/Body divider, so the `&nbsp;` holds the blank line open. PASS when it is
+there, FAIL when it is not, `na` only if the GEE has no divider at all. (Previously
+marked "cannot verify from text" — that premise no longer holds.) Hint and Solution
+headers are not subject to this.
+
+**Other house formatting standards** (QB editor pass, 2026-07-31) — carried by
+existing items, since item counts are fixed by the app's CL definition and
+`ROLE_ITEM_COUNTS` in `scripts/build_report.py`:
+
+- **Real list markup** → item 14. `<ol><li>` for numbered/sequenced, `<ul><li>` for
+  bullets. FAIL a fake list: `&bull;` / `&#8226;` / `&#x2022;` / `•` as a line
+  marker, a leading dash before `<br />`, or hand-typed `1.` / `2.` lines split by
+  `<br />`. Two or more markers in list position = a fake list; a bullet character
+  as inline punctuation is fine.
+- **Em-dash set closed** → item 14. No space and no `&nbsp;` either side
+  (`f(x)&mdash;the derivative`, not `f(x) &mdash; the derivative`). Covers
+  `&mdash;`, `&#8212;`, `&#x2014;` and a literal `—`. A newline beside a dash is
+  markup formatting after a `<br />`, not a space — do not flag.
+- **EE closing redirect on its own line** → item 12. In a per-distractor EE,
+  "You may want to check your work and try again." is preceded by the
+  `<br />\n<br />\n` divider. FAIL a run-on; a single `<br />` or `<br /><br />` is
+  also out of standard. **GEE exempt** — its divider count is fixed by the
+  Header/Body standard (one for MC, two for FR, the second being this redirect).
 
 **Platform UI artifacts:** ONLY flag if the text literally contains QB interface button
 labels ("Cancel", "New Values", "Save", "Edit", "Delete") that clearly don't belong in
@@ -189,17 +213,22 @@ Group B — Tutor Headers & Consistency
 - 6  All tutor components use the same header.
 - 7  Header correctly restates the question.
 - 8  "You were asked to…" is used when possible.
-- 9  General Explain Error header includes a blank line at the bottom — **mark `na`**
-     (whitespace, cannot verify from text).
+- 9  GEE header ends with `<br />&nbsp;` before the Header/Body divider — **now an
+     ACTIVE check** (was `na`; see Blank-line / whitespace checks above). `na` only if
+     the GEE has no divider at all.
 - 10 Solution and Hint body uses "we" instead of "you" (EEs correctly address "you").
 
 Group C — Explain Errors (Language & Structure)
 - 11 A General Explain Error exists in all cases (FR: numbered body; MC: any text ok;
      `na` if SBS present).
-- 12 Explain Errors follow the approved format and tone.
+- 12 Explain Errors follow the approved format and tone. **Also flag a per-distractor
+     EE whose closing redirect does not sit on its own line after `<br />\n<br />\n`.**
+     GEE exempt.
 - 13 Step-list format uses "-ing" verbs when appropriate.
 - 14 Punctuation and spacing are consistent (only flag a clear inconsistency within the
-     same component).
+     same component). **Two house standards are hard fails here regardless of internal
+     consistency** — real `<ol>`/`<ul>` list markup (never `&bull;` or a
+     `<br />`-separated pseudo-list) and em-dash set closed (no space either side).
 - 15 EE feedback does not contradict or restate language from the solution — if the
      solution text could lead a student toward a wrong answer, the EE must not blame that
      same reasoning without acknowledging it.

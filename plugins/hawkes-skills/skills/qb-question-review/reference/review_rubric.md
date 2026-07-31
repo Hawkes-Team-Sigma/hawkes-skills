@@ -48,6 +48,72 @@ format, never cross-iteration content correctness.
 
 ---
 
+## ★ HOUSE FORMATTING STANDARDS (QB editor pass, 2026-07-31) ★
+
+Four conventions the QB editors were correcting by hand. They are enforced on the
+build side by `validate_format_b.py`, but questions authored before 2026-07-31
+predate that check — so review is where they surface. **No new checklist items:
+each rule is carried by an existing one** (the item counts are fixed by the app's
+CL definition and by `ROLE_ITEM_COUNTS` in `scripts/build_report.py`).
+
+### 1. Real list markup → `copy_all` item 15
+
+Numbered/sequenced lists use `<ol><li>…</li></ol>`; bullet lists use
+`<ul><li>…</li></ul>`. **FAIL** any field — stem, header, hint, solution, GEE, EE,
+or a variable column feeding one — that fakes a list with:
+
+- `&bull;`, `&#8226;`, `&#x2022;` or a literal `•` as a line marker
+- a leading `-` / `–` / `—` before a `<br />`
+- hand-typed `1.` / `2.` lines separated by `<br />`
+
+Two or more such markers in list position = a fake list. A bullet character used
+as **inline punctuation** inside one line is fine — do not flag it.
+
+### 2. Em-dash is set closed → `copy_all` item 15
+
+No space and no `&nbsp;` on either side: `the net gain&mdash;the sum of each`, not
+`the net gain &mdash; the sum of each`. Applies to `&mdash;`, `&#8212;`,
+`&#x2014;` and a literal `—`. **FAIL** if any em-dash has adjacent horizontal
+whitespace.
+
+A newline beside a dash is **not** a space — it is markup formatting after a
+`<br />`. Do not flag those.
+
+Where an em-dash separates a **title** rather than setting off a parenthetical (a
+table `<caption>` reading "Gold — Annual Return"), a closed dash reads cramped;
+the house preference is a colon. Note it, don't fail it.
+
+### 3. GEE header ends with `<br />&nbsp;` → `copy_all` item 10
+
+**This item was previously marked `na` as unverifiable whitespace. It is now
+checkable and active.** In the GEE, the restated question ends with
+`<br />&nbsp;` immediately before the `<br />\n<br />\n` Header/Body divider —
+the `&nbsp;` holds the blank line open so the restatement and the sentence below
+do not run together.
+
+**PASS** when the header (text above the first divider) ends with `<br />&nbsp;`.
+**FAIL** when it does not. Mark `na` only if the GEE has no divider at all — that
+is a different, more serious defect, and it belongs to item 12 (blank/broken GEE).
+
+Scope is the GEE. Hint and Solution headers are **not** subject to this — do not
+flag them.
+
+### 4. EE closing redirect sits on its own line → `copy_all` item 13
+
+In a **per-distractor EE**, `"You may want to check your work and try again."` is
+preceded by the `<br />\n<br />\n` divider. **FAIL** when it runs on after the
+misconception sentence. A single `<br />` or a `<br /><br />` is out of standard
+too — the house form is the divider.
+
+Do **not** apply this to the GEE. A GEE's divider count is fixed by the
+Header/Body standard — exactly one for MC, exactly two for FR (the second being
+this redirect) — so adding one to an MC GEE would break that rule instead.
+
+If the EE is *nothing but* the redirect, there is no preceding sentence to break
+from: mark pass.
+
+---
+
 ## Platform rules (apply to all roles)
 
 **Answer setup**
@@ -120,17 +186,24 @@ Group B — Tutor Headers & Consistency
 - 7  All tutor components use the same header.
 - 8  Header correctly restates the question using the scenario language.
 - 9  "You were asked to…" used when possible.
-- 10 GEE header includes a blank line at the bottom — **mark `na`** (whitespace).
+- 10 GEE header ends with `<br />&nbsp;` before the Header/Body divider — **now an
+     ACTIVE check** (was `na` as unverifiable whitespace; the house form is concrete,
+     see House Formatting Standards §3). `na` only if the GEE has no divider at all.
 - 11 Solution/Hint body uses "we" not "you" (EEs correctly use "you").
 
 Group C — Explain Errors (Language & Structure)  ← apply the NEW EE/GEE wording rule
 - 12 A General Explain Error exists and is non-blank (FR: numbered body; MC: any text ok).
 - 13 Explain Errors follow the approved format and tone (new format: "Remember that…" …
      "You may want to check your work and try again." — flag old "answer you submitted is
-     incorrect"/"It appears you" phrasing).
+     incorrect"/"It appears you" phrasing). **Also flag a per-distractor EE whose closing
+     redirect does not sit on its own line after `<br />\n<br />\n`** — House Formatting
+     Standards §4. GEE exempt.
 - 14 Step-list format uses "-ing" verbs when appropriate.
 - 15 Punctuation and spacing are consistent (only flag a clear inconsistency within the
-     same component).
+     same component). **Two house standards are hard fails here regardless of internal
+     consistency** — House Formatting Standards §1 (real `<ol>`/`<ul>` markup, never
+     `&bull;` or a `<br />`-separated pseudo-list) and §2 (em-dash set closed, no space
+     either side).
 - 16 Feedback is clear, specific, and non-misleading.
 - 17 EE feedback does not contradict / restate solution language that could itself lead a
      student to the penalized wrong answer.
