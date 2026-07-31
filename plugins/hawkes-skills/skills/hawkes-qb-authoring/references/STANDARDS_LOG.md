@@ -212,6 +212,25 @@ called out — do not retrofit them until an editor asks.
 `hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md` · enforced by
 `validate_format_b.py`.
 
+#### 3. Em-dash is set closed
+
+An em-dash takes **no space** — and no `&nbsp;` — on either side:
+`the net gain&mdash;the sum of each net gain times its probability&mdash;and
+recall what a positive value means`. Applies to all encodings the repo mixes
+(`&mdash;`, `&#8212;`, `&#x2014;`, literal `—`); prefer `&mdash;`.
+
+Caveat found while applying it: where an em-dash separates a **title** rather
+than setting off a parenthetical — a table `<caption>` reading "Gold — Annual
+Return" — closing it up reads cramped. Use a colon there instead. Two such
+captions exist in BEG 4e 5.1.RD2.
+
+A newline beside a dash is not a space: in this repo it is markup formatting
+following a `<br />`. Neither the fixer nor the validator touches those.
+
+**Where encoded:** `hawkes-beg-authoring-rules/SKILL.md` (§8c) ·
+`scripts/validate_format_b.py` (`check_em_dash`) · fixer
+`QB-source/fix_emdash_spacing.py`.
+
 ---
 
 ## How to use this log

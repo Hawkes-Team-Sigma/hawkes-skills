@@ -53,6 +53,13 @@ GEE_NBSP_TAIL = re.compile(r"<br\s*/?>\s*&nbsp;\s*$", re.I)
 # Fake list markers. Real lists use <ol><li> / <ul><li>. Each pattern only
 # matches a marker in LIST POSITION (start of the field, or right after a <br>
 # / block tag) — a bullet char used as inline punctuation is allowed.
+# An em-dash is set closed - no space or &nbsp; on either side. All three
+# encodings the repo mixes are checked. A newline beside a dash is markup
+# formatting (it follows a <br />), not a space, so it is not flagged.
+EM_DASH = r"(?:&mdash;|&#8212;|&#x2014;|—)"
+SPACED_EM_DASH = re.compile(r"(?:[ \t]|&nbsp;)" + EM_DASH
+                            + r"|" + EM_DASH + r"(?:[ \t]|&nbsp;)")
+
 _LIST_POS = r"(?:^|<br\s*/?>|<p\b[^>]*>|<div\b[^>]*>)\s*"
 BULLET_CHAR = re.compile(_LIST_POS + r"(?:&bull;|&#8226;|&#x2022;|•)", re.I)
 DASH_LIST = re.compile(_LIST_POS + r"[-–—]\s+\S", re.I)
@@ -248,6 +255,15 @@ def check_list_markup(data, errors, warnings):
                           f"use <ul><li>...</li></ul>")
 
 
+def check_em_dash(data, errors, warnings):
+    """QB editor standard: em-dash is set closed, no space either side."""
+    for label, text in _iter_every_text(data):
+        n = len(SPACED_EM_DASH.findall(text))
+        if n:
+            errors.append(f"{label}: {n} em-dash(es) with a space or &nbsp; "
+                          f"beside them — set em-dashes closed (word&mdash;word)")
+
+
 DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>',
                       re.S)
 RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
@@ -342,6 +358,9 @@ def main():
 
     # QB editor standard 2026-07-31: <ol>/<ul> lists, never &bull; or <br /> runs
     check_list_markup(data, errors, warnings)
+
+    # QB editor standard: em-dash set closed, no space either side
+    check_em_dash(data, errors, warnings)
 
     for w in warnings:
         print(f"WARN  {w}")

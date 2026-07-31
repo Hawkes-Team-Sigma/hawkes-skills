@@ -174,6 +174,23 @@ platform's indentation, and an editor rewrites it by hand every time.
 A bullet character as *inline* punctuation inside a single line (a caption
 separator) is fine — the rule is about lists.
 
+### 8c. Em-dash takes no space (QB editors)
+An em-dash is set **closed** — no space, and no `&nbsp;`, on either side:
+
+```html
+the expected value of the net gain&mdash;the sum of each net gain times its
+probability&mdash;and recall what a positive value means
+```
+
+Not `gain &mdash; the sum`. This holds for all three encodings the repo mixes:
+`&mdash;`, `&#8212;`, `&#x2014;`, and a literal `—`. Prefer `&mdash;`.
+
+Where an em-dash separates a **title** rather than setting off a parenthetical
+(a table `<caption>` like "Gold — Annual Return"), closing it up reads cramped —
+use a colon instead ("Gold: Annual Return") rather than a closed em-dash.
+
+Fixer: `QB-source/fix_emdash_spacing.py --dry-run|--apply <path>`.
+
 ### 9. Scenario fields — controlled vocabulary (use EXACTLY one)
 Every question's `field` (and the lesson doc "Field / Major:" line and the
 Question Overview table) MUST be one of these labels, verbatim. Do NOT invent
