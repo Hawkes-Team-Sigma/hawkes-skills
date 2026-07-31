@@ -9,6 +9,9 @@ Catches the failure modes that cost the most time:
   - non-empty iterations[] (Format B should ship empty)
   - tutor-header STANDARD violations (see check_tutor_standard) -> these are the
     rule that kept getting missed by hand; they are now hard ERRORS.
+  - QB editor standards, 2026-07-31: a GEE Header that does not close with
+    "<br />&nbsp;", and any fake list (&bull; / dashes / hand-numbered lines
+    separated by <br />) where <ol><li> or <ul><li> belongs.
 
 Exit code 0 = clean (warnings allowed), 1 = errors found.
 
@@ -42,6 +45,18 @@ DATA_DIV = re.compile(r'<div[^>]*text-align:\s*center[^>]*>\s*@(?:Expression|Var
 
 ASKED = "You were asked to"
 REDIRECT_TAIL = "try again."
+
+# --- QB editor standards, 2026-07-31 -------------------------------------
+# A GEE Header must close with "<br />&nbsp;" so a blank line renders between
+# the restated question and the sentence below the divider.
+GEE_NBSP_TAIL = re.compile(r"<br\s*/?>\s*&nbsp;\s*$", re.I)
+# Fake list markers. Real lists use <ol><li> / <ul><li>. Each pattern only
+# matches a marker in LIST POSITION (start of the field, or right after a <br>
+# / block tag) — a bullet char used as inline punctuation is allowed.
+_LIST_POS = r"(?:^|<br\s*/?>|<p\b[^>]*>|<div\b[^>]*>)\s*"
+BULLET_CHAR = re.compile(_LIST_POS + r"(?:&bull;|&#8226;|&#x2022;|•)", re.I)
+DASH_LIST = re.compile(_LIST_POS + r"[-–—]\s+\S", re.I)
+NUM_LIST = re.compile(_LIST_POS + r"\d+[.)]\s+\S", re.I)
 
 
 def check_uuid(errors, label, val):
@@ -86,7 +101,7 @@ def check_tutor_standard(data, errors, warnings):
     def has_visual(text):
         return bool(VISUAL.search(text)) or bool(DATA_DIV.search(text)) or any(r in text for r in vrefs)
 
-    def check_header_field(label, value, stmt_has_visual):
+    def check_header_field(label, value, stmt_has_visual, is_gee=False):
         if not (isinstance(value, str) and value.strip()):
             return
         if not DIVIDER.search(value):
@@ -98,6 +113,10 @@ def check_tutor_standard(data, errors, warnings):
         if stmt_has_visual and not has_visual(head):
             errors.append(f"{label}: the graph/table must be IN the Header "
                           f"(after '{ASKED} ...'), not only in the body")
+        # QB editor standard 2026-07-31: GEE Header closes with <br />&nbsp;
+        if is_gee and not GEE_NBSP_TAIL.search(head):
+            errors.append(f"{label}: GEE Header must end with '<br />&nbsp;' "
+                          f"before the divider (blank line before the body)")
 
     def check_ee_field(label, value):
         if not (isinstance(value, str) and value.strip()):
@@ -121,7 +140,8 @@ def check_tutor_standard(data, errors, warnings):
         sv = has_visual(stmt) or qh_visual
 
         for f in ("hint", "solution", "explainError"):  # explainError = GEE
-            check_header_field(f"steps[{si}].{f}", step.get(f), sv)
+            check_header_field(f"steps[{si}].{f}", step.get(f), sv,
+                               is_gee=(f == "explainError"))
 
         if step.get("stepByStepHeader"):
             # Shared SBS header: carries the scenario/graph above every sub-step.
@@ -135,7 +155,7 @@ def check_tutor_standard(data, errors, warnings):
                 continue
             for f in ("hint", "solution", "explainError"):
                 check_header_field(f"steps[{si}].stepByStep[{ssi}].{f}",
-                                   ss.get(f), sv)
+                                   ss.get(f), sv, is_gee=(f == "explainError"))
             if ss.get("answerType") == "multipleChoice":
                 for ai, a in enumerate(ss.get("answers", []) or []):
                     if isinstance(a, dict) and not a.get("isCorrect"):
@@ -169,6 +189,63 @@ def _iter_text_fields(data):
             for ci, cell in enumerate(row or []):
                 if isinstance(cell, str) and "<table" in cell:
                     yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
+
+
+def _iter_every_text(data):
+    """Yield (label, text) for EVERY authored string, variable cells included.
+
+    Broader than _iter_text_fields (which only surfaces table-bearing cells) —
+    the list-markup rule has to see the variable channel, since a &bull; list
+    baked into a column renders exactly like one typed in the field.
+    """
+    for k in ("questionStatement", "questionHeader"):
+        if isinstance(data.get(k), str):
+            yield k, data[k]
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        for k in ("questionStatement", "questionTemplate", "hint", "solution",
+                  "explainError", "stepByStepHeader"):
+            if isinstance(step.get(k), str):
+                yield f"steps[{si}].{k}", step[k]
+        for ai, a in enumerate(step.get("answers", []) or []):
+            if not isinstance(a, dict):
+                continue
+            for k in ("text", "explainError"):
+                if isinstance(a.get(k), str):
+                    yield f"steps[{si}].answers[{ai}].{k}", a[k]
+        for ssi, ss in enumerate(step.get("stepByStep", []) or []):
+            if not isinstance(ss, dict):
+                continue
+            for k in ("questionStatement", "hint", "solution", "explainError"):
+                if isinstance(ss.get(k), str):
+                    yield f"steps[{si}].stepByStep[{ssi}].{k}", ss[k]
+    for vi, v in enumerate(data.get("variables", []) or []):
+        for ri, row in enumerate((v or {}).get("set", []) or []):
+            for ci, cell in enumerate(row or []):
+                if isinstance(cell, str):
+                    yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
+
+
+def check_list_markup(data, errors, warnings):
+    """QB editor standard 2026-07-31: real lists only.
+
+    <ol><li>...</li></ol> for numbered, <ul><li>...</li></ul> for bullets.
+    A bullet character or a hand-numbered / dashed run of <br />-separated
+    lines is not a list.
+    """
+    for label, text in _iter_every_text(data):
+        if BULLET_CHAR.search(text):
+            errors.append(f"{label}: bullet character used as a list marker — "
+                          f"use <ul><li>...</li></ul>")
+            continue
+        # 2+ markers in list position = a pseudo-list, not prose.
+        if len(NUM_LIST.findall(text)) >= 2:
+            errors.append(f"{label}: hand-numbered lines separated by <br /> — "
+                          f"use <ol><li>...</li></ol>")
+        elif len(DASH_LIST.findall(text)) >= 2:
+            errors.append(f"{label}: dash-prefixed lines separated by <br /> — "
+                          f"use <ul><li>...</li></ul>")
 
 
 DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>',
@@ -262,6 +339,9 @@ def main():
 
     # house conventions: table format, Copy Data placement, wording, no italics
     check_house_conventions(data, errors, warnings)
+
+    # QB editor standard 2026-07-31: <ol>/<ul> lists, never &bull; or <br /> runs
+    check_list_markup(data, errors, warnings)
 
     for w in warnings:
         print(f"WARN  {w}")

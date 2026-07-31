@@ -27,6 +27,25 @@ Do **not** put the graph/table below the divider. If it renders in the body, the
 Header/Body split was placed too early (a `<br />\n<br />\n` was used before the
 graph instead of a single break).
 
+### GEE header closer — `<br />&nbsp;` (QB editors, 2026-07-31)
+
+The **GEE** (`steps[].explainError`) Header ends with `<br />&nbsp;` immediately
+before the divider:
+
+```
+You were asked to …<full restatement, graph/table included><br />&nbsp;<br />
+<br />
+<body>
+```
+
+The `&nbsp;` gives the trailing line content, so the renderer keeps a visible
+blank line between the restated question and the sentence below it. Without it
+the spacing collapses and the GEE reads as one block — editors add it by hand.
+
+Scope is the GEE only; the editor did not call out Hint or Solution headers, so
+those keep their current form. Do not put the `&nbsp;` *after* the divider — it
+belongs in the Header, at the very end of the restatement.
+
 **Per-distractor EE** (a wrong MC answer's `explainError`) — the opposite:
 
 1. **No** `"You were asked to"` header.
@@ -52,6 +71,10 @@ The writer makes the **first** `<br />\n<br />\n` the Header/Body divider. So:
 - ERROR — a per-distractor EE uses the `You were asked to` header, or repeats the
   graph/table.
 - WARN — a per-distractor EE does not end with `... try again.`
+- ERROR — a GEE Header does not end with `<br />&nbsp;` before the divider.
+- ERROR — any field uses a fake list marker (`&bull;`, `&#8226;`, `&#x2022;`,
+  `•`, `-`+`<br />`, or hand-numbered `1.` / `2.` lines) instead of
+  `<ol><li>` / `<ul><li>`. Variable columns are scanned too.
 
 Run before every delivery: `python validate_format_b.py question.json`
 

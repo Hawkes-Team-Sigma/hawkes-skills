@@ -20,6 +20,11 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   `<br />\n<br />\n` divider.
 - Per-distractor EE: **no** "You were asked to", **no** graph/table; start
   "Remember that ..." and end **"You may want to check your work and try again."**
+- **GEE header ends `<br />&nbsp;`** (QB editors, 2026-07-31): in
+  `steps[].explainError` the restatement closes with `<br />&nbsp;` immediately
+  before the `<br />\n<br />\n` divider — the `&nbsp;` holds the blank line open
+  so the restated question and the next sentence don't run together.
+  `…restatement<br />&nbsp;` + SEP + body. **GEE only** — not hint, not solution.
 
 ### 2. Expression Builder — STRICT  (references/EXPRESSION_BUILDER_RULE.md)
 - **Every number, percent, and equation** (stem, answers, tutor) is a top-level
@@ -153,6 +158,21 @@ the percentage/area the student must find).
   "treated as continuous because the one-cent gap is tiny relative to the amounts."
 - Iterate >= 8-10; bake per-iteration SVG/table strings into variable columns,
   inject with `@Variable.VAR[COL]`.
+
+### 8b. Lists — real list markup (QB editors, 2026-07-31)
+Numbered / sequenced lists use **`<ol><li>…</li></ol>`**; bullet lists use
+**`<ul><li>…</li></ul>`**. Applies to every field that renders — stem,
+`questionHeader`, hint, solution, GEE, per-distractor EE, method blocks — and to
+any **variable column** that feeds one (that channel is where these slip
+through: `@Variable.var[J]` carrying a `&bull;` list is still a violation).
+
+Banned as list markers: `&bull;`, `&#8226;`, `&#x2022;`, a literal `•`, a
+leading `-`/`–`/`—` before a `<br />`, and hand-typed `1.` / `2.` lines separated
+by `<br />`. A `<br />`-separated pseudo-list loses the list semantics and the
+platform's indentation, and an editor rewrites it by hand every time.
+
+A bullet character as *inline* punctuation inside a single line (a caption
+separator) is fine — the rule is about lists.
 
 ### 9. Scenario fields — controlled vocabulary (use EXACTLY one)
 Every question's `field` (and the lesson doc "Field / Major:" line and the

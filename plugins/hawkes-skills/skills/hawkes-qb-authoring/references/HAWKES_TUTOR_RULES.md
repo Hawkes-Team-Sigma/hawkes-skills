@@ -99,6 +99,24 @@ After the asked-to paraphrase, the header may include the scenario context the s
 - Tutor body header context = `questionHeader` (the thread scenario)
 - Step prompt is NOT duplicated in the tutor body header — asked-to covers it
 
+### GEE header closer — `<br />&nbsp;` (editor standard, 2026-07-31)
+
+In the **GEE** (`steps[].explainError`) the header ends with `<br />&nbsp;`
+right before the divider:
+
+```
+You were asked to …<context, table/image included><br />&nbsp;
+──── divider ────
+"The answer you submitted is not correct."
+```
+
+The `&nbsp;` occupies the trailing line so the renderer keeps a blank line
+between the restated question and the sentence that follows; without it the two
+run together. Editors add this by hand when it's missing.
+
+Applies to the GEE header only. Hint and Solution headers keep their current
+form until an editor says otherwise.
+
 ---
 
 ## 6. Body content
@@ -127,6 +145,12 @@ Three sections separated by two dividers:
 ```
 
 The bullets describe common mistakes generically (no value reveals). The bullet list uses standard `<ul><li>...</li></ul>` HTML.
+
+**Real list markup everywhere, not just here** (editor standard, 2026-07-31):
+`<ol><li>…</li></ol>` for numbered/sequenced lists, `<ul><li>…</li></ul>` for
+bullets. Never `&bull;` / `&#8226;` / `•`, never a leading `-` before `<br />`,
+never hand-typed `1.` / `2.` lines separated by `<br />` — in any field, stem
+included.
 
 ---
 
@@ -336,5 +360,7 @@ Before calling a writer JSON done, verify:
 - [ ] FR GEE has exactly **2** dividers (one before body, one before redirect)
 - [ ] No internal `SEP` inside body content — use `SEP_PARA` for paragraph spacing
 - [ ] Embedded images use `max-width:75%`, have `alt` attributes
+- [ ] Every GEE header ends with `<br />&nbsp;` before its divider
+- [ ] Every list uses `<ol><li>` / `<ul><li>` — no `&bull;`, `•`, `-`+`<br />`, or hand-numbered lines
 - [ ] FR GEE bullets describe mistakes generically (no value reveals)
 - [ ] Per-distractor SEEs diagnose the misconception (no value reveals)

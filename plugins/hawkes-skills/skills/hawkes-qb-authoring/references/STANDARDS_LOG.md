@@ -153,6 +153,67 @@ conceptual (CQ) item design") · `hawkes-beg-authoring-rules/references/TUTOR_HE
 
 ---
 
+## Jul 31, 2026 — QB Editors, copy-edit pass (list markup + GEE header spacing)
+
+Source: editor feedback on a shipped BEG4 question. Both items are **house
+formatting standards**, not one-off fixes — the editor corrected them in place
+and asked that new builds match.
+
+### Standards established
+
+#### 1. Real list markup — never a bullet character
+
+> *"Usually, we use `<ol><li></li></ol>` for numbered lists and
+> `<ul><li></li></ul>` for bullet points. In this question, `&bull;` was used
+> instead, so I changed it to our standard format."*
+
+**Rule:** any list — in a stem, hint, solution, GEE, per-distractor EE, method
+block, or a variable column that feeds one — uses semantic HTML list markup.
+
+- Ordered / sequenced items (steps, ranked options) → `<ol><li>…</li></ol>`
+- Unordered items (common mistakes, givens, checks) → `<ul><li>…</li></ul>`
+
+**Banned as list markers:** `&bull;`, `&#8226;`, `&#x2022;`, a literal `•`, a
+leading `-`/`–`/`—` followed by `<br />`, and hand-numbered `1.` / `2.` lines
+separated by `<br />`. A `<br />`-separated pseudo-list is not a list: it loses
+the semantics screen readers announce and the indentation the platform styles.
+
+Bullet characters are still fine as *inline punctuation* (e.g. a `&bull;`
+separating two items on a single caption line) — the rule is about lists.
+
+**Where encoded:** `hawkes-qb-authoring/SKILL.md` (§ "HTML list markup") ·
+`references/HAWKES_TUTOR_RULES.md` (§6 GEE-FR, §13 checklist) ·
+`hawkes-beg-authoring-rules/SKILL.md` (§8b) · enforced by
+`validate_format_b.py`.
+
+#### 2. GEE tutor header ends with `<br/>&nbsp;`
+
+> *"In the General Error Explanation tutor header, we typically use `<br/>&nbsp;`
+> at the end of the question. This adds an invisible blank line before the next
+> sentence for consistent formatting."*
+
+**Rule:** in the **GEE** (`steps[].explainError`) the restated question in the
+Header ends with `<br />&nbsp;` immediately before the Header/Body divider:
+
+```
+You were asked to … <full restatement, graph/table included><br />&nbsp;<br />\n<br />\n<body>
+```
+
+The `&nbsp;` gives the otherwise-empty line something to occupy, so the renderer
+keeps a blank line between the restated question and the sentence that follows.
+Without it the spacing collapses and the GEE reads as one run-on block.
+
+Scope: **GEE only** as stated by the editor. Hint and Solution headers were not
+called out — do not retrofit them until an editor asks.
+
+**Where encoded:** `hawkes-qb-authoring/SKILL.md` (§ "Tutor field headers") ·
+`references/HAWKES_TUTOR_RULES.md` (§5, §13 checklist) ·
+`hawkes-beg-authoring-rules/SKILL.md` (§1) ·
+`hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md` · enforced by
+`validate_format_b.py`.
+
+---
+
 ## How to use this log
 
 When you encounter conflicting feedback or an unclear rule, find the entry that established it. The verbatim quote tells you what the SME actually said; the implementation note tells you how it was encoded; the "where encoded" lines tell you which docs to update if the rule changes.
