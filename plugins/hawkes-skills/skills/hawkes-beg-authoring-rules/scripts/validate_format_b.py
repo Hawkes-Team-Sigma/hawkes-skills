@@ -266,6 +266,42 @@ def check_list_markup(data, errors, warnings):
                           f"use <ul><li>...</li></ul>")
 
 
+MATH_BLOCK = re.compile(r"<math\b.*?</math>", re.S | re.I)
+ANY_TAG = re.compile(r"<[^>]+>")
+# Signs that belong in notation rather than typed into prose.
+MATH_SIGN = re.compile(
+    r"&(?:lt|gt|le|ge|ne|asymp|plusmn|times|divide|minus);"
+    r"|[≤≥±×÷≠≈−]"
+    r"|(?<![\w&#])=(?!=)")
+# Content where an "=" is legitimately literal text: the 9-tool technology
+# cards, spreadsheet formulas, R/Minitab/SPSS syntax the student types or reads.
+TECH_CTX = re.compile(
+    r"NORM\.|BINOM\.|=\s*[A-Z]{3,}\(|&lt;-|pnorm|dbinom|invNorm|normalcdf"
+    r"|Rguroo|Minitab|SPSS|JMP|Desmos|TI-84|Excel|SUMPRODUCT|STDEV", re.I)
+
+
+def check_math_notation(data, errors, warnings):
+    """WARN on a mathematical sign typed as text instead of set as notation.
+
+    A warning, not an error: technology-block content legitimately contains a
+    literal '=' (a spreadsheet formula, an R assignment, a Minitab dialog
+    label), and that is not always separable from prose by regex. The author
+    judges each hit.
+    """
+    for label, text in _iter_every_text(data):
+        visible = ANY_TAG.sub(" ", MATH_BLOCK.sub(" ", text))
+        hits = 0
+        for m in MATH_SIGN.finditer(visible):
+            ctx = visible[max(0, m.start() - 70):m.start() + 40]
+            if TECH_CTX.search(ctx):
+                continue                       # tech card - literal by design
+            hits += 1
+        if hits:
+            warnings.append(f"{label}: {hits} mathematical sign(s) typed as "
+                            f"text - should be notation via the Expression "
+                            f"Builder (ignore if this is tech-block content)")
+
+
 def check_em_dash(data, errors, warnings):
     """QB editor standard: em-dash is set closed, no space either side."""
     for label, text in _iter_every_text(data):
@@ -372,6 +408,9 @@ def main():
 
     # QB editor standard: em-dash set closed, no space either side
     check_em_dash(data, errors, warnings)
+
+    # QB editor standard: math signs set as notation, not typed as text (WARN)
+    check_math_notation(data, errors, warnings)
 
     for w in warnings:
         print(f"WARN  {w}")

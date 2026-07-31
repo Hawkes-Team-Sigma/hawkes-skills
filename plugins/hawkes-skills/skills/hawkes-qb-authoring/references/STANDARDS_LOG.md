@@ -252,6 +252,42 @@ formatting and costs nothing structurally.
 `scripts/validate_format_b.py` (`check_ee_field`) · fixer
 `QB-source/fix_ee_redirect_line.py`.
 
+#### 5. Mathematical signs set as notation, not typed as text
+
+> *"Usually, mathematical signs should also be written using mathematical
+> notation. However, in this case, they were written in text form, so I changed
+> them to mathematical notation."*
+
+An extension of rule #3 in the Apr 28 entry (numbers through the Expression
+Builder) to the **signs** as well as the values. `=`, `&lt;`, `&gt;`, `&le;`,
+`&ge;`, `&ne;`, `&asymp;`, `&plusmn;`, `&times;`, `&divide;`, `&minus;` typed
+into prose belong inside the expression, so `Mean = @Expression[1]` becomes
+`Mean @Expression[1]` with the `=` folded into that expression's `value` and
+`mathml`.
+
+**Not enforced as an error, and not bulk-fixed.** Both decisions come from the
+same measurement. A scan of BEG4 Ch3/5/6 found 2,272 text-form signs across 72
+questions, but the `=` signs alone broke down as:
+
+    257  label = @Expression[N]     the real case
+    183  label = @Variable...       mostly inside tech blocks
+    207  tech/code                  =SUMPRODUCT(...), prices <- c(...)
+    997  other prose                mixed; many Minitab/R dialog labels
+
+So a large share must stay as text: inside the 9-tool technology cards an `=` is
+part of what the student types or reads, and converting it would be wrong. And
+the genuine fixes are authoring work — the sign has to move into the
+expression's `value` and `mathml` — not a substitution.
+
+Hence: `validate_format_b.py` emits a **WARN** (with tech-context suppression),
+the review rubrics carry it as a **`note`**, and the existing questions are left
+for the reviewer rather than mass-edited.
+
+**Where encoded:** `hawkes-beg-authoring-rules/SKILL.md` (§2) ·
+`scripts/validate_format_b.py` (`check_math_notation`) ·
+`qb-question-review/reference/review_rubric.md` (House Formatting Standards §5 →
+`qb_all` item 6) · `qb-question-review-calculus` (→ `qb_all` item 0).
+
 ---
 
 ## How to use this log

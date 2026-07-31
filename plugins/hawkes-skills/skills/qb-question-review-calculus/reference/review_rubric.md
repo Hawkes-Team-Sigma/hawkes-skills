@@ -79,6 +79,14 @@ existing items, since item counts are fixed by the app's CL definition and
   (`f(x)&mdash;the derivative`, not `f(x) &mdash; the derivative`). Covers
   `&mdash;`, `&#8212;`, `&#x2014;` and a literal `—`. A newline beside a dash is
   markup formatting after a `<br />`, not a space — do not flag.
+- **Mathematical signs set as notation, not text** → `qb_all` item 0. `=`,
+  `&lt;`, `&gt;`, `&le;`, `&ge;`, `&ne;`, `&asymp;`, `&plusmn;`, `&times;`,
+  `&divide;`, `&minus;` typed into prose belong inside the expression instead, so
+  they render as notation (`f'(x) = @Expression[2]` → the `=` moves into that
+  expression's `value` and `mathml`). Report as a **`note`, not a hard fail**:
+  technology-block content is exempt — an `=` inside a spreadsheet formula, an R
+  assignment, or a dialog label is literal by design — and the fix is authoring
+  work rather than a substitution.
 - **EE closing redirect on its own line** → item 12. In a per-distractor EE,
   "You may want to check your work and try again." is preceded by the
   `<br />\n<br />\n` divider. FAIL a run-on; a single `<br />` or `<br /><br />` is
@@ -242,7 +250,9 @@ Group D — Hint vs Step-by-Step
 ## ROLE 2 — `qb_all` · QB / Platform / Technical  (17 items, idx 0–16)
 
 Group A — Expression Builder & Formatting
-- 0  All numbers and math expressions are entered in Expression Builder.
+- 0  All numbers and math expressions are entered in Expression Builder. **Includes
+     mathematical signs** (`=`, `&le;`, `&times;`, …) — set as notation, not typed
+     into prose. `note`, not a hard fail; technology-block content exempt.
 - 1  Fractions use proper EB fraction formatting (not horizontal fractions or manual
      formatting).
 - 2  Exponents are properly grouped and never empty.

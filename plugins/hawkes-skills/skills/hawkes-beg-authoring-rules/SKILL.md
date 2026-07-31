@@ -43,6 +43,18 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   `\variable[VAR][COL]`), `mathml` (vars as `@Variable.VAR[COL]` in `<mtext>`).
 - Center a formula WITH its graph by wrapping BOTH in `<p class="text-center">...</p>`.
 - Exceptions: numbers baked inside an SVG figure (axis ticks); citation labels.
+- **Mathematical signs go in mathematical notation, not typed as text** (QB
+  editors). `=`, `&lt;`, `&gt;`, `&le;`, `&ge;`, `&ne;`, `&asymp;`, `&plusmn;`,
+  `&times;`, `&divide;`, `&minus;` sitting in prose are text; they belong inside
+  the expression. `Mean = @Expression[1]` is wrong — fold the `=` into that
+  expression's `value` **and** `mathml` so it renders as notation, giving
+  `Mean @Expression[1]` where the expression reads `=1.23`. Same for a
+  comparison: write `@Expression[N]` carrying `x&le;5`, not `x &le; 5` in prose.
+  **Exempt: technology-block content.** Inside the 9-tool tech cards an `=` is
+  part of what the student types or reads — `=SUMPRODUCT(A1:A4,B1:B4)`,
+  `prices &lt;- c(...)`, a Minitab dialog label like `Selected = scores`. Leave
+  those as text. (`validate_format_b.py` WARNs rather than errors here, because
+  it cannot always tell prose from a tech card.)
 
 ### 3. Multi-step (multiStepMixed)
 - `_writerMode: "multiStepMixed"`. Shared scenario + graph in top-level

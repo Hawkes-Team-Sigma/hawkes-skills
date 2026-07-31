@@ -112,6 +112,27 @@ this redirect) — so adding one to an MC GEE would break that rule instead.
 If the EE is *nothing but* the redirect, there is no preceding sentence to break
 from: mark pass.
 
+### 5. Mathematical signs set as notation, not typed as text → `qb_all` item 6
+
+`=`, `&lt;`, `&gt;`, `&le;`, `&ge;`, `&ne;`, `&asymp;`, `&plusmn;`, `&times;`,
+`&divide;`, `&minus;` sitting in prose are text. They belong inside the
+expression, so the sign renders as notation: `Mean = @Expression[1]` should be
+`Mean @Expression[1]` with that expression's `value`/`mathml` carrying the `=`.
+
+**This one is a `note`, not a hard fail** unless it is clearly prose. Two reasons
+to be conservative:
+
+- **Technology blocks are exempt.** Inside the 9-tool tech cards an `=` is part
+  of what the student types or reads — `=SUMPRODUCT(A1:A4,B1:B4)`,
+  `prices &lt;- c(…)`, a Minitab dialog label like `Selected = scores`, an R
+  assignment. Never flag those.
+- Fixing it is authoring work, not a text substitution: the sign has to move
+  into the expression's `value` **and** `mathml`.
+
+`validate_format_b.py` emits this as a WARN for the same reason. Flag the clear
+prose cases — `label = @Expression[N]` in a stem or tutor body — and leave
+tech-card content alone.
+
 ---
 
 ## Platform rules (apply to all roles)
@@ -226,7 +247,9 @@ Group A — Answer Setup
 Group B — Expression Builder & Formatting
 - 5  Numbers with 5+ digits include commas entered as {,}.
 - 6  Statistical values use consistent formatting (only flag the SAME value type in two
-     different formats).
+     different formats). **Also carries House Formatting Standards §5** —
+     mathematical signs set as notation, not typed into prose. Report as a `note`;
+     technology-block content is exempt.
 - 7  Units/labels present where required (only flag a value clearly missing a unit that is
      absent from the whole question).
 
