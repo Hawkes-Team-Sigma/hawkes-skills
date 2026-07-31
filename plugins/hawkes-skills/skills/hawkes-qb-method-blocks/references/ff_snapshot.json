@@ -1,7 +1,7 @@
 {
- "generated": "2026-07-30",
- "source": "/sessions/cool-festive-archimedes/mnt/dev/beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "25e59cb6718e793f2ab1051dd9023103e25823ddd6adb37971f5c1ba5b7ef0a0",
+ "generated": "2026-07-31",
+ "source": "/sessions/ecstatic-brave-bohr/mnt/dev/beg-evaluation/stat-tools/BEG_Function_Finder.html",
+ "sha256": "d1d148d027c95f17a3c1c75b4a74785b0c4ea6e04d31b5c4d3cbfd662a02dc49",
  "operation_count": 102,
  "operations": {
   "Random Samples": {
@@ -4772,15 +4772,19 @@
     ],
     "mt": [
      {
-      "t": "Choose <code>Calc &gt; Probability Distributions &gt; Normal</code>.",
+      "t": "Choose <code>Calc &gt; Probability Distributions &gt; Cumulative Distribution Function&hellip;</code>",
       "img": null
      },
      {
-      "t": "Select <b>Cumulative probability</b> and enter the <b>Mean</b> and <b>Standard deviation</b>.",
+      "t": "Set <b>Form of input</b> to <b>A single value</b>.",
       "img": null
      },
      {
-      "t": "Choose <b>Input constant</b> and enter your x- or z-value (or <b>Input column</b> for several values); click <code>OK</code>.",
+      "t": "Set <b>Distribution</b> to <b>Normal</b>, then enter the <b>Mean</b> and <b>Standard deviation</b>.",
+      "img": null
+     },
+     {
+      "t": "Enter the <b>Value</b> (your x- or z-value); click <code>OK</code>.",
       "img": null
      },
      {
@@ -4926,15 +4930,19 @@
     ],
     "mt": [
      {
-      "t": "Choose <code>Calc &gt; Probability Distributions &gt; Normal</code>.",
+      "t": "Choose <code>Calc &gt; Probability Distributions &gt; Inverse Cumulative Distribution Function&hellip;</code>",
       "img": null
      },
      {
-      "t": "Select <b>Inverse cumulative probability</b> and enter the <b>Mean</b> and <b>Standard deviation</b>.",
+      "t": "Set <b>Form of input</b> to <b>A single value</b>.",
       "img": null
      },
      {
-      "t": "Choose <b>Input constant</b> and enter the area to the left (0&ndash;1); click <code>OK</code>. Minitab returns the value with that area to its left (the <i>z</i>-score for the standard normal).",
+      "t": "Set <b>Distribution</b> to <b>Normal</b>, then enter the <b>Mean</b> and <b>Standard deviation</b>.",
+      "img": null
+     },
+     {
+      "t": "Enter the <b>Value</b> &mdash; the area to the LEFT of the cutoff (0&ndash;1); click <code>OK</code>. Minitab returns the value with that area to its left (the <i>z</i>-score for the standard normal).",
       "img": null
      }
     ],

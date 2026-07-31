@@ -189,7 +189,16 @@ def cards_in(field: str):
     older `<div>` + `<ol><li>` layout (e.g. 3.2.TH4). The structured header/setup/
     row regexes only fit the first, so when they come up empty we fall back to the
     panel's flattened text as ``said`` — otherwise every old-layout card looks like
-    it names no route at all and the ANCHOR check fires on all nine tools."""
+    it names no route at all and the ANCHOR check fires on all nine tools.
+
+    The fallback must trigger on a card whose BODY did not parse, not merely on a
+    card that produced no text at all. Chapter 6's inverse-normal cards (6.4.CQ4-CQ6,
+    6.4.RD3-RD6) carry a header — "Minitab &middot; menu" — but state the taught
+    route in prose rather than in a Setup line or a labelled row, so the structured
+    regexes return nothing and ``said`` collapses to the header alone. That is
+    non-empty, the old guard did not fire, and the ANCHOR check then reported 21
+    findings against cards that do in fact name the route. Fall back whenever
+    neither a setup line nor any row parsed."""
     for m in PANEL_RE.finditer(field):
         sfx, tool, body = m.group(1), m.group(2), m.group(3)
         hdr = HDR_RE.search(body)
@@ -200,8 +209,8 @@ def cards_in(field: str):
                 "setup": txt(setup.group(1)) if setup else "",
                 "rows": rows}
         card["said"] = " ".join([card["header"], card["setup"]] + [r[1] for r in rows]).strip()
-        if not card["said"]:
-            card["said"] = txt(body)
+        if not card["setup"] and not rows:
+            card["said"] = " ".join([card["said"], txt(body)]).strip()
         yield card
 
 
