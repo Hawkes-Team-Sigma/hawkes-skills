@@ -231,6 +231,27 @@ following a `<br />`. Neither the fixer nor the validator touches those.
 `scripts/validate_format_b.py` (`check_em_dash`) · fixer
 `QB-source/fix_emdash_spacing.py`.
 
+#### 4. The EE closing redirect sits on its own line
+
+In a per-distractor EE, `"You may want to check your work and try again."` is
+preceded by the `<br />\n<br />\n` divider — never run on after the misconception
+sentence, and not a single `<br />` or a `<br /><br />`.
+
+Found in BEG4 Ch3/5/6 in four shapes: 364 already correct, 125 with
+`<br /><br />`, 25 running on inline, 7 with a single `<br />`. All 521
+normalized to the divider.
+
+**Scope: EE only.** The GEE was deliberately left alone. Its divider count is
+fixed by the Header/Body standard — one for MC, two for FR, the second being
+exactly this redirect — so applying the EE rule there would break that one. A
+per-distractor EE has no Header/Body split, so a divider inside it is pure
+formatting and costs nothing structurally.
+
+**Where encoded:** `hawkes-beg-authoring-rules/SKILL.md` (§1) ·
+`references/TUTOR_HEADER_STANDARD.md` (per-distractor EE, item 4) ·
+`scripts/validate_format_b.py` (`check_ee_field`) · fixer
+`QB-source/fix_ee_redirect_line.py`.
+
 ---
 
 ## How to use this log

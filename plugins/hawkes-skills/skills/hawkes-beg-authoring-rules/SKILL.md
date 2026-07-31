@@ -20,6 +20,13 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   `<br />\n<br />\n` divider.
 - Per-distractor EE: **no** "You were asked to", **no** graph/table; start
   "Remember that ..." and end **"You may want to check your work and try again."**
+- **The EE redirect sits on its own line** (QB editors): put the
+  `<br />\n<br />\n` divider in front of "You may want to check your work and
+  try again." — never run it on after the misconception sentence, and don't
+  settle for a single `<br />` or a `<br /><br />`. This is the EE only; the
+  **GEE** keeps the divider count set by the Header/Body standard (one for MC,
+  two for FR — the second being exactly this redirect), so don't add one there.
+  Fixer: `QB-source/fix_ee_redirect_line.py`.
 - **GEE header ends `<br />&nbsp;`** (QB editors, 2026-07-31): in
   `steps[].explainError` the restatement closes with `<br />&nbsp;` immediately
   before the `<br />\n<br />\n` divider — the `&nbsp;` holds the blank line open

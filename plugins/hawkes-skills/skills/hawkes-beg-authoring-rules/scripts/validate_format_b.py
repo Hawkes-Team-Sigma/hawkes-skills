@@ -45,6 +45,10 @@ DATA_DIV = re.compile(r'<div[^>]*text-align:\s*center[^>]*>\s*@(?:Expression|Var
 
 ASKED = "You were asked to"
 REDIRECT_TAIL = "try again."
+# The EE closing redirect sits on its own line, preceded by the divider.
+REDIRECT_OPEN = "You may want to"
+REDIRECT_ON_OWN_LINE = re.compile(
+    r"<br\s*/?>\s*\n\s*<br\s*/?>\s*\n?" + re.escape(REDIRECT_OPEN))
 
 # --- QB editor standards, 2026-07-31 -------------------------------------
 # A GEE Header must close with "<br />&nbsp;" so a blank line renders between
@@ -136,6 +140,13 @@ def check_tutor_standard(data, errors, warnings):
                           f"graph/table")
         if not value.rstrip().endswith(REDIRECT_TAIL):
             warnings.append(f"{label}: EE should end with '... {REDIRECT_TAIL}'")
+        # The closing redirect goes on its own line, after the divider - unless
+        # the EE is nothing but the redirect, in which case there is no
+        # preceding sentence to break from.
+        i = value.find(REDIRECT_OPEN)
+        if i > 0 and not REDIRECT_ON_OWN_LINE.search(value):
+            errors.append(f"{label}: '{REDIRECT_OPEN} ...' must sit on its own "
+                          f"line, preceded by '<br />\\n<br />\\n'")
 
     # In multiStepMixed the shared scenario/graph lives in questionHeader (shown
     # above every step's tutor panel), so a step's tutor header must still carry it.

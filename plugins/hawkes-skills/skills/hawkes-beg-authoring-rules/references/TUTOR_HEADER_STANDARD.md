@@ -52,6 +52,22 @@ belongs in the Header, at the very end of the restatement.
 2. **No** graph/table (it is already shown above in the GEE).
 3. State the misconception briefly (start with `"Remember that ..."`) and end
    with `"You may want to check your work and try again."`
+4. That closing redirect goes **on its own line**, preceded by the
+   `<br />\n<br />\n` divider:
+
+   ```
+   Remember that the median is the middle value of the ordered data.<br />
+   <br />
+   You may want to check your work and try again.
+   ```
+
+   Not run on after the misconception sentence, and not a single `<br />` or a
+   `<br /><br />`. A per-distractor EE has no Header/Body split, so this divider
+   costs nothing structurally — it is pure formatting.
+
+   **The GEE is different.** Its divider count is fixed by the Header/Body
+   standard: one for MC, two for FR (the second being exactly this redirect).
+   Adding a divider to an MC GEE to match this rule would break that one.
 
 ## Why it breaks if you get the separator wrong
 
@@ -72,6 +88,8 @@ The writer makes the **first** `<br />\n<br />\n` the Header/Body divider. So:
   graph/table.
 - WARN — a per-distractor EE does not end with `... try again.`
 - ERROR — a GEE Header does not end with `<br />&nbsp;` before the divider.
+- ERROR — a per-distractor EE runs its "You may want to ..." redirect on
+  without the `<br />\n<br />\n` divider in front of it.
 - ERROR — any field uses a fake list marker (`&bull;`, `&#8226;`, `&#x2022;`,
   `•`, `-`+`<br />`, or hand-numbered `1.` / `2.` lines) instead of
   `<ol><li>` / `<ul><li>`. Variable columns are scanned too.
