@@ -217,7 +217,7 @@ others (e.g. NOT "Manufacturing", NOT "Health Science", NOT "Sports/Health").
 
 Business / Management; Economics; Finance; Psychology; Sociology;
 Political Science; Biology; Public Health; Nursing / Allied Health; Engineering;
-Computer Science; Data Science / Analytics; Technology; Education;
+Computer Science; Data Science / Analytics; Technology; Transportation; Education;
 Environmental Science; Agriculture / Food Science; Communications / Journalism;
 Criminal Justice / Criminology; Medicine / Pre-Med; General;
 Mixed (Iterated scenario); Sports.
@@ -228,7 +228,13 @@ Mixed (Iterated scenario); Sports.
 - Common mappings: bottling / quality / process -> Engineering (or
   Agriculture / Food Science for food & beverage); clinical vitals, birth weight,
   screening -> Nursing / Allied Health or Medicine / Pre-Med; IQ / cognition ->
-  Psychology; test scores / scholarships / gifted programs -> Education.
+  Psychology; test scores / scholarships / gifted programs -> Education;
+  flights / delays / airlines / rail / transit / freight / road traffic ->
+  Transportation.
+- **Transportation** (added 2026-08-01) covers aviation, rail, transit, freight and
+  road-traffic scenarios. Note it must be matched ahead of Environmental Science by
+  any keyword classifier: "weather" appears in both, so a flight-delay item
+  mentioning a storm would otherwise be misfiled.
 
 ### 10. Objective writing (framework — at most TWO verbs)
 Every question `objective` uses **at most two action verbs**, drawn ONLY from the

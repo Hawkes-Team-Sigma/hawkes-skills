@@ -18,7 +18,12 @@ Used verbatim when present (Business, Education, Public Health, Medicine / Pre-M
 Nursing / Allied Health, Engineering, Computer Science, Finance, Economics, Biology,
 Psychology, Sociology, Political Science, Environmental Science, Agriculture / Food Science,
 Communications / Journalism, Criminal Justice / Criminology, Data Science / Analytics,
-General, Mixed (Iterated scenario)).
+Transportation, General, Mixed (Iterated scenario)).
+
+Transportation covers aviation, rail, transit, freight, and road-traffic scenarios. It is
+matched ahead of Environmental Science so that a flight-delay item mentioning weather is not
+misfiled — weather appears in both keyword sets, and Transportation carries more distinctive
+terms for these scenarios.
 When absent, inferred from scenario text by keyword; "General" is the default for bare,
 context-neutral items.
 

@@ -31,6 +31,7 @@ MAJ=[("Finance",[r"\bstock\b",r"invest",r"\bbank\b",r"savings",r"portfolio",r"di
 ("Criminal Justice / Criminology",[r"\bcrime",r"robber",r"\bpolice",r"\bprison",r"criminal"]),
 ("Communications / Journalism",[r"newspaper",r"magazine",r"\bnews\b",r"broadcast",r"circulation",r"television"]),
 ("Education",[r"\bstudent",r"\bschool",r"\bexam\b",r"\bgpa\b",r"\bteacher",r"univers",r"\bsat\b",r"\bact\b",r"\bcollege",r"\bquiz\b"]),
+("Transportation",[r"\bflight",r"\bairline",r"\bairport",r"\baircraft",r"\bpassenger",r"\bcarrier\b",r"\barrival",r"\bdepartur",r"\bon-time\b",r"\bdelay(ed|s)?\b",r"\btrain\b",r"\btransit\b",r"\bcommut",r"\btraffic\b",r"\bvehicle",r"\bdriver\b",r"\bfreight\b",r"\bshipping\b"]),
 ("Environmental Science",[r"rainfall",r"\bclimate",r"pollut",r"\bweather",r"wind speed",r"temperature"]),
 ("Agriculture / Food Science",[r"\bcrop",r"\bfarm",r"\bpizza",r"\bcoffee",r"restaurant",r"grocery",r"\bmilk\b",r"\bfood\b"]),
 ("Psychology",[r"personality",r"\bbehavior",r"anxiety",r"\biq\b",r"psycholog",r"questionnaire"]),
