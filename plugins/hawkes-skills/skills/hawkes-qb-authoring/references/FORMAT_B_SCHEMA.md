@@ -153,6 +153,34 @@ not listed here, the writer does not read it (e.g. `tolerance`, `decimalAccuracy
 
 -----
 
+### `metadata.TextBoxSize` — allowed values
+
+> **Requires HQ Writer v2.11.43+.** (v2.11.43 also has to send the matching TextBox
+> preview dimensions — the editor derives the displayed size from them. See the
+> Aug 3 entry in STANDARDS_LOG.md.) `TextBoxSize` is a **step-level field** in QB's
+> model (a sibling of `Metadata`, as the SBS sub-step builders in the writer show),
+> **not** a `Metadata` key. v2.11.39–v2.11.42 copied writer-input `metadata` into
+> `pStep.Metadata`, so `metadata.TextBoxSize` landed where QB never reads it and the
+> step field kept the editor default `Auto` — an authored size was silently dropped
+> on every load. v2.11.43 mirrors it onto `pStep.TextBoxSize` in both payload paths.
+> Authoring format is unchanged (`metadata.TextBoxSize`); on an older writer, set the
+> dropdown by hand after loading.
+>
+> **And Collector v4.13+ to scrape it back.** v4.12 and earlier read only
+> `Metadata.Tolerance` / `Metadata.DecimalAccuracy` and never the step's
+> `TextBoxSize`, so a scraped question came back with no size at all and reverted to
+> `Auto` on the next load. v4.13 captures it and emits `step.metadata.TextBoxSize`
+> (skipping `Auto`, which carries no authoring intent). Both halves are needed — an
+> old writer drops it on the way in, an old collector drops it on the way out.
+
+`"Auto"` | `"Small"` | `"Medium"` | `"Large"` — the four options in the editor's
+**Text Box Size** dropdown. **Per STEP**, not per text box (one control governs
+every box in the step). `"Auto"` is the default and must not ship: pick the size
+that fits the longest accepted answer across all iterations. `"Small"` is confirmed
+for a short numeric answer (3.1.CQ6). See ANATOMY.md #10.
+
+---
+
 ## 9. TextBox object (`tb` = `qa.textBoxes[i]`, v2.11.38+)
 
 |Field            |Type  |Notes                                                                |
@@ -334,6 +362,9 @@ Only `name` and `variables[*].name` + `variables[*].set` are read. Everything el
 1. Every `variables[i].type === "Set"` (unless explicit override)
 1. `hint` / `solution` / `explainError` contain `<br />\n<br />\n` if they need a Header/Content split
 1. FR `value` is a SINGLE token (pure var-ref / pure number / single letter), OR the generator supplies `tb.mathml` override (v2.11.40+)
+1. Every FR step sets `metadata.TextBoxSize` to `Small` / `Medium` / `Large` — sized to the longest accepted answer across all iterations, **never `Auto`** (3.1.CQ6 review, Aug 2026)
+1. No `Copy Data` button in `hint` / `solution` / `stepByStep` / any `explainError`
+1. No `&bull;` pseudo-lists; no fixed `width` on a `data-table`; every `<code>` formula, cell range, and Roman numeral carries a spoken `aria-label`
 1. `frPattern` is set explicitly per FR step (don’t rely on differing defaults across modes)
 1. `iterations` array exists (even if empty) for forward compat
 1. For multiStepMixed, `q.steps.length >= 2`; for nativeSynthesis, `q.steps.length === 1`

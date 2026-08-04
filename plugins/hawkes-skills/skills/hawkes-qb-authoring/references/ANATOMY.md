@@ -7,7 +7,7 @@ This document dissects a real, deployed Hawkes question and explains what each f
 
 ---
 
-## Formatting standards (Rebecca Johnson, Apr 28 2026)
+## Formatting standards (Rebecca Johnson, Apr 28 2026; #6-#10 from the 3.1.CQ6 accessibility/QA review, Aug 2026)
 
 These rules apply to ALL question content — `questionStatement`, `instruction`, `hint`, `solution`, `explainError`. They override anything else in this doc that conflicts.
 
@@ -63,6 +63,131 @@ If the AC mentions a specific table, figure, or grid by name (e.g., "Pairwise Co
 This rule applies even when the named element appears in a different SBS step. If the AC says *"Provide the [Specific Named Table] in this step,"* the question content must reference that table by name and ensure the right table is shown — not the table from the previous step.
 
 If the AC names something but doesn't provide its content, **stop and ask** rather than substituting.
+
+### 6. Tutor restatements name the ACTUAL question
+
+Every tutor header ("You were asked to ...") must restate the real task and the
+real information. The generic filler is banned:
+
+❌ Bad: `"You were asked to provide a numeric answer for the question shown."`
+✅ Good: `"You were asked to determine the median home price for the following data."`
+
+This applies to the Hint, Solution, SBS step headers, and the GEE. A student who
+opens a tutor should be able to read the question from the tutor alone.
+
+### 7. Lists use `<ol>` / `<ul>`, never bullet characters
+
+`<ol><li>…</li></ol>` for numbered/ordered items, `<ul><li>…</li></ul>` for
+bullets. Do **not** hand-build a list with `&bull;`, a bullet glyph, `-`, `*`, or
+`<br />`-separated lines — screen readers announce no list, no item count, and no
+position, and the indentation drifts from the rest of the bank.
+
+❌ Bad: `&bull; the sample mean<br />&bull; the sample standard deviation`
+✅ Good: `<ul><li>the sample mean</li><li>the sample standard deviation</li></ul>`
+
+### 8. Single-character variables are wrapped in `<var>`
+
+`<var>n</var>`, `<var>x</var>`, `<var>p</var>`, `<var>s</var>` — every standalone
+single-letter variable in prose or tutor text. Multi-character function names
+(`NORM.DIST`, `IQR`) are `<code>` or plain text, not `<var>`. Numbers still go
+through the ExpressionBuilder (#3); `<var>` is for letter symbols only.
+
+### 9. Accessibility: formulas, cell ranges, and Roman numerals need spoken labels
+
+NVDA reads glyphs literally — `x` with a bar becomes "x", `*` becomes "star",
+`A1:A4` becomes "A1 colon A4", `/` becomes "slash", parentheses are dropped. Give
+the whole string one spoken label:
+
+```html
+<code role="img" aria-label="equals AVERAGE, open parenthesis, A1 to A4, close parenthesis">=AVERAGE(A1:A4)</code>
+<span role="img" aria-label="Roman numeral three">III</span>
+```
+
+Full symbol→word table and the pre-delivery checks:
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
+
+### 10. Answer text boxes are sized to the expected answer
+
+The QB editor's **Text Box Size** dropdown (in the Answer(s) panel) offers exactly
+four values: **Auto**, **Small**, **Medium**, **Large**. They map to
+`metadata.TextBoxSize` in Format B.
+
+- **Never ship `Auto`.** That is the default and it is what the 3.1.CQ6 review
+  flagged. Pick a real size.
+- **The control is per STEP, not per text box** — it sits above Answer 1 and
+  governs every box in the step. A step with a lower/upper pair gets one size for
+  both, so size to the **longer** of the two.
+- Size to the **longest accepted answer across all iterations**, counting the sign,
+  decimal point, and thousands separators — but *not* anything that renders in the
+  `prefix`/`suffix` (a `$` or `%` sitting outside the box doesn't consume width).
+> **Writer version matters.** Setting `metadata.TextBoxSize` only takes effect with
+> **HQ Writer v2.11.43+** — earlier versions filed it under `Metadata`, where QB never
+> reads it, and the box silently stayed on `Auto`. The Collector also does not scrape
+> step `Metadata`, so a round-tripped question loses the size unless it is re-set.
+
+**Calibration (extend this table as questions are approved):**
+
+| Size | Confirmed on | Answer string |
+|---|---|---|
+| `Small` | 3.1.CQ6 | `82.75` — 5 characters, 2 decimal places |
+| `Medium` | *(not yet calibrated)* | |
+| `Large` | *(not yet calibrated)* | |
+
+Read `Small` as "a short numeric answer" — a statistic, a count, a percent, on the
+order of half a dozen characters. The exact character thresholds between the three
+sizes are not documented platform-side, and **the editor does not reveal them** —
+verified by A/B: the same question saved at `Small` and again at `Medium` renders
+an identical `519.33 × 43.14` answer card (`div#answer-1-1-1.card-body`, Bootstrap
+column width), and the `select#textBoxSizes` control is a fixed `202.84 × 38`
+either way. Only the student/preview `<input>` reflects the choice, so don't
+re-run this experiment in the editor. Until Medium and Large are
+calibrated, **match the most recent approved question of similar answer length**,
+and preview the student view if an answer is unusually long.
+
+### 11. Multi-box answers: lock the order and space the boxes
+
+From the 3.1.RD1 review (Aug 2026). Verified against QB's model, not inferred.
+
+**Lock the answer order.** When several boxes together form one answer (mean AND
+median, lower AND upper), a student who swaps them must NOT get credit. Author the
+answer with a per-answer `textBoxes[]` array — the writer then emits N
+FreeResponseAnswers x M TextBoxes and sets `AllAnswersAreLocked = true`, with
+`OrderLocked = true` on each answer. Do NOT use separate top-level answers for the
+two values; those are independently swappable.
+
+**Space the boxes.** Put `&nbsp;&nbsp;` (two) in the `suffix` of every box EXCEPT
+the last — otherwise the boxes render flush against each other:
+
+```json
+"textBoxes": [
+  { "value": "\\variable[var][C]", "prefix": "@Expression[0]", "suffix": "&nbsp;&nbsp;" },
+  { "value": "\\variable[var][D]", "prefix": "@Expression[1]" }
+]
+```
+
+### 12. `ShowPreviousStepAnswer` on any part that builds on an earlier one
+
+`metadata.ShowPreviousStepAnswer` is a **boolean**. `false` on the first part;
+`true` on every later part whose question or solution uses the answer from an
+earlier part — the student can then see what they answered. 3.1.RD1 ships
+`false / true / true` across its three parts.
+
+### 13. Say "part", not "step"
+
+When referring back, write "Based on your answers in **Part 1**", never "Step 1".
+QB labels the steps itself and the two words together confuse students.
+
+### 14. Real-time data: cite the source once
+
+For live/real-time data the `<small><em>Source: ...</em></small>` line belongs in
+the question statement / `questionHeader` **only**. Do not repeat it in the hint,
+solution, or explain-errors — the tutor already restates the scenario.
+
+### 15. Never reveal the answer in a hint or explain-error
+
+A hint or EE may name the method, the formula, or the misconception. It must not
+state the value the student is being asked for. (Not machine-checkable — read the
+tutors before delivery.)
 
 ---
 

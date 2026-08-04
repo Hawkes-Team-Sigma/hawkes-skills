@@ -43,20 +43,26 @@ in this folder: `TUTOR_HEADER_STANDARD.md`, `EXPRESSION_BUILDER_RULE.md`,
   labels (e.g. "Table 226.40").
 
 ## 4. Data-table design (Hawkes `data-table`)
+> **SUPERSEDED Aug 2026** — the fixed width is gone and the Copy Data button moved.
+> The current pattern is SKILL.md §4 + `references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
 ```html
-<table class="data-table" data-clipboard-source="questionStatementTable1" style="width: 500px;" summary="<one-sentence description>">
+<table class="data-table" data-clipboard-source="questionStatementTable1" summary="<only if it adds context beyond the caption>">
   <caption><caption text></caption>
   <thead><tr><th scope="col">Header A</th><th scope="col">Header B</th></tr></thead>
   <tbody><tr><th scope="row">…</th><td>…</td></tr> … </tbody>
 </table>
-<button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button>&nbsp;
+<div style="text-align:right"><button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button></div>
+<br />
 ```
-- Always `class="data-table"`, a `<caption>`, a `summary`, `style="width: 500px;"`,
-  and `scope="col"` on every header `<th>` (`scope="row"` on row-header `<th>`s).
-  Attribute order: `class`, `data-clipboard-source`, `style`, `summary`.
-- **KEEP the "Copy Data" button** — directly after `</table>`, followed by `&nbsp;`,
-  even when the table lives in a variable column. Place it in the question
-  statement / shared `questionHeader` (not repeated in every tutor field).
+- Always `class="data-table"`, a `<caption>`, and `scope="col"` on every header
+  `<th>` (`scope="row"` on row-header `<th>`s). Attribute order: `class`,
+  `data-clipboard-source`, `summary`. **No fixed width** on the `<table>`.
+- **`summary` only when it adds information the `<caption>` does not** — otherwise
+  omit the attribute rather than duplicating the caption.
+- **KEEP the "Copy Data" button** — directly after `</table>`, inside
+  `<div style="text-align:right">`, followed by a `<br />`, even when the table
+  lives in a variable column. Place it in the question statement / shared `questionHeader`; it is
+  **never** repeated in a tutor field.
 - **Numeric `<td>` cells go through the Expression Builder** — in a baked
   variable-column table each value cell holds the expression MathML:
   `<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.

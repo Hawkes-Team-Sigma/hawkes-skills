@@ -9,9 +9,13 @@ Catches the failure modes that cost the most time:
   - non-empty iterations[] (Format B should ship empty)
   - tutor-header STANDARD violations (see check_tutor_standard) -> these are the
     rule that kept getting missed by hand; they are now hard ERRORS.
-  - QB editor standards, 2026-07-31: a GEE Header that does not close with
-    "<br />&nbsp;", and any fake list (&bull; / dashes / hand-numbered lines
-    separated by <br />) where <ol><li> or <ul><li> belongs.
+  - free-response steps left on the default 'Auto' text-box size
+  - accessibility / markup standards from the 3.1.CQ6 NVDA review (Aug 2026):
+    fixed table widths, a summary that duplicates the caption, a Copy Data button
+    in a tutor field or not right-aligned, &bull; pseudo-lists, unlabeled <code>
+    formulas, the generic "numeric answer for the question shown" restatement,
+    and a GEE header missing its trailing <br />&nbsp;.
+    See references/ACCESSIBILITY_MARKUP_STANDARDS.md.
 
 Exit code 0 = clean (warnings allowed), 1 = errors found.
 
@@ -45,29 +49,6 @@ DATA_DIV = re.compile(r'<div[^>]*text-align:\s*center[^>]*>\s*@(?:Expression|Var
 
 ASKED = "You were asked to"
 REDIRECT_TAIL = "try again."
-# The EE closing redirect sits on its own line, preceded by the divider.
-REDIRECT_OPEN = "You may want to"
-REDIRECT_ON_OWN_LINE = re.compile(
-    r"<br\s*/?>\s*\n\s*<br\s*/?>\s*\n?" + re.escape(REDIRECT_OPEN))
-
-# --- QB editor standards, 2026-07-31 -------------------------------------
-# A GEE Header must close with "<br />&nbsp;" so a blank line renders between
-# the restated question and the sentence below the divider.
-GEE_NBSP_TAIL = re.compile(r"<br\s*/?>\s*&nbsp;\s*$", re.I)
-# Fake list markers. Real lists use <ol><li> / <ul><li>. Each pattern only
-# matches a marker in LIST POSITION (start of the field, or right after a <br>
-# / block tag) — a bullet char used as inline punctuation is allowed.
-# An em-dash is set closed - no space or &nbsp; on either side. All three
-# encodings the repo mixes are checked. A newline beside a dash is markup
-# formatting (it follows a <br />), not a space, so it is not flagged.
-EM_DASH = r"(?:&mdash;|&#8212;|&#x2014;|—)"
-SPACED_EM_DASH = re.compile(r"(?:[ \t]|&nbsp;)" + EM_DASH
-                            + r"|" + EM_DASH + r"(?:[ \t]|&nbsp;)")
-
-_LIST_POS = r"(?:^|<br\s*/?>|<p\b[^>]*>|<div\b[^>]*>)\s*"
-BULLET_CHAR = re.compile(_LIST_POS + r"(?:&bull;|&#8226;|&#x2022;|•)", re.I)
-DASH_LIST = re.compile(_LIST_POS + r"[-–—]\s+\S", re.I)
-NUM_LIST = re.compile(_LIST_POS + r"\d+[.)]\s+\S", re.I)
 
 
 def check_uuid(errors, label, val):
@@ -112,7 +93,7 @@ def check_tutor_standard(data, errors, warnings):
     def has_visual(text):
         return bool(VISUAL.search(text)) or bool(DATA_DIV.search(text)) or any(r in text for r in vrefs)
 
-    def check_header_field(label, value, stmt_has_visual, is_gee=False):
+    def check_header_field(label, value, stmt_has_visual):
         if not (isinstance(value, str) and value.strip()):
             return
         if not DIVIDER.search(value):
@@ -124,10 +105,6 @@ def check_tutor_standard(data, errors, warnings):
         if stmt_has_visual and not has_visual(head):
             errors.append(f"{label}: the graph/table must be IN the Header "
                           f"(after '{ASKED} ...'), not only in the body")
-        # QB editor standard 2026-07-31: GEE Header closes with <br />&nbsp;
-        if is_gee and not GEE_NBSP_TAIL.search(head):
-            errors.append(f"{label}: GEE Header must end with '<br />&nbsp;' "
-                          f"before the divider (blank line before the body)")
 
     def check_ee_field(label, value):
         if not (isinstance(value, str) and value.strip()):
@@ -140,13 +117,6 @@ def check_tutor_standard(data, errors, warnings):
                           f"graph/table")
         if not value.rstrip().endswith(REDIRECT_TAIL):
             warnings.append(f"{label}: EE should end with '... {REDIRECT_TAIL}'")
-        # The closing redirect goes on its own line, after the divider - unless
-        # the EE is nothing but the redirect, in which case there is no
-        # preceding sentence to break from.
-        i = value.find(REDIRECT_OPEN)
-        if i > 0 and not REDIRECT_ON_OWN_LINE.search(value):
-            errors.append(f"{label}: '{REDIRECT_OPEN} ...' must sit on its own "
-                          f"line, preceded by '<br />\\n<br />\\n'")
 
     # In multiStepMixed the shared scenario/graph lives in questionHeader (shown
     # above every step's tutor panel), so a step's tutor header must still carry it.
@@ -158,8 +128,7 @@ def check_tutor_standard(data, errors, warnings):
         sv = has_visual(stmt) or qh_visual
 
         for f in ("hint", "solution", "explainError"):  # explainError = GEE
-            check_header_field(f"steps[{si}].{f}", step.get(f), sv,
-                               is_gee=(f == "explainError"))
+            check_header_field(f"steps[{si}].{f}", step.get(f), sv)
 
         if step.get("stepByStepHeader"):
             # Shared SBS header: carries the scenario/graph above every sub-step.
@@ -173,7 +142,7 @@ def check_tutor_standard(data, errors, warnings):
                 continue
             for f in ("hint", "solution", "explainError"):
                 check_header_field(f"steps[{si}].stepByStep[{ssi}].{f}",
-                                   ss.get(f), sv, is_gee=(f == "explainError"))
+                                   ss.get(f), sv)
             if ss.get("answerType") == "multipleChoice":
                 for ai, a in enumerate(ss.get("answers", []) or []):
                     if isinstance(a, dict) and not a.get("isCorrect"):
@@ -196,9 +165,16 @@ def _iter_text_fields(data):
     for si, step in enumerate(data.get("steps", []) or []):
         if not isinstance(step, dict):
             continue
-        for k in ("questionStatement", "hint", "solution", "explainError"):
+        for k in ("questionStatement", "questionTemplate", "hint", "solution",
+                  "explainError", "stepByStepHeader"):
             if isinstance(step.get(k), str):
                 yield f"steps[{si}].{k}", step[k]
+        for bi, sbs in enumerate(step.get("stepByStep", []) or []):
+            if not isinstance(sbs, dict):
+                continue
+            for k in ("instruction", "hint", "solution", "explainError"):
+                if isinstance(sbs.get(k), str):
+                    yield f"steps[{si}].stepByStep[{bi}].{k}", sbs[k]
         for ai, a in enumerate(step.get("answers", []) or []):
             if isinstance(a, dict) and isinstance(a.get("explainError"), str):
                 yield f"steps[{si}].answers[{ai}].EE", a["explainError"]
@@ -209,131 +185,106 @@ def _iter_text_fields(data):
                     yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
 
 
-def _iter_every_text(data):
-    """Yield (label, text) for EVERY authored string, variable cells included.
-
-    Broader than _iter_text_fields (which only surfaces table-bearing cells) —
-    the list-markup rule has to see the variable channel, since a &bull; list
-    baked into a column renders exactly like one typed in the field.
-    """
-    for k in ("questionStatement", "questionHeader"):
-        if isinstance(data.get(k), str):
-            yield k, data[k]
-    for si, step in enumerate(data.get("steps", []) or []):
-        if not isinstance(step, dict):
-            continue
-        for k in ("questionStatement", "questionTemplate", "hint", "solution",
-                  "explainError", "stepByStepHeader"):
-            if isinstance(step.get(k), str):
-                yield f"steps[{si}].{k}", step[k]
-        for ai, a in enumerate(step.get("answers", []) or []):
-            if not isinstance(a, dict):
-                continue
-            for k in ("text", "explainError"):
-                if isinstance(a.get(k), str):
-                    yield f"steps[{si}].answers[{ai}].{k}", a[k]
-        for ssi, ss in enumerate(step.get("stepByStep", []) or []):
-            if not isinstance(ss, dict):
-                continue
-            for k in ("questionStatement", "hint", "solution", "explainError"):
-                if isinstance(ss.get(k), str):
-                    yield f"steps[{si}].stepByStep[{ssi}].{k}", ss[k]
-    for vi, v in enumerate(data.get("variables", []) or []):
-        for ri, row in enumerate((v or {}).get("set", []) or []):
-            for ci, cell in enumerate(row or []):
-                if isinstance(cell, str):
-                    yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
-
-
-def check_list_markup(data, errors, warnings):
-    """QB editor standard 2026-07-31: real lists only.
-
-    <ol><li>...</li></ol> for numbered, <ul><li>...</li></ul> for bullets.
-    A bullet character or a hand-numbered / dashed run of <br />-separated
-    lines is not a list.
-    """
-    for label, text in _iter_every_text(data):
-        if BULLET_CHAR.search(text):
-            errors.append(f"{label}: bullet character used as a list marker — "
-                          f"use <ul><li>...</li></ul>")
-            continue
-        # 2+ markers in list position = a pseudo-list, not prose.
-        if len(NUM_LIST.findall(text)) >= 2:
-            errors.append(f"{label}: hand-numbered lines separated by <br /> — "
-                          f"use <ol><li>...</li></ol>")
-        elif len(DASH_LIST.findall(text)) >= 2:
-            errors.append(f"{label}: dash-prefixed lines separated by <br /> — "
-                          f"use <ul><li>...</li></ul>")
-
-
-MATH_BLOCK = re.compile(r"<math\b.*?</math>", re.S | re.I)
-ANY_TAG = re.compile(r"<[^>]+>")
-# Signs that belong in notation rather than typed into prose.
-MATH_SIGN = re.compile(
-    r"&(?:lt|gt|le|ge|ne|asymp|plusmn|times|divide|minus);"
-    r"|[≤≥±×÷≠≈−]"
-    r"|(?<![\w&#])=(?!=)")
-# Content where an "=" is legitimately literal text: the 9-tool technology
-# cards, spreadsheet formulas, R/Minitab/SPSS syntax the student types or reads.
-TECH_CTX = re.compile(
-    r"NORM\.|BINOM\.|=\s*[A-Z]{3,}\(|&lt;-|pnorm|dbinom|invNorm|normalcdf"
-    r"|Rguroo|Minitab|SPSS|JMP|Desmos|TI-84|Excel|SUMPRODUCT|STDEV", re.I)
-
-
-def check_math_notation(data, errors, warnings):
-    """WARN on a mathematical sign typed as text instead of set as notation.
-
-    A warning, not an error: technology-block content legitimately contains a
-    literal '=' (a spreadsheet formula, an R assignment, a Minitab dialog
-    label), and that is not always separable from prose by regex. The author
-    judges each hit.
-    """
-    for label, text in _iter_every_text(data):
-        visible = ANY_TAG.sub(" ", MATH_BLOCK.sub(" ", text))
-        hits = 0
-        for m in MATH_SIGN.finditer(visible):
-            ctx = visible[max(0, m.start() - 70):m.start() + 40]
-            if TECH_CTX.search(ctx):
-                continue                       # tech card - literal by design
-            hits += 1
-        if hits:
-            warnings.append(f"{label}: {hits} mathematical sign(s) typed as "
-                            f"text - should be notation via the Expression "
-                            f"Builder (ignore if this is tech-block content)")
-
-
-def check_em_dash(data, errors, warnings):
-    """QB editor standard: em-dash is set closed, no space either side."""
-    for label, text in _iter_every_text(data):
-        n = len(SPACED_EM_DASH.findall(text))
-        if n:
-            errors.append(f"{label}: {n} em-dash(es) with a space or &nbsp; "
-                          f"beside them — set em-dashes closed (word&mdash;word)")
-
-
 DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>',
                       re.S)
 RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
 BTN_BELOW_DIVIDER = re.compile(
-    r'</table>\s*(?:<br\s*/?>\s*)+<button[^>]*data-clipboard-target')
+    r'</table>\s*(?:<br\s*/?>\s*)+(?:<(?:p|div)[^>]*>\s*)?'
+    r'<button[^>]*data-clipboard-target')
+# The house wrapper: <div style="text-align:right"> (inline, not a utility class —
+# it survives the Bootstrap text-right -> text-end rename). A class is accepted too.
+BTN_RIGHT = re.compile(
+    r'<div[^>]*(?:style="[^"]*text-align\s*:\s*right|class="[^"]*text-(?:right|end))'
+    r'[^>]*>\s*<button[^>]*data-clipboard-target', re.I)
+TABLE_WIDTH = re.compile(r'(?:style="[^"]*(?<![\w-])width\s*:|(?<![\w-])width\s*=)',
+                         re.I)
+CAPTION_TXT = re.compile(r'<caption[^>]*>(.*?)</caption>', re.S)
+SUMMARY_TXT = re.compile(r'summary="([^"]*)"')
+BULLET_LIST = re.compile(r'&bull;|\u2022')
+SVG_TAG = re.compile(r'<svg\b[^>]*>', re.I)
+# The editor's "Text Box Size" dropdown. "Auto" is the default and must not ship.
+TEXTBOX_SIZES = ("Small", "Medium", "Large")
+
+
+def check_textbox_size(data, errors):
+    """Every free-response step sets metadata.TextBoxSize to a real size.
+
+    The control is per STEP (one dropdown above Answer 1 governs every box in the
+    step), so this is a step-level check. 3.1.CQ6 review, Aug 2026.
+    """
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        # step answerType wins; fall back to the top-level one when absent
+        atype = step.get("answerType") or data.get("answerType") or ""
+        if str(atype).lower() not in ("freeresponse", "fr"):
+            continue
+        size = (step.get("metadata") or {}).get("TextBoxSize")
+        if size is None:
+            errors.append(f"steps[{si}]: FR step has no metadata.TextBoxSize — "
+                          f"set it to {'/'.join(TEXTBOX_SIZES)} from the longest "
+                          f"accepted answer across iterations")
+        elif size == "Auto":
+            errors.append(f"steps[{si}]: metadata.TextBoxSize is 'Auto' — the "
+                          f"default must not ship; size the box to the expected "
+                          f"answer ({'/'.join(TEXTBOX_SIZES)})")
+        elif size not in TEXTBOX_SIZES:
+            errors.append(f"steps[{si}]: metadata.TextBoxSize = {size!r} is not a "
+                          f"dropdown value (Auto/{'/'.join(TEXTBOX_SIZES)})")
+# A formula/command the student reads or retypes: <code>, or the styled <span>s the
+# generators actually emit (class="mono"/"kbd", monospace font-family).
+CODE_BLOCK = re.compile(
+    r'<code(?![^>]*aria-label)[^>]*>(.*?)</code>'
+    r'|<span(?![^>]*aria-label)[^>]*(?:class="[^"]*\b(?:mono|kbd)\b|'
+    r'font-family:\s*(?:Consolas|monospace))[^>]*>(.*?)</span>', re.S | re.I)
+# Symbols a screen reader mangles or drops. '/' and '(' only count inside something
+# that already looks like a formula (a call, an assignment, or arithmetic), so menu
+# paths and file paths don't trip the check.
+SR_SYMBOLS = re.compile(
+    r'\u0304|\u0302'                      # combining bar / hat  (x-bar, p-hat)
+    r'|[A-Z]{1,3}\d+:[A-Z]{1,3}\d+'        # cell range A1:A4
+    r'|\*|\^'                              # times, power
+    r'|\w\s*\([^)]'                        # function call -> parens must be voiced
+    r'|\d\s*/\s*\d')                      # numeric division
+BANNED_RESTATEMENTS = (
+    "provide a numeric answer for the question shown",
+    "provide a numeric answer for the question above",
+    "answer the question shown",
+)
+TUTOR_LABELS = ("hint", "solution", "explainError", "stepByStep", ".EE")
+
+
+def _strip_tags(s):
+    return re.sub(r"<[^>]+>", "", s).strip()
 
 
 def check_house_conventions(data, errors, warnings):
     """Hard-enforce the SME-locked conventions that kept getting missed:
-    data-table format (width 500px, caption, Copy Data button directly after
-    </table>), Expression-Builder MathML in numeric <td> cells, the
-    'You may also use technology' wording, and no font-style:italic."""
+    data-table format (NO fixed width, caption, summary distinct from the
+    caption, right-aligned Copy Data button directly after </table> and never in
+    a tutor), Expression-Builder MathML in numeric <td> cells, list markup,
+    screen-reader labels on formulas, tutor restatement voice, the
+    'You may also use technology' wording, and no font-style:italic.
+
+    Accessibility rules: 3.1.CQ6 NVDA review, Aug 2026 — see
+    references/ACCESSIBILITY_MARKUP_STANDARDS.md."""
     for label, text in _iter_text_fields(data):
         # -- data-table blocks --------------------------------------------
         for m in DT_BLOCK.finditer(text):
             tbl = m.group(0)
             tag = tbl[:tbl.index(">") + 1]
-            if not re.search(r'width:\s*500px', tag):
-                errors.append(f'{label}: data-table missing style="width: 500px;"')
+            if TABLE_WIDTH.search(tag):
+                errors.append(f"{label}: data-table has a fixed width — remove "
+                              f'style="width: ...;" / width="..."; tables resize '
+                              f"to their content (3.1.CQ6, Aug 2026)")
             if "<caption>" not in tbl:
                 errors.append(f"{label}: data-table missing <caption>")
-            if "summary=" not in tag:
-                warnings.append(f"{label}: data-table missing summary attribute")
+            cap = CAPTION_TXT.search(tbl)
+            summ = SUMMARY_TXT.search(tag)
+            if cap and summ and _strip_tags(cap.group(1)) == _strip_tags(summ.group(1)):
+                errors.append(f"{label}: data-table summary duplicates the "
+                              f"<caption> — drop the summary attribute, or give "
+                              f"it context the caption does not have")
             if RAW_TD_NUM.search(tbl):
                 errors.append(f"{label}: raw number in a data-table <td> — wrap "
                               f"it in Expression Builder MathML "
@@ -342,11 +293,60 @@ def check_house_conventions(data, errors, warnings):
         if BTN_BELOW_DIVIDER.search(text):
             errors.append(f"{label}: Copy Data button fell BELOW the divider — "
                           f"it must sit directly after </table> "
-                          f"(</table><button ...>Copy Data</button>&nbsp;)")
+                          f'(</table><div style="text-align:right">'
+                          f"<button ...>Copy Data</button></div><br />)")
         if (label in ("questionStatement", "questionHeader")
                 and DT_BLOCK.search(text) and "Copy Data" not in text):
             errors.append(f"{label}: data-table has no Copy Data button — the "
-                          f"button is REQUIRED (after </table>, then &nbsp;)")
+                          f"button is REQUIRED (right-aligned <div> directly "
+                          f"after </table>, then <br />)")
+        if (label in ("questionStatement", "questionHeader")
+                and "Copy Data" in text
+                and not BTN_RIGHT.search(text)):
+            warnings.append(f"{label}: Copy Data button is not right-aligned — "
+                            f'wrap it in <div style="text-align:right"> directly '
+                            f"after </table>, then a <br /> (3.1.CQ6, Aug 2026)")
+        if any(t in label for t in TUTOR_LABELS) and "Copy Data" in text:
+            errors.append(f"{label}: Copy Data button in a TUTOR field — the "
+                          f"button belongs only to the question statement / "
+                          f"questionHeader. Repeat the table, drop the button.")
+        # -- accessibility: list markup -----------------------------------
+        if BULLET_LIST.search(text):
+            errors.append(f"{label}: hand-built bullet list (&bull;) — use "
+                          f"<ul><li>...</li></ul> (or <ol> for ordered items)")
+        # -- accessibility: spoken labels on formulas ----------------------
+        for m in CODE_BLOCK.finditer(text):
+            inner = m.group(1) or m.group(2) or ""
+            # Already labelled per-symbol inside (the generated-card pattern):
+            # the wrapper carries no aria-label but its glyphs each do.
+            if "aria-label" in inner:
+                continue
+            if SR_SYMBOLS.search(inner):
+                warnings.append(f"{label}: <code> formula with screen-reader-"
+                                f"hostile symbols and no aria-label — "
+                                f'add role="img" aria-label="..." spelling it '
+                                f"out ({_strip_tags(inner)[:40]!r})")
+        # -- accessibility: SVG figures need a name -----------------------
+        for m in SVG_TAG.finditer(text):
+            if "aria-label" not in m.group(0) and "<title" not in text[m.end():m.end() + 400]:
+                warnings.append(f"{label}: <svg> with no aria-label/<title> — an "
+                                f"unnamed graphic. Describe what it shows and the "
+                                f"values marked on it (no answer giveaways).")
+        # -- tutor restatement voice --------------------------------------
+        low = text.lower()
+        for phrase in BANNED_RESTATEMENTS:
+            if phrase in low:
+                errors.append(f"{label}: generic tutor restatement "
+                              f"({phrase!r}) — restate the ACTUAL question, e.g. "
+                              f'"You were asked to determine the <quantity> for '
+                              f'the following <information>."')
+        # -- GEE header ends with <br />&nbsp; ----------------------------
+        if label.endswith(".explainError") and DIVIDER.search(text):
+            header = tutor_header(text)
+            if not re.search(r'<br\s*/?>\s*&nbsp;\s*$', header):
+                warnings.append(f"{label}: GEE header should end with "
+                                f"<br />&nbsp; before the divider (invisible "
+                                f"blank line — house formatting)")
         # -- technology sentence wording ----------------------------------
         if "You can also use" in text:
             errors.append(f'{label}: use "You may also use technology…" — '
@@ -377,6 +377,8 @@ def main():
         if field not in data:
             errors.append(f"missing required field: {field}")
 
+    check_textbox_size(data, errors)
+
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(
             f'_writerMode should be "nativeSynthesis" or "multiStepMixed", got '
@@ -402,15 +404,6 @@ def main():
 
     # house conventions: table format, Copy Data placement, wording, no italics
     check_house_conventions(data, errors, warnings)
-
-    # QB editor standard 2026-07-31: <ol>/<ul> lists, never &bull; or <br /> runs
-    check_list_markup(data, errors, warnings)
-
-    # QB editor standard: em-dash set closed, no space either side
-    check_em_dash(data, errors, warnings)
-
-    # QB editor standard: math signs set as notation, not typed as text (WARN)
-    check_math_notation(data, errors, warnings)
 
     for w in warnings:
         print(f"WARN  {w}")

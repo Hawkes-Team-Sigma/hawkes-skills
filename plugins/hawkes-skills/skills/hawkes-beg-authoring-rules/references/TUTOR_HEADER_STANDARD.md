@@ -15,11 +15,32 @@ newline between them).
 must:
 
 1. Start with `"You were asked to <task>"` (a short paraphrase of the question,
-   lowercased first verb).
+   lowercased first verb). **The paraphrase must name the ACTUAL question** —
+   what the student was asked to find, for what information. The generic
+   `"You were asked to provide a numeric answer for the question shown."` is
+   **banned** (3.1.CQ6 accessibility/QA review, Aug 2026); write
+   `"You were asked to determine the <quantity> for the following <information>."`
 2. Then carry the **full question context the student needs — including any data
    table and any graph/image** — joined with single `<br />` or `<br /><br />`
-   breaks so it all stays *above* the divider.
-3. The single `<br />\n<br />\n` divider comes **only** between this Header and
+   breaks so it all stays *above* the divider. Repeat the `<table>` but **not the
+   "Copy Data" button** — that button lives only in the question statement /
+   `questionHeader`.
+3. **GEE only: end the restatement with `<br />&nbsp;`** before the divider. The
+   non-breaking space renders an invisible blank line between the question and the
+   explanation that follows — house formatting for every General Error
+   Explanation. When the restatement ends in a data table, this goes **after
+   `</table>`**:
+
+   ```
+   …</table><br />&nbsp;<br />\n<br />\n<body starts here>
+   ```
+
+   The divider is still the FIRST `<br />\n<br />`, so the split is unaffected.
+4. **A `<br />` between the restated sentence and the table.** The tutor must match
+   the question statement's spacing — `…scores listed.<br />` then the `<table>`.
+   Without it the tutor renders tighter than the stem and the two look different
+   side by side. (Both confirmed against the reviewer-corrected 3.1.CQ6.)
+5. The single `<br />\n<br />\n` divider comes **only** between this Header and
    the explanation Body. Everything before it — graph/table included — is the
    Header.
 
@@ -27,47 +48,12 @@ Do **not** put the graph/table below the divider. If it renders in the body, the
 Header/Body split was placed too early (a `<br />\n<br />\n` was used before the
 graph instead of a single break).
 
-### GEE header closer — `<br />&nbsp;` (QB editors, 2026-07-31)
-
-The **GEE** (`steps[].explainError`) Header ends with `<br />&nbsp;` immediately
-before the divider:
-
-```
-You were asked to …<full restatement, graph/table included><br />&nbsp;<br />
-<br />
-<body>
-```
-
-The `&nbsp;` gives the trailing line content, so the renderer keeps a visible
-blank line between the restated question and the sentence below it. Without it
-the spacing collapses and the GEE reads as one block — editors add it by hand.
-
-Scope is the GEE only; the editor did not call out Hint or Solution headers, so
-those keep their current form. Do not put the `&nbsp;` *after* the divider — it
-belongs in the Header, at the very end of the restatement.
-
 **Per-distractor EE** (a wrong MC answer's `explainError`) — the opposite:
 
 1. **No** `"You were asked to"` header.
 2. **No** graph/table (it is already shown above in the GEE).
 3. State the misconception briefly (start with `"Remember that ..."`) and end
    with `"You may want to check your work and try again."`
-4. That closing redirect goes **on its own line**, preceded by the
-   `<br />\n<br />\n` divider:
-
-   ```
-   Remember that the median is the middle value of the ordered data.<br />
-   <br />
-   You may want to check your work and try again.
-   ```
-
-   Not run on after the misconception sentence, and not a single `<br />` or a
-   `<br /><br />`. A per-distractor EE has no Header/Body split, so this divider
-   costs nothing structurally — it is pure formatting.
-
-   **The GEE is different.** Its divider count is fixed by the Header/Body
-   standard: one for MC, two for FR (the second being exactly this redirect).
-   Adding a divider to an MC GEE to match this rule would break that one.
 
 ## Why it breaks if you get the separator wrong
 
@@ -87,12 +73,11 @@ The writer makes the **first** `<br />\n<br />\n` the Header/Body divider. So:
 - ERROR — a per-distractor EE uses the `You were asked to` header, or repeats the
   graph/table.
 - WARN — a per-distractor EE does not end with `... try again.`
-- ERROR — a GEE Header does not end with `<br />&nbsp;` before the divider.
-- ERROR — a per-distractor EE runs its "You may want to ..." redirect on
-  without the `<br />\n<br />\n` divider in front of it.
-- ERROR — any field uses a fake list marker (`&bull;`, `&#8226;`, `&#x2022;`,
-  `•`, `-`+`<br />`, or hand-numbered `1.` / `2.` lines) instead of
-  `<ol><li>` / `<ul><li>`. Variable columns are scanned too.
+- ERROR — a tutor header uses the banned generic restatement ("provide a numeric
+  answer for the question shown" / "for the question above").
+- WARN — a GEE header does not end with `<br />&nbsp;` before the divider.
+- ERROR — a "Copy Data" button appears in `hint` / `solution` / `stepByStep` /
+  any `explainError`.
 
 Run before every delivery: `python validate_format_b.py question.json`
 

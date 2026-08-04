@@ -9,6 +9,136 @@ Use this doc to:
 
 ---
 
+## Aug 3, 2026 — Accessibility / QA review of BEG **3.1.CQ6** (NVDA testing)
+
+Source: accessibility pass on a shipped 3.1 concept question, plus the fixes the
+reviewer applied directly to it.
+
+### Standards established
+
+#### 1. Screen readers must hear the math, not the glyphs
+
+> *"NVDA reads x̄ as 'x' instead of 'x bar'; cell ranges such as A1:A4 are not read
+> as 'A1 to A4'; the '/' symbol is not announced as 'divided by' where appropriate;
+> the multiplication symbol is read as 'star' instead of 'times'; and parentheses
+> are not announced correctly."*
+
+**Implementation:** every formula, command, or cell range shown to a student gets
+one spoken label — `<code role="img" aria-label="...">` spelling the string out in
+words. In prose, write the word instead of the glyph.
+
+**Where encoded:** `ACCESSIBILITY_MARKUP_STANDARDS.md` §1 (canonical, in
+`hawkes-beg-authoring-rules/references/`) · `ANATOMY.md` #9 ·
+`hawkes-qb-method-blocks` SKILL.md · `hawkes-other-technologies-widget` SKILL.md
+
+#### 2. Roman numerals need alternate text
+
+> *"NVDA does not announce Roman numerals (e.g., I, V, X) correctly in the
+> question. Where appropriate, alternate text should be provided."*
+
+**Implementation:** `<span role="img" aria-label="Roman numeral three">III</span>`,
+or real list semantics (`<ol type="I">`) with the typed numeral dropped.
+
+**Where encoded:** `ACCESSIBILITY_MARKUP_STANDARDS.md` §1 · `ANATOMY.md` #9
+
+#### 3. No fixed table widths
+
+> *"Removed the fixed table width (style='width: 500px'), as we typically avoid
+> fixed table widths and allow tables to resize automatically based on their
+> content."*
+
+**Reverses** the previous house rule, which required `style="width: 500px;"`.
+Strip the width from anything copied out of an older question.
+
+**Where encoded:** `hawkes-beg-authoring-rules` SKILL.md §4 (+ `SESSION_HANDOFF_6.x.md`
+marked superseded) · `ACCESSIBILITY_MARKUP_STANDARDS.md` §4
+
+#### 4. "Copy Data" is right-aligned, and never appears in a tutor
+
+> *"The 'Copy Data' button was left-aligned. Since our standard practice is to
+> align it to the right, it has been updated accordingly."*
+> *"Removed the 'Copy Data' button from the tutor sections, as it is already
+> available in the question header/question statement and is not included in tutors
+> as per our standard practice."*
+
+**Implementation** (verbatim from the corrected question):
+
+```html
+</table>
+<div style="text-align:right"><button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button></div>
+<br />
+```
+
+Inline `style="text-align:right"`, not a utility class — it survives the Bootstrap
+4→5 `text-right`/`text-end` rename. The trailing `&nbsp;` from the old pattern is
+gone; a `<br />` follows the `<div>`. Question statement / `questionHeader` only —
+tutor headers still repeat the `<table>`, without the button and without
+`data-clipboard-source`.
+
+**Where encoded:** `hawkes-beg-authoring-rules` SKILL.md §4 ·
+`TUTOR_HEADER_STANDARD.md` · `FORMAT_B_SCHEMA.md` checklist
+
+#### 5. Answer text boxes are sized to the expected answer
+
+> *"Updated the answer text box size from Auto to the appropriate size based on the
+> expected answer, following our standard design practice."*
+
+**Implementation:** `metadata.TextBoxSize` — the editor's **Text Box Size**
+dropdown, values `Auto` / `Small` / `Medium` / `Large`, set **per step** (one
+control above Answer 1 governs every box in the step). Set it from the longest
+accepted answer across all iterations; never leave it on `Auto`. 3.1.CQ6 ships
+`Small`, whose answer is `82.75` — 5 characters at 2 decimal places. The Medium
+and Large thresholds remain uncalibrated; the editor does not expose them (its
+answer card renders at Bootstrap column width regardless of the setting), so only
+the student/preview `<input>` would show the difference.
+
+**Where encoded:** `ANATOMY.md` #10 · `FORMAT_B_SCHEMA.md` checklist ·
+`hawkes-qb-authoring` SKILL.md intake
+
+#### 6. Tutor restatements name the actual question
+
+> *"The tutor text uses the generic statement, 'You were asked to provide a numeric
+> answer for the question shown.' As per our standard practice, the tutor should
+> reference the actual question. For example, 'You were asked to determine the
+> [question] for the following information.'"*
+
+**Where encoded:** `TUTOR_HEADER_STANDARD.md` (now a validator ERROR) ·
+`ANATOMY.md` #6 · `hawkes-beg-authoring-rules` SKILL.md §1
+
+#### 7. Table `caption` and `summary` must not be identical
+
+> *"The table caption and summary contain the same text. If there is no additional
+> information to include in the summary, it is better to remove it. Otherwise, the
+> summary should provide additional context beyond the caption."*
+
+**Where encoded:** `hawkes-beg-authoring-rules` SKILL.md §4 ·
+`ACCESSIBILITY_MARKUP_STANDARDS.md` §4
+
+#### 8. Lists use `<ol>` / `<ul>`, not `&bull;`
+
+> *"Usually, we use `<ol><li></li></ol>` for numbered lists and `<ul><li></li></ul>`
+> for bullet points. In this question, `&bull;` was used instead, so I changed it to
+> our standard format."*
+
+**Where encoded:** `ANATOMY.md` #7 · `ACCESSIBILITY_MARKUP_STANDARDS.md` §2
+
+#### 9. GEE header ends with `<br/>&nbsp;`
+
+> *"In the General Error Explanation tutor header, we typically use `<br/>&nbsp;` at
+> the end of the question. This adds an invisible blank line before the next
+> sentence for consistent formatting."*
+
+**Where encoded:** `TUTOR_HEADER_STANDARD.md` · `EE_GEE_SBS_RULES.md` (FR GEE
+structure) · `hawkes-beg-authoring-rules` SKILL.md §1
+
+#### 10. Single-character variables go in `<var>`
+
+> *"Single-character variables should be enclosed in `<var>` tags."*
+
+**Where encoded:** `ANATOMY.md` #8 · `ACCESSIBILITY_MARKUP_STANDARDS.md` §3
+
+---
+
 ## Apr 28, 2026 — Rebecca Johnson, Senior SME (15 years), VLM2 13.2 Case 2 review
 
 Source: review of the Sports Banquet rebuild (the first fully tool-generated rebuild that was sent to her after the v3 captures).
@@ -153,143 +283,6 @@ conceptual (CQ) item design") · `hawkes-beg-authoring-rules/references/TUTOR_HE
 
 ---
 
-## Jul 31, 2026 — QB Editors, copy-edit pass (list markup + GEE header spacing)
-
-Source: editor feedback on a shipped BEG4 question. Both items are **house
-formatting standards**, not one-off fixes — the editor corrected them in place
-and asked that new builds match.
-
-### Standards established
-
-#### 1. Real list markup — never a bullet character
-
-> *"Usually, we use `<ol><li></li></ol>` for numbered lists and
-> `<ul><li></li></ul>` for bullet points. In this question, `&bull;` was used
-> instead, so I changed it to our standard format."*
-
-**Rule:** any list — in a stem, hint, solution, GEE, per-distractor EE, method
-block, or a variable column that feeds one — uses semantic HTML list markup.
-
-- Ordered / sequenced items (steps, ranked options) → `<ol><li>…</li></ol>`
-- Unordered items (common mistakes, givens, checks) → `<ul><li>…</li></ul>`
-
-**Banned as list markers:** `&bull;`, `&#8226;`, `&#x2022;`, a literal `•`, a
-leading `-`/`–`/`—` followed by `<br />`, and hand-numbered `1.` / `2.` lines
-separated by `<br />`. A `<br />`-separated pseudo-list is not a list: it loses
-the semantics screen readers announce and the indentation the platform styles.
-
-Bullet characters are still fine as *inline punctuation* (e.g. a `&bull;`
-separating two items on a single caption line) — the rule is about lists.
-
-**Where encoded:** `hawkes-qb-authoring/SKILL.md` (§ "HTML list markup") ·
-`references/HAWKES_TUTOR_RULES.md` (§6 GEE-FR, §13 checklist) ·
-`hawkes-beg-authoring-rules/SKILL.md` (§8b) · enforced by
-`validate_format_b.py`.
-
-#### 2. GEE tutor header ends with `<br/>&nbsp;`
-
-> *"In the General Error Explanation tutor header, we typically use `<br/>&nbsp;`
-> at the end of the question. This adds an invisible blank line before the next
-> sentence for consistent formatting."*
-
-**Rule:** in the **GEE** (`steps[].explainError`) the restated question in the
-Header ends with `<br />&nbsp;` immediately before the Header/Body divider:
-
-```
-You were asked to … <full restatement, graph/table included><br />&nbsp;<br />\n<br />\n<body>
-```
-
-The `&nbsp;` gives the otherwise-empty line something to occupy, so the renderer
-keeps a blank line between the restated question and the sentence that follows.
-Without it the spacing collapses and the GEE reads as one run-on block.
-
-Scope: **GEE only** as stated by the editor. Hint and Solution headers were not
-called out — do not retrofit them until an editor asks.
-
-**Where encoded:** `hawkes-qb-authoring/SKILL.md` (§ "Tutor field headers") ·
-`references/HAWKES_TUTOR_RULES.md` (§5, §13 checklist) ·
-`hawkes-beg-authoring-rules/SKILL.md` (§1) ·
-`hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md` · enforced by
-`validate_format_b.py`.
-
-#### 3. Em-dash is set closed
-
-An em-dash takes **no space** — and no `&nbsp;` — on either side:
-`the net gain&mdash;the sum of each net gain times its probability&mdash;and
-recall what a positive value means`. Applies to all encodings the repo mixes
-(`&mdash;`, `&#8212;`, `&#x2014;`, literal `—`); prefer `&mdash;`.
-
-Caveat found while applying it: where an em-dash separates a **title** rather
-than setting off a parenthetical — a table `<caption>` reading "Gold — Annual
-Return" — closing it up reads cramped. Use a colon there instead. Two such
-captions exist in BEG 4e 5.1.RD2.
-
-A newline beside a dash is not a space: in this repo it is markup formatting
-following a `<br />`. Neither the fixer nor the validator touches those.
-
-**Where encoded:** `hawkes-beg-authoring-rules/SKILL.md` (§8c) ·
-`scripts/validate_format_b.py` (`check_em_dash`) · fixer
-`QB-source/fix_emdash_spacing.py`.
-
-#### 4. The EE closing redirect sits on its own line
-
-In a per-distractor EE, `"You may want to check your work and try again."` is
-preceded by the `<br />\n<br />\n` divider — never run on after the misconception
-sentence, and not a single `<br />` or a `<br /><br />`.
-
-Found in BEG4 Ch3/5/6 in four shapes: 364 already correct, 125 with
-`<br /><br />`, 25 running on inline, 7 with a single `<br />`. All 521
-normalized to the divider.
-
-**Scope: EE only.** The GEE was deliberately left alone. Its divider count is
-fixed by the Header/Body standard — one for MC, two for FR, the second being
-exactly this redirect — so applying the EE rule there would break that one. A
-per-distractor EE has no Header/Body split, so a divider inside it is pure
-formatting and costs nothing structurally.
-
-**Where encoded:** `hawkes-beg-authoring-rules/SKILL.md` (§1) ·
-`references/TUTOR_HEADER_STANDARD.md` (per-distractor EE, item 4) ·
-`scripts/validate_format_b.py` (`check_ee_field`) · fixer
-`QB-source/fix_ee_redirect_line.py`.
-
-#### 5. Mathematical signs set as notation, not typed as text
-
-> *"Usually, mathematical signs should also be written using mathematical
-> notation. However, in this case, they were written in text form, so I changed
-> them to mathematical notation."*
-
-An extension of rule #3 in the Apr 28 entry (numbers through the Expression
-Builder) to the **signs** as well as the values. `=`, `&lt;`, `&gt;`, `&le;`,
-`&ge;`, `&ne;`, `&asymp;`, `&plusmn;`, `&times;`, `&divide;`, `&minus;` typed
-into prose belong inside the expression, so `Mean = @Expression[1]` becomes
-`Mean @Expression[1]` with the `=` folded into that expression's `value` and
-`mathml`.
-
-**Not enforced as an error, and not bulk-fixed.** Both decisions come from the
-same measurement. A scan of BEG4 Ch3/5/6 found 2,272 text-form signs across 72
-questions, but the `=` signs alone broke down as:
-
-    257  label = @Expression[N]     the real case
-    183  label = @Variable...       mostly inside tech blocks
-    207  tech/code                  =SUMPRODUCT(...), prices <- c(...)
-    997  other prose                mixed; many Minitab/R dialog labels
-
-So a large share must stay as text: inside the 9-tool technology cards an `=` is
-part of what the student types or reads, and converting it would be wrong. And
-the genuine fixes are authoring work — the sign has to move into the
-expression's `value` and `mathml` — not a substitution.
-
-Hence: `validate_format_b.py` emits a **WARN** (with tech-context suppression),
-the review rubrics carry it as a **`note`**, and the existing questions are left
-for the reviewer rather than mass-edited.
-
-**Where encoded:** `hawkes-beg-authoring-rules/SKILL.md` (§2) ·
-`scripts/validate_format_b.py` (`check_math_notation`) ·
-`qb-question-review/reference/review_rubric.md` (House Formatting Standards §5 →
-`qb_all` item 6) · `qb-question-review-calculus` (→ `qb_all` item 0).
-
----
-
 ## How to use this log
 
 When you encounter conflicting feedback or an unclear rule, find the entry that established it. The verbatim quote tells you what the SME actually said; the implementation note tells you how it was encoded; the "where encoded" lines tell you which docs to update if the rule changes.
@@ -305,3 +298,255 @@ These are open questions that haven't been raised in feedback yet but may need c
 - **Bolding of variable-substituted candidate names** in MC questions (e.g., `<strong>@Variable.var[A]</strong>`). Currently used in shipped questions; may or may not fall under Rule #1's "no bolding" prohibition.
 - **Inline math vs. ExpressionBuilder threshold**: where exactly does "exception for inline integers" apply? Currently judged case by case.
 - **Solution voice consistency** between original CB wording and rebuild: Rebecca noted "minor wording changes" between original and rebuild that should be SME-caught. Whether to add automatic exact-match validation is an open question.
+
+---
+
+## Aug 3, 2026 — derived from diffing the reviewer's live 3.1.CQ6 against the repo JSON
+
+Not from written feedback: these came out of comparing the reviewer's corrected
+question in QB against `BEG_4e_3_1_CQ6.json` in the repo. Both **contradict rules
+this toolkit previously stated**, so they are recorded here explicitly.
+
+#### 1. Centered formulas use an inline div, not `<p class="text-center">`
+
+The reviewer converted every `<p class="text-center">@Expression[N]</p>` to
+`<div style="text-align:center">@Expression[N]</div>`. Consistent with the inline
+`style="text-align:right"` they used on the Copy Data block — the house is
+preferring inline alignment styles over Bootstrap utility classes, which also
+sidesteps the 4→5 `text-right`/`text-end` rename.
+
+**Supersedes:** `EXPRESSION_BUILDER_RULE.md` §"centering",
+`EE_GEE_SBS_RULES.md` ("Every formula block in `<p class="text-center">`, not
+styled divs"), `SESSION_HANDOFF_6.x.md`. Those still say `<p class="text-center">`
+and should be re-read in light of this before the next build.
+
+#### 2. Tutor tables KEEP `data-clipboard-source`
+
+Only the `<button>` is removed from tutor fields. The reviewer's hint, solution,
+and GEE all retain `data-clipboard-source="questionStatementTable1"` on the
+`<table>`. An earlier draft of the Copy Data rule said to drop the attribute too —
+wrong; corrected.
+
+#### 3. Other reviewer conventions visible in the diff
+
+- The `summary` was **removed entirely**, not rewritten — it had duplicated the
+  caption (`Course Grade Components`). Confirms "omit rather than pad."
+- `<p dir="ltr">` wrappers were dropped; GEE body text is plain with `<br />`
+  breaks, and the error list is a bare `<ul>` (no `dir`).
+- GEE list items end with **semicolons**, with a period on the last one.
+- `Interpretation:` was italicised (`<em>`) as a run-in label.
+- `<style>` became `<style type="text/css">` and attribute order/whitespace was
+  normalised throughout — **CKEditor artifacts, not deliberate edits.** Do not
+  treat them as house style.
+
+#### 4. OPEN — the GEE `<br/>&nbsp;` is NOT present in the corrected question
+
+The written feedback lists the GEE trailing `<br/>&nbsp;` under "issues fixed,"
+but the reviewer's live 3.1.CQ6 GEE header ends `</table><br />\n<br />\n` with no
+`&nbsp;` anywhere in the field. The `&nbsp;` that *was* in the repo version sat
+next to the Copy Data button they deleted. Either the convention applies only when
+the header ends in text rather than a table, or it was not applied here.
+**Kept as a WARN, not an ERROR, in `validate_format_b.py` pending clarification.**
+
+---
+
+## Aug 3, 2026 — tooling: the Text Box Size round-trip was broken at both ends
+
+Found while applying the 3.1.CQ6 accessibility fixes: the reviewer set Text Box
+Size to `Small`, but the value never survived a round trip.
+
+- **HQ Writer ≤ v2.11.42** — `TextBoxSize` is a **step-level field** in QB's model,
+  a sibling of `Metadata` (the writer's own SBS sub-step builders show this:
+  `TextBoxSize: 'Auto'` sits next to `Metadata: subMetadata`). v2.11.39 copied
+  writer-input `qStep.metadata` into `pStep.Metadata`, so `metadata.TextBoxSize`
+  landed where QB never reads it and the step field kept the editor default.
+  **Fixed in v2.11.43** — mirrored onto `pStep.TextBoxSize` in both payload paths.
+- **Collector ≤ v4.12** — read only `Metadata.Tolerance` and
+  `Metadata.DecimalAccuracy`; never `TextBoxSize`. A scrape came back with no step
+  `metadata` at all. **Fixed in v4.13** — captures the step field and emits
+  `step.metadata.TextBoxSize`, skipping `Auto`.
+
+The v2.11.39 changelog claims "combined with scraper v4.16 which now captures these
+fields, this enables full round-trip preservation." **No v4.16 exists in
+`QB-source/tools/`** (v4.10-v4.12 only), so that round trip was never actually
+closed. Worth re-checking the other fields v2.11.39 lists (`EvaluateAs`,
+`Evaluation`, `RequireUnsimplifiedCheck`, `AnswersPerLine`, `AnswerOrder`,
+`ShuffleSetOfValues`, `Separator`, `CaseSensitive`, `ShowPreviousStepAnswer`) —
+v4.12 does not scrape any of them either, so they are likely lost on round trip too.
+
+### Same bug, worse: Tolerance and DecimalAccuracy (found Aug 3, 2026)
+
+`TextBoxSize` was not the only casualty. The Collector attaches
+`tolerance` / `decimalAccuracy` to the **correct ANSWER** (`qa.tolerance`), but the
+**writer never reads them from there** — it takes them only from step
+`Metadata.Tolerance` / `Metadata.DecimalAccuracy`. So a scraped FR question loads
+with those absent and the writer's own defaults fire:
+
+```
+m.Tolerance      = "0"     // was 0.05
+m.DecimalAccuracy = "6"    // was 2
+```
+
+**Every free-response question round-tripped through the collector silently lost
+its answer tolerance** and had decimal accuracy widened to 6. Nothing errors; the
+question just starts accepting or rejecting different answers than it was
+authored to.
+
+**Fixed in Collector v4.13** — Tolerance and DecimalAccuracy are now ALSO emitted
+as `step.metadata`, the shape the writer actually reads. They remain on the answer
+for readability.
+
+**Authoring rule:** an FR step's `metadata` should carry `Tolerance` and
+`DecimalAccuracy` explicitly. Do not rely on per-answer values surviving a load.
+Cross-check against `hawkes-qb-tech-answers`, which sets these deliberately —
+a silently-reset tolerance defeats the whole multi-technology acceptance design.
+
+### TextBoxSize: the full mechanism (RESOLVED, Aug 3 2026)
+
+Three `🐛 Dump QB model` captures plus the save request/response settled this.
+Diffing an `Auto` dump against a `Small` dump showed **exactly one** differing
+field:
+
+```
+Question.Steps[0].TextBoxSize:  "Auto"  ->  "Small"
+```
+
+`Steps[0].Metadata.TextBoxSize` is **inert** — writer-input `metadata` lands there
+(v2.11.39) and QB never reads it.
+
+**But setting the step field is not sufficient.** A save carrying
+`Steps[0].TextBoxSize = "Small"` was verified in the request payload and still came
+back `Auto`. The reason is the text boxes: the editor derives the size it
+**displays** from each TextBox's `PreviewWidthPx` / `PreviewHeightPx`, and **every**
+TextBox builder in the writer nulls those on rebuild (15 sites). So the payload
+said `Small` while the dims said otherwise, and the dims won.
+
+Measured from a saved dump:
+
+| TextBoxSize | PreviewWidthPx | PreviewHeightPx |
+|---|---|---|
+| `Auto`  | content-derived (136, 133 — differs per box) | 24 |
+| `Small` | 100 | 30 |
+| `Medium` / `Large` | *not yet measured* | |
+
+**Fixed in HQ Writer v2.11.43** — the dispatcher snapshots the incoming preview
+dims; for a step whose `TextBoxSize` we set it writes that size's dimensions
+(Small = 100×30), and for every other step it restores the incoming dims instead of
+leaving them null. Confirmed working in QB: the size now sticks on save, with no
+reload needed.
+
+**To extend the table:** set a question to Medium (or Large) by hand, save, then
+`🐛 Dump QB model` and read `TextBoxes[0].PreviewWidthPx` / `PreviewHeightPx`. Add
+the row to `TEXTBOX_SIZE_DIMS` in the writer. Until then those sizes fall back to
+the incoming dims rather than inventing numbers.
+
+**Lesson:** when QB renders a value that is *derived* from other fields, patching
+the stored field alone is not enough — the derived inputs have to agree, or the
+editor recomputes right over you.
+
+
+
+---
+
+## Aug 3, 2026 — QB strips `role` and `aria-*` on save (BLOCKING)
+
+Established while applying the 3.1.CQ6 accessibility fixes. A question carrying 48
+`role="img"` + `aria-label` spans and 10 `aria-hidden` attributes was saved, the
+page hard-reloaded, and the QB model dumped fresh from the server:
+**every one of them was gone.** `style` attributes and `&nbsp;` survived.
+
+Sequence of elimination, so this is not re-litigated:
+
+1. Scrape showed 0 labels -> suspected the collector's `clean()`. It does not touch
+   tags. (It *was* eating `&nbsp;` -- separate bug, fixed in v4.14.)
+2. Suspected CKEditor filtering at tab-click; added a pre-click model snapshot
+   (collector v4.15). **No change** -- the model already lacked them.
+3. Hard-reloaded and dumped fresh from the server: **0**. The server never stored
+   them. Nothing downstream can recover what was never persisted.
+
+**Consequence:** ARIA-based accessibility markup is not currently possible anywhere
+in QB question content -- not just Technology Instructions. The Aug 3 accessibility
+review asked for screen-reader fixes that the platform cannot presently store.
+
+**The ask for engineering:** allowlist `role` and `aria-*` on question and tutor
+content in QB's content filter. Until then the only options that survive are
+visible-text rewording, or a visually-hidden duplicate via `style`.
+
+**Collector v4.15 is therefore pointless** (its premise was disproven) -- v4.14 is
+the version to run. v4.14's `&nbsp;` fix is real and independent.
+
+
+---
+
+## Aug 3, 2026 — accessibility sign-off + two follow-on fixes
+
+**1. Per-symbol labelling APPROVED.** Accessibility testing of 3.1.CQ6 and 3.1.CQ7
+passed with the generated-card pattern (static glyphs wrapped in
+`role="img"` + `aria-label`, decorative chevrons `aria-hidden`, dynamic
+`@Expression[N]` values left in normal text). It is now the house standard; the
+earlier BLOCKED note is superseded.
+
+Still true and still worth fixing: QB strips `role`/`aria-*` on save, so the labels
+live in the repo and are re-applied on load. Engineering ask stands.
+
+**2. Technology link must open in a new tab.** The link to the Technology
+Instructions table was missing `target="_blank"`; without it the student navigates
+away mid-question. Added to every technology link in 3.1 CQ6/CQ7/RD1/TB26 and
+3.2 RD1_v1. 3.2 CQ1_elite already had it — and note it points at a different URL
+(`www.` not `www2.`, topic `Descriptive Statistics > One Variable`), which is worth
+reconciling.
+
+**3. Roman numerals in DATA.** "Physics I" in a variable column is announced by NVDA
+as the letter I. Changed to "Physics 1". The Roman-numeral rule was written for
+prose and missed the variable sets — check `variables[].set` too.
+
+**Not a scraper bug.** The "Physics 1" fix appearing to revert was a sequencing
+issue: all four QB model dumps and every scrape show `Physics I`, so QB never held
+the corrected value. Loading a repo JSON that predates a QB-side edit overwrites
+that edit on save. **Re-scrape before loading if anyone has edited in QB since the
+repo copy was made.**
+
+
+---
+
+## Aug 4, 2026 — 3.1.RD1 review (multi-box answers, part wording, source line)
+
+Six items. Values below were read from a QB model dump of the reviewer's corrected
+question, not guessed.
+
+#### 1. Answer order must be locked for multi-box answers
+
+> *"If the answer order is not locked, students can swap the answers between the
+> boxes and still receive credit."*
+
+QB shape: `Steps[0].AllAnswersAreLocked = true`, and `OrderLocked = true` on each
+`FreeResponseAnswer`. Authoring shape: a per-answer `textBoxes[]` array, which the
+writer (v2.11.38+) turns into N FRAnswers x M TextBoxes with the lock set. Both
+RD1s already had that shape.
+
+#### 2. `&nbsp;&nbsp;` in the suffix, on every box but the last
+
+> *"an empty space (&nbsp;) should be added in the suffix field to provide proper
+> spacing between the answer boxes."*
+
+The dump shows **two** `&nbsp;` and only on the FIRST of two boxes; the last box has
+no suffix.
+
+#### 3. `ShowPreviousStepAnswer` where a part uses an earlier answer
+
+Boolean. `false` on part 1, `true` on parts 2 and 3 of RD1.
+
+#### 4. "part", not "step", when referring back
+
+#### 5. Real-time data: source line in the stem only, not in every tutor
+
+#### 6. Hints and EEs must not reveal the answer  (manual check)
+
+**Also corrected here:** RD1's `TextBoxSize` — I had guessed `Medium` from the
+answer length; the reviewer set **Small**. Both RD1s now match.
+
+**Tooling:** these settings live in step `Metadata`, which the collector did not
+scrape before v4.16 — `AnswerOrder`, `ShowPreviousStepAnswer`, `ShuffleSetOfValues`,
+`Evaluation`, `EvaluateAs`, `AnswersPerLine`, `Separator`, `CaseSensitive` and
+`RequireUnsimplifiedCheck` were all dropped on every round trip and silently
+replaced by writer defaults. v4.16 carries the whole Metadata object.

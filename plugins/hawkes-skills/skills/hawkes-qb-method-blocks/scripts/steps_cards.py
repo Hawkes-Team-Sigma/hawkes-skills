@@ -3,6 +3,7 @@
 extra 1- step where the tool has no direct tail) are written with THIS problem's
 values already in them - no generic example + 'for this problem' line."""
 import method_blocks as mb   # sibling module in this scripts/ folder
+import a11y                  # screen-reader labelling (3.1.CQ6 review, Aug 2026)
 
 BG = {"ti": "#3a3a3c", "xl": "#217346", "ds": "#2f9e44", "r": "#276DC3",
       "mt": "#4b2e83", "rg": "#6f42c1", "sp": "#1f5fa6", "jmp": "#e36c0a", "hk": "#b8121b"}
@@ -15,33 +16,13 @@ TOOLKEYS = ["ti", "xl", "ds", "r", "mt", "rg", "sp", "jmp", "hk"]
 G = 'color:#1e7e34;font-weight:600'
 C = 'font-family:Consolas,monospace'
 
-def _c(t): return '<code style="%s">%s</code>' % (C, t)
+def _c(t):
+    # Formulas/commands: label the static glyphs (parens, *, /, cell ranges,
+    # x-bar) and leave {z}/{ans} refs in normal text flow, where the rendered
+    # digits are announced correctly. See a11y.py for why this is per-symbol
+    # rather than one aria-label on the whole string.
+    return '<code style="%s">%s</code>' % (C, a11y.label_symbols(t))
 def _g(t): return '<span style="%s">%s</span>' % (G, t)
-
-# ---------------------------------------------------------------------------
-# MT_WEB_NOTE -- Minitab is the WEB APP (author decision, 31 Jul 2026).
-#
-# The course is moving to Minitab web, and Chapter 6's Other Technologies
-# widgets are the SOURCE OF TRUTH for its routes: their step text was written
-# against real screenshots of the web app ("Cumulative Probability" and
-# "Inverse Cumulative Probability" dialogs, each with a Distribution dropdown).
-# These constants are transcribed from those widgets so every generated card
-# says the same thing the learn screen does.
-#
-# The desktop route these replaced -- Calc > Probability Distributions >
-# Normal, radio "Cumulative probability", field "Input constant" -- is gone.
-# It survived as long as it did because ff_drift.py checks a card against the
-# Function Finder's ROUTE field only, and the FF's route field was already
-# correct while its numbered STEPS still described desktop. Do not reintroduce
-# it; if Minitab web changes, recapture the screenshot first and update the OT
-# widget, then this file.
-# ---------------------------------------------------------------------------
-MT_CDF_OPEN = ("Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; "
-               "Cumulative Distribution Function&hellip;</b>")
-MT_INV_OPEN = ("Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; "
-               "Inverse Cumulative Distribution Function&hellip;</b>")
-MT_STD_SETUP = ("Set <b>Form of input</b> to <b>A single value</b>; set <b>Distribution</b> "
-                "to <b>Normal</b>, Mean <b>0</b>, Standard deviation <b>1</b>.")
 
 # Customized steps per tail/tool. {z}=z-score ref, {phi}=left-area ref, {ans}=answer ref.
 STEP = {
@@ -55,10 +36,8 @@ STEP = {
          "Click <b>Cumulative Probability</b>, set <b>Region: Right</b>, and enter the bound <b>{z}</b>&mdash;the shaded area is %s." % _g("{ans}"),
          "Shortcut: %s." % _c("normaldist(0,1).cdf({z}, &infin;) = {ans}")],
   "r":  ["Type %s and press Enter: %s." % (_c("pnorm({z}, lower.tail=FALSE)"), _g("{ans}"))],
-  # Minitab WEB APP route -- see MT_WEB_NOTE at the top of this module.
-  "mt": [MT_CDF_OPEN,
-         MT_STD_SETUP,
-         "Enter the <b>Value {z}</b> and click <b>OK</b>&mdash;this gives {phi}, the area to the left.",
+  "mt": ["Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>.",
+         "Enter <b>Input constant {z}</b> and click OK&mdash;this gives {phi}, the area to the left.",
          "For the right tail, subtract from 1: {sub}."],
   "rg": ["Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>.",
          "Choose region <b>Above</b>, type <b>{z}</b>, and preview: %s." % _g("{ans}")],
@@ -75,9 +54,8 @@ STEP = {
          "Click <b>Cumulative Probability</b>, set <b>Region: Left</b>, and enter the bound <b>{z}</b>: %s." % _g("{ans}"),
          "Shortcut: %s." % _c("normaldist(0,1).cdf(-&infin;, {z}) = {ans}")],
   "r":  ["Type %s and press Enter: %s." % (_c("pnorm({z})"), _g("{ans}"))],
-  "mt": [MT_CDF_OPEN,
-         MT_STD_SETUP,
-         "Enter the <b>Value {z}</b> and click <b>OK</b>&mdash;the cumulative (left) area is %s." % _g("{ans}")],
+  "mt": ["Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>.",
+         "Enter <b>Input constant {z}</b> and click OK&mdash;the cumulative (left) area is %s." % _g("{ans}")],
   "rg": ["Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>.",
          "Choose region <b>Below</b>, type <b>{z}</b>, and preview: %s." % _g("{ans}")],
   "sp": ["In <b>Transform &rsaquo; Compute Variable</b>, enter %s: %s." % (_c("CDF.NORMAL({z}, 0, 1)"), _g("{ans}"))],
@@ -87,7 +65,9 @@ STEP = {
 }
 
 def _stepcard(key, tail, refs):
-    steps = [s.format(**refs) for s in STEP[tail][key]]
+    # label_prose() catches the menu separators and cell ranges living in the
+    # step prose (outside _c); it never nests a label inside an existing one.
+    steps = [a11y.label_prose(s).format(**refs) for s in STEP[tail][key]]
     ol = "".join("<li>%s</li>" % s for s in steps)
     return ('<div style="border:1px solid #e1e4e8;border-radius:8px;margin:6px 0;overflow:hidden">'
             '<div style="background:%s;color:#fff;font-weight:600;padding:7px 12px">%s</div>'
@@ -125,9 +105,8 @@ STEP['between'] = {
         'Click <b>Cumulative Probability</b>, set <b>Region: Inner</b>, and enter bounds <b>{z1}</b> and <b>{z2}</b>: ' + _g('{ans}') + '.',
         'Shortcut: <code style="%s">normaldist(0,1).cdf({z1}, {z2}) = {ans}</code>.' % C],
  'r':  ['Type <code style="%s">pnorm({z2}) - pnorm({z1})</code> and press Enter: ' % C + _g('{ans}') + '.'],
- 'mt': [MT_CDF_OPEN,
-        MT_STD_SETUP,
-        'Run it twice: <b>Value {z2}</b> gives {phi2}; <b>Value {z1}</b> gives {phi1}.',
+ 'mt': ['Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>.',
+        'Input constant <b>{z2}</b> gives {phi2}; Input constant <b>{z1}</b> gives {phi1}.',
         'Subtract the two: {sub2}.'],
  'rg': ['Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>.',
         'Choose region <b>Between</b>, type <b>{z1}</b> and <b>{z2}</b>, and preview: ' + _g('{ans}') + '.'],
@@ -153,11 +132,8 @@ STEP['invnorm'] = {
  'ds': ["On an empty expression line, type %s." % _c("normaldist({mu}, {sd}).inversecdf({area})"),
         "Desmos returns the value whose cumulative area to the left equals <b>{area}</b>: " + _g("{ans}") + "."],
  'r':  ["Type %s and press <b>Enter</b>: %s." % (_c("qnorm({area}, {mu}, {sd})"), _g("{ans}"))],
- 'mt': [MT_INV_OPEN,
-        "Set <b>Form of input</b> to <b>A single value</b>; set <b>Distribution</b> to <b>Normal</b>, "
-        "Mean <b>{mu}</b>, Standard deviation <b>{sd}</b>.",
-        "Enter the <b>Value {area}</b> &mdash; the area to the <b>left</b> of the cutoff &mdash; and "
-        "click <b>OK</b>: " + _g("{ans}") + "."],
+ 'mt': ["Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Inverse cumulative probability</b>, Mean <b>{mu}</b>, SD <b>{sd}</b>.",
+        "Choose <b>Input constant {area}</b> and click OK: " + _g("{ans}") + "."],
  'rg': ["Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>{mu}</b>, SD <b>{sd}</b>.",
         "Select <b>Probability &rArr; Values</b>, <b>Lower Tail</b>, type area <b>{area}</b>, and preview: " + _g("{ans}") + "."],
  'sp': ["In <b>Transform &rsaquo; Compute Variable</b>, enter %s: %s." % (_c("IDF.NORMAL({area}, {mu}, {sd})"), _g("{ans}"))],

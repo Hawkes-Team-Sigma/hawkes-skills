@@ -1,0 +1,271 @@
+# Accessibility & Markup Standards (BINDING)
+
+Source: accessibility/QA review of **BEG 3.1.CQ6** (Aug 2026), tested with **NVDA**.
+Canonical location for these rules; `hawkes-qb-authoring`,
+`hawkes-qb-method-blocks`, and `hawkes-other-technologies-widget` all point here.
+
+Everything below applies to **question content and tutor content alike** --
+`questionStatement`, `questionHeader`, `steps[].questionStatement`, answer text,
+`hint`, `solution`, `stepByStep`, `explainError` -- and to any HTML the method-block
+and Technology Instructions generators emit.
+
+---
+
+## 1. Screen readers must hear the math, not the glyphs
+
+Symbol announcement depends on the screen reader's punctuation/symbol verbosity
+level and on the TTS voice, and most students never change the defaults. At NVDA's
+default settings a combining bar over `x` is simply not spoken (so `x` with a bar
+and a plain `x` sound identical), `*` comes out "star", `A1:A4` comes out "A1 colon
+A4", `/` comes out "slash", and parentheses are commonly skipped entirely -- so a
+student on a screen reader hears a formula that is ambiguous at best and
+unparseable at worst. **We do not get to assume a tuned configuration**, which is
+why the markup, not the reader's settings, has to carry the meaning.
+
+### The primary rule -- one spoken label per formula
+
+Give **the whole formula/expression one `aria-label` that spells it out in words**
+and leave the visible string exactly as it is. `role="img"` is what lets the label
+be used at all: a bare `<code>` element has no ARIA role that supports naming from
+the author, so an `aria-label` on it is ignored.
+
+> **Know the trade-off.** `role="img"` makes the element's children
+> **presentational** -- the literal characters leave the accessibility tree, so a
+> screen-reader user can no longer arrow through the string character by character
+> (and it does not reach a braille display verbatim). Two consequences, both
+> binding:
+>
+> - **The label must be complete enough to retype from.** Spell every character
+>   the student must type, punctuation included -- not a paraphrase, not "the
+>   Excel formula for the mean."
+> - **Never wrap a long block.** One formula, one command, one cell range per
+>   labeled element. If a step contains prose *and* a formula, label only the
+>   formula.
+>
+> If a string is short enough that the visible text can simply *be* the words
+> (see "In running prose"), that is the better fix -- no ARIA needed.
+
+```html
+<code role="img"
+      aria-label="equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis">=1-NORM.S.DIST(1.25,TRUE)</code>
+```
+
+```html
+<code role="img"
+      aria-label="equals AVERAGE, open parenthesis, A1 to A4, close parenthesis">=AVERAGE(A1:A4)</code>
+```
+
+Do this for every technology step that shows a command, formula, cell range, or
+menu path with symbols in it -- Excel, R, Desmos, Minitab, SPSS, JMP, Rguroo,
+Hawkes, TI-84 keystrokes.
+
+**It is the string that matters, not the tag.** Most shipped generators wrap
+formulas in a styled `<span>` (`class="mono"`, `class="kbd"`,
+`style="font-family:Consolas,monospace"`) rather than `<code>`. Those need the same
+`role="img"` + `aria-label` treatment -- and preferably should be normalized to
+`<code>` so the pre-delivery grep can find them.
+
+### Symbol -> spoken word lookup
+
+Use these words in the `aria-label` (and, in prose, prefer the word outright):
+
+| Symbol | Say | Notes |
+|---|---|---|
+| `x` with a bar | **x bar** | never leave bare; also `p` with a hat -> "p hat", `y` with a bar -> "y bar" |
+| `s` / the Greek sigma | **s** / **sigma** | spell Greek letters by name |
+| the Greek mu | **mu** | |
+| `:` in a cell range (`A1:A4`) | **A1 to A4** | "colon" is wrong; the range is spoken as a range |
+| `/` | **divided by** | only when it is division; a menu path `Analyze / Descriptives` is "then" |
+| `*` | **times** | never "star" or "asterisk" |
+| `^` | **to the power of** | |
+| `(` `)` | **open parenthesis** / **close parenthesis** | commonly skipped at default verbosity -- voice them |
+| `,` inside a function call | **comma** | keeps arguments separated audibly |
+| `-` | **minus** | when arithmetic; "hyphen"/"dash" otherwise |
+| `=` (leading, Excel) | **equals** | |
+| the approx-equal sign | **approximately equal to** | |
+| the <= / >= signs | **less than or equal to** / **greater than or equal to** | |
+| `>` in a menu path (`Transform > Compute`) | **then** | e.g. "Transform then Compute Variable" |
+| the capital Greek sigma | **the sum of** | |
+| the radical sign | **the square root of** | |
+
+### APPROVED: per-symbol labelling for generated cards (Aug 3 2026)
+
+**Signed off** after accessibility testing of BEG 3.1.CQ6 and 3.1.CQ7. The pattern
+below is the house standard for Technology Instructions and any generated card.
+
+One caveat to keep in view, established by measurement rather than assumption: QB's
+content filter strips `role` and `aria-*` when a question is SAVED (verified with a
+fresh-from-server model dump -- 48 labels in, 0 stored, while `style` and `&nbsp;`
+survived). The repo therefore holds the labelled markup and re-applies it on load.
+If a question is edited and saved in QB without reloading from the repo, the labels
+are lost. Ask engineering to allowlist `role` and `aria-*` on question and tutor
+content so the markup persists server-side.
+
+### Generated cards: label per symbol (APPROVED)
+
+The whole-formula rule above is for **hand-authored** content. A generated
+Technology Instructions card cannot use it: its formula strings carry
+`@Expression[N]` refs that QB substitutes at render, and putting a ref inside an
+`aria-label` risks the reader announcing "at Expression 7" (attribute-level
+substitution is unconfirmed). Generated cards therefore label the **static glyphs**
+and leave the **dynamic values** in normal text.
+
+**This shape is not yet signed off.** The 3.1.CQ6 review flagged the Technology
+Instructions without supplying a corrected version, so there is no approved pattern
+to match -- unlike every other rule in this document. Implementation and rationale:
+`hawkes-qb-method-blocks/scripts/a11y.py` and that skill's SKILL.md.
+
+### In running prose
+
+When the symbol sits in a sentence rather than a code block, prefer **writing the
+word** ("divide by n minus 1") over marking up a glyph. Reserve the
+`role="img"` + `aria-label` wrapper for strings that must stay verbatim because the
+student retypes them into a tool.
+
+### Single symbols that must stay visual
+
+Wrap the glyph alone:
+
+```html
+<span role="img" aria-label="x bar">x&#772;</span>
+```
+
+### Roman numerals
+
+How `I`, `V`, `X`, `III` are spoken is up to the TTS voice, not the screen reader
+-- typically as letters ("eye", "vee", "ex") or letter-by-letter, and it is not
+consistent between voices. Any Roman numeral used as a **label** (option
+numbering, figure/step markers, table row labels) therefore gets explicit
+alternate text:
+
+```html
+<span role="img" aria-label="Roman numeral three">III</span>
+```
+
+**`<ol type="I">` is not a substitute.** CSS/HTML-generated list markers are
+generally *not* announced by NVDA and vary by browser, so switching to it removes
+the numeral from the student's hearing rather than fixing it. Use it only when the
+numeral is decorative and the item is never referred to by number; whenever the
+question text says "option II," label the numeral.
+
+---
+
+## 2. Lists use list markup
+
+Use `<ol><li>...</li></ol>` for numbered/ordered items and `<ul><li>...</li></ul>`
+for bullets. **Never** hand-build a list with `&bull;`, a bullet glyph, `-`, `*`, or
+`<br />`-separated lines: a screen reader then announces no list, no item count,
+and no position, and the indentation is inconsistent with the rest of the bank.
+
+```html
+<!-- do -->
+<ul><li>the sample mean</li><li>the sample standard deviation</li></ul>
+
+<!-- don't -->
+&bull; the sample mean<br />&bull; the sample standard deviation
+```
+
+This applies to the FR GEE's "You may have made a mistake in one of the
+following:" list as well -- that one is already a `<ul>`; keep it that way.
+
+---
+
+## 3. Single-character variables go in `<var>`
+
+Every standalone single-letter variable in prose or tutor text is wrapped in
+`<var>`: `<var>n</var>`, `<var>x</var>`, `<var>p</var>`, `<var>s</var>`.
+
+> **What this rule is and isn't.** `<var>` is the HTML element for "a variable in a
+> mathematical expression or programming context." It is a **house semantics and
+> consistency** rule (and it keeps variables machine-identifiable for later
+> tooling) -- it has no ARIA role mapping and NVDA announces nothing extra for it.
+> Do not cite it as a screen-reader fix; the screen-reader fixes are in section 1.
+>
+> **Italics caveat:** browsers render `<var>` italic by default. The no-italics
+> convention targets *decorative* emphasis and inline `font-style:italic`, not the
+> `<var>` element -- but confirm the platform's own `<var>` styling before rolling
+> it through a lesson, and never add `<em>`/`<i>` on top of it.
+
+- Multi-character function/statistic names (`NORM.DIST`, `stdev`, `IQR`) are
+  **not** `<var>` -- those are `<code>` (a command) or plain text (a statistic).
+- `<var>` does not replace the Expression Builder. **Numbers** still go through
+  `expressions[]` / `@Expression[N]`; `<var>` is for the letter symbols that are
+  not numeric values.
+- Inside MathML the `<mi>` element already carries the identifier semantics -- do
+  not nest `<var>` in MathML.
+
+---
+
+## 4. Data tables
+
+See `hawkes-beg-authoring-rules` SKILL.md section 4 for the full pattern. The
+accessibility-relevant points:
+
+- **No fixed width** on the `<table>` -- no `style="width: 500px;"`, no `width`
+  attribute. Tables size to their content and reflow at zoom / on narrow screens.
+- **`<caption>` always. `summary` only when it adds something.** A `summary` that
+  repeats the caption is announced twice and tells the student nothing -- omit the
+  attribute instead.
+- `scope="col"` on every column header `<th>`, `scope="row"` on row headers.
+- The **"Copy Data"** button is right-aligned -- `<div style="text-align:right">`
+  directly after `</table>`, then a `<br />` -- and lives with the question
+  statement / `questionHeader` only, never inside a tutor field.
+
+---
+
+## 4b. SVG figures need an accessible name
+
+An inline `<svg role="img">` with no `aria-label` (or no `<title>`) is an unnamed
+graphic -- the same failure section 1 describes, one level up. Every bell curve,
+box plot, or diagram the student needs gets a name that states what it shows and
+the values marked on it, without giving away the answer (BEG rules section 7):
+
+```html
+<svg role="img" aria-label="Normal curve with mean 68 and standard deviation 3; the region to the right of 72 is shaded.">...</svg>
+```
+
+`scripts/normal_curve_svg.py` in `hawkes-qb-method-blocks` currently emits
+`role="img"` with **no** label -- pass the description through when you build the
+curve.
+
+---
+
+## 5. Answer text boxes are sized to the expected answer
+
+Set the step's `metadata.TextBoxSize` to fit the answer the student is expected to
+type. Leaving it at `Auto` -- the default -- produces a box that is either comically
+wide for a two-digit answer or too tight for a currency figure, and the visible
+width is the strongest cue a student has about the expected form of the answer.
+
+The editor's **Text Box Size** dropdown offers exactly four values: **Auto**,
+**Small**, **Medium**, **Large**. The control is **per step**, not per text box, so
+a step with several boxes takes one size for all of them.
+
+- **Never `Auto`.**
+- **`Small`** = a short numeric answer — confirmed on 3.1.CQ6, whose answer is
+  `82.75` (5 characters, 2 decimal places).
+- Size to the **longest** accepted answer across all iterations -- sign, decimal
+  point, and comma separators included; anything rendered in the `prefix`/`suffix`
+  does not count, since it sits outside the box.
+- `Medium` / `Large` for longer entries; the thresholds are not documented and the
+  editor does not expose them (verified by A/B -- the same question saved at Small
+  and at Medium renders an identical answer card),
+  so match a recent approved question of similar answer length and eyeball the
+  student preview before delivery. Calibration table: ANATOMY.md #10.
+
+---
+
+## 6. Verification
+
+Before delivery, for any question with a table, a formula, a Roman numeral, or a
+Technology Instructions block:
+
+1. Grep the JSON for `&bull;`, `width: 500px`, `width=`, `<details>`.
+2. Grep for a bare `x&#772;`, `A1:A4`-style ranges, `*`, and `/` inside `<code>`
+   blocks that carry **no** `aria-label`.
+3. Confirm no `Copy Data` button appears in `hint`, `solution`, `stepByStep`, or
+   any `explainError`.
+4. Confirm every tutor restatement names the actual question (ANATOMY.md #6 in
+   `hawkes-qb-authoring`), not "the question shown."
+5. Read one iteration end-to-end with NVDA (or VoiceOver) before signing off. The
+   markup rules above are necessary, not sufficient.

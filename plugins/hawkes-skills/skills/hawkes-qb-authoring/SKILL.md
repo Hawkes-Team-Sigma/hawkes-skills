@@ -1,6 +1,6 @@
 ---
 name: hawkes-qb-authoring
-description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
+description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
 ---
 
 # Hawkes QB Authoring (Format B writer input)
@@ -31,6 +31,18 @@ v2.11 extension and saves in the Hawkes QB editor without 400/500 errors.
 > "It is impossible to determine from the information provided" option when the
 > stem names no specific value or quantity.
 
+> **Accessibility & markup are binding, not polish.** Before emitting any table,
+> formula, list, Roman numeral, or answer box, read
+> `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` and
+> ANATOMY.md formatting standards #6-#10. The short version: no fixed table
+> widths; `summary` never duplicates the `<caption>`; the "Copy Data" button is
+> right-aligned and appears **only** in the question statement / `questionHeader`,
+> never in a tutor; lists are `<ol>`/`<ul>`, never `&bull;`; single-letter
+> variables are `<var>`; every formula, cell range, and Roman numeral carries a
+> spoken `aria-label`; tutor restatements name the actual question; the GEE header
+> ends with `<br />&nbsp;`; and every FR step sets `metadata.TextBoxSize` to
+> `Small`/`Medium`/`Large`, never `Auto`.
+
 ## Before building: intake
 
 Before generating a question, confirm these four things. If the user already
@@ -40,7 +52,10 @@ questions.
 
 1. **Number of steps** — 1 step (→ `_writerMode: "nativeSynthesis"`) or 2+
    steps (→ `multiStepMixed`, never plain `multiStep`).
-2. **Answer type** — MC or FR. For multi-step, this can differ per step.
+2. **Answer type** — MC or FR. For multi-step, this can differ per step. For FR,
+   also fix the **text box size** (`metadata.TextBoxSize`: `Small` / `Medium` /
+   `Large`, per step) from the longest accepted answer across iterations — never
+   leave it on `Auto`.
 3. **Tutor scaffolding** — which to include: Hint? Step-by-step (SBS)?
    (Solution and step-level GEE are included by default unless the user opts
    out.)
@@ -207,19 +222,6 @@ expects `\n`: the first paragraph becomes the **Header**, the rest becomes
 **Content**. Without the `\n`, the saved question's Header is blank and there's
 no error to tell you why.
 
-## HTML list markup (editor standard, 2026-07-31)
-
-Every list uses real list markup — **`<ol><li>…</li></ol>` for numbered/sequenced
-lists, `<ul><li>…</li></ul>` for bullets** — anywhere content renders: stem,
-`questionHeader`, hint, solution, GEE, per-distractor EE, method blocks, and any
-variable column that feeds one.
-
-**Never fake a list.** Banned as list markers: `&bull;`, `&#8226;`, `&#x2022;`,
-a literal `•`, a leading `-`/`–`/`—` before `<br />`, and hand-typed `1.` / `2.`
-lines separated by `<br />`. Editors correct these by hand on every pass, so
-ship them right. (A bullet character used as *inline* punctuation inside one
-line is fine — the rule is about lists.)
-
 ## Expression conventions
 
 - Math beyond a bare single Roman letter goes in `@Expression[N]` refs, not raw
@@ -240,18 +242,6 @@ by **exactly one** SEP divider (`<br />\n<br />\n`), then the body.
 Restating only the question and dropping the setup numbers is a recurring
 mistake — include the givens. For CB→QB clones, pull the header verbatim from
 the scrape's `tutorMeta.tutorHeaderDescription`; never invent it.
-
-**GEE headers end with `<br />&nbsp;`** (editor standard, 2026-07-31). In
-`steps[].explainError` the restatement closes with `<br />&nbsp;` immediately
-before the SEP divider — the `&nbsp;` holds an otherwise-empty line open so a
-blank line renders between the restated question and the sentence below:
-
-```
-You were asked to …<full restatement + graph/table><br />&nbsp;<SEP><body>
-```
-
-GEE **only** — hint and solution headers were not called out; don't retrofit
-them.
 
 Per-distractor EE (current format): drop the "The answer you submitted is
 incorrect." opener and the "It appears you…" sentence — start directly with

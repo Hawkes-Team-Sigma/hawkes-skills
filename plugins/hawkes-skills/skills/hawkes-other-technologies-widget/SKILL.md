@@ -8,7 +8,9 @@ description: >
   recording (cursor moves, clicks, types in the real calculator), base64-inlined for the
   GT CMS. Use WHENEVER building or refreshing the third "Other Technologies" tab (next to
   Tables and TI-83/84 Plus) for a learn-screen example, a technology-instructions tool
-  picker, or the Example_X.Y.Z_other_technologies HTML. Triggers: "other technologies tab",
+  picker, or the Example_X.Y.Z_other_technologies HTML. 
+  Triggers: "accessibility", "NVDA", "screen reader", "aria-label", "alt text for
+  the screenshot", "other technologies tab",
   "tech picker widget", "learn screen technology instructions", "inline screenshots for GT",
   "build the other-technologies HTML", "Example X.Y.Z other technologies", "tool picker with
   steps and screenshots", "desmos live recording", "animated desmos video", "record the
@@ -619,6 +621,64 @@ value. (The Table GT tab keeps the table rounding; this widget must not.)
   `python3 scripts/audit_other_technologies_rounding.py <Other_Technologies dir>`
   It recomputes every widget's answer from the Excel formula embedded in its own
   steps, rounds half-up, and reports (exit 1) any file whose shown value is wrong.
+
+## ACCESSIBILITY — how a Technology Instructions card must SOUND (BINDING, Aug 2026)
+
+From the NVDA pass on 3.1.CQ6. A tech card is mostly symbols, so it is the single
+worst offender in the bank for screen-reader students. Canonical rules:
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
+
+**What NVDA does with an unlabeled card:** `x` with a bar → "x" (the bar is
+silent, so the sample mean and a raw value sound identical); `A1:A4` → "A1 colon
+A4"; `*` → "star"; `/` → "slash"; `^` → "caret"; parentheses → **nothing at all**.
+A student hears `=AVERAGE(A1:A4)` as "equals AVERAGE A1 colon A4" and cannot
+reconstruct it.
+
+**The rule — one spoken label per emitted formula.** Every `<code>` string a card
+shows (Excel formula, R command, SPSS Compute expression, Minitab/Rguroo dialog
+entry, Desmos syntax, TI-84 keystroke path) is wrapped:
+
+```html
+<code role="img"
+      aria-label="equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis">=1-NORM.S.DIST(1.25,TRUE)</code>
+```
+
+`role="img"` is what makes NVDA announce the label instead of walking the glyphs —
+without it the label is ignored on a `<code>` element.
+
+**Spoken forms to use** (full table in the canonical doc): `x` with a bar → "x
+bar"; `p` with a hat → "p hat"; a cell range `A1:A4` → "**A1 to A4**" (never
+"colon"); `/` → "**divided by**"; `*` → "**times**"; `^` → "to the power of";
+`(` `)` → "**open parenthesis** / **close parenthesis**"; `,` → "comma";
+`-` → "minus"; a leading `=` → "equals"; a menu separator (`>` or `&rsaquo;`) →
+"**then**" (e.g. "Transform then Compute Variable"); Greek letters by name (mu,
+sigma).
+
+**Prose in the steps** — write the word, not the glyph: "divide by <var>n</var>
+minus 1", not "/ n-1". Reserve the labeled `<code>` wrapper for strings the
+student retypes verbatim into the tool.
+
+**Roman numerals** anywhere in a card or its surrounding copy get
+`<span role="img" aria-label="Roman numeral three">III</span>`, or real `<ol
+type="I">` list semantics with the typed numeral dropped.
+
+**Also binding in every card:** step lists are `<ol><li>` (never `&bull;` lines);
+single-character variables are `<var>n</var>`; screenshots carry a real `alt` that
+states the value the tool displays, not "Excel screenshot".
+
+**Screenshot `alt` text.** `alt="Excel screenshot"` says nothing. State what the
+shot shows and the value the tool displays: `alt="Excel worksheet showing
+=AVERAGE(A1:A4) in cell B1 with the result 71.5."` The Desmos MP4 needs the same
+treatment (a text description adjacent to the video, since `alt` does not apply).
+
+**Generator note — THE GENERATOR IS NOT YET COMPLIANT.** As shipped,
+`scripts/other_technologies_widget_generator.py` emits formulas as
+`<span class="mono">` / `<span class="kbd">` with no `aria-label` and screenshots
+as `alt="<Tool> screenshot"`, and
+`references/Example_6.4.1_other_technologies.example.html` shows that same
+pre-standard markup. Until the generator is patched, **label the emitted HTML by
+hand before delivery**; treat the example HTML as a layout reference only, not an
+accessibility reference.
 
 ## Build rules
 

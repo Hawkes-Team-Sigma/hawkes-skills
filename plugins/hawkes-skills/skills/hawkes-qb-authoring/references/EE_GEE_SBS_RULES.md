@@ -452,10 +452,18 @@ The FR step's `explainError` (the GEE, which fires on any unmatched wrong
 input) is NOT one phrase. Structure:
 
 1. The standard header block ("You were asked to ..." + scenario + data
-   table — same as Hint/Solution), then a blank line;
+   table — same as Hint/Solution, and naming the ACTUAL question, never
+   "a numeric answer for the question shown"), ending with `<br />&nbsp;`, then
+   the `<br />\n<br />\n` divider;
 2. `You may have made a mistake in one of the following:` followed by a
-   `<ul>` of the step's common errors (numbers via `@Expression[N]`);
+   `<ul>` of the step's common errors (numbers via `@Expression[N]`) — a real
+   `<ul>`, never `&bull;` lines;
 3. `You may want to check your work and try again.`
+
+The trailing `<br />&nbsp;` on the GEE header is house formatting: it renders an
+invisible blank line between the restated question and the explanation. The data
+table repeats in the header **without** its "Copy Data" button — the button lives
+only in the question statement / `questionHeader`.
 
 Reference implementation: **TH6** `BEG_4e_3_1/3_2/3_3/12_1/12_2_TH6.json`
 (all eight FR steps). Grouped answer boxes (e.g. three method-consistent

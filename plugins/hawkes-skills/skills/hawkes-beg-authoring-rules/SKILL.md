@@ -1,6 +1,6 @@
 ---
 name: hawkes-beg-authoring-rules
-description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
+description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
 ---
 
 # Hawkes BEG Authoring Rules (house conventions)
@@ -12,26 +12,26 @@ which now carries the verified **Desmos** instructions (see
 conventions an SME has locked in for the BEG textbook. **Run `scripts/validate_format_b.py question.json` before every
 delivery — 0 errors required.** Deep-dive docs are in `references/`.
 
+> **Accessibility is not optional.** Read
+> `references/ACCESSIBILITY_MARKUP_STANDARDS.md` before emitting any table,
+> formula, list, Roman numeral, or Technology Instructions block. Those rules came
+> out of an NVDA pass on 3.1.CQ6 and are binding for every new question.
+
 ## Quick rules (do all of these)
 
 ### 1. Tutor header standard  (references/TUTOR_HEADER_STANDARD.md)
 - GEE / Hint / Solution / SBS header: open with **"You were asked to ..."** then
   the **full statement INCLUDING the graph/table**, all kept ABOVE the first
   `<br />\n<br />\n` divider.
+- **The restatement names the ACTUAL question.** Never the generic
+  "You were asked to provide a numeric answer for the question shown." Restate the
+  real task and the real information: *"You were asked to determine the median
+  home price for the following data."* (3.1.CQ6 review, Aug 2026.)
+- **GEE header ends with `<br />&nbsp;`** — after the restatement, before the
+  `<br />\n<br />\n` divider, so an invisible blank line separates the question
+  from the explanation. House formatting; apply to every General Error Explanation.
 - Per-distractor EE: **no** "You were asked to", **no** graph/table; start
   "Remember that ..." and end **"You may want to check your work and try again."**
-- **The EE redirect sits on its own line** (QB editors): put the
-  `<br />\n<br />\n` divider in front of "You may want to check your work and
-  try again." — never run it on after the misconception sentence, and don't
-  settle for a single `<br />` or a `<br /><br />`. This is the EE only; the
-  **GEE** keeps the divider count set by the Header/Body standard (one for MC,
-  two for FR — the second being exactly this redirect), so don't add one there.
-  Fixer: `QB-source/fix_ee_redirect_line.py`.
-- **GEE header ends `<br />&nbsp;`** (QB editors, 2026-07-31): in
-  `steps[].explainError` the restatement closes with `<br />&nbsp;` immediately
-  before the `<br />\n<br />\n` divider — the `&nbsp;` holds the blank line open
-  so the restated question and the next sentence don't run together.
-  `…restatement<br />&nbsp;` + SEP + body. **GEE only** — not hint, not solution.
 
 ### 2. Expression Builder — STRICT  (references/EXPRESSION_BUILDER_RULE.md)
 - **Every number, percent, and equation** (stem, answers, tutor) is a top-level
@@ -41,20 +41,13 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   the expression `value` (escape `\%`).
 - Each entry: `id` (uuid4), `index` (= position = N), `value` (LaTeX, vars as
   `\variable[VAR][COL]`), `mathml` (vars as `@Variable.VAR[COL]` in `<mtext>`).
-- Center a formula WITH its graph by wrapping BOTH in `<p class="text-center">...</p>`.
+- Center a standalone formula in `<div style="text-align:center">...</div>`.
+  **This replaces `<p class="text-center">`** — the reviewer-corrected 3.1.CQ6
+  converted every centered formula to the inline-style div, matching the inline
+  `text-align:right` on the Copy Data block. To center a formula WITH its graph,
+  wrap BOTH in one such div. (Older docs in `references/` still say
+  `<p class="text-center">`; see the Aug 3 entry in `hawkes-qb-authoring/references/STANDARDS_LOG.md`.)
 - Exceptions: numbers baked inside an SVG figure (axis ticks); citation labels.
-- **Mathematical signs go in mathematical notation, not typed as text** (QB
-  editors). `=`, `&lt;`, `&gt;`, `&le;`, `&ge;`, `&ne;`, `&asymp;`, `&plusmn;`,
-  `&times;`, `&divide;`, `&minus;` sitting in prose are text; they belong inside
-  the expression. `Mean = @Expression[1]` is wrong — fold the `=` into that
-  expression's `value` **and** `mathml` so it renders as notation, giving
-  `Mean @Expression[1]` where the expression reads `=1.23`. Same for a
-  comparison: write `@Expression[N]` carrying `x&le;5`, not `x &le; 5` in prose.
-  **Exempt: technology-block content.** Inside the 9-tool tech cards an `=` is
-  part of what the student types or reads — `=SUMPRODUCT(A1:A4,B1:B4)`,
-  `prices &lt;- c(...)`, a Minitab dialog label like `Selected = scores`. Leave
-  those as text. (`validate_format_b.py` WARNs rather than errors here, because
-  it cannot always tell prose from a tech card.)
 
 ### 3. Multi-step (multiStepMixed)
 - `_writerMode: "multiStepMixed"`. Shared scenario + graph in top-level
@@ -63,23 +56,61 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
 - **Every step's tutor header STILL repeats "You were asked to ..." + the full
   shared scenario + graph.** The header does not exempt the steps.
 
-### 4. Hawkes data-table
-Always `class="data-table"`, a `<caption>`, a `summary`, `style="width: 500px;"`
-on the `<table>`, and `scope="col"` on each `<th>` (thead/tbody; `scope="row"` on
-row-header `<th>`s). Attribute order: `class`, `data-clipboard-source`, `style`,
-`summary`. **KEEP the "Copy Data" button** — it goes directly after `</table>`,
-followed by `&nbsp;`, even when the table lives in a variable column; place it in
-the question statement / shared `questionHeader` (not repeated in every tutor
-field). A table is a visual — it appears in the tutor Header like a graph.
+### 4. Hawkes data-table  (REVISED — accessibility/QA review of 3.1.CQ6, Aug 2026)
+Always `class="data-table"`, a `<caption>`, and `scope="col"` on each `<th>`
+(thead/tbody; `scope="row"` on row-header `<th>`s). Attribute order: `class`,
+`data-clipboard-source`, `summary` (when a summary is warranted). A table is a
+visual — it appears in the tutor Header like a graph.
+
+- **NO fixed width — this reverses the old rule.** Do **not** put
+  `style="width: 500px;"` (or a `width` attribute) on the `<table>`. Tables resize
+  automatically to their content. Strip the width out of anything you copy from an
+  older question.
+- **`summary` only when it adds information beyond the `<caption>`.** A summary
+  that repeats the caption is announced twice and tells the student nothing —
+  **omit the attribute entirely** in that case. When kept, it carries what the
+  caption does not: structure, units, how to read the table.
+- **"Copy Data" is RIGHT-aligned** — the button sits in a
+  `<div style="text-align:right">` placed directly after `</table>`, followed by a
+  `<br />`. (This replaces the old `</table><button …>&nbsp;` pattern; the `&nbsp;`
+  is gone.)
+- **"Copy Data" NEVER appears in a tutor.** It belongs to the question statement /
+  shared `questionHeader` only, where it already sits in the header the student
+  sees. The tutor Header still repeats the `<table>` (§1) — repeat the table,
+  **drop the button only**. **Keep `data-clipboard-source` on the tutor table** —
+  verified against the reviewer-corrected 3.1.CQ6, whose hint, solution, and GEE
+  tables all retain the attribute; only the `<button>` is gone.
 
 ```html
-<table class="data-table" data-clipboard-source="questionStatementTable1" style="width: 500px;" summary="...">
+<!-- question statement / shared questionHeader -->
+<table class="data-table" data-clipboard-source="questionStatementTable1" summary="<only if it says something the caption does not; otherwise omit>">
   <caption>...</caption>
   <thead><tr><th scope="col">...</th><th scope="col">...</th></tr></thead>
   <tbody><tr><th scope="row">...</th><td>...</td></tr></tbody>
 </table>
-<button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button>&nbsp;
+<div style="text-align:right"><button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button></div>
+<br />
+
+<!-- tutor Header (GEE / Hint / Solution / SBS): SAME table, no button -->
+<table class="data-table" data-clipboard-source="questionStatementTable1">
+  <caption>...</caption>
+  ...
+</table>
 ```
+
+**Baked variable-column tables need TWO columns.** When the table is baked into a
+variable column and injected with `@Variable.VAR[X]`, one injected string cannot
+serve both places — the stem needs the button, the tutor header must not have it.
+Bake **two columns**: `[X]` = table + `data-clipboard-source` + the right-aligned
+Copy Data `<div>` + its `<br />` (stem / `questionHeader` only), `[Y]` = the same
+table with none of that (every tutor field). The validator cannot catch this one — a variable cell
+is not labeled as a tutor field — so check it by eye.
+
+> **The inline `style="text-align:right"` is deliberate here.** §4b discourages
+> inline CSS, but this is the exact markup on the reviewer-corrected 3.1.CQ6 and it
+> sidesteps the Bootstrap 4→5 rename (`text-right` → `text-end`) that would
+> otherwise break a class-based version mid-migration. Use the inline style; do
+> not "improve" it to a utility class.
 
 **Table numbers go through the Expression Builder too** — a data-table is NOT
 exempt from the strict rule (only SVG-baked numbers and citation labels are).
@@ -89,6 +120,19 @@ Text cells (addresses, labels) stay plain.
 
 The Solution/Hint technology sentence is "**You may** also use technology…"
 (not "You can also use…").
+
+**The technology link opens in a new tab.** Every link to the Technology
+Instructions table carries `target="_blank"` — without it the student loses their
+place in the question. (SME fix, Aug 2026.)
+
+```html
+<a href="https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&amp;topic=One%20Variable" target="_blank">technology</a>
+```
+
+**Roman numerals in DATA, not just prose.** A course or product name ending in a
+Roman numeral — "Physics I", "Calculus II" — is read by NVDA as the letter. Use the
+Arabic form ("Physics 1") in variable columns and scenario text, or label it. This
+bites hardest in variable sets, where it is easy to miss. (3.1.CQ6/CQ7, Aug 2026.)
 
 ### 4b. Inline CSS & reveals — engineering ruling, 2026-07-27  (`hawkes-qb-method-blocks/references/CSS_POLICY.md`)
 
@@ -129,6 +173,36 @@ the editor, **not a server-side guarantee**, and global CSS is mid Bootstrap
   and can render the `<style>` block as visible text. **Tutor CSS → two places**
   (student view, styles disabled); its risks are on-screen collision and possible
   future server-side sanitization, not print.
+
+### 4c. Accessible markup — screen-reader rules  (references/ACCESSIBILITY_MARKUP_STANDARDS.md)
+From the NVDA accessibility pass on 3.1.CQ6 (Aug 2026). Full detail, symbol
+lookup table, and the pre-delivery greps live in
+`references/ACCESSIBILITY_MARKUP_STANDARDS.md`. The short form:
+
+- **Formulas and commands get a spoken label.** NVDA reads glyphs literally —
+  `x` with a bar becomes "x", `*` becomes "star", `A1:A4` becomes "A1 colon A4",
+  `/` becomes "slash", parentheses vanish. Wrap the whole string:
+  `<code role="img" aria-label="equals AVERAGE, open parenthesis, A1 to A4, close parenthesis">=AVERAGE(A1:A4)</code>`.
+  In prose, just write the words ("divided by", "times", "x bar").
+- **Roman numerals need alt text.** `<span role="img" aria-label="Roman numeral three">III</span>`,
+  or use real list semantics (`<ol type="I">`) and drop the typed numeral.
+- **Lists are `<ol><li>` / `<ul><li>`.** Never `&bull;`, a bullet glyph, or
+  `<br />`-separated pseudo-bullets.
+- **Single-character variables go in `<var>`** — `<var>n</var>`, `<var>x</var>`.
+  Multi-character function names are `<code>`, not `<var>`; numbers still go
+  through the Expression Builder (§2), not `<var>`.
+- **Answer text boxes are sized to the expected answer** — set
+  `metadata.TextBoxSize` to `Small` / `Medium` / `Large` (per step, not per box);
+  **never leave it on `Auto`**. `Small` = a short numeric answer.
+- The table rules (no fixed width, caption/summary distinct, right-aligned
+  Copy Data, no Copy Data in tutors) are in §4 above.
+
+`scripts/validate_format_b.py` **enforces** most of this: fixed widths,
+caption/summary duplication, Copy Data in a tutor, `&bull;` lists, and the banned
+generic restatement are hard ERRORS; an unlabeled `<code>` formula, a
+non-right-aligned Copy Data button, and a GEE header missing its `<br />&nbsp;`
+are WARNINGS. Roman-numeral alt text and `<var>` wrapping are not machine-checkable
+— confirm them by hand (and with NVDA) before delivery.
 
 ### 5. Separators (exact)
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).
@@ -178,38 +252,6 @@ the percentage/area the student must find).
 - Iterate >= 8-10; bake per-iteration SVG/table strings into variable columns,
   inject with `@Variable.VAR[COL]`.
 
-### 8b. Lists — real list markup (QB editors, 2026-07-31)
-Numbered / sequenced lists use **`<ol><li>…</li></ol>`**; bullet lists use
-**`<ul><li>…</li></ul>`**. Applies to every field that renders — stem,
-`questionHeader`, hint, solution, GEE, per-distractor EE, method blocks — and to
-any **variable column** that feeds one (that channel is where these slip
-through: `@Variable.var[J]` carrying a `&bull;` list is still a violation).
-
-Banned as list markers: `&bull;`, `&#8226;`, `&#x2022;`, a literal `•`, a
-leading `-`/`–`/`—` before a `<br />`, and hand-typed `1.` / `2.` lines separated
-by `<br />`. A `<br />`-separated pseudo-list loses the list semantics and the
-platform's indentation, and an editor rewrites it by hand every time.
-
-A bullet character as *inline* punctuation inside a single line (a caption
-separator) is fine — the rule is about lists.
-
-### 8c. Em-dash takes no space (QB editors)
-An em-dash is set **closed** — no space, and no `&nbsp;`, on either side:
-
-```html
-the expected value of the net gain&mdash;the sum of each net gain times its
-probability&mdash;and recall what a positive value means
-```
-
-Not `gain &mdash; the sum`. This holds for all three encodings the repo mixes:
-`&mdash;`, `&#8212;`, `&#x2014;`, and a literal `—`. Prefer `&mdash;`.
-
-Where an em-dash separates a **title** rather than setting off a parenthetical
-(a table `<caption>` like "Gold — Annual Return"), closing it up reads cramped —
-use a colon instead ("Gold: Annual Return") rather than a closed em-dash.
-
-Fixer: `QB-source/fix_emdash_spacing.py --dry-run|--apply <path>`.
-
 ### 9. Scenario fields — controlled vocabulary (use EXACTLY one)
 Every question's `field` (and the lesson doc "Field / Major:" line and the
 Question Overview table) MUST be one of these labels, verbatim. Do NOT invent
@@ -217,7 +259,7 @@ others (e.g. NOT "Manufacturing", NOT "Health Science", NOT "Sports/Health").
 
 Business / Management; Economics; Finance; Psychology; Sociology;
 Political Science; Biology; Public Health; Nursing / Allied Health; Engineering;
-Computer Science; Data Science / Analytics; Technology; Transportation; Education;
+Computer Science; Data Science / Analytics; Technology; Education;
 Environmental Science; Agriculture / Food Science; Communications / Journalism;
 Criminal Justice / Criminology; Medicine / Pre-Med; General;
 Mixed (Iterated scenario); Sports.
@@ -228,13 +270,7 @@ Mixed (Iterated scenario); Sports.
 - Common mappings: bottling / quality / process -> Engineering (or
   Agriculture / Food Science for food & beverage); clinical vitals, birth weight,
   screening -> Nursing / Allied Health or Medicine / Pre-Med; IQ / cognition ->
-  Psychology; test scores / scholarships / gifted programs -> Education;
-  flights / delays / airlines / rail / transit / freight / road traffic ->
-  Transportation.
-- **Transportation** (added 2026-08-01) covers aviation, rail, transit, freight and
-  road-traffic scenarios. Note it must be matched ahead of Environmental Science by
-  any keyword classifier: "weather" appears in both, so a flight-delay item
-  mentioning a storm would otherwise be misfiled.
+  Psychology; test scores / scholarships / gifted programs -> Education.
 
 ### 10. Objective writing (framework — at most TWO verbs)
 Every question `objective` uses **at most two action verbs**, drawn ONLY from the

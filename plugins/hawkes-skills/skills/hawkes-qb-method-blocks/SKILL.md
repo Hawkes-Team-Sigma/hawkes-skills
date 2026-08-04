@@ -10,7 +10,8 @@ description: >
   column, and intersection highlighting in the solution. Technology method is the
   value-filled 9-tool tab widget (TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS,
   JMP, Hawkes) — steps-only cards, each showing the value THAT tool displays —
-  NEVER an iframe embed (tech_embed/iframes are retired). Triggers: table or
+  NEVER an iframe embed (tech_embed/iframes are retired). Triggers: accessibility, NVDA,
+  screen reader, aria-label on a formula, x bar read as x, A1 to A4, table or
   technology, using technology, Technology Instructions, tech block, 9-tool
   widget, standard normal table in the solution, show both methods, method tabs,
   filtered function, 6.2 area question with table and technology, quartile/IQR
@@ -484,6 +485,87 @@ editor but is blank/broken for students.
 The safest "both" layout fully confirmed on the student screen is **two top-level
 checkbox collapsibles**. Radio tabs render in the editor and look nicer, but treat
 them as unconfirmed until tested in the live student view.
+
+## ACCESSIBILITY — how a Technology Instructions card must SOUND (BINDING, Aug 2026)
+
+From the NVDA pass on 3.1.CQ6. A tech card is mostly symbols, so it is the single
+worst offender in the bank for screen-reader students. Canonical rules:
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
+
+**What NVDA does with an unlabeled card:** `x` with a bar → "x" (the bar is
+silent, so the sample mean and a raw value sound identical); `A1:A4` → "A1 colon
+A4"; `*` → "star"; `/` → "slash"; `^` → "caret"; parentheses → **nothing at all**.
+A student hears `=AVERAGE(A1:A4)` as "equals AVERAGE A1 colon A4" and cannot
+reconstruct it.
+
+**The rule — one spoken label per emitted formula.** Every `<code>` string a card
+shows (Excel formula, R command, SPSS Compute expression, Minitab/Rguroo dialog
+entry, Desmos syntax, TI-84 keystroke path) is wrapped:
+
+```html
+<code role="img"
+      aria-label="equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis">=1-NORM.S.DIST(1.25,TRUE)</code>
+```
+
+`role="img"` is what makes NVDA announce the label instead of walking the glyphs —
+without it the label is ignored on a `<code>` element.
+
+**Spoken forms to use** (full table in the canonical doc): `x` with a bar → "x
+bar"; `p` with a hat → "p hat"; a cell range `A1:A4` → "**A1 to A4**" (never
+"colon"); `/` → "**divided by**"; `*` → "**times**"; `^` → "to the power of";
+`(` `)` → "**open parenthesis** / **close parenthesis**"; `,` → "comma";
+`-` → "minus"; a leading `=` → "equals"; a menu separator (`>` or `&rsaquo;`) →
+"**then**" (e.g. "Transform then Compute Variable"); Greek letters by name (mu,
+sigma).
+
+**Prose in the steps** — write the word, not the glyph: "divide by <var>n</var>
+minus 1", not "/ n-1". Reserve the labeled `<code>` wrapper for strings the
+student retypes verbatim into the tool.
+
+**Roman numerals** anywhere in a card or its surrounding copy get
+`<span role="img" aria-label="Roman numeral three">III</span>`, or real `<ol
+type="I">` list semantics with the typed numeral dropped.
+
+**Also binding in every card:** step lists are `<ol><li>` (never `&bull;` lines);
+single-character variables are `<var>n</var>`; screenshots carry a real `alt` that
+states the value the tool displays, not "Excel screenshot".
+
+### PROVISIONAL — this pattern is awaiting SME/accessibility sign-off
+
+The 3.1.CQ6 review **flagged** the Technology Instructions but did not ship a
+corrected version, so unlike the table/Copy Data/text-box rules there is **no
+approved house pattern to match**. What follows is a proposal built from the
+review's own examples. Do not roll it across the bank until it is signed off; if
+the ruling differs, `scripts/a11y.py` is the single place to change.
+
+**Per-symbol, not one label per formula — and why.** The hand-authoring rule is
+one `aria-label` on the whole formula. Generated cards **cannot** use that shape:
+their formula strings carry `{z}` / `{ans}` placeholders that resolve to
+`@Expression[N]` refs which QB substitutes at render time. A whole-formula label
+would carry a raw `@Expression[7]` into an attribute, and attribute-level
+substitution is **not confirmed** — if QB does not reach into attributes, the
+student hears "at Expression 7", which is worse than the status quo. So we label
+the **static glyphs** and leave the **dynamic values** in normal text, where the
+rendered digits are announced correctly either way.
+
+*(Open question for engineering: does QB substitute `@Expression[N]` inside HTML
+attributes? If yes, whole-formula labels become viable and this decision should be
+revisited.)*
+
+**Generator status — PARTIALLY applied.**
+
+- `scripts/a11y.py` — **new.** `label_symbols()` (formulas), `label_prose()` (menu
+  separators and cell ranges in step text, never nesting a label inside a label),
+  `svg_label()`, plus `spoken()` / `spoken_unlabelled()` for reading a card back
+  in QA.
+- `scripts/steps_cards.py` — **patched** as the worked example. `_c()` routes
+  through `label_symbols()`; `_stepcard()` runs `label_prose()`. Two helpers
+  changed, no step strings touched, output visually identical.
+- `solm_widget.py`, `ff_cards.py`, `method_blocks.py` — **not yet patched.** They
+  emit formulas and menu paths as styled `<span>`s (`font-family:Consolas`, bare
+  `&rsaquo;`) rather than `<code>`. Label by hand until the pattern is approved.
+- `normal_curve_svg.py` — **not yet patched.** Emits `<svg role="img">` with no
+  `aria-label`; use `a11y.svg_label()` when it is.
 
 ## Scripts
 

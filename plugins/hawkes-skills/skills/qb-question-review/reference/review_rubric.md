@@ -112,6 +112,76 @@ this redirect) — so adding one to an MC GEE would break that rule instead.
 If the EE is *nothing but* the redirect, there is no preceding sentence to break
 from: mark pass.
 
+### 6. Data-table markup → `copy_all` item 15
+
+From the 3.1.CQ6 accessibility/QA review (Aug 2026), reversing an older rule.
+
+- **No fixed width.** `style="width: 500px;"` (or any `width`) on a `data-table` is
+  now **FAIL** — tables resize to their content. Watch for doubled declarations
+  (`style="width: 500px; width:50%"`) and widths on tables baked into variable
+  columns.
+- **`<caption>` required** on every data-table.
+- **`summary` must not duplicate the caption.** Identical text = FAIL; either give
+  the summary context the caption lacks, or drop the attribute.
+
+### 7. Copy Data button placement → `copy_all` item 15
+
+- Right-aligned, in its own block directly after `</table>`, followed by `<br />`:
+  `<div style="text-align:right"><button …>Copy Data</button></div>`
+- **Never in a tutor field.** The button belongs to the question statement /
+  `questionHeader` only. The tutor repeats the `<table>` — keeping
+  `data-clipboard-source` — but not the button. A Copy Data button in `hint`,
+  `solution`, `stepByStep` or any `explainError` is **FAIL**.
+
+### 8. Blank line between the question text and the table → `copy_all` item 10
+
+In a tutor, the restated question ends `<br />&nbsp;` before the `<table>`, matching
+the spacing in the stem. Without it the tutor renders tighter than the question and
+the two look different side by side.
+
+Do **not** use `<br />\n<br />` here — in a tutor that is the Header/Body divider and
+would push the table into the body.
+
+### 9. Refer back with "part", not "step" → `copy_all` item 15
+
+"Based on your answers in **Part 1**", never "Step 1". QB labels the steps itself.
+
+### 10. Real-time data: source cited once → `copy_all` item 15
+
+The `<small><em>Source: …</em></small>` line belongs in the question statement /
+`questionHeader` only — not repeated in hint, solution, or explain-errors.
+
+### 11. Screen-reader labelling of generated cards → `copy_all` item 15
+
+Technology Instructions cards label their static glyphs — parentheses, `*`, `/`,
+cell ranges, `x`-bar, menu separators — with `role="img"` + `aria-label`, and mark
+decorative chevrons `aria-hidden="true"`. Dynamic `@Expression[N]` values stay in
+normal text. **Note, don't fail** on questions built before Aug 2026.
+
+Roman numerals in **data** (a variable column reading "Physics I") are announced as
+the letter — flag them; the Arabic form is the fix.
+
+### 12. QB answer settings → `qb_all`  ⚠ ITEM INDEX TO CONFIRM
+
+**These four are platform settings, not markup. The item index below is not
+verified** — the checklist labels live in the app's CL definition, not in this
+repo. Confirm the right `qb_all` index before relying on the mapping; the rules
+themselves are settled.
+
+- **Text Box Size** is set (`Small` / `Medium` / `Large`), never left on `Auto`.
+- **Answer order locked** whenever several boxes together form one answer — the
+  student must not get credit for swapping them. In the JSON this is a per-answer
+  `textBoxes[]` array; in QB it is `AllAnswersAreLocked` + `OrderLocked`.
+- **`&nbsp;&nbsp;`** in the `suffix` of every box except the last, so the boxes are
+  not flush.
+- **`ShowPreviousStepAnswer: true`** on any part whose question or solution uses the
+  answer from an earlier part.
+
+### 13. A hint or EE must not reveal the answer → `sme_all`  ⚠ ITEM INDEX TO CONFIRM
+
+It may name the method, the formula, or the misconception — never the value being
+asked for.
+
 ### 5. Mathematical signs set as notation, not typed as text → `qb_all` item 6
 
 `=`, `&lt;`, `&gt;`, `&le;`, `&ge;`, `&ne;`, `&asymp;`, `&plusmn;`, `&times;`,
