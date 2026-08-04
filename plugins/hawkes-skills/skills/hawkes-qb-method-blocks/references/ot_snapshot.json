@@ -1,6 +1,6 @@
 {
- "generated": "2026-07-30",
- "build_dir": "/sessions/cool-festive-archimedes/mnt/dev/beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
+ "generated": "2026-08-04",
+ "build_dir": "/sessions/affectionate-amazing-einstein/mnt/dev/beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
  "builders": {
   "build_ch03_otech.py": {
    "chapter": "3",
@@ -304,9 +304,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_1_dialog",
+      "ex_3_1_1_output"
+     ],
      "lead": "Use the Distribution platform.",
      "steps": [
       "Enter the data into a column.",
@@ -535,9 +538,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_3a_dialog",
+      "ex_3_1_3a_output"
+     ],
      "lead": "Assign the weights column to the Weight role.",
      "steps": [
       "Enter the grades and weights as two columns.",
@@ -769,9 +775,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_3b_dialog",
+      "ex_3_1_3b_output"
+     ],
      "lead": "Assign the weights column to the Weight role.",
      "steps": [
       "Enter the grades and weights as two columns.",
@@ -990,9 +999,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_5a_dialog",
+      "ex_3_1_5a_output"
+     ],
      "lead": "Use the Distribution platform.",
      "steps": [
       "Enter the data into a column.",
@@ -1209,9 +1221,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_5b_dialog",
+      "ex_3_1_5b_output"
+     ],
      "lead": "Use the Distribution platform.",
      "steps": [
       "Enter the data into a column.",
@@ -1524,25 +1539,34 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "Use the Distribution platform; Mode is a Summary Statistic.",
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_6_dialog",
+      "ex_3_1_6_output"
+     ],
+     "lead": "Mode is a Summary Statistic, and ticking Show All Modes beside it prints an All Modes table — every mode with its count, so a multimodal district needs no hand-counting.",
      "steps": [
       "Enter each district as its own column and run Analyze › Distribution on all four.",
-      "In Summary Statistics , use Customize Summary Statistics to add Mode .",
-      "JMP reports ONE value, so read the frequency listing as well when a district is bimodal."
+      "In Summary Statistics , choose Customize Summary Statistics and tick Mode and Show All Modes .",
+      "Read the All Modes table. When a column has no repeated value, Mode is blank and no All Modes table appears."
      ],
      "syntax": [],
-     "result": "Result: D1: 7 · D2: no mode · D3: 2 and 7 (JMP’s Mode shows one; the frequencies show both) · D4: no mode",
+     "result": "D1: 7 (count 3) · D2: Mode blank — no mode · D3: 2 and 7 (both listed) · D4: JMP lists FOUR modes — 2, 3, 4 and 5, each with count 2 — where the textbook calls this no mode, because no value stands out. Both are defensible; the panel reports what JMP shows.",
      "values": [
       "1",
       "7",
+      "3",
       "2",
       "3",
       "2",
       "7",
-      "4"
+      "4",
+      "2",
+      "3",
+      "4",
+      "5",
+      "2"
      ],
      "verified": true,
      "media": []
@@ -1791,14 +1815,17 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_7_dialog",
+      "ex_3_1_7_output"
+     ],
      "lead": "Use the Distribution platform.",
      "steps": [
       "Enter the data into a column.",
       "Choose Analyze › Distribution , assign the column to Y , and click OK .",
-      "Read the Mean (Summary Statistics), Median (Quantiles), and Mode (add via Customize Summary Statistics)."
+      "Read the Mean and Median in Summary Statistics, and the All Modes table for the mode(s) — add Mode and Show All Modes via Customize Summary Statistics."
      ],
      "syntax": [],
      "result": "Result: mean ≈ 5.99, median = 5.9, mode = 6.5 and 4.8 (bimodal)",
@@ -2046,14 +2073,17 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_1_8_dialog",
+      "ex_3_1_8_output"
+     ],
      "lead": "Use the Distribution platform.",
      "steps": [
       "Enter the data into a column.",
       "Choose Analyze › Distribution , assign the column to Y , and click OK .",
-      "Read the Mean (Summary Statistics), Median (Quantiles), and Mode (add via Customize Summary Statistics)."
+      "Read the Mean and Median in Summary Statistics, and the All Modes table for the mode(s) — add Mode and Show All Modes via Customize Summary Statistics."
      ],
      "syntax": [],
      "result": "Result: mean ≈ 75.3, median = 79.5, mode = 80",
@@ -2270,9 +2300,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_2_2_dialog",
+      "ex_3_2_2_output"
+     ],
      "lead": "Use the Distribution platform.",
      "steps": [
       "Enter the data into a column.",
@@ -2506,23 +2539,29 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "Distribution’s Summary Statistics reports the SAMPLE Std Dev , so the population value takes one more step.",
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_2_3_dialog",
+      "ex_3_2_3_output"
+     ],
+     "lead": "JMP reports only SAMPLE dispersion — Std Dev and Variance are both documented as the sample values, and no population standard deviation exists in the platform. Build σ from Corrected SS , which is Σ(x − x̄)².",
      "steps": [
       "Enter the data into a column.",
       "Choose Analyze › Distribution , assign the column to Y , and click OK .",
-      "Read Std Dev in Summary Statistics — the SAMPLE value, 15.8886 here.",
-      "Multiply it by √((n−1)/n): 15.8886 * sqrt(11/12) ."
+      "On the Summary Statistics red triangle choose Customize Summary Statistics and tick Corrected SS and N .",
+      "Read Corrected SS = 2776.9167 and N = 12.",
+      "Then sqrt(2776.9167 / 12) — the definition of σ."
      ],
      "syntax": [
-      "15.8886 * sqrt(11/12)"
+      "sqrt(2776.9167 / 12)"
      ],
-     "result": "Summary Statistics (sample): 15.8886 · converted: σ ≈ 15.2",
+     "result": "Corrected SS 2776.9167 ÷ N 12, square-rooted: σ ≈ 15.2 (JMP’s Std Dev, 15.8886, is the SAMPLE s — not the answer here)",
      "values": [
-      "15.8886",
-      "15.2"
+      "2776.9167",
+      "12",
+      "15.2",
+      "15.8886"
      ],
      "verified": true,
      "media": []
@@ -2911,9 +2950,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_3_3_dialog",
+      "ex_3_3_3_output"
+     ],
      "lead": "The Quantiles report lists the quartiles, minimum, and maximum. JMP interpolates, so its quartiles can fall between two data values.",
      "steps": [
       "Enter the data into a column.",
@@ -3197,9 +3239,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_3_4a_dialog",
+      "ex_3_3_4a_output"
+     ],
      "lead": "The Quantiles report lists the quartiles, minimum, and maximum. JMP interpolates, so its quartiles can fall between two data values.",
      "steps": [
       "Enter the data into a column.",
@@ -3490,9 +3535,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_3_4b_dialog",
+      "ex_3_3_4b_output"
+     ],
      "lead": "The Quantiles report lists the quartiles, minimum, and maximum. JMP interpolates, so its quartiles can fall between two data values.",
      "steps": [
       "Enter the data into a column.",
@@ -3905,9 +3953,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_3_5_dialog",
+      "ex_3_3_5_output"
+     ],
      "lead": "The Quantiles report lists the quartiles, minimum, and maximum. JMP interpolates, so its quartiles can fall between two data values.",
      "steps": [
       "Enter the data into a column.",
@@ -4249,9 +4300,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_3_6_dialog",
+      "ex_3_3_6_output"
+     ],
      "lead": "Use the Distribution platform.",
      "steps": [
       "These steps use the raw data, not the five-number summary. This tool cannot draw a box plot from 9, 15.8, 19.5, 23.6, 34 alone (see JMP — Box Plot element, Graph Builder )—it needs the 100 individual ages. The example prints only the five numbers, so the ages below are illustrative —a set chosen to reproduce 9, 15.8, 19.5, 23.6, 34 exactly, so the method can be shown end to end. Want to try it yourself? Open for the 100 ages to copy 9, 9.3, 9.6, 9.9, 10.2, 10.5, 10.8, 11.1, 11.4, 11.7, 12, 12.3, 12.5, 12.8, 13.1, 13.4, 13.7, 14, 14.3, 14.6, 14.9, 15.2, 15.5, 15.8, 15.8, 15.8, 15.8, 16, 16.1, 16.3, 16.5, 16.6, 16.8, 17, 17.1, 17.3, 17.5, 17.6, 17.8, 18, 18.2, 18.3, 18.5, 18.7, 18.8, 19, 19.2, 19.3, 19.5, 19.5, 19.5, 19.5, 19.7, 19.9, 20.1, 20.2, 20.4, 20.6, 20.8, 21, 21.2, 21.4, 21.6, 21.7, 21.9, 22.1, 22.3, 22.5, 22.7, 22.9, 23, 23.2, 23.4, 23.6, 23.6, 23.6, 23.6, 24.1, 24.5, 25, 25.4, 25.9, 26.3, 26.8, 27.2, 27.7, 28.1, 28.6, 29, 29.5, 29.9, 30.4, 30.8, 31.3, 31.7, 32.2, 32.6, 33.1, 33.5, 34",
@@ -4529,9 +4583,12 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_3_8_dialog",
+      "ex_3_3_8_output"
+     ],
      "lead": "Get the quartiles from the Quantiles report and build the thresholds.",
      "steps": [
       "Enter the data into a column.",
@@ -4745,9 +4802,11 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
-     "evidence": "vendor-doc",
-     "captures": [],
+     "tier": "A",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_3_3_10_output"
+     ],
      "lead": "Use a formula column for each standard score.",
      "steps": [
       "In a new column choose Column Info › Formula and enter (87 - 80)/5 .",
@@ -4929,7 +4988,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -5086,7 +5145,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -5243,7 +5302,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -5400,7 +5459,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -5558,7 +5617,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -5716,7 +5775,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -5870,7 +5929,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -6029,7 +6088,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -6204,7 +6263,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -6379,7 +6438,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -6538,7 +6597,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -6697,7 +6756,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -6872,7 +6931,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -7047,7 +7106,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -7226,7 +7285,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -7405,7 +7464,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -7584,7 +7643,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -7763,7 +7822,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -7942,7 +8001,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -8121,7 +8180,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -8294,7 +8353,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -8469,7 +8528,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -8628,7 +8687,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -8787,7 +8846,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -8960,7 +9019,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -9135,7 +9194,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -9310,7 +9369,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -9485,7 +9544,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -9660,7 +9719,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -9835,7 +9894,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -10010,7 +10069,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -10185,7 +10244,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -10360,7 +10419,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -10535,7 +10594,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -10677,7 +10736,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -10815,7 +10874,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -10970,7 +11029,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -11125,7 +11184,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -11271,7 +11330,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -11435,7 +11494,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -11607,7 +11666,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -11788,7 +11847,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -11932,7 +11991,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -12084,7 +12143,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -12248,7 +12307,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -12385,7 +12444,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -12537,7 +12596,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -12702,7 +12761,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -12839,7 +12898,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -12995,7 +13054,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -13151,7 +13210,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -13293,7 +13352,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -13451,7 +13510,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -13593,7 +13652,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -13751,7 +13810,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -13899,7 +13958,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -14056,7 +14115,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -14217,7 +14276,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -14359,7 +14418,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -14501,7 +14560,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -14643,7 +14702,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -14785,7 +14844,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -15000,7 +15059,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "Assign the probabilities to the Freq (frequency) role — the mean is unaffected by the weighting scale, so E(X) reads straight off.",
@@ -15257,7 +15316,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "Distribution reports the sample standard deviation, so JMP’s Summary Statistics needs one correction before it answers this question.",
@@ -15502,7 +15561,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -15749,7 +15808,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -15996,7 +16055,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -16249,7 +16308,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -16504,7 +16563,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -16761,7 +16820,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -17009,7 +17068,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -17255,7 +17314,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -17501,7 +17560,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -17747,7 +17806,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -17999,7 +18058,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -18253,7 +18312,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -18507,7 +18566,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -18737,7 +18796,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -18967,7 +19026,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -19205,7 +19264,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -19445,7 +19504,7 @@
     "jmp": {
      "label": "JMP",
      "documented": true,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
@@ -19690,7 +19749,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -19915,7 +19974,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -20149,7 +20208,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -20378,7 +20437,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -20600,7 +20659,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -20822,7 +20881,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -21046,7 +21105,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -21273,7 +21332,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -21509,7 +21568,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -21740,7 +21799,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -21970,7 +22029,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -22188,7 +22247,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -22411,7 +22470,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -22629,7 +22688,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -22846,7 +22905,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -23063,7 +23122,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -23288,7 +23347,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -23514,7 +23573,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -23742,7 +23801,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -23967,7 +24026,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -24204,7 +24263,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -24430,7 +24489,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -24658,7 +24717,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -24895,7 +24954,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -25127,7 +25186,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -25355,7 +25414,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -25580,7 +25639,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -25817,7 +25876,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
@@ -26049,7 +26108,7 @@
     "jmp": {
      "label": "JMP",
      "documented": false,
-     "tier": "C",
+     "tier": "A",
      "evidence": "vendor-doc",
      "captures": [],
      "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."

@@ -1,0 +1,240 @@
+---
+name: hawkes-tech-capture-jmp
+description: >
+  Produce NEW JMP screenshots (pre-filled launch dialog + report output) for Hawkes stats
+  lessons. JMP is the ONE tool in the nine-tool family that is NOT GUI-automated: synthetic
+  clicks cannot cast a column into a role, and JSL does the whole job instead — build the
+  table, run the platform, Save Picture the report, Relaunch Analysis, Save Picture the
+  dialog. Use for "make the JMP screenshots for chapter 6", "which JMP path for the
+  population standard deviation", "build jmp_ch07.jsl", "JMP shots for DBS", "the JMP
+  screenshot shows the wrong statistic", "Show All Modes isn't appearing", "Save Picture
+  wrote nothing", "how do I find the JSL for a red-triangle option". Tool #7 of the
+  nine-tool capture family; the widget it feeds is built by hawkes-other-technologies-widget.
+---
+
+# JMP screenshot production
+
+## STOP — the process is established; do not re-derive it
+
+Read BEFORE writing or debugging any capture code:
+
+- `_build/CAPTURE_PLAYBOOK.md` — the patterns that transfer across all nine tools
+- `_build/jmp_shots_capture.py` — its docstring carries the hard-won rules
+- this file, in full, before proposing GUI automation for JMP
+
+Most-skipped rule: **a silently-ignored JSL option looks EXACTLY like a working one.**
+JMP accepts a misplaced or misspelled option, runs, reports nothing, and produces a
+report without it. Twice in one afternoon that cost a full capture round. Always verify
+the *artefact*, never that the call returned.
+
+## JMP is not GUI-automatable — and does not need to be
+
+Every other desktop tool here is driven with pywinauto. **Do not do this for JMP.**
+
+Verified 2026-08-04, JMP Student Edition 19, on the author's machine. To cast a column
+into the `Y, Columns` role in the Distribution launch dialog, all three of these were
+tried and all three FAILED — the column highlights, and the role stays `required`:
+
+1. click the column, then click the `Y, Columns` button
+2. `left_click_drag` from the column to the role box
+3. slow drag — `mouse_down`, four intermediate `mouse_move`s, `mouse_up`
+
+JMP draws its launch dialogs with its own toolkit, not Win32 controls. pywinauto has
+nothing to grab. Synthetic input also stopped changing JMP's window z-order entirely
+later in the same session.
+
+**This is not a limitation. JSL is strictly better**, and JMP ends up the most robust
+capture in the family rather than the most fragile:
+
+| need | JSL |
+|---|---|
+| the data | `New Table( ..., New Column( ..., Set Values( [...] ) ) )` |
+| run the platform | `Distribution( Continuous Distribution( ... ) )` |
+| the OUTPUT png | `(d << Report) << Save Picture( path, "png" )` |
+| the DIALOG, pre-filled | `d << Relaunch Analysis` |
+| the DIALOG png | `Window( "Distribution" ) << Save Picture( path, "png" )` |
+
+`Relaunch Analysis` is the key discovery: it reopens the launch window with the roles
+already cast, so the "Dialog" half of the Dialog/Output toggle needs **zero** clicks.
+Both saved PNGs are chrome-free — no title bar, no OS decoration, and no "Student
+Edition" watermark (that label appears only in the on-screen header, not in the file).
+
+## The two silent failures
+
+Both produce no error and no file. Both cost a full round trip.
+
+### 1. Paths — JSL runs on Windows; the generator may not
+
+The first generated JSL wrote to `/sessions/<id>/mnt/dev/...` because it was generated
+inside a Linux sandbox where the repo is mounted. JMP accepted the string, logged
+nothing, and wrote nothing. `jmp_shots_capture.to_windows()` translates. **Always emit
+`C:/...` with forward slashes** — JSL string literals treat backslash as an escape.
+
+### 2. `Save Picture` races the report window
+
+Running 17 examples back to back, each opening with `Close All( Reports )`, fires
+`Save Picture` before the new report window is realised. JMP logs
+
+```
+JMP was unable to save an image to ex_3_3_4b_output.png. Status code was "Win32Error".
+```
+
+and writes nothing — while a *single* save to the same folder succeeds, so the
+destination is not the problem. The only safe form saves, **checks the file exists**,
+retries, and reports per file:
+
+```jsl
+SaveShot = Function( {rep, path},
+    {saved = 0, a = 0},
+    For( a = 1, a <= 6 & saved == 0, a++,
+        Try( rep << Save Picture( path, "png" ) );
+        If( File Exists( path ), saved = 1, Wait( 0.8 ) )
+    );
+    If( saved == 0, Print( "SAVE FAILED  -> " || path ),
+                    Print( "saved (" || Char( a - 1 ) || " try) -> " || path ) );
+    saved
+);
+```
+
+After every run, read the Log. Every capture prints `saved (N try)` or `SAVE FAILED`.
+
+## THE ESCAPE HATCH: make JMP write its own JSL
+
+When a red-triangle option's JSL is not obvious, **do not guess**. Set it by hand, then:
+
+> red triangle ▸ **Save Script ▸ To Script Window**
+
+JMP emits the exact script for the report as it stands, including the option's real name
+and nesting. This resolved `Show All Modes` after two wrong guesses and is the documented
+way to extend the capture to any option this skill does not yet cover.
+
+## Option nesting — the trap that ate two rounds
+
+`Show All Modes` is a red-triangle option **on Summary Statistics**, but its JSL lives
+INSIDE `Customize Summary Statistics(...)`, not beside it:
+
+```jsl
+Customize Summary Statistics( Median( 1 ), Mode( 1 ), Show All Modes( 1 ) )   // works
+Customize Summary Statistics( Mode( 1 ) ), Show All Modes( 1 )                // IGNORED
+```
+
+The same class of error hid `Mode` and `Variance` earlier: `Summary Statistics(...)` at
+the `Distribution(...)` level is ignored; it must sit inside `Continuous Distribution(
+Column(:x), ... )`. Both failures produced a valid-looking report with the default
+statistics and no warning.
+
+## JMP has NO population standard deviation — and the documented route is Corrected SS
+
+**Settled 2026-08-04 (Hala), verified in Student Edition 19 with EVERY summary statistic
+switched on — all 34. Do not reopen.**
+
+JMP 19 Help documents `Std Dev` as *"the square root of the **sample** variance"* and
+`Variance` as *"The **sample** variance"*. There is no population option anywhere in
+`Customize Summary Statistics`.
+
+**Do NOT teach `s × √((n−1)/n).`** That factor appears nowhere in JMP or its Help — its
+only source is a JMP staffer's reply on community.jmp.com. It is our arithmetic wearing
+the tool's name.
+
+The documented route uses two statistics JMP itself prints:
+
+> **Corrected SS** — *"the corrected sum of squares or sum of squares of deviations from
+> the mean"* = Σ(x − x̄)²
+
+so **σ = √(Corrected SS ÷ N)**, which is the textbook's own definition applied to JMP's
+own output. Tick `Corrected SS` and `N` via Customize Summary Statistics. Verified on
+BEG 3.2.3: Corrected SS 2776.9167, N 12, σ = 15.2122; JMP's Std Dev 15.88858 is *s*.
+
+This mirrors the rule in `hawkes-tech-capture-spss`, with the opposite answer: **confirm
+absence against the tool's own menus before claiming it**, and when the tool genuinely
+lacks a statistic, reach for another statistic it *does* document rather than inventing a
+conversion. (SPSS *does* have a population procedure. JMP does not. Both were settled by
+looking, not reasoning.)
+
+## Report framing
+
+- **`Horizontal Layout( 1 )`** puts the graph beside the statistics. Without it a report
+  is only as wide as its widest element — 226×494 for a compact report, 269×743 for a
+  quartile one. Every other tool ships landscape (R 3.39, Excel 1.44, SPSS 1.14) into a
+  short, wide GT frame. JMP emits `Vertical( 0 )` alongside it; match that.
+- **`Histogram( 0 )` does NOT remove the box plot.** It removes the bars only. A
+  mean/median/mode/variance/SD panel showing a box plot is answering a question it was
+  not asked. Add `Outlier Box Plot( 0 )` for every single-statistic example; keep the box
+  plot ONLY for the quartile / five-number / box-plot / IQR examples.
+- **Do not apply `Horizontal Layout` to a multi-column report.** 3.1.6 runs four
+  districts side by side; making each one horizontal too gave 2512×245, a ribbon that
+  shrinks to unreadable. Left vertical, the set is 1268×539.
+- Compact = `Histogram(0) + Quantiles(0) + Outlier Box Plot(0)`, leaving Summary
+  Statistics. Full = everything, for the examples where the Quantiles table IS the answer.
+
+## Known disagreements — report them, do not hide them
+
+Both are real convention differences, not bugs. A panel that contradicts what the student
+sees on screen reads as an error in the panel.
+
+- **Quartiles interpolate.** JMP uses p(n+1), so on `2,4,4,5,7,9,12,15` it gives Q3 =
+  11.25 where the textbook's exclusion method gives 10.5. Its IQR is therefore wider and
+  its outlier threshold higher — on BEG 3.3.8 the threshold is 49.6875 and the book's
+  outlier at 49.6 is **not** flagged.
+- **Modes when everything ties.** JMP prints no mode when every value occurs once, but
+  when every value ties at a higher count it reports them ALL: on `2,2,3,3,4,4,5,5` it
+  lists **four** modes and says *"the smallest of 4 modes with a count of 2"*, where the
+  textbook calls this no mode. Say both, and name whose convention is whose.
+
+`Show All Modes` also removes the need for the old workaround — never tell a student to
+"read the frequency listing" to find a second mode. JMP prints an All Modes table with
+every mode and its count.
+
+## After the run
+
+1. **Read the Log.** Count `saved` lines against expected: one output per example, plus
+   one dialog per example that has a launch dialog.
+2. **Measure the PNGs.** Portrait output means a layout option was ignored.
+3. **Open the shots and read them against the panel text.** This is where the real errors
+   were found — every one of the ch3 corrections (the mode workaround, the σ conversion,
+   the stray box plot, a 4-mode/no-mode conflict) came from looking at a finished panel,
+   not from checking that JMP produced a number. Verifying that a number appeared is not
+   verifying that it is the right number, or that the rest of the picture belongs there.
+4. **Refresh the snapshots** so the Function Finder and QB pick the changes up:
+   `ot_snapshot.py --build-dir <_build>` then `ff_snapshot.py --ff <BEG_Function_Finder.html>`.
+   Then `three_way.py --qb "<QB-source>/BEG4/json writer" --ch <N>`.
+
+## Evidence tier
+
+JMP moved **C → A** in `ot_snapshot.py` on 2026-08-04. It was tier C on the stated
+grounds that it had "never been captured" — true until this pipeline existed. Tier is per
+TOOL but evidence is per tool+example, so `_evidence()` still returns `vendor-doc` for any
+example with no shot on disk. Chapters beyond the captured ones stay honest automatically.
+
+The promotion matters: at tier C the reconciler reports `PROVISIONAL` and never acts. At
+tier A the same row becomes `DRIFT` and is actionable — which is how the Function Finder's
+missing JMP `syn` entry surfaced at all.
+
+## Known gaps
+
+- **`ff_snapshot` tracks step TEXT, not images.** A duplicated, swapped or broken step
+  image passes the drift check silently. One such duplicate (Excel steps 11/12 of
+  Descriptive Statistics: One Variable, the ToolPak result shown twice) was found by eye,
+  not by the checker.
+- **No dialog shot for formula-column routes.** z-scores (3.3.10) reach their answer via
+  `Cols ▸ New Column ▸ Formula`, which JSL cannot open pre-filled. Those examples ship an
+  output shot only; the widget gates on the file and renders a single shot with no toggle,
+  which is correct. `build_ch<NN>_otech.py` promotes a lone `_output.png` into the plain
+  single-shot slot — without that the panel silently falls back to steps-only.
+
+## Environment
+
+Windows with JMP installed (developed against **JMP Student Edition 19**, which runs JSL
+in full — `File ▸ New ▸ Script`, Ctrl+R to run). No Python packages needed: the generator
+emits JSL and JMP does the rest. **This skill cannot run the capture** — generate the
+`.jsl`, then the operator double-clicks
+`Capture JMP Ch<NN> (double-click me).bat` and presses Ctrl+R. Say so plainly.
+
+## Family
+
+Tool #7 of nine. Unlike the Excel/R/Minitab/Rguroo/SPSS skills, the generator lives in
+`Other_Technologies/_build/jmp_shots_capture.py` rather than in this skill, because it
+imports `build_ch<NN>_otech.py` to read the `EX` table directly — JMP has no CSV spec of
+its own. Shots land in `_build/jmp_shots/<slug>_output.png` and `<slug>_dialog.png`. The
+widget is built by `hawkes-other-technologies-widget`; downstream consistency is checked
+by `hawkes-qb-method-blocks/scripts/three_way.py`.
