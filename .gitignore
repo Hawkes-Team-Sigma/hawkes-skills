@@ -2,3 +2,7 @@
 # Python bytecode caches — never commit
 __pycache__/
 *.pyc
+
+# Timestamped edit backups (*.bak_<tag>_<stamp>) — local safety copies only,
+# same convention as QB-source. Never commit them.
+*.bak*

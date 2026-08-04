@@ -17,14 +17,14 @@ TI 42, R 36, JMP 28, SPSS 21, Hawkes 0.
 |---|---|---|---|
 | 1 | random-samples | Random Samples | Sampling -- 1.3 |
 | 2 | qualitative-frequency-distribution | Qualitative Frequency Distribution | Frequency Dist. -- 2.1 |
-| 3 | quantitative-frequency-distribution | Quantitative Frequency Distribution | Frequency Dist. -- 2.2 |
-| 4 | bar-charts | Bar Charts | Graphs -- 2.1 |
+| 3 | quantitative-frequency-distribution | Quantitative Frequency Distribution | Frequency Dist. -- 2.1 |
+| 4 | bar-charts | Bar Charts | Graphs -- 2.2 |
 | 5 | choropleth-map-county | Choropleth Map (County) | Graphs -- 2.3 |
 | 6 | dot-plot | Dot Plot | Graphs -- 2.3 |
-| 7 | histogram | Histogram | Graphs -- 2.2 |
+| 7 | histogram | Histogram | Graphs -- 2.3 |
 | 8 | line-graph | Line Graph | Graphs -- 2.3 |
-| 9 | pareto-charts | Pareto Chart | Graphs -- 2.1 |
-| 10 | pie-chart | Pie Chart | Graphs -- 2.1 |
+| 9 | pareto-charts | Pareto Chart | Graphs -- 2.2 |
+| 10 | pie-chart | Pie Chart | Graphs -- 2.2 |
 | 11 | stem-and-leaf-plot | Stem-and-Leaf Plot | Graphs -- 2.3 |
 | 12 | one-variable | Descriptive Statistics: One Variable | Descriptive -- 3.1-3.3, 5.1 |
 | 13 | box-plot | Box Plot | Graphs -- 3.3 |
