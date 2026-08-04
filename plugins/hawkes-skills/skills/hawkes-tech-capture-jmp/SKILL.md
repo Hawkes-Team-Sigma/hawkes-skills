@@ -266,6 +266,80 @@ tie: 5.2.6 is P(X>2) for Binomial(6, 0.5) = **0.65625** exactly, which JMP shows
 as 0.6562 and the textbook as 0.6563. Same number. Report the difference in the
 panel — do not adjust either side to hide it.
 
+## Capturing a DATA TABLE, and who runs the captures
+
+`dt << Save Picture` does not work. **`Window( "<table name>" ) << Save Picture`
+DOES** — it saves the real data table: the placeholder row, the computed column,
+and the formula marker beside it in the Columns panel.
+
+I first assumed data tables could not be captured, never tested the alternative,
+and substituted a `New Window( Table Box( ... ) )` holding the formula text and
+the answer. That is an artefact the capture author invented, not a picture of
+JMP doing the method, and it rendered 238x36 beside the calculator's 806x507.
+**A fabricated image labelled as a method is worse than no image.** If a panel
+offers two methods, both must show the tool doing the work.
+
+Size the window before saving — a one-row table in a default window is mostly
+dead space: `Window( n ) << Size Window( 620, 240 )` (JMP enforces a minimum).
+
+**EVERY route gets its own `.bat`.** The ch5 calculator route had none, so the
+captures got driven from a script window by hand instead of by the operator —
+which is not how the other eight tools work and not how this one should either.
+The skill generates and verifies; the operator runs. One runner per route, each
+naming its verification file.
+
+## Verify BOTH routes, not just the interesting one
+
+When a chapter ships two methods, both need a MATCH/MISMATCH log. ch5 shipped
+with only the calculator verified; the formula route had no check at all, so
+half the pipeline was unproven while being described as done.
+
+Doing it revealed something the panels needed: on **5.2.6** the two methods
+disagree in the last digit. P(X>2) for Binomial(6, 0.5) is exactly **0.65625**.
+The formula column keeps full precision (0.656250, matching the textbook's
+0.6563 under half-up); the calculator rounds its DISPLAY to four places
+half-to-even and shows 0.6562. Not a different answer — a different display
+convention — and a real reason a student might prefer one route on tie cases.
+
+## Per-step images for the Function Finder
+
+The OT widget wants ONE end-state picture per example. The Function Finder wants
+a picture PER STEP — that is the point of its step list. `jmp_ff_steps.py` makes
+them, one set per DISTRIBUTION shared across the operations that use it, since
+the steps differ by distribution and not by pmf/cdf/complement.
+
+**`Main Menu()` is what makes the dialogs reachable.** `Column << Formula Editor`
+is accepted but opens nothing enumerable, which made the formula-route dialogs
+look uncapturable. `Main Menu( "Column Info" )` and `Main Menu( "New Columns" )`
+fire the real menu commands, and those windows DO appear in `Get Window List`
+and DO respond to `Save Picture`. Column Info is the prize: it renders the
+formula in JMP's own notation, which documents the argument order better than
+any sentence can.
+
+## A save log is NOT verification
+
+Three times in one day a capture passed its automated check and was still wrong:
+
+1. `ProbOpts#` was silently reset, so Poisson pmf returned P(X<=5)=0.7851 —
+   a plausible probability, a perfect screenshot.
+2. Method 2's picture was a `Table Box` I built rather than JMP doing the work.
+   Both routes were described as captured; only one was.
+3. Intermediate calculator stages showed a Binomial parameter panel beside a
+   *Normal Distribution* curve, because `changeDist` rebuilds the panel but not
+   the graph. Every file saved; every final value matched.
+
+The pattern: **the check verified the number being looked for, not the picture a
+student will see.** Before accepting any capture run:
+
+- **hash every file and look for duplicates.** Two identical images mean a stage
+  never advanced. That is how the Poisson collision surfaced — lambda = 4 is the
+  calculator's DEFAULT mean, so "choose the distribution" and "enter the
+  parameters" rendered byte-identical. When picking demonstration values, check
+  them against the tool's defaults.
+- **open the intermediate stages, not just the last one.** Only the end state is
+  ever verified numerically.
+- **redraw before every save** when a stage is captured mid-sequence.
+
 ## After the run
 
 1. **Read the Log.** Count `saved` lines against expected: one output per example, plus
