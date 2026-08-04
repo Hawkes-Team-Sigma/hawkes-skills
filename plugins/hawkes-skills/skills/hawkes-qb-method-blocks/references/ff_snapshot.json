@@ -1,7 +1,7 @@
 {
  "generated": "2026-08-04",
  "source": "/sessions/affectionate-amazing-einstein/mnt/dev/beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "5f4686448d8c78365c34fcc7fc157e549f8f8e83a689458df509a218fb14ab81",
+ "sha256": "06097ed4f74880b150081d2122fbc3d0b7fc31f5a6c520db1cd4e333d656f226",
  "operation_count": 103,
  "operations": {
   "Random Samples": {
@@ -3172,6 +3172,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Binomial</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>q1 &lt; X &le; q2</b> and enter <b>Value 1</b> = x&minus;1, <b>Value 2</b> = x. There is no &ldquo;equals&rdquo; option; this half-open interval contains only x. (For x = 0 use <b>X &le; q</b> with 0 instead.)",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -3180,7 +3208,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Binomial Probability</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Binomial Probability</span>.",
       "img": null
      },
      {
@@ -3346,6 +3374,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Binomial</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>X &le; q</b> and enter x as the <b>Value</b>.",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -3354,7 +3410,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Binomial Distribution</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Binomial Distribution</span>.",
       "img": null
      },
      {
@@ -3548,6 +3604,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Binomial</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>X &gt; q</b> and enter x as the <b>Value</b> &mdash; a direct option, so nothing is subtracted from 1. For P(X &ge; x) enter x&minus;1.",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -3556,7 +3640,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Binomial Distribution</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Binomial Distribution</span>.",
       "img": null
      },
      {
@@ -3890,6 +3974,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Poisson</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>q1 &lt; X &le; q2</b> and enter <b>Value 1</b> = x&minus;1, <b>Value 2</b> = x. There is no &ldquo;equals&rdquo; option; this half-open interval contains only x. (For x = 0 use <b>X &le; q</b> with 0 instead.)",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -3898,7 +4010,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Poisson Probability</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Poisson Probability</span>.",
       "img": null
      },
      {
@@ -4064,6 +4176,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Poisson</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>X &le; q</b> and enter x as the <b>Value</b>.",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -4072,7 +4212,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Poisson Distribution</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Poisson Distribution</span>.",
       "img": null
      },
      {
@@ -4266,6 +4406,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Poisson</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>X &gt; q</b> and enter x as the <b>Value</b> &mdash; a direct option, so nothing is subtracted from 1. For P(X &ge; x) enter x&minus;1.",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -4274,7 +4442,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Poisson Distribution</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Poisson Distribution</span>.",
       "img": null
      },
      {
@@ -4614,6 +4782,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Hypergeometric</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>q1 &lt; X &le; q2</b> and enter <b>Value 1</b> = x&minus;1, <b>Value 2</b> = x. There is no &ldquo;equals&rdquo; option; this half-open interval contains only x. (For x = 0 use <b>X &le; q</b> with 0 instead.)",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -4622,7 +4818,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Hypergeometric Probability</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Hypergeometric Probability</span>.",
       "img": null
      },
      {
@@ -4768,6 +4964,34 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": null
+     },
+     {
+      "t": "Set <b>Distribution</b> to <b>Hypergeometric</b> and enter its parameters.",
+      "img": null
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>X &le; q</b> and enter x as the <b>Value</b>.",
+      "img": null
+     },
+     {
+      "t": "Read <b>Probability</b> beneath the options; the graph shades the region you chose.",
+      "img": null
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, type any value in row 1 of <b>Column 1</b> (it is only a placeholder so the table has a row).",
       "img": null
      },
@@ -4776,7 +5000,7 @@
       "img": null
      },
      {
-      "t": "In the formula editor pick the <b>Probability</b> function group and choose <span class=\"mono\">Hypergeometric Distribution</span>.",
+      "t": "In the formula editor pick the <b>Discrete Probability</b> function group and choose <span class=\"mono\">Hypergeometric Distribution</span>.",
       "img": null
      },
      {
@@ -11195,15 +11419,27 @@
     ],
     "jmp": [
      {
-      "t": "Enter the outcomes and the probabilities as two columns.",
+      "t": "Enter the outcomes in one column and the probabilities in a second column <b>f</b> &mdash; as probabilities, not scaled to whole numbers.",
       "img": null
      },
      {
-      "t": "Choose <b>Analyze &rsaquo; Distribution</b>, assign the outcomes to <b>Y</b> and the probabilities to <b>Freq</b>, click <b>OK</b>.",
+      "t": "Choose <b>Analyze &rsaquo; Distribution</b>, assign the outcomes to <b>Y, Columns</b> and <b>f</b> to <b>Freq</b>, then click <b>OK</b>.",
       "img": null
      },
      {
-      "t": "Read the <b>Mean</b> = μ = E(X) in Summary Statistics. JMP&rsquo;s <b>Std Dev</b> is the sample value; for a probability distribution use the population σ from the definition.",
+      "t": "Read the <b>Mean</b> &mdash; Freq weights each outcome by its probability, so this is E(X) = &mu;.",
+      "img": null
+     },
+     {
+      "t": "For the variance, choose <b>Customize Summary Statistics</b> on the Summary Statistics red triangle and tick <b>Corrected SS</b> and <b>N</b>.",
+      "img": null
+     },
+     {
+      "t": "<b>N</b> reads 1 because the probabilities sum to 1, so <b>Std Dev</b>, <b>Std Err Mean</b> and the confidence limits are blank &mdash; correct, since those divide by <i>N</i>&minus;1 = 0.",
+      "img": null
+     },
+     {
+      "t": "<b>Corrected SS</b> = &Sigma;<i>f</i>(x &minus; &mu;)&sup2;, and with N = 1 that IS &sigma;&sup2;. Then &sigma; = &radic;(Corrected SS). JMP has no population standard deviation, so do not look for one.",
       "img": null
      }
     ]

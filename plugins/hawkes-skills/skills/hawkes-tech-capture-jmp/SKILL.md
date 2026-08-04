@@ -185,6 +185,87 @@ sees on screen reads as an error in the panel.
 "read the frequency listing" to find a second mode. JMP prints an All Modes table with
 every mode and its count.
 
+## Two routes, and which chapter uses which
+
+JMP has TWO ways to reach a discrete probability, and BEG uses both. They cannot
+disagree: the calculator is a SAS-authored wrapper around the same functions the
+formula column calls (read its source, 2026-08-04).
+
+| | Distribution Calculator | formula column |
+|---|---|---|
+| where | Help > Sample Index > Tool > Teaching Modules > `DistributionCalculator.jsl` | Cols > New Column > Formula |
+| strength | shades the region on a graph; `X > q` is direct, so no "1 −" step | shows the arithmetic; any precision |
+| weakness | NO equality option (see below) | placeholder row; typed argument order |
+
+**ch3** uses the Distribution PLATFORM (not the calculator) — descriptive
+statistics of real data. **ch5.2–5.4** ship BOTH methods behind a
+Calculator/Formula toggle so students and instructors can choose.
+**ch5.1** uses the platform: the calculator only knows NAMED distributions and
+cannot take an arbitrary user-supplied pmf.
+
+**The calculator has no P(X = x).** Its four regions are `X <= q`, `X > q`,
+`q1 < X <= q2`, `X <= q1 OR X > q2` — confirmed at line 380 of its source, not
+by clicking. An equality is reached as `q1 = x−1, q2 = x`, so a student
+answering "exactly 6" types 5 and 6, and the panel must say why. For **x = 0**
+use `X <= 0` instead: `q1 = −1` is ugly and may be rejected outright.
+
+## Driving the calculator: Eval(Parse(...)), never Include()
+
+`Include()` runs the calculator in its OWN `Here` namespace, so its handlers are
+unreachable and `Combo Box << Set(i,1)` changes only the visible label — the
+readout silently stays on the previous distribution. Load the source TEXT and
+evaluate it in YOUR script instead, which makes every internal callable. The
+file on disk is never modified:
+
+```jsl
+CALC = Convert File Path( "$SAMPLE_SCRIPTS/InteractiveDemos/DistributionCalculator.jsl", absolute );
+Eval( Parse( Load Text File( CALC ) ) );
+```
+
+**Sequencing is not optional.** Derived from the source; getting it wrong
+produces plausible wrong numbers, not errors:
+
+1. `Distribution#` and `parmVal[d]`, THEN `changeDist`. `changeDist` rebuilds the
+   parameter panel FROM `parmVal` — set it after and the boxes show DEFAULTS
+   beside a correct answer. A capture like that is worse than no capture.
+2. `changeProbOpts#` contains **`ProbOpts# = 1;`** — it hard-resets the region.
+   Set `ProbOpts#` AFTER calling it, never before.
+3. `changeinputs#` branches on `ProbOpts# < 3` for one input box or two, so the
+   region must already be set when it runs.
+
+Getting (2) wrong made Poisson pmf return P(X<=5)=0.7851 and hypergeometric
+complement return 1−0.2412=0.7588. Both are plausible probabilities and both
+screenshot perfectly. **Never judge a calculator capture by looking at it** —
+compute and compare in the same script.
+
+## Corrected SS is sigma-squared when the weights are probabilities
+
+ch5.1 asks for E(X) and sigma of a discrete random variable. Put the outcomes in
+`Y, Columns` and the probabilities in `Freq` — **as probabilities**, not scaled.
+Then:
+
+* `Mean` is E(X), because Freq weights each outcome by its probability;
+* `N` reads **1**, so `Std Dev`, `Std Err Mean` and the confidence limits come
+  back **blank** — correct, since those divide by N−1 = 0. Say so; do not
+  engineer around it;
+* `Corrected SS` = Σf(x−μ)², which with N = 1 **IS sigma-squared**.
+  Investment Plan B: 745036, so sigma = 863.1547.
+
+Two earlier versions of that panel were worse and both shipped: multiplying s²
+by **99/100**, and scaling the probabilities by 100 to force `Std Dev` to
+compute. Both are the same species of undocumented fudge as the
+`sqrt((n−1)/n)` removed from 3.2.3. The general rule holds in both chapters:
+**when JMP lacks a statistic, reach for another statistic it DOES document
+rather than inventing a conversion.**
+
+## Rounding ties
+
+BEG's `build_ch5_otech.py` carries a ROUNDING GUARD requiring half-UP. JMP
+rounds **half-to-even** at the displayed precision. They differ only on an exact
+tie: 5.2.6 is P(X>2) for Binomial(6, 0.5) = **0.65625** exactly, which JMP shows
+as 0.6562 and the textbook as 0.6563. Same number. Report the difference in the
+panel — do not adjust either side to hide it.
+
 ## After the run
 
 1. **Read the Log.** Count `saved` lines against expected: one output per example, plus

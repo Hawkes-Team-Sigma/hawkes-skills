@@ -15060,17 +15060,20 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "Assign the probabilities to the Freq (frequency) role — the mean is unaffected by the weighting scale, so E(X) reads straight off.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_1_3_dialog",
+      "ex_5_1_3_output"
+     ],
+     "lead": "Put the probabilities in the Freq role and the Mean is E(X) — Freq weights each outcome by its probability, which is exactly the definition.",
      "steps": [
-      "Enter the outcomes in one column and, in a second column f , the probabilities as whole numbers out of 100: 30, 10, 20, 20, 20 .",
+      "Enter the outcomes in one column and the probabilities in a second column f : 0.3, 0.1, 0.2, 0.2, 0.2 .",
       "Choose Analyze › Distribution , assign the outcomes to Y, Columns and f to Freq , then click OK .",
       "Read the Mean in Summary Statistics — it is E(X) = 322."
      ],
      "syntax": [
       "f",
-      "30, 10, 20, 20, 20",
+      "0.3, 0.1, 0.2, 0.2, 0.2",
       "f"
      ],
      "result": "Result: E(X) ≈ 322",
@@ -15317,21 +15320,24 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "Distribution reports the sample standard deviation, so JMP’s Summary Statistics needs one correction before it answers this question.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_1_4_dialog",
+      "ex_5_1_4_output"
+     ],
+     "lead": "With the probabilities in Freq , N = 1 and Corrected SS — Σ f (x − μ)² — is σ². No conversion, and nothing to rescale.",
      "steps": [
-      "Enter the outcomes in one column and the probabilities as whole numbers out of 100 in a column f : 30, 10, 20, 20, 20 .",
-      "Choose Analyze › Distribution ; Y, Columns = outcomes, Freq = f .",
-      "Summary Statistics reports Std Dev ≈ 867.5. That is the sample standard deviation — it divides by n −1. A probability distribution divides by N , so it is not the value this example wants.",
-      "Convert it. Summary Statistics does not list Variance by default — tick it from the red-triangle menu ( Display Options › More Moments ) and use the full-precision s ² rather than squaring the rounded Std Dev , which loses about 5 from the variance. Multiply that s ² by 99/100 to swap the n −1 denominator for n : σ² = 745036, and σ = √745036 ≈ 863.15.",
-      "Or skip the conversion entirely: Cols › New Columns with a formula for Σ(x−μ)²·P(x) gives σ² directly."
+      "Enter the outcomes in one column and the probabilities in a second column f : 0.3, 0.1, 0.2, 0.2, 0.2 .",
+      "Choose Analyze › Distribution , assign the outcomes to Y, Columns and f to Freq , then click OK .",
+      "On the Summary Statistics red triangle choose Customize Summary Statistics and tick Corrected SS and N .",
+      "N reads 1 — the probabilities sum to 1 — so Std Dev , Std Err Mean and the confidence limits come back blank. That is correct: those divide by N −1, which is zero here.",
+      "Read Corrected SS = 745036. Since N = 1, that is σ² itself.",
+      "Then σ = √745036 ≈ 863.15."
      ],
      "syntax": [
       "f",
-      "30, 10, 20, 20, 20",
-      "f",
-      "99/100"
+      "0.3, 0.1, 0.2, 0.2, 0.2",
+      "f"
      ],
      "result": "Result: σ² ≈ 745036, σ ≈ 863.15",
      "values": [
@@ -15562,22 +15568,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_2_2_calc",
+      "ex_5_2_2_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Binomial and enter P(Success) 0.5 and N 10.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 with Value 1 5 and Value 2 6 — there is no “equals” option, and this half-open interval contains only x = 6.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Binomial Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Binomial Probability .",
       "Fill the arguments in JMP’s order: the probability of success 0.5 , then the number of trials 10 , then 6 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Binomial Probability",
-      "p",
-      "Binomial Probability",
-      "Binomial Distribution"
+      "p"
      ],
      "result": "Result: P(X = 6) ≈ 0.2051",
      "values": [
@@ -15809,22 +15823,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_2_3_calc",
+      "ex_5_2_3_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Binomial and enter P(Success) 0.5 and N 10.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 with Value 1 7 and Value 2 8 — there is no “equals” option, and this half-open interval contains only x = 8.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Binomial Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Binomial Probability .",
       "Fill the arguments in JMP’s order: the probability of success 0.5 , then the number of trials 10 , then 8 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Binomial Probability",
-      "p",
-      "Binomial Probability",
-      "Binomial Distribution"
+      "p"
      ],
      "result": "Result: P(X = 8) ≈ 0.0439",
      "values": [
@@ -16056,22 +16078,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_2_4_calc",
+      "ex_5_2_4_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Binomial and enter P(Success) 0.1 and N 15.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 with Value 1 1 and Value 2 2 — there is no “equals” option, and this half-open interval contains only x = 2.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Binomial Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Binomial Probability .",
       "Fill the arguments in JMP’s order: the probability of success 0.1 , then the number of trials 15 , then 2 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Binomial Probability",
-      "p",
-      "Binomial Probability",
-      "Binomial Distribution"
+      "p"
      ],
      "result": "Result: P(X = 2) ≈ 0.2669",
      "values": [
@@ -16309,22 +16339,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_2_5_calc",
+      "ex_5_2_5_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Binomial and enter P(Success) 0.1 and N 12.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q with Value 2.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Binomial Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Binomial Distribution .",
       "Fill the arguments in JMP’s order: the probability of success 0.1 , then the number of trials 12 , then 2 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Binomial Distribution",
-      "p",
-      "Binomial Probability",
-      "Binomial Distribution"
+      "p"
      ],
      "result": "Result: P(X ≤ 2) ≈ 0.8891",
      "values": [
@@ -16564,28 +16602,39 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_2_6_calc",
+      "ex_5_2_6_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Binomial and enter P(Success) 0.5 and N 6.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X > q with Value 2 — a direct option, so nothing is subtracted from 1.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Binomial Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Binomial Distribution .",
       "Fill the arguments in JMP’s order: the probability of success 0.5 , then the number of trials 6 , then 2 .",
-      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Binomial Distribution(0.5, 6, 2) .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Binomial Distribution(0.5, 6, 2) . (Method 1 needs no such step.)",
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Binomial Distribution",
       "1 - Binomial Distribution(0.5, 6, 2)",
-      "p",
-      "Binomial Probability",
-      "Binomial Distribution"
+      "p"
      ],
-     "result": "Result: P(X > 2) ≈ 0.6563",
+     "result": "Result: P(X > 2) ≈ 0.6563. The exact value is 0.65625, a tie at the fourth decimal: the Distribution Calculator displays 0.6562 (rounding half to even) where the textbook rounds half up to 0.6563 . Same number, different convention.",
      "values": [
       "2",
+      "0.6563",
+      "0.65625",
+      "0.6562",
       "0.6563"
      ],
      "verified": false,
@@ -16821,24 +16870,32 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the binomial distribution built in: Binomial Probability gives P(X = x) and Binomial Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_2_7_calc",
+      "ex_5_2_7_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Binomial and enter P(Success) 0.2 and N 8.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X > q with Value 3 — a direct option, so nothing is subtracted from 1.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Binomial Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Binomial Distribution .",
       "Fill the arguments in JMP’s order: the probability of success 0.2 , then the number of trials 8 , then 3 .",
-      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Binomial Distribution(0.2, 8, 3) .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Binomial Distribution(0.2, 8, 3) . (Method 1 needs no such step.)",
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Binomial Distribution",
       "1 - Binomial Distribution(0.2, 8, 3)",
-      "p",
-      "Binomial Probability",
-      "Binomial Distribution"
+      "p"
      ],
      "result": "Result: P(X ≥ 4) ≈ 0.0563",
      "values": [
@@ -17069,22 +17126,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_3_1_calc",
+      "ex_5_3_1_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Poisson and enter Mean 4.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 with Value 1 5 and Value 2 6 — there is no “equals” option, and this half-open interval contains only x = 6.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Poisson Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Poisson Probability .",
       "Fill the arguments in JMP’s order: the mean λ 4 , then 6 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Poisson Probability",
-      "p",
-      "Poisson Probability",
-      "Poisson Distribution"
+      "p"
      ],
      "result": "Result: P(X = 6) ≈ 0.1042",
      "values": [
@@ -17315,22 +17380,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_3_2_calc",
+      "ex_5_3_2_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Poisson and enter Mean 1.5.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q with Value 0 — the calculator has no “equals” option, and for x = 0 this is exactly P(X = 0) because the distribution starts at zero.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Poisson Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Poisson Probability .",
       "Fill the arguments in JMP’s order: the mean λ 1.5 , then 0 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Poisson Probability",
-      "p",
-      "Poisson Probability",
-      "Poisson Distribution"
+      "p"
      ],
      "result": "Result: P(X = 0) ≈ 0.2231",
      "values": [
@@ -17561,22 +17634,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_3_3_calc",
+      "ex_5_3_3_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Poisson and enter Mean 3.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 with Value 1 0 and Value 2 1 — there is no “equals” option, and this half-open interval contains only x = 1.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Poisson Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Poisson Probability .",
       "Fill the arguments in JMP’s order: the mean λ 3 , then 1 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Poisson Probability",
-      "p",
-      "Poisson Probability",
-      "Poisson Distribution"
+      "p"
      ],
      "result": "Result: P(X = 1) ≈ 0.1494",
      "values": [
@@ -17807,22 +17888,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_3_4_calc",
+      "ex_5_3_4_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Poisson and enter Mean 2.7.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q with Value 0 — the calculator has no “equals” option, and for x = 0 this is exactly P(X = 0) because the distribution starts at zero.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Poisson Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Poisson Probability .",
       "Fill the arguments in JMP’s order: the mean λ 2.7 , then 0 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Poisson Probability",
-      "p",
-      "Poisson Probability",
-      "Poisson Distribution"
+      "p"
      ],
      "result": "Result: P(X = 0) ≈ 0.0672",
      "values": [
@@ -18059,22 +18148,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_3_5_calc",
+      "ex_5_3_5_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Poisson and enter Mean 2.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q with Value 3.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Poisson Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Poisson Distribution .",
       "Fill the arguments in JMP’s order: the mean λ 2 , then 3 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Poisson Distribution",
-      "p",
-      "Poisson Probability",
-      "Poisson Distribution"
+      "p"
      ],
      "result": "Result: P(X ≤ 3) ≈ 0.8571",
      "values": [
@@ -18313,24 +18410,32 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_3_6_calc",
+      "ex_5_3_6_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Poisson and enter Mean 30.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X > q with Value 35 — a direct option, so nothing is subtracted from 1.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Poisson Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Poisson Distribution .",
       "Fill the arguments in JMP’s order: the mean λ 30 , then 35 .",
-      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Poisson Distribution(30, 35) .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Poisson Distribution(30, 35) . (Method 1 needs no such step.)",
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Poisson Distribution",
       "1 - Poisson Distribution(30, 35)",
-      "p",
-      "Poisson Probability",
-      "Poisson Distribution"
+      "p"
      ],
      "result": "Result: P(X > 35) ≈ 0.1574",
      "values": [
@@ -18567,22 +18672,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the Poisson distribution built in: Poisson Probability gives P(X = x) and Poisson Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_3_7_calc",
+      "ex_5_3_7_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Poisson and enter Mean 20.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q with Value 9.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Poisson Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Poisson Distribution .",
       "Fill the arguments in JMP’s order: the mean λ 20 , then 9 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Poisson Distribution",
-      "p",
-      "Poisson Probability",
-      "Poisson Distribution"
+      "p"
      ],
      "result": "Result: P(X < 10) ≈ 0.0050",
      "values": [
@@ -18797,22 +18910,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_4_2_calc",
+      "ex_5_4_2_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Hypergeometric and enter Population Size 20, Number of Items 10 and Sample Size 3.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 with Value 1 2 and Value 2 3 — there is no “equals” option, and this half-open interval contains only x = 3.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Hypergeometric Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Hypergeometric Probability .",
       "Fill the arguments in JMP’s order: the population size 20 , then the number of successes in the population 10 , then the sample size 3 , then 3 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Hypergeometric Probability",
-      "p",
-      "Hypergeometric Probability",
-      "Hypergeometric Distribution"
+      "p"
      ],
      "result": "Result: P(X = 3) ≈ 0.1053",
      "values": [
@@ -19027,22 +19148,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_4_3_calc",
+      "ex_5_4_3_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Hypergeometric and enter Population Size 16, Number of Items 7 and Sample Size 5.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 with Value 1 2 and Value 2 3 — there is no “equals” option, and this half-open interval contains only x = 3.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Hypergeometric Probability .",
+      "In the formula editor pick the Discrete Probability function group and choose Hypergeometric Probability .",
       "Fill the arguments in JMP’s order: the population size 16 , then the number of successes in the population 7 , then the sample size 5 , then 3 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Hypergeometric Probability",
-      "p",
-      "Hypergeometric Probability",
-      "Hypergeometric Distribution"
+      "p"
      ],
      "result": "Result: P(X = 3) ≈ 0.2885",
      "values": [
@@ -19265,22 +19394,30 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_4_4_calc",
+      "ex_5_4_4_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Hypergeometric and enter Population Size 25, Number of Items 3 and Sample Size 5.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q with Value 1.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Hypergeometric Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Hypergeometric Distribution .",
       "Fill the arguments in JMP’s order: the population size 25 , then the number of successes in the population 3 , then the sample size 5 , then 1 .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Hypergeometric Distribution",
-      "p",
-      "Hypergeometric Probability",
-      "Hypergeometric Distribution"
+      "p"
      ],
      "result": "Result: P(X < 2) ≈ 0.9087",
      "values": [
@@ -19505,24 +19642,32 @@
      "label": "JMP",
      "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "lead": "JMP’s formula editor has the hypergeometric distribution built in: Hypergeometric Probability gives P(X = x) and Hypergeometric Distribution gives the cumulative P(X ≤ x). A formula column needs at least one row, so the table below has a single placeholder row; its contents are not used.",
+     "evidence": "screenshot",
+     "captures": [
+      "ex_5_4_5_calc",
+      "ex_5_4_5_formula"
+     ],
+     "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
      "steps": [
-      "In a new data table, type any value in row 1 of Column 1 (it is only a placeholder so the table has a row).",
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Set Distribution to Hypergeometric and enter Population Size 17, Number of Items 8 and Sample Size 4.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X > q with Value 2 — a direct option, so nothing is subtracted from 1.",
+      "Read Probability beneath the options; the graph shades the region you chose.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "In the formula editor pick the Probability function group and choose Hypergeometric Distribution .",
+      "In the formula editor pick the Discrete Probability function group and choose Hypergeometric Distribution .",
       "Fill the arguments in JMP’s order: the population size 17 , then the number of successes in the population 8 , then the sample size 4 , then 2 .",
-      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Hypergeometric Distribution(17, 8, 4, 2) .",
-      "Click OK twice and read p in the data table (widen the column or raise its decimal places to see the full value)."
+      "This is a “greater than” probability, so subtract from 1: make the formula 1 - Hypergeometric Distribution(17, 8, 4, 2) . (Method 1 needs no such step.)",
+      "Click OK twice and read p in the data table."
      ],
      "syntax": [
       "p",
       "Hypergeometric Distribution",
       "1 - Hypergeometric Distribution(17, 8, 4, 2)",
-      "p",
-      "Hypergeometric Probability",
-      "Hypergeometric Distribution"
+      "p"
      ],
      "result": "Result: P(X ≥ 3) ≈ 0.2412",
      "values": [
