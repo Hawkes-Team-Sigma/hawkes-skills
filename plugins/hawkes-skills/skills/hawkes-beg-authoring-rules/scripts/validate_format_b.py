@@ -558,11 +558,13 @@ def check_house_conventions(data, errors, warnings):
         # and self-centres. Wrapping it in a styling div is styling a qml_*
         # element, and 6.2.CQ1_elite -- the only native QGraph in BEG4 --
         # rendered with its tags stripped while wrapped that way.
-        if QML_MARKUP.search(text) and re.search(
-                r'<div[^>]*style="[^"]*text-align[^"]*"[^>]*>\s*<p class="qml_', text):
-            errors.append(f"{label}: a qml_ element is wrapped in a styling div "
-                          f"— platform markup stays untouched (§4b). The "
-                          f"qml_graph <p> self-centres; drop the wrapper.")
+        if QML_MARKUP.search(text):
+            warnings.append(
+                f"{label}: contains native QGraph markup (qml_/<graph>). The "
+                f"Collector does not round-trip graphs yet, so this file is a "
+                f"LOSSY record of the live question — do not edit it to satisfy "
+                f"house rules and do not load it back into QB. Fix in QB and "
+                f"re-scrape once the Collector supports graphing.")
 
         # -- §7 bell-curve conventions --------------------------------------
         if any(has_axis_label(m.group(0))
