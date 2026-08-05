@@ -279,6 +279,14 @@ REFERENCE_TABLE = re.compile(
     r"<caption>[^<]*\b(?:standard normal|z-table|t-distribution|t table|"
     r"chi-square|critical value)\b", re.I)
 RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
+# A <td> holding MATHEMATICAL content that is not Expression-Builder MathML.
+# RAW_TD_NUM only caught bare numbers, so an inequality cell like
+# "<td>1.5 &lt; x &le; 2</td>" slipped through -- 6.1.CQ8 had 60 of them while
+# its probability column was already wrapped. A range is numbers, operators and
+# a variable: §2 applies to it exactly as much as to a bare number.
+RAW_TD_MATH = re.compile(
+    r'<td>(?![^<]*<math)([^<]*(?:&lt;|&gt;|&le;|&ge;|&plusmn;|[<>=\u2264\u2265])'
+    r'[^<]*\d[^<]*|[^<]*\d[^<]*(?:&lt;|&gt;|&le;|&ge;|[<>=\u2264\u2265])[^<]*)</td>')
 BTN_BELOW_DIVIDER = re.compile(
     r'</table>\s*(?:<br\s*/?>\s*)+(?:<(?:p|div)[^>]*>\s*)?'
     r'<button[^>]*data-clipboard-target')
@@ -438,6 +446,11 @@ def check_house_conventions(data, errors, warnings):
                 errors.append(f"{label}: data-table summary duplicates the "
                               f"<caption> — drop the summary attribute, or give "
                               f"it context the caption does not have")
+            if RAW_TD_MATH.search(tbl) and not is_reference:
+                errors.append(f"{label}: a data-table <td> holds a mathematical "
+                              f"expression as plain text — wrap it in Expression "
+                              f"Builder MathML (numbers <mn>, operators <mo>, "
+                              f"variables <mi>), not just the numeric cells")
             if RAW_TD_NUM.search(tbl) and not is_reference:
                 errors.append(f"{label}: raw number in a data-table <td> — wrap "
                               f"it in Expression Builder MathML "
