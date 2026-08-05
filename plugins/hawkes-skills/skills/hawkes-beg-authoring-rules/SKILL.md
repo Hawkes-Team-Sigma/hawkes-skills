@@ -266,6 +266,22 @@ solid markers + ticks at key values. **No answer-giveaway labels** (don't print
 the percentage/area the student must find).
 
 ### 8. Content rules
+- **No unrequested emphasis — and ALL-CAPS counts** (QB editors, 2026-08-05).
+  `STANDARDS_LOG.md` bans italics and bolding unless the AC asks for them; the
+  same applies to **capitalising a word for stress** — `BOTH np and n(1 − p)`,
+  `the SMALLER of the two`, `makes it MORE skewed`. All-caps is emphasis by
+  another route, it is not in any rule, and a screen reader may spell it out
+  letter by letter. Carry the stress in the sentence instead: *"the fit is
+  better only when both … are large"*, *"whichever of the two is smaller"*.
+  **Do not propagate it** — an older question containing ALL-CAPS is not a
+  precedent, it is an unfixed finding.
+  - **The two sanctioned exceptions stay:** the bolded final answer at the end
+    of a Solution (`<strong>`), and the italic source line at the bottom of a
+    stem (`<em>`).
+  - **`<var>` is not emphasis** — it is required markup (§4c) that browsers
+    happen to render italic. Confirm the platform's own `<var>` styling before
+    rolling it through a lesson; if it renders as unwanted italics, raise it
+    rather than dropping the tag.
 - **Verify real data** against the cited source; values must match exactly.
   Source line italic (`<em>`) at the **bottom** of the stem.
 - **Balanced answer lengths & non-obvious correct answer** — the correct

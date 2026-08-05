@@ -33,12 +33,32 @@ The planning committee... Why or why not?<br />
 
 ### Top-level `explainError` (GEE)
 
-= filler. NEVER triggers because students always pick one of the choices.
+Rarely triggers — a student normally picks one of the choices, so the
+per-distractor EE above is what they see. **It is still authored in full.**
 
-Use a short safety-net string:
-```html
-<p>The answer you submitted is incorrect. Review your work and try again.</p>
+**It follows the SAME header standard as every other tutor field**
+(`hawkes-beg-authoring-rules` §1 and `references/TUTOR_HEADER_STANDARD.md`):
+
 ```
+You were asked to <the ACTUAL question><br />
+<full statement: scenario, every given, the table/graph><br />&nbsp;<SEP><body>
+```
+
+— "You were asked to …" naming the real task, then the **full statement**
+(scenario sentence, all givens, and the table/graph), then `<br />&nbsp;`, then
+the single `<br />\n<br />\n` divider, then the body.
+
+> **CORRECTED 2026-08-05.** This section previously said an MC GEE was "filler"
+> to be written as the one-line string
+> `<p>The answer you submitted is incorrect. Review your work and try again.</p>`.
+> **That is wrong and it cost a rebuild.** `validate_format_b.py` rejects that
+> string with two hard ERRORs — *"no Header/Body divider"* and *"Header must
+> start with 'You were asked to ...'"* — so an MC question written that way
+> cannot ship. The validator enforces the header standard for every GEE, MC
+> included. Rarely-seen is not the same as exempt: author the full header.
+
+The body keeps the old wrapper ("The answer you submitted is incorrect.") that
+the per-distractor EE drops — see the per-distractor rules above.
 
 ---
 
