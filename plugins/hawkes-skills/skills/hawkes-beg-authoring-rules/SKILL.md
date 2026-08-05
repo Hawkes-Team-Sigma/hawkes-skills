@@ -386,6 +386,30 @@ the percentage/area the student must find).
     rather than dropping the tag.
 - **Verify real data** against the cited source; values must match exactly.
   Source line italic (`<em>`) at the **bottom** of the stem.
+- **The source appears ONCE, in the stem — never repeated in a tutor**
+  (QB editors, 2026-08-05). It is already on screen in the question statement /
+  `questionHeader`, so the Hint, Solution, GEE and SBS must not carry it again.
+
+  This is the same principle as the Copy Data button (§4), and the same
+  exception to §1: a tutor header repeats the statement **and its graph or
+  table**, but **not** the citation and **not** the button. Repeat the content
+  the student needs to work with; drop the apparatus that belongs to the stem.
+
+  ```html
+  <!-- stem: the source belongs here, and only here -->
+  <table class="data-table" ...>…</table>
+  <div style="text-align:right"><button …>Copy Data</button></div><br />
+  <em>Source: CDC/NCHS — …</em>
+
+  <!-- tutor header: same table, no button, NO source line -->
+  <table class="data-table" ...>…</table><br />
+  <br />
+  Recall that …
+  ```
+
+  When removing one, take the break that preceded it too — otherwise a doubled
+  `<br />` is left behind. On a GEE, check the header still ends with
+  `<br />&nbsp;` afterwards (§1).
 - **Balanced answer lengths & non-obvious correct answer** — the correct
   answer (CA) and all distractors must be **about the same length** (within a
   few words); the CA must **never be the longest** or the most detailed. Do

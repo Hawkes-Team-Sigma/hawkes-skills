@@ -29,6 +29,13 @@ must:
    breaks so it all stays *above* the divider. Repeat the `<table>` but **not the
    "Copy Data" button** — that button lives only in the question statement /
    `questionHeader`.
+
+   **Nor the source line.** `<em>Source: …</em>` belongs to the stem only and is
+   already on screen; repeating it in the Hint, Solution, GEE or SBS is noise
+   (QB editors, 2026-08-05). Repeat the content the student works *with* — the
+   table, the graph, the numbers — and drop the apparatus that belongs to the
+   stem: the button and the citation. When you remove either, remove the break
+   in front of it as well, or a doubled `<br />` is left behind.
 3. **GEE only: end the restatement with `<br />&nbsp;`** before the divider. The
    non-breaking space renders an invisible blank line between the question and the
    explanation that follows — house formatting for every General Error

@@ -82,6 +82,8 @@ def has_axis_label(svg):
     return any(abs(float(x) - right) <= 20 for x in ITALIC_X.findall(svg))
 # §7: an unknown cutoff must be an italic x, never a question mark.
 QMARK_TICK = re.compile(r'<text\b[^>]*>\s*\?\s*</text>')
+# The italic citation at the bottom of a stem. Belongs there and nowhere else.
+SOURCE_LINE = re.compile(r'<em>\s*Source\s*:', re.I)
 # §4b: platform classes stay untouched. Used to exempt native QGraph markup
 # from the spacing rules, and to flag it being wrapped in a styling div.
 QML_MARKUP = re.compile(r'qml_[a-z_]+')
@@ -472,6 +474,16 @@ def check_house_conventions(data, errors, warnings):
             warnings.append(f"{label}: Copy Data button is not right-aligned — "
                             f'wrap it in <div style="text-align:right"> directly '
                             f"after </table>, then a <br /> (3.1.CQ6, Aug 2026)")
+        # -- the source line belongs to the stem only ------------------------
+        # It is already on screen in the statement / questionHeader. Same
+        # principle as the Copy Data button, and the same exception to the
+        # "tutor header repeats the statement" rule: repeat the content the
+        # student works WITH, drop the apparatus. (QB editors, 2026-08-05.)
+        if any(t in label for t in TUTOR_LABELS) and SOURCE_LINE.search(text):
+            errors.append(f"{label}: source line repeated in a TUTOR field — "
+                          f"the citation belongs to the question statement / "
+                          f"questionHeader only. Remove it (and the <br /> "
+                          f"before it).")
         if any(t in label for t in TUTOR_LABELS) and "Copy Data" in text:
             errors.append(f"{label}: Copy Data button in a TUTOR field — the "
                           f"button belongs only to the question statement / "
