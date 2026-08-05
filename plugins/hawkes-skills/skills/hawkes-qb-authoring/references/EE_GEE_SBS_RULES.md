@@ -33,28 +33,31 @@ The planning committee... Why or why not?<br />
 
 ### Top-level `explainError` (GEE)
 
-= filler. NEVER triggers because students always pick one of the choices, and
-each choice has its own EE.
+Rarely triggers -- students pick one of the choices, and each choice has its own
+EE. So the **BODY** is a one-sentence safety net rather than a full explanation.
+The **HEADER is unchanged** (SME-confirmed 2026-08-05):
 
-**One sentence. No header, no divider, no graph/table** (SME-confirmed
-2026-08-05):
-
-```html
-<p>The answer you submitted is incorrect. Review your work and try again.</p>
+```
+You were asked to …<full statement><br />&nbsp;<SEP>The answer you submitted is
+incorrect. Review your work and try again.
 ```
 
-> **This is the exception to the tutor-header standard, and it is deliberate.**
-> `hawkes-beg-authoring-rules` §1 and `TUTOR_HEADER_STANDARD.md` require every
-> tutor field to open "You were asked to …" with the full statement. That
-> applies to the Hint, the Solution, and an **FR** GEE. It does **not** apply to
-> an **MC** GEE, which no student ever sees — writing the full restatement there
-> is wasted work and was reverted once already (6.5.CQ6, Aug 2026).
+> **Do NOT ship the bare sentence on its own.** The writer splits a tutor field
+> on the FIRST `<br />\n<br />\n`:
 >
-> `validate_format_b.py` enforces exactly this split: on a step with
-> `answerType: "multipleChoice"` it now requires the one-sentence shape and
-> **errors** if the GEE carries the `You were asked to` header, a divider, or a
-> repeated graph/table. On any other answer type it still requires the full
-> header. Same for SBS sub-steps, per sub-step answer type.
+> ```js
+> const parts = qField.split(/<br\s*\/?>\s*\n\s*<br\s*\/?>\s*\n/);
+> let header = '', content = qField;
+> if (parts.length > 1) { header = parts[0].trim(); … }
+> ```
+>
+> With no divider `parts.length === 1`, so **`header` stays empty** and the
+> question ships with a blank GEE header — silently. This was shipped across
+> all of lesson 6.5 on 2026-08-05 and reverted the same day.
+>
+> `validate_format_b.py` applies the header standard to an MC GEE like any
+> other tutor field, and warns only if the BODY runs long. A free-response GEE
+> keeps both the header and a full body. Same per SBS sub-step.
 
 ---
 

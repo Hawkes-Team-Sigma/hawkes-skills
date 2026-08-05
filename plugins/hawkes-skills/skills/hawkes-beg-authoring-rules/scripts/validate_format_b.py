@@ -106,24 +106,24 @@ def check_tutor_standard(data, errors, warnings):
             errors.append(f"{label}: the graph/table must be IN the Header "
                           f"(after '{ASKED} ...'), not only in the body")
 
-    def check_gee_filler(label, value):
+    def check_gee_filler(label, value, stmt_has_visual):
         """A MULTIPLE-CHOICE step's GEE never triggers -- the student always
-        lands on the distractor's own EE -- so it is authored as a one-sentence
-        safety net and is EXEMPT from the header standard (SME, 2026-08-05).
-        Free-response steps are NOT exempt: there the GEE is the real EE and
-        keeps the full 'You were asked to' header."""
+        lands on the chosen distractor's own EE -- so its BODY is a single
+        safety-net sentence rather than a full explanation.
+
+        The HEADER still applies. The writer splits a tutor field on the FIRST
+        '<br />\n<br />\n'; with no divider the split yields parts.length == 1
+        and Header is left EMPTY (see the writer, patchPayload* -> writeScopeField).
+        A bare one-liner therefore ships a question whose GEE header is blank.
+        Shape: <You were asked to ... full statement><br />&nbsp;<SEP><one sentence>."""
         if not (isinstance(value, str) and value.strip()):
             return
-        if value.lstrip().startswith(ASKED):
-            errors.append(f"{label}: on a multiple-choice step the GEE is a "
-                          f"one-sentence safety net — it must NOT carry the "
-                          f"'{ASKED}' header (that is the FR shape)")
-        if DIVIDER.search(value):
-            errors.append(f"{label}: multiple-choice GEE must be a single "
-                          f"sentence with no Header/Body divider")
-        if has_visual(value):
-            errors.append(f"{label}: multiple-choice GEE must not repeat the "
-                          f"graph/table")
+        check_header_field(label, value, stmt_has_visual)
+        body = DIVIDER.split(value, 1)
+        body = body[1] if len(body) > 1 else ""
+        if len(re.sub(r"<[^>]+>", "", body).strip()) > 200:
+            warnings.append(f"{label}: a multiple-choice GEE body should be one "
+                            f"safety-net sentence -- it never triggers")
 
     def check_ee_field(label, value):
         if not (isinstance(value, str) and value.strip()):
@@ -151,7 +151,8 @@ def check_tutor_standard(data, errors, warnings):
 
         # explainError = GEE. Shape depends on the step's answer type.
         if step.get("answerType") == "multipleChoice":
-            check_gee_filler(f"steps[{si}].explainError", step.get("explainError"))
+            check_gee_filler(f"steps[{si}].explainError",
+                             step.get("explainError"), sv)
         else:
             check_header_field(f"steps[{si}].explainError",
                                step.get("explainError"), sv)
@@ -171,7 +172,7 @@ def check_tutor_standard(data, errors, warnings):
                                    ss.get(f), sv)
             if ss.get("answerType") == "multipleChoice":
                 check_gee_filler(f"steps[{si}].stepByStep[{ssi}].explainError",
-                                 ss.get("explainError"))
+                                 ss.get("explainError"), sv)
             else:
                 check_header_field(f"steps[{si}].stepByStep[{ssi}].explainError",
                                    ss.get("explainError"), sv)
@@ -387,10 +388,19 @@ def check_house_conventions(data, errors, warnings):
         if "font-style:italic" in text:
             errors.append(f"{label}: font-style:italic is banned (widget "
                           f"markers and cards are upright)")
-        # -- tech widget must ride with the technology link ---------------
-        if ".mp-" in text and "technology-table.html" not in text:
+        # -- the technology sentence: LINKED in the hint, PLAIN in the solution
+        # (QB editors, 2026-08-04). The solution's widget already holds the
+        # instructions, so a link there sends the student away from them.
+        if ".mp-" in text and "You may also use" not in text:
             warnings.append(f"{label}: 9-tool widget present but no "
-                            f"'You may also use technology' link sentence")
+                            f"'You may also use technology' sentence above it")
+        if label.endswith(".solution") and "technology-table.html" in text:
+            errors.append(f"{label}: the Solution's technology sentence is "
+                          f"PLAIN TEXT — the link belongs in the hint only")
+        if label.endswith(".hint") and "technology-table.html" in text and \
+                'target="_blank"' not in text and "target='_blank'" not in text:
+            errors.append(f"{label}: the technology link must open in a new tab "
+                          f'(target="_blank" rel="noopener")')
 
 
 def main():
