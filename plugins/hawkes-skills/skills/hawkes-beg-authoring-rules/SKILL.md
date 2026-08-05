@@ -27,6 +27,12 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   "You were asked to provide a numeric answer for the question shown." Restate the
   real task and the real information: *"You were asked to determine the median
   home price for the following data."* (3.1.CQ6 review, Aug 2026.)
+- **The connector is "for the following", not "given the following"**
+  (QB editors, 2026-08-05). Both read naturally, so the wrong one survives review
+  easily — but the house form is fixed:
+
+  ✅ "You were asked to determine the median home price **for the following** data."
+  ❌ "You were asked to determine the median home price **given the following** data."
 - **GEE header ends with `<br />&nbsp;`** — after the restatement, before the
   `<br />\n<br />\n` divider, so an invisible blank line separates the question
   from the explanation. House formatting; apply to every General Error Explanation.
@@ -68,7 +74,12 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   `expressions[]` entry referenced inline as `@Expression[N]`. No raw numeric
   HTML.
 - Variable columns hold **bare numbers only** (no `%`); add `%`, `=`, `( )` in
-  the expression `value` (escape `\%`).
+  the expression `value`.
+- **The percent sign is `\percent`, never `\%`** (QB editors, 2026-08-05). `\%` is
+  the LaTeX escape for a literal character; `\percent` is the Hawkes macro that
+  marks it as a unit — the same reasoning as `\unit{$}\invistimes` for currency
+  below. Write `\variable[VAR][C]\percent`, not `\variable[VAR][C]\%`. The
+  `mathml` side is unchanged (`<mo>%</mo>`).
 - Each entry: `id` (uuid4), `index` (= position = N), `value` (LaTeX, vars as
   `\variable[VAR][COL]`), `mathml` (vars as `@Variable.VAR[COL]` in `<mtext>`).
 - Center a standalone formula in `<div style="text-align:center">...</div>`.

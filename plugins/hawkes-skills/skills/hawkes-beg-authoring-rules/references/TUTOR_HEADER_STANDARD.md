@@ -20,6 +20,10 @@ must:
    `"You were asked to provide a numeric answer for the question shown."` is
    **banned** (3.1.CQ6 accessibility/QA review, Aug 2026); write
    `"You were asked to determine the <quantity> for the following <information>."`
+
+   **The connector is `for the following`, never `given the following`**
+   (QB editors, 2026-08-05). Both read naturally, which is exactly why the wrong
+   one slips through review — the house form is fixed.
 2. Then carry the **full question context the student needs — including any data
    table and any graph/image** — joined with single `<br />` or `<br /><br />`
    breaks so it all stays *above* the divider. Repeat the `<table>` but **not the

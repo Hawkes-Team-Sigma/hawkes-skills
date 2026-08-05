@@ -286,6 +286,63 @@ def check_textbox_size(data, errors):
         elif size not in TEXTBOX_SIZES:
             errors.append(f"steps[{si}]: metadata.TextBoxSize = {size!r} is not a "
                           f"dropdown value (Auto/{'/'.join(TEXTBOX_SIZES)})")
+
+
+# "Round your answer to two decimal places, if necessary." -> 2
+ROUND_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+               "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+ROUND_INSTR = re.compile(
+    r"round(?:ed|ing)?[^.<]{0,40}?to\s+(?:the\s+nearest\s+)?"
+    r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+decimal\s+place",
+    re.I)
+
+
+def check_decimal_accuracy(data, errors):
+    """The stem's rounding instruction IS metadata.DecimalAccuracy.
+
+    When a question tells the student "Round your answer to two decimal places",
+    grading at any other precision marks a correct answer wrong — the student did
+    exactly what was asked. The instruction outranks the recommend_dp() table.
+    (QB editors, 2026-08-05; see hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md)
+    """
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        atype = step.get("answerType") or data.get("answerType") or ""
+        if str(atype).lower() not in ("freeresponse", "fr"):
+            continue
+        # look in the step's own statement, then the shared question statement
+        blob = " ".join(str(step.get(k) or "") for k in
+                        ("questionStatement", "questionTemplate")) + " " + \
+               str(data.get("questionStatement") or "")
+        m = ROUND_INSTR.search(_strip_tags(blob))
+        if not m:
+            continue
+        tok = m.group(1).lower()
+        want = ROUND_WORDS.get(tok, tok if not tok.isdigit() else int(tok))
+        got = (step.get("metadata") or {}).get("DecimalAccuracy")
+        if got is None:
+            # The precision can also be carried per answer. Only report it
+            # missing when NEITHER level sets it -- otherwise the writer default
+            # (DecimalAccuracy "6", Tolerance "0") is what actually grades.
+            per_ans = [a.get("decimalAccuracy") for a in step.get("answers", []) or []
+                       if isinstance(a, dict) and str(a.get("credit")) == "100"]
+            if per_ans and all(x is not None for x in per_ans):
+                bad = [x for x in per_ans if str(x).strip() != str(want)]
+                if bad:
+                    errors.append(f"steps[{si}]: the question says round to {want} "
+                                  f"decimal places but the correct answer's "
+                                  f"decimalAccuracy is {bad[0]!r}")
+                continue
+            errors.append(f"steps[{si}]: the question says round to {want} decimal "
+                          f"places but metadata.DecimalAccuracy is unset — set it "
+                          f'to "{want}"')
+        elif str(got).strip() != str(want):
+            errors.append(f"steps[{si}]: the question says round to {want} decimal "
+                          f"places but metadata.DecimalAccuracy is {got!r} — grading "
+                          f"at a precision the student was not told about. Set it to "
+                          f'"{want}" and re-check distractor collisions at that '
+                          f"precision")
 # A formula/command the student reads or retypes: <code>, or the styled <span>s the
 # generators actually emit (class="mono"/"kbd", monospace font-family).
 CODE_BLOCK = re.compile(
@@ -487,6 +544,7 @@ def main():
             errors.append(f"missing required field: {field}")
 
     check_textbox_size(data, errors)
+    check_decimal_accuracy(data, errors)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

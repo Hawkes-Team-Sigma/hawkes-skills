@@ -20,6 +20,28 @@ less student-typing friction, but must still separate the answer from every dist
 The engine's `recommend_dp()` applies exactly this. Override only to break a collision
 (go up) or to match a textbook's stated precision.
 
+## The stem's rounding instruction OVERRIDES the table  (QB editors, 2026-08-05)
+
+When the question tells the student how to round — *"Round your answer to two decimal
+places, if necessary."* — that number **is** `DecimalAccuracy`. It is a promise to the
+student, not a suggestion, and it outranks the table above and `recommend_dp()`.
+
+> Stem says two decimal places → `metadata.DecimalAccuracy = "2"`.
+> Stem says four → `"4"`. No instruction → fall back to the table.
+
+Grading at a different precision than the stem asked for is the worst kind of defect:
+the student follows the instruction exactly and is still marked wrong. Set the
+`Tolerance` to half a ULP **at the stated precision** (`0.005` at 2 dp, `0.00005` at
+4 dp), then re-run the distractor-collision check — dropping precision widens the
+band, so a separation that held at 4 dp may fail at 2.
+
+If the stated precision genuinely cannot separate the correct answer from a
+distractor, change the **distractors** or the scenario numbers. Do not quietly grade
+at a precision the student was never told about.
+
+`validate_format_b.py` reads the rounding instruction out of the step's statement and
+reports a mismatch against `metadata.DecimalAccuracy` as an ERROR.
+
 ## The tolerance ladder
 
 Set the SMALLEST tolerance that accepts every legitimate route, then confirm it clears

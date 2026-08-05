@@ -51,7 +51,8 @@ Put the raw number in the variable set (no `%`, no surrounding math). Add the
 }
 ```
 
-- LaTeX `value` references variables as `\variable[VAR][COL]` (escape `%` as `\%`).
+- LaTeX `value` references variables as `\variable[VAR][COL]`. **A percent sign is
+  `\percent`, never `\%`** (QB editors, 2026-08-05).
 - `mathml` references variables as `@Variable.VAR[COL]` inside `<mtext>…</mtext>`.
 - `index` must equal the array position (0,1,2,…) and is the N in `@Expression[N]`.
 
@@ -59,9 +60,14 @@ Put the raw number in the variable set (no `%`, no surrounding math). Add the
 
 ```json
 { "id":"<uuid4>", "index":1,
-  "value":"\\variable[VAR][C]\\%",
+  "value":"\\variable[VAR][C]\\percent",
   "mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mtext>@Variable.VAR[C]</mtext><mo>%</mo></math>" }
 ```
+
+> **`\percent`, not `\%`** (QB editors, 2026-08-05). `\%` is the LaTeX escape for a
+> literal character; `\percent` is the Hawkes macro that marks it as a unit, the
+> same reasoning behind `\unit{$}\invistimes` for currency (§2). The `mathml`
+> side is unchanged — it stays `<mo>%</mo>`.
 
 Answer choice then reads:
 `About @Expression[1] of these scores are greater than @Expression[4].`
