@@ -286,6 +286,43 @@ are WARNINGS. Roman-numeral alt text and `<var>` wrapping are not machine-checka
 - `BR  = "<br />\n"` — keep-together break (hold graph/table inside the Header).
 - `SEP_PARA = "<br /><br />"` — paragraph break, never a divider.
 
+### 5b. Expression spacing — solutions must breathe  (author, 2026-08-05)
+
+A centred expression that butts straight against the text or the expression next
+to it renders as one tight block. Put a **`SEP_PARA` (`<br /><br />`)** at each of
+these four places:
+
+| | Where | Fix |
+|---|---|---|
+| **S0** | text runs into the expression below it | break **before** the div |
+| **S1** | two centred expressions stacked | break **between** them |
+| **S2** | the sentence after an expression starts right at `</div>` | break **after** the div |
+| **S3** | the "You may also use technology" sentence | **blank line before it** |
+
+```html
+<!-- crowded (6.5.CQ2, before) -->
+First find the mean and standard deviation:<br />
+<div style="text-align:center">@Expression[10]</div><div style="text-align:center">@Expression[11]</div>Apply the continuity correction:
+
+<!-- spaced -->
+First find the mean and standard deviation:<br />
+<div style="text-align:center">@Expression[10]</div><br /><br /><div style="text-align:center">@Expression[11]</div><br /><br />Apply the continuity correction:
+```
+
+> **The separator must be `<br /><br />` — NEVER `<br />\n<br />`.** The writer
+> splits a tutor field with
+> `qField.split(/<br\s*\/?>\s*\n\s*<br\s*\/?>\s*\n/)`, so a **newline between the
+> two breaks makes it a header divider**, not a paragraph break. Appending a
+> `<br />` after an existing `<br />\n` silently creates a second divider in the
+> field. When topping a gap up to a blank line, **replace the whole trailing break
+> run** with `<br /><br />` rather than appending to it. Capture divider counts
+> per tutor field before and after any spacing pass and confirm 0 changed.
+
+**S3 applies to BOTH placements of the technology sentence** (§4): the *plain*
+form above the widget in the Solution **and the *linked* form in the Hint**. The
+hint is the one that gets missed — the sentence is appended to the end of existing
+prose, so with no break it runs straight on from the last sentence.
+
 ### 6. UUIDs
 RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 `expressions[].id`, `visuals[].graphId`. Non-UUID -> 400.
@@ -294,6 +331,30 @@ RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 Gaussian path, **area-normalized heights** (wider = shorter). Dashed mean line,
 solid markers + ticks at key values. **No answer-giveaway labels** (don't print
 the percentage/area the student must find).
+
+- **No axis label.** Do **not** put an italic `x` at the end of the axis line
+  (the old `<text x="438" … font-style="italic">x</text>`). It carries no
+  information and collides with the cutoff tick. **The only italic `x` on a bell
+  curve is an unknown cutoff tick** on the axis. (Author, 2026-08-05; removed
+  from all 188 graphs in 6.3 and 6.4.)
+- **Mark an unknown cutoff with an italic `x`, never a `?`.** A question mark is
+  not a mathematical symbol and reads as punctuation:
+  `<text … font-weight="700" font-style="italic" …>x</text>`.
+- **Every `<svg>` needs an accessible name** — `role="img"` alone is an unnamed
+  graphic. Add an `aria-label` describing what the figure shows: the mean, the
+  marked boundaries, **which side is shaded**, and any cutoff markers. Derive it
+  from the SVG's own geometry (shaded-path extent vs. the boundary tick) rather
+  than writing it from the scenario — that is what keeps it right per iteration.
+  Say nothing the figure does not show, and give nothing away that the figure
+  withholds.
+
+  ```
+  Normal curve with a mean of 17.3 and an unknown cutoff x below the mean; the area to the left of x is shaded.
+  Two normal curves with the same mean of 500 but different spreads; a cutoff is marked on each: V1 on the narrower curve, V2 on the wider one.
+  ```
+
+  No HTML entities inside an `aria-label` — they are decoded by the parser and
+  read unpredictably. Plain punctuation only.
 
 ### 8. Content rules
 - **No unrequested emphasis — and ALL-CAPS counts** (QB editors, 2026-08-05).
@@ -389,6 +450,30 @@ Define, Investigate, Solve, Read, Organize, State, Use (when vague), Find (vague
 
 **Cognitive Type** = the tier of the most demanding verb. Do not bury the method
 in the objective; the objective is the learning target, not the worked steps.
+
+> **Check the objective bank before flagging an objective's wording.** Run
+> `hawkes-qb-objectives/scripts/match_objective.py` first. A string that looks
+> like it breaks the rules above may be an **approved bank entry whose tier
+> justifies it** — and the fix may be worse than the finding.
+>
+> Worked example (6.3.TB5, Aug 2026). The objective *"Calculate probabilities for
+> normal distributions using z‑scores given a real-life scenario"* was flagged
+> twice, wrongly, and both flags were withdrawn:
+> - It names its method — but it is **`CP-30-A-03`**, an approved entry, and
+>   naming the method is normal in the CP unit at **Application** tier, where the
+>   method *is* the target (`CP-30-A-01` "using tables", `CP-10-A-01` "using
+>   technology"). That is the carve-out this section already allows.
+> - Its "z‑scores" uses a **non-breaking hyphen (U+2011)** — which is the house
+>   norm, not a typo. 79 BEG4 objectives use it, and so does the bank itself
+>   (`CP-20-A-03`).
+> - The obvious "fix" — retagging it to the lesson's 8-question family objective
+>   `CP-30-R-04` — would have been a **mis-tag**: that one is Reasoning because it
+>   adds "and decide on an appropriate course of action", and TB5 has no decision
+>   step.
+>
+> Check usage too. If an objective is shared, changing it changes every question
+> carrying it; if it is unique, there is no ripple either way. Decide once,
+> knowing which.
 
 Examples (6.4 / 6.2):
 - "Compare percentile cutoffs across different standard deviations, and justify which is larger."

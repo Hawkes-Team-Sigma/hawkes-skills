@@ -50,6 +50,23 @@ DATA_DIV = re.compile(r'<div[^>]*text-align:\s*center[^>]*>\s*@(?:Expression|Var
 ASKED = "You were asked to"
 REDIRECT_TAIL = "try again."
 
+# -- §5b expression spacing -------------------------------------------------
+# A centred expression div: the body is nothing but an @Expression/@Variable ref.
+# Widget, table and figure divs are deliberately excluded.
+EXPR_DIV = re.compile(
+    r'<div style="text-align:center">\s*'
+    r'(?:@Expression\[\d+\]|@Variable\.\w+\[\w+\])\s*</div>')
+# Something that already supplies the gap, on either side of the div.
+BREAK_AHEAD = re.compile(r'\A\s*(?:<br\s*/?>|</?(?:p|div|ol|ul|table|h\d)\b)')
+BREAK_BEHIND = re.compile(r'(?:<br\s*/?>|</(?:p|div|ol|ul|table|h\d)>)\s*\Z')
+# Both placements of the sentence: PLAIN in the Solution, LINKED in the Hint.
+TECH_SENTENCE = re.compile(r'<p>You may also use (?:technology|<a\b)')
+# §7: the retired axis label -- an italic x at the far right of the axis line.
+AXIS_LABEL = re.compile(
+    r'<text x="4[3-9][0-9](?:\.\d+)?"[^>]*font-style="italic"[^>]*>x</text>')
+# §7: an unknown cutoff must be an italic x, never a question mark.
+QMARK_TICK = re.compile(r'<text\b[^>]*>\s*\?\s*</text>')
+
 
 def check_uuid(errors, label, val):
     if not (isinstance(val, str) and UUID_RE.match(val)):
@@ -214,7 +231,12 @@ def _iter_text_fields(data):
     for vi, v in enumerate(data.get("variables", []) or []):
         for ri, row in enumerate((v or {}).get("set", []) or []):
             for ci, cell in enumerate(row or []):
-                if isinstance(cell, str) and "<table" in cell:
+                # Tables AND figures. The bell curves are baked into variable
+                # columns and injected with @Variable.VAR[X]; before Aug 2026
+                # this only yielded "<table" cells, so every graph in the bank
+                # skipped the §7 and accessibility checks entirely — 104 unnamed
+                # SVGs in lesson 6.4 alone went unreported.
+                if isinstance(cell, str) and ("<table" in cell or "<svg" in cell):
                     yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
 
 
@@ -401,6 +423,51 @@ def check_house_conventions(data, errors, warnings):
                 'target="_blank"' not in text and "target='_blank'" not in text:
             errors.append(f"{label}: the technology link must open in a new tab "
                           f'(target="_blank" rel="noopener")')
+        # -- §5b expression spacing: solutions must breathe -----------------
+        # S0/S1/S2 -- a centred expression jammed against its neighbours.
+        for m in EXPR_DIV.finditer(text):
+            before, after = text[:m.start()], text[m.end():]
+            if before.strip() and not BREAK_BEHIND.search(before):
+                warnings.append(f"{label}: text runs straight into the centred "
+                                f"expression below it — put a <br /><br /> "
+                                f"before the <div> (§5b S0)")
+            # S1 is tested FIRST: a stacked centred div opens with "<div", which
+            # BREAK_AHEAD would otherwise accept as an existing block break —
+            # swallowing the very case this rule exists to catch.
+            if EXPR_DIV.match(after):
+                warnings.append(f"{label}: two centred expressions stacked with "
+                                f"nothing between them — put a <br /><br /> "
+                                f"between them (§5b S1)")
+            elif after and not BREAK_AHEAD.match(after):
+                warnings.append(f"{label}: centred expression jammed against the "
+                                f"text after it — put a <br /><br /> after the "
+                                f"</div> (§5b S2)")
+        # S3 -- a BLANK line (two breaks) before the technology sentence, in
+        # the Solution (plain form) and the Hint (linked form) alike.
+        t = TECH_SENTENCE.search(text)
+        if t and t.start() > 0:
+            run = re.search(r'(?:\s*<br\s*/?>)*\s*\Z', text[:t.start()]).group(0)
+            if len(re.findall(r'<br\s*/?>', run)) < 2:
+                warnings.append(f"{label}: no blank line before the "
+                                f"'You may also use technology' sentence — "
+                                f"replace the trailing break run with "
+                                f"<br /><br /> (§5b S3)")
+        # -- §7 bell-curve conventions --------------------------------------
+        if AXIS_LABEL.search(text):
+            warnings.append(f"{label}: bell curve still carries the retired "
+                            f"axis label (italic x at the end of the axis) — "
+                            f"remove it; the only italic x is a cutoff tick (§7)")
+        if QMARK_TICK.search(text):
+            warnings.append(f"{label}: an unknown cutoff is marked with '?' — "
+                            f"use an italic x instead (§7)")
+        for m in re.finditer(r"<svg\b[^>]*>", text):
+            if "aria-label" not in m.group(0):
+                continue
+            lab = re.search(r'aria-label="([^"]*)"', m.group(0))
+            if lab and re.search(r"&\w+;|&#\d+;", lab.group(1)):
+                warnings.append(f"{label}: HTML entity inside an svg aria-label "
+                                f"— use plain punctuation, entities read "
+                                f"unpredictably (§7)")
 
 
 def main():
