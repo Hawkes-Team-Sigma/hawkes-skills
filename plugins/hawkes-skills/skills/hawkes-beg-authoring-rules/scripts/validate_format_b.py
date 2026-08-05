@@ -61,9 +61,25 @@ BREAK_AHEAD = re.compile(r'\A\s*(?:<br\s*/?>|</?(?:p|div|ol|ul|table|h\d)\b)')
 BREAK_BEHIND = re.compile(r'(?:<br\s*/?>|</(?:p|div|ol|ul|table|h\d)>)\s*\Z')
 # Both placements of the sentence: PLAIN in the Solution, LINKED in the Hint.
 TECH_SENTENCE = re.compile(r'<p>You may also use (?:technology|<a\b)')
-# §7: the retired axis label -- an italic x at the far right of the axis line.
-AXIS_LABEL = re.compile(
-    r'<text x="4[3-9][0-9](?:\.\d+)?"[^>]*font-style="italic"[^>]*>x</text>')
+# §7: the retired axis label -- an italic x sitting at the RIGHT END of the axis
+# line. Its coordinate depends on the viewBox (460, 520 and 580 wide all occur),
+# so this is a geometry test, not a fixed x band: an earlier hardcoded "4xx"
+# pattern silently missed 6.1's RD1/RD2, whose labels sit at x=540 and x=530.
+ITALIC_X = re.compile(r'<text x="([\d.]+)"[^>]*font-style="italic"[^>]*>\s*x\s*</text>')
+H_LINE = re.compile(r'<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"')
+
+
+def has_axis_label(svg):
+    """True when an italic x sits within 20px of the axis line's right end.
+
+    An italic x anywhere else on the axis is a CUTOFF TICK, which is the one
+    use §7 still allows -- so distance from the axis end is what separates them.
+    """
+    ends = [float(c) for a, b, c, d in H_LINE.findall(svg) if abs(float(b) - float(d)) < 0.5]
+    if not ends:
+        return False
+    right = max(ends)
+    return any(abs(float(x) - right) <= 20 for x in ITALIC_X.findall(svg))
 # §7: an unknown cutoff must be an italic x, never a question mark.
 QMARK_TICK = re.compile(r'<text\b[^>]*>\s*\?\s*</text>')
 
@@ -151,7 +167,12 @@ def check_tutor_standard(data, errors, warnings):
         if has_visual(value):
             errors.append(f"{label}: per-distractor EE must not repeat the "
                           f"graph/table")
-        if not value.rstrip().endswith(REDIRECT_TAIL):
+        # The closing sentence is often baked into the variable column, so the
+        # field itself is just "@Variable.VAR[H]". The tail cannot be judged from
+        # here -- warning anyway produced 10 false positives across 6.1.
+        if re.search(r"@Variable\.\w+\[\w+\]\s*$", value.rstrip()):
+            pass
+        elif not value.rstrip().endswith(REDIRECT_TAIL):
             warnings.append(f"{label}: EE should end with '... {REDIRECT_TAIL}'")
 
     # In multiStepMixed the shared scenario/graph lives in questionHeader (shown
@@ -524,7 +545,8 @@ def check_house_conventions(data, errors, warnings):
                                 f"replace the trailing break run with "
                                 f"<br /><br /> (§5b S3)")
         # -- §7 bell-curve conventions --------------------------------------
-        if AXIS_LABEL.search(text):
+        if any(has_axis_label(m.group(0))
+               for m in re.finditer(r"<svg\b.*?</svg>", text, re.S)):
             warnings.append(f"{label}: bell curve still carries the retired "
                             f"axis label (italic x at the end of the axis) — "
                             f"remove it; the only italic x is a cutoff tick (§7)")
