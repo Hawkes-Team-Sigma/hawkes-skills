@@ -242,6 +242,15 @@ def _iter_text_fields(data):
 
 DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>',
                       re.S)
+# A REFERENCE table -- the standard normal / t / chi-square lookup a student
+# reads FROM, not question data they compute WITH. Its cells are published
+# constants, so the Expression-Builder rule does not apply: putting a z-table's
+# 10 cumulative probabilities through the builder would be meaningless. Newer
+# questions render these as class="zt" (which DT_BLOCK never matched); older
+# ones use class="data-table", which is why 6.2.CQ2 reported 16 false errors.
+REFERENCE_TABLE = re.compile(
+    r"<caption>[^<]*\b(?:standard normal|z-table|t-distribution|t table|"
+    r"chi-square|critical value)\b", re.I)
 RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
 BTN_BELOW_DIVIDER = re.compile(
     r'</table>\s*(?:<br\s*/?>\s*)+(?:<(?:p|div)[^>]*>\s*)?'
@@ -385,6 +394,11 @@ def check_house_conventions(data, errors, warnings):
         for m in DT_BLOCK.finditer(text):
             tbl = m.group(0)
             tag = tbl[:tbl.index(">") + 1]
+            # A published lookup table is reference data, not question data:
+            # the Expression-Builder rule below does not apply to its cells.
+            # Structure/accessibility rules still do, so only that check is
+            # skipped -- caption, scope and width are still enforced.
+            is_reference = bool(REFERENCE_TABLE.search(tbl))
             if TABLE_WIDTH.search(tag):
                 errors.append(f"{label}: data-table has a fixed width — remove "
                               f'style="width: ...;" / width="..."; tables resize '
@@ -397,7 +411,7 @@ def check_house_conventions(data, errors, warnings):
                 errors.append(f"{label}: data-table summary duplicates the "
                               f"<caption> — drop the summary attribute, or give "
                               f"it context the caption does not have")
-            if RAW_TD_NUM.search(tbl):
+            if RAW_TD_NUM.search(tbl) and not is_reference:
                 errors.append(f"{label}: raw number in a data-table <td> — wrap "
                               f"it in Expression Builder MathML "
                               f"(<td><math ...><mn>value</mn></math></td>)")
