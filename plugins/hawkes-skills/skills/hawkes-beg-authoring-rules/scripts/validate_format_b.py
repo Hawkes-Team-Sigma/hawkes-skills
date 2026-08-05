@@ -82,6 +82,12 @@ def has_axis_label(svg):
     return any(abs(float(x) - right) <= 20 for x in ITALIC_X.findall(svg))
 # §7: an unknown cutoff must be an italic x, never a question mark.
 QMARK_TICK = re.compile(r'<text\b[^>]*>\s*\?\s*</text>')
+# §4b: platform classes stay untouched. Used to exempt native QGraph markup
+# from the spacing rules, and to flag it being wrapped in a styling div.
+QML_MARKUP = re.compile(r'qml_[a-z_]+')
+QML_IN_DIV = re.compile(
+    r'<div[^>]*style="[^"]*(?:text-align|width|margin|padding)[^"]*"[^>]*>\s*'
+    r'(?:@Variable\.\w+\[\w+\]|<p class="qml_)', re.I)
 
 
 def check_uuid(errors, label, val):
@@ -517,7 +523,10 @@ def check_house_conventions(data, errors, warnings):
                           f'(target="_blank" rel="noopener")')
         # -- §5b expression spacing: solutions must breathe -----------------
         # S0/S1/S2 -- a centred expression jammed against its neighbours.
-        for m in EXPR_DIV.finditer(text):
+        # Platform markup is exempt (§4b "never style qml_*"): a qml_graph <p>
+        # self-centres and must not sit inside a styling div at all, so a
+        # spacing rule has no business reaching into one.
+        for m in (() if QML_MARKUP.search(text) else EXPR_DIV.finditer(text)):
             before, after = text[:m.start()], text[m.end():]
             if before.strip() and not BREAK_BEHIND.search(before):
                 warnings.append(f"{label}: text runs straight into the centred "
@@ -544,6 +553,17 @@ def check_house_conventions(data, errors, warnings):
                                 f"'You may also use technology' sentence — "
                                 f"replace the trailing break run with "
                                 f"<br /><br /> (§5b S3)")
+        # -- §4b platform markup stays untouched ----------------------------
+        # A qml_graph <p> already carries qml_align_center_vertical_horizontal
+        # and self-centres. Wrapping it in a styling div is styling a qml_*
+        # element, and 6.2.CQ1_elite -- the only native QGraph in BEG4 --
+        # rendered with its tags stripped while wrapped that way.
+        if QML_MARKUP.search(text) and re.search(
+                r'<div[^>]*style="[^"]*text-align[^"]*"[^>]*>\s*<p class="qml_', text):
+            errors.append(f"{label}: a qml_ element is wrapped in a styling div "
+                          f"— platform markup stays untouched (§4b). The "
+                          f"qml_graph <p> self-centres; drop the wrapper.")
+
         # -- §7 bell-curve conventions --------------------------------------
         if any(has_axis_label(m.group(0))
                for m in re.finditer(r"<svg\b.*?</svg>", text, re.S)):
