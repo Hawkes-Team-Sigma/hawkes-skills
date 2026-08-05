@@ -1,6 +1,6 @@
 {
  "generated": "2026-08-04",
- "build_dir": "/sessions/affectionate-amazing-einstein/mnt/dev/beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
+ "build_dir": "/sessions/relaxed-focused-bohr/mnt/dev/beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
  "builders": {
   "build_ch03_otech.py": {
    "chapter": "3",
@@ -4805,6 +4805,7 @@
      "tier": "A",
      "evidence": "screenshot",
      "captures": [
+      "ex_3_3_10_dialog",
       "ex_3_3_10_output"
      ],
      "lead": "Use a formula column for each standard score.",
@@ -15571,6 +15572,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_2_2_calc",
+      "ex_5_2_2_dialog",
       "ex_5_2_2_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -15826,6 +15828,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_2_3_calc",
+      "ex_5_2_3_dialog",
       "ex_5_2_3_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -16081,6 +16084,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_2_4_calc",
+      "ex_5_2_4_dialog",
       "ex_5_2_4_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -16342,6 +16346,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_2_5_calc",
+      "ex_5_2_5_dialog",
       "ex_5_2_5_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -16605,6 +16610,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_2_6_calc",
+      "ex_5_2_6_dialog",
       "ex_5_2_6_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -16629,13 +16635,13 @@
       "1 - Binomial Distribution(0.5, 6, 2)",
       "p"
      ],
-     "result": "Result: P(X > 2) ≈ 0.6563. The exact value is 0.65625, a tie at the fourth decimal: the Distribution Calculator displays 0.6562 (rounding half to even) where the textbook rounds half up to 0.6563 . Same number, different convention.",
+     "result": "Result: P(X > 2) ≈ 0.6563. The exact value is 0.65625 — a tie at the fourth decimal. The formula column keeps full precision and reads 0.656250 , matching the textbook. The calculator rounds its display to four places, half to even, and shows 0.6562 . Same number; only the displayed rounding differs.",
      "values": [
       "2",
       "0.6563",
       "0.65625",
-      "0.6562",
-      "0.6563"
+      "0.656250",
+      "0.6562"
      ],
      "verified": false,
      "media": []
@@ -16873,6 +16879,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_2_7_calc",
+      "ex_5_2_7_dialog",
       "ex_5_2_7_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same binomial functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -17129,6 +17136,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_3_1_calc",
+      "ex_5_3_1_dialog",
       "ex_5_3_1_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -17383,6 +17391,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_3_2_calc",
+      "ex_5_3_2_dialog",
       "ex_5_3_2_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -17637,6 +17646,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_3_3_calc",
+      "ex_5_3_3_dialog",
       "ex_5_3_3_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -17891,6 +17901,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_3_4_calc",
+      "ex_5_3_4_dialog",
       "ex_5_3_4_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -18151,6 +18162,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_3_5_calc",
+      "ex_5_3_5_dialog",
       "ex_5_3_5_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -18413,6 +18425,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_3_6_calc",
+      "ex_5_3_6_dialog",
       "ex_5_3_6_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -18675,6 +18688,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_3_7_calc",
+      "ex_5_3_7_dialog",
       "ex_5_3_7_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same Poisson functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -18913,6 +18927,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_4_2_calc",
+      "ex_5_4_2_dialog",
       "ex_5_4_2_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -19151,6 +19166,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_4_3_calc",
+      "ex_5_4_3_dialog",
       "ex_5_4_3_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -19397,6 +19413,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_4_4_calc",
+      "ex_5_4_4_dialog",
       "ex_5_4_4_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -19645,6 +19662,7 @@
      "evidence": "screenshot",
      "captures": [
       "ex_5_4_5_calc",
+      "ex_5_4_5_dialog",
       "ex_5_4_5_formula"
      ],
      "lead": "Two routes, and they cannot disagree — JMP’s Distribution Calculator is a wrapper around the same hypergeometric functions the formula column calls. Use whichever suits you: the calculator shades the region on a graph, the formula column shows the arithmetic.",
@@ -19893,11 +19911,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_2_10a_calc",
+      "ex_6_2_10a_dialog",
+      "ex_6_2_10a_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q and enter Value 1.45.",
+      "Read Probability beneath the options: 0.9265 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 1.45 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 0.92647 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 1.45 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(z < 1.45) ≈ 0.9265",
+     "values": [
+      "1.45",
+      "0.9265"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -20118,11 +20166,42 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_2_10b_calc",
+      "ex_6_2_10b_dialog",
+      "ex_6_2_10b_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X > q and enter Value -1.37.",
+      "X > q is a direct option — nothing is subtracted from 1.",
+      "Read Probability beneath the options: 0.9147 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter 1 - Normal Distribution( -1.37 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 0.91466 ."
+     ],
+     "syntax": [
+      "p",
+      "1 - Normal Distribution( -1.37 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(z ≥ -1.37) ≈ 0.9147",
+     "values": [
+      "-1.37",
+      "0.9147"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -20352,11 +20431,42 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_2_10c_calc",
+      "ex_6_2_10c_dialog",
+      "ex_6_2_10c_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 and enter Value 1 1.25 and Value 2 2.31.",
+      "Read Probability beneath the options: 0.0952 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 2.31 ) - Normal Distribution( 1.25 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 0.09521 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 2.31 ) - Normal Distribution( 1.25 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(1.25 < z < 2.31) ≈ 0.0952",
+     "values": [
+      "1.25",
+      "2.31",
+      "0.0952"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -20581,11 +20691,42 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_2_10d_calc",
+      "ex_6_2_10d_dialog",
+      "ex_6_2_10d_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q1 OR X > q2 and enter Value 1 -2.5 and Value 2 2.5.",
+      "Both tails are one option — no two-term sum to write.",
+      "Read Probability beneath the options: 0.0124 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( -2.5 ) + 1 - Normal Distribution( 2.5 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 0.01242 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( -2.5 ) + 1 - Normal Distribution( 2.5 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(z < -2.5 or z > 2.5) ≈ 0.0124",
+     "values": [
+      "2.5",
+      "0.0124"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -20803,11 +20944,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_2_10e_calc",
+      "ex_6_2_10e_dialog",
+      "ex_6_2_10e_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q and enter Value -4.01.",
+      "Read Probability : it prints <.0001 , and -4.01 is off the auto-scaled axis so nothing is shaded. Use Method 2 here.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( -4.01 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 0.00003 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( -4.01 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(z < -4.01) ≈ 0.00003",
+     "values": [
+      "-4.01",
+      "0.00003"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -21025,11 +21196,42 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_2_10f_calc",
+      "ex_6_2_10f_dialog",
+      "ex_6_2_10f_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q and enter Value 3.98.",
+      "Read Probability beneath the options: 1.0000 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 3.98 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 0.99997 .",
+      "Method 1 shows 1.0000 at four decimal places. The probability is 0.99997, not 1."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 3.98 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(z ≤ 3.98) ≈ 0.99997",
+     "values": [
+      "3.98",
+      "0.99997"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -21249,11 +21451,40 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_3_1_calc",
+      "ex_6_3_1_dialog",
+      "ex_6_3_1_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 250 and Std. Dev. 60.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q and enter Value 150.",
+      "Read Probability beneath the options: 0.0478 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 150, 250, 60 ) and click OK .",
+      "Read the value in the new column: 0.04779 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 150, 250, 60 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(X < 150) ≈ 0.0478",
+     "values": [
+      "150",
+      "0.0478"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -21476,11 +21707,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_3_2_calc",
+      "ex_6_3_2_dialog",
+      "ex_6_3_2_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 45 and Std. Dev. 2.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X > q and enter Value 40.",
+      "X > q is a direct option — nothing is subtracted from 1.",
+      "Read Probability beneath the options: 0.9938 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter 1 - Normal Distribution( 40, 45, 2 ) and click OK .",
+      "Read the value in the new column: 0.99379 ."
+     ],
+     "syntax": [
+      "p",
+      "1 - Normal Distribution( 40, 45, 2 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(X > 40) ≈ 0.9938",
+     "values": [
+      "40",
+      "0.9938"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -21712,11 +21973,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_3_3a_calc",
+      "ex_6_3_3a_dialog",
+      "ex_6_3_3a_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 98.6 and Std. Dev. 0.73.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 and enter Value 1 98 and Value 2 99.",
+      "Read Probability beneath the options: 0.5026 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 99, 98.6, 0.73 ) - Normal Distribution( 98, 98.6, 0.73 ) and click OK .",
+      "Read the value in the new column: 0.50257 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 99, 98.6, 0.73 ) - Normal Distribution( 98, 98.6, 0.73 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(98 < X < 99) ≈ 0.5026",
+     "values": [
+      "98",
+      "99",
+      "0.5026"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -21943,11 +22234,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_3_3b_calc",
+      "ex_6_3_3b_dialog",
+      "ex_6_3_3b_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 98.6 and Std. Dev. 0.73.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q1 OR X > q2 and enter Value 1 97 and Value 2 100.",
+      "Both tails are one option — no two-term sum to write.",
+      "Read Probability beneath the options: 0.0418 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 97, 98.6, 0.73 ) + 1 - Normal Distribution( 100, 98.6, 0.73 ) and click OK .",
+      "Read the value in the new column: 0.04177 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 97, 98.6, 0.73 ) + 1 - Normal Distribution( 100, 98.6, 0.73 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(X < 97 or X > 100) ≈ 0.0418",
+     "values": [
+      "100",
+      "0.0418"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -22173,11 +22494,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_3_3c_calc",
+      "ex_6_3_3c_dialog",
+      "ex_6_3_3c_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 98.6 and Std. Dev. 0.73.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q1 OR X > q2 and enter Value 1 97.6 and Value 2 99.6.",
+      "Both tails are one option — no two-term sum to write.",
+      "Read Probability beneath the options: 0.1707 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 97.6, 98.6, 0.73 ) + 1 - Normal Distribution( 99.6, 98.6, 0.73 ) and click OK .",
+      "Read the value in the new column: 0.17073 ."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 97.6, 98.6, 0.73 ) + 1 - Normal Distribution( 99.6, 98.6, 0.73 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(X < 97.6 or X > 99.6) ≈ 0.1707",
+     "values": [
+      "99.6",
+      "0.1707"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -22391,11 +22742,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_4_1_calc",
+      "ex_6_4_1_dialog",
+      "ex_6_4_1_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Quantile .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Select Input probability and calculate values .",
+      "Under Percentile Options choose Left tail probability and type 0.7357 in Probability .",
+      "Read Value beneath the options: 0.6301 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column z , then open Column Properties › Formula .",
+      "Enter Normal Quantile( 0.7357 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 0.63014 .",
+      "Three values, one answer: the table gives 0.63 , the calculator 0.6301 , the formula column 0.63014 . The book rounds; JMP returns the exact quantile."
+     ],
+     "syntax": [
+      "z",
+      "Normal Quantile( 0.7357 )",
+      "Normal Quantile"
+     ],
+     "result": "Result: z-value ≈ 0.63",
+     "values": [
+      "0.63"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -22614,11 +22995,42 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_4_2_calc",
+      "ex_6_4_2_dialog",
+      "ex_6_4_2_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Quantile .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Select Input probability and calculate values .",
+      "Under Percentile Options choose Left tail probability and type 0.9000 in Probability .",
+      "Read Value beneath the options: 1.2816 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column z , then open Column Properties › Formula .",
+      "Enter Normal Quantile( 0.9000 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 1.28155 .",
+      "Three values, one answer: the table gives 1.28 , the calculator 1.2816 , the formula column 1.28155 . The book rounds; JMP returns the exact quantile."
+     ],
+     "syntax": [
+      "z",
+      "Normal Quantile( 0.9000 )",
+      "Normal Quantile"
+     ],
+     "result": "Result: z (90th percentile) ≈ 1.28",
+     "values": [
+      "90",
+      "1.28"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -22832,11 +23244,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_4_3_calc",
+      "ex_6_4_3_dialog",
+      "ex_6_4_3_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Quantile .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Select Input probability and calculate values .",
+      "Under Percentile Options choose Left tail probability and type 0.9904 in Probability .",
+      "Read Value beneath the options: 2.3416 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column z , then open Column Properties › Formula .",
+      "Enter Normal Quantile( 0.9904 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: 2.34162 .",
+      "Three values, one answer: the table gives 2.34 , the calculator 2.3416 , the formula column 2.34162 . The book rounds; JMP returns the exact quantile."
+     ],
+     "syntax": [
+      "z",
+      "Normal Quantile( 0.9904 )",
+      "Normal Quantile"
+     ],
+     "result": "Result: z-value ≈ 2.34",
+     "values": [
+      "2.34"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -23049,11 +23491,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_4_4_calc",
+      "ex_6_4_4_dialog",
+      "ex_6_4_4_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Quantile .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Select Input probability and calculate values .",
+      "Under Percentile Options choose Left tail probability and type 0.05 in Probability .",
+      "Read Value beneath the options: -1.6449 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column z , then open Column Properties › Formula .",
+      "Enter Normal Quantile( 0.05 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: -1.64485 .",
+      "Three values, one answer: the table gives -1.64 , the calculator -1.6449 , the formula column -1.64485 . The book rounds; JMP returns the exact quantile."
+     ],
+     "syntax": [
+      "z",
+      "Normal Quantile( 0.05 )",
+      "Normal Quantile"
+     ],
+     "result": "Result: -z value ≈ -1.64",
+     "values": [
+      "-1.64"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -23266,11 +23738,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_4_5_calc",
+      "ex_6_4_5_dialog",
+      "ex_6_4_5_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Quantile .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 0 and Std. Dev. 1.",
+      "Select Input probability and calculate values .",
+      "Under Percentile Options choose Left tail probability and type 0.0808 in Probability .",
+      "Read Value beneath the options: -1.3997 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column z , then open Column Properties › Formula .",
+      "Enter Normal Quantile( 0.0808 ) and click OK .",
+      "The mean and standard deviation are optional, defaulting to 0 and 1.",
+      "Read the value in the new column: -1.39971 .",
+      "Three values, one answer: the table gives -1.40 , the calculator -1.3997 , the formula column -1.39971 . The book rounds; JMP returns the exact quantile."
+     ],
+     "syntax": [
+      "z",
+      "Normal Quantile( 0.0808 )",
+      "Normal Quantile"
+     ],
+     "result": "Result: -z value ≈ -1.40",
+     "values": [
+      "-1.40"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -23491,11 +23993,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_4_6_calc",
+      "ex_6_4_6_dialog",
+      "ex_6_4_6_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Quantile .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 189.1 and Std. Dev. 37.8.",
+      "Select Input probability and calculate values .",
+      "Under Percentile Options choose Left tail probability and type 0.6000 in Probability .",
+      "Read Value beneath the options: 198.6765 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column x , then open Column Properties › Formula .",
+      "Enter Normal Quantile( 0.6000, 189.1, 37.8 ) and click OK .",
+      "Read the value in the new column: 198.67652 .",
+      "Three values, one answer: the table gives 198.7 , the calculator 198.6765 , the formula column 198.67652 . The book rounds; JMP returns the exact quantile."
+     ],
+     "syntax": [
+      "x",
+      "Normal Quantile( 0.6000, 189.1, 37.8 )",
+      "Normal Quantile"
+     ],
+     "result": "Result: x value (60th pct) ≈ 198.7",
+     "values": [
+      "60",
+      "198.7"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -23717,11 +24249,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_4_7_calc",
+      "ex_6_4_7_dialog",
+      "ex_6_4_7_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Quantile .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 20 and Std. Dev. 1.2.",
+      "Select Input probability and calculate values .",
+      "Under Percentile Options choose Left tail probability and type 0.7500 in Probability .",
+      "Read Value beneath the options: 20.8094 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column x , then open Column Properties › Formula .",
+      "Enter Normal Quantile( 0.7500, 20, 1.2 ) and click OK .",
+      "Read the value in the new column: 20.80939 .",
+      "Three values, one answer: the table gives 20.8 , the calculator 20.8094 , the formula column 20.80939 . The book rounds; JMP returns the exact quantile."
+     ],
+     "syntax": [
+      "x",
+      "Normal Quantile( 0.7500, 20, 1.2 )",
+      "Normal Quantile"
+     ],
+     "result": "Result: x value (75th pct) ≈ 20.8",
+     "values": [
+      "75",
+      "20.8"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -23945,11 +24507,42 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_5_3_calc",
+      "ex_6_5_3_dialog",
+      "ex_6_5_3_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 100.8 and Std. Dev. 3.17.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X > q and enter Value 100.5.",
+      "X > q is a direct option — nothing is subtracted from 1.",
+      "Read Probability beneath the options: 0.5377 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter 1 - Normal Distribution( 100.5, 100.8, 3.17 ) and click OK .",
+      "Read the value in the new column: 0.53770 .",
+      "The ±0.5 continuity correction is already in the value you typed. JMP does not apply it."
+     ],
+     "syntax": [
+      "p",
+      "1 - Normal Distribution( 100.5, 100.8, 3.17 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(X > 100.5) ≈ 0.5377",
+     "values": [
+      "100.5",
+      "0.5377"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -24170,11 +24763,41 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_5_4_calc",
+      "ex_6_5_4_dialog",
+      "ex_6_5_4_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 37.5 and Std. Dev. 3.061862.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose X ≤ q and enter Value 25.5.",
+      "Read Probability : it prints <.0001 , and 25.5 is off the auto-scaled axis so nothing is shaded. Use Method 2 here.",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 25.5, 37.5, 3.061862 ) and click OK .",
+      "Read the value in the new column: 0.00004 .",
+      "The ±0.5 continuity correction is already in the value you typed. JMP does not apply it."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 25.5, 37.5, 3.061862 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(X < 25.5) ≈ 0.00004",
+     "values": [
+      "25.5",
+      "0.00004"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",
@@ -24407,11 +25030,42 @@
     },
     "jmp": {
      "label": "JMP",
-     "documented": false,
+     "documented": true,
      "tier": "A",
-     "evidence": "vendor-doc",
-     "captures": [],
-     "reason": "No operations in this view are available for JMP. Try another tool or section, or turn more tools back on."
+     "evidence": "screenshot",
+     "captures": [
+      "ex_6_5_5_calc",
+      "ex_6_5_5_dialog",
+      "ex_6_5_5_formula"
+     ],
+     "lead": "Two routes: the Distribution Calculator , which shades the region, and a formula column using Normal Distribution .",
+     "steps": [
+      "—— METHOD 1: Distribution Calculator ——",
+      "Choose Help › Sample Index , set Content Type to Tool and Tool Type to Teaching Modules , then open DistributionCalculator.jsl .",
+      "Leave Distribution on Normal and enter Mean 300 and Std. Dev. 8.660254.",
+      "Leave Input values and calculate probability selected.",
+      "Under Probability Options choose q1 < X ≤ q2 and enter Value 1 299.5 and Value 2 300.5.",
+      "Read Probability beneath the options: 0.0460 .",
+      "—— METHOD 2: formula column ——",
+      "In a new data table, type any value in row 1 of Column 1 (a placeholder so the table has a row).",
+      "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
+      "Enter Normal Distribution( 300.5, 300, 8.660254 ) - Normal Distribution( 299.5, 300, 8.660254 ) and click OK .",
+      "Read the value in the new column: 0.04604 .",
+      "The ±0.5 continuity correction is already in the value you typed. JMP does not apply it."
+     ],
+     "syntax": [
+      "p",
+      "Normal Distribution( 300.5, 300, 8.660254 ) - Normal Distribution( 299.5, 300, 8.660254 )",
+      "Normal Distribution"
+     ],
+     "result": "Result: P(299.5 < X < 300.5) ≈ 0.0460",
+     "values": [
+      "299.5",
+      "300.5",
+      "0.0460"
+     ],
+     "verified": false,
+     "media": []
     },
     "hk": {
      "label": "Hawkes",

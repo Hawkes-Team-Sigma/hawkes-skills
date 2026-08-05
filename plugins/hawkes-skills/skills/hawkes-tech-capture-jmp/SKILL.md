@@ -151,6 +151,22 @@ lacks a statistic, reach for another statistic it *does* document rather than in
 conversion. (SPSS *does* have a population procedure. JMP does not. Both were settled by
 looking, not reasoning.)
 
+### Every untested absence claim about JMP so far has been WRONG
+
+That rule has now been paid for four times. Three of the four claims were false:
+
+| claim | verdict |
+|---|---|
+| JMP has no population standard deviation | **true** — Corrected SS ÷ N is the documented route |
+| "No operations in this view are available for JMP" on all 21 ch6 examples | **false** — JMP does all four regions and the inverse, twice over |
+| JSL cannot open the Formula Editor pre-filled | **false** — `Set Selected` + `Main Menu( "Column Info" )` |
+| the Applets menu is missing | **false** |
+
+The pattern is always the same: something was accepted silently or looked absent, nobody
+put it in front of the tool, and the claim shipped to students as "not available".
+**Before writing that JMP cannot do something, open JMP.** If that is not possible in the
+moment, write "unverified" — never "unavailable".
+
 ## Report framing
 
 - **`Horizontal Layout( 1 )`** puts the graph beside the statistics. Without it a report
@@ -365,17 +381,82 @@ The promotion matters: at tier C the reconciler reports `PROVISIONAL` and never 
 tier A the same row becomes `DRIFT` and is actionable — which is how the Function Finder's
 missing JMP `syn` entry surfaced at all.
 
+## THE PRE-FILLED DIALOG: `Set Selected` + `Main Menu`, never `<< Column Info`
+
+Until 2026-08-04 this file said formula-column routes *had* no dialog shot, because
+`Cols ▸ New Column ▸ Formula` "cannot be opened pre-filled from JSL". **That was never
+tested, and it is false.** It cost 3.3.10, all 17 of ch5 and all 21 of ch6 their dialog
+shot.
+
+```jsl
+Column( dt, "p" ) << Set Selected( 1 );
+Main Menu( "Column Info" );          // the window IS enumerable and saveable
+```
+
+**Six plausible forms are accepted SILENTLY and open nothing**, including the two anyone
+reaches for first — `Column( dt, "p" ) << Column Info` and `<< Formula Editor`. They
+return without error. Only `Main Menu` fires the real menu command. `Main Menu( "New
+Columns" )` works the same way and gives the New Columns dialog.
+
+Use **Column Info**, not `Main Menu( "Formula" )`. The Formula Editor does open and does
+hold the right formula, but **the left third of its saved PNG is a black slab**. Column
+Info is the better picture anyway: it shows the whole setup — name, data type, modeling
+type, format, and Column Properties ▸ Formula with the formula in JMP's own notation —
+and its title bar reads `'p' in table '6.2.10c'`, so every shot self-identifies.
+
+Probe before believing any of this changed: `jmp_probe_formula_dialog.jsl` judges each
+candidate by a **window-list diff and whether a PNG lands**, never by whether the message
+returned.
+
+## Two things that make a run look successful when it is not
+
+- **Every route's `.bat` must name its OWN `.jsl`.** The generator hardcoded
+  `jmp_ch03.jsl`, so `Capture JMP Ch05`, `Ch5_1` and `Ch06` all silently re-ran chapter 3
+  — overwriting ch3's shots with identical ones and printing a Log full of
+  `saved (1 try)`. A perfect-looking run that produced nothing for the chapter on the tin.
+- **`SaveShot` must DELETE the target before saving.** It took `File Exists` as proof it
+  had just written the file, so on any RE-RUN a failed `Save Picture` found the previous
+  run's PNG and reported `saved`. It could not tell "written now" from "was already
+  there" — the one thing it exists to catch — and re-runs are routine.
+
+## Hash the output: the bug is two things sharing one picture
+
+The reason to hash captures is **not** corruption. It is that two examples which should
+differ come out byte-identical, and every one of them looks perfectly fine on screen.
+Three instances in one day:
+
+- ch3's launch dialogs were **4 distinct images across 17 examples**: 13 tables named
+  their column `"Data"`, and `Relaunch Analysis` photographs names and roles, never
+  values. Naming each column after its own quantity took it to 16.
+- the ch3 FF descriptive and box-plot sets shared a dataset, so their two launch-dialog
+  shots were identical — the same mistake, made again three hours later.
+- 5.1.3 / 5.1.4 legitimately share one dialog, because `jsl_for_disc` always names its
+  columns `Outcome` and `f`. Sometimes identical IS the truth; hashing tells you where to
+  look, not what the answer is.
+
+**A colon in a table name breaks `Window( ... )`.** `Window( "Descriptive Statistics: One
+Variable" )` does not resolve; `SaveShot` logs FAIL for that one file while the rest of
+the run writes fine. Keep table names short and punctuation-free.
+
 ## Known gaps
 
 - **`ff_snapshot` tracks step TEXT, not images.** A duplicated, swapped or broken step
   image passes the drift check silently. One such duplicate (Excel steps 11/12 of
   Descriptive Statistics: One Variable, the ToolPak result shown twice) was found by eye,
   not by the checker.
-- **No dialog shot for formula-column routes.** z-scores (3.3.10) reach their answer via
-  `Cols ▸ New Column ▸ Formula`, which JSL cannot open pre-filled. Those examples ship an
-  output shot only; the widget gates on the file and renders a single shot with no toggle,
-  which is correct. `build_ch<NN>_otech.py` promotes a lone `_output.png` into the plain
-  single-shot slot — without that the panel silently falls back to steps-only.
+- **THE FUNCTION FINDER AND THE OT WIDGET READ DIFFERENT IMAGE STORES.**
+
+      stat-tools/img/<tool>/      what the Function Finder renders
+      _build/<tool>_shots/        what the Other-Technologies widget renders
+
+  Nothing links them. Commit `9f24288` fixed the clipped R shots for the discrete random
+  variable in the OT store; the FF went on showing the superseded `weighted.mean(...)`
+  one-liner for five days, **next to its own step text telling the student to type
+  `mu <- sum(x*p)`**. A fix in a `*_shots` folder does NOT reach the Function Finder.
+  `sync_ff_images.py` records each tracked FF image's source hash so this shows up as
+  DRIFT; as of 2026-08-04 it reports 47 tracked and **388 untracked** hand-placed images.
+  JMP's are generated straight into `stat-tools/img/jmp` by `jmp_ff_steps.py`, so for JMP
+  the generator IS the link.
 
 ## Environment
 

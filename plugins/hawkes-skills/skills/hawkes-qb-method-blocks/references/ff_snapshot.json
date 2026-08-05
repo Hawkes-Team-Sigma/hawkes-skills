@@ -1,7 +1,7 @@
 {
  "generated": "2026-08-04",
- "source": "/sessions/affectionate-amazing-einstein/mnt/dev/beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "ddaa7dc26e0e04559952f56ec0e24bd903930fc99b28890a66023a6df050f142",
+ "source": "/sessions/relaxed-focused-bohr/mnt/dev/beg-evaluation/stat-tools/BEG_Function_Finder.html",
+ "sha256": "a8955c5eda71d5f92e4a47b30ab8458049acae38b6a8c9a1b3893627909c3919",
  "operation_count": 103,
  "operations": {
   "Random Samples": {
@@ -2172,27 +2172,27 @@
     "jmp": [
      {
       "t": "Enter the data into Column 1 of the worksheet.",
-      "img": null
+      "img": "img/jmp/descriptive_d1_table.png"
      },
      {
       "t": "Choose <b>Analyze, Distribution</b>.",
-      "img": null
+      "img": "img/jmp/descriptive_d2_dialog.png"
      },
      {
       "t": "Click <b>Column 1</b> in the <b>Select Columns</b> box and click <b>Y, Columns</b>. Click <b>OK</b>. To show more statistics, click the <b>Red Triangle</b> beside Summary Statistics, select <b>Customize Summary Statistics</b>, choose the statistics, and click <b>OK</b>.",
-      "img": "https://www2.hawkeslearning.com/Statistics/img/technology/JMP/Descriptive_Statistics_One_Variable_Step_3A_JMP.jpg"
+      "img": "img/jmp/descriptive_d3_default.png"
      },
      {
       "t": "<b>Mode:</b> tick <b>Mode</b> and <b>Show All Modes</b> together. Mode alone reports only the SMALLEST value when a column is multimodal; <b>Show All Modes</b> prints an <b>All Modes</b> table listing every mode with its count. When nothing repeats, Mode is blank and no table appears.",
-      "img": null
+      "img": "img/jmp/descriptive_d4_modes.png"
      },
      {
       "t": "<b>Population &sigma;:</b> JMP has no population standard deviation &mdash; <b>Std Dev</b> and <b>Variance</b> are both documented as the SAMPLE values. Tick <b>Corrected SS</b> (= &Sigma;(x &minus; x&#772;)&sup2;) and <b>N</b>, then &sigma; = &radic;(Corrected SS &divide; N).",
-      "img": null
+      "img": "img/jmp/descriptive_d5_popsd.png"
      },
      {
       "t": "Quartiles: read <b>25%</b>, <b>50%</b>, <b>75%</b> from the <b>Quantiles</b> report (0%/100% for min and max).",
-      "img": null
+      "img": "img/jmp/descriptive_d6_quantiles.png"
      }
     ]
    }
@@ -2404,15 +2404,19 @@
     "jmp": [
      {
       "t": "Enter the raw data into a column. A box plot needs the individual values &mdash; a five-number summary alone is not enough.",
-      "img": null
+      "img": "img/jmp/boxplot_b1_table.png"
      },
      {
       "t": "Choose <b>Analyze &rsaquo; Distribution</b>, assign the column to <b>Y, Columns</b>, and click <b>OK</b>.",
-      "img": null
+      "img": "img/jmp/boxplot_b2_dialog.png"
      },
      {
-      "t": "The box plot appears above the histogram. Use the red triangle beside the column name to toggle <b>Outlier Box Plot</b> &mdash; the default, whiskers reaching the furthest point within 1.5&middot;IQR, with points beyond drawn separately &mdash; and <b>Quantile Box Plot</b>, whose whiskers cover the full range of the data.",
-      "img": null
+      "t": "The box plot appears above the histogram. The default is the <b>Outlier Box Plot</b>: the whiskers reach the furthest point within 1.5&middot;IQR of the quartiles, and any point beyond that is drawn separately as a possible outlier.",
+      "img": "img/jmp/boxplot_b3_outlier.png"
+     },
+     {
+      "t": "Switch the red triangle beside the column name to <b>Quantile Box Plot</b> to see the other shape: its whiskers reach the minimum and maximum, so it covers the full range and never draws a point separately. Nothing is flagged as an outlier in this version.",
+      "img": "img/jmp/boxplot_b4_quantile.png"
      },
      {
       "t": "Or build it directly with <b>Graph &rsaquo; Graph Builder</b> and the <b>Box Plot</b> element.",
@@ -2519,15 +2523,19 @@
     "jmp": [
      {
       "t": "Enter the values in a column.",
-      "img": null
+      "img": "img/jmp/zscore_z1_table.png"
      },
      {
       "t": "Add a column with <b>Cols &rsaquo; New Column</b>, then <b>Column Properties &rsaquo; Formula</b>.",
-      "img": null
+      "img": "img/jmp/zscore_z2_newcolumn.png"
      },
      {
       "t": "Enter <code>(x &minus; mean)/sd</code> and click <b>OK</b>. The z-scores fill the new column.",
-      "img": null
+      "img": "img/jmp/zscore_z3_formula.png"
+     },
+     {
+      "t": "The new column fills with the z-scores. A positive value is above the mean, a negative value below it, and the size is how many standard deviations away.",
+      "img": "img/jmp/zscore_z4_result.png"
      }
     ]
    }
@@ -5215,15 +5223,15 @@
     "jmp": [
      {
       "t": "In a new data table, enter any value in row 1 of <b>Column 1</b>. Double-click an empty column heading to add a column, then right-click the new column and choose <b>Formula&hellip;</b>",
-      "img": null
+      "img": "img/jmp/normalprob_n1_table.png"
      },
      {
       "t": "In the functions list choose <b>Probability &gt; Normal Distribution</b> and fill in the value (<i>x</i>), the mean (&mu;), and the standard deviation (&sigma;): <code>Normal Distribution(x, &mu;, &sigma;)</code>. This returns the area to the left of <i>x</i>; with only <i>x</i> it uses the standard normal.",
-      "img": null
+      "img": "img/jmp/normalprob_n2_formula.png"
      },
      {
       "t": "Click <b>OK</b>. The result appears in the new column.",
-      "img": null
+      "img": "img/jmp/normalprob_n3_result.png"
      }
     ]
    }
@@ -5369,15 +5377,15 @@
     "jmp": [
      {
       "t": "In a new data table, enter any value in row 1 of <b>Column 1</b>. Double-click an empty column heading to add a column, then right-click the new column and choose <b>Formula&hellip;</b>",
-      "img": null
+      "img": "img/jmp/invnormal_n1_table.png"
      },
      {
       "t": "In the functions list choose <b>Probability &gt; Normal Quantile</b> and fill in the area to the left (<i>p</i>), the mean (&mu;), and the standard deviation (&sigma;): <code>Normal Quantile(p, &mu;, &sigma;)</code>.",
-      "img": null
+      "img": "img/jmp/invnormal_n2_formula.png"
      },
      {
       "t": "Click <b>OK</b>. The result appears in the new column.",
-      "img": null
+      "img": "img/jmp/invnormal_n3_result.png"
      }
     ]
    }
@@ -11606,13 +11614,16 @@
     ],
     "jmp": [
      {
-      "t": "Enter the data values and the weights as two columns."
+      "t": "Enter the data values and the weights as two columns.",
+      "img": "img/jmp/weightedmean_t1_table.png"
      },
      {
-      "t": "Choose <b>Analyze &rsaquo; Distribution</b>, assign the values to <b>Y</b> and the weights to <b>Weight</b>, click <b>OK</b>."
+      "t": "Choose <b>Analyze &rsaquo; Distribution</b>, assign the values to <b>Y</b> and the weights to <b>Weight</b>, click <b>OK</b>.",
+      "img": "img/jmp/weightedmean_t2_dialog.png"
      },
      {
-      "t": "Read the weighted <b>Mean</b> in Summary Statistics."
+      "t": "Read the weighted <b>Mean</b> in Summary Statistics.",
+      "img": "img/jmp/weightedmean_t3_result.png"
      }
     ]
    }
@@ -11753,13 +11764,16 @@
     ],
     "jmp": [
      {
-      "t": "Enter the class midpoints and class frequencies as two columns."
+      "t": "Enter the class midpoints and class frequencies as two columns.",
+      "img": "img/jmp/groupeddata_t1_table.png"
      },
      {
-      "t": "Choose <b>Analyze &rsaquo; Distribution</b>, assign midpoints to <b>Y</b> and frequencies to <b>Freq</b>, click <b>OK</b>."
+      "t": "Choose <b>Analyze &rsaquo; Distribution</b>, assign midpoints to <b>Y</b> and frequencies to <b>Freq</b>, click <b>OK</b>.",
+      "img": "img/jmp/groupeddata_t2_dialog.png"
      },
      {
-      "t": "Read <b>Mean</b> and <b>Std Dev</b> in Summary Statistics."
+      "t": "Read <b>Mean</b> and <b>Std Dev</b> in Summary Statistics.",
+      "img": "img/jmp/groupeddata_t3_result.png"
      }
     ]
    }
