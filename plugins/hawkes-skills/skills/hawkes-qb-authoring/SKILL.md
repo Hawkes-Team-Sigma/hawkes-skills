@@ -1,6 +1,6 @@
 ---
 name: hawkes-qb-authoring
-description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
+description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, var vs em tags for single-character variables, the dollar sign as \unit{$}\invistimes, making the Solution follow the same sequence as the Step-By-Step, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
 ---
 
 # Hawkes QB Authoring (Format B writer input)
@@ -225,7 +225,21 @@ no error to tell you why.
 ## Expression conventions
 
 - Math beyond a bare single Roman letter goes in `@Expression[N]` refs, not raw
-  LaTeX in HTML. Bare `<em>x</em>`, `<em>c</em>`, `<em>f</em>` are fine inline.
+  LaTeX in HTML.
+- **Single-character variables are `<var>`, never `<em>`** (QB editors,
+  2026-08-04). A bare inline letter is `<var>x</var>`, `<var>c</var>`,
+  `<var>f</var>`. **This supersedes the old "bare `<em>x</em>` is fine inline"
+  guidance** — `<em>` on a variable is now a review finding. The rule holds in
+  every field and **inside table markup too** (`<caption>`, `<th>`, `<td>`); there
+  is no table exception. Multi-character function names (`NORM.DIST`, `stdev`,
+  `IQR`) are **not** `<var>` — those are `<code>` or plain text, and MathML `<mi>`
+  already carries the semantics, so never nest `<var>` inside MathML. Full rule:
+  `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §3.
+- **The dollar sign is `\unit{$}\invistimes`, not `\$`** (QB editors,
+  2026-08-04). In an expression `value`, a currency amount is
+  `\unit{$}\invistimes 1{,}250` — `\unit{}` marks `$` as a unit rather than math
+  and `\invistimes` binds it to the number with no rendered space and nothing
+  spoken. Applies to FR `prefix`/`suffix` money boxes as well.
 - `f(x)`, `f(c)`, and any non-trivial math get their own expression entries.
 
 For deeper authoring conventions (tutor field headers, per-distractor
@@ -248,6 +262,35 @@ incorrect." opener and the "It appears you…" sentence — start directly with
 `"Remember that …"` (misconception + ≤1 corrective sentence), keep the footer
 `"You may want to check your work and try again."` Step-level GEE keeps the old
 wrapper. See `references/EE_GEE_SBS_RULES.md`.
+
+## Solution must mirror the Step-By-Step sequence (QB editors, 2026-08-04)
+
+When a question walks the student through the work step by step, **the Solution
+follows the same steps in the same order.** It is the tutor for a staged question,
+not an independent write-up.
+
+**The defect this fixes:** a Solution that collapses several steps into one
+explanation and then uses a value without showing where it came from. The student
+meets a number in the Solution that the question computed back in step 2, with no
+visible link to step 2 — so it reads as if it appeared from nowhere.
+
+Rules:
+
+- **Same sequence, same granularity.** One Solution movement per SBS step, in step
+  order. Do not merge two steps into a single paragraph because the algebra is
+  short.
+- **No value arrives unexplained.** Every number in the Solution is either a given
+  from the stem or the stated result of an earlier step. If it was computed in step
+  N, the Solution shows it being computed at position N — before it is used.
+- **Reference and build on earlier steps.** Later movements say what they are
+  reusing ("using the mean found above, …") so the chain from givens to answer is
+  unbroken.
+- **Consistency is the test.** Read the SBS and the Solution side by side: the
+  order of operations, the intermediate values, and the rounding should match. A
+  reader should not be able to tell the two were written separately.
+
+This applies to `multiStepMixed` questions and to any single-step question whose
+`stepByStep` stages the work.
 
 ## Iteration
 

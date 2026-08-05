@@ -175,6 +175,14 @@ following:" list as well -- that one is already a `<ul>`; keep it that way.
 Every standalone single-letter variable in prose or tutor text is wrapped in
 `<var>`: `<var>n</var>`, `<var>x</var>`, `<var>p</var>`, `<var>s</var>`.
 
+**Never `<em>`, and there is no table exception** (QB editors, 2026-08-04). The
+two recurring findings are (a) a bare letter marked up as `<em>x</em>` in prose,
+and (b) letters left as `<em>` inside **table code** — a `<caption>`, `<th>`, or
+`<td>` — on the theory that tables are different. They are not: a single-character
+variable in table markup is `<var>`, same as everywhere else. `<em>` on a variable
+is a defect to fix, not a house pattern. (This also retires the older
+"bare `<em>x</em>` is fine inline" line in `hawkes-qb-authoring`.)
+
 > **What this rule is and isn't.** `<var>` is the HTML element for "a variable in a
 > mathematical expression or programming context." It is a **house semantics and
 > consistency** rule (and it keeps variables machine-identifiable for later

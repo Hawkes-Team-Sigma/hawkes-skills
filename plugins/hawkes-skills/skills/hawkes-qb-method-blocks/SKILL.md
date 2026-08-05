@@ -15,7 +15,10 @@ description: >
   technology, using technology, Technology Instructions, tech block, 9-tool
   widget, standard normal table in the solution, show both methods, method tabs,
   filtered function, 6.2 area question with table and technology, quartile/IQR
-  tech block, mode tech block, 3.1 mode question, method-disagreement note.
+  tech block, mode tech block, 3.1 mode question, method-disagreement note,
+  "you may also use technology" sentence, technology link opens in a new tab,
+  target="_blank", technology-table.html topic link, hint link vs solution plain
+  text.
 ---
 
 # Hawkes QB Method Blocks — table / technology / both
@@ -72,6 +75,64 @@ Before writing any method block, ask the author with tappable options:
 
 Do not assume. The objective wording follows the answer ("using a table",
 "using technology", or "using a table or technology").
+
+## The "You may also use technology" sentence — hint vs. solution (QB editors, 2026-08-04)
+
+Any question that carries a tech block gets the **same sentence in two places, with
+different markup**. This is a house standard; do not vary the wording.
+
+**Sentence:** "You may also use technology" (**not** "You can also use…", **not**
+"You can also solve this using…" — that older phrasing is retired).
+
+| Field | Markup | Why |
+|---|---|---|
+| **Hint** | the sentence **with the link** on the word `technology`, opening in a new tab | the hint is where the student is sent to go learn the tool |
+| **Solution** | the same sentence as **plain text, no link**, sitting directly **above the tech block** | the instructions are already right there in the widget — a link would send the student away from them |
+
+**Hint (linked):**
+
+```html
+<p>You may also use <a href="https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&amp;topic=Chi-Square%20Distribution%20%3E%20Critical%20Value" target="_blank" rel="noopener">technology</a>.</p>
+```
+
+**Solution (plain, immediately before the widget):**
+
+```html
+<p>You may also use technology.</p>
+<!-- the 9-tool Technology Instructions widget follows -->
+```
+
+Never put the linked form in the Solution, and never put the bare form in the Hint.
+
+## Technology instruction links ALWAYS open in a new tab (QB editors, 2026-08-04)
+
+**Every** link to the technology instructions carries `target="_blank"` (add
+`rel="noopener"`). A same-tab navigation drops the student out of the question they
+are working on and loses their entry. This applies to the hint sentence above and
+to any other technology-instructions anchor anywhere in a question.
+
+**The URL is the legacy Hawkes lesson page**, not the new Function Finder host:
+
+```
+https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&topic=<URL-encoded topic>
+```
+
+- The topic value is the **old topic label** — the third element of each `MAP` row
+  in `beg-evaluation/stat-tools/Function_Finder_Link_Map.html`, which is the source
+  of truth for old-label ↔ op-slug pairs. Hierarchical topics use a URL-encoded
+  `>`: `Chi-Square%20Distribution%20%3E%20Critical%20Value`.
+- Encode the `&` as `&amp;` inside the HTML attribute.
+- **Host:** use `https://www2.` — that is `OLD_BASE` in the link map. The shipped
+  bank also contains `http://www.` (120 links) and `https://www.` (112) variants
+  from earlier rounds; do not copy those forward, and prefer `https`.
+- Regenerate/verify a link from the link map rather than hand-typing a topic
+  string — the labels contain spaces, parentheses, and `>` that are easy to
+  mis-encode.
+
+> **This is a link, not the retired iframe.** The no-iframes rule below still
+> stands: `tech_embed` / `<iframe>` must not appear in any question field. A
+> plain anchor opening in a new tab is the supported way to point at the
+> instructions.
 
 ## What each choice emits
 
@@ -197,9 +258,11 @@ Pull per-tool syntax from the Function Finder "Descriptive Statistics: One Varia
 | JMP | formula column `x×P(x)`, then Sum | formula column `(x−μ)²×P(x)`, Sum | √variance |
 | Hawkes | `Σ x·P(x)` (One-Variable Stats) | `Σ (x−μ)²·P(x)` | √variance |
 
-Lead the widget in the Solution with one sentence, e.g. *"You can also use technology
-to find the mean and standard deviation instead of building the table by hand. Choose
-a tool below."* Same rendering rules as the value-filled tabs: widget CSS in **one
+Lead the widget in the Solution with the house sentence — **"You may also use
+technology."**, plain text, no link (see the hint-vs-solution rule above); a second
+clause is fine if it earns its place, e.g. *"You may also use technology to find the
+mean and standard deviation instead of building the table by hand."* Same rendering
+rules as the value-filled tabs: widget CSS in **one
 `<style>` at the top of the Solution** (the BEG validator's "Header must start with
 'You were asked to'" warning is expected here, as in 6.2.31); **class-based**
 `:checked ~` selectors; `@media print` expands every panel; place in the **Solution**

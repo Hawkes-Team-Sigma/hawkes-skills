@@ -1,6 +1,6 @@
 ---
 name: hawkes-beg-authoring-rules
-description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
+description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "single-iteration question still needs the Expression Builder", "dollar sign in an expression", "var vs em tags", "you may also use technology", "technology link opens in a new tab", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
 ---
 
 # Hawkes BEG Authoring Rules (house conventions)
@@ -47,6 +47,21 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   `text-align:right` on the Copy Data block. To center a formula WITH its graph,
   wrap BOTH in one such div. (Older docs in `references/` still say
   `<p class="text-center">`; see the Aug 3 entry in `hawkes-qb-authoring/references/STANDARDS_LOG.md`.)
+- **The dollar sign is `\unit{$}\invistimes`, never `\$`** (QB editors,
+  2026-08-04). In an expression `value`, write a currency amount as
+  `\unit{$}\invistimes` followed by the number — the `\unit{}` wrapper marks `$`
+  as a unit rather than math, and `\invistimes` supplies an invisible-times so the
+  symbol binds to the number without a rendered space or a spoken "times".
+  `\$1{,}250` is wrong; `\unit{$}\invistimes 1{,}250` is right. Applies everywhere
+  an amount appears — stem, answers, tutor, table cells — and to the FR
+  `prefix`/`suffix` when the box is money.
+- **A single-iteration question is NOT exempt** (QB editors, 2026-08-04). "There is
+  only one iteration, so the numbers are static" is not a reason to type a number
+  as text. **Every** numeric value and mathematical expression goes through the
+  Expression Builder regardless of iteration count. Only **units and descriptive
+  text** — `years`, `age`, `days`, `students`, column labels — stay as normal text.
+  **This lands hardest in the tables** that are part of the question: a static
+  one-iteration data-table is where raw numeric `<td>`s slip through. See §4.
 - Exceptions: numbers baked inside an SVG figure (axis ticks); citation labels.
 
 ### 3. Multi-step (multiStepMixed)
@@ -113,21 +128,53 @@ is not labeled as a tutor field — so check it by eye.
 > not "improve" it to a utility class.
 
 **Table numbers go through the Expression Builder too** — a data-table is NOT
-exempt from the strict rule (only SVG-baked numbers and citation labels are).
-In a baked variable-column table each numeric `<td>` holds the expression
-MathML: `<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.
-Text cells (addresses, labels) stay plain.
+exempt from the strict rule (only SVG-baked numbers and citation labels are), and
+**a single-iteration question is not exempt either** (§2). In a baked
+variable-column table each numeric `<td>` holds the expression MathML:
+`<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.
+Text cells (addresses, labels, units) stay plain. Recurring review finding: the
+tables are the last place raw numbers survive — sweep every `<td>` before delivery.
+
+**`<var>` applies inside the table code too** (QB editors, 2026-08-04). A
+single-character variable in a `<caption>`, a `<th>`, or a `<td>` is
+`<var>n</var>` / `<var>x</var>` — **not** `<em>n</em>`. There is no table
+exception to the `<var>` rule; `<em>` inside table markup is a defect to fix, not
+a house pattern. Full rule and its boundaries:
+`references/ACCESSIBILITY_MARKUP_STANDARDS.md` §3.
+
+**Check the `summary` against the `<caption>` on every table.** The recurring
+defect is a `summary` that restates the caption — a screen reader then announces
+the same sentence twice. When the summary adds nothing, **delete the attribute**;
+the `<caption>` stays. (This is the §4 rule above, called out again because it is
+the most-flagged table finding.)
 
 The Solution/Hint technology sentence is "**You may** also use technology…"
 (not "You can also use…").
 
+**Linked in the Hint, plain in the Solution** (QB editors, 2026-08-04). A question
+with a tech block carries the same sentence in both fields, with different markup:
+
+- **Hint** — the sentence **with the link** on the word `technology`.
+- **Solution** — the same sentence as **plain text, no link**, sitting directly
+  **above the tech block**. The instructions are already in the widget below it;
+  a link there would send the student away from them.
+
 **The technology link opens in a new tab.** Every link to the Technology
-Instructions table carries `target="_blank"` — without it the student loses their
-place in the question. (SME fix, Aug 2026.)
+Instructions table carries `target="_blank"` (add `rel="noopener"`) — without it
+the student loses their place in the question. (SME fix, Aug 2026.)
 
 ```html
-<a href="https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&amp;topic=One%20Variable" target="_blank">technology</a>
+<!-- Hint -->
+<p>You may also use <a href="https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&amp;topic=One%20Variable" target="_blank" rel="noopener">technology</a>.</p>
+
+<!-- Solution, immediately before the 9-tool widget -->
+<p>You may also use technology.</p>
 ```
+
+The `topic=` value is the **old topic label** from `MAP` in
+`beg-evaluation/stat-tools/Function_Finder_Link_Map.html` (the source of truth);
+hierarchical topics encode `>` as `%3E`. Full rule:
+`hawkes-qb-method-blocks` SKILL.md.
 
 **Roman numerals in DATA, not just prose.** A course or product name ending in a
 Roman numeral — "Physics I", "Calculus II" — is read by NVDA as the letter. Use the
