@@ -1,7 +1,7 @@
 {
  "generated": "2026-08-04",
  "source": "/sessions/relaxed-focused-bohr/mnt/dev/beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "a8955c5eda71d5f92e4a47b30ab8458049acae38b6a8c9a1b3893627909c3919",
+ "sha256": "ef9467c34b0537ae2ab0301508908f9e2f480e3d2ee0da28e47d1d8457626945",
  "operation_count": 103,
  "operations": {
   "Random Samples": {
@@ -5222,6 +5222,30 @@
     ],
     "jmp": [
      {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": "img/jmp/calculator_opened.png"
+     },
+     {
+      "t": "<b>Normal</b> is already selected &mdash; it is the default. Enter the <b>Mean</b> and <b>Std. Dev.</b> in the Parameters panel.",
+      "img": "img/jmp/normalprob_c3_parameters.png"
+     },
+     {
+      "t": "Leave <b>Input values and calculate probability</b> selected.",
+      "img": null
+     },
+     {
+      "t": "Under <b>Probability Options</b> choose <b>X &le; q</b>, enter the value in <b>Value</b>, and read <b>Probability</b> beneath the options &mdash; the graph shades the region. For an upper tail choose <b>X &gt; q</b>, a direct option so nothing is subtracted from 1; for a middle area <b>q1 &lt; X &le; q2</b>; for two tails <b>X &le; q1 OR X &gt; q2</b>.",
+      "img": "img/jmp/normalprob_c5_result.png"
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
+     {
       "t": "In a new data table, enter any value in row 1 of <b>Column 1</b>. Double-click an empty column heading to add a column, then right-click the new column and choose <b>Formula&hellip;</b>",
       "img": "img/jmp/normalprob_n1_table.png"
      },
@@ -5375,6 +5399,30 @@
      }
     ],
     "jmp": [
+     {
+      "t": "&mdash;&mdash; METHOD 1: Distribution Calculator &mdash;&mdash;",
+      "img": null
+     },
+     {
+      "t": "Choose <b>Help &rsaquo; Sample Index</b>, set Content Type to <b>Tool</b> and Tool Type to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+      "img": "img/jmp/calculator_opened.png"
+     },
+     {
+      "t": "<b>Normal</b> is already selected &mdash; it is the default. Enter the <b>Mean</b> and <b>Std. Dev.</b> in the Parameters panel.",
+      "img": "img/jmp/invnormal_c3_parameters.png"
+     },
+     {
+      "t": "Select <b>Input probability and calculate values</b>, the second calculation type. The four options change from regions to <b>Percentile Options</b>.",
+      "img": "img/jmp/invnormal_c4_mode.png"
+     },
+     {
+      "t": "Choose <b>Left tail probability</b> and type the area to the left in <b>Probability</b>. Read <b>Value</b> beneath the options.",
+      "img": "img/jmp/invnormal_c5_result.png"
+     },
+     {
+      "t": "&mdash;&mdash; METHOD 2: formula column &mdash;&mdash;",
+      "img": null
+     },
      {
       "t": "In a new data table, enter any value in row 1 of <b>Column 1</b>. Double-click an empty column heading to add a column, then right-click the new column and choose <b>Formula&hellip;</b>",
       "img": "img/jmp/invnormal_n1_table.png"
