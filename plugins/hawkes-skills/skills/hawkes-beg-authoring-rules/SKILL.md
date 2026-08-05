@@ -32,6 +32,28 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
   from the explanation. House formatting; apply to every General Error Explanation.
 - Per-distractor EE: **no** "You were asked to", **no** graph/table; start
   "Remember that ..." and end **"You may want to check your work and try again."**
+- **EXCEPTION — a multiple-choice step's GEE is ONE SENTENCE** (SME,
+  2026-08-05). On an MC step the GEE never triggers: the student always lands on
+  the chosen distractor's own EE. So it is a safety net, not a tutor field —
+  **no header, no divider, no graph/table**:
+
+  ```html
+  <p>The answer you submitted is incorrect. Review your work and try again.</p>
+  ```
+
+  Do **not** write the full "You were asked to" restatement there; it is wasted
+  work nobody reads. This exception is **MC only** — a **free-response** GEE is
+  the real EE and keeps the full header. `validate_format_b.py` enforces both
+  shapes off the step's `answerType` (and per sub-step for SBS).
+
+- **The Solution ends with the answer, stated plainly** (SME, 2026-08-05). The
+  last sentence is **`Therefore, the answer is "..."`** — the answer quoted
+  exactly as the student would give it (for MC, the correct choice's text; for
+  FR, the value with its units). A Solution that trails off after the working,
+  or that buries the result mid-paragraph, gets sent back.
+  **Do NOT bold it** — plain text inside the quotes. No rule calls for bolding
+  the answer, and §8's no-unrequested-emphasis rule applies here like anywhere
+  else.
 
 ### 2. Expression Builder — STRICT  (references/EXPRESSION_BUILDER_RULE.md)
 - **Every number, percent, and equation** (stem, answers, tutor) is a top-level

@@ -106,6 +106,25 @@ def check_tutor_standard(data, errors, warnings):
             errors.append(f"{label}: the graph/table must be IN the Header "
                           f"(after '{ASKED} ...'), not only in the body")
 
+    def check_gee_filler(label, value):
+        """A MULTIPLE-CHOICE step's GEE never triggers -- the student always
+        lands on the distractor's own EE -- so it is authored as a one-sentence
+        safety net and is EXEMPT from the header standard (SME, 2026-08-05).
+        Free-response steps are NOT exempt: there the GEE is the real EE and
+        keeps the full 'You were asked to' header."""
+        if not (isinstance(value, str) and value.strip()):
+            return
+        if value.lstrip().startswith(ASKED):
+            errors.append(f"{label}: on a multiple-choice step the GEE is a "
+                          f"one-sentence safety net — it must NOT carry the "
+                          f"'{ASKED}' header (that is the FR shape)")
+        if DIVIDER.search(value):
+            errors.append(f"{label}: multiple-choice GEE must be a single "
+                          f"sentence with no Header/Body divider")
+        if has_visual(value):
+            errors.append(f"{label}: multiple-choice GEE must not repeat the "
+                          f"graph/table")
+
     def check_ee_field(label, value):
         if not (isinstance(value, str) and value.strip()):
             return
@@ -127,8 +146,15 @@ def check_tutor_standard(data, errors, warnings):
         stmt = step.get("questionStatement", "") or ""
         sv = has_visual(stmt) or qh_visual
 
-        for f in ("hint", "solution", "explainError"):  # explainError = GEE
+        for f in ("hint", "solution"):
             check_header_field(f"steps[{si}].{f}", step.get(f), sv)
+
+        # explainError = GEE. Shape depends on the step's answer type.
+        if step.get("answerType") == "multipleChoice":
+            check_gee_filler(f"steps[{si}].explainError", step.get("explainError"))
+        else:
+            check_header_field(f"steps[{si}].explainError",
+                               step.get("explainError"), sv)
 
         if step.get("stepByStepHeader"):
             # Shared SBS header: carries the scenario/graph above every sub-step.
@@ -140,9 +166,15 @@ def check_tutor_standard(data, errors, warnings):
         for ssi, ss in enumerate(step.get("stepByStep", []) or []):
             if not isinstance(ss, dict):
                 continue
-            for f in ("hint", "solution", "explainError"):
+            for f in ("hint", "solution"):
                 check_header_field(f"steps[{si}].stepByStep[{ssi}].{f}",
                                    ss.get(f), sv)
+            if ss.get("answerType") == "multipleChoice":
+                check_gee_filler(f"steps[{si}].stepByStep[{ssi}].explainError",
+                                 ss.get("explainError"))
+            else:
+                check_header_field(f"steps[{si}].stepByStep[{ssi}].explainError",
+                                   ss.get("explainError"), sv)
             if ss.get("answerType") == "multipleChoice":
                 for ai, a in enumerate(ss.get("answers", []) or []):
                     if isinstance(a, dict) and not a.get("isCorrect"):
