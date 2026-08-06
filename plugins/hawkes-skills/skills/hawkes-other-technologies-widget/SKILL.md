@@ -357,10 +357,27 @@ The two headlines:
 
 ## Frame + layout (locked, non-negotiable)
 
-- GT Embed/HTML block renders in a fixed iframe ~**712 × 418 px** and ignores height
-  fields / postMessage resize. Design to **700 wide × 414 tall**.
-- Outer `#hw-otech`: `max-width:700px; height:414px; display:flex;
-  flex-direction:column; overflow:hidden`.
+- GT Embed/HTML block renders in a fixed box and ignores height fields / postMessage
+  resize. **MEASURED (DevTools, BEG4 learn screen): `section.gt-box` = 534 × 496 px.**
+  Design to **518 wide × 480 tall** (8px breathing room each side).
+  *(The old 712 × 418 / 700 × 414 figure in this skill was an assumption, never a
+  measurement. It was ~166px too wide and ~78px too short — widgets built to it were
+  clipped horizontally and wasted vertical space. Corrected Aug 2026; all 127 built
+  BEG4 widgets retargeted.)*
+- Outer `#hw-otech`: `max-width:518px; width:100%; height:480px; display:flex;
+  flex-direction:column; overflow:hidden`. Keep `width:100%` so a narrower lesson
+  template degrades gracefully.
+- **Width budget (518):** −8 frame padding = **510 inner**. The chip row is the binding
+  constraint, not the screenshots: eight chips at `12.5px / 4px 9px` need ~462px. At the
+  older `13px / 5px 12px` sizing they need ~515px and wrap to a second row, eating panel
+  height. Screenshots cap at **470px**.
+- **Height budget (480):** −16 padding −26 chip row −10 `.panels` margin =
+  **~428px of scrollable panel**, up from ~362px at the old 414px frame. The Excel
+  two-method panel now fits without scrolling.
+- **The collapse breakpoint must stay below the working width.** `@media (max-width:420px)`,
+  NOT 520px. At 520px the rule fires at normal size, setting `height:auto; overflow:visible`,
+  which makes the whole GT frame scroll instead of the panel area — the exact failure the
+  fixed height exists to prevent.
 - **Prompt + chip row are pinned** (`flex:0 0 auto`). The **panel area scrolls**
   (`.panels{flex:1; min-height:0; overflow-y:auto}`) so the tabs stay visible and the GT
   frame itself never scrolls.
@@ -378,7 +395,7 @@ The two headlines:
   green tool-header badges stay system-ui (they are widget UI, not prose).
 - **Screenshots are click-to-enlarge.** Clicking any `.shot img` opens it FULL-SIZE in a new
   browser tab (dark backdrop + an "x Close" button that calls `window.close()`). A new tab is the
-  ONLY way to beat GT's ~712x418 embed -- an in-iframe overlay (`position:fixed`) is clipped to
+  ONLY way to beat GT's 534x496 embed -- an in-iframe overlay (`position:fixed`) is clipped to
   the frame and just fills it. If a browser blocks the pop-up, it falls back to an in-frame
   overlay (closable via x / Esc / clicking the backdrop). The handler lives in the widget's inline
   script inside `build_ch<NN>_otech.py` (attached to `.shot img` after the Dialog/Output toggle).
@@ -573,7 +590,9 @@ The two headlines:
 - **Crop tight + recapture small to stay sharp.** A full app window (~1300px wide) scaled
   into the panel looks blurry. Crop to the function + result (trim toolbars, on-screen
   keyboard, zoom buttons). Best: recapture with the app window narrow/zoomed so the source
-  is ~700px wide and barely scales.
+  is ~640px wide and barely scales — roughly 1.35x the 470px display cap, which keeps it
+  crisp on high-DPI without paying for a full-size image. (Was ~700px when the display cap
+  was 520px; both dropped with the 534x496 frame correction.)
 - **OneDrive "Files On-Demand" gotcha:** placeholder files report the right size but the
   shell reads back empty bytes (PIL "image file is truncated"), so crops/inlines silently
   fail. Fixes: the file tool's Read materializes the file; or right-click the PNGs →
