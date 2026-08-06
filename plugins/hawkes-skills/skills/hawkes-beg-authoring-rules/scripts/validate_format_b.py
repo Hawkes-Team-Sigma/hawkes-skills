@@ -419,11 +419,17 @@ TUTOR_LABELS = ("hint", "solution", "explainError", "stepByStep", ".EE")
 # §4a — a lookup table whose cell is highlighted by colour alone: the scoped
 # normal-table wrapper, the per-iteration highlight <style>, or a cell carrying
 # an inline highlight background.
-HL_WRAPPER = re.compile(r'class="[^"]*\bqbx-zthl\b', re.I)
-HL_STYLE = re.compile(r'\.qbx-zthl[^{]*\{[^}]*background', re.I)
+# BOTH class families — the CSS-policy `qbx-zthl` and the legacy `zthl` that 20
+# of the 23 shipped Chapter 6 questions still use. Matching only the prefixed
+# name would have declared the entire legacy bank clean.
+HL_WRAPPER = re.compile(r'class="[^"]*\bzthl\b', re.I)
+HL_STYLE = re.compile(r'\.(?:qbx-)?zthl[^{]*\{[^}]*background', re.I)
 HL_CELL = re.compile(r'<t[dh][^>]*style="[^"]*background:\s*#(?:fff3b0|fff2a6)', re.I)
-# "highlight"/"highlighted" as spoken text, not as a class name or a CSS rule.
-HL_SPOKEN = re.compile(r'highlight(?:ed)?\b', re.I)
+# The announcement, not the word. Bare /highlight/ produces false clears: the
+# TI-84 step "highlight Paste and press ENTER" reads as an announcement and
+# cleared 5.2.CQ10, which announces nothing. Require the shape the rule asks
+# for -- "highlighted row/column/cell", or mark_cell()'s "highlighted:".
+HL_SPOKEN = re.compile(r'highlighted\s*(?::|row|column|cell)', re.I)
 TECH_WIDGET = re.compile(r'\.mp-|class="[^"]*\b(?:qbx-)?(?:mp|pan)-', re.I)
 
 
