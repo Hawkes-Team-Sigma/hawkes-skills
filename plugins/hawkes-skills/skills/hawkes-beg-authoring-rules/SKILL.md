@@ -282,15 +282,24 @@ lookup table, and the pre-delivery greps live in
 - **Answer text boxes are sized to the expected answer** — set
   `metadata.TextBoxSize` to `Small` / `Medium` / `Large` (per step, not per box);
   **never leave it on `Auto`**. `Small` = a short numeric answer.
+- **A highlighted lookup cell is announced in words** — the teal row/column and
+  yellow intersection of a standard normal or cumulative binomial table are
+  *colour only*, and colour has no accessible name, so a screen-reader student
+  gets an undifferentiated grid with nothing marking the cell that was looked
+  up. State the row, the column, and the value before the table.
+  `hawkes-qb-method-blocks`' `table_highlight()` emits it automatically
+  (`scripts/a11y_table.py`). **Real text hidden by an inline `style`, never
+  `aria-*`** — QB strips `role`/`aria-*` on save. Details: §4a.
 - The table rules (no fixed width, caption/summary distinct, right-aligned
   Copy Data, no Copy Data in tutors) are in §4 above.
 
 `scripts/validate_format_b.py` **enforces** most of this: fixed widths,
 caption/summary duplication, Copy Data in a tutor, `&bull;` lists, and the banned
 generic restatement are hard ERRORS; an unlabeled `<code>` formula, a
-non-right-aligned Copy Data button, and a GEE header missing its `<br />&nbsp;`
-are WARNINGS. Roman-numeral alt text and `<var>` wrapping are not machine-checkable
-— confirm them by hand (and with NVDA) before delivery.
+non-right-aligned Copy Data button, a GEE header missing its `<br />&nbsp;`, and
+a highlighted table cell with no announcement (§4a) are WARNINGS. Roman-numeral
+alt text and `<var>` wrapping are not machine-checkable — confirm them by hand
+(and with NVDA) before delivery.
 
 ### 5. Separators (exact)
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).

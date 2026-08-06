@@ -139,8 +139,13 @@ https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&topi
 - **Table** -> a **scrollable standard-normal table** (cumulative, area to the
   LEFT of z; z = -3.4 ... 3.4; sticky header). In the **Solution**, highlight the
   looked-up row + column teal and the intersection cell(s) yellow, textbook-style.
+  `table_highlight()` also emits the **spoken announcement** of the highlighted
+  cell — colour is not an accessible name, so a screen-reader student otherwise
+  meets 700 four-decimal numbers with nothing marking the one that was looked up
+  (`ACCESSIBILITY_MARKUP_STANDARDS.md` §4a; `scripts/a11y_table.py`).
   In the **SBS** (practice), show the table **plain** (no highlight) so the
-  student reads the value themselves.
+  student reads the value themselves — no highlight, no announcement, or it
+  hands over the answer.
 - **Technology** -> the **value-filled 9-tool tab widget**: a pill tab-bar
   (Technology Instructions: TI-84 / Excel / Desmos / R / Minitab / Rguroo / SPSS /
   JMP / Hawkes) over one steps-only card per tool, each filled with THIS
@@ -555,6 +560,11 @@ From the NVDA pass on 3.1.CQ6. A tech card is mostly symbols, so it is the singl
 worst offender in the bank for screen-reader students. Canonical rules:
 `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
 
+> **This section covers the CARDS. The TABLE half is §4a** — a highlighted
+> lookup cell announces itself in words, because background colour has no
+> accessible name. `table_highlight()` and `cum_binom_table()` emit it;
+> `scripts/a11y_table.py` is the implementation.
+
 **What NVDA does with an unlabeled card:** `x` with a bar → "x" (the bar is
 silent, so the sample mean and a raw value sound identical); `A1:A4` → "A1 colon
 A4"; `*` → "star"; `/` → "slash"; `^` → "caret"; parentheses → **nothing at all**.
@@ -632,6 +642,15 @@ revisited.)*
 
 ## Scripts
 
+`scripts/a11y_table.py` — the §4a highlighted-cell announcement.
+`zcell_announcement(z)` (standard normal; `both_tails` names the mirrored row),
+`lookup_sentence(...)` (any other lookup table — binomial, t, chi-square),
+`mark_cell(inner)` (mark the `<td>` itself when the table is built per
+iteration), `sr_only(text)` (the filter-safe visually-hidden wrapper).
+**Real text + inline `style`, never `aria-*`** — QB strips `role`/`aria-*` on
+save, so an aria-based fix would vanish the first time a question was edited in
+QB without reloading from the repo. `table_highlight()` calls it for you.
+
 `scripts/ff_snapshot.py` — parses the live `BEG_Function_Finder.html` into
 `references/ff_snapshot.json`. `--diff` reports what moved and exits 1. Run it
 first; everything below reads the snapshot.
@@ -671,7 +690,9 @@ implementation of the card/tab HTML):
   `(z_arg, result_or_None)`; `None` -> SBS, function only); kept only for
   value-filled-card questions. Desmos now emits the two-arg `.cdf(-∞, z)` form.
 - `normal_table()` / `ZTSTYLE` — static scrollable cumulative table + its CSS.
-- `table_highlight(zstr)` — per-iteration solution highlight `<style>` (bake into
+- `table_highlight(zstr, both_tails, announce=True)` — per-iteration solution
+  highlight `<style>` **plus the §4a spoken announcement** of the highlighted
+  cell (bake into
   a variable column; inject inside a `.zthl` wrapper in the Solution only).
 - `collapsible(suf, label, content)` — checkbox collapsible (qbcoll).
 - `method_section(method, table_inner, tech_inner, layout)` — assembles

@@ -221,6 +221,72 @@ accessibility-relevant points:
 
 ---
 
+## 4a. Highlighted table cells must be announced
+
+When a Solution highlights the looked-up cell of a lookup table -- the standard
+normal table, the cumulative binomial table, t, chi-square -- the highlight is
+**colour only**: a teal row and column, a yellow intersection, painted by
+`nth-child` background rules. Colour carries no accessible name. A screen-reader
+student reaches the table and hears an undifferentiated grid of four-decimal
+numbers, with nothing saying which cell was looked up or that its value is the
+one to carry into the calculation. The sighted student is handed the answer's
+location; the non-sighted student is handed 700 numbers.
+
+**The rule -- every highlighted cell is described in words, in the same field as
+the highlight.** State the row, the column, and the value:
+
+```html
+<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;">In the table below, the highlighted row is z = 2.0 and the highlighted column is 0.09. Their intersection, 0.9817, is the cumulative area to use.</span>
+```
+
+Generate it -- do not hand-type the style string. `table_highlight()` now emits
+it automatically alongside the `<style>`:
+
+```python
+from a11y_table import zcell_announcement, lookup_sentence, mark_cell
+
+zcell_announcement("2.09")                    # standard normal, one tail
+zcell_announcement("1.25", both_tails=True)   # names the mirrored -z row too
+lookup_sentence(3, "0.40", "0.9130", row_name="x", col_name="p",
+                value_name="cumulative probability to use")   # binomial et al.
+```
+
+### Real text, not `aria-label` -- this is the whole design
+
+QB's content filter **strips `role` and `aria-*` on SAVE** while `style`
+survives (section 1: 48 labels in, 0 stored). An `aria-label` on the cell would
+disappear the first time anyone edited the question in QB without reloading from
+the repo, and the defect would come back silently -- worse than never fixing it,
+because the validator would still show green. Text nodes cannot be stripped.
+
+**With styles disabled the sentence becomes visible** -- one of the two required
+test modes for tutor fields (section 6). That is deliberate, not a defect: it is
+written as ordinary prose, so the degraded state is a plain sentence in a plain
+document. Pass `visible=True` to show it to everyone on purpose, which is always
+safe and sometimes better.
+
+### Where the announcement goes, and why not on the cell
+
+For the standard normal table the highlight is **per-iteration** and rides in a
+variable column, while the table markup is **static and shared by every
+iteration** -- there is no per-iteration `<td>` to attach anything to. The
+sentence goes where the highlight goes: the same variable column, injected in
+the **Solution only**, landing directly before the table.
+
+When a table is built per-iteration with a known cell (`cum_binom_table`), the
+cell **is** addressable, so it is marked in place as well -- a student browsing
+in table-navigation mode hears "highlighted: 0.9130" on arriving at the cell,
+not only in the lead-in. The two serve different reading modes; do both where
+both are possible.
+
+### The SBS is deliberately exempt
+
+Step-By-Step practice shows the table **plain**, so the student reads the value
+themselves. No highlight means no announcement -- adding one there would hand
+over the answer.
+
+---
+
 ## 4b. SVG figures need an accessible name
 
 An inline `<svg role="img">` with no `aria-label` (or no `<title>`) is an unnamed
@@ -275,5 +341,10 @@ Technology Instructions block:
    any `explainError`.
 4. Confirm every tutor restatement names the actual question (ANATOMY.md #6 in
    `hawkes-qb-authoring`), not "the question shown."
-5. Read one iteration end-to-end with NVDA (or VoiceOver) before signing off. The
+5. Grep for `qbx-zthl` and for inline `background:#fff3b0` / `#fff2a6` cells;
+   confirm each highlighted table has an announcement naming the row, the
+   column, and the value (section 4a).
+6. Read the Solution with styles disabled -- the announcement should appear as
+   an ordinary, sensible sentence, never as markup or a stray fragment.
+7. Read one iteration end-to-end with NVDA (or VoiceOver) before signing off. The
    markup rules above are necessary, not sufficient.

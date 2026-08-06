@@ -16,6 +16,7 @@ only at top level; never nest interactive widgets; class-based :checked selector
 @media print to expand for Word; highlight by nth-child position, not id.
 """
 from statistics import NormalDist
+from a11y_table import zcell_announcement, lookup_sentence, mark_cell, sr_only
 _N = NormalDist()
 
 # ---------------------------------------------------------------- technology
@@ -70,9 +71,26 @@ def normal_table():
         rows += '<tr><th scope="row">%s</th>%s</tr>' % (lab, cells)
     return ('<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
             '<div class="qbx-ztwrap"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
-def table_highlight(zstr, both_tails=True):
+def table_highlight(zstr, both_tails=True, announce=True, area=None):
     """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .qbx-zthl.
-    both_tails=True highlights -z and +z rows (area-between style); False = +z only."""
+    both_tails=True highlights -z and +z rows (area-between style); False = +z only.
+
+    Returns the <style> block PLUS a visually-hidden sentence naming the
+    highlighted row, column and value (ACCESSIBILITY_MARKUP_STANDARDS.md 4a).
+    Background colour carries no accessible name: without the sentence a
+    screen-reader student meets 700 four-decimal numbers with nothing marking
+    the cell that was looked up.
+
+    The announcement rides in THIS return value on purpose. The highlight is
+    baked into a variable column and that column is what the Solution injects --
+    anything returned separately would have to be threaded through every caller
+    and would go missing the first time someone forgot.
+
+    announce=False for a table that already describes its own lookup in visible
+    prose; `area` overrides the computed value when the question shows a rounded
+    one. Never announce in the SBS -- that table ships unhighlighted by design
+    so the student reads it themselves.
+    """
     r = round(float(zstr[:3]) * 10); c = int(zstr[3]); col = c + 2
     rp, rn = r + 35, -r + 35
     teal, yel = "#cfe6ec", "#fff2a6"
@@ -83,7 +101,10 @@ def table_highlight(zstr, both_tails=True):
         s += ".qbx-zthl .qbx-zt tbody tr:nth-child(%d) th,.qbx-zthl .qbx-zt tbody tr:nth-child(%d) td{background:%s !important;}" % (rr, rr, teal)
     cells = ",".join(".qbx-zthl .qbx-zt tbody tr:nth-child(%d) td:nth-child(%d)" % (rr, col) for rr in rowset)
     s += "%s{background:%s !important;font-weight:700;color:#1e5631;}" % (cells, yel)
-    return s + "</style>"
+    s += "</style>"
+    if announce:
+        s += zcell_announcement(zstr, both_tails=both_tails, area=area)
+    return s
 
 # ---------------------------------------------------------------- reveal
 def collapsible(suf=None, label="Show more", content=""):
@@ -358,9 +379,17 @@ def cum_binom_table(n, p_used, x_look, pcols, caption):
         for pc in pcols:
             v = _s4(_bcdf(x, n, pc)); chl = abs(pc - p_used) < 1e-9
             st = YEL if (rhl and chl) else (TEAL if (rhl or chl) else "")
-            cells += '<td%s>%s</td>' % ((' style="%s"' % st) if st else "", v)
+            # The intersection is addressable here (this table is built per
+            # iteration), so mark it in place as well: a student browsing in
+            # table-navigation mode then hears "highlighted" on ARRIVING at the
+            # cell, not only in the lead-in sentence. Different reading modes.
+            payload = mark_cell(v) if (rhl and chl) else v
+            cells += '<td%s>%s</td>' % ((' style="%s"' % st) if st else "", payload)
         body += "<tr>%s</tr>" % cells
-    return ('<table class="data-table" summary="Cumulative binomial probabilities '
+    lead = sr_only(lookup_sentence(
+        x_look, "%.2f" % p_used, _s4(_bcdf(x_look, n, p_used)),
+        row_name="x", col_name="p", value_name="cumulative probability to use"))
+    return (lead + '<table class="data-table" summary="Cumulative binomial probabilities '
             'P(X at most x) for n=%d; rows x=0..%d, columns are p; highlighted cell is '
             'the looked-up value."><caption>%s</caption><thead><tr>%s</tr></thead>'
             '<tbody>%s</tbody></table>' % (n, n, caption, th, body))

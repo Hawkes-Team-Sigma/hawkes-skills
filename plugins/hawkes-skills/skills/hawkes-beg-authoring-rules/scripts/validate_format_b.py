@@ -265,7 +265,12 @@ def _iter_text_fields(data):
                 # this only yielded "<table" cells, so every graph in the bank
                 # skipped the §7 and accessibility checks entirely — 104 unnamed
                 # SVGs in lesson 6.4 alone went unreported.
-                if isinstance(cell, str) and ("<table" in cell or "<svg" in cell):
+                # Same trap, third shape: the per-iteration table highlight is a
+                # bare <style> + announcement with no <table> and no <svg> in the
+                # cell at all, so §4a would have gone blind on exactly the column
+                # it polices.
+                if isinstance(cell, str) and ("<table" in cell or "<svg" in cell
+                                              or "qbx-zthl" in cell):
                     yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
 
 
@@ -410,6 +415,16 @@ BANNED_RESTATEMENTS = (
     "answer the question shown",
 )
 TUTOR_LABELS = ("hint", "solution", "explainError", "stepByStep", ".EE")
+
+# §4a — a lookup table whose cell is highlighted by colour alone: the scoped
+# normal-table wrapper, the per-iteration highlight <style>, or a cell carrying
+# an inline highlight background.
+HL_WRAPPER = re.compile(r'class="[^"]*\bqbx-zthl\b', re.I)
+HL_STYLE = re.compile(r'\.qbx-zthl[^{]*\{[^}]*background', re.I)
+HL_CELL = re.compile(r'<t[dh][^>]*style="[^"]*background:\s*#(?:fff3b0|fff2a6)', re.I)
+# "highlight"/"highlighted" as spoken text, not as a class name or a CSS rule.
+HL_SPOKEN = re.compile(r'highlight(?:ed)?\b', re.I)
+TECH_WIDGET = re.compile(r'\.mp-|class="[^"]*\b(?:qbx-)?(?:mp|pan)-', re.I)
 
 
 def _strip_tags(s):
@@ -610,6 +625,58 @@ def check_house_conventions(data, errors, warnings):
                                 f"unpredictably (§7)")
 
 
+def check_cross_field(data, errors, warnings):
+    """Rules that no single field can answer on its own.
+
+    `check_house_conventions()` walks one field at a time, which is right for
+    almost everything but cannot express two rules:
+
+    * The technology sentence is SPLIT ACROSS FIELDS -- linked in the hint,
+      plain in the solution. The per-field checks there catch a link in the
+      wrong place; only a whole-question pass can notice the link is missing
+      from the hint ENTIRELY, which reads as compliant field by field.
+    * The §4a highlight announcement legitimately lives in a DIFFERENT field
+      from the highlight it describes (the highlight rides in a variable column,
+      the announcement lands wherever that column is injected), so a
+      whole-question text search is the only honest test.
+    """
+    fields = list(_iter_text_fields(data))
+    if not fields:
+        return
+
+    # -- technology link present in SOME hint ------------------------------
+    if any(TECH_WIDGET.search(t) for _, t in fields):
+        if not any(label.endswith("hint") and "technology-table.html" in t
+                   for label, t in fields):
+            warnings.append(
+                "Technology Instructions widget present but no hint links the "
+                'word "technology" — the LINK belongs in the hint, which is '
+                "where the student is sent to learn the tool (the Solution gets "
+                "the sentence as plain text)")
+        # The per-field rule errors on a link in a .solution; the same reasoning
+        # applies to every other tutor field and to the stem.
+        for label, t in fields:
+            if (not label.endswith("hint") and not label.endswith(".solution")
+                    and not label.startswith("variables[")
+                    and "technology-table.html" in t):
+                errors.append(
+                    f"{label}: technology link outside a hint — the instructions "
+                    f"are already in the widget, so a link here sends the "
+                    f"student away from them. Plain text outside the hint.")
+
+    # -- §4a: a highlighted lookup cell must be announced -------------------
+    highlighted = [l for l, t in fields
+                   if HL_WRAPPER.search(t) or HL_STYLE.search(t) or HL_CELL.search(t)]
+    if highlighted and not any(HL_SPOKEN.search(_strip_tags(t)) for _, t in fields):
+        for label in highlighted:
+            warnings.append(
+                f"{label}: table cell highlighted by colour only — nothing tells "
+                f"a screen reader which cell was looked up or that its value is "
+                f"the one to use (§4a). table_highlight() emits the announcement "
+                f"automatically; if you hand-built the table, state the row, the "
+                f"column and the value before it.")
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("usage: validate_format_b.py question.json")
@@ -654,6 +721,10 @@ def main():
 
     # house conventions: table format, Copy Data placement, wording, no italics
     check_house_conventions(data, errors, warnings)
+
+    # rules that need the whole question: the hint/solution technology split,
+    # and the §4a highlight announcement
+    check_cross_field(data, errors, warnings)
 
     for w in warnings:
         print(f"WARN  {w}")
