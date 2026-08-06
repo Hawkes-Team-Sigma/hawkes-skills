@@ -775,3 +775,127 @@ When this picker is used inside a Hawkes QB question (hawkes-qb-method-blocks), 
 **generic** function (placeholder `z`, nothing pre-filled) plus a line naming which value
 to plug in for that step ("replace z with z_1"). No result and no "combine" wording in the
 per-step panels — combine belongs only to the final step. This protects SBS credit.
+
+## DOT PLOTS (`op="dotplot3"`) — the locked process, Desmos + JMP
+
+Added 2026-08-06 building BEG4 3.1.8b ("Plot the mean, median, and mode using a
+dot plot. Compare these measures of center to the outlier value of 42.").
+**Read this before building any dot plot; every line cost a capture round.**
+
+### A dot plot is its own op, not another `all3`
+
+`all3` is three numbers read out of a summary table. `dotplot3` is a GRAPH with
+three reference lines — a different dialog, a different menu path and a different
+KIND of screenshot in every tool. Sharing the op makes one panel body claim to do
+both. Split the example (`3.1.8a` / `3.1.8b`) the way 3.1.3, 3.1.5 and 3.3.4
+already are.
+
+**Derive two precisions and say which is which.** The PLOTTED position is the
+exact mean (75.25); the REPORTED answer is the house half-up rounding (75.3). A
+marker drawn at 75.3 is in the wrong place; a Result line reading 75.25 breaks
+the rounding rule. Panels that type the mean into a position box carry one
+sentence reconciling them, or the panel reads as self-contradictory.
+
+### Per-tool routes (verified against vendor docs, 2026-08-06)
+
+| Tool | Dot plot | Reference lines |
+|---|---|---|
+| **R** | `stripchart(x, method = "stack")` | `abline(v = c(...), col = , lty = )` — one call, vectorised |
+| **Minitab** | `Graph > Dotplot > One Y > Simple` | same dialog: `Scale > Reference Lines` |
+| **SPSS** | Chart Builder > Scatter/Dot > Simple Dot Plot | Chart Editor `Options > X Axis Reference Line` |
+| **JMP** | Graph Builder, Points element, **Jitter Grid + Positive** | Axis Settings > Reference Lines |
+| **Desmos** | `dotplot(L)` | `x = mean(L)` etc. — equations not solved for y |
+| **Excel** | **none** — build from an XY scatter + COUNTIF stacking | **none** — two-point "Scatter with straight lines" series per measure |
+| **Rguroo** | `Plots > Create Plot > Dotplot` | **not documented** — read the values off Numerical Summaries |
+| **Hawkes** | one-variable tool | — |
+
+Excel's two absences are evidenced by Microsoft's own COMPLETE lists (chart types;
+the series/drop/high-low lines page). Rguroo's is scoped to the DOCUMENTATION, never
+to the product — that is the ch4-permutations and ch3-mode mistake for a third time.
+
+### Desmos — one row, one bat
+
+Spec **per KIND of recording, not per chapter**: `desmos_live_dotplot.csv` +
+`dotplot_capture.py` + `Capture Desmos Dot Plots (double-click me).bat`. Add a row,
+run the bat; the driver resolves the chapter from the slug (`ex_2_...` ->
+`build_ch02_otech.py`), converts only those slugs, rebuilds only those chapters.
+
+- **`graph=1` and `pw=native`.** A forced expression-panel width covers `pw - 396`
+  px of the plot.
+- **PACING IS THE POINT.** Draw the dot plot and hold it ALONE for ~2.6 s, THEN
+  land mean, median and mode one at a time with a beat between. Typing all five
+  lines back to back produces something that reads as three vertical lines with
+  the dots hidden behind them. End with `enter` so the last frame is not a focused
+  expression box showing its slider prompt.
+- **Do NOT reach for the chapter bat.** `Capture Desmos Ch<NN>` re-records the whole
+  chapter to add one example, and `Record NEW Desmos Ch3 only` is hard-wired to
+  `desmos_live_ch03_new.csv` — it will not see a row added elsewhere.
+- The row lives in BOTH its chapter CSV and the kind CSV (existing convention).
+
+### JMP — unattended, no Ctrl+R
+
+In the GENERATOR (`jmp_shots_capture.py`, `op == "dotplot3"`), never in
+`jmp_ch<NN>.jsl`, which is auto-generated. Then:
+
+```
+python jmp_shots_capture.py --ch N --route formula --only <slug>
+```
+and double-click the bat it writes. It runs JMP, saves the PNG, waits for a DONE
+sentinel and rebuilds the widget itself.
+
+Three things make it unattended, all documented:
+
+- **`//!` as the FIRST LINE of the JSL** — "the script runs automatically when
+  opened in JMP (the script editor does not open)". There is NO jmp.exe switch
+  that runs a script; `-jsl`, `/jsl`, `-r`, `/runcscript` are folklore.
+- **A DONE sentinel written as the script's last action**, deleted by the bat
+  before launching. JMP documents no synchronous "run and wait", so this is the
+  only honest completion signal.
+- **The bat rebuilds the widget.** "Capture, then remember to rebuild" is the step
+  that gets forgotten and makes a correct capture look like it never happened.
+
+**JMP traps, each of which cost a capture:**
+
+1. **`Jitter( "Grid" )` + `Jitter Side( "Positive" )` IS the dot plot.** On the
+   default `Auto`, JMP adds NO jitter for a single continuous column, so repeated
+   values overplot and the picture silently is not a dot plot.
+2. **X ONLY.** `Variables( X( :"col"n ) )`. A harvested script may carry the column
+   in both X and Y; that titles the graph "col vs. col", stretches the frame over
+   the full data range and leaves ~90% white.
+3. **AxisBox indices are REVERSED from the docs here.** The documented "Y is
+   AxisBox(1), X is AxisBox(2)" is for Bivariate. On a one-variable Graph Builder
+   graph `AxisBox(1)` is the **X** axis. Probe, never trust an index from another
+   platform.
+4. **The Y range is NOT the problem.** It already comes out 0..1. The stack is ~2
+   MARKER HEIGHTS tall in PIXELS, so in a tall frame it reads as one row on the
+   bottom edge. Only FRAME HEIGHT and MARKER SIZE change that: `Size( 700, 110 )`
+   + `Marker Size( 6 )` (0-6 scale; the help tip's "such as 20" is a UI custom
+   value with no JSL equivalent).
+5. **A hand-built column arrives as Character**, which puts the dots on category
+   positions 1..k while the reference lines sit at real values. Tell: Continuous is
+   greyed out in the Modeling Type menu. The generator is immune — it emits
+   `Numeric, Continuous`.
+6. **Output only, no dialog shot.** Graph Builder has no launch dialog; the widget
+   builder promotes a lone `_output.png` into the single-shot slot.
+
+### Method rules that generalise beyond dot plots
+
+- **A harvested script is a starting point, not an authority.** Take the tokens you
+  could not have known (`Jitter( "Grid" )`, the `Add Ref Line` signature) from the
+  capture — then LOOK AT THE PICTURE and fix what it shows you.
+- **Sweep variants in ONE script** (frame height x marker size, one PNG each) rather
+  than burning a capture round per guess.
+- **`Try()` around an unverified message is a trap, not a safety net.** A wrong
+  AxisBox index was Try-guarded, so the run reported success and produced an
+  identical picture twice.
+- **JMP re-runs a cached editor buffer, not the file on disk.** `//!` removes the
+  editor entirely and with it this whole failure mode.
+- **Adding an op to a chapter's `EX` changes what OTHER generators emit for it.**
+  `jsl_for()` had no `dotplot3` branch, so it fell through to Distribution and
+  `_customize()` defaulted to `["Mean","N"]` — valid JSL photographing the WRONG
+  THING, no error anywhere. An op a generator cannot handle must return
+  `(None, why)`.
+- **Never re-run a chapter-wide capture to add one example.** `SaveShot` deletes
+  each PNG before rewriting it, so seventeen good shots are put at risk for one.
+  Use `--only`, and REGENERATE THE FULL SCRIPT afterwards so it does not keep the
+  old block.
