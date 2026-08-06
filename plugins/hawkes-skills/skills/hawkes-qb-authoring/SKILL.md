@@ -1,6 +1,6 @@
 ---
 name: hawkes-qb-authoring
-description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, var vs em tags for single-character variables, the dollar sign as \unit{$}\invistimes, making the Solution follow the same sequence as the Step-By-Step, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
+description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, var vs em tags for single-character variables, the dollar sign as \unit{$}\invistimes, summation as \displaystyle \sum, making the Solution follow the same sequence as the Step-By-Step, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
 ---
 
 # Hawkes QB Authoring (Format B writer input)
@@ -240,6 +240,12 @@ no error to tell you why.
   `\unit{$}\invistimes 1{,}250` — `\unit{}` marks `$` as a unit rather than math
   and `\invistimes` binds it to the number with no rendered space and nothing
   spoken. Applies to FR `prefix`/`suffix` money boxes as well.
+- **Summation is `\displaystyle \sum`, never a bare `\sum`** (QB editors,
+  2026-08-05). In an expression `value`, write
+  `\displaystyle \sum_{i=1}^{n} x_i` — a bare `\sum` renders inline-size with the
+  limits pushed to the right; `\displaystyle` gives the full-height sigma with
+  limits set above and below, matching the textbook. Holds everywhere an
+  expression can appear (stem, answers, hint, solution, EE/GEE/SBS).
 - `f(x)`, `f(c)`, and any non-trivial math get their own expression entries.
 
 For deeper authoring conventions (tutor field headers, per-distractor

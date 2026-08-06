@@ -53,6 +53,10 @@ Put the raw number in the variable set (no `%`, no surrounding math). Add the
 
 - LaTeX `value` references variables as `\variable[VAR][COL]`. **A percent sign is
   `\percent`, never `\%`** (QB editors, 2026-08-05).
+- **A summation is `\displaystyle \sum`, never a bare `\sum`** (QB editors,
+  2026-08-05). Without `\displaystyle` the sigma renders at inline size with its
+  limits crammed to the right; `\displaystyle` gives the full-height sigma with
+  limits above and below, which is how the textbook sets it.
 - `mathml` references variables as `@Variable.VAR[COL]` inside `<mtext>…</mtext>`.
 - `index` must equal the array position (0,1,2,…) and is the N in `@Expression[N]`.
 
@@ -88,5 +92,6 @@ Wrap the **graph in the same centered paragraph** so both center identically:
 - [ ] Every such value is an `@Expression[N]` whose entry has `id`, `index`,
       `value`, AND `mathml`.
 - [ ] Variable columns contain bare numbers (no `%`).
+- [ ] Every summation in a `value` is `\displaystyle \sum`, not a bare `\sum`.
 - [ ] Standalone formula centered together with its graph (both in
       `<p class="text-center">`).
