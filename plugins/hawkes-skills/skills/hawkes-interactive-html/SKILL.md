@@ -60,7 +60,7 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 - **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
 - **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
 - **No bell curve / figure.** A CYU is text + choices only — do NOT include a bell-curve SVG or any figure. (Dropping it keeps the widget inside the frame and focuses the question on the computation.)
-- **Size — fit the GT fixed frame:** the whole widget must be **712 &times; 418 px max** (design to ~700 wide &times; ~414 tall, keep every part/state &le; ~410 tall). The navigator swaps parts in place so height stays constant; verify the tallest part (longest choices + feedback open) still fits.
+- **Size — fit the GT fixed frame:** design to **712 wide &times; 480 tall**, keeping every part/state &le; **~470 tall**. The navigator swaps parts in place so height stays constant; verify the tallest part (longest choices + feedback open) still fits. Do NOT trim to the old ~410 figure — that was an assumption, and widgets built to it squeeze their feedback panels for ~70 px of space that was always available.
 - **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
 - **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the teal header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
@@ -84,7 +84,7 @@ identify-the-distribution, or a pure z-score formula conversion) — there is no
 open/close, Esc + backdrop-close — is in the partial. It renders a white pill with navy text in the
 header and is **frame-safe**: the popup is `position:fixed` and fills the iframe's own viewport, so
 it fits the GT CMS fixed frame, a resize-listening iframe, and a from-disk open alike WITHOUT
-growing the widget past the ~410 px frame limit (verified: a 396 px modal inside a 420 px frame).
+growing the widget past the ~470 px frame limit (verified: a 396 px modal inside the frame).
 Do NOT grow the widget or post a taller height to open the popup — that would violate the fixed-frame
 constraint above.
 
@@ -151,17 +151,27 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 
 ## Embed frame height limit (GT CMS) — HARD CONSTRAINT
 
-The GT CMS **Embed** and **HTML** blocks render the widget in a **fixed-size iframe** and do NOT honor a height field or the postMessage auto-resize. Inspect in F12 and you'll find the wrapper `div.gt-block.p-embed` / `.gt-el-edition-container` pinned to roughly **660 × 418 px** with `overflow:auto`. Anything taller than the frame gets an inner scrollbar the author cannot remove from the CMS side, and the Dimensions Width/Height fields silently do nothing for uploaded HTML.
+The GT CMS **Embed** and **HTML** blocks render the widget in a **fixed-size iframe** and do NOT honor a height field or the postMessage auto-resize. Anything taller than the frame gets an inner scrollbar the author cannot remove from the CMS side, and the Dimensions Width/Height fields silently do nothing for uploaded HTML.
 
-**Therefore: design every learn-screen widget to fit `≤ ~410 px` tall at `~640 px` wide in ALL interactive states** (every tab/mode/region, default values, and the moment an extra control row appears). Budget to ~410, not 418, for safety. Verify the real number after deploying:
+**The frame is 480 px tall.** Width depends on the family:
+
+| Family | Design to | Notes |
+|---|---|---|
+| Interactives | **712 × 480** | |
+| Check Your Understanding | **712 × 480** | |
+| Other Technologies | **568 × 480** | the one width exception — but `hawkes-other-technologies-widget/SKILL.md` is authoritative for OT and currently documents a measured `534 × 496` box designed to `518` wide. Confirm against a live OT widget before retargeting those 129 files. |
+
+*(The earlier `660 × 418` / `~410` figure in this skill was an assumption, never a measurement — roughly 70 px too short. Widgets built to it wasted vertical space and scrolled their feedback panels needlessly. Corrected Aug 2026.)*
+
+**Therefore: design every learn-screen widget to fit `≤ ~470 px` tall in ALL interactive states** (every tab/mode/region, default values, and the moment an extra control row appears). Budget to ~470, not 480, for safety. Verify the real number after deploying:
 
 ```js
 // in the browser console on the hosted page:
-document.querySelector('[id^=hw-]').getBoundingClientRect().height   // must be < ~410
+document.querySelector('[id^=hw-]').getBoundingClientRect().height   // must be < ~470
 // also click through every mode/tab and re-check — two-input modes are the tallest.
 ```
 
-Techniques that buy vertical space (use as needed):
+At 480 most widgets fit without contortion. Reach for these only if a widget genuinely overruns ~470 — do NOT apply them pre-emptively:
 - Put mode/region buttons in a **column beside** the figure (a flex `.plot-row`), not stacked above it.
 - **Cap any `<canvas>` height** (e.g. `cssH = Math.min(Math.round(cssW*0.5), 188)`), and shrink it further in states that reveal an extra control row (e.g. two-value modes → cap ~148): `var twoVal = (mode==='between'||mode==='tails'); cssH = Math.min(Math.round(cssW*0.5), twoVal ? 148 : 188);`
 - Collapse the result/readout to a **single line** ("P(Z < 1.00) = 0.8413 (84.13%)"), not a tall stacked block.
@@ -169,7 +179,7 @@ Techniques that buy vertical space (use as needed):
 
 Keep the postMessage resize code anyway — it makes the widget perfect in a Custom-HTML/iframe embed that DOES listen — but never rely on it for the GT CMS Embed/HTML blocks. **Fit the fixed frame.**
 
-Reference build: the normal-curve and three-coin widgets were trimmed to **397–410 px** to fit this limit.
+Reference build: `CYU_3.2a_Choosing_a_Dispersion_Formula.html` and `CYU_3.2b_Coefficient_of_Variation.html` are built to the 480 budget — card `min-height: 460px`, feedback panel `max-height: 88px` at 12.5px rather than the squeezed 56–62 px the old figure forced.
 
 ## Hawkes learn-screen visual style (confirmed against live lessons)
 
@@ -249,5 +259,5 @@ the frame-height limit above). The widget posts its height so a listening iframe
 </script>
 ```
 
-Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to ~712 × 418 px,
-so the widget must still fit `≤ ~410 px` tall on its own (see the frame-height constraint).
+Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to 480 px tall,
+so the widget must still fit `≤ ~470 px` tall on its own (see the frame-height constraint).
