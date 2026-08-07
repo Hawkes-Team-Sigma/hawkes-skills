@@ -84,22 +84,116 @@ def find_repo_root(target):
     return None
 
 
+# --- tag preservation -------------------------------------------------------
+# QB has nowhere to store the pipeline tags, so NO scrape ever carries them
+# back -- neither a raw Format A scrape nor a "Scrape current -> Writer (B)"
+# file. scrape_to_writer.py restores them on the convert path; the writer path
+# used to be a bare shutil.copyfile, which silently destroyed them (verified:
+# objectiveId 'DP-40-R-09' -> None). Both paths now go through _restore_tags.
+try:
+    sys.path.insert(0, HERE)
+    from scrape_to_writer import PRESERVE, _load_tags, _git_head_tags
+except Exception:                                            # stand-alone fallback
+    PRESERVE = ("objectiveId", "objective", "field", "realData", "dataSource")
+
+    def _load_tags(path):
+        try:
+            j = json.load(open(path, encoding="utf-8"))
+            j = j[0] if isinstance(j, list) else j
+            return j if isinstance(j, dict) else {}
+        except Exception:
+            return {}
+
+    def _git_head_tags(dst):
+        d = os.path.dirname(os.path.abspath(dst)) or "."
+        try:
+            top = subprocess.check_output(["git", "-C", d, "rev-parse", "--show-toplevel"],
+                                          text=True, stderr=subprocess.DEVNULL).strip()
+            rel = os.path.relpath(os.path.abspath(dst), top).replace(os.sep, "/")
+            blob = subprocess.check_output(["git", "-C", top, "show", "HEAD:%s" % rel],
+                                           text=True, stderr=subprocess.DEVNULL)
+            j = json.loads(blob)
+            j = j[0] if isinstance(j, list) else j
+            return j if isinstance(j, dict) else {}
+        except Exception:
+            return {}
+
+
+def _restore_tags(payload, target):
+    """Carry the repo-only tags onto `payload`: prefer the working file, then
+    fall back to the last committed version. Returns (payload, restored, missing)."""
+    working = _load_tags(target) if os.path.exists(target) else {}
+    committed = _git_head_tags(target)
+    restored = []
+    for k in PRESERVE:
+        if str(payload.get(k) or "").strip():
+            continue                                   # scrape already has it
+        v = working.get(k)
+        if v in (None, ""):
+            v = committed.get(k)
+        if v not in (None, ""):
+            payload[k] = v
+            restored.append(k)
+    missing = [k for k in ("objectiveId", "field") if not str(payload.get(k) or "").strip()]
+    return payload, restored, missing
+
+
+def _backup(target):
+    """Snapshot the target before it is overwritten, so a bad sync is never
+    unrecoverable (git HEAD only helps if the file was committed)."""
+    if not os.path.exists(target):
+        return None
+    ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    bak = "%s.bak_presync_%s" % (target, ts)
+    shutil.copyfile(target, bak)
+    return bak
+
+
 def cmd_prep(a):
     inp, target = a.input, a.target
     os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
+    bak = _backup(target)
+    if bak:
+        print(">> backed up existing target -> %s" % os.path.basename(bak))
+
     if is_raw_scrape(inp):
         print(">> raw scrape detected -> converting with scrape_to_writer.py")
+        # scrape_to_writer writes straight to target and restores tags itself.
         if run([sys.executable, os.path.join(HERE, "scrape_to_writer.py"), inp, target]).returncode != 0:
             sys.exit("convert failed")
+        staged = target
     else:
-        print(">> input already looks like writer Format B -> copying to target")
-        if os.path.abspath(inp) != os.path.abspath(target):
-            shutil.copyfile(inp, target)
-    print(">> validating", target)
-    if not validate(target):
+        print(">> input already looks like writer Format B -> staging + restoring tags")
+        try:
+            payload = json.load(open(inp, encoding="utf-8"))
+        except Exception as e:
+            sys.exit("could not read %s: %s" % (inp, e))
+        if isinstance(payload, list):
+            payload = payload[0]
+        payload, restored, missing = _restore_tags(payload, target)
+        if restored:
+            print("   restored from repo: %s" % ", ".join(restored))
+        if missing:
+            print("   !! WARNING: no %s available to restore -- re-tag it "
+                  "(hawkes-qb-objectives)." % ", ".join(missing))
+        # Stage to a sidecar and only promote AFTER validation, so a failing
+        # scrape can never leave the repo file clobbered.
+        staged = target + ".staged"
+        with open(staged, "w", encoding="utf-8") as f:
+            f.write(json.dumps(payload, indent=2, ensure_ascii=False))
+
+    print(">> validating", staged)
+    if not validate(staged):
         if os.path.exists(marker_path(target)):
             os.remove(marker_path(target))   # keep the gate closed
+        if staged != target:
+            print("\n   target left UNCHANGED. Failing candidate kept at:\n     %s" % staged)
+        elif bak:
+            print("\n   restore the previous version with:\n     copy \"%s\" \"%s\"" % (bak, target))
         sys.exit("\nXX VALIDATION FAILED - fix the errors above and re-run prep. (no marker written)")
+    if staged != target:
+        os.replace(staged, target)
+        print(">> promoted staged file -> %s" % os.path.basename(target))
     json.dump({"status": "awaiting-review", "validated": True,
                "ts": datetime.datetime.now().isoformat(timespec="seconds")},
               open(marker_path(target), "w"), indent=1)
