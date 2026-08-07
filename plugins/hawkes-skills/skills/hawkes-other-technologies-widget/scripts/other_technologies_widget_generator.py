@@ -110,15 +110,15 @@ def shot_svg(key,color,title,lines,result):
     return ('<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s reference illustration">%s</svg>'
             %(title,''.join(parts)))
 
-CSS='''#hw-otech{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#174a80;max-width:518px;height:480px;margin:0 auto;padding:8px 4px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+CSS='''#hw-otech{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1F4A3C;max-width:518px;height:480px;margin:0 auto;padding:8px 4px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
 #hw-otech *{box-sizing:border-box}
 #hw-otech .prompt{font-family:Georgia,"Times New Roman",serif;color:#222;font-size:14px;margin:0 0 8px;line-height:1.4;flex:0 0 auto}
-#hw-otech .prompt b{color:#174a80}
+#hw-otech .prompt b{color:#1F4A3C}
 #hw-otech .bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#f2f5f8;border:1px solid #d7dee6;border-radius:8px;padding:7px 9px;flex:0 0 auto}
 #hw-otech .bar .lbl{font-size:11px;font-weight:600;color:#5b6b7b;text-transform:uppercase;letter-spacing:.4px;margin-right:2px}
 #hw-otech .chip{font-family:inherit;font-size:12.5px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;border-radius:999px;padding:4px 9px;cursor:pointer}
-#hw-otech .chip:hover{background:#eef3f8}
-#hw-otech .chip[aria-selected="true"]{background:#1f5c9e;color:#fff;border-color:#1f5c9e}
+#hw-otech .chip:hover{background:#EDF5F1}
+#hw-otech .chip[aria-selected="true"]{background:#3A7664;color:#fff;border-color:#3A7664}
 #hw-otech .panels{margin-top:10px;flex:1 1 auto;min-height:0;overflow-y:auto}
 #hw-otech .pan{display:none}
 #hw-otech .pan[aria-hidden="false"]{display:block}

@@ -56,7 +56,8 @@ Filename pattern per type is in the **Output location & naming** table above. Ge
 
 A "Check Your Understanding" (CYU) is the multiple-choice practice widget that follows a worked Example. Reference build: `Example_6.3.3_check_understanding.html`. Required format:
 
-- **Card / header:** teal card (`#0f8ea6` border + header bar); the header text is literally `Check Your Understanding` (NOT the example title, NOT the example number).
+- **Card / header:** royal-blue card (`#125A9B` border + header bar) — the Check Your Understanding family colour; the header text is literally `Check Your Understanding` (NOT the example title, NOT the example number). Completed-segment bars use the light tint `#8FB4D4`.
+- **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
 - **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
 - **No bell curve / figure.** A CYU is text + choices only — do NOT include a bell-curve SVG or any figure. (Dropping it keeps the widget inside the frame and focuses the question on the computation.)
 - **Size — fit the GT fixed frame:** the whole widget must be **712 &times; 418 px max** (design to ~700 wide &times; ~414 tall, keep every part/state &le; ~410 tall). The navigator swaps parts in place so height stays constant; verify the tallest part (longest choices + feedback open) still fits.
@@ -172,14 +173,27 @@ Reference build: the normal-curve and three-coin widgets were trimmed to **397�
 
 ## Hawkes learn-screen visual style (confirmed against live lessons)
 
-Both BEG chapters checked (6.2 Standard Normal, 5.1 Discrete Random Variables) use the SAME learn-screen styling — match it:
-- **Header bar:** blue `#1f5c9e`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title.
+Both BEG chapters checked (6.2 Standard Normal, 5.1 Discrete Random Variables) use the SAME learn-screen styling — match it.
+
+**Chrome carries the family colour; figures do not.** This split is the whole rule. The header bar, active buttons and slider accents identify which of the three tool families a widget belongs to. The curve and its shading are *data*, and follow the textbook figure regardless of family.
+
+- **Header bar / active controls / slider accent:** the family colour — Interactives `#922E27`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title.
 - **Body / prompt / figure labels:** Georgia serif.
 - **Controls / buttons / title:** system sans.
-- **Curve & data figures:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target.)
-- Accent-dark for emphasis text / result value: `#174a80`. Neutral line/border: `#dfe2e6`. Page bg `#eef0ea`, card bg `#fff`.
+- **Curve & data figures — do NOT retheme:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target. It stays blue-and-red even though the Interactives chrome is red — a student comparing widget to textbook must see the same figure.)
+- Accent-dark for emphasis text / result value: the family's deep shade, Interactives `#6E211C`. Neutral line/border: `#dfe2e6`. Page bg `#eef0ea`, card bg `#fff`.
 
-The older `Example_6.1.1_explorer.html` uses the coral `#d65f6e` skeleton-default header; the BLUE palette above is the verified current standard — prefer it for new builds unless a chapter specifies otherwise.
+The older `Example_6.1.1_explorer.html` uses the coral `#d65f6e` skeleton-default header; the palette above is the verified current standard — prefer it for new builds unless a chapter specifies otherwise.
+
+### Family colours
+
+| Family | Chrome | Deep shade | Used by |
+|---|---|---|---|
+| Check Your Understanding | `#125A9B` | `#0E4478` | CYU MC widgets |
+| Other Technologies | `#3A7664` | `#1F4A3C` | the nine-tool tab widget |
+| Interactives | `#922E27` | `#6E211C` | explorers |
+
+Two colours are never repainted to a family colour: **CYU correct/incorrect feedback** (green/red — they mean right and wrong) and **technology vendor swatches** on Other Technologies cards (Excel green, Hawkes red, Desmos blue — they identify the tool).
 
 ## QR code
 
