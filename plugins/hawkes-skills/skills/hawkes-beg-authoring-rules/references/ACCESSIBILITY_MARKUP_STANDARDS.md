@@ -22,6 +22,14 @@ student on a screen reader hears a formula that is ambiguous at best and
 unparseable at worst. **We do not get to assume a tuned configuration**, which is
 why the markup, not the reader's settings, has to carry the meaning.
 
+> **PROVISIONAL, Aug 7 2026 -- read section 1a first.** The ARIA pattern below is
+> **superseded for anything that is saved through QB**. QB's content filter strips
+> `role` and `aria-*` on save, so every label in this section is deleted
+> server-side and the defect returns silently. Section 1a gives the replacement:
+> the Expression Builder. This section is kept for the symbol -> spoken word
+> lookup (still correct and still used) and for content that never round-trips
+> through QB. Pending reviewer confirmation.
+
 ### The primary rule -- one spoken label per formula
 
 Give **the whole formula/expression one `aria-label` that spells it out in words**
@@ -147,6 +155,62 @@ generally *not* announced by NVDA and vary by browser, so switching to it remove
 the numeral from the student's hearing rather than fixing it. Use it only when the
 numeral is decorative and the item is never referred to by number; whenever the
 question text says "option II," label the numeral.
+
+---
+
+## 1a. Expression Builder, not ARIA -- the durable fix (PROVISIONAL)
+
+Source: the accessibility re-review of **BEG 4e 5.2.CQ9** (Aug 2026), after the
+ARIA remediation from section 1 was applied and the defect came back. Pending
+reviewer confirmation.
+
+**Never remediate a screen-reader defect with ARIA on content that is saved
+through QB.** The measurement is section 1's: 48 `role`/`aria-*` attributes in,
+0 stored. 5.2.CQ9 carried 24 of them on `(`, `)`, `=`, `-`, and the `&rsaquo;`
+menu separators; on the platform the student heard none of it, because none of it
+was there. The repo looked correct, the validator showed green, and the reviewer
+still heard the raw glyphs. **An ARIA fix that is stripped is worse than no fix,
+because it hides the defect from everyone except the student.**
+
+### The rule
+
+**Every mathematical string in question or tutor content goes through the
+Expression Builder** -- `expressions[]` with BOTH `value` (LaTeX) and `mathml`,
+referenced as `@Expression[N]`. Not just the numbers: the whole command, formula,
+or function call, function name and punctuation included.
+
+```jsonc
+// 5.2.CQ9, Excel card. Was: <code>=BINOM.DIST(@Expression[8], ...)</code>
+// with three stripped aria-labels. Now one ref that cannot be stripped.
+{ "index": 24,
+  "value": "=\\text{BINOM.DIST}\\left(\\variable[V][J],\\variable[V][A],\\variable[V][C],\\text{TRUE}\\right)",
+  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>=</mo><mi>BINOM.DIST</mi><mo stretchy=\"false\">(</mo><mtext>@Variable.V[J]</mtext><mo>,</mo>…</math>" }
+```
+
+**Why this survives and ARIA does not.** The platform renders expressions through
+MathJax, whose `a11y/speech` component generates a speech string per expression
+and injects it as an `aria-label` **in the browser at render time**. The label is
+never in the saved content, so the filter never sees it. This is also why the
+reviewer consistently reports that "the mathematical content is read correctly
+while the plain text is not" -- it is not that MathML is better markup, it is
+that the math went through a pipeline that adds the labels after the filter has
+run.
+
+- Function names are `<mi>`, operators and punctuation `<mo>`, numbers `<mn>`,
+  variable refs `<mtext>@Variable.NAME[COL]</mtext>`.
+- **Mixed is worse than either.** A card whose values are refs and whose function
+  names are plain text is the exact defect 5.2.CQ9 was failed for. If one string
+  in a Technology Instructions card goes through the Builder, they all do.
+- **Menu paths are not math.** `&rsaquo;` / `&rarr;` / `>` between menu items get
+  the word: `Transform then Compute Variable`. Section 1's prose rule, applied
+  literally -- no glyph, no label, nothing to strip.
+- `scripts/a11y.py` in `hawkes-qb-method-blocks` emits the per-symbol ARIA
+  pattern and is **retired for QB-saved content**. It remains valid for
+  learn-screen HTML and other artefacts that are served directly and never pass
+  through the QB editor.
+
+Ask engineering to allowlist `role` and `aria-*` on question and tutor content.
+Until they do, ARIA is not an available tool in this bank.
 
 ---
 
@@ -278,6 +342,82 @@ cell **is** addressable, so it is marked in place as well -- a student browsing
 in table-navigation mode hears "highlighted: 0.9130" on arriving at the cell,
 not only in the lead-in. The two serve different reading modes; do both where
 both are possible.
+
+### `<mark>` on the cell as well (PROVISIONAL, Aug 7 2026)
+
+The `sr_only` prefix above is what carries the announcement, because text cannot
+be stripped. Where the cell is addressable, **also** wrap its payload in `<mark>`
+so the highlight has real semantics and not only a description of itself:
+
+```html
+<td style="background:#fff3b0;font-weight:700"><mark style="background:transparent;color:inherit">0.8862</mark></td>
+```
+
+The inline `background:transparent;color:inherit` cancels the UA yellow so the
+cell looks exactly as it did; the element is there for the accessibility tree,
+not the eye. Support, on **default** settings (Faulkner/TPGi AT matrix):
+
+| | JAWS | NVDA | Narrator | VO macOS | VO iOS |
+|---|---|---|---|---|---|
+| `<mark>` | voice change + "mark / end mark" | "highlighted" | nothing | nothing | nothing |
+| CSS `background` | nothing | nothing | nothing | nothing | nothing |
+
+**Use the element, never `role="mark"`** -- the role is stripped on save
+(section 1a), the element is not markup QB's filter targets.
+
+Two open items before this becomes binding:
+
+1. **`<mark>` is unverified against QB's sanitizer.** 5.2.CQ9 is the first
+   question in the bank to use it. Save, reload from the server, confirm the tag
+   survives. If it does not, the `sr_only` prefix alone remains the fix.
+2. `mark_cell()` in `hawkes-qb-method-blocks/scripts/a11y_table.py` now emits
+   both under `semantic=True`. Questions already shipped are unaffected until
+   rebuilt.
+
+Because Narrator and both VoiceOvers announce nothing for `mark`, **the text
+announcement is never optional**. `<mark>` is an addition to it, not a
+replacement for it.
+
+### Math in the table's own furniture (Aug 7 2026)
+
+5.2.CQ9's cells were clean while its `<caption>` and both header axes still held
+`P(X &le; x)`, `n = 8`, `x = 3`, `p = 0.25` as plain text -- the same
+mixed-pipeline defect as section 1a, one level up. **A table's furniture is
+content: its math goes through MathML like everything else.**
+
+**The line to draw: anything with an operator or a variable in it gets marked up;
+a bare number does not.** `&le;`, `=` and `P(X …)` are unreadable at default
+verbosity; a bare `0.8862` or a `0.25` column header is announced correctly on
+its own (section 1). So `P(X &le; x)`, `n = 8`, the `x` header and any inequality
+get MathML -- and the ~570 numeric cells and ~190 numeric headers of a reference
+lookup table stay plain. Wrapping those too costs 34 KB and buys the student
+nothing; it is also what `REFERENCE_TABLE` in the validator already exempts.
+
+### Caption is a title. Description is text above the table.
+
+**The `<caption>` holds the table's name and nothing else** -- "Cumulative
+binomial probabilities `P(X ≤ x)` for `n = 8`". It is announced every time the
+student enters or re-enters the table, so a paragraph in there is read back on
+every visit.
+
+The highlight description is **normal text in a `<p>` directly above the
+`<table>`, inside the same block** (for a per-iteration table, the same variable
+column, so the two never drift apart):
+
+```html
+<p>Highlighted: row <math…>x = 3</math…>, column <math…>p = 0.25</math…>, value <math…>0.8862</math…>.</p>
+<table class="data-table"><caption>Cumulative binomial probabilities <math…>P(X ≤ x)</math…> for <math…>n = 8</math…></caption>…
+```
+
+Keep the `<caption>` element -- it is the only table title that is
+*programmatically associated* with the table, so a student jumping table to table
+still gets it. Text above the table is not associated and is skipped on that jump,
+which is exactly why the short title stays in the caption and only the longer
+description moves out.
+
+`summary` is an **attribute** and cannot hold markup, so it cannot carry math at
+all. Give it only what the caption does not have -- "Rows are the number of
+successes x; columns are the success probability p." -- or drop it (section 4).
 
 ### The SBS is deliberately exempt
 

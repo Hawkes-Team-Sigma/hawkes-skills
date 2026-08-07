@@ -284,7 +284,8 @@ DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>
 # ones use class="data-table", which is why 6.2.CQ2 reported 16 false errors.
 REFERENCE_TABLE = re.compile(
     r"<caption>[^<]*\b(?:standard normal|z-table|t-distribution|t table|"
-    r"chi-square|critical value)\b", re.I)
+    r"chi-square|critical value|cumulative binomial|binomial probabilit|"
+    r"poisson)\b", re.I)
 RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
 # A <td> holding MATHEMATICAL content that is not Expression-Builder MathML.
 # RAW_TD_NUM only caught bare numbers, so an inequality cell like

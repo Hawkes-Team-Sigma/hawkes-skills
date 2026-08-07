@@ -130,7 +130,7 @@ def zcell_announcement(zstr, both_tails=False, area=None, visible=False):
     return sr_only(zcell_sentence(zstr, both_tails, area), visible=visible)
 
 
-def mark_cell(inner, role="highlighted", visible=False):
+def mark_cell(inner, role="highlighted", visible=False, semantic=True):
     """Mark an individual pre-highlighted `<td>`/`<th>` payload.
 
     `inner` is the cell's existing content. `role` is what the student hears on
@@ -138,7 +138,26 @@ def mark_cell(inner, role="highlighted", visible=False):
     words, it is announced on every visit.
 
         cells += '<td style="%s">%s</td>' % (YEL, mark_cell(v))
+
+    `semantic=True` (default, PROVISIONAL Aug 7 2026 -- 5.2.CQ9) also wraps the
+    payload in `<mark>`, which is the element browsers map to role="mark":
+    NVDA announces "highlighted" and JAWS "mark / end mark" at DEFAULT settings,
+    with no ARIA involved -- so unlike an `aria-label` it is not on the stripped
+    side of QB's content filter (module docstring above).
+
+    The inline `background:transparent;color:inherit` cancels the UA yellow so
+    the cell looks exactly as it did; `<mark>` is here for the accessibility
+    tree, not the eye.
+
+    The `sr_only` text is emitted EITHER WAY and is not optional: Narrator and
+    both VoiceOvers announce nothing at all for `mark`, so the text is what
+    gives universal coverage and `<mark>` is the addition for the two readers
+    that support it. Pass `semantic=False` if QB's sanitizer is found to strip
+    the tag -- see ACCESSIBILITY_MARKUP_STANDARDS.md section 4a, open item 1.
     """
+    if semantic:
+        inner = ('<mark style="background:transparent;color:inherit">%s</mark>'
+                 % inner)
     return sr_only("%s: " % role, visible=visible) + inner
 
 
