@@ -129,6 +129,123 @@ from the spec keeps every tool on the same numbers.
 Add its dialog field names, its `function`/`distribution` values per region, and its
 direct-probability calculation for the verification. All three or none.
 
+## TWO destinations, two rigs — pick the right one FIRST
+
+Minitab captures feed two different products, and the wrong rig produces a
+plausible-looking artefact that is quietly wrong for its destination.
+
+| | asks | shape | rig | spec |
+|---|---|---|---|---|
+| Other Technologies widget | "what did this example produce?" | one dialog + one output, per EXAMPLE | `minitab_capture.py` / `minitab_desc_capture.py` | `minitab_capture_ch<NN>.csv` |
+| Function Finder card | "how do I do this in Minitab?" | a picture on EVERY step, per OPERATION | `minitab_ff_dist_steps.py` | `minitab_ff_ch<NN>.csv` |
+
+A Finder card built from OT-shaped captures carries two pictures on a six-step
+procedure, sitting beside desktop routes that run six to ten steps with a shot on
+nearly every one. It looks finished and is not. See playbook **§12**.
+
+### The Finder rig is CSV-driven — a new function is ROWS, not a script
+
+One row per step. `shape` picks the stage sequence, `stage` is the mutation
+performed before the shot, `shot` is what to photograph.
+
+```
+dist_single        menu form dist params value ok
+dist_column        cols menu form_col dist_params ok
+calculator_single  cols menu_calc calc ws
+calculator_chain   cols menu_calc calc ws calc ws
+descriptives       cols menu_stat vars stats ok
+tables             cols menu_stat tab_fields ok
+graph              cols menu_graph gbuild gdrawn gmenu gopts gdata glines
+```
+
+`graph` covers Dot Plot and Box Plot from one shape -- same Builder, same Options
+side panel, only the candidates-strip entry differs (`graph=Individual Value Plot`
+vs `graph=Boxplot`).
+
+**Two ids conventions, not one.** `Display Descriptive Statistics` uses KEBAB
+(`#standard-deviation`); the `Stat > Tables` Associated Variables sub-dialog uses
+camelCase and plurals (`#standardDeviations`). Both are recorded in
+`minitab_ch3_map.py` (`STATISTICS`, `TABLES_ASSOCIATED`) -- consult it, do not
+guess from the other dialog.
+
+**The pane layout survives closing a project.** After a graph card the app shows
+the graph, so the next card's worksheet is not in the DOM. `st_cols` clicks
+"Data and Output" first.
+
+Adding a function to an existing shape is pure data. A genuinely new dialog is a
+new shape: add its stage list to `SHAPES` and handlers to `STAGES`, then every
+later function of that kind is data again.
+
+**`action` is for the driver, `step_text` is for the reader.** The driver needs
+"Enter Mean 3.4"; the card must read "Set **Mean** λ". A Finder card is looked up
+by someone with no lesson in front of them, so the numbers live in the screenshot,
+never in the words. Generating one column from the other ships "Set Distribution
+to Poisson and Mean 2.5" to the Finder.
+
+### Desktop and web are different products
+
+`STEPS[tool][operation]` is either a plain array (one procedure) or
+`{"desktop": [...], "web": [...]}`. Minitab is the only tool split this way —
+SPSS and JMP are desktop-only, Rguroo/Desmos/Hawkes web-only, R is the same
+console either way. Do not confuse this with `*_status` in
+`function_capture_index.csv`, which is PROVENANCE (who shot it), not platform.
+
+Only the WEB route is captured. Desktop stays as Hawkes wrote it, and each card
+links out to their page rather than mirroring text that goes stale.
+
+### Trust the picture over the notes
+
+The Box Plot card's text was written from a 2026-08-08 panel inventory in
+`minitab_ff_steps.py` and described controls that no longer exist -- it listed
+Interquartile range box / Outlier symbols / Mean symbol as checkboxes, where the
+live panel has a **Whiskers and outliers / Custom percentiles** radio pair and a
+**Jitter outliers** box. It would have shipped above a screenshot disproving it.
+
+Write `must_show` first, then LOOK at the capture and believe it over any note in
+the repo. Playbook s12h.
+
+### The output shot is COPIED, not photographed
+
+Right-click the output pane and Minitab offers `['Send to Report', 'Copy',
+'Help']`. `Copy` puts the whole output on the clipboard as `text/plain` **and**
+`text/html` — so `copy_output_png()` renders Minitab's own HTML in an opaque
+overlay on the same page and shoots that, exactly as `copy_graph_png()` reads
+the graph bitmap. **Never go back to clipping the pane.** Six attempts to
+photograph it produced six cut-off pictures: a fixed 904x400 clip, the bare
+`<table>` (no heading), a pane clip (bottom gone), an ancestor walk (back to the
+table), an expanded scroller (the worksheet painted over the rows), and a
+widened `#copy-node` (heading still wrapped).
+
+Two traps in the copied HTML:
+
+- **Every element carries an inlined `width` in px**, frozen from a 242px-wide
+  column — `#copy-node` 242.5, the `<h2>` 142.5. Widening the container alone
+  leaves the heading wrapped. Clear `width`/`inline-size`/`max-width`/
+  `max-inline-size` on all descendants, **skipping `<svg>`**, where width is the
+  icon's size.
+- **Render it in the app's own page.** A blank tab has none of Minitab's
+  webfonts and re-renders the output in a fallback face.
+
+When a capture is still wrong, the next run should bring back EVIDENCE rather
+than another guess: save the clipboard HTML (`copy_node_<slug>.html`) and read
+the constraint offline. Playbook s14.
+
+### Wire, then CHECK
+
+```
+python minitab_ff_dist_steps.py minitab_ff_ch05.csv --headed
+python make_minitab_contact_sheet.py minitab_ff_ch05.csv output   # LOOK
+python wire_minitab_ff.py minitab_ff_ch05.csv --dry-run
+python check_ot_ff_sync.py --ch 5
+```
+
+`check_ot_ff_sync.py` compares the OT panel's procedure with the Finder card's by
+their BOLD RUNS — both sides bold the menu path and control names and never the
+numbers, so it ignores the differences that are supposed to exist and catches only
+real divergence. Its first run found 46 files calling the web app's output pane the
+"Session window", two chapters not bolding the distribution name, and one whole
+procedure documented in ten OT examples with no Finder card at all.
+
 ## Family
 
 Tool #3 of nine. Shares `spec_ch<NN>.csv` with the Excel, R and Rguroo skills. Shared contract:
