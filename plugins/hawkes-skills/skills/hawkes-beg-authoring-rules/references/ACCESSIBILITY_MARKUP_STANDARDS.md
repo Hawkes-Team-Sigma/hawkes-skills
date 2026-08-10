@@ -212,6 +212,36 @@ run.
 Ask engineering to allowlist `role` and `aria-*` on question and tutor content.
 Until they do, ARIA is not an available tool in this bank.
 
+### The validator enforces this (Aug 10 2026)
+
+`validate_format_b.py` used to enforce the **opposite** rule, and that is how
+5.2.CQ9 reached a reviewer green. Its `CODE_BLOCK` pattern carried
+`(?![^>]*aria-label)` plus an `if "aria-label" in inner: continue`, so an
+`aria-label` **suppressed** the formula check. Measured on the pre-SME 5.2.CQ7:
+
+| file | `role`/`aria-*` attrs | old validator | patched |
+|---|---|---|---|
+| pre-SME 5.2.CQ7 (labels stripped on save) | 48 | 1 error, 0 formula warnings | 49 errors |
+| synced 5.2.CQ7 (Expression Builder) | 0 | 0 errors, 11 warnings | 0 errors, 11 warnings |
+
+The ARIA-remediated file passed and the correct file was flagged. Now:
+
+1. **`role=` / `aria-*` anywhere in Format B content is an ERROR** — it will not
+   survive the save, so a green validator on an ARIA fix is a false green. (This
+   validator only reads question JSON; s1b's ARIA rule for directly-served
+   artefacts is untouched.)
+2. **A `<code>` formula with screen-reader-hostile symbols as literal text is a
+   WARNING** pointing at the Expression Builder, not at `aria-label`.
+3. **MIXED PIPELINE is an ERROR** — some formulas in a card as `@Expression[N]`
+   and others as literal text is precisely what 5.2.CQ9 was failed for, and
+   nothing caught it before.
+
+**Sweep the bank when adopting this.** In BEG4 Chapter 5 alone, 11 of 48 files
+flip to errors, and 5.3.RD1, 5.3.RD2 and 5.3.RD3 went from a **clean 0-error
+validation** to 92, 48 and 44 errors: finished-looking questions carrying 184
+dead ARIA attributes between them. A file that validated clean under the old
+rule is not evidence of anything.
+
 ---
 
 ## 1b. Directly-served artefacts: MathML **and** a generated label (Aug 9 2026)
