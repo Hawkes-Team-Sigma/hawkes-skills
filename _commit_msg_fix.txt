@@ -1,0 +1,18 @@
+fix: resolve the conflict markers committed in 67d3877
+
+67d3877 captured an unresolved stash-pop. validate_format_b.py went in with
+"<<<<<<< Updated upstream" markers and does NOT parse -- any skill invoking it
+fails with a SyntaxError -- and plugin.json carried two "version" lines.
+
+Both conflicts resolve to the "Stashed changes" side. Two things a plain resolve
+would still have missed:
+
+  - the old warning body sat OUTSIDE the conflict region, so keeping the right
+    side left the RETIRED advice ('add role="img" aria-label="..."') under the
+    new control flow. Replaced with the Expression Builder message.
+  - the MIXED PIPELINE error block was dropped entirely. Restored.
+
+plugin.json back to a single version, 1.8.2.
+
+Verified: the validator parses; the pre-SME 5.2.CQ7 (48 role/aria-* attributes)
+throws 50 errors; the corrected 5.3.RD1/RD2/RD3 pass at 0.

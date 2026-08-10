@@ -404,8 +404,6 @@ CODE_BLOCK = re.compile(
 # Symbols a screen reader mangles or drops. '/' and '(' only count inside something
 # that already looks like a formula (a call, an assignment, or arithmetic), so menu
 # paths and file paths don't trip the check.
-<<<<<<< Updated upstream
-=======
 # 1a (Aug 2026): QB strips role/aria-* on save, so an ARIA "fix" on QB-saved
 # content is worse than none -- it hides the defect from everyone except the
 # student. (1b: ARIA is still correct for DIRECTLY-SERVED artefacts, which this
@@ -426,7 +424,6 @@ EXPR_REF  = re.compile(r'@Expression\[\d+\]')
 # A call or an assignment: what counts as 'a formula' for the mixed check.
 FORMULA_SHAPE = re.compile(r'\w\s*\(|=')
 
->>>>>>> Stashed changes
 SR_SYMBOLS = re.compile(
     r'\u0304|\u0302'                      # combining bar / hat  (x-bar, p-hat)
     r'|[A-Z]{1,3}\d+:[A-Z]{1,3}\d+'        # cell range A1:A4
@@ -538,15 +535,6 @@ def check_house_conventions(data, errors, warnings):
             errors.append(f"{label}: hand-built bullet list (&bull;) — use "
                           f"<ul><li>...</li></ul> (or <ol> for ordered items)")
         # -- accessibility: spoken labels on formulas ----------------------
-<<<<<<< Updated upstream
-        for m in CODE_BLOCK.finditer(text):
-            inner = m.group(1) or m.group(2) or ""
-            # Already labelled per-symbol inside (the generated-card pattern):
-            # the wrapper carries no aria-label but its glyphs each do.
-            if "aria-label" in inner:
-                continue
-            if SR_SYMBOLS.search(inner):
-=======
         if any(t in label for t in TUTOR_LABELS) or label.endswith("questionStatement"):
             bare = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>', ' ',
                           text, flags=re.S)
@@ -583,11 +571,18 @@ def check_house_conventions(data, errors, warnings):
             if EXPR_REF.search(inner):
                 pass
             else:
->>>>>>> Stashed changes
                 warnings.append(f"{label}: <code> formula with screen-reader-"
-                                f"hostile symbols and no aria-label — "
-                                f'add role="img" aria-label="..." spelling it '
-                                f"out ({_strip_tags(inner)[:40]!r})")
+                                f"hostile symbols as literal text — put the whole "
+                                f"command through the Expression Builder "
+                                f"(expressions[] with both value and mathml) and "
+                                f"reference it as @Expression[N] "
+                                f"({_strip_tags(inner)[:40]!r})")
+        if n_ref and n_lit:
+            errors.append(f"{label}: MIXED PIPELINE — {n_ref} formula(s) go "
+                          f"through the Expression Builder and {n_lit} are literal "
+                          f"text. This is the exact defect 5.2.CQ9 was failed for "
+                          f"(\u00a71a): if one string in a Technology Instructions "
+                          f"card goes through the Builder, they all do.")
         # -- accessibility: SVG figures need a name -----------------------
         for m in SVG_TAG.finditer(text):
             if "aria-label" not in m.group(0) and "<title" not in text[m.end():m.end() + 400]:
