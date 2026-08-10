@@ -151,15 +151,129 @@ would push the table into the body.
 The `<small><em>Source: …</em></small>` line belongs in the question statement /
 `questionHeader` only — not repeated in hint, solution, or explain-errors.
 
-### 11. Screen-reader labelling of generated cards → `copy_all` item 15
+### 11. Screen-reader labelling → the Expression Builder, NOT ARIA → `copy_all` item 15
 
-Technology Instructions cards label their static glyphs — parentheses, `*`, `/`,
-cell ranges, `x`-bar, menu separators — with `role="img"` + `aria-label`, and mark
-decorative chevrons `aria-hidden="true"`. Dynamic `@Expression[N]` values stay in
-normal text. **Note, don't fail** on questions built before Aug 2026.
+**REVERSED Aug 2026 (§1a).** This item used to require `role="img"` + `aria-label`
+on the static glyphs of Technology Instructions cards. That rule is **retired for
+anything saved through QB**, because QB strips `role` and `aria-*` on save.
+Measured on BEG 4e 5.2.CQ9: **48 attributes in, 0 stored.** The repo looked
+correct, the validator was green, and the reviewer still heard the raw glyphs.
+An ARIA fix that is stripped is worse than no fix — it hides the defect from
+everyone except the student.
 
-Roman numerals in **data** (a variable column reading "Physics I") are announced as
-the letter — flag them; the Arabic form is the fix.
+- **FAIL — any `role=` or `aria-*` in question or tutor content.** It will not
+  survive the save. The fix is the Expression Builder, not a label.
+- **FAIL — decorative glyphs relying on `aria-hidden`.** `aria-hidden` is stripped
+  too, so a chevron/bullet marked hidden starts being announced. Delete the glyph
+  and use real list markup (§1).
+- **FAIL — mixed pipeline.** A card whose values are `@Expression[N]` refs while
+  its function names and punctuation are literal text is the exact defect 5.2.CQ9
+  was failed for. If one string in a card goes through the Builder, they all do.
+- **Menu paths are not maths.** `&rsaquo;` / `&rarr;` / `>` between menu items get
+  the **word**: "Transform then Compute Variable". No glyph, no label, nothing to
+  strip.
+- ARIA remains correct for **directly-served artefacts** (learn-screen HTML,
+  Function Finder, Other-Technologies widgets) — those never pass through QB.
+  See §1b. Do not raise this finding against them.
+
+### 11a. Every mathematical string goes through the Expression Builder → `copy_all` item 15
+
+§1a. Not just the numbers — the whole command, formula or function call, function
+name and punctuation included, as `expressions[]` with **both** `value` (LaTeX)
+and `mathml`, referenced as `@Expression[N]`.
+
+**FAIL when found as plain text in any student-visible string** — stem,
+`questionHeader`, hint, solution, GEE, per-distractor EE, answer text, or a
+variable column that gets injected into any of them:
+
+- a probability expression — `P(X = x)`, `P(<var>X</var> &le; 3)`
+- an equation — `<var>x</var> = 12`, `&#963; = &radic;(np(1 &minus; p))`
+- an operator — `&radic;`, `&sum;`, `&int;`, `&plusmn;`
+- **a bare numeral** — `0.75`, `2024`, `31`. This is the most-missed case: it
+  trips no operator check, so it survives every automated pass. Read the rendered
+  text, not the error count.
+
+**Inside MathML use `<mi>`, never `<var>`** — `<var>` is for a single-character
+variable in prose (§3); nesting it inside `<math>` is wrong.
+
+**Do NOT flag:** numerals inside a `<small><em>Source: …</em></small>` citation;
+proper nouns containing a numeral (`1854 Treaty Authority`, `TI-84`); UUIDs and
+IDs; and — separately — a **reference lookup table** (standard normal, cumulative
+binomial, t, chi-square), whose ~570 numeric cells and ~190 numeric headers stay
+plain by design. A question's own small **data table** is the opposite: its values
+ARE content and must be wrapped (§11b).
+
+### 11b. Data-table values and furniture → `copy_all` item 15
+
+Distinguish the two table kinds before raising anything:
+
+| | reference lookup table | question data table |
+|---|---|---|
+| example | cumulative binomial, standard normal | "Modeled field goals for two kickers" |
+| numeric cells | **stay plain** (validator exempts) | **MathML** — FAIL if bare |
+| caption / header axes | MathML for anything with an operator or variable | MathML incl. bare numerals |
+
+- **The `<caption>` is content.** `P(X &le; x)`, `n = 8`, the `x` header — and, in
+  a data table, bare numerals like "among 6 offspring, with a 0.75 probability".
+  A commonly-missed spot: cells get converted and the caption is left behind.
+- **`summary` is an attribute** and cannot carry markup, so it cannot carry maths.
+  Give it only what the caption lacks, or drop it.
+- **Highlighted lookup cell** must be described in words in the same field —
+  row, column and value (§4a). Colour carries no accessible name.
+
+### 11c. Parentheses in the Expression Builder → `copy_all` item 15
+
+Inside an expression's LaTeX `value`, parentheses are `\left( … \right)` so they
+size to their content. Bare `(` `)` around tall content — a fraction, `\bar{x}`,
+an exponent, a `\dfrac` — is a **fail**; around short inline content it is a
+**note**, not a fail. (Bank-wide there are ~948 correct pairs and ~993 bare
+parens, so expect to see both; judge by what the parens wrap.)
+
+### 11d. Header/Body divider — the collector flattens it → `qb_all`
+
+The tutor Header/Body divider is `<br />\n<br />\n` (with the newlines). **The QB
+Collector flattens it to `<br /><br />` when it scrapes**, so the writer then
+splits at the *next* surviving divider further down the field and the header
+silently swallows everything above it. Any question that has been round-tripped
+through a scrape is suspect.
+
+Read the split, don't trust the markup. Three cases:
+
+1. Divider preceded by `<br />&nbsp;` → **authored header end, correct.** Leave it.
+2. Header holds **2+ flat `<br /><br />` breaks** → the join was flattened. The true
+   split is the **last** flat break before the reasoning begins (not the first —
+   the first is the paragraph break after "…for the following information.").
+3. Header ends on an **orphan word** (`…show up.<br /><br />The`) with the body
+   continuing lowercase → the collector split a sentence. Rejoin; the true divider
+   is the next one down.
+
+**FAIL** when the Header is not "You were asked to …" + the full restatement, or
+when a sentence is split across the divider.
+
+### 11e. A lowercase variable must not open a sentence → `copy_all` item 15
+
+A variable column holding lowercase noun phrases ("pea plants", "fruit flies")
+reads correctly mid-sentence but renders lowercase when a tutor field drops the
+stem's lead-in and starts the sentence with `@Variable.X[Y]`. **FAIL.** Fix by
+restoring the lead-in ("In a genetics cross, …"), not by capitalising the data —
+capitalising breaks the stem's mid-sentence use. Check every iteration: this can
+look fine in iteration 1 and wrong in the other fourteen.
+
+### 11f. Bold → `copy_all` item 15
+
+Strip bold from mathematical content — `<b>@Expression[3]</b>`,
+`<strong>@Variable.V[A]</strong>`. Expression Builder content is already visually
+emphasised. **Keep** bold on keystrokes and control names (`2nd`, `VARS`,
+`ENTER`), which is what it is for.
+
+### 11g. Technology link topic must match the function → `copy_all` item 15
+
+The hint's technology link carries a `topic=` filter. A **cdf** question must not
+link the **pdf** finder or vice versa — it sends the student to the wrong
+function. `binomcdf` / `CDF.BINOM` / complement-of-`P(X ≤ x)` → `Binomial
+Probability (cdf)`; `binompdf` / `PDF.BINOM` / exact `P(X = k)` → `Binomial
+Distribution > Binomial Probability (pdf)`. Verify the topic string exists on
+technology-table.html before accepting it.
 
 ### 12. QB answer settings → `qb_all`  ⚠ ITEM INDEX TO CONFIRM
 

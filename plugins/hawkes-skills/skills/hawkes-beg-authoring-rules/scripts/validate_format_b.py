@@ -404,6 +404,29 @@ CODE_BLOCK = re.compile(
 # Symbols a screen reader mangles or drops. '/' and '(' only count inside something
 # that already looks like a formula (a call, an assignment, or arithmetic), so menu
 # paths and file paths don't trip the check.
+<<<<<<< Updated upstream
+=======
+# 1a (Aug 2026): QB strips role/aria-* on save, so an ARIA "fix" on QB-saved
+# content is worse than none -- it hides the defect from everyone except the
+# student. (1b: ARIA is still correct for DIRECTLY-SERVED artefacts, which this
+# validator never sees -- it only reads Format B question JSON.)
+# Plain-text maths in a tutor field. 1a: every mathematical string goes through
+# the Expression Builder. The data-table <td> rule caught raw numbers in tables
+# but nothing looked at tutor PROSE, so "P(X = x)" and sigma = sqrt(np(1-p))
+# validated clean while the student heard "P X x".
+PROSE_MATH = [
+    (re.compile(r'P\s*\((?:<var>[A-Za-z]+</var>|@\w[\w.\[\]]*|-?\d)[^)]{0,40}\)'),
+     'a probability expression'),
+    (re.compile(r'<var>[A-Za-z]+</var>\s*=\s*(?:<var>|@\w|-?\d)'), 'an equation'),
+    (re.compile(r'&radic;|&sum;|&int;|&plusmn;'), 'a maths operator'),
+]
+
+ARIA_ATTR = re.compile(r'\brole="[^"]*"|\baria-[a-z-]+="[^"]*"', re.I)
+EXPR_REF  = re.compile(r'@Expression\[\d+\]')
+# A call or an assignment: what counts as 'a formula' for the mixed check.
+FORMULA_SHAPE = re.compile(r'\w\s*\(|=')
+
+>>>>>>> Stashed changes
 SR_SYMBOLS = re.compile(
     r'\u0304|\u0302'                      # combining bar / hat  (x-bar, p-hat)
     r'|[A-Z]{1,3}\d+:[A-Z]{1,3}\d+'        # cell range A1:A4
@@ -515,6 +538,7 @@ def check_house_conventions(data, errors, warnings):
             errors.append(f"{label}: hand-built bullet list (&bull;) — use "
                           f"<ul><li>...</li></ul> (or <ol> for ordered items)")
         # -- accessibility: spoken labels on formulas ----------------------
+<<<<<<< Updated upstream
         for m in CODE_BLOCK.finditer(text):
             inner = m.group(1) or m.group(2) or ""
             # Already labelled per-symbol inside (the generated-card pattern):
@@ -522,6 +546,44 @@ def check_house_conventions(data, errors, warnings):
             if "aria-label" in inner:
                 continue
             if SR_SYMBOLS.search(inner):
+=======
+        if any(t in label for t in TUTOR_LABELS) or label.endswith("questionStatement"):
+            bare = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>', ' ',
+                          text, flags=re.S)
+            for pat, what in PROSE_MATH:
+                m = pat.search(bare)
+                if m:
+                    errors.append(f"{label}: {what} as plain text "
+                                  f"({m.group(0)[:40]!r}) — every mathematical string "
+                                  f"goes through the Expression Builder (\u00a71a). "
+                                  f"Wrap it in MathML; use <mi> inside, not <var>.")
+        for m in ARIA_ATTR.finditer(text):
+            errors.append(f"{label}: {m.group(0)[:44]!r} — QB strips role/aria-* "
+                          f"on save (\u00a71a). 5.2.CQ9 carried 48 in and stored 0: "
+                          f"the repo looked correct, the validator was green, and "
+                          f"the student heard the raw glyphs. Route the string "
+                          f"through the Expression Builder instead.")
+        n_ref = n_lit = 0
+        for m in CODE_BLOCK.finditer(text):
+            inner = m.group(1) or m.group(2) or ""
+            # Test the PLAIN text: per-symbol wrappers (the retired a11y.py
+            # pattern) split "POISSON.DIST" from its "(" and defeat SR_SYMBOLS,
+            # so an ARIA-wrapped formula would otherwise look symbol-free.
+            plain = _strip_tags(inner)
+            # Mixed-pipeline counting keys off formula SHAPE, not symbol
+            # hostility: a call or an assignment is a formula whether or not
+            # its glyphs happen to be hostile.
+            if FORMULA_SHAPE.search(plain):
+                if EXPR_REF.search(inner):
+                    n_ref += 1
+                else:
+                    n_lit += 1
+            if not SR_SYMBOLS.search(plain):
+                continue
+            if EXPR_REF.search(inner):
+                pass
+            else:
+>>>>>>> Stashed changes
                 warnings.append(f"{label}: <code> formula with screen-reader-"
                                 f"hostile symbols and no aria-label — "
                                 f'add role="img" aria-label="..." spelling it '

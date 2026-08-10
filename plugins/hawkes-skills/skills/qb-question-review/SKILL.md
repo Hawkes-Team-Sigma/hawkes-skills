@@ -32,8 +32,27 @@ call over the API.
    `outputs/scraped.json`. If uploaded, use the uploaded file directly. Do not
    reformat or "fix" it — the report app parses the raw text itself.
 
-2. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
-   platform rules, chapter-specific stats rules, the **Chapter Content-Validity Layer** (variable type & probability model must match the chapter — e.g. Ch.6 normal questions must use a CONTINUOUS variable), and the **NEW EE/GEE wording rule**)
+2. **Run the validator first — it is the cheap half of the review.**
+   ```bash
+   python3 ../hawkes-beg-authoring-rules/scripts/validate_format_b.py <question.json>
+   ```
+   Every ERROR is a finding; record it against the mapped checklist item rather
+   than re-deriving it by eye. **A clean run is not a pass.** The validator has
+   twice been the reason a defect shipped: it enforced the *retired* ARIA rule
+   (so ARIA-remediated files passed and correct ones failed), and it has no check
+   for a bare numeral in prose (so `P(X = x)` and `0.75` sat in hints while it
+   reported 0 errors). Treat 0 errors as "the mechanical checks passed", then
+   review §11–§11g by reading the rendered text.
+
+   Note the validator only reads Format B question JSON. It cannot see the QB
+   platform settings in §12, and it cannot judge the Header/Body split (§11d).
+
+2b. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
+   platform rules, chapter-specific stats rules, the **Chapter Content-Validity Layer** (variable type & probability model must match the chapter — e.g. Ch.6 normal questions must use a CONTINUOUS variable), the **NEW EE/GEE wording rule**, and the **Accessibility / Expression Builder
+   standards §11–§11g** — ARIA is now a FAIL not a requirement, every mathematical
+   string including bare numerals goes through the Expression Builder, data-table
+   values and captions are MathML while reference lookup tables stay plain, and the
+   collector flattens the Header/Body divider on every scrape)
    and `reference/data_schema.md` (input + output shapes). The EE/GEE wording rule is
    the key recent change: EEs/GEEs must open with "Remember that…" (or similar) and
    close with "You may want to check your work and try again." — and you must FLAG any
