@@ -269,8 +269,13 @@ def _iter_text_fields(data):
                 # bare <style> + announcement with no <table> and no <svg> in the
                 # cell at all, so §4a would have gone blind on exactly the column
                 # it polices.
+                # BOTH class families and the bare highlight <style>: matching
+                # only "qbx-zthl" repeated the very mistake the note above
+                # describes -- Chapter 6 uses the LEGACY unprefixed "zthl", so
+                # 23 files with 51 highlighted cells stayed invisible to §4a.
                 if isinstance(cell, str) and ("<table" in cell or "<svg" in cell
-                                              or "qbx-zthl" in cell):
+                                              or re.search(r'\bzthl\b', cell)
+                                              or "nth-child" in cell):
                     yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
 
 
@@ -418,6 +423,15 @@ PROSE_MATH = [
     (re.compile(r'<var>[A-Za-z]+</var>\s*=\s*(?:<var>|@\w|-?\d)'), 'an equation'),
     (re.compile(r'&radic;|&sum;|&int;|&plusmn;'), 'a maths operator'),
 ]
+
+# Bare parens around TALL content must auto-size (\left( \right)). Around short
+# inline content it is a note, not a fail -- judge by what they wrap.
+TALL_IN_PARENS = re.compile(r'\\left|\\right')
+TALL_CONTENT   = re.compile(r'\\dfrac|\\frac|\\bar|\\hat|\\sum|\\int|\\sqrt|\^')
+# A reference must contain only an index or a column letter. Markup inside one is
+# what QB rejects outright: "is not a valid expression reference".
+BAD_REF = re.compile(r'@(?:Expression|Variable\.\w+)\[(?![\dA-Z]+\])')
+DANGLING = re.compile(r'@Expression\[(\d+)\]')
 
 ARIA_ATTR = re.compile(r'\brole="[^"]*"|\baria-[a-z-]+="[^"]*"', re.I)
 EXPR_REF  = re.compile(r'@Expression\[\d+\]')
@@ -585,7 +599,13 @@ def check_house_conventions(data, errors, warnings):
                           f"card goes through the Builder, they all do.")
         # -- accessibility: SVG figures need a name -----------------------
         for m in SVG_TAG.finditer(text):
-            if "aria-label" not in m.group(0) and "<title" not in text[m.end():m.end() + 400]:
+            # aria-label does NOT count: QB strips it on save (§1a), so a figure
+            # named that way is unnamed for the student. Only <title> survives.
+            if "aria-label" in m.group(0) and "<title" not in text[m.end():m.end() + 400]:
+                errors.append(f"{label}: <svg> named with aria-label — stripped on "
+                              f"save, so the figure ships unnamed. Move the text "
+                              f"into a <title> element inside the <svg>.")
+            if "<title" not in text[m.end():m.end() + 400]:
                 warnings.append(f"{label}: <svg> with no aria-label/<title> — an "
                                 f"unnamed graphic. Describe what it shows and the "
                                 f"values marked on it (no answer giveaways).")
@@ -727,6 +747,92 @@ def check_cross_field(data, errors, warnings):
                     f"{label}: technology link outside a hint — the instructions "
                     f"are already in the widget, so a link here sends the "
                     f"student away from them. Plain text outside the hint.")
+
+    # -- a unit belongs INSIDE the expression (EXPRESSION_BUILDER_RULE) -----
+    for label, text in _iter_text_fields(data):
+        m = re.search(r'@(?:Variable\.\w+\[\w+\]|Expression\[\d+\])\s*(%|&#37;)', text)
+        if m:
+            errors.append(f"{label}: a reference followed by a bare percent "
+                          f"({m.group(0)[:32]!r}) — the unit goes INSIDE the "
+                          f"expression: value \"\\variable[VAR][C]\\percent\" with "
+                          f"mathml <mtext>@Variable.VAR[C]</mtext><mo>%</mo>. "
+                          f"\\percent, never \\%.")
+            break
+    for e in data.get("expressions") or []:
+        if re.search(r'(?<!\\percent)\\%', str(e.get("value") or "")):
+            warnings.append(f"expressions[{e.get('index')}]: \\% is the LaTeX escape; "
+                            f"the Hawkes unit macro is \\percent (QB editors, 2026-08-05)")
+
+    # -- every @Variable reference resolves to a real column ---------------
+    for v in data.get("variables") or []:
+        ncols = len(v["set"][0]) if v.get("set") else 0
+        for m in re.finditer(r'@Variable\.%s\[([A-Z]+)\]' % re.escape(str(v.get("name"))),
+                             json.dumps(data)):
+            col = m.group(1)
+            n = 0
+            for ch in col:
+                n = n * 26 + (ord(ch) - 64)
+            if n > ncols:
+                errors.append(f"@Variable.{v.get('name')}[{col}] does not resolve — "
+                              f"the variable has only {ncols} column(s)")
+                break
+
+    # -- reference integrity: what QB rejects on save ----------------------
+    blob = json.dumps(data)
+    for m in BAD_REF.finditer(blob):
+        errors.append(f"markup inside a reference near {blob[m.start():m.start()+60]!r} — "
+                      f"QB rejects this: 'is not a valid expression reference'. A "
+                      f"numeral-wrapping pass that does not exclude @Expression[N] "
+                      f"causes it.")
+        break
+    # indices are int in most files and str in a few -- compare as ints
+    have = {int(e["index"]) for e in (data.get("expressions") or [])
+            if str(e.get("index", "")).lstrip("-").isdigit()}
+    for n in sorted({int(x) for x in DANGLING.findall(blob)} - have):
+        errors.append(f"@Expression[{n}] does not resolve — no expressions[] entry "
+                      f"with that index")
+
+    # -- \left( \right) around tall content -------------------------------
+    for e in data.get("expressions") or []:
+        v = str(e.get("value") or "")
+        if not v:
+            continue
+        bare = re.sub(r'\\left\s*[\(\[\{]|\\right\s*[\)\]\}]', '', v)
+        if ("(" in bare or ")" in bare) and TALL_CONTENT.search(v):
+            warnings.append(f"expressions[{e.get('index')}]: bare parentheses around "
+                            f"tall content — use \\left( \\right) so they size to it "
+                            f"({v[:44]!r})")
+
+    # -- a lowercase variable must not open a sentence ----------------------
+    vs = {v.get("name"): v for v in (data.get("variables") or [])}
+    for label, text in _iter_text_fields(data):
+        if label.startswith("variables["):
+            continue
+        for m in re.finditer(r'(?:<br />|<br /><br />)\s*@Variable\.(\w+)\[(\w)\]', text):
+            v = vs.get(m.group(1))
+            if not v:
+                continue
+            ci = ord(m.group(2)) - 65
+            vals = [r[ci] for r in (v.get("set") or []) if ci < len(r)]
+            if vals and all(isinstance(x, str) and x[:1].islower() for x in vals):
+                errors.append(f"{label}: sentence opens with {m.group(0).split()[-1]}, "
+                              f"whose values are lowercase on every iteration "
+                              f"({vals[0][:24]!r}) — restore the stem's lead-in rather "
+                              f"than capitalising the data")
+                break
+
+    # -- bold on maths / 'Step N' / Source in <small> ------------------------
+    for label, text in _iter_text_fields(data):
+        for m in re.finditer(r'<(b|strong)>\s*(@Expression\[\d+\]|@Variable\.\w+\[\w+\])\s*</\1>', text):
+            warnings.append(f"{label}: bold on Expression Builder content "
+                            f"({m.group(2)}) — it is already emphasised. Keep bold "
+                            f"for keystrokes and control names only.")
+            break
+        if re.search(r'\bStep \d', text):
+            warnings.append(f"{label}: refer back with \"part N\", not \"Step N\"")
+    qh = (data.get("questionHeader") or "") + (data.get("questionStatement") or "")
+    if "Source:" in qh and "<small" not in qh:
+        warnings.append("Source citation is not wrapped in <small> — house formatting")
 
     # -- §4a: a highlighted lookup cell must be announced -------------------
     highlighted = [l for l, t in fields

@@ -212,6 +212,39 @@ run.
 Ask engineering to allowlist `role` and `aria-*` on question and tutor content.
 Until they do, ARIA is not an available tool in this bank.
 
+### 1c. The collector flattens the Header/Body divider (Aug 10 2026)
+
+The divider is `<br />\n<br />\n`, **with the newlines**. The QB Collector joins
+QB's Header and Body regions with the flat `<br /><br />` instead, so the sentinel
+is gone and the HQ Writer splits at the next surviving one further down. The
+header then swallows everything above it. Every scraped question is suspect.
+
+Measured on BEG 4e 5.2, comparing a scraped question against 5.2.CQ9 (authored in
+the repo, never scraped): CQ9 has a flat break after "…for the following
+information." and a **divider** after the scenario; CQ7 has flat breaks in both
+places, so the writer split after the centred equation instead — pulling the
+reasoning and the equation into the Header.
+
+**Only one case is safely automatable.**
+
+- **Orphan (deterministic, auto-fix).** The header ends on a bare word and the
+  body continues in lower case — `…show up.<br /><br />The` | `airline&#39;s
+  scheduler claims…`. A sentence was cut in half. Rejoin it; the true divider is
+  the next one down.
+- **Flattened join (REPORT, never auto-fix).** A header with two or more flat
+  breaks is *indistinguishable from a correct one*. 5.2.CQ7 steps[1] (restatement
+  / scenario / the scheduler's claim) and 5.2.RD2 (restatement / scenario / the
+  table reference) are both CORRECT and both have two flat breaks. Promoting the
+  last break would push the claim — and RD2's table, which §4 requires in the
+  Header — into the body. Judge it by what the Header *contains*: restatement plus
+  scenario is right; restatement plus scenario plus **reasoning or working** means
+  the join was flattened.
+- **`<br />&nbsp;` immediately before a divider marks an authored header end.**
+  Leave that field alone.
+
+`scripts/qb_transform.py --divider` implements exactly this: it repairs orphans
+and reports the rest as `REVIEW-divider`.
+
 ### The validator enforces this (Aug 10 2026)
 
 `validate_format_b.py` used to enforce the **opposite** rule, and that is how

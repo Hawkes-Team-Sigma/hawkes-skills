@@ -240,9 +240,14 @@ through a scrape is suspect.
 Read the split, don't trust the markup. Three cases:
 
 1. Divider preceded by `<br />&nbsp;` → **authored header end, correct.** Leave it.
-2. Header holds **2+ flat `<br /><br />` breaks** → the join was flattened. The true
-   split is the **last** flat break before the reasoning begins (not the first —
-   the first is the paragraph break after "…for the following information.").
+2. Header holds **2+ flat `<br /><br />` breaks** → **REVIEW, do not auto-fix.**
+   This is indistinguishable from a correct three-paragraph header. 5.2.CQ7
+   steps[1] (restatement / scenario / the scheduler's claim) and 5.2.RD2
+   (restatement / scenario / the table reference) are both CORRECT and both look
+   like this; "fixing" them pushes the claim, and RD2's table, out of the Header.
+   Judge by CONTENT: restatement + scenario is right; restatement + scenario +
+   **reasoning or working** means the join was flattened and the split belongs
+   before the reasoning.
 3. Header ends on an **orphan word** (`…show up.<br /><br />The`) with the body
    continuing lowercase → the collector split a sentence. Rejoin; the true divider
    is the next one down.

@@ -1,6 +1,17 @@
 {
- "count": 651,
+ "count": 657,
  "objectives": [
+  {
+   "objective": "Apply a simple linear regression model and interpret its parameters",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Understanding",
+   "gaise": null,
+   "questionType": "Understanding",
+   "source": "seed"
+  },
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
    "objectiveId": "PR-10-U-02",
@@ -21,6 +32,17 @@
    "cognitiveType": "Understanding",
    "gaise": null,
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine the appropriate graphical display for qualitative data and interpret what it shows",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Reasoning",
+   "gaise": null,
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -5436,6 +5458,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine whether a difference in standard deviation indicates a difference in performance",
+   "objectiveId": "ND-20-R-09",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine whether a percentile rank or a z‑score is appropriate based on the question context",
    "objectiveId": "ND-30-R-03",
    "unit": "ND",
@@ -5499,6 +5532,28 @@
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain why the standard deviation cannot be negative",
+   "objectiveId": "ND-20-U-10",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain why the standard deviation is reported instead of the variance",
+   "objectiveId": "ND-20-U-11",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -5584,6 +5639,17 @@
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
    "subtopic": "Percentiles, Quartiles & Position Measures",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a standard deviation of zero",
+   "objectiveId": "ND-20-U-09",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability (Spread)",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
