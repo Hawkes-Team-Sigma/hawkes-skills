@@ -641,6 +641,31 @@ value. (The Table GT tab keeps the table rounding; this widget must not.)
   It recomputes every widget's answer from the Excel formula embedded in its own
   steps, rounds half-up, and reports (exit 1) any file whose shown value is wrong.
 
+## MATHS IN A WIDGET IS MathML + A LABEL (BINDING, Aug 9 2026)
+
+Widget maths goes through **MathML**, not entities and `<i>` tags, and every
+`<math>` element carries `role="img"` + `aria-label`. Canonical rules:
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §1b.
+Current state: 1247 elements across 122 widgets.
+
+- **MathML because the platform already uses it** — 5.2.CQ9 ships 103 `<math>`
+  elements and no TeX. Copy its conventions: namespace-only `<math>`,
+  `<mo stretchy="false">` on parentheses, numeric entities (`&#8804;`).
+- **The label is not optional.** MathML reads correctly in QB because the
+  platform runs MathJax and its speech component injects a label at render time.
+  A widget is served directly and loads no MathJax, so nothing injects anything.
+  Correct markup and an audible formula are different claims.
+- **Never convert `<code>` / `.mono` / `.kbd` / `<b>`.** Those are keystrokes and
+  control names; they take §1's whole-formula label instead. `SUM(C1*C2)` as
+  maths reads "SUM of C sub 1 times C sub 2" — useless as an instruction.
+
+Tools (`stat-tools/automation/`), all idempotent, all with dry-run:
+`mathjax_convert.py` (shared rules) → `tex_to_mathml.py` → `label_math.py`.
+Run `mathjax_convert_ot.py` for the widget corpus. **Validate after every pass**:
+parse each `<math>` as XML, confirm `.mono` blocks and base64 blobs are unchanged
+byte-for-byte, and confirm no existing `<math>` was lost. A non-greedy regex once
+spanned two elements and corrupted 56 of them.
+
 ## ACCESSIBILITY — how a Technology Instructions card must SOUND (BINDING, Aug 2026)
 
 From the NVDA pass on 3.1.CQ6. A tech card is mostly symbols, so it is the single
