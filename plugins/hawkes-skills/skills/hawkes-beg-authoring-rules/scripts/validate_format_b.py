@@ -15,6 +15,9 @@ Catches the failure modes that cost the most time:
     in a tutor field or not right-aligned, &bull; pseudo-lists, unlabeled <code>
     formulas, the generic "numeric answer for the question shown" restatement,
     and a GEE header missing its trailing <br />&nbsp;.
+  - 1a (Aug 2026): role/aria-* on QB-saved content is an ERROR (QB strips
+    it on save); formulas go through the Expression Builder as
+    @Expression[N], and mixing refs with literal text is an ERROR.
     See references/ACCESSIBILITY_MARKUP_STANDARDS.md.
 
 Exit code 0 = clean (warnings allowed), 1 = errors found.
@@ -398,12 +401,19 @@ def check_decimal_accuracy(data, errors):
 # A formula/command the student reads or retypes: <code>, or the styled <span>s the
 # generators actually emit (class="mono"/"kbd", monospace font-family).
 CODE_BLOCK = re.compile(
-    r'<code(?![^>]*aria-label)[^>]*>(.*?)</code>'
-    r'|<span(?![^>]*aria-label)[^>]*(?:class="[^"]*\b(?:mono|kbd)\b|'
+    r'<code[^>]*>(.*?)</code>'
+    r'|<span[^>]*(?:class="[^"]*\b(?:mono|kbd)\b|'
     r'font-family:\s*(?:Consolas|monospace))[^>]*>(.*?)</span>', re.S | re.I)
 # Symbols a screen reader mangles or drops. '/' and '(' only count inside something
 # that already looks like a formula (a call, an assignment, or arithmetic), so menu
 # paths and file paths don't trip the check.
+# 1a (Aug 2026): QB strips role/aria-* on save, so an ARIA "fix" on QB-saved
+# content is worse than none -- it hides the defect from everyone except the
+# student. (1b: ARIA is still correct for DIRECTLY-SERVED artefacts, which this
+# validator never sees -- it only reads Format B question JSON.)
+ARIA_ATTR = re.compile(r'\brole="[^"]*"|\baria-[a-z-]+="[^"]*"', re.I)
+EXPR_REF  = re.compile(r'@Expression\[\d+\]')
+
 SR_SYMBOLS = re.compile(
     r'\u0304|\u0302'                      # combining bar / hat  (x-bar, p-hat)
     r'|[A-Z]{1,3}\d+:[A-Z]{1,3}\d+'        # cell range A1:A4
@@ -515,17 +525,33 @@ def check_house_conventions(data, errors, warnings):
             errors.append(f"{label}: hand-built bullet list (&bull;) — use "
                           f"<ul><li>...</li></ul> (or <ol> for ordered items)")
         # -- accessibility: spoken labels on formulas ----------------------
+        for m in ARIA_ATTR.finditer(text):
+            errors.append(f"{label}: {m.group(0)[:44]!r} — QB strips role/aria-* "
+                          f"on save (\u00a71a). 5.2.CQ9 carried 48 in and stored 0: "
+                          f"the repo looked correct, the validator was green, and "
+                          f"the student heard the raw glyphs. Route the string "
+                          f"through the Expression Builder instead.")
+        n_ref = n_lit = 0
         for m in CODE_BLOCK.finditer(text):
             inner = m.group(1) or m.group(2) or ""
-            # Already labelled per-symbol inside (the generated-card pattern):
-            # the wrapper carries no aria-label but its glyphs each do.
-            if "aria-label" in inner:
+            if not SR_SYMBOLS.search(inner):
                 continue
-            if SR_SYMBOLS.search(inner):
+            if EXPR_REF.search(inner):
+                n_ref += 1
+            else:
+                n_lit += 1
                 warnings.append(f"{label}: <code> formula with screen-reader-"
-                                f"hostile symbols and no aria-label — "
-                                f'add role="img" aria-label="..." spelling it '
-                                f"out ({_strip_tags(inner)[:40]!r})")
+                                f"hostile symbols as literal text — put the whole "
+                                f"command through the Expression Builder "
+                                f"(expressions[] with both value and mathml) and "
+                                f"reference it as @Expression[N] "
+                                f"({_strip_tags(inner)[:40]!r})")
+        if n_ref and n_lit:
+            errors.append(f"{label}: MIXED PIPELINE — {n_ref} formula(s) go "
+                          f"through the Expression Builder and {n_lit} are literal "
+                          f"text. This is the exact defect 5.2.CQ9 was failed for "
+                          f"(\u00a71a): if one string in a Technology Instructions "
+                          f"card goes through the Builder, they all do.")
         # -- accessibility: SVG figures need a name -----------------------
         for m in SVG_TAG.finditer(text):
             if "aria-label" not in m.group(0) and "<title" not in text[m.end():m.end() + 400]:
