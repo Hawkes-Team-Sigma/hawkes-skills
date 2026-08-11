@@ -260,13 +260,50 @@ below.
 - Always re-validate after converting, and regenerate the iteration `.xlsx`.
 - When a JSON's filename changes (e.g. a swap), archive its now-orphan
   iteration `.xlsx` too, or the library shows a phantom "no json" row.
-- **Tutor Header/Body divider (fixed at source in v4.12):** QB stores each
-  tutor field as a separate `Header` and `Content`. Collector **v4.12** joins
-  them with the canonical `<br />\n<br />\n` divider, so the writer splits
-  Header/Body correctly on reload (earlier versions joined with `\n\n`, which
-  dropped the header into the body). No post-hoc divider guessing is needed.
-  `scrape_to_writer.py` carries this through. Files scraped with an **older**
-  collector are unreliable — **re-scrape them with v4.12** rather than patching.
+- **Tutor Header/Body divider — fully fixed in Collector v4.18 (2026-08-11).**
+  QB stores each tutor field as two separate textareas, `#solutionHeader` /
+  `#solutionContent` (`sc.Step.Solution.Header` / `.Content`), and the same for
+  Hint and GeneralExplainError. **The divider does not exist in QB** — the
+  Collector constructs it when it joins the two boxes. v4.12 joined them
+  correctly and then `reconstructHeader()` undid the join, so the fix took two
+  further versions to get right:
+
+  | Version | Behaviour |
+  |---|---|
+  | v4.12/4.16 | joins correctly, then `reconstructHeader` re-derives a boundary heuristically — overshot and pulled body text up into the Header |
+  | v4.17 | skipped `reconstructHeader` for authoritative fields — but that also skipped the header **flattening** it did, producing TWO dividers so the writer split mid-Header |
+  | **v4.18** | flattens divider-shaped breaks INSIDE the Header at join time, and skips only the boundary *guess* |
+
+  The subtlety that cost two rounds: `reconstructHeader` does **two** jobs. The
+  boundary guessing is wrong for a field QB already split; the header flattening
+  is **essential**, because QB's Header box legitimately contains its own
+  `<br /><br />` paragraph breaks (`…information.<br /><br />A bolt manufacturer…`)
+  and the writer splits on the FIRST divider it finds. v4.18:
+
+  ```js
+  const flattenHdr = h => h.split('<br />\n<br />\n').join('<br /><br />');
+  [flattenHdr(cleanHtml(obj.Header)), cleanHtml(obj.Content)].join(DIV)
+  ```
+
+  Confirmed end to end: a v4.18 scrape loaded back through the writer reproduces
+  the identical question. Files scraped with **v4.17 or earlier** are unreliable —
+  re-scrape with v4.18 rather than patching. `fix_dividers.py` and
+  `scrape_to_writer.py` still carry a repair for older scrapes; both are no-ops
+  on v4.18 output.
+
+- **What the scrape does and does not carry.** Metadata round-trips completely
+  (`Tolerance`, `DecimalAccuracy`, `TextBoxSize`, `ShowPreviousStepAnswer`,
+  `Evaluation`, `EvaluateAs`, `Separator`, `ShuffleSetOfValues`,
+  `RequireUnsimplifiedCheck`, `AnswersPerLine`), as do per-answer
+  `tolerance`/`decimalAccuracy`/`credit` and every expression's `value` +
+  `mathml`. **Native graphs (`qml_`/`<graph>`) still do not round-trip** — fix
+  those in QB and re-scrape.
+
+- **SBS sub-step tutor fields.** `StepByStep.Description` is the step-by-step
+  header and IS captured (as `stepByStepHeader`). The per-sub-step
+  `Steps[i].Hint/.Solution/.GeneralExplainError` are usually `null`; v4.18 reads
+  their `.Header` too if ever populated, and no longer stringifies the object
+  into a literal `"[object Object]"` when `.Content` is empty.
   Validate with the **hawkes-beg-authoring-rules** `validate_format_b.py` (the
   house-rules one), not the stricter qb-authoring one whose `_writerMode` check
   false-flags valid `multiStepMixed` questions.

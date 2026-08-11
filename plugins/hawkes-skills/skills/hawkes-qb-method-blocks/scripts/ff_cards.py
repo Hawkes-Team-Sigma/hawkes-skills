@@ -46,6 +46,7 @@ it. Re-verify when the magnitude is far from the captured case.
 from __future__ import annotations
 
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -107,10 +108,73 @@ def op_routes(op: str) -> dict[str, str]:
     return out
 
 
+# -- run-on function names must be SPOKEN in full -------------------------------
+# A screen reader segments "poissoncdf" on the word it recognises and drops the
+# rest: the student hears "Poisson" and cannot tell the cumulative function from
+# the pdf, which is the one distinction the step turns on. (QB editors,
+# 2026-08-11; ACCESSIBILITY_MARKUP_STANDARDS 3b.)
+#
+# Fixed HERE rather than in references/ff_snapshot.json because the snapshot is
+# REGENERATED from BEG_Function_Finder.html by ff_snapshot.py -- an edit to the
+# JSON is overwritten the next time anyone runs it. Normalising on read covers
+# the current snapshot and every future one. The upstream Function Finder HTML
+# should be corrected too, at which point this becomes a harmless no-op.
+#
+# aria-label is deliberately NOT used: QB strips role/aria-* on save, so a name
+# applied that way ships silently missing. Naming the function in the surrounding
+# prose is the fix that survives.
+SPOKEN_FUNC = {
+    "poissoncdf":  "Poisson CDF",
+    "poissonpdf":  "Poisson PDF",
+    "binomcdf":    "binomial CDF",
+    "binompdf":    "binomial PDF",
+    "normalcdf":   "normal CDF",
+    "geometcdf":   "geometric CDF",
+    "geometpdf":   "geometric PDF",
+    "invNorm":     "inverse normal",
+    "tcdf":        "t CDF",
+    "Fcdf":        "F CDF",
+}
+_RUNON_CODE = re.compile(
+    r'<code>(' + "|".join(sorted(SPOKEN_FUNC, key=len, reverse=True)) + r')(\(?)</code>')
+
+
+def speakable(text: str) -> str:
+    """Name a run-on function in prose the first time it appears in a step.
+
+    ``Scroll down to <code>poissoncdf(</code>.``
+        -> ``Scroll down to the Poisson CDF function, <code>poissoncdf(</code>.``
+
+    Only the FIRST occurrence in a given step is expanded -- repeating the full
+    term on every mention makes the card read like a stutter.
+
+    IDEMPOTENT. Once the upstream Function Finder names its own functions this
+    becomes a no-op, so it must not expand a name that is already introduced --
+    otherwise a snapshot refresh would produce "the Poisson CDF function, the
+    Poisson CDF function, <code>poissoncdf(</code>".
+    """
+    seen = set()
+
+    def sub(m):
+        name, paren = m.group(1), m.group(2)
+        if name in seen:
+            return m.group(0)
+        seen.add(name)
+        # Already introduced in the prose immediately before it? Leave it alone.
+        lead = text[:m.start()][-60:].lower()
+        if SPOKEN_FUNC[name].lower() in lead:
+            return m.group(0)
+        return f"the {SPOKEN_FUNC[name]} function, <code>{name}{paren}</code>"
+
+    return _RUNON_CODE.sub(sub, text)
+
+
 def op_steps(op: str, tool: str) -> list[str]:
-    """The numbered instruction text the Function Finder shows for one tool."""
+    """The numbered instruction text the Function Finder shows for one tool.
+
+    Run-on function names are expanded for screen readers on the way out (3b)."""
     rec = snapshot()["operations"].get(op) or snapshot()["operations"][find_op(op)]
-    return [s.get("t", "") for s in (rec["steps"].get(tool) or [])]
+    return [speakable(s.get("t", "")) for s in (rec["steps"].get(tool) or [])]
 
 
 def op_sections(op: str) -> list[str]:

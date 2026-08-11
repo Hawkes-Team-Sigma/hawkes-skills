@@ -1,6 +1,6 @@
 ---
 name: hawkes-beg-authoring-rules
-description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "single-iteration question still needs the Expression Builder", "dollar sign in an expression", "summation notation", "\\displaystyle \\sum", "var vs em tags", "you may also use technology", "technology link opens in a new tab", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
+description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "single-iteration question still needs the Expression Builder", "dollar sign in an expression", "summation notation", "\\displaystyle \\sum", "var vs em tags", "single character in em tags", "symbols in var tags", "lambda in var", "poissoncdf read as Poisson", "function name spoken in full", "eqalign", "multi-line expression", "one continuous expression", "div spacing", "two br tags around a div", "br nbsp before the div", "left( right) parentheses", "percent not backslash-percent", "nbsp in the suffix between answer boxes", "do not repeat the rounding instruction", "you may also use technology", "technology link opens in a new tab", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
 ---
 
 # Hawkes BEG Authoring Rules (house conventions)
@@ -277,8 +277,15 @@ lookup table, and the pre-delivery greps live in
 - **Lists are `<ol><li>` / `<ul><li>`.** Never `&bull;`, a bullet glyph, or
   `<br />`-separated pseudo-bullets.
 - **Single-character variables go in `<var>`** — `<var>n</var>`, `<var>x</var>`.
-  Multi-character function names are `<code>`, not `<var>`; numbers still go
-  through the Expression Builder (§2), not `<var>`.
+  **Never `<em>`**, and there is no table exception. Multi-character function
+  names are `<code>`, not `<var>`; numbers still go through the Expression
+  Builder (§2), not `<var>`.
+- **Plain-text symbols are single characters too** — `<var>&lambda;</var>`,
+  `<var>&mu;</var>`, `<var>&sigma;</var>` when the symbol is narrative prose.
+  A symbol carrying a value still goes through the Expression Builder. §3a.
+- **Run-together function names must be spoken in full** — a screen reader
+  announces `poissoncdf` as "Poisson" and drops the `cdf`. Route the command
+  through the Expression Builder; `aria-label` does not survive save. §3b.
 - **Answer text boxes are sized to the expected answer** — set
   `metadata.TextBoxSize` to `Small` / `Medium` / `Large` (per step, not per box);
   **never leave it on `Auto`**. `Small` = a short numeric answer.
@@ -297,37 +304,99 @@ lookup table, and the pre-delivery greps live in
 caption/summary duplication, Copy Data in a tutor, `&bull;` lists, and the banned
 generic restatement are hard ERRORS; an unlabeled `<code>` formula, a
 non-right-aligned Copy Data button, a GEE header missing its `<br />&nbsp;`, and
-a highlighted table cell with no announcement (§4a) are WARNINGS. Roman-numeral
-alt text and `<var>` wrapping are not machine-checkable — confirm them by hand
-(and with NVDA) before delivery.
+a highlighted table cell with no announcement (§4a) are WARNINGS.
+
+Added 2026-08-11, all at WARNING level while the back catalog is cleaned up:
+`<em>` around a single character (§3 of ACCESSIBILITY), a plain-text Greek symbol
+outside `<var>` (§3a), a run-together function name like `poissoncdf` (§3b), two
+`<br />` around a `<div>` (§5b), two stacked expression `<div>`s that should be
+one `\eqalign` (§5c), and a rounding instruction repeated in a tutor field
+(§1 rule 6). Promote these to errors once the existing questions are clean.
+
+Roman-numeral alt text remains not machine-checkable — confirm it by hand (and
+with NVDA) before delivery. The `<var>` checks catch the mechanical cases only;
+whether a given letter is a *variable* still needs a human.
+
+### 8b. A check that matches nothing reports clean forever
+### (learned the hard way twice on 2026-08-11)
+
+Two failures in one day, same root cause:
+
+1. **§5b was dead for its whole life.** Its regex demanded the exact string
+   `<div style="text-align:center">`, but every real file writes
+   `<div style="text-align:center;margin:8px 0;">`. It matched **zero** divs and
+   reported clean on every question — which is how the doubled-`<br />` defect
+   reached the SME.
+2. **The Table read-off fix silently skipped 3 of 4 questions.** The pattern was
+   written against the one shape in 5.3.TB7-10 (`P(X = 2) = 0.2678`), verified on
+   TB7-10, and reported done. TB13-14 and TB15-16 had a different shape
+   (`P(X < 4) = 0.0002 + … = 0.0346`), matched nothing, and were left as raw text.
+
+**Two rules follow.**
+
+**Prove a new check FIRES.** Run it against a file that *should* fail it and
+confirm a non-zero count, then against a fixed file and confirm zero. A check
+that has never once fired is indistinguishable from a check that is broken.
+
+**Audit by what is LEFT, not by what matched.** "30 substitutions" says nothing
+about the shapes you did not anticipate. Strip everything legitimately marked up
+— `<math>`, `<table>`, `<style>`, `<var>` — and assert that **no maths remains**
+in the residue. That residual test is shape-independent, and it is what caught
+the read-off miss.
+
+**Verify across every file and every iteration**, not the one the pattern was
+built from. A variable's `set[]` repeats the same authored cell per iteration, so
+one file's iteration 1 is the weakest possible sample.
 
 ### 5. Separators (exact)
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).
 - `BR  = "<br />\n"` — keep-together break (hold graph/table inside the Header).
 - `SEP_PARA = "<br /><br />"` — paragraph break, never a divider.
 
-### 5b. Expression spacing — solutions must breathe  (author, 2026-08-05)
+### 5b. Expression spacing — solutions must breathe  (author, 2026-08-05;
+### spacing around `<div>` corrected by QB editors, 2026-08-11)
 
-A centred expression that butts straight against the text or the expression next
-to it renders as one tight block. Put a **`SEP_PARA` (`<br /><br />`)** at each of
-these four places:
+A centred expression that butts straight against the text next to it renders as
+one tight block. But the fix is **not** the same inside and outside a `<div>` —
+this is the rule that was wrong in the first version of this section.
+
+#### The `<div>` rule — `<br />&nbsp;` in front, ONE `<br />` behind
+
+**Do not use two `<br />` tags for spacing around a `<div>`** (QB editors,
+2026-08-11). A block-level `<div>` already breaks the line; a second `<br />`
+stacked on top of that break opens a visible gap roughly two lines tall, which is
+why the doubled form looked "spaced" in the editor and over-spaced on the
+student's screen.
 
 | | Where | Fix |
 |---|---|---|
-| **S0** | text runs into the expression below it | break **before** the div |
-| **S1** | two centred expressions stacked | break **between** them |
-| **S2** | the sentence after an expression starts right at `</div>` | break **after** the div |
-| **S3** | the "You may also use technology" sentence | **blank line before it** |
+| **S0** | text runs into the centred expression below it | `<br />&nbsp;` **before** the opening `<div>` |
+| **S2** | the sentence after an expression starts right at `</div>` | a **single** `<br />` after the closing `</div>` |
+| **S3** | the "You may also use technology" sentence | blank line before it (see below) |
 
 ```html
 <!-- crowded (6.5.CQ2, before) -->
 First find the mean and standard deviation:<br />
 <div style="text-align:center">@Expression[10]</div><div style="text-align:center">@Expression[11]</div>Apply the continuity correction:
 
-<!-- spaced -->
-First find the mean and standard deviation:<br />
+<!-- WRONG — two <br /> around the div (the retired 2026-08-05 form) -->
 <div style="text-align:center">@Expression[10]</div><br /><br /><div style="text-align:center">@Expression[11]</div><br /><br />Apply the continuity correction:
+
+<!-- CORRECT — one expression via \eqalign (§5c), <br />&nbsp; in front, one <br /> behind -->
+First find the mean and standard deviation:<br />&nbsp;
+<div style="text-align:center">@Expression[10]</div><br />
+Apply the continuity correction:
 ```
+
+The `&nbsp;` is what renders the blank line: an empty break run collapses, a
+break followed by a non-breaking space does not. It is the same device the GEE
+header uses before its divider (§1).
+
+#### Outside a `<div>`, two `<br />` as usual
+
+For ordinary lines and sections with **no** `<div>` involved, the paragraph break
+is still `SEP_PARA` = `<br /><br />` (§5). Nothing about that changed. The
+correction is scoped to the div boundary only.
 
 > **The separator must be `<br /><br />` — NEVER `<br />\n<br />`.** The writer
 > splits a tutor field with
@@ -338,10 +407,78 @@ First find the mean and standard deviation:<br />
 > run** with `<br /><br />` rather than appending to it. Capture divider counts
 > per tutor field before and after any spacing pass and confirm 0 changed.
 
+**S1 is gone — two stacked centred expressions are usually one expression.**
+The old S1 rule ("put a break between two stacked centred divs") was papering
+over a deeper defect: if the two lines are steps of one continuous calculation
+they should never have been two expressions. Use `\eqalign{}` instead — see §5c.
+Two adjacent expression divs are now a **warning**, not a spacing fix.
+
 **S3 applies to BOTH placements of the technology sentence** (§4): the *plain*
 form above the widget in the Solution **and the *linked* form in the Hint**. The
 hint is the one that gets missed — the sentence is appended to the end of existing
-prose, so with no break it runs straight on from the last sentence.
+prose, so with no break it runs straight on from the last sentence. When the
+sentence follows a `</div>`, the div rule wins: one `<br />`, not two.
+
+### 5c. One continuous calculation is ONE expression — use `\eqalign{}`
+### (QB editors, 2026-08-11)
+
+**Do not split a single continuous expression into separate expressions.** When a
+calculation needs to be displayed on multiple lines, keep it as **one**
+`expressions[]` entry and use `\eqalign{}` with `\\` for the line break:
+
+```
+\eqalign{line 1\\line 2}
+```
+
+This keeps the related calculations together as one mathematical object while
+still rendering them on separate lines. It is also the accessible form: a screen
+reader reads one continuous expression instead of two unrelated fragments, and
+the alignment survives the round trip through the editor.
+
+```json
+// ❌ two expressions for one calculation — needs manual spacing, reads as
+//    two disconnected statements
+{"index": 10, "value": "\\mu=np=\\variable[VAR][A]\\left(\\variable[VAR][B]\\right)"},
+{"index": 11, "value": "\\sigma=\\sqrt{npq}=\\sqrt{\\variable[VAR][C]}"}
+
+// ✅ one expression, two rendered lines
+{"index": 10, "value": "\\eqalign{\\mu=np=\\variable[VAR][A]\\left(\\variable[VAR][B]\\right)\\\\\\sigma=\\sqrt{npq}=\\sqrt{\\variable[VAR][C]}}"}
+```
+
+**When separate expressions ARE right:** two genuinely independent results that a
+step discusses one at a time, each with its own sentence of prose between them.
+The test is whether prose sits between the lines. If the lines run back-to-back
+with nothing between them, they are one expression.
+
+Note in JSON the `\\` line break is written `\\\\` — `\eqalign` is one backslash
+escaped, the line break is two.
+
+**Stored form: `<br />` inside `\eqalign` is NOT a defect.** The QB editor keeps
+its source-box newlines as `<br />\n`, so a scraped `\eqalign` reads
+`\eqalign{<br />\nline 1<br />\n\\<br />\nline 2<br />\n}`. The generated `mathml`
+carries the same expression with real newlines and no `<br />`. Leave them alone.
+Align the lines with `&` before the `=`.
+
+### 5d. What the SME edits by hand — match it, don't re-litigate it
+### (confirmed against 5.3.TB7-10 in QB, 2026-08-11)
+
+A reviewer pass applies these, so author them in from the start:
+
+| Convention | The reviewer's exact form |
+|---|---|
+| Auto-sizing parens | `P\left (X = \variable[VAR][B] \right)` — note the space after `\left` |
+| Multi-line derivation | one `\eqalign{}` expression, `&` aligning the `=` |
+| Single-char variable | `<var>X</var>` in statement, hint, solution AND every EE |
+| Bare variable in prose | wrapped as its own expression — `@Variable.VAR[B]` becomes `@Expression[N]` |
+| Rounding instruction | on the same line as the question, not its own paragraph |
+
+**What the reviewer does NOT fix is the technology block.** Converting those
+formulas is the authoring side's job, and the trap is that a formula can be
+"in the Expression Builder" and still be wrong — see the chip-vs-typeset failure
+in `references/EXPRESSION_BUILDER_RULE.md`. A reference must be a **chip**
+(`\variable[VAR][A]` / `<mtext>@Variable.VAR[A]</mtext>`), never the literal
+words `\text{Variable}.\text{VAR}\text{A}`, which render as "Variable . VAR A"
+and never take the iteration's value.
 
 ### 6. UUIDs
 RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,

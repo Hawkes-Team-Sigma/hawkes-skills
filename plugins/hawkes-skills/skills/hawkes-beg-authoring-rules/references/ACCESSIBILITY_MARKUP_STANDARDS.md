@@ -379,6 +379,62 @@ is a defect to fix, not a house pattern. (This also retires the older
 
 ---
 
+## 3a. Symbols count as single characters -- `<var>` them too
+## (QB editors, 2026-08-11)
+
+**Symbols should also be treated as single characters.** When a symbol is written
+in plain text instead of going through the Expression Builder (Math), it goes in
+`<var>` for the same formatting and accessibility reasons a Roman letter does:
+
+```html
+<var>&lambda;</var>   <var>&mu;</var>   <var>&sigma;</var>   <var>&rho;</var>
+```
+
+The decision order for a symbol is:
+
+1. Does it carry a **numeric value** the student computes with? -> Expression
+   Builder (`expressions[]` / `@Expression[N]`), not text at all (§1a).
+2. Is it inside MathML already? -> `<mi>`; never nest `<var>` in MathML.
+3. Otherwise it is a plain-text symbol in prose -> `<var>&lambda;</var>`.
+
+The recurring finding is a bare `&lambda;` or `&mu;` sitting loose in a sentence
+("where &lambda; is the mean number of arrivals") -- same defect class as a bare
+`<em>x</em>`, and it is fixed the same way. Note the review rubric separately
+flags **127 raw Greek entities in Chapters 5-6** that should have gone through the
+Expression Builder under rule (1); wrapping one in `<var>` is the right fix only
+when the symbol is genuinely narrative, not a value.
+
+---
+
+## 3b. Function names must be spoken in full
+## (QB editors, 2026-08-11)
+
+A calculator or software function name written as an undifferentiated lowercase
+run gets segmented by the screen reader on the word it recognises and the rest is
+dropped. **`poissoncdf` is announced as "Poisson"** -- the student never hears
+`cdf`, so they cannot tell the cumulative function from the pdf, which is the one
+distinction the step turns on.
+
+Affected names are every run-together TI function: `poissoncdf`, `poissonpdf`,
+`normalcdf`, `invNorm`, `binomcdf`, `binompdf`, `geometcdf`, `tcdf`, `Fcdf`,
+`X²cdf`.
+
+**Fix:** route the whole command through the **Expression Builder** so the
+`mathml` carries the spoken form, exactly as §1a requires for any other
+mathematical string. Do **not** reach for `aria-label` -- QB strips `role` and
+`aria-*` on save (§1a), so a name applied that way ships silently missing. Where
+a function name must remain literal text in a `<code>` element, give the full
+term in the surrounding prose on first use ("the Poisson CDF, `poissoncdf(`")
+so the expansion is heard at least once.
+
+> **Known debt:** `hawkes-qb-method-blocks/references/ff_snapshot.json` ships
+> `<code>poissoncdf(</code>` and `<code>normalcdf(</code>` bare in the Function
+> Finder step cards. Those cards are generated from the snapshot, so this is a
+> snapshot-level fix, not a per-question one -- track it separately before
+> promoting the validator check to an error.
+
+---
+
 ## 4. Data tables
 
 See `hawkes-beg-authoring-rules` SKILL.md section 4 for the full pattern. The

@@ -57,8 +57,175 @@ Put the raw number in the variable set (no `%`, no surrounding math). Add the
   2026-08-05). Without `\displaystyle` the sigma renders at inline size with its
   limits crammed to the right; `\displaystyle` gives the full-height sigma with
   limits above and below, which is how the textbook sets it.
+- **Parentheses are `\left( \right)`, never bare `(` `)`** (QB editors). The
+  auto-sizing pair grows to whatever it wraps; bare parens stay one character
+  tall and clip a fraction, radical or summation sitting inside them.
+- **A multi-line calculation is ONE expression using `\eqalign{}`**, never two
+  stacked expressions — see the section below.
 - `mathml` references variables as `@Variable.VAR[COL]` inside `<mtext>…</mtext>`.
 - `index` must equal the array position (0,1,2,…) and is the N in `@Expression[N]`.
+
+## Multi-line calculations: `\eqalign{}` (QB editors, 2026-08-11)
+
+**We usually should not use separate expressions when they are part of a single
+continuous expression.** When an expression needs to be displayed on multiple
+lines, use `\eqalign{}` and `\\` to move to the next line:
+
+```
+\eqalign{line 1\\line 2}
+```
+
+This keeps the related calculations together as one mathematical expression while
+displaying them on separate lines.
+
+```json
+// ❌ one calculation split across two expressions
+{ "index":10, "value":"\\mu=np=\\variable[VAR][A]\\left(\\variable[VAR][B]\\right)" },
+{ "index":11, "value":"\\sigma=\\sqrt{npq}" }
+
+// ✅ one expression, two rendered lines
+{ "index":10,
+  "value":"\\eqalign{\\mu=np=\\variable[VAR][A]\\left(\\variable[VAR][B]\\right)\\\\\\sigma=\\sqrt{npq}}" }
+```
+
+Why it matters beyond appearance: two expressions need hand-tuned spacing between
+their `<div>`s (the defect §5b existed to patch), they can drift apart if one is
+edited, and a screen reader reads them as two unrelated statements instead of one
+derivation. `\eqalign` fixes all three at once.
+
+**Separate expressions are still right** when the two results are independent and
+a sentence of prose sits between them. The test: if the lines run back-to-back
+with nothing between them, they belong in one `\eqalign`.
+
+In JSON the line break is written `\\\\` — the macro's backslash is escaped once,
+and the `\\` line break is two escaped backslashes.
+
+### How `\eqalign` is actually STORED — do not "fix" the `<br />`
+
+Confirmed against the SME-edited 5.3.TB7-10 in QB (2026-08-11). The editor's
+source box keeps its newlines as `<br />\n`, so the saved `value` looks like this:
+
+```
+\eqalign{<br />
+P(X = \variable[VAR][B])& = \dfrac{...}<br />
+\\<br />
+P(X = \variable[VAR][B])& \approx \variable[VAR][C]<br />
+}
+```
+
+**Those `<br />` are the editor's line-break encoding, not HTML leaking into the
+maths, and not a defect.** The generated `mathml` carries a `data-latex`
+attribute holding the same expression with *real* newlines and **no** `<br />` at
+all, which is what MathJax typesets. A scraped question therefore shows `<br />`
+inside a perfectly healthy `\eqalign`. Do not strip them; you would be editing
+the editor's own storage format.
+
+The alignment marker is `&` before the `=` on each line, so the two lines line up
+on their relational operator.
+
+## Baked variable-column cells: inline `<math>`, NOT `@Expression[N]`
+## (QB editors, 2026-08-11)
+
+The **Table tab** of a 9-tool method block is baked into a *variable column* —
+one cell per iteration, injected as `Table @Variable.VAR[G]`. Its numbers change
+per row, so it **cannot** use `@Expression[N]`: an expression is one value shared
+by the whole question. The house form for a baked cell is **inline MathML**.
+
+Four places inside such a cell carry maths, and all four were missed on the first
+pass through 5.3 because only the prose *above* `<table>` was checked:
+
+| Where | Wrong | Right |
+|---|---|---|
+| Lead-in prose | `P(X = x)`, `&lambda; = 1.80`, `x = 2` | inline `<math>` each |
+| `<caption>` | `Table F excerpt—Poisson P(X = x), &lambda; = 1.80` | inline `<math>` |
+| `<th>` | `x`, `P(X = x)` | `<var>x</var>`, inline `<math>` |
+| Read-off after `</table>` | `P(X = <math>2</math>) = <math>0.2678</math>` | **one** `<math>` |
+
+The read-off line is the instructive one: the numbers were already MathML and the
+`P(X =`, `)` and `=` around them were left as text, so a reader announced the
+numbers correctly and the structure as loose characters. Per §5c it is one
+continuous expression and belongs in a single `<math>`.
+
+**Merge the symbol with its value.** `&lambda; = <math><mn>1.80</mn></math>`
+becomes one expression `<mi>&#x3BB;</mi><mo>=</mo><mn>1.80</mn>` — not a bare
+symbol beside a marked-up number.
+
+### A long read-off must WRAP — `\eqalign` in its compiled form
+
+One flat `<math>` **cannot line-break**, so a long read-off
+(`P(X ≥ 12) = 1 − (0.0001 + … + 0.1083) = 1 − 0.7414 = 0.2588`, 145 chars) runs
+off the panel and is clipped. The rule is unchanged — it is still ONE expression
+(§5c) — but it must be *displayed* on several lines.
+
+In a baked cell that means emitting what `\eqalign{}` itself compiles to.
+Verified against the SME-edited 5.3.TB7-10 expression 13:
+
+```html
+<mtable rowspacing=".5em" columnspacing="0.278em" displaystyle="true"
+        columnalign="right left">
+  <mtr><mtd>P(X ≥ 12)</mtd><mtd>= 1 − (0.0001 + … + 0.0240</mtd></mtr>
+  <mtr><mtd></mtd>         <mtd>+ 0.0460 + … + 0.1241</mtd></mtr>
+  <mtr><mtd></mtd>         <mtd>= 1 − 0.7414 = 0.2588</mtd></mtr>
+</mtable>
+```
+
+**Two `<mtd>` per row** — that is what the `&` in `\eqalign{lhs& = rhs}` produces:
+a right-aligned left cell and a left-aligned right cell, so every line stacks on
+its `=`. Continuation rows leave the left cell empty and break at `+`.
+
+Break at top-level `=` first; if a row is still over-wide (a ten-term sum is
+indivisible at `=`), continue it at `+`. Keep rendered rows under ~58 characters.
+
+> **Re-reading your own output.** A rebuild must be able to parse the `<mtable>`
+> it produced last time. MathML carries **no whitespace** between elements, so a
+> second pass sees `P(X≥12)=1−(0.0001+0.0007…)` with every space gone, and any
+> space-dependent rule (splitting on `" + "`) silently does nothing — the row
+> stays over-wide and the run reports success. Re-space the operators when
+> stripping back to plain text, and assert idempotence: rebuild twice, compare.
+
+### Punctuation does not belong inside `<mn>`
+
+Seen in 5.3.TB11-12: `<math><mn>2,</mn></math>`. The comma is sentence
+punctuation captured inside the numeric element, so it is announced as part of
+the number. Emit `<mn>2</mn></math>,` — number inside, punctuation outside.
+
+## `\left(` and `\right)` — the SME's exact form
+
+```
+P\left (X = \variable[VAR][B] \right)
+```
+
+Note the **space after `\left`** and **before `\right`**. That is the form the
+reviewer applies by hand throughout, and it renders identically to the tight
+form — so match it rather than "correcting" the spacing, and never rewrite a
+reviewer's `\left (` back to a bare `(`.
+
+## Reading the Expression Builder preview
+
+A variable reference is a **chip** in the source box (`VAR[B]` in a rounded box).
+The preview pane underneath shows it as the literal text `@Variable.VAR[B]` —
+**this is normal and does NOT mean the reference is broken.** The builder does not
+substitute iteration values in preview; substitution happens when the question
+renders. Judge a reference by whether it is a chip, not by the preview.
+
+## The failure mode this makes visible
+
+If a formula was converted by selecting literal text and typesetting it, there is
+**no chip** — the reference became words:
+
+```
+❌  \text{poissonpdf}\left(\text{Variable}.\text{VAR}\text{A}, ...\right)
+      mathml: <mi>Variable</mi><mo>.</mo><mi>VAR</mi><mi>A</mi>
+
+✅  \text{poissonpdf}\left(\variable[VAR][A], ...\right)
+      mathml: <mtext>@Variable.VAR[A]</mtext>
+```
+
+The broken form renders as **"Variable . VAR A"** in the question and never picks
+up the iteration's value. Diagnose it in the `mathml`: a real reference is
+`<mtext>@Variable.NAME[COL]</mtext>`; anything spelling the words out in `<mi>`
+elements is the defect. This is the technology-block conversion, and it is the
+authoring side's job — the reviewer's other edits do not cover it.
 
 ### A percentage expression
 

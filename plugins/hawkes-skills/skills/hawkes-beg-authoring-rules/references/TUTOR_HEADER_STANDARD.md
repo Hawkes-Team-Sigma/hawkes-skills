@@ -59,6 +59,25 @@ Do **not** put the graph/table below the divider. If it renders in the body, the
 Header/Body split was placed too early (a `<br />\n<br />\n` was used before the
 graph instead of a single break).
 
+6. **Do not repeat the rounding instruction** (QB editors, 2026-08-11). When the
+   required number of decimal places is already stated in the Question or the
+   Tutor Header, do not restate it in the Tutor Header or the Tutor Body. The
+   student is looking at it; a second copy in the hint and a third in the
+   solution is noise, and the copies drift apart when the accuracy changes —
+   `metadata.DecimalAccuracy` gets updated and a stale "round to two decimal
+   places" is left behind in a tutor field, contradicting the stem.
+
+   ```
+   ❌ Solution body: "…so the probability is 0.0668. Round your answer to four
+      decimal places."          (the stem already said four)
+   ✅ Solution body: "…so the probability is 0.0668."
+   ```
+
+   The one place a rounding instruction belongs is the **directions**, written as
+   part of the sentence rather than in parentheses (review rubric item 2). Where
+   a step genuinely rounds to something *different* from the stem, say so once,
+   at that step — that is a real instruction, not a repeat.
+
 **Per-distractor EE** (a wrong MC answer's `explainError`) — the opposite:
 
 1. **No** `"You were asked to"` header.
@@ -89,6 +108,18 @@ The writer makes the **first** `<br />\n<br />\n` the Header/Body divider. So:
 - WARN — a GEE header does not end with `<br />&nbsp;` before the divider.
 - ERROR — a "Copy Data" button appears in `hint` / `solution` / `stepByStep` /
   any `explainError`.
+- WARN — a rounding instruction is repeated in a tutor field when the stem
+  already states the decimal places (rule 6 above).
+- WARN — two `<br />` used for spacing around a `<div>`; the house form is
+  `<br />&nbsp;` before the opening tag and a single `<br />` after the closing
+  one (SKILL.md §5b).
+- WARN — two centred expression `<div>`s stacked back-to-back; if they are one
+  continuous calculation they belong in a single `\eqalign{}` expression
+  (SKILL.md §5c).
+- WARN — `<em>` around a single character; single-character variables and
+  plain-text symbols are `<var>` (ACCESSIBILITY §3, §3a).
+- WARN — a run-together function name (`poissoncdf`, `normalcdf`, …) as literal
+  text; screen readers announce only the leading word (ACCESSIBILITY §3b).
 
 Run before every delivery: `python validate_format_b.py question.json`
 

@@ -12,6 +12,18 @@ Catches the failure modes that cost the most time:
 
 Exit code 0 = clean (warnings allowed), 1 = errors found.
 
+THIS IS THE STRUCTURAL PRE-FLIGHT ONLY -- it checks the shape QB rejects on save.
+It does NOT check the house conventions (tutor headers, data tables, expression
+spacing, <var>/<em>, \\eqalign, TextBoxSize, DecimalAccuracy, accessibility).
+Those live in the full validator and it is the one to run before delivery:
+
+    hawkes-beg-authoring-rules/scripts/validate_format_b.py
+
+Run both. This one first (a 400 on save wastes the round trip), then that one.
+Deliberately not merged: this file has to stay dependency-free and fast enough to
+run on every write, and duplicating 900 lines of conventions here would guarantee
+the two copies drift.
+
 Usage:
     python validate_format_b.py question.json
 """
@@ -49,8 +61,14 @@ def walk_for_separators(node, path, warnings):
             ):
                 if BAD_SEP.search(v):
                     warnings.append(
-                        f"{path}.{k}: <br /> tags adjacent with no newline "
-                        f"-> Header will be blank in saved question")
+                        f"{path}.{k}: <br /> tags adjacent with no newline. "
+                        f"If this was meant as the Header/Body DIVIDER the "
+                        f"Header will render blank -- it needs a real newline "
+                        f"between the two tags. If it is an ordinary paragraph "
+                        f"break between non-div lines it is correct as-is "
+                        f"(SEP_PARA). Note two <br /> is NOT correct around a "
+                        f"<div>: that is <br />&nbsp; in front, one <br /> "
+                        f"behind (beg-authoring-rules SKILL.md 5b).")
             walk_for_separators(v, f"{path}.{k}", warnings)
     elif isinstance(node, list):
         for i, item in enumerate(node):

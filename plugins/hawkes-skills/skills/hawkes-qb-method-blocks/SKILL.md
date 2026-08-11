@@ -315,6 +315,31 @@ routes = op_routes("Weighted Mean")     # routes["rg"] -> the taught Rguroo path
 cards  = build_cards(op="Weighted Mean", setup={...}, rows={...})
 ```
 
+**`op_steps()` expands run-on function names on the way out** (QB editors,
+2026-08-11). A screen reader segments `poissoncdf` on the word it recognises and
+drops the rest — the student hears *"Poisson"* and cannot tell the cumulative
+function from the pdf, which is the distinction the step exists to teach. So
+`ff_cards.speakable()` names the function in prose the first time it appears in a
+step:
+
+```
+Scroll down to <code>poissoncdf(</code>.
+  -> Scroll down to the Poisson CDF function, <code>poissoncdf(</code>.
+```
+
+Three things to know about it:
+
+- **It is applied on READ, not baked into the snapshot.** `ff_snapshot.json` is
+  regenerated from `BEG_Function_Finder.html`, so an edit to the JSON is
+  overwritten the next time anyone runs `ff_snapshot.py`. Normalising in
+  `op_steps()` covers the current snapshot and every future one.
+- **`aria-label` is not the fix.** QB strips `role`/`aria-*` on save, so a name
+  applied that way ships silently missing — the 5.2.CQ9 failure mode.
+- **The upstream Function Finder HTML should be corrected too.** Nine cards
+  currently carry a bare `<code>` name (`poissoncdf`, `poissonpdf`, `binomcdf`,
+  `binompdf`, `normalcdf`). Once the FF itself names them, `speakable()` becomes
+  a harmless no-op — it is idempotent and will not double-expand.
+
 `build_cards()` defaults each card header to the tool name + the FF's own route, so
 a card cannot silently name a tool the student was never shown. `precision(x)`
 renders a value the way each of the nine tools displays it (see below).

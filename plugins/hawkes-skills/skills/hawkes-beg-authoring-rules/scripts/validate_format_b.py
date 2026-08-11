@@ -53,12 +53,45 @@ REDIRECT_TAIL = "try again."
 # -- §5b expression spacing -------------------------------------------------
 # A centred expression div: the body is nothing but an @Expression/@Variable ref.
 # Widget, table and figure divs are deliberately excluded.
+# 2026-08-11: this pattern used to demand the exact string
+# '<div style="text-align:center">'. Real files write
+# '<div style="text-align:center;margin:8px 0;">', so it matched NOTHING and the
+# whole of §5b was silently dead -- which is how the doubled-<br /> defect the QB
+# editors flagged got through review. Match the style ATTRIBUTE, not one spelling
+# of it, and tolerate the backslash-escaped quotes seen in raw JSON text.
 EXPR_DIV = re.compile(
-    r'<div style="text-align:center">\s*'
+    r'<div[^>]*text-align:\s*center[^>]*>\s*'
     r'(?:@Expression\[\d+\]|@Variable\.\w+\[\w+\])\s*</div>')
 # Something that already supplies the gap, on either side of the div.
 BREAK_AHEAD = re.compile(r'\A\s*(?:<br\s*/?>|</?(?:p|div|ol|ul|table|h\d)\b)')
 BREAK_BEHIND = re.compile(r'(?:<br\s*/?>|</(?:p|div|ol|ul|table|h\d)>)\s*\Z')
+# --- §5b div spacing, corrected by QB editors 2026-08-11 -------------------
+# The house form around a <div> is <br />&nbsp; in FRONT and a SINGLE <br />
+# BEHIND. A <div> is block-level and already breaks the line, so a second <br />
+# stacked on it opens a two-line gap. Two <br /> stays correct for ordinary
+# lines with no div involved -- that is SEP_PARA and is unchanged.
+NBSP_BEHIND = re.compile(r'<br\s*/?>\s*(?:&nbsp;|&#160;| )\s*\Z')
+# Two or more breaks immediately before the opening tag / after the closing tag.
+DOUBLE_BEHIND = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*\Z')
+DOUBLE_AHEAD = re.compile(r'\A\s*<br\s*/?>\s*<br\s*/?>')
+SINGLE_AHEAD = re.compile(r'\A\s*<br\s*/?>')
+# --- §5c / §3 / §3a / §3b, added 2026-08-11 (all WARNING level) -----------
+# <em> around exactly one character: a variable or a symbol wearing the wrong tag.
+EM_SINGLE = re.compile(r'<em>\s*(?:[A-Za-z]|&[a-zA-Z]+;|&#x?[0-9A-Fa-f]+;)\s*</em>')
+# A Greek entity loose in prose (not already inside <var>, MathML or an attribute).
+GREEK_ENTITY = re.compile(
+    r'&(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|'
+    r'xi|pi|rho|sigma|tau|phi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|'
+    r'Sigma|Phi|Psi|Omega);|&#x3[0-9A-Fa-f]{2};')
+# Run-together calculator function names a screen reader truncates to the first
+# word it recognises: "poissoncdf" is announced "Poisson".
+RUNON_FUNC = re.compile(
+    r'\b(?:poisson|normal|binom|geomet|hyper|t|F|invT|invNorm)(?:cdf|pdf)\b'
+    r'|\binvNorm\b|\bnormalcdf\b', re.I)
+# A rounding instruction, reused from ROUND_INSTR's vocabulary but matched loosely
+# so "rounded to the nearest hundredth" counts as a repeat too.
+ROUND_ANY = re.compile(
+    r'round(?:ed|ing)?\b[^.<]{0,60}?(?:decimal place|nearest\s+\w+)', re.I)
 # Both placements of the sentence: PLAIN in the Solution, LINKED in the Hint.
 TECH_SENTENCE = re.compile(r'<p>You may also use (?:technology|<a\b)')
 # §7: the retired axis label -- an italic x sitting at the RIGHT END of the axis
@@ -433,6 +466,24 @@ TALL_CONTENT   = re.compile(r'\\dfrac|\\frac|\\bar|\\hat|\\sum|\\int|\\sqrt|\^')
 BAD_REF = re.compile(r'@(?:Expression|Variable\.\w+)\[(?![\dA-Z]+\])')
 DANGLING = re.compile(r'@Expression\[(\d+)\]')
 
+# A variable reference that was TYPESET instead of inserted as a chip. The LaTeX
+# form spells the reference out in \text{} runs; the MathML form spells it out in
+# <mi> elements. A real reference is \variable[NAME][COL] / <mtext>@Variable...
+REF_AS_TEXT_LATEX = re.compile(r'\\text\{Variable\}|\\text\{@?Variable\.')
+REF_AS_TEXT_MML = re.compile(r'<mi>\s*Variable\s*</mi>')
+# Sentence punctuation captured inside a numeric element (<mn>2,</mn>).
+MN_PUNCT = re.compile(r'<mn>\s*[\d.]+\s*[,;:]\s*</mn>')
+
+
+def _col_letter(i):
+    """0 -> A, 25 -> Z, 26 -> AA (the Format B column-letter scheme)."""
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
 ARIA_ATTR = re.compile(r'\brole="[^"]*"|\baria-[a-z-]+="[^"]*"', re.I)
 EXPR_REF  = re.compile(r'@Expression\[\d+\]')
 # A call or an assignment: what counts as 'a formula' for the mixed check.
@@ -470,6 +521,12 @@ TECH_WIDGET = re.compile(r'\.mp-|class="[^"]*\b(?:qbx-)?(?:mp|pan)-', re.I)
 
 def _strip_tags(s):
     return re.sub(r"<[^>]+>", "", s).strip()
+
+
+# De-dup key set for the per-iteration checks. A variable's set[] holds the SAME
+# authored cell once per iteration, so a defect in one column would otherwise be
+# reported fifteen times and bury everything else in the report.
+_SEEN = set()
 
 
 def check_house_conventions(data, errors, warnings):
@@ -544,6 +601,91 @@ def check_house_conventions(data, errors, warnings):
             errors.append(f"{label}: Copy Data button in a TUTOR field — the "
                           f"button belongs only to the question statement / "
                           f"questionHeader. Repeat the table, drop the button.")
+        # -- §3 a single character wearing <em> instead of <var> ------------
+        # ACCESSIBILITY §3: single-character variables are <var>, never <em>,
+        # and there is no table exception. WARNING for now -- whether a given
+        # letter is a variable or genuine emphasis still needs a human, and the
+        # back catalog is not clean yet.
+        for m in EM_SINGLE.finditer(text):
+            key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+            if ("em", key, m.group(0)) not in _SEEN:
+                _SEEN.add(("em", key, m.group(0)))
+                warnings.append(f"{key}: {m.group(0)!r} — a single character in "
+                                f"<em>. Single-character variables and symbols "
+                                f"are <var> (ACCESSIBILITY §3/§3a). No table "
+                                f"exception: this holds in <caption>, <th> and "
+                                f"<td> too.")
+            break
+        # -- §3a a Greek symbol loose in prose ------------------------------
+        # Strip what legitimately contains entities: MathML, attribute values,
+        # <style>, and anything already wrapped in <var>.
+        bare_sym = re.sub(
+            r'<math.*?</math>|<style.*?</style>|<var>.*?</var>|="[^"]*"',
+            ' ', text, flags=re.S)
+        m = GREEK_ENTITY.search(bare_sym)
+        if m:
+            # A variable's set[] is the SAME cell repeated once per iteration --
+            # report the column once, not fifteen times.
+            key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+            if ("greek", key, m.group(0)) not in _SEEN:
+                _SEEN.add(("greek", key, m.group(0)))
+                warnings.append(f"{key}: {m.group(0)!r} as plain text — a symbol "
+                                f"is a single character too. If it carries a value "
+                                f"it goes through the Expression Builder (§1a); if "
+                                f"it is narrative prose, wrap it: "
+                                f"<var>{m.group(0)}</var> (ACCESSIBILITY §3a).")
+        # -- §3b a run-together function name a screen reader truncates ------
+        for m in CODE_BLOCK.finditer(text):
+            inner = _strip_tags(m.group(1) or m.group(2) or "")
+            f = RUNON_FUNC.search(inner)
+            if not f:
+                continue
+            name = f.group(0)
+            stem = re.sub(r'(cdf|pdf)\Z', '', name, flags=re.I)
+            kind = name[len(stem):].upper()          # CDF / PDF
+            spoken = f"{stem.title()} {kind}".strip()
+            # ALREADY NAMED? The house fix is to introduce the full term in the
+            # prose that precedes the literal ("the Poisson CDF function,
+            # <code>poissoncdf(</code>"). Once that is there the student hears
+            # the whole name, so flagging it again is a false positive -- and a
+            # check that cannot be satisfied is a check people learn to ignore.
+            #
+            # The introduction counts for the WHOLE FIELD, not just the sentence
+            # it sits in: the house rule expands the FIRST mention only, because
+            # repeating the full term on every mention makes the card stutter.
+            # Scoping this to a 90-char lookbehind cleared mention 1 and then
+            # flagged mention 2 -- inflating the count and demanding the exact
+            # stutter the rule forbids.
+            lead = _strip_tags(text[:m.start()]).lower()
+            if spoken.lower() in lead:
+                continue
+            warnings.append(f"{label}: {name!r} as literal text — a screen "
+                            f"reader announces only the leading word "
+                            f"({name!r} is heard as {stem.title()!r}), so the "
+                            f"student cannot tell the cumulative function "
+                            f"from the pdf. Name it in the prose that "
+                            f"introduces it (\"the {spoken} function, "
+                            f"<code>{name}(</code>\") or route the command "
+                            f"through the Expression Builder; aria-label is "
+                            f"stripped on save (ACCESSIBILITY §3b).")
+            break
+        # -- rounding instruction repeated in a tutor field ------------------
+        # The stem already states the decimal places; a second copy in the hint
+        # and a third in the solution is noise, and the copies drift apart when
+        # metadata.DecimalAccuracy changes. TUTOR_HEADER_STANDARD rule 6.
+        if any(t in label for t in TUTOR_LABELS):
+            stem = " ".join(
+                _strip_tags(str(data.get(k) or ""))
+                for k in ("questionStatement", "questionHeader"))
+            for st in data.get("steps", []) or []:
+                if isinstance(st, dict):
+                    stem += " " + _strip_tags(str(st.get("statement") or ""))
+            if ROUND_ANY.search(stem) and ROUND_ANY.search(_strip_tags(text)):
+                warnings.append(f"{label}: rounding instruction repeated in a "
+                                f"tutor field — the question already states the "
+                                f"decimal places. Drop it here; when the accuracy "
+                                f"changes, the stale copy contradicts the stem "
+                                f"(TUTOR_HEADER_STANDARD rule 6).")
         # -- accessibility: list markup -----------------------------------
         if BULLET_LIST.search(text):
             errors.append(f"{label}: hand-built bullet list (&bull;) — use "
@@ -652,21 +794,39 @@ def check_house_conventions(data, errors, warnings):
         # spacing rule has no business reaching into one.
         for m in (() if QML_MARKUP.search(text) else EXPR_DIV.finditer(text)):
             before, after = text[:m.start()], text[m.end():]
-            if before.strip() and not BREAK_BEHIND.search(before):
-                warnings.append(f"{label}: text runs straight into the centred "
-                                f"expression below it — put a <br /><br /> "
-                                f"before the <div> (§5b S0)")
+            # S0 -- in FRONT of the opening <div>: <br />&nbsp;, not <br /><br />.
+            if before.strip():
+                if DOUBLE_BEHIND.search(before):
+                    warnings.append(f"{label}: two <br /> before a <div> — the "
+                                    f"house form is <br />&nbsp; in front of the "
+                                    f"opening tag; a <div> already breaks the "
+                                    f"line, so the second <br /> opens a "
+                                    f"two-line gap (§5b S0, 2026-08-11)")
+                elif not NBSP_BEHIND.search(before) and not BREAK_BEHIND.search(before):
+                    warnings.append(f"{label}: text runs straight into the centred "
+                                    f"expression below it — put a <br />&nbsp; "
+                                    f"before the <div> (§5b S0)")
             # S1 is tested FIRST: a stacked centred div opens with "<div", which
-            # BREAK_AHEAD would otherwise accept as an existing block break —
-            # swallowing the very case this rule exists to catch.
-            if EXPR_DIV.match(after):
-                warnings.append(f"{label}: two centred expressions stacked with "
-                                f"nothing between them — put a <br /><br /> "
-                                f"between them (§5b S1)")
-            elif after and not BREAK_AHEAD.match(after):
-                warnings.append(f"{label}: centred expression jammed against the "
-                                f"text after it — put a <br /><br /> after the "
-                                f"</div> (§5b S2)")
+            # SINGLE_AHEAD would otherwise accept as an existing block break —
+            # swallowing the very case this rule exists to catch. The fix is no
+            # longer "add a break": if the two lines are one calculation they
+            # belong in a single \eqalign{} expression (§5c).
+            if EXPR_DIV.match(after) or EXPR_DIV.match(after.lstrip()[:400] or ""):
+                warnings.append(f"{label}: two centred expression <div>s stacked "
+                                f"back-to-back — if they are one continuous "
+                                f"calculation, make them ONE expression with "
+                                f"\\eqalign{{line 1\\\\line 2}} rather than "
+                                f"spacing them apart (§5c, 2026-08-11)")
+            # S2 -- BEHIND the closing </div>: exactly one <br />.
+            elif after.strip():
+                if DOUBLE_AHEAD.match(after):
+                    warnings.append(f"{label}: two <br /> after a </div> — use a "
+                                    f"single <br /> behind the closing tag "
+                                    f"(§5b S2, 2026-08-11)")
+                elif not SINGLE_AHEAD.match(after) and not BREAK_AHEAD.match(after):
+                    warnings.append(f"{label}: centred expression jammed against "
+                                    f"the text after it — put a single <br /> "
+                                    f"after the </div> (§5b S2)")
         # S3 -- a BLANK line (two breaks) before the technology sentence, in
         # the Solution (plain form) and the Hint (linked form) alike.
         t = TECH_SENTENCE.search(text)
@@ -798,10 +958,126 @@ def check_cross_field(data, errors, warnings):
         if not v:
             continue
         bare = re.sub(r'\\left\s*[\(\[\{]|\\right\s*[\)\]\}]', '', v)
-        if ("(" in bare or ")" in bare) and TALL_CONTENT.search(v):
-            warnings.append(f"expressions[{e.get('index')}]: bare parentheses around "
-                            f"tall content — use \\left( \\right) so they size to it "
-                            f"({v[:44]!r})")
+        if ("(" in bare or ")" in bare):
+            if TALL_CONTENT.search(v):
+                warnings.append(f"expressions[{e.get('index')}]: bare parentheses "
+                                f"around tall content — use \\left( \\right) so "
+                                f"they size to it ({v[:44]!r})")
+            else:
+                warnings.append(f"expressions[{e.get('index')}]: bare parentheses "
+                                f"in an expression value — house form is "
+                                f"\\left( \\right) throughout, so the pair still "
+                                f"sizes correctly if the contents grow later "
+                                f"({v[:44]!r})")
+
+    # -- punctuation captured inside a numeric element ----------------------
+    # <mn>2,</mn> -- the comma is sentence punctuation, so a reader announces it
+    # as part of the number. Number inside, punctuation outside. (5.3.TB11-12.)
+    for label, text in _iter_text_fields(data):
+        m = MN_PUNCT.search(text)
+        if m:
+            warnings.append(f"{label}: {m.group(0)!r} — punctuation inside <mn>. "
+                            f"It is announced as part of the number; close the "
+                            f"</math> first and leave the punctuation outside.")
+            break
+    # -- a NUMERIC variable used raw in tutor prose -------------------------
+    # Numbers go through the Expression Builder, not straight from the Variable
+    # Manager (§2). A column holding only numbers referenced bare in prose is the
+    # Variable-Manager shortcut. Columns holding markup (a baked table panel) are
+    # injections, not values, and are exempt.
+    numeric_cols = set()
+    for v in data.get("variables") or []:
+        rows = v.get("set") or []
+        if not rows:
+            continue
+        for ci in range(len(rows[0])):
+            vals = [str(r[ci]).strip() for r in rows if ci < len(r)]
+            if vals and all(re.fullmatch(r'-?[\d.,]+', x) for x in vals):
+                numeric_cols.add((str(v.get("name")), _col_letter(ci)))
+    seen_bare = set()
+    for label, text in _iter_text_fields(data):
+        if not any(t in label for t in TUTOR_LABELS):
+            continue
+        bare = re.sub(r'<math.*?</math>|<style.*?</style>|<table.*?</table>',
+                      ' ', text, flags=re.S)
+        for m in re.finditer(r'@Variable\.(\w+)\[(\w+)\]', bare):
+            if (m.group(1), m.group(2)) not in numeric_cols:
+                continue
+            key = (re.sub(r'\[\d+\]', '[*]', label), m.group(0))
+            if key in seen_bare:
+                continue
+            seen_bare.add(key)
+            warnings.append(f"{label}: {m.group(0)} is a NUMERIC column used raw "
+                            f"in tutor prose — numbers go through the Expression "
+                            f"Builder (§2), not the Variable Manager. Add an "
+                            f"expressions[] entry \\variable[{m.group(1)}]"
+                            f"[{m.group(2)}] and reference it as @Expression[N].")
+    # -- the technology LINK belongs in the hint ----------------------------
+    # §4: linked in the Hint, plain in the Solution. A question whose solution
+    # carries the 9-tool widget but whose hint has no link leaves the student no
+    # route to the instructions. All four 5.3 questions shipped this way.
+    if any(".mp-" in str(v) for _, v in _iter_text_fields(data)):
+        for si, step in enumerate(data.get("steps") or []):
+            if not isinstance(step, dict):
+                continue
+            hint = str(step.get("hint") or "")
+            if hint and "technology-table.html" not in hint:
+                warnings.append(f"steps[{si}].hint: the solution carries the "
+                                f"9-tool technology widget but the hint has no "
+                                f"technology link — the hint is where the student "
+                                f"is sent to learn the tool (§4). Add the linked "
+                                f"'You may also use technology' sentence with "
+                                f'target="_blank" rel="noopener".')
+
+    # -- a variable REFERENCE typeset as literal words ----------------------
+    # The highest-value expression check there is. A formula converted by
+    # selecting literal text and typesetting it keeps no chip: the reference
+    # becomes the WORDS "Variable . VAR A", which renders exactly that way to
+    # the student and never takes the iteration's value. It is invisible in the
+    # repo (the expression looks well-formed) and only shows up on screen --
+    # 5.3.TB7-10 shipped six of them. ERROR, not a warning: nothing about it is
+    # a judgement call, and the output is garbled for every iteration.
+    for e in data.get("expressions") or []:
+        v, mm = str(e.get("value") or ""), str(e.get("mathml") or "")
+        if REF_AS_TEXT_LATEX.search(v) or REF_AS_TEXT_MML.search(mm):
+            errors.append(
+                f"expressions[{e.get('index')}]: a variable REFERENCE is typeset "
+                f"as literal words — \\text{{Variable}}.\\text{{VAR}}\\text{{A}} "
+                f"instead of the chip \\variable[VAR][A] (mathml must be "
+                f"<mtext>@Variable.VAR[A]</mtext>, not <mi>Variable</mi>). It "
+                f"renders as 'Variable . VAR A' and never resolves to the "
+                f"iteration's value ({v[:56]!r})")
+    # -- \eqalign needs its & alignment markers -----------------------------
+    for e in data.get("expressions") or []:
+        v = str(e.get("value") or "")
+        if "\\eqalign" in v and "&" not in v:
+            warnings.append(f"expressions[{e.get('index')}]: \\eqalign without "
+                            f"any & alignment marker — put & before the = on "
+                            f"each line so the lines align on the operator "
+                            f"(§5c)")
+
+    # -- §5c one continuous calculation is ONE expression -------------------
+    # Two expressions that both open with the same assignment shape, referenced
+    # back-to-back, are the classic split derivation. Detected on the rendered
+    # side by the stacked-div check; this catches the authoring side.
+    exprs = [e for e in (data.get("expressions") or [])
+             if str(e.get("value") or "").strip()]
+    for a, b in zip(exprs, exprs[1:]):
+        va, vb = str(a.get("value")), str(b.get("value"))
+        if "\\eqalign" in va or "\\eqalign" in vb:
+            continue
+        # both are assignments, neither is a lone value: a two-line derivation
+        if "=" in va and "=" in vb and va != vb:
+            ia, ib = a.get("index"), b.get("index")
+            if f"@Expression[{ia}]" in blob and f"@Expression[{ib}]" in blob:
+                warnings.append(
+                    f"expressions[{ia}] and expressions[{ib}]: two assignments in "
+                    f"a row — if they are lines of ONE continuous calculation, "
+                    f"combine them into a single expression with "
+                    f"\\eqalign{{line 1\\\\line 2}} instead of two entries "
+                    f"(§5c, 2026-08-11). Separate entries are correct only when "
+                    f"prose sits between the two results.")
+                break
 
     # -- a lowercase variable must not open a sentence ----------------------
     vs = {v.get("name"): v for v in (data.get("variables") or [])}

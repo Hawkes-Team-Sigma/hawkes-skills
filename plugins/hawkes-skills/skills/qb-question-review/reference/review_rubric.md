@@ -229,6 +229,106 @@ an exponent, a `\dfrac` — is a **fail**; around short inline content it is a
 **note**, not a fail. (Bank-wide there are ~948 correct pairs and ~993 bare
 parens, so expect to see both; judge by what the parens wrap.)
 
+### 11c-i. One continuous calculation is ONE expression → `copy_all` item 15
+### (QB editors, 2026-08-11)
+
+Separate expressions should not be used when they are part of a single continuous
+expression. A calculation that needs to be shown on multiple lines stays as one
+`expressions[]` entry using `\eqalign{}` with `\\` for the line break:
+
+```
+\eqalign{line 1\\line 2}
+```
+
+**Fail** when two adjacent expressions are consecutive lines of the same
+derivation — typically two assignments referenced back-to-back with nothing but
+markup between them, which on screen is two stacked centred `<div>`s. **Pass**
+when the two results are independent and a sentence of prose sits between them;
+that is the test to apply.
+
+Watch for the retired workaround: a `<br /><br />` inserted *between* two stacked
+expression divs. That was the old §5b S1 fix and it treats the symptom. The
+correct repair is to merge the two into one `\eqalign`.
+
+### 11c-0. A variable REFERENCE typeset as literal words → `copy_all` item 15
+### (QB editors, 2026-08-11) — **the highest-value check in this section**
+
+A formula converted by *selecting literal text and typesetting it* keeps no chip.
+The reference becomes the **words**:
+
+```
+❌  \text{poissonpdf}\left(\text{Variable}.\text{VAR}\text{A}, …\right)
+      mathml: <mi>Variable</mi><mo>.</mo><mi>VAR</mi><mi>A</mi>
+
+✅  \text{poissonpdf}\left(\variable[VAR][A], \variable[VAR][B]\right)
+      mathml: <mtext>@Variable.VAR[A]</mtext>
+```
+
+**FAIL, always.** It renders on screen as *"Variable . VAR A"* and never takes the
+iteration's value — for every iteration. It is invisible in the repo (the
+expression looks well-formed) and only shows up in the rendered question, which
+is why it survived review in 5.3.TB7-10 and TB11-12: six occurrences each.
+
+**Diagnose in the `mathml`.** A real reference is
+`<mtext>@Variable.NAME[COL]</mtext>`. Anything spelling the reference out in
+`<mi>` elements is the defect.
+
+**Reading the Expression Builder:** a reference is a *chip* in the source box. The
+preview pane shows it as the literal text `@Variable.VAR[B]` — that is **normal**
+and does not mean it is broken. Judge by whether it is a chip, not by the preview.
+
+### 11c-iii. Baked variable-column cells use inline `<math>` → `copy_all` item 15
+### (QB editors, 2026-08-11)
+
+The **Table tab** of a 9-tool block is injected from a variable column
+(`Table @Variable.VAR[G]`), one cell per iteration. Its numbers differ per row,
+so it **cannot** use `@Expression[N]` — the house form is inline MathML.
+
+Check all four places; a review that only reads the lead-in prose misses three:
+
+| Where | Looks like |
+|---|---|
+| Lead-in prose | `P(X = x)`, `&lambda; = 1.80`, `x = 2` |
+| `<caption>` | `Table F excerpt—Poisson P(X = x), &lambda; = 1.80` |
+| `<th>` | `x`, `P(X = x)` |
+| Read-off after `</table>` | `P(X = <math>2</math>) = <math>0.2678</math>` |
+
+The read-off line is the telling one: the numbers were already MathML with the
+`P(X =`, `)` and `=` left as text around them. Per §5c it is ONE continuous
+expression in a single `<math>`. Likewise `&lambda; = <math><mn>1.80</mn></math>`
+is one merged expression, not a bare symbol beside a marked-up number.
+
+**Also check:** punctuation captured inside a numeric element — `<mn>2,</mn>` —
+which a reader announces as part of the number. Number inside, comma outside.
+
+### 11c-iv. Numeric variables used raw in tutor prose → `copy_all` item 15
+
+A column holding only numbers, referenced bare in a tutor field
+(`<span style="color:#1e7e34">@Variable.VAR[D]</span>`), is the Variable-Manager
+shortcut. **Numbers go through the Expression Builder.** Give it an
+`expressions[]` entry and reference `@Expression[N]`.
+
+Columns holding **markup** — the baked table panel above — are injections, not
+values, and are correctly left as `@Variable`.
+
+### 11c-ii. Spacing around a `<div>` → `copy_all` item 15
+### (QB editors, 2026-08-11)
+
+**Two `<br />` tags are not used for spacing around a `<div>`.** A `<div>` is
+block-level and already breaks the line, so the second `<br />` opens a gap about
+two lines tall. The house form is:
+
+- `<br />&nbsp;` **before** the opening `<div>` — the non-breaking space is what
+  renders the blank line; an empty break run collapses.
+- a **single** `<br />` **after** the closing `</div>`.
+
+For ordinary lines and sections with **no** `<div>` involved, two `<br />` remains
+correct (that is `SEP_PARA`, unchanged). The rule is scoped to the div boundary.
+
+**Fail** on `</div><br /><br />` or `<br /><br /><div`. **Note**, not fail, when a
+div has no spacing at all — flag it, but it is a lighter defect than the doubled
+form because the doubled form ships a visible over-gap.
+
 ### 11d. Header/Body divider — the collector flattens it → `qb_all`
 
 The tutor Header/Body divider is `<br />\n<br />\n` (with the newlines). **The QB
@@ -264,6 +364,40 @@ restoring the lead-in ("In a genetics cross, …"), not by capitalising the data
 capitalising breaks the stem's mid-sentence use. Check every iteration: this can
 look fine in iteration 1 and wrong in the other fourteen.
 
+### 11e-i. `<var>`, never `<em>`, for single characters → `copy_all` item 15
+### (QB editors, 2026-08-11)
+
+Every standalone single-character variable is `<var>x</var>`, `<var>n</var>`,
+`<var>p</var>`. **`<em>` on a variable is a fail**, and there is no table
+exception — the rule holds inside `<caption>`, `<th>` and `<td>` exactly as it
+does in prose. This retires the older "bare `<em>x</em>` is fine inline" line.
+
+**Symbols count as single characters too.** A symbol written as plain text rather
+than through the Expression Builder is wrapped the same way:
+`<var>&lambda;</var>`, `<var>&mu;</var>`, `<var>&sigma;</var>`. Decide in this
+order: a symbol carrying a **value** the student computes with goes through the
+Expression Builder (§1a) and is not text at all; inside MathML it is `<mi>` and
+`<var>` is never nested there; otherwise it is narrative prose and takes `<var>`.
+
+Do not cite `<var>` as a screen-reader fix — it has no ARIA mapping and NVDA
+announces nothing extra. It is a house semantics and consistency rule.
+
+### 11e-ii. Function names must be spoken in full → `copy_all` item 15
+### (QB editors, 2026-08-11)
+
+A run-together calculator function name gets segmented by the screen reader on the
+word it recognises and the remainder is dropped: **`poissoncdf` is announced as
+"Poisson"**, so the student never hears `cdf` and cannot tell the cumulative
+function from the pdf — the one distinction the step usually turns on. Same for
+`normalcdf`, `binomcdf`, `binompdf`, `geometcdf`, `invNorm`, `tcdf`, `Fcdf`.
+
+**Fail** when such a name ships as literal text carrying the question's meaning.
+The fix is to route the command through the **Expression Builder** so the
+`mathml` carries the spoken form. **`aria-label` is not a fix** — QB strips
+`role` and `aria-*` on save, so the question looks corrected in the repo and
+ships unnamed to the student (the 5.2.CQ9 failure mode). Where the name must stay
+literal in `<code>`, the surrounding prose gives the full term on first use.
+
 ### 11f. Bold → `copy_all` item 15
 
 Strip bold from mathematical content — `<b>@Expression[3]</b>`,
@@ -279,6 +413,68 @@ function. `binomcdf` / `CDF.BINOM` / complement-of-`P(X ≤ x)` → `Binomial
 Probability (cdf)`; `binompdf` / `PDF.BINOM` / exact `P(X = k)` → `Binomial
 Distribution > Binomial Probability (pdf)`. Verify the topic string exists on
 technology-table.html before accepting it.
+
+### 11h. A unit belongs INSIDE the expression → `copy_all` item 15
+
+`EXPRESSION_BUILDER_RULE.md`, QB editors 2026-08-05. A reference with the unit
+typed next to it as raw text renders the reference **literally** in the editor —
+the student sees `@Variable.VAR[B]%`.
+
+- **FAIL** — `@Variable.VAR[B]%` or `@Expression[3] %` (with or without a space).
+- **Correct** — one expression: `value: "\variable[VAR][B]\percent"`,
+  `mathml: <mtext>@Variable.VAR[B]</mtext><mo>%</mo>`.
+- **`\percent`, never `\%`.** `\%` is the LaTeX escape for a literal character;
+  `\percent` is the Hawkes unit macro, same reasoning as `\unit{$}\invistimes`
+  for currency. Note `SESSION_HANDOFF_6.x.md` still says "escape `\%`" — it is
+  stale; `EXPRESSION_BUILDER_RULE.md` is authoritative.
+
+Found 181 times in Chapters 5–6 after the first accessibility pass had been
+declared finished.
+
+### 11i. An equation belongs INSIDE the expression → `copy_all` item 15
+
+Same rule, different shape: `z = @Expression[3]` is a symbol and a relation in
+raw text with a reference beside it. **FAIL.** One expression instead:
+`value: "z=\variable[VAR][G]"`, `mathml: <mi>z</mi><mo>=</mo><mtext>…</mtext>`.
+
+Applies to `=`, `&le;`, `&ge;`, `&lt;`, `&gt;`, `&asymp;`, `&ne;`, and to Greek
+symbols (`&mu;`, `&sigma;`, `&#x3BB;`). 127 instances in Chapters 5–6.
+
+### 11j. Telling PROSE from a TECHNOLOGY CARD — the `<li>` rule → `qb_all`
+
+§5 exempts technology blocks: inside a tech card an `=` is part of what the
+student types (`Enter area = @Expression[7]`), so §11i must NOT be applied there.
+Getting that boundary wrong hid real defects twice:
+
+- *"prose is everything before the `<style>` block"* — WRONG. In 6.2.CQ10 the
+  widget CSS sits at the top of the field and real prose continues after it.
+- *"the widget container runs to the end of the field"* — WRONG. The table markup
+  closes and prose resumes; this hid 83 equations.
+
+**The discriminator is `<li>`.** Tech-card steps are list items. Text outside a
+list item is prose, wherever it sits in the field.
+
+### 11k. Every reference must resolve, and none may be duplicated → `qb_all`
+
+- **FAIL** — `@Expression[N]` with no `expressions[]` entry at that index, or
+  `@Variable.X[COL]` naming a column the variable does not have. A dangling
+  variable reference renders literally and is easy to miss because the sentence
+  still reads normally.
+- **FAIL** — markup inside a reference, `@Expression[<math>…</math>]`. QB rejects
+  it outright: *"is not a valid expression reference"*. A numeral-wrapping pass
+  that does not exclude reference indices causes it.
+- **Note** — two `expressions[]` entries with identical `value` and `mathml`.
+  Harmless to render, but they accumulate every time a pass adds one; merge and
+  repoint. 46 found in Chapters 5–6.
+
+### 11l. Read the WARNINGS, not just the error count → all roles
+
+The validator reports "Technology Instructions widget present but no hint links
+the word technology" as a **warning**. Six questions shipped without their
+technology link because the files sat at "0 errors, 14 warnings" and the warnings
+were never read. **A clean error count is not a pass.** Warnings that name a
+specific missing artefact — a technology link, a caption, a text-box size — are
+defects with a definite fix, and should be treated as findings.
 
 ### 12. QB answer settings → `qb_all`  ⚠ ITEM INDEX TO CONFIRM
 
@@ -387,6 +583,14 @@ Group A — Question Wording & Directions
 - 0  Directions are clear, concise, and complete.
 - 1  Required phrases included when applicable (e.g. "Select all answers that apply").
 - 2  Rounding instructions written as part of the directions, not in parentheses.
+      **And stated once.** Do not repeat a specific rounding instruction in the
+      Tutor Header or Tutor Body when the required number of decimal places is
+      already given in the Question or the Tutor Header (QB editors,
+      2026-08-11). The student can see it; the second and third copies are noise,
+      and they drift — `metadata.DecimalAccuracy` gets changed and a stale "round
+      to two decimal places" is left contradicting the stem. A step that rounds
+      to something genuinely *different* from the stem states that once, at that
+      step; that is an instruction, not a repeat.
 - 3  No forbidden wording — uses "write" not "enter".
 - 4  No full-word answers (e.g. None, All, Undefined).
 - 5  No repeated-letter abbreviations.

@@ -1,6 +1,6 @@
 ---
 name: hawkes-qb-authoring
-description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, var vs em tags for single-character variables, the dollar sign as \unit{$}\invistimes, summation as \displaystyle \sum, making the Solution follow the same sequence as the Step-By-Step, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
+description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, var vs em tags for single-character variables, the dollar sign as \unit{$}\invistimes, summation as \displaystyle \sum, using \eqalign for a multi-line expression instead of two stacked expressions, \left( \right) parentheses, symbols like lambda in var tags, poissoncdf being read as only Poisson, br nbsp before a div and a single br after it, not repeating the rounding instruction in the tutor, making the Solution follow the same sequence as the Step-By-Step, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
 ---
 
 # Hawkes QB Authoring (Format B writer input)
@@ -246,6 +246,23 @@ no error to tell you why.
   limits pushed to the right; `\displaystyle` gives the full-height sigma with
   limits set above and below, matching the textbook. Holds everywhere an
   expression can appear (stem, answers, hint, solution, EE/GEE/SBS).
+- **Parentheses inside an expression `value` are `\left( \right)`, never bare
+  `(` `)`** (QB editors). The auto-sizing pair grows to whatever sits inside it;
+  bare parens stay one character tall and clip a fraction, radical or summation.
+- **A multi-line calculation is ONE expression using `\eqalign{}`, never two
+  stacked expressions** (QB editors, 2026-08-11). Write
+  `\eqalign{line 1\\line 2}` — in JSON, `\\\\` for the line break. Splitting one
+  continuous derivation into two `expressions[]` entries forces hand-tuned
+  spacing between their `<div>`s, lets the halves drift apart under editing, and
+  makes a screen reader announce two unrelated statements instead of one
+  derivation. Separate expressions are correct only when the results are
+  independent and prose sits between them. Full rule:
+  `hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md`.
+- **A plain-text symbol goes in `<var>` too** (QB editors, 2026-08-11). Symbols
+  are single characters for markup purposes: when a symbol is written as text
+  rather than through the Expression Builder, wrap it — `<var>&lambda;</var>`,
+  `<var>&mu;</var>`, `<var>&sigma;</var>`. Inside MathML it is `<mi>`, and a
+  symbol carrying a numeric value still belongs in the Expression Builder.
 - `f(x)`, `f(c)`, and any non-trivial math get their own expression entries.
 
 For deeper authoring conventions (tutor field headers, per-distractor

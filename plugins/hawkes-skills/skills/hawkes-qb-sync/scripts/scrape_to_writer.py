@@ -37,10 +37,43 @@ def gen_mathml(value):
             + ''.join(toks) + '</mrow></math>')
 
 
+_DIV_RE = re.compile(r'<br\s*/?>\s*\n\s*<br\s*/?>\s*\n')
+_FLAT_RE = re.compile(r'<br\s*/?>[^\S\n]*<br\s*/?>')
+
+
 def _fix_div(o):
-    DIV, FLAT = '<br />\n<br />\n', '<br /><br />'
+    """Restore a Header/Body divider the join flattened.
+
+    QB stores each tutor field as a separate Header and Content; the Collector
+    joins them. When that join loses the newlines the writer cannot find the
+    split and the Header swallows the body.
+
+    The old test was `DIV not in o`, which only caught a field that lost its
+    ONLY divider. A field with later paragraph dividers keeps one, so the test
+    passed and the flattened FIRST break was left broken -- 5.3.TB7-10's hint
+    and solution both failed this way (2026-08-11).
+
+    Now: whichever of DIV/FLAT comes first is the boundary. Two guards --
+    (a) a real divider already first means the field is fine, and (b) if only
+    break tags separate the flat match from the next real divider they are one
+    break run (a GEE header's `<br />&nbsp;` spacing does this), so inserting
+    here would create a SECOND divider and empty the Body.
+    """
+    DIV = '<br />\n<br />\n'
     if isinstance(o, str):
-        return o.replace(FLAT, DIV, 1) if (o.lstrip().startswith('You were asked to') and DIV not in o and FLAT in o) else o
+        if not o.lstrip().startswith('You were asked to'):
+            return o
+        m = _FLAT_RE.search(o)
+        if not m:
+            return o
+        dm = _DIV_RE.search(o)
+        d = dm.start() if dm else len(o) + 1
+        if d < m.start():
+            return o
+        gap = o[m.end():d] if dm else ''
+        if dm and not re.sub(r'(?:<br\s*/?>|&nbsp;|&#160;|\s)+', '', gap):
+            return o
+        return o[:m.start()] + DIV + o[m.end():]
     if isinstance(o, dict): return {k: _fix_div(v) for k, v in o.items()}
     if isinstance(o, list): return [_fix_div(x) for x in o]
     return o
