@@ -481,6 +481,11 @@ REF_AS_TEXT_LATEX = re.compile(r'\\text\{Variable\}|\\text\{@?Variable\.')
 REF_AS_TEXT_MML = re.compile(r'<mi>\s*Variable\s*</mi>')
 # Sentence punctuation captured inside a numeric element (<mn>2,</mn>).
 MN_PUNCT = re.compile(r'<mn>\s*[\d.]+\s*[,;:]\s*</mn>')
+# Bold that swallows a reference (§11f). Bold on a control name is correct; bold
+# on the VALUE next to it is not, and both usually sit in the same run.
+BOLD_MATH = re.compile(
+    r'<(b|strong)>((?:(?!</\1>).)*?(?:@Expression\[\d+\]|@Variable\.\w+\[\w+\])'
+    r'(?:(?!</\1>).)*)</\1>', re.S)
 
 
 def _col_letter(i):
@@ -1041,6 +1046,24 @@ def check_cross_field(data, errors, warnings):
                                 f"is sent to learn the tool (§4). Add the linked "
                                 f"'You may also use technology' sentence with "
                                 f'target="_blank" rel="noopener".')
+
+    # -- bold on mathematical content ---------------------------------------
+    # Review rubric §11f: strip bold from Expression Builder content, which is
+    # already visually emphasised; KEEP it on control names and keystrokes
+    # (2nd, VARS, ENTER, and dialog fields like Mean / Value). The recurring
+    # shape is a label with the value swept inside the same bold run --
+    # "<strong>Mean @Expression[16]</strong>" -- which bolds the maths as a side
+    # effect. 44 instances across ch5.3/6.2/6.3/6.4/6.5, and nothing was
+    # checking for it: the rule lived in the rubric only.
+    for label, text in _iter_text_fields(data):
+        m = BOLD_MATH.search(text)
+        if m:
+            inner = re.sub(r'\s+', ' ', _strip_tags(m.group(2)))[:44]
+            warnings.append(f"{label}: bold wraps Expression Builder content "
+                            f"({inner!r}) — close the bold around the reference "
+                            f"so the label stays bold and the maths does not: "
+                            f"<strong>Mean </strong>@Expression[N] (§11f)")
+            break
 
     # -- a variable REFERENCE typeset as literal words ----------------------
     # The highest-value expression check there is. A formula converted by

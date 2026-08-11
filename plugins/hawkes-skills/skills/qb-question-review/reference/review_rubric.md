@@ -405,6 +405,29 @@ Strip bold from mathematical content — `<b>@Expression[3]</b>`,
 emphasised. **Keep** bold on keystrokes and control names (`2nd`, `VARS`,
 `ENTER`), which is what it is for.
 
+**The shape that actually occurs** is not a lone bolded reference — it is a
+control name with the value swept into the same bold run (QB editors,
+2026-08-11; 44 instances across ch5.3 / 6.2 / 6.3 / 6.4 / 6.5):
+
+```html
+❌  Set <strong>Mean @Expression[16]</strong>.
+❌  Enter the <strong>Value @Expression[9]</strong>; click <strong>OK</strong>.
+✅  Set <strong>Mean </strong>@Expression[16].
+✅  Enter the <strong>Value </strong>@Expression[9]; click <strong>OK</strong>.
+```
+
+The label is a dialog field and stays bold; the value comes out. Close the bold
+around each reference rather than unbolding the whole run.
+
+**A heading that contains a reference** splits the same way —
+`<b>part 1&mdash;Find the z-score for the top </b>@Expression[3]<b>.</b>`. The
+markup is verbose and the value renders unbolded mid-heading; flag it for the
+author rather than assuming, since the intent there is a section title, not
+emphasis on a value.
+
+Now machine-checked (`BOLD_MATH` in `validate_format_b.py`) — it had lived in
+this rubric only, and nothing had ever enforced it.
+
 ### 11g. Technology link topic must match the function → `copy_all` item 15
 
 The hint's technology link carries a `topic=` filter. A **cdf** question must not
