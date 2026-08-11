@@ -55,6 +55,12 @@ call over the API.
      `EvaluateAs`, plus per-answer `tolerance`/`decimalAccuracy`/`credit`. Three
      of §12's four rules are therefore checkable from the JSON, not "platform
      access required".
+
+     **The key set depends on the step's `answerType` — an absent key is not a
+     defect.** A `freeResponse` step carries ~15 keys including `TextBoxSize`,
+     `Tolerance` and `DecimalAccuracy`; a `multipleChoice` step carries ~7 and
+     legitimately has none of those three (10.5.PCN16 step 0 is MC, steps 1–2
+     are FR). Judge `TextBoxSize` only on FR steps.
    - **The Header/Body split is authoritative.** QB stores each tutor field as
      two textareas and v4.18 joins them with the canonical divider, so §11d is a
      judgement the validator CAN make.
