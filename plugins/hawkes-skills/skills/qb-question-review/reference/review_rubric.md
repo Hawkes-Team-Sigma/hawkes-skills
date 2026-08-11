@@ -329,7 +329,18 @@ correct (that is `SEP_PARA`, unchanged). The rule is scoped to the div boundary.
 div has no spacing at all — flag it, but it is a lighter defect than the doubled
 form because the doubled form ships a visible over-gap.
 
-### 11d. Header/Body divider — the collector flattens it → `qb_all`
+### 11d. Header/Body divider → `qb_all`
+
+> **Scrapes taken with Collector v4.18 or later are AUTHORITATIVE — skip to the
+> FAIL criterion at the end of this section.** QB stores each tutor field as two
+> separate textareas (`sc.Step.Solution.Header` / `.Content`); v4.18 flattens any
+> divider-shaped break *inside* the Header and joins the two with the canonical
+> divider, so exactly one divider survives and it is the real boundary. A
+> scrape → load → re-scrape round trip is byte-identical. The guessing rules
+> below exist for **older scrapes only**; do not apply them to v4.18 output, and
+> do not "repair" a divider it produced.
+
+**For scrapes taken with v4.17 or earlier**, the following still applies.
 
 The tutor Header/Body divider is `<br />\n<br />\n` (with the newlines). **The QB
 Collector flattens it to `<br /><br />` when it scrapes**, so the writer then
@@ -505,6 +516,20 @@ defects with a definite fix, and should be treated as findings.
 verified** — the checklist labels live in the app's CL definition, not in this
 repo. Confirm the right `qb_all` index before relying on the mapping; the rules
 themselves are settled.
+
+> **Three of the four are now READABLE FROM THE SCRAPE** (Collector v4.18,
+> 2026-08-11). Step metadata round-trips in full, so these are no longer
+> "requires QB platform access":
+>
+> | Rule | Where it lives in the JSON |
+> |---|---|
+> | Text Box Size ≠ `Auto` | `steps[i].metadata.TextBoxSize` — validator enforces this |
+> | `&nbsp;&nbsp;` in the suffix | `steps[i].answers[j].textBoxes[k].suffix` |
+> | `ShowPreviousStepAnswer` | `steps[i].metadata.ShowPreviousStepAnswer` |
+> | Answer order locked | **still needs the editor** — `AllAnswersAreLocked` / `OrderLocked` are QB-side |
+>
+> Mark an item `na` only for the last one. Marking the other three `na` out of
+> habit is how a settable defect ships.
 
 - **Text Box Size** is set (`Small` / `Medium` / `Large`), never left on `Auto`.
 - **Answer order locked** whenever several boxes together form one answer — the

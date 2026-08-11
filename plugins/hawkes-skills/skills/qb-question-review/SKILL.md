@@ -44,15 +44,38 @@ call over the API.
    reported 0 errors). Treat 0 errors as "the mechanical checks passed", then
    review §11–§11g by reading the rendered text.
 
-   Note the validator only reads Format B question JSON. It cannot see the QB
-   platform settings in §12, and it cannot judge the Header/Body split (§11d).
+   **What the validator can see changed with Collector v4.18 (2026-08-11).** It
+   used to be true that it "cannot see the QB platform settings in §12 and cannot
+   judge the Header/Body split (§11d)" — because the scrape was lossy. It is not
+   true any more:
+
+   - **Step metadata round-trips in full** — `TextBoxSize`, `Tolerance`,
+     `DecimalAccuracy`, `ShowPreviousStepAnswer`, `AnswerOrder`, `Separator`,
+     `ShuffleSetOfValues`, `RequireUnsimplifiedCheck`, `Evaluation`,
+     `EvaluateAs`, plus per-answer `tolerance`/`decimalAccuracy`/`credit`. Three
+     of §12's four rules are therefore checkable from the JSON, not "platform
+     access required".
+   - **The Header/Body split is authoritative.** QB stores each tutor field as
+     two textareas and v4.18 joins them with the canonical divider, so §11d is a
+     judgement the validator CAN make.
+
+   Mark a §12 item `na` only when the setting genuinely is not in the scrape
+   (answer-order locking is the one that still needs the editor). Do not mark it
+   `na` out of habit.
+
+   None of this weakens the paragraph above: a clean run is still not a pass. The
+   §5b div regex demanded one exact `style` string and so matched **nothing** for
+   its entire life while reporting clean — a check that has never fired looks
+   identical to a check that passes.
 
 2b. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
    platform rules, chapter-specific stats rules, the **Chapter Content-Validity Layer** (variable type & probability model must match the chapter — e.g. Ch.6 normal questions must use a CONTINUOUS variable), the **NEW EE/GEE wording rule**, and the **Accessibility / Expression Builder
    standards §11–§11g** — ARIA is now a FAIL not a requirement, every mathematical
    string including bare numerals goes through the Expression Builder, data-table
-   values and captions are MathML while reference lookup tables stay plain, and the
-   collector flattens the Header/Body divider on every scrape)
+   values and captions are MathML while reference lookup tables stay plain; note
+   §11d's "the collector flattens the divider" no longer applies to scrapes taken
+   with **Collector v4.18 or later** — the split is authoritative and a
+   re-scrape/reload round trip is byte-identical)
    and `reference/data_schema.md` (input + output shapes). The EE/GEE wording rule is
    the key recent change: EEs/GEEs must open with "Remember that…" (or similar) and
    close with "You may want to check your work and try again." — and you must FLAG any
