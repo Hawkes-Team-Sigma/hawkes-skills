@@ -71,10 +71,18 @@ BREAK_BEHIND = re.compile(r'(?:<br\s*/?>|</(?:p|div|ol|ul|table|h\d)>)\s*\Z')
 # stacked on it opens a two-line gap. Two <br /> stays correct for ordinary
 # lines with no div involved -- that is SEP_PARA and is unchanged.
 NBSP_BEHIND = re.compile(r'<br\s*/?>\s*(?:&nbsp;|&#160;| )\s*\Z')
-# Two or more breaks immediately before the opening tag / after the closing tag.
-DOUBLE_BEHIND = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*\Z')
-DOUBLE_AHEAD = re.compile(r'\A\s*<br\s*/?>\s*<br\s*/?>')
+# Two breaks used as SPACING -- adjacent with NO newline between them.
+# `[^\S\n]` (whitespace that is not a newline) is exactly what separates this
+# from the Header/Body DIVIDER, which is '<br />\n<br />\n' WITH the newlines.
+# Using \s* here matched the divider too, so a centred expression sitting at the
+# end of a tutor Header looked like a spacing defect (15 false hits in
+# 6.3.TB5) -- and "fixing" one would have destroyed the Header/Body split, the
+# one thing in a tutor field that must not move.
+DOUBLE_BEHIND = re.compile(r'<br\s*/?>[^\S\n]*<br\s*/?>[^\S\n]*\Z')
+DOUBLE_AHEAD = re.compile(r'\A[^\S\n]*<br\s*/?>[^\S\n]*<br\s*/?>(?![^\S\n]*\n)')
 SINGLE_AHEAD = re.compile(r'\A\s*<br\s*/?>')
+# The divider, so the "no break at all" branch does not fire on it either.
+DIVIDER_AHEAD = re.compile(r'\A\s*<br\s*/?>\s*\n\s*<br\s*/?>')
 # --- §5c / §3 / §3a / §3b, added 2026-08-11 (all WARNING level) -----------
 # <em> around exactly one character: a variable or a symbol wearing the wrong tag.
 EM_SINGLE = re.compile(r'<em>\s*(?:[A-Za-z]|&[a-zA-Z]+;|&#x?[0-9A-Fa-f]+;)\s*</em>')
@@ -817,8 +825,10 @@ def check_house_conventions(data, errors, warnings):
                                 f"calculation, make them ONE expression with "
                                 f"\\eqalign{{line 1\\\\line 2}} rather than "
                                 f"spacing them apart (§5c, 2026-08-11)")
-            # S2 -- BEHIND the closing </div>: exactly one <br />.
-            elif after.strip():
+            # S2 -- BEHIND the closing </div>: exactly one <br />. A centred
+            # expression that ENDS the tutor Header is followed by the divider,
+            # not by spacing: leave it entirely alone.
+            elif after.strip() and not DIVIDER_AHEAD.match(after):
                 if DOUBLE_AHEAD.match(after):
                     warnings.append(f"{label}: two <br /> after a </div> — use a "
                                     f"single <br /> behind the closing tag "
@@ -1016,10 +1026,13 @@ def check_cross_field(data, errors, warnings):
     # §4: linked in the Hint, plain in the Solution. A question whose solution
     # carries the 9-tool widget but whose hint has no link leaves the student no
     # route to the instructions. All four 5.3 questions shipped this way.
-    if any(".mp-" in str(v) for _, v in _iter_text_fields(data)):
-        for si, step in enumerate(data.get("steps") or []):
-            if not isinstance(step, dict):
-                continue
+    # PER STEP, not per question: a two-step question typically carries the
+    # widget on step 1 only (find the probability) while step 2 interprets the
+    # result and needs no tool. Asking "does this QUESTION have a widget" flagged
+    # every step 2 in 6.3 -- seven false positives, and a check that cries wolf
+    # on every multi-step question is one people learn to skip.
+    for si, step in enumerate(data.get("steps") or []):
+        if isinstance(step, dict) and ".mp-" in str(step.get("solution") or ""):
             hint = str(step.get("hint") or "")
             if hint and "technology-table.html" not in hint:
                 warnings.append(f"steps[{si}].hint: the solution carries the "
