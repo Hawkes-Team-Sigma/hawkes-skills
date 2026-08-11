@@ -18,8 +18,15 @@ Same data, three different Q1/Q3 (hence different IQR, fences, whiskers):
 
 | Method | Tools | Definition |
 |---|---|---|
-| Inclusive / H&F type 7 (linear) | Excel `.INC`, R `quantile()` default, Desmos, JMP, Rguroo, NumPy `linear` | interpolate at (n-1)p |
-| Exclusive / H&F type 6 (n+1) | Excel `QUARTILE.EXC`, Minitab default, SPSS HAVERAGE | interpolate at (n+1)p |
+| Inclusive / H&F type 7 (linear) | Excel `.INC`, R `quantile()` default, Desmos, Rguroo, NumPy `linear` | interpolate at (n-1)p |
+| Exclusive / H&F type 6 (n+1) | Excel `QUARTILE.EXC`, Minitab default, SPSS HAVERAGE, JMP | interpolate at (n+1)p |
+
+> **JMP is type 6, not type 7** (corrected 2026-08-10). JMP's *Statistical Details for
+> Quantiles* defines the rank as `r = (n + 1)p / 100`, then interpolates on the
+> fractional part — the (n+1) weighting, i.e. type 6. This table listed JMP under
+> type 7 until 2026-08-10; any question whose accepted-answer set was built off the
+> old row may carry a wrong JMP value.
+> Source: https://www.jmp.com/support/help/en/19.0/jmp/statistical-details-for-quantiles.shtml
 | Textbook median-of-halves (Tukey / Moore & McCabe) | TI-84 `1-Var Stats`, Hawkes by-hand | median of the lower/upper half, excluding the overall median when n is odd |
 
 The Function Finder deliberately hands Excel users `=QUARTILE.EXC`. The TI / textbook

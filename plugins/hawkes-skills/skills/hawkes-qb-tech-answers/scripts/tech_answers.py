@@ -125,8 +125,8 @@ def _hf_quantile(a: Sequence[float], p: float, htype: int) -> float:
     ab = {
         4: (0.0, 1.0),
         5: (0.5, 0.5),
-        6: (0.0, 0.0),   # Excel PERCENTILE.EXC, Minitab, SPSS (weighted, "6")
-        7: (1.0, 1.0),   # Excel PERCENTILE.INC, R default, NumPy 'linear', JMP, Desmos
+        6: (0.0, 0.0),   # Excel PERCENTILE.EXC, Minitab, SPSS (weighted, "6"), JMP
+        7: (1.0, 1.0),   # Excel PERCENTILE.INC, R default, NumPy 'linear', Desmos
         8: (1 / 3, 1 / 3),
         9: (3 / 8, 3 / 8),
     }[htype]
@@ -162,15 +162,16 @@ def op_percentile(data: Sequence[float], p: float) -> ComputeResult:
     v7 = _hf_quantile(data, frac, 7)
     methods.append(MethodResult(
         "Inclusive / H&F-7 (linear)", v7,
-        ["Excel", "R", "Desmos", "JMP"],
+        ["Excel", "R", "Desmos"],
         "Excel PERCENTILE.INC / QUARTILE.INC; R quantile() default (type 7); "
-        "NumPy 'linear'; JMP default."))
+        "NumPy 'linear'."))
 
     v6 = _hf_quantile(data, frac, 6)
     methods.append(MethodResult(
         "Exclusive / H&F-6 (n+1 weighting)", v6,
-        ["Excel", "Minitab", "SPSS"],
-        "Excel PERCENTILE.EXC / QUARTILE.EXC; Minitab default; SPSS HAVERAGE. "
+        ["Excel", "Minitab", "SPSS", "JMP"],
+        "Excel PERCENTILE.EXC / QUARTILE.EXC; Minitab default; SPSS HAVERAGE; "
+        "JMP (rank = (n+1)p/100, per JMP Statistical Details for Quantiles). "
         "The Function Finder deliberately gives Excel users =QUARTILE.EXC."))
 
     if int(round(p)) in (25, 75):
