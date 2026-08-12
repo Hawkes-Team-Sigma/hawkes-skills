@@ -291,18 +291,19 @@ below.
   `scrape_to_writer.py` still carry a repair for older scrapes; both are no-ops
   on v4.18 output.
 
-- **Collector v4.19-v4.22 (2026-08-12).** v4.18 fixed the divider for the MAIN
-  step only, and two answer-shape bugs were still live. Use **v4.22**; discard
-  4.19, 4.20 and 4.21, each of which shipped incomplete:
+- **Collector v4.19-v4.23 (2026-08-12).** v4.18 fixed the divider for the MAIN
+  step only, and three answer-shape bugs were still live. Use **v4.23**; discard
+  4.19 through 4.22, each of which shipped incomplete:
 
   | Version | State |
   |---|---|
   | v4.19 | branched from v4.16 by mistake -- silently lost every v4.18 divider fix |
   | v4.20 | intended two grouping fixes, a failed assertion aborted the patch before the write, so only the SBS half landed |
   | v4.21 | added the additional-step flag, still missing main-step grouping |
-  | **v4.22** | all four, each verified present in the file rather than trusted from the patch output |
+  | v4.22 | grouping correct, but the SBS frPattern LABEL still said 'multipleTextBoxes' |
+  | **v4.23** | all five, each verified present in the file rather than trusted from the patch output |
 
-  What v4.22 adds on top of v4.18:
+  What v4.23 adds on top of v4.18:
 
   1. **Additional steps carry `_tutorAuthoritative`.** v4.18 wired it for step 1
      only, so `reconstructHeader` kept re-deriving the boundary for every later
@@ -317,9 +318,23 @@ below.
      per-answer `textBoxes[]` with `frPattern='multipleAnswers'`, the shape
      Writer v2.11.38 + v2.11.34 already support.
 
-  Confirmed against live scrapes: 3.3.TB5 (both steps split correctly),
-  3.3.CQ1 (8 answers, 4 boxes each, 1 correct, matching the QB model dump),
-  10.5.PCN16 (byte-identical round trip).
+  3. **The SBS frPattern LABEL must agree with the shape.** v4.20 preserved the
+     grouping but left the label at `multipleTextBoxes`, which tells the writer
+     "ONE FRAnswer with N TextBoxes" -- a reload would have collapsed the answers
+     and kept only the first. 3.2.CQ1 step0 sbs[2] carries two answers, the
+     accepted form with and without `\percent`, both credit=100; the second
+     would have been lost and students entering the un-suffixed form marked
+     wrong. A genuinely single multi-box answer is still `multipleTextBoxes`.
+
+  Confirmed against live scrapes, each matched field-by-field against the repo or
+  a QB model dump: 3.3.TB5 (both steps split correctly), 3.3.CQ1 (8 answers x 4
+  boxes, 1 correct), 12.2.TH6 (3 x 3 on step 1 of a 6-step question), 3.2.CQ1
+  (5 x 6 on the main step AND 2 x 2 in SBS), 10.5.PCN16 (byte-identical round
+  trip).
+
+  **Still unexercised:** the single-answer SBS multi-box path (1 answer with N
+  boxes -- the BEG 3e 10.5 QB series). It is unchanged by design and its label
+  logic is unit-tested, but no live scrape has confirmed it.
 
 - **Entity encoding across a round trip (2026-08-12).** QB preserves typographic
   entities and decodes mathematical ones: `&nbsp;`, `&rsquo;` and `&mdash;` come
