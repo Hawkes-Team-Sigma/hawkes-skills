@@ -1,17 +1,6 @@
 {
- "count": 657,
+ "count": 656,
  "objectives": [
-  {
-   "objective": "Apply a simple linear regression model and interpret its parameters",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Understanding",
-   "gaise": null,
-   "questionType": "Understanding",
-   "source": "seed"
-  },
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
    "objectiveId": "PR-10-U-02",
@@ -32,17 +21,6 @@
    "cognitiveType": "Understanding",
    "gaise": null,
    "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Determine the appropriate graphical display for qualitative data and interpret what it shows",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Reasoning",
-   "gaise": null,
-   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -4017,6 +3995,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine the appropriate graphical display for qualitative data and interpret what it shows",
+   "objectiveId": "GD-10-R-03",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Categorical",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine the best graphical display for categorical data",
    "objectiveId": "GD-10-R-01",
    "unit": "GD",
@@ -5062,7 +5051,7 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate a percentile value from a data set",
+   "objective": "Calculate a percentile value or rank from a data set",
    "objectiveId": "ND-30-A-02",
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
