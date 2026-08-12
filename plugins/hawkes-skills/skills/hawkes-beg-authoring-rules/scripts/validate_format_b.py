@@ -338,9 +338,16 @@ RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
 # "<td>1.5 &lt; x &le; 2</td>" slipped through -- 6.1.CQ8 had 60 of them while
 # its probability column was already wrapped. A range is numbers, operators and
 # a variable: §2 applies to it exactly as much as to a bare number.
+# NOTE the character class deliberately excludes a bare '<' and '>'. They were in
+# it originally, which made the regex match the '<' of a nested TAG: a cell like
+# <td><img alt="\u2026histogram\u2026" src="https://\u20264491122aec\u2026"> matched because '<' hit
+# the class and the URL supplied the digit. Every 2.2.CQ2 illustration cell was
+# reported as "a mathematical expression as plain text" (2026-08-12). In HTML a
+# real less-than inside cell text is always encoded, so the entities below are
+# the only correct spelling; a literal '<' is markup, never maths.
 RAW_TD_MATH = re.compile(
-    r'<td>(?![^<]*<math)([^<]*(?:&lt;|&gt;|&le;|&ge;|&plusmn;|[<>=\u2264\u2265])'
-    r'[^<]*\d[^<]*|[^<]*\d[^<]*(?:&lt;|&gt;|&le;|&ge;|[<>=\u2264\u2265])[^<]*)</td>')
+    r'<td>(?![^<]*<math)([^<]*(?:&lt;|&gt;|&le;|&ge;|&plusmn;|[=\u2264\u2265])'
+    r'[^<]*\d[^<]*|[^<]*\d[^<]*(?:&lt;|&gt;|&le;|&ge;|[=\u2264\u2265])[^<]*)</td>')
 BTN_BELOW_DIVIDER = re.compile(
     r'</table>\s*(?:<br\s*/?>\s*)+(?:<(?:p|div)[^>]*>\s*)?'
     r'<button[^>]*data-clipboard-target')
@@ -497,7 +504,13 @@ def _col_letter(i):
         s = chr(65 + r) + s
     return s
 
-ARIA_ATTR = re.compile(r'\brole="[^"]*"|\baria-[a-z-]+="[^"]*"', re.I)
+# `aria-describedby` on an <img> is QB's OWN long-description feature -- the
+# attribute points at a sibling <div id="descriptionImageDescriptionN"> that the
+# editor generates. It is NOT authored ARIA and it is NOT stripped: a live scrape
+# of 2.2.CQ2 carries it, which is proof QB stores it. Flagging it told the author
+# to remove the platform's own image description (2026-08-12). The rule still
+# applies to authored role/aria-* on text and maths, which QB does strip.
+ARIA_ATTR = re.compile(r'\brole="[^"]*"|\b(?!aria-describedby=)aria-[a-z-]+="[^"]*"', re.I)
 EXPR_REF  = re.compile(r'@Expression\[\d+\]')
 # A call or an assignment: what counts as 'a formula' for the mixed check.
 FORMULA_SHAPE = re.compile(r'\w\s*\(|=')
