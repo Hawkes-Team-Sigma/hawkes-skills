@@ -728,11 +728,15 @@ def check_house_conventions(data, errors, warnings):
                                   f"goes through the Expression Builder (\u00a71a). "
                                   f"Wrap it in MathML; use <mi> inside, not <var>.")
         for m in ARIA_ATTR.finditer(text):
-            errors.append(f"{label}: {m.group(0)[:44]!r} — QB strips role/aria-* "
-                          f"on save (\u00a71a). 5.2.CQ9 carried 48 in and stored 0: "
-                          f"the repo looked correct, the validator was green, and "
-                          f"the student heard the raw glyphs. Route the string "
-                          f"through the Expression Builder instead.")
+            warnings.append(
+                f"{label}: {m.group(0)[:44]!r} — prefer the Expression Builder. "
+                f"ARIA on a technology block did NOT make the value announce: "
+                f"Elite tested 5.2.CQ9 with 24 aria-labels in place and reported "
+                f"'the highlighted value is still not being announced', then asked "
+                f"for the maths to go through the Expression Builder (2026-08-06). "
+                f"That is the reason to avoid it — NOT that QB discards it. QB "
+                f"stores role/aria-* verbatim; verified 2026-08-12 by saving an "
+                f"aria-label into a solution and scraping it back intact.")
         n_ref = n_lit = 0
         for m in CODE_BLOCK.finditer(text):
             inner = m.group(1) or m.group(2) or ""

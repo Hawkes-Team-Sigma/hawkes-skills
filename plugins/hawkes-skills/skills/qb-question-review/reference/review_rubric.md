@@ -153,6 +153,23 @@ The `<small><em>Source: …</em></small>` line belongs in the question statement
 
 ### 11. Screen-reader labelling → the Expression Builder, NOT ARIA → `copy_all` item 15
 
+> **Corrected 2026-08-12.** The reason previously given here — "QB strips
+> role/aria-* on save" — is **false**. Verified directly: an `aria-label` typed
+> into a Solution, saved, and scraped came back intact, and 3.2.CQ1 currently
+> holds 128 `role="img"` + 128 `aria-label` in `Steps[*].Solution.Content`.
+> QB stores them verbatim.
+>
+> **The rule still stands, for the real reason.** Elite tested 5.2.CQ9 with 24
+> aria-labels in place and reported (2026-08-06) that *"the highlighted value is
+> still not being announced as highlighted by the screen reader"*, and asked for
+> the mathematical content to go consistently through the Expression Builder.
+> ARIA on a technology block did not achieve the announcement; the Expression
+> Builder and `<mark>` did, and Elite approved that version on 2026-08-09.
+>
+> So: prefer the Expression Builder because ARIA **does not work here**, not
+> because it disappears. Downgraded from a hard FAIL to a note in
+> `validate_format_b.py` — a question is not broken merely for carrying ARIA.
+
 **REVERSED Aug 2026 (§1a).** This item used to require `role="img"` + `aria-label`
 on the static glyphs of Technology Instructions cards. That rule is **retired for
 anything saved through QB**, because QB strips `role` and `aria-*` on save.
