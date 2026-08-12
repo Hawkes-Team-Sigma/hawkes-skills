@@ -727,7 +727,12 @@ def check_house_conventions(data, errors, warnings):
                                   f"({m.group(0)[:40]!r}) — every mathematical string "
                                   f"goes through the Expression Builder (\u00a71a). "
                                   f"Wrap it in MathML; use <mi> inside, not <var>.")
-        for m in ARIA_ATTR.finditer(text):
+        # ONE finding per field. 3.2.CQ1 carries 294 ARIA attributes in a single
+        # solution; reporting each one buried the other 26 findings and made the
+        # report unreadable. Same dedup as the Greek-symbol check.
+        _aria = ARIA_ATTR.findall(text)
+        if _aria:
+            m = ARIA_ATTR.search(text)
             warnings.append(
                 f"{label}: {m.group(0)[:44]!r} — prefer the Expression Builder. "
                 f"ARIA on a technology block did NOT make the value announce: "
@@ -736,7 +741,8 @@ def check_house_conventions(data, errors, warnings):
                 f"for the maths to go through the Expression Builder (2026-08-06). "
                 f"That is the reason to avoid it — NOT that QB discards it. QB "
                 f"stores role/aria-* verbatim; verified 2026-08-12 by saving an "
-                f"aria-label into a solution and scraping it back intact.")
+                f"aria-label into a solution and scraping it back intact."
+                + (f" [{len(_aria)} occurrences in this field]" if len(_aria) > 1 else ""))
         n_ref = n_lit = 0
         for m in CODE_BLOCK.finditer(text):
             inner = m.group(1) or m.group(2) or ""
