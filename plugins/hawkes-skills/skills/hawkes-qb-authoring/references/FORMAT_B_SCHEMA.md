@@ -179,6 +179,21 @@ every box in the step). `"Auto"` is the default and must not ship: pick the size
 that fits the longest accepted answer across all iterations. `"Small"` is confirmed
 for a short numeric answer (3.1.CQ6). See ANATOMY.md #10.
 
+**Preview dimensions for each size** (Hawkes bulk-upload reference, 2026-08-12):
+
+|Size    |`PreviewHeightPx`|`PreviewWidthPx`|
+|--------|-----------------|----------------|
+|Small   |30               |100             |
+|Medium  |60               |200             |
+|Large   |90               |300             |
+
+`Small = 100 × 30` matches the value measured independently from a saved QB model
+dump, which corroborates the other two rows. **Writer v2.11.44's
+`TEXTBOX_SIZE_DIMS` still holds only `Small`** — Medium and Large fall back to the
+incoming dims, so an authored Medium or Large renders at whatever size the box had
+before. Until those two rows are added to the writer, set Medium/Large by hand in
+the editor after loading. See `SERVER_FIELD_REFERENCE.md` §1.
+
 ---
 
 ## 9. TextBox object (`tb` = `qa.textBoxes[i]`, v2.11.38+)

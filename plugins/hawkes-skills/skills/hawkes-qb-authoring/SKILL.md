@@ -170,7 +170,9 @@ Use `scripts/build_format_b.py` to stamp fresh UUIDs into a draft.
   user says otherwise.
 - **Format C (server payload)**: PascalCase, deeply nested, has `Metadata` and
   `ExpressionServerOptions` blocks. The writer transforms B → C internally — do
-  not author C by hand.
+  not author C by hand. Hawkes's own *Bulk Upload Field Reference* documents
+  this format (as an array of questions); its allowed values, defaults and
+  rejection messages are distilled in `references/SERVER_FIELD_REFERENCE.md`.
 
 ## Inline CSS / interactive elements (engineering ruling, 2026-07-27)
 
@@ -549,7 +551,12 @@ Read these when the task touches the relevant area — don't reconstruct their
 rules from memory:
 
 - `references/FORMAT_B_SCHEMA.md` — full field-by-field Format B schema from
-  writer v2.11.39.
+  writer v2.11.39. **What the writer reads.**
+- `references/SERVER_FIELD_REFERENCE.md` — **what the server accepts.** Allowed
+  values and ranges, the `EvaluateAs` screen-name→JSON map, the text box
+  pixel dimensions for Small/Medium/Large, `FreeResponseTextBoxOptions`
+  defaults and the full `Symbols` list, `Tags` / `Details.Accessible`, and the
+  exact server rejection strings. Check a 400 against §7 before guessing.
 - `references/known_good_format_b.json` — a verified, loads-and-saves Format B
   question. **Diff against this** when a build fails.
 - `references/ANATOMY.md` — anatomy of a complete question (statement, steps,
