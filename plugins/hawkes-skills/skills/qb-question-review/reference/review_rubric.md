@@ -10,36 +10,52 @@ Cross-iteration math is handled separately by the optional Iteration Quality Che
 
 ---
 
-## ★ NEW EE / GEE WORDING RULE (applies to every EE and GEE) ★
+## ★ EE / GEE WORDING RULE ★
 
-The approved Explain-Error wording has changed. **Explain Errors (per-answer EEs) and
-General Explain Errors (GEEs) NO LONGER open with "The answer you submitted is
-incorrect." and NO LONGER use the "It appears you made a mistake in one or more of the
-following areas:" / "It appears you…" phrasing.**
+> **Scoped 2026-08-12.** The **"Remember that…" opening is a PER-ANSWER EE rule
+> only.** It was previously written as applying to GEEs too, and that produced a
+> false finding against a correct 3.3.TB5. A General Explain Error opens
+> differently — see below. The two **banned** phrasings still apply to both.
 
-The new approved format:
+**Banned in every EE and GEE:** "The answer you submitted is incorrect." and
+"It appears you made a mistake in one or more of the following areas:" /
+"It appears you…".
 
-- **Opening:** begins directly with an instructive phrase — **"Remember that …"** (or a
-  close equivalent such as "Recall that …", "Note that …", "Keep in mind that …").
-- **Middle:** the specific diagnosis of the misconception (per-answer EE) or the
-  numbered "-ing" list of areas where the student may have erred (FR GEE).
-- **Closing:** ends with **"You may want to check your work and try again."** (the phrase
-  "you may want to check your work…" must be the final line).
+### Per-answer EE — the format
+
+- **Opening:** an instructive phrase — **"Remember that …"** (or a close
+  equivalent: "Recall that …", "Note that …", "Keep in mind that …").
+- **Middle:** the specific diagnosis of that distractor's misconception.
+- **Closing:** **"You may want to check your work and try again."** — and it must
+  be the final line.
+
+### General Explain Error — the format
+
+A GEE is not diagnosing one wrong answer, so it does **not** take the
+"Remember that…" opening.
+
+- **Opening (FR):** the house form is **"You may have made a mistake in one of the
+  following:"**. Do **not** flag it — this is the approved GEE opener.
+- **Middle:** the numbered `<ol>` of `-ing` phrases naming where the student may
+  have erred.
+- **Closing:** the same **"You may want to check your work and try again."** line.
+- **MC GEEs:** the minimal floor is still acceptable; students never see a GEE for
+  MC.
 
 Apply this when judging EEs/GEEs:
 
-1. An EE/GEE that follows the new format (opens with "Remember that…"/similar, closes
-   with "You may want to check your work and try again.") is **correct — mark pass.**
-2. An EE/GEE that **still contains** "The answer you submitted is incorrect." or
-   "It appears you …" is now **out of standard → mark the relevant EE/GEE checklist item
-   FAIL**, with a note like: `EE still opens with "The answer you submitted is incorrect."
-   — update to the new format: open with "Remember that…" and close with "You may want to
-   check your work and try again."`
-3. A per-answer EE that is **missing** the closing "You may want to check your work and
+1. A per-answer EE following the EE format above, or a GEE following the GEE
+   format above, is **correct — mark pass.**
+2. Any EE **or** GEE that still contains "The answer you submitted is incorrect."
+   or "It appears you …" is **out of standard → FAIL**, with a note like:
+   `EE still opens with "The answer you submitted is incorrect." — update to open
+   with "Remember that…" and close with "You may want to check your work and try
+   again."` For a GEE the fix is the "You may have made a mistake in one of the
+   following:" opener, not "Remember that…".
+3. A per-answer EE **missing** the closing "You may want to check your work and
    try again." line (when a middle diagnosis is present) → FAIL.
-4. For MC GEEs the minimal floor is still acceptable, but the preferred format now opens
-   with "Remember that…" and closes with the check-your-work line. Do not flag the new
-   format as wrong.
+4. **Do not fail a GEE for lacking "Remember that…".** That was the pre-2026-08-12
+   reading and it is wrong.
 
 Everything else about EEs is unchanged: EEs correctly address the student as **"you"**
 (never flag "you" in an EE). EE text contains intentional wrong-answer numbers — do not
@@ -690,9 +706,11 @@ Group B — Tutor Headers & Consistency
 
 Group C — Explain Errors (Language & Structure)  ← apply the NEW EE/GEE wording rule
 - 12 A General Explain Error exists and is non-blank (FR: numbered body; MC: any text ok).
-- 13 Explain Errors follow the approved format and tone (new format: "Remember that…" …
-     "You may want to check your work and try again." — flag old "answer you submitted is
-     incorrect"/"It appears you" phrasing). **Also flag a per-distractor EE whose closing
+- 13 Explain Errors follow the approved format and tone. **Per-answer EE:** opens
+     "Remember that…", closes "You may want to check your work and try again."
+     **GEE:** opens "You may have made a mistake in one of the following:" — do NOT
+     require "Remember that…" of a GEE. Flag either for the banned "answer you
+     submitted is incorrect" / "It appears you" phrasing. **Also flag a per-distractor EE whose closing
      redirect does not sit on its own line after `<br />\n<br />\n`** — House Formatting
      Standards §4. GEE exempt.
 - 14 Step-list format uses "-ing" verbs when appropriate.
