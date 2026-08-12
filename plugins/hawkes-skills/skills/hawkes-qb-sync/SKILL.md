@@ -292,8 +292,8 @@ below.
   on v4.18 output.
 
 - **Collector v4.19-v4.23 (2026-08-12).** v4.18 fixed the divider for the MAIN
-  step only, and three answer-shape bugs were still live. Use **v4.23**; discard
-  4.19 through 4.22, each of which shipped incomplete:
+  step only, and three answer-shape bugs were still live. Use **v4.24**; discard
+  4.19 through 4.23, each of which shipped incomplete:
 
   | Version | State |
   |---|---|
@@ -301,7 +301,8 @@ below.
   | v4.20 | intended two grouping fixes, a failed assertion aborted the patch before the write, so only the SBS half landed |
   | v4.21 | added the additional-step flag, still missing main-step grouping |
   | v4.22 | grouping correct, but the SBS frPattern LABEL still said 'multipleTextBoxes' |
-  | **v4.23** | all five, each verified present in the file rather than trusted from the patch output |
+  | v4.23 | correct, but SBS still flattened a SINGLE multi-box answer |
+  | **v4.24** | all six, each verified present in the file rather than trusted from the patch output |
 
   What v4.23 adds on top of v4.18:
 
@@ -332,9 +333,17 @@ below.
   (5 x 6 on the main step AND 2 x 2 in SBS), 10.5.PCN16 (byte-identical round
   trip).
 
-  **Still unexercised:** the single-answer SBS multi-box path (1 answer with N
-  boxes -- the BEG 3e 10.5 QB series). It is unchanged by design and its label
-  logic is unit-tested, but no live scrape has confirmed it.
+  4. **SBS keeps `textBoxes[]` unconditionally** (v4.24). v4.20 preserved the
+     grouping only when a sub-step had MORE THAN ONE multi-box answer, leaving a
+     single multi-box answer on the flattening path. There is no reason to
+     flatten in either case -- the writer reads `textBoxes[]` directly.
+
+  **A note on comparing against the repo.** Twice today a repo seed disagreed
+  with QB and the seed was the stale one: 11.3.2 (Set 43 columns vs SetMathML 49)
+  and 10.5.QB3 TT (repo `_v4` seed has 3 SBS text boxes, QB has 1). When a scrape
+  and a repo file differ, get a **Dump QB model** before concluding the scraper
+  is wrong -- QB is the source of truth, and the `_v*` seeds in BEG 3e 10.5 look
+  like undeployed drafts.
 
 - **Entity encoding across a round trip (2026-08-12).** QB preserves typographic
   entities and decodes mathematical ones: `&nbsp;`, `&rsquo;` and `&mdash;` come
