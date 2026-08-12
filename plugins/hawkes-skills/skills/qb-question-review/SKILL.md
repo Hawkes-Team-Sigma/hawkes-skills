@@ -85,10 +85,14 @@ call over the API.
    §11d's "the collector flattens the divider" no longer applies to scrapes taken
    with **Collector v4.18 or later** — the split is authoritative and a
    re-scrape/reload round trip is byte-identical)
-   and `reference/data_schema.md` (input + output shapes). The EE/GEE wording rule is
-   the key recent change: EEs/GEEs must open with "Remember that…" (or similar) and
-   close with "You may want to check your work and try again." — and you must FLAG any
-   EE/GEE that still says "The answer you submitted is incorrect." or "It appears you…".
+   and `reference/data_schema.md` (input + output shapes). **The EE/GEE wording rule
+   was SCOPED on 2026-08-12 — read it before applying it.** The "Remember that…"
+   opening is a **per-answer EE** rule only. A General Explain Error opens
+   "You may have made a mistake in one of the following:" and must **not** be failed
+   for lacking "Remember that…" — that misreading produced a false finding against a
+   correct 3.3.TB5. Both EEs and GEEs still close with "You may want to check your
+   work and try again.", and you must FLAG either that still says "The answer you
+   submitted is incorrect." or "It appears you…".
 
 3. **Review each question.** For every question (0-based index), resolve iteration-1
    values and evaluate all three checklists:
