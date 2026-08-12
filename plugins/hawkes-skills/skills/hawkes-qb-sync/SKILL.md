@@ -291,6 +291,42 @@ below.
   `scrape_to_writer.py` still carry a repair for older scrapes; both are no-ops
   on v4.18 output.
 
+- **Collector v4.19-v4.22 (2026-08-12).** v4.18 fixed the divider for the MAIN
+  step only, and two answer-shape bugs were still live. Use **v4.22**; discard
+  4.19, 4.20 and 4.21, each of which shipped incomplete:
+
+  | Version | State |
+  |---|---|
+  | v4.19 | branched from v4.16 by mistake -- silently lost every v4.18 divider fix |
+  | v4.20 | intended two grouping fixes, a failed assertion aborted the patch before the write, so only the SBS half landed |
+  | v4.21 | added the additional-step flag, still missing main-step grouping |
+  | **v4.22** | all four, each verified present in the file rather than trusted from the patch output |
+
+  What v4.22 adds on top of v4.18:
+
+  1. **Additional steps carry `_tutorAuthoritative`.** v4.18 wired it for step 1
+     only, so `reconstructHeader` kept re-deriving the boundary for every later
+     step -- 3.3.TB5 step 2's GEE split after the restatement and left the
+     data-set link block as the entire Body while step 1 was correct.
+  2. **N answers x M text boxes is preserved**, main step and SBS sub-steps
+     alike. The old code expanded every box into its own answer: lossless for a
+     single answer (the writer's `multipleTextBoxes` collapse rebuilds it), but
+     for several it destroyed the grouping. 3.3.CQ1 (8 FRAnswers x 4 TextBoxes)
+     scraped as 32 flat answers with `credit=100` copied onto four of them, and
+     a reload collapsed all 32 into ONE answer with 32 boxes. v4.22 emits
+     per-answer `textBoxes[]` with `frPattern='multipleAnswers'`, the shape
+     Writer v2.11.38 + v2.11.34 already support.
+
+  Confirmed against live scrapes: 3.3.TB5 (both steps split correctly),
+  3.3.CQ1 (8 answers, 4 boxes each, 1 correct, matching the QB model dump),
+  10.5.PCN16 (byte-identical round trip).
+
+- **Entity encoding across a round trip (2026-08-12).** QB preserves typographic
+  entities and decodes mathematical ones: `&nbsp;`, `&rsquo;` and `&mdash;` come
+  back as entities; `&sigma;` and `&le;` come back as literal `σ` and `≤`. A rule
+  written as an entity is therefore safe for the first group and not for the
+  second -- check for the literal character when the symbol is mathematical.
+
 - **What the scrape does and does not carry.** Metadata round-trips completely
   (`Tolerance`, `DecimalAccuracy`, `TextBoxSize`, `ShowPreviousStepAnswer`,
   `Evaluation`, `EvaluateAs`, `Separator`, `ShuffleSetOfValues`,
