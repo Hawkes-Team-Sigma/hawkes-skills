@@ -6,3 +6,11 @@ __pycache__/
 # Timestamped edit backups (*.bak_<tag>_<stamp>) — local safety copies only,
 # same convention as QB-source. Never commit them.
 *.bak*
+
+# Per-run working directories inside a skill (scraped.json, reviews.json,
+# report.html). These belong to one question on one day, not to the skill.
+# They are also excluded from make_skill_zips.py so they never ship in a bundle.
+plugins/hawkes-skills/skills/*/outputs/
+
+# Commit-message scratch pads
+_commit_msg*.txt

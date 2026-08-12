@@ -32,7 +32,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.join(HERE, "plugins", "hawkes-skills", "skills")
 DIST = os.path.join(HERE, "dist")
 
-SKIP_DIRS = {"__pycache__", ".git", ".ipynb_checkpoints"}
+# "outputs" is a per-run working directory (scraped.json, reviews.json,
+# report.html) belonging to one question on one day. Without this, every
+# qb-question-review bundle would ship ~600 KB of an unrelated scrape.
+SKIP_DIRS = {"__pycache__", ".git", ".ipynb_checkpoints", "outputs"}
 SKIP_EXT = {".pyc", ".pyo"}
 
 

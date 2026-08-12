@@ -24,7 +24,8 @@ call over the API.
 ## Output
 - A standalone `report.html` that opens the QB Proof Lab app with the question(s)
   loaded and your review pre-filled across the three role checklists, verdicts set,
-  and (optionally) the iteration quality check. The API banner is hidden.
+  and (optionally) the iteration quality check. The API path is gone from the
+  template entirely — no key banner, no model picker, no live call.
 
 ## Workflow
 
@@ -164,7 +165,37 @@ call over the API.
 
 ## Notes
 - The report keeps full interactivity: role dropdown, verdict buttons, iteration
-  switcher, findings panel, CSV/Report export. Only the live API call is removed.
+  switcher, findings panel, CSV/Report export. What was removed (2026-08-12) is the
+  whole live-API path — key banner, model picker, Azure config, `callAPI`,
+  `buildPrompt`, `buildIterCheckPrompt`, and the AI runner functions — about 80 KB,
+  27% of the template. Every renderer that displays baked review data is untouched.
+  If a checklist or iteration check has no baked result, the card now says so
+  instead of offering a dead "Run" button.
 - For many questions, review them all into one `reviews.json` and build a single
   report (the sidebar lists every question with its verdict badge).
+- **Three renderer fixes, 2026-08-12.** All three were pre-existing; the first one
+  hid the other two.
+  1. `parseJSON` ran `Object.values()` on a single-question scrape — the
+     Collector's normal output — which exploded the question into its property
+     values, and the filter on the next line then dropped all of them. The report
+     showed an empty sidebar with **no error**. A bare question object is now
+     recognised and wrapped. Reports built before this date are blank; rebuild them.
+  2. A multi-step question keeps its scenario at question level
+     (`questionHeader`); each step's statement is only that step's part. The card
+     rendered only `step.questionStatement`, so on all 221 multi-step questions the
+     scenario — often the data table the question depends on — was invisible. It
+     now renders as its own collapsible **Scenario** card, and the step card is
+     retitled "This Step".
+  3. **Every free-response answer rendered blank.** `text` is the
+     multiple-choice field; an FR answer carries `value` with `prefix`/`suffix`
+     (the literals QB prints either side of the input box). The renderer read only
+     `text`/`_template`, so FR questions showed a ✓ with nothing beside it and 0%
+     rows with just "credit: 0%". Now composed as prefix + value + suffix. An
+     answer with genuinely no value in the scrape says so rather than rendering
+     an empty row that looks like a rendering bug.
+  4. The iteration table is capped at 360 px with a sticky header and carries
+     **Expand** / **Hide** buttons.
+- The **Manual Checklist** card (checkboxes per item, plus the Notes box and the
+  Findings panel) is how a reviewer records their own observations against the
+  rendered question. It needs no baked review.
 - `scripts/` paths are relative to this skill directory; run the build from here.

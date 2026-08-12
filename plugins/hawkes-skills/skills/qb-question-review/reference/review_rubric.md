@@ -171,18 +171,20 @@ The `<small><em>Source: …</em></small>` line belongs in the question statement
 > `validate_format_b.py` — a question is not broken merely for carrying ARIA.
 
 **REVERSED Aug 2026 (§1a).** This item used to require `role="img"` + `aria-label`
-on the static glyphs of Technology Instructions cards. That rule is **retired for
-anything saved through QB**, because QB strips `role` and `aria-*` on save.
-Measured on BEG 4e 5.2.CQ9: **48 attributes in, 0 stored.** The repo looked
-correct, the validator was green, and the reviewer still heard the raw glyphs.
-An ARIA fix that is stripped is worse than no fix — it hides the defect from
-everyone except the student.
+on the static glyphs of Technology Instructions cards. That requirement is
+**retired** — not because the attributes disappear (they do not; see the
+correction above) but because they did not produce the announcement the SME
+asked for. The fix is to route the content through the Expression Builder.
 
-- **FAIL — any `role=` or `aria-*` in question or tutor content.** It will not
-  survive the save. The fix is the Expression Builder, not a label.
-- **FAIL — decorative glyphs relying on `aria-hidden`.** `aria-hidden` is stripped
-  too, so a chevron/bullet marked hidden starts being announced. Delete the glyph
-  and use real list markup (§1).
+- **Note, not fail — `role=` or `aria-*` in question or tutor content.** QB stores
+  it verbatim, so nothing is silently lost; it simply is not the fix. Prefer the
+  Expression Builder, and report this **once per field, not once per attribute** —
+  a question carrying 128 labels is one note, not 128. No existing question needs
+  changing on this ground alone.
+- **Note — decorative glyphs relying on `aria-hidden`.** The attribute survives,
+  so the glyph is not suddenly announced; the reason to delete it and use real
+  list markup (§1) is that markup is the semantic form, not that the label is
+  stripped.
 - **FAIL — mixed pipeline.** A card whose values are `@Expression[N]` refs while
   its function names and punctuation are literal text is the exact defect 5.2.CQ9
   was failed for. If one string in a card goes through the Builder, they all do.
@@ -238,7 +240,7 @@ Distinguish the two table kinds before raising anything:
 - **Highlighted lookup cell** must be described in words in the same field —
   row, column and value (§4a). Colour carries no accessible name.
 
-### 11c. Parentheses in the Expression Builder → `copy_all` item 15
+### 11c. Parentheses in the Expression Builder → `qb_all` item 6
 
 Inside an expression's LaTeX `value`, parentheses are `\left( … \right)` so they
 size to their content. Bare `(` `)` around tall content — a fraction, `\bar{x}`,
@@ -246,7 +248,7 @@ an exponent, a `\dfrac` — is a **fail**; around short inline content it is a
 **note**, not a fail. (Bank-wide there are ~948 correct pairs and ~993 bare
 parens, so expect to see both; judge by what the parens wrap.)
 
-### 11c-i. One continuous calculation is ONE expression → `copy_all` item 15
+### 11c-i. One continuous calculation is ONE expression → `qb_all` item 6
 ### (QB editors, 2026-08-11)
 
 Separate expressions should not be used when they are part of a single continuous
@@ -346,7 +348,7 @@ correct (that is `SEP_PARA`, unchanged). The rule is scoped to the div boundary.
 div has no spacing at all — flag it, but it is a lighter defect than the doubled
 form because the doubled form ships a visible over-gap.
 
-### 11d. Header/Body divider → `qb_all`
+### 11d. Header/Body divider → `copy_all` item 8
 
 > **Scrapes taken with Collector v4.18 or later are AUTHORITATIVE — skip to the
 > FAIL criterion at the end of this section.** QB stores each tutor field as two
@@ -421,9 +423,10 @@ function from the pdf — the one distinction the step usually turns on. Same fo
 
 **Fail** when such a name ships as literal text carrying the question's meaning.
 The fix is to route the command through the **Expression Builder** so the
-`mathml` carries the spoken form. **`aria-label` is not a fix** — QB strips
-`role` and `aria-*` on save, so the question looks corrected in the repo and
-ships unnamed to the student (the 5.2.CQ9 failure mode). Where the name must stay
+`mathml` carries the spoken form. **`aria-label` is not a fix** — not because it
+is stripped (it is not; QB stores it verbatim) but because it does not achieve
+the announcement: Elite tested 5.2.CQ9 with aria-labels in place and still
+reported the value was not announced (2026-08-06). Where the name must stay
 literal in `<code>`, the surrounding prose gives the full term on first use.
 
 ### 11f. Bold → `copy_all` item 15
@@ -465,7 +468,7 @@ Probability (cdf)`; `binompdf` / `PDF.BINOM` / exact `P(X = k)` → `Binomial
 Distribution > Binomial Probability (pdf)`. Verify the topic string exists on
 technology-table.html before accepting it.
 
-### 11h. A unit belongs INSIDE the expression → `copy_all` item 15
+### 11h. A unit belongs INSIDE the expression → `qb_all` item 6
 
 `EXPRESSION_BUILDER_RULE.md`, QB editors 2026-08-05. A reference with the unit
 typed next to it as raw text renders the reference **literally** in the editor —
@@ -505,7 +508,7 @@ Getting that boundary wrong hid real defects twice:
 **The discriminator is `<li>`.** Tech-card steps are list items. Text outside a
 list item is prose, wherever it sits in the field.
 
-### 11k. Every reference must resolve, and none may be duplicated → `qb_all`
+### 11k. Every reference must resolve, and none may be duplicated → `qb_all` item 6
 
 - **FAIL** — `@Expression[N]` with no `expressions[]` entry at that index, or
   `@Variable.X[COL]` naming a column the variable does not have. A dangling
@@ -527,12 +530,12 @@ were never read. **A clean error count is not a pass.** Warnings that name a
 specific missing artefact — a technology link, a caption, a text-box size — are
 defects with a definite fix, and should be treated as findings.
 
-### 12. QB answer settings → `qb_all`  ⚠ ITEM INDEX TO CONFIRM
+### 12. QB answer settings → `qb_all` item 11
 
-**These four are platform settings, not markup. The item index below is not
-verified** — the checklist labels live in the app's CL definition, not in this
-repo. Confirm the right `qb_all` index before relying on the mapping; the rules
-themselves are settled.
+**These four are platform settings, not markup.** They are carried by `qb_all`
+item 11 — the only item in the Platform Settings group that is not the QB Tracker
+(item 12, always `na`). Index confirmed against the app's CL definition
+2026-08-12.
 
 > **Three of the four are now READABLE FROM THE SCRAPE** (Collector v4.18,
 > 2026-08-11). Step metadata round-trips in full, so these are no longer
@@ -572,7 +575,7 @@ themselves are settled.
 - **`ShowPreviousStepAnswer: true`** on any part whose question or solution uses the
   answer from an earlier part.
 
-### 13. A hint or EE must not reveal the answer → `sme_all`  ⚠ ITEM INDEX TO CONFIRM
+### 13. A hint or EE must not reveal the answer → `sme_all` items 16–18
 
 It may name the method, the formula, or the misconception — never the value being
 asked for.

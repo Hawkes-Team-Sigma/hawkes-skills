@@ -21,12 +21,6 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;height:100vh;display:flex;flex-direction:column;overflow:hidden;}
 
-/* ── API BANNER ── */
-.api-banner{background:var(--flag-bg);border-bottom:1px solid #f0c060;padding:7px 20px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--flag);flex-shrink:0;flex-wrap:wrap;}
-.api-banner input{padding:5px 10px;font-size:12px;font-family:var(--mono);border:1px solid #f0c060;border-radius:4px;background:#fff;color:var(--text);width:340px;}
-.api-banner input:focus{outline:none;border-color:var(--accent);}
-.api-ok{color:var(--pass);font-weight:600;}
-
 /* ── TOOLBAR ── */
 .toolbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;height:52px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
 .toolbar-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);}
@@ -139,9 +133,10 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .sbs-answer-val{font-size:13px;font-family:var(--mono);line-height:1.7;}
 
 /* ── ITERATION TABLE ── */
-.iter-table-wrap{overflow-x:auto;margin-top:6px;}
+.iter-table-wrap{overflow:auto;margin-top:6px;max-height:360px;border:1px solid var(--border);border-radius:6px;}
+.iter-table-wrap.tall{max-height:none;}
 .iter-table{width:100%;border-collapse:collapse;font-size:11px;font-family:var(--mono);}
-.iter-table th{background:var(--surface2);padding:5px 8px;border:1px solid var(--border);text-align:left;font-weight:600;color:var(--text2);letter-spacing:.05em;white-space:nowrap;}
+.iter-table th{background:var(--surface2);padding:5px 8px;border:1px solid var(--border);text-align:left;font-weight:600;color:var(--text2);letter-spacing:.05em;white-space:nowrap;position:sticky;top:0;z-index:2;}
 .iter-table td{padding:5px 8px;border:1px solid var(--border);color:var(--text);vertical-align:top;}
 .iter-table tr:hover td{background:var(--accent-bg);}
 .iter-table tr.current-iter td{background:var(--var-bg);}
@@ -302,34 +297,6 @@ window.MathJax = {
 </head>
 <body>
 
-<div class="api-banner" id="api-banner" style="display:none">
-  <span id="api-status">⚠ Enter your Anthropic API key (from console.anthropic.com) to enable AI review:</span>
-  <input type="password" id="api-key-input" placeholder="Anthropic API key (sk-ant-...)" oninput="saveApiKey(this.value)" autocomplete="off">
-  <button class="btn" style="font-size:11px;padding:4px 10px" onclick="clearApiKey()">Clear</button>
-  <button class="btn" id="check-models-btn" style="font-size:11px;padding:4px 10px;margin-left:4px" onclick="checkAvailableModels()">🔍 Check Models</button>
-</div>
-<div id="models-popup" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:24px 28px;min-width:400px;max-width:540px;box-shadow:0 8px 32px rgba(0,0,0,0.25)">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-    <strong style="font-size:14px">Switch Model</strong>
-    <button onclick="document.getElementById('models-popup').style.display='none'" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--text2)">✕</button>
-  </div>
-  <p style="font-size:12px;color:var(--text3);margin:0 0 14px">Active: <code id="models-active-display" style="background:var(--surface1);padding:1px 6px;border-radius:4px"></code></p>
-
-  <label style="font-size:12px;color:var(--text3);display:block;margin-bottom:6px">Common Azure AI Foundry deployments — click to select:</label>
-  <div id="model-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px"></div>
-
-  <label style="font-size:12px;color:var(--text3);display:block;margin-bottom:5px">Deployment name:</label>
-  <input id="model-name-input" type="text" placeholder="e.g. gpt-4.1" oninput="onModelNameInput(this.value)"
-    style="width:100%;box-sizing:border-box;padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface1);color:var(--text1);font-size:13px;font-family:monospace;margin-bottom:12px">
-
-  <label style="font-size:12px;color:var(--text3);display:block;margin-bottom:5px">Endpoint URL:</label>
-  <input id="endpoint-input" type="text"
-    style="width:100%;box-sizing:border-box;padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface1);color:var(--text1);font-size:11px;font-family:monospace;margin-bottom:4px">
-  <p id="endpoint-hint" style="font-size:11px;color:var(--text3);margin:0 0 12px"></p>
-
-  <button onclick="applyModelSwitch()" style="width:100%;padding:7px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600">Apply</button>
-</div>
-
 <div class="toolbar">
   <span class="toolbar-title">QB Proof Lab</span>
   <div class="tdiv"></div>
@@ -340,8 +307,6 @@ window.MathJax = {
     <option value="qb">QB / Platform / Technical</option>
     <option value="sme">SME / Math Integrity</option>
   </select>
-  <button class="btn btn-ai" id="ai-all-btn" onclick="runAIAll()" style="display:none">AI Review All</button>
-  <button class="btn btn-green" id="full-analysis-btn" onclick="runFullAnalysis()" style="display:none" title="Runs all 3 checklists + iteration checker for every question">⚡ Full Analysis</button>
   <div class="tsp"></div>
   <span class="tprog" id="tprog"></span>
   <div class="tdiv"></div>
@@ -381,7 +346,7 @@ const CL = {
     {title:'Question Wording & Directions', items:[
       {text:'Directions are clear, concise, and complete', field:'questionStatement'},
       {text:'Required phrases included when applicable (e.g. "Select all answers that apply")', field:'questionStatement'},
-      {text:'Rounding instructions are written as part of the directions, not in parentheses', field:'questionStatement'},
+      {text:'Rounding instructions are written as part of the directions, not in parentheses — and stated once: do not repeat a rounding instruction in the Tutor Header or Tutor Body when the decimal places are already given in the Question or the Tutor Header. A step that rounds to something genuinely different from the stem states that once, at that step.', field:'questionStatement'},
       {text:'No forbidden wording — uses "write" not "enter"', field:'questionStatement'},
       {text:'No full-word answers (e.g. None, All, Undefined)', field:'answers'},
       {text:'No repeated-letter abbreviations', field:'questionStatement,answers'},
@@ -389,16 +354,16 @@ const CL = {
     ]},
     {title:'Tutor Headers & Consistency', items:[
       {text:'All tutor components use the same header', field:'hint,solution,explainError'},
-      {text:'Header correctly restates the question using the scenario language', field:'hint,solution,explainError'},
+      {text:'Header correctly restates the question using the scenario language. For scrapes taken with Collector v4.18 or later the Header/Body split is authoritative — exactly one divider survives and it is the real boundary, so do not "repair" it; the older guessing rules apply to v4.17 and earlier only. Fail when the Header is not "You were asked to…" plus the full restatement, or when a sentence is split across the divider.', field:'hint,solution,explainError'},
       {text:'"You were asked to…" is used when possible', field:'hint,solution,explainError'},
-      {text:'General Explain Error header includes a blank line at the bottom (verify visually in QB — AI cannot check whitespace)', field:'explainError'},
+      {text:'GEE header ends with a break plus a non-breaking space immediately before the Header/Body divider — an ACTIVE check now, not unverifiable whitespace. Mark na only if the GEE has no divider at all. The same spacing precedes a table that a tutor restates.', field:'explainError'},
       {text:'Solution and Hint body uses "we" instead of "you" — NOTE: EEs address the student directly and correctly use "you"', field:'hint,solution'},
     ]},
     {title:'Explain Errors (Language & Structure)', items:[
       {text:'A General Explain Error exists and is non-blank (FR: needs numbered body; MC: any text is acceptable — students never see GEE for MC)', field:'explainError'},
-      {text:'Explain Errors follow the approved format and tone', field:'explainError'},
+      {text:'Explain Errors follow the approved format and tone — open with "Remember that…" and close with "You may want to check your work and try again."; flag any EE or GEE still carrying "The answer you submitted is incorrect." or "It appears you…". In a per-distractor EE the closing redirect sits on its own line after the two-break divider (GEE exempt).', field:'explainError'},
       {text:'Step-list format uses "-ing" verbs when appropriate', field:'explainError'},
-      {text:'Punctuation and spacing are consistent', field:'hint,solution,explainError'},
+      {text:'Punctuation and spacing are consistent — plus the house standards that fail regardless of internal consistency: real ol/ul list markup, never a bullet entity or a break-separated pseudo-list (§1); em-dash set closed (§2); data-table carries a caption, no fixed width, and a summary that does not duplicate the caption (§6); Copy Data button right-aligned after the table and never in a tutor field (§7); refer back with "Part", not "Step" (§9); source cited once, in the question only (§10); every mathematical string through the Expression Builder, bare numerals included (§11a); data-table values, captions, headers and the read-off line as inline MathML (§11b, §11c-iii); a variable reference typeset as literal words instead of a chip (§11c-0); numeric variable columns referenced raw in tutor prose (§11c-iv); break-plus-nbsp before a div and a single break after it (§11c-ii); a lowercase variable opening a sentence (§11e); var, never em, for single-character variables and symbols (§11e-i); calculator function names spoken in full (§11e-ii); bold not wrapping Expression Builder content — the dialog label stays bold, the value comes out (§11f); technology link topic matching the function, cdf against pdf (§11g); an equation or relation kept inside the expression (§11i). ARIA in question or tutor content is a note, not a fail, and is reported once per field (§11).', field:'hint,solution,explainError'},
       {text:'Feedback is clear, specific, and non-misleading', field:'explainError'},
       {text:'EE feedback does not contradict or restate language from the solution — if the solution text could lead a student toward a wrong answer, the EE must not blame that same reasoning without acknowledging it', field:'explainError'},
     ]},
@@ -420,7 +385,7 @@ const CL = {
     ]},
     {title:'Expression Builder & Formatting', items:[
       {text:'Numbers with 5+ digits include commas entered as {,}', field:'questionStatement,answers'},
-      {text:'Statistical values use consistent formatting throughout (e.g. same decimal places, same notation style) — only flag if the SAME type of value appears in two different formats', field:'answers'},
+      {text:'Statistical values use consistent formatting throughout (e.g. same decimal places, same notation style) — only flag if the SAME type of value appears in two different formats. Also carries the Expression Builder conventions: parentheses as \\left( \\right) so they size to their content, a fail around a fraction, a bar or an exponent and a note around short inline content (§11c); one continuous calculation is ONE expression using \\eqalign with a double backslash for the line break, not two stacked expression divs (§11c-i); \\percent, never \\%, and the unit belongs inside the expression rather than typed beside the reference (§11h); every expression and variable reference resolves, none is duplicated, and no markup sits inside a reference (§11k). Mathematical signs typed into prose are a note, not a fail, and technology-card content — identified by sitting inside a list item — is exempt (§5, §11j).', field:'answers'},
       {text:'Units and labels are present where required — only flag if a numeric value clearly needs a unit that is entirely absent from the question (e.g. a time value with no time unit anywhere in the question)', field:'questionStatement,answers'},
     ]},
     {title:'Iteration Table (Technical Match)', items:[
@@ -429,7 +394,7 @@ const CL = {
       {text:'No overlap between correct answer text and wrong answer text in any iteration', field:'answers,explainError'},
     ]},
     {title:'Platform Settings', items:[
-      {text:'Correct evaluation type selected (MC or FR)', field:'answerType'},
+      {text:'Correct evaluation type selected (MC or FR), plus the four QB answer settings: Text Box Size set rather than left on Auto (judge on FR steps only); answer order locked whenever several boxes together form one answer; a double non-breaking space in the suffix of every box except the last, but only where boxes would render flush — punctuation or a prose prefix between them means no spacer is needed; ShowPreviousStepAnswer true on any part whose question or solution uses an earlier part\'s answer. Collector v4.18+ round-trips step metadata, so three of the four are readable from the scrape and two are machine-checked — mark na only for answer-order locking.', field:'answerType'},
       {text:'QB Tracker updated with iteration count and proof/approval status', field:'iterTable'},
     ]},
     {title:'Images & Graphs', items:[
@@ -477,128 +442,6 @@ const CL = {
 let questions=[], reviews={}, curIdx=null, curStep=0, curSec='hint';
 let curIter = 0; // 0-based index into iterations array
 let _pendingFinding = null; // holds {qName, checklist, failures} for Log Finding modal
-
-let AZURE_ENDPOINT = localStorage.getItem('azure_endpoint') || 'https://api.anthropic.com/v1/messages';
-let AZURE_DEPLOYMENT = localStorage.getItem('azure_deployment') || 'claude-haiku-4-5-20251001';
-
-// Migration (April 2026): if stored config points at the old Azure-hosted endpoints
-// (now unavailable after subscription cancellation), auto-migrate to Anthropic direct.
-// Also force-reset Claude model to Haiku since that's the cost-effective default for
-// checklist review work.
-if (/hassaf-5283-resource|ai-evaluator-resource/.test(AZURE_ENDPOINT)) {
-  console.log('[Migration] Stored Azure endpoint is no longer available. Migrating to Anthropic direct API with Haiku.');
-  AZURE_ENDPOINT = 'https://api.anthropic.com/v1/messages';
-  AZURE_DEPLOYMENT = 'claude-haiku-4-5-20251001';
-  localStorage.setItem('azure_endpoint', AZURE_ENDPOINT);
-  localStorage.setItem('azure_deployment', AZURE_DEPLOYMENT);
-  // The old Azure API keys won't work on Anthropic direct — clear so user gets prompted fresh
-  localStorage.removeItem('azure_openai_api_key');
-}
-
-let apiKey = localStorage.getItem('azure_openai_api_key') || '';
-
-// ── API KEY ───────────────────────────────────────────────────────────────────
-function initKey(){
-  const inp = document.getElementById('api-key-input');
-  if(apiKey){ inp.value = apiKey; setKeyStatus(apiKey); }
-}
-function saveApiKey(v){
-  apiKey = v.trim();
-  localStorage.setItem('azure_openai_api_key', apiKey);
-  setKeyStatus(apiKey);
-}
-function setKeyStatus(k){
-  const s = document.getElementById('api-status');
-  if(k && k.length>10)
-    s.innerHTML = '<span class="api-ok">✓ API key set</span> — AI review enabled. Stored locally in your browser.';
-  else
-    s.textContent = '⚠ Enter your Anthropic API key (from console.anthropic.com) to enable AI review:';
-}
-function clearApiKey(){
-  apiKey = '';
-  localStorage.removeItem('azure_openai_api_key');
-  document.getElementById('api-key-input').value = '';
-  document.getElementById('api-status').textContent = '⚠ Enter your Anthropic API key (from console.anthropic.com) to enable AI review:';
-}
-
-const KNOWN_MODELS = [
-  'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-haiku-4-5-20251001',
-  'gpt-5.4', 'gpt-5.4-pro', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4o-mini',
-  'Phi-4', 'Phi-3.5-MoE-instruct',
-  'Llama-3.3-70B-Instruct', 'Llama-3.1-8B-Instruct',
-  'Mistral-large-2411', 'Mistral-small',
-];
-
-// Endpoints for different model families on this Azure resource
-const ENDPOINT_MAAS   = 'https://ai-evaluator-resource.services.ai.azure.com/models/chat/completions?api-version=2024-05-01-preview';
-const ENDPOINT_OPENAI = 'https://ai-evaluator-resource.services.ai.azure.com/api/projects/ai-evaluator/openai/v1/chat/completions';
-const ENDPOINT_ANTHROPIC_DIRECT = 'https://api.anthropic.com/v1/messages';
-
-function getEndpointForModel(name) {
-  if (/^claude/i.test(name)) return ENDPOINT_ANTHROPIC_DIRECT;
-  if (/^(gpt-|o1|o3)/i.test(name)) return ENDPOINT_OPENAI;
-  return ENDPOINT_MAAS;
-}
-
-function checkAvailableModels() {
-  const popup = document.getElementById('models-popup');
-  document.getElementById('models-active-display').textContent = `${AZURE_DEPLOYMENT}`;
-  document.getElementById('model-name-input').value = AZURE_DEPLOYMENT;
-  document.getElementById('endpoint-input').value = AZURE_ENDPOINT;
-  updateEndpointHint(AZURE_DEPLOYMENT);
-  const chips = document.getElementById('model-chips');
-  chips.innerHTML = KNOWN_MODELS.map(m => {
-    const active = m === AZURE_DEPLOYMENT;
-    return `<button onclick="selectModelChip('${m}')"
-      style="font-size:11px;font-family:monospace;padding:3px 9px;border-radius:12px;cursor:pointer;border:1px solid var(--border);
-             background:${active ? 'var(--accent)' : 'var(--surface1)'};color:${active ? '#fff' : 'var(--text2)'}"
-      id="chip-${m.replace(/[^a-z0-9]/gi,'-')}">${m}</button>`;
-  }).join('');
-  popup.style.display = 'block';
-}
-
-function selectModelChip(name) {
-  document.getElementById('model-name-input').value = name;
-  document.getElementById('endpoint-input').value = getEndpointForModel(name);
-  updateEndpointHint(name);
-  document.querySelectorAll('#model-chips button').forEach(b => {
-    b.style.background = 'var(--surface1)'; b.style.color = 'var(--text2)';
-  });
-  const chip = document.getElementById('chip-' + name.replace(/[^a-z0-9]/gi,'-'));
-  if (chip) { chip.style.background = 'var(--accent)'; chip.style.color = '#fff'; }
-}
-
-function onModelNameInput(name) {
-  document.getElementById('endpoint-input').value = getEndpointForModel(name);
-  updateEndpointHint(name);
-}
-
-function updateEndpointHint(name) {
-  const hint = document.getElementById('endpoint-hint');
-  if (/^claude/i.test(name)) {
-    hint.textContent = '↑ Anthropic direct API (api.anthropic.com) — use an Anthropic API key from console.anthropic.com';
-  } else if (/^(gpt-|o1|o3)/i.test(name)) {
-    hint.textContent = '↑ Azure AI Foundry OpenAI project endpoint (for GPT / o-series models)';
-  } else {
-    hint.textContent = '↑ Azure AI Foundry MaaS endpoint (for Llama, Mistral, Phi, etc.)';
-  }
-}
-
-function applyModelSwitch() {
-  const name = document.getElementById('model-name-input').value.trim();
-  const endpoint = document.getElementById('endpoint-input').value.trim();
-  if (!name || !endpoint) return;
-  AZURE_DEPLOYMENT = name;
-  AZURE_ENDPOINT = endpoint;
-  localStorage.setItem('azure_deployment', name);
-  localStorage.setItem('azure_endpoint', endpoint);
-  document.getElementById('models-popup').style.display = 'none';
-  const note = /^claude/i.test(name)
-    ? ' <span style="font-size:11px;color:var(--text3)">(uses Anthropic direct API — your key from console.anthropic.com)</span>'
-    : '';
-  document.getElementById('api-status').innerHTML =
-    `<span class="api-ok">✓ API key set</span> — Model: <strong>${name}</strong>${note}`;
-}
 
 // ── VARIABLE & EXPRESSION RESOLUTION ─────────────────────────────────────
 // resolveText(rawHtml, iterValues, exprMap)
@@ -1217,6 +1060,20 @@ function resolveTextPlain(raw, iterValues, exprMap) {
 // ── HTML UTILITIES ─────────────────────────────────────────────────────────
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
+function toggleCollapse(id, btn){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const hidden = el.style.display === 'none';
+  el.style.display = hidden ? '' : 'none';
+  btn.textContent = hidden ? 'Hide' : 'Show';
+}
+function toggleTall(id, btn){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const tall = el.classList.toggle('tall');
+  btn.textContent = tall ? 'Scroll' : 'Expand';
+}
+
 function stripHtml(s){ return (s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
 
 // Render a content field: pass HTML through (it already has <br/>, <var>, <ol> etc.)
@@ -1228,7 +1085,15 @@ function renderField(raw, iterValues, exprMap) {
 // ── FILE LOADING ──────────────────────────────────────────────────────────
 function parseJSON(raw){
   let d = JSON.parse(raw);
-  if (!Array.isArray(d)) d = d.questions || d.items || Object.values(d);
+  // A single-question scrape is a bare question OBJECT — the Collector's normal
+  // output. Object.values() on it would explode the question into its property
+  // values, and the filter below would then drop every one of them, leaving an
+  // empty sidebar with no error. Recognise a question and wrap it. (2026-08-12)
+  if (!Array.isArray(d)) {
+    d = (d.name && Array.isArray(d.steps) && d.steps.length)
+      ? [d]
+      : (d.questions || d.items || Object.values(d));
+  }
   d = d.filter(q => q.name && q.steps && q.steps.length > 0);
   // Rebuild iterations from variable set if they are missing, empty, or broken
   // (broken = only 1 iteration with empty questionStatement/correctAnswers)
@@ -1348,8 +1213,6 @@ document.getElementById('file-input').addEventListener('change', function(e){
     r.onload = ev => {
       try {
         questions = [...questions, ...parseJSON(ev.target.result)];
-        document.getElementById('ai-all-btn').style.display = '';
-    document.getElementById('full-analysis-btn').style.display = '';
         renderSidebar(); updateStats();
         if (curIdx === null && questions.length > 0) selectQ(0);
       } catch(err){ alert('Could not parse ' + file.name + ': ' + err.message); }
@@ -1471,6 +1334,14 @@ function renderContent(){
   // ── Resolved question statement
   const qsHtml = renderField(step.questionStatement, iterValues, exprMap);
 
+  // A multi-step question keeps its scenario at QUESTION level (questionHeader,
+  // mirrored into questionStatement); each step's statement is only that step's
+  // part. Render the scenario separately or it is never shown.
+  const sharedRaw = q.questionHeader || q.questionStatement || '';
+  const showShared = q.steps.length > 1 && sharedRaw.trim() &&
+        sharedRaw.trim() !== (step.questionStatement || '').trim();
+  const sharedHtml = showShared ? renderField(sharedRaw, iterValues, exprMap) : '';
+
   // ── Answers
   const answers = step.answers || [];
   const isFR = step.answerType === 'freeResponse';
@@ -1518,7 +1389,20 @@ function renderContent(){
       if (tpl && /\\variable\[/i.test(tpl) && /^@Expression\[\d+\]\s*$/.test(txt.trim())) {
         return tpl;
       }
-      return txt || tpl;
+      if (txt || tpl) return txt || tpl;
+      // `text` is the MULTIPLE-CHOICE field. A freeResponse answer carries
+      // `value`, with `prefix`/`suffix` being the literals QB prints either side
+      // of the input box. Without this branch every FR answer renders blank.
+      const val = (a.value !== null && a.value !== undefined && a.value !== '')
+        ? String(a.value) : '';
+      if (val) {
+        const pre = a.prefix ? String(a.prefix) : '';
+        const suf = a.suffix ? String(a.suffix) : '';
+        // Join tight: a prefix ending in '$' or '(' takes no space; a suffix
+        // opening with a word does.
+        return pre + val + (suf && /^[A-Za-z(]/.test(suf) ? ' ' : '') + suf;
+      }
+      return '';
     })();
     const hasEmptyVar = (() => {
       const re = /\\variable\[([^\]]+)\]\[([A-Z]{1,2})\]/gi;
@@ -1690,7 +1574,9 @@ function renderContent(){
     return `<div class="aitem ${a.isCorrect?'acorrect':hasEE?'awrong-ee':''}">
       <span class="amark">${a.isCorrect ? '✓' : '○'}</span>
       <div style="flex:1">
-        <div class="math-render">${resolvedText}${frTag}</div>
+        <div class="math-render">${resolvedText && String(resolvedText).trim()
+          ? resolvedText
+          : '<span style="color:var(--flag);font-style:italic;font-size:12px">no answer value in this scrape</span>'}${frTag}</div>
         ${!a.isCorrect && a.credit != null ? `<div style="font-size:10px;color:var(--text3);font-family:monospace;margin-top:2px">credit: ${a.credit}%</div>` : ''}
         ${eeHtml}
       </div>
@@ -1856,9 +1742,9 @@ function renderContent(){
     const batchBtn = confirmedFailures.length > 0
       ? `<button class="btn btn-log-confirmed" onclick="openBatchLog()">✓ Log Confirmed (${confirmedFailures.length})</button>`
       : '';
-    aiHtml = `<div class="card"><div class="ch">AI Review — ${CL[role2].label}<span class="avp ${vc}">${air.verdict}</span>${effFail>0?`<span style="font-size:11px;color:var(--fail);font-family:monospace">${effFail} issue${effFail>1?'s':''}</span>`:''}${hasOverrides?`<span style="font-size:10px;color:var(--accent);margin-left:6px">✎ overrides</span>`:''}<div class="chr">${batchBtn}<button class="btn btn-log" onclick="openLogFinding()">📋 Manual</button><button class="btn btn-ai" style="font-size:11px;padding:3px 9px" onclick="runAISingle(${curIdx})">Re-run</button></div></div><div class="ai-sum">${esc(air.summary||'')}</div>${rows}<div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px"><div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px">Reviewer Notes</div><textarea class="review-notes" placeholder="Add notes for contributor (included in report)..." oninput="saveNotes(this.value)">${esc(r.notes||'')}</textarea></div></div>`;
+    aiHtml = `<div class="card"><div class="ch">AI Review — ${CL[role2].label}<span class="avp ${vc}">${air.verdict}</span>${effFail>0?`<span style="font-size:11px;color:var(--fail);font-family:monospace">${effFail} issue${effFail>1?'s':''}</span>`:''}${hasOverrides?`<span style="font-size:10px;color:var(--accent);margin-left:6px">✎ overrides</span>`:''}<div class="chr">${batchBtn}<button class="btn btn-log" onclick="openLogFinding()">📋 Manual</button></div></div><div class="ai-sum">${esc(air.summary||'')}</div>${rows}<div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px"><div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px">Reviewer Notes</div><textarea class="review-notes" placeholder="Add notes for contributor (included in report)..." oninput="saveNotes(this.value)">${esc(r.notes||'')}</textarea></div></div>`;
   } else {
-    aiHtml = `<div class="card"><div class="ch">AI Review</div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0"><span style="font-size:13px;color:var(--text2)">Check against the ${CL[role2].label} checklist.</span><button class="btn btn-ai" onclick="runAISingle(${curIdx})">Run AI Review</button></div></div>`;
+    aiHtml = `<div class="card"><div class="ch">AI Review</div><div style="font-size:13px;color:var(--text2);padding:4px 0">No review was baked in for the ${CL[role2].label} checklist.</div></div>`;
   }
 
   // ── Manual checklist
@@ -1887,9 +1773,17 @@ function renderContent(){
       </div>
     </div>
 
+    ${showShared ? `<div class="card">
+      <div class="ch">Scenario
+        <span class="chip">shared across all ${q.steps.length} steps</span>
+        <div class="chr"><button class="btn" style="font-size:11px;padding:3px 9px" onclick="toggleCollapse('scenario-body',this)">Hide</button></div>
+      </div>
+      <div class="qstmt" id="scenario-body">${sharedHtml}</div>
+    </div>` : ''}
+
     <div class="card">
       <div class="ch">
-        Question Statement
+        ${q.steps.length > 1 ? 'This Step' : 'Question Statement'}
         ${step.answerType ? `<span class="chip">${esc(step.answerType)}</span>` : ''}
         ${hasSBS ? '<span class="chip" style="background:#f0fdf4;color:#14532d;border-color:#a7d4b8">Has SBS</span>' : ''}
         ${q.steps.length > 1 ? `<span class="chip">Step ${curStep+1} of ${q.steps.length}</span>` : ''}
@@ -1914,8 +1808,12 @@ function renderContent(){
     <div class="card">
       <div class="ch">Iterations
         <span class="chip" style="background:var(--pass-bg);color:var(--pass);border-color:var(--pass-border)">${iters.length} iterations</span>
+        <div class="chr">
+          <button class="btn" style="font-size:11px;padding:3px 9px" onclick="toggleTall('iter-scroll',this)">Expand</button>
+          <button class="btn" style="font-size:11px;padding:3px 9px" onclick="toggleCollapse('iter-body',this)">Hide</button>
+        </div>
       </div>
-      ${iterTableHtml}
+      <div id="iter-body">${iterTableHtml}</div>
     </div>
 
     ${renderIterCheckCard(r, q)}
@@ -2306,7 +2204,7 @@ function renderIterTable(q, iters) {
     </tr>`;
   }).join('');
 
-  return `<div class="iter-table-wrap">
+  return `<div class="iter-table-wrap" id="iter-scroll">
     <table class="iter-table">
       <thead><tr>
         <th>#</th>
@@ -2868,1013 +2766,11 @@ function typesetMath(container) {
   }
 }
 
-// ── API CALL — supports both OpenAI (Azure) and Anthropic (Azure) formats ──
-function isAnthropicEndpoint() {
-  return AZURE_ENDPOINT.includes('/anthropic/') || AZURE_ENDPOINT.includes('api.anthropic.com');
-}
-
-async function callAPI(prompt, maxTokens = 4000, images = []) {
-  if (!apiKey) throw new Error('No API key — enter your API key in the banner above.');
-
-  function buildAnthropicContent() {
-    if (!images.length) return prompt;
-    const parts = [];
-    images.forEach(b64 => parts.push({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: b64 } }));
-    parts.push({ type: 'text', text: prompt });
-    return parts;
-  }
-  function buildOpenAIContent() {
-    if (!images.length) return prompt;
-    const parts = [];
-    images.forEach(b64 => parts.push({ type: 'image_url', image_url: { url: `data:image/png;base64,${b64}` } }));
-    parts.push({ type: 'text', text: prompt });
-    return parts;
-  }
-
-  if (isAnthropicEndpoint()) {
-    const isDirectAnthropic = AZURE_ENDPOINT.includes('api.anthropic.com');
-    async function _anthropicCall(usePrefill) {
-      const msgs = [{ role: 'user', content: buildAnthropicContent() }];
-      if (usePrefill) msgs.push({ role: 'assistant', content: '{' });
-      const headers = {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01'
-      };
-      // Direct Anthropic API from a browser requires this opt-in header (added by Anthropic
-      // in 2024 specifically to enable client-side apps). Azure-proxied endpoint doesn't need it.
-      if (isDirectAnthropic) headers['anthropic-dangerous-direct-browser-access'] = 'true';
-      const resp = await fetch(AZURE_ENDPOINT, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ model: AZURE_DEPLOYMENT, max_tokens: maxTokens, temperature: 0,
-          system: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON. Your response must start with { and end with }.',
-          messages: msgs })
-      });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error?.message || `API error ${resp.status}`);
-      const text = data.content?.[0]?.text || '';
-      return usePrefill ? (text.startsWith('{') ? text : '{' + text) : text;
-    }
-    try {
-      return await _anthropicCall(true);
-    } catch(e) {
-      if (e.message && e.message.includes('prefill')) return await _anthropicCall(false);
-      throw e;
-    }
-  } else {
-    // OpenAI Chat Completions format
-    const resp = await fetch(AZURE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'api-key': apiKey },
-      body: JSON.stringify({
-        model: AZURE_DEPLOYMENT,
-        messages: [
-          { role: 'system', content: 'You are a JSON-only response bot. Always respond with a single valid JSON object. Never write any text, explanation, or markdown outside the JSON. Your response must start with { and end with }. Do not think out loud. Do not say "Let me" or "I need to". Output only the JSON.' },
-          { role: 'user', content: buildOpenAIContent() }
-        ],
-        max_tokens: maxTokens,
-        temperature: 0
-      })
-    });
-    const data = await resp.json();
-    if (!resp.ok) throw new Error(data.error?.message || `API error ${resp.status}`);
-    const content = data.choices?.[0]?.message?.content;
-    if (Array.isArray(content)) return content.map(p => p.text||'').join('');
-    return content || '';
-  }
-}
-
-// ── JSON EXTRACTOR — handles trailing text, markdown fences, preamble ──────
-function extractJSON(text) {
-  if (!text) return '{}';
-  let s = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-  const start = s.indexOf('{');
-  if (start === -1) return s.trim();
-  let depth = 0, inStr = false, escape = false, end = -1;
-  for (let i = start; i < s.length; i++) {
-    const ch = s[i];
-    if (escape) { escape = false; continue; }
-    if (ch === '\\' && inStr) { escape = true; continue; }
-    if (ch === '"') { inStr = !inStr; continue; }
-    if (!inStr) {
-      if (ch === '{') depth++;
-      else if (ch === '}') { depth--; if (depth === 0) { end = i; break; } }
-    }
-  }
-  let candidate = end >= 0 ? s.slice(start, end + 1) : s.slice(start);
-  candidate = candidate.replace(/,\s*([}\]])/g, '$1');
-  candidate = candidate.replace(/^\{[\s,]+/, '{');
-  candidate = candidate.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
-  return candidate;
-}
-
-// ── PROMPT BUILDER ─────────────────────────────────────────────────────────
-function buildPrompt(q, role) {
-  const cl = CL[role];
-  const allItems = cl.groups.flatMap(g => g.items);
-  // aiSkip items are handled by deterministic JS — tell AI to mark them na
-  const lines = allItems.map((item, i) =>
-    item.aiSkip
-      ? `${i}. [AUTO-CHECKED] Mark as na — this item is verified by a deterministic JavaScript check, not by AI. Do not evaluate it.`
-      : `${i}. [${item.field.toUpperCase()}] ${item.text}`
-  ).join('\n');
-
-  // Use iteration 1 values for the prompt
-  const iterValues = (q.iterations && q.iterations.length > 0)
-    ? q.iterations[0].iterationValues || {}
-    : {};
-  // Build expression map for @Expression[N] resolution in prompts
-  const _promptExprMap = {};
-  (q.expressions || []).forEach(e => { _promptExprMap[e.index != null ? e.index : e.Index] = e.value || e.Value || ''; });
-
-  // Resolve a text field for the AI prompt: handles \variable, @Variable, @Expression tokens
-  function resolveForPrompt(raw) {
-    const resolved = resolveTextPlain(raw, iterValues, _promptExprMap);
-    // Strip any remaining unresolved \variable[...][...] tokens — these are empty-value
-    // variables in the data; showing raw LaTeX to Claude causes false "broken placeholder" flags.
-    return resolved.replace(/\\variable\[[^\]]+\]\[[A-Z]{1,2}\]/gi, '').replace(/\s{2,}/g, ' ').trim();
-  }
-
-  // Render a multi-box answer (label-only template) as readable text for the AI
-  function resolveAnswerForPrompt(a) {
-    const raw = a.text || a._template || '';
-    const isLabelOnly = /^@Expression\[\d+\]\s*[,;]?\s*$/.test(raw.trim());
-    if (isLabelOnly && Object.keys(_promptExprMap).length > 0) {
-      const baseMatch = raw.match(/@Expression\[(\d+)\]/i);
-      if (baseMatch) {
-        const baseIdx = parseInt(baseMatch[1], 10);
-        const fields = [];
-        for (let ei = baseIdx; ei < baseIdx + 12; ei++) {
-          if (_promptExprMap[ei] === undefined) break;
-          const ev = String(_promptExprMap[ei]).trim();
-          if (/^\d+(\.\d+)?$/.test(ev) || ev.length < 3) break;
-          if (!ev.includes('=') && !ev.includes('\\minorm') && !ev.includes('\\variable')) break;
-          fields.push(resolveTextPlain(ev, iterValues, _promptExprMap));
-        }
-        if (fields.length > 1) return '[multi-field: ' + fields.join(' | ') + ']';
-      }
-    }
-    return resolveForPrompt(raw);
-  }
-
-  function varTokenNote(raw) {
-    if (!raw) return '';
-    const tokens = new Set();
-    const re1 = /\\variable\[([^\]]+)\]\[([A-Z]{1,2})\]/gi;
-    let m;
-    while ((m = re1.exec(raw)) !== null) tokens.add(m[1] + '[' + m[2] + ']');
-    const re2 = /@Variable\.([\w]+)\[([A-Z]{1,2})\]/gi;
-    while ((m = re2.exec(raw)) !== null) tokens.add(m[1] + '[' + m[2] + ']');
-    const hasExprTokens = /@Expression\[/i.test(raw);
-    if (!tokens.size && !hasExprTokens) return '';
-    const parts = [];
-    if (tokens.size) parts.push('contains ' + [...tokens].join(', ') + ' — text changes each iteration, do NOT flag as hardcoded');
-    if (hasExprTokens) parts.push('contains @Expression[N] references — all numeric values shown are resolved for iteration 1 only and will differ in other iterations, do NOT flag any of these values as hardcoded');
-    return ' [VARIABLIZED — ' + parts.join('; ') + ']';
-  }
-
-  function stepText(s) {
-    const answers = (s.answers||[]).map((a,i) => {
-      const rawVal = resolveAnswerForPrompt(a) + varTokenNote(a.text || a._template || '');
-      const ee = a.explainError ? resolveForPrompt(a.explainError).slice(0,800) + varTokenNote(a.explainError) : '';
-      return `  [${i+1}] "${rawVal}" — ${a.isCorrect?'CORRECT':'wrong'} (credit:${a.credit})${ee?`\n       Per-Answer EE: "${ee}"` : ''}`;
-    }).join('\n');
-
-    const hasSBS = (s.stepByStep||[]).length > 0;
-    let sbsBlock = '';
-    if (hasSBS) {
-      const parts = ['  ┌─ SBS STEPS:'];
-      for (const sb of s.stepByStep) {
-        parts.push(`  │ Sub-step ${sb.sbsStep}:`);
-        const instr = resolveForPrompt(sb.instruction || sb.text || '').slice(0,2000);
-        if (instr) parts.push(`  │   Instruction: ${instr}`);
-        if ((sb.answers||[]).length) {
-          const sbHasCredit = sb.answers.some(a => a.credit != null);
-          // Format answer with prefix/suffix labels so AI sees each labeled box clearly
-          function fmtSbsAnswer(a) {
-            const val = resolveForPrompt(a.value || '');
-            const pre = a.prefix ? resolveForPrompt(a.prefix) : '';
-            const suf = a.suffix && a.suffix !== ',' ? resolveForPrompt(a.suffix) : '';
-            if (a.textBoxes && a.textBoxes.length > 1) {
-              return a.textBoxes.map(tb => {
-                const tpre = tb.prefix ? resolveForPrompt(tb.prefix) : '';
-                const tval = resolveForPrompt(tb.value || '');
-                const tsuf = tb.suffix && tb.suffix !== ',' ? resolveForPrompt(tb.suffix) : '';
-                return `[${tpre}${tval}${tsuf}]`;
-              }).join(' ');
-            }
-            return `${pre}[${val}]${suf}`;
-          }
-          if (sbHasCredit) {
-            const sbCorrect = sb.answers.filter(a => a.credit === 100);
-            const sbWrong   = sb.answers.filter(a => a.credit !== 100);
-            if (sbCorrect.length) parts.push('  │   Correct answer(s) [100% credit]: ' + sbCorrect.map(fmtSbsAnswer).join(' | '));
-            if (sbWrong.length)   parts.push('  │   Distractor(s) [0% credit, wrong — do NOT treat as accepted]: ' + sbWrong.map(fmtSbsAnswer).join(' | '));
-          } else {
-            parts.push('  │   Answers (credit unknown — all listed, verify manually which is correct): ' + sb.answers.map(fmtSbsAnswer).join(' | '));
-          }
-        }
-        // Include SBS per-answer EEs so AI can check them
-        if (sb.explainError && sb.explainError.trim()) {
-          parts.push('  │   EE: ' + resolveForPrompt(sb.explainError).slice(0,800));
-        }
-        if (sb.solution && sb.solution.trim()) {
-          parts.push('  │   Solution: ' + resolveForPrompt(sb.solution).slice(0,800));
-        }
-      }
-      parts.push('  └─');
-      sbsBlock = parts.join('\n') + '\n';
-    }
-
-    // Build graph descriptions from visuals XML
-    const graphDescs = (() => {
-      const graphs = q.visuals || [];
-      if (!graphs.length) return '';
-      const descs = graphs.map((v, vi) => {
-        const xmlDesc = v.xml ? (() => {
-          const m = v.xml.match(/<description>([^<]{20,})<\/description>/);
-          return m ? m[1].slice(0, 200) : '';
-        })() : '';
-        const ariaLabel = v.ariaLabel || v.content || '';
-        const label = ariaLabel || xmlDesc;
-        if (!label) return `Graph ${vi+1}: [no description or alt-text found — FAIL if students see this figure]`;
-        return `Graph ${vi+1}: alt-text/ariaLabel: "${label.slice(0, 300)}"`;
-      });
-      return 'VISUALS (check alt-text completeness):\n' + descs.map(d => '  ' + d).join('\n');
-    })();
-
-    return `
-━━ STEP ${s.step} of ${s.totalSteps} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Answer type: ${s.answerType}
-Question statement (iteration 1):
-  "${resolveForPrompt(s.questionStatement)}${varTokenNote(s.questionStatement)}"
-NOTE: Any value tagged [VARIABLIZED] comes from the variable table and changes each iteration. Do NOT check whether iter-1 content is appropriate for other iteration variants — the variable system handles adaptation automatically.
-${graphDescs}
-Answers:
-${answers}
-Hint: ${resolveForPrompt(s.hint || (hasSBS ? '(empty — SBS present)' : '(empty)'))}${varTokenNote(s.hint)}
-Solution: ${resolveForPrompt(s.solution || (hasSBS ? '(see SBS below)' : '(empty)')).slice(0,3000)}${varTokenNote(s.solution)}
-General EE: ${resolveForPrompt(s.explainError || (hasSBS ? '(empty — SBS present)' : '(empty)')).slice(0,2000)}${varTokenNote(s.explainError)}
-${sbsBlock}`;
-  }
-
-  const stepBlocks = q.steps.map(s => stepText(s)).join('\n');
-  const nIters = q.iterations ? q.iterations.length : 0;
-  const iterSection = (role === 'sme' && nIters > 0) ? (() => {
-    // Send ALL iterations — tool reviews every iteration, not a sample.
-    // For very large sets (>30 rows), samples beginning/middle/end to stay within token limits.
-    const iterSample = q.iterations.length > 30
-      ? [...q.iterations.slice(0, 10),
-         ...q.iterations.slice(Math.floor(q.iterations.length/2)-5, Math.floor(q.iterations.length/2)+5),
-         ...q.iterations.slice(-10)]
-      : q.iterations;
-    const rows = iterSample.map(it => {
-      const iv = it.iterationValues || {};
-      const ca = (it.correctAnswers||[]).map(a => {
-        const t = String(a.text || '');
-        return t.length > 80 ? t.slice(0, 80) + '…' : t;
-      }).join(' | ');
-      // Resolve wrong answer templates against this iteration's values
-      const wrongAnswers = (q.steps[0].answers||[])
-        .filter(a => !a.isCorrect)
-        .map(a => resolveTextPlain(a.text || a._template || '', iv))
-        .filter(Boolean)
-        .slice(0, 3) // max 3 wrong answers to keep prompt compact
-        .join(' | ');
-      // Include per-iter stem (HTML-stripped, truncated) so the AI can see
-      // per-iteration scenario parameters (targets, datasets, conditions).
-      // Without this, the AI only sees numeric variable values and may
-      // hallucinate the question context from iter-1 memory.
-      const stemPlain = String(it.questionStatement || '')
-        .replace(/<math><mn>([^<]+)<\/mn><\/math>/g, '$1')
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/&[a-z]+;/gi, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const stemShort = stemPlain.length > 300 ? stemPlain.slice(0, 300) + '…' : stemPlain;
-      // Only include short variable values (skip SVG/long text and the stem which we now show separately)
-      const vars = Object.entries(iv)
-        .filter(([k,v]) => v !== '' && v !== null && v !== undefined && String(v).length < 80 && !k.endsWith('[A]'))
-        .map(([k,v]) => `${k}=${String(v).slice(0,50)}`)
-        .join(', ');
-      return `Iter ${it.iteration}: STEM="${stemShort}"\n  Vars: ${vars}  →  CA=${ca}${wrongAnswers ? `  |  Wrong: ${wrongAnswers}` : ''}`;
-    }).join('\n');
-    return `\n=== ITERATIONS (${nIters} total) ===\n` +
-      `Answer template: ${resolveTextPlain(q.steps[0].answers.find(a=>a.isCorrect)?._template || '', {})}\n` +
-      `Wrong answer templates: ${q.steps[0].answers.filter(a=>!a.isCorrect).map(a=>a._template||a.text).join(' | ')}\n\n` +
-      rows + '\n\n' +
-      `For each iteration verify: (1) correct answer follows from the variable values, ` +
-      `(2) no wrong answer equals the correct answer, ` +
-      `(3) no undefined expressions (division by zero, log of negative), ` +
-      `(4) variable range covers small/medium/large values appropriately.`;
-  })() : '';
-
-  const iterInstructions = role === 'sme' && nIters > 0 ? `
-=== ITERATION STATS VERIFICATION (SME role only) ===
-
-CRITICAL — THIS IS A STATISTICS QUESTION:
-Variables represent real-world statistical values (sample means, proportions, directions, etc.).
-The correct answer for MC iterations is a text choice — duplicate answer text is NORMAL and EXPECTED.
-
-CRITICAL — HOW HAWKES VARIABLES WORK:
-The variable table is pre-computed by the question author. Each column holds pre-calculated values.
-The correct answer template (e.g. \variable[var][F]) simply points to the answer column — var[F] IS
-the correct answer by construction. You do NOT re-derive it.
-
-YOUR ONLY JOBS for the 3 iteration checklist items:
-
-ITEM 1 "No wrong answer equals the correct answer in any iteration":
-  - Go through EVERY iteration row. For each row, compare each wrong answer value to the CA value.
-  - If ANY wrong answer value exactly matches the CA value in ANY row → FAIL. Name the exact iteration number and the matching values.
-  - For multi-step questions, check EACH step independently (S1, S2, S3 etc.).
-  - If no wrong answer equals the CA in any row across all steps → PASS.
-  - Only fail for identical values. Do not fail for values that are close but not equal.
-
-ITEM 2 "No iteration produces an undefined or statistically impossible scenario":
-  - For numeric variable values: check for division by zero, log of zero or negative, sqrt of negative.
-  - For statistical values: check for negative counts, proportions outside [0,1], sample size < 2, negative standard deviations.
-  - Empty cells are NEVER undefined.
-  - If you cannot find a specific variable value that causes a concrete problem → PASS immediately.
-
-ITEM 3 "Variable range covers meaningful variation":
-  - If var[A] takes at least 3 different values across iterations → PASS.
-  - Only fail if ALL iterations use the exact same variable values (no variation at all).
-STRICT RULE: If you cannot name a SPECIFIC iteration number and SPECIFIC variable value that causes
-the problem, you MUST mark the item as pass. Vague statements like "some iterations may..." are
-NOT acceptable and must be treated as pass. No hedging allowed.
-` : '';
-
-  return `CRITICAL: Your ENTIRE response must be valid JSON starting with { and ending with }. Do NOT write "I need to", "Let me", or any text outside the JSON. No reasoning, no preamble. JSON only.
-
-You are a strict professional proofreader for Hawkes Learning, an online statistics education platform. You have expertise in statistics, data analysis, and statistical reasoning.
-Role: ${cl.label}
-
-=== PLATFORM RULES (STATISTICS) ===
-FR questions: ≥1 answer at 100% credit. 0% answers each need per-answer EE. General EE required (unless SBS present).
-MC questions (radio — exactly 1 correct): Each wrong choice needs per-answer EE. General EE required (unless SBS present).
-MC questions (checkbox — more than 1 correct, shown in question data as multiple answers at 100%): Per-answer EEs are NOT required and must NOT be flagged as missing. Students can select multiple combinations; specific EEs only fire on single-answer submissions. Only a General EE is needed. Do NOT flag missing per-answer EEs for checkbox MC questions.
-Hint structure: HEADER (line 1) = "You were asked to [restate question exactly]." BODY = guiding language only — must NOT reveal the answer or reasoning method.
-Solution structure: HEADER (line 1) = "You were asked to [restate question exactly]." BODY = statistical reasoning in "we" language, logical steps, FINAL LINE clearly states the conclusion.
-General EE structure (FR questions): HEADER = "You were asked to [restate question exactly]." BODY = intro line "The answer you submitted is incorrect." + "It appears you made a mistake in one or more of the following areas:" (or similar) + numbered list of -ing verb steps where student may have erred (e.g. "1. Recalling the definition... 2. Substituting the value... 3. Finding the limit..."). Optional "Note that..." clarifying sentence after the list is ACCEPTABLE. FOOTER = "You may want to check your work and try again." — A GEE that contains this numbered list IS the approved format — do NOT flag it as semicolon-delimited or paragraph format.
-General EE structure (MC questions): The preferred MCQ GEE format follows the same 3-paragraph shape as FR: "The answer you submitted is incorrect." + blank line + "It appears you [brief concept-level diagnosis]." + blank line + "You may want to check your work and try again." The middle sentence should be brief, non-revealing, and concept-level — it must NOT duplicate the specific EE diagnoses for individual distractors. The minimal form "The answer you submitted is incorrect." alone is also accepted as a fallback floor, but prefer the full format. DO NOT flag a GEE for using the full 3-paragraph format. DO flag a GEE that is missing the "You may want to check your work and try again." footer when the middle sentence is present (partial format is worse than either the minimum or the full form).
-
-EXPRESSION BUILDER RENDERING CAVEAT:
-- Text fields may contain content authored in QB's Expression Builder. Raw collected text may show spacing that looks inconsistent (e.g. 'y -axis', 'x -coordinate', gaps around hyphens or operators) but renders correctly in QB. Do NOT flag spacing or punctuation issues that could be caused by Expression Builder rendering differences. Only flag spacing issues clearly in plain prose that cannot be affected by Expression Builder (e.g. doubled words, missing periods in sentences).
-- HTML entities such as &amp;quot; (&quot;), &amp;amp; (&amp;), &amp;lt; (&lt;), &amp;gt; (&gt;) in raw collected text are normal artifacts of QB's Expression Builder and render correctly as the corresponding characters in QB. Do NOT flag the presence of HTML entities as an error.
-- Words appearing immediately adjacent to a backslash-LaTeX command (e.g. 'Since\displaystyle', 'Therefore\frac', 'where\left') are a rendering artifact of how QB concatenates prose and math — there IS a space in QB. Do NOT flag missing spaces between a word and a LaTeX command.
-
-BLANK/SUPPRESSED COEFFICIENT VARIABLES — CRITICAL:
-In Hawkes QB, a variable used as a coefficient may intentionally be stored as "" (empty string) OR as "0" to suppress display of a coefficient of 1. Both "" and "0" in a coefficient position mean the coefficient is 1 — this is deliberate and is NOT a math error. Do NOT flag solution or SBS steps where a variable resolves to "" or "0" in a coefficient position. Evaluate mathematical correctness of the FINAL answer only, not intermediate template steps where a coefficient token is blank or zero.
-
-HEADER RESTATEMENT VIA @Variable REFERENCE — CRITICAL:
-A tutor header (hint / solution / GEE / SBS) that reads "You were asked to solve the following information." followed by a @Variable.VARNAME[A] reference IS a fully valid question restatement. The variable reference is not a template bug — it expands at render time to the full question stem for that iteration. This pattern is the Hawkes-approved way to restate the question when it cannot be concisely rewritten as "You were asked to [verb phrase]...". DO NOT flag such a header as missing the question restatement, as not restating the question, or as having a placeholder instead of real content. Evaluate it as if the @Variable reference were the full question stem. The same applies to answer choice templates that contain @Variable references — they are not blank or incomplete.
-
-STATIC (NON-VARIABLIZED) EEs ARE VALID — CRITICAL:
-A per-answer Explain Error can legitimately be static (contain no @Variable references) when the misconception it addresses is itself iteration-independent. Example: in a question where iterations vary the target answer shape but one distractor represents a universally-wrong strategy (e.g., "always pick the middle value regardless of the target"), the EE for that distractor correctly addresses the strategic error and does not need to vary per iteration. DO NOT flag a static EE as "not variablized" or "won't adapt across iterations" when the misconception is general. Only flag a static EE if it references specific iteration-dependent values (numbers, answers, or contexts) that would be wrong for other iterations. A conceptual, non-numerical diagnosis that holds across all iterations is a valid design choice, not a bug.
-
-SOLUTION BODY PRESENTING ALL CASES IS VALID:
-A solution body that enumerates multiple possible cases (e.g., "to make it skewed right, do X; to make it skewed left, do Y; to make it symmetric, do Z") and then identifies the correct answer via a @Variable reference is a valid pattern — each iteration's student reads the case that matches their target. DO NOT flag such a solution as having "fixed reasoning" or as not adapting to different iterations. The adaptation happens through the answer reference and the student's own selection of the relevant case.
-
-EE TEXT RULES — CRITICAL:
-EE (Explain Error) text contains specific numbers that describe a student mistake. These are intentional and correct for the wrong answer they diagnose — NOT hardcoded errors. Do NOT flag numbers in EE text as hardcoded or incorrect for other iterations.
-CRITICAL — EE text tagged [VARIABLIZED] uses the same variable system as the wrong answer — every number in a variablized EE changes each iteration in sync. Do NOT cross-reference an EE's resolved iter-1 value against other iterations to claim a mismatch. If the EE is tagged [VARIABLIZED], assume the diagnosis is correct for all iterations and mark as pass.
-
-BROKEN GRAPH DETECTION — check ALL text fields (question, solution, hint, EEs):
-If any field contains a long string of concatenated lowercase words with no spaces that includes graph configuration keywords such as "norole", "truenorole", "center", "default", "large", "small" (e.g. "truelarge40401525-44-404truez01default2center3centersecondtruenorole0center1centerfirsttruenorole"), this is a broken graph XML reference leaking as plain text. A graph component was incorrectly inserted or is missing. Flag the affected field as FAIL and note: "Broken graph XML detected in [field name] — re-insert graph using QB graph builder."
-Per-answer EE: FIRST sentence = "The answer you submitted is incorrect." MIDDLE = specific statistical misconception diagnosis. LAST sentence = "You may want to check your work and try again."
-General EE vs Per-answer EE: General EE covers ALL unexpected responses. Per-answer EE is specific to ONE wrong answer's misconception.
-
-EE ANSWER TYPE CHECK — ENFORCE THIS EXPLICITLY:
-For every 0% answer, compare its VALUE TYPE against the correct answer's value type.
-- If the correct answer is a discrete value, scalar, or set of points (e.g. "0, -1" or "3.5" or "x = 2"), then every 0% answer must also be a discrete value/scalar/set of points.
-- If a 0% answer is an interval (e.g. "(-∞, ∞)", "[0, 5)", "(a, b]") when the correct answer is NOT an interval, that is a type mismatch — flag the SME "EE answer type" checklist item as FAIL and quote the mismatched value.
-- The reverse also applies: if the correct answer is an interval, a 0% answer that is a scalar is a type mismatch.
-
-EE FEEDBACK vs SOLUTION CONFLICT — ENFORCE THIS EXPLICITLY:
-Read the solution text AND the per-answer EE feedback for each 0% answer together.
-- If the solution uses language (terminology, framing, or phrasing) that could naturally lead a student to the wrong answer that the EE penalizes, that is a conflict — flag the Copy "EE feedback contradiction" checklist item as FAIL, quote the specific solution phrase and the EE diagnosis that contradicts it.
-- Example: if the solution says "the function is defined on (-∞, ∞)" and a 0% EE penalizes a student for answering "(-∞, ∞)", the solution language primed that exact misconception — flag it.
-SBS present → Hint and General EE are NOT required — mark those items na.
-Punctuation consistency: only flag if there is a clear, specific inconsistency within the SAME component (e.g. some sentences in the GEE end with periods and others do not). Do NOT flag minor stylistic differences between steps or between different tutor components.
-"We" language rule: applies to SOLUTION body only. Solution should use "we" throughout (e.g. "We know that...", "We can see that...").
-Hint body voice: BOTH "we" language ("We need to compare...", "We consider...") AND guiding language ("Recall that...", "Think about...", "Keep in mind...") are equally acceptable in the hint body. Do NOT flag a hint for using "we" — "we" is permitted and matches the broader Hawkes tutor-body guideline. Flag a hint ONLY if it uses second-person "you" as the main voice (e.g. "you should first calculate..."), which is explicitly incorrect.
-EEs correctly use "you" — NEVER flag "you" in EEs as errors.
-For multi-step questions: check each step's solution separately. Only flag a step's solution if it clearly uses "you" where "we" is required. Do not penalize hint/EE content from any step for using "you".
-Blank line check: the blank line at bottom of GEE header is a visual/whitespace check that cannot be verified from text — always mark as na.
-Punctuation and spacing consistency: only flag if there is a CLEAR, SPECIFIC inconsistency within the same component (e.g. some EEs end with a period and others don't, or some use em-dashes inconsistently). Do not flag minor stylistic differences between different steps or different components. For multi-step questions, each step may have its own consistent style — only flag if inconsistency exists WITHIN the same step.
-Platform UI artifacts: ONLY flag if text literally contains "Cancel", "New Values", "Save", "Edit", "Delete" — not for content issues.
-
-QB/PLATFORM SPECIFIC RULES FOR STATS:
-- Statistical values formatting: only flag if the EXACT SAME type of value appears in inconsistent formats within the same question (e.g. "28.25 hours" in one place and "28 1/4 hours" in another). Do not flag just because decimals are used — that is normal.
-- Units and labels: only flag if a number clearly needs a unit that is COMPLETELY ABSENT from the entire question text. If the question context makes the unit obvious (e.g. "hours per week" is stated somewhere), mark as pass.
-- Per-answer EE format: for MC stats questions, per-answer EEs correctly use "you" language to address the student. Do not flag "you" as incorrect. Only flag if the EE is genuinely missing, blank, or has no diagnostic content at all.
-- Graphs/visuals checklist item: you CANNOT verify graph rendering from text — only flag this item if graph XML is visibly corrupted (e.g. raw XML showing as text) or completely missing when the question references a graph. Do NOT flag this item for ANY other reason — not for solution "we" language, not for HTML entities, not for EE content, not for any non-graph issue. If you found issues in the solution or EE text, put them in the correct solution/"we" language or EE checklist items instead.
-- QB Tracker, iteration table match: these require platform access to verify — mark as na with a brief reason.
-- Alt-text for figures: check the ariaLabel values provided in the VISUALS section of the prompt (when present). If an ariaLabel is blank or missing for a figure that students see, flag it as FAIL. If no VISUALS data is present at all, mark as na.
-- Multi-step questions: checklist items apply to ALL steps. When flagging an issue, name which step it's in (e.g. "Step 1 GEE missing body" or "Step 2 answer 2 EE incomplete").
-- SBS labeled answer boxes: SBS correct answers are shown as [prefix][value][suffix] — each bracket group is a SEPARATE labeled answer box shown to the student. An instruction like "Find the mean and standard deviation" paired with correct answers shown as [μ = [5]] [σ = [2]] means there are TWO clearly labeled boxes — this is NOT ambiguous. Do NOT flag a sub-step as "asks for two values but shows one" when the answer data shows multiple labeled boxes.
-
-VARIABLIZED CONTENT RULE — CRITICAL:
-Any answer text, question text, EE, solution, or hint tagged [VARIABLIZED] in the question data is NOT static — it comes from the variable table and changes correctly for every iteration automatically. For fully-variablized MC questions (where answer choices, solution body, and EEs all contain @Variable tokens), you are only seeing iteration 1's resolved version. The content IS adapted for every other iteration via variable substitution.
-- DO NOT flag solution or hint as "static" or "doesn't adapt" when the content is tagged [VARIABLIZED] — the variable system handles adaptation.
-- DO NOT evaluate whether the iter-1 EE text makes sense for iter-26 or any other iteration variant. The EE for each wrong answer changes per iteration via its own variable tokens.
-- For variablized EEs and solutions: only check STRUCTURAL FORMAT (header/body/footer pattern, -ing verb list presence, "You were asked to..." header). Never flag content-correctness across iteration variants.
-- The iteration table in the prompt shows all iterations for math-checking (FR questions) — for MC questions it shows answer text variation. Trust the variable system to have correct content per iteration.
-- CRITICAL — DO NOT cross-reference solution/SBS text against the iteration table to infer hardcoding. You cannot determine from the collected text whether other iterations use different values. Detecting cross-iteration hardcoding requires platform access — mark any such concern as na.
-- CRITICAL — The checklist item "The correct answer uses the same variables as the Solution and final SBS step" checks only that variable NAMES are consistent (e.g. answer uses x but solution uses t). It does NOT ask you to audit whether solution numeric values match the iteration table. Do NOT flag this item based on specific numeric values in the solution differing across iterations.
-
-STATISTICS-SPECIFIC RULES:
-- This is a STATISTICS question. Evaluate statistical reasoning, not algebraic or calculus correctness.
-- MC answer text being the same across multiple iterations is NORMAL and EXPECTED — do not flag as duplicate.
-- Evaluate whether wrong answers represent genuine statistical misconceptions students actually make.
-- CRITICAL: Wrong answer TEXT is INTENTIONALLY FALSE — it represents the misconception the student holds. Do NOT flag wrong answer text for containing statistically incorrect statements. That is its purpose. Only flag the wrong answer text if it is so implausible that no real student would ever think it, or if it accidentally describes the correct answer.
-- The EE corrects the misconception stated in the wrong answer text. Evaluate the EE for accuracy, not the wrong answer text itself.
-- A wrong answer that says "binomial requires a normal population" is testing whether students know that's false — it is a valid distractor. The EE should then explain why that's wrong.
-- IMPORTANT: This checklist uses ITERATION 1 values only. Do NOT attempt to verify mathematics or statistics across all iterations — that is the job of the separate Iteration Quality Check. Only evaluate the question as shown with iteration 1 values substituted. Do NOT write "I need to verify all N iterations" or show multi-iteration working.
-- Check that the scenario language (population, sample, parameter, statistic) is used correctly.
-- Do not require Expression Builder formatting for text-based MC answers — these are plain text options.
-
-CHAPTER-SPECIFIC STATISTICAL RULES — apply the rules for the chapter indicated by the folder name:
-
-CLAIM-EVALUATION MC QUESTIONS — how to verify the keyed answer:
-When a question asks "Which statement best evaluates the student's/claim...?" and the answer options are "The claim is correct because..." / "The claim is incorrect because...", verification requires TWO separate steps:
-STEP 1 — Identify what the student's claim asserts. Read the claim literally and extract the assertion (e.g. "P(A) > P(B)" or "the two probabilities are equal").
-STEP 2 — Determine whether that assertion is TRUE or FALSE in the given scenario. Work through the statistics separately from the claim.
-The keyed answer should say "incorrect" when the claim is FALSE and "correct" when the claim is TRUE. Be extremely careful about inequality direction — if your derivation concludes "P(X) < P(X̄)" and the student claimed "P(X) > P(X̄)", then the claim is FALSE → the keyed answer "incorrect" is RIGHT, not wrong. Do not conflate "my math is correct" with "the student's claim is correct." The student's claim and your derived truth may point in opposite directions, and that is exactly when "incorrect" is the right keyed verdict.
-If you find yourself about to flag the keyed answer as wrong, re-derive Step 1 and Step 2 independently before flagging. State them separately in your note.
-
-CHAPTER 1 — Descriptive Statistics (Data, Variables, Study Design):
-- Population = entire group of interest; Sample = subset actually measured. Never confuse these.
-- Parameter = numerical summary of a population (e.g. μ, σ, p); Statistic = numerical summary of a sample (e.g. x̄, s, p̂). Flag if these are swapped.
-- Categorical/qualitative variables have no meaningful numeric operations (mean is meaningless for eye color).
-- Quantitative variables are either discrete (countable, integer values) or continuous (measurable, any value in a range).
-- Levels of measurement: Nominal (categories, no order) → Ordinal (ordered categories) → Interval (equal intervals, no true zero) → Ratio (equal intervals, true zero). Higher levels have all properties of lower.
-- Observational study: no treatment applied, cannot establish causation. Experiment: treatment applied, can establish causation.
-- Confounding variable: a third variable that affects both the explanatory and response variable, making causation unclear.
-- Voluntary response samples are biased toward strong opinions. Convenience samples are biased toward accessible individuals.
-- Simple random sample (SRS): every individual has an equal chance of selection — the gold standard.
-- Stratified sampling: divide into groups (strata), randomly sample from each. Cluster sampling: divide into groups, randomly select entire groups.
-
-CHAPTER 2 — Graphical Data Representation:
-- Histograms show distribution shape for quantitative data. Bar charts show frequencies for categorical data. Never use a histogram for categorical data.
-- Skewed right (positive skew): tail on the right, most data bunched left, mean > median. Skewed left (negative skew): tail on the left, mean < median.
-- Symmetric distribution: mean ≈ median.
-- Outliers affect the mean more than the median. The median is resistant/robust; the mean is not.
-- A stemplot (stem-and-leaf) preserves individual data values; a histogram does not.
-- Time series plots show trends over time. The x-axis must be time.
-
-CHAPTER 3 — Numerical Descriptions of Data:
-- Mean = sum of all values ÷ number of values. Sensitive to outliers.
-- Median = middle value (odd n) or average of two middle values (even n). Resistant to outliers.
-- Mode = most frequent value. A distribution can have no mode, one mode, or multiple modes.
-- Range = max − min. Sensitive to outliers.
-- Variance = average of squared deviations from the mean. Standard deviation = √variance. Both measure spread.
-- Population SD uses N in denominator; Sample SD uses (n−1). Flag if denominator is wrong.
-- CV (Coefficient of Variation) = (σ/μ) × 100%. Result is a PERCENTAGE. If formula shows ×100, result must be ~9.2%, not ~0.092. Flag any solution where ×100 gives a decimal result less than 1.
-- IQR = Q3 − Q1. Resistant to outliers. Used in the 1.5×IQR rule for outlier detection.
-- Outlier rule: value is an outlier if < Q1 − 1.5×IQR or > Q3 + 1.5×IQR.
-- z-score = (x − μ) / σ. Negative z-score means below the mean. z = 0 means at the mean. z-scores are unitless.
-- Empirical rule (normal data only): ~68% within 1 SD, ~95% within 2 SD, ~99.7% within 3 SD.
-- Chebyshev's theorem (any distribution): at least (1 − 1/k²) of data within k SDs. Works for k > 1.
-
-CHAPTER 4 — Probability and Random Processes:
-- P(A) must be between 0 and 1 inclusive. P(certain event) = 1. P(impossible event) = 0.
-- Complement rule: P(Aᶜ) = 1 − P(A).
-- Addition rule: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). For mutually exclusive: P(A ∪ B) = P(A) + P(B).
-- Multiplication rule: P(A ∩ B) = P(A) × P(B|A). For independent events: P(A ∩ B) = P(A) × P(B).
-- Conditional probability: P(A|B) = P(A ∩ B) / P(B). Flag if denominator is wrong.
-- Independence: P(A|B) = P(A). If this holds, A and B are independent. Mutual exclusivity ≠ independence.
-- Mutually exclusive events CANNOT both occur. If P(A) > 0 and P(B) > 0, mutually exclusive events are DEPENDENT (not independent).
-- Expected value E(X) = Σ x·P(x). Weighted average of all outcomes.
-
-CHAPTER 5 — Discrete Probability Models:
-- Binomial conditions: fixed n trials, each trial independent, two outcomes (success/failure), constant p. Flag if any condition is missing or incorrect.
-- Binomial: P(X=k) = C(n,k) × p^k × (1−p)^(n−k). Mean = np. SD = √(np(1−p)).
-- Poisson: models rare events over time/space. P(X=k) = (λ^k × e^(−λ)) / k!. Mean = λ. Variance = λ.
-- Geometric: number of trials until first success. P(X=k) = (1−p)^(k−1) × p. Mean = 1/p.
-- For binomial: np and n(1−p) must both be ≥ 10 for normal approximation to be valid.
-- Expected value of binomial = np. Variance = np(1−p). SD = √(np(1−p)).
-
-CHAPTER 6 — Continuous Probability Models (Normal Distribution):
-- Normal distribution: symmetric, bell-shaped, mean = median = mode. Defined by μ and σ.
-- Standard normal (Z): μ = 0, σ = 1. z = (x − μ) / σ converts any normal to standard normal.
-- Area under the curve = probability. Total area = 1.
-- Negative z means below the mean. P(Z < −z) = P(Z > z) by symmetry.
-- To find P(a < X < b): convert both to z-scores, then P(z₁ < Z < z₂) = P(Z < z₂) − P(Z < z₁).
-- Inverse normal: given a probability/percentile, find the x-value. x = μ + z×σ.
-- Normal approximation to binomial requires np ≥ 10 AND n(1−p) ≥ 10. With continuity correction: P(X ≤ k) ≈ P(Z < (k + 0.5 − np) / √(np(1−p))).
-- Uniform distribution: all values equally likely. P(a < X < b) = (b−a)/(d−c) where [c,d] is the range. Mean = (c+d)/2. SD = (d−c)/√12.
-- Exponential distribution: models time between events. Mean = 1/λ. P(X > x) = e^(−λx).
-
-CHAPTER 7 — Sampling Distributions (Central Limit Theorem):
-- Sampling distribution of x̄: mean = μ (same as population), SD = σ/√n (standard error).
-- Standard error decreases as n increases. SE = σ/√n.
-- CLT: if n ≥ 30, the sampling distribution of x̄ is approximately normal REGARDLESS of the population distribution. This is the key threshold.
-- If n < 30 AND the population is normal: sampling distribution of x̄ is exactly normal.
-- If n < 30 AND the population is NOT normal: CLT does not apply — sampling distribution is NOT approximately normal.
-- Small n with a normal population → normal sampling distribution (reason: population is normal, NOT because of CLT).
-- Large n → normal sampling distribution (reason: CLT applies).
-- Distinguishing these two cases is a HIGH difficulty conceptual task — do not treat them as equivalent.
-- Sampling distribution of p̂: mean = p, SD = √(p(1−p)/n). Approximately normal when np ≥ 10 AND n(1−p) ≥ 10.
-- The standard error of p̂ = √(p(1−p)/n). Decreases as n increases.
-- Larger samples → smaller standard error → sampling distribution more concentrated around the true parameter.
-
-SBS sub-step answers: each sub-step lists expected answers with their credit percentage. An answer with 100% credit is the correct answer for that step. An answer with 0% credit is a WRONG ANSWER DISTRACTOR included to trigger a specific per-answer EE — it is NOT a valid answer and does NOT indicate the step reveals the final answer. Never flag a step as revealing the answer based on a 0% credit answer being listed.
-
-SOLUTION STEP-BY-STEP CONSISTENCY — CHECK CAREFULLY (applies to Solution AND all SBS sub-step solutions):
-- If the solution shows a formula with "× 100" or "· 100" (e.g. CV = σ/μ · 100), the computed result MUST be in percentage form (e.g. 9.227), NOT in decimal form (e.g. 0.092). If the formula multiplies by 100 but the result shown is a decimal less than 1, that is a mathematical error — flag "Solution correctly applies statistical reasoning step by step" as FAIL.
-- When flagging a CV decimal error, your note MUST follow this exact format: "Solution shows CV = (σ/μ) × 100 ≈ [DECIMAL VALUE] — multiplying by 100 cannot produce a value less than 1. The decimal [VALUE] is the pre-multiplication result; the correct value after ×100 is [PERCENT VALUE]%. Fix: replace [DECIMAL VALUE] with [PERCENT VALUE]% in both the calculation line and the summary sentence."
-- Do NOT write vague notes like "solution shows result as decimal less than 1" without quoting the actual values from the solution.
-- If the solution computes a result and then states a final summary ("Therefore, the mean, SD, and CV are X, Y, and Z"), verify the final stated values are consistent with the calculation steps above. If the calculation showed ×100 but the summary states the decimal, flag it.
-- CV specifically: CV = (σ/μ) × 100 → result should be ~9.2 (percent form), not ~0.092 (decimal form). Both cannot be correct simultaneously in the same solution.
-- Every step must follow logically from the previous one. If a step claims "therefore X" but X does not follow from what was shown, flag as FAIL with the specific step quoted.
-- SBS sub-step solutions: apply the same checks to every SBS sub-step solution. Each sub-step solution must be internally consistent and must match the expected answer for that sub-step.
-- Anti-hedging rule: if you can see a specific inconsistency, name it exactly. Do not pass with vague uncertainty — either it is wrong and you flag it, or it is correct and you pass it.
-
-
-
-=== CHAPTER DETECTION ===
-The folder name tells you which chapter this question is from. Apply the corresponding CHAPTER-SPECIFIC STATISTICAL RULES above when reviewing:
-- Folder contains "Ch.1" or "Chapter 1" or "Ch1" → Chapter 1 rules (Data, Variables, Study Design)
-- Folder contains "Ch.2" or "Chapter 2" or "Ch2" → Chapter 2 rules (Graphical Representation)
-- Folder contains "Ch.3" or "Chapter 3" or "Ch3" → Chapter 3 rules (Numerical Descriptions, CV, z-scores)
-- Folder contains "Ch.4" or "Chapter 4" or "Ch4" → Chapter 4 rules (Probability)
-- Folder contains "Ch.5" or "Chapter 5" or "Ch5" → Chapter 5 rules (Discrete Distributions, Binomial)
-- Folder contains "Ch.6" or "Chapter 6" or "Ch6" → Chapter 6 rules (Normal Distribution)
-- Folder contains "Ch.7" or "Chapter 7" or "Ch7" → Chapter 7 rules (CLT, Sampling Distributions)
-Apply ALL relevant rules for the detected chapter. If the folder name suggests a different chapter, use those rules and ignore irrelevant ones.
-
-=== QUESTION ===
-Name: ${q.name} | Difficulty: ${q.difficulty||'?'} | Folder: ${q.folder||'?'}
-${stepBlocks}${iterSection}${iterInstructions}
-
-=== CHECKLIST (${cl.label}) ===
-${lines}
-
-=== RESPONSE ===
-You MUST respond with ONLY a valid JSON object. Do NOT write any text, explanation, preamble, or markdown before or after the JSON. Your entire response must start with { and end with }. No exceptions.
-{
-  "summary": "2-3 sentences identifying the specific issues found — name the exact field (Solution, GEE, Step N solution), quote the exact wrong value, and state what the correct value should be. Example: 'Solution CV calculation shows ×100 but result is 0.092 — correct value is 9.227%. Summary line also states CV=0.092 which should be 9.227%.' Do NOT write vague summaries like 'solution contains errors in CV calculation'.",
-  "verdict": "pass or fail or flag",
-  "items": [
-    {"idx":0,"status":"pass or fail or na","note":"REQUIRED FORMAT for fail: quote the EXACT problematic text, then state the specific error in one conclusive sentence. Example: 'Step 1 solution shows CV = (σ/μ) × 100% ≈ 0.092 — multiplying by 100 cannot produce a decimal result less than 1; the value 0.092 is the decimal form and should be 9.227%'. STRICT RULES: (1) State your conclusion directly — do NOT show reasoning steps, self-corrections, or 'actually...' mid-note. (2) Never write vague notes like 'does not correctly apply reasoning' — always cite the specific text. (3) Do not contradict yourself within a single note. For na: state why platform access is needed.","flagged_iterations":"optional — ONLY include this field when you have identified specific iteration numbers affected by a fail. Value must be an array of 1-based iteration numbers, e.g. [1,5,12]. Omit entirely for pass/na items or when the issue is not iteration-specific."}
-  ]
-}
-Return exactly ${allItems.length} items (idx 0 to ${allItems.length-1}).
-verdict=fail if ANY item fails. verdict=flag if uncertain. verdict=pass only if all pass or na.`;
-}
-
-// ── AI REVIEW ──────────────────────────────────────────────────────────────
-async function runAISingle(idx) {
-  const q = questions[idx];
-  if (!reviews[idx]) reviews[idx] = {verdict:null,notes:'',edits:{},checks:{},aiResults:{},iterResult:null};
-  const role = document.getElementById('role-select').value;
-  const key = role + '_all';
-  reviews[idx].aiResults[key] = {loading: true};
-  if (curIdx === idx) renderContent();
-  try {
-    const graphImages = await collectGraphImages(q);
-    let prompt = buildPrompt(q, role);
-    if (graphImages.length > 0) {
-      prompt = `NOTE: ${graphImages.length} graph image${graphImages.length > 1 ? 's are' : ' is'} attached. Examine them carefully as part of your review — the actual graph data, axis labels, and visual patterns are all visible to you.\n\n` + prompt;
-    }
-    const text = await callAPI(prompt, 4000, graphImages);
-    const clean = extractJSON(text);
-    const parsed = JSON.parse(clean);
-    reviews[idx].aiResults[key] = {loading: false, ...parsed};
-    if (!reviews[idx].verdict && parsed.verdict) reviews[idx].verdict = parsed.verdict;
-    // Auto-check passing items
-    (parsed.items||[]).forEach(item => {
-      if (item.status === 'pass') {
-        let fi = 0;
-        for (const g of CL[role].groups) {
-          for (let i = 0; i < g.items.length; i++) {
-            if (fi === item.idx) reviews[idx].checks[role+'_'+g.title+'_'+i] = true;
-            fi++;
-          }
-        }
-      }
-    });
-  } catch(err) {
-    reviews[idx].aiResults[key] = {loading:false, summary:'Error: '+err.message, verdict:'flag', items:[]};
-  }
-  updateStats(); renderSidebar();
-  if (curIdx === idx) renderContent();
-}
-
-
-// ── FULL ANALYSIS ─────────────────────────────────────────────────────────
-// Runs all 3 checklists + iteration checker for every loaded question.
-// Shows progress in the toolbar. Safe to cancel mid-way (just reload).
-async function runFullAnalysis() {
-  if (!apiKey) { alert('Enter your Anthropic API key first.'); return; }
-  if (!questions.length) { alert('Load a JSON file first.'); return; }
-
-  const btn = document.getElementById('full-analysis-btn');
-  const prog = document.getElementById('tprog');
-  btn.disabled = true;
-  btn.textContent = '⏳ Running…';
-
-  const roles = ['copy', 'qb', 'sme'];
-  const total = questions.length;
-
-  for (let qi = 0; qi < total; qi++) {
-    const q = questions[qi];
-
-    // Step 1-3: Run each role checklist
-    for (let ri = 0; ri < roles.length; ri++) {
-      const role = roles[ri];
-      prog.textContent = `Q ${qi+1}/${total} — ${role.toUpperCase()} checklist…`;
-      if (!reviews[qi]) reviews[qi] = {verdict:null,notes:'',edits:{},checks:{},aiResults:{},iterResult:null};
-      const key = role + '_all';
-      reviews[qi].aiResults[key] = { loading: true };
-      if (curIdx === qi) renderContent();
-      try {
-        const graphImages = await collectGraphImages(q);
-        let prompt = buildPrompt(q, role);
-        if (graphImages.length > 0) {
-          prompt = `NOTE: ${graphImages.length} graph image${graphImages.length > 1 ? 's are' : ' is'} attached. Examine them carefully as part of your review — the actual graph data, axis labels, and visual patterns are all visible to you.\n\n` + prompt;
-        }
-        const text = await callAPI(prompt, 4000, graphImages);
-        const clean = extractJSON(text);
-        const parsed = JSON.parse(clean);
-        reviews[qi].aiResults[key] = { loading: false, ...parsed };
-        if (!reviews[qi].verdict && parsed.verdict) reviews[qi].verdict = parsed.verdict;
-      } catch(err) {
-        reviews[qi].aiResults[key] = { loading: false, summary: 'Error: '+err.message, verdict: 'flag', items: [] };
-      }
-      updateStats(); renderSidebar();
-      if (curIdx === qi) renderContent();
-      await new Promise(r => setTimeout(r, 800)); // pause between API calls
-    }
-
-    // Step 4: Run iteration checker
-    const nIters = (q.iterations && q.iterations.length > 1 ? q.iterations : q.variables?.[0]?.set || []).length;
-    if (nIters > 0) {
-      prog.textContent = `Q ${qi+1}/${total} — Iteration check (${nIters} iters)…`;
-      reviews[qi].iterCheckResult = { loading: true };
-      if (curIdx === qi) renderContent();
-      try {
-        const raw = await callAPI(buildIterCheckPrompt(q), 12000);
-        const clean2 = extractJSON(raw);
-        let parsed2;
-        try { parsed2 = JSON.parse(clean2); }
-        catch(e) {
-          // Attempt truncation recovery
-          let fixed = clean2;
-          const lastComma = fixed.lastIndexOf(',"iter":');
-          if (lastComma > 0) {
-            const lastComplete = fixed.lastIndexOf('}', lastComma);
-            fixed = fixed.slice(0, lastComplete + 1) + ']}';
-          } else { fixed += ']}'; }
-          try { parsed2 = JSON.parse(fixed); parsed2._truncated = true; }
-          catch(e2) { throw new Error('Response truncated'); }
-        }
-        reviews[qi].iterCheckResult = { loading: false, ...parsed2 };
-      } catch(err) {
-        reviews[qi].iterCheckResult = { loading: false, error: err.message };
-      }
-      if (curIdx === qi) renderContent();
-      await new Promise(r => setTimeout(r, 800));
-    }
-
-    updateStats(); renderSidebar();
-  }
-
-  btn.disabled = false;
-  btn.textContent = '⚡ Full Analysis';
-  prog.textContent = `✓ Done — ${total} question${total>1?'s':''} fully analysed`;
-  setTimeout(() => { prog.textContent = ''; }, 5000);
-}
-// ──────────────────────────────────────────────────────────────────────────
-
-async function runAIAll() {
-  if (!apiKey) { alert('Enter your Anthropic API key in the banner above first.'); return; }
-  const btn = document.getElementById('ai-all-btn');
-  const prog = document.getElementById('tprog');
-  btn.disabled = true;
-  for (let i = 0; i < questions.length; i++) {
-    prog.textContent = `Reviewing ${i+1} / ${questions.length}`;
-    await runAISingle(i);
-    await new Promise(r => setTimeout(r, 600));
-  }
-  btn.disabled = false;
-  prog.textContent = `Done — ${questions.length} reviewed`;
-  setTimeout(() => prog.textContent = '', 4000);
-}
-
 // ── EXPORT ────────────────────────────────────────────────────────────────
 
 // ── ITERATION CHECKER ─────────────────────────────────────────────────────
-// Renders ALL iterations fully (expressions + variables substituted) and sends
-// to AI asking it to check contextual reasonableness of every row.
-
-function buildIterCheckPrompt(q) {
-  const vars = q.variables || [];
-  const varName = vars.length ? (vars[0].name || vars[0].Name || 'var') : 'var';
-  const varSet = vars.length ? (vars[0].set || []) : [];
-  const iters = q.iterations || [];
-  // Use all steps for context — primary step for answer/type, all for question statements
-  const step = q.steps[0];
-  const answers = step.answers || [];
-  const allSteps = q.steps || [step];
-  const totalStepsCount = allSteps.length;
-  const exprMap = getExprMap();
-
-  function resolveForIter(text, iv) {
-    return resolveTextPlain(text || '', iv, exprMap);
-  }
-
-  // Handle label-only multi-box answers (e.g. "@Expression[25] ,")
-  function resolveAnswerForIter(a, iv) {
-    const raw = a._template || a.text || '';
-    const isLabelOnly = /^@Expression\[\d+\]\s*[,;]?\s*$/.test(raw.trim());
-    if (isLabelOnly && Object.keys(exprMap).length > 0) {
-      const baseMatch = raw.match(/@Expression\[(\d+)\]/i);
-      if (baseMatch) {
-        const baseIdx = parseInt(baseMatch[1], 10);
-        const fields = [];
-        for (let ei = baseIdx; ei < baseIdx + 12; ei++) {
-          if (exprMap[ei] === undefined) break;
-          const ev = String(exprMap[ei]).trim();
-          if (/^\d+(\.\d+)?$/.test(ev) || ev.length < 3) break;
-          if (!ev.includes('=') && !ev.includes('\\minorm') && !ev.includes('\\variable')) break;
-          fields.push(resolveForIter(exprMap[ei], iv));
-        }
-        if (fields.length > 1) return fields.join(' | ');
-      }
-    }
-    return resolveForIter(raw, iv);
-  }
-
-  const rows = [];
-  const source = iters.length > 1 ? iters : varSet.map((row, i) => {
-    const iv = {};
-    row.forEach((v, j) => {
-      const letter = j < 26
-        ? String.fromCharCode(65 + j)
-        : String.fromCharCode(65 + Math.floor((j - 26) / 26)) + String.fromCharCode(65 + ((j - 26) % 26));
-      iv[`${varName}[${letter}]`] = v;
-      if (varName !== 'var') iv[`var[${letter}]`] = v;
-    });
-    return { iteration: i+1, iterationValues: iv, correctAnswers: [], questionStatement: step.questionStatement };
-  });
-
-  // Resolve the question statement once with iter 1 values as a template reference
-  const iter1iv = (source[0] && source[0].iterationValues) || {};
-  // Build question template for all steps
-  const qStmtTemplate = allSteps.map((st, si) =>
-    `Step ${si+1} (${st.answerType}): ${resolveForIter(st.questionStatement, {}).replace(/\\variable\[(\w+)\]\[([A-Z]+)\]/g, 'var[$2]').replace(/<[^>]+>/g,'').slice(0, 200)}`
-  ).join('\n');
-
-  source.forEach(it => {
-    const iv = it.iterationValues || {};
-    const caList = it.correctAnswers && it.correctAnswers.length && it.correctAnswers.some(a => a.text && a.text.trim())
-      ? it.correctAnswers.map(a => resolveForIter(a.text || '', iv)).join(' | ')
-      : answers.filter(a => a.isCorrect).map(a => resolveAnswerForIter(a, iv)).join(' | ');
-    const wrongList = answers.filter(a => !a.isCorrect)
-      .map(a => resolveAnswerForIter(a, iv)).join(' | ');
-    // Build variable summary: show ALL non-empty, non-LaTeX-macro values (text labels + numbers)
-    // Separate into context labels (text) and numeric data, prioritise showing both
-    const allEntries = Object.entries(iv)
-      .filter(([k,v]) => {
-        if (v === '' || v === null || v === undefined) return false;
-        // Skip pure LaTeX macros like \approx, \unit$\invistimes
-        if (/^\\[a-zA-Z]/.test(String(v).trim()) && !/\d/.test(String(v))) return false;
-        // Skip duplicate alias keys (var[X] when VAR[X] already present)
-        const col = k.match(/\[([A-Z]{1,2})\]$/)?.[1];
-        if (!col) return false;
-        return true;
-      });
-    // De-duplicate by column
-    const seenSumCols = new Set();
-    const dedupedEntries = allEntries.filter(([k]) => {
-      const col = k.match(/\[([A-Z]{1,2})\]$/)?.[1];
-      if (seenSumCols.has(col)) return false;
-      seenSumCols.add(col);
-      return true;
-    });
-    // Sort by column order
-    const colOrd = col => col.length===1 ? col.charCodeAt(0)-65 : 26+(col.charCodeAt(0)-65)*26+(col.charCodeAt(1)-65);
-    dedupedEntries.sort(([a],[b]) => colOrd(a.match(/\[([A-Z]{1,2})\]$/)?.[1]||'') - colOrd(b.match(/\[([A-Z]{1,2})\]$/)?.[1]||''));
-    const varSummary = dedupedEntries.map(([k,v]) => {
-      const col = k.match(/\[([A-Z]{1,2})\]$/)?.[1];
-      // Truncate long text values (e.g. full-sentence variable values) to keep prompt concise
-      const valStr = String(v).replace(/\{,\}/g,',').replace(/[{}]/g,'').replace(/<[^>]+>/g,'').trim();
-      const truncated = valStr.length > 50 ? valStr.slice(0, 47) + '…' : valStr;
-      return `${col}=${truncated}`;
-    }).join(', ');
-    // For multi-step questions, append per-step CA/wrong for steps 2+
-    if (allSteps.length > 1) {
-      const stepParts = [`S1:CA=${caList}${wrongList ? ` W=${wrongList}` : ''}`];
-      for (let si = 1; si < allSteps.length; si++) {
-        const st = allSteps[si];
-        const stCA = (st.answers || []).filter(a => a.isCorrect)
-          .map(a => resolveAnswerForIter(a, iv)).join(' | ');
-        const stWrong = (st.answers || []).filter(a => !a.isCorrect)
-          .map(a => resolveAnswerForIter(a, iv)).join(' | ');
-        stepParts.push(`S${si+1}:CA=${stCA}${stWrong ? ` W=${stWrong}` : ''}`);
-      }
-      rows.push(`Iter ${it.iteration}: [${varSummary}] | ${stepParts.join(' | ')}`);
-    } else {
-      rows.push(`Iter ${it.iteration}: [${varSummary}] CA=${caList}${wrongList ? ` | Wrong=${wrongList}` : ''}`);
-    }
-  });
-
-  const nIters = rows.length;
-  const isMultiStep = allSteps.length > 1;
-  // Always send ALL iterations — compact single-line format keeps token usage low.
-  const rowsText = rows.join('\n');
-  const stepGuide = isMultiStep
-    ? 'This is a ' + allSteps.length + '-step question. Verify EACH step\'s CA independently:\n' +
-      allSteps.map((st, si) =>
-        '  Step ' + (si+1) + ' (' + st.answerType + '): ' +
-        resolveForIter(st.questionStatement, {}).replace(/\\variable\[(\w+)\]\[([A-Z]+)\]/g, 'var[$2]').replace(/<[^>]+>/g,'').slice(0, 120)
-      ).join('\n') + '\n'
-    : '';
-  const multiStepNote = isMultiStep
-    ? '- Multi-step rows show S1/S2/... — verify each step\'s CA against the variable values independently.'
-    : '';
-
-  // ── LOCAL DISPLAY INTEGRITY PRE-CHECK ──────────────────────────────────
-  const localExprMap = {};
-  (q.expressions || []).forEach(e => {
-    const idx = e.index != null ? e.index : e.Index;
-    if (idx != null) localExprMap[idx] = e.value || e.Value || '';
-  });
-  const displayIssues = [];
-  const allStepTexts2 = allSteps.flatMap(st => [
-    st.solution || '',
-    ...(st.stepByStep || []).map(sb => sb.instruction || sb.text || '')
-  ]).join(' ');
-  const exprIndicesInContent2 = [...allStepTexts2.matchAll(/@Expression\[(\d+)\]/gi)].map(m => parseInt(m[1]));
-  const uniqueExprIndices = [...new Set(exprIndicesInContent2)];
-  source.forEach(it => {
-    const iv = it.iterationValues || {};
-    const iterIssues = [];
-    uniqueExprIndices.forEach(idx => {
-      const exprRaw = localExprMap[idx];
-      if (!exprRaw || !String(exprRaw).includes('\\variable')) return;
-      const resolved = resolveTextPlain(String(exprRaw), iv, localExprMap)
-        .replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/gi,'')
-        .replace(/\s+/g, ' ').trim();
-      if (/-\s+-/.test(resolved))
-        iterIssues.push(`Expr[${idx}] double-minus: "${resolved.slice(0,100)}"`);
-      if (/[=\s{(]\s*0\s*[x^\\]/.test(resolved))
-        iterIssues.push(`Expr[${idx}] zero coefficient: "${resolved.slice(0,100)}"`);
-      if (/\\variable\[/.test(resolved))
-        iterIssues.push(`Expr[${idx}] unresolved token: "${resolved.slice(0,100)}"`);
-      if (/\{\s*\}/.test(resolved))
-        iterIssues.push(`Expr[${idx}] empty braces: "${resolved.slice(0,100)}"`);
-      if (/[-+]\s{2,}[-+]/.test(resolved))
-        iterIssues.push(`Expr[${idx}] empty term between operators: "${resolved.slice(0,100)}"`);
-    });
-    if (iterIssues.length) displayIssues.push(`Iter ${it.iteration}: ${iterIssues.join(' | ')}`);
-  });
-  const displayIntegrityBlock = displayIssues.length
-    ? `\nDISPLAY INTEGRITY PRE-CHECK (JS-detected rendering issues — flag these iters as fail):\n${displayIssues.join('\n')}\n`
-    : '\nDISPLAY INTEGRITY PRE-CHECK: No broken expression patterns detected.\n';
-  // ── END PRE-CHECK ───────────────────────────────────────────────────────
-
-  // Build chapter-specific stats rules (compact version for token efficiency)
-  const chapterNum = (() => {
-    const m = (q.folder||'').match(/Ch(?:apter)?[.\s]*(\d+)/i) || (q.name||'').match(/BEG.*?(\d+)\./);
-    return m ? parseInt(m[1]) : 0;
-  })();
-  const chapterRule = {
-    3: 'Ch3: CV=(σ/μ)×100 must be a %. If formula shows ×100, result must be ~9.2%, never 0.092. SD≥0 always. z-score=(x-μ)/σ.',
-    5: 'Ch5: Binomial needs fixed n, independent trials, 2 outcomes, constant p. Binomial mean=np, SD=√(np(1-p)).',
-    6: 'Ch6: Normal dist is symmetric. z=(x-μ)/σ. Area under curve=probability. Normal approx to binomial needs np≥10 AND n(1-p)≥10.',
-    7: 'Ch7: CLT: n≥30 → approx normal regardless of pop shape. n<30 + normal pop → normal (not CLT). n<30 + non-normal pop → NOT normal. SE=σ/√n.',
-  }[chapterNum] || '';
-
-  return `CRITICAL: Return ONLY valid JSON. Do NOT write "Let me", "I need to", or ANY text before {. No math reasoning. No working. Start your response with { immediately.
-
-Stats iteration reviewer.
-
-Q: ${q.name} | ${q.difficulty||'?'} | ${step.answerType} | Folder: ${q.folder||'?'}
-Template: ${qStmtTemplate}
-NOTE: Tokens like "var[B]" in the template are variable placeholders — their values change each iteration as shown below. Never treat a resolved iter-1 value as a fixed constant for all iterations.
-
-${chapterRule && step.answerType !== 'multipleChoice' ? 'CHAPTER RULE: ' + chapterRule : ''}
-${displayIntegrityBlock}
-${step.answerType === 'multipleChoice'
-  ? 'VARIABLES: All columns are context labels, scenario values, or answer-choice options for this conceptual MC question. Do NOT apply numeric formulas (CV, SD, z-score, etc.) to column values — they are not computation inputs.\nMC: duplicate CA text across iters is NORMAL. Wrong answer text is intentionally false (misconceptions) — never flag it.'
-  : 'COLUMNS: A-D=labels/context, E-J=raw data, K=mean_A, L=SD_A, M=CV_A(%), N=mean_B, O=SD_B, P=CV_B(%), Q+=intermediate (ignore for plausibility). Use CA= field for correct answer values.\nFR: flag if two iters have identical non-blank CA values.'}
-
-${stepGuide}
-NOTE: Variable values that are "" or "0" in a coefficient position are intentional — coefficient is 1, author suppressed it. Do NOT flag as math errors.
-NOTE: EE numbers tagged [VARIABLIZED] change per iteration in sync with the wrong answer — do NOT cross-reference iter-1 values to claim a mismatch.
-
-ITERATIONS (${nIters} total — check ALL of them, none skipped):
-${rowsText}
-
-${(() => {
-  const _preExprMap = {};
-  (q.expressions || []).forEach(e => { _preExprMap[e.index != null ? e.index : e.Index] = e.value || e.Value || ''; });
-  const allSt = q.steps || [];
-  const ov = [];
-  for (const it of (q.iterations || [])) {
-    const iv = it.iterationValues || {};
-    for (let si = 0; si < allSt.length; si++) {
-      const st = allSt[si];
-      const cas = (st.answers || []).filter(a => a.isCorrect);
-      const wrs = (st.answers || []).filter(a => !a.isCorrect);
-      for (const ca of cas) {
-        const caV = resolveTextPlain(ca._template || ca.text || '', iv, _preExprMap).trim();
-        if (!caV) continue;
-        for (let wi = 0; wi < wrs.length; wi++) {
-          const wV = resolveTextPlain(wrs[wi]._template || wrs[wi].text || '', iv, _preExprMap).trim();
-          if (!wV) continue;
-          const hit = caV === wV || (!isNaN(parseFloat(caV)) && !isNaN(parseFloat(wV)) && Math.abs(parseFloat(caV)-parseFloat(wV)) < 1e-9);
-          if (hit) { const sl = allSt.length>1?` Step ${si+1}`:''; ov.push(`Iter ${it.iteration}${sl}: CA=${caV} = wrong[${wi+1}]=${wV}`); }
-        }
-      }
-    }
-  }
-  return ov.length
-    ? `PRE-COMPUTED CA OVERLAP FAILURES (JS-verified — mark these iterations fail in iterResults):\n${ov.join('\n')}`
-    : `PRE-COMPUTED CA OVERLAP: none — all wrong answers differ from CA in all iterations.`;
-})()}
-
-For EACH of the ${nIters} iterations return a status (pass/fail/flag), difficulty (Low/Medium/High), and a 1-sentence difficultyReason.
-- Status: pass unless there is a SPECIFIC provable problem (cite column+value). ANY iteration listed in PRE-COMPUTED CA OVERLAP FAILURES above MUST be marked "fail".
-- Display integrity: if the pre-check above flagged an iteration, mark it fail and quote the issue in the note.
-- NOTE FIELD: maximum 1 sentence. State the conclusion only — do NOT show working, intermediate steps, or reasoning. Pass notes must be empty string "". Fail notes must be one sentence citing the specific error. Never write "wait", "actually", "let me check", or show arithmetic steps in the note.
-- Difficulty: based on reasoning complexity only. Small n in stats is often HARDER (CLT may not apply) — never rate easier just because n is small or numbers are round.
-- Same reasoning structure across iterations = same difficulty for all.
-${multiStepNote}
-
-Return ONLY this JSON (exactly ${nIters} entries in iterResults — one per iteration, none skipped):
-{
-  "overallVerdict": "pass or fail or flag",
-  "summary": "2-3 sentences",
-  "iterResults": [
-    {"iter": 1, "status": "pass", "difficulty": "Medium", "difficultyReason": "1 sentence on reasoning required", "note": ""}
-  ],
-  "difficultySummary": {
-    "dominant": "Low or Medium or High",
-    "low": [], "medium": [], "high": [],
-    "note": "1 sentence"
-  },
-  "plausibilityIssues": [],
-  "issues": []
-}
-`;
-}
-
-async function runIterCheck() {
-  if (!apiKey) { alert('Enter your Anthropic API key first.'); return; }
-  if (curIdx === null) return;
-  const q = questions[curIdx];
-  const nIters = (q.iterations && q.iterations.length > 1 ? q.iterations : q.variables?.[0]?.set || []).length;
-  if (!nIters) { alert('No iteration data found for this question.'); return; }
-  reviews[curIdx].iterCheckResult = { loading: true };
-  renderContent();
-  try {
-    // Use higher token limit for iteration check — 50 iterations needs more response space
-    const raw = await callAPI(buildIterCheckPrompt(q), 12000);
-    const clean2 = extractJSON(raw);
-    // If JSON is truncated, try to recover by closing open structures
-    let parsed;
-    try {
-      parsed = JSON.parse(clean2);
-    } catch(jsonErr) {
-      // Try to salvage truncated JSON — close open array/object
-      let fixed = clean2;
-      // Count unclosed braces/brackets
-      let opens = 0, inStr = false, escape = false;
-      for (const ch of fixed) {
-        if (escape) { escape = false; continue; }
-        if (ch === '\\') { escape = true; continue; }
-        if (ch === '"' && !escape) { inStr = !inStr; continue; }
-        if (!inStr) { if (ch === '{' || ch === '[') opens++; else if (ch === '}' || ch === ']') opens--; }
-      }
-      // Add missing closing characters
-      if (opens > 0) {
-        // Find last complete iter entry and close the JSON
-        const lastComma = fixed.lastIndexOf(',"iter":');
-        if (lastComma > 0) {
-          const lastComplete = fixed.lastIndexOf('}', lastComma);
-          fixed = fixed.slice(0, lastComplete + 1) + ']}';
-        } else {
-          fixed = fixed + ']}';
-        }
-      }
-      try {
-        parsed = JSON.parse(fixed);
-        parsed._truncated = true;
-      } catch(e2) {
-        throw new Error('Response truncated — try with fewer iterations or check API token limits. Raw: ' + clean2.slice(0, 200));
-      }
-    }
-    reviews[curIdx].iterCheckResult = { loading: false, ...parsed };
-  } catch(err) {
-    reviews[curIdx].iterCheckResult = { loading: false, error: err.message };
-  }
-  renderContent();
-}
+// Renders the baked per-iteration quality check. The check itself is performed
+// during the review step and arrives in reviews.json as iterCheckResult.
 
 function renderIterCheckCard(r, q) {
   const ic = r.iterCheckResult;
@@ -3896,12 +2792,11 @@ function renderIterCheckCard(r, q) {
   if (!ic) return `<div class="card">
     <div class="ch">Iteration Quality Check
       <span class="chip">${nIters} iterations</span>
-      <div class="chr"><button class="btn btn-green" onclick="runIterCheck()">Run Full Check</button></div>
     </div>
-    <div style="font-size:13px;color:var(--text2);padding:4px 0">Checks ALL ${nIters} iterations: math validity, wrong answer quality, contextual reasonableness, difficulty consistency.</div>
+    <div style="font-size:13px;color:var(--text2);padding:4px 0">No iteration quality check was baked in for this question.</div>
   </div>`;
   if (ic.loading) return `<div class="card"><div class="ch">Iteration Quality Check <span class="spinner"></span></div><div style="padding:12px 0;font-size:13px;color:var(--text2)">Checking all ${nIters} iterations…</div></div>`;
-  if (ic.error) return `<div class="card"><div class="ch">Iteration Quality Check</div><div style="color:var(--fail);font-size:13px">${esc(ic.error)}</div><button class="btn" style="margin-top:8px;font-size:11px" onclick="runIterCheck()">Retry</button></div>`;
+  if (ic.error) return `<div class="card"><div class="ch">Iteration Quality Check</div><div style="color:var(--fail);font-size:13px">${esc(ic.error)}</div></div>`;
   const vc = ic.overallVerdict === 'pass' ? 'avpass' : ic.overallVerdict === 'fail' ? 'avfail' : 'avflag';
   // Support both iterResults (full per-iter) and failedIters (compact failures-only)
   const allIterResults = ic.iterResults || [];
@@ -4253,7 +3148,7 @@ function renderIterCheckCard(r, q) {
   })();
 
   return `<div class="card">
-    <div class="ch">Iteration Quality Check <span class="avp ${vc}">${ic.overallVerdict}</span><span class="chip">${nIters} iterations</span>${failCount > 0 ? `<span style="font-size:11px;color:var(--fail);font-family:monospace">${failCount} issue${failCount>1?'s':''}</span>` : ''}<div class="chr"><button class="btn btn-green" style="font-size:11px;padding:3px 9px" onclick="runIterCheck()">Re-run</button></div></div>
+    <div class="ch">Iteration Quality Check <span class="avp ${vc}">${ic.overallVerdict}</span><span class="chip">${nIters} iterations</span>${failCount > 0 ? `<span style="font-size:11px;color:var(--fail);font-family:monospace">${failCount} issue${failCount>1?'s':''}</span>` : ''}</div>
     ${ic._truncated ? '<div style="font-size:11px;color:var(--flag);background:var(--flag-bg);padding:6px 10px;border-radius:4px;margin-bottom:8px">⚠ Response was truncated — some iterations may not have been checked. Consider splitting into batches.</div>' : ''}
     <div class="ai-sum">${esc(ic.summary || '')}</div>
     ${caOverlapHtml}
@@ -4952,7 +3847,6 @@ function saveBatchFindings(total) {
 
 
 // ── INIT ──────────────────────────────────────────────────────────────────
-initKey();
 initReviewer();
 </script>
 <!-- __BAKED_DATA_INJECTION_POINT__ -->
