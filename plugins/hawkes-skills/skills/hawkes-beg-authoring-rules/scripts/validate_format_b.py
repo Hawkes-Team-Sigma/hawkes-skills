@@ -457,10 +457,12 @@ CODE_BLOCK = re.compile(
 # Symbols a screen reader mangles or drops. '/' and '(' only count inside something
 # that already looks like a formula (a call, an assignment, or arithmetic), so menu
 # paths and file paths don't trip the check.
-# 1a (Aug 2026): QB strips role/aria-* on save, so an ARIA "fix" on QB-saved
-# content is worse than none -- it hides the defect from everyone except the
-# student. (1b: ARIA is still correct for DIRECTLY-SERVED artefacts, which this
-# validator never sees -- it only reads Format B question JSON.)
+# 1a (corrected 2026-08-12): QB does NOT strip role/aria-* -- it stores them
+# verbatim (3.2.CQ1_elite holds 128 role="img" + 128 aria-label). The reason to
+# prefer the Expression Builder is sufficiency, not survival: Elite tested
+# 5.2.CQ9 WITH 24 aria-labels and reported the highlighted value still was not
+# announced (2026-08-06), then approved Expression Builder + <mark>
+# (2026-08-09). So ARIA here is a NOTE, never an error.
 # Plain-text maths in a tutor field. 1a: every mathematical string goes through
 # the Expression Builder. The data-table <td> rule caught raw numbers in tables
 # but nothing looked at tutor PROSE, so "P(X = x)" and sigma = sqrt(np(1-p))
@@ -509,7 +511,9 @@ def _col_letter(i):
 # editor generates. It is NOT authored ARIA and it is NOT stripped: a live scrape
 # of 2.2.CQ2 carries it, which is proof QB stores it. Flagging it told the author
 # to remove the platform's own image description (2026-08-12). The rule still
-# applies to authored role/aria-* on text and maths, which QB does strip.
+# applies to authored role/aria-* on text and maths -- which QB also STORES
+# (corrected 2026-08-12); they are reported because ARIA alone did not achieve
+# the announcement Elite asked for, not because they are discarded.
 ARIA_ATTR = re.compile(r'\brole="[^"]*"|\b(?!aria-describedby=)aria-[a-z-]+="[^"]*"', re.I)
 EXPR_REF  = re.compile(r'@Expression\[\d+\]')
 # A call or an assignment: what counts as 'a formula' for the mixed check.
@@ -691,9 +695,13 @@ def check_house_conventions(data, errors, warnings):
                             f"student cannot tell the cumulative function "
                             f"from the pdf. Name it in the prose that "
                             f"introduces it (\"the {spoken} function, "
-                            f"<code>{name}(</code>\") or route the command "
-                            f"through the Expression Builder; aria-label is "
-                            f"stripped on save (ACCESSIBILITY §3b).")
+                            f"<code>{name}(</code>\"), route the command "
+                            f"through the Expression Builder, or split the name "
+                            f"into adjacent tokens -- <mi>poisson</mi><mi>pdf</mi> "
+                            f"speaks 'poisson pdf' in both rule sets while "
+                            f"rendering identically. A per-symbol aria-label on "
+                            f"the name also works and IS stored (§3b, corrected "
+                            f"2026-08-12).")
             break
         # -- rounding instruction repeated in a tutor field ------------------
         # The stem already states the decimal places; a second copy in the hint
@@ -746,9 +754,10 @@ def check_house_conventions(data, errors, warnings):
         n_ref = n_lit = 0
         for m in CODE_BLOCK.finditer(text):
             inner = m.group(1) or m.group(2) or ""
-            # Test the PLAIN text: per-symbol wrappers (the retired a11y.py
-            # pattern) split "POISSON.DIST" from its "(" and defeat SR_SYMBOLS,
-            # so an ARIA-wrapped formula would otherwise look symbol-free.
+            # Test the PLAIN text: per-symbol wrappers (a11y.py's pattern, which
+            # is APPROVED for generated cards -- 3.2.CQ1_elite) split
+            # "POISSON.DIST" from its "(" and defeat SR_SYMBOLS, so an
+            # ARIA-wrapped formula would otherwise look symbol-free.
             plain = _strip_tags(inner)
             # Mixed-pipeline counting keys off formula SHAPE, not symbol
             # hostility: a call or an assignment is a formula whether or not
@@ -780,9 +789,12 @@ def check_house_conventions(data, errors, warnings):
             # aria-label does NOT count: QB strips it on save (§1a), so a figure
             # named that way is unnamed for the student. Only <title> survives.
             if "aria-label" in m.group(0) and "<title" not in text[m.end():m.end() + 400]:
-                errors.append(f"{label}: <svg> named with aria-label — stripped on "
-                              f"save, so the figure ships unnamed. Move the text "
-                              f"into a <title> element inside the <svg>.")
+                warnings.append(f"{label}: <svg> named with aria-label but no "
+                                f"<title>. QB stores the aria-label (corrected "
+                                f"2026-08-12 — it is not discarded), so the figure "
+                                f"is named; prefer adding a <title> as well, since "
+                                f"it survives export and is read by tools that "
+                                f"ignore ARIA on inline SVG.")
             if "<title" not in text[m.end():m.end() + 400]:
                 warnings.append(f"{label}: <svg> with no aria-label/<title> — an "
                                 f"unnamed graphic. Describe what it shows and the "
@@ -1040,6 +1052,16 @@ def check_cross_field(data, errors, warnings):
                       ' ', text, flags=re.S)
         for m in re.finditer(r'@Variable\.(\w+)\[(\w+)\]', bare):
             if (m.group(1), m.group(2)) not in numeric_cols:
+                continue
+            # ORDINAL EXCEPTION (wiki: Question Builder - Math Formatting Tips;
+            # SME-confirmed 2026-08-12). An ordinal does NOT go through the
+            # Expression Builder — it is plain text with an HTML superscript,
+            # e.g. 35<sup>th</sup>. Without this the fix for the ordinal rule
+            # trips the very check the exception overrides, and the next author
+            # "corrects" it straight back into the Builder.
+            tail = bare[m.end():m.end() + 60]
+            if re.match(r'\s*<sup>\s*(?:st|nd|rd|th|@Variable\.\w+\[\w+\])\s*</sup>',
+                        tail, re.I):
                 continue
             key = (re.sub(r'\[\d+\]', '[*]', label), m.group(0))
             if key in seen_bare:

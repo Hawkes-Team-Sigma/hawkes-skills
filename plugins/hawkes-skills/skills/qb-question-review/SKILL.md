@@ -39,8 +39,9 @@ call over the API.
    ```
    Every ERROR is a finding; record it against the mapped checklist item rather
    than re-deriving it by eye. **A clean run is not a pass.** The validator has
-   twice been the reason a defect shipped: it enforced the *retired* ARIA rule
-   (so ARIA-remediated files passed and correct ones failed), and it has no check
+   twice been the reason a defect shipped: an `aria-label` used to *suppress* its
+   formula check (so ARIA-remediated files passed and correct ones failed), and it
+   has no check
    for a bare numeral in prose (so `P(X = x)` and `0.75` sat in hints while it
    reported 0 errors). Treat 0 errors as "the mechanical checks passed", then
    review §11–§11g by reading the rendered text.
@@ -77,7 +78,8 @@ call over the API.
 
 2b. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
    platform rules, chapter-specific stats rules, the **Chapter Content-Validity Layer** (variable type & probability model must match the chapter — e.g. Ch.6 normal questions must use a CONTINUOUS variable), the **NEW EE/GEE wording rule**, and the **Accessibility / Expression Builder
-   standards §11–§11g** — ARIA is now a FAIL not a requirement, every mathematical
+   standards §11–§11g** — ARIA is a NOTE, not a requirement and not a fail (QB
+   stores it; it just is not the fix — corrected 2026-08-12), every mathematical
    string including bare numerals goes through the Expression Builder, data-table
    values and captions are MathML while reference lookup tables stay plain; note
    §11d's "the collector flattens the divider" no longer applies to scrapes taken

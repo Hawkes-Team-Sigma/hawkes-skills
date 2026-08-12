@@ -126,8 +126,11 @@ def repair_divider(t):
 # ------------------------------------------------------------------ gate ----
 BAD_REF = re.compile(r"@(?:Expression|Variable\.\w+)\[(?![\dA-Z]+\])")
 
-def integrity(doc, raw):
+def integrity(doc, raw, notes=None):
+    """`problems` BLOCK the write. `notes` (optional list) are advisory only."""
     problems = []
+    if notes is None:
+        notes = []
     if BAD_REF.search(raw):
         problems.append("markup inside a reference (@Expression[<math>...])")
     idx = {int(e["index"]) for e in (doc.get("expressions") or [])
@@ -135,8 +138,16 @@ def integrity(doc, raw):
     for n in {int(x) for x in re.findall(r"@Expression\[(\d+)\]", raw)}:
         if n not in idx:
             problems.append("dangling @Expression[%d]" % n)
+    # CORRECTED 2026-08-12. This gate used to BLOCK the write with "role/aria-*
+    # survived (QB strips it)". That premise is false -- QB stores them verbatim
+    # (3.2.CQ1_elite holds 128 role="img" + 128 aria-label), and per-symbol
+    # labelling is the approved pattern for generated cards. The real reason to
+    # prefer the Expression Builder is Elite's 2026-08-06 finding that ARIA did
+    # not make the highlighted value announce. So: advisory note, never a block.
     if re.search(r"\brole=|\baria-", raw):
-        problems.append("role/aria-* survived (QB strips it -- s1a)")
+        notes.append(
+            "role/aria-* present -- stored by QB, fine on a name or glyph; "
+            "check it is not standing in for the Expression Builder on maths")
     if "org/<math" in raw or "&#<math" in raw:
         problems.append("namespace or entity corrupted by numeral wrapping")
     for m in re.finditer(r"<math[\s\S]*?</math>", raw):
@@ -158,10 +169,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path")
     for flag in ("aria", "separators", "bold", "numerals", "divider", "source",
-                 "partrefs", "all", "dry-run"):
+                 "partrefs", "all", "dry-run", "force-aria"):
         ap.add_argument("--" + flag, action="store_true")
     a = ap.parse_args()
-    on = lambda n: getattr(a, n.replace("-", "_")) or a.all
+    # --all must NOT pull in --aria; see the fail-safe below.
+    on = lambda n: getattr(a, n.replace("-", "_")) or (a.all and n != "aria")
+
+    # FAIL-SAFE, 2026-08-12. --aria was built on the premise that QB strips
+    # role/aria-* on save, so deleting author labels lost nothing. That premise
+    # is FALSE: QB stores them verbatim (3.2.CQ1_elite holds 128 role="img" +
+    # 128 aria-label). The pass therefore DESTROYS working accessible names --
+    # including the per-symbol labels that are the approved pattern for
+    # generated cards. Refuse by default rather than silently do harm; the
+    # escape hatch is explicit and self-documenting.
+    if on("aria") and not getattr(a, "force_aria", False):
+        raise SystemExit(
+            "--aria is disabled pending review (2026-08-12).\n"
+            "Its premise -- 'QB strips role/aria-*' -- was disproved: QB stores\n"
+            "them verbatim, so this pass deletes labels that are working for\n"
+            "students. Elite's 2026-08-06 finding was that ARIA is not\n"
+            "SUFFICIENT for the highlight announcement, not that it is\n"
+            "discarded, and per-symbol labelling on generated cards is approved\n"
+            "(3.2.CQ1_elite).\n"
+            "If you have reviewed this and still want the SVG <title> rewrite,\n"
+            "re-run with --force-aria.")
 
     raw = open(a.path, encoding="utf-8").read()
     doc = json.loads(raw)
@@ -175,9 +206,13 @@ def main():
 
     def field(t):
         if on("aria"):
-            # An SVG's accessible name must be a <title> ELEMENT: QB strips
-            # role/aria-* on save, so aria-label on a figure is silently lost.
-            # Elements survive (that is why MathML works).
+            # An SVG's accessible name is rewritten as a <title> ELEMENT here.
+            # NOTE 2026-08-12: the premise for that -- "QB strips role/aria-* on
+            # save, so aria-label on a figure is silently lost" -- is FALSE. QB
+            # stores them (ACCESSIBILITY_MARKUP_STANDARDS s1a). <title> is still a
+            # valid accessible name, but this pass DELETES author labels QB would
+            # have kept, so --aria wants a review before it is run again.
+            # Behaviour left unchanged pending that review.
             def svg_title(m):
                 open_tag, label = m.group(0), m.group("label")
                 cleaned = re.sub(r'\s*\brole="[^"]*"|\s*\baria-label="[^"]*"', "", open_tag)
@@ -187,7 +222,8 @@ def main():
                        r'\baria-label="(?P<label>[^"]*)"[^>]*>', svg_title, t)
             # any remaining role/aria-* on an svg that had no label
             t, c = re.subn(r'(<svg[^>]*?)\s*\brole="[^"]*"', r"\1", t); bump("svg-role-dropped", c)
-            # decorative glyph -> delete outright (aria-hidden is stripped too)
+            # decorative glyph -> delete outright (the glyph is noise either way;
+            # the "aria-hidden is stripped too" premise is withdrawn -- see NOTE)
             t, c = re.subn(r'<span[^>]*aria-hidden="true"[^>]*>\s*(?:&[a-zA-Z#0-9]+;|[^\w<])\s*</span>\s*', "", t); bump("chevrons", c)
             # aria-hidden wrapping real CONTENT: keep the content, drop the attribute
             t, c = re.subn(r'<span([^>]*)\s+aria-hidden="[^"]*"([^>]*)>', r"<span\1\2>", t); bump("aria-hidden-dropped", c)
@@ -259,9 +295,12 @@ def main():
                 bump("source")
 
     out = json.dumps(doc, **kw) + tail
-    problems = integrity(doc, out)
+    notes = []
+    problems = integrity(doc, out, notes)
     if problems:
         sys.exit("REFUSING TO WRITE %s:\n  - %s" % (a.path, "\n  - ".join(sorted(set(problems)))))
+    for n in sorted(set(notes)):
+        print("  note: %s" % n)
     if not a.dry_run and out != raw:
         open(a.path, "w", encoding="utf-8", newline="").write(out)
     print("%-46s %s%s" % (a.path.split("/")[-1],

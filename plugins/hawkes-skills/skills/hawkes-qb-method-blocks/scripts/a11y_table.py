@@ -9,16 +9,23 @@ carry into the calculation.
 
 WHY REAL TEXT AND NOT `aria-label`
 ----------------------------------
-QB's content filter strips `role` and `aria-*` when a question is SAVED, while
-`style` and `&nbsp;` survive (measured: 48 labels in, 0 stored -- see
-ACCESSIBILITY_MARKUP_STANDARDS.md section 1). An `aria-label` on the cell would
-therefore vanish the first time anyone edits the question in QB without
-reloading from the repo, and the defect would silently return.
+NOT because QB discards the attribute -- it does not. QB stores `role` and
+`aria-*` verbatim, verified 2026-08-12 by typing an `aria-label` into a Solution,
+saving, and scraping it back intact (`BEG_4e_3_2_CQ1_elite.json` holds 128 of
+each). An earlier version of this docstring cited "48 labels in, 0 stored"; that
+measurement is not reproducible and the claim is withdrawn.
+
+The reason is that ARIA did not achieve the announcement. Elite tested 5.2.CQ9
+WITH 24 aria-labels in place and reported on 2026-08-06 that "the highlighted
+value is still not being announced as highlighted by the screen reader", then
+asked for the maths to go consistently through the Expression Builder. Real text
+plus `<mark>` is what produced the announcement, and Elite approved that shape on
+2026-08-09. See ACCESSIBILITY_MARKUP_STANDARDS.md sections 1a and 4a.
 
 So the announcement is a REAL TEXT NODE, hidden visually by an INLINE `style`
-attribute. Text nodes cannot be stripped, inline style is on the surviving side
-of the filter, and no class name is involved -- so nothing depends on the
-`<style>` block reaching the page.
+attribute: every screen reader speaks a text node, in every reading mode, with no
+attribute support to negotiate. No class name is involved either -- so nothing
+depends on the `<style>` block reaching the page.
 
 Degradation is deliberate: with styles disabled (one of the two required test
 modes for tutor fields) the sentence becomes VISIBLE, which is why it is written
@@ -44,7 +51,7 @@ from statistics import NormalDist
 
 _N = NormalDist()
 
-# Inline, class-free, filter-safe visually-hidden. `clip` is deprecated but is
+# Inline and class-free visually-hidden. `clip` is deprecated but is
 # what older engines honour; `clip-path` covers the current ones.
 SR_STYLE = ("position:absolute;width:1px;height:1px;padding:0;margin:-1px;"
             "overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);"
@@ -142,8 +149,8 @@ def mark_cell(inner, role="highlighted", visible=False, semantic=True):
     `semantic=True` (default, PROVISIONAL Aug 7 2026 -- 5.2.CQ9) also wraps the
     payload in `<mark>`, which is the element browsers map to role="mark":
     NVDA announces "highlighted" and JAWS "mark / end mark" at DEFAULT settings,
-    with no ARIA involved -- so unlike an `aria-label` it is not on the stripped
-    side of QB's content filter (module docstring above).
+    with no ARIA involved -- and unlike an `aria-label` it is a shape Elite has
+    tested and approved (2026-08-09; module docstring above).
 
     The inline `background:transparent;color:inherit` cancels the UA yellow so
     the cell looks exactly as it did; `<mark>` is here for the accessibility

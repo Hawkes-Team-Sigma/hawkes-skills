@@ -450,6 +450,9 @@ editor recomputes right over you.
 
 ## Aug 3, 2026 — QB strips `role` and `aria-*` on save (BLOCKING)
 
+> **SUPERSEDED — see the Aug 12, 2026 entry.** QB does not strip `role`/`aria-*`;
+> this entry's conclusion is withdrawn.
+
 Established while applying the 3.1.CQ6 accessibility fixes. A question carrying 48
 `role="img"` + `aria-label` spans and 10 `aria-hidden` attributes was saved, the
 page hard-reloaded, and the QB model dumped fresh from the server:
@@ -479,6 +482,9 @@ the version to run. v4.14's `&nbsp;` fix is real and independent.
 ---
 
 ## Aug 3, 2026 — accessibility sign-off + two follow-on fixes
+
+> **SUPERSEDED in part — see the Aug 12, 2026 entry.** Item 1's closing claim that
+> QB strips `role`/`aria-*` is withdrawn. The per-symbol sign-off itself stands.
 
 **1. Per-symbol labelling APPROVED.** Accessibility testing of 3.1.CQ6 and 3.1.CQ7
 passed with the generated-card pattern (static glyphs wrapped in
@@ -550,3 +556,50 @@ scrape before v4.16 — `AnswerOrder`, `ShowPreviousStepAnswer`, `ShuffleSetOfVa
 `Evaluation`, `EvaluateAs`, `AnswersPerLine`, `Separator`, `CaseSensitive` and
 `RequireUnsimplifiedCheck` were all dropped on every round trip and silently
 replaced by writer defaults. v4.16 carries the whole Metadata object.
+
+
+---
+
+## Aug 12, 2026 — correction: QB does **not** strip `role` and `aria-*`
+
+Supersedes the Aug 3 "QB strips `role` and `aria-*` on save (BLOCKING)" entry and
+item 1's closing paragraph in the Aug 3 sign-off entry.
+
+**The measurement.** An `aria-label` was typed into a Solution in the QB editor,
+saved, and scraped back: **intact**. `BEG_4e_3_2_CQ1_elite.json` currently holds
+128 `role="img"` + 128 `aria-label` in `Steps[*].Solution.Content`, and that
+question is Elite-approved. QB stores authored `role`/`aria-*` verbatim.
+
+**Where the false claim came from.** It re-entered on Aug 10 citing *"5.2.CQ9
+carried 48 in and stored 0"*. That is not reproducible; it appears to be an
+inference written up as a measurement. The Aug 3 elimination sequence reached the
+same conclusion and was also wrong somewhere between the save and the dump — the
+specific step has not been identified, so treat the whole chain as unproven rather
+than as evidence for a narrower version of the claim.
+
+**What does not change: the guidance.** The preference for real text and the
+Expression Builder stands, for a better reason. Elite tested 5.2.CQ9 **with** 24
+aria-labels in place and reported on **2026-08-06** that *"the highlighted value is
+still not being announced as highlighted by the screen reader"*, then asked for the
+maths to go consistently through the Expression Builder. ARIA did not achieve the
+announcement; the Expression Builder + `<mark>` did, and Elite **approved that on
+2026-08-09**. So:
+
+- A mathematical string in question or tutor content goes through the Expression
+  Builder (MathJax generates the speech string at render time).
+- A highlighted table cell is announced in real text, hidden by an inline `style`.
+- Per-symbol `role="img"` + `aria-label` on generated cards remains the approved
+  pattern from the Aug 3 sign-off — it is stored, and 3.2.CQ1_elite is the
+  precedent.
+
+**Moot:** the engineering ask to allowlist `role`/`aria-*` in QB's content filter.
+There is nothing to allowlist.
+
+**Tooling:** `validate_format_b.py` demoted its ARIA check from ERROR to WARNING and
+restated the reason. No shipped question needs changing — the 36 questions that
+lost 894 labels had them replaced with what the SME asked for.
+
+**Lesson:** an inference and a measurement read identically once they are written
+down in the same voice. This claim survived nine days and propagated into ten
+documents because it was phrased with a number in it. Cite the artefact you can
+re-open, not the conclusion you drew from it.

@@ -333,8 +333,12 @@ Three things to know about it:
   regenerated from `BEG_Function_Finder.html`, so an edit to the JSON is
   overwritten the next time anyone runs `ff_snapshot.py`. Normalising in
   `op_steps()` covers the current snapshot and every future one.
-- **`aria-label` is not the fix.** QB strips `role`/`aria-*` on save, so a name
-  applied that way ships silently missing — the 5.2.CQ9 failure mode.
+- **`aria-label` is not the fix.** QB stores `role`/`aria-*` verbatim (verified
+  2026-08-12), so it would ship — but that is the 5.2.CQ9 failure mode: Elite
+  tested that question *with* its labels in place and still reported the value not
+  being announced (2026-08-06), then asked for the maths to go through the
+  Expression Builder. Prose that names the function is what the student hears
+  either way.
 - **The upstream Function Finder HTML should be corrected too.** Nine cards
   currently carry a bare `<code>` name (`poissoncdf`, `poissonpdf`, `binomcdf`,
   `binompdf`, `normalcdf`). Once the FF itself names them, `speakable()` becomes
@@ -636,6 +640,12 @@ approved house pattern to match**. What follows is a proposal built from the
 review's own examples. Do not roll it across the bank until it is signed off; if
 the ruling differs, `scripts/a11y.py` is the single place to change.
 
+There is now a precedent for the shape: `BEG_4e_3_2_CQ1_elite.json` ships 128
+per-symbol `role="img"` + `aria-label` pairs in its Solution, stored by QB
+(verified 2026-08-12) and Elite-approved. What that does **not** cover is a
+mathematical string, which goes through the Expression Builder, or a highlighted
+table value, which is announced in real text (ACCESSIBILITY §1a, §4a).
+
 **Per-symbol, not one label per formula — and why.** The hand-authoring rule is
 one `aria-label` on the whole formula. Generated cards **cannot** use that shape:
 their formula strings carry `{z}` / `{ans}` placeholders that resolve to
@@ -671,10 +681,12 @@ revisited.)*
 `zcell_announcement(z)` (standard normal; `both_tails` names the mirrored row),
 `lookup_sentence(...)` (any other lookup table — binomial, t, chi-square),
 `mark_cell(inner)` (mark the `<td>` itself when the table is built per
-iteration), `sr_only(text)` (the filter-safe visually-hidden wrapper).
-**Real text + inline `style`, never `aria-*`** — QB strips `role`/`aria-*` on
-save, so an aria-based fix would vanish the first time a question was edited in
-QB without reloading from the repo. `table_highlight()` calls it for you.
+iteration), `sr_only(text)` (the visually-hidden wrapper).
+**Real text + inline `style`, not `aria-*`** — QB does store `role`/`aria-*`
+(verified 2026-08-12), but an aria-based fix does not achieve the announcement:
+Elite tested 5.2.CQ9 with 24 aria-labels in place and reported the highlighted
+value still not being announced as highlighted (2026-08-06). Real text plus
+`<mark>` is what they approved (2026-08-09). `table_highlight()` calls it for you.
 
 `scripts/ff_snapshot.py` — parses the live `BEG_Function_Finder.html` into
 `references/ff_snapshot.json`. `--diff` reports what moved and exits 1. Run it

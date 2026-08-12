@@ -120,9 +120,12 @@ def op_routes(op: str) -> dict[str, str]:
 # the current snapshot and every future one. The upstream Function Finder HTML
 # should be corrected too, at which point this becomes a harmless no-op.
 #
-# aria-label is deliberately NOT used: QB strips role/aria-* on save, so a name
-# applied that way ships silently missing. Naming the function in the surrounding
-# prose is the fix that survives.
+# aria-label is deliberately NOT used. Not because QB discards it -- QB stores
+# role/aria-* verbatim (verified 2026-08-12) -- but because a hand-written label is
+# the route Elite tested on 5.2.CQ9 and rejected: with 24 labels in place they
+# still reported the value not being announced (2026-08-06) and asked for the maths
+# to go through the Expression Builder. Naming the function in the surrounding
+# prose is heard by every student, on every reader, screen or paper.
 SPOKEN_FUNC = {
     "poissoncdf":  "Poisson CDF",
     "poissonpdf":  "Poisson PDF",

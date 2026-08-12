@@ -22,13 +22,20 @@ student on a screen reader hears a formula that is ambiguous at best and
 unparseable at worst. **We do not get to assume a tuned configuration**, which is
 why the markup, not the reader's settings, has to carry the meaning.
 
-> **PROVISIONAL, Aug 7 2026 -- read section 1a first.** The ARIA pattern below is
-> **superseded for anything that is saved through QB**. QB's content filter strips
-> `role` and `aria-*` on save, so every label in this section is deleted
-> server-side and the defect returns silently. Section 1a gives the replacement:
-> the Expression Builder. This section is kept for the symbol -> spoken word
-> lookup (still correct and still used) and for content that never round-trips
-> through QB. Pending reviewer confirmation.
+> **CORRECTED Aug 12 2026 -- read section 1a first.** This banner used to say the
+> ARIA pattern below was superseded for QB-saved content because QB's content
+> filter strips `role` and `aria-*` on save. **It does not.** QB stores them
+> verbatim -- verified 2026-08-12 by typing an `aria-label` into a Solution,
+> saving, and scraping it back intact. `BEG_4e_3_2_CQ1_elite.json` holds 128
+> `role="img"` + 128 `aria-label` in its Solution and is Elite-approved. The
+> pattern below, and the per-symbol pattern for generated cards, are available and
+> approved.
+>
+> What has **not** changed: a **mathematical string** still goes through the
+> Expression Builder (section 1a) and a **highlighted table value** is still
+> announced with real text (section 4a). The reason is not stripping -- it is that
+> ARIA alone did not produce the announcement when Elite tested it (2026-08-06).
+> Read 1a before applying this section to maths.
 
 ### The primary rule -- one spoken label per formula
 
@@ -101,13 +108,17 @@ Use these words in the `aria-label` (and, in prose, prefer the word outright):
 **Signed off** after accessibility testing of BEG 3.1.CQ6 and 3.1.CQ7. The pattern
 below is the house standard for Technology Instructions and any generated card.
 
-One caveat to keep in view, established by measurement rather than assumption: QB's
-content filter strips `role` and `aria-*` when a question is SAVED (verified with a
-fresh-from-server model dump -- 48 labels in, 0 stored, while `style` and `&nbsp;`
-survived). The repo therefore holds the labelled markup and re-applies it on load.
-If a question is edited and saved in QB without reloading from the repo, the labels
-are lost. Ask engineering to allowlist `role` and `aria-*` on question and tutor
-content so the markup persists server-side.
+**QB stores the labels.** A caveat here used to claim the content filter strips
+`role` and `aria-*` on save, citing "48 labels in, 0 stored". That citation is not
+reproducible and the claim is withdrawn (2026-08-12): an `aria-label` typed into a
+Solution, saved, and scraped back came back intact, and
+`BEG_4e_3_2_CQ1_elite.json` carries 128 `role="img"` + 128 `aria-label` in
+`Steps[*].Solution.Content` -- Elite-approved. Nothing has to be re-applied on
+load, editing in QB does not lose the labels, and the engineering ask to allowlist
+`role`/`aria-*` is moot.
+
+What ARIA on its own does **not** do is make a highlighted value announce as
+highlighted, or read a formula the way MathJax reads an expression. Section 1a.
 
 ### Generated cards: label per symbol (APPROVED)
 
@@ -118,9 +129,11 @@ Technology Instructions card cannot use it: its formula strings carry
 substitution is unconfirmed). Generated cards therefore label the **static glyphs**
 and leave the **dynamic values** in normal text.
 
-**This shape is not yet signed off.** The 3.1.CQ6 review flagged the Technology
-Instructions without supplying a corrected version, so there is no approved pattern
-to match -- unlike every other rule in this document. Implementation and rationale:
+**This shape now has a precedent.** The 3.1.CQ6 review flagged the Technology
+Instructions without supplying a corrected version, so for a while there was no
+approved pattern to match. There is one now: `BEG_4e_3_2_CQ1_elite.json` ships 128
+per-symbol `role="img"` + `aria-label` pairs in its Solution, stored by QB and
+approved by Elite. Implementation and rationale:
 `hawkes-qb-method-blocks/scripts/a11y.py` and that skill's SKILL.md.
 
 ### In running prose
@@ -158,19 +171,28 @@ question text says "option II," label the numeral.
 
 ---
 
-## 1a. Expression Builder, not ARIA -- the durable fix (PROVISIONAL)
+## 1a. Expression Builder, not ARIA -- the durable fix (Elite-approved 2026-08-09)
 
 Source: the accessibility re-review of **BEG 4e 5.2.CQ9** (Aug 2026), after the
-ARIA remediation from section 1 was applied and the defect came back. Pending
-reviewer confirmation.
+ARIA remediation from section 1 was applied and the defect came back. Elite
+approved the replacement -- Expression Builder plus `<mark>` -- on 2026-08-09.
 
-**Never remediate a screen-reader defect with ARIA on content that is saved
-through QB.** The measurement is section 1's: 48 `role`/`aria-*` attributes in,
-0 stored. 5.2.CQ9 carried 24 of them on `(`, `)`, `=`, `-`, and the `&rsaquo;`
-menu separators; on the platform the student heard none of it, because none of it
-was there. The repo looked correct, the validator showed green, and the reviewer
-still heard the raw glyphs. **An ARIA fix that is stripped is worse than no fix,
-because it hides the defect from everyone except the student.**
+**Do not remediate a screen-reader defect on a mathematical string with ARIA
+alone: it does not achieve the announcement.** 5.2.CQ9 carried 24 `role`/`aria-*`
+attributes on `(`, `)`, `=`, `-`, and the `&rsaquo;` menu separators. Elite tested
+it **with those 24 labels in place** and reported (2026-08-06) that *"the
+highlighted value is still not being announced as highlighted by the screen
+reader"*, then asked for the maths to go consistently through the Expression
+Builder. The repo looked correct, the validator showed green, and the reviewer
+still heard the raw glyphs -- **with the labels present**. The labels were stored;
+they simply did not do the job.
+
+> **Correction, 2026-08-12.** This section previously blamed QB's content filter
+> ("48 `role`/`aria-*` in, 0 stored"). That is false: the citation is not
+> reproducible and appears to have been an inference written up as a measurement.
+> QB stores `role`/`aria-*` verbatim -- verified by saving an `aria-label` into a
+> Solution and scraping it back intact, and by `BEG_4e_3_2_CQ1_elite.json`, which
+> holds 128 of each. The rule below is unchanged; only its reason is.
 
 ### The rule
 
@@ -181,20 +203,21 @@ or function call, function name and punctuation included.
 
 ```jsonc
 // 5.2.CQ9, Excel card. Was: <code>=BINOM.DIST(@Expression[8], ...)</code>
-// with three stripped aria-labels. Now one ref that cannot be stripped.
+// with three aria-labels that did not make it announce. Now one ref, spoken by
+// MathJax.
 { "index": 24,
   "value": "=\\text{BINOM.DIST}\\left(\\variable[V][J],\\variable[V][A],\\variable[V][C],\\text{TRUE}\\right)",
   "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>=</mo><mi>BINOM.DIST</mi><mo stretchy=\"false\">(</mo><mtext>@Variable.V[J]</mtext><mo>,</mo>…</math>" }
 ```
 
-**Why this survives and ARIA does not.** The platform renders expressions through
-MathJax, whose `a11y/speech` component generates a speech string per expression
-and injects it as an `aria-label` **in the browser at render time**. The label is
-never in the saved content, so the filter never sees it. This is also why the
+**Why this works where a hand-written label did not.** The platform renders
+expressions through MathJax, whose `a11y/speech` component generates a speech
+string per expression and injects it as an `aria-label` **in the browser at render
+time** -- a complete reading of the whole expression, on every iteration, with no
+author judgement and no per-symbol fragmentation in it. This is also why the
 reviewer consistently reports that "the mathematical content is read correctly
-while the plain text is not" -- it is not that MathML is better markup, it is
-that the math went through a pipeline that adds the labels after the filter has
-run.
+while the plain text is not": the math went through a pipeline that speaks it, and
+the plain text did not.
 
 - Function names are `<mi>`, operators and punctuation `<mo>`, numbers `<mn>`,
   variable refs `<mtext>@Variable.NAME[COL]</mtext>`.
@@ -203,14 +226,17 @@ run.
   in a Technology Instructions card goes through the Builder, they all do.
 - **Menu paths are not math.** `&rsaquo;` / `&rarr;` / `>` between menu items get
   the word: `Transform then Compute Variable`. Section 1's prose rule, applied
-  literally -- no glyph, no label, nothing to strip.
+  literally -- no glyph, so no label needed.
 - `scripts/a11y.py` in `hawkes-qb-method-blocks` emits the per-symbol ARIA
-  pattern and is **retired for QB-saved content**. It remains valid for
-  learn-screen HTML and other artefacts that are served directly and never pass
-  through the QB editor.
+  pattern. QB stores what it emits, and that pattern is approved for generated
+  cards (precedent: `BEG_4e_3_2_CQ1_elite.json`, 128 labels). On a **mathematical
+  string** in QB content it is not the first move: the Expression Builder is, and
+  ARIA there is at most an addition to it.
 
-Ask engineering to allowlist `role` and `aria-*` on question and tutor content.
-Until they do, ARIA is not an available tool in this bank.
+**ARIA is an available tool in this bank** -- QB stores it, and the earlier ask to
+engineering to allowlist `role`/`aria-*` is moot. It is simply not *sufficient* for
+the case this section covers: a mathematical string goes through the Expression
+Builder, and a highlighted value is announced in real text (section 4a).
 
 ### 1c. The collector flattens the Header/Body divider (Aug 10 2026)
 
@@ -254,15 +280,18 @@ and reports the rest as `REVIEW-divider`.
 
 | file | `role`/`aria-*` attrs | old validator | patched |
 |---|---|---|---|
-| pre-SME 5.2.CQ7 (labels stripped on save) | 48 | 1 error, 0 formula warnings | 49 errors |
+| pre-SME 5.2.CQ7 (ARIA-remediated) | 48 | 1 error, 0 formula warnings | 49 errors |
 | synced 5.2.CQ7 (Expression Builder) | 0 | 0 errors, 11 warnings | 0 errors, 11 warnings |
 
 The ARIA-remediated file passed and the correct file was flagged. Now:
 
-1. **`role=` / `aria-*` anywhere in Format B content is an ERROR** — it will not
-   survive the save, so a green validator on an ARIA fix is a false green. (This
-   validator only reads question JSON; s1b's ARIA rule for directly-served
-   artefacts is untouched.)
+1. **`role=` / `aria-*` in Format B content is a WARNING** pointing at the
+   Expression Builder. It was an ERROR from Aug 10 on the grounds that the save
+   discarded it; that was corrected on 2026-08-12 — QB stores it, so the finding
+   is a note about *sufficiency* (ARIA did not make 5.2.CQ9's value announce,
+   2026-08-06), not about persistence. `aria-describedby` on an `<img>` is QB's own
+   long-description feature and is exempt. (This validator only reads question
+   JSON; s1b's ARIA rule for directly-served artefacts is untouched.)
 2. **A `<code>` formula with screen-reader-hostile symbols as literal text is a
    WARNING** pointing at the Expression Builder, not at `aria-label`.
 3. **MIXED PIPELINE is an ERROR** — some formulas in a card as `@Expression[N]`
@@ -270,10 +299,11 @@ The ARIA-remediated file passed and the correct file was flagged. Now:
    nothing caught it before.
 
 **Sweep the bank when adopting this.** In BEG4 Chapter 5 alone, 11 of 48 files
-flip to errors, and 5.3.RD1, 5.3.RD2 and 5.3.RD3 went from a **clean 0-error
-validation** to 92, 48 and 44 errors: finished-looking questions carrying 184
-dead ARIA attributes between them. A file that validated clean under the old
-rule is not evidence of anything.
+flip, and 5.3.RD1, 5.3.RD2 and 5.3.RD3 went from a **clean 0-error validation** to
+92, 48 and 44 findings: finished-looking questions carrying 184 ARIA attributes
+between them where the maths should have gone through the Builder. (Those counts
+were measured while ARIA was an error; they land as warnings now.) A file that
+validated clean under the old rule is not evidence of anything.
 
 ---
 
@@ -281,7 +311,7 @@ rule is not evidence of anything.
 
 Source: converting the Function Finder and the 128 Other Technologies widgets.
 These are **not** QB-saved content -- they are HTML served as-is -- so s1a's
-constraint is inverted and both tools are available.
+Expression-Builder-first rule does not bind here, and the labels do the whole job.
 
 **Use MathML, because the platform already does.** BEG 4e 5.2.CQ9 carries 103
 `<math>` elements and no TeX, so MathML is the house pattern, not a new one.
@@ -306,7 +336,8 @@ So for anything served directly:
 1. Convert the maths to MathML (`stat-tools/automation/tex_to_mathml.py`).
 2. Add `role="img"` + `aria-label` to every `<math>`
    (`label_math.py`, wording generated by `mathml_speech.py` from s1's lookup
-   table). Nothing strips ARIA here, so it survives.
+   table). Here the label is the only thing that will speak the expression --
+   as noted just above, MathJax is not loaded to do it.
 3. Leave `<code>` / `.mono` / `.kbd` / `<b>` alone -- keystrokes and control
    names. `SUM(C1*C2)` typeset as maths reads back as "SUM of C sub 1 times C
    sub 2": a correct description of a product and a useless instruction. Those
@@ -421,8 +452,10 @@ Affected names are every run-together TI function: `poissoncdf`, `poissonpdf`,
 
 **Fix:** route the whole command through the **Expression Builder** so the
 `mathml` carries the spoken form, exactly as §1a requires for any other
-mathematical string. Do **not** reach for `aria-label` -- QB strips `role` and
-`aria-*` on save (§1a), so a name applied that way ships silently missing. Where
+mathematical string. Do **not** reach for `aria-label` instead -- QB does store it
+(§1a), but a hand-written label is the route Elite tested on 5.2.CQ9 and rejected
+on 2026-08-06 in favour of the Builder, whose speech string is generated rather
+than typed. Where
 a function name must remain literal text in a `<code>` element, give the full
 term in the surrounding prose on first use ("the Poisson CDF, `poissoncdf(`")
 so the expansion is heard at least once.
@@ -484,11 +517,14 @@ lookup_sentence(3, "0.40", "0.9130", row_name="x", col_name="p",
 
 ### Real text, not `aria-label` -- this is the whole design
 
-QB's content filter **strips `role` and `aria-*` on SAVE** while `style`
-survives (section 1: 48 labels in, 0 stored). An `aria-label` on the cell would
-disappear the first time anyone edited the question in QB without reloading from
-the repo, and the defect would come back silently -- worse than never fixing it,
-because the validator would still show green. Text nodes cannot be stripped.
+This is **not** a persistence argument. QB stores `role` and `aria-*` verbatim
+(verified 2026-08-12; section 1a) -- an earlier version of this paragraph claimed
+otherwise and was wrong. It is an *outcome* argument: Elite tested 5.2.CQ9 **with**
+24 aria-labels in place and reported on 2026-08-06 that "the highlighted value is
+still not being announced as highlighted by the screen reader". A label on the cell
+did not produce the announcement. A real sentence in the same field does, on every
+reader and in every reading mode, and Elite approved that shape -- real text plus
+`<mark>` -- on 2026-08-09.
 
 **With styles disabled the sentence becomes visible** -- one of the two required
 test modes for tutor fields (section 6). That is deliberate, not a defect: it is
@@ -512,8 +548,8 @@ both are possible.
 
 ### `<mark>` on the cell as well (PROVISIONAL, Aug 7 2026)
 
-The `sr_only` prefix above is what carries the announcement, because text cannot
-be stripped. Where the cell is addressable, **also** wrap its payload in `<mark>`
+The `sr_only` prefix above is what carries the announcement, because every reader
+speaks it. Where the cell is addressable, **also** wrap its payload in `<mark>`
 so the highlight has real semantics and not only a description of itself:
 
 ```html
@@ -529,8 +565,8 @@ not the eye. Support, on **default** settings (Faulkner/TPGi AT matrix):
 | `<mark>` | voice change + "mark / end mark" | "highlighted" | nothing | nothing | nothing |
 | CSS `background` | nothing | nothing | nothing | nothing | nothing |
 
-**Use the element, never `role="mark"`** -- the role is stripped on save
-(section 1a), the element is not markup QB's filter targets.
+**Use the element, never `role="mark"`** -- the element is what the AT matrix above
+was measured against; a role is not. (QB stores either; section 1a.)
 
 Two open items before this becomes binding:
 

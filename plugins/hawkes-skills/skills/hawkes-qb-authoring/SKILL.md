@@ -269,6 +269,137 @@ For deeper authoring conventions (tutor field headers, per-distractor
 EE/SEE/GEE wording, data-table HTML, FR prefix/suffix rules) read the bundled
 references rather than reconstructing them from memory — see below.
 
+*Authoring: build to these. `validate_format_b.py` does not yet check most of
+them, so a clean validator run is not evidence that they were followed.*
+
+## ★ LaTeX & Expression Builder conventions (Hawkes wiki, read 2026-08-12) ★
+
+Sources, in precedence order. Where they disagree, the newer page wins:
+
+1. [Question Builder - Math Formatting Tips](https://wiki.hawkeslearning.com/content/Question_Builder_-_Math_Formatting_Tips) — 3 Jul 2024. **Authoritative.**
+2. [LaTeX Examples](https://wiki.hawkeslearning.com/content/LaTeX_Examples) — layout patterns.
+3. [QB General LaTeX Accessibility Guidelines](https://wiki.hawkeslearning.com/content/QB_General_LaTeX_Accessibility_Guidelines) — 17 Dec 2020.
+4. [Question Builder - Standards](https://wiki.hawkeslearning.com/content/Question_Builder_-_Standards) — **carries a "wildly outdated" banner. Do not cite it against a newer page.**
+
+### What goes through the Expression Builder
+
+- Numerical variables and bare numbers go through the Builder whether or not they
+  are part of an expression.
+- **EXCEPTION — ordinals do not.** 1st, 2nd, 3rd, 35th stay in plain text with an
+  HTML superscript: `35<sup>th</sup>`, `Find the <var>n</var><sup>th</sup> term`.
+  *(SME-confirmed 2026-08-12. The outdated Standards page says the opposite and
+  files ordinals under "Cardinal Numbers" — ignore it.)*
+- A variable **by itself** uses `<var>`, not the Builder: `Solve for <var>x</var>`.
+- Text variables are inserted as variables, not through the Builder.
+- Whole-word units are not built; abbreviated units are.
+- Inline LaTeX in the Variable table but outside the Builder is banned — it breaks
+  Student Portal and Export display.
+
+### Macros — correct vs wrong
+
+| | Correct | Wrong |
+|---|---|---|
+| Display fraction | `\dfrac{}{}` | `\frac`; `\large` `\Large` `\LARGE` `\huge` to resize |
+| Fractional **exponent** | `\frac{}{}` — always, even if the book sets it horizontally | `\dfrac` inside an exponent |
+| Sub/superscript > 1 char | `x^{10}` | `x^10` |
+| Multiplication dot | `\cdot` | a typed `·` |
+| Composition | `\circ` | — |
+| Prime / double / triple | `^{\prime}` `^{″}` `^{‴}` (real characters) | `\prime\prime`, apostrophes |
+| Percent | `\percent` or `\mmlToken{mo}{%}` | `\%` — marks up `<mi>`, must be `<mo>` |
+| Dollar | `\unit{$}\invistimes` — omit `\invistimes` when it prefixes the answer box | `\$` — makes it `<mi>`, loses the class |
+| Degrees of freedom | `\miitalic{df}` | plain `df` |
+| Baseline ellipsis | `\horellipsis` | a typed `...` |
+| Midline ellipsis | `\cdots` | a typed `...` |
+| Infinity | `\infty` — required for accessibility | the character `∞` |
+| Degrees | `^\unit{°}`; `\unitapplication\unit{℉}` / `\unit{℃}` | — |
+| Commas in numbers | `1{,}234{,}567` | `1,234,567` — splits into five parts and is read aloud wrongly |
+| Multi-char identifier | `\mmlToken{mi}{hello}` | a bare word — announced letter by letter |
+| Plain text in an expression | `\text{hello}` | bare text |
+| Triangle vs delta | `\triangle` names triangles; `\delta` is the Greek letter | interchanging them |
+| **Work notes** | `\worknote{…}` | `\color{teal}` — works in Student Portal but **errors in the database testing tool** |
+| Stacked expressions | `\underline` | `\hline` — presentational only |
+| Piecewise functions | `\cases{…}` | ad-hoc arrays |
+
+### Units
+
+`5\unitapplication\unit{cm}` — `\unitapplication` always precedes a `\unit` that
+follows a number, giving the invisible times and buffer space. Compound units mark
+each part: `5\unitapplication\dfrac{\unit{kg}}{\unit{s}}`,
+`5\unitapplication\unit{J}\cdot\unit{kg}`, `5\unitapplication\unit{ft}/\unit{s}`.
+**Omit `\unitapplication` when the unit is the suffix for the answer box.**
+
+### Spaces, parentheses, punctuation
+
+- Spaces inside an expression: `\,` thin, `\;` medium, `\:` thick — use `\:` for a
+  single space. `\!` (negative) generally never.
+- **Parentheses AROUND an expression are typed as text**, not built. Exception: a
+  fraction, where they must be built so they scale.
+- **Parentheses INSIDE an expression** use `\left(` `\right)` — same for brackets
+  and braces.
+- Punctuation after an expression stays **outside** it.
+- A colon used mathematically (a ratio) goes **inside** the expression. If it is
+  ambiguous, include it.
+
+### The invisible-operator macros
+
+`\funcapp`, `\invistimes` and `\invisadd` were **intentionally not adopted for use
+in Expression Builder expressions as a wide standard** — to align with code-based
+questions, with expressions typed into answer boxes, and with pre-existing QB
+questions. They must also never appear in a prefix or suffix whose intended target
+is the answer box itself.
+
+### Answer text — approved acronyms
+
+**DNE** (Does Not Exist), **NP** (Not Possible), **NS** (No Solution — consider ∅
+instead or as well), **IS** / **IMS** (Infinitely Many Solutions — consider ℝ or
+(−∞,∞)), **NA** (Not Applicable). Abbreviations only if necessary, acronyms
+preferred: **Und** (Undefined), **Inf**. Defined **without** `\text{}`.
+
+Banned: `None` and `All` (both evaluate as Unsimplified unless entered exactly),
+actual words, and any acronym with a repeated letter (SOS, NaN, LOL).
+
+### Answer blanks — the "(blank)" marker
+
+```
+in an expression:  \hspace{4px}\rule{60px}{2px}\hspace{4px}\class{d-none sr-only}{\text{blank}}
+in HTML:           <span class="HTML-Blank"><span aria-hidden="true">_________</span><span class="sr-only">(blank)</span></span>
+in MathML:         <mrow><mtext style="font-size: 0;">(blank)</mtext><mspace role="math" depth="1px" width="65px" style="background: black;" /></mrow>
+```
+
+### Accessibility structure
+
+- Never use white-space to fake a character or a relationship (spoofed greatest
+  integer, fake fractions, arrow diagrams). Text-to-speech reports none of it.
+- Do not nest alignment environments for presentation; keep columns few and
+  meaningful; **do not use one environment to display multiple equations** — split
+  into distinct expressions. *(This is the source behind the one-continuous-
+  calculation rule.)*
+- Multiline super/subscripts only break if the argument of `^` or `_` is a
+  `\class` command.
+
+### Operational
+
+- **Do not edit questions in Firefox.** It is the documented cause of stray `?`
+  characters that appear on the student side but not in the editor or preview. The
+  reliable repair is to delete and rewrite the neighbouring expression.
+- STAT products use "**decimal places**" in rounding instructions (algebra and VLM
+  use "nearest hundredth").
+- Credit is **0% or 100%** — no partial credit.
+- Multiple answer boxes in a free-response question: **order locked**, unless the
+  order genuinely does not matter.
+
+### Not yet adopted — awaiting SME
+
+Three items from the 2026-08-12 SME review are **not** in force, because they are
+not on any wiki page or they conflict with an existing rule. Do not enforce them:
+
+- negative-value display ("plus sign and the absolute value")
+- suppressing an exponent or coefficient of 1 in display
+- the suffix spacer: our `&nbsp;&nbsp;` rule vs the wiki's single space with `%`
+  and `$` as exceptions
+
+---
+
 ## Tutor field headers (hint / solution / GEE)
 
 Every tutor field (hint, solution, step-level GEE) opens with a header that is
