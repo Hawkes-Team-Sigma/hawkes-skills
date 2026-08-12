@@ -187,13 +187,14 @@ Both BEG chapters checked (6.2 Standard Normal, 5.1 Discrete Random Variables) u
 
 **Chrome carries the family colour; figures do not.** This split is the whole rule. The header bar, active buttons and slider accents identify which of the three tool families a widget belongs to. The curve and its shading are *data*, and follow the textbook figure regardless of family.
 
-- **Header bar / active controls / slider accent:** the family colour — Interactives `#922E27`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title.
+- **Header bar / active controls / slider accent:** the family colour — Interactives `#0E7C90`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title. White on `#0E7C90` is 4.88:1 (passes AA for normal text). Do NOT lighten this teal further — `#0f8ea6` and anything above it drops below 4.5:1 and fails.
 - **Body / prompt / figure labels:** Georgia serif.
 - **Controls / buttons / title:** system sans.
-- **Curve & data figures — do NOT retheme:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target. It stays blue-and-red even though the Interactives chrome is red — a student comparing widget to textbook must see the same figure.)
-- Accent-dark for emphasis text / result value: the family's deep shade, Interactives `#6E211C`. Neutral line/border: `#dfe2e6`. Page bg `#eef0ea`, card bg `#fff`.
+- **Curve & data figures — do NOT retheme:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target. It stays blue-and-red regardless of the Interactives chrome — a student comparing widget to textbook must see the same figure. The teal chrome is a deliberate non-match: red now appears only in the figure, where it means *target region*, instead of competing with a red header.)
+- Accent-dark for emphasis text / result value: the family's deep shade, Interactives `#0A5C6C`. Neutral line/border: `#dfe2e6`. Page bg `#eef0ea`, card bg `#fff`.
+- **Base colour fills, deep shade letters.** Use the chrome colour (`#0E7C90`) for header bars, active buttons, slider `accent-color` and other *fills*; use the deep shade (`#0A5C6C`) whenever the family colour is *text* on a light background. Base teal as text is 4.88:1 on white but only 4.25:1 on the page bg `#eef0ea` — it fails AA there. The deep shade is 7.61:1 on white and 6.63:1 on the page bg, so it is always safe.
 
-The older `Example_6.1.1_explorer.html` uses the coral `#d65f6e` skeleton-default header; the palette above is the verified current standard — prefer it for new builds unless a chapter specifies otherwise.
+Older explorers may still carry the retired chrome — the coral `#d65f6e` skeleton default (`Example_6.1.1_explorer.html`) or the brick red `#922E27`. Both are superseded by the teal above; repaint on next touch.
 
 ### Family colours
 
@@ -201,7 +202,7 @@ The older `Example_6.1.1_explorer.html` uses the coral `#d65f6e` skeleton-defaul
 |---|---|---|---|
 | Check Your Understanding | `#125A9B` | `#0E4478` | CYU MC widgets |
 | Other Technologies | `#3A7664` | `#1F4A3C` | the nine-tool tab widget |
-| Interactives | `#922E27` | `#6E211C` | explorers |
+| Interactives | `#0E7C90` | `#0A5C6C` | explorers |
 
 Two colours are never repainted to a family colour: **CYU correct/incorrect feedback** (green/red — they mean right and wrong) and **technology vendor swatches** on Other Technologies cards (Excel green, Hawkes red, Desmos blue — they identify the tool).
 
