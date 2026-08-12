@@ -96,8 +96,8 @@ call over the API.
 
 3. **Review each question.** For every question (0-based index), resolve iteration-1
    values and evaluate all three checklists:
-   - `copy_all` — 22 items (idx 0–21)
-   - `qb_all` — 15 items (idx 0–14)
+   - `copy_all` — 25 items (idx 0–24)
+   - `qb_all` — 19 items (idx 0–18)
    - `sme_all` — 19 items (idx 0–18) — also apply the **Chapter Content-Validity Layer**
      here; a variable-type / model mismatch for the chapter is an SME `fail`
    For each item produce `{idx, status (pass|fail|na), note}`. Quote exact text for

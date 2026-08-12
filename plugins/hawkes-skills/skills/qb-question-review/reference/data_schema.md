@@ -73,7 +73,7 @@ question you reviewed.
 
 ### aiResults rules
 - Keys are exactly `copy_all`, `qb_all`, `sme_all`.
-- `items` length must match the checklist: **copy = 22, qb = 15, sme = 19**, with
+- `items` length must match the checklist: **copy = 25, qb = 19, sme = 19**, with
   `idx` running 0..N-1 in the order listed in `review_rubric.md`. The app maps each
   `idx` to that flat position, so order and count must be exact.
 - `status` ∈ `pass | fail | na`. (`flag` is used at the verdict level, not per item.)

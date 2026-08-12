@@ -68,11 +68,11 @@ format, never cross-iteration content correctness.
 
 Four conventions the QB editors were correcting by hand. They are enforced on the
 build side by `validate_format_b.py`, but questions authored before 2026-07-31
-predate that check — so review is where they surface. **No new checklist items:
-each rule is carried by an existing one** (the item counts are fixed by the app's
-CL definition and by `ROLE_ITEM_COUNTS` in `scripts/build_report.py`).
+predate that check — so review is where they surface. Each rule is carried by a checklist item; the mapping below is authoritative.
+Counts are **25 / 19 / 19** (changed from 22/15/19 on 2026-08-12) and are fixed by
+the app's CL definition and by `ROLE_ITEM_COUNTS` in `scripts/build_report.py`.
 
-### 1. Real list markup → `copy_all` item 15
+### 1. Real list markup → `copy_all` item 16
 
 Numbered/sequenced lists use `<ol><li>…</li></ol>`; bullet lists use
 `<ul><li>…</li></ul>`. **FAIL** any field — stem, header, hint, solution, GEE, EE,
@@ -85,7 +85,7 @@ or a variable column feeding one — that fakes a list with:
 Two or more such markers in list position = a fake list. A bullet character used
 as **inline punctuation** inside one line is fine — do not flag it.
 
-### 2. Em-dash is set closed → `copy_all` item 15
+### 2. Em-dash is set closed → `copy_all` item 16
 
 No space and no `&nbsp;` on either side: `the net gain&mdash;the sum of each`, not
 `the net gain &mdash; the sum of each`. Applies to `&mdash;`, `&#8212;`,
@@ -99,7 +99,7 @@ Where an em-dash separates a **title** rather than setting off a parenthetical (
 table `<caption>` reading "Gold — Annual Return"), a closed dash reads cramped;
 the house preference is a colon. Note it, don't fail it.
 
-### 3. GEE header ends with `<br />&nbsp;` → `copy_all` item 10
+### 3. GEE header ends with `<br />&nbsp;` → `copy_all` item 9
 
 **This item was previously marked `na` as unverifiable whitespace. It is now
 checkable and active.** In the GEE, the restated question ends with
@@ -114,7 +114,7 @@ is a different, more serious defect, and it belongs to item 12 (blank/broken GEE
 Scope is the GEE. Hint and Solution headers are **not** subject to this — do not
 flag them.
 
-### 4. EE closing redirect sits on its own line → `copy_all` item 13
+### 4. EE closing redirect sits on its own line → `copy_all` item 12
 
 In a **per-distractor EE**, `"You may want to check your work and try again."` is
 preceded by the `<br />\n<br />\n` divider. **FAIL** when it runs on after the
@@ -128,7 +128,7 @@ this redirect) — so adding one to an MC GEE would break that rule instead.
 If the EE is *nothing but* the redirect, there is no preceding sentence to break
 from: mark pass.
 
-### 6. Data-table markup → `copy_all` item 15
+### 6. Data-table markup → `copy_all` item 17
 
 From the 3.1.CQ6 accessibility/QA review (Aug 2026), reversing an older rule.
 
@@ -140,7 +140,7 @@ From the 3.1.CQ6 accessibility/QA review (Aug 2026), reversing an older rule.
 - **`summary` must not duplicate the caption.** Identical text = FAIL; either give
   the summary context the caption lacks, or drop the attribute.
 
-### 7. Copy Data button placement → `copy_all` item 15
+### 7. Copy Data button placement → `copy_all` item 17
 
 - Right-aligned, in its own block directly after `</table>`, followed by `<br />`:
   `<div style="text-align:right"><button …>Copy Data</button></div>`
@@ -149,7 +149,7 @@ From the 3.1.CQ6 accessibility/QA review (Aug 2026), reversing an older rule.
   `data-clipboard-source` — but not the button. A Copy Data button in `hint`,
   `solution`, `stepByStep` or any `explainError` is **FAIL**.
 
-### 8. Blank line between the question text and the table → `copy_all` item 10
+### 8. Blank line between the question text and the table → `copy_all` item 9
 
 In a tutor, the restated question ends `<br />&nbsp;` before the `<table>`, matching
 the spacing in the stem. Without it the tutor renders tighter than the question and
@@ -158,16 +158,16 @@ the two look different side by side.
 Do **not** use `<br />\n<br />` here — in a tutor that is the Header/Body divider and
 would push the table into the body.
 
-### 9. Refer back with "part", not "step" → `copy_all` item 15
+### 9. Refer back with "part", not "step" → `copy_all` item 20
 
 "Based on your answers in **Part 1**", never "Step 1". QB labels the steps itself.
 
-### 10. Real-time data: source cited once → `copy_all` item 15
+### 10. Real-time data: source cited once → `copy_all` item 20
 
 The `<small><em>Source: …</em></small>` line belongs in the question statement /
 `questionHeader` only — not repeated in hint, solution, or explain-errors.
 
-### 11. Screen-reader labelling → the Expression Builder, NOT ARIA → `copy_all` item 15
+### 11. Screen-reader labelling → the Expression Builder, NOT ARIA → `copy_all` item 20
 
 > **Corrected 2026-08-12.** The reason previously given here — "QB strips
 > role/aria-* on save" — is **false**. Verified directly: an `aria-label` typed
@@ -210,7 +210,7 @@ asked for. The fix is to route the content through the Expression Builder.
   Function Finder, Other-Technologies widgets) — those never pass through QB.
   See §1b. Do not raise this finding against them.
 
-### 11a. Every mathematical string goes through the Expression Builder → `copy_all` item 15
+### 11a. Every mathematical string goes through the Expression Builder → `copy_all` item 18
 
 §1a. Not just the numbers — the whole command, formula or function call, function
 name and punctuation included, as `expressions[]` with **both** `value` (LaTeX)
@@ -237,7 +237,7 @@ binomial, t, chi-square), whose ~570 numeric cells and ~190 numeric headers stay
 plain by design. A question's own small **data table** is the opposite: its values
 ARE content and must be wrapped (§11b).
 
-### 11b. Data-table values and furniture → `copy_all` item 15
+### 11b. Data-table values and furniture → `copy_all` item 18
 
 Distinguish the two table kinds before raising anything:
 
@@ -284,7 +284,7 @@ Watch for the retired workaround: a `<br /><br />` inserted *between* two stacke
 expression divs. That was the old §5b S1 fix and it treats the symptom. The
 correct repair is to merge the two into one `\eqalign`.
 
-### 11c-0. A variable REFERENCE typeset as literal words → `copy_all` item 15
+### 11c-0. A variable REFERENCE typeset as literal words → `copy_all` item 18
 ### (QB editors, 2026-08-11) — **the highest-value check in this section**
 
 A formula converted by *selecting literal text and typesetting it* keeps no chip.
@@ -311,7 +311,7 @@ is why it survived review in 5.3.TB7-10 and TB11-12: six occurrences each.
 preview pane shows it as the literal text `@Variable.VAR[B]` — that is **normal**
 and does not mean it is broken. Judge by whether it is a chip, not by the preview.
 
-### 11c-iii. Baked variable-column cells use inline `<math>` → `copy_all` item 15
+### 11c-iii. Baked variable-column cells use inline `<math>` → `copy_all` item 18
 ### (QB editors, 2026-08-11)
 
 The **Table tab** of a 9-tool block is injected from a variable column
@@ -335,7 +335,7 @@ is one merged expression, not a bare symbol beside a marked-up number.
 **Also check:** punctuation captured inside a numeric element — `<mn>2,</mn>` —
 which a reader announces as part of the number. Number inside, comma outside.
 
-### 11c-iv. Numeric variables used raw in tutor prose → `copy_all` item 15
+### 11c-iv. Numeric variables used raw in tutor prose → `copy_all` item 18
 
 A column holding only numbers, referenced bare in a tutor field
 (`<span style="color:#1e7e34">@Variable.VAR[D]</span>`), is the Variable-Manager
@@ -345,7 +345,7 @@ shortcut. **Numbers go through the Expression Builder.** Give it an
 Columns holding **markup** — the baked table panel above — are injections, not
 values, and are correctly left as `@Variable`.
 
-### 11c-ii. Spacing around a `<div>` → `copy_all` item 15
+### 11c-ii. Spacing around a `<div>` → `copy_all` item 20
 ### (QB editors, 2026-08-11)
 
 **Two `<br />` tags are not used for spacing around a `<div>`.** A `<div>` is
@@ -400,7 +400,7 @@ Read the split, don't trust the markup. Three cases:
 **FAIL** when the Header is not "You were asked to …" + the full restatement, or
 when a sentence is split across the divider.
 
-### 11e. A lowercase variable must not open a sentence → `copy_all` item 15
+### 11e. A lowercase variable must not open a sentence → `copy_all` item 20
 
 A variable column holding lowercase noun phrases ("pea plants", "fruit flies")
 reads correctly mid-sentence but renders lowercase when a tutor field drops the
@@ -409,7 +409,7 @@ restoring the lead-in ("In a genetics cross, …"), not by capitalising the data
 capitalising breaks the stem's mid-sentence use. Check every iteration: this can
 look fine in iteration 1 and wrong in the other fourteen.
 
-### 11e-i. `<var>`, never `<em>`, for single characters → `copy_all` item 15
+### 11e-i. `<var>`, never `<em>`, for single characters → `copy_all` item 20
 ### (QB editors, 2026-08-11)
 
 Every standalone single-character variable is `<var>x</var>`, `<var>n</var>`,
@@ -427,7 +427,7 @@ Expression Builder (§1a) and is not text at all; inside MathML it is `<mi>` and
 Do not cite `<var>` as a screen-reader fix — it has no ARIA mapping and NVDA
 announces nothing extra. It is a house semantics and consistency rule.
 
-### 11e-ii. Function names must be spoken in full → `copy_all` item 15
+### 11e-ii. Function names must be spoken in full → `copy_all` item 20
 ### (QB editors, 2026-08-11)
 
 A run-together calculator function name gets segmented by the screen reader on the
@@ -444,7 +444,7 @@ the announcement: Elite tested 5.2.CQ9 with aria-labels in place and still
 reported the value was not announced (2026-08-06). Where the name must stay
 literal in `<code>`, the surrounding prose gives the full term on first use.
 
-### 11f. Bold → `copy_all` item 15
+### 11f. Bold → `copy_all` item 20
 
 Strip bold from mathematical content — `<b>@Expression[3]</b>`,
 `<strong>@Variable.V[A]</strong>`. Expression Builder content is already visually
@@ -474,7 +474,7 @@ emphasis on a value.
 Now machine-checked (`BOLD_MATH` in `validate_format_b.py`) — it had lived in
 this rubric only, and nothing had ever enforced it.
 
-### 11g. Technology link topic must match the function → `copy_all` item 15
+### 11g. Technology link topic must match the function → `copy_all` item 20
 
 The hint's technology link carries a `topic=` filter. A **cdf** question must not
 link the **pdf** finder or vice versa — it sends the student to the wrong
@@ -500,7 +500,7 @@ the student sees `@Variable.VAR[B]%`.
 Found 181 times in Chapters 5–6 after the first accessibility pass had been
 declared finished.
 
-### 11i. An equation belongs INSIDE the expression → `copy_all` item 15
+### 11i. An equation belongs INSIDE the expression → `copy_all` item 18
 
 Same rule, different shape: `z = @Expression[3]` is a symbol and a relation in
 raw text with a reference beside it. **FAIL.** One expression instead:
@@ -545,7 +545,7 @@ were never read. **A clean error count is not a pass.** Warnings that name a
 specific missing artefact — a technology link, a caption, a text-box size — are
 defects with a definite fix, and should be treated as findings.
 
-### 12. QB answer settings → `qb_all` item 11
+### 12. QB answer settings → `qb_all` items 11–15 (one per setting)
 
 **These four are platform settings, not markup.** They are carried by `qb_all`
 item 11 — the only item in the Platform Settings group that is not the QB Tracker
@@ -807,93 +807,88 @@ unclear") are not allowed. Either cite the exact offending text or pass.
 
 ---
 
-## ROLE 1 — `copy_all` · Copy / Tutor / Pedagogy  (22 items, idx 0–21)
+## ROLE 1 — `copy_all` · Copy / Tutor / Pedagogy  (25 items, idx 0–24)
 
 Group A — Question Wording & Directions
 - 0  Directions are clear, concise, and complete.
 - 1  Required phrases included when applicable (e.g. "Select all answers that apply").
-- 2  Rounding instructions written as part of the directions, not in parentheses.
-      **And stated once.** Do not repeat a specific rounding instruction in the
-      Tutor Header or Tutor Body when the required number of decimal places is
-      already given in the Question or the Tutor Header (QB editors,
-      2026-08-11). The student can see it; the second and third copies are noise,
-      and they drift — `metadata.DecimalAccuracy` gets changed and a stale "round
-      to two decimal places" is left contradicting the stem. A step that rounds
-      to something genuinely *different* from the stem states that once, at that
-      step; that is an instruction, not a repeat.
+- 2  Rounding written as part of the directions, not in parentheses, **and stated once**.
 - 3  No forbidden wording — uses "write" not "enter".
-- 4  No full-word answers (e.g. None, All, Undefined).
+- 4  No full-word answers. Approved acronyms DNE / NP / NS / IS / IMS / NA; approved
+     abbreviations Und / Inf. Banned: None, All, actual words, repeated-letter acronyms.
 - 5  No repeated-letter abbreviations.
 - 6  Statistical context clearly described (population, sample, variable of interest).
 
 Group B — Tutor Headers & Consistency
 - 7  All tutor components use the same header.
-- 8  Header correctly restates the question using the scenario language.
-- 9  "You were asked to…" used when possible.
-- 10 GEE header ends with `<br />&nbsp;` before the Header/Body divider — **now an
-     ACTIVE check** (was `na` as unverifiable whitespace; the house form is concrete,
-     see House Formatting Standards §3). `na` only if the GEE has no divider at all.
-- 11 Solution/Hint body uses "we" not "you" (EEs correctly use "you").
+- 8  Header restates the question in the scenario language, opening "You were asked to…".
+     Carries §11d — the v4.18 Header/Body split is authoritative. *(Merged from the old
+     items 8 and 9, which checked the same thing — SME, 2026-08-12.)*
+- 9  GEE header ends with `<br />&nbsp;` before the divider (§3, §8).
+- 10 Solution/Hint body uses "we" not "you" (EEs correctly use "you").
 
-Group C — Explain Errors (Language & Structure)  ← apply the NEW EE/GEE wording rule
-- 12 A General Explain Error exists and is non-blank (FR: numbered body; MC: any text ok).
-- 13 Explain Errors follow the approved format and tone. **Per-answer EE:** opens
-     "Remember that…", closes "You may want to check your work and try again."
-     **GEE:** opens "You may have made a mistake in one of the following:" — do NOT
-     require "Remember that…" of a GEE. Flag either for the banned "answer you
-     submitted is incorrect" / "It appears you" phrasing. **Also flag a per-distractor EE whose closing
-     redirect does not sit on its own line after `<br />\n<br />\n`** — House Formatting
-     Standards §4. GEE exempt.
-- 14 Step-list format uses "-ing" verbs when appropriate.
-- 15 Punctuation and spacing are consistent (only flag a clear inconsistency within the
-     same component). **Two house standards are hard fails here regardless of internal
-     consistency** — House Formatting Standards §1 (real `<ol>`/`<ul>` markup, never
-     `&bull;` or a `<br />`-separated pseudo-list) and §2 (em-dash set closed, no space
-     either side).
-- 16 Feedback is clear, specific, and non-misleading.
-- 17 EE feedback does not contradict / restate solution language that could itself lead a
-     student to the penalized wrong answer.
+Group C — Explain Errors (Language & Structure)
+- 11 A General Explain Error exists and is non-blank.
+- 12 EEs follow the approved format and tone. Per-answer EE opens "Remember that…";
+     a GEE opens "You may have made a mistake in one of the following:" and must NOT be
+     failed for lacking "Remember that…". Carries §4 (redirect on its own line).
+- 13 Step-list format uses "-ing" verbs when appropriate.
+- 14 Feedback is clear, specific, and non-misleading.
+- 15 EE feedback does not contradict / restate solution language.
 
-Group D — Hint vs Step-by-Step
-- 18 Only one of Hint OR Step-by-Step is present.
-- 19 Step-by-Step has at least two steps if used.
-- 20 Final SBS step gives the answer.
-- 21 Earlier SBS steps do not reveal the final answer.
+Group D — House Formatting Standards  *(the old single "punctuation and spacing" row,
+split five ways on the SME's recommendation, 2026-08-12)*
+- 16 Real list markup and closed em-dashes (§1, §2).
+- 17 Data tables and Copy Data button placement (§6, §7).
+- 18 Everything mathematical goes through the Expression Builder (§11a, §11b, §11c-0,
+     §11c-iii, §11c-iv, §11i). **Exception: ordinals stay plain text with `<sup>`.**
+- 19 LaTeX macro conventions — the Hawkes wiki page.
+- 20 Semantics, spacing and screen-reader (§11c-ii, §11e, §11e-i, §11e-ii, §11f, §11g,
+     §9, §10, the "(blank)" marker, and ARIA as a note).
 
-## ROLE 2 — `qb_all` · QB / Platform / Technical  (15 items, idx 0–14)
+Group E — Hint vs Step-by-Step
+- 21 Only one of Hint OR Step-by-Step is present.
+- 22 Step-by-Step has at least two steps if used.
+- 23 Final SBS step gives the answer.
+- 24 Earlier SBS steps do not reveal the final answer.
+
+## ROLE 2 — `qb_all` · QB / Platform / Technical  (19 items, idx 0–18)
 
 Group A — Answer Setup
 - 0  MC: exactly one answer marked correct (100%).
-- 1  MC: all wrong choices are plausible distractors (real misconceptions).
+- 1  MC: all wrong choices are plausible distractors.
 - 2  MC: no answer choices blank or duplicated.
 - 3  MC: each wrong choice has a per-answer EE.
-- 4  FR: ≥1 100%-credit answer; all others 0% with per-answer EE.
+- 4  FR: ≥1 100%-credit answer; others 0% with per-answer EE. Several at 100% is the
+     multi-technology tolerance pattern. Credit is 0% or 100%, never partial.
 
 Group B — Expression Builder & Formatting
 - 5  Numbers with 5+ digits include commas entered as {,}.
-- 6  Statistical values use consistent formatting (only flag the SAME value type in two
-     different formats). **Also carries House Formatting Standards §5** —
-     mathematical signs set as notation, not typed into prose. Report as a `note`;
-     technology-block content is exempt.
-- 7  Units/labels present where required (only flag a value clearly missing a unit that is
-     absent from the whole question).
+- 6  Consistent formatting, plus §11c (`\left( \right)`), §11c-i (`\eqalign`),
+     §11h (`\percent`, unit inside the expression) and §11k (references resolve).
+     Carries §5 as a note; technology cards exempt per §11j.
+- 7  Units/labels present where required.
 
 Group C — Iteration Table (Technical Match)
-- 8  QB iteration table matches the source exactly, no blank rows — **`na`** (needs QB).
+- 8  QB iteration table matches the source exactly — **`na`** (needs QB).
 - 9  Text variables use correct tagging — **`na`** unless visibly broken.
-- 10 No overlap between correct-answer text and wrong-answer text in any iteration.
+- 10 No overlap between correct-answer and wrong-answer text in any iteration.
 
-Group D — Platform Settings
+Group D — Platform Settings  *(§12's four settings split out on the SME's
+recommendation, 2026-08-12 — they are independent pass/fail settings)*
 - 11 Correct evaluation type selected (MC or FR).
-- 12 QB Tracker updated with iteration count + proof/approval status — **`na`**.
+- 12 Text Box Size set, never Auto. **FR steps only.** Readable since v4.18.
+- 13 Answer order locked when several boxes form one answer — **the only §12 item
+     that is still `na`**, since it needs the QB editor.
+- 14 Suffix spacer between boxes that would render flush.
+- 15 `ShowPreviousStepAnswer` true where a part uses an earlier part's answer.
+- 16 QB Tracker updated with iteration count + proof status — **`na`**.
 
 Group E — Images & Graphs
-- 13 Alt-text present and under 125 chars when required (check `visuals.ariaLabel`; `na`
-     if no visuals data).
-- 14 Graphs/tables accurately reflect the scenario — only flag if visibly wrong/missing;
-     otherwise `na` (cannot verify rendering from text).
+- 17 Alt-text present and under 125 chars when required.
+- 18 Graphs/tables accurately reflect the scenario.
 
-## ROLE 3 — `sme_all` · SME / Stats Integrity  (19 items, idx 0–18)
+## ROLE 3 — `sme_all` · SME / Stats Integrity  (19 items, idx 0–18)  — unchanged
 
 Group A — Question & Scenario Logic
 - 0  Statistical scenario is realistic and clearly described.
@@ -926,7 +921,8 @@ Group D — Explain Errors (Conceptual Validity)  ← apply the NEW EE/GEE wordi
 
 Group E — Solution & Hint (Stats-Focused)
 - 16 Solution correctly applies statistical reasoning step by step.
-- 17 Statistical terminology used correctly (parameter vs statistic, etc.).
+- 17 Statistical terminology used correctly (parameter vs statistic, degrees of
+     freedom, etc.).
 - 18 Final conclusion stated clearly and matches the correct answer.
 
 **Wrong-answer TEXT is intentionally false** (it states the misconception) — never flag

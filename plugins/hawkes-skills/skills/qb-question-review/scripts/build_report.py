@@ -22,7 +22,7 @@ import argparse, json, os, sys
 VALID_STATUS = {"pass", "fail", "na", "flag"}
 VALID_VERDICT = {"pass", "fail", "flag"}
 # Number of checklist items per role — must match the CL definition in the app.
-ROLE_ITEM_COUNTS = {"copy_all": 22, "qb_all": 15, "sme_all": 19}
+ROLE_ITEM_COUNTS = {"copy_all": 25, "qb_all": 19, "sme_all": 19}
 
 
 def warn(msg):
