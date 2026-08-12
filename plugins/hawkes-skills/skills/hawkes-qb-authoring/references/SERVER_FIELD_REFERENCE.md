@@ -34,11 +34,11 @@ The writer had only `Small` measured. All three are now known:
 `Small = 100 × 30` matches the value the writer measured independently from a
 saved QB model dump, which is good evidence the other two rows are right.
 
-> **Open action:** writer v2.11.44's `TEXTBOX_SIZE_DIMS` still contains only
-> `Small`. Medium and Large fall back to the incoming dims, so an authored
-> `Medium` or `Large` renders at whatever size the box had before. Adding the two
-> rows above closes that. Until it ships, set Medium/Large by hand in the editor
-> after loading.
+> **Fixed in writer v2.11.45.** Through v2.11.44, `TEXTBOX_SIZE_DIMS` held only
+> `Small`; Medium and Large fell back to the incoming dims, so an authored
+> `Medium` or `Large` saved the right step-level `TextBoxSize` but rendered at
+> whatever size the box had before. v2.11.45 adds both rows. **On v2.11.44 or
+> older, set Medium/Large by hand in the editor after loading.**
 
 ---
 
