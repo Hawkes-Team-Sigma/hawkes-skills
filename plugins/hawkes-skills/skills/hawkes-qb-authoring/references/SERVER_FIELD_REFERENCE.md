@@ -209,9 +209,18 @@ empty. There is no such thing as a harmless empty block.
 1. Every `Variables[].Set` row has the same number of columns.
 2. Every `Expressions[].Index` is unique.
 3. At least one answer per step; at least one with `CreditPercentage: 100`.
-4. Exactly one correct answer carries `ShowAsCorrectAnswer: true` — additional
-   accepted forms keep it `false`. (Relevant to `hawkes-qb-tech-answers`, where
-   a by-hand and a technology answer both score 100: one shows, one doesn't.)
+4. **At least one** 100%-credit answer carries `ShowAsCorrectAnswer: true`.
+   Additional correct answers (alternate accepted forms) *may* keep it `false`
+   — that's permission, not a requirement. Relevant to
+   `hawkes-qb-tech-answers`, where a by-hand and a technology answer both score
+   100 and only one needs to be the one shown.
+
+   > Note the writer does **not** follow the "extras stay false" pattern for
+   > free response: v2.11.28 deliberately sets `ShowAsCorrectAnswer` on *every*
+   > correct FR answer, because the Hawkes UI reads `false` as "inherit the
+   > prefix from the previous answer" and that produced duplicated prefixes in
+   > multi-box steps. Both satisfy "at least one". Don't change the writer to
+   > match the doc's example.
 5. FR: every answer has ≥1 text box; every text box has `Value` and `Order`;
    `MathML` is required when `Evaluation` is `Math`.
 6. All values are case-sensitive. Copy them exactly.

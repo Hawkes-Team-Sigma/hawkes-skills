@@ -9,6 +9,8 @@ Catches the failure modes that cost the most time:
   - non-empty iterations[] (Format B should ship empty)
   - hint/solution/GEE bodies using <br /><br /> without the \\n separator
     (-> blank Header in the saved question, a silent failure)
+  - a step (or SBS sub-step) with no answers, no correct answer, or no correct
+    answer at 100 credit (-> the server rejects, or scores the step wrong)
 
 Exit code 0 = clean (warnings allowed), 1 = errors found.
 
@@ -75,6 +77,94 @@ def walk_for_separators(node, path, warnings):
             walk_for_separators(item, f"{path}[{i}]", warnings)
 
 
+def is_fr(step):
+    return str(step.get("answerType", "") or "").lower() in (
+        "freeresponse", "fr")
+
+
+def is_correct(ans, fr):
+    """Mirror the writer exactly. The two paths differ, and it matters.
+
+    MC  (writer: `!!qa.isCorrect`)      -> absent isCorrect means INCORRECT.
+    FR  (writer: `qa.isCorrect !== false`) -> absent isCorrect means CORRECT;
+        only an explicit false makes an FR answer wrong.
+
+    75 SBS sub-steps in the live BEG4 library rely on the FR behaviour, so a
+    validator that demanded an explicit isCorrect on FR would be wrong, not
+    strict.
+    """
+    if fr:
+        return ans.get("isCorrect") is not False
+    return bool(ans.get("isCorrect"))
+
+
+def effective_credit(ans, fr):
+    """Credit the writer will send: explicit `credit`, else derived."""
+    if ans.get("credit") is not None:
+        try:
+            return float(ans["credit"])
+        except (TypeError, ValueError):
+            return None
+    if fr:
+        return 0.0 if ans.get("isCorrect") is False else 100.0
+    return 100.0 if ans.get("isCorrect") else 0.0
+
+
+def check_answers(errors, warnings, label, step):
+    """Every step needs answers, a correct one, and a correct one worth 100.
+
+    Server rule (Hawkes bulk-upload reference 3.1.1/3.1.2): at least one answer,
+    and at least one correct answer at CreditPercentage 100. Format B has no
+    ShowAsCorrectAnswer -- the writer derives it, along with Correct and
+    CreditPercentage, from `isCorrect` + `credit`. So those two are what we can
+    check here.
+    """
+    answers = step.get("answers")
+    if not isinstance(answers, list) or not answers:
+        errors.append(f"{label}: no answers.")
+        return
+
+    fr = is_fr(step)
+    answers = [a for a in answers if isinstance(a, dict)]
+    correct = [a for a in answers if is_correct(a, fr)]
+
+    if not correct:
+        errors.append(
+            f"{label}: no correct answer. "
+            + ("Every FR answer is explicitly isCorrect: false."
+               if fr else
+               "No MC answer has isCorrect: true -- note MC needs it set "
+               "explicitly, unlike FR."))
+        return
+
+    if not any(effective_credit(a, fr) == 100.0 for a in correct):
+        errors.append(
+            f"{label}: {len(correct)} correct answer(s) but none at 100 credit. "
+            f"At least one must be worth 100.")
+
+    if not fr and len(correct) > 1:
+        warnings.append(
+            f"{label}: {len(correct)} correct MC answers -- v2.11.41+ saves "
+            f"this as Mode='Checkbox' (select all that apply). Fine if the "
+            f"question is select-all; check it isn't a stray isCorrect flag.")
+
+
+def check_all_steps(errors, warnings, data):
+    steps = data.get("steps")
+    if not isinstance(steps, list) or not steps:
+        errors.append("steps[] is missing or empty.")
+        return
+    for i, step in enumerate(steps):
+        if not isinstance(step, dict):
+            errors.append(f"steps[{i}] is not an object.")
+            continue
+        check_answers(errors, warnings, f"steps[{i}]", step)
+        for j, sbs in enumerate(step.get("stepByStep") or []):
+            if isinstance(sbs, dict):
+                check_answers(
+                    errors, warnings, f"steps[{i}].stepByStep[{j}]", sbs)
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("usage: validate_format_b.py question.json")
@@ -110,6 +200,8 @@ def main():
     for i, e in enumerate(data.get("expressions", []) or []):
         if isinstance(e, dict):
             check_uuid(errors, f"expressions[{i}].id", e.get("id"))
+
+    check_all_steps(errors, warnings, data)
 
     walk_for_separators(data, "root", warnings)
 
