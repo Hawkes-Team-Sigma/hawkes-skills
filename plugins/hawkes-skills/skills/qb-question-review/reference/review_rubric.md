@@ -530,6 +530,21 @@ themselves are settled.
 >
 > Mark an item `na` only for the last one. Marking the other three `na` out of
 > habit is how a settable defect ships.
+>
+> **Two of them are now machine-checked** (`validate_format_b.py`, 2026-08-12):
+> the suffix spacer and `ShowPreviousStepAnswer`. `TextBoxSize` already was.
+>
+> **The suffix rule is narrower than it reads.** It applies to boxes that sit
+> SIDE BY SIDE. A box separated from the next by punctuation, or whose neighbour
+> opens with prose, is an inline fill-in-the-sentence answer and needs no spacer
+> -- 3.3.CQ1 uses `;` and a prose prefix and is correct. Only flag boxes that
+> would render flush.
+>
+> **Entities: `&nbsp;` survives a QB round trip.** Verified 2026-08-12 against a
+> live scrape -- `&nbsp;`, `&rsquo;` and `&mdash;` come back as entities, while
+> `&sigma;` and `&le;` come back as the literal characters σ and ≤. QB preserves
+> typographic entities and decodes mathematical ones, so a check may look for
+> `&nbsp;` but should accept a literal non-breaking space too.
 
 - **Text Box Size** is set (`Small` / `Medium` / `Large`), never left on `Auto`.
 - **Answer order locked** whenever several boxes together form one answer — the

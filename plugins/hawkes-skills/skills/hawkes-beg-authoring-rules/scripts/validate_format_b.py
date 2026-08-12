@@ -1040,6 +1040,49 @@ def check_cross_field(data, errors, warnings):
                             f"Builder (§2), not the Variable Manager. Add an "
                             f"expressions[] entry \\variable[{m.group(1)}]"
                             f"[{m.group(2)}] and reference it as @Expression[N].")
+    # -- §12 platform settings, readable from the scrape since Collector v4.18 --
+    # These used to be marked "requires QB platform access". Step metadata now
+    # round-trips in full, so they are checkable here.
+    for si, step in enumerate(data.get("steps") or []):
+        if not isinstance(step, dict):
+            continue
+        # (a) boxes that sit side by side need a separator
+        for ai, a in enumerate(step.get("answers") or []):
+            if not isinstance(a, dict):
+                continue
+            tbs = a.get("textBoxes")
+            if not isinstance(tbs, list) or len(tbs) < 2:
+                continue
+            # All but the LAST box needs something between it and the next one.
+            # &nbsp; survives a QB round trip (verified 2026-08-12: &nbsp;,
+            # &rsquo;, &mdash; come back as entities; &sigma; and &le; come back
+            # as literal characters), so either spelling is acceptable.
+            # A box that ends in punctuation, or whose NEXT box opens with prose,
+            # is an inline fill-in-the-sentence answer -- 3.3.CQ1 uses ';' and a
+            # prose prefix -- and needs no spacer.
+            for bi, tb in enumerate(tbs[:-1]):
+                suf = str(tb.get("suffix") or "")
+                nxt = str((tbs[bi + 1] or {}).get("prefix") or "")
+                if suf.strip() or nxt.strip():
+                    continue
+                warnings.append(
+                    f"steps[{si}].answers[{ai}].textBoxes[{bi}]: no suffix and the "
+                    f"next box has no prefix — side-by-side boxes render flush. "
+                    f"Put &nbsp;&nbsp; in the suffix of every box except the last "
+                    f"(§12); a box separated by punctuation or prose needs none.")
+        # (b) a step that reuses an earlier answer must show it
+        md = step.get("metadata") or {}
+        if si > 0 and "ShowPreviousStepAnswer" in md and not md["ShowPreviousStepAnswer"]:
+            blob_step = " ".join(str(step.get(k) or "")
+                                 for k in ("questionStatement", "hint", "solution"))
+            if re.search(r'previous (?:step|part)|answer from (?:step|part)|'
+                         r'the value you found|your answer (?:from|to) (?:step|part)',
+                         _strip_tags(blob_step), re.I):
+                warnings.append(
+                    f"steps[{si}]: the text refers back to an earlier part but "
+                    f"metadata.ShowPreviousStepAnswer is False — the student "
+                    f"cannot see the value they are being asked to reuse (§12).")
+
     # -- the technology LINK belongs in the hint ----------------------------
     # §4: linked in the Hint, plain in the Solution. A question whose solution
     # carries the 9-tool widget but whose hint has no link leaves the student no
