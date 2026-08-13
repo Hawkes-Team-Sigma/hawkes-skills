@@ -811,17 +811,29 @@ def check_house_conventions(data, errors, warnings):
                                 f"(ordinals like 35<sup>th</sup> stay plain).")
         # -- HTML spacing around <div> (§11c-ii, Elite 2026-08-13) ----------
         if "<div" in text:
-            # The rule is about CENTRED EXPRESSION PANELS -- a display block
-            # that needs air above it. Three kinds of <div> are not panels and
-            # must not be counted:
-            #   class="sr-only"           invisible; spacing is meaningless
-            #   display:inline-block      a figure cell in a row of figures
-            #   text-align:center wrapper the row that holds those cells
-            # Counting them made a correct three-panel figure report "7 of 7".
-            div_src = re.sub(
-                r'<div\b[^>]*(?:class="sr-only"|display:inline-block'
-                r'|style="text-align:center")[^>]*>', ' ', text, flags=re.I)
-            divs = len(re.findall(r'<div\b', div_src, re.I))
+            # The rule is about a CENTRED PANEL sitting under a line of prose:
+            # it needs air above it. Two kinds of <div> are structural and are
+            # not panels -- an sr-only description (invisible, so spacing is
+            # meaningless) and an inline-block figure cell.
+            #
+            # DO NOT exempt text-align:center generally. An earlier version did,
+            # to stop a three-panel figure reporting "7 of 7" -- but that is the
+            # panel shape itself, so the exemption silenced the rule and hid
+            # FIVE real bare '<br /><div>' in 6.2.CQ2, in the question
+            # statement, the template and the SBS header.
+            #
+            # The figure row was never the problem: it opens its variable cell,
+            # so nothing precedes it and there is nothing to space it from.
+            # Judge by POSITION -- only a div with content before it in the same
+            # field needs the '<br />&nbsp;'.
+            divs = 0
+            for dm in re.finditer(r'<div\b[^>]*>', text, re.I):
+                tag = dm.group(0)
+                if re.search(r'class="sr-only"|display:\s*inline-block', tag, re.I):
+                    continue
+                if not text[:dm.start()].strip():
+                    continue            # opens the field; nothing to space from
+                divs += 1
             lead = len(DIV_LEAD_OK.findall(text))
             if lead < divs:
                 key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
