@@ -352,6 +352,39 @@ the checks still found two things *they* missed — one `z-value` left untagged
 in a Step-By-Step instruction, and `expressions[11]` still on `\frac` after
 12–15 had been converted.
 
+### The rest of that review, wired up the same day
+
+The same SME pass listed nine more corrections, none of which had a check
+either. All WARNING; counts across 736 question files.
+
+| Check | Rule | Hits / files |
+|---|---|---|
+| sub/sup as HTML | build them in the Expression Builder — **ordinals stay plain** (`35<sup>th</sup>`) | 68 / 35 |
+| maths in a prefix box | a prefix renders verbatim, so it never reaches MathML | 80 / 50 |
+| `<div>` with no `<br />&nbsp;` lead | §11c-ii spacing before a panel | 1204 / 360 |
+| `<p>` on the line before a `<div>` | write it untagged; the `<br />&nbsp;` is the spacing | 119 / 37 |
+| single `<br />` between paragraphs | two `<br />` separate paragraphs | 174 / 44 |
+| GEE list punctuation | `<ol><li>`, semicolons, final period | 125 / 125 |
+| Tutor Header reads like a solution step | the Header carries the question, never the working | 18 / 15 |
+| answer restated at the end of the Solution | don't repeat a conclusion already stated | 143 / 143 |
+
+Three things that went wrong while building these, all worth not repeating:
+
+- **`rstrip("&nbsp;")` strips a character SET, not a suffix.** It ate the
+  trailing `;` off every GEE list item and reported a correct list as wrong.
+- **The header check first matched `calculat\w+`** and flagged 171 files —
+  because "You were asked to **calculate** the mean" is the standard opening
+  and that verb is the *question's*. It now skips the opening restatement and
+  matches only process markers ("First,", "Substituting", "we compute").
+  171 files → 15.
+- **Two `<br />` after a `</div>` was already checked** (§5b S2). Duplicating a
+  finding trains people to skim the warning list, so only the missing `&nbsp;`
+  lead was added.
+
+Verified: total ERRORs across the bank identical before and after (3293), so
+nothing was silently promoted, and the SME's corrected 6.2.CQ3 comes back
+completely clean.
+
 Added 2026-08-11, all at WARNING level while the back catalog is cleaned up:
 `<em>` around a single character (§3 of ACCESSIBILITY), a plain-text Greek symbol
 outside `<var>` (§3a), a run-together function name like `poissoncdf` (§3b), two

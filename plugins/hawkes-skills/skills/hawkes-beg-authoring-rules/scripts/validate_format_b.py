@@ -100,6 +100,57 @@ FRAC_DISPLAY = re.compile(r'\\frac\s*\{')
 # "for the following" that runs straight into a colon, a tag or the end of the
 # sentence instead of naming what follows.
 FOLLOWING_NO_NOUN = re.compile(r'for the following\s*(?::|<|\.|&nbsp;|$)', re.I)
+
+# ---------------------------------------------------------------------------
+# SME review of BEG 4e 6.2.CQ2 / 6.2.CQ3 (Elite, 2026-08-13). Each of these was
+# corrected by hand because no check existed. All WARNING while the back
+# catalogue is cleaned up.
+# ---------------------------------------------------------------------------
+
+# Sub/superscript written as HTML instead of built in the Expression Builder.
+# ORDINALS ARE EXEMPT and stay plain text with <sup> -- that is the standing
+# house rule (copy_all item 18), and the ordinal exemption already exists
+# further down for the Expression Builder check. Keep the two consistent.
+SUBSUP_HTML = re.compile(
+    r'<(su[pb])\b[^>]*>\s*(?!(?:st|nd|rd|th)\s*</su)([^<]{1,24})</\1>', re.I)
+ORDINAL_SUP = re.compile(r'<sup>\s*(?:st|nd|rd|th)\s*</sup>', re.I)
+
+# Plain-text maths in a prefix/suffix box. A prefix is rendered as-is, so an
+# equation typed there never goes through MathML and is read glyph by glyph.
+# A bare word or unit ("cm", "students") is fine -- an operator or a variable
+# with an equals sign is not.
+PREFIX_MATH = re.compile(r'(?:[=<>]|\\?[a-zA-Z]\s*=|[+*/^]|&[lg]e;|&plusmn;)')
+
+# §11c-ii div spacing: <br /><nbsp> before an opening <div>, exactly one <br />
+# after the close. Written up on 2026-08-11, never checked.
+DIV_OPEN_NO_LEAD = re.compile(r'(?<!&nbsp;)(?<!&nbsp; )\s*<div\b', re.I)
+DIV_LEAD_OK      = re.compile(r'<br\s*/?>\s*&nbsp;\s*<div\b', re.I)
+DIV_CLOSE_EXTRA  = re.compile(r'</div>\s*<br\s*/?>\s*<br\s*/?>', re.I)
+P_BEFORE_DIV     = re.compile(r'</p>\s*(?:<br\s*/?>\s*|&nbsp;\s*)*<div\b', re.I)
+
+# A single <br /> between two runs of prose. House form is two.
+SINGLE_BR_PARA = re.compile(
+    r'[a-z0-9\)\]\.]\s*<br\s*/?>\s*(?!<br|&nbsp;|</|<div|<table|<ol|<ul)[A-Z]')
+
+# A GEE that lists points with <br /> instead of <ol><li>.
+GEE_BR_LIST = re.compile(r'(<br\s*/?>\s*[^<>\n]{12,}){3,}', re.I)
+
+# The Solution closing by restating an answer it has already given.
+ANSWER_RESTATED = re.compile(
+    r'(?:therefore|thus|so)\s*,?\s*the\s+(?:correct\s+)?answer\s+is\b', re.I)
+
+# A Tutor Header that has turned into a solution step.
+#
+# NARROW ON PURPOSE. An early version matched "calculat\w+" and flagged 171
+# files -- because "You were asked to CALCULATE the mean" is the standard
+# opening, and the verb there is the QUESTION's, not a solution step. Only
+# process markers count, and only after the opening sentence.
+HEADER_IS_WORKING = re.compile(
+    r'\b(?:first,|next,|then,|begin by|start by|substitut(?:e|ing)\b|'
+    r'standardiz(?:e|ing)\b|we (?:calculate|compute|find|get|have)\b|'
+    r'plug(?:ging)?\s+in\b|using the formula\b)', re.I)
+# The opening restatement, which legitimately carries the question's own verb.
+HEADER_OPENER = re.compile(r'^.*?for the following[^.]*\.', re.S | re.I)
 EXPONENT_CTX = re.compile(r'\^\s*\{?\s*\\frac|\\(?:sup|text\{)[^}]*\\frac')
 # A Greek entity loose in prose (not already inside <var>, MathML or an attribute).
 GREEK_ENTITY = re.compile(
@@ -213,6 +264,21 @@ def check_tutor_standard(data, errors, warnings):
                             f"it ({m.group(0).strip()[:40]!r}) — the standard is "
                             f"'for the following <information/data/sample>.' "
                             f"(TUTOR_HEADER_STANDARD rule 1)")
+        # The Header restates the question and names what must be found. It is
+        # NOT the first step of the solution: the moment it says "First,
+        # standardize…" the student is being given working before they have
+        # been reminded what was asked. (Elite, 2026-08-13.)
+        plain_head = _strip_tags(head)
+        # Skip the "You were asked to <verb> … for the following <noun>."
+        # opener; its verb belongs to the question.
+        body_of_head = HEADER_OPENER.sub('', plain_head, count=1)
+        m = HEADER_IS_WORKING.search(body_of_head)
+        if m:
+            warnings.append(f"{label}: the Tutor Header reads like a solution "
+                            f"step ({m.group(0)!r}) — the Header carries only "
+                            f"the question's information and what must be "
+                            f"found, never the calculation "
+                            f"(TUTOR_HEADER_STANDARD)")
 
     def check_gee_filler(label, value, stmt_has_visual):
         """A MULTIPLE-CHOICE step's GEE never triggers -- the student always
@@ -721,6 +787,55 @@ def check_house_conventions(data, errors, warnings):
                                 f"<var>{m.group(1)}</var>-{m.group(2)} "
                                 f"(ACCESSIBILITY §3). NVDA reads a bare letter "
                                 f"as a word, not a variable.")
+        # -- sub/superscript typed as HTML instead of built (Elite 2026-08-13)
+        # Ordinals are exempt: "35<sup>th</sup>" is the standing house form.
+        sub_src = re.sub(r'<math.*?</math>|<style.*?</style>|<svg.*?</svg>',
+                         ' ', text, flags=re.S)
+        m = SUBSUP_HTML.search(sub_src)
+        if m and not ORDINAL_SUP.fullmatch(m.group(0)):
+            key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+            if ("subsup", key) not in _SEEN:
+                _SEEN.add(("subsup", key))
+                warnings.append(f"{key}: {m.group(0)[:34]!r} — a "
+                                f"{'superscript' if m.group(1).lower()=='sup' else 'subscript'} "
+                                f"typed as HTML. Build it in the Expression "
+                                f"Builder so the MathML carries the spoken form "
+                                f"(ordinals like 35<sup>th</sup> stay plain).")
+        # -- HTML spacing around <div> (§11c-ii, Elite 2026-08-13) ----------
+        if "<div" in text:
+            divs = len(re.findall(r'<div\b', text, re.I))
+            lead = len(DIV_LEAD_OK.findall(text))
+            if lead < divs:
+                key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+                if ("divlead", key) not in _SEEN:
+                    _SEEN.add(("divlead", key))
+                    warnings.append(f"{key}: {divs - lead} of {divs} <div> "
+                                    f"opening(s) not preceded by "
+                                    f"'<br />&nbsp;' — that is the spacing "
+                                    f"before a panel (§11c-ii).")
+            # NOTE: "two <br /> after a </div>" and "two <br /> before a <div>"
+            # are already checked further down (§5b S2, 2026-08-11). Only the
+            # MISSING &nbsp; lead was uncovered, so that is all this adds --
+            # duplicating a finding trains people to skim the warning list.
+            if P_BEFORE_DIV.search(text):
+                key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+                if ("pdiv", key) not in _SEEN:
+                    _SEEN.add(("pdiv", key))
+                    warnings.append(f"{key}: the line before a <div> is wrapped "
+                                    f"in <p>. Write it untagged and use "
+                                    f"'<br />&nbsp;' for the spacing (Elite "
+                                    f"2026-08-13).")
+        # -- a single <br /> where a paragraph break belongs ----------------
+        m = SINGLE_BR_PARA.search(re.sub(r'<(?:table|svg|style).*?</(?:table|svg|style)>',
+                                         ' ', text, flags=re.S))
+        if m:
+            key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+            if ("singlebr", key) not in _SEEN:
+                _SEEN.add(("singlebr", key))
+                warnings.append(f"{key}: a single <br /> between two runs of "
+                                f"prose ({m.group(0).strip()[:30]!r}) — two "
+                                f"<br /> separate paragraphs (Elite "
+                                f"2026-08-13).")
         # -- §3a a Greek symbol loose in prose ------------------------------
         # Strip what legitimately contains entities: MathML, attribute values,
         # <style>, and anything already wrapped in <var>.
@@ -1121,6 +1236,96 @@ def check_cross_field(data, errors, warnings):
                                 f"\\left( \\right) throughout, so the pair still "
                                 f"sizes correctly if the contents grow later "
                                 f"({v[:44]!r})")
+
+    # -- GEE list markup and punctuation (Elite 2026-08-13) -----------------
+    # A GEE's points are an <ol>, each <li> closing with a semicolon except the
+    # last, which closes with a period. Points strung together with <br /> are
+    # a pseudo-list -- the same defect as &bull;, one level subtler.
+    for label, text in _iter_text_fields(data):
+        if "explainError" not in label:
+            continue
+        body = text.split("<br />\n<br />\n", 1)[-1]
+        if "<ol" not in body.lower() and GEE_BR_LIST.search(body):
+            warnings.append(f"{label}: points separated by <br /> — a GEE's "
+                            f"list is <ol><li>…</li></ol> (Elite 2026-08-13)")
+            break
+        items = re.findall(r'<li\b[^>]*>(.*?)</li>', body, re.S | re.I)
+        if len(items) < 2:
+            continue
+        bad = []
+        for i, it in enumerate(items):
+            # NB: str.rstrip takes a CHARACTER SET, not a suffix -- rstrip("&nbsp;")
+            # eats a trailing ';' and made a correct list look wrong. Strip the
+            # entity explicitly.
+            t = _strip_tags(it).strip()
+            while t.endswith("&nbsp;"):
+                t = t[:-6].strip()
+            t = t.strip()
+            if not t:
+                continue
+            last = i == len(items) - 1
+            if last and not t.endswith("."):
+                bad.append(f"last item ends {t[-1]!r}, expected '.'")
+            elif not last and not t.endswith(";"):
+                bad.append(f"item {i+1} ends {t[-1]!r}, expected ';'")
+        if bad:
+            warnings.append(f"{label}: GEE list punctuation — {bad[0]}. Each "
+                            f"point ends with a semicolon except the last, "
+                            f"which ends with a period (Elite 2026-08-13)")
+            break
+
+    # -- the Solution restating an answer it has already given --------------
+    # "Therefore, the correct answer is X" after a sentence that already gave X
+    # in context. If the conclusion is already a complete sentence, the tag-on
+    # repeats it. (Elite 2026-08-13; the SME cut exactly this from 6.2.CQ2.)
+    for label, text in _iter_text_fields(data):
+        if not label.endswith("solution"):
+            continue
+        plain = _strip_tags(text)
+        m = ANSWER_RESTATED.search(plain)
+        if not m:
+            continue
+        tail = plain[m.start():][:160]
+        before = plain[:m.start()].rstrip()
+        # Only flag when the preceding sentence already stated a result -- a
+        # solution whose ONLY conclusion is this sentence is fine.
+        if re.search(r'(?:is|are|equals|=)\s*[^.]{0,60}[.]\s*$', before[-120:]):
+            warnings.append(f"{label}: {tail[:52]!r} — the conclusion is "
+                            f"already stated as a complete sentence, so this "
+                            f"repeats the answer. Connect the value back to "
+                            f"the question instead (Elite 2026-08-13)")
+        break
+
+    # -- maths typed into a prefix/suffix box (Elite 2026-08-13) ------------
+    # A prefix renders verbatim, so an equation typed there never reaches
+    # MathML and is announced glyph by glyph. Units and words are fine.
+    for si, step in enumerate(data.get("steps") or []):
+        seen_pref = False
+        boxes = []
+        for ai, a in enumerate(step.get("answers") or []):
+            boxes.append((f"steps[{si}].answers[{ai}]", a))
+            for bi, tb in enumerate(a.get("textBoxes") or []):
+                boxes.append((f"steps[{si}].answers[{ai}].textBoxes[{bi}]", tb))
+        for sbi, sb in enumerate(step.get("stepByStep") or []):
+            for ai, a in enumerate(sb.get("answers") or []):
+                boxes.append((f"steps[{si}].stepByStep[{sbi}].answers[{ai}]", a))
+                for bi, tb in enumerate(a.get("textBoxes") or []):
+                    boxes.append((f"steps[{si}].stepByStep[{sbi}].answers[{ai}].textBoxes[{bi}]", tb))
+        for lbl, box in boxes:
+            if seen_pref:
+                break
+            for fld in ("prefix", "suffix"):
+                v = str(box.get(fld) or "")
+                if not v.strip() or "@Expression" in v or "<math" in v:
+                    continue          # already built, or empty
+                if PREFIX_MATH.search(_strip_tags(v)):
+                    warnings.append(f"{lbl}.{fld}: maths as plain text "
+                                    f"({_strip_tags(v)[:34]!r}) — a prefix "
+                                    f"renders verbatim, so build it in the "
+                                    f"Expression Builder and reference it "
+                                    f"(@Expression[N]).")
+                    seen_pref = True
+                    break
 
     # -- LaTeX conventions: \dfrac for display, \frac only in an exponent ----
     # In the conventions table in SKILL.md since it was written, never checked,
