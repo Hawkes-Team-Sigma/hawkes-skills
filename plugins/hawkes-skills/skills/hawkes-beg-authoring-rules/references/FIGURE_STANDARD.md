@@ -196,6 +196,60 @@ authoritative just because it ships:
 | practice page | **`role="presentation"`** | per-region `<title>`/`<desc>` + sr-only live region |
 | QB (this standard) | `role="img"` + `aria-labelledby` | `<title id>` + trailing sr-only div |
 
+### Open platform defects (raise with Hawkes engineering, not fixable in content)
+
+A WAVE scan of a rendered 6.2.CQ2 (2026-08-13) returned 15 errors, 0 contrast
+errors, AIM 7.1. **None of the 15 are content defects.** Checked against the
+question's own markup:
+
+| WAVE error | count | ours? |
+|---|---|---|
+| Missing form label | 6 | no — the question emits no `<input>` and no `<label>` |
+| Empty form label | 2 | no — same |
+| Empty heading | 2 | no — the question contains zero `<h1>`–`<h6>` |
+| Empty link | 5 | no — the question contains zero `<a>` |
+
+**Verified in the live DOM** (practice player, 6.2.CQ2 rendering, 2026-08-13 —
+not inferred from source):
+
+*Empty form label — the student-facing one.* The platform already builds the
+label and wires it BOTH ways. It simply never fills it in:
+
+```html
+<label class="sr-only" id="QBase1_input_AriaLabel" for="QBase1_input"></label>
+<input id="QBase1_input" aria-labelledby="QBase1_input_AriaLabel" …>
+```
+
+`for` is correct, `aria-labelledby` is correct, the target resolves — and its
+text content is `""`. So the accessible name computes to empty and a screen
+reader announces "edit, blank" on every answer field, in every question, in
+every product. **The fix is to populate that existing label**; no new markup
+and no wiring is needed. An earlier draft of this note guessed the prefix span
+was unwired — that was wrong, and the real defect is smaller and easier to fix.
+
+*Missing form label — not student-facing.* All 6 are the instructor Problem
+Case dialog: `ddlProblemCases`, `ddlParts`, `ddlSeeds`, `txtPartID` and two
+unlabelled radios. Worth fixing, lower priority.
+
+*Empty heading / empty link.* Zero on the rendered practice page and zero in
+its `Portal/Chatbot` iframe. Those 7 come from another view; re-scan to locate.
+
+### Confirmed working (measured, so stop re-litigating it)
+
+- `.sr-only` computes to `position:absolute; width:1px; height:1px;
+  clip:rect(0,0,0,0); overflow:hidden` — visually hidden, available to AT.
+  This was previously only checked in the stylesheet source.
+- Our figures survive the render intact: `role="img"`, `aria-labelledby`
+  resolving to **both** the description and the title, and the
+  `<g aria-hidden="true">` wrapper in place.
+- 0 contrast errors with the QB palette (`#173a63` on `#a9c7e8`,
+  `#222` on `#f8f2bd`).
+
+This is the second platform-side finding, alongside `role="presentation"`
+below.
+
+---
+
 Ours follows the official "Question Builder Accessibility Support" document.
 The practice page's `role="presentation"` on the root is the outlier — it tells
 assistive technology to ignore the graphic outright and relies on the live

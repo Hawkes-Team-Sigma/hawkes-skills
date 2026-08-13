@@ -1076,7 +1076,17 @@ def check_house_conventions(data, errors, warnings):
             # swallowing the very case this rule exists to catch. The fix is no
             # longer "add a break": if the two lines are one calculation they
             # belong in a single \eqalign{} expression (§5c).
-            if EXPR_DIV.match(after) or EXPR_DIV.match(after.lstrip()[:400] or ""):
+            # ...but ONLY when the next centred div is another CALCULATION.
+            # A centred expression followed by a centred FIGURE is the normal
+            # "state it, then show it" shape -- 6.2.CQ2 has
+            #   <div …>@Expression[15]</div><div …>@Variable.var[R]</div>
+            # which is a probability statement and then its bell curve. Merging
+            # those into one \eqalign is nonsense, and the writer would have to
+            # break the figure to satisfy the check.
+            nxt = after.lstrip()[:400]
+            next_is_calc = bool(re.match(r'<div[^>]*text-align:\s*center[^>]*>\s*'
+                                         r'@Expression\[', nxt, re.I))
+            if next_is_calc and (EXPR_DIV.match(after) or EXPR_DIV.match(nxt or "")):
                 warnings.append(f"{label}: two centred expression <div>s stacked "
                                 f"back-to-back — if they are one continuous "
                                 f"calculation, make them ONE expression with "
@@ -1582,7 +1592,26 @@ def check_cross_field(data, errors, warnings):
         # both are assignments, neither is a lone value: a two-line derivation
         if "=" in va and "=" in vb and va != vb:
             ia, ib = a.get("index"), b.get("index")
-            if f"@Expression[{ia}]" in blob and f"@Expression[{ib}]" in blob:
+
+            def only_displayed(i):
+                """True when EVERY reference to this expression sits in a
+                centred div. A formula quoted INLINE in a sentence is not a
+                line of a derivation, however much it looks like one.
+
+                6.2.CQ2: [12] is `z = (x-mu)/sigma`, cited mid-sentence as
+                "standardize each endpoint with @Expression[12]"; [14] is
+                `z_2 = ... = H` in a display block. Adjacent in the expression
+                list, unrelated on the page. Without this test the pair reads
+                as a split derivation and the advice is to merge a general
+                formula into a specific evaluation."""
+                refs = len(re.findall(r'@Expression\[%d\]' % i, blob))
+                shown = len(re.findall(
+                    r'<div[^>]*text-align:\s*center[^>]*>\s*@Expression\[%d\]' % i,
+                    blob, re.I))
+                return refs > 0 and refs == shown
+
+            if (f"@Expression[{ia}]" in blob and f"@Expression[{ib}]" in blob
+                    and only_displayed(ia) and only_displayed(ib)):
                 warnings.append(
                     f"expressions[{ia}] and expressions[{ib}]: two assignments in "
                     f"a row — if they are lines of ONE continuous calculation, "

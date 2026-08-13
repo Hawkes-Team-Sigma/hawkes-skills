@@ -86,6 +86,15 @@ MEAN_CLEAR = 10.0
 # --- palette (kept from the QB figures, NOT from the house page) ------------
 FILL_REST = "#f8f2bd"
 FILL_REGION = "#a9c7e8"
+# The shaded region MUST carry a stroked boundary, not just a different fill.
+# Measured: #a9c7e8 against #f8f2bd is 1.53:1 and against white 1.75:1 -- far
+# under the 3:1 that WCAG 1.4.11 requires of a graphical object needed to
+# understand the content, and "which side is shaded" is the whole point of the
+# figure. It also fails 1.4.1: colour would be the only visual means of
+# conveying it. WAVE reports "no contrast errors" here and always will -- it
+# cannot measure inside an SVG, as its own Contrast tab warns. The stroke fixes
+# both, and the house figure strokes its region too.
+REGION_EDGE = "#173a63"          # 6.60:1 on the fill, 10.11:1 on the pale band
 CURVE = "#a93a2d"
 AXIS = "#444"
 TEXT = "#222"
@@ -173,7 +182,8 @@ def panel(cuts, shade, area, uid, title, desc, label_mean=None):
     g = []
     # whole curve, pale; then the region of interest
     g.append(f'<path d="{_region_path(Z_MIN, Z_MAX)}" fill="{FILL_REST}"/>')
-    g.append(f'<path d="{_region_path(za, zb)}" fill="{FILL_REGION}"/>')
+    g.append(f'<path d="{_region_path(za, zb)}" fill="{FILL_REGION}" '
+             f'stroke="{REGION_EDGE}" stroke-width="1"/>')
     g.append(f'<path d="{_curve_path()}" fill="none" stroke="{CURVE}" '
              f'stroke-width="1.6"/>')
     g.append(f'<path d="M{X_LEFT:.1f},{AXIS_Y:.1f}L{X_RIGHT:.1f},{AXIS_Y:.1f}" '
@@ -270,10 +280,27 @@ def subtraction_row(z1, z2, area_lt_z1, area_lt_z2, area_between, uid):
                   CURVE_DESC + " The area under the curve between the values "
                   f"labeled {fmt_z(z1)} and labeled {fmt_z(z2)} is shaded and "
                   f"labeled {area_between}.")
+    # Three 255px panels plus two operators need ~800px; the tutor panel is
+    # ~750. So the row WILL wrap, and the only question is where. Left to
+    # itself it breaks after each panel and strands the operator at the end of
+    # the line ("[figure] −" / "[figure] =") , which reads as nothing at all.
+    #
+    # Glue each operator to the panel that FOLLOWS it and let the breaks fall
+    # between those groups. Wrapped, it reads as an ordinary multi-line
+    # equation:
+    #         [ area left of z2 ]
+    #     −   [ area left of z1 ]
+    #     =   [ area between    ]
+    # and unwrapped, on a wide screen, it is still one row.
+    # NB: a <div>, not a <span> -- _cell() is a div and each figure carries a
+    # trailing <div class="sr-only">. A div inside a span is invalid nesting;
+    # the browser hoists it out and the grouping silently stops working.
+    nowrap = 'display:inline-block;white-space:nowrap;vertical-align:middle'
     return ('<div style="text-align:center">'
-            + _cell(p_lt2) + _op(MINUS, "minus") + _cell(p_lt1)
-            + _op("=", "equals") + _cell(p_btw)
-            + '</div>')
+            f'<div style="{nowrap}">{_cell(p_lt2)}</div>'
+            f'<div style="{nowrap}">{_op(MINUS, "minus")}{_cell(p_lt1)}</div>'
+            f'<div style="{nowrap}">{_op("=", "equals")}{_cell(p_btw)}</div>'
+            '</div>')
 
 
 # --- self-check against the shipped figure ----------------------------------
