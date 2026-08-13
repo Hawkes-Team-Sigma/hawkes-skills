@@ -1028,6 +1028,46 @@ def check_house_conventions(data, errors, warnings):
                 warnings.append(f"{label}: <svg> with no aria-label/<title> — an "
                                 f"unnamed graphic. Describe what it shows and the "
                                 f"values marked on it (no answer giveaways).")
+
+        # -- MathML inside an <svg> renders as NOTHING (Elite, 6.2.CQ3) -----
+        # SVG is its own namespace. A <math> element dropped into an <svg>
+        # <text> is foreign content and needs a <foreignObject> wrapper; without
+        # one the browser draws nothing at all. The source looks perfect and the
+        # screen shows a hole.
+        #
+        # This is the single defect behind THREE of the reviewer's 6.2.CQ3
+        # items: "the mean label displays 'mean (z = )'" (the number vanished),
+        # "the axis should be labelled on both sides" (the positive labels were
+        # MathML and disappeared, the negative ones were plain text and stayed),
+        # and "numbers on the graph should go through the Expression Builder".
+        # Inside a figure, a label is PLAIN TEXT in a <text> element.
+        for sm in re.finditer(r'<svg\b.*?</svg>', text, re.S | re.I):
+            n = len(re.findall(r'<math\b', sm.group(0), re.I))
+            if n and "<foreignObject" not in sm.group(0):
+                key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+                if ("mathinsvg", key) not in _SEEN:
+                    _SEEN.add(("mathinsvg", key))
+                    errors.append(
+                        f"{key}: {n} <math> element(s) inside an <svg> with no "
+                        f"<foreignObject> — MathML does not render in the SVG "
+                        f"namespace, so each one draws NOTHING. This is what "
+                        f'shipped as "mean (z = )" in 6.2.CQ3. Figure labels are '
+                        f"plain text in a <text> element.")
+
+        # -- <title>/<desc> are PLAIN TEXT (Elite, 6.2.CQ3) ----------------
+        # The accessible name is computed from text content, so markup here is
+        # at best inert and at worst swallows the value. Write "z equals 1.30",
+        # not a <math> block and not an @Expression reference.
+        for tm in re.finditer(r'<title\b[^>]*>(.*?)</title>', text, re.S | re.I):
+            if re.search(r'<math\b|<var\b|@Expression', tm.group(1), re.I):
+                key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+                if ("titlemath", key) not in _SEEN:
+                    _SEEN.add(("titlemath", key))
+                    warnings.append(
+                        f"{key}: <title> contains math markup — titles and "
+                        f"descriptions are plain text; use words or simple "
+                        f"notation. <var> inside an SVG <title> is inert and a "
+                        f"sanitiser can take the value with it.")
         # -- tutor restatement voice --------------------------------------
         low = text.lower()
         for phrase in BANNED_RESTATEMENTS:

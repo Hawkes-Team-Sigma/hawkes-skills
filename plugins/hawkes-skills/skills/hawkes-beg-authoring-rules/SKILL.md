@@ -638,6 +638,32 @@ find).
   information and collides with the cutoff tick. **The only italic `x` on a bell
   curve is an unknown cutoff tick** on the axis. (Author, 2026-08-05; removed
   from all 188 graphs in 6.3 and 6.4.)
+- **NEVER put `<math>` inside an `<svg>`. A figure label is plain text.**
+  SVG is its own namespace; MathML is foreign content there and needs a
+  `<foreignObject>` wrapper. Without one the browser draws **nothing** — the
+  source looks perfect and the screen has a hole where the number should be.
+
+  This one defect produced three separate reviewer items on 6.2.CQ3:
+  *"the mean label displays `mean (z = )`"* (the value vanished),
+  *"the axis should be labelled on both sides of the mean"* (the positive
+  labels were MathML and disappeared; the negative ones were plain text and
+  survived), and *"numbers on the graph should go through the Expression
+  Builder"*. All three are the same line of markup.
+
+  ```html
+  <!-- WRONG — renders as "mean (z = )" -->
+  <text …>mean (z = <math xmlns="…"><mn>0</mn></math>)</text>
+  <!-- RIGHT -->
+  <text …>mean (<tspan font-style="italic">z</tspan> = 0)</text>
+  ```
+
+  `validate_format_b.py` treats this as a hard **ERROR**.
+
+- **`<title>` and the sr-only description are PLAIN TEXT.** No `<math>`, no
+  `<var>`, no `@Expression`. The accessible name is computed from text content,
+  so markup there is inert at best and swallows the value at worst. Write "z
+  equals 1.30" or "z = 1.30", never a MathML block.
+
 - **Mark an unknown cutoff with an italic `x`, never a `?`.** A question mark is
   not a mathematical symbol and reads as punctuation:
   `<text … font-weight="700" font-style="italic" …>x</text>`.
