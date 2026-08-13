@@ -150,7 +150,10 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 **Verify before delivering**
 - `grep -nP '[^\x00-\x7F]' file.html` → clean (no output).
 - Extract the inline script and `node --check` it → no syntax errors.
-- `python scripts/check_contrast.py file.html` → `all clear`. It flags any pair under its floor, any retired grey, and warns when a colour passes on white but would fail on the page bg `#eef0ea`. It cannot judge text sitting on a screenshot or tell decorative from meaningful, so eyeball the built widget too.
+- `python scripts/check_contrast.py file.html` → `all clear`.
+- `grep -n "aria-label" file.html` → only interactive controls. Any hit on a `<math>`, `<span>`, `<code>`, `<canvas>` or `<svg>` is a sec 0 violation.
+- `grep -n "sr-only" file.html` → the CSS rule is present, not just the spans.
+- Extract the script and `node --check` it after any a11y edit — the canvas rewiring is the step most likely to break syntax. It flags any pair under its floor, any retired grey, and warns when a colour passes on white but would fail on the page bg `#eef0ea`. It cannot judge text sitting on a screenshot or tell decorative from meaningful, so eyeball the built widget too.
 
 ## Embed frame height limit (GT CMS) — HARD CONSTRAINT
 
@@ -221,6 +224,46 @@ Use these for secondary text. Every one clears 4.5:1 on `#fff`; `#676c73` is the
 | Generic hint | `#757575` | 4.61 |
 
 Two colours are never repainted to a family colour: **CYU correct/incorrect feedback** (green/red — they mean right and wrong) and **technology vendor swatches** on Other Technologies cards (Excel green, Hawkes red, Desmos blue — they identify the tool).
+
+## ACCESSIBILITY — the four things a widget must ship (BINDING)
+
+Full rules: `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
+These four are the ones a self-contained interactive gets wrong most often.
+
+**1. `.sr-only` must be DEFINED in the widget.** These files carry their own CSS,
+so an undefined `.sr-only` does not hide anything — every spoken twin becomes
+VISIBLE on the page. The skeleton ships the rule; do not delete it.
+
+**2. Spoken twins, never `aria-label`.** `aria-label` is retired for content
+(sec 0, 2026-08-13). Use:
+
+```html
+<span aria-hidden="true">VISUAL</span><span class="sr-only">SPOKEN</span>
+```
+
+Interactive controls (`<button>`, `<select>`, `role="tablist"`, `role="radio"`)
+are OUT of scope and keep their `aria-label` — that is their accessible name,
+not a visual/spoken pair.
+
+**3. Canvas figures are named like SVGs, and they update.** A canvas is a real
+graphic: `role="img"` + `aria-labelledby` pointing at real text.
+
+```html
+<canvas id="plot" role="img" aria-labelledby="plot-desc"></canvas>
+<div class="sr-only" id="plot-desc" aria-live="polite">Starting description.</div>
+```
+
+Then call `hwDesc(canvas, '...')` from the draw function (the helper is in the
+skeleton). This is the part that gets missed: **an explorer's description goes
+stale the moment a slider moves.** A fixed name is only half a fix. `hwDesc`
+debounces 250 ms so a drag announces the settled value, not every pixel.
+
+Never write `canvas.setAttribute('aria-label', ...)`. If the canvas has been
+converted to `aria-labelledby`, that call updates an attribute nothing reads,
+and the description silently freezes at its initial value.
+
+**4. Visible keyboard focus.** WCAG 2.4.7. The skeleton ships a scoped
+`:focus-visible` rule. Widgets built before 2026-08 mostly lacked one.
 
 ## QR code
 

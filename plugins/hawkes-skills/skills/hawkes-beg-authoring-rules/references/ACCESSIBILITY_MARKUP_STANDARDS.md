@@ -755,6 +755,30 @@ The converter that migrated the existing bank is
 
 ---
 
+
+### Canvas figures (added 2026-08-13)
+
+A `<canvas>` is a graphic with no DOM inside it, so it is named the way an SVG
+is — `role="img"` plus `aria-labelledby` at real text — never `aria-label`.
+
+```html
+<canvas id="plot" role="img" aria-labelledby="plot-desc"></canvas>
+<div class="sr-only" id="plot-desc" aria-live="polite">Starting description.</div>
+```
+
+**The live part is not optional for an explorer.** A canvas in a slider-driven
+widget redraws constantly; a name fixed at page load describes a figure the
+student is no longer looking at. Update the text node as you redraw, debounced
+(~250 ms) so a drag announces the settled value rather than every frame.
+
+The failure this replaces: `canvas.setAttribute('aria-label', desc)` inside the
+draw loop. It works until the canvas is converted to `aria-labelledby`, at which
+point the call updates an attribute nothing reads and the description freezes
+with no visible symptom. Grep for that call whenever converting a canvas.
+
+`hawkes-interactive-html/assets/skeleton.html` ships the `hwDesc()` helper.
+
+
 ## 5. Answer text boxes are sized to the expected answer
 
 Set the step's `metadata.TextBoxSize` to fit the answer the student is expected to

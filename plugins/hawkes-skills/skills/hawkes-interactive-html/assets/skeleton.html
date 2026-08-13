@@ -33,10 +33,21 @@
       max-width:640px; margin:0 auto; color:var(--ink); background:#fff;
       border:1px solid var(--line); border-radius:12px; overflow:hidden;
       font-family:var(--sans); line-height:1.4;
+
+    /* Visually-hidden text. MUST exist in every self-contained widget: an
+       undefined .sr-only makes every spoken twin VISIBLE (standards sec 0). */
+    #hw-widget .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+    /* Visible keyboard focus (WCAG 2.4.7). :focus-visible only, so a mouse
+       click does not paint a ring. Scoped so it cannot leak to the host page. */
+    #hw-widget :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{
+      outline:2px solid #c0392b; outline-offset:2px; border-radius:3px;
+    }
     }
     #hw-widget *{box-sizing:border-box;}
     /* Example header (h3 with colon + headline caps, per the Word doc).
-       Interactives family colour #0E7C90 — white text is 4.88:1, do not lighten. */
+       Interactives family colour #0E7C90 -- white text is 4.88:1, do not lighten. */
     #hw-widget .hx-title{
       margin:0; font-family:var(--sans); font-size:17px; font-weight:700; color:#fff; line-height:1.25;
       background:#0E7C90; padding:11px 16px;
@@ -56,12 +67,41 @@
 
   <div class="hx-body">
     <!-- Interactive content. If using <canvas>, draw symbol labels with \uXXXX glyphs
-         (canvas can't hold MathML); read clientWidth + handle resize + scale by devicePixelRatio. -->
+         (canvas can't hold MathML); read clientWidth + handle resize + scale by devicePixelRatio.
+
+         A canvas is a real graphic, so it is named the way an SVG is: role="img"
+         plus aria-labelledby pointing at REAL text. Never aria-label (sec 0).
+         The description element is aria-live so an explorer announces its new
+         state as the student changes it. Pattern:
+
+    <canvas id="plot" role="img" aria-labelledby="plot-desc"></canvas>
+    <div class="sr-only" id="plot-desc" aria-live="polite">Starting description.</div>
+
+         Then call hwDesc(canvas, 'new description') from your draw function. -->
   </div>
 
   <script>
   (function(){
     var root = document.getElementById('hw-widget');
+
+    /* ---- accessible description for canvas figures ----
+       Updates the REAL text a canvas is labelled by, rather than an aria-label
+       string. Debounced, because a slider drag fires continuously and only the
+       settled value is worth announcing. Resolves the target via
+       aria-labelledby, data-desc, or a following .sr-only sibling. */
+    var descTimers = new WeakMap();
+    function hwDesc(el, text){
+      if (!el) return;
+      var id  = el.getAttribute('aria-labelledby') || el.getAttribute('data-desc');
+      var box = id ? document.getElementById(id) : null;
+      if (!box) {
+        var sib = el.nextElementSibling;
+        if (sib && sib.classList && sib.classList.contains('sr-only')) box = sib;
+      }
+      if (!box) return;                      // nothing to write to; do NOT fall back
+      clearTimeout(descTimers.get(box));
+      descTimers.set(box, setTimeout(function(){ box.textContent = text; }, 250));
+    }
 
     /* ---- widget logic goes here ---- */
 
