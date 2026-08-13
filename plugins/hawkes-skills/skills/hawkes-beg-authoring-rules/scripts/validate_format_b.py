@@ -826,8 +826,17 @@ def check_house_conventions(data, errors, warnings):
                                     f"'<br />&nbsp;' for the spacing (Elite "
                                     f"2026-08-13).")
         # -- a single <br /> where a paragraph break belongs ----------------
+        # NOT inside a tutor HEADER. The Header/Body divider IS '<br /><br />',
+        # so the single break between the restatement and the scenario data is
+        # structural -- doubling it would end the Header early and push the
+        # data (or a graph) into the Body, which check_tutor_standard then
+        # fails. Judge the Body only.
+        scan = text
+        if any(t in label for t in TUTOR_LABELS):
+            parts = DIVIDER.split(text, 1)
+            scan = parts[1] if len(parts) > 1 else ''
         m = SINGLE_BR_PARA.search(re.sub(r'<(?:table|svg|style).*?</(?:table|svg|style)>',
-                                         ' ', text, flags=re.S))
+                                         ' ', scan, flags=re.S))
         if m:
             key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
             if ("singlebr", key) not in _SEEN:
