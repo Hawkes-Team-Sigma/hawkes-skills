@@ -576,6 +576,27 @@ the percentage/area the student must find).
 - **Mark an unknown cutoff with an italic `x`, never a `?`.** A question mark is
   not a mathematical symbol and reads as punctuation:
   `<text … font-weight="700" font-style="italic" …>x</text>`.
+- **Numerals go in a lining-figure face; letters stay in Georgia.** Georgia is
+  an *oldstyle*-figure font — its zero is x-height and ring-shaped, so at the
+  10–11px these labels render at, `0` is hard to tell from a capital `O`. The
+  Chapter 6 review reported exactly that, as a content defect; it is a font
+  choice. Use
+  `font-family="'DejaVu Sans','Segoe UI',Arial,Helvetica,sans-serif"` on numeric
+  labels only, so `x`, `z` and the Greek still read as mathematics.
+- **No label may exceed the panel type size.** Chapter 6 shipped `−` and `=` at
+  font-size **20** against 10–13 labels — that is what "the maths is displayed
+  in a large font and overlaps" meant. Operators cap at 13.
+- **Labels must not collide, in any iteration.** A label centred on a tick near
+  the mean runs through the `0`. Measure across every iteration, not just the
+  first: 19 collisions were shipping in Chapter 6, up to 22 units of overlap,
+  and none of them were visible in iteration 1. When two labels do clash:
+  drop a redundant `0` (the mean is already a dashed line) → thin alternate
+  ticks, keeping the endpoints → shrink to a 9pt floor → stagger onto a second
+  row. `scripts/svg_repair_ch6.py` implements that ladder.
+- **A figure's precision must match the step's answer accuracy.** Chapter 6's
+  z-labels carried 4 decimals while the Step-By-Step graded to 2, so the figure
+  contradicted the rounding the question asked for. Shortening them fixed the
+  collisions as a side effect — the two defects had one cause.
 - **Every `<svg>` needs an accessible name** — `role="img"` alone is an unnamed
   graphic, and `aria-label` on the `<svg>` is **not** the approved fix (it is only
   announced on direct interaction with the image, and is missed by keyboard
