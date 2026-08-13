@@ -984,7 +984,7 @@ wrong-answer text for being statistically incorrect; that is its purpose. Evalua
 that corrects it, not the distractor text. MC answer text repeating across iterations is
 normal.
 
-## ROLE 4 — `a11y_all` · Accessibility  (18 items, idx 0–17)  — NEW 2026-08-13
+## ROLE 4 — `a11y_all` · Accessibility  (19 items, idx 0–18)  — NEW 2026-08-13
 
 Governed by the official **"Question Builder Accessibility Support"** document and
 §11 above. Several items are **auto-detected** — the report pre-marks them from the
@@ -1050,6 +1050,19 @@ Group D — Delivery
 - 17 One iteration read end-to-end with NVDA (or VoiceOver) before sign-off.
      **`na`** when no reader is available, but never silently skipped — the
      markup rules are necessary, not sufficient.
+- 18 **Every shaded region carries a stroked boundary, not just a different
+     fill.** *(auto)* Measured on the Chapter 6 palette, `#a9c7e8` against
+     `#f8f2bd` is **1.53:1** and against white **1.75:1** — well under the
+     **3:1** WCAG 1.4.11 requires of a graphical object needed to understand
+     the content, and "which area is shaded" *is* the content. A fill-only
+     region also fails **1.4.1**, since colour is then the sole visual cue.
+     A boundary stroke fixes both.
+
+     > **No scanner will catch this.** WAVE reports "no contrast errors" on
+     > every SVG in the bank and always will — its own Contrast tab states it
+     > cannot measure inside images. A green contrast panel is not evidence
+     > about any figure. Targets: **4.5:1** for label text, **3:1** for the
+     > curve, the axis and every region boundary.
 
 ---
 

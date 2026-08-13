@@ -453,6 +453,25 @@ student's screen.
 | **S2** | the sentence after an expression starts right at `</div>` | a **single** `<br />` after the closing `</div>` |
 | **S3** | the "You may also use technology" sentence | blank line before it (see below) |
 
+**Two `<div>`s this rule does NOT govern** (both settled 2026-08-13):
+
+- **A `<div>` that opens its field.** A variable cell whose whole content is a
+  figure row starts with `<div>`; nothing precedes it, so there is nothing to
+  space it from. Judge by position, not by counting tags.
+- **A `<div>` wrapping a table under its own caption** — the standard-normal
+  table's scroll container sits directly beneath `<span class="qbx-ztcap">`.
+  A break there separates a caption from the table it captions. The rule spaces
+  a centred *panel* away from *prose*; neither applies.
+
+> **`</div><br /><br />` at the end of a Header is the DIVIDER, not spacing.**
+> It looks exactly like the S2 defect and it is the opposite of one. In
+> 6.2.CQ2's Solution the Header ends with the figure and the Body opens "First,
+> standardize each score"; the two breaks between them are
+> `<br />\n<br />\n`. "Correcting" it to a single `<br />` deletes the divider
+> and blanks the Header — the same failure that broke CQ7 and CQ9. **Always
+> count dividers before and after any spacing edit** and abort if the number
+> moves.
+
 ```html
 <!-- crowded (6.5.CQ2, before) -->
 First find the mean and standard deviation:<br />
@@ -599,6 +618,20 @@ RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 Gaussian path, **area-normalized heights** (wider = shorter).
 **No answer-giveaway labels** (don't print the percentage/area the student must
 find).
+
+> **Measure figure contrast at authoring time — no scanner will do it for you.**
+> WAVE reports "no contrast errors" on every SVG figure in the bank and always
+> will; its own Contrast tab says it cannot measure inside images. Measured on
+> 6.2.CQ2 (2026-08-13), the palette was fine for *text* but the shaded region
+> against the pale band was **1.53:1**, and against white **1.75:1** — under the
+> 3:1 that WCAG 1.4.11 requires of a graphical object needed to understand the
+> content. "Which area is shaded" *is* the content.
+>
+> So **a shaded region always carries a stroked boundary**, never a fill
+> difference alone — that also satisfies 1.4.1, since colour stops being the
+> only cue. `house_figure.py` does this (`#173a63`, 6.60:1 on the fill, 10.11:1
+> on the band). Targets: **4.5:1** for label text, **3:1** for the curve, the
+> axis and every region boundary.
 
 - **No axis label.** Do **not** put an italic `x` at the end of the axis line
   (the old `<text x="438" … font-style="italic">x</text>`). It carries no

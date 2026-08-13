@@ -26,7 +26,7 @@ import argparse, json, os, re, sys
 VALID_STATUS = {"pass", "fail", "na", "flag", "pending"}
 VALID_VERDICT = {"pass", "fail", "flag"}
 # Number of checklist items per role — must match the CL definition in the app.
-ROLE_ITEM_COUNTS = {"copy_all": 25, "qb_all": 19, "sme_all": 19, "a11y_all": 18}
+ROLE_ITEM_COUNTS = {"copy_all": 25, "qb_all": 19, "sme_all": 19, "a11y_all": 19}
 
 # Accessibility checklist rows that are decided by scanning the markup rather
 # than by reading. Index -> scanner key; see scan_a11y() and the `auto:` fields
@@ -34,6 +34,7 @@ ROLE_ITEM_COUNTS = {"copy_all": 25, "qb_all": 19, "sme_all": 19, "a11y_all": 18}
 A11Y_AUTO_IDX = {
     0: "ariaLabel", 1: "loneHidden", 2: "supSub", 4: "endash",
     7: "svgShape", 8: "svgDangling", 9: "svgDupeIds", 11: "svgEntity",
+    18: "svgRegionStroke",
 }
 
 # A hidden glyph holding only one of these is *meant* to be silent.
@@ -106,7 +107,8 @@ def scan_a11y(question):
 
     svgs = list(re.finditer(r'<svg\b([^>]*)>', s))
     if not svgs:
-        for k in ("svgShape", "svgDangling", "svgDupeIds", "svgEntity"):
+        for k in ("svgShape", "svgDangling", "svgDupeIds", "svgEntity",
+                  "svgRegionStroke"):
             r[k] = ("na", "no figures in this question")
         return r
 
@@ -161,6 +163,33 @@ def scan_a11y(question):
 
     descs = re.findall(r'<div class="sr-only"[^>]*>(.*?)</div>', s, re.S)
     ent = [d for d in descs if re.search(r'&\w+;|&#\d+;', d)]
+    # A region distinguished only by its fill conveys meaning with colour
+    # alone. Measured on the Chapter 6 palette the two fills are 1.53:1, under
+    # the 3:1 WCAG 1.4.11 requires of a graphical object you must read. No
+    # scanner reports this: WAVE cannot measure inside an SVG.
+    #
+    # Judge PER FIGURE, and only where there is something to distinguish: a
+    # curve carries a background band AND a region of interest. The band needs
+    # no outline -- the stroked curve is its edge -- so the test is that at
+    # least one filled path in the figure carries a boundary. Counting every
+    # filled path instead reported 80 of 112 on figures that are correct.
+    _bad_fig = 0
+    _fig = 0
+    for _svg in re.findall(r'<svg\b.*?</svg>', alltext, re.S | re.I):
+        _fills = re.findall(r'<path\b[^>]*fill="#(?!fff|ffffff)[0-9a-fA-F]{3,6}"[^>]*>',
+                            _svg, re.I)
+        if len(_fills) < 2:
+            continue                      # nothing to tell apart
+        _fig += 1
+        if not any(re.search(r'stroke=', t, re.I) for t in _fills):
+            _bad_fig += 1
+    if _bad_fig:
+        r["svgRegionStroke"] = ("fail", f"{_bad_fig} of {_fig} figure(s) distinguish "
+                                        f"the shaded region by fill alone - no "
+                                        f"boundary stroke, so colour is the only cue")
+    elif _fig:
+        r["svgRegionStroke"] = ("pass", f"{_fig} figure(s), shaded region bounded by "
+                                        f"a stroke as well as a fill")
     r["svgEntity"] = (("fail", f"{len(ent)} description(s) contain an HTML entity — reads unpredictably")
                       if ent else ("pass", "descriptions are entity-free"))
     return r

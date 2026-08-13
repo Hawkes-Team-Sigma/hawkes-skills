@@ -65,7 +65,7 @@ question you reviewed.
       },
       "qb_all":  { "summary": "...", "verdict": "pass", "items": [ ...15 items... ] },
       "sme_all": { "summary": "...", "verdict": "flag", "items": [ ...19 items... ] },
-      "a11y_all": { "summary": "...", "verdict": "fail", "items": [ ...18 items... ] }
+      "a11y_all": { "summary": "...", "verdict": "fail", "items": [ ...19 items... ] }
     },
     "iterCheckResult": { ... optional, see below ... }
   }

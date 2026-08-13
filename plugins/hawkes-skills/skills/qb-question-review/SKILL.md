@@ -99,7 +99,7 @@ call over the API.
    - `copy_all` — 25 items (idx 0–24)
    - `qb_all` — 19 items (idx 0–18)
    - `sme_all` — 19 items (idx 0–18) — also apply the **Chapter Content-Validity Layer**
-   - `a11y_all` — 18 items (idx 0–17) — **Accessibility.** Eight rows are
+   - `a11y_all` — 19 items (idx 0–18) — **Accessibility.** Eight rows are
      auto-filled from the markup by `build_report.py` (aria-label, lone
      aria-hidden, sup/sub pairing, en-dash ranges, and the four SVG checks),
      so write the other ten and leave the auto rows to the scanner — it

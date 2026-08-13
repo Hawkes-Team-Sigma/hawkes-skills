@@ -467,6 +467,7 @@ const CL = {
       {text:'Ids are unique per occurrence — a figure per iteration generates many, and a reused id breaks every association after the first', field:'visuals', auto:'svgDupeIds'},
       {text:'The description states what the figure shows — the mean, the marked boundaries, which side is shaded, any cutoff markers — derived from the geometry, not the scenario. Says nothing the figure does not show, gives away nothing it withholds', field:'visuals'},
       {text:'No HTML entities inside a figure description; they read unpredictably', field:'visuals', auto:'svgEntity'},
+      {text:'Every shaded region carries a stroked BOUNDARY, not just a different fill \u2014 fill-vs-fill measured 1.53:1 on the Ch6 palette, under the 3:1 WCAG 1.4.11 wants of a graphic you must read. WAVE cannot see inside an SVG and will always report zero contrast errors here (WCAG 1.4.11, 1.4.1)', field:'visuals', auto:'svgRegionStroke'},
     ]},
     {title:'Tables and highlighted values', items:[
       {text:'A highlighted lookup cell is announced in real text naming the row, the column and the value — colour has no accessible name (§4a, cf. Copy 17)', field:'solution'},
@@ -489,6 +490,23 @@ const CL = {
 //
 // Returns { <autoKey>: {verdict:'fail'|'pass', note:'…'} }.
 function scanA11y(q) {
+  // Colour-only shading. Judged PER FIGURE: a curve has a background band and
+  // a region of interest, and the band needs no outline because the stroked
+  // curve is its edge. So require at least one filled path per figure to carry
+  // a boundary. (Counting every filled path flagged correct figures 80/112.)
+  try{
+    let figs=0, bad=0;
+    for(const svg of (ALLTEXT.match(/<svg\b[\s\S]*?<\/svg>/gi) || [])){
+      const fills = svg.match(/<path\b[^>]*fill="#(?!fff|ffffff)[0-9a-f]{3,6}"[^>]*>/gi) || [];
+      if(fills.length < 2) continue;
+      figs++;
+      if(!fills.some(t => /stroke=/i.test(t))) bad++;
+    }
+    __scan.svgRegionStroke = bad
+      ? ['fail', bad+' of '+figs+' figure(s) shade by fill alone \u2014 no boundary stroke']
+      : (figs ? ['pass', figs+' figure(s), region bounded by a stroke as well as a fill'] : null);
+  }catch(e){}
+
   const parts = [];
   const walk = (o) => {
     if (o == null) return;
