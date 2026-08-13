@@ -175,7 +175,7 @@ def scan_a11y(question):
     # filled path instead reported 80 of 112 on figures that are correct.
     _bad_fig = 0
     _fig = 0
-    for _svg in re.findall(r'<svg\b.*?</svg>', alltext, re.S | re.I):
+    for _svg in re.findall(r'<svg\b.*?</svg>', s, re.S | re.I):
         _fills = re.findall(r'<path\b[^>]*fill="#(?!fff|ffffff)[0-9a-fA-F]{3,6}"[^>]*>',
                             _svg, re.I)
         if len(_fills) < 2:
