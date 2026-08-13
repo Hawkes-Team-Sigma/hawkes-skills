@@ -732,6 +732,18 @@ pre-standard markup. Until the generator is patched, **label the emitted HTML by
 hand before delivery**; treat the example HTML as a layout reference only, not an
 accessibility reference.
 
+## Colour contrast (BINDING, 2026-08-13)
+
+Caption text under every screenshot uses `#6d7681`. The old `#8a96a3` was
+3.01:1 on white and failed AA in 130 built files; it is retired, and
+`scripts/other_technologies_widget_generator.py` now emits the new value.
+Secondary text of any kind needs 4.5:1 against its real surface; graphics and
+control borders need 3:1. Vendor swatches and disabled controls are exempt.
+
+Full rule + retired-grey table:
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §7.
+Check a built card with `hawkes-interactive-html/scripts/check_contrast.py`.
+
 ## Build rules
 
 - Pure ASCII source (entities / `\uXXXX`); verify `grep -nP '[^\x00-\x7F]'` returns

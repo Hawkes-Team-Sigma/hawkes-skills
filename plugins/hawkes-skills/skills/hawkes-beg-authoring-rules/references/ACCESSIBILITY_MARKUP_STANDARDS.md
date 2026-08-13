@@ -807,5 +807,65 @@ Technology Instructions block:
    parenthesis". That is expected. What is *not* expected is seeing it in the
    **styled** student preview -- that means `.sr-only` is undefined on that
    surface (section 0, caveat 1) and the build must stop.
-7. Read one iteration end-to-end with NVDA (or VoiceOver) before signing off. The
+7. Run `check_contrast.py` over any directly-served artefact (widget, explorer,
+   Other Technologies card). Every pair must clear its floor in section 7.
+8. Read one iteration end-to-end with NVDA (or VoiceOver) before signing off. The
    markup rules above are necessary, not sufficient.
+
+## 7. Colour contrast (BINDING, 2026-08-13)
+
+Every colour pair ships at or above its floor, measured with the WCAG relative-
+luminance formula against the surface the text **actually renders on** — not the
+page default.
+
+| What | Floor | Rule |
+|---|---|---|
+| Body text, captions, hints, instruction lines, placeholders | **4.5:1** | 1.4.3 AA |
+| Text 18pt+ or 14pt bold | 3:1 | 1.4.3 AA |
+| Icons, glyphs, chart axes, meaningful strokes, control borders, focus rings | **3:1** | 1.4.11 AA |
+| Disabled controls | exempt | 1.4.3 |
+| Purely decorative and `aria-hidden="true"` | exempt | 1.4.3 |
+
+**The trap this section exists for.** A grey that passes on `#fff` can fail on the
+page background. Base teal `#0E7C90` as text is 4.88:1 on white but only 4.25:1
+on the page bg `#eef0ea`. Test against the real surface every time.
+
+### Retired greys — never reintroduce the left column
+
+Audited across 187 built widgets on 2026-08-13; 157 files were remediated.
+
+| Retired | Was | Use instead | Now | Typical role |
+|---|---|---|---|---|
+| `#8a96a3` | 3.01 | `#6d7681` | 4.61 | screenshot captions (`.shot .cap`) |
+| `#7a7f84` | 4.04 | `#70757a` | 4.65 | instruction line (`.instr`) |
+| `#9aa0a6` | 2.64 | `#71757a` | 4.64 | inactive glyphs, chart axis strokes |
+| `#b0a898` | 2.36 | `#7a7469` | 4.64 | textarea placeholders |
+| `#6a6f76` | 4.43 | `#676c73` | 4.63 | finder section labels on `#eef0f2` |
+| `#777` | 4.48 | `#757575` | 4.61 | generic hint text |
+
+"Now" ratios are against `#ffffff`, except `#676c73`, which is against `#eef0f2`.
+
+**Placeholders are text.** `::placeholder` inherits nothing useful, and browser
+defaults are far below 4.5:1. Set it explicitly. This is the single most-missed
+failure in the audit.
+
+**Chart strokes are not decoration.** An axis line, a meaningful gridline, or a
+plotted series stroke is a graphical object owing 3:1. Only genuinely ornamental
+strokes are exempt. The `#9aa0a6` axis lines in the 6.2 CYU widgets were failing
+at 2.64:1 while looking "obviously fine."
+
+**Disabled is genuinely exempt.** Do not darken `button[disabled]` to chase a
+scan — a disabled control that reads as active is a worse defect than the one
+being fixed.
+
+### Verification
+
+```bash
+python scripts/check_contrast.py <built-file>.html    # in hawkes-interactive-html
+```
+
+It reports every pair under its floor and exits non-zero on a real failure.
+Two things it cannot see, so check them by eye: text sitting on a screenshot or
+gradient rather than a flat colour, and whether a low-contrast element is
+decorative. Automated scanning is the mechanical third of the problem only.
+

@@ -141,6 +141,8 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 
 **Styling & responsiveness**
 - These self-contained files are exempt from the "no inline styles" Best-Practices rule (the Word doc governs them), so a scoped internal `<style>` is fine. Scope ALL CSS under a unique wrapper id (e.g. `#hw-explore`) so it can't collide with the host page.
+- **Colour contrast is a build rule, not a review note.** Text (including captions, hints, instruction lines and `::placeholder`) needs **4.5:1** against the surface it actually sits on; icons, chart axes, meaningful strokes and control borders need **3:1**. Disabled controls and `aria-hidden` decoration are exempt — do not darken them. Full rule + the retired-grey table: `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §7.
+- **Never use these greys** — they are retired and each one shipped a real failure: `#8a96a3` (3.01:1), `#7a7f84` (4.04), `#9aa0a6` (2.64), `#b0a898` (2.36), `#6a6f76` (4.43), `#777` (4.48). Approved replacements in order: `#6d7681`, `#70757a`, `#71757a`, `#7a7469`, `#676c73`, `#757575`.
 - Fluid widths (max-width container, `margin:0 auto`), a mobile breakpoint, and any `<canvas>` must redraw to its container width (read `clientWidth`, handle `resize`, scale by `devicePixelRatio` for crispness). Keep a fixed y-scale on data plots so heights stay comparable as sliders move.
 
 **iframe auto-resize** (already in the skeleton): the widget posts its content height to the parent so an embedding iframe can size itself. Guard with `if (window.parent === window) return;` so it's a no-op when opened standalone.
@@ -148,6 +150,7 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 **Verify before delivering**
 - `grep -nP '[^\x00-\x7F]' file.html` → clean (no output).
 - Extract the inline script and `node --check` it → no syntax errors.
+- `python scripts/check_contrast.py file.html` → `all clear`. It flags any pair under its floor, any retired grey, and warns when a colour passes on white but would fail on the page bg `#eef0ea`. It cannot judge text sitting on a screenshot or tell decorative from meaningful, so eyeball the built widget too.
 
 ## Embed frame height limit (GT CMS) — HARD CONSTRAINT
 
@@ -203,6 +206,19 @@ Older explorers may still carry the retired chrome — the coral `#d65f6e` skele
 | Check Your Understanding | `#125A9B` | `#0E4478` | CYU MC widgets |
 | Other Technologies | `#3A7664` | `#1F4A3C` | the nine-tool tab widget |
 | Interactives | `#0E7C90` | `#0A5C6C` | explorers |
+
+### Neutral greys (contrast-safe)
+
+Use these for secondary text. Every one clears 4.5:1 on `#fff`; `#676c73` is the one to use on the `#eef0f2`/`#eef0ea` page bg.
+
+| Role | Colour | On white |
+|---|---|---|
+| Caption under a screenshot | `#6d7681` | 4.61 |
+| Instruction / prompt helper line | `#70757a` | 4.65 |
+| Inactive glyph, chart axis stroke | `#71757a` | 4.64 |
+| Placeholder text | `#7a7469` | 4.64 |
+| Section label on tinted bg | `#676c73` | 4.63 on `#eef0f2` |
+| Generic hint | `#757575` | 4.61 |
 
 Two colours are never repainted to a family colour: **CYU correct/incorrect feedback** (green/red — they mean right and wrong) and **technology vendor swatches** on Other Technologies cards (Excel green, Hawkes red, Desmos blue — they identify the tool).
 

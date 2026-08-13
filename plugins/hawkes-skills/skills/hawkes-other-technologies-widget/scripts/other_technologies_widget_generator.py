@@ -147,7 +147,7 @@ CSS='''#hw-otech{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica
 #hw-otech .shot{margin-top:14px;text-align:center}
 #hw-otech .shot img{max-width:470px;width:100%;margin:0 auto;border:1px solid #d0d7de;border-radius:8px;display:none}
 #hw-otech .shot svg{max-width:470px;width:100%;height:auto;margin:0 auto;border:1px solid #d0d7de;border-radius:8px;display:block;background:#fff}
-#hw-otech .shot .cap{display:block;margin-top:5px;font-size:11px;color:#8a96a3;text-align:center}
+#hw-otech .shot .cap{display:block;margin-top:5px;font-size:11px;color:#6d7681;text-align:center}
 #hw-otech .lead{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;color:#333;margin:0 0 8px;line-height:1.45}
 #hw-otech ol.steps{margin:4px 0 8px;padding-left:20px}
 #hw-otech ol.steps li{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;color:#333;line-height:1.5;margin:5px 0}
