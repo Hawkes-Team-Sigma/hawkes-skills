@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 """
+WITHDRAWN 2026-08-13 -- superseded by house_figure.py.
+
+This script PATCHED a shipped figure. The house does not patch figures; it
+generates them from a mean, an SD and cut-offs on a fixed axis, and the
+exact geometry is now known (references/FIGURE_STANDARD.md section 0).
+Every patching pass introduced a defect the previous one had not. Kept
+only as a record of what was tried.
+"""
+"""
 svg_relayout.py -- size figure labels so a row fits on ONE baseline.
 
 WHY THIS EXISTS, AND WHAT THE EARLIER PASS GOT WRONG

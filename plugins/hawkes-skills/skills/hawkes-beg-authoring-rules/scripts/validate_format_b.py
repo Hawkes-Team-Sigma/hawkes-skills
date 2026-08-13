@@ -339,7 +339,15 @@ def check_tutor_standard(data, errors, warnings):
         if step.get("stepByStepHeader"):
             # Shared SBS header: carries the scenario/graph above every sub-step.
             sbh = step["stepByStepHeader"]
-            if sv and not has_visual(tutor_header(sbh)):
+            # Look in the WHOLE field, not just before the divider. Unlike a
+            # GEE/hint/solution -- where the writer shows the Header on its own
+            # and a figure stranded in the Body is invisible -- the SBS header
+            # is displayed entire above every sub-step. Requiring the figure
+            # before the divider failed 6.2.CQ2, whose header reads "You were
+            # asked to ... for the following information." | "Scores on X are
+            # normally distributed with ..." + figure. The figure follows the
+            # words that introduce it, which is correct.
+            if sv and not has_visual(sbh):
                 errors.append(f"steps[{si}].stepByStepHeader: graph/table must "
                               f"appear in the SBS header")
 
@@ -803,7 +811,17 @@ def check_house_conventions(data, errors, warnings):
                                 f"(ordinals like 35<sup>th</sup> stay plain).")
         # -- HTML spacing around <div> (§11c-ii, Elite 2026-08-13) ----------
         if "<div" in text:
-            divs = len(re.findall(r'<div\b', text, re.I))
+            # The rule is about CENTRED EXPRESSION PANELS -- a display block
+            # that needs air above it. Three kinds of <div> are not panels and
+            # must not be counted:
+            #   class="sr-only"           invisible; spacing is meaningless
+            #   display:inline-block      a figure cell in a row of figures
+            #   text-align:center wrapper the row that holds those cells
+            # Counting them made a correct three-panel figure report "7 of 7".
+            div_src = re.sub(
+                r'<div\b[^>]*(?:class="sr-only"|display:inline-block'
+                r'|style="text-align:center")[^>]*>', ' ', text, flags=re.I)
+            divs = len(re.findall(r'<div\b', div_src, re.I))
             lead = len(DIV_LEAD_OK.findall(text))
             if lead < divs:
                 key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)

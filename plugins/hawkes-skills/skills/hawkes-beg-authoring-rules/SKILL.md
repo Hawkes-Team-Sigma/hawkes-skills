@@ -1,6 +1,6 @@
 ---
 name: hawkes-beg-authoring-rules
-description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "single-iteration question still needs the Expression Builder", "dollar sign in an expression", "summation notation", "\\displaystyle \\sum", "var vs em tags", "single character in em tags", "symbols in var tags", "lambda in var", "poissoncdf read as Poisson", "function name spoken in full", "eqalign", "multi-line expression", "one continuous expression", "div spacing", "two br tags around a div", "br nbsp before the div", "left( right) parentheses", "percent not backslash-percent", "nbsp in the suffix between answer boxes", "do not repeat the rounding instruction", "you may also use technology", "technology link opens in a new tab", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
+description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "single-iteration question still needs the Expression Builder", "dollar sign in an expression", "summation notation", "\\displaystyle \\sum", "var vs em tags", "single character in em tags", "symbols in var tags", "lambda in var", "poissoncdf read as Poisson", "function name spoken in full", "eqalign", "multi-line expression", "one continuous expression", "div spacing", "two br tags around a div", "br nbsp before the div", "left( right) parentheses", "percent not backslash-percent", "nbsp in the suffix between answer boxes", "do not repeat the rounding instruction", "you may also use technology", "technology link opens in a new tab", "house figure", "house_figure.py", "bell curve geometry", "normal curve svg", "labels overlap", "values not aligned", "staggered label", "second baseline", "dashed cutoff line", "no dashed line", "operators outside the svg", "three separate svgs", "three-panel subtraction", "area label leader", "mean label dropped", "255 by 175 canvas", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
 ---
 
 # Hawkes BEG Authoring Rules (house conventions)
@@ -564,9 +564,41 @@ RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 `expressions[].id`, `visuals[].graphId`. Non-UUID -> 400.
 
 ### 7. SVG bell curves
-Gaussian path, **area-normalized heights** (wider = shorter). Dashed mean line,
-solid markers + ticks at key values. **No answer-giveaway labels** (don't print
-the percentage/area the student must find).
+
+> **BINDING, 2026-08-13 — build the figure with `scripts/house_figure.py`.**
+> Do not hand-author a bell curve and do not patch a shipped one. The house
+> geometry is now known exactly, read out of live Hawkes markup, and every
+> formula reproduces the shipped coordinates to the last decimal. Six patching
+> scripts are marked WITHDRAWN in `scripts/`; each introduced a defect the
+> previous one had not. Full spec: `references/FIGURE_STANDARD.md` §0.
+>
+> ```
+> x(z) = 127.5 + 28.125·z      canvas 255 × 175, axis y = 150 from x = 15 to 240
+> y(z) = 148 − 135·exp(−z²/2)  tick to y = 153.375, label <text y="162.875"><tspan dy="5.5">
+> area value  y = (y_curve(x_mid) + 152) / 2, centred in its region
+> shallow region → leader (y_curve+152)/2 up to 2·y_curve−146, label 9.5 above
+> type 10px Arial
+> ```
+>
+> **The four rules that fix the Chapter 6 complaints:**
+>
+> 1. **NO dashed cut-off lines.** The shaded region's own vertical edge marks
+>    the cut-off. Four repair passes chased "the value overlaps the line"; the
+>    house draws no line to overlap. (A dashed *mean* line is likewise gone.)
+> 2. **Operators live OUTSIDE the SVG** — `=` and `−` as MathML between panels,
+>    never `<text>` inside a wide canvas. Chapter 6's `font-size="20"` operators
+>    against 10px labels are literally the "maths displayed in a large font"
+>    complaint.
+> 3. **Three panels = three separate 255×175 SVGs.** Not one wide canvas with
+>    `translate()` groups.
+> 4. **The mean label is CONDITIONAL** — printed when it clears the nearest
+>    cut-off label, omitted when it does not. Both states occur in one shipped
+>    figure set. Neither "always" (which produced 382/400 and 902/1050) nor
+>    "never".
+
+Gaussian path, **area-normalized heights** (wider = shorter).
+**No answer-giveaway labels** (don't print the percentage/area the student must
+find).
 
 - **No axis label.** Do **not** put an italic `x` at the end of the axis line
   (the old `<text x="438" … font-style="italic">x</text>`). It carries no
@@ -589,10 +621,16 @@ the percentage/area the student must find).
 - **Labels must not collide, in any iteration.** A label centred on a tick near
   the mean runs through the `0`. Measure across every iteration, not just the
   first: 19 collisions were shipping in Chapter 6, up to 22 units of overlap,
-  and none of them were visible in iteration 1. When two labels do clash:
-  drop a redundant `0` (the mean is already a dashed line) → thin alternate
-  ticks, keeping the endpoints → shrink to a 9pt floor → stagger onto a second
-  row. `scripts/svg_repair_ch6.py` implements that ladder.
+  and none of them were visible in iteration 1.
+
+  **The old escalation ladder — thin the ticks → shrink to a 9pt floor →
+  stagger onto a second row — is WITHDRAWN.** Staggering *is* the defect the
+  reviewer reported ("the values are not aligned in proper order and appear
+  unevenly positioned"), and shrinking is what "the font is too big" actually
+  meant: the type was too large for the space, so the layout broke to
+  accommodate it. `house_figure.py` cannot produce a collision — the geometry
+  is fixed and the mean label drops out when it would crowd a cut-off. Verify
+  across every iteration, never just the first.
 - **A figure's precision must match the step's answer accuracy.** Chapter 6's
   z-labels carried 4 decimals while the Step-By-Step graded to 2, so the figure
   contradicted the rounding the question asked for. Shortening them fixed the
