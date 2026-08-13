@@ -86,6 +86,21 @@ DIVIDER_AHEAD = re.compile(r'\A\s*<br\s*/?>\s*\n\s*<br\s*/?>')
 # --- §5c / §3 / §3a / §3b, added 2026-08-11 (all WARNING level) -----------
 # <em> around exactly one character: a variable or a symbol wearing the wrong tag.
 EM_SINGLE = re.compile(r'<em>\s*(?:[A-Za-z]|&[a-zA-Z]+;|&#x?[0-9A-Fa-f]+;)\s*</em>')
+
+# §3, added 2026-08-13. A lone statistics letter with NO tag at all: "z-score",
+# "x-value", "p-hat". EM_SINGLE catches the wrong tag; this catches no tag.
+# Bound to the suffix on purpose -- a general single-letter check would fire on
+# every "a" and "I" in ordinary prose and be switched off within a day. The
+# lookbehind keeps it off "<var>z</var>-score" and off attribute values.
+BARE_STAT_LETTER = re.compile(
+    r'(?<![>\w-])([A-Za-z])-(score|scores|value|values|bar|hat)\b')
+# \frac in display position. The house rule is \dfrac for a display fraction and
+# \frac ONLY inside an exponent, so an exponent context is exempted below.
+FRAC_DISPLAY = re.compile(r'\\frac\s*\{')
+# "for the following" that runs straight into a colon, a tag or the end of the
+# sentence instead of naming what follows.
+FOLLOWING_NO_NOUN = re.compile(r'for the following\s*(?::|<|\.|&nbsp;|$)', re.I)
+EXPONENT_CTX = re.compile(r'\^\s*\{?\s*\\frac|\\(?:sup|text\{)[^}]*\\frac')
 # A Greek entity loose in prose (not already inside <var>, MathML or an attribute).
 GREEK_ENTITY = re.compile(
     r'&(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|'
@@ -187,6 +202,17 @@ def check_tutor_standard(data, errors, warnings):
         if stmt_has_visual and not has_visual(head):
             errors.append(f"{label}: the graph/table must be IN the Header "
                           f"(after '{ASKED} ...'), not only in the body")
+        # TUTOR_HEADER_STANDARD rule 1: the connector is "for the following"
+        # AND a noun follows it -- "for the following information.",
+        # "... data.", "... sample." A bare "for the following:" leaves the
+        # sentence hanging and reads as a dangling colon. Specified since the
+        # standard was written, never checked, so ~60 survive in the bank.
+        m = FOLLOWING_NO_NOUN.search(head)
+        if m:
+            warnings.append(f"{label}: 'for the following' with no noun after "
+                            f"it ({m.group(0).strip()[:40]!r}) — the standard is "
+                            f"'for the following <information/data/sample>.' "
+                            f"(TUTOR_HEADER_STANDARD rule 1)")
 
     def check_gee_filler(label, value, stmt_has_visual):
         """A MULTIPLE-CHOICE step's GEE never triggers -- the student always
@@ -673,6 +699,28 @@ def check_house_conventions(data, errors, warnings):
                                 f"exception: this holds in <caption>, <th> and "
                                 f"<td> too.")
             break
+        # -- §3 a single character wearing NO tag at all --------------------
+        # The <em> check above catches the WRONG tag. It does not catch NO tag,
+        # which is how "z-score" shipped as plain text in 6.2.CQ2/CQ3 and was
+        # caught by an SME rather than by this validator (2026-08-13). The bank
+        # is split about half and half on this, which is the signature of a rule
+        # that was written down but never wired up.
+        #
+        # Deliberately narrow: only a lone letter bound to a statistics suffix
+        # (z-score, x-value, p-hat). A general "single letter in prose" check
+        # would fire on every "a", "I" and "n" in ordinary English.
+        bare_var = re.sub(r'<math.*?</math>|<style.*?</style>|<svg.*?</svg>'
+                          r'|<var>.*?</var>|="[^"]*"', ' ', text, flags=re.S)
+        m = BARE_STAT_LETTER.search(bare_var)
+        if m:
+            key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+            if ("barevar", key, m.group(0)) not in _SEEN:
+                _SEEN.add(("barevar", key, m.group(0)))
+                warnings.append(f"{key}: {m.group(0)!r} — the letter carries no "
+                                f"tag. Single-character variables are <var>: "
+                                f"<var>{m.group(1)}</var>-{m.group(2)} "
+                                f"(ACCESSIBILITY §3). NVDA reads a bare letter "
+                                f"as a word, not a variable.")
         # -- §3a a Greek symbol loose in prose ------------------------------
         # Strip what legitimately contains entities: MathML, attribute values,
         # <style>, and anything already wrapped in <var>.
@@ -1073,6 +1121,20 @@ def check_cross_field(data, errors, warnings):
                                 f"\\left( \\right) throughout, so the pair still "
                                 f"sizes correctly if the contents grow later "
                                 f"({v[:44]!r})")
+
+    # -- LaTeX conventions: \dfrac for display, \frac only in an exponent ----
+    # In the conventions table in SKILL.md since it was written, never checked,
+    # so roughly 470 \frac survive in the bank. A display \frac renders small
+    # enough that a variable subscript in the numerator is hard to read, which
+    # is the reason for the rule. WARNING until the back catalogue is clean.
+    for e in data.get("expressions") or []:
+        v = str(e.get("value") or "")
+        if not FRAC_DISPLAY.search(v) or EXPONENT_CTX.search(v):
+            continue
+        warnings.append(f"expressions[{e.get('index')}]: \\frac in display "
+                        f"position — house form is \\dfrac; \\frac is for a "
+                        f"fractional EXPONENT only ({v[:52]!r})")
+        break                       # one per question, not one per expression
 
     # -- §0 the retired aria-label pattern ----------------------------------
     # Official standard, 2026-08-13: content markup uses

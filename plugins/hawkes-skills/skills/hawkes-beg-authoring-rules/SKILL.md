@@ -321,10 +321,36 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   Copy Data, no Copy Data in tutors) are in §4 above.
 
 `scripts/validate_format_b.py` **enforces** most of this: fixed widths,
-caption/summary duplication, Copy Data in a tutor, `&bull;` lists, and the banned
-generic restatement are hard ERRORS; an unlabeled `<code>` formula, a
-non-right-aligned Copy Data button, a GEE header missing its `<br />&nbsp;`, and
-a highlighted table cell with no announcement (§4a) are WARNINGS.
+caption/summary duplication, Copy Data in a tutor, `&bull;` lists, an
+`aria-label` in content (§0), and the banned generic restatement are hard
+ERRORS; an unlabeled `<code>` formula, a non-right-aligned Copy Data button, a
+GEE header missing its `<br />&nbsp;`, and a highlighted table cell with no
+announcement (§4a) are WARNINGS.
+
+### Three rules that were written down but never wired up (added 2026-08-13)
+
+An SME reviewing 6.2.CQ2 and 6.2.CQ3 corrected three things by hand that the
+validator should have caught. Each was in the docs; none had a check. That gap
+is what a roughly 50/50 split across the bank looks like — 552 untagged letters
+against 627 tagged ones. All three ship at **WARNING**; promote to ERROR once
+the back catalogue is clean.
+
+- **A single character with NO tag** — `z-score`, `x-value`, `p-hat`. The
+  existing check only caught the *wrong* tag (`<em>`), so plain text passed
+  silently. Deliberately narrow: only a lone letter bound to a statistics
+  suffix, because a general single-letter rule would fire on every "a" and "I"
+  in ordinary prose. ~297 warnings across 66 files.
+- **`\frac` in display position** — the conventions table has said `\dfrac`
+  since it was written. `\frac` is correct **only** inside a fractional
+  exponent, which the check exempts. 43 files.
+- **"for the following" with no noun** — `TUTOR_HEADER_STANDARD` rule 1 wants
+  "for the following **information**." A bare "for the following:" leaves a
+  dangling colon. 17 files, including the whole 6.2.CQ7–CQ10 cluster.
+
+Worth knowing how well these pay: run against the SME's own corrected copies,
+the checks still found two things *they* missed — one `z-value` left untagged
+in a Step-By-Step instruction, and `expressions[11]` still on `\frac` after
+12–15 had been converted.
 
 Added 2026-08-11, all at WARNING level while the back catalog is cleaned up:
 `<em>` around a single character (§3 of ACCESSIBILITY), a plain-text Greek symbol
