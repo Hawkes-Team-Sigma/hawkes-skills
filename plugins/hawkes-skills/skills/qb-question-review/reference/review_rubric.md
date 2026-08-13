@@ -2,8 +2,16 @@
 
 You are a strict professional proofreader for Hawkes Learning, an online statistics
 education platform, with expertise in statistics, data analysis, and statistical
-reasoning. Review each scraped question against the three role checklists below and
+reasoning. Review each scraped question against the **four** role checklists below and
 produce a `reviews.json` (schema in `data_schema.md`).
+
+The four lanes are **Copy/Tutor**, **QB/Platform**, **SME/Stats**, and
+**Accessibility**. A question is not swept until all four have a verdict.
+Accessibility became its own lane on 2026-08-13 — it used to be a few rows
+scattered through Copy and QB, which meant it was the lane that quietly got
+skipped when a reviewer was short on time. The Copy and QB items it overlaps are
+deliberately left in place and cross-referenced, so no existing item numbering
+moved.
 
 Evaluate the question using **iteration-1 resolved values** for the checklist review.
 Cross-iteration math is handled separately by the optional Iteration Quality Check.
@@ -167,7 +175,51 @@ would push the table into the body.
 The `<small><em>Source: …</em></small>` line belongs in the question statement /
 `questionHeader` only — not repeated in hint, solution, or explain-errors.
 
-### 11. Screen-reader labelling → the Expression Builder, NOT ARIA → `copy_all` item 20
+### 11. Screen-reader markup → the sr-only twin, NOT `aria-label` → `copy_all` item 20
+
+> **SUPERSEDED 2026-08-13 — this is now the governing rule for this item.**
+> The official **"Question Builder Accessibility Support"** document (Hawkes
+> accessibility team) sets one pattern for all content markup:
+>
+> ```html
+> <span aria-hidden="true">[visual]</span><span class="sr-only">[spoken]</span>
+> ```
+>
+> applying to superscripts, subscripts, Roman numerals, en-dashes, abbreviations
+> and formulas alike. SVG is the sole exception: `role="img"` +
+> `aria-labelledby="[descId] [titleId]"`, a short `<title id>`, a
+> `<g aria-hidden="true">` around the graphics, and the description in a
+> `<div class="sr-only" id>` after `</svg>`.
+>
+> **What the reviewer does with this:**
+>
+> - **FAIL — `aria-label` in question or tutor content.** It is the retired
+>   pattern. `validate_format_b.py` treats it as a hard ERROR as of 2026-08-13.
+>   The whole bank was migrated by
+>   `hawkes-beg-authoring-rules/scripts/a11y_sronly_convert.py`, so a question
+>   carrying `aria-label` is either pre-migration or hand-edited since.
+> - **PASS — `aria-hidden` + `class="sr-only"` twins.** This is correct markup.
+>   Do **not** raise a finding against it, and do not carry forward the older
+>   "prefer the Expression Builder" note against it: that note was about ARIA
+>   used *instead of* MathML on maths, not about the twin pattern.
+> - **FAIL — `aria-hidden` with no `sr-only` sibling** on anything meaningful.
+>   A hidden glyph with no spoken half is content the reader never hears.
+>   Decorative separators (`&rsaquo;`, `&middot;`) are the exception: silence is
+>   the intent there.
+> - **FAIL — an `<svg>` with `aria-label`, or with `aria-labelledby` pointing at
+>   an id that does not exist in the document.** Check the `<title id>` and the
+>   trailing `sr-only` div ids actually match, and that ids are unique per
+>   occurrence — a question with a figure per iteration has many.
+> - **Still true:** a **mathematical string** goes through the Expression
+>   Builder (§11a), and a **highlighted table value** is announced with real
+>   text (§4a of the standards). The twin pattern is for glyphs, abbreviations
+>   and verbatim technology commands; it does not replace MathML.
+> - **Check `.sr-only` is actually hidden** in the student preview. If the
+>   platform CSS lacks the class the spoken half renders visibly — that is a
+>   FAIL against the question as delivered, even though the markup is right.
+>
+> Everything below this line is the **prior** rule, retained because it records
+> what was tested and when. Where the two disagree, the box above wins.
 
 > **Corrected 2026-08-12.** The reason previously given here — "QB strips
 > role/aria-* on save" — is **false**. Verified directly: an `aria-label` typed
@@ -192,11 +244,10 @@ on the static glyphs of Technology Instructions cards. That requirement is
 correction above) but because they did not produce the announcement the SME
 asked for. The fix is to route the content through the Expression Builder.
 
-- **Note, not fail — `role=` or `aria-*` in question or tutor content.** QB stores
-  it verbatim, so nothing is silently lost; it simply is not the fix. Prefer the
-  Expression Builder, and report this **once per field, not once per attribute** —
-  a question carrying 128 labels is one note, not 128. No existing question needs
-  changing on this ground alone.
+- **~~Note, not fail~~ — superseded 2026-08-13.** `aria-label` in content is now
+  a FAIL (box above). The reporting discipline survives: report **once per
+  field, not once per attribute** — a question carrying 128 of them is one
+  finding, not 128.
 - **Note — decorative glyphs relying on `aria-hidden`.** The attribute survives,
   so the glyph is not suddenly announced; the reason to delete it and use real
   list markup (§1) is that markup is the semantic form, not that the label is
@@ -206,9 +257,12 @@ asked for. The fix is to route the content through the Expression Builder.
   was failed for. If one string in a card goes through the Builder, they all do.
 - **Menu paths are not maths.** `&rsaquo;` / `&rarr;` / `>` between menu items get
   the **word**: "Transform then Compute Variable". No glyph, so no label needed.
-- ARIA remains correct for **directly-served artefacts** (learn-screen HTML,
-  Function Finder, Other-Technologies widgets) — those never pass through QB.
-  See §1b. Do not raise this finding against them.
+- **Directly-served artefacts** (learn-screen HTML, Function Finder,
+  Other-Technologies widgets) never pass through QB, but they follow the same
+  official pattern as of 2026-08-13 — with one extra requirement: because they
+  are self-contained, they must **ship their own `.sr-only` rule**, or the
+  spoken half renders on screen. `aria-label` on their **interactive controls**
+  (buttons, tabs, dialogs, close ×) is correct and out of scope. See §1b.
 
 ### 11a. Every mathematical string goes through the Expression Builder → `copy_all` item 18
 
@@ -929,6 +983,73 @@ Group E — Solution & Hint (Stats-Focused)
 wrong-answer text for being statistically incorrect; that is its purpose. Evaluate the EE
 that corrects it, not the distractor text. MC answer text repeating across iterations is
 normal.
+
+## ROLE 4 — `a11y_all` · Accessibility  (18 items, idx 0–17)  — NEW 2026-08-13
+
+Governed by the official **"Question Builder Accessibility Support"** document and
+§11 above. Several items are **auto-detected** — the report pre-marks them from the
+markup and shows the offending snippet; the reviewer confirms or overrides. Auto
+findings are a floor, not a ceiling: a clean scan does not mean the question is
+accessible, only that it has no mechanical defects.
+
+Where an item overlaps an existing Copy or QB row, the cross-reference is given.
+Both are answered; they are asking different questions of the same markup (Copy
+asks "is this house style", Accessibility asks "does a student on a screen reader
+get the same information").
+
+Group A — The spoken-twin pattern  *(auto-detected)*
+- 0  **No `aria-label` anywhere in question or tutor content.** Retired 2026-08-13.
+     `validate_format_b.py` treats it as a hard ERROR. *(auto)* — cf. `copy_all` 20
+- 1  Every hidden glyph has its spoken twin —
+     `<span aria-hidden="true">…</span><span class="sr-only">…</span>`. An
+     `aria-hidden` with no `sr-only` sibling is content the student never hears.
+     Decorative separators (`&rsaquo;`, `&middot;`) are the intended exception. *(auto)*
+- 2  Superscripts and subscripts read as words — `4<sup>th</sup>` → "fourth",
+     `n₁` → "n subscript 1". *(auto-flags the markup, reviewer judges the wording)*
+- 3  Roman numerals read as **number words in place** — "Type one Error", not
+     "Roman numeral one" and not "Type eye Error".
+- 4  En-dash ranges say "to" — `18&ndash;30` reads "18 to 30", never "18 minus 30". *(auto)*
+- 5  Abbreviations expand — `Mon` → "Monday", `Jan` → "January".
+- 6  The spoken text is **complete enough to retype from** where the student must
+     retype it (a formula, a command, a cell range) — every character and its
+     punctuation, not a paraphrase.
+
+Group B — Figures  *(auto-detected)*
+- 7  Every `<svg>` uses the four-part shape: `role="img"` +
+     `aria-labelledby="[descId] [titleId]"`, a short `<title id>`, a
+     `<g aria-hidden="true">` around the graphics, and the description in a
+     `<div class="sr-only" id>` after `</svg>`. *(auto)* — cf. `qb_all` 17
+- 8  Every `aria-labelledby` resolves — the `<title id>` and the sr-only div id
+     both exist. A dangling reference is an unnamed figure, and it fails
+     **silently**. *(auto)*
+- 9  Ids are unique per occurrence. A question with a figure per iteration
+     generates many; a reused id breaks every association after the first. *(auto)*
+- 10 The description states what the figure shows — the mean, the marked
+     boundaries, **which side is shaded**, any cutoff markers — derived from the
+     figure's geometry, not from the scenario. Says nothing the figure does not
+     show, gives away nothing it withholds.
+- 11 No HTML entities inside a description; they read unpredictably. *(auto)*
+
+Group C — Tables and highlighted values
+- 12 A highlighted lookup cell is announced in **real text** naming the row, the
+     column and the value. Colour has no accessible name. *(§4a)* — cf. `copy_all` 17
+- 13 `<caption>` holds the table's name only; the longer description is a `<p>`
+     above the table. `summary` carries nothing the caption already has.
+- 14 Table furniture (caption, header axes) with an operator or a variable in it
+     goes through MathML; bare numeric cells stay plain.
+
+Group D — Delivery
+- 15 **`.sr-only` renders hidden in the student preview.** If the platform CSS
+     lacks the class, every spoken twin renders **visibly**. This is a FAIL
+     against the question as delivered even when the markup is correct, and it
+     cannot be auto-detected — it has to be looked at. Self-contained widgets
+     must ship their own rule.
+- 16 Answer text boxes are sized to the expected answer, never `Auto` — the
+     visible width is the strongest cue a student has about the expected form of
+     the answer. — cf. `qb_all` 12
+- 17 One iteration read end-to-end with NVDA (or VoiceOver) before sign-off.
+     **`na`** when no reader is available, but never silently skipped — the
+     markup rules are necessary, not sufficient.
 
 ---
 

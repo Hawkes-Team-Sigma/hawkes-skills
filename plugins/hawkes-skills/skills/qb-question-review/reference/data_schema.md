@@ -64,7 +64,8 @@ question you reviewed.
         ]
       },
       "qb_all":  { "summary": "...", "verdict": "pass", "items": [ ...15 items... ] },
-      "sme_all": { "summary": "...", "verdict": "flag", "items": [ ...19 items... ] }
+      "sme_all": { "summary": "...", "verdict": "flag", "items": [ ...19 items... ] },
+      "a11y_all": { "summary": "...", "verdict": "fail", "items": [ ...18 items... ] }
     },
     "iterCheckResult": { ... optional, see below ... }
   }
@@ -72,7 +73,11 @@ question you reviewed.
 ```
 
 ### aiResults rules
-- Keys are exactly `copy_all`, `qb_all`, `sme_all`.
+- Keys are exactly `copy_all`, `qb_all`, `sme_all`, `a11y_all`.
+- `a11y_all` is created by `build_report.py` if you leave it out, and its
+  eight auto rows (idx 0, 1, 2, 4, 7, 8, 9, 11) are overwritten from a scan
+  of the markup regardless of what you write. Statuses may be `pending` for
+  human rows not yet reviewed.
 - `items` length must match the checklist: **copy = 25, qb = 19, sme = 19**, with
   `idx` running 0..N-1 in the order listed in `review_rubric.md`. The app maps each
   `idx` to that flat position, so order and count must be exact.
@@ -81,7 +86,7 @@ question you reviewed.
 - Optional `flagged_iterations`: array of 1-based iteration numbers, only for
   iteration-specific fails. Omit otherwise.
 - `verdict` per role: fail if any item fails; flag if uncertain; else pass.
-- The top-level question `verdict` = worst of the three role verdicts.
+- The top-level question `verdict` = worst of the four role verdicts.
 
 ### iterCheckResult (optional — include only if you do the iteration quality check)
 ```json

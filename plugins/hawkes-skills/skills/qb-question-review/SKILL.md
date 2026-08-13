@@ -23,7 +23,7 @@ call over the API.
 
 ## Output
 - A standalone `report.html` that opens the QB Proof Lab app with the question(s)
-  loaded and your review pre-filled across the three role checklists, verdicts set,
+  loaded and your review pre-filled across the four role checklists, verdicts set,
   and (optionally) the iteration quality check. The API path is gone from the
   template entirely — no key banner, no model picker, no live call.
 
@@ -76,7 +76,7 @@ call over the API.
    its entire life while reporting clean — a check that has never fired looks
    identical to a check that passes.
 
-2b. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
+2b. **Read the rubric.** Read `reference/review_rubric.md` (the four role checklists,
    platform rules, chapter-specific stats rules, the **Chapter Content-Validity Layer** (variable type & probability model must match the chapter — e.g. Ch.6 normal questions must use a CONTINUOUS variable), the **NEW EE/GEE wording rule**, and the **Accessibility / Expression Builder
    standards §11–§11g** — ARIA is a NOTE, not a requirement and not a fail (QB
    stores it; it just is not the fix — corrected 2026-08-12), every mathematical
@@ -95,10 +95,16 @@ call over the API.
    submitted is incorrect." or "It appears you…".
 
 3. **Review each question.** For every question (0-based index), resolve iteration-1
-   values and evaluate all three checklists:
+   values and evaluate all four checklists:
    - `copy_all` — 25 items (idx 0–24)
    - `qb_all` — 19 items (idx 0–18)
    - `sme_all` — 19 items (idx 0–18) — also apply the **Chapter Content-Validity Layer**
+   - `a11y_all` — 18 items (idx 0–17) — **Accessibility.** Eight rows are
+     auto-filled from the markup by `build_report.py` (aria-label, lone
+     aria-hidden, sup/sub pairing, en-dash ranges, and the four SVG checks),
+     so write the other ten and leave the auto rows to the scanner — it
+     overwrites them. If you omit the lane entirely the scanner creates it,
+     which is deliberate: a question cannot silently skip accessibility.
      here; a variable-type / model mismatch for the chapter is an SME `fail`
    For each item produce `{idx, status (pass|fail|na), note}`. Quote exact text for
    every `fail`. Mark items that genuinely need QB platform access as `na`. Do not

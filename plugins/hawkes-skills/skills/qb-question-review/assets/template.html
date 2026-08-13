@@ -306,6 +306,7 @@ window.MathJax = {
     <option value="copy">Copy / Tutor / Pedagogy</option>
     <option value="qb">QB / Platform / Technical</option>
     <option value="sme">SME / Math Integrity</option>
+    <option value="a11y">Accessibility</option>
   </select>
   <div class="tsp"></div>
   <span class="tprog" id="tprog"></span>
@@ -443,7 +444,152 @@ const CL = {
       {text:'Final conclusion is stated clearly and matches the correct answer', field:'solution'},
     ]},
   ]},
+
+  // ── ROLE 4, added 2026-08-13 ────────────────────────────────────────────
+  // Accessibility used to be a handful of rows scattered through Copy and QB,
+  // which made it the lane that quietly got skipped. Items marked `auto:` are
+  // pre-filled by scanA11y() from the markup and shown with the offending
+  // snippet; the reviewer confirms or overrides. Overlapping Copy/QB rows are
+  // deliberately left in place — nothing renumbered.
+  a11y: {label:'Accessibility', groups:[
+    {title:'The spoken-twin pattern', items:[
+      {text:'No aria-label anywhere in question or tutor content — retired 2026-08-13, and a hard ERROR in validate_format_b.py (cf. Copy 20)', field:'solution', auto:'ariaLabel'},
+      {text:'Every hidden glyph has its spoken twin: <span aria-hidden="true">…</span><span class="sr-only">…</span>. An aria-hidden with no sr-only sibling is content the student never hears — decorative separators are the intended exception', field:'solution', auto:'loneHidden'},
+      {text:'Superscripts and subscripts read as words — 4<sup>th</sup> → "fourth", n₁ → "n subscript 1"', field:'questionStatement', auto:'supSub'},
+      {text:'Roman numerals read as number words in place — "Type one Error", not "Roman numeral one" and not "Type eye Error"', field:'questionStatement'},
+      {text:'En-dash ranges say "to" — 18–30 reads "18 to 30", never "18 minus 30"', field:'questionStatement', auto:'endash'},
+      {text:'Abbreviations expand — Mon → Monday, Jan → January', field:'questionStatement'},
+      {text:'Spoken text is complete enough to retype from where the student must retype it (formula, command, cell range) — every character and its punctuation, not a paraphrase', field:'solution'},
+    ]},
+    {title:'Figures', items:[
+      {text:'Every <svg> uses the four-part shape: role="img" + aria-labelledby, a short <title id>, <g aria-hidden="true"> around the graphics, and the description in a trailing sr-only div (cf. QB 17)', field:'visuals', auto:'svgShape'},
+      {text:'Every aria-labelledby resolves — the <title id> and the sr-only div id both exist. A dangling reference is an unnamed figure and it fails silently', field:'visuals', auto:'svgDangling'},
+      {text:'Ids are unique per occurrence — a figure per iteration generates many, and a reused id breaks every association after the first', field:'visuals', auto:'svgDupeIds'},
+      {text:'The description states what the figure shows — the mean, the marked boundaries, which side is shaded, any cutoff markers — derived from the geometry, not the scenario. Says nothing the figure does not show, gives away nothing it withholds', field:'visuals'},
+      {text:'No HTML entities inside a figure description; they read unpredictably', field:'visuals', auto:'svgEntity'},
+    ]},
+    {title:'Tables and highlighted values', items:[
+      {text:'A highlighted lookup cell is announced in real text naming the row, the column and the value — colour has no accessible name (§4a, cf. Copy 17)', field:'solution'},
+      {text:'<caption> holds the table name only; the longer description is a <p> above the table, and summary carries nothing the caption already has', field:'questionStatement'},
+      {text:'Table furniture (caption, header axes) with an operator or a variable in it goes through MathML; bare numeric cells stay plain', field:'questionStatement'},
+    ]},
+    {title:'Delivery', items:[
+      {text:'.sr-only renders HIDDEN in the student preview. If the platform CSS lacks the class, every spoken twin renders visibly — a FAIL against the question as delivered even when the markup is correct. Cannot be auto-detected; it has to be looked at', field:'visuals'},
+      {text:'Answer text boxes are sized to the expected answer, never Auto — the visible width is the strongest cue about the expected form of the answer (cf. QB 12)', field:'answerType'},
+      {text:'One iteration read end-to-end with NVDA (or VoiceOver) before sign-off — na when no reader is available, but never silently skipped. The markup rules are necessary, not sufficient', field:'solution'},
+    ]},
+  ]},
 };
+
+
+// ── ACCESSIBILITY AUTO-SCAN ───────────────────────────────────────────────
+// Mechanical defects only. A clean scan is a floor, not a ceiling: it means the
+// question has no detectable markup faults, NOT that it is accessible. Every
+// finding is reviewer-overridable — the scan pre-marks, it does not decide.
+//
+// Returns { <autoKey>: {verdict:'fail'|'pass', note:'…'} }.
+function scanA11y(q) {
+  const parts = [];
+  const walk = (o) => {
+    if (o == null) return;
+    if (typeof o === 'string') { parts.push(o); return; }
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (typeof o === 'object') Object.values(o).forEach(walk);
+  };
+  walk(q);
+  const s = parts.join('\n');
+  const out = {};
+  const fail = (k, note) => out[k] = {verdict:'fail', note};
+  const pass = (k, note) => out[k] = {verdict:'pass', note: note||''};
+
+  // 1. the retired attribute — aria-labelledby must not count
+  // Do NOT subtract the aria-labelledby count: /aria-label\s*=/ cannot match
+  // inside "aria-labelledby=" (next char is 'l', not '='), so subtracting
+  // double-discounts and a reintroduced aria-label scores as clean.
+  const labels = (s.match(/aria-label\s*=/g) || []).length;
+  if (labels > 0) {
+    const eg = (s.match(/aria-label="([^"]{0,60})/) || [])[1] || '';
+    fail('ariaLabel', `${labels} aria-label attribute(s) in content — retired. e.g. "${eg}…"`);
+  } else pass('ariaLabel', 'no aria-label in content');
+
+  // 2. aria-hidden with no sr-only sibling. Decorative separators are exempt:
+  //    silence is the intent for a chevron, not a defect.
+  const DECOR = /^(?:&rsaquo;|›|&middot;|·|&bull;|•|\s|&nbsp;)*$/;
+  const lone = [];
+  const reHidden = /<span[^>]*aria-hidden="true"[^>]*>((?:(?!<\/span>).)*)<\/span>(\s*<span[^>]*class="sr-only"[^>]*>)?/gs;
+  let m;
+  while ((m = reHidden.exec(s))) {
+    if (m[2]) continue;                       // has its twin
+    const inner = m[1].replace(/<[^>]+>/g, '');
+    if (DECOR.test(inner)) continue;          // decorative: correct as-is
+    lone.push(inner.trim().slice(0, 40));
+  }
+  if (lone.length) fail('loneHidden', `${lone.length} hidden element(s) with no sr-only twin, e.g. "${lone[0]}"`);
+  else pass('loneHidden', 'every hidden glyph has its twin');
+
+  // 3. sup/sub present but not paired
+  const supSub = [...s.matchAll(/<su[pb]\b[^>]*>.*?<\/su[pb]>/gs)];
+  const unpaired = supSub.filter(x => {
+    const before = s.slice(Math.max(0, x.index - 120), x.index);
+    return !/aria-hidden="true"[^>]*>[^<]*$|aria-hidden="true"/.test(before);
+  });
+  if (supSub.length && unpaired.length)
+    fail('supSub', `${unpaired.length} of ${supSub.length} sup/sub not inside an aria-hidden twin — check the spoken wording`);
+  else if (supSub.length) pass('supSub', `${supSub.length} sup/sub, all paired`);
+  else pass('supSub', 'no sup/sub in this question');
+
+  // 4. en-dash between digits, unpaired
+  const dashes = [...s.matchAll(/\d\s*(?:&ndash;|–)\s*\d/g)];
+  const dashBad = dashes.filter(x => !/aria-hidden/.test(s.slice(Math.max(0, x.index-90), x.index)));
+  if (dashBad.length) fail('endash', `${dashBad.length} numeric en-dash range(s) with no "to" twin — reads as "minus"`);
+  else if (dashes.length) pass('endash', `${dashes.length} range(s), all paired`);
+  else pass('endash', 'no numeric en-dash ranges');
+
+  // 5-8. figures
+  const svgs = [...s.matchAll(/<svg\b([^>]*)>/g)];
+  if (!svgs.length) {
+    ['svgShape','svgDangling','svgDupeIds','svgEntity'].forEach(k => out[k] = {verdict:'na', note:'no figures in this question'});
+  } else {
+    // Judge EACH figure, not the document: one surviving wrapper anywhere
+    // would otherwise vouch for every broken figure in the question.
+    const blocks = [...s.matchAll(/<svg\b([^>]*)>(.*?)<\/svg>/gs)];
+    const unnamed = blocks.filter(b => !/aria-labelledby=/.test(b[1]));
+    const nogroup = blocks.filter(b => /aria-labelledby=/.test(b[1]) && !/<g aria-hidden="true">/.test(b[2]));
+    const notitle = blocks.filter(b => /aria-labelledby=/.test(b[1]) && !/<title\b[^>]*id=/.test(b[2]));
+    if (unnamed.length)      fail('svgShape', `${unnamed.length} of ${blocks.length} <svg> missing aria-labelledby — unnamed graphic`);
+    else if (nogroup.length) fail('svgShape', `${nogroup.length} of ${blocks.length} <svg> named but missing the <g aria-hidden="true"> wrapper`);
+    else if (notitle.length) fail('svgShape', `${notitle.length} of ${blocks.length} <svg> named but carrying no <title id>`);
+    else pass('svgShape', `${blocks.length} figure(s) in the four-part shape`);
+
+    const ids = [], dangling = [];
+    svgs.forEach(x => {
+      const lb = /aria-labelledby="([^"]+)"/.exec(x[1]);
+      if (!lb) return;
+      const [did, tid] = lb[1].split(/\s+/);
+      ids.push(did, tid);
+      if (!new RegExp(`<title[^>]*id="${did}"|id="${did}"`).test(s)) dangling.push(did);
+      if (tid && !new RegExp(`id="${tid}"`).test(s)) dangling.push(tid);
+    });
+    if (dangling.length)  fail('svgDangling', `${dangling.length} dangling id reference(s), e.g. "${dangling[0]}" — the figure is silently unnamed`);
+    else if (ids.length)  pass('svgDangling', 'every aria-labelledby resolves');
+    else out['svgDangling'] = {verdict:'na', note:'no named figures to check — see the shape row'};
+
+    // Count ids actually DECLARED, not merely referenced: two sr-only divs
+    // sharing an id is the same defect as two figures pointing at one.
+    const idSet = new Set(ids), counts = {};
+    [...s.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]).filter(d => idSet.has(d))
+      .forEach(i => counts[i] = (counts[i]||0)+1);
+    const dupes = Object.keys(counts).filter(k => counts[k] > 1);
+    if (dupes.length) fail('svgDupeIds', `${dupes.length} id(s) declared more than once, e.g. "${dupes[0]}" — associations break after the first`);
+    else pass('svgDupeIds', `${ids.length/2} figure(s), all ids unique`);
+
+    const descs = [...s.matchAll(/<div class="sr-only"[^>]*>(.*?)<\/div>/gs)].map(x => x[1]);
+    const ent = descs.filter(d => /&\w+;|&#\d+;/.test(d));
+    if (ent.length) fail('svgEntity', `${ent.length} description(s) contain an HTML entity — reads unpredictably`);
+    else pass('svgEntity', 'descriptions are entity-free');
+  }
+  return out;
+}
 
 
 
@@ -1068,6 +1214,12 @@ function resolveTextPlain(raw, iterValues, exprMap) {
 
 // ── HTML UTILITIES ─────────────────────────────────────────────────────────
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Unique id root for the accessible-SVG shape (role="img" + aria-labelledby +
+// <title id> + sr-only/caption div). A report renders one figure per iteration,
+// so reusing an id would break every association after the first.
+let __a11ySeq = 0;
+function a11yId(){ return 'a11y' + (++__a11ySeq); }
 
 function toggleCollapse(id, btn){
   const el = document.getElementById(id);
@@ -1830,7 +1982,7 @@ function renderContent(){
 
     <div class="card">
       <div class="ch">Manual Checklist
-        <div class="chr">${['copy','qb','sme'].map(k=>`<button class="btn${role===k?' btn-ai':''}" style="font-size:11px;padding:3px 9px" onclick="switchRole('${k}')">${CL[k].label.split('/')[0].trim()}</button>`).join('')}</div>
+        <div class="chr">${['copy','qb','sme','a11y'].map(k=>`<button class="btn${role===k?' btn-ai':''}" style="font-size:11px;padding:3px 9px" onclick="switchRole('${k}')">${CL[k].label.split('/')[0].trim()}</button>`).join('')}</div>
       </div>
       ${mrows}
     </div>
@@ -2312,13 +2464,18 @@ function renderBarChartSvg(doc, graphIndex) {
   });
 
   const ariaDesc = `Bar chart: ${title}. ${xCaption} vs ${yCaption}. Values: ${barValues.join(', ')}.`;
+  // Official accessible-SVG shape (2026-08-13): aria-labelledby pointing at a
+  // real <title> and at the caption text that is already on the page, rather
+  // than an aria-label. See review_rubric.md 11.
+  const _id = a11yId(), tId = _id + 'T', dId = _id + 'D';
   return `<div class="tex2jax_ignore" style="margin:8px auto;text-align:center">
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"
          style="border:1px solid var(--border);border-radius:5px;background:#fff;max-width:100%"
-         aria-label="${esc(ariaDesc)}" role="img">
-      ${svg}
+         role="img" aria-labelledby="${dId} ${tId}">
+      <title id="${tId}">Bar chart: ${esc(title)}</title>
+      <g aria-hidden="true">${svg}</g>
     </svg>
-    <div style="font-size:10px;color:var(--text3);margin-top:3px">${esc(ariaDesc)}</div>
+    <div id="${dId}" style="font-size:10px;color:var(--text3);margin-top:3px">${esc(ariaDesc)}</div>
   </div>`;
 }
 
@@ -2411,13 +2568,15 @@ function _renderNormalCurve(regions, xmin, xmax, graphIndex) {
 
   const regionDesc = regions.map(r => `${r.label || ''} (z=${r.left} to z=${r.right})`).join('; ');
   const ariaDesc = `Standard normal distribution.${regionDesc ? ' Shaded: ' + regionDesc : ''}`;
+  const _id = a11yId(), tId = _id + 'T', dId = _id + 'D';
   return `<div class="tex2jax_ignore" style="margin:8px auto;text-align:center">
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"
          style="border:1px solid var(--border);border-radius:5px;background:#fff;max-width:100%"
-         aria-label="${esc(ariaDesc)}" role="img">
-      ${svgParts}
+         role="img" aria-labelledby="${dId} ${tId}">
+      <title id="${tId}">Standard normal distribution</title>
+      <g aria-hidden="true">${svgParts}</g>
     </svg>
-    <div style="font-size:10px;color:var(--text3);margin-top:3px">${esc(ariaDesc)}</div>
+    <div id="${dId}" style="font-size:10px;color:var(--text3);margin-top:3px">${esc(ariaDesc)}</div>
   </div>`;
 }
 
@@ -3255,9 +3414,9 @@ function exportCSV() {
 
   const headers = [
     'Question Name', 'Folder', 'Difficulty', 'Iterations',
-    'Copy/Tutor Verdict', 'QB/Platform Verdict', 'SME/Math Verdict', 'Iteration Check Verdict',
+    'Copy/Tutor Verdict', 'QB/Platform Verdict', 'SME/Math Verdict', 'Accessibility Verdict', 'Iteration Check Verdict',
     'Total Confirmed Issues',
-    'Copy Issues', 'QB Issues', 'SME Issues', 'Iteration Issues',
+    'Copy Issues', 'QB Issues', 'SME Issues', 'Accessibility Issues', 'Iteration Issues',
     'Reviewer Notes', 'Edit URL'
   ];
 
@@ -3311,13 +3470,14 @@ function exportCSV() {
     const copyIssues = getRoleIssues('copy');
     const qbIssues   = getRoleIssues('qb');
     const smeIssues  = getRoleIssues('sme');
-    const totalIssues = [copyIssues, qbIssues, smeIssues, iterIssues].filter(Boolean).length;
+    const a11yIssues = getRoleIssues('a11y');
+    const totalIssues = [copyIssues, qbIssues, smeIssues, a11yIssues, iterIssues].filter(Boolean).length;
 
     rows.push([
       q.name, q.folder||'', q.difficulty||'', nIters,
-      getVerdict('copy'), getVerdict('qb'), getVerdict('sme'), iterVerdict,
+      getVerdict('copy'), getVerdict('qb'), getVerdict('sme'), getVerdict('a11y'), iterVerdict,
       totalIssues,
-      copyIssues, qbIssues, smeIssues, iterIssues,
+      copyIssues, qbIssues, smeIssues, a11yIssues, iterIssues,
       r.notes || '', q.url || ''
     ].map(csvCell).join(','));
   });
@@ -3419,15 +3579,16 @@ function exportReport() {
     const ic = r.iterCheckResult;
     const nIters = (q.iterations||[]).length;
 
-    const copyV = getVerdict(qi,'copy'), qbV = getVerdict(qi,'qb'), smeV = getVerdict(qi,'sme');
+    const copyV = getVerdict(qi,'copy'), qbV = getVerdict(qi,'qb'), smeV = getVerdict(qi,'sme'), a11yV = getVerdict(qi,'a11y');
     const iterV = ic && !ic.loading ? (ic.overallVerdict||'not run') : 'not run';
     // Fix: overall is worst of all verdicts
-    const verdicts = [copyV,qbV,smeV,iterV].filter(v=>v!=='not run');
+    const verdicts = [copyV,qbV,smeV,a11yV,iterV].filter(v=>v!=='not run');
     const overallV = verdicts.includes('fail')?'fail':verdicts.includes('flag')?'flag':verdicts.every(v=>v==='pass')?'pass':'not run';
 
     const copyData = getAllItems(qi,'copy');
     const qbData   = getAllItems(qi,'qb');
     const smeData  = getAllItems(qi,'sme');
+    const a11yData = getAllItems(qi,'a11y');
 
     const renderChecklist = (data, label, verdict) => {
       if (!data) return `<div class="checklist-section"><div class="checklist-header"><span class="checklist-title">${label}</span><span class="badge" style="background:${vBg('not run')};color:${vColor('not run')}">NOT RUN</span></div><div class="not-run">AI review not run for this checklist.</div></div>`;
@@ -3495,7 +3656,7 @@ function exportReport() {
         <span class="qmeta">${q.folder||''} &nbsp;·&nbsp; ${nIters} iters &nbsp;·&nbsp; ${q.difficulty||'?'}</span>
         <span class="overall-badge" style="background:${vBg(overallV)};color:${vColor(overallV)}">${overallV.toUpperCase()}</span>
         <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
-          ${[['copy','Copy'],['qb','QB'],['sme','SME'],['iter',iterV]].map(([role,label])=>{
+          ${[['copy','Copy'],['qb','QB'],['sme','SME'],['a11y','A11y'],['iter',iterV]].map(([role,label])=>{
             const v = role==='iter' ? iterV : getVerdict(qi,role);
             const l = role==='iter' ? 'Iter Check' : label;
             return `<span class="badge" style="background:${vBg(v)};color:${vColor(v)}">${l}: ${v}</span>`;
@@ -3506,6 +3667,7 @@ function exportReport() {
       ${renderChecklist(copyData,'Copy / Tutor / Pedagogy',copyV)}
       ${renderChecklist(qbData,'QB / Platform / Technical',qbV)}
       ${renderChecklist(smeData,'SME / Math Integrity',smeV)}
+      ${renderChecklist(a11yData,'Accessibility',a11yV)}
       ${iterSection}
       ${tolHtml}
     </div>`;
