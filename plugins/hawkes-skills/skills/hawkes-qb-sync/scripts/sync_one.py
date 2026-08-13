@@ -233,14 +233,36 @@ def cmd_finish(a):
     if not root:
         sys.exit("Could not find the QB-source root (build_library.py) above the target.")
     print(">> rebuilding library page")
-    run([sys.executable, "build_library.py"], cwd=root)
+    if run([sys.executable, "build_library.py"], cwd=root).returncode != 0:
+        sys.exit("XX build_library.py failed - index.html was NOT rebuilt. Nothing committed.")
     try:
         name = json.load(open(target)).get("name", "question")
     except Exception:
         name = "question"
     print(">> committing in", root)
-    run(["git", "add", "-A"], cwd=root)
-    run(["git", "commit", "-m", "Sync %s (AI-reviewed, gated)" % name], cwd=root)
+
+    # Check git's exit code. Silently ignoring it is how a stale .git/index.lock
+    # once let 'finish' print "OK committed" on a commit that never happened.
+    if run(["git", "add", "-A"], cwd=root).returncode != 0:
+        sys.exit("XX 'git add -A' FAILED - NOTHING WAS COMMITTED.\n"
+                 "   A stale lock is the usual cause: delete %s and re-run finish."
+                 % os.path.join(root, ".git", "index.lock"))
+
+    r = subprocess.run(["git", "commit", "-m", "Sync %s (AI-reviewed, gated)" % name],
+                       cwd=root, capture_output=True, text=True)
+    out = (r.stdout or "") + (r.stderr or "")
+    print(out.rstrip())
+    if r.returncode != 0:
+        if "nothing to commit" in out or "nothing added to commit" in out:
+            print("\n!! NOTHING TO COMMIT - the working tree already matches HEAD.")
+            print("   The sync made no change to any tracked file. Not an error, but")
+            print("   do NOT report this question as synced without checking why.")
+            return
+        sys.exit("XX 'git commit' FAILED (exit %d) - NOTHING WAS COMMITTED.\n"
+                 "   If this is a stale lock, delete %s and re-run finish."
+                 % (r.returncode, os.path.join(root, ".git", "index.lock")))
+
+    # Only reachable when git actually committed.
     print("\nOK committed. NOTHING IS PUSHED YET (push is the irreversible step).")
     print('   Review the diff, then:  cd "%s" && git push' % root)
 
