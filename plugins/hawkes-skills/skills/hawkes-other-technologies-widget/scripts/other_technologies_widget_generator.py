@@ -95,6 +95,8 @@ PANELS=[
   "Inverse Normal",["Area left 0.7357","Mean 0   SD 1"],"z = %s"%ANS),
 ]
 
+_SHOT_SEQ=[0]
+
 def shot_svg(key,color,title,lines,result):
     parts=['<rect x="4" y="4" width="232" height="152" rx="8" fill="#ffffff" stroke="#cdd6df"/>',
            '<rect x="5" y="5" width="230" height="24" rx="6" fill="%s"/>'%color,
@@ -107,11 +109,27 @@ def shot_svg(key,color,title,lines,result):
     ry=y-2
     parts.append('<rect x="14" y="%d" width="150" height="22" rx="4" fill="#eaf6ec" stroke="#bfe3c6"/>'%ry)
     parts.append('<text x="22" y="%d" font-family="Consolas,monospace" font-size="12" font-weight="600" fill="#1e7e34">%s</text>'%(ry+15,result))
-    return ('<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s reference illustration">%s</svg>'
-            %(title,''.join(parts)))
+    # Official accessible-SVG shape (2026-08-13): role="img" + aria-labelledby,
+    # a short <title id>, the graphics inside <g aria-hidden>, and the full
+    # description as real text in a trailing sr-only div. An aria-label on the
+    # <svg> is retired -- see ACCESSIBILITY_MARKUP_STANDARDS.md 4b.
+    _SHOT_SEQ[0]+=1
+    did,tid='otDesc%d'%_SHOT_SEQ[0],'otTitle%d'%_SHOT_SEQ[0]
+    desc='%s reference illustration showing %s with the result %s'%(
+        title,'; '.join(lines) if lines else 'the entered command',result)
+    return ('<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" '
+            'role="img" aria-labelledby="%s %s">'
+            '<title id="%s">%s reference illustration</title>'
+            '<g aria-hidden="true">%s</g></svg>'
+            '<div class="sr-only" id="%s">%s</div>'
+            %(did,tid,tid,title,''.join(parts),did,desc))
 
 CSS='''#hw-otech{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1F4A3C;max-width:518px;height:480px;margin:0 auto;padding:8px 4px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
 #hw-otech *{box-sizing:border-box}
+/* This widget is self-contained -- it cannot rely on the host page defining
+   .sr-only, so it ships its own. Without this rule every spoken twin renders
+   VISIBLY. See ACCESSIBILITY_MARKUP_STANDARDS.md 0, caveat 1. */
+#hw-otech .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #hw-otech .prompt{font-family:Georgia,"Times New Roman",serif;color:#222;font-size:14px;margin:0 0 8px;line-height:1.4;flex:0 0 auto}
 #hw-otech .prompt b{color:#1F4A3C}
 #hw-otech .bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#f2f5f8;border:1px solid #d7dee6;border-radius:8px;padding:7px 9px;flex:0 0 auto}

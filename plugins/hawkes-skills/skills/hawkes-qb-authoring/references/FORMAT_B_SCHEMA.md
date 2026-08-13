@@ -379,7 +379,7 @@ Only `name` and `variables[*].name` + `variables[*].set` are read. Everything el
 1. FR `value` is a SINGLE token (pure var-ref / pure number / single letter), OR the generator supplies `tb.mathml` override (v2.11.40+)
 1. Every FR step sets `metadata.TextBoxSize` to `Small` / `Medium` / `Large` — sized to the longest accepted answer across all iterations, **never `Auto`** (3.1.CQ6 review, Aug 2026)
 1. No `Copy Data` button in `hint` / `solution` / `stepByStep` / any `explainError`
-1. No `&bull;` pseudo-lists; no fixed `width` on a `data-table`; every `<code>` formula, cell range, and Roman numeral carries a spoken `aria-label`
+1. No `&bull;` pseudo-lists; no fixed `width` on a `data-table`; every `<code>` formula, cell range, superscript, subscript, en-dash, abbreviation and Roman numeral carries its spoken twin — `<span aria-hidden="true">…</span><span class="sr-only">…</span>`. **No `aria-label` in content** (retired 2026-08-13; hard ERROR). SVGs use `aria-labelledby` + `<title id>` + `<g aria-hidden>` + trailing `sr-only` div
 1. `frPattern` is set explicitly per FR step (don’t rely on differing defaults across modes)
 1. `iterations` array exists (even if empty) for forward compat
 1. For multiStepMixed, `q.steps.length >= 2`; for nativeSynthesis, `q.steps.length === 1`

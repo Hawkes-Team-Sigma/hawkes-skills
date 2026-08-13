@@ -95,13 +95,17 @@ through the ExpressionBuilder (#3); `<var>` is for letter symbols only.
 ### 9. Accessibility: formulas, cell ranges, and Roman numerals need spoken labels
 
 NVDA reads glyphs literally — `x` with a bar becomes "x", `*` becomes "star",
-`A1:A4` becomes "A1 colon A4", `/` becomes "slash", parentheses are dropped. Give
-the whole string one spoken label:
+`A1:A4` becomes "A1 colon A4", `/` becomes "slash", parentheses are dropped. Hide
+the visual string and give the whole thing one spoken twin beside it:
 
 ```html
-<code role="img" aria-label="equals AVERAGE, open parenthesis, A1 to A4, close parenthesis">=AVERAGE(A1:A4)</code>
-<span role="img" aria-label="Roman numeral three">III</span>
+<span aria-hidden="true"><code>=AVERAGE(A1:A4)</code></span><span class="sr-only">equals AVERAGE, open parenthesis, A1 to A4, close parenthesis</span>
+<span aria-hidden="true">Type I Error</span><span class="sr-only">Type one Error</span>
 ```
+
+**`aria-label` is retired for content** (official standard, 2026-08-13) and is a
+hard ERROR in `validate_format_b.py`. SVGs are the one exception, using
+`aria-labelledby` + `<title id>` + `<g aria-hidden>` + a trailing `sr-only` div.
 
 Full symbol→word table and the pre-delivery checks:
 `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.

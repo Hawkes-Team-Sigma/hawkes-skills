@@ -641,11 +641,16 @@ value. (The Table GT tab keeps the table rounding; this widget must not.)
   It recomputes every widget's answer from the Excel formula embedded in its own
   steps, rounds half-up, and reports (exit 1) any file whose shown value is wrong.
 
-## MATHS IN A WIDGET IS MathML + A LABEL (BINDING, Aug 9 2026)
+## MATHS IN A WIDGET IS MathML + A SPOKEN TWIN (BINDING, Aug 9 2026; shape updated Aug 13 2026)
 
 Widget maths goes through **MathML**, not entities and `<i>` tags, and every
-`<math>` element carries `role="img"` + `aria-label`. Canonical rules:
-`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §1b.
+`<math>` element gets a spoken twin —
+`<span aria-hidden="true"><math…></span><span class="sr-only">…</span>`.
+`role="img"` + `aria-label` is **retired** (official standard, 2026-08-13).
+Because this widget is self-contained it must **ship its own `.sr-only` rule**
+in its CSS, or the spoken half renders on screen; the generator now does.
+Canonical rules:
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §0, §1b.
 Current state: 1247 elements across 122 widgets.
 
 - **MathML because the platform already uses it** — 5.2.CQ9 ships 103 `<math>`
@@ -683,12 +688,13 @@ shows (Excel formula, R command, SPSS Compute expression, Minitab/Rguroo dialog
 entry, Desmos syntax, TI-84 keystroke path) is wrapped:
 
 ```html
-<code role="img"
-      aria-label="equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis">=1-NORM.S.DIST(1.25,TRUE)</code>
+<span aria-hidden="true"><code>=1-NORM.S.DIST(1.25,TRUE)</code></span><span class="sr-only">equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis</span>
 ```
 
-`role="img"` is what makes NVDA announce the label instead of walking the glyphs —
-without it the label is ignored on a `<code>` element.
+The visual string leaves the accessibility tree and the spoken form is **real
+text**, which every reader speaks in every reading mode. `aria-label` on the
+`<code>` — what this section used to prescribe — is retired: it announces the
+element as a picture and long labels are unreliably spoken in full.
 
 **Spoken forms to use** (full table in the canonical doc): `x` with a bar → "x
 bar"; `p` with a hat → "p hat"; a cell range `A1:A4` → "**A1 to A4**" (never
@@ -702,9 +708,11 @@ sigma).
 minus 1", not "/ n-1". Reserve the labeled `<code>` wrapper for strings the
 student retypes verbatim into the tool.
 
-**Roman numerals** anywhere in a card or its surrounding copy get
-`<span role="img" aria-label="Roman numeral three">III</span>`, or real `<ol
-type="I">` list semantics with the typed numeral dropped.
+**Roman numerals** anywhere in a card or its surrounding copy get the spoken
+twin, paired with the word they qualify and read as a **number word**:
+`<span aria-hidden="true">Type I Error</span><span class="sr-only">Type one Error</span>`.
+Not "Roman numeral one". `<ol type="I">` is not a substitute — CSS-generated
+markers are largely unannounced.
 
 **Also binding in every card:** step lists are `<ol><li>` (never `&bull;` lines);
 single-character variables are `<var>n</var>`; screenshots carry a real `alt` that

@@ -11,6 +11,83 @@ and Technology Instructions generators emit.
 
 ---
 
+## 0. The house pattern (BINDING, supersedes `aria-label` — 2026-08-13)
+
+Source: **"Question Builder Accessibility Support"** (Hawkes accessibility team,
+archived at `_a11y_official/`) and the format reply of 2026-08-13. This section
+outranks every `role="img"` + `aria-label` instruction later in this file.
+
+**One pattern for everything except SVG:**
+
+```html
+<span aria-hidden="true">[visual version]</span><span class="sr-only">[spoken version]</span>
+```
+
+The visible glyphs are hidden from the accessibility tree; the spoken version is
+**real text in the document**, which every reader speaks in every reading mode.
+It applies to superscripts, subscripts, Roman numerals, en-dashes, abbreviated
+words, and math expressions alike.
+
+| Category | Visual | sr-only text |
+|---|---|---|
+| Superscript, variable | `<var>n</var><sup>th</sup>` | `n superscript th` |
+| Superscript, numeric | `4<sup>th</sup>` | `fourth` |
+| Subscript | `<var>n</var><sub>1</sub>` | `n subscript 1` |
+| Roman numeral | `Type I Error` | `Type one Error` |
+| En-dash range | `&ndash;` | `to` |
+| Abbreviation | `Mon` | `Monday` |
+| Math / formula | `=STDEV.P` | `equals S T D E V dot P` |
+
+**SVG is the only exception**, because it is an actual graphic:
+
+```html
+<svg role="img" aria-labelledby="descId titleId">
+  <title id="titleId">[SHORT TITLE]</title>
+  <g aria-hidden="true">…paths…</g>
+</svg>
+<div class="sr-only" id="descId">[FULL DESCRIPTION]</div>
+```
+
+Note the order — `aria-labelledby="descId titleId"` names the description first,
+then the title, exactly as the official document specifies. The `<g>` opens after
+the `<style>`/`<title>` and closes before `</svg>`.
+
+### Why not `aria-label`
+
+`aria-label` is **retired for content markup**. It is not a persistence problem —
+QB stores `role` and `aria-*` verbatim (verified 2026-08-12; section 1a). The
+reasons are:
+
+- `role="img"` announces the element as a picture, which is wrong for a math
+  expression, and makes its children presentational so the student can no longer
+  arrow through the string character by character.
+- Long labels full of "open parenthesis"/"comma" are easy to mistype or truncate,
+  and some reader/browser pairs do not speak them in full.
+- It would be the only category not matching the official pattern.
+
+This is the same *outcome* argument section 4a already makes about highlighted
+table cells: a label on the element did not produce the announcement when Elite
+tested 5.2.CQ9 on 2026-08-06; real text in the same field does.
+
+### Two caveats before you rely on it
+
+1. **`.sr-only` must be defined in the rendering context.** If the platform CSS
+   does not carry the class, the "spoken" text renders **visibly** next to the
+   glyphs. Verify in the student preview on the first question of any new surface
+   (question body, tutor field, generated card, Technology Instructions widget)
+   before building at volume.
+2. **A mathematical string still goes through the Expression Builder** (section
+   1a). The sr-only pattern is for glyphs, abbreviations, and technology command
+   strings that must stay verbatim — it does not replace MathML for maths.
+
+### Interactive controls are out of scope
+
+`aria-label` on a **button, link, or form control** is correct and stays. The
+official document addresses content markup only. `QB-source/index.html` (the
+writer library UI) is untouched by this rule.
+
+---
+
 ## 1. Screen readers must hear the math, not the glyphs
 
 Symbol announcement depends on the screen reader's punctuation/symbol verbosity
@@ -21,6 +98,15 @@ A4", `/` comes out "slash", and parentheses are commonly skipped entirely -- so 
 student on a screen reader hears a formula that is ambiguous at best and
 unparseable at worst. **We do not get to assume a tuned configuration**, which is
 why the markup, not the reader's settings, has to carry the meaning.
+
+> **SUPERSEDED Aug 13 2026 — read section 0 first.** The `role="img"` +
+> `aria-label` shape described in the rest of this section is **retired for
+> content markup**. The house pattern is now
+> `<span aria-hidden="true">…</span><span class="sr-only">…</span>`, per the
+> official "Question Builder Accessibility Support" document. What survives from
+> this section is the **wording** — the symbol-to-spoken-word lookup below is
+> still the standard, it now goes in the sr-only span instead of an attribute.
+> The historical notes are kept because they document what was tested and when.
 
 > **CORRECTED Aug 12 2026 -- read section 1a first.** This banner used to say the
 > ARIA pattern below was superseded for QB-saved content because QB's content
@@ -37,38 +123,29 @@ why the markup, not the reader's settings, has to carry the meaning.
 > ARIA alone did not produce the announcement when Elite tested it (2026-08-06).
 > Read 1a before applying this section to maths.
 
-### The primary rule -- one spoken label per formula
+### The primary rule -- one spoken version per formula
 
-Give **the whole formula/expression one `aria-label` that spells it out in words**
-and leave the visible string exactly as it is. `role="img"` is what lets the label
-be used at all: a bare `<code>` element has no ARIA role that supports naming from
-the author, so an `aria-label` on it is ignored.
-
-> **Know the trade-off.** `role="img"` makes the element's children
-> **presentational** -- the literal characters leave the accessibility tree, so a
-> screen-reader user can no longer arrow through the string character by character
-> (and it does not reach a braille display verbatim). Two consequences, both
-> binding:
->
-> - **The label must be complete enough to retype from.** Spell every character
->   the student must type, punctuation included -- not a paraphrase, not "the
->   Excel formula for the mean."
-> - **Never wrap a long block.** One formula, one command, one cell range per
->   labeled element. If a step contains prose *and* a formula, label only the
->   formula.
->
-> If a string is short enough that the visible text can simply *be* the words
-> (see "In running prose"), that is the better fix -- no ARIA needed.
+Give **the whole formula/expression one sr-only twin that spells it out in words**
+and leave the visible string exactly as it is, hidden from the reader:
 
 ```html
-<code role="img"
-      aria-label="equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis">=1-NORM.S.DIST(1.25,TRUE)</code>
+<span aria-hidden="true"><code>=1-NORM.S.DIST(1.25,TRUE)</code></span><span class="sr-only">equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis</span>
 ```
 
 ```html
-<code role="img"
-      aria-label="equals AVERAGE, open parenthesis, A1 to A4, close parenthesis">=AVERAGE(A1:A4)</code>
+<span aria-hidden="true"><code>=AVERAGE(A1:A4)</code></span><span class="sr-only">equals AVERAGE, open parenthesis, A1 to A4, close parenthesis</span>
 ```
+
+Two constraints, both binding:
+
+- **The spoken version must be complete enough to retype from.** Spell every
+  character the student must type, punctuation included -- not a paraphrase, not
+  "the Excel formula for the mean."
+- **Never wrap a long block.** One formula, one command, one cell range per pair.
+  If a step contains prose *and* a formula, pair only the formula.
+
+If a string is short enough that the visible text can simply *be* the words
+(see "In running prose"), that is the better fix -- no twin needed.
 
 Do this for every technology step that shows a command, formula, cell range, or
 menu path with symbols in it -- Excel, R, Desmos, Minitab, SPSS, JMP, Rguroo,
@@ -77,12 +154,12 @@ Hawkes, TI-84 keystrokes.
 **It is the string that matters, not the tag.** Most shipped generators wrap
 formulas in a styled `<span>` (`class="mono"`, `class="kbd"`,
 `style="font-family:Consolas,monospace"`) rather than `<code>`. Those need the same
-`role="img"` + `aria-label` treatment -- and preferably should be normalized to
-`<code>` so the pre-delivery grep can find them.
+treatment -- and preferably should be normalized to `<code>` so the pre-delivery
+grep can find them.
 
 ### Symbol -> spoken word lookup
 
-Use these words in the `aria-label` (and, in prose, prefer the word outright):
+Use these words in the sr-only span (and, in prose, prefer the word outright):
 
 | Symbol | Say | Notes |
 |---|---|---|
@@ -139,16 +216,16 @@ approved by Elite. Implementation and rationale:
 ### In running prose
 
 When the symbol sits in a sentence rather than a code block, prefer **writing the
-word** ("divide by n minus 1") over marking up a glyph. Reserve the
-`role="img"` + `aria-label` wrapper for strings that must stay verbatim because the
-student retypes them into a tool.
+word** ("divide by n minus 1") over marking up a glyph. Reserve the twin-span
+pattern for strings that must stay verbatim because the student retypes them into
+a tool.
 
 ### Single symbols that must stay visual
 
-Wrap the glyph alone:
+Pair the glyph alone:
 
 ```html
-<span role="img" aria-label="x bar">x&#772;</span>
+<span aria-hidden="true">x&#772;</span><span class="sr-only">x bar</span>
 ```
 
 ### Roman numerals
@@ -157,11 +234,17 @@ How `I`, `V`, `X`, `III` are spoken is up to the TTS voice, not the screen reade
 -- typically as letters ("eye", "vee", "ex") or letter-by-letter, and it is not
 consistent between voices. Any Roman numeral used as a **label** (option
 numbering, figure/step markers, table row labels) therefore gets explicit
-alternate text:
+alternate text -- and the official document is explicit that the spoken form is
+the **number word in place**, not "Roman numeral three":
 
 ```html
-<span role="img" aria-label="Roman numeral three">III</span>
+<span aria-hidden="true">Type I Error</span><span class="sr-only">Type one Error</span>
+<span aria-hidden="true">Quadrant IV</span><span class="sr-only">Quadrant four</span>
+<span aria-hidden="true">Part I</span><span class="sr-only">Part one</span>
 ```
+
+Pair the numeral together with the word it qualifies, as above, rather than the
+numeral alone -- it reads as a phrase instead of an interruption.
 
 **`<ol type="I">` is not a substitute.** CSS/HTML-generated list markers are
 generally *not* announced by NVDA and vary by browser, so switching to it removes
@@ -630,20 +713,45 @@ over the answer.
 
 ---
 
-## 4b. SVG figures need an accessible name
+## 4b. SVG figures need an accessible name (REWRITTEN 2026-08-13)
 
-An inline `<svg role="img">` with no `aria-label` (or no `<title>`) is an unnamed
-graphic -- the same failure section 1 describes, one level up. Every bell curve,
-box plot, or diagram the student needs gets a name that states what it shows and
-the values marked on it, without giving away the answer (BEG rules section 7):
+An unnamed inline `<svg>` is the same failure section 1 describes, one level up.
+Every bell curve, box plot, or diagram the student needs gets a name that states
+what it shows and the values marked on it, without giving away the answer (BEG
+rules section 7).
+
+**`aria-label` on the `<svg>` is not the fix.** The official document is specific:
+the description must live in **real HTML content** that the reader is pointed to,
+because the attribute-only form is announced only when the user interacts with the
+exact part of the image, and is missed by keyboard navigation.
 
 ```html
-<svg role="img" aria-label="Normal curve with mean 68 and standard deviation 3; the region to the right of 72 is shaded.">...</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 130" width="190" height="108"
+     role="img" aria-labelledby="a11yDesc7 a11yTitle7">
+  <title id="a11yTitle7">Bell curve</title>
+  <g aria-hidden="true"><path d="…"/>…</g>
+</svg><div class="sr-only" id="a11yDesc7">Bell curve with shaded region between negative 2 and positive 2 standard deviations</div>
 ```
 
-`scripts/normal_curve_svg.py` in `hawkes-qb-method-blocks` currently emits
-`role="img"` with **no** label -- pass the description through when you build the
-curve.
+Four required parts:
+
+1. `role="img"` **and** `aria-labelledby="[descId] [titleId]"` on `<svg>` —
+   description id first, title id second.
+2. `<title id="[titleId]">` — a **short** name for the figure ("Bell curve",
+   "Probability scale", "Bar graph of mean MIST score by generation").
+3. `<g aria-hidden="true">` wrapping all graphical content, opened after the
+   `<style>`/`<title>` and closed immediately before `</svg>`.
+4. `<div class="sr-only" id="[descId]">` **after** `</svg>`, holding the full
+   description. This replaces `<desc>`, which readers do not reliably announce.
+
+**Ids must be unique per occurrence.** A question whose iterations each carry a
+figure produces many SVGs in one field; reusing one id pair breaks the
+association. Generators mint `a11yTitle{n}` / `a11yDesc{n}` with a running
+counter.
+
+`scripts/normal_curve_svg.py` in `hawkes-qb-method-blocks` must emit this shape.
+The converter that migrated the existing bank is
+`scripts/a11y_sronly_convert.py` (section 6).
 
 ---
 
@@ -677,9 +785,14 @@ a step with several boxes takes one size for all of them.
 Before delivery, for any question with a table, a formula, a Roman numeral, or a
 Technology Instructions block:
 
+0. **Grep for `aria-label` in question or tutor content. There should be none.**
+   It is retired (section 0); the only legitimate hits are on interactive
+   controls in the writer UI, never in a question field. Then confirm every
+   `<svg>` carries `aria-labelledby` with a matching `<title id>`, a
+   `<g aria-hidden="true">`, and a trailing `sr-only` div.
 1. Grep the JSON for `&bull;`, `width: 500px`, `width=`, `<details>`.
 2. Grep for a bare `x&#772;`, `A1:A4`-style ranges, `*`, and `/` inside `<code>`
-   blocks that carry **no** `aria-label`.
+   blocks that carry **no** sr-only twin.
 3. Confirm no `Copy Data` button appears in `hint`, `solution`, `stepByStep`, or
    any `explainError`.
 4. Confirm every tutor restatement names the actual question (ANATOMY.md #6 in
@@ -688,6 +801,11 @@ Technology Instructions block:
    confirm each highlighted table has an announcement naming the row, the
    column, and the value (section 4a).
 6. Read the Solution with styles disabled -- the announcement should appear as
-   an ordinary, sensible sentence, never as markup or a stray fragment.
+   an ordinary, sensible sentence, never as markup or a stray fragment. **With
+   styles disabled every sr-only twin also becomes visible**, so the degraded
+   read is "=AVERAGE(A1:A4) equals AVERAGE, open parenthesis, A1 to A4, close
+   parenthesis". That is expected. What is *not* expected is seeing it in the
+   **styled** student preview -- that means `.sr-only` is undefined on that
+   surface (section 0, caveat 1) and the build must stop.
 7. Read one iteration end-to-end with NVDA (or VoiceOver) before signing off. The
    markup rules above are necessary, not sufficient.

@@ -1079,6 +1079,12 @@ function resolveTextPlain(raw, iterValues, exprMap) {
 // ── HTML UTILITIES ─────────────────────────────────────────────────────────
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
+// Unique id root for the accessible-SVG shape (role="img" + aria-labelledby +
+// <title id> + caption div). One figure per iteration, so a reused id would
+// break every association after the first. Standard: review_rubric.md 11.
+let __a11ySeq = 0;
+function a11yId(){ return 'a11y' + (++__a11ySeq); }
+
 function stripHtml(s){ return (s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
 
 // Render a content field: pass HTML through (it already has <br/>, <var>, <ol> etc.)
@@ -2399,10 +2405,11 @@ function renderBarChartSvg(doc, graphIndex) {
     const shortLabel=label.length>8?label.slice(0,7)+'…':label;
     svg+=`<text x="${cx.toFixed(1)}" y="${(axisY+13).toFixed(1)}" text-anchor="middle" font-size="9" fill="#374151">${esc(shortLabel)}</text>`;
   });
+  const _id=a11yId(), _tId=_id+'T', _dId=_id+'D';
   const ariaDesc=`Bar chart: ${title}. ${xCaption} vs ${yCaption}. Values: ${barValues.join(', ')}.`;
   return `<div class="tex2jax_ignore" style="margin:8px auto;text-align:center">
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="border:1px solid #d1d5db;border-radius:5px;background:#fff;max-width:100%" aria-label="${esc(ariaDesc)}" role="img">${svg}</svg>
-    <div style="font-size:10px;color:#6b7280;margin-top:3px">${esc(ariaDesc)}</div></div>`;
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="border:1px solid #d1d5db;border-radius:5px;background:#fff;max-width:100%" role="img" aria-labelledby="${_dId} ${_tId}"><title id="${_tId}">Bar chart: ${esc(title)}</title><g aria-hidden="true">${svg}</g></svg>
+    <div id="${_dId}" style="font-size:10px;color:#6b7280;margin-top:3px">${esc(ariaDesc)}</div></div>`;
 }
 
 // ── Normal distribution renderer ─────────────────────────────────────────
@@ -2455,10 +2462,11 @@ function _renderNormalCurve(regions, xmin, xmax, graphIndex) {
     });
   }
   const regionDesc=regions.map(r=>`${r.label||''} (z=${r.left} to z=${r.right})`).join('; ');
+  const _id=a11yId(), _tId=_id+'T', _dId=_id+'D';
   const ariaDesc=`Standard normal distribution.${regionDesc?' Shaded: '+regionDesc:''}`;
   return `<div class="tex2jax_ignore" style="margin:8px auto;text-align:center">
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="border:1px solid #d1d5db;border-radius:5px;background:#fff;max-width:100%" aria-label="${esc(ariaDesc)}" role="img">${svgParts}</svg>
-    <div style="font-size:10px;color:#6b7280;margin-top:3px">${esc(ariaDesc)}</div></div>`;
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="border:1px solid #d1d5db;border-radius:5px;background:#fff;max-width:100%" role="img" aria-labelledby="${_dId} ${_tId}"><title id="${_tId}">Standard normal distribution</title><g aria-hidden="true">${svgParts}</g></svg>
+    <div id="${_dId}" style="font-size:10px;color:#6b7280;margin-top:3px">${esc(ariaDesc)}</div></div>`;
 }
 
 function renderNormalDistSvg(doc, iterValues, graphIndex) {

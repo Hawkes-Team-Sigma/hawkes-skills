@@ -1,11 +1,13 @@
 """Screen-reader labelling for generated method-block / technology cards.
 
-Source: the NVDA accessibility review of BEG 3.1.CQ6 (Aug 2026). Canonical rules:
-`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
+Source: the NVDA accessibility review of BEG 3.1.CQ6 (Aug 2026), superseded for
+markup shape by the official "Question Builder Accessibility Support" document
+(2026-08-13). Canonical rules:
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §0.
 
-WHY THIS IS PER-SYMBOL AND NOT ONE LABEL PER FORMULA
-----------------------------------------------------
-The house rule for HAND-AUTHORED content is one `aria-label` on the whole
+WHY THIS IS PER-SYMBOL AND NOT ONE SPOKEN FORM PER FORMULA
+----------------------------------------------------------
+The house rule for HAND-AUTHORED content is one spoken twin on the whole
 formula. Generated cards cannot use that shape: their formula strings carry
 `{z}` / `{ans}` placeholders that resolve to `@Expression[N]` refs, and QB
 substitutes those at render time. A whole-formula label would carry the raw
@@ -17,9 +19,18 @@ text flow, where digits are announced correctly on their own. This fixes the
 symbols the review flagged (x-bar, cell ranges, `/`, `*`, parentheses) without
 putting a single ref inside an attribute.
 
-Everything emitted is `<span role="img" aria-label="...">glyph</span>`:
-`role="img"` makes the child presentational so the reader speaks the label
-instead of the raw glyph.
+MARKUP SHAPE (changed 2026-08-13)
+---------------------------------
+Everything emitted is the official twin-span pair:
+
+    <span aria-hidden="true">glyph</span><span class="sr-only">spoken</span>
+
+The glyph leaves the accessibility tree; the spoken form is REAL TEXT in the
+document, which every reader speaks in every reading mode. `role="img"` +
+`aria-label` -- what this module emitted until 2026-08-13 -- is retired: it
+announces the element as a picture, and long labels are unreliably spoken.
+Existing questions were migrated by
+`hawkes-beg-authoring-rules/scripts/a11y_sronly_convert.py`.
 """
 import re
 
@@ -63,8 +74,10 @@ ARITH_SLASH = re.compile(r"(?<=[\w\)\}])\s*/\s*(?=[\w\({])")
 
 
 def say(glyph, label):
-    """One labelled glyph: the reader speaks `label`, the eye sees `glyph`."""
-    return '<span role="img" aria-label="%s">%s</span>' % (label, glyph)
+    """One glyph plus its spoken twin: the eye sees `glyph`, the reader says
+    `label`. Official pattern -- see the MARKUP SHAPE note at the top."""
+    return ('<span aria-hidden="true">%s</span>'
+            '<span class="sr-only">%s</span>') % (glyph, label)
 
 
 def label_symbols(text, arithmetic=True):
@@ -77,7 +90,7 @@ def label_symbols(text, arithmetic=True):
     arithmetic=False skips `-` and `/` handling, for strings where those are
     punctuation rather than operators (menu paths, file paths).
     """
-    if "<" in text or "aria-label" in text:
+    if "<" in text or "aria-label" in text or "sr-only" in text:
         raise ValueError("label_symbols() takes plain text, not markup: %r" % text[:60])
 
     out = CELL_RANGE.sub(
@@ -111,8 +124,11 @@ def label_prose(text):
     for i, part in enumerate(parts):
         if part.startswith("<"):
             # aria-hidden counts too: a decorative glyph must stay silent, not
-            # get relabelled by the prose pass.
-            if "aria-label" in part or "aria-hidden" in part:
+            # get relabelled by the prose pass. `sr-only` counts as well -- its
+            # text is ALREADY the spoken form, so relabelling it would nest a
+            # twin inside a twin.
+            if ("aria-label" in part or "aria-hidden" in part
+                    or "sr-only" in part):
                 labelled = True
             elif part.startswith("</"):
                 labelled = False
@@ -142,17 +158,24 @@ def svg_label(mu=None, sd=None, region=None, extra=None):
 
 
 # --- verification -----------------------------------------------------------
-SPOKEN_TAG = re.compile(r'<span[^>]*aria-label="([^"]*)"[^>]*>.*?</span>', re.S)
+# A twin pair: the hidden visual half is dropped, the sr-only half is spoken.
+# The legacy aria-label form is still recognised so `spoken()` can read back a
+# card built before 2026-08-13.
+TWIN_PAIR = re.compile(
+    r'<span[^>]*aria-hidden="true"[^>]*>.*?</span>\s*'
+    r'<span[^>]*class="sr-only"[^>]*>(.*?)</span>', re.S)
+LEGACY_TAG = re.compile(r'<span[^>]*aria-label="([^"]*)"[^>]*>.*?</span>', re.S)
 
 
 def spoken(html):
     """Approximate what a screen reader announces for `html`.
 
-    Labelled spans are replaced by their label; remaining tags are stripped.
+    Twin pairs are replaced by their sr-only half; remaining tags are stripped.
     Use it in QA to read a card back before delivery -- it is an approximation,
     not a substitute for testing with NVDA.
     """
-    out = SPOKEN_TAG.sub(lambda m: " %s " % m.group(1), html)
+    out = TWIN_PAIR.sub(lambda m: " %s " % m.group(1), html)
+    out = LEGACY_TAG.sub(lambda m: " %s " % m.group(1), out)
     out = re.sub(r"<[^>]+>", " ", out)
     out = (out.replace("&nbsp;", " ").replace("&mdash;", " - ")
               .replace("&middot;", " ").replace("&rsaquo;", " ")

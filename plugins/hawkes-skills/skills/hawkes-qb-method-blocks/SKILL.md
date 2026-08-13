@@ -605,12 +605,14 @@ shows (Excel formula, R command, SPSS Compute expression, Minitab/Rguroo dialog
 entry, Desmos syntax, TI-84 keystroke path) is wrapped:
 
 ```html
-<code role="img"
-      aria-label="equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis">=1-NORM.S.DIST(1.25,TRUE)</code>
+<span aria-hidden="true"><code>=1-NORM.S.DIST(1.25,TRUE)</code></span><span class="sr-only">equals 1 minus NORM dot S dot DIST, open parenthesis, 1.25, comma, TRUE, close parenthesis</span>
 ```
 
-`role="img"` is what makes NVDA announce the label instead of walking the glyphs —
-without it the label is ignored on a `<code>` element.
+The visible string leaves the accessibility tree and the spoken form is **real
+text**, which every reader speaks in every reading mode. `role="img"` +
+`aria-label` — what this section prescribed until 2026-08-13 — is **retired**
+and is a hard ERROR in `validate_format_b.py`. `a11y.py`'s `say()` emits the
+pair above for you.
 
 **Spoken forms to use** (full table in the canonical doc): `x` with a bar → "x
 bar"; `p` with a hat → "p hat"; a cell range `A1:A4` → "**A1 to A4**" (never
@@ -624,9 +626,11 @@ sigma).
 minus 1", not "/ n-1". Reserve the labeled `<code>` wrapper for strings the
 student retypes verbatim into the tool.
 
-**Roman numerals** anywhere in a card or its surrounding copy get
-`<span role="img" aria-label="Roman numeral three">III</span>`, or real `<ol
-type="I">` list semantics with the typed numeral dropped.
+**Roman numerals** anywhere in a card or its surrounding copy get the spoken
+twin, paired with the word they qualify and read as a **number word**:
+`<span aria-hidden="true">Type I Error</span><span class="sr-only">Type one Error</span>`.
+Not "Roman numeral one". `<ol type="I">` is not a substitute — CSS-generated
+markers are largely unannounced.
 
 **Also binding in every card:** step lists are `<ol><li>` (never `&bull;` lines);
 single-character variables are `<var>n</var>`; screenshots carry a real `alt` that
@@ -672,8 +676,11 @@ revisited.)*
 - `solm_widget.py`, `ff_cards.py`, `method_blocks.py` — **not yet patched.** They
   emit formulas and menu paths as styled `<span>`s (`font-family:Consolas`, bare
   `&rsaquo;`) rather than `<code>`. Label by hand until the pattern is approved.
-- `normal_curve_svg.py` — **not yet patched.** Emits `<svg role="img">` with no
-  `aria-label`; use `a11y.svg_label()` when it is.
+- `normal_curve_svg.py` — **patched 2026-08-13.** Emits the full four-part
+  accessible shape (`role="img"` + `aria-labelledby`, `<title id>`,
+  `<g aria-hidden>`, trailing `sr-only` div) with a description generated from
+  the geometry. Pass `desc=` to override it; `reset_ids()` restarts the id
+  counter, which you want once per question so ids stay stable.
 
 ## Scripts
 

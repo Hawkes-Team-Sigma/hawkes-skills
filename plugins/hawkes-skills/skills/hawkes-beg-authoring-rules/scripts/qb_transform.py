@@ -182,17 +182,31 @@ def main():
     # including the per-symbol labels that are the approved pattern for
     # generated cards. Refuse by default rather than silently do harm; the
     # escape hatch is explicit and self-documenting.
-    if on("aria") and not getattr(a, "force_aria", False):
+    #
+    # RETIRED, 2026-08-13. The review this was waiting for happened, and the
+    # answer is that the pass is obsolete rather than fixable. The official
+    # standard now IS aria-hidden + sr-only twins (and aria-labelledby on SVGs),
+    # so every rule in this pass is actively destructive against correct markup:
+    # it deletes single-glyph aria-hidden spans as "chevrons", strips
+    # aria-hidden attributes off real content, and unwraps labelled spans --
+    # which would silently undo the migration performed by
+    # a11y_sronly_convert.py. There is no --force escape any more, because
+    # there is no longer a case where running it is right.
+    if on("aria"):
         raise SystemExit(
-            "--aria is disabled pending review (2026-08-12).\n"
-            "Its premise -- 'QB strips role/aria-*' -- was disproved: QB stores\n"
-            "them verbatim, so this pass deletes labels that are working for\n"
-            "students. Elite's 2026-08-06 finding was that ARIA is not\n"
-            "SUFFICIENT for the highlight announcement, not that it is\n"
-            "discarded, and per-symbol labelling on generated cards is approved\n"
-            "(3.2.CQ1_elite).\n"
-            "If you have reviewed this and still want the SVG <title> rewrite,\n"
-            "re-run with --force-aria.")
+            "--aria is RETIRED (2026-08-13) and cannot be forced.\n"
+            "The official accessibility standard is now:\n"
+            '  <span aria-hidden="true">glyph</span>'
+            '<span class="sr-only">spoken</span>\n'
+            "  <svg role=\"img\" aria-labelledby=\"descId titleId\"> ... "
+            "+ trailing sr-only div\n"
+            "Every rule in this pass DELETES that markup: it strips aria-hidden\n"
+            "spans, unwraps labelled spans, and drops role/aria-* off figures.\n"
+            "Running it would undo a11y_sronly_convert.py across the bank.\n"
+            "\n"
+            "To MIGRATE old aria-label markup, use:\n"
+            "  python3 a11y_sronly_convert.py --root <dir> --apply\n"
+            "The other passes (--separators, --bold, --all) are unaffected.")
 
     raw = open(a.path, encoding="utf-8").read()
     doc = json.loads(raw)

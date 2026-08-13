@@ -603,3 +603,93 @@ lost 894 labels had them replaced with what the SME asked for.
 down in the same voice. This claim survived nine days and propagated into ten
 documents because it was phrased with a number in it. Cite the artefact you can
 re-open, not the conclusion you drew from it.
+
+---
+
+## Aug 13, 2026 — the official accessibility document arrives; `aria-label` is retired
+
+Source: **"Question Builder Accessibility Support"** (Hawkes accessibility team),
+supplied by the author, plus the format reply of the same date breaking it out by
+element type. Both archived at `_a11y_official/` in the working repo.
+
+This is the first time the house had an **official, cross-product** specification
+for this. Everything in this log before today was inferred from individual NVDA
+reviews of individual questions. Where the two disagree, the official document
+wins — including where it disagrees with entries above that were correct as
+measurements but wrong as generalisations.
+
+### The standard
+
+One pattern for all content markup:
+
+```html
+<span aria-hidden="true">[visual]</span><span class="sr-only">[spoken]</span>
+```
+
+covering superscripts (`4th` → "fourth"), subscripts (`n₁` → "n subscript 1"),
+Roman numerals (`Type I Error` → "Type one Error"), en-dash ranges (`–` → "to"),
+abbreviations (`Mon` → "Monday"), and math expressions alike.
+
+SVG is the sole exception, because it is an actual graphic: `role="img"` +
+`aria-labelledby="[descId] [titleId]"`, a short `<title id>`, a
+`<g aria-hidden="true">` around the graphics, and the description moved out of
+`<desc>` into a `<div class="sr-only" id>` after `</svg>`.
+
+### Why `aria-label` went
+
+Not persistence — the Aug 12 correction below stands, QB stores `role`/`aria-*`
+verbatim. Three reasons, from the official reply:
+
+1. `role="img"` announces the content as a picture, which fits a graphic and not
+   a math expression, and makes children presentational so the string can no
+   longer be arrowed through character by character.
+2. Long labels full of "open parenthesis"/"comma" are easy to mistype or
+   truncate, and some reader/browser pairs do not speak them in full.
+3. It would be the only category not matching the official pattern.
+
+This subsumes the Aug 9 finding (§1a): ARIA did not achieve the announcement when
+Elite tested 5.2.CQ9. That was an outcome measurement about one defect; this is
+the general rule it turned out to be an instance of.
+
+### What changed in the toolkit
+
+- `ACCESSIBILITY_MARKUP_STANDARDS.md` — new §0 (the house pattern), §4b rewritten
+  for the four-part SVG shape, §1 kept but superseded; its symbol→word lookup is
+  unchanged and now populates the sr-only span instead of an attribute.
+- `a11y.py` — `say()` emits the twin pair; `spoken()` reads both the new shape
+  and the legacy one, so old cards can still be read back.
+- `normal_curve_svg.py` — emitted `role="img"` with **no name at all** until
+  today. Now emits the full four-part shape with generated descriptions.
+- `other_technologies_widget_generator.py` — same shape, plus it now ships its
+  own `.sr-only` CSS rule, since a self-contained widget cannot assume the host
+  page defines the class.
+- `validate_format_b.py` — `aria-label` in content is a hard **ERROR**; the
+  formula-check exemption moved from `aria-label` to `aria-hidden`; the old
+  "prefer the Expression Builder" ARIA note no longer fires on correct markup.
+- `qb-question-review/reference/review_rubric.md` §11 — reviewers now FAIL
+  `aria-label` and PASS the twin pattern.
+
+### Migration
+
+`hawkes-beg-authoring-rules/scripts/a11y_sronly_convert.py` converted the whole
+bank in one pass: **50 files, 971 SVGs restructured, 357 inline spans/code
+paired**, each file backed up as `*.pre_sronly.bak`. Verified: 50/50 parse,
+0 remaining `aria-label`, every SVG's `aria-labelledby` resolving to a real
+`<title id>`, no duplicate ids.
+
+Two defects were caught in verification and are worth remembering, because both
+would have shipped silently:
+
+1. **Nested spans.** A labelled span inside a styled span was skipped by a
+   non-greedy matcher — 104 missed. Matching innermost-out and repeating until
+   stable fixed it, and took 3.2.CQ1 from 93 conversions to its documented 128.
+2. **Authored `<title>`.** 205 SVGs already had a `<title>`, so pointing
+   `aria-labelledby` at a generated id left a dangling reference and an unnamed
+   figure. Those now adopt or receive the id.
+
+### Open item
+
+`.sr-only` must be defined wherever the content renders. If the platform CSS
+lacks the class, the spoken half renders **visibly** — 1,328 of them across the
+migrated bank. Self-contained widgets now ship their own rule; QB-hosted content
+needs one check in the student preview before this is considered closed.

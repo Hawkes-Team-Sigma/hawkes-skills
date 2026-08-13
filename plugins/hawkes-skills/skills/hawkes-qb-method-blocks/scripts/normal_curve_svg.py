@@ -23,8 +23,59 @@ def _y_at(px):
 
 def _fmt(v): return f"{v:.1f}"
 
-def make_svg(mu_label, x_label, z, tail):
-    """tail: 'right' = shade P(X> x); 'left' = shade P(X< x)."""
+
+# --- accessibility ----------------------------------------------------------
+# Official shape, "Question Builder Accessibility Support" (2026-08-13); rules in
+# hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md 4b.
+# An `aria-label` on the <svg> is NOT the fix: it is announced only on direct
+# interaction with the image and is missed by keyboard navigation.
+_SEQ = [0]
+
+
+def reset_ids(start=0):
+    """Restart the id counter -- call once per question so ids are stable."""
+    _SEQ[0] = start
+
+
+def accessible_svg(svg, desc, title=None):
+    """Wrap a bare `<svg ...>...</svg>` in the four-part accessible shape.
+
+    Returns the svg with `role="img"` + `aria-labelledby`, a short `<title id>`,
+    a `<g aria-hidden="true">` around the graphics, and the full description in
+    a trailing `<div class="sr-only" id>`. Ids are unique per call.
+    """
+    _SEQ[0] += 1
+    did, tid = f"a11yDesc{_SEQ[0]}", f"a11yTitle{_SEQ[0]}"
+    if title is None:
+        title = "Normal curve"
+
+    open_end = svg.index(">") + 1
+    head, body = svg[:open_end], svg[open_end:-len("</svg>")]
+    head = head.replace(' role="img"', "")
+    head = head[:-1] + f' role="img" aria-labelledby="{did} {tid}">'
+    return (f'{head}<title id="{tid}">{title}</title>'
+            f'<g aria-hidden="true">{body}</g></svg>'
+            f'<div class="sr-only" id="{did}">{desc}</div>')
+
+
+def _describe_tail(mu_label, x_label, tail):
+    side = "right" if tail == "right" else "left"
+    return (f"Normal curve with a mean of {mu_label} and a cutoff marked at "
+            f"{x_label}; the area to the {side} of {x_label} is shaded.")
+
+
+def _describe_between(mu_s, a_s, b_s):
+    return (f"Normal curve with a mean of {mu_s}; the area between {a_s} and "
+            f"{b_s} is shaded.")
+
+
+def make_svg(mu_label, x_label, z, tail, desc=None, accessible=True):
+    """tail: 'right' = shade P(X> x); 'left' = shade P(X< x).
+
+    `desc` overrides the generated description -- pass one whenever the scenario
+    gives the figure a meaning the geometry alone does not (§4b: say nothing the
+    figure does not show, give away nothing it withholds).
+    """
     tx = round(CX + z * SCALE, 1)
     yt = round(_y_at(tx), 1)
     if tail == "right":
@@ -54,9 +105,11 @@ def make_svg(mu_label, x_label, z, tail):
         f'<text x="{_fmt(tx)}" y="216.0" font-size="12" text-anchor="middle" '
         f'font-family="Georgia,serif" fill="#222">{x_label}</text>'
         '</svg>')
-    return svg
+    if not accessible:
+        return svg
+    return accessible_svg(svg, desc or _describe_tail(mu_label, x_label, tail))
 
-def make_svg_between(mu_s, a_s, b_s, z1, z2):
+def make_svg_between(mu_s, a_s, b_s, z1, z2, desc=None, accessible=True):
     """Shade the band between z1 and z2 (a < b). Mean dashed line always at CX."""
     x1 = round(CX + z1 * SCALE, 1); x2 = round(CX + z2 * SCALE, 1)
     y1 = round(_y_at(x1), 1); y2 = round(_y_at(x2), 1)
@@ -86,4 +139,6 @@ def make_svg_between(mu_s, a_s, b_s, z1, z2):
         ('<text x="%s" y="216.0" font-size="12" text-anchor="middle" font-family="Georgia,serif" fill="#222">%s</text>'
          % (_fmt(x1), a_s)) if abs(x1 - CX) > 3 else '',
         _fmt(CX), mu_s, _fmt(x2), b_s)
-    return svg
+    if not accessible:
+        return svg
+    return accessible_svg(svg, desc or _describe_between(mu_s, a_s, b_s))

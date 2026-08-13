@@ -263,17 +263,32 @@ the editor, **not a server-side guarantee**, and global CSS is mid Bootstrap
   future server-side sanitization, not print.
 
 ### 4c. Accessible markup — screen-reader rules  (references/ACCESSIBILITY_MARKUP_STANDARDS.md)
-From the NVDA accessibility pass on 3.1.CQ6 (Aug 2026). Full detail, symbol
-lookup table, and the pre-delivery greps live in
-`references/ACCESSIBILITY_MARKUP_STANDARDS.md`. The short form:
+Governed by the official **"Question Builder Accessibility Support"** document
+(Hawkes accessibility team, archived at `_a11y_official/`), as of 2026-08-13.
+Full detail, symbol lookup table, and the pre-delivery greps live in
+`references/ACCESSIBILITY_MARKUP_STANDARDS.md` §0. The short form:
 
-- **Formulas and commands get a spoken label.** NVDA reads glyphs literally —
+- **One pattern for everything except SVG:**
+  `<span aria-hidden="true">[visual]</span><span class="sr-only">[spoken]</span>`.
+  Superscripts, subscripts, Roman numerals, en-dashes, abbreviations, formulas —
+  all the same shape. **`aria-label` is retired for content markup** (it announces
+  as a picture, truncates, and is the only category that would differ). It stays
+  legitimate on buttons and links.
+- **Formulas and commands get a spoken twin.** NVDA reads glyphs literally —
   `x` with a bar becomes "x", `*` becomes "star", `A1:A4` becomes "A1 colon A4",
-  `/` becomes "slash", parentheses vanish. Wrap the whole string:
-  `<code role="img" aria-label="equals AVERAGE, open parenthesis, A1 to A4, close parenthesis">=AVERAGE(A1:A4)</code>`.
+  `/` becomes "slash", parentheses vanish. Pair the whole string:
+  `<span aria-hidden="true"><code>=AVERAGE(A1:A4)</code></span><span class="sr-only">equals AVERAGE, open parenthesis, A1 to A4, close parenthesis</span>`.
   In prose, just write the words ("divided by", "times", "x bar").
-- **Roman numerals need alt text.** `<span role="img" aria-label="Roman numeral three">III</span>`,
-  or use real list semantics (`<ol type="I">`) and drop the typed numeral.
+- **Roman numerals are spoken as number words, paired with what they qualify** —
+  `<span aria-hidden="true">Type I Error</span><span class="sr-only">Type one Error</span>`.
+  Not "Roman numeral one". `<ol type="I">` is not a substitute.
+- **Superscripts and subscripts get the same twin** —
+  `<span aria-hidden="true">4<sup>th</sup></span><span class="sr-only">fourth</span>`,
+  `<span aria-hidden="true"><var>n</var><sub>1</sub></span><span class="sr-only">n subscript 1</span>`.
+- **En-dash ranges and abbreviations too** — `&ndash;` → "to" (else it reads as
+  "minus"); `Mon` → "Monday".
+- **Check `.sr-only` renders hidden** on any new surface before building at
+  volume — if the platform CSS lacks the class the spoken text shows on screen.
 - **Lists are `<ol><li>` / `<ul><li>`.** Never `&bull;`, a bullet glyph, or
   `<br />`-separated pseudo-bullets.
 - **Single-character variables go in `<var>`** — `<var>n</var>`, `<var>x</var>`.
@@ -286,7 +301,8 @@ lookup table, and the pre-delivery greps live in
 - **Run-together function names must be spoken in full** — a screen reader
   announces `poissoncdf` as "Poisson" and drops the `cdf`. Route the command
   through the Expression Builder, whose speech string is generated rather than
-  hand-typed; an `aria-label` is stored but is not the approved route. §3b.
+  hand-typed. An `aria-label` is stored but is retired (§0); if the command must
+  stay verbatim outside the builder, use the sr-only twin. §3b.
 - **Answer text boxes are sized to the expected answer** — set
   `metadata.TextBoxSize` to `Small` / `Medium` / `Large` (per step, not per box);
   **never leave it on `Auto`**. `Small` = a short numeric answer.
@@ -502,7 +518,13 @@ the percentage/area the student must find).
   not a mathematical symbol and reads as punctuation:
   `<text … font-weight="700" font-style="italic" …>x</text>`.
 - **Every `<svg>` needs an accessible name** — `role="img"` alone is an unnamed
-  graphic. Add an `aria-label` describing what the figure shows: the mean, the
+  graphic, and `aria-label` on the `<svg>` is **not** the approved fix (it is only
+  announced on direct interaction with the image, and is missed by keyboard
+  navigation). Use the four-part shape: `role="img"` +
+  `aria-labelledby="[descId] [titleId]"`, a short `<title id="[titleId]">`,
+  `<g aria-hidden="true">` around the paths, and the full description in a
+  `<div class="sr-only" id="[descId]">` **after** `</svg>`. Ids unique per
+  occurrence. §4b. The description states what the figure shows: the mean, the
   marked boundaries, **which side is shaded**, and any cutoff markers. Derive it
   from the SVG's own geometry (shaded-path extent vs. the boundary tick) rather
   than writing it from the scenario — that is what keeps it right per iteration.

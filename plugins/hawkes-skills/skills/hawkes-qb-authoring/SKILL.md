@@ -39,7 +39,8 @@ v2.11 extension and saves in the Hawkes QB editor without 400/500 errors.
 > right-aligned and appears **only** in the question statement / `questionHeader`,
 > never in a tutor; lists are `<ol>`/`<ul>`, never `&bull;`; single-letter
 > variables are `<var>`; every formula, cell range, and Roman numeral carries a
-> spoken `aria-label`; tutor restatements name the actual question; the GEE header
+> spoken twin (`aria-hidden` + `sr-only`, **never `aria-label`** — retired
+> 2026-08-13); tutor restatements name the actual question; the GEE header
 > ends with `<br />&nbsp;`; and every FR step sets `metadata.TextBoxSize` to
 > `Small`/`Medium`/`Large`, never `Auto`.
 

@@ -450,10 +450,29 @@ def check_decimal_accuracy(data, errors):
                           f"precision")
 # A formula/command the student reads or retypes: <code>, or the styled <span>s the
 # generators actually emit (class="mono"/"kbd", monospace font-family).
+#
+# A formula is EXEMPT when it carries its spoken twin -- i.e. it sits inside an
+# `aria-hidden="true"` wrapper (whose sibling `sr-only` span holds the words).
+# Until 2026-08-13 the exemption was `aria-label`, which is now retired and is
+# itself an ERROR (see ARIA_LABEL_IN_CONTENT below).
 CODE_BLOCK = re.compile(
-    r'<code(?![^>]*aria-label)[^>]*>(.*?)</code>'
-    r'|<span(?![^>]*aria-label)[^>]*(?:class="[^"]*\b(?:mono|kbd)\b|'
+    r'<code(?![^>]*aria-hidden)[^>]*>(.*?)</code>'
+    r'|<span(?![^>]*aria-hidden)[^>]*(?:class="[^"]*\b(?:mono|kbd)\b|'
     r'font-family:\s*(?:Consolas|monospace))[^>]*>(.*?)</span>', re.S | re.I)
+
+# The retired pattern. `aria-labelledby` is NOT matched -- that is the approved
+# SVG shape (4b). `aria-label` on an interactive control would also be fine, but
+# question and tutor fields contain no controls, so any hit here is content.
+ARIA_LABEL_IN_CONTENT = re.compile(r'aria-label\s*=', re.I)
+
+# The approved twin, used to tell a correctly-paired glyph from a bare
+# aria-hidden wrapper that silently drops content from the reader.
+SRONLY_TWIN = re.compile(
+    r'<span[^>]*aria-hidden="true"[^>]*>.*?</span>\s*'
+    r'<span[^>]*class="sr-only"[^>]*>.*?</span>', re.S | re.I)
+LONE_HIDDEN = re.compile(
+    r'<span[^>]*aria-hidden="true"[^>]*>(?:(?!</span>).)*</span>'
+    r'(?!\s*<span[^>]*class="sr-only")', re.S | re.I)
 # Symbols a screen reader mangles or drops. '/' and '(' only count inside something
 # that already looks like a formula (a call, an assignment, or arithmetic), so menu
 # paths and file paths don't trip the check.
@@ -514,7 +533,15 @@ def _col_letter(i):
 # applies to authored role/aria-* on text and maths -- which QB also STORES
 # (corrected 2026-08-12); they are reported because ARIA alone did not achieve
 # the announcement Elite asked for, not because they are discarded.
-ARIA_ATTR = re.compile(r'\brole="[^"]*"|\b(?!aria-describedby=)aria-[a-z-]+="[^"]*"', re.I)
+# ARIA that is NOT part of the official pattern. As of 2026-08-13 the house
+# shape is aria-hidden + class="sr-only" (and aria-labelledby + role="img" on an
+# <svg>), so those must NOT be flagged -- warning about correct markup is how a
+# check earns a reputation for noise and stops being read. What remains worth a
+# nudge is ARIA used as a substitute for the Expression Builder on maths.
+ARIA_ATTR = re.compile(
+    r'\brole="(?!img")[^"]*"'
+    r'|\b(?!aria-describedby=|aria-hidden=|aria-labelledby=)aria-[a-z-]+="[^"]*"',
+    re.I)
 EXPR_REF  = re.compile(r'@Expression\[\d+\]')
 # A call or an assignment: what counts as 'a formula' for the mixed check.
 FORMULA_SHAPE = re.compile(r'\w\s*\(|=')
@@ -909,14 +936,41 @@ def check_house_conventions(data, errors, warnings):
         if QMARK_TICK.search(text):
             warnings.append(f"{label}: an unknown cutoff is marked with '?' — "
                             f"use an italic x instead (§7)")
+        # §4b: an svg is named by aria-labelledby -> <title id> + sr-only div.
+        # Check the reference resolves (a dangling id is an unnamed figure, and
+        # is silent rather than visibly broken) and that the description reads
+        # cleanly.
         for m in re.finditer(r"<svg\b[^>]*>", text):
-            if "aria-label" not in m.group(0):
+            tag = m.group(0)
+            lb = re.search(r'aria-labelledby="([^"]+)"', tag)
+            if not lb:
+                if 'role="img"' in tag or "<svg" in tag:
+                    warnings.append(f"{label}: an <svg> with no "
+                                    f"aria-labelledby — an unnamed graphic. "
+                                    f"Use role=\"img\" + aria-labelledby, a "
+                                    f"<title id>, <g aria-hidden>, and a "
+                                    f"trailing sr-only div (§4b)")
+                    break
                 continue
-            lab = re.search(r'aria-label="([^"]*)"', m.group(0))
-            if lab and re.search(r"&\w+;|&#\d+;", lab.group(1)):
-                warnings.append(f"{label}: HTML entity inside an svg aria-label "
-                                f"— use plain punctuation, entities read "
-                                f"unpredictably (§7)")
+            ids = lb.group(1).split()
+            did, tid = (ids + ids)[:2]
+            if f'<title id="{tid}"' not in text:
+                errors.append(f"{label}: svg aria-labelledby points at "
+                              f"{tid!r} but no <title id=\"{tid}\"> exists — "
+                              f"the figure is unnamed (§4b)")
+                break
+            dsc = re.search(r'<div class="sr-only" id="%s">(.*?)</div>'
+                            % re.escape(did), text, re.S)
+            if not dsc:
+                errors.append(f"{label}: svg aria-labelledby points at "
+                              f"{did!r} but no sr-only div with that id "
+                              f"follows the </svg> (§4b)")
+                break
+            if re.search(r"&\w+;|&#\d+;", dsc.group(1)):
+                warnings.append(f"{label}: HTML entity inside an svg "
+                                f"description — use plain punctuation, "
+                                f"entities read unpredictably (§7)")
+                break
 
 
 def check_cross_field(data, errors, warnings):
@@ -1019,6 +1073,47 @@ def check_cross_field(data, errors, warnings):
                                 f"\\left( \\right) throughout, so the pair still "
                                 f"sizes correctly if the contents grow later "
                                 f"({v[:44]!r})")
+
+    # -- §0 the retired aria-label pattern ----------------------------------
+    # Official standard, 2026-08-13: content markup uses
+    #   <span aria-hidden="true">glyph</span><span class="sr-only">spoken</span>
+    # and SVGs use aria-labelledby + <title id> + <g aria-hidden> + sr-only div.
+    # An aria-label in a question or tutor field is the retired shape. It is an
+    # ERROR, not a warning: it announces content as a picture, is unreliably
+    # spoken in full, and having two competing patterns in the bank is exactly
+    # what the official document was written to end. Migrate with
+    # scripts/a11y_sronly_convert.py.
+    seen_aria = set()
+    for label, text in _iter_text_fields(data):
+        if not ARIA_LABEL_IN_CONTENT.search(text):
+            continue
+        n = len(ARIA_LABEL_IN_CONTENT.findall(text))
+        key = label.split("[")[0]
+        if key in seen_aria:
+            continue
+        seen_aria.add(key)
+        errors.append(f"{label}: {n} aria-label attribute(s) in content — the "
+                      f"retired pattern (ACCESSIBILITY §0). Use "
+                      f'<span aria-hidden="true">…</span>'
+                      f'<span class="sr-only">…</span>, or for an <svg> the '
+                      f"aria-labelledby shape (§4b). Run "
+                      f"scripts/a11y_sronly_convert.py to migrate.")
+
+    # -- a hidden glyph with no spoken twin ---------------------------------
+    # aria-hidden on its own REMOVES content from the reader. That is correct
+    # for a decorative separator and a defect for anything meaningful, so this
+    # is a note rather than an error -- but a lone hidden <code> formula is
+    # always wrong.
+    for label, text in _iter_text_fields(data):
+        for m in LONE_HIDDEN.finditer(text):
+            inner = _strip_tags(m.group(0))
+            if not inner.strip() or inner.strip() in ("&rsaquo;", "›", "·", "&middot;"):
+                continue                     # decorative separator: silence is right
+            warnings.append(f"{label}: {inner[:40]!r} is aria-hidden with no "
+                            f"sr-only twin — a screen reader hears nothing "
+                            f"here. Add the spoken half, or leave the glyph "
+                            f"unhidden.")
+            break
 
     # -- punctuation captured inside a numeric element ----------------------
     # <mn>2,</mn> -- the comma is sentence punctuation, so a reader announces it
