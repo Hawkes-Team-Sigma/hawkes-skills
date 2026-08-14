@@ -238,6 +238,79 @@ def panel(cuts, shade, area, uid, title, desc, label_mean=None):
             f'<div class="sr-only" id="ch6Desc{uid}">{desc}</div>')
 
 
+def fmt_raw(v):
+    """A raw-score axis label: integers stay integers, the minus is U+2212."""
+    if abs(v - round(v)) < 1e-9:
+        s = str(int(round(v)))
+    else:
+        s = f"{v:.2f}".rstrip("0").rstrip(".")
+    return s.replace("-", MINUS)
+
+
+def raw_panel(mu, sigma, cuts, shade, uid, title, desc,
+              area=None, label_mean=None):
+    """A house panel on a RAW-SCORE scale (mean mu, sd sigma).
+
+    Identical geometry to panel() -- same 255x175 canvas, same curve, same
+    ticks -- but positions come from z = (x - mu) / sigma and the labels show
+    the raw values. Added 2026-08-14: 6.2.CQ2's eight iterations had been drawn
+    on canvases 255 to 743 wide (all 150 tall), so the same question rendered
+    figures between 319px and 700px, labels looked two to three times bigger on
+    the narrow ones, and iteration 8's cut-offs collided into "382400". Widening
+    the canvas to fit labels is the withdrawn approach; the house canvas is
+    fixed and the mean label drops out instead.
+    """
+    z = lambda v: (v - mu) / float(sigma)
+    zc = [z(c) for c in cuts]
+    if shade == "between":
+        za, zb = min(zc), max(zc)
+    elif shade == "left":
+        za, zb = Z_MIN, zc[0]
+    else:
+        za, zb = zc[0], Z_MAX
+
+    g = []
+    g.append(f'<path d="{_region_path(Z_MIN, Z_MAX)}" fill="{FILL_REST}"/>')
+    g.append(f'<path d="{_region_path(za, zb)}" fill="{FILL_REGION}" '
+             f'stroke="{REGION_EDGE}" stroke-width="1"/>')
+    g.append(f'<path d="{_curve_path()}" fill="none" stroke="{CURVE}" '
+             f'stroke-width="1.6"/>')
+    g.append(f'<path d="M{X_LEFT:.1f},{AXIS_Y:.1f}L{X_RIGHT:.1f},{AXIS_Y:.1f}" '
+             f'fill="none" stroke="{AXIS}" stroke-width="1"/>')
+
+    # the mean: tick always, label only when it clears the nearest cut-off
+    g.append(_tick(X_MEAN))
+    if label_mean is None:
+        label_mean = all(
+            abs(X(z(c)) - X_MEAN) - half_width(fmt_raw(mu))
+            - half_width(fmt_raw(c)) >= MEAN_CLEAR for c in cuts)
+    if label_mean:
+        g.append(_axis_label(X_MEAN, fmt_raw(mu)))
+
+    for c in cuts:
+        g.append(_tick(X(z(c))))
+        g.append(_axis_label(X(z(c)), fmt_raw(c), y=CUT_LABEL_Y))
+
+    if area is not None:
+        xm = (X(za) + X(zb)) / 2.0
+        zm = (xm - X_MEAN) / PX_PER_Z
+        yc = Y(zm)
+        if (AXIS_Y - yc) >= LEADER_BELOW:
+            g.append(f'<text x="{xm:.4f}" y="{(yc + 152.0) / 2.0:.5f}" '
+                     f'text-anchor="middle" font-family="{SANS}" '
+                     f'font-size="{FONT:g}" fill="{VALUE}">'
+                     f'<tspan dy="{TSPAN_DY}">{area}</tspan></text>')
+
+    return (f'<svg viewBox="0 0 {CANVAS_W:g} {CANVAS_H:g}" '
+            f'width="{CANVAS_W:g}" height="{CANVAS_H:g}" '
+            f'style="width:{CANVAS_W:g}px;max-width:100%;height:auto" '
+            f'xmlns="http://www.w3.org/2000/svg" role="img" '
+            f'aria-labelledby="ch6Desc{uid} ch6Title{uid}">'
+            f'<title id="ch6Title{uid}">{title}</title>'
+            f'<g aria-hidden="true">{"".join(g)}</g></svg>'
+            f'<div class="sr-only" id="ch6Desc{uid}">{desc}</div>')
+
+
 CURVE_DESC = ("A normal distribution curve drawn from " + MINUS + "4 to 4 "
               "using a mean of 0 and a standard deviation of 1.")
 

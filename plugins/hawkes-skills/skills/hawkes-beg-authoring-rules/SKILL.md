@@ -104,6 +104,13 @@ delivery — 0 errors required.** Deep-dive docs are in `references/`.
 - **Every number, percent, and equation** (stem, answers, tutor) is a top-level
   `expressions[]` entry referenced inline as `@Expression[N]`. No raw numeric
   HTML.
+- **"Every number" includes bare INTEGERS and UNITS** (SME, 6.2.CQ3 and 6.2.CQ6,
+  2026-08-14). A whole number typed into prose — `3 students`, `a sample of 40` —
+  is the same defect as a typed decimal, and it is the one people talk
+  themselves out of because it "looks fine". Units go through the builder too,
+  as `\unitapplication\unit{[unit]}` (§Units below), not as a typed word after
+  the number. The only survivors are the documented exceptions: numerals baked
+  into an SVG figure's tick labels, and citation labels.
 - Variable columns hold **bare numbers only** (no `%`); add `%`, `=`, `( )` in
   the expression `value`.
 - **The percent sign is `\percent`, never `\%`** (QB editors, 2026-08-05). `\%` is
@@ -369,6 +376,48 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
 - The table rules (no fixed width, caption/summary distinct, right-aligned
   Copy Data, no Copy Data in tutors) are in §4 above.
 
+### A warning that never blocks anything is a log line, not a rule
+
+The `<var>`/`<em>` and div-spacing rules had been documented and checked for
+months, as WARNINGS — and came back from the reviewer as "Fixed by Elite" on
+6.2.CQ3, CQ5 **and** CQ6, the same three items three times. Nothing failed, so
+nothing changed. Escalating them to ERROR was not the answer either: 30 of the
+54 files in Chapter 6 would have failed the gate on day one, and a gate that
+fails everything gets switched off.
+
+**The ratchet** (`scripts/ratchet.py`, baseline in
+`QB-source/tools/house_rules_baseline.json`) is what made them stick:
+
+- a file may never exceed **its own** recorded warning count → regressions fail
+- a file **not** in the baseline must be clean → new questions comply from day one
+- counts that drop are banked on `--update` → debt only ever shrinks
+
+Existing debt blocks nobody; new debt cannot be created. Installed as a
+pre-commit hook via `QB-source/tools/check_house_rules.sh`.
+
+**Run the auto-fixers BEFORE banking a baseline**, or you freeze in work a
+script does in a second. On Chapter 6: `remediate_house_rules.py --apply` took
+bare-`<var>` from **87 → 8** and "for the following" from **24 → 0**;
+`fix_div_spacing.py --apply` then took div-spacing from **134 → 37**. Total
+**285 → 84** warnings, still 0 errors, all 54 files parsing.
+
+**Before "fix N warnings", check the warning isn't lying.** The div-spacing
+check counted *every* `<div>`, so it reported "35 of 35" on a field with one
+real defect and thirty-four widget internals — the scrollable z-table is
+`<div class="zthl"><div class="ztwrap">…`, and nothing should precede those.
+Across Chapter 6 that was 744 openings of which **605 were nested**: a check
+roughly 80% false positive. That is the second reason this rule went
+unactioned for months, and it is worse than the first — a check that cries wolf
+teaches people to skim the whole list, so the *true* findings get skimmed too.
+Counting top-level divs only turned "35 of 35" into "2 of 2".
+
+Fixing the *check* also made the fixer safe to write. At depth 0 the preceding
+text is unambiguous in 76 of 96 cases (plain text, or a single `<br />`);
+`fix_div_spacing.py` repairs exactly those and **skips the 20 preceded by two
+`<br />`** — that pair is either a paragraph break or the Header/Body divider,
+which is precisely what broke CQ7 and CQ9 the last time someone automated this.
+Never guess between them.
+
 `scripts/validate_format_b.py` **enforces** most of this: fixed widths,
 caption/summary duplication, Copy Data in a tutor, `&bull;` lists, an
 `aria-label` in content (§0), and the banned generic restatement are hard
@@ -515,6 +564,42 @@ None of them errored. A silent revert is the failure mode of this pipeline, so:
 
 **Re-verify these four in QB after every save.** They are invisible in a diff of
 the repo JSON, because the repo JSON was right both times.
+
+**And a scrape is NOT sufficient evidence for two of them.** The QB editor and
+the QB model can disagree, so the only proof is the editor panel on screen:
+
+- **Text Box Size.** The editor derives the size it DISPLAYS from each
+  TextBox's `PreviewWidthPx`/`PreviewHeightPx`, not from the step's
+  `TextBoxSize` field. A sub-step can therefore carry `TextBoxSize: "Small"` in
+  the model — which the collector faithfully scrapes — while the panel reads
+  **Text Box Size: Auto** and the student gets an Auto-width box. That is
+  exactly what 6.2.CQ2 did on 2026-08-14: the scrape said `Small`, the screen
+  said `Auto`, and the screen was right. (Writer < v2.11.48 never wrote preview
+  dims for SBS sub-steps at all.)
+- **Answer Order is TWO fields, and they can disagree.** The step carries
+  `AllAnswersAreLocked`; each free-response answer carries its own
+  `OrderLocked`. **The edit screen reads the step field and the preview reads
+  the answer field**, so a record with only one of them set shows *Locked* on
+  one screen and *Not Locked* on the other. Both must be true.
+  (6.2.CQ2, 2026-08-14 — the writer set the step field and left the answer at
+  `false`, because its "lock it" branch only fires when `sbs.answers.length > 1`
+  and the house shape is ONE answer carrying `textBoxes[]`. Fixed in writer
+  v2.11.48; collector v4.27 now scrapes both.)
+- **Read a setting only after a HARD REFRESH.** The writer updates the Angular
+  scope as well as the payload, so the editor shows the value it *tried* to
+  save. Until the page is reloaded from the server you are reading the writer's
+  intent, not the record. Four rounds of screenshots on 6.2.CQ2 were spent on
+  that difference; the hard refresh is what exposed it.
+
+  Read both off the **Free Response Answers** panel of the step itself. If
+  "Answer Order: Not Locked" or "Text Box Size: Auto" is on screen, it is
+  broken, whatever the JSON says.
+
+**Size the box to the expected answer — "not Auto" is not the standard.**
+The reviewer asks for a *specific* size chosen from the longest accepted answer
+across every iteration. A z-score step accepting `−1.45` and `1.96` is `Small`;
+do not leave a step on `Auto` and do not reach for `Large` because it looks
+safer. `Small` 100×30, `Medium` 200×60, `Large` 300×90.
 
 ### 5. Separators (exact)
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).
@@ -793,6 +878,27 @@ find).
   so markup there is inert at best and swallows the value at worst. Write "z
   equals 1.30" or "z = 1.30", never a MathML block.
 
+- **The `<title>` is a NAME; the sr-only div is the DESCRIPTION. Do not swap
+  them.** `<title>` is a few words identifying the figure — `Standard normal
+  curve`. Everything else — the mean, the marked cut-offs, which side is shaded,
+  the axis range — belongs in the sr-only description. A `<title>` carrying the
+  full description makes the accessible name a paragraph, and the reader
+  announces the whole thing before the student reaches the figure.
+  6.2.CQ3 shipped `Standard normal curve with the mean at z = 0 and a marker at
+  z = 2.40; the area to the left of it is shaded.` as a *title*, which is the
+  description's job; 6.2.CQ4/5/6 have it right with a bare `Standard normal
+  curve`. (SME, 2026-08-14.)
+
+> **Before acting on an "SVG description / accessibility" finding, AUDIT first.**
+> The four-part shape above is the whole of the official spec (*Question Builder
+> Accessibility Support*, plus the `Reply_to_Hala_ScreenReader_Format_1.md`
+> follow-up). Audited 2026-08-14, **6.2.CQ2–CQ6 are 100% compliant**: 96 of 96
+> figures carry `role="img"`, `aria-labelledby="[descId] [titleId]"` in that
+> order, a matching `<title id>`, `<g aria-hidden="true">`, and the description
+> in an sr-only `div` after `</svg>`. A finding that says "set up the SVG
+> description per the document" against one of these is already satisfied — run
+> the audit and reply with the numbers instead of re-cutting 40 figures.
+
 - **Mark an unknown cutoff with an italic `x`, never a `?`.** A question mark is
   not a mathematical symbol and reads as punctuation:
   `<text … font-weight="700" font-style="italic" …>x</text>`.
@@ -819,17 +925,37 @@ find).
   match them before shipping — a reviewer sees them side by side.
 
   **Solve it per ITERATION, never once for the column.** The scale is not
-  constant down a variable column: 6.2.CQ2's question figure runs `viewBox` 255
+  constant down a variable column: 6.2.CQ2's question figure ran `viewBox` 255
   @ 319px (1.251× **up**) in most iterations but 743 @ 700px (0.942× **down**) in
   iteration 8. A single `font-size="8"` fixed seven and left the eighth at
-  7.5px — smaller than the defect it replaced. The correct move is
-  `font-size = 10.0 × viewBox-width ÷ width`, evaluated per row.
+  7.5px — smaller than the defect it replaced.
 
   ```python
   vb = float(re.search(r'viewBox="0 0 ([\d.]+)', svg).group(1))
   w  = float(re.search(r'<svg[^>]*?\swidth="([\d.]+)"', svg).group(1))
   want = round(10.0 * vb / w, 2)        # -> 10.0px rendered, whatever the scale
   ```
+
+  **But equal rendered px is NOT the standard — an equal CANVAS is.** Matching
+  the type size still left 6.2.CQ2 looking wrong, because the eight figures were
+  not the same size: `viewBox` 255→743 against a fixed height of 150, so aspect
+  ratios ran 1.7:1 to 5:1 and the on-screen figure was anywhere from 319px to
+  700px wide. A 10px label on a 319px figure reads nearly three times larger
+  than the same label on a 700px one — 7.5% of the figure's width against 2.6%.
+  **The apparent size of a label is its size relative to the figure, so the
+  figure has to be constant first.** Chasing `font-size` while the canvas varies
+  is treating the symptom, and the reviewer will keep saying "still looks big"
+  because it still does.
+
+  Widening the canvas to make long labels fit is the withdrawn approach (§7
+  above): it is what produced the 743-wide iteration, and it collided anyway —
+  `382` and `400` rendered as **`382400`**. The house canvas is FIXED at
+  255×175 and the *mean label* drops out when it would crowd a cut-off.
+  `house_figure.raw_panel(mu, sigma, cuts, shade, uid, title, desc)` draws a
+  raw-score curve on that canvas: positions from `z = (x − mu) / sigma`, labels
+  showing the raw values, the same conditional mean label. Rebuilt 6.2.CQ2's
+  eight figures to one `viewBox 0 0 255 175`, one `font-size="10"`, zero
+  collisions, and dropped the dashed cut-off lines they had been carrying.
 - **Labels must not collide, in any iteration.** A label centred on a tick near
   the mean runs through the `0`. Measure across every iteration, not just the
   first: 19 collisions were shipping in Chapter 6, up to 22 units of overlap,

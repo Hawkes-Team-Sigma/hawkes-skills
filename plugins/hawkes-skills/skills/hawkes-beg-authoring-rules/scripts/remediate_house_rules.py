@@ -43,6 +43,22 @@ import sys
 
 BARE_VAR = re.compile(r'(?<![>\w-])([A-Za-z])-(score|scores|value|values|bar|hat)\b')
 
+# The hyphenated form above is only half of it. "the area to the left of z" has
+# a bare variable too, and 88 of those sat in Chapter 6 untouched because no
+# pattern matched them. Whitelisted, deliberately: a lone capital R is RStudio,
+# F is Fahrenheit, S is NORM.S.DIST and B is "Team B" -- none of those are
+# variables, and a general single-letter rule would wreck all four.
+STANDALONE_VARS = 'zxn'
+# ...but NOT when the letter is part of an equation. "z = @Expression[4]" is a
+# mathematical string and belongs in the Expression Builder whole (§1a);
+# tagging just the letter produces "<var>z</var> = @Expression[4]", which the
+# validator correctly rejects as an equation in plain text. Wrapping it would
+# swap one defect for another -- 6.2.RD1 failed exactly this way.
+STANDALONE_VAR = re.compile(
+    r'(?<![\w>/-])([' + STANDALONE_VARS + r'])'
+    r'(?=[\s,.;:)]|$)'
+    r'(?!\s*(?:=|&lt;|&gt;|<|>))')
+
 # "for the following:" -- the COLON only. The break that follows is left exactly
 # as it is.
 #
@@ -66,6 +82,15 @@ PROTECT = re.compile(
     r'|<svg\b.*?</svg>'
     r'|<style\b.*?</style>'
     r'|<var>.*?</var>'
+    # 2026-08-14: ACCESSIBLE TEXT IS PLAIN TEXT. A <title>, an sr-only
+    # description and the visually-hidden table announcement are read by a
+    # screen reader from their text content -- <var> there is inert at best and
+    # swallows the value at worst (that is the 'mean (z = )' defect). The
+    # standalone-variable rule was matching "with the mean at z = 0" inside all
+    # three, which would have wrecked 6.2.CQ3-CQ6's descriptions wholesale.
+    r'|<title\b[^>]*>.*?</title>'
+    r'|<div[^>]*class="sr-only"[^>]*>.*?</div>'
+    r'|<span[^>]*clip:\s*rect[^>]*>.*?</span>'
     r'|<[^>]+>',                 # any tag, so attribute values are safe
     re.S | re.I)
 
@@ -77,11 +102,15 @@ def wrap_bare_vars(text):
         seg = text[last:m.start()]
         seg, k = BARE_VAR.subn(r'<var>\1</var>-\2', seg)
         n += k
+        seg, k = STANDALONE_VAR.subn(r'<var>\1</var>', seg)
+        n += k
         out.append(seg)
         out.append(m.group(0))
         last = m.end()
     seg = text[last:]
     seg, k = BARE_VAR.subn(r'<var>\1</var>-\2', seg)
+    n += k
+    seg, k = STANDALONE_VAR.subn(r'<var>\1</var>', seg)
     n += k
     out.append(seg)
     return ''.join(out), n
@@ -95,7 +124,12 @@ def fix_following(text):
 
 def walk(node, stats):
     if isinstance(node, str):
-        if '<' not in node and 'for the following' not in node:
+        # 2026-08-14: this used to early-out on `'<' not in node`, which skipped
+        # every PLAIN-TEXT string -- and answer text is plain text. 6.2.CQ8's
+        # distractor "A negative z-score cannot be used with the table" was
+        # never processed by any run. Gate on the patterns instead of on markup.
+        if (not BARE_VAR.search(node) and not STANDALONE_VAR.search(node)
+                and 'for the following' not in node):
             return node
         s, n = wrap_bare_vars(node)
         stats['var'] += n

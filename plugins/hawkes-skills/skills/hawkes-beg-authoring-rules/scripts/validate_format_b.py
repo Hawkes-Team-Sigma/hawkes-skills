@@ -827,8 +827,25 @@ def check_house_conventions(data, errors, warnings):
             # Judge by POSITION -- only a div with content before it in the same
             # field needs the '<br />&nbsp;'.
             divs = 0
-            for dm in re.finditer(r'<div\b[^>]*>', text, re.I):
+            # 2026-08-14: count TOP-LEVEL divs only. The rule is about the
+            # spacing before a content PANEL; a <div> nested inside another one
+            # is a widget's own structure -- the scrollable z-table is
+            # <div class="zthl"><div class="ztwrap">...  -- and nothing should
+            # precede it. Counting every div made this warning ~80% false
+            # positives (744 openings in Chapter 6, of which 605 were nested),
+            # which is why it sat unactioned for months: a check that cries wolf
+            # trains people to skim the whole list, so the REAL findings get
+            # skimmed too. Depth-aware counting leaves 108 genuine cases.
+            depth = 0
+            for dm in re.finditer(r'<div\b[^>]*>|</div\s*>', text, re.I):
+                if dm.group(0).startswith('</'):
+                    depth = max(0, depth - 1)
+                    continue
                 tag = dm.group(0)
+                at_top = (depth == 0)
+                depth += 1
+                if not at_top:
+                    continue            # widget internals, not a panel
                 if re.search(r'class="sr-only"|display:\s*inline-block', tag, re.I):
                     continue
                 if not text[:dm.start()].strip():
@@ -1058,16 +1075,32 @@ def check_house_conventions(data, errors, warnings):
         # The accessible name is computed from text content, so markup here is
         # at best inert and at worst swallows the value. Write "z equals 1.30",
         # not a <math> block and not an @Expression reference.
-        for tm in re.finditer(r'<title\b[^>]*>(.*?)</title>', text, re.S | re.I):
-            if re.search(r'<math\b|<var\b|@Expression', tm.group(1), re.I):
-                key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
-                if ("titlemath", key) not in _SEEN:
-                    _SEEN.add(("titlemath", key))
-                    warnings.append(
-                        f"{key}: <title> contains math markup — titles and "
-                        f"descriptions are plain text; use words or simple "
-                        f"notation. <var> inside an SVG <title> is inert and a "
-                        f"sanitiser can take the value with it.")
+        # 2026-08-14: ERROR, not a warning, and the sr-only DESCRIPTION counts
+        # too -- it was never checked at all. Both carry the accessible name;
+        # markup in either is inert at best and swallows the value at worst,
+        # which is the 'mean (z = )' defect. This was a warning while the same
+        # finding kept coming back from review, and an auto-fixer nearly wrote
+        # <var> into every description in 6.2.CQ3-CQ6 with nothing to stop it.
+        ACCESSIBLE_TEXT = (
+            (r'<title\b[^>]*>(.*?)</title>', '<title>'),
+            (r'<div[^>]*class="sr-only"[^>]*>(.*?)</div>', 'sr-only description'),
+            # NOT the visually-hidden announcement span: that is ordinary HTML
+            # sitting OUTSIDE the <svg>, where MathML renders and is read
+            # correctly. The rule's basis is that MathML inside an <svg> is
+            # foreign content and draws nothing -- it does not reach into HTML.
+            # Checking it flagged 234 correct spans across 24 files.
+        )
+        for pat, what in ACCESSIBLE_TEXT:
+            for tm in re.finditer(pat, text, re.S | re.I):
+                if re.search(r'<math\b|<var\b|@Expression', tm.group(1), re.I):
+                    key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+                    if ("titlemath", key, what) not in _SEEN:
+                        _SEEN.add(("titlemath", key, what))
+                        errors.append(
+                            f"{key}: {what} contains math markup — accessible "
+                            f"text is PLAIN TEXT; use words or simple notation. "
+                            f"<var>/<math>/@Expression there is inert and a "
+                            f"sanitiser can take the value with it.")
         # -- tutor restatement voice --------------------------------------
         low = text.lower()
         for phrase in BANNED_RESTATEMENTS:
