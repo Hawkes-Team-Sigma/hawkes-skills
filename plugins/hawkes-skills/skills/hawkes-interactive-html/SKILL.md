@@ -1,6 +1,6 @@
 ---
 name: hawkes-interactive-html
-description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent.
+description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent. Also covers the frame and sizing rules for Interactives and Check Your Understanding widgets — triggers: "how wide is the widget", "max-width", "744", "712", "frame size", "widget height", "min-height vs height", "it looks squished", "the font is too small", "taller images", "bigger font", "GT Dimensions control", "the embed crops it", "renders on a phone", "iPhone Pro Max", "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar", "collapse breakpoint".
 ---
 
 # Hawkes Interactive HTML + QR
@@ -60,7 +60,7 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 - **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
 - **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
 - **No bell curve / figure.** A CYU is text + choices only — do NOT include a bell-curve SVG or any figure. (Dropping it keeps the widget inside the frame and focuses the question on the computation.)
-- **Size — fit the GT fixed frame:** design to **712 wide &times; 480 tall**, keeping every part/state &le; **~470 tall**. The navigator swaps parts in place so height stays constant; verify the tallest part (longest choices + feedback open) still fits. Do NOT trim to the old ~410 figure — that was an assumption, and widgets built to it squeeze their feedback panels for ~70 px of space that was always available.
+- **Size:** `max-width:744px` as a ceiling and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. Never a fixed `height`, and nothing a student reads below 12px.
 - **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
 - **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the teal header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
@@ -83,8 +83,8 @@ identify-the-distribution, or a pure z-score formula conversion) — there is no
 `QUERY` variable near the top of its script. Everything else — button, modal, scoped styles,
 open/close, Esc + backdrop-close — is in the partial. It renders a white pill with navy text in the
 header and is **frame-safe**: the popup is `position:fixed` and fills the iframe's own viewport, so
-it fits the GT CMS fixed frame, a resize-listening iframe, and a from-disk open alike WITHOUT
-growing the widget past the ~470 px frame limit (verified: a 396 px modal inside the frame).
+it fits the GT embed frame, a resize-listening iframe, and a from-disk open alike WITHOUT
+growing the widget at all (verified: a 396 px modal inside the frame).
 Do NOT grow the widget or post a taller height to open the popup — that would violate the fixed-frame
 constraint above.
 
@@ -155,37 +155,79 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 - `grep -n "sr-only" file.html` → the CSS rule is present, not just the spans.
 - Extract the script and `node --check` it after any a11y edit — the canvas rewiring is the step most likely to break syntax. It flags any pair under its floor, any retired grey, and warns when a colour passes on white but would fail on the page bg `#eef0ea`. It cannot judge text sitting on a screenshot or tell decorative from meaningful, so eyeball the built widget too.
 
-## Embed frame height limit (GT CMS) — HARD CONSTRAINT
+## Embed frame — NOT a hard constraint any more (corrected Aug 2026)
 
-The GT CMS **Embed** and **HTML** blocks render the widget in a **fixed-size iframe** and do NOT honor a height field or the postMessage auto-resize. Anything taller than the frame gets an inner scrollbar the author cannot remove from the CMS side, and the Dimensions Width/Height fields silently do nothing for uploaded HTML.
+**The old rule in this section was wrong twice over, and the second version did
+real damage.** It said the Embed/HTML block "does NOT honor a height field" and
+that "the Dimensions Width/Height fields silently do nothing", and concluded:
+design every widget to fit `≤ ~470px` tall. Both halves are false.
 
-**The frame is 480 px tall.** Width depends on the family:
+- **GT's Embed Media block has a working Dimensions control** — Width × Height
+  with an Apply button. Height is settable. Whatever number you set becomes the
+  iframe's `height` attribute.
+- **Width is fluid, not fixed.** The widget meets **744px** in a plain embed,
+  **608px** inside a tab block, and phone width when opened from a QR code. Learn
+  governs the real width, not GT. The `712`, `660`, `568` and `534` figures this
+  skill has carried at various times were each one snapshot of a container that
+  moves.
 
-| Family | Design to | Notes |
+**What that cost.** Designing to a 470px ceiling meant shrinking type to fit.
+Six BEG4 interactives ended up with figure labels at **8–10px** — Mean vs Median
+Showdown reached 8px, Balance Point 9px — against a Learn body size of ~14–16px.
+That is a legibility and accessibility defect, and it was self-inflicted by this
+section. Fixed Aug 2026: every size under 13px scaled up one step across 13
+files, and the six regained `min-height: 470 → 560`.
+
+### Design rules now
+
+| | Rule |
+|---|---|
+| Width | `max-width:744px` as a **CEILING, never a target**. No fixed `width`. Interactives and CYU sit in a plain embed block, never inside a tab, so they do not take OT's 608px tab constraint. |
+| Height | Use **`min-height`, never `height`**. A `min-height` floor can grow when content needs it; a fixed `height` cannot, and clips. |
+| Type | **Nothing below 12px** for anything a student reads. Figure micro-labels may go to ~10px only when the figure genuinely has no room. Do not shrink type to hit a height budget — raise the GT Dimensions height instead. |
+
+**When you raise a widget's height, raise the GT Dimensions height to match.** The
+CSS floor and the embed height are two separate numbers, and if they disagree you
+get either dead white space or a cropped widget.
+
+Both spacings of the width declaration exist in the corpus (`max-width:712px` and
+`max-width: 712px`). **Sweep with a pattern, never a literal string** — a literal
+replace silently missed 22 of 37 files during the Aug 2026 retarget, and the
+verification grep shared the same blind spot and reported all-clear.
+
+### Standalone (QR) vs embedded — height must adapt
+
+A widget is reached two ways and a fixed height is right for only one:
+
+| Context | Frame | Correct height |
 |---|---|---|
-| Interactives | **712 × 480** | |
-| Check Your Understanding | **712 × 480** | |
-| Other Technologies | **568 × 480** | the one width exception — but `hawkes-other-technologies-widget/SKILL.md` is authoritative for OT and currently documents a measured `534 × 496` box designed to `518` wide. Confirm against a live OT widget before retargeting those 129 files. |
+| Embedded in the GT / Learn iframe | fixed height | the `min-height` floor, content scrolls or grows inside |
+| Opened standalone from a printed QR | none | `height:auto`, the page scrolls once |
 
-*(The earlier `660 × 418` / `~410` figure in this skill was an assumption, never a measurement — roughly 70 px too short. Widgets built to it wasted vertical space and scrolled their feedback panels needlessly. Corrected Aug 2026.)*
+Detect the **frame**, not the screen size:
 
-**Therefore: design every learn-screen widget to fit `≤ ~470 px` tall in ALL interactive states** (every tab/mode/region, default values, and the moment an extra control row appears). Budget to ~470, not 480, for safety. Verify the real number after deploying:
-
+```css
+#hw-<id>.standalone{height:auto;overflow:visible}
+```
 ```js
-// in the browser console on the hosted page:
-document.querySelector('[id^=hw-]').getBoundingClientRect().height   // must be < ~470
-// also click through every mode/tab and re-check — two-input modes are the tallest.
+if(window.self===window.top){var _s=document.getElementById('hw-<id>');if(_s)_s.classList.add('standalone');}
 ```
 
-At 480 most widgets fit without contortion. Reach for these only if a widget genuinely overruns ~470 — do NOT apply them pre-emptively:
-- Put mode/region buttons in a **column beside** the figure (a flex `.plot-row`), not stacked above it.
-- **Cap any `<canvas>` height** (e.g. `cssH = Math.min(Math.round(cssW*0.5), 188)`), and shrink it further in states that reveal an extra control row (e.g. two-value modes → cap ~148): `var twoVal = (mode==='between'||mode==='tails'); cssH = Math.min(Math.round(cssW*0.5), twoVal ? 148 : 188);`
-- Collapse the result/readout to a **single line** ("P(Z < 1.00) = 0.8413 (84.13%)"), not a tall stacked block.
-- Drop redundant elements (e.g. a payout table when an `E[X]` line already states the distribution), trim paddings/margins, and remove non-essential hint/tip lines.
+A width media query cannot do this job. An iPhone **Pro Max (430px)** showed white
+space plus an inner scrollbar while a standard iPhone (~390px) was fine, purely
+because 390 falls under a `max-width:420px` breakpoint and 430 misses it. Raising
+the breakpoint only moves the guess, and it cannot clear tablets without also
+firing on a 608px tab embed, where `height:auto` would push content past the
+iframe and clip it. `window.self===window.top` answers the real question and needs
+no number.
 
-Keep the postMessage resize code anyway — it makes the widget perfect in a Custom-HTML/iframe embed that DOES listen — but never rely on it for the GT CMS Embed/HTML blocks. **Fit the fixed frame.**
+Keep the postMessage resize code — it makes the widget correct in a Custom-HTML
+iframe that listens — but it is not what makes the GT embed work.
 
-Reference build: `CYU_3.2a_Choosing_a_Dispersion_Formula.html` and `CYU_3.2b_Coefficient_of_Variation.html` are built to the 480 budget — card `min-height: 460px`, feedback panel `max-height: 88px` at 12.5px rather than the squeezed 56–62 px the old figure forced.
+Reference builds: `CYU_3.2a_Choosing_a_Dispersion_Formula.html` and
+`CYU_3.2b_Coefficient_of_Variation.html`. CYU never suffered the squeeze, because
+its card floor was always `min-height: 460px` rather than a fixed height — which is
+exactly why `min-height` is the rule above. All 21 CYU files sit at a 12px floor.
 
 ## Hawkes learn-screen visual style (confirmed against live lessons)
 
@@ -319,5 +361,6 @@ the frame-height limit above). The widget posts its height so a listening iframe
 </script>
 ```
 
-Remember: the GT CMS **Embed/HTML** blocks ignore this resize and pin the frame to 480 px tall,
-so the widget must still fit `≤ ~470 px` tall on its own (see the frame-height constraint).
+Remember: the GT **Embed/HTML** blocks do not act on this resize message — the iframe height comes
+from the block's own **Dimensions** control instead. So set that height to match the widget's
+`min-height` floor, and keep the postMessage for embeds that do listen (see **Embed frame** above).
