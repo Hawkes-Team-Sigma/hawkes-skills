@@ -1,6 +1,37 @@
 ---
 name: hawkes-beg-authoring-rules
-description: Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank questions — especially normal-distribution, probability, descriptive-statistics, and discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button", "table width", "caption and summary", "text box size", "build a BEG question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers as expressions", "single-iteration question still needs the Expression Builder", "dollar sign in an expression", "summation notation", "\\displaystyle \\sum", "var vs em tags", "single character in em tags", "symbols in var tags", "lambda in var", "poissoncdf read as Poisson", "function name spoken in full", "eqalign", "multi-line expression", "one continuous expression", "div spacing", "two br tags around a div", "br nbsp before the div", "left( right) parentheses", "percent not backslash-percent", "nbsp in the suffix between answer boxes", "do not repeat the rounding instruction", "you may also use technology", "technology link opens in a new tab", "house figure", "house_figure.py", "bell curve geometry", "normal curve svg", "labels overlap", "values not aligned", "staggered label", "second baseline", "dashed cutoff line", "no dashed line", "operators outside the svg", "three separate svgs", "three-panel subtraction", "area label leader", "mean label dropped", "255 by 175 canvas", "data-table", "multistep question", "iteration xlsx", "lesson Word doc like 4.1".
+description: >
+  Enforce the house conventions for authoring Hawkes BEG (Beginning Statistics) question-bank
+  questions — especially normal-distribution, probability, descriptive-statistics, and
+  discrete/continuous classification items (Chapters 3, 5, and 6). Use ALONGSIDE the
+  hawkes-qb-authoring skill whenever building or revising a BEG Format B question: it pins the
+  tutor-header standard, the strict "all numbers in the Expression Builder" rule, multi-step
+  (multiStepMixed) layout, the Hawkes data-table design, separator strings, SVG bell-curve
+  conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ
+  rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse
+  names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button",
+  "table width", "caption and summary", "text box size", "it got reverted back", "the setting
+  reverted", "silent revert", "answer order lock", "lock the answer order", "students can swap the
+  answers", "minus 1 period 45", "negative 1.45", "reads the negative as minus", "mtext vs mn",
+  "font size on the graph is too large", "values on the graph are slightly large", "effective
+  pixel size of a label", "shaded region mentioned twice", "the description repeats itself", "axis
+  label z", "label the horizontal axis", "z along the points on the line", "introduce the table
+  before the highlighted values", "highlighted values announced too early", "one expression not
+  three", "P(X<4)=0.5 as a single expression", "equals sign in plain text", "build a BEG
+  question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal
+  distribution question", "3.2 empirical rule", "tutor header", "expression builder", "all numbers
+  as expressions", "single-iteration question still needs the Expression Builder", "dollar sign in
+  an expression", "summation notation", "\\displaystyle \\sum", "var vs em tags", "single
+  character in em tags", "symbols in var tags", "lambda in var", "poissoncdf read as Poisson",
+  "function name spoken in full", "eqalign", "multi-line expression", "one continuous expression",
+  "div spacing", "two br tags around a div", "br nbsp before the div", "left( right) parentheses",
+  "percent not backslash-percent", "nbsp in the suffix between answer boxes", "do not repeat the
+  rounding instruction", "you may also use technology", "technology link opens in a new tab",
+  "house figure", "house_figure.py", "bell curve geometry", "normal curve svg", "labels overlap",
+  "values not aligned", "staggered label", "second baseline", "dashed cutoff line", "no dashed
+  line", "operators outside the svg", "three separate svgs", "three-panel subtraction", "area
+  label leader", "mean label dropped", "255 by 175 canvas", "data-table", "multistep question",
+  "iteration xlsx", "lesson Word doc like 4.1".
 ---
 
 # Hawkes BEG Authoring Rules (house conventions)
@@ -310,13 +341,31 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   yellow intersection of a standard normal or cumulative binomial table are
   *colour only*, and colour has no accessible name, so a screen-reader student
   gets an undifferentiated grid with nothing marking the cell that was looked
-  up. State the row, the column, and the value before the table.
+  up. State the row, the column, and the value — **as part of the table's own
+  description, never in a sentence ahead of it** (SME, 6.2.CQ2, 2026-08-14; this
+  reverses the earlier "state it before the table" wording).
   `hawkes-qb-method-blocks`' `table_highlight()` emits it automatically
   (`scripts/a11y_table.py`). **Real text hidden by an inline `style`, not
   `aria-*`** — QB stores `role`/`aria-*` fine (verified 2026-08-12), but Elite
   tested 5.2.CQ9 *with* 24 aria-labels and still reported the value not announcing
   as highlighted (2026-08-06); real text plus `<mark>` is what they approved
   (2026-08-09). Details: §4a.
+- **Introduce a table before anything it contains is announced.** The order is
+  fixed: (1) a sentence that introduces the table and says what it is for,
+  (2) the table, whose caption/summary names the highlighted cells and then the
+  remaining rows, (3) only then the sentence that states the looked-up values.
+  A value announced ahead of the table lands on a listener who has no idea what
+  table it belongs to. Applies to the Solution and to every tutor Step-By-Step.
+  (SME, 6.2.CQ2, 2026-08-14.)
+- **A negative number in an expression must reach the reader as `<mn>`.**
+  `\mbox{}`-wrapping a variable puts it in `<mtext>`, and a screen reader then
+  spells the token as text: `-1.45` becomes **"minus 1 period 45"** instead of
+  "negative 1.45". Numeric variable placeholders emit
+  `<mn>@Variable.var[X]</mn>`, never
+  `<mstyle data-latex="\mbox{…}"><mtext>@Variable.var[X]</mtext></mstyle>`.
+  The `<mtext>` form is what makes the decimal point read as the word "period" —
+  that symptom is the tell. Check every iteration, not just the first: a column
+  is often negative in only some of them. (SME, 6.2.CQ2, 2026-08-14.)
 - The table rules (no fixed width, caption/summary distinct, right-aligned
   Copy Data, no Copy Data in tutors) are in §4 above.
 
@@ -426,6 +475,46 @@ the read-off miss.
 **Verify across every file and every iteration**, not the one the pattern was
 built from. A variable's `set[]` repeats the same authored cell per iteration, so
 one file's iteration 1 is the weakest possible sample.
+
+### 4d. Settings the round-trip silently reverts — HARD CHECKS
+### (SME-reported on 6.2.CQ2 three times; root-caused 2026-08-13/14)
+
+When an SME reports that a setting they made "got reverted back", the default
+assumption is **tooling, not the author**. Three settings on 6.2.CQ2 were made
+correctly, saved, and then quietly undone by a collector→writer round trip:
+
+| Setting | Reverted to | Root cause | Fixed in |
+|---|---|---|---|
+| Step-By-Step text box size | `Auto` | all four SBS sub-step builders hardcoded `TextBoxSize` | Writer **v2.11.46** |
+| SBS rounding / tolerance | main step's 4 dp / 0.0001 | `sbs.metadata` inherited the MAIN step's values | Collector **v4.25** |
+| Answer-order lock | unlocked | `Metadata.AnswerOrder` not scraped, writer re-applied defaults | Collector **v4.16** |
+
+None of them errored. A silent revert is the failure mode of this pipeline, so:
+
+- **Version floor before any sync: Writer ≥ v2.11.46, Collector ≥ v4.26.**
+  Below that floor these three revert on every save regardless of what the JSON
+  says. `Auto` is a hard ERROR under ANATOMY #10, so a round trip on an old
+  writer makes a compliant question non-compliant on the way in. Check the
+  script version first when a reviewer reports a reverted setting — do not
+  re-apply the setting and hope.
+- **Order lock is DERIVED, not authored.** The writer sets
+  `AllAnswersAreLocked = true` whenever one FR answer carries more than one
+  `TextBox`. Do not hand-write an `AnswerOrder` value into the JSON — no
+  observed value exists in the bank and a guess risks a 400. Author the shape
+  (`frPattern: "multipleTextBoxes"` + `textBoxes[]`) and **verify the lock in QB
+  after saving**. Unlocked multi-box answers let a student swap the values
+  between boxes and still score.
+- **Multiple answer boxes are spaced by the SUFFIX of the box before them** —
+  `"suffix": "&nbsp;&nbsp;"` on every box except the last, so they do not sit
+  flush. It is a per-`textBox` field, not step metadata.
+- **`TextBoxSize` is sized to the expected answer on the SBS sub-step too**, not
+  just the main step (`sbs.textBoxSize`, a sibling of `metadata`). Never `Auto`.
+- **A step's rounding is the step's own.** SBS sub-step `DecimalAccuracy` /
+  `Tolerance` follow what THAT step asks for (6.2.CQ2's z-score step is 2 dp /
+  0.01), never the main step's final-answer precision.
+
+**Re-verify these four in QB after every save.** They are invisible in a diff of
+the repo JSON, because the repo JSON was right both times.
 
 ### 5. Separators (exact)
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).
@@ -543,10 +632,27 @@ the alignment survives the round trip through the editor.
 {"index": 10, "value": "\\eqalign{\\mu=np=\\variable[VAR][A]\\left(\\variable[VAR][B]\\right)\\\\\\sigma=\\sqrt{npq}=\\sqrt{\\variable[VAR][C]}}"}
 ```
 
+**The same rule applies INLINE, on one line** (SME, 6.2.CQ2, 2026-08-14).
+A relation is one mathematical object even when it fits on a single line:
+`P(X<4)=0.5` is **one** expression, never `P(X<4)` as an expression, `=` typed
+as plain text, and `0.5` as a second expression. The split is invisible on
+screen and audible everywhere else — a reader announces two fragments with a
+stray "equals" between them, the `=` sits outside the Expression Builder in
+violation of §2, and the spacing around the plain-text operator drifts.
+
+**The operator is the tell: if an `=`, `<`, `>` or `−` is sitting in prose
+between two expression references, it belongs inside one expression with them.**
+
+```
+❌  @Expression[4] = @Expression[5]          (= is plain text between two refs)
+✅  @Expression[4]                            where [4] = "P\left(X<4\right)=0.5"
+```
+
 **When separate expressions ARE right:** two genuinely independent results that a
 step discusses one at a time, each with its own sentence of prose between them.
 The test is whether prose sits between the lines. If the lines run back-to-back
-with nothing between them, they are one expression.
+with nothing between them — or with only an operator between them — they are one
+expression.
 
 Note in JSON the `\\` line break is written `\\\\` — `\eqalign` is one backslash
 escaped, the line break is two.
@@ -633,11 +739,34 @@ find).
 > on the band). Targets: **4.5:1** for label text, **3:1** for the curve, the
 > axis and every region boundary.
 
-- **No axis label.** Do **not** put an italic `x` at the end of the axis line
-  (the old `<text x="438" … font-style="italic">x</text>`). It carries no
-  information and collides with the cutoff tick. **The only italic `x` on a bell
-  curve is an unknown cutoff tick** on the axis. (Author, 2026-08-05; removed
-  from all 188 graphs in 6.3 and 6.4.)
+- **Label the axis only when the axis IS `z`.** (SME, 6.2.CQ2, 2026-08-14 —
+  this narrows, and partly reverses, the blanket "no axis label" rule of
+  2026-08-05.)
+  - A **standard-normal** curve carries an italic `z` at the right-hand end,
+    **on the same baseline as the tick labels** so it reads as one row with
+    them — not floating between the axis and the tick row:
+    `<text x="295" y="120" font-family="Georgia,serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#444">z</text>`
+    where the tick labels are also at `y="120"`. A `z` parked at `y="107"` is
+    the defect the reviewer reported: it sits level with nothing.
+  - A **raw-score** curve (ticks in the scenario's own units — 755, 900, 1096)
+    gets **no** axis label. Labelling it `z` would be false, and the old italic
+    `x` carries no information and collides with the cutoff tick. **The only
+    italic `x` on a bell curve is an unknown cutoff tick** on the axis.
+  - The 188 graphs cleaned in 6.3 and 6.4 (2026-08-05) stay clean where they
+    are raw-score curves; standard-normal panels among them need the `z` back.
+  - **The `z` needs its own right margin — widen the canvas, don't crowd the
+    end tick.** The house 255×175 panel puts the axis at x=15→240 and the
+    end-of-axis tick label (`4`) at x=240, leaving 15px. A `z` dropped at x=248
+    renders as "4 z", which is the label-collision defect under another name.
+    Widen that panel to `viewBox="0 0 272 175"` / `width="272"` (17px of empty
+    right margin, nothing else lives past x=240) and place the `z` at x=264.
+    On the 300-wide tutor panels the end tick is far from the edge, so x=295
+    is already clear. Re-render and LOOK at it — a collision here is one
+    glyph wide and no validator sees it.
+  - Applies to **every** standard-normal panel in the question, including the
+    multi-panel subtraction figures baked into their own variable column. On
+    6.2.CQ2 the first pass labelled the three tutor curves and missed the 24
+    panels in the three-panel column entirely — same rule, different column.
 - **NEVER put `<math>` inside an `<svg>`. A figure label is plain text.**
   SVG is its own namespace; MathML is foreign content there and needs a
   `<foreignObject>` wrapper. Without one the browser draws **nothing** — the
@@ -677,6 +806,30 @@ find).
 - **No label may exceed the panel type size.** Chapter 6 shipped `−` and `=` at
   font-size **20** against 10–13 labels — that is what "the maths is displayed
   in a large font and overlaps" meant. Operators cap at 13.
+- **Size type in RENDERED pixels, not in `font-size` units.** A `font-size` is
+  in viewBox units, so an SVG scaled up by its `width` renders type larger than
+  the number says. 6.2.CQ2's question figure was `viewBox="0 0 255 150"` drawn
+  at `width="319"` — a 1.251× upscale, so `font-size="10"` reached the screen at
+  **12.5px** while the tutor panels beside it (`viewBox` 300 at `width` 300,
+  1.0×) were a true 10.5px. Same source number, visibly bigger label; the
+  reviewer called it "slightly large" and was right.
+  **Compute it: `font-size × (width ÷ viewBox-width)` must land in 10–11px on
+  every panel of the question.** For that figure the fix was `font-size="8"`
+  (8 × 1.251 = 10.0px), not a redraw. When panels of one question disagree,
+  match them before shipping — a reviewer sees them side by side.
+
+  **Solve it per ITERATION, never once for the column.** The scale is not
+  constant down a variable column: 6.2.CQ2's question figure runs `viewBox` 255
+  @ 319px (1.251× **up**) in most iterations but 743 @ 700px (0.942× **down**) in
+  iteration 8. A single `font-size="8"` fixed seven and left the eighth at
+  7.5px — smaller than the defect it replaced. The correct move is
+  `font-size = 10.0 × viewBox-width ÷ width`, evaluated per row.
+
+  ```python
+  vb = float(re.search(r'viewBox="0 0 ([\d.]+)', svg).group(1))
+  w  = float(re.search(r'<svg[^>]*?\swidth="([\d.]+)"', svg).group(1))
+  want = round(10.0 * vb / w, 2)        # -> 10.0px rendered, whatever the scale
+  ```
 - **Labels must not collide, in any iteration.** A label centred on a tick near
   the mean runs through the `0`. Measure across every iteration, not just the
   first: 19 collisions were shipping in Chapter 6, up to 22 units of overlap,
@@ -715,6 +868,18 @@ find).
 
   No HTML entities inside an `aria-label` — they are decoded by the parser and
   read unpredictably. Plain punctuation only.
+
+- **Say what is shaded exactly ONCE.** The sr-only description states the
+  shading as part of describing the figure; it does not then repeat it as a
+  closing sentence. 6.2.CQ2 shipped
+  *"Standard normal curve with the region between z-sub-1 and z-sub-2 shaded.
+  The horizontal axis is marked at 0. The region between z-sub-1 and z-sub-2
+  shaded."* — the listener hears the same fact twice and waits for a third.
+  One shading clause per description, and keep the axis note between the
+  shading clause and the end rather than sandwiched by duplicates.
+  Written as a generator this is the trap: a template that appends a shading
+  summary to a description that already opened with one. Diff the first and
+  last clause before emitting. (SME, 6.2.CQ2, 2026-08-14.)
 
 ### 8. Content rules
 - **No unrequested emphasis — and ALL-CAPS counts** (QB editors, 2026-08-05).

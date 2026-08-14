@@ -389,7 +389,18 @@ in MathML:         <mrow><mtext style="font-size: 0;">(blank)</mtext><mspace rol
   use "nearest hundredth").
 - Credit is **0% or 100%** — no partial credit.
 - Multiple answer boxes in a free-response question: **order locked**, unless the
-  order genuinely does not matter.
+  order genuinely does not matter. The lock is **derived** — the writer sets
+  `AllAnswersAreLocked` when one FR answer carries more than one `TextBox`, so
+  author the shape (`frPattern: "multipleTextBoxes"` + `textBoxes[]`) rather than
+  writing an `AnswerOrder` value by hand, then **confirm the lock in QB after the
+  save**. Space the boxes with `"suffix": "&nbsp;&nbsp;"` on every box but the
+  last.
+- **A reported "it reverted back" is a tooling version problem until proven
+  otherwise.** Text box size, SBS rounding/tolerance and the answer-order lock
+  were all silently undone by collector→writer round trips below **Writer
+  v2.11.46 / Collector v4.26**. Check the script versions before re-applying the
+  setting. Full table and the four post-save checks:
+  `hawkes-beg-authoring-rules` §4d.
 
 ### Not yet adopted — awaiting SME
 

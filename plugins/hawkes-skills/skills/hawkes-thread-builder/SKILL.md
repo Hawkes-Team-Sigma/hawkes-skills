@@ -1,6 +1,17 @@
 ---
 name: hawkes-thread-builder
-description: Build a complete Hawkes "threaded dataset" — one real dataset carried across several lessons through the full GAISE cycle (Formulate → Collect → Analyze → Interpret) to reach a decision, not skill-drill practice. Use this WHENEVER building, updating, planning, or reviewing a BEG/stats thread (TH1…TH12), a "threaded project/investigation", a multi-lesson dataset spine, the Student/Instructor Thread Guides, the per-thread dataset Excel, or appending TH rows to the BEG4 TOC. Triggers: "build a thread", "threaded dataset", "TH2"…"TH12", "Warming or Weather", "thread guide", "GAISE arc", "carry one dataset across lessons", "thread blueprint", "dataset workbook for a thread", "update TH2 to the new process". This is the THREAD layer that ORCHESTRATES the per-question skills — it composes hawkes-qb-authoring (Format B JSON), hawkes-qb-objectives, hawkes-qb-method-blocks, and hawkes-qb-tech-answers rather than replacing them.
+description: >
+  Build a complete Hawkes "threaded dataset" — one real dataset carried across several lessons
+  through the full GAISE cycle (Formulate → Collect → Analyze → Interpret) to reach a decision,
+  not skill-drill practice. Use this WHENEVER building, updating, planning, or reviewing a
+  BEG/stats thread (TH1…TH12), a "threaded project/investigation", a multi-lesson dataset spine,
+  the Student/Instructor Thread Guides, the per-thread dataset Excel, or appending TH rows to the
+  BEG4 TOC. Triggers: "build a thread", "threaded dataset", "TH2"…"TH12", "Warming or Weather",
+  "thread guide", "GAISE arc", "carry one dataset across lessons", "thread blueprint", "dataset
+  workbook for a thread", "update TH2 to the new process". This is the THREAD layer that
+  ORCHESTRATES the per-question skills — it composes hawkes-qb-authoring (Format B JSON),
+  hawkes-qb-objectives, hawkes-qb-method-blocks, and hawkes-qb-tech-answers rather than replacing
+  them.
 ---
 
 # Hawkes Thread Builder
