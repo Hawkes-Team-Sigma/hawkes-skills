@@ -14,7 +14,11 @@ description: >
   "tech picker widget", "learn screen technology instructions", "inline screenshots for GT",
   "build the other-technologies HTML", "Example X.Y.Z other technologies", "tool picker with
   steps and screenshots", "desmos live recording", "animated desmos video", "record the
-  desmos session".
+  desmos session", "how wide is the OT widget", "widget width", "max-width", "frame size",
+  "stretch to max width", "it feels snug", "744", "608", "the embed dimensions", "GT
+  Dimensions control", "widget height", "480 height", "renders on a phone", "iPhone Pro Max",
+  "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar",
+  "scroll within scroll", "collapse breakpoint", "media query 420".
 ---
 
 # Hawkes "Other Technologies" Learn-Screen widget
@@ -357,27 +361,72 @@ The two headlines:
 
 ## Frame + layout (locked, non-negotiable)
 
-- GT Embed/HTML block renders in a fixed box and ignores height fields / postMessage
-  resize. **MEASURED (DevTools, BEG4 learn screen): `section.gt-box` = 534 × 496 px.**
-  Design to **518 wide × 480 tall** (8px breathing room each side).
-  *(The old 712 × 418 / 700 × 414 figure in this skill was an assumption, never a
-  measurement. It was ~166px too wide and ~78px too short — widgets built to it were
-  clipped horizontally and wasted vertical space. Corrected Aug 2026; all 127 built
-  BEG4 widgets retargeted.)*
-- Outer `#hw-otech`: `max-width:518px; width:100%; height:480px; display:flex;
-  flex-direction:column; overflow:hidden`. Keep `width:100%` so a narrower lesson
-  template degrades gracefully.
-- **Width budget (518):** −8 frame padding = **510 inner**. The chip row is the binding
-  constraint, not the screenshots: eight chips at `12.5px / 4px 9px` need ~462px. At the
-  older `13px / 5px 12px` sizing they need ~515px and wrap to a second row, eating panel
-  height. Screenshots cap at **470px**.
+- **DO NOT measure a box and design to it. Width is FLUID.** This section has now been
+  wrong three times — 712 × 418, then 700 × 414, then "MEASURED: `section.gt-box` =
+  534 × 496, design to 518 wide". Every one of those was a single snapshot of a container
+  whose width depends on where the widget sits and how wide the reader's screen is. There
+  is no correct number to measure, which is why measuring kept producing a new wrong one.
+- **What the widget actually meets (Aug 2026):** **744px** standalone is the maximum;
+  **608px** inside a tab block (the usual case — the OT widget is the third tab beside
+  Tables and TI-83/84); phone width when opened from a printed **QR code**. **Learn
+  governs the real width, not GT** — GT is the authoring tool, Learn is where students
+  read it, and the Learn column itself moves with viewport width.
+- Outer `#hw-otech`: `max-width:744px; height:480px; display:flex; flex-direction:column;
+  overflow:hidden`. **`max-width` is a CEILING, never a target.** The widget is a block
+  element, so it fills whatever its container grants and never overflows. Do not set a
+  fixed `width`.
+- **Width budget:** −8 frame padding. The chip row is the binding constraint, not the
+  screenshots: eight chips at `12.5px / 4px 9px` need ~462px, so they fit on one row from
+  ~470px up and wrap to two rows below that. Wrapping is normal reflow on a phone, not a
+  defect. Screenshots cap at **500px**.
 - **Height budget (480):** −16 padding −26 chip row −10 `.panels` margin =
-  **~428px of scrollable panel**, up from ~362px at the old 414px frame. The Excel
-  two-method panel now fits without scrolling.
+  **~428px of scrollable panel**. The Excel two-method panel fits without scrolling.
+- **GT's Embed Media block DOES expose height now.** The old claim here — "renders in a
+  fixed box and **ignores height fields** / postMessage resize" — is retired. The block has
+  a **Dimensions** control (Width × Height + Apply). Height is settable; 480 is a choice,
+  not a constraint. If you raise it, the CSS `height` and the GT Dimensions height must
+  agree, or you get white space or a double scrollbar.
 - **The collapse breakpoint must stay below the working width.** `@media (max-width:420px)`,
   NOT 520px. At 520px the rule fires at normal size, setting `height:auto; overflow:visible`,
   which makes the whole GT frame scroll instead of the panel area — the exact failure the
-  fixed height exists to prevent.
+  fixed height exists to prevent. It is now only a no-JS fallback; the standalone rule below
+  is what actually handles small screens.
+
+## Standalone (QR) vs embedded — height must adapt, and width can't tell you which
+
+A widget is reached two ways, and a fixed height is right for exactly one of them:
+
+| Context | Frame | Correct height |
+|---|---|---|
+| Embedded in the GT / Learn iframe | fixed height | `height:480px`, `.panels` scrolls inside |
+| Opened standalone from a printed QR | none | `height:auto`, the page scrolls once |
+
+**Detect the frame, not the screen size.** Ship both:
+
+```css
+#hw-otech.standalone{height:auto;overflow:visible}
+```
+```js
+if(window.self===window.top){var _so=document.getElementById('hw-otech');if(_so)_so.classList.add('standalone');}
+```
+
+`window.self===window.top` means "not in an iframe", which is exactly the QR case.
+
+**Why not a width breakpoint.** The symptom that exposed this: an iPhone **Pro Max (430px)**
+showed white space below the content plus an inner scrollbar, while a standard iPhone
+(~390px) rendered correctly — because 390 falls under `@media (max-width:420px)` and 430
+misses it by 10px. Raising the breakpoint only moves the guess, and it cannot go high
+enough to cover tablets without also firing on the 608px tab embed, where `height:auto`
+would push content past the iframe and clip it (iframes do not grow to their content).
+Screen width is a proxy for the real question. The iframe check answers it directly and
+needs no number.
+
+**The script line lives in every chapter's builder.** `build_ch03/5/6/7_otech.py` carry
+their own inline `script='''...'''` block and each needs the line. `build_ch5_1` delegates
+to ch03, and `build_ch04/08/09` lift the script out of `build_ch7_otech.py` at build time
+(they reference an `otech_widget.js` that does not exist in the repo and fall back). So
+patching ch03/5/6/7 covers all eight chapters — but verify by replaying the lift, and note
+that renaming ch7's `script='''` marker silently breaks three chapters.
 - **Prompt + chip row are pinned** (`flex:0 0 auto`). The **panel area scrolls**
   (`.panels{flex:1; min-height:0; overflow-y:auto}`) so the tabs stay visible and the GT
   frame itself never scrolls.
@@ -395,7 +444,7 @@ The two headlines:
   green tool-header badges stay system-ui (they are widget UI, not prose).
 - **Screenshots are click-to-enlarge.** Clicking any `.shot img` opens it FULL-SIZE in a new
   browser tab (dark backdrop + an "x Close" button that calls `window.close()`). A new tab is the
-  ONLY way to beat GT's 534x496 embed -- an in-iframe overlay (`position:fixed`) is clipped to
+  ONLY way to beat the embed's fixed frame -- an in-iframe overlay (`position:fixed`) is clipped to
   the frame and just fills it. If a browser blocks the pop-up, it falls back to an in-frame
   overlay (closable via x / Esc / clicking the backdrop). The handler lives in the widget's inline
   script inside `build_ch<NN>_otech.py` (attached to `.shot img` after the Dialog/Output toggle).
@@ -420,7 +469,7 @@ The two headlines:
   classes/markup as Minitab, so the one toggle script drives both panels independently
   (each `.mttab` scopes to its own `.mtwrap` via `closest`). Two tall images in one frame got
   cut — the toggle is why (one image visible at a time).
-- Screenshot display: `img{max-width:520px; width:100%; margin:0 auto}` — "big but not
+- Screenshot display: `img{max-width:500px; width:100%; margin:0 auto}` — "big but not
   extreme."
 - Keep the `postMessage` `hw-resize` (helps a Custom-HTML/iframe embed that listens) but
   never rely on it for the GT Embed block.
@@ -590,9 +639,12 @@ The two headlines:
 - **Crop tight + recapture small to stay sharp.** A full app window (~1300px wide) scaled
   into the panel looks blurry. Crop to the function + result (trim toolbars, on-screen
   keyboard, zoom buttons). Best: recapture with the app window narrow/zoomed so the source
-  is ~640px wide and barely scales — roughly 1.35x the 470px display cap, which keeps it
-  crisp on high-DPI without paying for a full-size image. (Was ~700px when the display cap
-  was 520px; both dropped with the 534x496 frame correction.)
+  is ~640px wide and barely scales — roughly 1.28x the 500px display cap, which keeps it
+  crisp on high-DPI without paying for a full-size image.
+  **The display cap is limited by the CAPTURES, not by the frame.** The frame now offers far
+  more width than 500px, but the existing corpus was shot at ~640px source, so raising the cap
+  toward the full inner width would scale those past 1:1 and go soft. Full-bleed screenshots
+  require a recapture pass at ~900–1000px source FIRST; raise the cap only after.
 - **OneDrive "Files On-Demand" gotcha:** placeholder files report the right size but the
   shell reads back empty bytes (PIL "image file is truncated"), so crops/inlines silently
   fail. Fixes: the file tool's Read materializes the file; or right-click the PNGs →
