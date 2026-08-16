@@ -457,10 +457,70 @@ Floor is the desktop CSS number (432 here) above `820px` and **0** on mobile; cl
 the modal `.emhead{flex:0 0 auto}` + `.embody{flex:1 1 auto;min-height:0}` so a tall
 frame scrolls under a pinned header instead of shoving it off screen.
 
-On a phone the `max-width:420px` fallback already puts the widget in `height:auto`
-inside the modal, so the posted height is the true content height and the frame now
-matches it. On desktop the widget stays at its intended 480px — the Finder just stops
-cropping it.
+**The sheet must hug the frame:** on mobile `.embox` is `height:auto;max-height:100dvh`,
+**not** `height:100dvh`. Locked to `100dvh` the sheet is full screen whatever is inside
+it, so any widget shorter than the phone leaves an empty band — the same band on every
+widget, since only the content varies. Do not "fix" that band by flooring the frame to
+fill the sheet; that just recolours it from the `.embody` grey to the frame's white.
+
+### The 420px breakpoint does not survive being framed (Sep 2026)
+
+The paragraph above used to end by claiming the widget's own `@media (max-width:420px)`
+fallback puts it in `height:auto` inside the modal, so the posted height is always the
+true content height. **That is wrong, and it cost three rounds of fixes.**
+
+Inside the modal the frame is not the phone. It measures about `deviceWidth - 18`
+(the `.embody` padding and the frame border), so:
+
+| Device | Device width | Frame width | `max-width:420px` |
+|---|---|---|---|
+| iPhone 15 / 14 Pro Max | 430px | ~412px | fires — widget flows |
+| **iPhone 16 Pro Max** | **440px** | **~422px** | **misses — widget stays clamped at 480px and clips** |
+
+On the 16 Pro Max the widget is clipped *and* reports 480px, so no amount of sizing the
+frame from the outside can help. `.standalone` cannot rescue it either, because
+`window.self===window.top` is false inside the modal.
+
+This is the same 10px trap recorded above for the standalone case, recurring one level
+in — and the lesson generalises: **a width media query inside a frame is measuring the
+frame, not the device.** Raising the number just relocates the guess.
+
+The Finder and its widgets are same-origin, so stop guessing and unclamp the widget
+directly, then measure it:
+
+```js
+function flowFrame(){
+  var f=$('eframe'); if(!f) return 0;
+  var d; try{ d=f.contentDocument; }catch(e){ return 0; }   // cross-origin: give up
+  if(!d||!d.documentElement) return 0;
+  if(!d.getElementById('hw-finder-flow')){
+    var st=d.createElement('style'); st.id='hw-finder-flow';
+    st.textContent='#hw-otech{height:auto!important;overflow:visible!important}';
+    (d.head||d.documentElement).appendChild(st);
+  }
+  return Math.ceil(d.documentElement.scrollHeight)+4;
+}
+$('eframe').addEventListener('load',function(){
+  var h=flowFrame();                      // unclamp FIRST, then measure
+  if(h) setFrameHeight(h); else applyFrameHeight();
+});
+```
+
+Scope the injected rule to `#hw-otech`. It is the only widget root carrying a fixed
+`height`; Interactives and CYU use `min-height` and already flow, so the selector
+simply does not match them. Do not broaden it to `[id^="hw-"]` — that would also
+unclamp inner elements whose fixed height and `overflow` are deliberate.
+
+Measuring on `load` also covers a widget that posts late or never. Keep the
+`message` listener for changes *after* load — a CYU Technology Instructions popup
+posts a taller height on open and shrinks back on close.
+
+On desktop the widget stays at its intended 480px — the Finder just stops cropping it.
+
+**Testing this needs a specific width, so it will not show up by accident.** Reproduce
+in DevTools at **440 × 956** (16 Pro Max) *and* **430 × 932** (15 Pro Max). If only one
+of the two looks right, the breakpoint is still deciding the outcome and it is not
+fixed.
 
 **Do not "fix" this by editing the 130 built widgets.** `build_finders.py` only
 rewrites each Finder's `EXAMPLES` manifest and `WIDGETS` map and preserves the

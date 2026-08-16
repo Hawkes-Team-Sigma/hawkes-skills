@@ -261,16 +261,33 @@ window.addEventListener('message',function(ev){
 });
 ```
 
-Three things this needs to get right:
+Four things this needs to get right:
 
 - **Clear the measured height on open** (`f.style.height=''`), or a tall widget's
   height leaks into the next one the student opens.
-- **Floor of 0 on mobile**, the desktop CSS number above `820px`. A desktop floor
-  applied on a phone re-adds the white space you just removed.
+- **The sheet hugs the frame.** On mobile `.embox` is `height:auto;max-height:100dvh`,
+  **not** `height:100dvh`. Locked to `100dvh` the sheet is full screen whatever is in
+  it, so a widget shorter than the phone leaves an empty band — and the *same* band on
+  every widget, since only the content varies. That symptom reads as "the window is
+  fixed for all widgets"; the sheet is the cause, not the frame.
+- **Floor of 0 on mobile**, the desktop CSS number above `820px`. Once the sheet hugs
+  the frame there is nothing to fill. Flooring the frame at the visible area to close
+  the band above does not work — it only recolours it from the `.embody` grey to the
+  frame's white.
 - **The modal must be a real flex scroller** — `.emhead{flex:0 0 auto}` and
   `.embody{flex:1 1 auto;min-height:0}`. Without `min-height:0` a flex item refuses
   to shrink below its content, so a tall iframe pushes the header off the top
   instead of scrolling under it.
+
+**A width media query inside a frame measures the frame, not the device.** The modal
+frame is roughly `deviceWidth - 18`, so a widget whose escape hatch is
+`@media (max-width:420px)` flows on a 430px Pro Max (~412px frame) and stays clamped on
+a **440px iPhone 16 Pro Max** (~422px frame). Interactives and CYU are safe here only
+because they use `min-height` rather than a fixed `height` — this is the concrete payoff
+of the `min-height` rule above. `#hw-otech` is not, and the Finder has to unclamp it by
+injecting a rule into the frame document; see the same section in
+`hawkes-other-technologies-widget` for the code. Test at **440 × 956** and
+**430 × 932**: if only one is right, the breakpoint is still deciding the outcome.
 
 CYU widgets post a *larger* height when their Technology Instructions popup opens
 and the natural height when it closes, so the frame must be free to shrink as well
