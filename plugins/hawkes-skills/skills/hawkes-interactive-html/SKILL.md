@@ -197,12 +197,19 @@ verification grep shared the same blind spot and reported all-clear.
 
 ### Standalone (QR) vs embedded — height must adapt
 
-A widget is reached two ways and a fixed height is right for only one:
+A widget is reached **three** ways and a fixed height is right for only one:
 
 | Context | Frame | Correct height |
 |---|---|---|
 | Embedded in the GT / Learn iframe | fixed height | the `min-height` floor, content scrolls or grows inside |
 | Opened standalone from a printed QR | none | `height:auto`, the page scrolls once |
+| Opened from a **section QR**, via a Finder modal | the Finder's iframe | the Finder sizes the frame from the height the widget posts |
+
+The third row is the one that gets forgotten, and it is the one the **section QR**
+takes: the printed section QR points at `Sections/chNN/Section_x.y.html`, which hands
+off to a Finder, which opens the widget in a **modal iframe**. There
+`window.self===window.top` is false, so `.standalone` never applies and the widget
+cannot size itself. **The embedder must listen.** See "Finder modal" below.
 
 Detect the **frame**, not the screen size:
 
@@ -223,6 +230,73 @@ no number.
 
 Keep the postMessage resize code — it makes the widget correct in a Custom-HTML
 iframe that listens — but it is not what makes the GT embed work.
+
+### Finder modal — the embedder must listen (Aug 2026)
+
+The widget half of this has always worked: all 167 BEG4 widgets post their height,
+in one or both of these shapes.
+
+```js
+window.parent.postMessage({type:'hw-resize',    height: v}, '*');
+window.parent.postMessage({hwExplorer:'height', value:  v}, '*');
+```
+
+**None of the three Finders listened**, so each pinned its modal iframe to a
+hardcoded number — 470px (Interactives, CYU) and 432px (Other Technologies), and
+`calc(100dvh - 128px)` under `max-width:820px`. That number is a short window onto a
+taller document, which is what a student sees after scanning a section QR: correct
+content, wrong height, scroll-within-scroll. It also silently cropped the six
+interactives raised to `min-height:560/570px`, and cropped every OT widget by the
+48px between the 432px frame and the 480px widget.
+
+Any page that embeds a widget must carry this listener:
+
+```js
+window.addEventListener('message',function(ev){
+  var f=$('eframe');
+  if(!f||!ev.source||ev.source!==f.contentWindow) return;   // ignore other frames
+  var d=ev.data; if(!d||typeof d!=='object') return;
+  var h=(d.type==='hw-resize'&&d.height)||(d.hwExplorer==='height'&&d.value)||0;
+  if(h) f.style.height=Math.max(floor,Math.ceil(h))+'px';
+});
+```
+
+Three things this needs to get right:
+
+- **Clear the measured height on open** (`f.style.height=''`), or a tall widget's
+  height leaks into the next one the student opens.
+- **Floor of 0 on mobile**, the desktop CSS number above `820px`. A desktop floor
+  applied on a phone re-adds the white space you just removed.
+- **The modal must be a real flex scroller** — `.emhead{flex:0 0 auto}` and
+  `.embody{flex:1 1 auto;min-height:0}`. Without `min-height:0` a flex item refuses
+  to shrink below its content, so a tall iframe pushes the header off the top
+  instead of scrolling under it.
+
+CYU widgets post a *larger* height when their Technology Instructions popup opens
+and the natural height when it closes, so the frame must be free to shrink as well
+as grow. Don't clamp it with a `min-height` in CSS.
+
+### Never put `about:blank` in `srcdoc`
+
+All three Finders shipped this in `closeEx`:
+
+```js
+$('eframe').srcdoc='about:blank';     // WRONG
+```
+
+`srcdoc` takes its value as **HTML source**, so the frame renders a document whose
+body is the literal text `about:blank` — and because **`srcdoc` outranks `src`**, every
+later `$('eframe').src=WIDGETS[id]` in `openEx` became a no-op. The symptom is
+distinctive: the first widget opens fine, then every widget after it shows a blank
+panel reading "about:blank" until the page is reloaded. Use:
+
+```js
+f.removeAttribute('srcdoc'); f.src='about:blank';
+```
+
+`build_finders.py` already rewrites `$('eframe').srcdoc=WIDGETS[id]` to `.src=` on the
+**open** path — the close path was missed, which is how this survived. If you add a
+`srcdoc` anywhere in a Finder, clear it before setting `src`.
 
 Reference builds: `CYU_3.2a_Choosing_a_Dispersion_Formula.html` and
 `CYU_3.2b_Coefficient_of_Variation.html`. CYU never suffered the squeeze, because

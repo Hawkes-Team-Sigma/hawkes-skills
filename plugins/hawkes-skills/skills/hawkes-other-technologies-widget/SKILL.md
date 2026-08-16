@@ -394,12 +394,18 @@ The two headlines:
 
 ## Standalone (QR) vs embedded — height must adapt, and width can't tell you which
 
-A widget is reached two ways, and a fixed height is right for exactly one of them:
+A widget is reached **three** ways, and a fixed height is right for exactly one:
 
 | Context | Frame | Correct height |
 |---|---|---|
 | Embedded in the GT / Learn iframe | fixed height | `height:480px`, `.panels` scrolls inside |
 | Opened standalone from a printed QR | none | `height:auto`, the page scrolls once |
+| Opened from a **section QR**, via `BEG4_Examples_Finder.html` | the Finder's modal iframe | the Finder sizes the frame from the height the widget posts |
+
+The third row is easy to miss, and it is the path the printed **section QR** takes:
+`Sections/chNN/Section_x.y.html` → the Finder → the widget in a **modal iframe**.
+`window.self===window.top` is false there, so `.standalone` does not apply and the
+widget cannot size itself — **the embedder has to listen.** See below.
 
 **Detect the frame, not the screen size.** Ship both:
 
@@ -420,6 +426,45 @@ enough to cover tablets without also firing on the 608px tab embed, where `heigh
 would push content past the iframe and clip it (iframes do not grow to their content).
 Screen width is a proxy for the real question. The iframe check answers it directly and
 needs no number.
+
+### The Finder modal must listen (Aug 2026)
+
+`.standalone` covers the direct-QR case only. Inside `BEG4_Examples_Finder.html` the
+widget is framed, so it stays at `height:480px` and the Finder decides what the
+student actually sees. The Finder was pinning that frame to **432px** — 48px shorter
+than the widget — and to `calc(100dvh - 128px)` under `max-width:820px`.
+
+Every OT widget already posts its height:
+
+```js
+window.parent.postMessage({type:'hw-resize', height: v}, '*');
+```
+
+so the fix is on the embedder, not the widget:
+
+```js
+window.addEventListener('message',function(ev){
+  var f=$('eframe');
+  if(!f||!ev.source||ev.source!==f.contentWindow) return;
+  var d=ev.data; if(!d||typeof d!=='object') return;
+  var h=(d.type==='hw-resize'&&d.height)||(d.hwExplorer==='height'&&d.value)||0;
+  if(h) f.style.height=Math.max(floor,Math.ceil(h))+'px';
+});
+```
+
+Floor is the desktop CSS number (432 here) above `820px` and **0** on mobile; clear
+`f.style.height` on open so one widget's height does not leak into the next; and give
+the modal `.emhead{flex:0 0 auto}` + `.embody{flex:1 1 auto;min-height:0}` so a tall
+frame scrolls under a pinned header instead of shoving it off screen.
+
+On a phone the `max-width:420px` fallback already puts the widget in `height:auto`
+inside the modal, so the posted height is the true content height and the frame now
+matches it. On desktop the widget stays at its intended 480px — the Finder just stops
+cropping it.
+
+**Do not "fix" this by editing the 130 built widgets.** `build_finders.py` only
+rewrites each Finder's `EXAMPLES` manifest and `WIDGETS` map and preserves the
+shell/UI, so the listener lives safely in the Finder HTML and survives a rebuild.
 
 **The script line lives in every chapter's builder.** `build_ch03/5/6/7_otech.py` carry
 their own inline `script='''...'''` block and each needs the line. `build_ch5_1` delegates
