@@ -86,6 +86,13 @@ def table_highlight(zstr, both_tails=True, announce=True, area=None):
     anything returned separately would have to be threaded through every caller
     and would go missing the first time someone forgot.
 
+    PLACEMENT, changed 2026-08-14 (§4a): inject this blob AFTER the table, not
+    before it. The reader must describe the table first and identify the
+    highlighted row second. The `<style>` half is position-independent -- a
+    style block applies wherever it lands in the field -- so moving the whole
+    return value after `</table>` costs nothing and puts the sentence where the
+    rule now wants it.
+
     announce=False for a table that already describes its own lookup in visible
     prose; `area` overrides the computed value when the question shows a rounded
     one. Never announce in the SBS -- that table ships unhighlighted by design
@@ -379,20 +386,21 @@ def cum_binom_table(n, p_used, x_look, pcols, caption):
         for pc in pcols:
             v = _s4(_bcdf(x, n, pc)); chl = abs(pc - p_used) < 1e-9
             st = YEL if (rhl and chl) else (TEAL if (rhl or chl) else "")
-            # The intersection is addressable here (this table is built per
-            # iteration), so mark it in place as well: a student browsing in
-            # table-navigation mode then hears "highlighted" on ARRIVING at the
-            # cell, not only in the lead-in sentence. Different reading modes.
+            # mark_cell() has been a passthrough since 2026-08-14: a cell already
+            # painted yellow does not take a second, invisible highlight (§4a).
+            # The table-level sentence below is the only announcement.
             payload = mark_cell(v) if (rhl and chl) else v
             cells += '<td%s>%s</td>' % ((' style="%s"' % st) if st else "", payload)
         body += "<tr>%s</tr>" % cells
-    lead = sr_only(lookup_sentence(
+    # §4a, changed 2026-08-14: the announcement follows the table so the reader
+    # describes the table first and identifies the highlighted row second.
+    tail = sr_only(lookup_sentence(
         x_look, "%.2f" % p_used, _s4(_bcdf(x_look, n, p_used)),
         row_name="x", col_name="p", value_name="cumulative probability to use"))
-    return (lead + '<table class="data-table" summary="Cumulative binomial probabilities '
+    return ('<table class="data-table" summary="Cumulative binomial probabilities '
             'P(X at most x) for n=%d; rows x=0..%d, columns are p; highlighted cell is '
             'the looked-up value."><caption>%s</caption><thead><tr>%s</tr></thead>'
-            '<tbody>%s</tbody></table>' % (n, n, caption, th, body))
+            '<tbody>%s</tbody></table>' % (n, n, caption, th, body)) + tail
 
 # --- binomial ops for tech_tabs() (same 9-tool widget as the normal ops) -----
 TAB_OPS["binomial-upper"] = {          # P(X>x) = 1 - P(X<=x); vals: n,p,x,res

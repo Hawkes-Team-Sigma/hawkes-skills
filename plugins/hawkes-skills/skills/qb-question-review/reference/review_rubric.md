@@ -119,8 +119,25 @@ do not run together.
 **FAIL** when it does not. Mark `na` only if the GEE has no divider at all — that
 is a different, more serious defect, and it belongs to item 12 (blank/broken GEE).
 
-Scope is the GEE. Hint and Solution headers are **not** subject to this — do not
-flag them.
+Scope is the GEE. Hint and Solution headers are **not** subject to this — and
+since 2026-08-14 that is an active check in the other direction too: **FAIL a
+Hint or Solution header that DOES end with `<br />&nbsp;`.** All four of
+5.3.TB7-10/11-12/13-14/15-16 acquired it there between reviews and it went
+unreported, because the rule was only ever tested one way.
+
+### 3a. Technology Instructions list punctuation → `copy_all` item 16
+
+New 2026-08-14 (SME, 5.3.TB7-10/11-12/13-14/15-16). Every `<li>` in a Technology
+Instructions `<ol>` ends with a semicolon, except the last in that list, which
+ends with a period. Same rule the GEE lists carry (item 3 of the Aug 3 set); it
+was simply never stated for tech cards, and 98 items shipped without it.
+
+**PASS** when every item in each `<ol>` is terminated and the last is a period.
+**FAIL** with a count — "23 of 24 items unterminated" — not item by item.
+
+Punctuation sits **outside** a trailing `<code>`, `<span>` or `@Expression[n]`;
+`…</code>;` is right, `…;</code>` is not. An entity that ends in a semicolon
+(`&hellip;`) is **not** terminal punctuation — check the decoded text.
 
 ### 4. EE closing redirect sits on its own line → `copy_all` item 12
 
@@ -306,8 +323,11 @@ Distinguish the two table kinds before raising anything:
   A commonly-missed spot: cells get converted and the caption is left behind.
 - **`summary` is an attribute** and cannot carry markup, so it cannot carry maths.
   Give it only what the caption lacks, or drop it.
-- **Highlighted lookup cell** must be described in words in the same field —
-  row, column and value (§4a). Colour carries no accessible name.
+- **Highlighted lookup cell** must be described in words in the same field, in
+  one sentence placed **after** `</table>` (§4a, changed 2026-08-14). Colour
+  carries no accessible name. When every data row is highlighted, the sentence
+  says so once rather than listing each value. `<mark>` inside an
+  already-yellow cell is **withdrawn** — flag it.
 
 ### 11c. Parentheses in the Expression Builder → `qb_all` item 6
 
@@ -894,6 +914,10 @@ Group D — House Formatting Standards  *(the old single "punctuation and spacin
 split five ways on the SME's recommendation, 2026-08-12)*
 - 16 Real list markup and closed em-dashes (§1, §2).
 - 17 Data tables and Copy Data button placement (§6, §7).
+- 18a A year or date label stays PLAIN TEXT — not the Expression Builder. It names a
+     point in time, nothing computes with it, and `<mn>2020</mn>` is spoken "two
+     thousand twenty" where a year reads "twenty twenty". *(SME precedent, 5.4.RD2,
+     2026-08-14.)* Do not raise a finding for a plain-text year.
 - 18 Everything mathematical goes through the Expression Builder (§11a, §11b, §11c-0,
      §11c-iii, §11c-iv, §11i). **Exception: ordinals stay plain text with `<sup>`.**
 - 19 LaTeX macro conventions — the Hawkes wiki page.
@@ -1031,8 +1055,14 @@ Group B — Figures  *(auto-detected)*
 - 11 No HTML entities inside a description; they read unpredictably. *(auto)*
 
 Group C — Tables and highlighted values
-- 12 A highlighted lookup cell is announced in **real text** naming the row, the
-     column and the value. Colour has no accessible name. *(§4a)* — cf. `copy_all` 17
+- 12 A highlighted lookup cell is announced in **real text**, in one sentence
+     placed **after** `</table>`. One row highlighted → name the row by position
+     then its cells; every row highlighted → say so once, no value list. No
+     `<mark>` in an already-yellow cell. Colour has no accessible name.
+     *(§4a, revised 2026-08-14)* — cf. `copy_all` 17
+- 12a Technology Instructions list items end `;`, last one `.` *(§3a)*
+- 12b A run-together function name is split before its `pdf`/`cdf`/`dist`/`Norm`
+     tail — `poisson|cdf`, never `poissond|ist`, which speaks "poissond ist".
 - 13 `<caption>` holds the table's name only; the longer description is a `<p>`
      above the table. `summary` carries nothing the caption already has.
 - 14 Table furniture (caption, header axes) with an operator or a variable in it

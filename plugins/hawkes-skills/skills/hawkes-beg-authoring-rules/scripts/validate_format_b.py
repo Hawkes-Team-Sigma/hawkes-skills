@@ -671,8 +671,34 @@ HL_CELL = re.compile(r'<t[dh][^>]*style="[^"]*background:\s*#(?:fff3b0|fff2a6)',
 # The announcement, not the word. Bare /highlight/ produces false clears: the
 # TI-84 step "highlight Paste and press ENTER" reads as an announcement and
 # cleared 5.2.CQ10, which announces nothing. Require the shape the rule asks
-# for -- "highlighted row/column/cell", or mark_cell()'s "highlighted:".
-HL_SPOKEN = re.compile(r'highlighted\s*(?::|row|column|cell)', re.I)
+# for. Note the imperative "highlight" never matches -- only "highlighted".
+#
+# Widened 2026-08-14 for the two shapes the SME review introduced:
+#   "Row 4 of the table above is highlighted, column 1 x is 2, ..."
+#   "All of the values in the table above are highlighted, and all of them ..."
+# The old "In the table above, the highlighted row is z = 2.0 ..." still passes,
+# as does the deprecated mark_cell() prefix "highlighted:".
+HL_SPOKEN = re.compile(
+    r'highlighted\s*:'
+    r'|\bhighlighted\b[^.]{0,80}?\b(?:row|column|cell|values?)\b'
+    r'|\b(?:row|column|cell|values?)\b[^.]{0,80}?\bis highlighted\b'
+    r'|\bare highlighted\b',
+    re.I)
+
+# §4a, 2026-08-14: the announcement now sits AFTER </table>. Authored text that
+# still says "in the table below" is pointing the student the wrong way.
+HL_STALE_BELOW = re.compile(r'in the table below', re.I)
+
+# Run-together function names are split into two adjacent <mi> tokens so the
+# voice says "poisson cdf" rather than dropping the tail (see
+# A11Y_dotted_function_names_2026-08-12.md). The split must fall before the
+# pdf/cdf/dist/Norm tail -- 5.3 shipped "poissond|ist", which speaks
+# "poissond ist" and is worse than the defect it was meant to fix.
+RUNTOG_NAMES = ("poissonpdf", "poissoncdf", "poissondist", "normalcdf",
+                "normaldist", "binomcdf", "binompdf", "binomialdist",
+                "geometcdf", "invNorm", "tcdf")
+RUNTOG_TAILS = ("pdf", "cdf", "dist", "Norm")
+ADJACENT_MI = re.compile(r'<mi>([A-Za-z]+)</mi>\s*<mi>([A-Za-z]+)</mi>')
 TECH_WIDGET = re.compile(r'\.mp-|class="[^"]*\b(?:qbx-)?(?:mp|pan)-', re.I)
 
 
@@ -1116,6 +1142,16 @@ def check_house_conventions(data, errors, warnings):
                 warnings.append(f"{label}: GEE header should end with "
                                 f"<br />&nbsp; before the divider (invisible "
                                 f"blank line — house formatting)")
+        # -- and ONLY the GEE header takes it -----------------------------
+        # The inverse of the rule above. 5.3.TB7-10/11-12/13-14/15-16 all had it
+        # added to the Hint and Solution headers too, which the SME flagged on
+        # 2026-08-14 as newly occurring. Checking one direction let that through.
+        elif label.endswith((".hint", ".solution")) and DIVIDER.search(text):
+            header = tutor_header(text)
+            if re.search(r'<br\s*/?>\s*&nbsp;\s*$', header):
+                warnings.append(f"{label}: only the GEE header takes the "
+                                f"trailing <br />&nbsp; — remove it here "
+                                f"(TUTOR_HEADER_STANDARD.md §3)")
         # -- technology sentence wording ----------------------------------
         if "You can also use" in text:
             errors.append(f'{label}: use "You may also use technology…" — '
@@ -1745,9 +1781,126 @@ def check_cross_field(data, errors, warnings):
             warnings.append(
                 f"{label}: table cell highlighted by colour only — nothing tells "
                 f"a screen reader which cell was looked up or that its value is "
-                f"the one to use (§4a). table_highlight() emits the announcement "
-                f"automatically; if you hand-built the table, state the row, the "
-                f"column and the value before it.")
+                f"the one to use (§4a). Emit the sentence AFTER </table>: "
+                f"all_highlighted_note() when every row is highlighted, "
+                f"row_highlight_sentence() when one row is.")
+
+    # §4a, 2026-08-14: the sentence moved after the table, so "below" is stale
+    # and now misdirects. Also flag the announcement still sitting in front.
+    # De-duplicated on the iteration-collapsed label: a variable column holds the
+    # SAME authored cell once per iteration, so without this a single defect is
+    # reported fifteen times and buries the rest of the report.
+    for label, text in fields:
+        plain = _strip_tags(text)
+        key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+        # "below" is only wrong when the sentence actually sits AFTER the table.
+        # The §4a reversal was authorised for four questions on 2026-08-14, not
+        # for the back catalogue: a question still using the old before-the-table
+        # shape says "below" correctly, and flagging it made 6.5.CQ2 fail a
+        # ratchet it had passed for months. Compare wording against POSITION,
+        # never against the calendar.
+        after_table = ("<table" in text
+                       and text.find("clip-path") > text.find("</table>") > -1)
+        if (HL_STALE_BELOW.search(plain) and after_table
+                and ("hlbelow", key) not in _SEEN):
+            _SEEN.add(("hlbelow", key))
+            warnings.append(
+                f"{key}: the highlight announcement sits after the table but "
+                f"still says \"in the table below\" — it should read \"in the "
+                f"table above\" (§4a).")
+        if "<table" in text and HL_SPOKEN.search(plain):
+            m = re.search(r'</table>', text)
+            hit = HL_SPOKEN.search(_strip_tags(text[:m.start()])) if m else None
+            if hit and ("hlbefore", key) not in _SEEN:
+                _SEEN.add(("hlbefore", key))
+                warnings.append(
+                    f"{key}: highlight announcement sits BEFORE the table. "
+                    f"Since 2026-08-14 the reader describes the table first and "
+                    f"identifies the highlighted row second — move it after "
+                    f"</table> (§4a; STANDARDS_LOG Aug 14 2026).")
+
+    # §4a, 2026-08-14: a row already painted yellow does not take a second,
+    # invisible highlight. <mark> inside a highlighted cell is that second one.
+    for label, text in fields:
+        if HL_CELL.search(text) and "<mark" in text:
+            warnings.append(
+                f"{label}: <mark> inside an already-highlighted cell — the "
+                f"yellow background carries it, so the extra element only makes "
+                f"the reader say \"highlighted\" again per cell. Drop it "
+                f"(mark_cell() is a passthrough since 2026-08-14).")
+            break
+
+    # Technology Instructions lists: ';' on each item, '.' on the last.
+    for label, text in fields:
+        if not TECH_WIDGET.search(text):
+            continue
+        for ol in re.findall(r'<ol[^>]*>(.*?)</ol>', text, re.S):
+            items = re.findall(r'<li[^>]*>(.*?)</li>', ol, re.S)
+            if not items:
+                continue
+            bad = 0
+            for n, it in enumerate(items):
+                seen = _strip_tags(it)
+                # &hellip; and friends end in ';' as characters, not punctuation
+                probe = re.sub(r'&(?:hellip|mdash|ndash|nbsp|rsquo|rArr|middot);',
+                               'X', seen)
+                want = "." if n == len(items) - 1 else ";"
+                if not probe.endswith(want):
+                    bad += 1
+            if bad:
+                warnings.append(
+                    f"{label}: {bad} of {len(items)} Technology Instructions "
+                    f"list items lack their terminal punctuation — ';' on each, "
+                    f"'.' on the last (SME 2026-08-14; the GEE list rule of "
+                    f"Aug 3 applies to these lists too).")
+                break
+
+    # -- ORPHAN VARIABLE ------------------------------------------------
+    # A variable with real iteration rows that NOTHING references. Cause, twice
+    # in Chapter 5 (2026-08-14): a question's JSON was loaded into the wrong
+    # question, the mistake was spotted, and the right JSON was re-uploaded --
+    # but the writer matches variables by NAME and never deletes, so an empty
+    # `variables` array leaves the wrong question's variable behind. Nothing in
+    # the save flow reports it. The question then renders identically on every
+    # iteration while QB advertises N of them, and the iteration workbook ships
+    # values that appear nowhere in the question.
+    #
+    # Only multi-row sets are flagged: a 1-row variable carries no iteration
+    # and is a common, harmless placeholder (60 of them across BEG4).
+    steps_blob = json.dumps(data.get("steps") or [])
+    expr_blob = json.dumps(data.get("expressions") or [])
+    for vi, var in enumerate(data.get("variables") or []):
+        rows = var.get("set") or []
+        name = var.get("name") or "?"
+        if len(rows) < 2:
+            continue
+        used = (f"@Variable.{name}[" in steps_blob
+                or f"variable[{name}][" in expr_blob
+                or f"\\variable[{name}][" in expr_blob)
+        if not used:
+            errors.append(
+                f"variables[{vi}] '{name}': {len(rows)} iteration rows and NOT "
+                f"ONE reference — no @Variable.{name}[..] in any step and no "
+                f"\\variable[{name}][..] in any expression. Every iteration will "
+                f"render identically. This is what a wrong-question upload leaves "
+                f"behind: the writer matches variables by name and never deletes "
+                f"them, so re-uploading the correct JSON does not clear it. "
+                f"Delete the variable in the QB editor, or wire the question to "
+                f"it if it was meant to iterate.")
+
+    # A run-together function name split at the wrong place speaks worse than
+    # the unsplit form: "poissond ist". Catch it in the stored mathml.
+    for i, e in enumerate(data.get("expressions") or []):
+        for a, b in ADJACENT_MI.findall(e.get("mathml") or ""):
+            joined = a + b
+            if joined.lower() in [n.lower() for n in RUNTOG_NAMES] \
+                    and b not in RUNTOG_TAILS:
+                good = next((f"{joined[:-len(t)]}|{t}" for t in RUNTOG_TAILS
+                             if joined.lower().endswith(t.lower())), "?")
+                warnings.append(
+                    f"expressions[{i}]: '{joined}' is split as '{a}|{b}', which "
+                    f"speaks as \"{a} {b}\". Split before the tail instead: "
+                    f"'{good}'.")
 
 
 def main():

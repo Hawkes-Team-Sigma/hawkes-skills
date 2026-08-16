@@ -593,6 +593,30 @@ worst offender in the bank for screen-reader students. Canonical rules:
 > lookup cell announces itself in words, because background colour has no
 > accessible name. `table_highlight()` and `cum_binom_table()` emit it;
 > `scripts/a11y_table.py` is the implementation.
+>
+> **Changed 2026-08-14:** the sentence goes **after** `</table>`, not before, and
+> `<mark>` on the cell is withdrawn. When every row is highlighted, say so once
+> (`all_highlighted_note()`) instead of listing each value. See §4a.
+
+**Step lists take terminal punctuation** (SME 2026-08-14). Every `<li>` in a
+Technology Instructions `<ol>` ends with a semicolon, except the last, which ends
+with a period — the same rule the GEE lists have had since Aug 3 2026, now
+explicit for tech cards because 5.3.TB7-10/11-12/13-14/15-16 shipped 98 items
+without it. Punctuation goes **outside** any trailing `<code>`, `<span>` or
+`@Expression[n]`:
+
+```html
+<li>Run the Poisson density function, <code>@Expression[9]</code>;</li>
+<li>R returns <span style="color:#1e7e34;font-weight:600">@Expression[15]</span>.</li>
+```
+
+**Run-together function names split before the tail.** `poissoncdf` spoken whole
+loses the tail — the voice segments on the word it recognises, so `pdf` and `cdf`
+sound identical, which is the one distinction the step turns on. Split into two
+adjacent `<mi>` tokens, which changes the speech string and not the rendering:
+`\mmlToken{mi}{poisson}\mmlToken{mi}{cdf}`. **Split before `pdf`/`cdf`/`dist`/
+`Norm`, never mid-word** — 5.3 shipped `poissond|ist`, which speaks "poissond
+ist" and is worse than the defect it replaced. The validator now catches it.
 
 **What NVDA does with an unlabeled card:** `x` with a bar → "x" (the bar is
 silent, so the sample mean and a raw value sound identical); `A1:A4` → "A1 colon
@@ -687,13 +711,18 @@ revisited.)*
 `scripts/a11y_table.py` — the §4a highlighted-cell announcement.
 `zcell_announcement(z)` (standard normal; `both_tails` names the mirrored row),
 `lookup_sentence(...)` (any other lookup table — binomial, t, chi-square),
-`mark_cell(inner)` (mark the `<td>` itself when the table is built per
-iteration), `sr_only(text)` (the visually-hidden wrapper).
+`all_highlighted_note([col])` (every row highlighted — say it once),
+`row_highlight_sentence(row, cells, labels)` (one row highlighted),
+`mark_cell(inner)` (**passthrough since 2026-08-14** — withdrawn),
+`sr_only(text)` (the visually-hidden wrapper). **Place the sentence AFTER
+`</table>`** (§4a, changed 2026-08-14).
 **Real text + inline `style`, not `aria-*`** — QB does store `role`/`aria-*`
 (verified 2026-08-12), but an aria-based fix does not achieve the announcement:
 Elite tested 5.2.CQ9 with 24 aria-labels in place and reported the highlighted
-value still not being announced as highlighted (2026-08-06). Real text plus
-`<mark>` is what they approved (2026-08-09). `table_highlight()` calls it for you.
+value still not being announced as highlighted (2026-08-06). Real text is what
+they approved (2026-08-09); the `<mark>` half of that approval was withdrawn on
+2026-08-14. `table_highlight()` calls it for you — inject its return value after
+the table.
 
 `scripts/ff_snapshot.py` — parses the live `BEG_Function_Finder.html` into
 `references/ff_snapshot.json`. `--diff` reports what moved and exits 1. Run it

@@ -579,24 +579,56 @@ numbers, with nothing saying which cell was looked up or that its value is the
 one to carry into the calculation. The sighted student is handed the answer's
 location; the non-sighted student is handed 700 numbers.
 
-**The rule -- every highlighted cell is described in words, in the same field as
-the highlight.** State the row, the column, and the value:
+**The rule -- the highlight is described in words, in the same field as the
+highlight, in ONE sentence placed AFTER `</table>`.**
 
-```html
-<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;">In the table below, the highlighted row is z = 2.0 and the highlighted column is 0.09. Their intersection, 0.9817, is the cumulative area to use.</span>
-```
+> **Changed 2026-08-14 (SME review of 5.3.TB7-10/11-12/13-14/15-16; author
+> authorised the same day).** This section previously put the sentence *before*
+> the table and additionally wrapped each highlighted cell in `<mark>`. Both are
+> reversed. What did **not** change: the announcement is real text, not
+> `aria-label` -- see "Real text, not `aria-label`" below, which still holds.
+> Full rationale in `STANDARDS_LOG.md`, Aug 14 2026.
 
-Generate it -- do not hand-type the style string. `table_highlight()` now emits
-it automatically alongside the `<style>`:
+The reviewer's wording:
+
+> *"the screen reader should first announce the table information and then
+> identify the highlighted row. It should not announce the highlighted value
+> before describing the table. Also, when a row is already visually highlighted
+> in yellow, additional highlighting to indicate the selected row is not
+> necessary."*
+
+**Two shapes, chosen by how much is highlighted.** Enumerating each value is
+right when one row is picked out of many and wrong when everything is:
+5.3.TB15-16 was announcing 122 values in a table where nothing was
+*un*-highlighted.
+
+| what is highlighted | what to say |
+|---|---|
+| one row / one cell | `Row 4 of the table above is highlighted, column 1 x is 2, column 2 P(X = x) is 0.2678.` |
+| every data row | `All of the values in the table above are highlighted, and all of them are used in the calculation.` |
+| every row, one column only | `All of the P(X = x) values in the table above are highlighted, and all of them are used in the calculation.` |
+
+Row numbers count the **header as row 1**, which is what the reader itself says,
+so the first body row is "Row 2".
+
+Generate it -- do not hand-type the style string:
 
 ```python
-from a11y_table import zcell_announcement, lookup_sentence, mark_cell
+from a11y_table import (zcell_announcement, lookup_sentence,
+                        all_highlighted_note, row_highlight_sentence)
 
 zcell_announcement("2.09")                    # standard normal, one tail
 zcell_announcement("1.25", both_tails=True)   # names the mirrored -z row too
 lookup_sentence(3, "0.40", "0.9130", row_name="x", col_name="p",
                 value_name="cumulative probability to use")   # binomial et al.
+all_highlighted_note()                        # every row highlighted
+all_highlighted_note("P(X = x)")              # every row, that column only
+row_highlight_sentence(4, ["2", "0.2678"], ["x", "P(X = x)"])
 ```
+
+All of these emit the sentence; **you place it after the closing `</table>`**.
+The validator warns when it finds one before the table, and when authored text
+still says "in the table below".
 
 ### Real text, not `aria-label` -- this is the whole design
 
@@ -621,7 +653,9 @@ For the standard normal table the highlight is **per-iteration** and rides in a
 variable column, while the table markup is **static and shared by every
 iteration** -- there is no per-iteration `<td>` to attach anything to. The
 sentence goes where the highlight goes: the same variable column, injected in
-the **Solution only**, landing directly before the table.
+the **Solution only**, landing directly **after** the table (changed 2026-08-14;
+it used to land before). The `<style>` half of `table_highlight()`'s return value
+is position-independent, so the whole blob simply moves after `</table>`.
 
 When a table is built per-iteration with a known cell (`cum_binom_table`), the
 cell **is** addressable, so it is marked in place as well -- a student browsing
@@ -629,11 +663,25 @@ in table-navigation mode hears "highlighted: 0.9130" on arriving at the cell,
 not only in the lead-in. The two serve different reading modes; do both where
 both are possible.
 
-### `<mark>` on the cell as well (PROVISIONAL, Aug 7 2026)
+### `<mark>` on the cell as well — WITHDRAWN 2026-08-14
 
-The `sr_only` prefix above is what carries the announcement, because every reader
-speaks it. Where the cell is addressable, **also** wrap its payload in `<mark>`
-so the highlight has real semantics and not only a description of itself:
+> **Do not use this in new work.** It was PROVISIONAL from Aug 7 2026 and the SME
+> review of Aug 14 2026 withdrew it: *"when a row is already visually highlighted
+> in yellow, additional highlighting to indicate the selected row is not
+> necessary."* The yellow background carries the highlight for a sighted student
+> and the table-level sentence carries it for a screen-reader student; `<mark>`
+> was a third signal that said the same thing once per cell. In an
+> all-highlighted table that is 122 announcements distinguishing nothing.
+>
+> `mark_cell()` is a passthrough as of 2026-08-14 — it returns the cell payload
+> unchanged. `semantic=True` restores the old behaviour for anything that still
+> depends on it. The validator warns on `<mark>` inside a highlighted cell.
+>
+> The measurement below is kept because it is still the reason the **text**
+> announcement is mandatory: two of five readers say nothing for `mark`, so it
+> could never have been the carrier on its own.
+
+The withdrawn shape, for reference:
 
 ```html
 <td style="background:#fff3b0;font-weight:700"><mark style="background:transparent;color:inherit">0.8862</mark></td>
@@ -651,18 +699,13 @@ not the eye. Support, on **default** settings (Faulkner/TPGi AT matrix):
 **Use the element, never `role="mark"`** -- the element is what the AT matrix above
 was measured against; a role is not. (QB stores either; section 1a.)
 
-Two open items before this becomes binding:
-
-1. **`<mark>` is unverified against QB's sanitizer.** 5.2.CQ9 is the first
-   question in the bank to use it. Save, reload from the server, confirm the tag
-   survives. If it does not, the `sr_only` prefix alone remains the fix.
-2. `mark_cell()` in `hawkes-qb-method-blocks/scripts/a11y_table.py` now emits
-   both under `semantic=True`. Questions already shipped are unaffected until
-   rebuilt.
+Both of the open items this section used to carry are now moot — `<mark>` is
+withdrawn, so whether QB's sanitizer preserves it no longer matters.
 
 Because Narrator and both VoiceOvers announce nothing for `mark`, **the text
-announcement is never optional**. `<mark>` is an addition to it, not a
-replacement for it.
+announcement is never optional** — and since Aug 14 2026 it is the only
+announcement. Questions already shipped still carry `<mark>`; they are not
+wrong on the page, but re-emit without it whenever one is next touched.
 
 ### Math in the table's own furniture (Aug 7 2026)
 

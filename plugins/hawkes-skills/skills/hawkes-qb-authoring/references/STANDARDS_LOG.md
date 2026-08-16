@@ -283,6 +283,116 @@ conceptual (CQ) item design") · `hawkes-beg-authoring-rules/references/TUTOR_HE
 
 ---
 
+---
+
+## Aug 14, 2026 — SME review of BEG 4e 5.3.TB7-10 / TB11-12 / TB13-14 / TB15-16: the Table-panel highlight announcement is REVERSED
+
+Source: SME accessibility review, 2026-08-14. Authorised by the author the same
+day. This **supersedes the shape Elite approved on 2026-08-09** and recorded in
+`ACCESSIBILITY_MARKUP_STANDARDS.md` §4a. §4a itself is NOT yet rewritten — read
+this entry alongside it.
+
+### What the reviewer asked for
+
+> *"When the alt text is read for a table and a value is highlighted, the screen
+> reader should first announce the table information and then identify the
+> highlighted row. It should not announce the highlighted value before describing
+> the table. Also, when a row is already visually highlighted in yellow,
+> additional highlighting to indicate the selected row is not necessary."*
+
+> *"When all values in the table are highlighted, there is no need to add
+> additional highlighting to each value. Instead, mention at the end of the table
+> that all values are highlighted for the calculation. If only a specific row or
+> value is highlighted, it should be identified accordingly in the alt text."*
+
+### Standards changed
+
+#### 1. The announcement moves AFTER `</table>` — reversal
+
+§4a said the sr-only sentence lands "directly before the table" so the student
+hears it on arrival. The reviewer wants the table described first and the
+highlight identified second. **After the table is now correct.**
+
+#### 2. `<mark>` on the highlighted cell is dropped — reversal
+
+§4a's PROVISIONAL guidance (Aug 7) was to wrap the payload in `<mark>` "as well",
+so the highlight carried semantics and not only a description of itself. The
+reviewer's position: the yellow background already conveys it, and the second
+signal is redundant. Decisive in the all-highlighted case — TB15-16 was marking
+122 cells, so NVDA announced "highlighted" 122 times while reading a table in
+which nothing was *un*-highlighted.
+
+The sr-only sentence remains the carrier, and it is still real text, not
+`aria-label`. That part of §4a is untouched and still correct.
+
+#### 3. Two announcement shapes, chosen by how much is highlighted
+
+- **Every data row highlighted** — one sentence, no enumeration:
+  `All of the values in the table above are highlighted, and all of them are used
+  in the calculation.` Name the column when only that column is painted
+  (`All of the P(X = x) values in the table above are highlighted, …` — TB11-12).
+- **One row highlighted** — name it by position, then its cells, per the
+  reviewer's format: `Row 4 of the table above is highlighted, column 1 x is 2,
+  column 2 P(X = x) is 0.2678.` The row number counts the header as row 1,
+  matching what the reader itself says.
+
+### Applied to
+
+`BEG_4e_5_3_TB7-10 / TB11-12 / TB13-14 / TB15-16`, all 40 iterations, by
+`QB-source/fix_table_a11y_5_3_2026-08-14.py`. Scope was deliberately limited to
+these four questions.
+
+### Still open
+
+- **`validate_format_b.py` still enforces the old rule** and now emits a false
+  "highlighted by colour only" WARN on all 40 iterations, because it looks for the
+  announcement before the table. It needs to accept either position — or the
+  reversal needs to be narrowed to these four questions and the warning left
+  alone. Not changed here; that is a bank-wide decision.
+- **`a11y_table.py` / `table_highlight()` still emit the old shape**, so the next
+  generated table will regress to before-the-table plus `<mark>`.
+- **§4a is not yet rewritten.** Whoever reconciles it should note that the Aug 9
+  approval and this reversal disagree only on placement and `<mark>` — the
+  real-text-not-ARIA finding survives both.
+
+---
+
+## Aug 14, 2026 — a year is a label, not a quantity (SME precedent, 5.4.RD2)
+
+Source: the SME-edited live copy of BEG 4e 5.4.RD2, read 2026-08-14.
+
+### The evidence
+
+One sentence of the hint, as the SME left it:
+
+> "In **2020**, the walleye in Cadotte Lake, Minnesota, were estimated twice using
+> tag-and-recapture. In the spring survey, **@Expression[0]** walleye were tagged
+> and released; a later catch of **@Expression[1]** walleye contained
+> **@Expression[2]** tagged fish, giving an estimate of about **@Expression[3]**."
+
+491, 136, 106 and 630 all go through the Expression Builder. 2020 does not. Same
+sentence, same author, deliberate distinction.
+
+### The standard
+
+**A year, or any date label, stays plain text.** Added as exception 4 in
+`EXPRESSION_BUILDER_RULE.md`. Two reasons beyond the precedent:
+
+- Nothing computes with it. It names a point in time, which puts it in the same
+  class as the "Table 226.40" citation-label exception.
+- It degrades the speech the rule exists to protect: `<mn>2020</mn>` is spoken
+  "two thousand twenty"; a year reads "twenty twenty".
+
+### Applied
+
+`BEG_4e_5_2_RD2.json` had `<math><mn>2024</mn></math>` in its data-table caption
+across all 8 iterations — reverted to plain `2024`. The copy of that same variable
+stranded in 5.4.RD2 (see the orphan-variable entry above) still had it as plain
+text, which dates the conversion to a later pass rather than to the SME.
+
+**Not confirmed against live 5.2.RD2** — no scrape was taken. Check the live copy
+before loading, in case it has diverged.
+
 ## How to use this log
 
 When you encounter conflicting feedback or an unclear rule, find the entry that established it. The verbatim quote tells you what the SME actually said; the implementation note tells you how it was encoded; the "where encoded" lines tell you which docs to update if the rule changes.

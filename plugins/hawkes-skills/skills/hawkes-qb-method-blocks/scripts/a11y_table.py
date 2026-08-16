@@ -19,8 +19,9 @@ The reason is that ARIA did not achieve the announcement. Elite tested 5.2.CQ9
 WITH 24 aria-labels in place and reported on 2026-08-06 that "the highlighted
 value is still not being announced as highlighted by the screen reader", then
 asked for the maths to go consistently through the Expression Builder. Real text
-plus `<mark>` is what produced the announcement, and Elite approved that shape on
-2026-08-09. See ACCESSIBILITY_MARKUP_STANDARDS.md sections 1a and 4a.
+is what produced the announcement, and Elite approved that shape on 2026-08-09.
+(The `<mark>` that shipped alongside it was withdrawn 2026-08-14 -- see below.)
+See ACCESSIBILITY_MARKUP_STANDARDS.md sections 1a and 4a.
 
 So the announcement is a REAL TEXT NODE, hidden visually by an INLINE `style`
 attribute: every screen reader speaks a text node, in every reading mode, with no
@@ -32,19 +33,35 @@ modes for tutor fields) the sentence becomes VISIBLE, which is why it is written
 as ordinary prose that reads correctly out loud. Nothing is lost, nothing looks
 broken; pass `visible=True` to render it visibly on purpose.
 
-WHY THE ANNOUNCEMENT SITS BEFORE THE TABLE, NOT ON THE CELL
------------------------------------------------------------
-For the standard normal table the highlight is PER-ITERATION and rides in a
-variable column, while the table markup itself is STATIC and shared by every
-iteration. There is no per-iteration `<td>` to attach anything to. The sentence
-goes where the highlight goes -- the same variable column, injected in the
-Solution only -- and names the row, the column and the value.
+WHY THE ANNOUNCEMENT SITS AFTER THE TABLE  (CHANGED 2026-08-14)
+--------------------------------------------------------------
+It used to sit BEFORE the table, and `mark_cell()` additionally wrapped the
+payload in `<mark>`. The SME review of 2026-08-14 reversed both, and the author
+authorised the reversal the same day (STANDARDS_LOG.md, Aug 14 2026):
 
-For a table built per-iteration with a known cell (`cum_binom_table`) the cell
-IS addressable, so `mark_cell()` additionally marks it in place: a student
-browsing the grid in table-navigation mode then hears "highlighted" on arrival
-rather than only in the lead-in sentence. Use both; they serve different reading
-modes.
+  > "the screen reader should first announce the table information and then
+  >  identify the highlighted row. It should not announce the highlighted value
+  >  before describing the table. Also, when a row is already visually
+  >  highlighted in yellow, additional highlighting to indicate the selected row
+  >  is not necessary."
+
+So: the sentence is emitted AFTER `</table>`, and `<mark>` is off by default.
+What did NOT change is that the announcement is real text rather than
+`aria-label` -- that finding survives the reversal and is still the reason this
+module exists.
+
+The sentence still rides in the same per-iteration variable column as
+`table_highlight()`, Solution only, because the table markup is static and
+shared by every iteration; only its position within that column moved.
+
+TWO SHAPES, CHOSEN BY HOW MUCH IS HIGHLIGHTED
+---------------------------------------------
+Enumerating each highlighted value is right when one row is picked out of many
+and wrong when everything is picked out -- TB15-16 was announcing 122 values in
+a table where nothing was un-highlighted. So:
+
+  every data row highlighted -> `all_highlighted_note()`   (one sentence)
+  one row highlighted        -> `row_highlight_sentence()` (row, then its cells)
 """
 import re
 from statistics import NormalDist
@@ -89,7 +106,8 @@ def lookup_sentence(row_label, col_label, value, row_name=None, col_name=None,
     """
     row = ("%s = %s" % (row_name, row_label)) if row_name else str(row_label)
     col = ("%s = %s" % (col_name, col_label)) if col_name else str(col_label)
-    return ("In the table below, the highlighted row is %s and the highlighted "
+    # "above", not "below": the sentence moved after the table on 2026-08-14.
+    return ("In the table above, the highlighted row is %s and the highlighted "
             "column is %s. Their intersection, %s, is the %s."
             % (row, col, value, value_name))
 
@@ -132,40 +150,79 @@ def zcell_sentence(zstr, both_tails=False, area=None):
 
 
 def zcell_announcement(zstr, both_tails=False, area=None, visible=False):
-    """`zcell_sentence()` wrapped for delivery. Emit directly before the table,
-    inside the same variable column as `table_highlight()` -- Solution only."""
+    """`zcell_sentence()` wrapped for delivery. Emit directly AFTER `</table>`,
+    inside the same variable column as `table_highlight()` -- Solution only.
+
+    Changed 2026-08-14: this used to be emitted before the table."""
     return sr_only(zcell_sentence(zstr, both_tails, area), visible=visible)
 
 
-def mark_cell(inner, role="highlighted", visible=False, semantic=True):
-    """Mark an individual pre-highlighted `<td>`/`<th>` payload.
+def all_highlighted_note(col_label=None, visible=False):
+    """Every data row is highlighted -- say it once, after the table.
 
-    `inner` is the cell's existing content. `role` is what the student hears on
-    arriving at the cell in table-navigation mode -- keep it to one or two
-    words, it is announced on every visit.
+    Added 2026-08-14. Enumerating the values is the WRONG shape here: if
+    nothing is un-highlighted, a per-value list is 122 announcements that
+    distinguish nothing. Name the column when only that column is painted
+    (`col_label="P(X = x)"`); omit it when the whole row is.
+    """
+    what = f"{col_label} values" if col_label else "values"
+    return sr_only(
+        f"All of the {what} in the table above are highlighted, and all of "
+        "them are used in the calculation.",
+        visible=visible,
+    )
 
-        cells += '<td style="%s">%s</td>' % (YEL, mark_cell(v))
 
-    `semantic=True` (default, PROVISIONAL Aug 7 2026 -- 5.2.CQ9) also wraps the
-    payload in `<mark>`, which is the element browsers map to role="mark":
-    NVDA announces "highlighted" and JAWS "mark / end mark" at DEFAULT settings,
-    with no ARIA involved -- and unlike an `aria-label` it is a shape Elite has
-    tested and approved (2026-08-09; module docstring above).
+def row_highlight_sentence(row_index, cells, col_labels=None, visible=False):
+    """One row is highlighted -- name it by position, then its cells.
 
-    The inline `background:transparent;color:inherit` cancels the UA yellow so
-    the cell looks exactly as it did; `<mark>` is here for the accessibility
-    tree, not the eye.
+    Added 2026-08-14, following the format the SME asked for:
 
-    The `sr_only` text is emitted EITHER WAY and is not optional: Narrator and
-    both VoiceOvers announce nothing at all for `mark`, so the text is what
-    gives universal coverage and `<mark>` is the addition for the two readers
-    that support it. Pass `semantic=False` if QB's sanitizer is found to strip
-    the tag -- see ACCESSIBILITY_MARKUP_STANDARDS.md section 4a, open item 1.
+        Row 4 of the table above is highlighted, column 1 x is 2,
+        column 2 P(X = x) is 0.2678.
+
+    `row_index` counts the HEADER as row 1, which is what the reader itself
+    says, so a first body row is `row_index=2`. `cells` are the row's cell
+    values as plain text; `col_labels` are the column headings, also plain
+    text, and may be shorter than `cells` (missing ones are numbered only).
+    """
+    col_labels = col_labels or []
+    parts = []
+    for n, value in enumerate(cells, start=1):
+        label = col_labels[n - 1] if n <= len(col_labels) else ""
+        parts.append(f"column {n} {label} is {value}".replace("  ", " "))
+    return sr_only(
+        f"Row {row_index} of the table above is highlighted, "
+        + ", ".join(parts)
+        + ".",
+        visible=visible,
+    )
+
+
+def mark_cell(inner, role="highlighted", visible=False, semantic=False):
+    """DEPRECATED 2026-08-14. Returns `inner` unchanged by default.
+
+    This used to prefix every highlighted cell with an sr-only "highlighted: "
+    and wrap the payload in `<mark>`. The SME review of 2026-08-14 asked for
+    both to go: the yellow background already conveys the highlight to a sighted
+    student, and a second per-cell signal is redundant -- ruinously so in an
+    all-highlighted table, where it announced "highlighted" once per cell while
+    distinguishing nothing.
+
+    The table-level sentence (`all_highlighted_note()` /
+    `row_highlight_sentence()` / `zcell_announcement()`) is now the ONLY
+    announcement, and it is still required -- the reversal was about the second,
+    per-cell signal, not about announcing the highlight at all.
+
+    `semantic=True` restores the old `<mark>` behaviour for anything that still
+    depends on it. Do not use it in new work; see ACCESSIBILITY_MARKUP_STANDARDS
+    section 4a and STANDARDS_LOG.md, Aug 14 2026.
     """
     if semantic:
-        inner = ('<mark style="background:transparent;color:inherit">%s</mark>'
-                 % inner)
-    return sr_only("%s: " % role, visible=visible) + inner
+        return (sr_only("%s: " % role, visible=visible)
+                + '<mark style="background:transparent;color:inherit">%s</mark>'
+                % inner)
+    return inner
 
 
 def announcement_present(html):

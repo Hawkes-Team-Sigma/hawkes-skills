@@ -355,8 +355,15 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   (`scripts/a11y_table.py`). **Real text hidden by an inline `style`, not
   `aria-*`** — QB stores `role`/`aria-*` fine (verified 2026-08-12), but Elite
   tested 5.2.CQ9 *with* 24 aria-labels and still reported the value not announcing
-  as highlighted (2026-08-06); real text plus `<mark>` is what they approved
-  (2026-08-09). Details: §4a.
+  as highlighted (2026-08-06); real text is what they approved (2026-08-09).
+  The `<mark>` half of that approval was **withdrawn 2026-08-14** — a row already
+  painted yellow does not take a second, invisible highlight, and in an
+  all-highlighted table it announced "highlighted" once per cell while
+  distinguishing nothing. Real text stays; `<mark>` goes. Details: §4a.
+- **When every row is highlighted, say it once.** `All of the values in the table
+  above are highlighted, and all of them are used in the calculation.` — not a
+  value-by-value list (SME, 5.3.TB11-12/13-14/15-16, 2026-08-14). Name the column
+  when only that column is painted. `all_highlighted_note()` emits it.
 - **Introduce a table before anything it contains is announced.** The order is
   fixed: (1) a sentence that introduces the table and says what it is for,
   (2) the table, whose caption/summary names the highlighted cells and then the
@@ -463,6 +470,11 @@ either. All WARNING; counts across 736 question files.
 | `<p>` on the line before a `<div>` | write it untagged; the `<br />&nbsp;` is the spacing | 119 / 37 |
 | single `<br />` between paragraphs | two `<br />` separate paragraphs | 174 / 44 |
 | GEE list punctuation | `<ol><li>`, semicolons, final period | 125 / 125 |
+| Technology Instructions list punctuation | same rule, now checked in tech cards too (SME 2026-08-14) | — |
+| `<br />&nbsp;` on a non-GEE header | **only** the GEE header takes it; the check ran one direction and let the reverse through | — |
+| highlight announcement before `</table>` | it goes **after** the table as of 2026-08-14 (§4a) | — |
+| `<mark>` in an already-yellow cell | withdrawn 2026-08-14 — the background and the sentence both carry it | — |
+| run-together name split mid-word | `poissond\|ist` speaks "poissond ist"; split before `pdf`/`cdf`/`dist`/`Norm` | — |
 | Tutor Header reads like a solution step | the Header carries the question, never the working | 18 / 15 |
 | answer restated at the end of the Solution | don't repeat a conclusion already stated | 143 / 143 |
 

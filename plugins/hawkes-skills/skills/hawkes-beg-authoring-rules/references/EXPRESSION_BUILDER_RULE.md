@@ -21,6 +21,14 @@ each one as a top-level `expressions[]` entry and reference it inline with
    identifiers, not math quantities.
 3. Truly incidental small integers in prose where ExpressionBuilder would hurt
    readability (e.g. "multiply by 100", "two places"). When in doubt, expression.
+4. **Years and other date labels** (2020, the 2024 NFL season, Q3 2019). A year
+   names a point in time; nothing in the question computes with it, so it is a
+   label in the same class as exception 2 — and routing it through the Builder
+   makes the speech *worse*, not better: `<mn>2020</mn>` is spoken "two thousand
+   twenty" where a year reads "twenty twenty". *(SME precedent, 5.4.RD2,
+   2026-08-14: in one sentence the SME left "In 2020" as plain text while every
+   quantity beside it — 491 tagged, 136 caught, 106 recaptured, 630 estimated —
+   went through the Builder.)*
 
 **Data-tables are NOT exempt.** Every numeric `<td>` in a Hawkes data-table goes
 through the Expression Builder. In a baked variable-column table that means the
