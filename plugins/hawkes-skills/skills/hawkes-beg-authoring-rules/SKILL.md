@@ -15,7 +15,12 @@ description: >
   answers", "minus 1 period 45", "negative 1.45", "reads the negative as minus", "mtext vs mn",
   "font size on the graph is too large", "values on the graph are slightly large", "effective
   pixel size of a label", "shaded region mentioned twice", "the description repeats itself", "axis
-  label z", "label the horizontal axis", "z along the points on the line", "introduce the table
+  label z", "label the horizontal axis", "z along the points on the line", "the axis label is
+  missing", "axis label position", "far right end of the axis", "aligned with the axis line",
+  "label the raw-score axis x", "worded axis title", "standard deviations from the mean", "mean
+  (z = 0) callout", "the mean is not displayed on the axis", "mean label dropped", "unknown
+  cutoff marker vs axis label", "qbx-axislabel", "ascii hyphen in mn", "U+2212", "introduce the
+  table
   before the highlighted values", "highlighted values announced too early", "one expression not
   three", "P(X<4)=0.5 as a single expression", "equals sign in plain text", "build a BEG
   question", "5.1 discrete or continuous CQ", "classification question", "6.1 / 6.2 normal
@@ -371,15 +376,42 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   A value announced ahead of the table lands on a listener who has no idea what
   table it belongs to. Applies to the Solution and to every tutor Step-By-Step.
   (SME, 6.2.CQ2, 2026-08-14.)
-- **A negative number in an expression must reach the reader as `<mn>`.**
-  `\mbox{}`-wrapping a variable puts it in `<mtext>`, and a screen reader then
-  spells the token as text: `-1.45` becomes **"minus 1 period 45"** instead of
-  "negative 1.45". Numeric variable placeholders emit
-  `<mn>@Variable.var[X]</mn>`, never
-  `<mstyle data-latex="\mbox{…}"><mtext>@Variable.var[X]</mtext></mstyle>`.
-  The `<mtext>` form is what makes the decimal point read as the word "period" —
-  that symptom is the tell. Check every iteration, not just the first: a column
-  is often negative in only some of them. (SME, 6.2.CQ2, 2026-08-14.)
+- **A number in an expression must reach the reader as `<mn>`, and its sign as
+  a real MINUS SIGN.** Two separate faults, and fixing only the first is why
+  this came back twice.
+
+  1. **`<mtext>` spells the token out.** `<mtext>` is a *text* token, so
+     `-1.45` is read **"minus 1 period 45"** and `0.0465` is read
+     "0 period 0465" — the negatives are just where someone noticed. Numeric
+     variable placeholders emit `<mn>@Variable.var[X]</mn>`, never
+     `<mtext>@Variable.var[X]</mtext>` and never
+     `<mstyle data-latex="\mbox{…}"><mtext>…</mtext></mstyle>`. The word
+     "period" for the decimal point is the tell. (SME, 6.2.CQ2, 2026-08-14;
+     432 placeholders across Chapter 6 fixed 2026-08-17.)
+  2. **An ASCII hyphen inside `<mn>` is still not a numeric literal.**
+     `<mn>-1.45</mn>` can fall back to character-by-character for the same
+     reason `<mtext>` does. Either store the sign as **U+2212 MINUS SIGN**, or —
+     when the column is negative in *every* iteration — lift it out into its own
+     `<mo>&#x2212;</mo>` against an absolute-value column:
+
+     ```
+     value : -\variable[var][ABS]
+     mathml: <mo>&#x2212;</mo><mn>@Variable.var[ABS]</mn>
+     ```
+
+     The lift is the stronger form but only works on an always-negative column;
+     a mixed-sign column takes U+2212 in the stored value. 6.2.CQ2 uses the
+     lift, the other 20 Chapter 6 files use U+2212 — deliberately, not
+     inconsistently.
+
+  **Never re-sign a graded value.** Before changing any stored value, check the
+  column is not referenced from an `answers` subtree (`answers[].value`,
+  `textBoxes[].value`, at any depth, including `stepByStep`). Display and
+  grading share the same variable column, and the grader is not the place to
+  find out that U+2212 does not compare equal to `-`.
+
+  Check every iteration, not just the first: a column is often negative in only
+  some of them.
 - The table rules (no fixed width, caption/summary distinct, right-aligned
   Copy Data, no Copy Data in tutors) are in §4 above.
 
@@ -526,6 +558,17 @@ Two failures in one day, same root cause:
 **Prove a new check FIRES.** Run it against a file that *should* fail it and
 confirm a non-zero count, then against a fixed file and confirm zero. A check
 that has never once fired is indistinguishable from a check that is broken.
+
+**A third instance, 2026-08-17 — `[^<]*` does not cross a `<tspan>`.** The pass
+that strips the worded axis title matched
+`<text[^>]*>standard deviations from the mean \(z\)</text>`. That is exactly
+6.2.CQ3's markup, so it cleaned CQ3 and reported success — while CQ4 through
+CQ10, whose newer generator writes the `z` as
+`…the mean (<tspan font-style="italic">z</tspan>)`, matched nothing and were
+silently skipped. Two generations of the same figure, one regex, 10 files
+cleaned and 70 not. **Any pattern spanning a label's text must assume the label
+contains markup**, and the audit afterwards must count what is LEFT, not what
+matched.
 
 **Audit by what is LEFT, not by what matched.** "30 substitutions" says nothing
 about the shapes you did not anticipate. Strip everything legitimately marked up
@@ -817,6 +860,27 @@ RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 >    cut-off label, omitted when it does not. Both states occur in one shipped
 >    figure set. Neither "always" (which produced 382/400 and 902/1050) nor
 >    "never".
+>
+>    **But a dropped label is a defect to resolve, not a state to ship**
+>    (SME, 6.2.CQ2 and 6.3.CQ3/CQ6, 2026-08-17). "The mean is missing from the
+>    axis" came back as a review item, and the honest reading is that the
+>    conditional is a *collision guard*, not permission to omit the mean. When
+>    it fires, do one of these — never just let it drop:
+>
+>    - **Retarget the data** so the labels clear. 6.2.CQ2 moved the lower
+>      cut-off in 4 of 8 iterations (902→810, 471→445, 204→192, 382→344) and
+>      recomputed the z-values, areas and answers.
+>    - **Move the mean off the tick row.** 6.3.CQ3 and 6.3.CQ6 put the mean
+>      within ~0.2σ of a boundary, where no tick-row layout can hold both.
+>      Boundaries keep the tick row; the mean is labelled at the top of the
+>      dashed line it already had. Nothing can collide up there.
+>    - **Whichever you choose, the sr-only description must match.** Those two
+>      questions dropped the mean *or* the lower boundary depending on which
+>      way the crowding fell, while the description went on saying "the
+>      horizontal axis is marked at 120, 123, 129". A sighted student and a
+>      screen-reader student then get different information, which is the part
+>      that makes it indefensible rather than merely untidy. Generate the
+>      "marked at" list from the labels actually drawn.
 
 Gaussian path, **area-normalized heights** (wider = shorter).
 **No answer-giveaway labels** (don't print the percentage/area the student must
@@ -836,34 +900,69 @@ find).
 > on the band). Targets: **4.5:1** for label text, **3:1** for the curve, the
 > axis and every region boundary.
 
-- **Label the axis only when the axis IS `z`.** (SME, 6.2.CQ2, 2026-08-14 —
-  this narrows, and partly reverses, the blanket "no axis label" rule of
-  2026-08-05.)
-  - A **standard-normal** curve carries an italic `z` at the right-hand end,
-    **on the same baseline as the tick labels** so it reads as one row with
-    them — not floating between the axis and the tick row:
-    `<text x="295" y="120" font-family="Georgia,serif" font-style="italic" font-size="10.5" text-anchor="middle" fill="#444">z</text>`
-    where the tick labels are also at `y="120"`. A `z` parked at `y="107"` is
-    the defect the reviewer reported: it sits level with nothing.
-  - A **raw-score** curve (ticks in the scenario's own units — 755, 900, 1096)
-    gets **no** axis label. Labelling it `z` would be false, and the old italic
-    `x` carries no information and collides with the cutoff tick. **The only
-    italic `x` on a bell curve is an unknown cutoff tick** on the axis.
-  - The 188 graphs cleaned in 6.3 and 6.4 (2026-08-05) stay clean where they
-    are raw-score curves; standard-normal panels among them need the `z` back.
-  - **The `z` needs its own right margin — widen the canvas, don't crowd the
+- **EVERY bell curve names its axis, at the far right END of the axis line,
+  vertically centred ON that line.** (SME, 6.2.CQ2, 2026-08-17. This supersedes
+  the 2026-08-14 rule below it on both counts — read the history before
+  arguing with either.)
+
+  ```
+  standard-normal axis (ticks are z values)   -> italic z
+  raw-score axis (ticks are the scenario's own units: 755, 900, 1096) -> italic x
+  baseline = axis_y + 0.36 × font-size        (centres the glyph on the line)
+  x        = a little past the end of the axis, inside the canvas
+  ```
+
+  Tag it `class="qbx-axislabel"`. That is not decoration: an audit that looks
+  for "a bare `z` or `x` text" cannot tell the axis label from the **unknown
+  cut-off marker** (below), and will report both a false positive and a false
+  negative on the same figure. The class makes it unambiguous.
+
+  **Two rules this REVERSES, and why.**
+  - *"On the same baseline as the tick labels, so it reads as one row with
+    them"* (2026-08-14) — no. It goes on the **axis line**, level with the axis
+    itself, the way an axis-end label is drawn everywhere else. The earlier note
+    called a `z` at `y="107"` "level with nothing"; on the 300×150 panel whose
+    axis is at `y=104`, that was very nearly right and the tick-row placement
+    was the defect.
+  - *"A raw-score curve gets **no** axis label"* (2026-08-14) — no. It gets an
+    italic **`x`**. Labelling it `z` would still be false, which is why the
+    symbol changes with the scale, but an unlabelled axis is a finding in its
+    own right. 172 raw-score curves in Chapter 6 were labelled on 2026-08-17.
+
+  **Two carve-outs, both about not saying the same thing twice.**
+  - **A bold italic `x` already marking an unknown cut-off tick** — 6.4.CQ2 /
+    CQ3 / RD1 / RD2. Adding an axis `x` puts the same glyph on the same line
+    meaning two different things, which is worse than the finding it fixes.
+    Leave those alone; the description already names the cut-off. 40 figures.
+  - **An axis that already names its quantity** — 6.1.RD2's *"SAT score"*,
+    6.5.CQ2's *"x = number of defective items"*. A named quantity beats a bare
+    `x`. Judge by **position**, not by text: a title sits BELOW the tick row.
+    Testing on content alone wrongly caught 6.4.CQ6's *"current"*, which labels
+    a curve half way up the figure. 48 figures.
+
+  **A worded axis title is not a substitute on a standard-normal panel.**
+  6.2.CQ3–CQ10 carried *"standard deviations from the mean (z)"* under the axis
+  plus a *"mean (z = 0)"* callout. Both are gone as of 2026-08-17: the bare `z`
+  names the axis, the `0` tick names the mean, and the callout was a second
+  label for something already labelled.
+
+  - **The label needs its own right margin — widen the canvas, don't crowd the
     end tick.** The house 255×175 panel puts the axis at x=15→240 and the
-    end-of-axis tick label (`4`) at x=240, leaving 15px. A `z` dropped at x=248
-    renders as "4 z", which is the label-collision defect under another name.
-    Widen that panel to `viewBox="0 0 272 175"` / `width="272"` (17px of empty
-    right margin, nothing else lives past x=240) and place the `z` at x=264.
-    On the 300-wide tutor panels the end tick is far from the edge, so x=295
-    is already clear. Re-render and LOOK at it — a collision here is one
-    glyph wide and no validator sees it.
-  - Applies to **every** standard-normal panel in the question, including the
-    multi-panel subtraction figures baked into their own variable column. On
-    6.2.CQ2 the first pass labelled the three tutor curves and missed the 24
-    panels in the three-panel column entirely — same rule, different column.
+    end-of-axis tick label (`4`) at x=240, leaving 15px. A label dropped at
+    x=248 renders as "4 z", which is the label-collision defect under another
+    name. Widen that panel to `viewBox="0 0 272 175"` / `width="272"` (nothing
+    else lives past x=240) and place the label at x=252, baseline y=153.6.
+    On the wider tutor panels the end tick is far from the edge and no widening
+    is needed. Re-render and LOOK at it — a collision here is one glyph wide and
+    no validator sees it.
+  - Applies to **every** panel in the question, including the multi-panel
+    subtraction figures baked into their own variable column. On 6.2.CQ2 the
+    first pass labelled the three tutor curves and missed the 24 panels in the
+    three-panel column entirely — same rule, different column.
+  - Chapter 6 draws these with **four** generators (255/272×175 and 300×150
+    house panels, 460×256, 520×226, 440×200, 560×296). Each needs its own
+    geometry constants; only the house one comes from `house_figure.py`. Do not
+    assume the figure in front of you is a house panel.
 - **NEVER put `<math>` inside an `<svg>`. A figure label is plain text.**
   SVG is its own namespace; MathML is foreign content there and needs a
   `<foreignObject>` wrapper. Without one the browser draws **nothing** — the
