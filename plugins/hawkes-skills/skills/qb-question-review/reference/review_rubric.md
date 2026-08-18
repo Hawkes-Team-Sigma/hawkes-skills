@@ -139,6 +139,23 @@ Punctuation sits **outside** a trailing `<code>`, `<span>` or `@Expression[n]`;
 `…</code>;` is right, `…;</code>` is not. An entity that ends in a semicolon
 (`&hellip;`) is **not** terminal punctuation — check the decoded text.
 
+### 3b. A per-answer EE is ONE sentence → `copy_all` item 12
+### (added 2026-08-18)
+
+`EE_GEE_SBS_RULES.md` is explicit: a per-distractor EE is *"One 'Remember that ...'
+reminder sentence ... then the closer. **Nothing else.**"* Nothing in this rubric
+tested it, so long EEs passed review — 4.2.CQ11 shipped a 304-character EE running
+four clauses ("...and the probability that both occur is 0; multiplying is not how
+mutually exclusive probabilities are combined, and multiplication would in any case
+require the events to be independent.").
+
+**FAIL** an EE whose diagnosis runs to more than one sentence, or past roughly 120
+rendered characters before the closer. Quote the length. The fix is to keep the
+single misconception and drop the elaboration — the EE names the error, the Solution
+teaches the method.
+
+Semicolons are fine inside the one sentence; a second full stop is the tell.
+
 ### 4. EE closing redirect sits on its own line → `copy_all` item 12
 
 In a **per-distractor EE**, `"You may want to check your work and try again."` is
@@ -167,6 +184,14 @@ From the 3.1.CQ6 accessibility/QA review (Aug 2026), reversing an older rule.
 
 ### 7. Copy Data button placement → `copy_all` item 17
 
+- **PRESENT — a data table MUST have one.** *(Added 2026-08-18. The rule was written
+  only about placement, so a table with NO button at all passed review three times:
+  4.2.RD1, 4.2.CQ11 and 4.2.CQ12 all shipped tables a student could not copy, and
+  the reviewers marked item 17 pass because nothing was misplaced.* **Check the
+  button exists before checking where it sits.**) The `<table>` carries
+  `data-clipboard-source="<id>"` and the button `data-clipboard-target="<id>"`.
+  A `data-table` in a question statement with no Copy Data button is a **FAIL**.
+  A reference lookup table (standard normal, binomial) needs no button.
 - Right-aligned, in its own block directly after `</table>`, followed by `<br />`:
   `<div style="text-align:right"><button …>Copy Data</button></div>`
 - **Never in a tutor field.** The button belongs to the question statement /
@@ -903,7 +928,8 @@ Group B — Tutor Headers & Consistency
 
 Group C — Explain Errors (Language & Structure)
 - 11 A General Explain Error exists and is non-blank.
-- 12 EEs follow the approved format and tone. Per-answer EE opens "Remember that…";
+- 12 EEs follow the approved format and tone, and a per-answer EE is ONE sentence (§3b).
+     Per-answer EE opens "Remember that…";
      a GEE opens "You may have made a mistake in one of the following:" and must NOT be
      failed for lacking "Remember that…". Carries §4 (redirect on its own line).
 - 13 Step-list format uses "-ing" verbs when appropriate.
@@ -913,7 +939,7 @@ Group C — Explain Errors (Language & Structure)
 Group D — House Formatting Standards  *(the old single "punctuation and spacing" row,
 split five ways on the SME's recommendation, 2026-08-12)*
 - 16 Real list markup and closed em-dashes (§1, §2).
-- 17 Data tables and Copy Data button placement (§6, §7).
+- 17 Data tables, and the Copy Data button EXISTS and is placed correctly (§6, §7).
 - 18a A year or date label stays PLAIN TEXT — not the Expression Builder. It names a
      point in time, nothing computes with it, and `<mn>2020</mn>` is spoken "two
      thousand twenty" where a year reads "twenty twenty". *(SME precedent, 5.4.RD2,
@@ -963,7 +989,11 @@ recommendation, 2026-08-12 — they are independent pass/fail settings)*
 - 16 QB Tracker updated with iteration count + proof status — **`na`**.
 
 Group E — Images & Graphs
-- 17 Alt-text present and under 125 chars when required.
+- 17 Alt-text present, non-empty and under 125 chars on every raster `<img>`.
+     **Now auto-scanned** *(2026-08-18)* — it had been a hand-read row, and a
+     149-character alt on the 4.2.CQ3 card-deck image passed review because
+     nobody counted. A question can carry images and no SVG, so this check runs
+     before the "no figures in this question" early return.
 - 18 Graphs/tables accurately reflect the scenario.
 
 ## ROLE 3 — `sme_all` · SME / Stats Integrity  (19 items, idx 0–18)  — unchanged
@@ -1043,6 +1073,9 @@ Group B — Figures  *(auto-detected)*
      `aria-labelledby="[descId] [titleId]"`, a short `<title id>`, a
      `<g aria-hidden="true">` around the graphics, and the description in a
      `<div class="sr-only" id>` after `</svg>`. *(auto)* — cf. `qb_all` 17
+     Also auto-checked since 2026-08-18: **`focusable="false"` on every `<svg>`**
+     (without it a keyboard user tabs into a decorative graphic) and a
+     **non-empty `<title>`** (an empty one names the figure "").
 - 8  Every `aria-labelledby` resolves — the `<title id>` and the sr-only div id
      both exist. A dangling reference is an unnamed figure, and it fails
      **silently**. *(auto)*
@@ -1080,8 +1113,16 @@ Group D — Delivery
 - 17 One iteration read end-to-end with NVDA (or VoiceOver) before sign-off.
      **`na`** when no reader is available, but never silently skipped — the
      markup rules are necessary, not sufficient.
-- 18 **Every shaded region carries a stroked boundary, not just a different
-     fill.** *(auto)* Measured on the Chapter 6 palette, `#a9c7e8` against
+- 18 **Every graphical object you must read clears 3:1 — a stroked boundary is
+     one way to get there, not the requirement itself.** *(auto)* *(Reworded
+     2026-08-18: the old text said "carries a stroked boundary", and a reviewer
+     following it literally raised 126 false failures on lesson 4.2, where every
+     marker is 5.1-8.7:1 on white with no stroke at all. Measure the contrast;
+     add a stroke only when the fill alone does not reach 3:1.)*
+     The scanner now inspects `rect`, `polygon` and `circle` as well as `path` —
+     it had only ever looked at `path`, so the probability-scale bars and markers
+     were never examined. It also measures **SVG label text at 4.5:1**, which is
+     how a 3.70:1 white in-bar label shipped through a clean lane. Measured on the Chapter 6 palette, `#a9c7e8` against
      `#f8f2bd` is **1.53:1** and against white **1.75:1** — well under the
      **3:1** WCAG 1.4.11 requires of a graphical object needed to understand
      the content, and "which area is shaded" *is* the content. A fill-only

@@ -37,8 +37,47 @@ A11Y_AUTO_IDX = {
     18: "svgRegionStroke",
 }
 
+# Added 2026-08-18. These are scannable and were not being scanned; each one
+# shipped a real defect through a review that reported the lane clean.
+#   svgFocusable    keyboard users tabbing into a decorative graphic
+#   svgTitleText    an empty <title> names the figure ""
+#   imgAlt          a 149-character alt passed qb item 17 by hand-reading
+#   svgTextContrast a 3.70:1 white in-bar label shipped; nothing measured it
+# They share rows with the checks above because the checklist is fixed at 19
+# items; the scanner writes whichever finding is worse.
+A11Y_AUTO_EXTRA = {
+    7: ("svgFocusable", "svgTitleText"),
+    17: ("imgAlt",),
+    18: ("svgTextContrast",),
+}
+
 # A hidden glyph holding only one of these is *meant* to be silent.
 _DECOR = re.compile(r'^(?:&rsaquo;|›|&middot;|·|&bull;|•|&nbsp;|\s)*$')
+
+
+
+# ---------------------------------------------------------------- contrast
+# Added 2026-08-18. Nothing measured contrast before, which is how a 3.70:1
+# white in-bar label and a 149-character alt shipped through a clean review.
+def _lum(hexc):
+    h = hexc.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    try:
+        ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    except ValueError:
+        return None
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = [f(c) for c in ch]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b="#ffffff"):
+    la, lb = _lum(a), _lum(b)
+    if la is None or lb is None:
+        return None
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def _all_strings(o, out):
@@ -104,6 +143,22 @@ def scan_a11y(question):
         r["endash"] = ("pass", f"{len(dashes)} range(s), all paired")
     else:
         r["endash"] = ("na", "no numeric en-dash ranges")
+
+    # -- raster images: alt present, non-empty, under 125 chars.
+    # Runs BEFORE the no-figure early return: a question can have images and no
+    # SVG (4.2.CQ3 is exactly that), and qb item 17 was being judged by hand.
+    _imgs = re.findall(r'<img\b[^>]*>', s, re.I)
+    if _imgs:
+        _bad = []
+        for t in _imgs:
+            a = re.search(r'\balt="([^"]*)"', t, re.I)
+            if not a or not a.group(1).strip():
+                _bad.append("missing/empty alt")
+            elif len(a.group(1)) > 125:
+                _bad.append(f"alt {len(a.group(1))} chars (limit 125)")
+        r["imgAlt"] = (("fail", f"{len(_bad)} of {len(_imgs)} <img>: " + "; ".join(_bad[:3]))
+                       if _bad else
+                       ("pass", f"{len(_imgs)} image(s), alt present and under 125 chars"))
 
     svgs = list(re.finditer(r'<svg\b([^>]*)>', s))
     if not svgs:
@@ -176,12 +231,24 @@ def scan_a11y(question):
     _bad_fig = 0
     _fig = 0
     for _svg in re.findall(r'<svg\b.*?</svg>', s, re.S | re.I):
-        _fills = re.findall(r'<path\b[^>]*fill="#(?!fff|ffffff)[0-9a-fA-F]{3,6}"[^>]*>',
+        _fills = re.findall(r'<(?:path|rect|polygon|circle)\b[^>]*fill="#(?!fff|ffffff)[0-9a-fA-F]{3,6}"[^>]*>',
                             _svg, re.I)
         if len(_fills) < 2:
             continue                      # nothing to tell apart
         _fig += 1
-        if not any(re.search(r'stroke=', t, re.I) for t in _fills):
+        # A stroke is ONE way to bound a region; >=3:1 against the canvas is the
+        # other, and WCAG 1.4.11 asks for the contrast, not the stroke. Testing
+        # for a stroke alone reported 126 false failures on 4.2 (2026-08-18),
+        # where every marker is 5.1-8.7:1 on white.
+        _unbounded = []
+        for t in _fills:
+            if re.search(r'stroke=', t, re.I):
+                continue
+            _c = re.search(r'fill="(#[0-9a-fA-F]{3,6})"', t, re.I)
+            _r = _contrast(_c.group(1)) if _c else None
+            if _r is not None and _r < 3.0:
+                _unbounded.append(t)
+        if _unbounded:
             _bad_fig += 1
     if _bad_fig:
         r["svgRegionStroke"] = ("fail", f"{_bad_fig} of {_fig} figure(s) distinguish "
@@ -192,7 +259,47 @@ def scan_a11y(question):
                                         f"a stroke as well as a fill")
     r["svgEntity"] = (("fail", f"{len(ent)} description(s) contain an HTML entity — reads unpredictably")
                       if ent else ("pass", "descriptions are entity-free"))
+
+    # -- focusable="false" on every <svg> (keyboard users must not tab into it)
+    _svgs = re.findall(r'<svg\b[^>]*>', s, re.I)
+    _nofocus = [t for t in _svgs if 'focusable=' not in t.lower()]
+    if _svgs:
+        r["svgFocusable"] = (("fail", f"{len(_nofocus)} of {len(_svgs)} <svg> missing "
+                                      f'focusable="false" — keyboard users tab into the graphic')
+                             if _nofocus else
+                             ("pass", f'all {len(_svgs)} <svg> carry focusable="false"'))
+
+    # -- <title> must not be empty (an empty title names the figure "")
+    _empty_title = re.findall(r'<title\b[^>]*>\s*</title>', s, re.I)
+    if re.search(r'<title\b', s, re.I):
+        r["svgTitleText"] = (("fail", f"{len(_empty_title)} <title> element(s) are empty")
+                             if _empty_title else ("pass", "every <title> carries text"))
+
+    # -- text inside an SVG must clear 4.5:1 against the canvas
+    _lowtext = []
+    for _svg in re.findall(r'<svg\b.*?</svg>', s, re.S | re.I):
+        _bg = "#ffffff"
+        for _t in re.finditer(r'<text\b[^>]*fill="(#[0-9a-fA-F]{3,6})"[^>]*>([^<]+)</text>', _svg, re.I):
+            c = _contrast(_t.group(1), _bg)
+            # a label sitting ON a filled band is judged by the reviewer, not here
+            _y = re.search(r'\by="([\d.]+)"', _t.group(0))
+            _onband = False
+            if _y:
+                for _rect in re.finditer(r'<rect\b[^>]*y="([\d.]+)"[^>]*height="([\d.]+)"', _svg, re.I):
+                    _y0 = float(_rect.group(1)); _y1 = _y0 + float(_rect.group(2))
+                    if _y0 <= float(_y.group(1)) <= _y1:
+                        _onband = True
+            if _onband or c is None:
+                continue
+            if c < 4.5:
+                _lowtext.append(f'"{_t.group(2)[:18]}" {_t.group(1)} = {c:.2f}:1')
+    if re.search(r'<svg\b', s, re.I):
+        r["svgTextContrast"] = (("fail", f"{len(_lowtext)} SVG label(s) under 4.5:1 — "
+                                         + "; ".join(_lowtext[:3]))
+                                if _lowtext else
+                                ("pass", "every SVG label off the bands clears 4.5:1"))
     return r
+
 
 
 def autofill_a11y(questions, reviews):
@@ -221,6 +328,21 @@ def autofill_a11y(questions, reviews):
             items[idx]["status"] = status
             items[idx]["note"] = f"[auto] {note}"
             filled += 1
+        # extra scans fold into their row; a fail always wins over a pass
+        for idx, keys in A11Y_AUTO_EXTRA.items():
+            for scan_key in keys:
+                if scan_key not in scan:
+                    continue
+                status, note = scan[scan_key]
+                cur = items.get(idx, {"idx": idx, "status": "pending", "note": ""})
+                if cur.get("status") == "fail" and status != "fail":
+                    continue
+                cur["status"] = status
+                prev = cur.get("note", "")
+                add = f"[auto] {note}"
+                cur["note"] = (prev + " | " + add) if prev.startswith("[auto]") else add
+                items[idx] = cur
+                filled += 1
         lane["items"] = [items[i] for i in sorted(items)]
         lane.setdefault("loading", False)
         st = {it["status"] for it in lane["items"]}
