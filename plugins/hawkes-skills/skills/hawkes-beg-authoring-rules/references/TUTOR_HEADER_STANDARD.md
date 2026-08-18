@@ -24,7 +24,18 @@ must:
    **The connector is `for the following`, never `given the following`**
    (QB editors, 2026-08-05). Both read naturally, which is exactly why the wrong
    one slips through review — the house form is fixed.
-2. Then carry the **full question context the student needs — including any data
+2. **End the `"You were asked to …"` line with `<br /><br />`** — two breaks, no
+   newline between them, so it is a paragraph break and not a second divider
+   (§5). One `<br />` runs the restatement straight on from the prompt and the
+   two read as a single paragraph. (SME, 6.2.CQ7, 2026-08-18; the same note had
+   already been applied by hand on 6.2.CQ2.)
+
+   This is **not** in tension with point 5 below. Point 5 governs the break that
+   sits immediately in front of a `<table>`; this one governs the break after the
+   `"You were asked"` sentence. When a table follows directly, the sentence still
+   ends `<br /><br />` and the table still gets its own single `<br />`.
+
+3. Then carry the **full question context the student needs — including any data
    table and any graph/image** — joined with single `<br />` or `<br /><br />`
    breaks so it all stays *above* the divider. Repeat the `<table>` but **not the
    "Copy Data" button** — that button lives only in the question statement /
@@ -36,7 +47,7 @@ must:
    table, the graph, the numbers — and drop the apparatus that belongs to the
    stem: the button and the citation. When you remove either, remove the break
    in front of it as well, or a doubled `<br />` is left behind.
-3. **GEE only: end the restatement with `<br />&nbsp;`** before the divider. The
+4. **GEE only: end the restatement with `<br />&nbsp;`** before the divider. The
    non-breaking space renders an invisible blank line between the question and the
    explanation that follows — house formatting for every General Error
    Explanation. When the restatement ends in a data table, this goes **after
@@ -47,11 +58,11 @@ must:
    ```
 
    The divider is still the FIRST `<br />\n<br />`, so the split is unaffected.
-4. **A `<br />` between the restated sentence and the table.** The tutor must match
+5. **A `<br />` between the restated sentence and the table.** The tutor must match
    the question statement's spacing — `…scores listed.<br />` then the `<table>`.
    Without it the tutor renders tighter than the stem and the two look different
    side by side. (Both confirmed against the reviewer-corrected 3.1.CQ6.)
-5. The single `<br />\n<br />\n` divider comes **only** between this Header and
+6. The single `<br />\n<br />\n` divider comes **only** between this Header and
    the explanation Body. Everything before it — graph/table included — is the
    Header.
 
@@ -59,7 +70,7 @@ Do **not** put the graph/table below the divider. If it renders in the body, the
 Header/Body split was placed too early (a `<br />\n<br />\n` was used before the
 graph instead of a single break).
 
-6. **Do not repeat the rounding instruction** (QB editors, 2026-08-11). When the
+7. **Do not repeat the rounding instruction** (QB editors, 2026-08-11). When the
    required number of decimal places is already stated in the Question or the
    Tutor Header, do not restate it in the Tutor Header or the Tutor Body. The
    student is looking at it; a second copy in the hint and a third in the
@@ -109,7 +120,9 @@ The writer makes the **first** `<br />\n<br />\n` the Header/Body divider. So:
 - ERROR — a "Copy Data" button appears in `hint` / `solution` / `stepByStep` /
   any `explainError`.
 - WARN — a rounding instruction is repeated in a tutor field when the stem
-  already states the decimal places (rule 6 above).
+  already states the decimal places (rule 7 above).
+- WARN — the `"You were asked to …"` line ends with a single `<br />` instead of
+  `<br /><br />` (rule 2 above).
 - WARN — two `<br />` used for spacing around a `<div>`; the house form is
   `<br />&nbsp;` before the opening tag and a single `<br />` after the closing
   one (SKILL.md §5b).

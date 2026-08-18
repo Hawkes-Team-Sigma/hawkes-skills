@@ -580,6 +580,84 @@ the read-off miss.
 built from. A variable's `set[]` repeats the same authored cell per iteration, so
 one file's iteration 1 is the weakest possible sample.
 
+### 4c-ter. The Elite review checklist — what they ask for every single time
+### (from the 6.2.CQ3–CQ10 reviews, 2026-08-18)
+
+Eight questions, eight review notes, almost entirely the same eight items. Build
+to these and the review is mostly pre-answered:
+
+| Recurring finding | Rule |
+|---|---|
+| Units as plain text | `\unitapplication\unit{}` — §Units. Build the unit into the expression; never leave `@Expression[n] @Variable.X[unit]`. |
+| Tutor header | `<br /><br />` after the "You were asked …" line — TUTOR_HEADER_STANDARD rule 2 |
+| Show Previous Step Answer | **Yes** whenever a later step uses an earlier step's answer |
+| Single characters | `<var>`, never `<em>` or bare text |
+| `<div>` spacing | `<br />&nbsp;` before, one `<br />` after — §5b |
+| SVG axis | labelled `z` (standard normal) or `x` (raw score), at the far right end |
+| SVG description | the four-part shape, one shading clause, no duplication |
+| SVG title | plain text; no MathML, no Expression Builder |
+
+Two of their notes are **not** actionable as written and should be answered
+rather than obeyed:
+
+- *"Maths in the SVG title/caption should use Math expressions."* Syam's
+  2026-08-18 ruling: **title plain, description may be MathML.** The CQ3 and CQ10
+  notes saying "plain text only" are the correct ones. See ACCESSIBILITY §0.
+- *"We do not include the calculation in the question itself."* True for ordinary
+  items, **false for a critique/CQ item** whose whole task is spotting an error in
+  shown work (§CQ design). Do not strip the calculation out of a spot-the-error
+  question — reply explaining the item type.
+
+**Measure the tutor header with a regex that tolerates markup.** `You were
+asked[^<]*\.<br /><br />` reports a false negative on any header containing
+`<var>z</var>`, which is most of Chapter 6. Find the first break run after the
+opening phrase and test whether it is `<br /><br />` or the newline form:
+
+```python
+m=re.search(r'(<br />\s*\n\s*<br />\s*\n|<br /><br />)', t)
+ok = m and m.group(1)=='<br /><br />'
+```
+
+That error made a first pass report "header missing in 7 of 8" when the true
+answer was 4 of 8 — and it would have sent four questions back for a fix they did
+not need.
+
+### 4c-bis. "The reviewer is reading a different record" — CHECK THE FOLDER FIRST
+### (6.2.CQ2, 2026-08-17; confirmed again on 6.2.CQ7, 2026-08-18)
+
+Before treating a review finding as work to do, **diff the scrape against
+`QB-source` and compare `folder`.** Twice now a finding has arrived against a
+defect that was fixed in the repo weeks earlier and never reached the live
+record, because the record under review is a **copy in a different folder**:
+
+```
+QB-source .......  "folder": "BEG 4e Chapter 6"        <- what the repo tracks
+the scrape ......  "folder": "BEG 4e New Chapter 6"    <- what the SME opened
+```
+
+On 6.2.CQ7 that accounted for **three of the four open SVG findings** — the axis
+label, the worded axis title, and the duplicated shading clause in the
+description were all already correct in `QB-source` and stale everywhere else.
+The right reply is a re-upload and an audit table, not 10 re-cut figures.
+
+`beg-evaluation/qb-writer/` is a **mirror, not a source**. It was last written
+before the 2026-08-17 chapter-wide pass, so it matches the stale live record —
+if you diff against that copy you will "confirm" the finding and redo the work.
+`QB-source/BEG4/json writer/` is the source of truth.
+
+Run this first, every time:
+
+```bash
+python - <<'EOF'
+import json,glob
+scr=json.load(open(glob.glob('*.json')[0]))          # the scrape
+rep=json.load(open('QB-source/BEG4/json writer/Chapter 6/<NAME>.json'))
+print('folder  scrape:',scr['folder'],'| repo:',rep['folder'])
+print('figures identical:', [r[-1] for r in scr['variables'][0]['set']]
+                         == [r[-1] for r in rep['variables'][0]['set']])
+EOF
+```
+
 ### 4d. Settings the round-trip silently reverts — HARD CHECKS
 ### (SME-reported on 6.2.CQ2 three times; root-caused 2026-08-13/14)
 
@@ -719,6 +797,46 @@ The `&nbsp;` is what renders the blank line: an empty break run collapses, a
 break followed by a non-breaking space does not. It is the same device the GEE
 header uses before its divider (§1).
 
+#### The spacing pass that ate its own tag — sweep for `<div s<br />`
+#### (found 2026-08-18 while applying the 6.2.CQ7 review)
+
+The pre-review spacing passes (`efa4fc8`, `5db01fc`, `94e2da0` — "BEG 4e 6.x:
+pre-review pass against the ch5 rules") inserted `<br />&nbsp;` in front of every
+centred `<div>` with a regex that consumed part of the tag it matched and wrote
+back a **truncated copy** of it. The result is a literal `<div s` sitting in the
+prose:
+
+```html
+<!-- SHIPPED IN THE REPO -->
+Doing it correctly:<br /><br /><div s<br />&nbsp;<div style="text-align:center">@Expression[7]</div>
+<!-- INTENDED -->
+Doing it correctly:<br />&nbsp;<div style="text-align:center">@Expression[7]</div>
+```
+
+`<div s` is parsed as an unclosed element, so the browser swallows the rest of the
+line and the student loses a sentence of the solution. **21 occurrences across 12
+Chapter 6 files** were still in `QB-source` on 2026-08-18. It is invisible to
+`validate_format_b.py`, invisible in a rendered preview of iteration 1 if the
+missing text is short, and invisible in the live QB record — the corruption is
+repo-side only, so a scrape comes back clean and the diff looks like the *live*
+record is the stale one.
+
+```bash
+# run this before shipping anything a spacing pass has touched
+grep -rc '<div s<br' --include=*.json "QB-source/BEG4/json writer/"
+```
+
+The repair is one substitution — collapse any run of breaks and `&nbsp;` before
+the fragment and drop it:
+
+```python
+re.sub(r'(?:<br />|&nbsp;|\s)*<div s<br />&nbsp;<div style=',
+       '<br />&nbsp;<div style=', text)
+```
+
+**Count dividers per tutor field before and after** (§5b above) and abort if the
+number moves — the fragment sits next to real dividers in several files.
+
 #### Outside a `<div>`, two `<br />` as usual
 
 For ordinary lines and sections with **no** `<div>` involved, the paragraph break
@@ -827,6 +945,219 @@ and never take the iteration's value.
 ### 6. UUIDs
 RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 `expressions[].id`, `visuals[].graphId`. Non-UUID -> 400.
+
+### 6a. The component-vs-SVG decision — DECIDED FOR CHAPTER 6: stay on SVG
+### (2026-08-18, after converting 17 questions and reverting all of them)
+
+Chapter 6.2 and 6.3 were converted to QML curves and then **converted back**. The
+component works and the conversion was clean — 63 KB → 12 KB per question, one
+parameterised graph instead of ten baked figures. It was reverted for one reason:
+
+> **The component cannot draw an axis name.** Elite asked for the horizontal axis
+> to be labelled `z` on CQ4–CQ9. A hand-cut SVG does it with one `<text>`; the
+> component has no slot for it. Both candidate mechanisms were tested live and
+> ignored: `<axiscaption>` inside `<curvebaseline>`, and a `<grid><axis>`
+> `<horizontal><variable>z</variable>` block copied from the statcurve test files
+> (`beg3_6_1_statcurve_*`), with `<visible>` both false and true.
+
+**Do not re-litigate this without new information from Elite.** The trade is:
+
+| | SVG | component |
+|---|---|---|
+| axis name (`z` / `x`) | yes | **no** |
+| ids + `aria-describedby` migration | 1,093 figures to migrate | none — no ids at all |
+| description | hand-written, drifts | generated from the geometry |
+| size | ~60–300 KB/question | ~12–50 KB |
+| per-iteration figures | one baked SVG each | one parameterised graph |
+
+The QML versions of all 17 are preserved as `*.json.qml_version.bak` beside each
+file, so the decision is reversible without redoing the work.
+
+**Hand-written descriptions drift — that is the cost of staying on SVG, and it is
+not theoretical.** Reading the shaded path's x-extent against the tick positions
+found three questions whose descriptions contradicted their own figures:
+6.3.CQ3 and 6.3.CQ6 said "the area to the left of the boundary" for regions that
+actually run from the lower boundary to the upper one (9 of 20 iterations), and
+6.2.RD1 said "the region beyond 20 minutes" for a left tail (3 of 8). Chasing that
+mismatch is what surfaced the 6.3.RD1 content error below.
+
+### 6b. Before hand-cutting a bell curve — the QML component draws them
+### (tested live in QB 2026-08-18; control was Team Elite's 6.2.CQ1)
+
+A normal curve with a shaded area does **not** have to be a hand-cut SVG. The
+platform's QML curve component draws it, and Elite ships 33 of them in
+`BEG_4e_6_2_CQ1_elite.json`. `<distribution><type>z</type>` honours `<mean>` and
+`<standarddeviation>`, so **raw-score curves work too** — mean 100 / sd 15
+verified on screen. 360 of the bank's 1,093 figures are of this kind.
+
+A component-drawn curve carries **no ids and no aria attributes**, so none of the
+`aria-describedby` migration applies to it.
+
+#### Use the `visuals[]` + `@Graph[n]` route. Verified working 2026-08-18.
+
+**The pattern to copy is `BEG_3e_6_2_PCN01_writer.json`** (and PCN02–04), not
+Elite's 6.2.CQ1. Both ship, but the PCN form is the documented one
+(`hawkes-qb-authoring/references/GRAPH_BUILDER_SCHEMA.md`), it is parameterised,
+and it is the only one that expresses a left tail.
+
+```json
+"visuals": [{
+  "type": "graph", "index": 0, "graphId": "<uuid>",
+  "ariaLabel": "Standard normal curve with the area to the left of z shaded.",
+  "content": "",
+  "xml": "<graph>…</graph>"
+}]
+```
+
+```xml
+<graph><isqagraph>true</isqagraph>
+  <curvebaseline><size>small</size>
+    <xgutter><left>15</left><right>15</right></xgutter>
+    <ygutter><top>15</top><bottom>25</bottom></ygutter>
+    <minvalue>-4</minvalue><maxvalue>4</maxvalue>
+    <labels><label><value>-4</value></label>
+            <label><value>0</value><text></text></label>
+            <label><value>4</value></label></labels>
+  </curvebaseline>
+  <curveobjects><curve><usedescription>true</usedescription>
+    <distribution><type>z</type><mean>0</mean><standarddeviation>1</standarddeviation>
+      <stroketype>default</stroketype></distribution>
+    <areas><areaundercurve>
+      <name>Area Left of Z</name>
+      <start>-Infinity</start><startlabelposition>center</startlabelposition>
+      <end>@Variable.VAR[G]</end><endtext>@Variable.VAR[G]</endtext>
+      <endlabelposition>center</endlabelposition>
+      <areatext></areatext>
+      <shadestyle>first</shadestyle><usedescription>true</usedescription>
+      <interactiverole>norole</interactiverole>
+    </areaundercurve></areas>
+  </curve></curveobjects>
+</graph>
+```
+
+Referenced from a tutor field as **`@Graph[0]`** — *not* `@Variable`:
+
+```html
+<p class="text-center">@Graph[0]</p>
+```
+
+**Six rules, each of them a page that hung or drew nothing first:**
+
+1. **NO MathML anywhere in the XML.** Every value is plain text — `<minvalue>-4</minvalue>`, `<mean>0</mean>`, `<end>@Variable.VAR[G]</end>`, `<name>Area Left of Z</name>` with no `<script>`/CDATA wrapper. Wrapping numbers in `<math><mn>…</mn></math>` produces `<text> attribute x: Expected length, "NaN"` in the console and the curve does not draw.
+2. **`-Infinity` and `Infinity` are the tail bounds**, plain text. Omit `<starttext>` when the start is `-Infinity`.
+3. **Parameterise with `@Variable.VAR[X]` inside the XML** — one graph definition serves every iteration. Do **not** bake one graph per row into a variable cell.
+4. **Never write `@Graph[n]` in prose.** It is substituted anywhere it appears, so a sentence describing it renders a second copy of the graph.
+5. **`<areatext>` is the value written inside the shaded region.** The PCN template carries `?` because those questions ask the student to find the area. Leave it **empty** unless the figure is meant to pose that question — §7's no-answer-giveaway rule applies here too.
+6. **Multi-panel figures are several graphs with the operator between them**, outside the XML — exactly as §7 requires: `<p class="text-center">@Graph[0]<math><mo>=</mo></math>@Graph[1]</p>`.
+
+**Raw-score curves: set the real `<mean>` and `<standarddeviation>`.** Verified
+with mean 100, sd 15, viewport 40–160 — renders at normal size on the `visuals[]`
+route. Do **not** draw a standard normal and relabel the ticks: the generated
+description reports the *geometry*, so a relabelled figure would show 40/100/160
+on screen while telling a screen-reader user the mean is 0. That is the sighted
+and non-sighted versions disagreeing — the failure the SME called indefensible on
+6.2.CQ2.
+
+#### Converting an existing SVG question — the recipe (worked on 6.2.CQ3)
+
+Ten hand-cut SVGs collapse to one parameterised graph. **63.5 KB → 11.6 KB.**
+
+1. **Work out what the figure shades**, per iteration, from the existing sr-only
+   descriptions — not from the first iteration alone. 6.2.CQ3 shades *between the
+   mean and the marker*, and the marker is **negative in 4 of its 10 iterations**.
+2. **A two-sided region needs two bound columns**, because one static XML cannot
+   swap start and end per iteration. Add `lower` and `upper` as
+   **ASCII-signed** values: `('0', z)` when z > 0, `(z, '0')` when z < 0.
+   *Do not reuse an existing signed column* — the display columns store their
+   minus as U+2212, which will not parse.
+3. **Add two more columns for the bound LABELS**, blank for whichever end sits at
+   the mean. Otherwise the two labels print on top of each other — 6.2.CQ3's first
+   pass rendered `−0.900`, which is `−0.90` and `0` collided. The axis `0` label
+   is already empty in the house template, so blanking the bound loses nothing.
+
+   ```
+   J = lower value   K = upper value   L = lower label   M = upper label
+   iter 1   0      1.30      ''       1.30
+   iter 2  -0.90   0        -0.90     ''
+   ```
+4. **Swap the figure reference** `@Variable.VAR[X]` → `@Graph[0]` and **drop the
+   SVG column**.
+5. **Assert before shipping**: no `<svg>` left, no MathML in the XML, exactly one
+   `@Graph[n]` per figure, iteration count unchanged, answers and credits
+   unchanged, scenario columns byte-identical, no orphan columns. Check orphans
+   against **both** `@Variable.VAR[X]` and `\variable[VAR][X]` — the expressions
+   use the LaTeX form and a naive sweep reports false orphans.
+
+#### Four traps that only appear on real questions
+
+1. **The variable is not always called `VAR`.** Lesson 6.2 uses `VAR`, 6.3 uses
+   `V`, 6.3.CQ1 uses `BEG4e`. Read it from `variables[0].name`; a hard-coded
+   `VAR` silently matches nothing and the conversion writes a file with zero
+   graph references.
+2. **Past 26 columns the names go Excel-style — `Z` then `AA`.** 6.3.TB5 has 27
+   columns before conversion and 30 after. `chr(65+i)` produces `[`, `\`, `]`,
+   which look plausible in a diff and break every reference.
+   ```python
+   def cn(i):
+       s=''; i+=1
+       while i: i,r=divmod(i-1,26); s=chr(65+r)+s
+       return s
+   ```
+   Match references with `\[(\w+)\]`, not `\[(\w)\]`, or `AA` parses as `A`.
+3. **The graph needs ASCII, the prose needs U+2212 — they cannot share a
+   column.** 6.3.RD1's boundary column holds `−10`; fed to `<end>` the component
+   drops the sign, prints `10` and shades nothing. Add a separate ASCII column
+   for the graph and leave the display column alone.
+4. **Trust the geometry, not the sr-only text.** 6.3.CQ3 and CQ6 describe some
+   iterations as "the area to the left of the boundary" when the shaded path
+   actually runs from the lower boundary to the upper one. Read the fill path's
+   x-extent and compare it against the tick-label positions; the descriptions
+   were wrong in 9 of 20 iterations.
+
+**A figure referenced from several tutor fields is fine.** 6.3's questions cite
+the same figure from the question header and from all six tutor fields; the
+header renders alongside the tutor and nothing collides. The one-per-field limit
+is what matters, not one-per-question.
+
+#### What the screen reader actually says (NVDA, 2026-08-18)
+
+```
+Probability distribution curve.
+A normal distribution curve drawn from -4 to 4 using a mean of 0
+  and a standard deviation of 1.
+Area left of z.
+The area under the curve to the left of the value labeled 2.00 is shaded
+  and labeled <areatext>.
+```
+
+- **The description is generated and it is good** — range, mean, standard
+  deviation, which side is shaded, the boundary value. Because it comes from the
+  geometry it cannot drift out of sync with the picture, which is the failure mode
+  of every hand-written sr-only description in §7.
+- **`ariaLabel` on the visual is NOT read.** The component's own text wins. Do not
+  rely on it to carry anything the student needs.
+- **`<areatext>` IS read aloud**, as the "and labeled …" tail. Leave it empty
+  unless the figure is deliberately posing the question — otherwise it announces
+  the answer.
+- **`<name>` becomes the area's spoken heading** ("Area left of z"), so write it
+  as a phrase a listener would want, not a code.
+
+> **The variable-cell form (Elite's 6.2.CQ1) is the other dialect and it is worse.**
+> It bakes one MathML-heavy graph per iteration into a variable column, cannot
+> take `-Infinity`, and **renders a blank white Solution tab on first view** until
+> the student navigates away and back — reproduced on Elite's own shipping
+> question. The `visuals[]` route does not have that defect. Do not copy CQ1.
+>
+> Its canvas also scales with the data range rather than the container: a viewport
+> of 40–160 (span 128 instead of 8) rendered at **8580 × 4340 px**, which reads as
+> a blank page because you are seeing one corner of it. Keep the geometry
+> standard-normal and relabel the ticks if raw-score numbers are wanted.
+
+Two things the component does **not** do: it draws **no axis name** (`z` / `x`),
+so §7's axis-label rule has no equivalent; and nobody has yet read its
+`usedescription` output with a screen reader, which is what decides whether the
+SME's description rules are met or replaced. Full write-up:
+`QML_curve_component_findings_2026-08-18.md`.
 
 ### 7. SVG bell curves
 
@@ -984,10 +1315,55 @@ find).
 
   `validate_format_b.py` treats this as a hard **ERROR**.
 
-- **`<title>` and the sr-only description are PLAIN TEXT.** No `<math>`, no
-  `<var>`, no `@Expression`. The accessible name is computed from text content,
-  so markup there is inert at best and swallows the value at worst. Write "z
-  equals 1.30" or "z = 1.30", never a MathML block.
+- **`<title>` is PLAIN TEXT. The description MAY be MathML.**
+  *(REVISED 2026-08-18 — Syam, answering the 2026-08-14 clarification. The two
+  halves of that review were never in conflict; they govern different slots.)*
+
+  | Slot | Maths | Form |
+  |---|---|---|
+  | `<title>` | **no** | words, or simple notation with `^`: `7x^3 + 5x + 3` |
+  | sr-only description | **allowed** (plain text equally fine) | it is outside the `<svg>`, so MathML is valid |
+  | visible `<text>` in the `<svg>` | never `<math>` | `<text>`/`<tspan>`, tagged `svgMath` |
+
+  The `<title>` still feeds the accessible name, so markup there is inert at best
+  and swallows the value at worst — `mean (z = )` on CQ3 was exactly that. Write
+  "z equals 1.30" or "z = 1.30".
+
+  **Existing plain-text descriptions do not need converting.** "Either is fine"
+  means the 1,044 descriptions already in the bank are conformant; MathML buys
+  nothing a spelled-out description does not already say, and re-cutting 927
+  figures for it is risk with no reader-facing gain.
+
+- **The description is wired with `aria-describedby`, not a second
+  `aria-labelledby` id.** *(REVISED 2026-08-18. This retires the two-id form
+  above it — read both before arguing with either.)*
+
+  ```html
+  <!-- RETIRED — 927 figures across 70 files are still on this -->
+  <svg role="img" aria-labelledby="descId titleId"> … </svg>
+  <div class="sr-only" id="descId">…</div>
+
+  <!-- CURRENT -->
+  <svg role="img" aria-labelledby="[…]-name" aria-describedby="[…]-desc"> … </svg>
+  <div id="[…]-desc" class="sr-only">…</div>
+  ```
+
+  Ids are `[PRODUCT][SUBTYPE][LESSON][SCREEN]` + `-name` / `-desc`, **unique per
+  figure**. `aria-describedby` resolves to the *first* matching id in the
+  document, so a duplicate makes one figure narrate another's description.
+  Audited 2026-08-18: 108 distinct title ids across 927 figures, **58 reused
+  across more than one file** (`ch6Title3` in 37). Nothing collides today only
+  because one question renders at a time.
+
+  > **Migrate the structure and the ids in ONE pass.** Splitting `labelledby`
+  > now and renaming ids when the convention lands means touching 927 figures
+  > twice — the outcome the 2026-08-14 letter was written to avoid. The full id
+  > format lives in `$/Hawkes/ContentTools/DEV/Documents/Best Practices/SVG
+  > Best Practices` (TFS, not reachable from the workspace); get it exported
+  > before starting the batch. Same folder covers the `svgMath`/`tspan` classes
+  > (**0 of 927 figures use them today**) and the `figure`/`figcaption` rules.
+  > Its Title-and-Description section still shows `<desc>` inside the SVG —
+  > that part is superseded.
 
 - **The `<title>` is a NAME; the sr-only div is the DESCRIPTION. Do not swap
   them.** `<title>` is a few words identifying the figure — `Standard normal
@@ -1327,6 +1703,46 @@ each part: `5\unitapplication\dfrac{\unit{kg}}{\unit{s}}`,
 `5\unitapplication\unit{J}\cdot\unit{kg}`, `5\unitapplication\unit{ft}/\unit{s}`.
 **Omit `\unitapplication` when the unit is the suffix for the answer box.**
 
+The rendered MathML — match it exactly when hand-writing the `mathml` field:
+
+```
+\unitapplication  ->  <mo rspace="thickmathspace">&#x2062;</mo>
+\unit{oz}         ->  <mi class="MathML-Unit" mathvariant="normal">oz</mi>
+120/80            ->  <mn>120</mn><mrow class="MJX-TeXAtom-ORD"><mo>/</mo></mrow><mn>80</mn>
+```
+
+#### A unit trailing an expression as plain text is a DEFECT
+#### (SME, 6.2.CQ7, 2026-08-18)
+
+`@Expression[0] @Variable.VAR[C]` — a built number followed by the unit as a bare
+text variable — is the shape to look for. It reads as maths-then-prose, the space
+is an ordinary word space rather than `thickmathspace`, and the unit is not marked
+up as a unit at all. The unit belongs **inside** the expression:
+
+```
+❌  a mean of @Expression[0] @Variable.VAR[C]        expr 0 = \variable[VAR][D]
+✅  a mean of @Expression[0]                         expr 0 = \variable[VAR][D]\unitapplication\unit{\variable[VAR][C]}
+```
+
+**When the unit varies down the iteration column, feed the variable into
+`\unit{}`** — `\unit{\variable[VAR][C]}`, with `@Variable.VAR[C]` substituted
+inside the single `<mi class="MathML-Unit">`. The column stays plain text
+(`mg/dL`, `mmHg`, `mEq/L`, `mmol/L`); do not put LaTeX in it.
+
+> **The compound-unit rule cannot be honoured this way and that is accepted.**
+> `\unit{mg}/\unit{dL}` marks each part, but per-part markup has to be written
+> into the expression, and an expression is shared by every iteration — so it can
+> only be done when every iteration has the same unit *shape*. A column mixing
+> `mg/dL` with `mmHg` has no common shape. One `<mi class="MathML-Unit">` holding
+> `mg/dL` renders upright and reads correctly; that is the trade, and it is the
+> right one. Do **not** try to fix it by putting `\unit{mg}/\unit{dL}` in the
+> variable cell: the cell is substituted into the **MathML**, not re-parsed as
+> LaTeX, so the student sees the literal backslashes.
+
+After the change, sweep for orphans — the unit column is usually referenced
+nowhere else once it moves inside the expressions, and a variable referenced only
+from a `mathml` field still counts as used.
+
 ### Spaces, parentheses, punctuation
 
 - Spaces inside an expression: `\,` thin, `\;` medium, `\:` thick — use `\:` for a
@@ -1396,6 +1812,9 @@ not on any wiki page or they conflict with an existing rule. Do not enforce them
 - suppressing an exponent or coefficient of 1 in display
 - the suffix spacer: our `&nbsp;&nbsp;` rule vs the wiki's single space with `%`
   and `$` as exceptions
+
+*(The fourth item — "maths in the SVG title/caption" — was **answered on
+2026-08-18** and is no longer open. See §7 and ACCESSIBILITY §0.)*
 
 ---
 

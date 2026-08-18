@@ -41,16 +41,96 @@ words, and math expressions alike.
 **SVG is the only exception**, because it is an actual graphic:
 
 ```html
-<svg role="img" aria-labelledby="descId titleId">
-  <title id="titleId">[SHORT TITLE]</title>
-  <g aria-hidden="true">…paths…</g>
+<svg role="img" aria-labelledby="[…]-name" aria-describedby="[…]-desc" viewBox="…">
+  <title id="[…]-name">[SHORT TITLE — PLAIN TEXT ONLY]</title>
+  <g aria-hidden="true">…paths, svgMath text…</g>
 </svg>
-<div class="sr-only" id="descId">[FULL DESCRIPTION]</div>
+<div id="[…]-desc" class="sr-only">[FULL DESCRIPTION — plain text or MathML]</div>
 ```
 
-Note the order — `aria-labelledby="descId titleId"` names the description first,
-then the title, exactly as the official document specifies. The `<g>` opens after
-the `<style>`/`<title>` and closes before `</svg>`.
+> **REVISED 2026-08-18 (Syam, answering the 2026-08-14 clarification).** The
+> description is wired with **`aria-describedby`**, and `aria-labelledby` now
+> names the **title only**. The previous house form —
+> `aria-labelledby="descId titleId"`, two ids, no `aria-describedby` — is
+> retired. **927 figures across 70 files are still on the old shape**; see the
+> migration note below before touching any of them.
+
+**Which slot takes maths — this is the rule that was in dispute for four days:**
+
+| Slot | Maths allowed? | Form |
+|---|---|---|
+| `<title>` | **No.** Plain text only. | Words, or simple notation with `^`: `7x^3 + 5x + 3` |
+| sr-only description | **Yes**, or plain text — either is fine | It sits *outside* the `<svg>`, so MathML is valid there |
+| visible text inside `<svg>` | Never `<math>` | `<text>`/`<tspan>`, tagged `svgMath` (see below) |
+
+The CQ3 note ("plain text only") and the CQ4/5/6 note ("format the maths as Math
+expressions") were never in conflict — the first governs the **title**, the second
+the **description**. And the reason the description moved out of the `<svg>` in
+the first place is the `mean (z = )` defect: MathML inside an `<svg>` renders
+nothing without a `<foreignObject>` wrapper. Outside it, in the div, it is fine.
+
+**Ids must be unique per figure**, using the house convention
+`[PRODUCT][SUBTYPE][LESSON][SCREEN]` plus `-name` / `-desc`. This matters more
+than it looks: `aria-describedby` resolves to the **first matching id in the
+document**, so a duplicate means one figure silently narrates another's
+description. Audited 2026-08-18 — **108 distinct title ids across 927 figures, 58
+of them reused in more than one file** (`ch6Title3` appears in 37). No live
+collision today, because one question renders at a time; it is one shared page
+away from being one.
+
+**The id format, read from the source document 2026-08-18** (`SVG Alt Text.html`
+in `$/Hawkes/ContentTools/DEV/Documents/Best Practices/SVG Best Practices`):
+
+> The suggested format for the id value is **[Product ID][Lesson EXE][Screen]
+> [Figure number]**. So for a image in the calculus lesson REPER learn 2 my id
+> value would look like `id="CLCreperlearn2figure1"`.
+
+Two traps in applying it to a question bank:
+
+- **The doc wrote this for `<img aria-describedby>`, not for SVG.** In that
+  document an SVG carries **no id at all** — its description sits in a `<desc>`
+  inside the `<svg>`. Extending the convention to SVGs is the 2026-08-18 ruling,
+  not something the doc already covers.
+- **A QB question has no "Screen" and no "Lesson EXE".** Syam's worked example
+  substitutes the question code and drops the figure number:
+  `BEG4e2pt3ptCQ1` = `BEG4e` + `2pt3pt` + `CQ1`. That is safe only because 2.3.CQ1
+  renders **one** figure per iteration. **6.2.CQ2 renders four.** Always emit the
+  figure number — `BEG4e6pt2ptCQ2figure1`…`figure4` — or the ids collide inside a
+  single render, which is precisely the failure `aria-describedby` invites.
+
+Full reading of all eight files, and where the bank diverges:
+`BEG_4e_SVG_Best_Practices_TFS_findings_2026-08-18.md`.
+
+**Caveat from Syam, confirmed: its Title and Description section still shows
+`<desc>` inside the SVG, which is the part that changed.** 108 figures in the bank
+are still on that form.
+
+#### STAT-specific rules from the same folder — none of these have reached the bank
+
+Measured 2026-08-18 across 1,093 SVGs:
+
+| Rule (`STAT Specific SVG Use Cases.html`) | Bank |
+|---|---|
+| `class="fontLarge bold"` on the graph-title `<text>` | 0 |
+| Bar graphs: **no gridlines, exact value printed on top of each bar** | not applied |
+| Legend top-right inside the SVG, or below if it will not fit | — |
+| Source line as `<p class="source">` below the SVG, links `target="_blank"`, Chicago style | 0 |
+| House `onePip`…`sixPip` `<defs>` for dice | 0 of 10 die figures |
+| `<figure>` / `<figcaption>` wrapper around every SVG | 4 of 1,093 |
+
+The dice templates are worth knowing about before drawing another one — a shared
+rounded-square path plus pip circles, colour applied by reference, in
+`STAT Specific SVG Use Cases.html`.
+
+**Description phrasing has its own house reference**, not in this repo:
+`G: > Shared Documents > Accessibility > Image Description > Larrys Speakeasy`.
+Pull it before deciding whether the QML component's generated descriptions pass.
+
+**Five tips for descriptions** (same doc): count the elements; state horizontal and
+vertical relationships; use ordinal lists; when a figure repeats on a screen refer
+back to its Figure Number and describe only the change; and **put highlighted
+elements last**. That last one contradicts the current Chapter 6 descriptions,
+which open with the shaded region — unresolved, and it touches every shaded figure.
 
 ### Why not `aria-label`
 

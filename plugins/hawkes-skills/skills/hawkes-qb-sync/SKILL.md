@@ -239,6 +239,47 @@ push (which now triggers the Action) does.** Most "nothing changed" reports are 
 missing push, a stale `index.html` (now auto-rebuilt), or one of the git gotchas
 below.
 
+## Post-sync normalisation — THREE things every scrape gets wrong
+### (measured on 6.2.CQ8/CQ9/CQ10 with Collector v4.27, 2026-08-18)
+
+Do these on every synced file, before validating. None is a collector bug and
+none will ever stop happening — they are properties of QB's own storage.
+
+**1. Tags are always lost.** QB has nowhere to keep `objectiveId`, `objective`,
+`field`, `realData` or `dataSource`, so a scrape carries **none** of them. All
+three files above came back with all five absent. Restore from the repo file
+before overwriting — the repo is the only tag source there is.
+
+**2. Body paragraph breaks come back as DIVIDERS.** QB stores a paragraph break
+in the Content box as `<br />\n<br />\n`, which is divider-shaped. `flattenHdr()`
+collapses those **inside the Header only** — the Body is reproduced faithfully,
+dividers and all. CQ8 and CQ10 came back with **3 dividers per solution field**
+where the repo had 1. The writer splits on the FIRST divider, so the split is
+still correct, but the extra ones render as oversized gaps and fail the house
+rule. **The `<br /><br />` vs `<br />\n<br />\n` distinction cannot survive a
+round trip for body text.** Keep the first divider, demote the rest:
+
+```python
+DIV=re.compile(r'<br\s*/?>\s*\n\s*<br\s*/?>\s*\n')
+def keep_first_divider(t):
+    m=DIV.search(t)
+    return t if not m else t[:m.end()] + DIV.sub('<br /><br />', t[m.end():])
+```
+
+**3. A true minus (U+2212) comes back as an ASCII hyphen.** The collector does no
+character normalisation, so this is QB-side. CQ8 lost it on 10 values, CQ10 on
+20. It matters because those columns feed `<mn>@Variable.VAR[X]</mn>`, and an
+ASCII hyphen inside `<mn>` is not a numeric literal — the reader spells the token
+out, which is the "minus 1 period 45" defect from 6.2.CQ2. Restore the repo's
+character wherever a cell differs *only* by the sign glyph:
+
+```python
+if a!=b and a.replace('−','-')==b: dr[i]=a       # a=repo, b=scrape
+```
+
+> **`_collector` lies.** v4.27 still stamps `'hybrid-v4.12'`. You cannot tell the
+> collector version from a scrape — ask the user, and treat the stamp as noise.
+
 ## Gotchas
 - Match by name/slot, never `questionId`.
 - Convert raw `hawkes_qb_*` scrapes; `hawkes_writer_*` files are already Format B.
