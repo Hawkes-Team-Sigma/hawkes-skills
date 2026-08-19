@@ -623,17 +623,29 @@ That error made a first pass report "header missing in 7 of 8" when the true
 answer was 4 of 8 — and it would have sent four questions back for a fix they did
 not need.
 
-### 4c-bis. "The reviewer is reading a different record" — CHECK THE FOLDER FIRST
-### (6.2.CQ2, 2026-08-17; confirmed again on 6.2.CQ7, 2026-08-18)
+### 4c-bis. "The reviewer is reading a different record" — DIFF THE CONTENT
+### (6.2.CQ2, 2026-08-17; confirmed again on 6.2.CQ7, 2026-08-18;
+###  scoped down on 2026-08-19 — `questionId` and `folder` are NOT evidence)
+
+> **`questionId` and `folder` are regenerated on every scrape** (author,
+> 2026-08-19). A scrape of the same question taken twice gives two different
+> UUIDs and may report a different folder. So they identify **nothing**, and a
+> mismatch is **not** a sign of a duplicate record — 6.2.RD1 raised exactly that
+> false alarm. Never conclude "the reviewer is on a different record" from an
+> ID or a folder. Diff the **content**: the stem, the iteration set, the answer
+> texts and the figures. If those match, it is the same question.
+>
+> What the check below is actually for is the *staleness* question — has the
+> live record received the repo's fixes? Answer that by looking for the fixes
+> themselves, not the metadata.
 
 Before treating a review finding as work to do, **diff the scrape against
-`QB-source` and compare `folder`.** Twice now a finding has arrived against a
-defect that was fixed in the repo weeks earlier and never reached the live
-record, because the record under review is a **copy in a different folder**:
+`QB-source`.** Twice now a finding has arrived against a defect that was fixed
+in the repo weeks earlier and never reached the live record:
 
 ```
-QB-source .......  "folder": "BEG 4e Chapter 6"        <- what the repo tracks
-the scrape ......  "folder": "BEG 4e New Chapter 6"    <- what the SME opened
+QB-source .......  the fix is present        <- what the repo tracks
+the scrape ......  the fix is absent         <- what the SME opened
 ```
 
 On 6.2.CQ7 that accounted for **three of the four open SVG findings** — the axis
@@ -653,9 +665,12 @@ python - <<'EOF'
 import json,glob
 scr=json.load(open(glob.glob('*.json')[0]))          # the scrape
 rep=json.load(open('QB-source/BEG4/json writer/Chapter 6/<NAME>.json'))
-print('folder  scrape:',scr['folder'],'| repo:',rep['folder'])
-print('figures identical:', [r[-1] for r in scr['variables'][0]['set']]
-                         == [r[-1] for r in rep['variables'][0]['set']])
+# NOT questionId, NOT folder -- both are regenerated on every scrape.
+print('same question:', scr['steps'][0]['questionStatement'][:80]
+                     == rep['steps'][0]['questionStatement'][:80])
+print('same data    :', scr['variables'][0]['set'] == rep['variables'][0]['set'])
+print('figures same :', [r[-1] for r in scr['variables'][0]['set']]
+                     == [r[-1] for r in rep['variables'][0]['set']])
 EOF
 ```
 
