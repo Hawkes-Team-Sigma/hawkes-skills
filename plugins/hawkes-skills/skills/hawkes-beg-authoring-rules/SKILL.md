@@ -501,8 +501,9 @@ either. All WARNING; counts across 736 question files.
 | `<div>` with no `<br />&nbsp;` lead | §11c-ii spacing before a panel | 1204 / 360 |
 | `<p>` on the line before a `<div>` | write it untagged; the `<br />&nbsp;` is the spacing | 119 / 37 |
 | single `<br />` between paragraphs | two `<br />` separate paragraphs | 174 / 44 |
-| GEE list punctuation | `<ol><li>`, semicolons, final period | 125 / 125 |
-| Technology Instructions list punctuation | same rule, now checked in tech cards too (SME 2026-08-14) | — |
+| GEE list punctuation | `<ol><li>`, semicolons, final period — **§5a.4**, supersedes the "remove the terminal period" finding | 125 / 125 |
+| Technology Instructions list punctuation | same rule, now checked in tech cards too (SME 2026-08-14). Also check **variable cells** — §5a.5 | — |
+| units: full form vs abbreviated | full-form units are **plain text**, abbreviated units go through `\unitapplication\unit{}`. One shared expression cannot be built for some iterations and plain for others, so a mixed column follows its **majority** form and the minority is converted (author ruling, 2026-08-19) | — |
 | `<br />&nbsp;` on a non-GEE header | **only** the GEE header takes it; the check ran one direction and let the reverse through | — |
 | highlight announcement before `</table>` | it goes **after** the table as of 2026-08-14 (§4a) | — |
 | `<mark>` in an already-yellow cell | withdrawn 2026-08-14 — the background and the sentence both carry it | — |
@@ -738,6 +739,77 @@ safer. `Small` 100×30, `Medium` 200×60, `Large` 300×90.
 - `SEP = "<br />\n<br />\n"` — Header/Body divider (use once per tutor field).
 - `BR  = "<br />\n"` — keep-together break (hold graph/table inside the Header).
 - `SEP_PARA = "<br /><br />"` — paragraph break, never a divider.
+
+**This list is complete and it is not negotiable — do not "normalise" SEP_PARA.**
+`hawkes-qb-authoring/SKILL.md` used to say bodies "must separate paragraphs with
+`<br />\n<br />\n`, NOT `<br /><br />`", which reads as though every break should
+be a divider. Corrected there on 2026-08-19, but only after a sweep rewrote 726
+fields across Chapters 3–6 on the strength of it. The failure mode is quiet:
+`<br />\n<br />\n` and `<br /><br />` render identically in the body, so nothing
+looks wrong until a promoted break lands *above* the intended divider and moves
+the split point — at which point the figure drops out of the Header and
+`validate_format_b.py` reports *the graph/table must be IN the Header*.
+
+The only real defect in this family is **a tutor field with no `SEP` at all**
+(the Header saves blank, silently). When fixing one, do not insert at the first
+paragraph break — in a Header that restates the givens and then shows the
+figure, that break is intra-Header spacing and the divider belongs after the
+figure. Insert, then re-run the validator and confirm the Header still carries
+the graph or table.
+
+### 5a. SETTLED — stop re-litigating these five
+### (consolidated 2026-08-19 after the Ch 3–6 sweep re-opened all of them)
+
+Each of these was already decided and written down somewhere. Each was still
+re-argued from scratch, because the decision lived in one file and a looser
+restatement lived in another. Where a rule below cites a date, that date wins.
+
+**1. A dotted name and a run-together name are two different findings.**
+Elite files them separately and they have different fixes. Collapsing them is
+the single most repeated mistake in this area.
+
+| | example | what the voice does | fix |
+|---|---|---|---|
+| **run-together** | `poissoncdf`, `normalcdf`, `invNorm` | segments on the word it knows and drops the rest — "Poisson" | **split the identifier**: `<mi>poisson</mi><mi>cdf</mi>`. Rendering-neutral (adjacent multi-char `<mi>` carry no lspace). Split before `pdf`/`cdf`/`dist`/`Norm` — never mid-word. The Expression Builder carries this fine. |
+| **dotted** | `NORM.S.DIST`, `CDF.BINOM`, `lower.tail` | says "period" | **spoken twin** — `aria-hidden` visible half + `sr-only` half. The Builder **cannot** carry it. |
+
+Measured against speech-rule-engine 4.1.4, both rule sets, every variant —
+`<mi>NORM</mi><mo>.</mo><mi>S</mi>`, merged `<mi>NORM.S.DIST</mi>`, and
+`<mtext>NORM.S.DIST</mtext>` all say "period". `intent=` is not implemented.
+Re-measure before claiming otherwise; the harness is `npm i speech-rule-engine`
+then `sre.toSpeech(mathml)`.
+
+**2. Twins go in tutor fields. Student-facing copy uses the Expression Builder.**
+`hint` / `solution` / `explainError` / `stepByStep` do not print and do not reach
+Word export, so a hidden/spoken pair is safe. In `questionStatement`,
+`questionTemplate`, `questionHeader` or answer-choice `text`, Word drops the CSS
+and the `sr-only` half renders as **visible duplicate text** — "invNorminv Norm".
+Put the function name through the Builder there instead; it is CSS-free, the
+glyphs do not change, and for a run-together name the split *is* the fix.
+
+**3. Never put a per-iteration VALUE in a spoken twin.** A twin that spells the
+arguments needs `@Variable` refs in its text, which trips the *NUMERIC column
+used raw* house rule. Twin the **function name only** and leave the arguments in
+the Builder — SRE speaks them correctly from the MathML.
+
+**4. List punctuation: semicolons, final period. (SME 2026-08-14.)**
+`<ol><li>`, every item ends `;`, the last ends `.`. Applies to GEE lists **and**
+Technology Instruction cards. This SUPERSEDES the 2026-08-12 "a stranded
+terminal period is announced as dot, remove it" finding, and it supersedes
+`fix_a11y_5_3_TB7-10.py` finding **F3**, whose write path is now guarded — it
+would strip 541 correct final periods. Use
+`sweep_apply_2026-08-19.py --pass li`.
+
+**5. Lists and figures also live in VARIABLE CELLS.** Any pass that walks only
+step and answer fields silently misses them. The Chapter 10 Elite questions bake
+the entire technology card into a per-iteration variable column — 204 of 218
+outstanding list violations were there. Walk `variables[].set[][]` too.
+
+**Bonus, same class:** the highlighted-table announcement goes **after**
+`</table>` (§4a, 2026-08-14). Keep the `<style>` block and the announcement in
+the **same** variable cell and move that one ref after the table — splitting them
+into two columns breaks the validator's style↔announcement pairing and reports
+as `highlight-announce` regressions even though the render is correct.
 
 ### 5b. Expression spacing — solutions must breathe  (author, 2026-08-05;
 ### spacing around `<div>` corrected by QB editors, 2026-08-11)

@@ -219,11 +219,44 @@ never use them.
 
 ## Paragraph separator (critical, silent failure)
 
-Hint / Solution / GEE bodies must separate paragraphs with `<br />\n<br />\n`
-(with literal `\n`), NOT `<br /><br />`. The writer splits on a regex that
-expects `\n`: the first paragraph becomes the **Header**, the rest becomes
-**Content**. Without the `\n`, the saved question's Header is blank and there's
-no error to tell you why.
+> **CORRECTED 2026-08-19.** This section used to read "Hint / Solution / GEE
+> bodies must separate paragraphs with `<br />\n<br />\n`, NOT `<br /><br />`."
+> Read literally that promotes **every** paragraph break into a Header/Body
+> divider. It cost a 726-field rewrite across four chapters before the
+> contradiction with `references/HAWKES_TUTOR_RULES.md` was spotted. The three
+> tokens below are the rule; there is only ever **one** divider per field.
+
+There are three break tokens and they are not interchangeable:
+
+| token | markup | role |
+|---|---|---|
+| `SEP` | `<br />\n<br />\n` | the Header/Body divider — **exactly once** per tutor field |
+| `SEP_PARA` | `<br /><br />` | an ordinary paragraph break in the body — **never** a divider |
+| `BR` | `<br />\n` | keep-together break, holds a graph or table inside the Header |
+
+The writer splits on the **first** `SEP` (the regex needs the literal `\n`):
+everything before it becomes the **Header**, the rest becomes **Content**.
+
+So there are two distinct defects, and only the first is a defect:
+
+- **A tutor field with no `SEP` at all** — the Header saves blank and nothing
+  reports it. This is the real bug. Measured at 69 fields in 22 files in
+  BEG4 as of 2026-08-19.
+- **`SEP_PARA` in the body** — correct, and must be left alone. Converting it
+  to `SEP` renders identically in HTML but violates the token convention, and
+  if the promoted break sits *above* the intended divider it moves the split
+  point and pushes the figure or data table out of the Header. The validator
+  catches that one as `the graph/table must be IN the Header`.
+
+**Placement, when a field genuinely has no divider.** Do not simply insert at
+the first paragraph break — in a Header that restates the givens and then shows
+the figure, the first break is intra-Header spacing. The divider belongs
+*after* the figure. Insert, then run `validate_format_b.py` and confirm the
+Header still carries the graph/table.
+
+**Around a `<div>` panel** the spacing is `<br />&nbsp;` in front of the opening
+tag and a single `<br />` after the closing tag (§5b) — a double `<br />` before
+a `<div>` is neither a divider nor a paragraph break, it is a two-line gap.
 
 ## Expression conventions
 
