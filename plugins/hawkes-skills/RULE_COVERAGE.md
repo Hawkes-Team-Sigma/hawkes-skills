@@ -36,14 +36,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
 | `answer-order-lock` | NONE | 0/0 | 13 | 3 |
-| `dotted-names` | WARN | 0/1 | — | 4 |
+| `dotted-names` | WARN | 0/1 | — | 5 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
 | `highlight-announce` | WARN | 0/7 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/1 | — | 3 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `show-prev-step` | WARN | 0/1 | 15 | 1 |
-| `source-small` | WARN | 0/1 | — | 1 |
+| `source-small` | WARN | 0/1 | — | 2 |
 | `tutor-header-complete` | WARN | 0/1 | — | 1 |
 | `units-form` | WARN | 0/2 | 7 | 3 |
 | `aria-label-retired` | ERROR | 2/6 | 0, 7, 8 | 5 |

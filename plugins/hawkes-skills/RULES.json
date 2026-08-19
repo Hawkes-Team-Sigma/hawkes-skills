@@ -223,6 +223,7 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
@@ -361,6 +362,7 @@
   "warn_checks": 1,
   "reviewer_items": [],
   "documented_in": [
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-qb-authoring/references/ANATOMY.md"
   ]
  },

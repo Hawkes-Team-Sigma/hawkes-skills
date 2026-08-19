@@ -25,45 +25,78 @@ must:
    (QB editors, 2026-08-05). Both read naturally, which is exactly why the wrong
    one slips through review — the house form is fixed.
 
-1a. **The Header must be SELF-SUFFICIENT — on the tutor screen the student can
-   no longer see the question** (author ruling, 2026-08-19). That is the whole
-   reason the question information is repeated in the Header at all.
-
-   So the Header **may paraphrase** — it may not **lose** anything. Everything
-   the student needs to follow the tutor without the question in front of them
-   has to be there:
-
-   - the scenario (what was measured, on whom, in what study)
-   - every given value the question states
-   - the figure or data table
-   - what was asked
-
-   **The test is informational completeness, not a verbatim copy.** Rewording
-   is fine and often better; dropping is not.
+1a. **THE HEADER SHAPE IS FIXED — paraphrase the QUESTION only, then the full
+   question statement VERBATIM** (author ruling, 2026-08-19).
 
    ```
-   PASSES  6.3.CQ3 — reworded ("Recall that systolic blood pressure is
-           approximately normally distributed with a mean of … and a standard
-           deviation of …") and kept the mean, SD, interval and figure.
-
-   FAILS   6.2.RD1 — "You were asked to find about what percentage of
-           professionals took longer than 30 minutes … given that the time …"
-           Numbers survived; the entire MIT / ChatGPT / writing-task scenario
-           did not. A student on the tutor screen has no idea what was measured.
-           (It also used the banned connector — see §1.)
+   You were asked to <paraphrase of the QUESTION only>.<br /><br />
+   <the SETUP, copied as is — scenario, givens, figure — but NOT the ask>
+   <br />\n<br />\n                                  <- the ONE divider (§5)
+   <body>
    ```
 
-   The reviewer's response to that failure was to replace the paraphrase
-   wholesale with `"You were asked to solve the following problem."` + the stem
-   verbatim. That is *one* way to be complete, and it spread to 32 questions
-   without ever being written down — but it is not required, and **the generic
-   opener stays banned** by §1: the paraphrase must still name the actual
-   question.
+   Two parts, and **nothing invented**:
 
-   `validate_format_b.py` enforces this by checking that every `@Expression[n]`
-   and `@Variable` ref the stem states also appears in the Header. Measured
-   2026-08-19: **15 of 54** Chapter 6 headers were missing at least one — among
-   them 6.5.CQ4 (missing μ and σ) and 6.2.CQ1 elite (missing both z-scores).
+   1. **The paraphrase covers the QUESTION only** — the task, what the student
+      was asked to find. It does NOT re-describe the scenario or restate the
+      givens. §1 still governs its wording: name the actual question, use
+      `for the following`, never the banned generic opener.
+   2. **The SETUP, copied from the question as is.** Where it comes from
+      depends on the shape:
+      - **multi-step** — the setup is `questionHeader`. Copy that. Do **not**
+        append the step's `questionStatement`: for a multi-step question that
+        field holds only the ask.
+      - **single-step** — setup and ask share `questionStatement`. Copy it
+        minus its final asking sentence.
+
+   **The ask appears ONCE, in the paraphrase.** Repeating it below is the
+   defect this shape exists to prevent — the rendered GEE on 6.3.CQ3 read
+   *"You were asked to find the probability that systolic blood pressure is
+   between 119 and 131 mmHg"* and then, four lines later, *"Find the
+   probability that systolic blood pressure is between 119 and 131 mmHg."*
+
+   **Why the shape is prescriptive.** On the tutor screen the student can no
+   longer see the question — that is the whole reason it is repeated here. A
+   *hand-written* restatement kept losing things and nothing caught it: 6.2.RD1
+   dropped the entire MIT / ChatGPT / writing-task scenario and kept only the
+   numbers; 6.5.CQ4 stopped before the student's quoted work, so the tutor asked
+   the student to identify an error they could not see. Copying the statement
+   verbatim removes the judgement call, and with it the failure mode.
+
+   Do not "improve" the statement while copying it. If the statement is wrong,
+   fix the statement — the header is a copy, not an edit.
+
+   **Four things do NOT travel with the copy.** Each belongs to the question
+   statement only and is a separate rule already:
+
+   | | why |
+   |---|---|
+   | the `Source:` citation | belongs to the statement (ships as `<small><em>`, `<small>`, or bare `<em>` — all three exist in the bank) |
+   | the Copy Data button | §4, banned in a tutor field |
+   | the rounding instruction | rule 6 — when `metadata.DecimalAccuracy` changes the stale copy contradicts the stem |
+   | a divider-shaped `<br />\n<br />\n` inside the copied text | it becomes a SECOND divider (§5) and truncates the Header there |
+
+   That last one is the quiet one. 6.4.CQ2's `questionHeader` contains such a
+   break; pasted in, it cut every Header at that point and the run reported
+   success. Demote breaks inside copied text to `SEP_PARA`.
+
+   **When the ask cannot be separated, STOP and report.** In a single-step
+   question the setup sometimes sits *between* the last full stop and the
+   question mark — a figure, a data table, or a variable holding a whole
+   sentence. Cutting at the sentence boundary deletes that setup along with the
+   ask. `fix_tutor_headers_2026-08-19.py` refuses those and names them rather
+   than guessing; 7 of 54 Chapter 6 files landed there, including 6.2.RD1 whose
+   figure and "Suppose a manager…" variable both sit in that span.
+
+   Splitting on sentences is also why the naive versions failed: `@Variable.VAR[N]`
+   contains a period, and `</var>` contains a `>`. Mask every `@ref` **and**
+   every HTML tag before looking for a sentence boundary, or the cut lands
+   mid-reference (`professionals who @Variable.`) or mid-word (`interprets this
+   z` — losing `-score?`).
+
+   Measured 2026-08-19 before the rule was applied: **15 of 54** Chapter 6
+   headers were missing at least one given the question states, among them
+   6.5.CQ4 (μ and σ) and 6.2.CQ1 elite (both z-scores).
 2. **End the `"You were asked to …"` line with `<br /><br />`** — two breaks, no
    newline between them, so it is a paragraph break and not a second divider
    (§5). One `<br />` runs the restatement straight on from the prompt and the
