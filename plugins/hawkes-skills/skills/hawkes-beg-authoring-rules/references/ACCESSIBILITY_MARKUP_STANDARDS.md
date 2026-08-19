@@ -537,6 +537,26 @@ and no position, and the indentation is inconsistent with the rest of the bank.
 This applies to the FR GEE's "You may have made a mistake in one of the
 following:" list as well -- that one is already a `<ul>`; keep it that way.
 
+**Punctuation (SME 2026-08-14).** Every item ends with a **semicolon**; the last
+item ends with a **period**. This holds for GEE lists and for Technology
+Instruction cards alike. It SUPERSEDES the 2026-08-12 reading that a terminal
+period is "stranded" and should be deleted -- and it supersedes finding F3 in
+`QB-source/fix_a11y_5_3_TB7-10.py`, whose write path is now guarded because
+running it strips 541 correct final periods across the bank.
+
+```html
+<ol>
+ <li>Press 2nd then VARS to open DISTR and select @Expression[14];</li>
+ <li>Enter @Variable.VAR[P] for the area to the right of z;</li>
+ <li>Press ENTER: @Expression[12].</li>
+</ol>
+```
+
+**Lists also live in VARIABLE CELLS.** A per-iteration technology card is often
+baked whole into a variable column, so a pass that walks only step and answer
+fields misses it -- 204 of 218 outstanding violations were there when this was
+last measured. Walk `variables[].set[][]` too.
+
 ---
 
 ## 3. Single-character variables go in `<var>`
@@ -615,13 +635,34 @@ Affected names are every run-together TI function: `poissoncdf`, `poissonpdf`,
 
 **Fix:** route the whole command through the **Expression Builder** so the
 `mathml` carries the spoken form, exactly as §1a requires for any other
-mathematical string. Do **not** reach for `aria-label` instead -- QB does store it
+mathematical string. Concretely, the Builder fix is to **split the identifier
+into two adjacent tokens** -- `<mi>poisson</mi><mi>cdf</mi>`, not
+`<mi>poissoncdf</mi>`. Adjacent multi-character `<mi>` carry no lspace, so the
+rendering is byte-identical and only the speech string changes. Split before the
+trailing `pdf` / `cdf` / `dist` / `Norm`, never mid-word (`poissond|ist` speaks
+"poissond ist"). Do **not** reach for `aria-label` instead -- QB does store it
 (§1a), but a hand-written label is the route Elite tested on 5.2.CQ9 and rejected
 on 2026-08-06 in favour of the Builder, whose speech string is generated rather
 than typed. Where
 a function name must remain literal text in a `<code>` element, give the full
 term in the surrounding prose on first use ("the Poisson CDF, `poissoncdf(`")
 so the expansion is heard at least once.
+
+> **This section covers RUN-TOGETHER names only. A DOTTED name is a different
+> finding with a different fix.** `NORM.S.DIST`, `CDF.BINOM`, `lower.tail` are
+> voiced "period", and the Builder cannot change that: measured against
+> speech-rule-engine 4.1.4 in both rule sets, the split form
+> `<mi>NORM</mi><mo>.</mo><mi>S</mi>`, the merged `<mi>NORM.S.DIST</mi>` and
+> `<mtext>NORM.S.DIST</mtext>` all say "period", and `intent=` is ignored. Those
+> take the §1a spoken twin (`aria-hidden` visible half + `sr-only` half) and
+> **only in a tutor field** -- in student-facing copy Word export drops the CSS
+> and the hidden half renders as visible duplicate text. Elite files the two as
+> separate findings; collapsing them is the most repeated mistake in this area.
+>
+> **Never put a per-iteration VALUE in a spoken twin.** Spelling the arguments
+> needs `@Variable` refs in the twin's text, which trips the *NUMERIC column used
+> raw* house rule. Twin the function NAME only and leave the arguments in the
+> Builder, where SRE speaks them correctly from the MathML.
 
 > **Known debt:** `hawkes-qb-method-blocks/references/ff_snapshot.json` ships
 > `<code>poissoncdf(</code>` and `<code>normalcdf(</code>` bare in the Function

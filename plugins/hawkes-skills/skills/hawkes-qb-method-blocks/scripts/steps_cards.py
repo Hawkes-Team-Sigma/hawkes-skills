@@ -2,6 +2,7 @@
 (derived from the Function Finder's documented method for each tool, including the
 extra 1- step where the tool has no direct tail) are written with THIS problem's
 values already in them - no generic example + 'for this problem' line."""
+import re
 import method_blocks as mb   # sibling module in this scripts/ folder
 import a11y                  # screen-reader labelling (3.1.CQ6 review, Aug 2026)
 
@@ -64,10 +65,27 @@ STEP = {
  },
 }
 
+def _li_punctuation(steps):
+    """Semicolon on every item, period on the last (SME 2026-08-14).
+
+    The rule was documented in SKILL.md but never enforced here, which is how
+    5.3.TB7-10/11-12/13-14/15-16 shipped 98 unpunctuated items. Punctuating at
+    generation time means a new card cannot get it wrong. A trailing menu
+    ellipsis is dropped -- "Function&hellip;;" reads badly.
+    """
+    out = []
+    for i, s in enumerate(steps):
+        s = re.sub(r'(?:&hellip;|…)\s*$', '', s.rstrip()).rstrip()
+        s = s[:-1] if s.endswith(('.', ';')) else s
+        out.append(s + ('.' if i == len(steps) - 1 else ';'))
+    return out
+
+
 def _stepcard(key, tail, refs):
     # label_prose() catches the menu separators and cell ranges living in the
     # step prose (outside _c); it never nests a label inside an existing one.
     steps = [a11y.label_prose(s).format(**refs) for s in STEP[tail][key]]
+    steps = _li_punctuation(steps)
     ol = "".join("<li>%s</li>" % s for s in steps)
     return ('<div style="border:1px solid #e1e4e8;border-radius:8px;margin:6px 0;overflow:hidden">'
             '<div style="background:%s;color:#fff;font-weight:600;padding:7px 12px">%s</div>'
