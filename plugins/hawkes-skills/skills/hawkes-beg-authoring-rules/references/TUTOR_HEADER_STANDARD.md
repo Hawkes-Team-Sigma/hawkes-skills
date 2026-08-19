@@ -103,6 +103,19 @@ must:
    two read as a single paragraph. (SME, 6.2.CQ7, 2026-08-18; the same note had
    already been applied by hand on 6.2.CQ2.)
 
+   It is visible in the preview, not just the markup — spotted again on
+   2026-08-19 in the 6.1.CQ2 hint, where *"A cardiologist is comparing three
+   medications…"* sat directly under the paraphrase with no blank line. 15
+   fields across 6.1.CQ2, CQ3, CQ4, CQ5 and RD2. A rebuilt header gets this free
+   from the `SEP_PARA` join; those five were the ones `fix_tutor_headers`
+   had refused, so they still carried the author's single break.
+
+   **Counting it needs care.** The obvious detector —
+   `You were asked to .*?[.?]` then `<br />` — stops at the period inside
+   `@Variable.VAR[A]` and reports 41 files instead of 5. Anchor on the FIRST
+   `<br` after the paraphrase, or mask the `@refs` first. Every regex in this
+   file that reasons about sentence ends has hit the same trap.
+
    This is **not** in tension with point 5 below. Point 5 governs the break that
    sits immediately in front of a `<table>`; this one governs the break after the
    `"You were asked"` sentence. When a table follows directly, the sentence still
