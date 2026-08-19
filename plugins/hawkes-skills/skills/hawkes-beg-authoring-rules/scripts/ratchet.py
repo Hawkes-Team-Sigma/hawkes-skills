@@ -152,7 +152,13 @@ def main():
             print(f"  {n:38} {dict(c)}")
 
     if args.update:
-        merged = {}
+        # Start from the EXISTING baseline and update only what we just scanned.
+        # This used to build `merged` from `current` alone, which silently
+        # dropped every file outside --root: banking one chapter at a time
+        # erased all the others, and the last (empty) directory left a baseline
+        # of 0 entries. Found 2026-08-19 while adding Ch 1/3/4/10 and the
+        # threads, which had never been baselined at all.
+        merged = dict(base)
         for name, counts in current.items():
             was = base.get(name, {})
             # bank improvements, never raise a recorded figure
@@ -160,7 +166,8 @@ def main():
                             for k, v in counts.items()}
         json.dump(merged, open(args.baseline, "w", encoding="utf-8"),
                   indent=1, sort_keys=True)
-        print(f"\nbaseline written: {args.baseline} ({len(merged)} files)")
+        print(f"\nbaseline written: {args.baseline} "
+              f"({len(current)} scanned, {len(merged)} recorded in total)")
         return 0
 
     print("\nOK — nothing got worse." if ok else "\nFAILED — see above.")
