@@ -1,0 +1,400 @@
+[
+ {
+  "id": "tutor-header-wording",
+  "statement": "Tutor header opens 'You were asked to' and names the ACTUAL question",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "8"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "tutor-header-divider",
+  "statement": "Every tutor field carries exactly ONE Header/Body divider",
+  "enforced": "ERROR",
+  "error_checks": 3,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "9"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md"
+  ]
+ },
+ {
+  "id": "sep-para",
+  "statement": "SEP_PARA (<br /><br />) is a paragraph break, never a divider",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md"
+  ]
+ },
+ {
+  "id": "gee-header-nbsp",
+  "statement": "GEE header ends with <br />&nbsp; before the divider",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 2,
+  "reviewer_items": [
+   "9"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md"
+  ]
+ },
+ {
+  "id": "list-markup",
+  "statement": "Lists use <ol>/<ul>, never &bull; or <br />-separated lines",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "16"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "list-punctuation",
+  "statement": "List items end ';', the last ends '.' (SME 2026-08-14)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "12a"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "table-caption",
+  "statement": "Data table has a <caption>; summary never duplicates it",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "13",
+   "14"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "table-width",
+  "statement": "Data table has no fixed width",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "copy-data",
+  "statement": "Copy Data button: required, right-aligned, question statement only",
+  "enforced": "ERROR",
+  "error_checks": 3,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "17"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "highlight-announce",
+  "statement": "Highlighted lookup cell announced in real text AFTER </table>",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 7,
+  "reviewer_items": [
+   "12"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "expression-builder",
+  "statement": "Every mathematical string goes through the Expression Builder",
+  "enforced": "ERROR",
+  "error_checks": 4,
+  "warn_checks": 10,
+  "reviewer_items": [
+   "18a",
+   "18"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "var-tag",
+  "statement": "Single-character variables are <var>, never <em>",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 3,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "dotted-names",
+  "statement": "Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "runtogether-names",
+  "statement": "Run-together names split before pdf/cdf/dist/Norm",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "12b"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "aria-label-retired",
+  "statement": "No aria-label in content — retired 2026-08-13",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 6,
+  "reviewer_items": [
+   "0",
+   "7",
+   "8"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "sronly-twin",
+  "statement": "Hidden glyph carries an sr-only spoken twin",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 2,
+  "reviewer_items": [
+   "1",
+   "7",
+   "8",
+   "15"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "textbox-size",
+  "statement": "FR steps set metadata.TextBoxSize, never Auto",
+  "enforced": "ERROR",
+  "error_checks": 3,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "12"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md"
+  ]
+ },
+ {
+  "id": "technology-link",
+  "statement": "Technology sentence: linked in the hint, plain in the Solution",
+  "enforced": "ERROR",
+  "error_checks": 3,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "negative-braces",
+  "statement": "A negative number is one braced token, {-1.45}",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "units-form",
+  "statement": "Full-form units plain text; abbreviated units via \\unit{}",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 2,
+  "reviewer_items": [
+   "7"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "div-spacing",
+  "statement": "<br />&nbsp; before a panel <div>, single <br /> after",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 5,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "source-small",
+  "statement": "Source citation wrapped in <small>",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-authoring/references/ANATOMY.md"
+  ]
+ },
+ {
+  "id": "decimal-accuracy",
+  "statement": "Stated rounding matches metadata.DecimalAccuracy",
+  "enforced": "ERROR",
+  "error_checks": 3,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "answer-order-lock",
+  "statement": "Answer order locked when several boxes form one answer",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "13"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md"
+  ]
+ },
+ {
+  "id": "show-prev-step",
+  "statement": "ShowPreviousStepAnswer true when a part reuses an earlier answer",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "15"
+  ],
+  "documented_in": [
+   "hawkes-qb-authoring/references/ANATOMY.md"
+  ]
+ }
+]

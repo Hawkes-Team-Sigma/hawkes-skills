@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""
+THE RULE REGISTRY — one place that answers "is this rule actually enforced?"
+
+Why this exists. Rules were being missed for six distinct reasons, all of them
+invisible without this report:
+
+  1. the same rule written in two skills with different wording, so whoever read
+     the looser one authored to the wrong standard (the SEP / SEP_PARA case:
+     726 fields rewritten before the contradiction surfaced);
+  2. documented but not enforced in the GENERATOR that emits the content
+     (list punctuation shipped 98 wrong items from a generator whose own
+     SKILL.md carried the rule);
+  3. enforced only as a WARNING — "a warning that never blocks anything is a log
+     line, not a rule";
+  4. the gate not actually running (the ratchet baseline covered 102 of 445
+     files, and `--update` silently dropped everything outside its --root);
+  5. superseded tooling left runnable (F3 would strip 541 correct periods);
+  6. a rule that lives only in a reviewer's email and no document at all
+     (the "You were asked to solve the following problem." tutor header, present
+     in 32 questions and zero specs).
+
+The registry cannot fix (6) by itself, but it makes (1)-(5) visible in one
+table, and it gives a rule with no check a permanent, named home so nobody
+assumes coverage that does not exist.
+
+WHAT IT READS  (all three, so drift between them is the headline output)
+  authoring   hawkes-beg-authoring-rules/SKILL.md + references/
+              hawkes-qb-authoring/SKILL.md + references/
+  enforcement hawkes-beg-authoring-rules/scripts/validate_format_b.py
+  review      qb-question-review/reference/review_rubric.md
+
+WHAT IT WRITES
+  RULES.json         machine-readable registry
+  RULE_COVERAGE.md   the human report: gaps first
+
+USAGE
+  python rule_registry.py                 # rebuild both, print the summary
+  python rule_registry.py --check         # exit 1 if a NEW unenforced rule appeared
+"""
+import re, json, os, sys, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SKILLS = os.path.join(HERE, "skills")
+VALIDATOR = os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/validate_format_b.py")
+RUBRIC = os.path.join(SKILLS, "qb-question-review/reference/review_rubric.md")
+AUTHOR_DOCS = [
+    "hawkes-beg-authoring-rules/SKILL.md",
+    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+    "hawkes-qb-authoring/SKILL.md",
+    "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
+    "hawkes-qb-authoring/references/ANATOMY.md",
+    "hawkes-qb-method-blocks/SKILL.md",
+]
+
+# Topics we care about tracking end to end. Each is matched against all three
+# sources by keyword; a topic missing from any column is the finding.
+TOPICS = [
+    ("tutor-header-wording",  "Tutor header opens 'You were asked to' and names the ACTUAL question",
+     ["you were asked to", "generic tutor restatement", "restate the actual"]),
+    ("tutor-header-divider",  "Every tutor field carries exactly ONE Header/Body divider",
+     ["header/body divider", "no header/body divider", "divider"]),
+    ("sep-para",              "SEP_PARA (<br /><br />) is a paragraph break, never a divider",
+     ["sep_para", "paragraph break"]),
+    ("gee-header-nbsp",       "GEE header ends with <br />&nbsp; before the divider",
+     ["gee header", "&nbsp; before the divider"]),
+    ("list-markup",           "Lists use <ol>/<ul>, never &bull; or <br />-separated lines",
+     ["hand-built bullet", "&bull;", "list markup"]),
+    ("list-punctuation",      "List items end ';', the last ends '.' (SME 2026-08-14)",
+     ["list punctuation", "items end", "semicolon"]),
+    ("table-caption",         "Data table has a <caption>; summary never duplicates it",
+     ["<caption>", "caption", "summary duplicates"]),
+    ("table-width",           "Data table has no fixed width",
+     ["fixed width", "width:"]),
+    ("copy-data",             "Copy Data button: required, right-aligned, question statement only",
+     ["copy data"]),
+    ("highlight-announce",    "Highlighted lookup cell announced in real text AFTER </table>",
+     ["highlight announcement", "highlighted", "announce"]),
+    ("expression-builder",    "Every mathematical string goes through the Expression Builder",
+     ["expression builder", "as plain text", "raw number"]),
+    ("var-tag",               "Single-character variables are <var>, never <em>",
+     ["single character", "<var>", "carries no tag"]),
+    ("dotted-names",          "Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only",
+     ["dotted", "norm.s.dist", "period"]),
+    ("runtogether-names",     "Run-together names split before pdf/cdf/dist/Norm",
+     ["run-together", "split before", "poissoncdf"]),
+    ("aria-label-retired",    "No aria-label in content — retired 2026-08-13",
+     ["aria-label"]),
+    ("sronly-twin",           "Hidden glyph carries an sr-only spoken twin",
+     ["sr-only", "spoken twin", "aria-hidden"]),
+    ("textbox-size",          "FR steps set metadata.TextBoxSize, never Auto",
+     ["textboxsize", "text box size"]),
+    ("technology-link",       "Technology sentence: linked in the hint, plain in the Solution",
+     ["technology link", "technology sentence"]),
+    ("negative-braces",       "A negative number is one braced token, {-1.45}",
+     ["negative", "braced", "{-"]),
+    ("units-form",            "Full-form units plain text; abbreviated units via \\unit{}",
+     ["unitapplication", "\\unit{", "units"]),
+    ("div-spacing",           "<br />&nbsp; before a panel <div>, single <br /> after",
+     ["<div>", "div-spacing", "not preceded by"]),
+    ("source-small",          "Source citation wrapped in <small>",
+     ["source citation", "<small>"]),
+    ("decimal-accuracy",      "Stated rounding matches metadata.DecimalAccuracy",
+     ["decimal places", "decimalaccuracy"]),
+    ("answer-order-lock",     "Answer order locked when several boxes form one answer",
+     ["answer order", "locked"]),
+    ("show-prev-step",        "ShowPreviousStepAnswer true when a part reuses an earlier answer",
+     ["showpreviousstep"]),
+]
+
+
+def read(path):
+    try:
+        return open(path, encoding="utf-8").read()
+    except OSError:
+        return ""
+
+
+def enforced_checks():
+    """(severity, message) for every check the validator can emit."""
+    src = read(VALIDATOR)
+    out = []
+    for sev, kind in (("ERROR", "errors"), ("WARN", "warnings")):
+        for m in re.finditer(r"%s\.append\((.*?)\)\n" % kind, src, re.S):
+            parts = re.findall(r'f?"([^"]*)"', m.group(1)) or \
+                    re.findall(r"f?'([^']*)'", m.group(1))
+            if not parts:
+                continue
+            msg = re.sub(r"\s+", " ", " ".join(parts)).strip()
+            msg = re.sub(r"\{[^}]*\}", "", msg).strip(": ").strip()
+            if msg:
+                out.append((sev, msg))
+    return out
+
+
+def rubric_items():
+    s = read(RUBRIC)
+    items = re.findall(r"^-\s+(\d+[a-z]?)\s+(.+?)(?=\n-\s+\d|\n\n|\Z)", s, re.M | re.S)
+    return [(n, re.sub(r"\s+", " ", t).strip()) for n, t in items]
+
+
+def doc_hits(keywords):
+    hits = []
+    for rel in AUTHOR_DOCS:
+        body = read(os.path.join(SKILLS, rel)).lower()
+        if any(k.lower() in body for k in keywords):
+            hits.append(rel)
+    return hits
+
+
+def build():
+    checks, rubric = enforced_checks(), rubric_items()
+    reg = []
+    for rid, statement, keys in TOPICS:
+        ce = [m for sev, m in checks if sev == "ERROR"
+              and any(k.lower() in m.lower() for k in keys)]
+        cw = [m for sev, m in checks if sev == "WARN"
+              and any(k.lower() in m.lower() for k in keys)]
+        rb = [n for n, t in rubric if any(k.lower() in t.lower() for k in keys)]
+        docs = doc_hits(keys)
+        severity = "ERROR" if ce else ("WARN" if cw else "NONE")
+        reg.append(dict(id=rid, statement=statement, enforced=severity,
+                        error_checks=len(ce), warn_checks=len(cw),
+                        reviewer_items=rb, documented_in=docs))
+    return reg, checks, rubric
+
+
+def report(reg, checks, rubric):
+    L = []
+    A = L.append
+    unenf = [r for r in reg if r["enforced"] == "NONE"]
+    warn_only = [r for r in reg if r["enforced"] == "WARN"]
+    undoc = [r for r in reg if not r["documented_in"]]
+    unrev = [r for r in reg if not r["reviewer_items"]]
+    A("# Rule coverage — generated by `rule_registry.py`\n")
+    A("A rule is only real if something fails when it is broken. This table is "
+      "the answer to *is this rule enforced?* — the gaps are listed first "
+      "because they are the ones that keep coming back from review.\n")
+    A("| | count |")
+    A("|---|---|")
+    A("| tracked rules | %d |" % len(reg))
+    A("| **not enforced at all** (manual review only) | **%d** |" % len(unenf))
+    A("| enforced as a WARNING only (never blocks) | %d |" % len(warn_only))
+    A("| not in any authoring doc | %d |" % len(undoc))
+    A("| not on the reviewer checklist | %d |" % len(unrev))
+    A("| validator checks total | %d ERROR / %d WARN |"
+      % (sum(1 for s, _ in checks if s == "ERROR"),
+         sum(1 for s, _ in checks if s == "WARN")))
+    A("| reviewer checklist items | %d |\n" % len(rubric))
+
+    if unenf:
+        A("## NOT ENFORCED — nothing fails when these break\n")
+        for r in unenf:
+            A("- **%s** — %s  \n  documented in: %s  \n  reviewer: %s"
+              % (r["id"], r["statement"],
+                 ", ".join(r["documented_in"]) or "**nowhere**",
+                 ", ".join(r["reviewer_items"]) or "**not checked**"))
+        A("")
+    if warn_only:
+        A("## WARNING ONLY — ratcheted, but never blocks a save\n")
+        for r in warn_only:
+            A("- **%s** — %s  (%d warn checks)" % (r["id"], r["statement"], r["warn_checks"]))
+        A("")
+    A("## Full registry\n")
+    A("| rule | enforced | checks (E/W) | reviewer | authoring docs |")
+    A("|---|---|---|---|---|")
+    for r in sorted(reg, key=lambda x: (x["enforced"] != "NONE", x["enforced"] != "WARN", x["id"])):
+        A("| `%s` | %s | %d/%d | %s | %d |"
+          % (r["id"], r["enforced"], r["error_checks"], r["warn_checks"],
+             ", ".join(r["reviewer_items"]) or "—", len(r["documented_in"])))
+    return "\n".join(L)
+
+
+if __name__ == "__main__":
+    reg, checks, rubric = build()
+    json.dump(reg, open(os.path.join(HERE, "RULES.json"), "w", encoding="utf-8"),
+              indent=1, ensure_ascii=False)
+    txt = report(reg, checks, rubric)
+    open(os.path.join(HERE, "RULE_COVERAGE.md"), "w", encoding="utf-8").write(txt + "\n")
+    unenf = [r["id"] for r in reg if r["enforced"] == "NONE"]
+    print("tracked %d rules | unenforced: %d | warn-only: %d"
+          % (len(reg), len(unenf), sum(1 for r in reg if r["enforced"] == "WARN")))
+    if unenf:
+        print("  unenforced:", ", ".join(unenf))
+    if "--check" in sys.argv and unenf:
+        sys.exit(1)

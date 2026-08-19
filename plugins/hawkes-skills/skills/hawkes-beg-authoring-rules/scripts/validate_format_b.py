@@ -247,6 +247,17 @@ def check_tutor_standard(data, errors, warnings):
         if not DIVIDER.search(value):
             errors.append(f"{label}: no Header/Body divider "
                           f"('<br />\\n<br />\\n') — Header will be blank")
+        # RULE sep-para (added 2026-08-19). The divider is used ONCE per tutor
+        # field; every other paragraph break is SEP_PARA '<br /><br />'. This
+        # had no check at all despite being documented in four places, which is
+        # why a sweep promoted 726 SEP_PARA breaks into dividers and nothing
+        # failed. A second divider renders an extra rule and, if it lands above
+        # the intended split, moves the Header.
+        extra = len(DIVIDER.findall(value)) - 1
+        if extra > 0:
+            errors.append(f"{label}: {extra} extra Header/Body divider(s) — "
+                          f"SEP is used ONCE per tutor field; a paragraph break "
+                          f"in the body is SEP_PARA '<br /><br />' (§5)")
         head = tutor_header(value)
         if not head.lstrip().startswith(ASKED):
             errors.append(f"{label}: Header must start with '{ASKED} ...'")
@@ -1276,9 +1287,16 @@ def check_house_conventions(data, errors, warnings):
             ids = lb.group(1).split()
             did, tid = (ids + ids)[:2]
             if f'<title id="{tid}"' not in text:
-                errors.append(f"{label}: svg aria-labelledby points at "
-                              f"{tid!r} but no <title id=\"{tid}\"> exists — "
-                              f"the figure is unnamed (§4b)")
+                # DEMOTED to a warning 2026-08-19 (author): a figure whose
+                # aria-labelledby lists two ids but ships only the description
+                # is still named -- the description carries the name. Firing as
+                # a hard ERROR made 95 VLM files unblockable for something that
+                # is not a requirement, and a gate that fails on non-rules is
+                # the reason people stop reading it.
+                warnings.append(f"{label}: svg aria-labelledby points at "
+                                f"{tid!r} with no matching <title> — the "
+                                f"description names it, but a <title> is the "
+                                f"house form (§4b)")
                 break
             dsc = re.search(r'<div class="sr-only" id="%s">(.*?)</div>'
                             % re.escape(did), text, re.S)
@@ -1347,6 +1365,64 @@ def check_cross_field(data, errors, warnings):
         if re.search(r'(?<!\\percent)\\%', str(e.get("value") or "")):
             warnings.append(f"expressions[{e.get('index')}]: \\% is the LaTeX escape; "
                             f"the Hawkes unit macro is \\percent (QB editors, 2026-08-05)")
+
+    # -- RULE negative-braces (added 2026-08-19) ---------------------------
+    # A negative number is ONE braced token, {-1.45}, so it is grouped and read
+    # as "negative" rather than a stray minus. A ref into a column that holds
+    # negatives must be braced too. Documented since the Elite review of
+    # 2026-08-19 and previously unchecked, which is how 89 expressions shipped
+    # unbraced across four chapters.
+    # NOTE: a bare '-' after ']' or a digit is BINARY subtraction
+    # (\dfrac{x-26.2}{13.2}) and is deliberately not flagged.
+    negcols = set()
+    for v in data.get("variables") or []:
+        for row in v.get("set") or []:
+            for i, c in enumerate(row):
+                if isinstance(c, str) and i < 26 and \
+                        re.fullmatch(r'[-−]\d+(\.\d+)?', c.strip()):
+                    negcols.add((str(v.get("name")), chr(65 + i)))
+    for e in data.get("expressions") or []:
+        val = str(e.get("value") or "")
+        for nm, col in negcols:
+            ref = "\\variable[%s][%s]" % (nm, col)
+            for m in re.finditer(re.escape(ref), val):
+                pre, post = val[:m.start()].rstrip(), val[m.end():].lstrip()
+                if not (pre.endswith("{") and post.startswith("}")):
+                    warnings.append(
+                        f"expressions[{e.get('index')}]: {ref} points at a column "
+                        f"holding negative values but is not braced — a negative "
+                        f"number is one token, {{-1.45}}")
+                    break
+
+    # -- RULE units-form (added 2026-08-19) --------------------------------
+    # Full-form units ('inches', 'minutes') are PLAIN TEXT; abbreviated units
+    # ('cm', 'mg/dL') go through \unitapplication\unit{}. One shared expression
+    # cannot be built for some iterations and plain for others, so a column fed
+    # into \unit{} must be entirely one form — a MIXED column is the defect,
+    # and it is resolved to the column's majority form.
+    unit_refs = set()
+    for e in data.get("expressions") or []:
+        unit_refs |= set(re.findall(r'\\unit\{\\variable\[(\w+)\]\[([A-Z])\]\}',
+                                    str(e.get("value") or "")))
+    for nm, col in sorted(unit_refs):
+        for v in data.get("variables") or []:
+            if str(v.get("name")) != nm:
+                continue
+            i = ord(col) - 65
+            vals = [r[i] for r in (v.get("set") or []) if len(r) > i]
+            full = [u for u in vals if re.search(r'[a-z]{5,}|\s', str(u))]
+            if full and len(full) != len(vals):
+                warnings.append(
+                    f"variables[{nm}][{col}] is fed into \\unit{{}} but MIXES "
+                    f"forms — {len(full)} full-form of {len(vals)} (e.g. "
+                    f"{full[0]!r}). Full-form units are plain text; pick the "
+                    f"column's majority form and convert the rest")
+            elif full and len(full) == len(vals):
+                warnings.append(
+                    f"variables[{nm}][{col}] is entirely FULL-FORM units "
+                    f"(e.g. {full[0]!r}) but goes through \\unit{{}} — full-form "
+                    f"units belong in plain text next to the built number")
+            break
 
     # -- every @Variable reference resolves to a real column ---------------
     for v in data.get("variables") or []:

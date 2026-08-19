@@ -17,6 +17,39 @@ user already uses — but with the proofreading review filled in by you, so **no
 Anthropic/OpenAI API key is needed**. You ARE the reviewer that the old app used to
 call over the API.
 
+## The rule registry — check this BEFORE arguing about a rule
+## (added 2026-08-19)
+
+`../../RULES.json` and `../../RULE_COVERAGE.md` (regenerate with
+`python ../../rule_registry.py`) are the single source of truth for **which
+rules exist, which are enforced, and by what**. Read the coverage table before
+you assume a rule is covered, and before you "fix" a whole chapter on the
+strength of one sentence in one document.
+
+It exists because rules were being missed for six reasons, and none of them were
+visible without it:
+
+1. **the same rule written twice, differently** — the `SEP` / `SEP_PARA` pair
+   said one thing in one skill and another in the next; 726 fields were
+   rewritten to the wrong standard before anyone noticed. **If two documents
+   disagree, the registry names the winner — do not pick for yourself.**
+2. **documented but not enforced in the GENERATOR** — list punctuation was ruled
+   on 2026-08-14 and written up, while `steps_cards.py` kept emitting items
+   without it.
+3. **enforced as a WARNING only** — a warning that never blocks is a log line,
+   not a rule. The coverage table lists these separately for that reason.
+4. **the gate not actually running** — the ratchet baseline covered 102 of 445
+   files, so most of the bank was never checked at all.
+5. **superseded tooling left runnable** — `fix_a11y_5_3_TB7-10.py` finding F3
+   was reversed on 2026-08-14 and would still have stripped 541 correct periods.
+6. **a rule that lives only in a reviewer's email** — the "You were asked to
+   solve the following problem." tutor header is in 32 questions and no spec.
+
+**When a new rule arrives from review:** add it to `TOPICS` in
+`rule_registry.py`, write it in the authoring doc, add the check to
+`validate_format_b.py`, and add the reviewer-checklist line. A rule that lands in
+only one of those four places is how this list got long.
+
 ## Inputs
 - The scraped question JSON (a single question or an array) from the Tampermonkey
   QB scraper — uploaded as a file or pasted into chat.
