@@ -25,8 +25,10 @@ in this folder: `TUTOR_HEADER_STANDARD.md`, `EXPRESSION_BUILDER_RULE.md`,
   `solution`, `explainError`, plus `step` / `totalSteps`.
 - **Every step's tutor header still repeats "You were asked to …" + the full
   shared scenario + graph** (the questionHeader does NOT exempt the steps).
-- Two-step pattern we used: Step 1 = read/compare the graph; Step 2 = reasoning
-  ("Based on your answer in Step 1, which statement best describes why …").
+- Two-step pattern we used: step 1 = read/compare the graph; step 2 = reasoning
+  ("Based on your answer in **Part 1**, which statement best describes why …").
+  The student-facing prompt says **Part**, never Step — QB numbers the steps
+  itself. See `hawkes-qb-authoring/references/ANATOMY.md` §13.
 
 ## 3. Expression Builder — STRICT  → see EXPRESSION_BUILDER_RULE.md
 - **Every number, %, and equation** in stem, answers, and tutor goes through the

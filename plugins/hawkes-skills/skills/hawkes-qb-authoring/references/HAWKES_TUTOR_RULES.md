@@ -77,10 +77,12 @@ Format: `"You were asked to <verb-the-task>."`
 Examples:
 - "You were asked to determine which measure of center better represents the income of a typical Texas household, and why."
 - "You were asked to find the probability that the sample mean of 50 Texas households exceeds $130,000."
-- "You were asked to interpret the probability you computed in Step 1."
+- "You were asked to interpret the probability you computed in Part 1."
 - "You were asked to find the lower bound of the 95% confidence interval for the mean Harris County one-way commute time."
 
 For multi-step questions, each step gets its OWN asked-to phrase reflecting what that specific step asked — not the thread's overall goal.
+
+**Say "Part", not "Step", in anything the student reads.** Write "the probability you computed in **Part 1**", never "Step 1" — QB numbers the steps in its own chrome, and the two words together confuse students. See `ANATOMY.md` §13 and `review_rubric.md` §9 (carried by `copy_all` item 20). The word "step" is still correct when describing the JSON structure — `steps[]`, `make_step(n=1)`, an SBS sub-step — because that is authoring vocabulary, not student-facing prose. Related: never hand-type a step label such as `<strong>Step 1.</strong>` at the start of an `instruction`; QB labels them automatically (`ANATOMY.md`, STANDARDS_LOG).
 
 ---
 
@@ -322,10 +324,10 @@ step1 = make_step(
 step2 = make_step(
     n=2, total=2,
     prompt="Which statement correctly interprets the probability you "
-           "computed in Step 1?",
+           "computed in Part 1?",
     answer_type="multipleChoice",
     answers=[...],
-    asked_to="You were asked to interpret the probability you computed in Step 1.",
+    asked_to="You were asked to interpret the probability you computed in Part 1.",
     hint_body=...,
     solution_body=...,
     question_header=header,   # ← same thread scenario
