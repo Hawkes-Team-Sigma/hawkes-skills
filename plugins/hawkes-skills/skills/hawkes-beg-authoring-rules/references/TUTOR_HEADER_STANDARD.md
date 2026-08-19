@@ -24,6 +24,46 @@ must:
    **The connector is `for the following`, never `given the following`**
    (QB editors, 2026-08-05). Both read naturally, which is exactly why the wrong
    one slips through review — the house form is fixed.
+
+1a. **The Header must be SELF-SUFFICIENT — on the tutor screen the student can
+   no longer see the question** (author ruling, 2026-08-19). That is the whole
+   reason the question information is repeated in the Header at all.
+
+   So the Header **may paraphrase** — it may not **lose** anything. Everything
+   the student needs to follow the tutor without the question in front of them
+   has to be there:
+
+   - the scenario (what was measured, on whom, in what study)
+   - every given value the question states
+   - the figure or data table
+   - what was asked
+
+   **The test is informational completeness, not a verbatim copy.** Rewording
+   is fine and often better; dropping is not.
+
+   ```
+   PASSES  6.3.CQ3 — reworded ("Recall that systolic blood pressure is
+           approximately normally distributed with a mean of … and a standard
+           deviation of …") and kept the mean, SD, interval and figure.
+
+   FAILS   6.2.RD1 — "You were asked to find about what percentage of
+           professionals took longer than 30 minutes … given that the time …"
+           Numbers survived; the entire MIT / ChatGPT / writing-task scenario
+           did not. A student on the tutor screen has no idea what was measured.
+           (It also used the banned connector — see §1.)
+   ```
+
+   The reviewer's response to that failure was to replace the paraphrase
+   wholesale with `"You were asked to solve the following problem."` + the stem
+   verbatim. That is *one* way to be complete, and it spread to 32 questions
+   without ever being written down — but it is not required, and **the generic
+   opener stays banned** by §1: the paraphrase must still name the actual
+   question.
+
+   `validate_format_b.py` enforces this by checking that every `@Expression[n]`
+   and `@Variable` ref the stem states also appears in the Header. Measured
+   2026-08-19: **15 of 54** Chapter 6 headers were missing at least one — among
+   them 6.5.CQ4 (missing μ and σ) and 6.2.CQ1 elite (missing both z-scores).
 2. **End the `"You were asked to …"` line with `<br /><br />`** — two breaks, no
    newline between them, so it is a paragraph break and not a second divider
    (§5). One `<br />` runs the restatement straight on from the prompt and the

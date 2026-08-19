@@ -4,12 +4,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 25 |
+| tracked rules | 26 |
 | **not enforced at all** (manual review only) | **1** |
-| enforced as a WARNING only (never blocks) | 9 |
+| enforced as a WARNING only (never blocks) | 10 |
 | not in any authoring doc | 0 |
-| not on the reviewer checklist | 9 |
-| validator checks total | 45 ERROR / 64 WARN |
+| not on the reviewer checklist | 10 |
+| validator checks total | 45 ERROR / 65 WARN |
 | reviewer checklist items | 85 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -20,6 +20,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (1 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (2 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text AFTER </table>  (7 warn checks)
@@ -38,11 +39,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `dotted-names` | WARN | 0/1 | — | 4 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
 | `highlight-announce` | WARN | 0/7 | 12 | 7 |
-| `list-punctuation` | WARN | 0/1 | 12a | 3 |
+| `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/1 | — | 3 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `show-prev-step` | WARN | 0/1 | 15 | 1 |
 | `source-small` | WARN | 0/1 | — | 1 |
+| `tutor-header-complete` | WARN | 0/1 | — | 1 |
 | `units-form` | WARN | 0/2 | 7 | 3 |
 | `aria-label-retired` | ERROR | 2/6 | 0, 7, 8 | 5 |
 | `copy-data` | ERROR | 3/1 | 17 | 5 |

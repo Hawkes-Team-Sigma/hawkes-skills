@@ -241,7 +241,10 @@ def check_tutor_standard(data, errors, warnings):
     def has_visual(text):
         return bool(VISUAL.search(text)) or bool(DATA_DIV.search(text)) or any(r in text for r in vrefs)
 
+    _hdr_stmt = {"cur": ""}
+
     def check_header_field(label, value, stmt_has_visual):
+        _stmt_for_header = _hdr_stmt["cur"]
         if not (isinstance(value, str) and value.strip()):
             return
         if not DIVIDER.search(value):
@@ -261,6 +264,25 @@ def check_tutor_standard(data, errors, warnings):
         head = tutor_header(value)
         if not head.lstrip().startswith(ASKED):
             errors.append(f"{label}: Header must start with '{ASKED} ...'")
+        # RULE tutor-header-self-sufficient (author ruling, 2026-08-19).
+        # On the tutor screen the student can NO LONGER SEE THE QUESTION, so the
+        # Header has to stand on its own. It may paraphrase -- what it may not do
+        # is LOSE anything: every given the stem states, the figure, and the task.
+        # So the test is informational completeness, not a verbatim copy.
+        # 6.2.RD1 failed it by dropping the whole MIT/ChatGPT scenario and
+        # keeping only the numbers; 6.3.CQ3 passes while rewording, because the
+        # mean, SD, interval and figure are all still there.
+        if _stmt_for_header:
+            want = set(re.findall(r"@(?:Expression\[\d+\]|Variable\.\w+\[\w+\])",
+                                  _stmt_for_header))
+            missing = sorted(w for w in want if w not in head)
+            if missing:
+                warnings.append(
+                    f"{label}: Header is missing {len(missing)} given(s) the "
+                    f"question states — {', '.join(missing[:4])}"
+                    f"{' …' if len(missing) > 4 else ''}. The tutor screen hides "
+                    f"the question, so the Header must carry ALL of it "
+                    f"(TUTOR_HEADER_STANDARD §1a)")
         if stmt_has_visual and not has_visual(head):
             errors.append(f"{label}: the graph/table must be IN the Header "
                           f"(after '{ASKED} ...'), not only in the body")
@@ -335,6 +357,8 @@ def check_tutor_standard(data, errors, warnings):
             continue
         stmt = step.get("questionStatement", "") or ""
         sv = has_visual(stmt) or qh_visual
+        # the stem this step's tutor Header must carry in full (§1a)
+        _hdr_stmt["cur"] = stmt or (data.get("questionHeader") or "")
 
         for f in ("hint", "solution"):
             check_header_field(f"steps[{si}].{f}", step.get(f), sv)

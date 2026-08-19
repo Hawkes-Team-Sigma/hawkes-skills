@@ -18,6 +18,17 @@
   ]
  },
  {
+  "id": "tutor-header-complete",
+  "statement": "Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
+ },
+ {
   "id": "tutor-header-divider",
   "statement": "Every tutor field carries exactly ONE Header/Body divider",
   "enforced": "ERROR",
@@ -94,6 +105,7 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },

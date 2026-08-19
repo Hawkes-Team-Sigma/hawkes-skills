@@ -60,6 +60,9 @@ AUTHOR_DOCS = [
 TOPICS = [
     ("tutor-header-wording",  "Tutor header opens 'You were asked to' and names the ACTUAL question",
      ["you were asked to", "generic tutor restatement", "restate the actual"]),
+    ("tutor-header-complete",  "Header is SELF-SUFFICIENT — the tutor screen hides the question, so it "
+                               "carries the scenario, every given, the figure and the task (may paraphrase, may not lose)",
+     ["header is missing", "self-sufficient", "tutor screen hides"]),
     ("tutor-header-divider",  "Every tutor field carries exactly ONE Header/Body divider",
      ["header/body divider", "no header/body divider", "divider"]),
     ("sep-para",              "SEP_PARA (<br /><br />) is a paragraph break, never a divider",
