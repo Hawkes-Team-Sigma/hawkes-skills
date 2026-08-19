@@ -17,8 +17,11 @@ invisible without this report:
      files, and `--update` silently dropped everything outside its --root);
   5. superseded tooling left runnable (F3 would strip 541 correct periods);
   6. a rule that lives only in a reviewer's email and no document at all
-     (the "You were asked to solve the following problem." tutor header, present
-     in 32 questions and zero specs).
+     (the banned generic tutor header, "You were asked to provide a numeric
+     answer for the question shown." — 3.1.CQ6 review, Aug 2026, and no spec).
+     NOTE: that exact string is the whole rule. A general-sounding opener such
+     as "You were asked to solve the following problem." is NOT banned; it was
+     briefly treated as such here and the resulting edits were reverted.
 
 The registry cannot fix (6) by itself, but it makes (1)-(5) visible in one
 table, and it gives a rule with no check a permanent, named home so nobody

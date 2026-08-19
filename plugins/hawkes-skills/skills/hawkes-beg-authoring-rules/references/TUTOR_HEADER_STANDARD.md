@@ -40,7 +40,8 @@ must:
    1. **The paraphrase covers the QUESTION only** — the task, what the student
       was asked to find. It does NOT re-describe the scenario or restate the
       givens. §1 still governs its wording: name the actual question, use
-      `for the following`, never the banned generic opener.
+      `for the following`, and never the one banned string
+      (`"provide a numeric answer for the question shown"` / `"... above"`).
    2. **The SETUP, copied from the question as is.** Where it comes from
       depends on the shape:
       - **multi-step** — the setup is `questionHeader`. Copy that. Do **not**
@@ -55,15 +56,20 @@ must:
    between 119 and 131 mmHg"* and then, four lines later, *"Find the
    probability that systolic blood pressure is between 119 and 131 mmHg."*
 
-   > **Check the paraphrase BEFORE removing the ask.** The two rules are
-   > coupled: dropping the asking sentence is only safe because §1 guarantees
-   > the paraphrase names the question. If the paraphrase is the banned generic
-   > opener, removing the ask deletes the question from the tutor **entirely** —
-   > the student is shown a scenario and asked nothing. That happened on
-   > 6.4.CQ1_elite and 6.2.RD1 on 2026-08-19: both opened *"You were asked to
-   > solve the following problem."*, so the header ended at the scenario with no
-   > question anywhere. Fix the paraphrase first — restate the ask as the task —
-   > then remove it from below.
+   > **Removing the ask is only safe when the paraphrase already names it.**
+   > The two halves are coupled. If the opening sentence does not name the task
+   > — e.g. *"You were asked to solve the following problem."* — then deleting
+   > the asking sentence below leaves the tutor with a scenario and no question
+   > at all. That happened on 6.4.CQ1_elite and 6.2.RD1 on 2026-08-19.
+   >
+   > **That opener is not banned.** Only the one string in §1 is
+   > (`"provide a numeric answer for the question shown"`). A general opener is
+   > a *precondition failure for this transform*, not a defect in the question:
+   > it means the ask cannot be dropped from below, so **leave the header
+   > alone** and report it. Rewriting an author's opener to make the transform
+   > applicable is an authoring decision, not a cleanup — do not make it in a
+   > sweep. (Author ruling, 2026-08-19, after exactly that edit was made and
+   > had to be reverted.)
 
    **Why the shape is prescriptive.** On the tutor screen the student can no
    longer see the question — that is the whole reason it is repeated here. A
