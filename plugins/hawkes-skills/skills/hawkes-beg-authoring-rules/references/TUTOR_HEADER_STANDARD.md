@@ -55,6 +55,16 @@ must:
    between 119 and 131 mmHg"* and then, four lines later, *"Find the
    probability that systolic blood pressure is between 119 and 131 mmHg."*
 
+   > **Check the paraphrase BEFORE removing the ask.** The two rules are
+   > coupled: dropping the asking sentence is only safe because §1 guarantees
+   > the paraphrase names the question. If the paraphrase is the banned generic
+   > opener, removing the ask deletes the question from the tutor **entirely** —
+   > the student is shown a scenario and asked nothing. That happened on
+   > 6.4.CQ1_elite and 6.2.RD1 on 2026-08-19: both opened *"You were asked to
+   > solve the following problem."*, so the header ended at the scenario with no
+   > question anywhere. Fix the paraphrase first — restate the ask as the task —
+   > then remove it from below.
+
    **Why the shape is prescriptive.** On the tutor screen the student can no
    longer see the question — that is the whole reason it is repeated here. A
    *hand-written* restatement kept losing things and nothing caught it: 6.2.RD1
