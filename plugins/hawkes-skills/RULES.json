@@ -60,6 +60,31 @@
   ]
  },
  {
+  "id": "expr-refs-variable-only",
+  "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 4,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "figure-desc-from-data",
+  "statement": "A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
   "id": "gee-header-nbsp",
   "statement": "GEE header ends with <br />&nbsp; before the divider",
   "enforced": "WARN",

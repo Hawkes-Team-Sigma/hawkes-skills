@@ -4,16 +4,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 26 |
-| **not enforced at all** (manual review only) | **1** |
+| tracked rules | 28 |
+| **not enforced at all** (manual review only) | **2** |
 | enforced as a WARNING only (never blocks) | 10 |
-| not in any authoring doc | 0 |
-| not on the reviewer checklist | 10 |
+| not in any authoring doc | 1 |
+| not on the reviewer checklist | 12 |
 | validator checks total | 45 ERROR / 65 WARN |
 | reviewer checklist items | 85 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  
+  documented in: **nowhere**  
+  reviewer: **not checked**
 - **answer-order-lock** — Answer order locked when several boxes form one answer  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-qb-authoring/SKILL.md, hawkes-qb-authoring/references/ANATOMY.md  
   reviewer: 13
@@ -36,6 +39,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
 | `answer-order-lock` | NONE | 0/0 | 13 | 3 |
+| `figure-desc-from-data` | NONE | 0/0 | — | 0 |
 | `dotted-names` | WARN | 0/1 | — | 5 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
 | `highlight-announce` | WARN | 0/7 | 12 | 7 |
@@ -50,6 +54,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `copy-data` | ERROR | 3/1 | 17 | 5 |
 | `decimal-accuracy` | ERROR | 3/1 | — | 7 |
 | `div-spacing` | ERROR | 1/5 | — | 4 |
+| `expr-refs-variable-only` | ERROR | 2/4 | — | 6 |
 | `expression-builder` | ERROR | 4/10 | 18a, 18 | 6 |
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
 | `sep-para` | ERROR | 1/0 | — | 4 |

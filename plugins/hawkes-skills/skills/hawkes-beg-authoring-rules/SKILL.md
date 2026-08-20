@@ -86,6 +86,49 @@ visible without it:
 `validate_format_b.py`, and add the reviewer-checklist line. A rule that lands in
 only one of those four places is how this list got long.
 
+## ONE QUESTION AT A TIME — never a chapter-wide pass
+## (author's standing instruction, 2026-08-20)
+
+> "work on one question at a time instead of applying universal changes based on
+> your prediction. treat each question as a separate thing so we do not end up
+> with these kind of mistakes"
+
+There is precedent in the log: `b144d61` ("Chapter 6 tutor headers: paraphrase +
+setup, the ask appears once") was reverted wholesale by `2c49067`. Same cause.
+
+**This is a measurement, not a preference.** A batch pass over lesson 6.3 on
+2026-08-20 introduced five defects. **All five passed `validate_format_b.py`,
+`ff_drift.py` and `check_div_spacing.py`.** Every one was caught only by reading
+a single question end to end against its own data.
+
+| Defect | Root cause |
+|---|---|
+| CQ7, RD1: alt text named the **boundary as the mean**, 8 of 20 figures | Read axis labels in DOCUMENT order and called the first one "the mean" |
+| CQ6, TB5: between-regions described as left-tail | Classified each figure by reading its OWN existing description |
+| CQ1: the scenario rendered **twice** | Put the stem in the tutor header without checking the body did not already open with it |
+| Six questions: **QB refused to save** | Built expressions that referenced other expressions (§2a) |
+| RD1, RD2: 0 errors → **6 errors** each | Embedded a stem carrying a `Source:` citation into a tutor field |
+
+Four rules fall out of that, and they generalise past figures:
+
+1. **Derive from the DATA, never from the artefact you are repairing.** The old
+   descriptions said "the area to the left of the boundary is shaded" on
+   between-questions. A classifier that reads that sentence agrees with the bug
+   and rewrites the alt text to repeat it.
+2. **Document order is not semantic order.** Axis labels are emitted
+   left-to-right by x. In a **left-tail** figure the boundary comes FIRST;
+   `axis[0]` is the mean only in right-tail figures.
+3. **A repair pass must run to a FIXPOINT.** `</div><br /><br /><br />` collapses
+   to `</div><br /><br />` on pass one — still the defect.
+4. **A `.bak` written by a crashed batch is worthless.** A script that dies
+   partway has already written the files earlier in its list, so the next run's
+   "backup" captures its own output. **Git is the baseline.**
+
+Two things that look like defects and are not: a label on the **second baseline**
+(`y="231.0"`) is still a label — the generator staggers a colliding axis label,
+and a check matching only `y="216.0"` reports a false miss; and a **stale ratchet
+baseline** flags files the commit never touched (verify against `HEAD` instead).
+
 ## Quick rules (do all of these)
 
 ### 1. Tutor header standard  (references/TUTOR_HEADER_STANDARD.md)
@@ -158,6 +201,25 @@ only one of those four places is how this list got long.
   `mathml` side is unchanged (`<mo>%</mo>`).
 - Each entry: `id` (uuid4), `index` (= position = N), `value` (LaTeX, vars as
   `\variable[VAR][COL]`), `mathml` (vars as `@Variable.VAR[COL]` in `<mtext>`).
+- **An expression may reference a VARIABLE and nothing else — never another
+  expression** (QB, 2026-08-20). `@Expression[N]` resolves in field HTML only.
+  Put one inside an expression's `value` or `mathml` and the save fails:
+
+  > '@Expression[11]' is not a valid expression reference. Please reference an
+  > expression by its numeric index, e.g. @Expression[0].
+
+  The same defect wears two disguises and both shipped in Chapter 6: the literal
+  token `\text{Expression}14` typed into the LaTeX (Elite's finding on 6.3.CQ3 —
+  reported as "the word expression is used where the variable should be", which
+  is a broken reference, not a wording choice), and a real-looking
+  `@Expression[11]` passed in as an argument. Both mean *an expression tried to
+  point at another expression*. Write the variable: `\variable[V][D]` /
+  `@Variable.V[D]`, braced as `{\variable[V][D]}` when it can go negative.
+
+  **Nothing in the repo catches this — only QB's save does.** The check is one
+  line: flag any expression whose `value` or `mathml` contains `@Expression[`
+  or `\text{Expression}`. Add it to `validate_format_b.py` before the next
+  chapter.
 - Center a standalone formula in `<div style="text-align:center">...</div>`.
   **This replaces `<p class="text-center">`** — the reviewer-corrected 3.1.CQ6
   converted every centered formula to the inline-style div, matching the inline

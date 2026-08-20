@@ -70,6 +70,16 @@ TOPICS = [
      ["header/body divider", "no header/body divider", "divider"]),
     ("sep-para",              "SEP_PARA (<br /><br />) is a paragraph break, never a divider",
      ["sep_para", "paragraph break"]),
+    ("expr-refs-variable-only",
+                              "An expression may reference a VARIABLE only — never another expression "
+                              "(@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
+     ["not a valid expression reference", "@expression[", "text{expression}",
+      "expression references an expression"]),
+    ("figure-desc-from-data",
+                              "A figure's alt text is derived from the DATA columns, never from the "
+                              "existing description or from axis-label document order (left-tail figures "
+                              "emit the boundary first)",
+     ["mean and boundary swapped", "desc from document order", "figure description"]),
     ("gee-header-nbsp",       "GEE header ends with <br />&nbsp; before the divider",
      ["gee header", "&nbsp; before the divider"]),
     ("list-markup",           "Lists use <ol>/<ul>, never &bull; or <br />-separated lines",
