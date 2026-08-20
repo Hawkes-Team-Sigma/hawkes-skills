@@ -101,6 +101,27 @@ python make_minitab_csv.py spec_ch06.csv --bat 06 --build build_ch6_otech.py
 **It refuses to write unless every row verifies** — the captured value, combined by the region's
 own rule, must equal the probability the lesson asks for.
 
+### ch4 counting: `make_minitab_ch04_csv.py`
+
+Counting is a SEPARATE generator, because it is the Calculator rather than a
+distribution dialog. Minitab has all three functions natively —
+`COMBINATIONS(n, r)`, `PERMUTATIONS(n, r)`, `FACTORIAL(n)` — so a count is one
+expression in `Calc > Calculator`.
+
+**Minitab CAN do counting.** The ch4 builder used to claim otherwise; that was an
+absence nobody had checked, and Minitab's own function list contradicts it. Do not
+reintroduce a "not available for Minitab" panel here.
+
+Two traps this generator exists to avoid, both of which cost a run:
+
+- **write plain decimals, never scientific notation.** A value like
+  `2.755731922e-06` is read as TWO numbers by the verifier's number scanner, so the
+  row aborts before a screenshot is taken.
+- **the output cell is tiny and the pane is not.** Crop to the used cells rather than
+  shooting the grid — 1126x373 becomes 251x150. Widening a column will not do it:
+  the menu item is **Format Column…** (the dialog that opens is titled *Column Format
+  for C1*, which is easy to confuse), then Format > Exponential.
+
 ## Capture
 
 Double-click the `.bat` on **Windows** with a Minitab web login. This skill cannot run it.

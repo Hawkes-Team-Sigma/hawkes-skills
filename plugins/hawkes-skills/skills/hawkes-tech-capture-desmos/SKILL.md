@@ -57,10 +57,24 @@ stay video, and so should anything that reaches for a menu.
 
 Decide this per chapter, before recording — re-recording is the expensive mistake.
 
-## Scope: normal curves
+## Scope: normal curves, and ch4 counting
 
 `make_desmos_csv.py` covers `normal` and `norminv` — the shaded bell curves of ch6/ch7,
 and (from ch8) `invt` plus the arithmetic families.
+
+**It also does ch4 counting** (`_factorial_expr()` and `_counting_expr()`): factorials,
+permutations, combinations and the sums/quotients of them that 4.6 asks for. These are
+typed straight into Desmos — `7!`, `nCr(7,3)`, `nPr(18,3)` — with no curve and nothing
+shaded, so the `graph` column is off and the panel is narrow.
+
+Two things the generator checks that are easy to get wrong by hand:
+
+- **the verifier understands a PARENTHESISED factorial.** `(n-r)!` has to become
+  `math.factorial(n-r)` BEFORE the plain-digit rule fires, or `(18-3)!` silently
+  evaluates as `18 - factorial(3)`.
+- **panel width comes from `PW`, not `VIEW_W`.** Passing the viewport width (1180)
+  where the panel width (560) belongs makes every counting shot twice as wide as it
+  should be. `--pw` / `--vh` override per row.
 
 **Discrete distributions and the ch3/ch5.1 data examples are still hand-authored.** Those are
 typed as list expressions (`X=[5,6,8,10]`, `total(X*P)`, `binomialdist(...)`) rather than a
