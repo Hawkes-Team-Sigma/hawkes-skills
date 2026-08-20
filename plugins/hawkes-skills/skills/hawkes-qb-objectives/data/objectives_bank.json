@@ -1,5 +1,5 @@
 {
- "count": 656,
+ "count": 666,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -1531,6 +1531,17 @@
    "source": "seed"
   },
   {
+   "objective": "Critique a <var>z</var>-score calculation and identify the error",
+   "objectiveId": "CP-20-R-01",
+   "unit": "CP",
+   "topic": "Continuous Probability Models",
+   "subtopic": "Standardization (z‑Scores): Calculation & Interpretation",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Critique a normal approximation to the binomial and identify the error",
    "objectiveId": "CP-50-R-03",
    "unit": "CP",
@@ -1855,6 +1866,17 @@
    "unit": "CP",
    "topic": "Continuous Probability Models",
    "subtopic": "Normal Distribution Concepts & Properties",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret the meaning of a <var>z</var>-score in the context of a normal distribution",
+   "objectiveId": "CP-20-U-05",
+   "unit": "CP",
+   "topic": "Continuous Probability Models",
+   "subtopic": "Standardization (z‑Scores): Calculation & Interpretation",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
@@ -5425,6 +5447,17 @@
    "source": "seed"
   },
   {
+   "objective": "Critique a claim about a measure of position and identify the error",
+   "objectiveId": "ND-30-R-04",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Percentiles, Quartiles & Position Measures",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Describe how a linear transformation affects the standard deviation",
    "objectiveId": "ND-60-U-01",
    "unit": "ND",
@@ -5433,6 +5466,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine the percentile of a given data value",
+   "objectiveId": "ND-30-A-02",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Percentiles, Quartiles & Position Measures",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -5464,6 +5508,17 @@
    "topic": "Numerical Descriptions of Data",
    "subtopic": "Percentiles, Quartiles & Position Measures",
    "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine which data value represents a given percentile",
+   "objectiveId": "ND-30-A-02",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Percentiles, Quartiles & Position Measures",
+   "cognitiveType": "Application",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
    "source": "seed"
@@ -5854,6 +5909,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate a conditional probability using Bayes' Theorem",
+   "objectiveId": "PR-35-A-01",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Bayes' Theorem",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate classical probabilities of simple and compound events using tables",
    "objectiveId": "PR-20-A-07",
    "unit": "PR",
@@ -6162,6 +6228,17 @@
    "source": "seed"
   },
   {
+   "objective": "Describe what Bayes' Theorem calculates that an ordinary conditional probability does not",
+   "objectiveId": "PR-35-U-03",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Bayes' Theorem",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Determine the type of probability used in a real‑world scenario",
    "objectiveId": "PR-10-R-01",
    "unit": "PR",
@@ -6195,6 +6272,28 @@
    "source": "seed"
   },
   {
+   "objective": "Distinguish between a conditional probability and its reverse",
+   "objectiveId": "PR-35-U-04",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Bayes' Theorem",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain why a positive result from an accurate test can still be unlikely to be correct when the condition is rare",
+   "objectiveId": "PR-35-U-02",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Bayes' Theorem",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Identify the appropriate counting rule (Fundamental Counting Principle, permutations, combinations), then calculate the number of outcomes",
    "objectiveId": "PR-50-U-01",
    "unit": "PR",
@@ -6222,6 +6321,17 @@
    "unit": "PR",
    "topic": "Probability and Random Processes",
    "subtopic": "Foundations of Probability",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the probabilities required to apply Bayes' Theorem in a real-world scenario",
+   "objectiveId": "PR-35-U-01",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Bayes' Theorem",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",

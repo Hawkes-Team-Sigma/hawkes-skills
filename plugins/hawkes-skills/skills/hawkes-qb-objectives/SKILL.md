@@ -133,6 +133,51 @@ article, and word-order variants collapse to the same objective. It also reports
 a similarity score so borderline (WEAK) cases surface for review rather than
 silently passing.
 
+### Template collisions — read a NEAR before you trust it (2026-08-20)
+
+`score = min(surface, concept)`, where `surface` is the difflib ratio on the whole
+string and `concept` is an **IDF-weighted Jaccard** over content tokens.
+
+Surface similarity alone is dominated by shared boilerplate, and house objectives
+are written from templates — *"… for a real data context and determine an
+appropriate decision based on the result"*. Two objectives about entirely
+different skills therefore scored as high as **0.99** and the matcher said
+"reuse". Measured across the bank, **205 pairs of distinct objectives scored
+NEAR**, including the pairs where a single token flips the meaning:
+
+| | |
+|---|---|
+| `PR-40-A-04` vs `PR-40-A-05` | **dependent** vs **independent** events |
+| `HT-20-A-02` vs `HT-30-A-01` | sigma **known** vs sigma **unknown** |
+| `HT-20-U-02` vs `HT-30-U-05` | **z**-test vs **t**-test |
+
+IDF weighting makes the rare operative term (`bayes`, `dependent`, `unknown`)
+outweigh the common template tail: **205 → 46 false NEARs**, with **100% recall
+retained** on 2,138 plural / article / word-order / dash / entity control pairs.
+
+The 46 that remain differ by one scope word (`interpret`, `two`, `variance`) and
+are genuine review candidates, so they stay visible. Every verdict now prints the
+**differing tokens**:
+
+```
+[NONE  0.62] PR-20-R-05  Apply the addition rule for a real data context and …
+             differs by: yours=['baye','theorem'] | theirs=['addition','rule']
+```
+
+**If the differing tokens name a different skill or cognitive type, it is a
+template collision, not a duplicate — mint a new objective.** Pass
+`--unit/--sub/--cog` to get the code; `proposedId` is now emitted on any verdict,
+not just `NONE`.
+
+### Keep the snapshot fresh
+
+`match_objective.py` warns when `QB-source/objectives_seed.json` is newer than the
+bundled bank. This is not hypothetical: on 2026-08-20 the snapshot was missing the
+**entire `PR-35` (Bayes' Theorem) subtopic** — `PR-35-A-01` and `PR-35-U-01`…`U-04`,
+all already in use by 4.4.TB1–TB14. Every Bayes candidate matched `NONE`, so the
+matcher was actively inviting duplicates of objectives that already shipped. Run
+`python scripts/refresh_from_seed.py` when the warning appears.
+
 ## When authoring or reviewing (integration)
 
 - **Authoring a new question** (with `hawkes-qb-authoring`): decide what the

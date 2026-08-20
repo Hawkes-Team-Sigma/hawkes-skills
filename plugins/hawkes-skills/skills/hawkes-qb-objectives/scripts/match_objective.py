@@ -16,10 +16,31 @@ Verdicts:
     WEAK    0.72-0.86                     -> review; may be a variant or distinct
     NONE    nothing close                 -> draft a NEW objective (see framework)
 
+Scoring (changed 2026-08-20):
+    score = min(surface, concept)
+      surface = difflib ratio on the whole string
+      concept = IDF-weighted Jaccard over content tokens
+
+    Surface similarity alone is dominated by shared boilerplate. House objectives
+    are written from templates ("... for a real data context and determine an
+    appropriate decision based on the result"), so two objectives about DIFFERENT
+    skills scored up to 0.99 and the matcher said "reuse". Measured on the bank,
+    205 pairs of distinct objectives scored NEAR, including
+    independent-vs-dependent events, sigma-known-vs-unknown, and z-test-vs-t-test
+    — the pairs where one token flips the meaning. Weighting by IDF makes the rare,
+    operative term (bayes, dependent, unknown) outweigh the common template tail.
+    Result: 205 -> 46 false NEARs, with 100% recall retained on plural / article /
+    word-order / dash / HTML-entity variants (2,138 control pairs).
+
+    The 46 that remain differ by a single scope word ("interpret", "two",
+    "variance"). Those are genuine review candidates, so they are left visible —
+    and every verdict now prints the differing tokens so the caller can judge.
+
 Data (bundled snapshot): ../data/objectives_bank.json, ../data/framework.json
-Refresh with scripts/refresh_from_xlsx.py after Master_Objective changes.
+Refresh with scripts/refresh_from_seed.py after the seed changes (the snapshot
+going stale silently hid the whole PR-35 Bayes subtopic on 2026-08-20).
 """
-import json, re, sys, argparse, difflib
+import json, re, sys, argparse, difflib, math
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -47,9 +68,64 @@ def key(s):
 def ratio(a, b):
     return difflib.SequenceMatcher(None, clean(a), clean(b)).ratio()
 
+def tokset(s):
+    return {singular(t) for t in clean(s).split() if t not in STOP}
+
+# --- IDF over the bank, so the rare operative term outweighs template boilerplate
+_IDF = {}
+_IDF_N = 0
+
+def build_idf(bank):
+    global _IDF, _IDF_N
+    _IDF_N = len(bank)
+    df = {}
+    for e in bank:
+        for t in tokset(e.get("objective", "")):
+            df[t] = df.get(t, 0) + 1
+    _IDF = df
+
+def idf(t):
+    return math.log((_IDF_N + 1) / (_IDF.get(t, 0) + 1)) + 1.0
+
+def concept(a, b):
+    """IDF-weighted Jaccard over content tokens."""
+    A, B = tokset(a), tokset(b)
+    if not A or not B:
+        return 0.0
+    union = sum(idf(t) for t in A | B)
+    return (sum(idf(t) for t in A & B) / union) if union else 0.0
+
+def score(a, b):
+    """Agreement requires BOTH shared phrasing and shared concepts."""
+    return min(ratio(a, b), concept(a, b))
+
+def differing(a, b):
+    """The tokens that separate the two, heaviest (rarest) first — this is what a
+    reviewer actually needs to see to accept or reject a NEAR."""
+    A, B = tokset(a), tokset(b)
+    only_a = sorted(A - B, key=lambda t: -idf(t))
+    only_b = sorted(B - A, key=lambda t: -idf(t))
+    return only_a, only_b
+
+def check_stale():
+    """The bundled snapshot silently going stale is a real failure mode: it hid the
+    entire PR-35 (Bayes' Theorem) subtopic, so Bayes questions matched NONE and
+    authors were about to mint duplicates of objectives that already existed."""
+    bankp = DATA / "objectives_bank.json"
+    for base in [DATA, *DATA.parents]:
+        seed = base / "QB-source" / "objectives_seed.json"
+        if seed.exists():
+            if seed.stat().st_mtime > bankp.stat().st_mtime:
+                print(f"WARNING: {seed} is newer than the bundled bank snapshot.\n"
+                      f"         Run: python scripts/refresh_from_seed.py\n",
+                      file=sys.stderr)
+            return
+
 def load():
     bank = json.loads((DATA / "objectives_bank.json").read_text(encoding="utf-8"))["objectives"]
     fw = json.loads((DATA / "framework.json").read_text(encoding="utf-8"))
+    build_idf(bank)
+    check_stale()
     return bank, fw
 
 def next_id(bank, unit, sub, cog):
@@ -69,7 +145,7 @@ def match(cand, bank, topk=6):
     for e in bank:
         o = e["objective"]
         exact = (key(o) == ck)
-        r = 1.0 if exact else ratio(cand, o)
+        r = 1.0 if exact else score(cand, o)
         scored.append((r, exact, e))
     scored.sort(key=lambda x: (-x[0], not x[1]))
     return scored[:topk]
@@ -107,8 +183,13 @@ def main():
                "matches": [{"score": round(r,3), "verdict": verdict(r,ex),
                             "objective": e["objective"], "objectiveId": e.get("objectiveId"),
                             "topic": e.get("topic"), "subtopic": e.get("subtopic"),
-                            "cognitiveType": e.get("cognitiveType")} for r,ex,e in hits]}
-        if v == "NONE":
+                            "cognitiveType": e.get("cognitiveType"),
+                            "onlyInCandidate": differing(a.objective, e["objective"])[0],
+                            "onlyInExisting": differing(a.objective, e["objective"])[1]}
+                           for r,ex,e in hits]}
+        # Emit the proposed id whenever the caller supplied a slot — an author who
+        # has judged a NEAR to be a template collision still needs the new code.
+        if a.unit or a.sub or a.cog or v == "NONE":
             out["proposedId"] = next_id(bank, a.unit, a.sub, a.cog)
             out["frameworkSlots"] = suggest_slot(a.objective, fw)
         print(json.dumps(out, ensure_ascii=False, indent=2)); return
@@ -118,13 +199,24 @@ def main():
     for r, ex, e in hits:
         print(f"  [{verdict(r,ex):5} {r:.2f}] {e.get('objectiveId') or '(no id)':13} {e['objective']}")
         print(f"           topic={e.get('topic')} | subtopic={e.get('subtopic')} | cog={e.get('cognitiveType')}")
+        if not ex:
+            oa, ob = differing(a.objective, e["objective"])
+            if oa or ob:
+                print(f"           differs by: yours={oa or '-'} | theirs={ob or '-'}")
     if v in ("EXACT", "NEAR"):
         e = hits[0][2]
         print(f"\n>>> REUSE this objective: {e.get('objectiveId') or '(assign from framework)'} — {e['objective']}")
+        if not hits[0][1]:
+            oa, ob = differing(a.objective, e["objective"])
+            print(f"    CHECK FIRST — the two differ by: yours={oa or '-'} | theirs={ob or '-'}\n"
+                  f"    House objectives share long templates. If those tokens name a\n"
+                  f"    DIFFERENT skill or cognitive type, this is a template collision,\n"
+                  f"    not a duplicate — mint a new objective instead "
+                  f"(pass --unit/--sub/--cog for the code).")
     elif v == "WEAK":
         print("\n>>> REVIEW: similar objectives exist. Reuse one if it means the same skill; "
               "otherwise draft a new one (below).")
-    if v in ("WEAK", "NONE"):
+    if v in ("WEAK", "NONE") or a.unit or a.sub or a.cog:
         pid = next_id(bank, a.unit, a.sub, a.cog)
         print("\n>>> DRAFT A NEW OBJECTIVE from the framework:")
         if pid: print(f"    proposed ObjectiveID: {pid}  (pass --unit/--sub/--cog to compute)")
