@@ -219,6 +219,28 @@ Calculator/Formula toggle so students and instructors can choose.
 **ch5.1** uses the platform: the calculator only knows NAMED distributions and
 cannot take an arbitrary user-supplied pmf.
 
+**ch4 (counting) uses the formula column and NOTHING ELSE.** No platform, no
+calculator — a one-row table and a formula. JMP has two of the four operations
+natively and lacks the other two:
+
+| operation | formula | notes |
+|---|---|---|
+| factorial | `Factorial(n)` | editor renders it as `n !` |
+| combination | `NChooseK(n, r)` | editor renders the binomial coefficient, stacked in tall parens |
+| permutation | `Factorial(n)/Factorial(n - r)` | **no native nPr** — write it as the lesson derives it |
+| distinguishable perm. | `Factorial(N)/(Factorial(n1)*Factorial(n2)*...)` | no native multinomial either |
+
+**The editor does not echo what you typed**, so a panel that quotes the typed
+text next to the screenshot contradicts its own picture. Say what it RENDERS.
+
+**Counts come back fractionally short.** JMP's docs say NChooseK "is implemented
+by using LGamma functions. The result is not always an exact integer", and
+Factorial behaves the same way: `65!/63!` evaluates to `4159.999999997` where
+Excel and R both give exactly 4160. Set the column `Format` to `Fixed Dec` with
+`Dec` 0 and verify against an independent computation. **Tolerance is a relative
+1e-9, not an absolute one** — an absolute 0.5 hides the very drift it targets on
+integer counts, and a flat 1e-6 RELATIVE gives ±46 on a 46-million count.
+
 **The calculator has no P(X = x).** Its four regions are `X <= q`, `X > q`,
 `q1 < X <= q2`, `X <= q1 OR X > q2` — confirmed at line 380 of its source, not
 by clicking. An equality is reached as `q1 = x−1, q2 = x`, so a student

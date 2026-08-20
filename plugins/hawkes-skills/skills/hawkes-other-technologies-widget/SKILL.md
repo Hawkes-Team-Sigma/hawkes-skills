@@ -4,9 +4,9 @@ description: >
   Build the "Other Technologies" tab widget for a Hawkes GT Learn-Screen example — a
   self-contained, GT-frame-sized HTML picker of the non-TI technologies (Excel, Desmos,
   Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions; Excel,
-  R, Minitab, Rguroo, and SPSS carry a screenshot and Desmos carries a LIVE-SESSION MP4
-  recording (cursor moves, clicks, types in the real calculator), base64-inlined for the
-  GT CMS. Use WHENEVER building or refreshing the third "Other Technologies" tab (next to
+  R, Minitab, Rguroo, SPSS, JMP and Hawkes carry screenshots and Desmos carries a
+  LIVE-SESSION MP4 recording (cursor moves, clicks, types in the real calculator),
+  base64-inlined for the GT CMS. Use WHENEVER building or refreshing the third "Other Technologies" tab (next to
   Tables and TI-83/84 Plus) for a learn-screen example, a technology-instructions tool
   picker, or the Example_X.Y.Z_other_technologies HTML. 
   Triggers: "accessibility", "NVDA", "screen reader", "aria-label", "alt text for
@@ -581,12 +581,17 @@ that renaming ch7's `script='''` marker silently breaks three chapters.
 
 ## Screenshots (the part that bites)
 
-- **Excel, R, Minitab, Rguroo, and SPSS carry screenshots; Desmos carries a LIVE MP4.** The
-  widget ships `Example_X.Y.Z_xl.png` (Excel), an inline live-session MP4 for Desmos (see the
-  Desmos pipeline bullet), `Example_X.Y.Z_r.png` (R), and — for Minitab, Rguroo, and SPSS — a
-  `_dialog.png` + `_output.png` pair (plus a combined `<slug>.png`). JMP/Hawkes get no capture.
-  Until a real capture exists, a drawn mock stands in (see
-  `scripts/other_technologies_mock_screenshots.py`).
+- **All eight carry a capture now; Desmos's is a LIVE MP4.** The widget ships
+  `Example_X.Y.Z_xl.png` (Excel), an inline live-session MP4 for Desmos (see the Desmos
+  pipeline bullet), `Example_X.Y.Z_r.png` (R), and — for Minitab, Rguroo, SPSS and JMP — a
+  `_dialog.png` + `_output.png` pair (plus a combined `<slug>.png`). Hawkes ships a single
+  `<slug>.png` of the calculator panel, and `<slug>_f<N>.png` + `<slug>_frames.json` where one
+  example needs several frames (3.1.6's four districts).
+  **This bullet used to end "JMP/Hawkes get no capture", which stopped being true when
+  `jmp_shots_capture.py` and `hawkes_shots.py` / `hawkes_shots_ch03.py` were written — ch3 and
+  ch4 have shipped real captures for both since.** Reach for the drawn mock
+  (`scripts/other_technologies_mock_screenshots.py`) only where no driver covers the example
+  yet; do not assume a tool is uncaptured because this list once said so.
 - **The ToolPak capture is its own path**: spec `toolpak_ch<NN>.csv`, driver
   `excel_toolpak_shots.py`, runner `Capture Excel ToolPak Ch3 (double-click me).bat`. Its
   `highlight` column names the output rows to fill and bold, so a mean question highlights
