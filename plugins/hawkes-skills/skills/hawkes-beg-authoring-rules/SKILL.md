@@ -385,8 +385,9 @@ the editor, **not a server-side guarantee**, and global CSS is mid Bootstrap
   `:root` / `:has()`, prefix `@keyframes`, no `@import` / external `url()`, avoid
   `!important`, never style `qml_*` or `hotword`. Platform classes (`btn`,
   `btn-default`, `data-table`, `qml_*`) stay untouched.
-- **`<details>` / `<summary>`: never.** Stripped by the student renderer, and
-  prints closed.
+- **`<details>` / `<summary>`: tutor fields only, never a stem.** They render
+  fine for students (verified 2026-07-27, `BEG 3e 3.2.PCN2`); what they do not
+  survive is Word export, and they print closed.
 - **SVG bell curves (§7):** Word export flattens inline SVG to a static image, so
   keep fills/strokes as **presentation attributes on the elements**, not in a
   `<style>` block. Generic `.st0`…`.stNN` Illustrator classes are banned — they

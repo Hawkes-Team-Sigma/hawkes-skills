@@ -167,9 +167,14 @@ only one of those four places is how this list got long.
    against it. Its risks are on-screen collision, future server-side sanitization,
    and maintenance.
 
-   - **`fail` — `<details>` / `<summary>`.** Stripped by the student renderer, so
-     it shows the student nothing **in any field, tutor included**. (It also prints
-     closed, but that only compounds it in a stem.)
+   - **`fail` — `<details>` / `<summary>` in a STEM only.** It does not survive
+     Word export and prints closed, so anything inside is lost from student-facing
+     content. In a **tutor** field it renders fine and is in fact the lowest-risk
+     reveal available — native HTML, no `<style>` block, no class names — so do
+     **not** fail it there. Verified on the live student view 2026-07-27
+     (`BEG 3e 3.2.PCN2`); the older "stripped by the student renderer" reading is
+     retired, and applying it produced false findings against the 14 BEG3 PCN
+     glossaries, which are correct as built.
    - **`fail` — class naming.** Any class not `qbx-` prefixed and scoped to a
      container div; any reuse of `card`, `btn`, `badge`, `collapse`, `fade`,
      `show`, `active`, `hidden`, `d-none` or names derived from them

@@ -247,8 +247,12 @@ The three things that must be true of every question you author:
      or export exposure; the live risks are on-screen collision with the portal's
      global CSS (mid Bootstrap 4 → 5) and possible future server-side sanitization.
 
-`<details>` / `<summary>` are stripped by the student renderer and print closed —
-never use them.
+`<details>` / `<summary>` render fine for students; what they do not survive is
+**Word export**, and on paper they print **closed**. So they are fine in tutor
+fields (`solution`, `stepByStep`, `hint`, `explainError`), which never print or
+export, and **never in a stem**. Verified on the live student view 2026-07-27
+(`BEG 3e 3.2.PCN2`) — the older "stripped by the student renderer" note was about
+the export pipeline, not the renderer.
 
 ## Paragraph separator (critical, silent failure)
 

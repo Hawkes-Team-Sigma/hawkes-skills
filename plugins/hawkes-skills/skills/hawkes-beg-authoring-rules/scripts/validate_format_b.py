@@ -125,7 +125,13 @@ PREFIX_MATH = re.compile(r'(?:[=<>]|\\?[a-zA-Z]\s*=|[+*/^]|&[lg]e;|&plusmn;)')
 # after the close. Written up on 2026-08-11, never checked.
 DIV_OPEN_NO_LEAD = re.compile(r'(?<!&nbsp;)(?<!&nbsp; )\s*<div\b', re.I)
 DIV_LEAD_OK      = re.compile(r'<br\s*/?>\s*&nbsp;\s*<div\b', re.I)
-DIV_CLOSE_EXTRA  = re.compile(r'</div>\s*<br\s*/?>\s*<br\s*/?>', re.I)
+# `[^\S\n]*` (whitespace that is not a newline), NOT `\s*` -- same distinction
+# DOUBLE_BEHIND draws just above. SEP_PARA is two breaks with no newline between
+# them; the Header/Body DIVIDER is '<br />\n<br />\n' WITH them. Written with
+# `\s*` on 2026-08-11 and never called, so the bug stayed invisible: switching it
+# on flagged 7 files whose </div> is simply the last thing in a tutor Header, and
+# "fixing" one would have moved the Header/Body split.
+DIV_CLOSE_EXTRA  = re.compile(r'</div>[^\S\n]*<br\s*/?>[^\S\n]*<br\s*/?>', re.I)
 P_BEFORE_DIV     = re.compile(r'</p>\s*(?:<br\s*/?>\s*|&nbsp;\s*)*<div\b', re.I)
 
 # A single <br /> between two runs of prose. House form is two.
@@ -909,6 +915,13 @@ def check_house_conventions(data, errors, warnings):
                     continue            # widget internals, not a panel
                 if re.search(r'class="sr-only"|display:\s*inline-block', tag, re.I):
                     continue
+                # The right-aligned Copy Data block is not a panel. §7 puts it
+                # "directly after </table>", which is what 137 files do; only 3
+                # give it a <br />&nbsp; lead. Without this exemption the rule
+                # fires on correctly-authored tables, and a warning that cries
+                # wolf gets the whole list skimmed.
+                if re.search(r'text-align:\s*right', tag, re.I):
+                    continue
                 if not text[:dm.start()].strip():
                     continue            # opens the field; nothing to space from
                 divs += 1
@@ -925,6 +938,19 @@ def check_house_conventions(data, errors, warnings):
             # are already checked further down (§5b S2, 2026-08-11). Only the
             # MISSING &nbsp; lead was uncovered, so that is all this adds --
             # duplicating a finding trains people to skim the warning list.
+            # RULE div-spacing, second half: a SINGLE <br /> after the close.
+            # DIV_CLOSE_EXTRA was compiled on 2026-08-11 and never called, so
+            # this half of a registry ERROR rule has never fired -- 31 files
+            # carry the defect and every one of them reports clean.
+            if DIV_CLOSE_EXTRA.search(text):
+                key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+                if ("divclose", key) not in _SEEN:
+                    _SEEN.add(("divclose", key))
+                    n = len(DIV_CLOSE_EXTRA.findall(text))
+                    warnings.append(f"{key}: {n} '</div><br /><br />' — a <div> "
+                                    f"already breaks the line, so the second "
+                                    f"<br /> opens a two-line gap. House form is "
+                                    f"a single <br /> after the close (§11c-ii).")
             if P_BEFORE_DIV.search(text):
                 key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
                 if ("pdiv", key) not in _SEEN:
