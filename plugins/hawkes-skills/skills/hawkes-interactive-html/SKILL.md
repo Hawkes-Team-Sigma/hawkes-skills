@@ -1,6 +1,6 @@
 ---
 name: hawkes-interactive-html
-description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent. Also covers the frame and sizing rules for Interactives and Check Your Understanding widgets — trigger on "how wide is the widget", "max-width", "744", "712", "frame size", "widget height", "min-height vs height", "it looks squished", "the font is too small", "taller images", "bigger font", "GT Dimensions control", "the embed crops it", "renders on a phone", "iPhone Pro Max", "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar", "collapse breakpoint".
+description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent. Also covers the choice-block CSS every CYU shares (2-column grid, no flex growth, never centred) and the frame and sizing rules for Interactives and Check Your Understanding widgets — trigger on "how wide is the widget", "max-width", "744", "712", "frame size", "widget height", "min-height vs height", "it looks squished", "the font is too small", "taller images", "bigger font", "GT Dimensions control", "the embed crops it", "renders on a phone", "iPhone Pro Max", "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar", "collapse breakpoint".
 ---
 
 # Hawkes Interactive HTML + QR
@@ -66,6 +66,45 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 - **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the teal header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
 
 **ITERATION IS MANDATORY — never hardcode the numbers.** A CYU must regenerate fresh values (mean, standard deviation, x-values, etc.) on every page load, and expose a **"New values"** control that rebuilds them on demand. The prompts, all four choices, the per-distractor error explanations, the worked solution, and the figure must ALL be derived from the generated values — nothing static. Generate so answers stay clean (e.g. pick σ and integer deviations that yield a ≤ 2-decimal z), keep the four displayed choices distinct, and shuffle their order. Verify with a many-iteration loop that the displayed answer always equals the recomputed value and every part always has four distinct options. For values sampled from N(μ,σ) for a **non-negative** quantity, also keep **σ ≤ μ/3** so the curve never crosses 0 — after choosing μ and σ, resample when `sigma * 3 > mu` (e.g. `if (sigma * 3 > mu) return genVals();`). This is exempt for pure standard-normal (z) drills and quantities that can legitimately be negative (returns, temperature changes, z-scores).
+
+### Choice block — the house CSS, copied verbatim (BINDING)
+
+Every CYU uses the SAME choice block, whatever the answers are — one-word labels,
+percentages, decimals, or stacked MathML fractions. Reference build:
+`CYU_3.2b_Coefficient_of_Variation.html`. Copy these rules as they stand:
+
+```css
+#hw-cyu .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; }
+@media (max-width: 430px) { #hw-cyu .choices { grid-template-columns: 1fr; } }
+#hw-cyu .choice {
+  display: flex; align-items: center; gap: 11px; border: 1px solid #125A9B; border-radius: 8px;
+  padding: 8px 14px; font-size: 13.5px; background: #fff; cursor: pointer; transition: background .12s, border-color .12s;
+}
+```
+
+Two sanctioned variants, nothing else:
+
+- **Sentence-length answers, or three of them** — one column:
+  `#hw-cyu .choices { display: flex; flex-direction: column; gap: 8px; }` (reference: `CYU_5.4d`).
+- **Three short answers side by side** — `grid-template-columns: repeat(3, 1fr)` with the
+  one-column media query moved to `max-width: 560px` (reference: `CYU_3.3b`).
+
+**Never add flex growth to the choice block.** `flex: 1 0 auto` on `.choices` (or
+`flex: 1 1 auto` on `.choice`) makes the block absorb the card's leftover height, so a
+button holding one fraction stretches to the height of a paragraph. The slack is
+supposed to fall BETWEEN the choices and the action row — `.actions { margin-top: auto }`
+in the skeleton already does that, which is why the reference builds look right without
+touching `.choices`.
+
+**Never centre or cap the choice block, and never centre inside a tile.** No
+`max-width` / `margin: 0 auto` on `.choices`, no `justify-content: center` on `.choice`.
+The tiles run the full card width, flush left under the prompt, radio dot on the left
+edge. A centred, narrowed block floats away from the left-aligned prompt above it and
+reads as a different component.
+
+*History (Aug 2026): 4.1a and 4.1b were the only two widgets in the corpus that added the
+growth, and every attempt to fix the resulting tall tiles by centring or capping the block
+made it look more wrong, not less. Both are back on the house rule.*
 
 ## Technology Instructions button (Function Finder popup)
 
@@ -358,10 +397,10 @@ Use these for secondary text. Every one clears 4.5:1 on `#fff`; `#676c73` is the
 
 Two colours are never repainted to a family colour: **CYU correct/incorrect feedback** (green/red — they mean right and wrong) and **technology vendor swatches** on Other Technologies cards (Excel green, Hawkes red, Desmos blue — they identify the tool).
 
-## ACCESSIBILITY — the four things a widget must ship (BINDING)
+## ACCESSIBILITY — the six things a widget must ship (BINDING)
 
 Full rules: `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
-These four are the ones a self-contained interactive gets wrong most often.
+These six are the ones a self-contained interactive gets wrong most often.
 
 **1. `.sr-only` must be DEFINED in the widget.** These files carry their own CSS,
 so an undefined `.sr-only` does not hide anything — every spoken twin becomes
@@ -397,6 +436,29 @@ and the description silently freezes at its initial value.
 
 **4. Visible keyboard focus.** WCAG 2.4.7. The skeleton ships a scoped
 `:focus-visible` rule. Widgets built before 2026-08 mostly lacked one.
+
+**5. "New values" must be ANNOUNCED.** The control silently replaces the whole
+question. A sighted student sees the swap; a screen-reader student hears nothing
+and goes on answering a question that is no longer on the page — the same defect
+class as the stale canvas description in 3. Re-announce in the live region, set
+LAST so it queues after `clearFb()` and after focus has moved:
+
+```js
+elNewVals.addEventListener('click', function(){
+  build(); elAns.value = ''; clearFb(); render(); elAns.focus();
+  elFbLive.textContent = 'New values. ' + spoken(q.ctx) + ' ' + spoken(q.prompt) + ' ' + q.round;
+});
+```
+
+MC widgets do the same with the scenario and the current part's prompt
+(`'New question. ' + spoken(elPrompt.innerHTML)`).
+
+**6. The rounding / selection instruction must be REFERENCED, not just printed.**
+`.instr` sits above the answer control, so a student who tabs straight to it hears
+"Your answer" and nothing about how to round. Point at that real text — a
+description living in the document, not an ARIA attribute carrying content:
+`aria-describedby="instr"` on the `<input>`, or on the `role="radiogroup"` in an MC
+widget.
 
 ## QR code
 
