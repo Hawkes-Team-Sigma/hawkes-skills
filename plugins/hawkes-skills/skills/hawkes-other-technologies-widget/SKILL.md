@@ -885,14 +885,26 @@ shot shows and the value the tool displays: `alt="Excel worksheet showing
 =AVERAGE(A1:A4) in cell B1 with the result 71.5."` The Desmos MP4 needs the same
 treatment (a text description adjacent to the video, since `alt` does not apply).
 
-**Generator note — THE GENERATOR IS NOT YET COMPLIANT.** As shipped,
-`scripts/other_technologies_widget_generator.py` emits formulas as
-`<span class="mono">` / `<span class="kbd">` with no `aria-label` and screenshots
-as `alt="<Tool> screenshot"`, and
-`references/Example_6.4.1_other_technologies.example.html` shows that same
-pre-standard markup. Until the generator is patched, **label the emitted HTML by
-hand before delivery**; treat the example HTML as a layout reference only, not an
-accessibility reference.
+**Generator note — PATCHED 2026-08-20. The generator is now compliant.**
+`scripts/other_technologies_widget_generator.py` labels its own output:
+
+- **Chips.** Write the panel data in plain `<span class="mono">` /
+  `<span class="kbd">` as before. `twin_chips()` wraps every one at render
+  time as `<span aria-hidden="true">…</span><span class="sr-only">…</span>`.
+  Do not hand-write twins in the panel data — they would be double-wrapped.
+- **Screenshot `alt`.** `shot_alt()` builds it from the mock screenshot's own
+  title, lines and result, so it states what the shot shows and the value the
+  tool displays, and it stays correct when `ANSWER_EXACT` changes:
+  `alt="R, R Console: greater than qnorm open parenthesis 0.7357 close
+  parenthesis, showing [ 1 ] 0.63."` The old `alt="<Tool> screenshot"` is gone.
+- **Spoken forms** come from `scripts/speech.py`, a copy of `mathml_speech.py`
+  from the stat-tools automation folder. **That copy is upstream — change it
+  there first, then sync.** Two implementations is how `!=` came to be spoken
+  "factorial equals" in one artefact and correctly in the other.
+
+`references/Example_6.4.1_other_technologies.example.html` predates the patch
+and still shows the pre-standard markup; treat it as a layout reference only,
+not an accessibility reference, until it is regenerated.
 
 ## Colour contrast (BINDING, 2026-08-13)
 

@@ -1,3 +1,4 @@
+import re
 # =============================================================================
 # ROOT-CAUSE FIX (rounding): the displayed technology answer is now DERIVED from
 # a single exact value, never hand-typed per panel.
@@ -156,12 +157,69 @@ CSS='''#hw-otech{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica
 #hw-otech .result{display:block;margin-top:6px;color:#1e7e34;font-weight:600;font-size:13.5px}
 @media (max-width:420px){#hw-otech{height:auto;overflow:visible}}'''
 
+
+# --- Accessibility: every emitted chip gets a spoken twin ---------------------
+# BINDING (ACCESSIBILITY_MARKUP_STANDARDS.md s1, and this skill's own
+# ACCESSIBILITY section). A .mono/.kbd chip is silent-to-useless without one:
+# NVDA reads "=NORM.S.INV(0.7357)" as "equals NORM dot S dot INV 0.7357" with
+# the parentheses dropped entirely. The panel data below is written in plain
+# <span class="mono">/<span class="kbd"> and this function does the labelling
+# at render time, so an author never has to hand-write a twin.
+import speech
+
+CHIP = re.compile(r'<span class="(mono|kbd)">([\s\S]*?)</span>')
+
+
+def twin_chips(html):
+    """Wrap every .mono/.kbd chip as aria-hidden visual + sr-only spoken.
+
+    Idempotent: a chip already inside an aria-hidden wrapper is left alone, so
+    hand-written twins in the panel data are not double-wrapped.
+    """
+    def one(m):
+        cls, inner = m.group(1), m.group(2)
+        if html[max(0, m.start() - 26):m.start()].endswith(
+                '<span aria-hidden="true">'):
+            return m.group(0)
+        spoken = speech.speak_text(inner)
+        if not spoken:
+            return m.group(0)
+        return ('<span aria-hidden="true"><span class="%s">%s</span></span>'
+                '<span class="sr-only">%s</span>' % (cls, inner, spoken))
+    return CHIP.sub(one, html)
+
+
+def shot_alt(label, title, lines, result):
+    """Real alt text: what the shot shows and the value the tool displays.
+
+    alt="Excel screenshot" says nothing. The generator already holds the mock
+    screenshot's title, its lines and its result, so the honest description is
+    free -- and it stays correct when the answer changes, because it is built
+    from the same ANS source.
+    """
+    def spoken(x):
+        # A trailing colon is a label separator in a mock screenshot ("A1 cell
+        # value:"), not the range colon of A1:A4, so it must not read "to".
+        x = re.sub(r":\s*$", "", (x or "").strip())
+        return speech.speak_text(x) or x
+
+    parts = [spoken(x) for x in lines if x]
+    body = ", ".join(p for p in parts if p)
+    res = spoken(result)
+    if res:
+        body = "%s, showing %s" % (body, res) if body else "showing %s" % res
+    if not body:
+        return "%s screenshot" % label
+    return "%s, %s: %s." % (label, title, body) if title else "%s: %s." % (label, body)
+
+
 PREFIX="Example_6.4.1"
 chips=''.join('\n    <button class="chip" role="tab" data-k="%s" aria-selected="%s">%s</button>'
               %(k,'true' if i==0 else 'false',lbl) for i,(k,lbl,_,_,_,_,_,_,_,_) in enumerate(PANELS))
 def pan(i,p):
     k,lbl,color,badge,lead,steps,res,stitle,slines,sres=p
-    li=''.join('\n            <li>%s</li>'%s for s in steps)
+    li=''.join('\n            <li>%s</li>'%twin_chips(s) for s in steps)
+    lead=twin_chips(lead)
     # House rule: Excel, Desmos, R, and Minitab carry a screenshot; every other
     # tool is step-by-step instructions only (no .shot block, no image, no mock SVG).
     # Extensions as shipped: Excel/R/Minitab are PNG, Desmos is an animated GIF.
@@ -169,7 +227,8 @@ def pan(i,p):
     ext=SHOT_EXT.get(k)
     if ext:
         svg=shot_svg(k,color,stitle,slines,sres)
-        img='<img src="%s_%s.%s" alt="%s screenshot" onload="this.style.display=\'block\';this.parentNode.querySelector(\'svg\').style.display=\'none\'">'%(PREFIX,k,ext,lbl)
+        alt=shot_alt(lbl,stitle,slines,sres).replace('"','&quot;')
+        img='<img src="%s_%s.%s" alt="%s" onload="this.style.display=\'block\';this.parentNode.querySelector(\'svg\').style.display=\'none\'">'%(PREFIX,k,ext,alt)
         shot='<div class="shot">%s%s<span class="cap">%s &mdash; drop in %s_%s.%s</span></div>'%(img,svg,lbl,PREFIX,k,ext)
     else:
         shot=''
