@@ -1335,6 +1335,29 @@ def check_house_conventions(data, errors, warnings):
                     break
                 continue
             ids = lb.group(1).split()
+            # CURRENT shape (SKILL.md §7, revised 2026-08-18): one -name id in
+            # aria-labelledby resolving to the <title>, plus aria-describedby
+            # pointing at the sr-only description div. The two-id labelledby
+            # form below is the RETIRED shape, still accepted for the back
+            # catalogue.
+            db = re.search(r'aria-describedby="([^"]+)"', tag)
+            if len(ids) == 1 and db:
+                tid, did = ids[0], db.group(1).split()[0]
+                if f'<title id="{tid}"' not in text:
+                    warnings.append(f"{label}: svg aria-labelledby points at "
+                                    f"{tid!r} with no matching <title> — the "
+                                    f"description names it, but a <title> is "
+                                    f"the house form (§4b)")
+                    break
+                dsc = re.search(r'<div[^>]*\bid="%s"[^>]*>(.*?)</div>'
+                                % re.escape(did), text, re.S)
+                if not dsc or 'sr-only' not in (re.search(
+                        r'<div[^>]*\bid="%s"[^>]*>' % re.escape(did), text)
+                        .group(0)):
+                    errors.append(f"{label}: svg aria-describedby points at "
+                                  f"{did!r} but no sr-only div with that id "
+                                  f"follows the </svg> (§4b)")
+                break
             did, tid = (ids + ids)[:2]
             if f'<title id="{tid}"' not in text:
                 # DEMOTED to a warning 2026-08-19 (author): a figure whose
@@ -1573,7 +1596,9 @@ def check_cross_field(data, errors, warnings):
         before = plain[:m.start()].rstrip()
         # Only flag when the preceding sentence already stated a result -- a
         # solution whose ONLY conclusion is this sentence is fine.
-        if re.search(r'(?:is|are|equals|=)\s*[^.]{0,60}[.]\s*$', before[-120:]):
+        # \b guards added 2026-08-20: the bare alternation matched "are" inside
+        # "barely"/"compare" and reported clean prose as a restated conclusion.
+        if re.search(r'(?:\b(?:is|are|equals)\b|=)\s*[^.]{0,60}[.]\s*$', before[-120:]):
             warnings.append(f"{label}: {tail[:52]!r} — the conclusion is "
                             f"already stated as a complete sentence, so this "
                             f"repeats the answer. Connect the value back to "
@@ -2056,6 +2081,25 @@ def main():
     if data.get("iterations"):
         warnings.append("iterations[] is non-empty; Format B usually ships "
                         "empty (writer populates iterations).")
+
+    # Added 2026-08-20 (author): an FR answer carrying textBoxes[] needs the
+    # step to say frPattern "multipleAnswers" explicitly — the multiStepMixed
+    # default is "multipleTextBoxes", whose collapse drops SEEs and mis-builds
+    # the boxes (FORMAT_B_SCHEMA §4; golden shape: TH6). Shipped twice in one
+    # day before this check existed.
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        if str(step.get("answerType", "")).lower() != "freeresponse":
+            continue
+        has_boxes = any(isinstance(a, dict) and a.get("textBoxes")
+                        for a in step.get("answers", []) or [])
+        if has_boxes and step.get("frPattern") != "multipleAnswers":
+            errors.append(
+                f'steps[{si}]: an answer carries textBoxes[] but frPattern is '
+                f'{step.get("frPattern")!r} — set frPattern "multipleAnswers" '
+                f'or the writer collapses the boxes (FORMAT_B_SCHEMA §4, '
+                f'TH6 golden shape)')
 
     check_uuid(errors, "questionId", data.get("questionId"))
     for i, v in enumerate(data.get("variables", []) or []):
