@@ -66,12 +66,36 @@ only one of those four places is how this list got long.
    `outputs/scraped.json`. If uploaded, use the uploaded file directly. Do not
    reformat or "fix" it — the report app parses the raw text itself.
 
-2. **Run the validator first — it is the cheap half of the review.**
+1a. **Review the LESSON, not just the question.** Before anything else:
+   ```bash
+   python3 ../hawkes-beg-authoring-rules/scripts/check_lesson.py \
+       "<...>/BEG4/json writer/Chapter N" 6_4
+   ```
+   It runs the house-rule checks over every question in the lesson and groups the
+   findings **by rule**, marking any rule that fires across the lesson
+   `LESSON-WIDE`.
+
+   > **Why this is step one (2026-08-21).** Per-question review is how a whole
+   > class of defects reached Elite in August 2026: each question looked fine or
+   > merely warned, and nobody saw the same warning firing on 43 of them at once.
+   > A rule firing on ONE question is a slip; the same rule firing across the
+   > lesson is a rule nobody is enforcing. Only the grouped view tells them
+   > apart — the run that introduced this script immediately surfaced 7 of 9
+   > questions in 6.3 missing the "You may also use technology" sentence, which
+   > had been dismissed as per-question noise for weeks.
+   >
+   > **Every warning group needs an explicit decision:** fix it across the
+   > lesson, or write down why it does not apply. Do not carry a group forward
+   > untriaged.
+
+2. **Then run the validator on the question under review.**
    ```bash
    python3 ../hawkes-beg-authoring-rules/scripts/validate_format_b.py <question.json>
    ```
    Every ERROR is a finding; record it against the mapped checklist item rather
-   than re-deriving it by eye. **A clean run is not a pass.** The validator has
+   than re-deriving it by eye. **WARNINGS are findings too** unless you can say
+   why not — treating them as advisory is exactly what let the 2026-08-21 batch
+   through. **A clean run is not a pass.** The validator has
    twice been the reason a defect shipped: an `aria-label` used to *suppress* its
    formula check (so ARIA-remediated files passed and correct ones failed), and it
    has no check

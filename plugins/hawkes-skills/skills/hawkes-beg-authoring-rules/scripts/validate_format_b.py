@@ -1234,9 +1234,25 @@ def check_house_conventions(data, errors, warnings):
         # -- the technology sentence: LINKED in the hint, PLAIN in the solution
         # (QB editors, 2026-08-04). The solution's widget already holds the
         # instructions, so a link there sends the student away from them.
+        # The point is that the student is TOLD technology is an option before
+        # the widget — not that this exact sentence appears. When the lead-in
+        # already says it ("Find it using a table or technology:"), adding the
+        # sentence puts "technology" in two consecutive sentences, which is the
+        # duplication Elite removed from 6.3.CQ5's hint on 2026-08-21. Firing
+        # here sent the author to re-introduce it in seven 6.3 questions before
+        # it was caught. So: only warn when nothing nearby offers technology.
         if ".mp-" in text and "You may also use" not in text:
-            warnings.append(f"{label}: 9-tool widget present but no "
-                            f"'You may also use technology' sentence above it")
+            # Drop the widget's own CSS first — it sits between the lead-in
+            # prose and the widget and is long enough to push the prose out of
+            # any fixed-size window.
+            _lead = re.sub(r"<style[^>]*>.*?</style>", " ",
+                           text[:text.find(".mp-")], flags=re.S)
+            if "technolog" not in _strip_tags(_lead)[-400:].lower():
+                warnings.append(f"{label}: 9-tool widget present and nothing "
+                                f"above it offers technology — the student is "
+                                f"not told the widget is an option. Either the "
+                                f"lead-in mentions technology or add 'You may "
+                                f"also use technology.' (not both).")
         if label.endswith(".solution") and "technology-table.html" in text:
             errors.append(f"{label}: the Solution's technology sentence is "
                           f"PLAIN TEXT — the link belongs in the hint only")
@@ -1892,8 +1908,35 @@ def check_cross_field(data, errors, warnings):
                     blob, re.I))
                 return refs > 0 and refs == shown
 
+            def back_to_back(i, j):
+                """True when the two references sit in the SAME field with
+                nothing but markup between them — §5c's own test: "if the lines
+                run back-to-back with nothing between them, they belong in one
+                \\eqalign".
+
+                Array adjacency is not page adjacency, and testing only the
+                former produced a false positive every time a question reused
+                the same shape twice: 6.3.TB5's two z-scores are in different
+                STEPS, 6.4.CQ4/CQ5's two conversions have "Version 2 …" between
+                them, 6.5.RD1's three np checks are per-group. All five read as
+                split derivations and none of them are. Worse, the pair only
+                became adjacent in the array after dead expressions were pruned,
+                so the warning appeared without the question changing.
+                (2026-08-21.)"""
+                for _, t in _iter_text_fields(data):
+                    ra = t.find(f"@Expression[{i}]")
+                    rb = t.find(f"@Expression[{j}]")
+                    if ra < 0 or rb < 0:
+                        continue
+                    lo, hi = (ra, rb) if ra < rb else (rb, ra)
+                    between = t[lo + len(f"@Expression[{i}]"):hi]
+                    if not _strip_tags(between).strip():
+                        return True
+                return False
+
             if (f"@Expression[{ia}]" in blob and f"@Expression[{ib}]" in blob
-                    and only_displayed(ia) and only_displayed(ib)):
+                    and only_displayed(ia) and only_displayed(ib)
+                    and back_to_back(ia, ib)):
                 warnings.append(
                     f"expressions[{ia}] and expressions[{ib}]: two assignments in "
                     f"a row — if they are lines of ONE continuous calculation, "
@@ -2048,13 +2091,24 @@ def check_cross_field(data, errors, warnings):
                 f"multiple-choice step — the student picks a printed choice, so "
                 f"there is nothing to round. Remove it from questionStatement "
                 f"AND questionTemplate (§5e, Elite 2026-08-21).")
+    # Elite's wording is conditional — "IF a subsequent part uses the correct
+    # answer from a previous part". So look for the back-reference rather than
+    # warning on every later step: 6.3.TB5's three parts are independent
+    # probabilities and 6.4.CQ6's part 2 re-derives from the same two rules, and
+    # flagging those made a correct question look defective. (2026-08-21.)
+    _BACKREF = re.compile(r"your (?:probability|answer|result|value|cutoff)"
+                          r"|you found|(?:in|from) Part \d|Based on the",
+                          re.I)
     for _s in _steps[1:]:
+        _txt = _strip_tags((_s.get("questionStatement") or "")
+                           + (_s.get("questionTemplate") or ""))
+        if not _BACKREF.search(_txt):
+            continue
         if not (_s.get("metadata") or {}).get("ShowPreviousStepAnswer"):
             warnings.append(
-                f"steps[{_s.get('step')}]: ShowPreviousStepAnswer is not set. "
-                f"If this part uses the answer from an earlier part — \"Based on "
-                f"your probability…\", \"Using the value you found…\" — it must "
-                f"be true (§5e, Elite 2026-08-21).")
+                f"steps[{_s.get('step')}]: this part refers back to an earlier "
+                f"answer but ShowPreviousStepAnswer is not set (§5e, Elite "
+                f"2026-08-21).")
 
     # -- §4a: a highlighted lookup cell must be announced -------------------
     highlighted = [l for l, t in fields

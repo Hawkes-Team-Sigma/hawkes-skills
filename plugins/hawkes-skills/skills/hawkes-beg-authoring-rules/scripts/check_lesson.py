@@ -1,0 +1,110 @@
+"""Lesson-level gate: run the house-rule validator over every question in a
+lesson and report findings GROUPED BY RULE.
+
+WHY THIS EXISTS
+---------------
+`validate_format_b.py` is per question, and the review workflow treated its
+WARNINGS as advisory ("every ERROR is a finding"). That is how a whole class of
+defects reached Elite in August 2026: each individual question looked fine or
+merely warned, and nobody saw that the same warning was firing on 43 questions at
+once. A defect that appears once is a slip; the same defect on every question in
+a lesson is a rule nobody is enforcing, and only a lesson-level view shows the
+difference.
+
+So: review a LESSON, not a question. A rule firing on one question is a fix. A
+rule firing across the lesson is a decision — apply it everywhere or write down
+why it does not apply.
+
+USAGE
+-----
+    python3 check_lesson.py "<...>/BEG4/json writer/Chapter 6" 6_4
+    python3 check_lesson.py "<...>/BEG4/json writer/Chapter 6"        # whole chapter
+
+Exit status: 1 if any ERROR, else 0. Warnings never fail the run — they are
+printed grouped, with the question list, so each group gets triaged explicitly.
+"""
+import sys, os, re, glob, json, io, contextlib, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import validate_format_b as V
+
+
+def findings(path):
+    """(errors, warnings) for one question file, using the validator's own checks."""
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    if isinstance(data, list):                      # legacy scrape shape
+        data = data[0] if data else {}
+    errors, warnings = [], []
+    for fn in (V.check_tutor_standard, V.check_house_conventions, V.check_cross_field):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                fn(data, errors, warnings)
+        except TypeError:                            # signature without warnings
+            with contextlib.redirect_stdout(io.StringIO()):
+                fn(data, errors)
+        except Exception as exc:                     # a broken check must not hide the rest
+            warnings.append(f"[{fn.__name__} raised {exc!r}]")
+    return errors, warnings
+
+
+def rule_key(msg):
+    """Collapse a finding to the RULE it represents, so counts mean something."""
+    msg = re.sub(r"^[^:]{0,60}:\s*", "", msg)        # drop the field label
+    msg = re.sub(r"\d+", "N", msg)
+    msg = re.sub(r"'[^']*'", "'…'", msg)
+    msg = re.sub(r'"[^"]*"', '"…"', msg)
+    return msg[:110]
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    folder = sys.argv[1]
+    prefix = sys.argv[2] if len(sys.argv) > 2 else ""
+    files = [f for f in sorted(glob.glob(os.path.join(folder, "*.json")))
+             if ".bak" not in f and "qml" not in f
+             and (not prefix or prefix in os.path.basename(f))]
+    if not files:
+        print(f"no question files matching {prefix!r} in {folder}")
+        return 2
+
+    err_groups = collections.defaultdict(list)
+    warn_groups = collections.defaultdict(list)
+    per_file = {}
+    for f in files:
+        name = os.path.basename(f)[:-5]
+        e, w = findings(f)
+        per_file[name] = (len(e), len(w))
+        for m in e:
+            err_groups[rule_key(m)].append(name)
+        for m in w:
+            warn_groups[rule_key(m)].append(name)
+
+    total_e = sum(v[0] for v in per_file.values())
+    total_w = sum(v[1] for v in per_file.values())
+    print(f"{len(files)} question(s) — {total_e} error(s), {total_w} warning(s)\n")
+
+    for title, groups in (("ERRORS", err_groups), ("WARNINGS", warn_groups)):
+        if not groups:
+            continue
+        print(f"== {title} by rule ==")
+        for rule, who in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+            uniq = sorted(set(who))
+            scope = "LESSON-WIDE" if len(uniq) >= max(3, len(files) // 2) else "isolated"
+            print(f"  [{len(who):3}x on {len(uniq):2} question(s)] {scope}")
+            print(f"      {rule}")
+            print(f"      {', '.join(n.replace('BEG_4e_', '') for n in uniq)}")
+        print()
+
+    if warn_groups:
+        print("Every warning group above needs a decision: fix it across the "
+              "lesson, or record why it does not apply. A group marked "
+              "LESSON-WIDE is a rule nobody is enforcing, not a slip.")
+    return 1 if total_e else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
