@@ -61,6 +61,59 @@ ENTITIES = [
     ("&mu;", "mu"),
 ]
 
+# --- dotted software function names -----------------------------------------
+# A screen reader voices the separator as "period": NORM.S.DIST is announced
+# "NORM period S period DIST". No MathML markup fixes it -- measured against
+# speech-rule-engine (5.0.0-rc.4, mathspeak AND clearspeak): the split form
+# <mi>NORM</mi><mo>.</mo><mi>S</mi>, the merged <mi>NORM.S.DIST</mi> and
+# <mtext>NORM.S.DIST</mtext> all say "period", and intent= is not implemented.
+#
+# So a dotted name NEVER goes through the Expression Builder. It takes a spoken
+# twin, here, and only the ARGUMENTS stay in the Builder (§3: never put a
+# per-iteration value in a twin).
+#
+# This is distinct from a RUN-TOGETHER name (poissoncdf -> "Poisson"), which is
+# fixed by splitting the identifier in the Builder. Elite files the two
+# separately; collapsing them is the most repeated mistake in this area.
+# (Elite finding on 6.3.CQ4 and 6.3.CQ5, 2026-08-21.)
+#
+# Longest first: the replace is ordered, so NORM.S.DIST is consumed before any
+# shorter key could bite into it.
+DOTTED_FN = [
+    ("NORM.S.DIST", "NORM dot S dot DIST"),
+    ("NORM.S.INV",  "NORM dot S dot INV"),
+    ("CDF.POISSON", "CDF dot POISSON"),
+    ("IDF.POISSON", "IDF dot POISSON"),
+    ("CDF.NORMAL",  "CDF dot NORMAL"),
+    ("IDF.NORMAL",  "IDF dot NORMAL"),
+    ("CDF.BINOM",   "CDF dot BINOM"),
+    ("IDF.BINOM",   "IDF dot BINOM"),
+    ("NORM.DIST",   "NORM dot DIST"),
+    ("NORM.INV",    "NORM dot INV"),
+    ("lower.tail",  "lower dot tail"),
+    ("upper.tail",  "upper dot tail"),
+    (".inversecdf", " dot inverse CDF"),
+    (".cdf",        " dot CDF"),
+    (".pdf",        " dot PDF"),
+]
+
+
+def say_dotted(text):
+    """Give every dotted function name in `text` its spoken twin.
+
+    Runs LAST in `label_symbols()`, deliberately: the arithmetic passes match on
+    plain characters either side of an operator, and wrapping a name in a span
+    first would hide the ` - ` in `1 - CDF.NORMAL(...)` behind a `<` and lose
+    the minus label. By the time this runs the names are still untouched plain
+    text, so an ordered replace is safe. No spoken label contains a `.`, so this
+    cannot bite into a twin emitted by an earlier pass.
+    """
+    for name, spoken_form in DOTTED_FN:
+        if name in text:
+            text = text.replace(name, say(name, spoken_form))
+    return text
+
+
 CELL_RANGE = re.compile(r"\b([A-Z]{1,3}\d+):([A-Z]{1,3}\d+)\b")
 # x-bar / p-hat written as a letter plus a combining mark, or as an entity.
 COMBINING = re.compile(r"([A-Za-z])(?:̄|&#772;|&macr;)")
@@ -110,7 +163,7 @@ def label_symbols(text, arithmetic=True):
         if ent in ("&middot;",):     # cosmetic separators: leave as-is
             continue
         out = out.replace(ent, say(ent, label))
-    return out
+    return say_dotted(out)           # LAST -- see say_dotted() for why
 
 
 def label_prose(text):

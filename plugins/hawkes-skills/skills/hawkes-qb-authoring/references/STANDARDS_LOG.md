@@ -9,6 +9,86 @@ Use this doc to:
 
 ---
 
+## Aug 21, 2026 — Elite review of BEG **6.3.CQ4 / 6.3.CQ5**
+
+Two findings returned, plus five fixes Elite had already applied to CQ5. Working
+them turned up four more rules that existed but were never enforced.
+
+**1. Dotted function names are still read "period".** *"NORM.S.DIST is currently
+read as NORM period S period DIST … Please review the other technology-specific
+functions as well. This is not applied to all the areas where these type of
+functions are used."*
+
+The rule already existed (§3b, spoken twin, never the Expression Builder). What
+was missing was *coverage*: the panel **header** carried the twin and the
+**formula underneath** did not, because the formula went through the Builder,
+which cannot carry one. Measured against speech-rule-engine 5.0.0-rc.4 in both
+rule sets — old form says "period", twin says "dot", and stripping the name out
+of the MathML leaves no "period" anywhere.
+
+Fixed at the generator, not per question: `a11y.DOTTED_FN` + `say_dotted()`, run
+inside `label_symbols()` and wired into `steps_cards._hdr_for()` and
+`method_blocks._syncard/_menucard/_f`. Every dotted name in a generated card is
+now twinned automatically.
+
+**2. The table announcement moved — and the 2026-08-14 move was a misreading.**
+*"…should first announce the table information and then identify the highlighted
+row. It should not announce the highlighted value before describing the table
+**or not at the end of the table**."*
+
+Elite asked for the same thing on 2026-08-14. That note was read as an
+instruction about PLACEMENT ("not before the table" taken as "not before the
+`<table>` element") and the sentence was moved after `</table>`. Both notes are
+about the ORDER of two pieces of information; the per-cell `<mark>` was what was
+actually announcing values out of order, and removing it was the correct half.
+The four new words close the misreading.
+
+The announcement now lives in the table's own `<caption>` — announced on
+entering the table, after the prose that describes it, before any cell. That is
+the only placement satisfying both notes. **Do not re-derive this from the
+reviewer's wording; it has now been misread once and cost two rounds.**
+
+**Elite's five fixes to 6.3.CQ5, two of which were undocumented rules:**
+
+- no rounding instruction on a **multiple-choice** step — the student picks a
+  printed choice, so there is nothing to round;
+- `ShowPreviousStepAnswer: true` whenever a later part uses an earlier part's
+  answer;
+- `<br />&nbsp;` before an opening `<div>`, a single `<br />` after `</div>`,
+  two `<br />` for prose;
+- the word "technology" once per hint, on the link;
+- plain-text values routed through the Expression Builder.
+
+Both undocumented ones are now §5e of `hawkes-beg-authoring-rules/SKILL.md` and
+are checked by `validate_format_b.py`.
+
+**Four rules that existed but nothing enforced** (all found by the author, not
+the validator, while working Chapter 6):
+
+| Rule | Why it was invisible |
+|---|---|
+| Source citation in `<small>` | check read only the two top-level fields |
+| Citation goes LAST, under the question | position was never checked |
+| Blank line after "You were asked …" | Elite's div rule was checked for `<div>` openings only, never the prose case |
+| "the lowest **percent**" with no value | header-givens check is token-based and the token appeared elsewhere in the header |
+
+All four are now checks in `validate_format_b.py`.
+
+**`\text{Expression}N` is not a reference.** 95 occurrences bank-wide. It stores
+as `<mi>Expression</mi><mn>7</mn>` — the words, typeset — the same signature as
+the documented-broken `\text{Variable}.\text{VAR}\text{A}`. In Chapter 6 every
+one pointed at an expression that was a bare `\variable[..][..]`, so they were
+inlined, which is correct whether or not QB ever resolved the old form. **17
+references in Chapter 5 point at literal constants instead and still need a
+decision.**
+
+Chapter 6 result: 54 questions, 0 errors. The 15 remaining warnings are all
+recorded judgment calls (two `\eqalign` false positives where prose separates
+the lines, three `ShowPreviousStepAnswer` decisions where the later part does
+not use the earlier answer).
+
+---
+
 ## Aug 3, 2026 — Accessibility / QA review of BEG **3.1.CQ6** (NVDA testing)
 
 Source: accessibility pass on a shipped 3.1 concept question, plus the fixes the

@@ -33,11 +33,12 @@ modes for tutor fields) the sentence becomes VISIBLE, which is why it is written
 as ordinary prose that reads correctly out loud. Nothing is lost, nothing looks
 broken; pass `visible=True` to render it visibly on purpose.
 
-WHY THE ANNOUNCEMENT SITS AFTER THE TABLE  (CHANGED 2026-08-14)
---------------------------------------------------------------
-It used to sit BEFORE the table, and `mark_cell()` additionally wrapped the
-payload in `<mark>`. The SME review of 2026-08-14 reversed both, and the author
-authorised the reversal the same day (STANDARDS_LOG.md, Aug 14 2026):
+WHY THE ANNOUNCEMENT SITS IN THE `<caption>`  (CHANGED 2026-08-21)
+-----------------------------------------------------------------
+Read this before moving it again. It has moved twice, and the middle position
+was the result of misreading the reviewer, not of a rule change.
+
+Elite, 2026-08-14 (5.3.TB7-10/11-12/13-14/15-16):
 
   > "the screen reader should first announce the table information and then
   >  identify the highlighted row. It should not announce the highlighted value
@@ -45,14 +46,46 @@ authorised the reversal the same day (STANDARDS_LOG.md, Aug 14 2026):
   >  highlighted in yellow, additional highlighting to indicate the selected row
   >  is not necessary."
 
-So: the sentence is emitted AFTER `</table>`, and `<mark>` is off by default.
-What did NOT change is that the announcement is real text rather than
-`aria-label` -- that finding survives the reversal and is still the reason this
-module exists.
+That note makes TWO findings, and both are about ORDER and REDUNDANCY, not about
+where the sentence sits relative to `</table>`:
 
-The sentence still rides in the same per-iteration variable column as
-`table_highlight()`, Solution only, because the table markup is static and
-shared by every iteration; only its position within that column moved.
+  1. describe the table first, THEN name the highlighted row;
+  2. drop the per-cell `<mark>` + "highlighted: " prefix, which is what was
+     announcing highlighted values scattered through the grid with no table
+     description anywhere.
+
+Finding 2 was actioned correctly (`mark_cell()` is deprecated below). Finding 1
+was read as a PLACEMENT instruction -- "not before the table" was taken to mean
+"not before the `<table>` element" -- and the sentence was moved after
+`</table>`. "before describing the table" is before an *action*, not before the
+markup. The move was collateral, and it created the next defect.
+
+Elite, 2026-08-21 (6.3.CQ4/CQ5), same ask plus four words that close it:
+
+  > "...should not announce the highlighted value before describing the table
+  >  OR NOT AT THE END OF THE TABLE."
+
+So the requirement never changed: **table information first, then the
+highlighted row.** The house form that guarantees it is a real `<caption>`:
+a caption is announced when the reader enters the table, before any cell, and
+after whatever prose precedes the table. Concretely:
+
+    <span class="ztcap">Standard normal distribution table...</span>   <- description, read first
+    <table class="zt">
+      <caption style="SR_STYLE">The highlighted row is ...</caption>   <- then the highlight
+      ...grid...
+
+The sentence still rides in a per-iteration variable column (Solution only),
+because the table markup is static and shared by every iteration; the `<style>`
+block that paints the highlight stays where it was, after `</table>`.
+
+What has NEVER changed across all of this: the announcement is real text, not
+`aria-label`. That finding survives every move and is still why this module
+exists.
+
+STATUS: the caption form is applied in 6.3.CQ4 and 6.3.CQ5 and is our reading of
+the 2026-08-21 note; it has not yet been confirmed back by Elite. If they read it
+differently, change it HERE and record why -- do not re-derive it per question.
 
 TWO SHAPES, CHOSEN BY HOW MUCH IS HIGHLIGHTED
 ---------------------------------------------
@@ -106,9 +139,11 @@ def lookup_sentence(row_label, col_label, value, row_name=None, col_name=None,
     """
     row = ("%s = %s" % (row_name, row_label)) if row_name else str(row_label)
     col = ("%s = %s" % (col_name, col_label)) if col_name else str(col_label)
-    # "above", not "below": the sentence moved after the table on 2026-08-14.
-    return ("In the table above, the highlighted row is %s and the highlighted "
-            "column is %s. Their intersection, %s, is the %s."
+    # No "above"/"below": the sentence lives in the table's own <caption> as of
+    # 2026-08-21, so a direction word would be wrong. The table description is
+    # the prose before the table; this sentence only names the lookup.
+    return ("The highlighted row is %s and the highlighted column is %s. "
+            "Their intersection, %s, is the %s."
             % (row, col, value, value_name))
 
 
@@ -150,11 +185,29 @@ def zcell_sentence(zstr, both_tails=False, area=None):
 
 
 def zcell_announcement(zstr, both_tails=False, area=None, visible=False):
-    """`zcell_sentence()` wrapped for delivery. Emit directly AFTER `</table>`,
-    inside the same variable column as `table_highlight()` -- Solution only.
-
-    Changed 2026-08-14: this used to be emitted before the table."""
+    """`zcell_sentence()` wrapped for delivery. Put it in the table's `<caption>`
+    via `caption()` -- Solution only. Changed 2026-08-21; see the module
+    docstring for why it is no longer emitted after `</table>`."""
     return sr_only(zcell_sentence(zstr, both_tails, area), visible=visible)
+
+
+def caption(inner):
+    """The table's spoken caption: announced on entering the table, before any
+    cell, so the highlighted row is named after the description and never at the
+    end of the grid.
+
+    `inner` is usually a `@Variable.VAR[COL]` reference, because the sentence is
+    per-iteration while the table markup is static. Emit it as the FIRST child
+    of `<table>`:
+
+        <table class="zt">%s ...   % caption("@Variable.V[P]")
+
+    Keep the visible description (the `.ztcap` span) OUTSIDE the table and do
+    NOT `aria-hidden` it -- it precedes the table in reading order, which is
+    exactly the "table information first" half of the rule, and hiding it would
+    leave the reader with no description at all.
+    """
+    return '<caption style="%s">%s</caption>' % (SR_STYLE, inner)
 
 
 def all_highlighted_note(col_label=None, visible=False):
@@ -167,7 +220,7 @@ def all_highlighted_note(col_label=None, visible=False):
     """
     what = f"{col_label} values" if col_label else "values"
     return sr_only(
-        f"All of the {what} in the table above are highlighted, and all of "
+        f"All of the {what} in this table are highlighted, and all of "
         "them are used in the calculation.",
         visible=visible,
     )
@@ -178,7 +231,7 @@ def row_highlight_sentence(row_index, cells, col_labels=None, visible=False):
 
     Added 2026-08-14, following the format the SME asked for:
 
-        Row 4 of the table above is highlighted, column 1 x is 2,
+        Row 4 of this table is highlighted, column 1 x is 2,
         column 2 P(X = x) is 0.2678.
 
     `row_index` counts the HEADER as row 1, which is what the reader itself
@@ -192,7 +245,7 @@ def row_highlight_sentence(row_index, cells, col_labels=None, visible=False):
         label = col_labels[n - 1] if n <= len(col_labels) else ""
         parts.append(f"column {n} {label} is {value}".replace("  ", " "))
     return sr_only(
-        f"Row {row_index} of the table above is highlighted, "
+        f"Row {row_index} of this table is highlighted, "
         + ", ".join(parts)
         + ".",
         visible=visible,

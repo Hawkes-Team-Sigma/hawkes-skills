@@ -168,4 +168,9 @@ HDR_INV = {"ti": "TI-84 Plus &middot; invNorm", "xl": "Excel &middot; NORM.INV",
 HDR_BY_OP = {"invnorm": HDR_INV}
 
 def _hdr_for(op, key):
-    return HDR_BY_OP.get(op, HDR)[key]
+    # The panel header names the tool's function, so a dotted name lands here
+    # too -- "Excel - NORM period S period DIST". say_dotted() twins it. The
+    # header is the ONLY place the bare name appears outside a _c() formula, so
+    # without this the fix would be half-applied, which is exactly what Elite
+    # reported on 6.3.CQ4 ("not applied to all the areas"). 2026-08-21.
+    return a11y.say_dotted(HDR_BY_OP.get(op, HDR)[key])

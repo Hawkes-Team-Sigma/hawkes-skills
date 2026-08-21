@@ -17,6 +17,7 @@ only at top level; never nest interactive widgets; class-based :checked selector
 """
 from statistics import NormalDist
 from a11y_table import zcell_announcement, lookup_sentence, mark_cell, sr_only
+import a11y                  # say_dotted(): spoken twins for NORM.S.DIST etc.
 _N = NormalDist()
 
 # ---------------------------------------------------------------- technology
@@ -29,9 +30,10 @@ _FN = '<span style="color:#8250df;font-weight:600;">%s</span>'
 _PB = '<span style="color:#0550ae;">%s</span>'
 def _f(tool, z):
     if tool == "TI": return _FN % "normalcdf" + _PB % "(" + "-1E99, " + z + ", 0, 1" + _PB % ")"
-    if tool == "XL": return _FN % "=NORM.S.DIST" + _PB % "(" + z + ", TRUE" + _PB % ")"
+    if tool == "XL": return _FN % a11y.say_dotted("=NORM.S.DIST") + _PB % "(" + z + ", TRUE" + _PB % ")"
     # Desmos: latest two-arg cdf -> .cdf(lower, upper). Left area uses lower = -inf.
-    return _FN % "normaldist" + _PB % "(" + "0,1" + _PB % ")" + ".cdf" + _PB % "(" + "&#8722;&#8734;, " + z + _PB % ")"
+    return (_FN % "normaldist" + _PB % "(" + "0,1" + _PB % ")" + a11y.say_dotted(".cdf")
+            + _PB % "(" + "&#8722;&#8734;, " + z + _PB % ")")
 def _bar(tool, z, result):
     _, _, scr, gut = _TOOLS[tool]
     res = ' <span style="color:#1e7e34;font-weight:600;margin-left:8px;">= %s</span>' % result if result else ''
@@ -81,17 +83,21 @@ def table_highlight(zstr, both_tails=True, announce=True, area=None):
     screen-reader student meets 700 four-decimal numbers with nothing marking
     the cell that was looked up.
 
-    The announcement rides in THIS return value on purpose. The highlight is
-    baked into a variable column and that column is what the Solution injects --
-    anything returned separately would have to be threaded through every caller
-    and would go missing the first time someone forgot.
+    PLACEMENT, changed 2026-08-21 (§4a): the two halves now go to DIFFERENT
+    places, so prefer `table_highlight_split()` for new work.
 
-    PLACEMENT, changed 2026-08-14 (§4a): inject this blob AFTER the table, not
-    before it. The reader must describe the table first and identify the
-    highlighted row second. The `<style>` half is position-independent -- a
-    style block applies wherever it lands in the field -- so moving the whole
-    return value after `</table>` costs nothing and puts the sentence where the
-    rule now wants it.
+      * the `<style>` half is position-independent and stays where it was,
+        after `</table>`;
+      * the announcement goes in the table's own `<caption>`, which is what a
+        reader announces on ENTERING the table -- after the prose describing it,
+        before any cell. That is the order Elite asked for on 2026-08-14 and
+        again on 2026-08-21 ("...or not at the end of the table").
+
+    Bundling them, as this function does when `announce=True`, is the 2026-08-14
+    shape: it forces both halves into one variable column and therefore into one
+    position. Every Chapter 6 question built that way had to be split by hand in
+    August 2026. Keep `announce=True` only for a question that is already built
+    that way and is not being revisited.
 
     announce=False for a table that already describes its own lookup in visible
     prose; `area` overrides the computed value when the question shows a rounded
@@ -112,6 +118,24 @@ def table_highlight(zstr, both_tails=True, announce=True, area=None):
     if announce:
         s += zcell_announcement(zstr, both_tails=both_tails, area=area)
     return s
+
+
+def table_highlight_split(zstr, both_tails=True, area=None):
+    """The 2026-08-21 shape: `(style, caption)` for two SEPARATE variable columns.
+
+    The style column is injected after `</table>` exactly as before; the caption
+    column is referenced from the table's own `<caption>`:
+
+        <table class="qbx-zt">%s ...        % caption_col_ref
+        ...</table></div>%s                 % style_col_ref
+
+    Two columns rather than one because the halves now sit in different places
+    and a single column can only be injected once. See `a11y_table.caption()`
+    and ACCESSIBILITY_MARKUP_STANDARDS.md 4a for why the caption is the placement
+    that satisfies both of Elite's notes.
+    """
+    style = table_highlight(zstr, both_tails=both_tails, announce=False)
+    return style, zcell_announcement(zstr, both_tails=both_tails, area=area)
 
 # ---------------------------------------------------------------- reveal
 def collapsible(suf=None, label="Show more", content=""):
@@ -257,9 +281,11 @@ def _syncard(bg, header, fn, args, res, footer):
             '<span style="display:inline-block;color:#9aa0a6;font-style:italic;margin-right:8px;'
             'border-right:1px solid #e1e4e8;padding-right:8px;">&#8250;</span>'
             '<span style="color:#8250df;font-weight:600;">%s</span>%s '
-            '<span style="color:#1e7e34;font-weight:600;">= %s</span></span>' % (fn, args, res))
+            '<span style="color:#1e7e34;font-weight:600;">= %s</span></span>'
+            % (a11y.say_dotted(fn), a11y.say_dotted(args), res))
     return _CARD + _hdr(bg, header) + line + "</span>" + _foot(footer)
 def _menucard(bg, header, chips, desc, footer):
+    desc = a11y.say_dotted(desc)   # SPSS/JMP descriptions carry CDF.NORMAL etc.
     sep = ' <span style="color:#9aa0a6;">&rsaquo;</span> '
     chip = '<span style="display:inline-block;background:#eef2f6;border:1px solid #dde3ea;border-radius:5px;padding:2px 8px;margin:2px 0;font-size:13px;color:#24323f;">%s</span>'
     body = '<span style="display:block;padding:8px 12px;">' + sep.join(chip % c for c in chips) + '</span>'

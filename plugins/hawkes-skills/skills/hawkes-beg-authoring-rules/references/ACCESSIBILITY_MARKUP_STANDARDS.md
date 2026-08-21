@@ -701,16 +701,58 @@ one to carry into the calculation. The sighted student is handed the answer's
 location; the non-sighted student is handed 700 numbers.
 
 **The rule -- the highlight is described in words, in the same field as the
-highlight, in ONE sentence placed AFTER `</table>`.**
+highlight, in ONE sentence placed in the table's own `<caption>`.**
 
-> **Changed 2026-08-14 (SME review of 5.3.TB7-10/11-12/13-14/15-16; author
-> authorised the same day).** This section previously put the sentence *before*
-> the table and additionally wrapped each highlighted cell in `<mark>`. Both are
-> reversed. What did **not** change: the announcement is real text, not
-> `aria-label` -- see "Real text, not `aria-label`" below, which still holds.
-> Full rationale in `STANDARDS_LOG.md`, Aug 14 2026.
+```html
+<span class="ztcap">Standard normal distribution table&mdash;…</span>  <!-- description, read first -->
+<div class="ztwrap">
+<table class="zt">
+  <caption style="…sr-only…">@Variable.VAR[COL]</caption>             <!-- then the highlighted row -->
+  …grid…
+</table></div>@Variable.VAR[STYLE]                                     <!-- the paint stays after -->
+```
 
-The reviewer's wording:
+A `<caption>` is announced when the reader **enters** the table -- after the
+prose that precedes it, before any cell. That is what "table information first,
+then the highlighted row" asks for, and it is the only placement that cannot
+drift. Leave the visible `.ztcap` description outside the table and do **not**
+`aria-hidden` it: it is the "table information", and hiding it leaves the reader
+with no description at all.
+
+> **Changed 2026-08-21 (Elite review of 6.3.CQ4/CQ5). Read the history before
+> moving this again -- it has moved twice and the middle position was a
+> misreading, not a rule change.**
+>
+> Elite asked the same thing on **2026-08-14** and on **2026-08-21**. The
+> 2026-08-14 note was read as an instruction about *placement* ("not before the
+> table" taken as "not before the `<table>` element"), so the sentence was moved
+> from before the table to after `</table>`. But "before describing the table"
+> is before an **action**, not before the markup -- both notes are about the
+> **order of two pieces of information**, and the per-cell `<mark>` was what was
+> actually announcing highlighted values out of order. Dropping `<mark>` was the
+> correct half; moving the sentence was collateral, and it produced the
+> 2026-08-21 finding.
+>
+> The 2026-08-21 note adds the four words that close it: *"…before describing
+> the table **or not at the end of the table**."* Not before, not at the end --
+> the caption is what is left, and it was always what the ask described.
+>
+> What did **not** change, across every revision: the announcement is real text,
+> not `aria-label` -- see "Real text, not `aria-label`" below.
+>
+> **Status:** applied in 6.3.CQ4 and 6.3.CQ5; this is our reading of the
+> 2026-08-21 note and is not yet confirmed back by Elite. If they read it
+> differently, change it *here* and record why. Do not re-derive it per question
+> -- that is how the standard got reversed the first time.
+
+The reviewer's wording, 2026-08-21:
+
+> *"When the alt text is read for a table and a value is highlighted, the screen
+> reader should first announce the table information and then identify the
+> highlighted row. It should not announce the highlighted value before
+> describing the table or not at the end of the table."*
+
+and 2026-08-14, which says the same thing plus the `<mark>` finding:
 
 > *"the screen reader should first announce the table information and then
 > identify the highlighted row. It should not announce the highlighted value
@@ -735,7 +777,7 @@ so the first body row is "Row 2".
 Generate it -- do not hand-type the style string:
 
 ```python
-from a11y_table import (zcell_announcement, lookup_sentence,
+from a11y_table import (zcell_announcement, lookup_sentence, caption,
                         all_highlighted_note, row_highlight_sentence)
 
 zcell_announcement("2.09")                    # standard normal, one tail
@@ -745,11 +787,19 @@ lookup_sentence(3, "0.40", "0.9130", row_name="x", col_name="p",
 all_highlighted_note()                        # every row highlighted
 all_highlighted_note("P(X = x)")              # every row, that column only
 row_highlight_sentence(4, ["2", "0.2678"], ["x", "P(X = x)"])
+
+caption("@Variable.V[P]")                     # wrap it for the <table>
 ```
 
-All of these emit the sentence; **you place it after the closing `</table>`**.
-The validator warns when it finds one before the table, and when authored text
-still says "in the table below".
+All of these emit the sentence; **you place it in the table's `<caption>`**, as
+the first child of `<table>` -- `caption()` wraps it. The sentence is
+per-iteration, so it rides in a variable column and the caption holds the
+reference; the `<style>` block that paints the highlight stays after `</table>`
+in its own column.
+
+None of the sentences carry a direction word any more. "In the table above" was
+correct only for the 2026-08-14 placement and is wrong in a caption -- the
+validator flags "table above" and "table below" alike.
 
 ### Real text, not `aria-label` -- this is the whole design
 

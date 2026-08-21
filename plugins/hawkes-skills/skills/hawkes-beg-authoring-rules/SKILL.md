@@ -903,6 +903,31 @@ arguments needs `@Variable` refs in its text, which trips the *NUMERIC column
 used raw* house rule. Twin the **function name only** and leave the arguments in
 the Builder — SRE speaks them correctly from the MathML.
 
+**3a. Do not hand-type the twin — it is generated.** (2026-08-21.) The dotted
+names live in `a11y.DOTTED_FN`, and `a11y.say_dotted()` emits the pair. It runs
+inside `label_symbols()`, so every `_c(...)` formula in a generated card is
+covered, and `steps_cards._hdr_for()` and `method_blocks._syncard/_menucard/_f`
+route the panel headers and syntax lines through it too.
+
+That last part is the finding: Elite's 6.3.CQ4 report was *"this is not applied
+to all the areas where these type of functions are used"* — the panel **header**
+had the twin and the **formula underneath** did not, because the formula went
+through the Expression Builder, which cannot carry one. Whenever a dotted name
+appears in more than one place in a panel, all of them need it.
+
+Measured 2026-08-21 against speech-rule-engine 5.0.0-rc.4, mathspeak and
+clearspeak: the old Builder form says *"NORM period S period DIST"*, the twin
+says *"NORM dot S dot DIST"*, and stripping the name out of the MathML leaves no
+"period" anywhere. One caveat worth knowing — an arguments-only expression of
+the shape `(a, b)` is read by **clearspeak** as an interval ("the interval from
+1.75 to infinity"); mathspeak, the default, reads it as parenthesised arguments.
+Three or more arguments, or a non-numeric one, are unaffected.
+
+**A run-together name in a raw `<code>` string is still open debt** — see the
+`ff_snapshot.json` note in ACCESSIBILITY §3b. `say_dotted()` deliberately does
+not touch those: Elite ruled on 2026-08-06 that run-together names are fixed by
+splitting the identifier in the Builder, not by a hand-written label.
+
 **4. List punctuation: semicolons, final period. (SME 2026-08-14.)**
 `<ol><li>`, every item ends `;`, the last ends `.`. Applies to GEE lists **and**
 Technology Instruction cards. This SUPERSEDES the 2026-08-12 "a stranded
@@ -1115,7 +1140,46 @@ A reviewer pass applies these, so author them in from the start:
 | Multi-line derivation | one `\eqalign{}` expression, `&` aligning the `=` |
 | Single-char variable | `<var>X</var>` in statement, hint, solution AND every EE |
 | Bare variable in prose | wrapped as its own expression — `@Variable.VAR[B]` becomes `@Expression[N]` |
-| Rounding instruction | on the same line as the question, not its own paragraph |
+| Rounding instruction | on the same line as the question, not its own paragraph — **and omitted entirely on a multiple-choice step, see §5e** |
+
+### 5e. Two rules Elite confirmed in writing on 2026-08-21 (6.3.CQ5)
+
+Both had been applied inconsistently across Chapter 6 because neither was
+written down. They are not stylistic — Elite fixed them by hand and said so.
+
+**1. No rounding instruction on a multiple-choice step.**
+
+> *"The rounding instruction was included in the question even though it is a
+> multiple-choice question. I removed the rounding instruction, as we generally
+> do not include rounding instructions in multiple-choice questions."*
+
+The student picks a printed choice; there is nothing to round, so the sentence
+only adds noise and implies a free-response box that is not there. Delete it
+from `questionStatement` **and** `questionTemplate`. A free-response step in the
+same question still keeps its own instruction — the rule is per **step**, by
+that step's `answerType`, not per question. (§4d already says a step's rounding
+is the step's own; this is the same principle at the copy level.)
+
+**2. `ShowPreviousStepAnswer` is `true` whenever a later part uses an earlier
+part's answer.**
+
+> *"If a subsequent part of the question uses the correct answer from a previous
+> part, the 'Show Previous Step Answer' option should be set to Yes."*
+
+Any step 2 phrased "Based on your probability…", "Using the value you found…",
+"Based on your answer in Part 1…" qualifies — which is the whole CQ/RD two-part
+pattern, so the default for a decision step is **Yes**. It lives in the step's
+`metadata`, and it is per step: step 1 stays `false`.
+
+Both are cheap to audit across a lesson:
+
+```python
+# rounding instruction surviving on an MC step
+[s for s in q["steps"] if s["answerType"] == "multipleChoice"
+                       and re.search(r"[Rr]ound", s["questionStatement"])]
+# a later step that does not show the previous answer
+[s for s in q["steps"][1:] if not s.get("metadata", {}).get("ShowPreviousStepAnswer")]
+```
 
 **What the reviewer does NOT fix is the technology block.** Converting those
 formulas is the authoring side's job, and the trap is that a formula can be

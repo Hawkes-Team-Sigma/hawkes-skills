@@ -455,9 +455,18 @@ def _iter_text_fields(data):
                 # only "qbx-zthl" repeated the very mistake the note above
                 # describes -- Chapter 6 uses the LEGACY unprefixed "zthl", so
                 # 23 files with 51 highlighted cells stayed invisible to §4a.
+                # Same trap, FOURTH shape (2026-08-21): once the announcement
+                # moved into the <caption>, it split out of the <style> cell
+                # into its own column -- a bare visually-hidden <span> with no
+                # <table>, no <svg>, no class and no nth-child. §4a then read the
+                # style column as "highlighted, never announced" and reported a
+                # correctly-fixed question as broken, once per iteration. The
+                # sr-only clip-path is the signature of a spoken text node in a
+                # variable column, which is exactly what we need to see.
                 if isinstance(cell, str) and ("<table" in cell or "<svg" in cell
                                               or re.search(r'\bzthl\b', cell)
-                                              or "nth-child" in cell):
+                                              or "nth-child" in cell
+                                              or "clip-path" in cell):
                     yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
 
 
@@ -726,9 +735,10 @@ HL_SPOKEN = re.compile(
     r'|\bare highlighted\b',
     re.I)
 
-# §4a, 2026-08-14: the announcement now sits AFTER </table>. Authored text that
-# still says "in the table below" is pointing the student the wrong way.
-HL_STALE_BELOW = re.compile(r'in the table below', re.I)
+# §4a, 2026-08-21: the announcement lives in the table's <caption>, so NO
+# direction word is correct any more. "below" belonged to the pre-2026-08-14
+# placement and "above" to the 2026-08-14 one; both are stale now.
+HL_STALE_DIR = re.compile(r'in the table (?:above|below)|the table (?:above|below) is', re.I)
 
 # Run-together function names are split into two adjacent <mi> tokens so the
 # voice says "poisson cdf" rather than dropping the tail (see
@@ -1920,9 +1930,131 @@ def check_cross_field(data, errors, warnings):
             break
         if re.search(r'\bStep \d', text):
             warnings.append(f"{label}: refer back with \"part N\", not \"Step N\"")
-    qh = (data.get("questionHeader") or "") + (data.get("questionStatement") or "")
-    if "Source:" in qh and "<small" not in qh:
-        warnings.append("Source citation is not wrapped in <small> — house formatting")
+    # Per-CITATION, and across step statements too. The old check concatenated
+    # only the two TOP-LEVEL fields and asked whether "<small" appeared anywhere
+    # in the result -- so a citation inside steps[*].questionStatement was
+    # invisible to it, and one unwrapped citation was excused by any unrelated
+    # <small> elsewhere in the string. Every unwrapped citation in Chapter 6 sat
+    # in that blind spot: 8 of 8 header citations were wrapped and 5 of 5 step
+    # citations were not, which reads as a font change between 6.4.RD1/RD2 and
+    # 6.4.RD3-RD6 on screen. (2026-08-21.)
+    _src_fields = [("questionHeader", data.get("questionHeader") or ""),
+                   ("questionStatement", data.get("questionStatement") or "")]
+    for _s in data.get("steps") or []:
+        if not isinstance(_s, dict):
+            continue
+        for _k in ("questionStatement", "questionTemplate", "hint", "solution",
+                   "explainError"):
+            _src_fields.append((f"steps[{_s.get('step')}].{_k}", _s.get(_k) or ""))
+    for _lbl, _t in _src_fields:
+        for _m in re.finditer(r"<em>\s*Source:", _t):
+            if "<small" not in _t[max(0, _m.start() - 25):_m.start() + 10]:
+                warnings.append(
+                    f"{_lbl}: Source citation is not wrapped in <small> — house "
+                    f"formatting. A citation in a step statement renders at body "
+                    f"size beside the header citations, which are all <small>.")
+
+    # The citation is a footnote: it goes LAST in its field, under the question.
+    # Nothing checked this, so four of 6.4's RDs shipped with the citation
+    # sitting between the worked solution and "What is the error in this
+    # solution?" while the other ten had it last. (2026-08-21.)
+    _CIT = re.compile(r"<small>\s*<em>\s*Source:.*?</em>\s*</small>", re.S)
+    for _lbl, _t in _src_fields:
+        _m = _CIT.search(_t)
+        if _m and _strip_tags(_t[_m.end():]).strip():
+            warnings.append(
+                f"{_lbl}: text follows the Source citation — the citation is a "
+                f"footnote and belongs LAST in the field, under the question "
+                f"(house form: question, blank line, citation).")
+
+    # Elite's div-spacing rule applied to the tutor header's OPENING break:
+    # "<br />&nbsp;" before a <div>, two <br /> before prose. The §11c-ii check
+    # covers <div> openings but nothing covered the prose case, so 69 headers in
+    # Chapter 6 ran the restated statement straight on after "You were asked …"
+    # with no blank line. (2026-08-21.)
+    for _s in data.get("steps") or []:
+        if not isinstance(_s, dict):
+            continue
+        for _k in ("hint", "solution", "explainError"):
+            _t = _s.get(_k) or ""
+            if not _t.startswith("You were asked"):
+                continue
+            _hdr = _t.split("<br />\n<br />\n")[0]
+            # Anchor on the OPENING sentence and test what immediately follows
+            # it. An earlier version searched for "a sentence end followed by a
+            # break", which happily matched a LATER sentence inside the restated
+            # statement and passed a header whose opening ran straight on.
+            # (2026-08-21.)
+            _open = re.match(r"You were asked.*?[.!?]", _hdr, re.S)
+            if not _open:
+                continue
+            _rest = _hdr[_open.end():]
+            if not _rest.strip():
+                continue                      # opening sentence is the whole header
+            _m = re.match(r"(<br />(?:\s*&nbsp;\s*)?(?:<br />)?)(\s*<?\w*)",
+                          _rest, re.S)
+            if not _m:
+                warnings.append(
+                    f"steps[{_s.get('step')}].{_k}: the \"You were asked …\" "
+                    f"sentence runs straight into the restated statement — they "
+                    f"render as one paragraph. Two <br /> starts the statement's "
+                    f"own paragraph (Elite's div rule, prose case).")
+                continue
+            _sep, _nxt = _m.group(1), _m.group(2).strip()
+            if _nxt.startswith("<div"):
+                if "&nbsp;" not in _sep:
+                    warnings.append(
+                        f"steps[{_s.get('step')}].{_k}: a <div> follows the "
+                        f"\"You were asked …\" sentence, so the break is "
+                        f"'<br />&nbsp;' — two <br /> drops the spacing the "
+                        f"panel needs (Elite's div rule).")
+            elif _sep.replace("\n", "") != "<br /><br />":
+                warnings.append(
+                    f"steps[{_s.get('step')}].{_k}: no blank line after the "
+                    f"\"You were asked …\" sentence — prose takes two <br />, so "
+                    f"the restated statement starts its own paragraph "
+                    f"(Elite's div rule, prose case).")
+
+    # A bare "percent"/"percentage" in the opening sentence is a dropped value:
+    # "the weight below which the lowest percent … fall". The header-givens check
+    # is token-based and passes when the same token appears anywhere else in the
+    # header, so it never saw this. (2026-08-21, 6.4.RD3-RD6.)
+    for _s in data.get("steps") or []:
+        if not isinstance(_s, dict):
+            continue
+        for _k in ("hint", "solution", "explainError"):
+            _t = _s.get(_k) or ""
+            if not _t.startswith("You were asked"):
+                continue
+            _open = re.match(r"You were asked.*?[.!?]", _t, re.S)
+            if _open and re.search(r"(?:the|a)\s+(?:lowest|top|highest|central|"
+                                   r"bottom)\s+percent(?:age)?\b", _open.group(0)):
+                warnings.append(
+                    f"steps[{_s.get('step')}].{_k}: \"the lowest/top percent\" "
+                    f"with no value — the percentage was dropped from the "
+                    f"opening sentence. Name it (@Expression[N]).")
+
+    # -- §5e: two rules Elite confirmed in writing, 2026-08-21 (6.3.CQ5) ----
+    # Both were applied inconsistently across Chapter 6 because neither was
+    # written down. Warnings, not errors: a genuine exception is conceivable
+    # (an MC step whose choices are themselves rounded differently), but it
+    # should be a decision, not an oversight.
+    _steps = data.get("steps") or []
+    for _s in _steps:
+        _stmt = (_s.get("questionStatement") or "") + (_s.get("questionTemplate") or "")
+        if _s.get("answerType") == "multipleChoice" and re.search(r"\bRound\b", _stmt, re.I):
+            warnings.append(
+                f"steps[{_s.get('step')}]: rounding instruction on a "
+                f"multiple-choice step — the student picks a printed choice, so "
+                f"there is nothing to round. Remove it from questionStatement "
+                f"AND questionTemplate (§5e, Elite 2026-08-21).")
+    for _s in _steps[1:]:
+        if not (_s.get("metadata") or {}).get("ShowPreviousStepAnswer"):
+            warnings.append(
+                f"steps[{_s.get('step')}]: ShowPreviousStepAnswer is not set. "
+                f"If this part uses the answer from an earlier part — \"Based on "
+                f"your probability…\", \"Using the value you found…\" — it must "
+                f"be true (§5e, Elite 2026-08-21).")
 
     # -- §4a: a highlighted lookup cell must be announced -------------------
     highlighted = [l for l, t in fields
@@ -1932,43 +2064,48 @@ def check_cross_field(data, errors, warnings):
             warnings.append(
                 f"{label}: table cell highlighted by colour only — nothing tells "
                 f"a screen reader which cell was looked up or that its value is "
-                f"the one to use (§4a). Emit the sentence AFTER </table>: "
-                f"all_highlighted_note() when every row is highlighted, "
-                f"row_highlight_sentence() when one row is.")
+                f"the one to use (§4a). Put the sentence in the table's "
+                f"<caption> via a11y_table.caption(): all_highlighted_note() "
+                f"when every row is highlighted, row_highlight_sentence() when "
+                f"one row is.")
 
-    # §4a, 2026-08-14: the sentence moved after the table, so "below" is stale
-    # and now misdirects. Also flag the announcement still sitting in front.
+    # §4a, 2026-08-21: the announcement lives in the table's <caption>. That is
+    # the one placement that satisfies both Elite notes — the description (the
+    # prose before the table) is heard first, the highlighted row second, on
+    # entering the table, and never after the grid. Two ways to get it wrong:
+    # a highlighted table with no <caption>, and a direction word left behind by
+    # an older placement.
+    #
+    # Do NOT re-derive this from the reviewer's wording; it was misread once
+    # already and cost two rounds. See ACCESSIBILITY §4a for the full history.
+    #
     # De-duplicated on the iteration-collapsed label: a variable column holds the
     # SAME authored cell once per iteration, so without this a single defect is
     # reported fifteen times and buries the rest of the report.
     for label, text in fields:
         plain = _strip_tags(text)
         key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
-        # "below" is only wrong when the sentence actually sits AFTER the table.
-        # The §4a reversal was authorised for four questions on 2026-08-14, not
-        # for the back catalogue: a question still using the old before-the-table
-        # shape says "below" correctly, and flagging it made 6.5.CQ2 fail a
-        # ratchet it had passed for months. Compare wording against POSITION,
-        # never against the calendar.
-        after_table = ("<table" in text
-                       and text.find("clip-path") > text.find("</table>") > -1)
-        if (HL_STALE_BELOW.search(plain) and after_table
-                and ("hlbelow", key) not in _SEEN):
-            _SEEN.add(("hlbelow", key))
+        hit = HL_STALE_DIR.search(plain)
+        if hit and ("hldir", key) not in _SEEN:
+            _SEEN.add(("hldir", key))
             warnings.append(
-                f"{key}: the highlight announcement sits after the table but "
-                f"still says \"in the table below\" — it should read \"in the "
-                f"table above\" (§4a).")
-        if "<table" in text and HL_SPOKEN.search(plain):
-            m = re.search(r'</table>', text)
-            hit = HL_SPOKEN.search(_strip_tags(text[:m.start()])) if m else None
-            if hit and ("hlbefore", key) not in _SEEN:
-                _SEEN.add(("hlbefore", key))
-                warnings.append(
-                    f"{key}: highlight announcement sits BEFORE the table. "
-                    f"Since 2026-08-14 the reader describes the table first and "
-                    f"identifies the highlighted row second — move it after "
-                    f"</table> (§4a; STANDARDS_LOG Aug 14 2026).")
+                f"{key}: the highlight announcement says \"{hit.group(0)}\" — it "
+                f"now sits in the table's <caption>, where no direction word is "
+                f"correct. Drop it; a11y_table emits the caption form (§4a).")
+        # The <caption> is what guarantees the order, so a highlighted table
+        # without one cannot be announced in the right place whatever it says.
+        if ("<table" in text
+                and (HL_WRAPPER.search(text) or HL_STYLE.search(text)
+                     or HL_CELL.search(text))
+                and "<caption" not in text
+                and ("hlcap", key) not in _SEEN):
+            _SEEN.add(("hlcap", key))
+            warnings.append(
+                f"{key}: highlighted table has no <caption>. The highlight "
+                f"announcement belongs there — a caption is announced on "
+                f"entering the table, so the description is heard first and the "
+                f"highlighted row second, never after the grid (§4a, Elite "
+                f"2026-08-21). Use a11y_table.caption().")
 
     # §4a, 2026-08-14: a row already painted yellow does not take a second,
     # invisible highlight. <mark> inside a highlighted cell is that second one.
