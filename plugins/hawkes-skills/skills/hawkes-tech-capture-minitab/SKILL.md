@@ -13,6 +13,30 @@ description: >
 # Minitab screenshot production
 
 
+## HOW MINITAB WEB BEHAVES — read this before debugging anything
+
+A day was lost to Minitab behaviours that look like bugs in the rig. They are
+not. Everything below is established; none of it needs re-deriving.
+
+1. **Dialogs live in an iframe** (`iframe[src*="mssdialogs"]`). Code that
+   searches `page` sees the application BEHIND the dialog and reports it empty.
+2. **A sub-dialog's OK also closes the dialog underneath it**, so on those
+   routes the main dialog is GONE before you can photograph or accept it.
+3. **The worksheet grid is virtualised.** Any check that counts rendered rows
+   is counting the viewport, not the column.
+4. **Graph Builder's variable boxes are drop targets** — drag only, and its
+   Layout / Overlay / Cluster controls do not exist until variables are placed.
+5. **The post-draw Options panel** is where the y-scale, the binning, the data
+   labels and the titles live — its sections vary by graph type, and clicking
+   one that is already open CLOSES it.
+6. **`Increment` is the stem width**, in the data's own units.
+7. **Fields in Text Annotations have no ids**; their labels carry a COLON.
+
+The long version, with the wrong turns and the paths that do NOT work, is at
+the end of this file: "2026-08-22: a full night on chapter 2". Read it before
+writing new capture code — most of it is about CHECKS THAT LIE, which cost far
+more than the things they were checking.
+
 ## STOP — the process is already established; do not re-derive it
 
 Read BEFORE writing or debugging any capture code:
@@ -271,3 +295,279 @@ procedure documented in ten OT examples with no Finder card at all.
 
 Tool #3 of nine. Shares `spec_ch<NN>.csv` with the Excel, R and Rguroo skills. Shared contract:
 `Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`.
+
+## Entering a worksheet: RIGHT-CLICK > PASTE CELLS, one block, headers included
+
+Verified against the live web app 2026-08-22, after a chapter's worth of failed
+runs. Every line here replaced something that looked obviously right and was not.
+
+**One block, not one column at a time.** Build the whole table as a clipboard
+string -- header row first, columns tab separated, rows newline separated -- and
+paste it ONCE:
+
+```
+Type of Housing<TAB>Freshmen<TAB>Sophomores
+Apartment<TAB>13<TAB>20
+Dorm<TAB>24<TAB>15
+```
+
+Pasting a header on its own puts the name in the shaded cell and then the values
+do not follow it: the column comes back EMPTY while the name looks right.
+
+**Control+V TREATS EVERY ROW AS DATA -- that is the whole reason.** Paste a
+headed block with Control+V and the heading lands as a VALUE in row 1; nothing
+names the column, and Minitab then titles the output after whatever sits in the
+name row. That is how a shipped capture came to read "Stem-and-leaf of 51500":
+the first salary, pasted into the name row, used as the column's name.
+**Right-click > `Paste cells` is what recognises the heading row.** It is also
+what the panel steps must tell the student, for the same reason.
+The context menu reads: Clear cells / Delete cells / Cut cells / Copy cells /
+`Paste cells` / ... -- **lowercase c**, so an exact match on "Paste Cells" finds
+nothing, the menu sits open, and the run reports success having pasted nothing.
+
+**Shift+F10 is NOT a substitute for a right-click.** Holding Shift while opening
+a context menu is a Windows convention for the EXTENDED menu, so the two can
+produce different menus (devblogs.microsoft.com/oldnewthing, 20110809).
+Playwright's documented equivalent of the mouse action is
+`click(button="right")` / `page.mouse.click(x, y, button="right")`.
+
+**You cannot address the shaded column-name row through the DOM.** Three
+attempts, three "no first cell in row 1". The grid is VIRTUALISED -- its table is
+sized for every row it could ever hold (`minitab_ch3_map`: asking for the element
+once requested a 1126 x 3,300,060 bitmap and killed the browser). Reach it the
+way a person does instead:
+
+```python
+_anchor(page, 0)                  # first DATA cell of C1 -- the proved path
+page.keyboard.press("ArrowUp")    # into the shaded column-name row
+spot = focused element's bounding box centre
+page.mouse.click(spot.x, spot.y, button="right")
+click "Paste cells"
+```
+
+**Minitab may PROMPT after the paste.** Its own docs: *"Click in the cell for the
+column name where you want to paste the data ... If prompted, choose Paste as a
+single column."* For a multi-column block that answer is WRONG -- do not take it.
+A rig that pastes and reads the column immediately leaves the prompt unanswered
+and nothing lands.
+
+**Then READ THE COLUMNS BACK** before drawing anything. "C1 holds 0 value(s)
+after the table paste" is the difference between a caught failure and a graph of
+missing data.
+
+### Why the column name matters, and what it does NOT fix
+
+Minitab titles output and labels axes after the COLUMN, so an unnamed column
+gives "Chart of C2", axes reading C1/C2, and a legend of C2/C3. A stray value in
+that row is worse: one shipped capture read **"Stem-and-leaf of 51500 N = 30"**
+-- the first salary, sitting in the name row, used as the name.
+
+The name does NOT set the chart TITLE. That is a separate, post-draw edit in the
+graph's own Options panel (right-click the graph > Graph Options > Text
+Annotations). Its Title field has **no id** -- it is the text input immediately
+following the `title.visible.undefined` checkbox. A pie chart has no axis-label
+fields at all, which is not a failure. And Text Annotations is the FIRST section
+and opens EXPANDED, so clicking its header COLLAPSES it -- which is why a title
+lands on one run and not the next.
+
+### A cosmetic step must never be able to break a capture
+
+Chasing that title took the chapter from SEVEN good captures to ZERO, twice in
+one night: once by typing into the name row (timed out on every row), once by
+closing the Options panel via the first button named "Close" on the page -- which
+is the GRAPH TAB's x, so the graph was gone before the screenshot, and the run
+photographed an empty application. Wrap every post-draw nicety, verify the graph
+still exists before shooting, and never address a control by a name that is not
+unique on the page: "OK" and "Close" both appear on the dialog AND the window
+behind it. The sub-dialog's OK has NO id, while `#ok-button` belongs to the
+dialog underneath it -- so click every visible OK in turn and verify the
+sub-dialog closed rather than trusting an id.
+
+### Order of operations inside a sub-dialog: PICKS BEFORE FIELDS
+
+A pick is usually what ENABLES the field beside it. `Stamp columns` is greyed out
+until the `Stamp` radio is chosen, and Playwright waits on a disabled box until
+the 30-second timeout -- which reads as a hang, not as "wrong order".
+
+### Run the capture UNBUFFERED
+
+`python -u`. A redirected python block-buffers stdout, so an interrupted run
+leaves a 0-BYTE LOG and reads as "nothing ran" when plenty had. Two runs were
+diagnosed as launch failures on that basis alone.
+
+---
+
+## 2026-08-22: a full night on chapter 2, and what it actually cost
+
+Eleven examples, captured and eyeballed. Almost none of the time went on
+Minitab. It went on CHECKS THAT LIED. Read this section before touching the
+graph rig; nearly every hour lost was a repeat of something below.
+
+### THE LESSON, if you read nothing else: a bad check costs more than the bug
+
+Four separate verifications reported failure on work that had SUCCEEDED, and
+each one sent the next session hunting the wrong thing:
+
+| Check | What it did | What it cost |
+|---|---|---|
+| `read_column()` row count | reads the VISIBLE WINDOW of a virtualised grid | 2.3.4 "failed" 4 times with 29 of 30. All 30 were there, in order. |
+| `_create_enabled() or before` | `before` = "Create was already on", so it returned True forever | every drag "succeeded" while placing nothing |
+| counting buttons in the box | settled on the wrong container | called a drag failed that the author WATCHED succeed |
+| comparing box text LENGTH | too fuzzy | same |
+
+And a false failure is not just a wrong log line: **the code then RETRIES.**
+Retrying a drag that worked re-added the same column until Minitab answered
+"The column Freshmen already exists" — an error invented entirely by the
+checker. Verify by the plainest fact available (does the box CONTAIN the
+column's name), and prefer no check to one that cannot fail.
+
+### Graph Builder: the variable boxes are DROP TARGETS
+
+`Graph > Graph Builder...` (with the ellipsis; open it with `open_menu_path`,
+never a loose `get_by_text`). Columns go in by DRAG — author's words, "I just
+dragged C2 and C3 to the box". Typing, Tab, Enter, double-click and clicking
+the label all fail SILENTLY. Playwright's `drag_to()` works; drag the ROW
+(`ancestor-or-self::*[@draggable=true]`), not the `C2` text cell, and target it
+by the column's NAME where you can — the chip shows the name, and the app acts
+on the SELECTED row, so "drag C3" while C2 is highlighted re-adds C2.
+
+Do NOT press Enter in these boxes: Enter fires the dialog's default button,
+which is **Create**, so the first column typed submits the whole dialog and
+draws `Chart of Mean( Freshmen )`.
+
+### Graph Builder's controls appear only once variables are placed
+
+The order is not optional:
+
+1. drag the categorical column, then each summarized column
+2. **Layout** -> `Overlay summarized variables`. Before any summarized column
+   is placed this dropdown offers only `Separate graphs for each categorical
+   variable | Overlay categorical variables` — neither is what you want, and
+   `Overlay categorical variables` is A DIFFERENT CHART, not a near-enough
+   fallback. Never list it as one.
+3. **Overlay:** three ICON BUTTONS, not a dropdown — simple, clustered,
+   stacked, left to right.
+4. **Cluster variable / Stack variable** -> `Summarized variables`. ITS LABEL
+   CHANGES WITH THE ICON (Cluster when clustered, Stack when stacked), so match
+   on the OPTION text, never the label. Its default is the CATEGORICAL COLUMN,
+   which transposes the chart — samples on the x-axis, categories as colours.
+
+When scanning dropdowns, loop WANTED LABELS OUTER and selects inner. Selects
+outer means the first dropdown offering any acceptable label wins, which is how
+Layout got set to the wrong option while another select offered the right one.
+
+### Dialogs live in an IFRAME
+
+`_dlg(page)` = `page.frame_locator('iframe[src*="mssdialogs"]')`. Anything that
+searches `page` cannot see dialog contents — that is why Graph Builder read as
+"never opened" and its fields as "missing" while both were on screen. The dump
+helper must read the frames too, or it prints the application BEHIND the dialog
+and looks like proof of an empty screen.
+
+### A sub-dialog's OK also closes the dialog underneath it
+
+Closing a sub-dialog means clicking every visible OK until `#sub-dialog-title`
+disappears — and one of those clicks lands on the MAIN dialog's `#ok-button`.
+So on `pareto` (Options) and `line` (Time Scale), by the time the rig reaches
+the dialog screenshot and the OK click, THE DIALOG IS GONE and the graph is
+already drawn.
+
+This masqueraded as two other bugs for a day: `Locator.screenshot: Timeout ...
+attempting scroll in` (nothing to photograph, not slow to photograph), then
+`Locator.click: Timeout` on OK. If a button dump comes back EMPTY, the dialog
+closed — do not theorise about scrolling or iframe ambiguity.
+
+Shoot the sub-dialog WHILE IT IS OPEN (`LAST_SUB_SHOT`). It is also the better
+picture: `Order Bars By > Decreasing Y` and `Time Scale > Stamp` are what make
+those examples, and the main dialog shows neither.
+
+### Optional fields must be TYPED, not merely permitted
+
+`optional=[...]` was added to `wanted` so a row offering the field would pass
+validation — and then the fill loop walked `needs` alone. `Increment=10` passed
+every check and was never entered. The comment directly above it already said
+"a field the route never reads is a field that silently does nothing".
+
+### Increment IS the stem width — the earlier note saying otherwise was wrong
+
+In the data's own units. 10 on ACT scores gives the book's three rows; 1000 on
+raw salaries gives stems 40–51 with 41 empty and `Leaf Unit = 100`; 0.1 on
+earthquake magnitudes stops the stems splitting and puts nine leaves on stem 49.
+An earlier session tested it, saw nothing, wrote "INCREMENT DOES NOTHING on the
+web app ... Do not tell a reader to use it" into the spec, and DELETED the panel
+step. Both were wrong, and the note outlived the mistake by days.
+
+### The post-draw Options panel
+
+Opens by RIGHT-CLICK on the graph > Graph Options. Its sections are PER GRAPH
+TYPE — a histogram has Text Annotations, Size/Orientation, Scales, Fits, Lines,
+Labels; no Data Representations. **Do not click a section that is already
+open**: Scales opens expanded on a histogram, and a blind click COLLAPSES it,
+after which the control you want "does not exist".
+
+Useful things in it:
+
+* **Scales > Y-scale**: Frequency / Percent / **Density**. This is how a
+  relative-frequency histogram is made. NOTE: the Graph Builder dialog has its
+  own Y-scale with only TWO choices (no Density) — they are not the same
+  control, so a step naming one cannot be reworded into the other.
+* **Scales > Interval type** (Midpoint / Cutpoint) and **Interval definition**
+  (Automatic / Number of Intervals / Custom midpoint-cutpoint positions).
+  Automatic gave the book's six classes on the ch2 data; do not write a step
+  telling a reader to change a setting that is already right.
+* **Labels > Y-value data labels**: prints each bar's height on the bar.
+* **Text Annotations**: the fields have NO ids and NO aria-labels. Find them by
+  the label text, WHICH CARRIES A COLON — `Title:`, `Subtitle:`, `Footnote:`,
+  `Y-axis label:`. There is NO `X-axis label:` leaf on a bar chart; that one is
+  reachable only via its checkbox anchor, so keep both routes. And read the
+  field back SLOWLY — an instant re-read returns the old value and reports a
+  false failure on a title that was set correctly.
+
+Do all of it in ONE panel visit. Reopening the panel is what makes the title
+pass unreliable.
+
+### Printed output (stem-and-leaf) is not a graph
+
+Three framings were tried:
+
+* `minitab_capture.output_shot` — a FIXED CLIP. Photographs a 904x760 slab of
+  the app: Navigator, menu bar, tab strip, half the frame blank.
+* `minitab_desc_capture.output_shot` — the results TABLE element. Tight, but a
+  stem-and-leaf's heading and its `Leaf Unit` footer are SIBLINGS of the table,
+  so both are cropped away and the plot loses its key.
+* `stem_output_shot` — find the table, walk UP to the ancestor that carries
+  BOTH the heading and the leaf unit, clip that. **Use this one.**
+
+Note there are TWO `output_shot`s in the folder and the graph rig imports the
+one that guesses.
+
+### Paths tried that did NOT work — do not spend the night on them again
+
+* typing / Tab / Enter / double-click / clicking the label to place a Graph
+  Builder variable — all silent no-ops
+* `element.click()` from `page.evaluate()` on a radio — not a user gesture; the
+  app ignores it. Playwright's own click on a VISIBLE element works.
+* synthetic HTML5 drag events with a shared `DataTransfer` — fires, changes
+  nothing. Mouse-based `drag_to()` is what works.
+* scrolling the worksheet to make a "missing" row appear — it changed WHICH
+  rows were rendered, and the count got worse (29 -> 27)
+* `Shift+F10` for a context menu — that is the Windows EXTENDED menu; use a
+  real right-click
+* setting the Y-scale from the Histogram DIALOG — the web app has no such
+  control there. Desktop has both; the web app does not.
+* `Data Options > Frequency` for a grouped table — NOT on the web app anywhere,
+  not in the Histogram dialog and not in Graph Builder. Enter raw values.
+
+### Console encoding will eat your evidence
+
+A dump died on `'charmap' codec can't encode character '●'` — a bullet in
+one of Minitab's own labels — and printed nothing, so a run that had the answer
+in hand reported a bare failure. Sanitise anything read off the page before
+printing it (`_ascii()`).
+
+### Verify the file you are about to blame
+
+`ast.parse` does NOT catch `keyword argument repeated`; `py_compile` does. And
+after any block rewrite, grep that the CALLS still exist — `_put` was defined
+and never invoked for two whole runs, and every conclusion drawn from those
+runs was drawn from an empty dialog.
