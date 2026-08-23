@@ -392,6 +392,41 @@ The two headlines:
   fixed height exists to prevent. It is now only a no-JS fallback; the standalone rule below
   is what actually handles small screens.
 
+## The 480px box in GT is an AUTHORING artifact — confirmed on the deployed host
+
+Checked 2026-08-22 against the live Azure static app, and the author confirmed
+the deployed Learn screen is **not clipped**.
+
+What was seen in GT: content cut off at "Sources", an inner scrollbar, and
+empty frame below it — all at once. That looks like a bug and is not one.
+
+Why: the widget decides its own mode.
+
+    if (window.self === window.top) { root.classList.add('standalone'); }
+
+Opened at its own URL — which is how the deployed page is reached — it is NOT
+framed, so `.standalone` applies, `height:auto; overflow:visible` wins, and the
+whole panel renders at full height. That is the deployed behaviour and it is
+correct.
+
+Inside GT's Embed Media block it IS framed, so `height:480px; overflow:hidden`
+applies and `.panels` scrolls internally. If the GT Dimensions height has been
+raised above 480 without raising the CSS, you get the white space AND the inner
+scrollbar together. The two numbers must agree — but only for authoring
+comfort; it does not affect what ships.
+
+**Do not "fix" this by setting `height:auto` on the embedded path.** The fixed
+height is what keeps the tab embed from growing unboundedly.
+
+### A caveat if a host ever DOES size from the posted height
+
+`postHeight()` measures `root.getBoundingClientRect().height + 12`, and when
+framed `root` is the element pinned to 480px — so it posts ~492 for every
+panel, however long. A host that sizes from `hw-resize` would therefore just
+reproduce the 480 box. Nothing depends on this today (the deployed page is
+standalone), but if a framed host is ever introduced, measure the CONTENT --
+`.panels` scrollHeight plus the chrome -- not the shell.
+
 ## Standalone (QR) vs embedded — height must adapt, and width can't tell you which
 
 A widget is reached **three** ways, and a fixed height is right for exactly one:
@@ -650,6 +685,80 @@ that renaming ch7's `script='''` marker silently breaks three chapters.
   on Windows via `Capture R (double-click me).bat`: sign in to posit.cloud, OPEN your RStudio
   project so the console shows, press Enter, and it captures every example then rebuilds. The old
   drawn `r_console_shots.py` is kept only as an offline fallback.
+- **R that PRINTS A PLOT needs the `extra_h` column, and a graph needs the plot rig instead
+  (settled ch2, 2026-08-21 - do not rediscover either).** Two traps, both already paid for:
+  1. **`stem()` output is cut off at the default height.** The console clip is `178 + extra_h` px
+     and the estimator counts what the COMMAND looks like, never what R PRINTS (playbook 16c), so a
+     one-line `stem()` that prints fifteen rows comes back showing three. Set `extra_h` from the
+     STEM COUNT: roughly `20 * (stems + 4)`. Confirmed working values - a 4-stem plot `180`, a
+     12-stem plot `380`. Any `table()`, `summary()` or `stem()` row wants the same treatment.
+  2. **`scale` is PER EXAMPLE, and R's default is right about a third of the time.** `scale`
+     multiplies the plot length: `2` roughly doubles the rows (splitting each stem), `0.5` halves
+     them (merging). R picks the default from the data's range and n, so THREE examples in one
+     section came out three different ways (all captured 2026-08-21, chapter 2):
+     - **2.3.5** magnitudes, n=18 - default is exactly the book's plot
+       (`47 | 13`, `48 | 2456`, `49 | 333444446`, `50 | 345`). Adding `scale = 2` split stem 49
+       across two rows and broke it.
+     - **2.3.3** ACT scores, n=20 - default SPLITS (`2 | 012344` then `2 | 566779`) where the
+       book's primary plot is one row per stem. Needs `scale = 0.5`.
+     - **2.3.4** salaries / 1000, n=30 - default gives TWO-thousand stems
+       (`40 | 79`, `42 | 57902`, ...), merging 40 and 41 into one row. The example's whole
+       interpretation question rests on stem 41 being EMPTY AND VISIBLE, and the default erases
+       it. Needs `scale = 2`.
+     So do not carry a `scale` value across examples, and do not assume the bare default either.
+     Write down the row layout the book prints, capture, compare, adjust. **The Function Finder's
+     generic `stem(x)` is the syntax, not the setting** - it cannot know any example's data.
+- **MINITAB WEB IS NOT MINITAB DESKTOP - and the difference is a whole chapter of failed
+  captures (ch2, 2026-08-22).** Eleven examples sat at 2 captures for four runs and not one
+  failure was a Minitab limitation: every one was a DESKTOP name in a spec driving the WEB
+  app. `Bar Chart` is a SUBMENU there (Counts of Unique Values / Function of a Variable /
+  **Summarized Data in a Table**, which is the desktop's "Values from a table"); Cluster and
+  Stack are ONE tile, "Clustered or Stacked", with the choice a radio pair INSIDE the dialog;
+  the histogram's sub-dialog button is "Options...", not "Data Options"; the line dialog's is
+  "Time Scale...", not "Time/Scale"; the fields are "Y-variable", not "Graph variables" or
+  "Series". **Do not reason a web name from the desktop help.** Open the dialog in a browser
+  and dump the `mssdialogs` iframe - ten minutes of that answered what four capture runs could
+  not. Full table + the two silent wrong-chart defaults (the nesting dropdown, Order Bars By)
+  in `_build/CAPTURE_PLAYBOOK.md` §17.
+- **A COSMETIC STEP MUST NEVER BE ABLE TO BREAK A CAPTURE.** Chasing a chart title took that
+  same chapter from SEVEN good captures to ZERO, twice in one night: once by typing into the
+  worksheet's column-name row (timed out on every row), once by closing the Options panel via
+  the first button named "Close" on the page - which is the GRAPH TAB's x, so the graph was
+  gone before the screenshot. Wrap every post-draw nicety in try/except, VERIFY THE GRAPH
+  STILL EXISTS before shooting, never address a control by a name that is not unique on the
+  page ("OK" and "Close" appear on the dialog AND the window behind it), and never toggle a
+  panel section that is already open - Text Annotations opens expanded, so clicking it
+  COLLAPSES it. Playbook §17b.
+- **SPSS: an auto-scaled axis is fixed by a CHART TEMPLATE, and both halves fail silently
+  (ch2 2.2.4, 2026-08-21).** Legacy `GRAPH` has no axis-range option, so SPSS started a Pareto's
+  count axis at 140 and the tallest bar read as five times the shortest. The fix is
+  `/TEMPLATE="<file>.sgt"` built in the Chart Editor (set the scale minimum, then File > Save
+  Chart Template). Two traps, each of which returns the OLD chart with no error at all:
+  1. **Tick the template tree's CHILDREN, not the parent.** "Axes > Scale axes" at the parent
+     level saves only `<setAxisScale method="linear" role="y"/>` - the axis type. Press
+     **Expand All** and tick beneath it. A template that works carries
+     `<setAxisInterval ... min="0.0" role="y"/>`. The `.sgt` is plain XML: grep it for that
+     line before spending another capture run.
+  2. **`/TEMPLATE` must be an ABSOLUTE path.** The rig writes one `.sps` per example into
+     `.spss_sps/` and launches SPSS with it, so a bare filename resolves against SPSS's working
+     directory and is ignored without complaint.
+  Save the template with scale-axes only, so it forces the baseline and overrides nothing else.
+- **THE BOOK'S DEFINITION GOVERNS THE PICTURE, NOT THE TOOL'S DEFAULT (ch2 Pareto, 2026-08-21).**
+  BEG defines a Pareto chart as "a type of bar graph with the bars in descending order" and prints
+  NO cumulative line - not in the worked example, not in the figure. But the Function Finder's R
+  syntax for the op carries `lines(bp, cumsum(counts), type="b")`, and Minitab's
+  `Stat > Quality Tools > Pareto Chart`, SPSS and JMP all draw a cumulative-percentage line by
+  DEFAULT. Ship those defaults and every tool teaches a chart the textbook does not define. The R
+  capture hid it: `cumsum` ran to 857 while `barplot` pinned the y-axis at the tallest bar, 200, so
+  the line was clipped off-plot and only a speck showed - a wrong spec that LOOKED almost right.
+  Before capturing any named chart type, read the book's definition and its printed figure, then
+  decide once for ALL NINE TOOLS - orientation included (BEG's worked Pareto is horizontal with
+  full category names; its figure is vertical). Deciding per tool is how a chapter ends up with
+  nine pictures of eight different charts.
+  A stem-and-leaf is a CONSOLE row (`r_ch<NN>.csv`, `r_capture.py`); every other chapter-2 graph -
+  pie, bar, Pareto, histogram, line - is a PLOT row (`r_graph.csv`, `r_graph_capture.py`), because
+  the console is empty for a plot call. Putting a plot example in the console spec captures a blank
+  pane and silently skips it.
 - **Minitab is a LIVE capture, not offline.** `_build/minitab_capture.py` drives Minitab web
   with Playwright, reading `minitab_capture_ch<NN>.csv` (columns: `slug, function, distribution,
   params, value, value2`; set `value2=hi` only for a between / sum-of-tails example so it uses
