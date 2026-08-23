@@ -153,7 +153,7 @@ looking, not reasoning.)
 
 ### Every untested absence claim about JMP so far has been WRONG
 
-That rule has now been paid for four times. Three of the four claims were false:
+That rule has now been paid for five times. Three of the five claims were false:
 
 | claim | verdict |
 |---|---|
@@ -161,11 +161,55 @@ That rule has now been paid for four times. Three of the four claims were false:
 | "No operations in this view are available for JMP" on all 21 ch6 examples | **false** — JMP does all four regions and the inverse, twice over |
 | JSL cannot open the Formula Editor pre-filled | **false** — `Set Selected` + `Main Menu( "Column Info" )` |
 | the Applets menu is missing | **false** |
+| the Stem and Leaf stem cannot be controlled | **true** — bare Boolean; settled four ways 2026-08-23 |
 
 The pattern is always the same: something was accepted silently or looked absent, nobody
 put it in front of the tool, and the claim shipped to students as "not available".
 **Before writing that JMP cannot do something, open JMP.** If that is not possible in the
 moment, write "unverified" — never "unavailable".
+
+## Stem and Leaf takes NO arguments — the stem cannot be controlled
+
+**Settled 2026-08-23 (Hala), JMP Student Edition 19. Four independent lines of evidence.
+Do not reopen.**
+
+`Stem and Leaf` is a bare Boolean. There is no stem increment, stem unit, split-stem or
+number-of-stems option — documented or hidden — and JMP chooses the split itself.
+
+| evidence | result |
+|---|---|
+| Help, 18.2 and 19.0 | four sentences, no option, no red-triangle sub-menu |
+| `Show Properties` on the platform object | `Stem and Leaf [Boolean](Shows or hides a stem-and-leaf plot.)` — flat, no subtable |
+| 20 candidate option names, judged by PNG hash | 20/20 byte-identical; every one accepted without error |
+| JMP's own `Save Script ▸ To Script Window` | emits `Stem and Leaf( 1 )` and nothing else |
+
+The `Show Properties` line is the decisive one: siblings in the same dump DO carry
+controls — `Histogram Options` has `Set Bin Width [Numeric]`, `Display Options` has
+`Set Quantile Increment [Numeric]`. A stem control would sit beside them. The
+Stem-and-Leaf outline box dumps a message set byte-identical to the report's, i.e.
+generic `OutlineBox` messages only.
+
+**Rescaling the column is NOT a lever.** ×0.1 / ×1 / ×10 / ×100 give visually identical
+plots; only the legend line changes (`4|1 represents 4.1 / 41 / 410`). JMP normalises to
+leading digits regardless of magnitude. This was asserted as the workaround BEFORE it was
+tested, and it is wrong. The PNG hashes differed — which is what fooled the automated
+check — but the pictures do not. **Hashing tells you where to look, not what the answer
+is**; a differing hash still has to be opened and read.
+
+**JMP's split is finer than BEG's and cannot be reconciled.** On `41…75` JMP repeats each
+stem about five times with blank stem rows between — roughly increment 2 within each
+decade — where the textbook wants one line per decade, or a 4L/4H split. Ship JMP's plot
+as it comes and let the panel name the convention difference, exactly as the quartile
+interpolation and the four-modes tie are handled. **Do not hand-build a stem-and-leaf in
+a `Table Box` and label it JMP** — same species of fabricated artefact as the retired ch5
+Method-2 picture.
+
+Probes live in `scripts/`: `jmp_stemleaf_probe.jsl` (Show Properties + preferences +
+rescale) and `jmp_stemleaf_probe2.jsl` (one PNG per candidate, hashed outside JMP).
+Probe 1's text extraction silently returned `<<NO TEXT EXTRACTED>>` on every run, so its
+SAME/DIFFERS column compared identical failure strings and proved nothing. **A comparison
+whose two sides both failed reads as agreement.** Probe 2 exists because of that: it
+judges by the picture, which cannot fail silently in the same way.
 
 ## Report framing
 

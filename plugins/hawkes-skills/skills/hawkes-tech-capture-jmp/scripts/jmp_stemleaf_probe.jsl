@@ -1,0 +1,289 @@
+/*=====================================================================
+  jmp_stemleaf_probe.jsl
+  ---------------------------------------------------------------------
+  QUESTION: can the STEM of JMP's Stem and Leaf plot be controlled, and
+            is there an undocumented / invisible option that does it?
+
+  This script does NOT ask JMP whether a message returned. A silently
+  ignored JSL option looks EXACTLY like a working one, so every probe is
+  judged by the ARTEFACT: the stem-and-leaf TEXT that comes back.
+
+  Output -> C:/dev/stemleaf_probe/
+      00_baseline.png / .txt        the plot JMP gives with no options
+      01_candidates.txt             every candidate option + SAME/DIFFERS
+      02_show_properties_*.txt      every message the objects respond to
+      03_preferences_dump.txt       every preference, grepped for "stem"
+      04_rescale_*.png / .txt       the one lever that DOES move the stem
+      PROBE_REPORT.txt              read this first
+
+  HOW TO RUN: open in JMP (File > New > Script, or double-click the .bat)
+              and press Ctrl+R. Then read PROBE_REPORT.txt.
+=====================================================================*/
+
+Names Default To Here( 1 );
+
+OUT = "C:/dev/stemleaf_probe/";
+Try( Create Directory( OUT ) );
+
+REPORT = {};
+say = Function( {s},
+	Insert Into( REPORT, Char( s ) );
+	Print( s );
+);
+
+//---------------------------------------------------------------------
+// SaveShot: deletes first, retries, and reports per file.
+// File Exists() is NOT proof we just wrote it -- a stale PNG from an
+// earlier run would otherwise be reported as "saved".
+//---------------------------------------------------------------------
+SaveShot = Function( {rep, path},
+	{saved = 0, a = 0},
+	Try( Delete File( path ) );
+	For( a = 1, a <= 6 & saved == 0, a++,
+		Try( rep << Save Picture( path, "png" ) );
+		If( File Exists( path ), saved = 1, Wait( 0.8 ) )
+	);
+	If( saved == 0,
+		say( "  SAVE FAILED  -> " || path ),
+		say( "  saved (" || Char( a - 1 ) || " try) -> " || path )
+	);
+	saved;
+);
+
+//---------------------------------------------------------------------
+// grabStemText: pull the Stem and Leaf outline's contents as ONE string.
+// This string is the artefact every probe is judged against.
+//---------------------------------------------------------------------
+grabStemText = Function( {rep},
+	{sl = Empty(), txt = "", obs = {}, i = 0, j = 0, part = {}, v = 0},
+	obs = rep << XPath( "//OutlineBox" );
+	For( i = 1, i <= N Items( obs ), i++,
+		If( Contains( Try( obs[i] << Get Title, "" ), "Stem and Leaf" ),
+			sl = obs[i]
+		)
+	);
+	If( Is Empty( sl ), Return( "<<NO STEM AND LEAF OUTLINE IN REPORT>>" ) );
+
+	// three passes -- XPath unions are not reliable here
+	For Each( {cls}, {"//StringColBox", "//NumberColBox", "//TextBox"},
+		part = Try( sl << XPath( "." || cls ), {} );
+		For( j = 1, j <= N Items( part ), j++,
+			v = Try( part[j] << Get Text, Try( part[j] << Get Values, "" ) );
+			txt = txt || Char( v ) || "\!n";
+		);
+	);
+	If( txt == "", txt = "<<OUTLINE FOUND BUT NO TEXT EXTRACTED -- read the PNG>>" );
+	txt;
+);
+
+//---------------------------------------------------------------------
+// runDist: build a Distribution with an arbitrary options fragment.
+// Options MUST sit inside Continuous Distribution(...) -- at the
+// Distribution(...) level they are accepted and ignored.
+//---------------------------------------------------------------------
+runDist = Function( {dt, optFrag},
+	{src = "", d = Empty()},
+	Close All( Reports, No Save );
+	src = "Distribution( Continuous Distribution( Column( :Value ),
+	          Horizontal Layout( 1 ), Vertical( 0 ),
+	          Histogram( 0 ), Outlier Box Plot( 0 ),
+	          Quantiles( 0 ), Summary Statistics( 0 ),
+	          " || optFrag || " ) )";
+	d = Try( Eval( Parse( src ) ), Empty() );
+	Wait( 0.3 );
+	d;
+);
+
+//=====================================================================
+// DATA
+// 41..75, so JMP's automatic choice lands on four stems (4,5,6,7).
+// A textbook would want these SPLIT (4L/4H ...). That is exactly the
+// control we are hunting for.
+//=====================================================================
+vals = [41, 44, 45, 47, 49, 52, 53, 55, 58, 61, 62, 64, 67, 68, 71, 73, 75];
+
+dt = New Table( "StemProbe", Invisible,
+	New Column( "Value", Numeric, Continuous, Set Values( vals ) )
+);
+
+say( "=====================================================" );
+say( "JMP STEM AND LEAF PROBE" );
+say( "JMP version: " || JMP Version() );
+say( "data: " || Char( vals ) );
+say( "=====================================================" );
+
+//=====================================================================
+// 1. BASELINE -- what JMP gives with the plain toggle
+//=====================================================================
+say( "" );
+say( "--- 1. BASELINE  Stem and Leaf( 1 ) ---" );
+d0 = runDist( dt, "Stem and Leaf( 1 )" );
+rep0 = d0 << Report;
+base = grabStemText( rep0 );
+Save Text File( OUT || "00_baseline.txt", base );
+SaveShot( rep0, OUT || "00_baseline.png" );
+say( base );
+
+//=====================================================================
+// 2. CANDIDATE OPTIONS
+// Every plausible name for a stem control. Judged ONLY by whether the
+// stem text changed. "accepted, no error" proves nothing.
+//=====================================================================
+cands = {
+	"Stem and Leaf( Stem Increment( 5 ) )",
+	"Stem and Leaf( Increment( 5 ) )",
+	"Stem and Leaf( Stem Unit( 5 ) )",
+	"Stem and Leaf( Unit( 5 ) )",
+	"Stem and Leaf( Leaf Unit( 1 ) )",
+	"Stem and Leaf( Scale( 5 ) )",
+	"Stem and Leaf( Stem Scale( 5 ) )",
+	"Stem and Leaf( Split Stems( 1 ) )",
+	"Stem and Leaf( Split( 1 ) )",
+	"Stem and Leaf( Stems( 8 ) )",
+	"Stem and Leaf( N Stems( 8 ) )",
+	"Stem and Leaf( Number of Stems( 8 ) )",
+	"Stem and Leaf( Line Increment( 5 ) )",
+	"Stem and Leaf( Set Increment( 5 ) )",
+	"Stem and Leaf( Set Bin Width( 5 ) )",
+	"Stem and Leaf( Bin Width( 5 ) )",
+	"Stem and Leaf( 1 ), Set Bin Width( 5 )",
+	"Stem and Leaf( 1 ), Histogram Options( Set Bin Width( 5 ) )",
+	"Stem and Leaf( 1 ), Axis Settings( Increment( 5 ) )"
+};
+
+say( "" );
+say( "--- 2. CANDIDATE OPTIONS (" || Char( N Items( cands ) ) || ") ---" );
+say( "SAME   = accepted or ignored, plot UNCHANGED -> not a control" );
+say( "DIFFERS= the plot moved -> A REAL CONTROL. Investigate." );
+say( "ERROR  = rejected outright" );
+
+lines = {};
+For( c = 1, c <= N Items( cands ), c++,
+	frag = cands[c];
+	errtxt = Log Capture(
+		dC = runDist( dt, frag );
+	);
+	If( Is Empty( dC ),
+		verdict = "ERROR  ";
+		got = "<<did not run>>";
+	,
+		got = grabStemText( dC << Report );
+		verdict = If( got == base, "SAME   ", "DIFFERS" );
+	);
+	If( verdict == "DIFFERS",
+		SaveShot( dC << Report, OUT || "01_DIFFERS_" || Char( c ) || ".png" )
+	);
+	say( verdict || "  " || frag );
+	Insert Into( lines,
+		verdict || "\!t" || frag || "\!n" ||
+		"--- resulting plot ---\!n" || got ||
+		"--- log ---\!n" || errtxt || "\!n========\!n"
+	);
+);
+Save Text File( OUT || "01_candidates.txt", Concat Items( lines, "" ) );
+
+//=====================================================================
+// 3. WHAT DO THE OBJECTS ACTUALLY RESPOND TO?
+// Show Properties enumerates EVERY message, documented or not. This is
+// the honest way to answer "is there an invisible function".
+//=====================================================================
+say( "" );
+say( "--- 3. SHOW PROPERTIES ---" );
+
+d0 = runDist( dt, "Stem and Leaf( 1 )" );
+rep0 = d0 << Report;
+
+pPlat = Log Capture( Show Properties( d0 ) );
+Save Text File( OUT || "02_show_properties_platform.txt", pPlat );
+
+pRep = Log Capture( Show Properties( rep0 ) );
+Save Text File( OUT || "02_show_properties_report.txt", pRep );
+
+// the stem-and-leaf outline box itself
+slBox = Empty();
+obs = rep0 << XPath( "//OutlineBox" );
+For( i = 1, i <= N Items( obs ), i++,
+	If( Contains( Try( obs[i] << Get Title, "" ), "Stem and Leaf" ), slBox = obs[i] )
+);
+If( !Is Empty( slBox ),
+	say( "stem-leaf box class: " || Char( Try( slBox << Get Class Name, "?" ) ) );
+	pBox = Log Capture( Show Properties( slBox ) );
+	Save Text File( OUT || "02_show_properties_stemleafbox.txt", pBox );
+,
+	pBox = "<<no stem and leaf outline found>>";
+);
+
+// grep all three dumps for anything stem-ish
+say( "" );
+say( "  lines mentioning 'stem' / 'increment' / 'bin' :" );
+hits = 0;
+For Each( {dump}, {pPlat, pRep, pBox},
+	ls = Words( dump, "\!n" );
+	For( i = 1, i <= N Items( ls ), i++,
+		lw = Lowercase( ls[i] );
+		If( Contains( lw, "stem" ) | Contains( lw, "increment" ) | Contains( lw, "bin width" ),
+			say( "    " || ls[i] );
+			hits++;
+		);
+	);
+);
+If( hits == 0, say( "    (none)" ) );
+
+//=====================================================================
+// 4. PREFERENCES -- is the control hiding outside the platform?
+//=====================================================================
+say( "" );
+say( "--- 4. PREFERENCES ---" );
+prefs = Log Capture( Show Preferences() );
+Save Text File( OUT || "03_preferences_dump.txt", prefs );
+ls = Words( prefs, "\!n" );
+phits = 0;
+For( i = 1, i <= N Items( ls ), i++,
+	If( Contains( Lowercase( ls[i] ), "stem" ), say( "    " || ls[i] ); phits++ )
+);
+If( phits == 0, say( "    no preference mentions 'stem'" ) );
+
+//=====================================================================
+// 5. THE LEVER THAT DOES WORK: rescale the column.
+// JMP picks the stem from the MAGNITUDE of the data, so multiplying or
+// dividing by a power of ten moves the split to a different digit.
+// The plot's own legend line reports the scale, so the picture stays
+// self-documenting -- this is a real JMP behaviour, not a fudge.
+//=====================================================================
+say( "" );
+say( "--- 5. RESCALE TEST (the only reliable lever) ---" );
+For Each( {k}, {0.1, 1, 10, 100},
+	dtk = New Table( "StemProbe_x" || Char( k ), Invisible,
+		New Column( "Value", Numeric, Continuous, Set Values( vals * k ) )
+	);
+	dk = runDist( dtk, "Stem and Leaf( 1 )" );
+	tk = grabStemText( dk << Report );
+	Save Text File( OUT || "04_rescale_x" || Char( k ) || ".txt", tk );
+	SaveShot( dk << Report, OUT || "04_rescale_x" || Char( k ) || ".png" );
+	say( "" );
+	say( "  data x " || Char( k ) || "  -> " ||
+		If( tk == base, "SAME SHAPE as baseline", "DIFFERENT stem split" ) );
+	say( tk );
+	Close( dtk, No Save );
+);
+
+//=====================================================================
+// 6. VERDICT
+//=====================================================================
+say( "" );
+say( "=====================================================" );
+say( "VERDICT" );
+say( "  If every candidate above says SAME or ERROR, and no" );
+say( "  Show Properties line mentions stem/increment, then JMP" );
+say( "  exposes NO stem control -- documented or hidden -- and" );
+say( "  rescaling is the only lever." );
+say( "" );
+say( "  ESCAPE HATCH before believing that: open the report by" );
+say( "  hand, red triangle > Save Script > To Script Window." );
+say( "  JMP writes its OWN script, with every option's real name" );
+say( "  and nesting. If a stem control exists, it appears there." );
+say( "=====================================================" );
+
+Save Text File( OUT || "PROBE_REPORT.txt", Concat Items( REPORT, "\!n" ) );
+Print( "PROBE_REPORT.txt written to " || OUT );
+Close( dt, No Save );

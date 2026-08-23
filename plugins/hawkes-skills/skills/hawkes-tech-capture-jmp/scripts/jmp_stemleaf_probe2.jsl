@@ -1,0 +1,78 @@
+/*=====================================================================
+  jmp_stemleaf_probe2.jsl   -- closes the hole in probe 1
+  ---------------------------------------------------------------------
+  Probe 1's text extraction returned "<<NO TEXT EXTRACTED>>" for every
+  run, so its SAME/DIFFERS column compared identical failure strings and
+  proved NOTHING about the 19 candidate options.
+
+  Fix: judge by the PICTURE. Save one PNG per candidate; the hashes get
+  compared outside JMP. Two identical PNGs = the option did nothing.
+
+  Output -> C:/dev/stemleaf_probe2/cand_NN.png  + INDEX.txt
+  Run: open in JMP, Ctrl+R.
+=====================================================================*/
+
+Names Default To Here( 1 );
+
+OUT = "C:/dev/stemleaf_probe2/";
+Try( Create Directory( OUT ) );
+
+SaveShot = Function( {rep, path},
+	{saved = 0, a = 0},
+	Try( Delete File( path ) );
+	For( a = 1, a <= 6 & saved == 0, a++,
+		Try( rep << Save Picture( path, "png" ) );
+		If( File Exists( path ), saved = 1, Wait( 0.8 ) )
+	);
+	If( saved == 0, Print( "SAVE FAILED -> " || path ) );
+	saved;
+);
+
+vals = [41, 44, 45, 47, 49, 52, 53, 55, 58, 61, 62, 64, 67, 68, 71, 73, 75];
+dt = New Table( "StemProbe2", Invisible,
+	New Column( "Value", Numeric, Continuous, Set Values( vals ) )
+);
+
+cands = {
+	"Stem and Leaf( 1 )",                                   // 01 BASELINE
+	"Stem and Leaf( Stem Increment( 5 ) )",
+	"Stem and Leaf( Increment( 5 ) )",
+	"Stem and Leaf( Stem Unit( 5 ) )",
+	"Stem and Leaf( Unit( 5 ) )",
+	"Stem and Leaf( Leaf Unit( 1 ) )",
+	"Stem and Leaf( Scale( 5 ) )",
+	"Stem and Leaf( Stem Scale( 5 ) )",
+	"Stem and Leaf( Split Stems( 1 ) )",
+	"Stem and Leaf( Split( 1 ) )",
+	"Stem and Leaf( Stems( 8 ) )",
+	"Stem and Leaf( N Stems( 8 ) )",
+	"Stem and Leaf( Number of Stems( 8 ) )",
+	"Stem and Leaf( Line Increment( 5 ) )",
+	"Stem and Leaf( Set Increment( 5 ) )",
+	"Stem and Leaf( Set Bin Width( 5 ) )",
+	"Stem and Leaf( Bin Width( 5 ) )",
+	"Stem and Leaf( 1 ), Histogram Options( Set Bin Width( 5 ) )",
+	"Stem and Leaf( 1 ), Histogram Options( Set Bin Width( 20 ) )",
+	"Stem and Leaf( 1 ), Set Quantile Increment( 0.5 )"
+};
+
+idx = {};
+For( c = 1, c <= N Items( cands ), c++,
+	Close All( Reports, No Save );
+	src = "Distribution( Continuous Distribution( Column( :Value ),
+	          Histogram( 0 ), Outlier Box Plot( 0 ),
+	          Quantiles( 0 ), Summary Statistics( 0 ),
+	          " || cands[c] || " ) )";
+	d = Try( Eval( Parse( src ) ), Empty() );
+	Wait( 0.3 );
+	tag = If( c < 10, "0" || Char( c ), Char( c ) );
+	If( Is Empty( d ),
+		Insert Into( idx, tag || "\!tERROR (did not run)\!t" || cands[c] ),
+		SaveShot( d << Report, OUT || "cand_" || tag || ".png" );
+		Insert Into( idx, tag || "\!tran\!t" || cands[c] )
+	);
+);
+
+Save Text File( OUT || "INDEX.txt", Concat Items( idx, "\!n" ) );
+Print( "probe2 done -> " || OUT );
+Close( dt, No Save );
