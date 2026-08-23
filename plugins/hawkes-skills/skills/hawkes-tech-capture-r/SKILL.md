@@ -195,3 +195,71 @@ row can't be verified — do all three or none.
 Tool #2 of nine. Shares `spec_ch<NN>.csv` with `hawkes-tech-capture-excel`,
 `hawkes-tech-capture-minitab` and `hawkes-tech-capture-rguroo`. Shared contract:
 `Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`.
+
+## Console height, and `scale` on a stem-and-leaf (BEG4 ch2, 2026-08-22)
+
+**Size `extra_h` off what R PRINTS, not off the command.** The clip is
+`178 + extra_h` px and the estimator counts newlines, `rbind`, statement count --
+all properties of the COMMAND. A one-line `stem()` prints one row per stem, so
+all three chapter-2 stem captures came back at the 178px minimum showing three
+rows of a twelve-row plot. Rule of thumb: `20 * (stems + 4)`. Landed values --
+a 4-stem plot `180`, a 12-stem plot `380`. Any `table()`, `summary()` or
+`quantile()` row wants the same treatment.
+
+**`scale` is PER EXAMPLE. There is no house default, and R's own default is
+right about a third of the time.** `scale` multiplies the plot length: `2`
+roughly doubles the rows (splitting each stem), `0.5` halves them. R derives its
+default from the range and n, so three examples in ONE section came out three
+different ways:
+
+| Example | R's default | Ships with |
+|---|---|---|
+| magnitudes, n=18, 4 stems | exactly the book's plot | bare `stem(x)` |
+| ACT scores, n=20 | SPLITS (`2 | 012344` then `2 | 566779`) | `scale = 0.5` |
+| salaries/1000, n=30 | TWO-thousand stems (`40 | 79`, `42 | 57902`) | `scale = 2` |
+
+The salary one is the warning: that example's whole interpretation question
+rests on **stem 41 being empty and visible**, and the default merged 40 and 41
+into one row and erased it, with no error anywhere. Write down the row layout the
+book prints, capture, compare, adjust -- and do not carry a `scale` value from
+one example to its neighbour.
+
+**If a spec note and its command disagree, THAT is the bug.** The chapter shipped
+`scale = 2` on all three rows while the note for one read "Row 49 must carry nine
+leaves" -- which is what the DEFAULT produces. Both could not be true. Resolve it
+before capturing, not after.
+
+## Plot rows vs console rows, and the runner that did not exist
+
+A stem-and-leaf PRINTS; it draws nothing. It is a CONSOLE row (`r_ch<NN>.csv`,
+`r_capture.py`). Everything that draws -- pie, bar, Pareto, histogram, line -- is
+a PLOT row (`r_graph.csv`, `r_graph_capture.py`), because the console is empty
+for a plot call.
+
+**Check the runner exists before assuming the chapter is uncaptured.** BEG4 ch2
+had complete R specs and zero R captures for one reason: `Capture R (double-click
+me).bat` passes `r_ch5.csv r_ch6.csv r_ch7.csv`, and `r_ch02.csv` was never
+passed to anything by any bat. Meanwhile the PLOT bat would have captured all
+eight chart rows, but its header still claimed it "only ever does ex_3_1_8b" --
+written before those rows existed. One missing runner and one stale comment read
+as "R cannot do this chapter".
+
+## Base-R plot defaults that do not match a textbook figure
+
+- **`barplot(legend.text=)` draws a stretched legend across the plot** and
+  collides with its own labels. Use a separate `legend()` call, and prefer
+  `pch = 15` markers over `fill =` boxes, which render as wide bars in a
+  short-and-wide device. `horiz = TRUE` on the legend puts both entries on one
+  line, which is what stops them overlapping.
+- **`pie()` shrinks the circle to fit its labels.** Long category names give a
+  thumbnail in a sea of white. Break the label across two lines (`"\n"` between
+  name and percentage) and use `init.angle` to rotate equal slices apart -- two
+  12.5% slices adjacent will otherwise print their labels on top of each other.
+  A legend is NOT the answer: `pie()` centres in a square region, so a
+  keyword-placed legend lands ON the circle. The Function Finder's own pie is
+  labels-only, and its capture is a CONSOLE shot with no plot in it at all --
+  there is no worked pie picture in the repo to copy.
+- **`barplot(..., ylim = c(0, max))`** for anything the book draws from zero. A
+  cumulative line added to a Pareto is clipped away entirely when `barplot` pins
+  the y-axis to the tallest bar -- `cumsum` running to 857 against an axis
+  stopping at 200 leaves one speck and no line, and nothing errors.

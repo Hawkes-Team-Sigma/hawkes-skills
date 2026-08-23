@@ -367,3 +367,81 @@ This skill cannot run the capture — say so plainly.
 Tool #5 of nine. Shares `spec_ch<NN>.csv` with the Excel, R, Minitab and Rguroo skills. Shared
 contract: `Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`. The `spss_shots/` captures
 also feed the Function Finder images at `stat-tools/img/spss/<func>_dlg.png` and `_out.png`.
+
+## Harvesting syntax SPSS refuses to be guessed (BEG4 ch2, 2026-08-22)
+
+`spss_graph_capture.py` REFUSES two kinds outright -- `pareto` and `histrel` --
+because both would produce a plausible-looking chart of the wrong thing if a
+close guess were wrong: an unsorted Pareto, or a percent histogram whose axis
+still counts. The refusal is the design working. The fix is never to guess
+harder; it is to make SPSS write the command itself.
+
+**Build it in the dialog, press PASTE instead of OK.** SPSS writes the exact
+command into a syntax window. That is stronger evidence than any manual page --
+and IBM's docs are JavaScript-rendered, so they cannot be read by a fetch anyway.
+
+Harvested and now in `spss_graph.csv`'s `gpl` column:
+
+```
+GRAPH
+  /TEMPLATE="C:\...\_build\pareto_zero_base.sgt"
+  /PARETO (NOCUM SIMPLE)=VALUE(count) BY class.
+```
+
+`NOCUM` is what drops the cumulative line. Analyze > Quality Control > Pareto
+Charts > Simple > **Values of individual cases**; Values = the count column,
+Category Labels Variable = the label column, **Display cumulative line
+UNTICKED**.
+
+```
+GGRAPH
+  /GRAPHDATASET NAME="graphdataset" VARIABLES=midpoint MISSING=LISTWISE REPORTMISSING=NO
+  /GRAPHSPEC SOURCE=INLINE.
+BEGIN GPL
+  SOURCE: s=userSource(id("graphdataset"))
+  DATA: midpoint=col(source(s), name("midpoint"))
+  GUIDE: axis(dim(1), label("Years of Service"))
+  GUIDE: axis(dim(2), label("Frequency Percent"))
+  ELEMENT: interval(position(summary.percent.count(bin.rect(midpoint), base.all(acrossPanels()))),
+    shape.interior(shape.square))
+END GPL.
+```
+
+`summary.percent.count(...)` is the Histogram Percent statistic (Chart Builder >
+Simple Histogram, Element Properties > Statistic = **Histogram Percent**). It
+binned to the book's six classes on the first run without an explicit bin width;
+`bin.rect(midpoint, binStart(...), binWidth(...))` is the documented fix if a
+future dataset does not.
+
+## A truncated axis is fixed by a CHART TEMPLATE, and BOTH halves fail silently
+
+SPSS started a Pareto's count axis at **140**, so the tallest bar read as five
+times the shortest. Legacy `GRAPH` has no axis-range option, so:
+
+1. Chart Editor > click the axis > **Scale** tab > untick Auto on Minimum, set 0
+2. **File > Save Chart Template**
+3. reference it with `/TEMPLATE="<file>.sgt"`
+
+Two traps, each of which returns the OLD chart with no error at all:
+
+- **Tick the template tree's CHILDREN, not the parent.** "Axes > Scale axes" at
+  the parent level saves only `<setAxisScale method="linear" role="y"/>` -- the
+  axis TYPE. Press **Expand All** and tick beneath it. A template that works
+  carries `<setAxisInterval ... min="0.0" role="y"/>`. The `.sgt` is plain XML:
+  grep it for that line before spending another run.
+- **`/TEMPLATE` needs an ABSOLUTE path.** The rig writes one `.sps` per example
+  into `.spss_sps/` and launches SPSS with it, so a bare filename resolves
+  against SPSS's working directory and is ignored without complaint.
+
+Save the template with scale-axes only, so it forces the baseline and overrides
+nothing else -- not colours, not fonts.
+
+## The dialogs are worth capturing while you are in them
+
+The Function Finder's SPSS image slots for these operations were empty. Ten
+screenshots taken during the harvest now live in `stat-tools/img/spss/` under
+the existing `*_menu.png` / `*_dlg.png` convention: the Quality Control menu
+path, the Simple/Stacked chooser, the filled Define dialog, the Chart Editor
+Scale tab before and after, Save Chart Template, and the Chart Builder histogram
+with its Statistic list open. Harvesting syntax and photographing the dialog are
+the same trip -- do both.
