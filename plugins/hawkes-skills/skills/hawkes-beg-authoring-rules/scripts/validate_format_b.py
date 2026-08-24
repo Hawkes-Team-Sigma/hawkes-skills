@@ -2028,7 +2028,17 @@ def check_cross_field(data, errors, warnings):
             # break", which happily matched a LATER sentence inside the restated
             # statement and passed a header whose opening ran straight on.
             # (2026-08-21.)
-            _open = re.match(r"You were asked.*?[.!?]", _hdr, re.S)
+            #
+            # The sentence end must be FOLLOWED by whitespace, a tag or the end
+            # of the header. Without the lookahead, `.*?[.!?]` stops at the dot
+            # inside a reference -- "You were asked ... if @Variable.var[A] ..."
+            # ends the "sentence" at "@Variable." -- and the check then reports a
+            # correct header as running straight on. That hit 315 tutor fields
+            # across 90 files, including every RD and CQ in Chapter 4 that names
+            # a variable before its first full stop, and because the rule landed
+            # after the ratchet baseline was recorded it turned the whole chapter
+            # red at once. (2026-08-24.)
+            _open = re.match(r"You were asked.*?[.!?](?=\s|<|$)", _hdr, re.S)
             if not _open:
                 continue
             _rest = _hdr[_open.end():]
