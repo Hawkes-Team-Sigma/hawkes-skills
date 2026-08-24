@@ -82,6 +82,21 @@ TOPICS = [
      ["mean and boundary swapped", "desc from document order", "figure description"]),
     ("gee-header-nbsp",       "GEE header ends with <br />&nbsp; before the divider",
      ["gee header", "&nbsp; before the divider"]),
+    # Added 2026-08-24. The registry was SILENT on EE/GEE wording, so when the
+    # reviewer rubric and the authoring docs disagreed there was nothing to name
+    # a winner -- which is the exact failure this file exists to prevent. It cost
+    # a false finding against BEG 4e 4.5.RD1/RD2/RD3 (all three step-3 GEEs) and
+    # very nearly rewrote the house filler out of five questions.
+    ("ee-gee-wording",        "Per-answer EEs and FR GEEs open 'Remember that…' and never carry "
+                              "'The answer you submitted is incorrect.' / 'It appears you…'; the "
+                              "MC-step GEE filler body IS that sentence and is EXEMPT",
+     ["per-distractor ee", "safety-net sentence"]),
+    ("ee-redirect-separator", "A per-answer EE separates its closer with SEP_PARA (<br /><br />), "
+                              "never the Header/Body divider — the writer turns the FIRST "
+                              "<br />\\n<br />\\n into the divider, which would promote the diagnosis "
+                              "into a Header. NO CHECK YET: adding one needs a bank-wide ratchet "
+                              "re-bank first",
+     ["redirect separator"]),
     ("list-markup",           "Lists use <ol>/<ul>, never &bull; or <br />-separated lines",
      ["hand-built bullet", "&bull;", "list markup"]),
     ("list-punctuation",      "List items end ';', the last ends '.' (SME 2026-08-14)",

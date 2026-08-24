@@ -64,8 +64,10 @@
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
   "error_checks": 2,
-  "warn_checks": 4,
-  "reviewer_items": [],
+  "warn_checks": 5,
+  "reviewer_items": [
+   "12d"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
@@ -99,6 +101,29 @@
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md"
   ]
+ },
+ {
+  "id": "ee-gee-wording",
+  "statement": "Per-answer EEs and FR GEEs open 'Remember that…' and never carry 'The answer you submitted is incorrect.' / 'It appears you…'; the MC-step GEE filler body IS that sentence and is EXEMPT",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "ee-redirect-separator",
+  "statement": "A per-answer EE separates its closer with SEP_PARA (<br /><br />), never the Header/Body divider — the writer turns the FIRST <br />\\n<br />\\n into the divider, which would promote the diagnosis into a Header. NO CHECK YET: adding one needs a bank-wide ratchet re-bank first",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
  },
  {
   "id": "list-markup",
@@ -139,8 +164,9 @@
   "statement": "Data table has a <caption>; summary never duplicates it",
   "enforced": "ERROR",
   "error_checks": 2,
-  "warn_checks": 1,
+  "warn_checks": 4,
   "reviewer_items": [
+   "12",
    "13",
    "14"
   ],
@@ -210,7 +236,8 @@
   "warn_checks": 10,
   "reviewer_items": [
    "18a",
-   "18"
+   "18",
+   "12c"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -244,7 +271,9 @@
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "12c"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
@@ -275,7 +304,7 @@
   "statement": "No aria-label in content — retired 2026-08-13",
   "enforced": "ERROR",
   "error_checks": 2,
-  "warn_checks": 6,
+  "warn_checks": 7,
   "reviewer_items": [
    "0",
    "7",
@@ -293,12 +322,13 @@
   "id": "sronly-twin",
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
-  "error_checks": 2,
+  "error_checks": 3,
   "warn_checks": 2,
   "reviewer_items": [
    "1",
    "7",
    "8",
+   "12c",
    "15"
   ],
   "documented_in": [
@@ -370,7 +400,7 @@
   "statement": "<br />&nbsp; before a panel <div>, single <br /> after",
   "enforced": "ERROR",
   "error_checks": 1,
-  "warn_checks": 5,
+  "warn_checks": 7,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -384,7 +414,7 @@
   "statement": "Source citation wrapped in <small>",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
@@ -428,11 +458,12 @@
   "statement": "ShowPreviousStepAnswer true when a part reuses an earlier answer",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "reviewer_items": [
    "15"
   ],
   "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md"
   ]
  }

@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 28 |
-| **not enforced at all** (manual review only) | **2** |
+| tracked rules | 30 |
+| **not enforced at all** (manual review only) | **3** |
 | enforced as a WARNING only (never blocks) | 10 |
-| not in any authoring doc | 1 |
+| not in any authoring doc | 2 |
 | not on the reviewer checklist | 12 |
-| validator checks total | 45 ERROR / 65 WARN |
-| reviewer checklist items | 85 |
+| validator checks total | 47 ERROR / 74 WARN |
+| reviewer checklist items | 87 |
 
 ## NOT ENFORCED — nothing fails when these break
 
 - **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  
+  documented in: **nowhere**  
+  reviewer: **not checked**
+- **ee-redirect-separator** — A per-answer EE separates its closer with SEP_PARA (<br /><br />), never the Header/Body divider — the writer turns the FIRST <br />\n<br />\n into the divider, which would promote the diagnosis into a Header. NO CHECK YET: adding one needs a bank-wide ratchet re-bank first  
   documented in: **nowhere**  
   reviewer: **not checked**
 - **answer-order-lock** — Answer order locked when several boxes form one answer  
@@ -31,35 +34,37 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
 - **negative-braces** — A negative number is one braced token, {-1.45}  (1 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (2 warn checks)
-- **source-small** — Source citation wrapped in <small>  (1 warn checks)
-- **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (1 warn checks)
+- **source-small** — Source citation wrapped in <small>  (2 warn checks)
+- **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (2 warn checks)
 
 ## Full registry
 
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
 | `answer-order-lock` | NONE | 0/0 | 13 | 3 |
+| `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-desc-from-data` | NONE | 0/0 | — | 0 |
-| `dotted-names` | WARN | 0/1 | — | 5 |
+| `dotted-names` | WARN | 0/1 | 12c | 5 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
 | `highlight-announce` | WARN | 0/7 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/1 | — | 3 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
-| `show-prev-step` | WARN | 0/1 | 15 | 1 |
-| `source-small` | WARN | 0/1 | — | 2 |
+| `show-prev-step` | WARN | 0/2 | 15 | 2 |
+| `source-small` | WARN | 0/2 | — | 2 |
 | `tutor-header-complete` | WARN | 0/1 | — | 1 |
 | `units-form` | WARN | 0/2 | 7 | 3 |
-| `aria-label-retired` | ERROR | 2/6 | 0, 7, 8 | 5 |
+| `aria-label-retired` | ERROR | 2/7 | 0, 7, 8 | 5 |
 | `copy-data` | ERROR | 3/1 | 17 | 5 |
 | `decimal-accuracy` | ERROR | 3/1 | — | 7 |
-| `div-spacing` | ERROR | 1/5 | — | 4 |
-| `expr-refs-variable-only` | ERROR | 2/4 | — | 6 |
-| `expression-builder` | ERROR | 4/10 | 18a, 18 | 6 |
+| `div-spacing` | ERROR | 1/7 | — | 4 |
+| `ee-gee-wording` | ERROR | 2/1 | — | 4 |
+| `expr-refs-variable-only` | ERROR | 2/5 | 12d | 6 |
+| `expression-builder` | ERROR | 4/10 | 18a, 18, 12c | 6 |
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
-| `sronly-twin` | ERROR | 2/2 | 1, 7, 8, 15 | 5 |
-| `table-caption` | ERROR | 2/1 | 13, 14 | 5 |
+| `sronly-twin` | ERROR | 3/2 | 1, 7, 8, 12c, 15 | 5 |
+| `table-caption` | ERROR | 2/4 | 12, 13, 14 | 5 |
 | `table-width` | ERROR | 1/0 | — | 4 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
 | `textbox-size` | ERROR | 3/0 | 12 | 4 |

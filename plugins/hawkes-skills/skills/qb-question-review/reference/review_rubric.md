@@ -23,11 +23,37 @@ Cross-iteration math is handled separately by the optional Iteration Quality Che
 > **Scoped 2026-08-12.** The **"Remember that…" opening is a PER-ANSWER EE rule
 > only.** It was previously written as applying to GEEs too, and that produced a
 > false finding against a correct 3.3.TB5. A General Explain Error opens
-> differently — see below. The two **banned** phrasings still apply to both.
+> differently — see below.
 
-**Banned in every EE and GEE:** "The answer you submitted is incorrect." and
-"It appears you made a mistake in one or more of the following areas:" /
-"It appears you…".
+**Banned in per-answer EEs and in FR GEEs:** "The answer you submitted is
+incorrect." and "It appears you made a mistake in one or more of the following
+areas:" / "It appears you…".
+
+> **SCOPED AGAIN 2026-08-24 — the MC-step GEE filler is EXEMPT.** "Banned in
+> every EE and GEE" was written as a blanket rule and is wrong. On a
+> **multiple-choice** step the GEE never triggers — the student always lands on
+> the chosen distractor's own EE — so its body is a one-sentence safety net whose
+> house form is **exactly**:
+>
+> ```
+> The answer you submitted is incorrect. Review your work and try again.
+> ```
+>
+> That string is specified in `hawkes-beg-authoring-rules/SKILL.md` §1 (SME,
+> 2026-08-05), reserved for this slot by
+> `hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md` — *"that phrase is only
+> the MC filler GEE / captured-content contexts — never authored FR EEs"* — and
+> **accepted by `validate_format_b.py`**, whose `check_gee_filler()` asks only
+> that the body be one sentence under 200 characters.
+>
+> Applying the blanket ban raised a false finding against all three step-3 GEEs
+> in BEG 4e 4.5.RD1/RD2/RD3 — questions the validator passes clean — and would
+> have rewritten the house form out of five questions.
+>
+> **Never fail an MC-step GEE for this sentence.** Fail it only when the body is
+> missing, blank, carries no divider above it, or runs past one sentence. The ban
+> stands unchanged for **per-answer EEs** and for **FR GEEs**, where the phrase is
+> genuinely out of standard.
 
 ### Per-answer EE — the format
 
@@ -54,16 +80,22 @@ Apply this when judging EEs/GEEs:
 
 1. A per-answer EE following the EE format above, or a GEE following the GEE
    format above, is **correct — mark pass.**
-2. Any EE **or** GEE that still contains "The answer you submitted is incorrect."
-   or "It appears you …" is **out of standard → FAIL**, with a note like:
+2. A **per-answer EE** or an **FR GEE** that still contains "The answer you
+   submitted is incorrect." or "It appears you …" is **out of standard → FAIL**,
+   with a note like:
    `EE still opens with "The answer you submitted is incorrect." — update to open
    with "Remember that…" and close with "You may want to check your work and try
-   again."` For a GEE the fix is the "You may have made a mistake in one of the
-   following:" opener, not "Remember that…".
+   again."` For an FR GEE the fix is the "You may have made a mistake in one of
+   the following:" opener, not "Remember that…".
 3. A per-answer EE **missing** the closing "You may want to check your work and
    try again." line (when a middle diagnosis is present) → FAIL.
 4. **Do not fail a GEE for lacking "Remember that…".** That was the pre-2026-08-12
    reading and it is wrong.
+5. **Do not fail an MC-step GEE whose body is "The answer you submitted is
+   incorrect. Review your work and try again."** That is the house filler, not a
+   defect — see the 2026-08-24 note at the top of this section. Check the step's
+   `answerType` before raising the finding: `multipleChoice` → exempt,
+   `freeResponse` → the ban applies.
 
 Everything else about EEs is unchanged: EEs correctly address the student as **"you"**
 (never flag "you" in an EE). EE text contains intentional wrong-answer numbers — do not
@@ -157,11 +189,32 @@ teaches the method.
 Semicolons are fine inside the one sentence; a second full stop is the tell.
 
 ### 4. EE closing redirect sits on its own line → `copy_all` item 12
+### (CORRECTED 2026-08-24 — the separator is SEP_PARA, not the divider)
 
 In a **per-distractor EE**, `"You may want to check your work and try again."` is
-preceded by the `<br />\n<br />\n` divider. **FAIL** when it runs on after the
-misconception sentence. A single `<br />` or a `<br /><br />` is out of standard
-too — the house form is the divider.
+preceded by **`SEP_PARA` = `<br /><br />`**. **FAIL** only when it runs on after
+the misconception sentence with no break at all, or when it is separated by the
+`<br />\n<br />\n` divider.
+
+> **This reverses what this section said until 2026-08-24**, which was that the
+> divider is the house form and `<br /><br />` is "out of standard". That is
+> backwards, and the authoring side has said so in three places all along:
+>
+> - `hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md` gives the canonical
+>   worked EE as
+>   `Remember that the sample standard deviation divides by n minus @Expression[5], not by n.<br /><br />You may want to check your work and try again.`
+> - `hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md` builds it in code —
+>   `f"{diagnosis}{SEP_PARA}" f"You may want to check your work and try again."`
+> - `hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md` gives the
+>   reason: **the writer makes the FIRST `<br />\n<br />\n` in a field the
+>   Header/Body divider.** An EE has no header, so a divider inside one promotes
+>   the diagnosis sentence into a "Header" and leaves the redirect alone in the
+>   Body.
+>
+> Acting on the old wording moved 27 correct EEs in BEG 4e 4.5.RD1/RD2/RD3 to the
+> divider before the authoring reference was checked. They were reverted, and the
+> 21 EEs in 4.5.TB35–TB40/TB58 — which really did carry the divider — were moved
+> to `SEP_PARA` instead.
 
 Do **not** apply this to the GEE. A GEE's divider count is fixed by the
 Header/Body standard — exactly one for MC, exactly two for FR (the second being
