@@ -225,6 +225,43 @@ files, and the six regained `min-height: 470 → 560`.
 | Height | Use **`min-height`, never `height`**. A `min-height` floor can grow when content needs it; a fixed `height` cannot, and clips. |
 | Type | **Nothing below 12px** for anything a student reads. Figure micro-labels may go to ~10px only when the figure genuinely has no room. Do not shrink type to hit a height budget — raise the GT Dimensions height instead. |
 
+### Page padding belongs to `body.hw-standalone`, never bare `body` (Aug 2026)
+
+The skeleton shipped `body{padding:18px 14px}` unconditionally. That spends
+**28px of a 744px embed and pins the card at 716px**, so a widget that correctly
+declares `max-width:744px` still reads as narrow inside its own frame — the
+ceiling is never reached, and the symptom looks like a width bug in the widget
+rather than in the shell.
+
+The padding exists for the **standalone** view — opened from a printed QR or from
+disk — where the card would otherwise touch the window edge. In an iframe the
+frame already supplies the margin. So it is conditional:
+
+```css
+body{ padding:0; }
+body.hw-standalone{ padding:18px 14px; }
+@media (max-width:480px){ body.hw-standalone{padding:10px 8px;} }
+```
+```js
+if (window.self === window.top){
+  root.classList.add('standalone');          /* height:auto, page scrolls */
+  document.body.classList.add('hw-standalone');   /* shell supplies the margin */
+}
+```
+
+Same frame test as the height rule above, and for the same reason: a width media
+query measures the frame, not the device.
+
+**Auditing this across the corpus — read before you sweep.** The page shell is
+NOT the only rule matching `body{`. Every file also carries the reset
+`html,body{margin:0; padding:0;}`, and a naive `body\s*\{` scan matches THAT
+first and reports `padding:0` — clean — for a file that is actually broken. A
+sweep in Aug 2026 was reported as "25 files affected" on exactly that mistake;
+the true count was one. Parse the rule whose selector list contains a bare
+`body` **and** whose declarations paint the page (`background`, `100vh`,
+`justify-content`), and spot-check a few results by eye before trusting the
+total.
+
 **When you raise a widget's height, raise the GT Dimensions height to match.** The
 CSS floor and the embed height are two separate numbers, and if they disagree you
 get either dead white space or a cropped widget.

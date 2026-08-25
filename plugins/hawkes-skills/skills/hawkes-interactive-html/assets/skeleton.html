@@ -7,17 +7,24 @@
 <!-- TITLE: use the full example title -->
 <title>Example X.Y.Z: Title In Headline Caps</title>
 <style>
-  /* PAGE SHELL (only applies when opened standalone / in an iframe) */
+  /* PAGE SHELL */
   *{box-sizing:border-box;}
   html,body{margin:0; padding:0;}
   body{
     background:#eef0ea; min-height:100vh;
     display:flex; justify-content:center; align-items:flex-start;
-    padding:18px 14px;
+    padding:0;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-text-size-adjust:100%;
   }
-  @media (max-width:480px){ body{padding:10px 8px;} }
+  /* Page padding is for the STANDALONE view ONLY -- opened from a printed QR or
+     from disk, where the card would otherwise touch the window edge. Applied to
+     bare `body` it spends 28px of a 744px embed and pins the card at 716px, so
+     the widget reads as narrow inside its own frame and never reaches the
+     ceiling. In an iframe the frame itself supplies the margin.
+     The class is set by the standalone check in the widget script below. */
+  body.hw-standalone{ padding:18px 14px; }
+  @media (max-width:480px){ body.hw-standalone{padding:10px 8px;} }
 </style>
 </head>
 <body>
@@ -45,6 +52,7 @@
       outline:2px solid #c0392b; outline-offset:2px; border-radius:3px;
     }
     }
+    #hw-widget.standalone{height:auto; overflow:visible;}
     #hw-widget *{box-sizing:border-box;}
     /* Example header (h3 with colon + headline caps, per the Word doc).
        Interactives family colour #0E7C90 -- white text is 4.88:1, do not lighten. */
@@ -101,6 +109,14 @@
       if (!box) return;                      // nothing to write to; do NOT fall back
       clearTimeout(descTimers.get(box));
       descTimers.set(box, setTimeout(function(){ box.textContent = text; }, 250));
+    }
+
+    /* ---- standalone vs embedded ----
+       Detect the FRAME, not the screen width. Standalone the page scrolls and
+       the shell supplies padding; embedded the frame does both. */
+    if (window.self === window.top){
+      root.classList.add('standalone');
+      document.body.classList.add('hw-standalone');
     }
 
     /* ---- widget logic goes here ---- */
