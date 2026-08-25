@@ -60,7 +60,7 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 - **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
 - **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
 - **No bell curve / figure.** A CYU is text + choices only — do NOT include a bell-curve SVG or any figure. (Dropping it keeps the widget inside the frame and focuses the question on the computation.)
-- **Size:** `max-width:744px` as a ceiling and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. Never a fixed `height`, and nothing a student reads below 12px.
+- **Size:** `max-width:740px` — the standard width every learn-screen widget targets — and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. Never a fixed `height`, and nothing a student reads below 12px.
 - **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
 - **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the teal header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
@@ -204,11 +204,13 @@ design every widget to fit `≤ ~470px` tall. Both halves are false.
 - **GT's Embed Media block has a working Dimensions control** — Width × Height
   with an Apply button. Height is settable. Whatever number you set becomes the
   iframe's `height` attribute.
-- **Width is fluid, not fixed.** The widget meets **744px** in a plain embed,
-  **608px** inside a tab block, and phone width when opened from a QR code. Learn
-  governs the real width, not GT. The `712`, `660`, `568` and `534` figures this
-  skill has carried at various times were each one snapshot of a container that
-  moves.
+- **Width is a standard 740px, not a moving target.** Every learn-screen widget
+  declares `max-width:740px` and is meant to REACH it, so CYU, Interactives and
+  OT are the same width as each other in a lesson. The card still shrinks below
+  740 in a narrower frame (a tab block, a phone, a QR scan) — what changed is
+  that 740 is the number to design to, not a ceiling to stay under. The `744`,
+  `712`, `660`, `568` and `534` figures this skill has carried at various times
+  were each one snapshot of a container that moves; 740 is a decision instead.
 
 **What that cost.** Designing to a 470px ceiling meant shrinking type to fit.
 Six BEG4 interactives ended up with figure labels at **8–10px** — Mean vs Median
@@ -221,7 +223,7 @@ files, and the six regained `min-height: 470 → 560`.
 
 | | Rule |
 |---|---|
-| Width | `max-width:744px` as a **CEILING, never a target**. No fixed `width`. Interactives and CYU sit in a plain embed block, never inside a tab, so they do not take OT's 608px tab constraint. |
+| Width | **`max-width:740px` is the STANDARD, and it is a target.** Every learn-screen widget takes it — CYU, Interactives, and Other Technologies alike — so the three families line up when a student meets them one after another in a lesson. No fixed `width`; the card still shrinks below 740 on a narrow frame. Corrected Aug 2026: this row read "744px as a CEILING, never a target", which is why widgets shipped with inner figures capped well under the card and 50px of dead space down each side. Retarget swept 220 widget files and the three Finder iframes to 740. |
 | Height | Use **`min-height`, never `height`**. A `min-height` floor can grow when content needs it; a fixed `height` cannot, and clips. |
 | Type | **Nothing below 12px** for anything a student reads. Figure micro-labels may go to ~10px only when the figure genuinely has no room. Do not shrink type to hit a height budget — raise the GT Dimensions height instead. |
 
@@ -317,15 +319,24 @@ window.parent.postMessage({type:'hw-resize',    height: v}, '*');
 window.parent.postMessage({hwExplorer:'height', value:  v}, '*');
 ```
 
-**None of the three Finders listened**, so each pinned its modal iframe to a
-hardcoded number — 470px (Interactives, CYU) and 432px (Other Technologies), and
-`calc(100dvh - 128px)` under `max-width:820px`. That number is a short window onto a
-taller document, which is what a student sees after scanning a section QR: correct
-content, wrong height, scroll-within-scroll. It also silently cropped the six
-interactives raised to `min-height:560/570px`, and cropped every OT widget by the
-48px between the 432px frame and the 480px widget.
+**FIXED — all three Finders now listen (verified Aug 2026).** Each carries the
+listener below plus `lastPostedHeight`, `eframeFloor()`, and a `flowFrame()` that
+injects `#hw-otech{height:auto}` into the widget document. The `470px`
+(Interactives, CYU) and `432px` (Other Technologies) still in their CSS are the
+DESKTOP FLOOR, not a ceiling: the frame is set to
+`Math.max(eframeFloor(), lastPostedHeight)`, so a widget posting 600 gets 600, and
+the floor drops to 0 under `max-width:820px` because the mobile sheet hugs the
+frame. **Do not "fix" these Finders again** — read them first. This paragraph
+previously read "None of the three Finders listened", which survived the fix and
+has since sent at least one build off to rebuild working code.
 
-Any page that embeds a widget must carry this listener:
+The history it describes was real: a hardcoded frame is a short window onto a
+taller document, which is what a student saw after scanning a section QR — correct
+content, wrong height, scroll-within-scroll. It cropped the six interactives raised
+to `min-height:560/570px`, and cropped every OT widget by the 48px between the
+432px frame and the 480px widget.
+
+Any NEW page that embeds a widget must carry this listener:
 
 ```js
 window.addEventListener('message',function(ev){

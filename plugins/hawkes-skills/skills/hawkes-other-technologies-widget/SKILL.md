@@ -428,13 +428,19 @@ The two headlines:
   534 × 496, design to 518 wide". Every one of those was a single snapshot of a container
   whose width depends on where the widget sits and how wide the reader's screen is. There
   is no correct number to measure, which is why measuring kept producing a new wrong one.
-- **What the widget actually meets (Aug 2026):** **744px** standalone is the maximum;
+- **Standard width (Aug 2026):** **740px**, the same number CYU and Interactives
+  take, so the three families line up when a student meets them in one lesson. It is
+  a target, not a ceiling. The widget still shrinks below 740 where the container is
+  narrower — **608px** inside a tab block, phone width from a QR code — but 740 is
+  what it is built to reach.
+- **What the widget actually meets (Aug 2026):** **740px** standalone is the maximum;
   **608px** inside a tab block (the usual case — the OT widget is the third tab beside
   Tables and TI-83/84); phone width when opened from a printed **QR code**. **Learn
   governs the real width, not GT** — GT is the authoring tool, Learn is where students
   read it, and the Learn column itself moves with viewport width.
-- Outer `#hw-otech`: `max-width:744px; height:480px; display:flex; flex-direction:column;
-  overflow:hidden`. **`max-width` is a CEILING, never a target.** The widget is a block
+- Outer `#hw-otech`: `max-width:740px; height:480px; display:flex; flex-direction:column;
+  overflow:hidden`. **740 is the standard width and it IS the target** (corrected Aug
+  2026; this line used to read "a CEILING, never a target"). The widget is a block
   element, so it fills whatever its container grants and never overflows. Do not set a
   fixed `width`.
 - **Width budget:** −8 frame padding. The chip row is the binding constraint, not the
