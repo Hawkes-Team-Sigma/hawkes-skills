@@ -261,3 +261,33 @@ every step's tutor header (tutor panel).
 `validate_format_b.py` now enforces this: it accepts
 `_writerMode: "multiStepMixed"`, treats `questionHeader` as a graph/table source,
 and flags any step whose tutor header is missing the shared graph/table.
+
+## §1c — a SINGLE-step question carries NO `questionHeader`
+
+`questionHeader` is the multi-step field, and only that. In a one-step question
+QB renders a populated `questionHeader` as **its own box above "Step 1 of 1"**,
+so the student meets the scenario in a header and then meets the ask, split from
+it, below — or meets the same sentence twice when the two fields hold the same
+text.
+
+The shape is:
+
+```
+questionHeader               ""                       (empty)
+questionStatement            scenario<br /><br />ask
+steps[0].questionStatement   the same string, verbatim
+```
+
+290 of the bank's 319 clean single-step questions do exactly this.
+
+**Where the bad ones came from (2026-08-24).** Nothing checked it, and the
+per-lesson build scripts in QB-source set `"questionHeader": STEM`
+unconditionally — see `_build_4_5_TB35_TB40.py:444`, `_build_4_4_RD1.py:396` and
+six more — so every single-step question they produced shipped with one: 70
+across BEG3 and BEG4 when this was found. `scrape_to_writer.py` then lists
+`questionHeader` among the fields it carries back on from the repo copy, so a
+re-scrape never washes it out. Both halves have to change or they come back.
+
+`validate_format_b.py` now reports this as an **ERROR**. When you hit it, do not
+just blank the field: check whether the header held anything the statement does
+not (a scenario, a figure, a citation) and merge that into the statement first.

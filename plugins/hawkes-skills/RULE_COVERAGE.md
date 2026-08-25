@@ -4,12 +4,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 30 |
+| tracked rules | 31 |
 | **not enforced at all** (manual review only) | **3** |
 | enforced as a WARNING only (never blocks) | 10 |
 | not in any authoring doc | 2 |
 | not on the reviewer checklist | 12 |
-| validator checks total | 47 ERROR / 74 WARN |
+| validator checks total | 48 ERROR / 74 WARN |
 | reviewer checklist items | 87 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -63,6 +63,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `expression-builder` | ERROR | 4/10 | 18a, 18, 12c | 6 |
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
+| `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `sronly-twin` | ERROR | 3/2 | 1, 7, 8, 12c, 15 | 5 |
 | `table-caption` | ERROR | 2/4 | 12, 13, 14 | 5 |
 | `table-width` | ERROR | 1/0 | — | 4 |

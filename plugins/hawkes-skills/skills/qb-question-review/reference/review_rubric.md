@@ -544,6 +544,27 @@ correct (that is `SEP_PARA`, unchanged). The rule is scoped to the div boundary.
 div has no spacing at all — flag it, but it is a lighter defect than the doubled
 form because the doubled form ships a visible over-gap.
 
+### 11c-v. A single-step question carries NO `questionHeader` → `copy_all` item 8
+### (added 2026-08-24)
+
+`questionHeader` is the multi-step field — the shared scenario QB shows above
+every step's panel. In a **one-step** question QB renders it as its own box above
+"Step 1 of 1", so the student meets the scenario split from the ask it belongs
+to, or meets the same sentence twice when both fields hold the same text.
+
+**FAIL** a single-step question whose `questionHeader` is non-empty. The shape is
+`questionHeader` empty, `questionStatement` = scenario + ask, and
+`steps[0].questionStatement` the same string verbatim — what 290 of the bank's
+319 clean single-step questions do.
+
+Check what the header held before clearing it: if it carries a figure, a citation
+or a sentence the statement lacks, that content moves into the statement first.
+
+Nothing checked this until 2026-08-24, and the per-lesson build scripts set
+`"questionHeader": STEM` unconditionally, so 70 questions across BEG3 and BEG4
+shipped with one. `validate_format_b.py` now reports it as an ERROR; full history
+in `TUTOR_HEADER_STANDARD.md` §1c.
+
 ### 11d. Header/Body divider → `copy_all` item 8
 
 > **Scrapes taken with Collector v4.18 or later are AUTHORITATIVE — skip to the
@@ -1004,7 +1025,8 @@ Group B — Tutor Headers & Consistency
 - 7  All tutor components use the same header.
 - 8  Header restates the question in the scenario language, opening "You were asked to…".
      Carries §11d — the v4.18 Header/Body split is authoritative. *(Merged from the old
-     items 8 and 9, which checked the same thing — SME, 2026-08-12.)*
+     items 8 and 9, which checked the same thing — SME, 2026-08-12.)* Also carries §11c-v:
+     a single-step question carries no `questionHeader` — fail one that does.
 - 9  GEE header ends with `<br />&nbsp;` before the divider (§3, §8).
 - 10 Solution/Hint body uses "we" not "you" (EEs correctly use "you").
 

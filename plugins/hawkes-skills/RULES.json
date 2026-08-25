@@ -29,6 +29,19 @@
   ]
  },
  {
+  "id": "single-step-no-header",
+  "statement": "A SINGLE-step question carries no questionHeader — the scenario and the ask live together in questionStatement, repeated verbatim in steps[0]; questionHeader is the multi-step field",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "8"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
+ },
+ {
   "id": "tutor-header-divider",
   "statement": "Every tutor field carries exactly ONE Header/Body divider",
   "enforced": "ERROR",

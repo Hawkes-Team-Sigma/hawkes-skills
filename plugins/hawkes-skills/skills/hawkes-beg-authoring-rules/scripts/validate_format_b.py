@@ -210,6 +210,28 @@ def check_uuid(errors, label, val):
         errors.append(f"bad UUID: {label} = {val!r}")
 
 
+# A full stop that is NOT the end of a sentence. "the U.S. Census Bureau" and
+# "Dr. Chen" both stop the naive scan one clause early.
+_ABBREV = re.compile(r"(?:U\.S|U\.K|Dr|Mr|Mrs|Ms|St|Jr|Sr|etc|e\.g|i\.e|vs|Inc|"
+                     r"No|Fig|approx|a\.m|p\.m|Ph\.D|[A-Z])\.$")
+# A stop, optionally inside a closing quote, followed by space / markup / end.
+_SENT_END = re.compile(r"[.!?](?:&rdquo;|&rsquo;|[”’\"'])?(?=\s|<|$)")
+
+
+def _opening_sentence(hdr):
+    """Index just past the header's FIRST real sentence, or None.
+
+    Used by the tutor-header prose check. Skips abbreviation periods and keeps
+    a closing quote with the sentence it belongs to.
+    """
+    for m in _SENT_END.finditer(hdr):
+        plain = re.sub(r"<[^>]+>", "", hdr[:m.end()]).rstrip()
+        if _ABBREV.search(plain):
+            continue
+        return m.end()
+    return None
+
+
 def tutor_header(value):
     """Return the Header region (text before the first divider)."""
     return DIVIDER.split(value, maxsplit=1)[0]
@@ -2038,10 +2060,18 @@ def check_cross_field(data, errors, warnings):
             # a variable before its first full stop, and because the rule landed
             # after the ratchet baseline was recorded it turned the whole chapter
             # red at once. (2026-08-24.)
-            _open = re.match(r"You were asked.*?[.!?](?=\s|<|$)", _hdr, re.S)
+            #
+            # Two more things end a sentence and neither used to be handled:
+            # a closing quote after the stop (`… &ldquo;race.&rdquo;`) and an
+            # abbreviation that is NOT the end of one (`the U.S. Census Bureau`).
+            # Miss the first and the opening sentence looks unfinished, so the
+            # check reads on into the restatement and reports a break that is
+            # there; miss the second and it stops early and reports one that is
+            # not. Both shapes are common in the RD scenarios. (2026-08-24.)
+            _open = _opening_sentence(_hdr)
             if not _open:
                 continue
-            _rest = _hdr[_open.end():]
+            _rest = _hdr[_open:]
             if not _rest.strip():
                 continue                      # opening sentence is the whole header
             _m = re.match(r"(<br />(?:\s*&nbsp;\s*)?(?:<br />)?)(\s*<?\w*)",
@@ -2301,6 +2331,26 @@ def main():
                 f'{step.get("frPattern")!r} — set frPattern "multipleAnswers" '
                 f'or the writer collapses the boxes (FORMAT_B_SCHEMA §4, '
                 f'TH6 golden shape)')
+
+    # A SINGLE-STEP question carries NO questionHeader. QB renders a populated
+    # header as its own box above "Step 1 of 1", so the student meets the
+    # scenario twice, or meets it split from the ask it belongs to. The scenario
+    # and the ask live together in questionStatement, and steps[0] repeats it
+    # verbatim -- that is what 290 of the bank's 319 clean single-step questions
+    # do. questionHeader is the MULTI-step field: the shared scenario shown above
+    # every step's panel.
+    #
+    # Nothing checked this, and the per-lesson build scripts set
+    # "questionHeader": STEM unconditionally, so every single-step question they
+    # produced shipped with one -- 70 across BEG3 and BEG4 when this landed.
+    # scrape_to_writer.py then carries the field back on from the repo copy, so a
+    # re-scrape never washes it out. (2026-08-24.)
+    if len(data.get("steps") or []) == 1 and str(data.get("questionHeader") or "").strip():
+        errors.append(
+            "single-step question carries a questionHeader — QB renders it as a "
+            "box above 'Step 1 of 1'. Put the scenario and the ask together in "
+            "questionStatement, repeat that string in steps[0].questionStatement, "
+            "and leave questionHeader empty (TUTOR_HEADER_STANDARD §1c)")
 
     check_uuid(errors, "questionId", data.get("questionId"))
     for i, v in enumerate(data.get("variables", []) or []):

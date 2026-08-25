@@ -66,6 +66,11 @@ TOPICS = [
     ("tutor-header-complete",  "Header is SELF-SUFFICIENT — the tutor screen hides the question, so it "
                                "carries the scenario, every given, the figure and the task (may paraphrase, may not lose)",
      ["header is missing", "self-sufficient", "tutor screen hides"]),
+    ("single-step-no-header", "A SINGLE-step question carries no questionHeader — the scenario and "
+                              "the ask live together in questionStatement, repeated verbatim in "
+                              "steps[0]; questionHeader is the multi-step field",
+     ["single-step question carries", "single-step question has no questionheader",
+      "step 1 of 1"]),
     ("tutor-header-divider",  "Every tutor field carries exactly ONE Header/Body divider",
      ["header/body divider", "no header/body divider", "divider"]),
     ("sep-para",              "SEP_PARA (<br /><br />) is a paragraph break, never a divider",
