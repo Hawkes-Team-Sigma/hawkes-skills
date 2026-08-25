@@ -4,16 +4,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 31 |
-| **not enforced at all** (manual review only) | **3** |
+| tracked rules | 33 |
+| **not enforced at all** (manual review only) | **4** |
 | enforced as a WARNING only (never blocks) | 10 |
-| not in any authoring doc | 2 |
-| not on the reviewer checklist | 12 |
-| validator checks total | 48 ERROR / 74 WARN |
+| not in any authoring doc | 3 |
+| not on the reviewer checklist | 14 |
+| validator checks total | 50 ERROR / 76 WARN |
 | reviewer checklist items | 87 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **citation-label-plain** — Citation coordinates (journal year/volume/issue/page, 'Table 226.40') stay PLAIN TEXT; a quoted statistic in the same source line is data and goes through the Expression Builder  
+  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md  
+  reviewer: **not checked**
 - **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  
   documented in: **nowhere**  
   reviewer: **not checked**
@@ -29,7 +32,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (1 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (2 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
-- **highlight-announce** — Highlighted lookup cell announced in real text AFTER </table>  (7 warn checks)
+- **highlight-announce** — Highlighted lookup cell announced in real text AFTER </table>  (8 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (1 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
 - **negative-braces** — A negative number is one braced token, {-1.45}  (1 warn checks)
@@ -42,16 +45,17 @@ A rule is only real if something fails when it is broken. This table is the answ
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
 | `answer-order-lock` | NONE | 0/0 | 13 | 3 |
+| `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-desc-from-data` | NONE | 0/0 | — | 0 |
 | `dotted-names` | WARN | 0/1 | 12c | 5 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
-| `highlight-announce` | WARN | 0/7 | 12 | 7 |
+| `highlight-announce` | WARN | 0/8 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/1 | — | 3 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
-| `source-small` | WARN | 0/2 | — | 2 |
+| `source-small` | WARN | 0/2 | — | 3 |
 | `tutor-header-complete` | WARN | 0/1 | — | 1 |
 | `units-form` | WARN | 0/2 | 7 | 3 |
 | `aria-label-retired` | ERROR | 2/7 | 0, 7, 8 | 5 |
@@ -64,6 +68,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
+| `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 3/2 | 1, 7, 8, 12c, 15 | 5 |
 | `table-caption` | ERROR | 2/4 | 12, 13, 14 | 5 |
 | `table-width` | ERROR | 1/0 | — | 4 |

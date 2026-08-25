@@ -91,6 +91,27 @@
   ]
  },
  {
+  "id": "split-reference",
+  "statement": "A reference is never cut in half by injected markup — '@Variable.<br /><br />VAR[A]' ships a literal '@Variable.' to the student",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "citation-label-plain",
+  "statement": "Citation coordinates (journal year/volume/issue/page, 'Table 226.40') stay PLAIN TEXT; a quoted statistic in the same source line is data and goes through the Expression Builder",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md"
+  ]
+ },
+ {
   "id": "figure-desc-from-data",
   "statement": "A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)",
   "enforced": "NONE",
@@ -227,7 +248,7 @@
   "statement": "Highlighted lookup cell announced in real text AFTER </table>",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 7,
+  "warn_checks": 8,
   "reviewer_items": [
    "12"
   ],
@@ -430,6 +451,7 @@
   "warn_checks": 2,
   "reviewer_items": [],
   "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-qb-authoring/references/ANATOMY.md"
   ]

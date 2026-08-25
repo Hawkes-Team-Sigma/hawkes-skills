@@ -33,10 +33,39 @@ modes for tutor fields) the sentence becomes VISIBLE, which is why it is written
 as ordinary prose that reads correctly out loud. Nothing is lost, nothing looks
 broken; pass `visible=True` to render it visibly on purpose.
 
-WHY THE ANNOUNCEMENT SITS IN THE `<caption>`  (CHANGED 2026-08-21)
+WHY THE ANNOUNCEMENT SITS AFTER `</table>`  (RESTORED 2026-08-25)
 -----------------------------------------------------------------
-Read this before moving it again. It has moved twice, and the middle position
-was the result of misreading the reviewer, not of a rule change.
+Read this before moving it again. It has now moved THREE times:
+
+    2026-08-14   after </table>        "not *before* describing the table"
+    2026-08-21   into the <caption>    "...or not at the end of the table"
+    2026-08-25   after </table>        "not in the caption itself"   <- current
+
+The 2026-08-25 note (Elite, 6.3.CQ6/CQ7) closes it, because it is the first to
+address the caption directly:
+
+  > "We should not mention the highlighted values in the table caption. The
+  >  screen reader should first read the table structure and information, and
+  >  then announce which values or rows are highlighted. The highlighted values
+  >  should be described after the table information, not in the caption itself."
+
+HOW THE THREE EXCLUSIONS RECONCILE. Read literally the notes forbid three
+positions -- before the table, "at the end of the table", and the caption --
+which together leave nowhere valid, since <table> accepts only
+caption/colgroup/thead/tbody as children. The reading that makes all three true
+is that "the end of the table" means A TRAILING ROW INSIDE THE GRID, not the
+markup after </table>. The current form is then not before the table, not a
+final row, not in the caption, and after the table information.
+
+THE REGISTRY WAS RIGHT ALL ALONG. RULES.json has said "Highlighted lookup cell
+announced in real text AFTER </table>" since it was written. The 2026-08-21
+change was made in this module, in SKILL.md, in ACCESSIBILITY_MARKUP_STANDARDS.md
+and in validate_format_b.py -- but NOT in the registry, which is the one place
+that would have flagged the contradiction. Per the registry rule: if two
+documents disagree, the registry names the winner. Change all five or none.
+
+The older history below is kept because the 2026-08-14 reasoning is still what
+justifies the ORDER; only the placement conclusion changed.
 
 Elite, 2026-08-14 (5.3.TB7-10/11-12/13-14/15-16):
 
@@ -66,26 +95,34 @@ Elite, 2026-08-21 (6.3.CQ4/CQ5), same ask plus four words that close it:
   >  OR NOT AT THE END OF THE TABLE."
 
 So the requirement never changed: **table information first, then the
-highlighted row.** The house form that guarantees it is a real `<caption>`:
-a caption is announced when the reader enters the table, before any cell, and
-after whatever prose precedes the table. Concretely:
+highlighted row.** The 2026-08-25 note settles which markup delivers that:
+the `<caption>` carries the table's own information, and the highlight sentence
+follows `</table>`. Concretely:
 
     <span class="ztcap">Standard normal distribution table...</span>   <- description, read first
     <table class="zt">
-      <caption style="SR_STYLE">The highlighted row is ...</caption>   <- then the highlight
+      <caption style="SR_STYLE">Standard normal distribution table...</caption>  <- the table's information
       ...grid...
+    </table></div>@Variable.V[STYLE]@Variable.V[ANNOUNCE]              <- paint, then the highlight
 
-The sentence still rides in a per-iteration variable column (Solution only),
-because the table markup is static and shared by every iteration; the `<style>`
-block that paints the highlight stays where it was, after `</table>`.
+The sentence rides in a per-iteration variable column (Solution only), because
+the table markup is static and shared by every iteration; the `<style>` block
+that paints the highlight sits immediately before it.
+
+Do NOT `aria-hidden` the visible `.ztcap` span. It is the "table information"
+the note asks to be read first, and a lone aria-hidden span with no `sr-only`
+twin is its own finding in validate_format_b.py.
 
 What has NEVER changed across all of this: the announcement is real text, not
 `aria-label`. That finding survives every move and is still why this module
 exists.
 
-STATUS: the caption form is applied in 6.3.CQ4 and 6.3.CQ5 and is our reading of
-the 2026-08-21 note; it has not yet been confirmed back by Elite. If they read it
-differently, change it HERE and record why -- do not re-derive it per question.
+OPEN WITH ELITE (asked 2026-08-25): the `<caption>` currently repeats the visible
+`.ztcap` title verbatim, so a reader hears the same sentence twice. Proposed that
+the caption instead carry the table's STRUCTURE ("rows are the z-score to one
+decimal, columns the hundredths digit, cells the cumulative area"), which meets
+"table structure and information" without the duplication. Not changed pending
+their answer.
 
 TWO SHAPES, CHOSEN BY HOW MUCH IS HIGHLIGHTED
 ---------------------------------------------
@@ -185,28 +222,38 @@ def zcell_sentence(zstr, both_tails=False, area=None):
 
 
 def zcell_announcement(zstr, both_tails=False, area=None, visible=False):
-    """`zcell_sentence()` wrapped for delivery. Put it in the table's `<caption>`
-    via `caption()` -- Solution only. Changed 2026-08-21; see the module
-    docstring for why it is no longer emitted after `</table>`."""
+    """`zcell_sentence()` wrapped for delivery. Place it immediately AFTER
+    `</table>`, following the highlight `<style>` block -- Solution only.
+    Restored 2026-08-25; see the module docstring for the full move history and
+    why the `<caption>` is not the right home for it."""
     return sr_only(zcell_sentence(zstr, both_tails, area), visible=visible)
 
 
 def caption(inner):
-    """The table's spoken caption: announced on entering the table, before any
-    cell, so the highlighted row is named after the description and never at the
-    end of the grid.
+    """The table's spoken caption -- the table's OWN information, never the
+    highlight (Elite, 2026-08-25: "we should not mention the highlighted values
+    in the table caption").
 
-    `inner` is usually a `@Variable.VAR[COL]` reference, because the sentence is
-    per-iteration while the table markup is static. Emit it as the FIRST child
-    of `<table>`:
+    `inner` is the table's name/description, e.g. "Standard normal distribution
+    table - cumulative area to the left of z". Emit it as the FIRST child of
+    `<table>`:
 
-        <table class="zt">%s ...   % caption("@Variable.V[P]")
+        <table class="zt">%s ...   % caption("Standard normal distribution table...")
+
+    Do NOT pass the highlight sentence here. That goes after `</table>` --
+    `zcell_announcement()` / `row_highlight_sentence()` / `all_highlighted_note()`.
 
     Keep the visible description (the `.ztcap` span) OUTSIDE the table and do
-    NOT `aria-hidden` it -- it precedes the table in reading order, which is
-    exactly the "table information first" half of the rule, and hiding it would
-    leave the reader with no description at all.
+    NOT `aria-hidden` it -- it precedes the table in reading order, which is the
+    "table information first" half of the rule, and a lone aria-hidden span with
+    no `sr-only` twin is its own finding.
     """
+    if "@Variable." in inner:
+        raise ValueError(
+            "caption() received %r. A per-iteration @Variable reference here is "
+            "almost always the HIGHLIGHT sentence, which no longer belongs in "
+            "the caption (Elite 2026-08-25). Put it after </table> instead; the "
+            "caption carries the table's static name/description." % inner)
     return '<caption style="%s">%s</caption>' % (SR_STYLE, inner)
 
 

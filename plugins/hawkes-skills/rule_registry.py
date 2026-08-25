@@ -80,6 +80,15 @@ TOPICS = [
                               "(@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
      ["not a valid expression reference", "@expression[", "text{expression}",
       "expression references an expression"]),
+    ("split-reference",
+                              "A reference is never cut in half by injected markup — "
+                              "'@Variable.<br /><br />VAR[A]' ships a literal '@Variable.' to the student",
+     ["split by injected markup", "split reference", "split_ref"]),
+    ("citation-label-plain",
+                              "Citation coordinates (journal year/volume/issue/page, 'Table 226.40') stay "
+                              "PLAIN TEXT; a quoted statistic in the same source line is data and goes "
+                              "through the Expression Builder",
+     ["citation label", "citation coordinates", "journal volume", "table 226.40"]),
     ("figure-desc-from-data",
                               "A figure's alt text is derived from the DATA columns, never from the "
                               "existing description or from axis-label document order (left-tail figures "

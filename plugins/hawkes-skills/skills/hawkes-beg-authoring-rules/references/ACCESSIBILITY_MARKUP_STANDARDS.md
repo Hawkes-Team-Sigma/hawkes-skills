@@ -701,49 +701,75 @@ one to carry into the calculation. The sighted student is handed the answer's
 location; the non-sighted student is handed 700 numbers.
 
 **The rule -- the highlight is described in words, in the same field as the
-highlight, in ONE sentence placed in the table's own `<caption>`.**
+highlight, in ONE sentence placed immediately AFTER `</table>`. The `<caption>`
+carries the table's own information and never the highlight.**
 
 ```html
 <span class="ztcap">Standard normal distribution table&mdash;…</span>  <!-- description, read first -->
 <div class="ztwrap">
 <table class="zt">
-  <caption style="…sr-only…">@Variable.VAR[COL]</caption>             <!-- then the highlighted row -->
+  <caption style="…sr-only…">Standard normal distribution table…</caption>  <!-- the table's information -->
   …grid…
-</table></div>@Variable.VAR[STYLE]                                     <!-- the paint stays after -->
+</table></div>@Variable.VAR[STYLE]@Variable.VAR[COL]                   <!-- paint, then the highlight -->
 ```
 
-A `<caption>` is announced when the reader **enters** the table -- after the
-prose that precedes it, before any cell. That is what "table information first,
-then the highlighted row" asks for, and it is the only placement that cannot
-drift. Leave the visible `.ztcap` description outside the table and do **not**
-`aria-hidden` it: it is the "table information", and hiding it leaves the reader
-with no description at all.
+The reader meets the description, then the caption on entering the table, then
+the grid, and only then which cells were looked up. That is the order the ask
+describes. Leave the visible `.ztcap` description outside the table and do
+**not** `aria-hidden` it -- it is the "table information", hiding it leaves the
+reader with no description, and a lone `aria-hidden` span with no `sr-only` twin
+is itself a finding (`validate_format_b.py` warns on it).
 
-> **Changed 2026-08-21 (Elite review of 6.3.CQ4/CQ5). Read the history before
-> moving this again -- it has moved twice and the middle position was a
-> misreading, not a rule change.**
+> **Changed 2026-08-25 (Elite review of 6.3.CQ6/CQ7). This is the THIRD position
+> this sentence has occupied. Read the whole history before moving it a fourth
+> time, and if you move it, move it in all five places listed at the end of this
+> box.**
 >
-> Elite asked the same thing on **2026-08-14** and on **2026-08-21**. The
-> 2026-08-14 note was read as an instruction about *placement* ("not before the
-> table" taken as "not before the `<table>` element"), so the sentence was moved
-> from before the table to after `</table>`. But "before describing the table"
-> is before an **action**, not before the markup -- both notes are about the
-> **order of two pieces of information**, and the per-cell `<mark>` was what was
-> actually announcing highlighted values out of order. Dropping `<mark>` was the
-> correct half; moving the sentence was collateral, and it produced the
-> 2026-08-21 finding.
+> | date | reading | where the sentence went |
+> |---|---|---|
+> | 2026-08-14 | "not *before* describing the table" read as markup placement | after `</table>` |
+> | 2026-08-21 | "…or not at the end of the table" read as excluding that too | into the `<caption>` |
+> | 2026-08-25 | "not in the caption itself" | back after `</table>` |
 >
-> The 2026-08-21 note adds the four words that close it: *"…before describing
-> the table **or not at the end of the table**."* Not before, not at the end --
-> the caption is what is left, and it was always what the ask described.
+> The 2026-08-25 note is the one that closes it, because it is the first to
+> address the caption directly:
+>
+> > *"We should not mention the highlighted values in the table caption. The
+> > screen reader should first read the table structure and information, and then
+> > announce which values or rows are highlighted. The highlighted values should
+> > be described after the table information, not in the caption itself."*
+>
+> **How the three exclusions reconcile.** Taken literally the notes forbid three
+> positions -- before the table, "at the end of the table", and in the caption --
+> which between them leave nowhere valid, since `<table>` accepts only
+> `caption`/`colgroup`/`thead`/`tbody` as children. The reading that makes all
+> three true is that **"the end of the table" means a trailing row inside the
+> grid**, not the markup after `</table>`. Under that reading the current form
+> satisfies every note: it is not before the table, it is not a final row, it is
+> not in the caption, and it comes after the table information.
+>
+> **The rule registry had it right the whole time.** `RULES.json` has said
+> *"Highlighted lookup cell announced in real text AFTER `</table>`"* since it was
+> written; only this document, `SKILL.md`, `a11y_table.py` and
+> `validate_format_b.py` were changed on 2026-08-21. Per the registry rule in
+> `hawkes-beg-authoring-rules/SKILL.md` -- *"if two documents disagree, the
+> registry names the winner"* -- the 2026-08-21 change should never have been
+> made without updating the registry too. That is the check that would have
+> caught it.
 >
 > What did **not** change, across every revision: the announcement is real text,
 > not `aria-label` -- see "Real text, not `aria-label`" below.
 >
-> **Status:** applied in 6.3.CQ4 and 6.3.CQ5; this is our reading of the
-> 2026-08-21 note and is not yet confirmed back by Elite. If they read it
-> differently, change it *here* and record why. Do not re-derive it per question
-> -- that is how the standard got reversed the first time.
+> **Open with Elite:** the `<caption>` currently repeats the visible `.ztcap`
+> title word for word, so a reader hears the same sentence twice. Asked
+> 2026-08-25 whether the caption should instead carry the table's *structure*
+> ("rows are the z-score to one decimal, columns the hundredths digit, cells the
+> cumulative area"), which would satisfy "table structure and information" without
+> the duplication. Not changed pending their answer.
+>
+> **Move it in all five places or not at all:** this file, `SKILL.md` §4a,
+> `a11y_table.py` (the generator), `validate_format_b.py` (the check), and
+> `RULES.json` via `rule_registry.py`.
 
 The reviewer's wording, 2026-08-21:
 
@@ -791,15 +817,15 @@ row_highlight_sentence(4, ["2", "0.2678"], ["x", "P(X = x)"])
 caption("@Variable.V[P]")                     # wrap it for the <table>
 ```
 
-All of these emit the sentence; **you place it in the table's `<caption>`**, as
-the first child of `<table>` -- `caption()` wraps it. The sentence is
-per-iteration, so it rides in a variable column and the caption holds the
-reference; the `<style>` block that paints the highlight stays after `</table>`
-in its own column.
+All of these emit the sentence; **you place it immediately after `</table>`**,
+following the `<style>` block that paints the highlight. The sentence is
+per-iteration, so it rides in its own variable column and the field holds the
+reference. `caption()` is retired -- see its docstring.
 
-None of the sentences carry a direction word any more. "In the table above" was
-correct only for the 2026-08-14 placement and is wrong in a caption -- the
-validator flags "table above" and "table below" alike.
+The sentences carry no direction word. "In the table above" is *accurate* for
+this placement but was dropped when the sentence briefly lived in the caption,
+and re-adding it across the bank buys nothing; the validator flags "table above"
+and "table below" alike, so leave it out.
 
 ### Real text, not `aria-label` -- this is the whole design
 

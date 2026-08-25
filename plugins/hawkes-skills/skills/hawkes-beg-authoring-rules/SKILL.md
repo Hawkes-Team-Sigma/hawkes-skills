@@ -243,6 +243,27 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   one-iteration data-table is where raw numeric `<td>`s slip through. See §4.
 - Exceptions: numbers baked inside an SVG figure (axis ticks); citation labels.
 
+  **Where "citation label" stops and "data" starts** (2026-08-25, Chapter 6
+  sweep). A source line usually contains both, and they go opposite ways:
+
+  | in a `<small><em>Source: …` line | treatment | example |
+  |---|---|---|
+  | journal coordinates — year, volume, issue, page | **plain text** | `Medicina, 2024;60(3):436` |
+  | a table or figure number | **plain text** | `Table 226.40` |
+  | a quoted statistic the scenario uses | **Expression Builder** | `mean ≈ 10%`, `SD ≈ 16%`, `3462 g` |
+
+  A reference string is not mathematics; building it makes a reader announce a
+  bibliography as numbers. **The tell that settles an ambiguous case:** look at
+  what sits beside it. In 6.5's RD1–RD3 the page number was already plain text
+  while the year and volume carried hand-written MathML — so the MathML was
+  accidental, not authored, and the whole coordinate went to plain text.
+
+  This also fixes a second-order defect. Converting a citation number into an
+  expression makes it visible to the "Header must carry ALL givens" check, which
+  then fires on tutor headers that correctly omit the source line (§8: the source
+  appears once, in the stem, never repeated in a tutor). Three such warnings
+  appeared on 6.4.RD5/RD6 before the numbers went back to plain text.
+
 ### 3. Multi-step (multiStepMixed)
 - `_writerMode: "multiStepMixed"`. Shared scenario + graph in top-level
   `questionHeader`. Each step keeps its own statement/answers/tutor +
@@ -449,9 +470,15 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   yellow intersection of a standard normal or cumulative binomial table are
   *colour only*, and colour has no accessible name, so a screen-reader student
   gets an undifferentiated grid with nothing marking the cell that was looked
-  up. State the row, the column, and the value — **as part of the table's own
-  description, never in a sentence ahead of it** (SME, 6.2.CQ2, 2026-08-14; this
-  reverses the earlier "state it before the table" wording).
+  up. State the row, the column, and the value **immediately AFTER `</table>`,
+  never ahead of the table and never in the `<caption>`** (SME, 6.3.CQ6/CQ7,
+  2026-08-25: *"we should not mention the highlighted values in the table
+  caption… described after the table information, not in the caption itself"*).
+  The `<caption>` carries the table's own information. This sentence has moved
+  three times — the full history, and the reading that reconciles all three Elite
+  notes, is in ACCESSIBILITY §4a. **Do not move it again without moving it in all
+  five places** (that file, this bullet, `a11y_table.py`, `validate_format_b.py`,
+  `RULES.json`).
   `hawkes-qb-method-blocks`' `table_highlight()` emits it automatically
   (`scripts/a11y_table.py`). **Real text hidden by an inline `style`, not
   `aria-*`** — QB stores `role`/`aria-*` fine (verified 2026-08-12), but Elite
@@ -467,11 +494,12 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   when only that column is painted. `all_highlighted_note()` emits it.
 - **Introduce a table before anything it contains is announced.** The order is
   fixed: (1) a sentence that introduces the table and says what it is for,
-  (2) the table, whose caption/summary names the highlighted cells and then the
-  remaining rows, (3) only then the sentence that states the looked-up values.
-  A value announced ahead of the table lands on a listener who has no idea what
-  table it belongs to. Applies to the Solution and to every tutor Step-By-Step.
-  (SME, 6.2.CQ2, 2026-08-14.)
+  (2) the table, whose `<caption>` carries the table's own information — never
+  the highlight, (3) the sentence naming the highlighted cells, immediately after
+  `</table>`. A value announced ahead of the table lands on a listener who has no
+  idea what table it belongs to. Applies to the Solution and to every tutor
+  Step-By-Step. (SME, 6.2.CQ2, 2026-08-14; caption exclusion added from
+  6.3.CQ6/CQ7, 2026-08-25.)
 - **A number in an expression must reach the reader as `<mn>`, and its sign as
   a real MINUS SIGN.** Two separate faults, and fixing only the first is why
   this came back twice.
@@ -529,6 +557,19 @@ fails everything gets switched off.
 
 Existing debt blocks nobody; new debt cannot be created. Installed as a
 pre-commit hook via `QB-source/tools/check_house_rules.sh`.
+
+**Run the ratchet after EVERY lesson, not once at the end.** On 2026-08-25 a
+chapter-wide pass was reported lesson by lesson as each finished, and only hit
+the ratchet at the commit. Seven files had regressed — one decision made while
+fixing 6.3 and carried through 6.4 and 6.5 — so the fix touched twenty files the
+author had *already uploaded to QB* on the strength of "6.3 is done". The rework
+was not the repo edit, it was the twenty re-uploads. A lesson is not done until
+`ratchet.py` says so:
+
+```bash
+python3 "$SKILLS/ratchet.py" --root "QB-source/BEG4/json writer/Chapter N" \
+        --baseline QB-source/tools/house_rules_baseline.json
+```
 
 **Run the auto-fixers BEFORE banking a baseline**, or you freeze in work a
 script does in a second. On Chapter 6: `remediate_house_rules.py --apply` took
@@ -601,7 +642,7 @@ either. All WARNING; counts across 736 question files.
 | Technology Instructions list punctuation | same rule, now checked in tech cards too (SME 2026-08-14). Also check **variable cells** — §5a.5 | — |
 | units: full form vs abbreviated | full-form units are **plain text**, abbreviated units go through `\unitapplication\unit{}`. One shared expression cannot be built for some iterations and plain for others, so a mixed column follows its **majority** form and the minority is converted (author ruling, 2026-08-19) | — |
 | `<br />&nbsp;` on a non-GEE header | **only** the GEE header takes it; the check ran one direction and let the reverse through | — |
-| highlight announcement before `</table>` | it goes **after** the table as of 2026-08-14 (§4a) | — |
+| highlight announcement before `</table>` or in the `<caption>` | it goes **after** the table (§4a; 2026-08-14, briefly moved to the caption 2026-08-21, restored 2026-08-25) | — |
 | `<mark>` in an already-yellow cell | withdrawn 2026-08-14 — the background and the sentence both carry it | — |
 | run-together name split mid-word | `poissond\|ist` speaks "poissond ist"; split before `pdf`/`cdf`/`dist`/`Norm` | — |
 | Tutor Header reads like a solution step | the Header carries the question, never the working | 18 / 15 |
@@ -890,13 +931,25 @@ Measured against speech-rule-engine 4.1.4, both rule sets, every variant —
 Re-measure before claiming otherwise; the harness is `npm i speech-rule-engine`
 then `sre.toSpeech(mathml)`.
 
-**2. Twins go in tutor fields. Student-facing copy uses the Expression Builder.**
+**2. Twins go in tutor fields. Student-facing copy prefers the Expression Builder
+— but the Word-export reason is WRONG and does not justify undoing one.**
 `hint` / `solution` / `explainError` / `stepByStep` do not print and do not reach
-Word export, so a hidden/spoken pair is safe. In `questionStatement`,
-`questionTemplate`, `questionHeader` or answer-choice `text`, Word drops the CSS
-and the `sr-only` half renders as **visible duplicate text** — "invNorminv Norm".
-Put the function name through the Builder there instead; it is CSS-free, the
-glyphs do not change, and for a run-together name the split *is* the fix.
+Word export, so a hidden/spoken pair is unambiguously safe there. For
+`questionStatement`, `questionTemplate`, `questionHeader` and answer-choice
+`text` this section used to claim Word drops the CSS and renders the `sr-only`
+half as **visible duplicate text** ("invNorminv Norm").
+
+> **Tested 2026-08-25: it exports fine.** The author checked a Word export of an
+> answer choice carrying `7<span aria-hidden="true">&ndash;</span><span
+> class="sr-only">to</span>9` and the hidden half did not print. So the stated
+> rationale does not hold, and **an sr-only twin already in student-facing copy
+> is not a defect — do not "fix" one back out.** Elite added exactly that twin to
+> 6.3.CQ6's answer text and it stands.
+
+The Builder is still the better default where it can carry the meaning: it is
+CSS-free, the glyphs do not change, and for a run-together function name the
+split *is* the fix. Reach for a twin in student-facing copy when the Builder
+cannot express the thing — an en-dash range being the case that came up.
 
 **3. Never put a per-iteration VALUE in a spoken twin.** A twin that spells the
 arguments needs `@Variable` refs in its text, which trips the *NUMERIC column
@@ -942,7 +995,7 @@ the entire technology card into a per-iteration variable column — 204 of 218
 outstanding list violations were there. Walk `variables[].set[][]` too.
 
 **Bonus, same class:** the highlighted-table announcement goes **after**
-`</table>` (§4a, 2026-08-14). Keep the `<style>` block and the announcement in
+`</table>` (§4a, 2026-08-14, reconfirmed 2026-08-25). Keep the `<style>` block and the announcement in
 the **same** variable cell and move that one ref after the table — splitting them
 into two columns breaks the validator's style↔announcement pairing and reports
 as `highlight-announce` regressions even though the render is correct.

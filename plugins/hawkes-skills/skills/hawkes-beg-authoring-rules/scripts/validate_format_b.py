@@ -301,8 +301,21 @@ def check_tutor_standard(data, errors, warnings):
         # keeping only the numbers; 6.3.CQ3 passes while rewording, because the
         # mean, SD, interval and figure are all still there.
         if _stmt_for_header:
+            # A reference inside the ROUNDING INSTRUCTION or the SOURCE LINE is
+            # not a "given" the Header owes the student. §1 rule 6 says the
+            # rounding instruction must NOT be repeated in a tutor field, and §8
+            # says the source appears once in the stem and never in a tutor — so
+            # a Header that omits them is obeying two other rules, not losing
+            # information. Counting them fired on 6.3.TB5, 6.4.RD1/RD2 and
+            # 6.4.RD5/RD6 the moment their numbers went through the Expression
+            # Builder, which is the opposite of the intended incentive.
+            # (2026-08-25.)
+            _scan = re.sub(r'(?is)Round(?:ed)?\s+your\s+answer.*?(?:\.|$)', ' ',
+                           _stmt_for_header)
+            _scan = re.sub(r'(?is)<small>.*?</small>|<em>\s*Source:.*?</em>', ' ',
+                           _scan)
             want = set(re.findall(r"@(?:Expression\[\d+\]|Variable\.\w+\[\w+\])",
-                                  _stmt_for_header))
+                                  _scan))
             missing = sorted(w for w in want if w not in head)
             if missing:
                 warnings.append(
@@ -672,6 +685,35 @@ TALL_CONTENT   = re.compile(r'\\dfrac|\\frac|\\bar|\\hat|\\sum|\\int|\\sqrt|\^')
 # A reference must contain only an index or a column letter. Markup inside one is
 # what QB rejects outright: "is not a valid expression reference".
 BAD_REF = re.compile(r'@(?:Expression|Variable\.\w+)\[(?![\dA-Z]+\])')
+# A reference CUT IN HALF by injected markup. BAD_REF above cannot see this: it
+# needs "@Variable.NAME[" to be intact, and a spacing pass that inserts a break
+# at a character offset lands BEFORE the name -- so there is no "[" to anchor on
+# and the pattern never fires.
+#
+#   ...a randomly selected score on @Variable.<br /><br />var[Q] is between...
+#
+# The student is shown a literal "@Variable." and the value never substitutes.
+# 41 of these were found across 13 Chapter 6 files on 2026-08-25, every one of
+# them in a file the validator was passing at 0 errors. Same class as §8b: a
+# check that matches nothing reports clean forever.
+#
+# Deliberately narrow: the tail must look like a real column/index reference, so
+# ordinary prose containing "@Variable." followed by a tag cannot trip it.
+SPLIT_REF = re.compile(r'@(?:Variable\.|Expression)(?:\s*<[^>]+>\s*)+'
+                       r'(?:\w+\[[\dA-Z]+\]|\[\d+\])')
+# The OTHER half of the same failure: a pass that consumed part of the tag it
+# matched and wrote back a truncated copy, leaving a fragment in the prose.
+# §5b already documents "<div s<br />"; this is the same defect with a <math>
+# opening tag, and it also swallowed the sentence in front of it:
+#
+#   ...from the rest. Round your answer to the nearest <math xmlns="http://www.w3.org/…
+#   ...from the rest.w3.org/1998/Math/MathML"><mn>10</mn></math> points.
+#
+# The student loses the rounding instruction and is shown a namespace URL.
+# Found in 6.4.RD1 and 6.4.RD2 on 2026-08-25, dating from the 2026-08-21
+# "hdrsep" pass. Invisible to every other check.
+TAG_FRAGMENT = re.compile(r'(?<!<math xmlns="http://www)\.w3\.org/1998/Math/MathML"\s*>'
+                          r'|<(?:div|span|table|svg|math)\s+[a-z]*<br')
 DANGLING = re.compile(r'@Expression\[(\d+)\]')
 
 # A variable reference that was TYPESET instead of inserted as a chip. The LaTeX
@@ -1567,6 +1609,89 @@ def check_cross_field(data, errors, warnings):
                       f"numeral-wrapping pass that does not exclude @Expression[N] "
                       f"causes it.")
         break
+    # -- a hard-coded value that should track the iteration -----------------
+    # Both real correctness bugs found in the 2026-08-25 Chapter 6 sweep were
+    # this shape: a literal in answer text or an EE that matches SOME iterations
+    # of a varying column and contradicts the rest.
+    #
+    #   6.3.CQ6  "the recommended 7-9 hours"  vs a range that runs 6.9-9, 6.8-8.9,
+    #            7-9.1  -> wrong in 6 of 10
+    #   6.3.CQ7  "(2 hours 55 minutes)"       vs a cutoff of 172-180 minutes
+    #            -> wrong in 6 of 10, in the stem
+    #
+    # Deliberately narrow, because a loose version fires on every "1" and "2" in
+    # prose: the literal must (a) appear in student-facing copy, (b) equal a value
+    # that a variable column actually takes, and (c) NOT equal it in every
+    # iteration. A column that never varies is a constant and is fine hard-coded.
+    _vars = data.get("variables") or []
+    for _v in _vars:
+        _name, _set = _v.get("name"), _v.get("set") or []
+        if not _name or len(_set) < 2:
+            continue
+        for _ci in range(len(_set[0])):
+            _col = [str(r[_ci]) for r in _set if _ci < len(r)]
+            if len(set(_col)) < 2:
+                continue                      # constant column: fine as a literal
+            if not all(re.fullmatch(r'-?\d+(?:\.\d+)?', c) for c in _col):
+                continue                      # only numeric columns
+            for _lbl, _txt in _iter_text_fields(data):
+                if _lbl.startswith("variables"):
+                    continue
+                if not (_lbl.endswith((".text", ".EE")) or "questionStatement" in _lbl
+                        or "questionHeader" in _lbl):
+                    continue
+                _bare = re.sub(r'<[^>]+>|@Expression\[\d+\]|@Variable\.\w+\[\w+\]',
+                               ' ', _txt)
+                # "Part 1", "Step 2" — a part reference, never scenario data.
+                # 6.1.RD1_sat's "Based on your answer in Part 1" matched a
+                # varying column in 6 of 8 iterations purely by coincidence.
+                _bare = re.sub(r'(?i)\b(?:part|step|question|version)\s+\d+', ' ',
+                               _bare)
+                for _lit in set(re.findall(r'(?<![\w.])\d+(?:\.\d+)?(?![\w.])', _bare)):
+                    _match = sum(1 for c in _col if c == _lit)
+                    # THRESHOLD, tuned 2026-08-25 against the whole bank. A literal
+                    # equal to ONE iteration out of 50 is a coincidence, not a
+                    # defect -- 3.1.CQ1b ('39' in 1 of 50) and 11.5.CQ5 ('2' in 1
+                    # of 8) were the noise this removes. The two real bugs both
+                    # matched a clear majority (6 of 10), which is the signature
+                    # of a literal typed from one iteration and never generalised.
+                    # Require at least 2 hits AND at least a third of the set.
+                    if _match >= 2 and _match * 3 >= len(_col) and _match < len(_col):
+                        warnings.append(
+                            f"{_lbl}: the literal {_lit!r} matches "
+                            f"@Variable.{_name}[{_col_letter(_ci)}] in "
+                            f"{_match} of {len(_col)} iterations but not the rest "
+                            f"— a hard-coded value that should track the column. "
+                            f"Reference the expression instead.")
+                        break
+
+    # A reference split in half by an injected break (see SPLIT_REF). The student
+    # is shown a literal "@Variable." and no value substitutes.
+    _split = SPLIT_REF.findall(blob)
+    if _split:
+        m = SPLIT_REF.search(blob)
+        errors.append(
+            f"{len(_split)} variable/expression reference(s) SPLIT by injected "
+            f"markup, e.g. {blob[max(0, m.start() - 30):m.end()]!r} — the "
+            f"student sees a literal '@Variable.' and the value never "
+            f"substitutes. Remove the injected break; do not re-run the spacing "
+            f"pass that created it (§5b).")
+    # A truncated tag left in the prose by a pass that ate what it matched.
+    # NOTE: this runs over the RAW field strings, NOT json.dumps(data) — in the
+    # dumped blob every quote is escaped ('...MathML\\">'), so a pattern written
+    # with a literal '"' matches nothing and reports clean forever (§8b). That
+    # mistake was made and caught while adding this check on 2026-08-25.
+    for _lbl, _txt in _iter_text_fields(data):
+        _m = TAG_FRAGMENT.search(_txt)
+        if _m:
+            errors.append(
+                f"{_lbl}: truncated tag fragment "
+                f"{_txt[max(0, _m.start() - 45):_m.end() + 20]!r} — a pass "
+                f"consumed part of the tag it matched. Check what text was "
+                f"swallowed IN FRONT of it against the last intact backup; the "
+                f"browser eats the rest of the line, so the student loses a "
+                f"sentence (§5b).")
+            break
     # indices are int in most files and str in a few -- compare as ints
     have = {int(e["index"]) for e in (data.get("expressions") or [])
             if str(e.get("index", "")).lstrip("-").isdigit()}
@@ -2163,15 +2288,18 @@ def check_cross_field(data, errors, warnings):
                 f"when every row is highlighted, row_highlight_sentence() when "
                 f"one row is.")
 
-    # §4a, 2026-08-21: the announcement lives in the table's <caption>. That is
-    # the one placement that satisfies both Elite notes — the description (the
-    # prose before the table) is heard first, the highlighted row second, on
-    # entering the table, and never after the grid. Two ways to get it wrong:
-    # a highlighted table with no <caption>, and a direction word left behind by
-    # an older placement.
+    # §4a, RESTORED 2026-08-25: the announcement sits immediately AFTER
+    # </table>; the <caption> carries the table's own information and never the
+    # highlight. Elite, 6.3.CQ6/CQ7: "we should not mention the highlighted
+    # values in the table caption ... described after the table information, not
+    # in the caption itself."
     #
-    # Do NOT re-derive this from the reviewer's wording; it was misread once
-    # already and cost two rounds. See ACCESSIBILITY §4a for the full history.
+    # This is the THIRD position the sentence has held (after </table> on
+    # 08-14, in the <caption> on 08-21, after </table> again on 08-25). The
+    # 08-21 change was made here, in SKILL.md, in ACCESSIBILITY §4a and in
+    # a11y_table.py — but NOT in RULES.json, which had said "AFTER </table>"
+    # all along. The registry names the winner when documents disagree, so that
+    # omission is what let the contradiction stand. Move it in all five or none.
     #
     # De-duplicated on the iteration-collapsed label: a variable column holds the
     # SAME authored cell once per iteration, so without this a single defect is
@@ -2183,11 +2311,25 @@ def check_cross_field(data, errors, warnings):
         if hit and ("hldir", key) not in _SEEN:
             _SEEN.add(("hldir", key))
             warnings.append(
-                f"{key}: the highlight announcement says \"{hit.group(0)}\" — it "
-                f"now sits in the table's <caption>, where no direction word is "
-                f"correct. Drop it; a11y_table emits the caption form (§4a).")
-        # The <caption> is what guarantees the order, so a highlighted table
-        # without one cannot be announced in the right place whatever it says.
+                f"{key}: the highlight announcement says \"{hit.group(0)}\" — "
+                f"drop the direction word; the sentence sits directly after "
+                f"</table> and needs no pointer (§4a).")
+        # The highlight must not be IN the caption. A caption holding a
+        # per-iteration @Variable reference is the 2026-08-21 shape.
+        for cm in CAPTION_TXT.finditer(text):
+            inner = cm.group(1)
+            if (re.search(r'@Variable\.\w+\[\w+\]', inner)
+                    or HL_SPOKEN.search(_strip_tags(inner))):
+                if ("hlincap", key) not in _SEEN:
+                    _SEEN.add(("hlincap", key))
+                    warnings.append(
+                        f"{key}: the highlight announcement is in the <caption>. "
+                        f"It belongs immediately after </table>; the caption "
+                        f"carries the table's own information (§4a, Elite "
+                        f"2026-08-25). a11y_table.caption() now refuses a "
+                        f"@Variable reference for this reason.")
+                break
+        # A highlighted table still needs a caption — for its own description.
         if ("<table" in text
                 and (HL_WRAPPER.search(text) or HL_STYLE.search(text)
                      or HL_CELL.search(text))
@@ -2195,11 +2337,10 @@ def check_cross_field(data, errors, warnings):
                 and ("hlcap", key) not in _SEEN):
             _SEEN.add(("hlcap", key))
             warnings.append(
-                f"{key}: highlighted table has no <caption>. The highlight "
-                f"announcement belongs there — a caption is announced on "
-                f"entering the table, so the description is heard first and the "
-                f"highlighted row second, never after the grid (§4a, Elite "
-                f"2026-08-21). Use a11y_table.caption().")
+                f"{key}: highlighted table has no <caption>. The caption names "
+                f"the table so a reader knows what it is before the grid; the "
+                f"highlight sentence then follows </table> (§4a). Use "
+                f"a11y_table.caption().")
 
     # §4a, 2026-08-14: a row already painted yellow does not take a second,
     # invisible highlight. <mark> inside a highlighted cell is that second one.
