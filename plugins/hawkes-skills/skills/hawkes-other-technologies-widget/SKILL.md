@@ -25,7 +25,7 @@ description: >
 
 ## STOP — before ANY capture or automation work, read the established process
 
-Chapters 3, 5, 6, 7 and 8 are built and nine tools are automated. **The workflow
+Chapters 2, 3, 5, 6, 7 and 8 are built and nine tools are automated. **The workflow
 is solved and written down. Do not re-derive it, do not probe what is already
 recorded, do not invent a new approach.**
 
@@ -120,6 +120,18 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   value), so it uses the plain `.shot` slot, not the Dialog/Output toggle. The old drawn
   `r_console_shots.py` reconstruction is kept only as an offline fallback (see "Regenerating
   captures").
+- **A Desmos op with NO function still gets a route (ch2, 2026-08-25).**
+  Stem-and-leaf, pie, clustered bars and stacked bars have no Desmos
+  function, and those panels used to send the reader to another tab. Each
+  is now a saved CONSTRUCTION template the panel links to, with a live
+  recording: mdemasecpk (stem-and-leaf), o04sijoaoi (pie), 9c6d8iz1bt
+  (clustered), c6hamzqv5u (stacked). Keep saying what the FUNCTION cannot
+  do -- a student who tries histogram() twice and gets an overlay needs to
+  know that is expected -- then offer the construction. See
+  hawkes-tech-capture-desmos, "Recording from a SAVED GRAPH".
+- **The Desmos values block is COMMA-separated, not a column.** Every other
+  tool pastes down a column, but a Desmos list is typed between brackets and
+  a pasted column does not go in at all. `vals_block(..., commas=True)`.
 - **Desmos instructions source — don't write from scratch.** Pull the Desmos panel's
   syntax + steps from the verified Function Finder content: `syn.ds` (copy syntax),
   `STEPS.ds` (numbered steps), and `DS_LINK` (official Desmos help link) inside
@@ -203,7 +215,7 @@ summary-statistic family, not about forcing every op through one menu.
 
 ## Capture automation — READ THE PLAYBOOK, do not re-derive
 
-Chapters 3, 5, 6, 7 and 8 are built and nine tools are automated. The recurring
+Chapters 2, 3, 5, 6, 7 and 8 are built and nine tools are automated. The recurring
 patterns are written down in **`_build/CAPTURE_PLAYBOOK.md`** — classification
 (public / login-gated / desktop), persistent profiles, element-vs-viewport
 screenshots, the keyboard and typing traps, fresh-per-example, value
@@ -279,6 +291,56 @@ and a transcript file so a failed run is read off disk.
 names and option list in a map file next to the rig (see
 `rguroo_univariate_map.py`), and note anything that contradicts the list above.
 That map is the deliverable — the next chapter reads it instead of probing.
+
+## NO CLAIM WITHOUT A VERIFIED SOURCE (BINDING — author's rule, restated 2026-08-23)
+
+**A conclusion requires a source. "I looked and did not find it" is not a
+source.** Before writing that a tool cannot do something, or that a control does
+not exist, or that a field is inert: search the vendor's documentation. A web
+search costs seconds. Guessing costs a wrong claim in shipped material and, on
+2026-08-23, cost four of them in one day.
+
+The rule below this line was already written, with three corrections on the
+record, and was broken four more times that same afternoon. Writing it down is
+evidently not enough, so here is the check in the form it needs to be used:
+
+> Am I about to say a tool *cannot*, or that something *does not exist*?
+> Then name the source. Not the menu I opened — the DOCUMENTATION I read.
+
+The four, all Rguroo/JMP chapter 2, all corrected by the author within minutes:
+
+| I wrote | What was true | What found it |
+|---|---|---|
+| the histogram binning controls "are not there" | `I521`, `RK3`, `RK4`, `R344` — all present, all UNTITLED, so title searches missed them | a screenshot |
+| the Scatterplot has no line-graph control | `B141`, a checkbox plainly TITLED "Line Graph", in the dump I had already taken | a screenshot |
+| "Rguroo cannot write 12.5% and this is settled" | `Digits` counts SIGNIFICANT FIGURES; 3 prints 12.5% | the vendor's own tutorial video |
+| JMP's stem-and-leaf split "has no control, there is nothing here to turn" | JMP documents a **Split** option; whether it is in this version is STILL OPEN | one web search, which I only ran when told to |
+
+The shape is identical every time: a search of ONE place comes back empty and
+the emptiness gets written up as a property of the product. Two of the four were
+contradicted by evidence already in my own hands — the probe dump, the earlier
+screenshot.
+
+**When a search comes back empty, the finding is "not found by this method".**
+Say that. It is a true statement, it is useful, and it does not have to be
+retracted later.
+
+**AND OBSERVATION IS NOT A SOURCE.** Watching the app do something tells you
+what happened once, on this data, in this version, with these settings. It does
+not tell you what the control MEANS, whether the behaviour is general, or
+whether a different setting would change it — and every one of the four above
+was a conclusion drawn from watching rather than from reading.
+
+`Digits` is the clearest case. It was set to 1, the labels did not change, and
+that observation was written up as "the field is inert; Rguroo cannot write
+12.5%". The observation was accurate. The conclusion was wrong twice over:
+`Digits` counts significant figures, so 1 genuinely cannot move 12 — the field
+was working exactly as documented, and the experiment could not have shown
+anything else.
+
+So: a capture settles **what a tool printed**. Only documentation settles
+**what a control does**, **why it did that**, or **whether it can do otherwise**.
+Do not promote the first into the second.
 
 ## Capability claims — never say a tool "cannot" from prose alone
 
@@ -1026,6 +1088,26 @@ control borders need 3:1. Vendor swatches and disabled controls are exempt.
 Full rule + retired-grey table:
 `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §7.
 Check a built card with `hawkes-interactive-html/scripts/check_contrast.py`.
+
+## Panel prose — house style (BINDING, 2026-08-23)
+
+- **Em dashes are CLOSED UP. No space either side.** `share&mdash;the number of` , never
+  `share &mdash; the number of`. This applies to the literal character too. Normalised
+  across all nine `build_ch*_otech.py` on 2026-08-23 (247 occurrences); a new spaced one
+  is a regression. Check with `grep -c ' &mdash;\|&mdash; ' build_ch*_otech.py`, which
+  must print 0 for every file.
+- **A step says what to set and what the control MEANS. It does not narrate the
+  consequences of setting it wrong.** One clause of definition is the ceiling:
+  > Set `Digits` to 3&mdash;the number of significant figures, not decimal places.
+
+  and not the same thing followed by what happens at 2, what the labels then total, and
+  which two categories are affected. The author's words for the long version were "no
+  need for redundancy and elaboration". Failure modes belong in the row's `note` in the
+  capture spec, where the person re-shooting the picture will read them; the panel is for
+  the student.
+- **Offer customising once, briefly, naming the route and nothing else** — e.g.
+  "Use `Details` to customize colours, text size, the legend and the title, or
+  `Level Editor` to change one category at a time." Do not enumerate a tab's contents.
 
 ## Build rules
 

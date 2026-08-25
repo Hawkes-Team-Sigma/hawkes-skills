@@ -27,6 +27,12 @@ Most-skipped rules: **click for REAL** (SmartClient/`.click()` is a no-op on
 **`insert_text` not `type`** into editor-like targets; **wait on conditions and
 verify the VALUE**, never a fixed sleep or "the call returned".
 
+**Recording from a SAVED graph? Read that section FIRST.** A synthetic click
+cannot put the cursor in an existing Desmos expression, and `ensure_focus()`
+focuses the FIRST item — a folder title in a template — so the typing lands
+there silently. One `dispatch({type:'set-focus-location', ...})` is the whole
+answer, and finding it the hard way costs a night.
+
 Learn something new about the tool? **Write it back** into the playbook or the
 map. The next chapter must read it, not rediscover it.
 
@@ -76,10 +82,103 @@ Two things the generator checks that are easy to get wrong by hand:
   where the panel width (560) belongs makes every counting shot twice as wide as it
   should be. `--pw` / `--vh` override per row.
 
+**ch2 is covered** by the saved-template flow below (stem-and-leaf, pie,
+clustered and stacked bars, and the relative-frequency histogram) — not by
+`make_desmos_csv.py`, which knows only curves and counting.
+
 **Discrete distributions and the ch3/ch5.1 data examples are still hand-authored.** Those are
 typed as list expressions (`X=[5,6,8,10]`, `total(X*P)`, `binomialdist(...)`) rather than a
 shaded curve, and the generator refuses them rather than guessing. Use `--skip-unsupported` to
 leave them out of a mixed chapter.
+
+## Recording from a SAVED GRAPH (ch2 templates, added 2026-08-25)
+
+Some ops have no Desmos function at all — stem-and-leaf, pie, clustered bars,
+stacked bars. Each can still be BUILT, and ch2 ships four saved templates that a
+recording opens instead of starting from a blank calculator:
+
+    stem-and-leaf  mdemasecpk      pie      o04sijoaoi
+    clustered bar  9c6d8iz1bt      stacked  c6hamzqv5u
+
+`make_desmos_templates.py` builds them (emits a console snippet — nobody types
+thirty expressions by hand) and `dump_desmos_graph.py` prints any saved graph's
+expression list, which is how you find the paste target before writing a row.
+
+**Bars are REGIONS, not `polygon()`.** `polygon` renders in a normal browser and
+draws NOTHING in the headless Chromium the recorder uses, so a polygon-based
+template can never produce a video however good it looks when checked by hand.
+Use `C-w<=x<=C\left\{0<=y<=F_1\right\}`.
+
+**Templates ship PLACEHOLDER data.** The ch2 ones first shipped preloaded with
+their own examples' numbers, which handed a student the finished answer before
+they touched anything. Use a different NUMBER of categories from the example so
+the opening picture cannot be mistaken for the answer — and the recording's
+typing then visibly changes the chart, which is what makes it worth watching.
+
+### Typing into an EXISTING expression — the focus trap
+
+Every recording before ch2 started from a BLANK calculator, where the blank line
+IS the first expression. So `ensure_focus()`, which ends with
+
+    Calc.focusFirstExpression()
+
+happened to be right, and nobody hit the limit. Open a SAVED graph whose first
+item is a FOLDER and that same call focuses the folder **title**: the values land
+as `D_R=[18,23,...data` with no error anywhere, in the UI or the log.
+
+**A synthetic click cannot fix it** — rule 5 below already says a click alone
+does not give Desmos keyboard focus. The clicked row goes `dcg-hovered` with no
+focus class; `Control+a` then selects the expression LIST (a paste makes a new
+row) and `Shift+Home` selects nothing. Do not spend a night on this: the
+controller can focus ANY expression.
+
+    Calc.controller.dispatch({type:'set-focus-location',
+                              location:{type:'expression', id: <id>}})
+
+Verified 2026-08-25: `set-focus-location`, `set-selected-id` and `focus-item` all
+work; `_focusExpression` does not exist.
+
+So to retype a row IN PLACE: record its index and folderId, remove it, insert an
+empty expression AT THAT SLOT with a **unique id**, dispatch focus at it, type.
+
+- **The row must stay where the panel's steps say it is.** Typing it on a new
+  line, or at the top, teaches a different procedure from the steps printed
+  beside the video. That is a content defect, not a cosmetic one.
+- **Unique id per insert.** Reusing one broke the two-series bar rows: after the
+  first cycle that id belonged to the row just typed, so the next insert made a
+  duplicate and focus kept landing on the first — `F_1` and `F_2` typed into the
+  same line.
+- **No trailing `enter`.** Desmos commits as you type; `enter` only opens a blank
+  row that then sits in the final frame.
+
+Actions in `desmos_live_shots.py`: `loadgraph`, `openfolders`, `delexpr`,
+`blankat`, `tidy`, `setexpr`, `setlabel`, `expect`.
+
+**`expect:<text>` after every edit.** A paste into a folder title is SILENT — a
+run recorded, converted, rebuilt and printed "Done" with the data untouched. It
+checks LATEX only; an early version also searched `e.title`, which made exactly
+the failure it exists to catch pass.
+
+**The saved graph is UPSTREAM of the spec.** `loadgraph` lifts whatever state the
+graph holds at record time, so editing a template changes every later recording.
+Re-recording after a template edit is a review, not a formality.
+
+### Chart display options live in `vizProps`
+
+Count / Relative / Density on a histogram is state, not only UI:
+
+    expression.vizProps = {histogramMode: "count"|"relative"|"density"}
+
+NESTED. A freshly typed `histogram(L,2)` has no `vizProps` key at all, so a
+plausible top-level `histogramMode` is silently dropped by `setState`. Setting it
+also highlights the Relative button, so the recording shows the reader the same
+control the panel names — there is no trade-off between reliable and visible.
+Matching gotcha: the latex is `\operatorname{histogram}\left(L,2\right)`, so
+`.includes('histogram(')` finds nothing. Match the bare word.
+
+BEG4 2.3.2 sat parked for months as unreachable on the belief that Relative was
+click-only. Before parking an option as unreachable, set it BY HAND once and dump
+the expression object (`probe_histmode.py` generalises to any viz option).
 
 ## The Distribution builder (discrete, `make_desmos_dist_csv.py`)
 
@@ -290,6 +389,20 @@ for the conversion step. No login — desmos.com is public. Run `--headed` and w
 recording before walking away.
 
 This skill cannot run the recording — say so plainly.
+
+## Scripts in this skill
+
+| script | what it does |
+|---|---|
+| `make_desmos_csv.py` | question list -> actions CSV, for curves and ch4 counting |
+| `make_desmos_dist_csv.py` | the same for the discrete Distribution builder (method 2) |
+| `make_desmos_templates.py` | builds the saved CONSTRUCTION templates (pie, clustered bar, stacked bar) and emits a console snippet to paste and Save |
+| `dump_desmos_graph.py` | prints any saved graph's expression list -- run it BEFORE writing a saved-graph row, so the paste target is known rather than guessed |
+| `probe_desmos_dist.py` | dumps the builder's real DOM; pins its selectors |
+| `probe_desmos_layout.py` | measures the panel/graph geometry behind `pw` |
+| `probe_histmode.py` | one-off: dumps what changes in an expression when a viz option is set BY HAND. Generalises to any option -- use it before ever writing "this option cannot be automated" |
+| `spec_example.csv`, `spec_dist_example.csv` | worked specs for the two generators |
+| `spec_savedgraph_example.csv` | a worked SAVED-GRAPH spec (ch2 stem-and-leaf): loadgraph, openfolders, delexpr, blankat, type, tidy, expect, bounds |
 
 ## Family
 
