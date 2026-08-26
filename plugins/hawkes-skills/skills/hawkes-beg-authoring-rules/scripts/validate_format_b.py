@@ -799,10 +799,21 @@ HL_SPOKEN = re.compile(
     r'|\bare highlighted\b',
     re.I)
 
-# §4a, 2026-08-21: the announcement lives in the table's <caption>, so NO
-# direction word is correct any more. "below" belonged to the pre-2026-08-14
-# placement and "above" to the 2026-08-14 one; both are stale now.
+# §4a, 2026-08-26: the announcement lives in a LEADING sr-only <thead> row --
+# after the <caption>, before the header row (Elite, 6.3.RD1). NO direction word
+# is correct there. "below" belonged to the pre-2026-08-14 placement and "above"
+# to the 2026-08-14 / 2026-08-25 after-</table> one; both are stale. The
+# after-</table> position is now itself a finding: Elite named it "the bottom of
+# the table".
 HL_STALE_DIR = re.compile(r'in the table (?:above|below)|the table (?:above|below) is', re.I)
+
+# The 2026-08-26 delivery shape: <thead> opening with an sr-only, full-width
+# <td> that holds the per-iteration announcement reference. Matched positively,
+# because the highlight <style> column legitimately still follows </table> and a
+# tail-based test would flag every question.
+HL_ANNOUNCE_ROW = re.compile(
+    r'<thead>\s*<tr>\s*<td[^>]*colspan="\d+"[^>]*>\s*@Variable\.\w+\[\w+\]\s*</td>\s*</tr>',
+    re.I | re.S)
 
 # Run-together function names are split into two adjacent <mi> tokens so the
 # voice says "poisson cdf" rather than dropping the tail (see
@@ -2283,23 +2294,27 @@ def check_cross_field(data, errors, warnings):
             warnings.append(
                 f"{label}: table cell highlighted by colour only — nothing tells "
                 f"a screen reader which cell was looked up or that its value is "
-                f"the one to use (§4a). Put the sentence in the table's "
-                f"<caption> via a11y_table.caption(): all_highlighted_note() "
-                f"when every row is highlighted, row_highlight_sentence() when "
-                f"one row is.")
+                f"the one to use (§4a). Put the sentence in a leading sr-only "
+                f"<thead> row via a11y_table.announce_row(): "
+                f"all_highlighted_note() when every row is highlighted, "
+                f"row_highlight_sentence() when one row is.")
 
-    # §4a, RESTORED 2026-08-25: the announcement sits immediately AFTER
-    # </table>; the <caption> carries the table's own information and never the
-    # highlight. Elite, 6.3.CQ6/CQ7: "we should not mention the highlighted
-    # values in the table caption ... described after the table information, not
-    # in the caption itself."
+    # §4a, CHANGED 2026-08-26: the announcement is the FIRST row of <thead> —
+    # after the <caption>, before the header row. Elite, 6.3.RD1: "Table
+    # information; Table caption; Highlighted values or rows; All values in the
+    # table. The highlighted values should not be mentioned in the table caption
+    # or at the bottom of the table."
     #
-    # This is the THIRD position the sentence has held (after </table> on
-    # 08-14, in the <caption> on 08-21, after </table> again on 08-25). The
-    # 08-21 change was made here, in SKILL.md, in ACCESSIBILITY §4a and in
-    # a11y_table.py — but NOT in RULES.json, which had said "AFTER </table>"
-    # all along. The registry names the winner when documents disagree, so that
-    # omission is what let the contradiction stand. Move it in all five or none.
+    # That names the after-</table> position directly as "the bottom of the
+    # table", which retires it. A leading <thead> row is the only slot that
+    # yields the stated order, since <table> takes nothing but
+    # caption/colgroup/thead/tbody.
+    #
+    # FOURTH position (after </table> 08-14, <caption> 08-21, after </table>
+    # 08-25, leading <thead> row 08-26). The 08-21 change was made here, in
+    # SKILL.md, in ACCESSIBILITY §4a and in a11y_table.py — but NOT in
+    # RULES.json, and the registry names the winner when documents disagree,
+    # which is what let that contradiction stand. Move it in all five or none.
     #
     # De-duplicated on the iteration-collapsed label: a variable column holds the
     # SAME authored cell once per iteration, so without this a single defect is
@@ -2312,8 +2327,8 @@ def check_cross_field(data, errors, warnings):
             _SEEN.add(("hldir", key))
             warnings.append(
                 f"{key}: the highlight announcement says \"{hit.group(0)}\" — "
-                f"drop the direction word; the sentence sits directly after "
-                f"</table> and needs no pointer (§4a).")
+                f"drop the direction word; the sentence sits inside the table, "
+                f"as the leading <thead> row, and needs no pointer (§4a).")
         # The highlight must not be IN the caption. A caption holding a
         # per-iteration @Variable reference is the 2026-08-21 shape.
         for cm in CAPTION_TXT.finditer(text):
@@ -2324,11 +2339,28 @@ def check_cross_field(data, errors, warnings):
                     _SEEN.add(("hlincap", key))
                     warnings.append(
                         f"{key}: the highlight announcement is in the <caption>. "
-                        f"It belongs immediately after </table>; the caption "
-                        f"carries the table's own information (§4a, Elite "
-                        f"2026-08-25). a11y_table.caption() now refuses a "
-                        f"@Variable reference for this reason.")
+                        f"It belongs in the leading sr-only <thead> row; the "
+                        f"caption carries the table's own information (§4a, "
+                        f"Elite 2026-08-25/26). a11y_table.caption() now "
+                        f"refuses a @Variable reference for this reason.")
                 break
+        # 2026-08-26: and it must not sit AFTER </table> either — Elite named
+        # that "the bottom of the table". Test it positively, on the markup we
+        # can see: a highlighted table's <thead> must OPEN with the sr-only
+        # announcement row. Testing the tail instead gives a false positive on
+        # every question, because the highlight <style> column legitimately
+        # stays after </table>.
+        if "<table" in text and (HL_WRAPPER.search(text) or HL_STYLE.search(text)
+                                 or HL_CELL.search(text)):
+            if not HL_ANNOUNCE_ROW.search(text) and ("hlaftertbl", key) not in _SEEN:
+                _SEEN.add(("hlaftertbl", key))
+                warnings.append(
+                    f"{key}: the highlighted table's <thead> does not open with "
+                    f"the sr-only announcement row, so the highlight is being "
+                    f"announced in the caption or after </table> — \"the bottom "
+                    f"of the table\" (§4a, Elite 6.3.RD1, 2026-08-26). Emit it "
+                    f"with a11y_table.announce_row(); only the highlight "
+                    f"<style> column stays after </table>.")
         # A highlighted table still needs a caption — for its own description.
         if ("<table" in text
                 and (HL_WRAPPER.search(text) or HL_STYLE.search(text)

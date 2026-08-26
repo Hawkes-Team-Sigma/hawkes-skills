@@ -10,6 +10,11 @@ description: >
   conventions, conceptual/critique (CQ) item design, discrete-vs-continuous classification CQ
   rules, and content rules (verified data, balanced answer lengths, no stem giveaways, diverse
   names). Triggers: "accessibility", "NVDA", "screen reader", "alt text", "Copy Data button",
+  "brace the negative", "curly braces around a negative number", "negative number in the
+  Expression Builder", "unbraced negative", "{-1.45}", "negative in the technology
+  instructions", "table values order", "order the table is read in", "highlighted values
+  announced after the caption", "leading thead row", "announce_row", "highlight at the bottom
+  of the table", "expression renders small", "smaller than the expected expression size",
   "table width", "caption and summary", "text box size", "it got reverted back", "the setting
   reverted", "silent revert", "answer order lock", "lock the answer order", "students can swap the
   answers", "minus 1 period 45", "negative 1.45", "reads the negative as minus", "mtext vs mn",
@@ -493,13 +498,18 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   value-by-value list (SME, 5.3.TB11-12/13-14/15-16, 2026-08-14). Name the column
   when only that column is painted. `all_highlighted_note()` emits it.
 - **Introduce a table before anything it contains is announced.** The order is
-  fixed: (1) a sentence that introduces the table and says what it is for,
-  (2) the table, whose `<caption>` carries the table's own information — never
-  the highlight, (3) the sentence naming the highlighted cells, immediately after
-  `</table>`. A value announced ahead of the table lands on a listener who has no
-  idea what table it belongs to. Applies to the Solution and to every tutor
-  Step-By-Step. (SME, 6.2.CQ2, 2026-08-14; caption exclusion added from
-  6.3.CQ6/CQ7, 2026-08-25.)
+  fixed and Elite stated it as a list on 2026-08-26: (1) **table information** —
+  the visible `.ztcap` sentence that introduces the table and says what it is
+  for, (2) **table caption** — the `<caption>`, carrying the table's own
+  information and never the highlight, (3) **highlighted values or rows** — one
+  sentence, delivered as the LEADING sr-only row of `<thead>`
+  (`a11y_table.announce_row()`), (4) **all values in the table**. A value
+  announced ahead of the table lands on a listener who has no idea what table it
+  belongs to; a value announced after the grid is "the bottom of the table",
+  which Elite excludes by name. Nothing about the highlight follows `</table>` —
+  only the `<style>` column that paints it. Applies to the Solution and to every
+  tutor Step-By-Step. (SME, 6.2.CQ2, 2026-08-14; caption exclusion, 6.3.CQ6/CQ7,
+  2026-08-25; the ordered list and the `<thead>` row, 6.3.RD1, 2026-08-26.)
 - **A number in an expression must reach the reader as `<mn>`, and its sign as
   a real MINUS SIGN.** Two separate faults, and fixing only the first is why
   this came back twice.
@@ -528,6 +538,18 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
      lift, the other 20 Chapter 6 files use U+2212 — deliberately, not
      inconsistently.
 
+  3. **An unbraced negative in the LaTeX `value` is a third fault.** (Elite,
+     6.3.RD1, 2026-08-26.) Wrap the whole negative number, sign included, in
+     curly braces: `{-1.45}`, `{\variable[V][D]}`, `{-1\text{E}99}`,
+     `{-\infty}`, and `{-\variable[var][ABS]}` for the lift form above. Bare, the
+     leading `-` is parsed as a *binary* operator and spoken as "minus" attached
+     to nothing; braced, it is one ordinary token and reads "negative 1.45". A
+     genuine subtraction stays bare — in
+     `z=\dfrac{{\variable[V][C]}-\variable[V][A]}{\variable[V][B]}` only `V[C]`
+     is braced. Elite found this in the **technology instructions across all
+     nine tools**, so fix every card, not just the reported one. Full rule and
+     worked cases: `references/EXPRESSION_BUILDER_RULE.md`.
+
   **Never re-sign a graded value.** Before changing any stored value, check the
   column is not referenced from an `answers` subtree (`answers[].value`,
   `textBoxes[].value`, at any depth, including `stepByStep`). Display and
@@ -554,6 +576,39 @@ fails everything gets switched off.
 - a file may never exceed **its own** recorded warning count → regressions fail
 - a file **not** in the baseline must be clean → new questions comply from day one
 - counts that drop are banked on `--update` → debt only ever shrinks
+
+### State of the bank, measured 2026-08-26
+
+Two full-bank counts, so a future session knows what "clean" currently means and
+does not mistake a swept chapter for the norm. Both track the same thing — which
+chapters have had a sweep — which is the useful signal in them.
+
+| chapter | files | with validator errors | `<mtext>` share of variable placeholders |
+|---|---|---|---|
+| 2 | 18 | 0 | 18% |
+| 6 | 54 | 0 | 7% |
+| 4 | 70 | 7 | 52% |
+| 11 | 37 | 13 | 2% |
+| 12 | 35 | 28 | 1% |
+| 3 | 38 | 35 | 52% |
+| 10 | 48 | 41 | 100% |
+| 5 | 48 | 42 | 99% |
+| 1 | 53 | 50 | 49% |
+| 7 / 8 / 9 | 38 | 38 (all) | 100% |
+
+439 files, 185 clean. Chapters 2 and 6 are the only swept ones; 7, 8 and 9 have
+zero `<mn>` placeholders anywhere, meaning they predate the rule entirely. The
+ratchet holds this line — the debt is tracked, not unknown — but **do not read a
+0-error chapter as evidence the bank is healthy.**
+
+Caveat on the `<mtext>` column: `<mtext>` is *correct* for a variable column
+holding a word or label, so those shares are upper bounds on the defect, not the
+defect itself. Only numeric columns owe `<mn>`.
+
+**Fixed bank-wide on 2026-08-26:** all 67 `\dfrac` / `\frac` expressions that
+were missing `<mstyle displaystyle="true">` (25 files) — see the
+`displaystyle` section of `references/EXPRESSION_BUILDER_RULE.md`. That count is
+now zero and should stay there.
 
 Existing debt blocks nobody; new debt cannot be created. Installed as a
 pre-commit hook via `QB-source/tools/check_house_rules.sh`.

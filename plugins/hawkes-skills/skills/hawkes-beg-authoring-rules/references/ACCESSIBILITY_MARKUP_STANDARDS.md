@@ -700,28 +700,37 @@ numbers, with nothing saying which cell was looked up or that its value is the
 one to carry into the calculation. The sighted student is handed the answer's
 location; the non-sighted student is handed 700 numbers.
 
-**The rule -- the highlight is described in words, in the same field as the
-highlight, in ONE sentence placed immediately AFTER `</table>`. The `<caption>`
-carries the table's own information and never the highlight.**
+**The rule -- the highlight is described in words, in ONE sentence, delivered as
+the LEADING sr-only row of `<thead>`: after the `<caption>`, before the header
+row. The `<caption>` carries the table's own information and never the
+highlight, and nothing about the highlight follows `</table>`.**
 
 ```html
-<span class="ztcap">Standard normal distribution table&mdash;…</span>  <!-- description, read first -->
+<span class="ztcap">Standard normal distribution table&mdash;…</span>  <!-- 1. table information -->
 <div class="ztwrap">
 <table class="zt">
-  <caption style="…sr-only…">Standard normal distribution table…</caption>  <!-- the table's information -->
+  <caption style="…sr-only…">Standard normal distribution table…</caption>  <!-- 2. table caption -->
+  <thead>
+    <tr><td colspan="11" style="…sr-only…">@Variable.VAR[COL]</td></tr>  <!-- 3. highlighted values -->
+    <tr><th scope="col">z</th>…</tr>                                     <!-- 4. all values -->
+  </thead>
   …grid…
-</table></div>@Variable.VAR[STYLE]@Variable.VAR[COL]                   <!-- paint, then the highlight -->
+</table></div>@Variable.VAR[STYLE]                                  <!-- paint only -->
 ```
 
 The reader meets the description, then the caption on entering the table, then
-the grid, and only then which cells were looked up. That is the order the ask
-describes. Leave the visible `.ztcap` description outside the table and do
-**not** `aria-hidden` it -- it is the "table information", hiding it leaves the
-reader with no description, and a lone `aria-hidden` span with no `sr-only` twin
-is itself a finding (`validate_format_b.py` warns on it).
+which cells were looked up, and only then the grid. That is the order the
+2026-08-26 ask states outright. Leave the visible `.ztcap` description outside
+the table and do **not** `aria-hidden` it -- it is the "table information",
+hiding it leaves the reader with no description, and a lone `aria-hidden` span
+with no `sr-only` twin is itself a finding (`validate_format_b.py` warns on it).
 
-> **Changed 2026-08-25 (Elite review of 6.3.CQ6/CQ7). This is the THIRD position
-> this sentence has occupied. Read the whole history before moving it a fourth
+A `<td>`, not a `<th>` -- it heads nothing. It carries the sr-only style itself
+so the row has no visible height, and because it lives in `<thead>` it leaves
+`tbody tr:nth-child(k)` highlight rules and any "Row N" wording untouched.
+
+> **Changed 2026-08-26 (Elite review of 6.3.RD1). This is the FOURTH position
+> this sentence has occupied. Read the whole history before moving it a fifth
 > time, and if you move it, move it in all five places listed at the end of this
 > box.**
 >
@@ -730,32 +739,35 @@ is itself a finding (`validate_format_b.py` warns on it).
 > | 2026-08-14 | "not *before* describing the table" read as markup placement | after `</table>` |
 > | 2026-08-21 | "…or not at the end of the table" read as excluding that too | into the `<caption>` |
 > | 2026-08-25 | "not in the caption itself" | back after `</table>` |
+> | 2026-08-26 | the required order stated as a list | leading `<thead>` row |
 >
-> The 2026-08-25 note is the one that closes it, because it is the first to
-> address the caption directly:
+> The 2026-08-26 note is the one that closes it, because it is the first to give
+> the order as a list rather than as a set of exclusions:
 >
-> > *"We should not mention the highlighted values in the table caption. The
-> > screen reader should first read the table structure and information, and then
-> > announce which values or rows are highlighted. The highlighted values should
-> > be described after the table information, not in the caption itself."*
+> > *"Technology Instructions (Table Values): The information in the table should
+> > be presented in the following order for screen-reader accessibility: Table
+> > information; Table caption; Highlighted values or rows; All values in the
+> > table. The highlighted values should not be mentioned in the table caption or
+> > at the bottom of the table. They should be announced immediately after the
+> > table information and caption, followed by the remaining values in the
+> > table."*
 >
-> **How the three exclusions reconcile.** Taken literally the notes forbid three
-> positions -- before the table, "at the end of the table", and in the caption --
-> which between them leave nowhere valid, since `<table>` accepts only
-> `caption`/`colgroup`/`thead`/`tbody` as children. The reading that makes all
-> three true is that **"the end of the table" means a trailing row inside the
-> grid**, not the markup after `</table>`. Under that reading the current form
-> satisfies every note: it is not before the table, it is not a final row, it is
-> not in the caption, and it comes after the table information.
+> **Why this retires the after-`</table>` form.** That form put the sentence
+> after *all* the values, which the note names directly as "at the bottom of the
+> table". The stated order -- caption, then highlight, then values -- has exactly
+> one legal home, because `<table>` accepts only
+> `caption`/`colgroup`/`thead`/`tbody` as children: a row at the **top** of
+> `<thead>`. The 2026-08-21 reading of "the end of the table" as *a trailing row
+> inside the grid* stands and is unchanged; a **leading** row was never excluded,
+> and this note makes it the required one.
 >
-> **The rule registry had it right the whole time.** `RULES.json` has said
-> *"Highlighted lookup cell announced in real text AFTER `</table>`"* since it was
-> written; only this document, `SKILL.md`, `a11y_table.py` and
-> `validate_format_b.py` were changed on 2026-08-21. Per the registry rule in
+> **Move it in all five places or not at all.** `RULES.json` has been updated
+> alongside this document, `SKILL.md` §4a, `a11y_table.py` (the generator) and
+> `validate_format_b.py` (the check). The 2026-08-21 change was made in four of
+> them and not in the registry, and per the registry rule in
 > `hawkes-beg-authoring-rules/SKILL.md` -- *"if two documents disagree, the
-> registry names the winner"* -- the 2026-08-21 change should never have been
-> made without updating the registry too. That is the check that would have
-> caught it.
+> registry names the winner"* -- that omission is exactly what let the
+> contradiction stand for four days.
 >
 > What did **not** change, across every revision: the announcement is real text,
 > not `aria-label` -- see "Real text, not `aria-label`" below.
@@ -817,15 +829,15 @@ row_highlight_sentence(4, ["2", "0.2678"], ["x", "P(X = x)"])
 caption("@Variable.V[P]")                     # wrap it for the <table>
 ```
 
-All of these emit the sentence; **you place it immediately after `</table>`**,
-following the `<style>` block that paints the highlight. The sentence is
-per-iteration, so it rides in its own variable column and the field holds the
-reference. `caption()` is retired -- see its docstring.
+All of these emit the sentence; **you place it in the leading `<thead>` row via
+`announce_row(sentence_ref, colspan)`**, where `colspan` matches the real header
+row's column count. The sentence is per-iteration, so it rides in its own
+variable column and the `<td>` holds the reference. The `<style>` block that
+paints the highlight is position-independent and stays after `</table>`.
 
-The sentences carry no direction word. "In the table above" is *accurate* for
-this placement but was dropped when the sentence briefly lived in the caption,
-and re-adding it across the bank buys nothing; the validator flags "table above"
-and "table below" alike, so leave it out.
+The sentences carry no direction word. The sentence now sits *inside* the table,
+so "in the table above" would be wrong as well as unnecessary; the validator
+flags "table above" and "table below" alike, so leave it out.
 
 ### Real text, not `aria-label` -- this is the whole design
 
@@ -850,9 +862,10 @@ For the standard normal table the highlight is **per-iteration** and rides in a
 variable column, while the table markup is **static and shared by every
 iteration** -- there is no per-iteration `<td>` to attach anything to. The
 sentence goes where the highlight goes: the same variable column, injected in
-the **Solution only**, landing directly **after** the table (changed 2026-08-14;
-it used to land before). The `<style>` half of `table_highlight()`'s return value
-is position-independent, so the whole blob simply moves after `</table>`.
+the **Solution only**, referenced from the leading `<thead>` row (changed
+2026-08-26; it landed after `</table>` from 2026-08-25, and in the `<caption>`
+before that). The `<style>` half of `table_highlight()`'s return value is
+position-independent and stays after `</table>`.
 
 When a table is built per-iteration with a known cell (`cum_binom_table`), the
 cell **is** addressable, so it is marked in place as well -- a student browsing

@@ -83,15 +83,20 @@ def table_highlight(zstr, both_tails=True, announce=True, area=None):
     screen-reader student meets 700 four-decimal numbers with nothing marking
     the cell that was looked up.
 
-    PLACEMENT, changed 2026-08-21 (§4a): the two halves now go to DIFFERENT
+    PLACEMENT, changed 2026-08-26 (§4a): the two halves go to DIFFERENT
     places, so prefer `table_highlight_split()` for new work.
 
       * the `<style>` half is position-independent and stays where it was,
         after `</table>`;
-      * the announcement goes in the table's own `<caption>`, which is what a
-        reader announces on ENTERING the table -- after the prose describing it,
-        before any cell. That is the order Elite asked for on 2026-08-14 and
-        again on 2026-08-21 ("...or not at the end of the table").
+      * the announcement goes in the LEADING sr-only row of `<thead>` -- after
+        the `<caption>`, before the header row -- emitted by
+        `a11y_table.announce_row()`. Elite (6.3.RD1, 2026-08-26) stated the
+        order outright: "Table information; Table caption; Highlighted values
+        or rows; All values in the table", and excluded both the caption and
+        "the bottom of the table". A leading <thead> row is the only slot that
+        yields it, since <table> takes nothing but
+        caption/colgroup/thead/tbody. The 2026-08-21 `<caption>` placement and
+        the 2026-08-25 after-`</table>` placement are both withdrawn.
 
     Bundling them, as this function does when `announce=True`, is the 2026-08-14
     shape: it forces both halves into one variable column and therefore into one
@@ -121,18 +126,21 @@ def table_highlight(zstr, both_tails=True, announce=True, area=None):
 
 
 def table_highlight_split(zstr, both_tails=True, area=None):
-    """The 2026-08-21 shape: `(style, caption)` for two SEPARATE variable columns.
+    """`(style, announcement)` for two SEPARATE variable columns.
 
-    The style column is injected after `</table>` exactly as before; the caption
-    column is referenced from the table's own `<caption>`:
+    The style column is injected after `</table>` exactly as before; the
+    announcement column is referenced from the LEADING sr-only row of `<thead>`,
+    after the `<caption>` and before the header row (2026-08-26, §4a):
 
-        <table class="qbx-zt">%s ...        % caption_col_ref
-        ...</table></div>%s                 % style_col_ref
+        <table class="qbx-zt">%s              % caption("…")        <- static title
+        <thead>%s<tr><th…>                    % announce_row(ann_col_ref, N)
+        ...</table></div>%s                   % style_col_ref
 
-    Two columns rather than one because the halves now sit in different places
-    and a single column can only be injected once. See `a11y_table.caption()`
-    and ACCESSIBILITY_MARKUP_STANDARDS.md 4a for why the caption is the placement
-    that satisfies both of Elite's notes.
+    Two columns rather than one because the halves sit in different places and a
+    single column can only be injected once. Build the row with
+    `a11y_table.announce_row()` — do NOT pass the announcement to
+    `a11y_table.caption()`, which refuses a @Variable reference for this reason.
+    See ACCESSIBILITY_MARKUP_STANDARDS.md 4a for the full placement history.
     """
     style = table_highlight(zstr, both_tails=both_tails, announce=False)
     return style, zcell_announcement(zstr, both_tails=both_tails, area=area)

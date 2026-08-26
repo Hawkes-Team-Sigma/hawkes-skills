@@ -33,36 +33,49 @@ modes for tutor fields) the sentence becomes VISIBLE, which is why it is written
 as ordinary prose that reads correctly out loud. Nothing is lost, nothing looks
 broken; pass `visible=True` to render it visibly on purpose.
 
-WHY THE ANNOUNCEMENT SITS AFTER `</table>`  (RESTORED 2026-08-25)
------------------------------------------------------------------
-Read this before moving it again. It has now moved THREE times:
+WHERE THE ANNOUNCEMENT SITS: A LEADING sr-only ROW INSIDE `<thead>`
+-------------------------------------------------------------------
+Read this before moving it again. It has now moved FOUR times:
 
     2026-08-14   after </table>        "not *before* describing the table"
     2026-08-21   into the <caption>    "...or not at the end of the table"
-    2026-08-25   after </table>        "not in the caption itself"   <- current
+    2026-08-25   after </table>        "not in the caption itself"
+    2026-08-26   leading <thead> row   the ORDER, stated explicitly  <- current
 
-The 2026-08-25 note (Elite, 6.3.CQ6/CQ7) closes it, because it is the first to
-address the caption directly:
+The 2026-08-26 note (Elite, 6.3.RD1) is the first to state the required reading
+order as a list rather than as a set of exclusions, and the list is what the
+placement now serves:
 
-  > "We should not mention the highlighted values in the table caption. The
-  >  screen reader should first read the table structure and information, and
-  >  then announce which values or rows are highlighted. The highlighted values
-  >  should be described after the table information, not in the caption itself."
+  > "Technology Instructions (Table Values): The information in the table should
+  >  be presented in the following order for screen-reader accessibility: Table
+  >  information; Table caption; Highlighted values or rows; All values in the
+  >  table. The highlighted values should not be mentioned in the table caption
+  >  or at the bottom of the table. They should be announced immediately after
+  >  the table information and caption, followed by the remaining values in the
+  >  table."
 
-HOW THE THREE EXCLUSIONS RECONCILE. Read literally the notes forbid three
-positions -- before the table, "at the end of the table", and the caption --
-which together leave nowhere valid, since <table> accepts only
-caption/colgroup/thead/tbody as children. The reading that makes all three true
-is that "the end of the table" means A TRAILING ROW INSIDE THE GRID, not the
-markup after </table>. The current form is then not before the table, not a
-final row, not in the caption, and after the table information.
+WHY THIS RETIRES THE after-`</table>` FORM. That form put the sentence after ALL
+the values, which the note names directly as "at the bottom of the table". The
+order it asks for -- caption, then highlight, then values -- has exactly one
+legal home, because <table> accepts only caption/colgroup/thead/tbody as
+children: a row at the TOP of <thead>, before the real header row. The 2026-08-21
+reading of "the end of the table" as "a trailing row inside the grid" is
+therefore correct and unchanged; a LEADING row was never excluded, and the
+2026-08-26 note makes it the required one.
 
-THE REGISTRY WAS RIGHT ALL ALONG. RULES.json has said "Highlighted lookup cell
-announced in real text AFTER </table>" since it was written. The 2026-08-21
-change was made in this module, in SKILL.md, in ACCESSIBILITY_MARKUP_STANDARDS.md
-and in validate_format_b.py -- but NOT in the registry, which is the one place
-that would have flagged the contradiction. Per the registry rule: if two
-documents disagree, the registry names the winner. Change all five or none.
+    <tr><td colspan="N" style="SR_STYLE">@Variable.V[ANNOUNCE]</td></tr>
+
+A <td>, not a <th> -- it is not a header for anything. It carries SR_STYLE
+itself so the row has no visible height. It sits in <thead>, so `tbody
+tr:nth-child(k)` highlight rules are unaffected, and it does not disturb any
+row-number wording (`row_highlight_sentence` counts the *real* header as row 1;
+an sr-only announcement row is not part of that count).
+
+CHANGE ALL FIVE OR NONE. RULES.json, this module, SKILL.md,
+ACCESSIBILITY_MARKUP_STANDARDS.md and validate_format_b.py must move together.
+The 2026-08-21 change was made in four of them and not in the registry, which is
+the one place that would have flagged the contradiction -- per the registry rule,
+if two documents disagree the registry names the winner.
 
 The older history below is kept because the 2026-08-14 reasoning is still what
 justifies the ORDER; only the placement conclusion changed.
@@ -95,19 +108,22 @@ Elite, 2026-08-21 (6.3.CQ4/CQ5), same ask plus four words that close it:
   >  OR NOT AT THE END OF THE TABLE."
 
 So the requirement never changed: **table information first, then the
-highlighted row.** The 2026-08-25 note settles which markup delivers that:
-the `<caption>` carries the table's own information, and the highlight sentence
-follows `</table>`. Concretely:
+highlighted row.** The 2026-08-26 note settles which markup delivers that:
 
-    <span class="ztcap">Standard normal distribution table...</span>   <- description, read first
+    <span class="ztcap">Standard normal distribution table...</span>   <- 1. table information
     <table class="zt">
-      <caption style="SR_STYLE">Standard normal distribution table...</caption>  <- the table's information
+      <caption style="SR_STYLE">Standard normal distribution table...</caption>   <- 2. table caption
+      <thead>
+        <tr><td colspan="11" style="SR_STYLE">@Variable.V[ANNOUNCE]</td></tr>     <- 3. highlighted values
+        <tr><th scope="col">z</th>...</tr>                                        <- 4. all values
+      </thead>
       ...grid...
-    </table></div>@Variable.V[STYLE]@Variable.V[ANNOUNCE]              <- paint, then the highlight
+    </table></div>@Variable.V[STYLE]                                   <- paint only
 
 The sentence rides in a per-iteration variable column (Solution only), because
-the table markup is static and shared by every iteration; the `<style>` block
-that paints the highlight sits immediately before it.
+the table markup is static and shared by every iteration -- the `<td>` holds the
+reference, not the text. The `<style>` block that paints the highlight is
+position-independent and stays after `</table>`.
 
 Do NOT `aria-hidden` the visible `.ztcap` span. It is the "table information"
 the note asks to be read first, and a lone aria-hidden span with no `sr-only`
@@ -222,11 +238,39 @@ def zcell_sentence(zstr, both_tails=False, area=None):
 
 
 def zcell_announcement(zstr, both_tails=False, area=None, visible=False):
-    """`zcell_sentence()` wrapped for delivery. Place it immediately AFTER
-    `</table>`, following the highlight `<style>` block -- Solution only.
-    Restored 2026-08-25; see the module docstring for the full move history and
-    why the `<caption>` is not the right home for it."""
+    """`zcell_sentence()` wrapped for delivery. Deliver it through
+    `announce_row()` as the FIRST row of `<thead>`, before the real header row
+    -- Solution only. Changed 2026-08-26; see the module docstring for the full
+    move history and why neither the `<caption>` nor the markup after
+    `</table>` is the right home for it."""
     return sr_only(zcell_sentence(zstr, both_tails, area), visible=visible)
+
+
+def announce_row(inner, colspan):
+    """Wrap a highlight announcement as the LEADING sr-only row of `<thead>`.
+
+    This is the delivery shape as of 2026-08-26 (Elite, 6.3.RD1). The required
+    reading order is: table information, table caption, highlighted values, all
+    values -- and a leading `<thead>` row is the only slot that produces it,
+    since `<table>` accepts nothing but caption/colgroup/thead/tbody.
+
+        <table class="zt">%s<thead>%s<tr><th scope="col">z</th>...
+            % (caption("Standard normal distribution table..."),
+               announce_row("@Variable.V[P]", 11))
+
+    `colspan` must match the real header row's column count. `inner` is normally
+    a per-iteration `@Variable` reference, because the table markup is static
+    and shared by every iteration.
+
+    A `<td>`, not a `<th>` -- it heads nothing. It carries SR_STYLE itself so the
+    row has no visible height, and it lives in `<thead>`, so `tbody
+    tr:nth-child(k)` highlight rules and any "Row N" wording are unaffected.
+    """
+    if not isinstance(colspan, int) or colspan < 1:
+        raise ValueError("announce_row() needs the header row's column count, "
+                         "got %r." % (colspan,))
+    return ('<tr><td colspan="%d" style="%s">%s</td></tr>'
+            % (colspan, SR_STYLE, inner))
 
 
 def caption(inner):
@@ -240,8 +284,9 @@ def caption(inner):
 
         <table class="zt">%s ...   % caption("Standard normal distribution table...")
 
-    Do NOT pass the highlight sentence here. That goes after `</table>` --
-    `zcell_announcement()` / `row_highlight_sentence()` / `all_highlighted_note()`.
+    Do NOT pass the highlight sentence here. That goes in the leading `<thead>`
+    row emitted by `announce_row()`, fed by `zcell_announcement()` /
+    `row_highlight_sentence()` / `all_highlighted_note()`.
 
     Keep the visible description (the `.ztcap` span) OUTSIDE the table and do
     NOT `aria-hidden` it -- it precedes the table in reading order, which is the
@@ -252,13 +297,15 @@ def caption(inner):
         raise ValueError(
             "caption() received %r. A per-iteration @Variable reference here is "
             "almost always the HIGHLIGHT sentence, which no longer belongs in "
-            "the caption (Elite 2026-08-25). Put it after </table> instead; the "
-            "caption carries the table's static name/description." % inner)
+            "the caption (Elite 2026-08-25). Pass it to announce_row() instead, "
+            "as the leading <thead> row (Elite 2026-08-26); the caption carries "
+            "the table's static name/description." % inner)
     return '<caption style="%s">%s</caption>' % (SR_STYLE, inner)
 
 
 def all_highlighted_note(col_label=None, visible=False):
-    """Every data row is highlighted -- say it once, after the table.
+    """Every data row is highlighted -- say it once, in the leading `<thead>`
+    row (`announce_row()`), never per cell.
 
     Added 2026-08-14. Enumerating the values is the WRONG shape here: if
     nothing is un-highlighted, a per-value list is 122 announcements that

@@ -419,22 +419,61 @@ Distinguish the two table kinds before raising anything:
 - **`summary` is an attribute** and cannot carry markup, so it cannot carry maths.
   Give it only what the caption lacks, or drop it.
 - **Highlighted lookup cell** must be described in words in the same field, in
-  one sentence placed in the table's own **`<caption>`** (§4a, changed
-  2026-08-21). Colour carries no accessible name. When every data row is
-  highlighted, the sentence says so once rather than listing each value.
-  `<mark>` inside an already-yellow cell is **withdrawn** — flag it.
+  one sentence delivered as the **leading sr-only `<thead>` row** — after the
+  `<caption>`, before the header row (§4a, changed 2026-08-26). Colour carries no
+  accessible name. When every data row is highlighted, the sentence says so once
+  rather than listing each value. `<mark>` inside an already-yellow cell is
+  **withdrawn** — flag it.
 
-  > **Changed 2026-08-21 — the 2026-08-14 "after `</table>`" instruction is
-  > withdrawn.** Elite asked the same thing twice: *"first announce the table
-  > information and then identify the highlighted row"*, and on 2026-08-21 added
-  > *"or not at the end of the table"*. The 2026-08-14 pass read the first note
-  > as a PLACEMENT instruction and moved the sentence after the table; both notes
-  > are about the ORDER of two pieces of information. A `<caption>` is announced
-  > on entering the table — after the prose that precedes it, before any cell —
-  > which is the only placement that satisfies both. Flag a highlighted table
-  > with no `<caption>`, and flag any direction word ("in the table above/below")
-  > left over from an older placement. Full history in
-  > `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §4a.
+  ```html
+  <tr><td colspan="N" style="…sr-only…">@Variable.VAR[COL]</td></tr>
+  ```
+
+  > **Changed 2026-08-26 — this supersedes BOTH the 2026-08-21 `<caption>`
+  > instruction and the 2026-08-25 return to "after `</table>`".** Elite (6.3.RD1)
+  > finally stated the order as a list rather than as exclusions: *"Table
+  > information; Table caption; Highlighted values or rows; All values in the
+  > table. The highlighted values should not be mentioned in the table caption or
+  > at the bottom of the table."* That rules out the caption **and** rules out the
+  > markup after `</table>`, which the note names as "the bottom of the table".
+  > A leading `<thead>` row is the only slot that yields the stated order, since
+  > `<table>` accepts nothing but `caption`/`colgroup`/`thead`/`tbody`.
+  >
+  > **What to flag:** a highlighted table with no `<caption>`; an announcement
+  > sitting in the `<caption>`; an announcement after `</table>` (only the
+  > highlight `<style>` column belongs there); and any direction word ("in the
+  > table above/below") left over from an older placement — the sentence now sits
+  > *inside* the table, so a pointer is wrong as well as unnecessary. Full history
+  > in `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`
+  > §4a.
+
+### 11b-2. `\dfrac` without `displaystyle` renders cramped → fail
+
+Every `\dfrac` / `\frac` in an expression's `value` must have
+`<mstyle displaystyle="true">` around its `<mfrac>` in the `mathml`. Hand-authored
+MathML routinely emits a bare `<mfrac>` inside `<math display="inline">`, which
+drops the display-size instruction and typesets the fraction small — the defect
+Elite reported on 6.3.RD1 as "the formula appears smaller than the expected
+expression size". It is **our** defect, not an editor quirk.
+
+> **Do not accept "re-save it in QB" as the fix.** A round trip through the
+> Expression Builder regenerates the `mathml` from the LaTeX, which does add
+> `displaystyle` — but the same regeneration turns every `<mn>@Variable…</mn>`
+> placeholder into `<mstyle data-latex="\mbox{…}"><mtext>…</mtext></mstyle>`,
+> reintroducing the §11a "spelled-out token" defect. The two shapes each fix one
+> thing and break the other; the correct question has **both** `displaystyle` and
+> `<mn>`. Flag either half missing.
+
+### 11b-3. Negative numbers in the Expression Builder are braced
+
+A negative value in a `value` is wrapped whole, sign included: `{-1.45}`,
+`{\variable[V][D]}`, `{-1\text{E}99}`, `{-\infty}`, and `{-\variable[var][ABS]}`
+for the absolute-value lift. Unbraced, the leading `-` parses as a binary
+operator and is spoken as "minus" attached to nothing. A genuine subtraction
+stays bare — in `z=\dfrac{{\variable[V][C]}-\variable[V][A]}{\variable[V][B]}`
+only `V[C]` is braced. Check **every iteration** of a column, not just the first;
+a column is often negative in only some of them. Elite found this across all nine
+technology cards on 6.3.RD1, so check every card, not just the one reported.
 
 ### 11c. Parentheses in the Expression Builder → `qb_all` item 6
 
@@ -1193,11 +1232,20 @@ Group B — Figures  *(auto-detected)*
 
 Group C — Tables and highlighted values
 - 12 A highlighted lookup cell is announced in **real text**, in one sentence
-     placed in the table's **`<caption>`**. One row highlighted → name the row by
-     position then its cells; every row highlighted → say so once, no value list.
-     No `<mark>` in an already-yellow cell. Colour has no accessible name.
-     *(§4a, revised 2026-08-21; the 2026-08-14 "after `</table>`" form is
-     withdrawn)* — cf. `copy_all` 17
+     delivered as the **leading sr-only `<thead>` row** — after the `<caption>`,
+     before the header row. One row highlighted → name the row by position then
+     its cells; every row highlighted → say so once, no value list. No `<mark>`
+     in an already-yellow cell. Colour has no accessible name. Reading order is
+     information → caption → highlighted values → all values.
+     *(§4a, revised 2026-08-26; BOTH the 2026-08-21 `<caption>` form and the
+     2026-08-25 "after `</table>`" form are withdrawn)* — cf. `copy_all` 17
+- 12d Every `\dfrac`/`\frac` has `<mstyle displaystyle="true">` around its
+     `<mfrac>`, or the fraction renders cramped. Must coexist with `<mn>`
+     placeholders — a re-save in QB supplies one and destroys the other.
+     *(§11b-2)*
+- 12e Negative numbers in a `value` are braced whole: `{-1.45}`,
+     `{\variable[V][D]}`. Binary subtraction stays bare. Check every iteration
+     and every technology card. *(§11b-3)*
 - 12a Technology Instructions list items end `;`, last one `.` *(§3a)*
 - 12b A run-together function name is split before its `pdf`/`cdf`/`dist`/`Norm`
      tail — `poisson|cdf`, never `poissond|ist`, which speaks "poissond ist".

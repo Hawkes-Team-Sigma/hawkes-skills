@@ -245,7 +245,7 @@
  },
  {
   "id": "highlight-announce",
-  "statement": "Highlighted lookup cell announced in real text AFTER </table>",
+  "statement": "Highlighted lookup cell announced in real text as the LEADING sr-only <thead> row, after the <caption> and before the header row (Elite 6.3.RD1, 2026-08-26). Never in the <caption>, never after </table>.",
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 8,
