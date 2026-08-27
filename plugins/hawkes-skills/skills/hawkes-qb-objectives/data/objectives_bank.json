@@ -1,5 +1,5 @@
 {
- "count": 666,
+ "count": 691,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -3984,6 +3984,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine an appropriate graphical display for qualitative data and decide where to act on the result",
+   "objectiveId": "GD-10-R-05",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Categorical",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine and construct an appropriate graphical display for a two-way table of qualitative data",
    "objectiveId": "GD-10-R-02",
    "unit": "GD",
@@ -4061,6 +4072,50 @@
    "source": "seed"
   },
   {
+   "objective": "Determine the shape of a distribution from a histogram and explain what it reveals about the data",
+   "objectiveId": "GD-50-R-01",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Distribution Shape",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine when a relative frequency is more informative than a raw frequency",
+   "objectiveId": "GD-20-R-03",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Frequency Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine when an ungrouped frequency distribution is more appropriate than a grouped one",
+   "objectiveId": "GD-20-R-04",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Frequency Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine whether a Pareto chart is an appropriate display for a set of qualitative data",
+   "objectiveId": "GD-10-R-04",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Categorical",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine whether a given frequency distribution is appropriate for representation in a histogram",
    "objectiveId": "GD-30-R-01",
    "unit": "GD",
@@ -4069,6 +4124,39 @@
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine which conclusion is supported by a graphical display of data",
+   "objectiveId": "GD-70-R-01",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Analyzing and Presenting Data Effectively",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate when a class midpoint misrepresents the typical value in its class",
+   "objectiveId": "GD-20-R-05",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Frequency Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain why the cumulative frequency of the last class equals the sample size",
+   "objectiveId": "GD-20-U-03",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Frequency Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -4107,6 +4195,17 @@
   {
    "objective": "Interpret a frequency distribution",
    "objectiveId": "GD-20-U-01",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Frequency Distributions",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a frequency distribution produced by statistical software, distinguishing percent from valid percent",
+   "objectiveId": "GD-20-U-04",
    "unit": "GD",
    "topic": "Graphical Data Representation",
    "subtopic": "Frequency Distributions",
@@ -4234,6 +4333,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Interpret results",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Justify why the class width is rounded up when constructing a frequency distribution",
+   "objectiveId": "GD-20-R-02",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Frequency Distributions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -5568,6 +5678,17 @@
    "source": "seed"
   },
   {
+   "objective": "Evaluate statements involving percentiles, measures of center, spread, and z-scores",
+   "objectiveId": "ND-30-R-01",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Percentiles, Quartiles & Position Measures",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Evaluate statements involving percentiles, measures of center, spread, and z‑scores",
    "objectiveId": "ND-30-R-01",
    "unit": "ND",
@@ -5815,6 +5936,28 @@
    "unit": "PR",
    "topic": "Probability and Random Processes",
    "subtopic": "Foundations of Probability",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Apply Bayes' Theorem for a real data context and determine an appropriate decision based on the result",
+   "objectiveId": "PR-35-R-01",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Bayes' Theorem",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Apply Bayes' Theorem for a real data context and determine which conclusion the result supports",
+   "objectiveId": "PR-35-R-02",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Bayes' Theorem",
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
@@ -6129,6 +6272,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the number of ordered arrangements formed after selecting items from distinct groups",
+   "objectiveId": "PR-55-A-05",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the number of outcomes in the complement of an event",
    "objectiveId": "PR-20-A-04",
    "unit": "PR",
@@ -6173,6 +6327,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the number of possible selections when the selection size varies over a stated range, by summing the admissible cases",
+   "objectiveId": "PR-55-A-06",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the probability of dependent events using the multiplication rule",
    "objectiveId": "PR-40-A-04",
    "unit": "PR",
@@ -6206,6 +6371,17 @@
    "source": "seed"
   },
   {
+   "objective": "Compare the numbers of distinguishable arrangements of words whose letters repeat",
+   "objectiveId": "PR-50-R-03",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Counting Methods",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Construct the sample space for a probability experiment",
    "objectiveId": "PR-10-A-02",
    "unit": "PR",
@@ -6214,6 +6390,28 @@
    "cognitiveType": "Application",
    "gaise": "Analyze data",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Critique a claim that applies the Fundamental Counting Principle, and calculate the number of possible outcomes with and without repetition",
+   "objectiveId": "PR-50-R-03",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Counting Methods",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Describe how a constraint on a selection affects the count of favorable outcomes and the count of all possible outcomes",
+   "objectiveId": "PR-55-U-01",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -6261,6 +6459,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine whether an at-least probability is found more efficiently by summing probabilities directly or by using the complement rule",
+   "objectiveId": "PR-55-U-02",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine whether two events are mutually exclusive",
    "objectiveId": "PR-20-R-01",
    "unit": "PR",
@@ -6283,11 +6492,66 @@
    "source": "seed"
   },
   {
+   "objective": "Evaluate a claim about a draft lottery outcome, and calculate the probability from the combinations assigned to the teams",
+   "objectiveId": "PR-55-R-04",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate a medication-review strategy, and calculate the probability that a randomly checked drug pair involves a specified drug",
+   "objectiveId": "PR-55-R-03",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate the effect of a change in selection rules, and calculate the number of possible combinations before and after",
+   "objectiveId": "PR-50-R-05",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Counting Methods",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate whether a study design can present every possible ordering, and calculate the number of orderings",
+   "objectiveId": "PR-50-R-04",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Counting Methods",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Explain why a positive result from an accurate test can still be unlikely to be correct when the condition is rare",
    "objectiveId": "PR-35-U-02",
    "unit": "PR",
    "topic": "Probability and Random Processes",
    "subtopic": "Bayes' Theorem",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain why a problem that combines counting and probability requires choosing and ordering more than one technique",
+   "objectiveId": "PR-55-U-03",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Combining Probability and Counting",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
@@ -6357,6 +6621,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Simplify permutation and combination expressions using the counting formulas",
+   "objectiveId": "PR-50-U-03",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Counting Methods",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": null,
    "source": "seed"
   },
   {
