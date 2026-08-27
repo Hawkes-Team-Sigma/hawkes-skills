@@ -102,8 +102,65 @@ FIGURE_BLOCK = re.compile(
     r'|(?:\|)?\s*@Graph\[\d+\]')
 
 
-def _prose_only(t):
+def _prose_only(t, figure_refs=()):
+    for ref in figure_refs:
+        t = t.replace(ref, "")
     return re.sub(r"\s+", " ", FIGURE_BLOCK.sub("", t)).strip().strip("|").strip()
+
+
+def _letter(i):
+    """0 -> 'A', 25 -> 'Z', 26 -> 'AA'. Past 26 columns the names go Excel-style;
+    chr(65+i) would produce '[', '\\', ']', which look plausible in a diff."""
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def figure_refs(data):
+    """`@Variable.X[Y]` tokens whose column holds an SVG or a data table.
+
+    Lesson 6.1 bakes its curves into a variable column and the tutor header
+    references the bare token -- so the figure does not look like a figure to a
+    text comparison, and six files (6.1.CQ3-CQ8) were reported as reworded for
+    carrying the graph §1 REQUIRES them to carry. The stems have no figure
+    block, so the difference is real; it is just not a defect.
+    """
+    out = set()
+    for v in data.get("variables") or []:
+        if not isinstance(v, dict) or not v.get("name"):
+            continue
+        rows = v.get("set") or []
+        if not rows:
+            continue
+        ncols = max(len(r) for r in rows)
+        for ci in range(ncols):
+            cells = [str(r[ci]) for r in rows if ci < len(r)]
+            if cells and all("<svg" in c or "<table" in c for c in cells):
+                out.add(f"@Variable.{v['name']}[{_letter(ci)}]")
+    return out
+
+
+# A typographic entity and its literal character are the SAME character, and QB
+# does not round-trip them consistently -- it preserves &rsquo;/&mdash;/&nbsp; as
+# entities while decoding mathematical ones. 6.3.CQ5 has &rsquo; in the stem and
+# ’ in the tutor, which is an encoding difference, not a rewording. Only
+# typographic entities are folded; &lt;/&gt;/&amp; are left alone so nothing
+# here can turn text into markup.
+ENTITIES = {
+    "&rsquo;": "’", "&lsquo;": "‘",
+    "&rdquo;": "”", "&ldquo;": "“",
+    "&mdash;": "—", "&ndash;": "–",
+    "&hellip;": "…", "&nbsp;": " ", "&#39;": "'",
+}
+
+
+def _fold_entities(t):
+    for ent, ch in ENTITIES.items():
+        t = t.replace(ent, ch)
+    return t
 
 
 def normalise(t):
@@ -117,7 +174,13 @@ def normalise(t):
     t = _strip_apparatus(t)
     t = TWIN.sub(r"\1", t)
     t = SR_ONLY.sub("", t)
-    t = t.replace("&nbsp;", " ")
+    # An anchor is MARKUP AROUND EXISTING TEXT, not text. §4 puts the technology
+    # link in the Hint and the same sentence unlinked in the Solution, so the
+    # tutor legitimately wraps a word the stem leaves bare -- 6.2.CQ9's hint
+    # inserts only `<a href=…>` and `</a>`, no new words. Comparing the tags
+    # reported a rewording and blocked the repair of a real split.
+    t = re.sub(r"(?is)</?a\b[^>]*>", "", t)
+    t = _fold_entities(t)
     # collapse each run of <br /> (and the whitespace around it) to one token
     t = re.sub(r"(?:\s*<br\s*/?>\s*)+", "|", t)
     t = re.sub(r"[ \t\r\n]+", " ", t)
@@ -210,6 +273,7 @@ def setup_of(field_text):
 
 def check_tutor_shape(data, errors, warnings):
     steps = data.get("steps") or []
+    figs = figure_refs(data)
     variants = [normalise(v) for v in source_variants(data)]
     variants = [v for v in variants if v]
     if not variants:
@@ -237,8 +301,10 @@ def check_tutor_shape(data, errors, warnings):
             setup = normalise(setup_raw)
             if setup in variants:
                 continue
-            # a tutor that only ADDS the figure is obeying §1 (see FIGURE_BLOCK)
-            if any(_prose_only(setup) == _prose_only(v) for v in variants):
+            # a tutor that only ADDS the figure is obeying §1 (see FIGURE_BLOCK
+            # and figure_refs: the figure may be a block OR a variable token)
+            if any(_prose_only(setup, figs) == _prose_only(v, figs)
+                   for v in variants):
                 continue
             # compare against the closest reading, so the reported difference
             # points at the real one rather than at the ask

@@ -45,7 +45,12 @@ import shutil
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from tutor_shape_check import normalise, source_variants           # noqa: E402
+from tutor_shape_check import (normalise, source_variants,        # noqa: E402
+                                figure_refs, _prose_only)
+
+
+def _prose(t, figs=()):
+    return _prose_only(t, figs)
 
 DIVIDER = re.compile(r"<br\s*/?>\s*\n\s*<br\s*/?>\s*\n")
 SEP_PARA = re.compile(r"<br\s*/?>\s*<br\s*/?>")
@@ -60,7 +65,7 @@ APPARATUS = [
 ]
 
 
-def merge_in_place(old, norm_variants):
+def merge_in_place(old, norm_variants, figs=()):
     """Fix the split WITHOUT copying the source — by deleting one break run.
 
     Strictly better than rewriting the setup from the source whenever it works,
@@ -73,11 +78,17 @@ def merge_in_place(old, norm_variants):
     the setup match a source variant. Returns the repaired string, or None when
     no single deletion does it (then the caller refuses).
     """
+    # Compare on PROSE, with figures set aside. A tutor header may legitimately
+    # add the figure the stem lacks (§1) -- 6.1.CQ3-CQ8 carry it as a bare
+    # @Variable token -- and an exact comparison against the source can then
+    # never match, so a file with BOTH the figure and a split was refused for a
+    # split that is perfectly safe to repair.
+    prose = [_prose(v, figs) for v in norm_variants]
     spans = [m.span() for m in SEP_PARA.finditer(old)]
     hits = []
     for a, b in spans:
         cand = old[:a] + " " + old[b:]
-        if normalise(cand) in norm_variants:
+        if normalise(cand) in norm_variants or _prose(normalise(cand), figs) in prose:
             hits.append(cand)
     # exactly one deletion may fix it; several would mean the choice is a guess
     return hits[0] if len(hits) == 1 else None
@@ -120,6 +131,7 @@ def setup_from_header(qh):
 def fix_file(path, apply=False):
     data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     steps = data.get("steps") or []
+    figs = figure_refs(data)
     variants = [setup_from_header(v) for v in source_variants(data)]
     variants = [v for v in variants if v.strip()]
     if not variants:
@@ -166,7 +178,7 @@ def fix_file(path, apply=False):
             # fixer silently dropped them and only a re-count caught it.
             # PREFERRED: delete the offending break and change nothing else.
             merged = merge_in_place(old, [normalise(v + tail) for v in variants]
-                                         + norm_variants)
+                                         + norm_variants, figs)
             if merged is not None:
                 step[f] = opener + "<br /><br />" + merged + sep + body
                 changed += 1
