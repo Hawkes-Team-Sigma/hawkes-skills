@@ -149,9 +149,19 @@ def source_setup(data):
     if not steps:
         return None
     stmt = str(steps[0].get("questionStatement") or "")
-    if not DIVIDER.search(stmt):
+    # The setup/ask boundary is marked EITHER by the divider or by a plain
+    # paragraph break. Requiring the divider skipped 6.5.CQ3/CQ5/CQ6/CQ7
+    # ENTIRELY -- they use `<br /><br />` -- so the lesson was reported clean
+    # while their GEE headers were split. A file the check silently declines to
+    # look at is indistinguishable from a file that passed, which is why this
+    # was found by a human reading the screen and not by the tool.
+    if DIVIDER.search(stmt):
+        setup = DIVIDER.split(stmt, 1)[0]
+    elif SEP_PARA.search(stmt):
+        setup = stmt                     # source_variants() offers it with and
+                                         # without its last paragraph (the ask)
+    else:
         return None                      # no marked boundary -> leave to review
-    setup = DIVIDER.split(stmt, 1)[0]
     norm = normalise(setup)
     # A setup that is nothing but a variable reference carries no comparable
     # text -- the scenario lives in the variable column and is injected per

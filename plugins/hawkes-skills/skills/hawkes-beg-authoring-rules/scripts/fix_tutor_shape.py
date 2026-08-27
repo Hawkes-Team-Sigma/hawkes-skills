@@ -83,16 +83,30 @@ def merge_in_place(old, norm_variants):
     return hits[0] if len(hits) == 1 else None
 
 
-def _only_reparagraphed(src, cur):
-    """True when src and cur differ ONLY in where the paragraph breaks fall.
+def _flat(t):
+    return re.sub(r"\s+", " ", t.replace("|", " ")).strip()
 
-    Both arrive normalised, so a break run is a `|`. Strip every `|` and the
-    whitespace around it: if what is left is identical, the sole difference is
-    paragraph structure and rewriting is lossless. Anything else means content
-    would be added or destroyed.
+
+def _safe_to_copy(src, cur):
+    """True when overwriting `cur` with `src` cannot destroy anything.
+
+    Both arrive normalised, so a break run is a `|`; flatten those away and
+    compare the prose.
+
+    * identical  -> the only difference is paragraph structure. Lossless.
+    * cur inside src -> the tutor is a TRUNCATION: it dropped a sentence the
+      statement has. Copying restores it, and removes nothing. This is 6.5.CQ3,
+      CQ4 and CQ5, whose headers drop the third sentence of the setup. An
+      earlier version refused these too, because it tested "any difference at
+      all" instead of asking which DIRECTION the difference runs.
+    * anything else -> the tutor holds text the source does not (6.1.CQ7/CQ8
+      carry a figure variable). Copying would delete it. Refuse.
+
+    Spoken twins are invisible here by design -- normalise() reduces both sides
+    to visible text -- so the caller counts those separately.
     """
-    flat = lambda t: re.sub(r"\s+", " ", t.replace("|", " ")).strip()
-    return flat(src) == flat(cur)
+    a, b = _flat(src), _flat(cur)
+    return a == b or b in a
 
 
 def setup_from_header(qh):
@@ -166,7 +180,7 @@ def fix_file(path, apply=False):
                     f"more spoken twin(s) than the source — copying would "
                     f"delete them. Add them to the question statement first")
                 continue
-            if not _only_reparagraphed(best[1], norm_old):
+            if not _safe_to_copy(best[1], norm_old):
                 refused.append(
                     f"steps[{si}].{f}: the tutor header carries content the "
                     f"source does not — fixing it here would delete that. "
