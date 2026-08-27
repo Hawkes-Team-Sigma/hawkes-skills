@@ -82,19 +82,111 @@ def _strip_apparatus(t):
     return t
 
 
+# A spoken twin is PRESENTATION, not content. 6.4.RD3 writes "U.S." in the
+# tutor with an sr-only twin and plainly in the statement; comparing them raw
+# reports a rewording, and the only ways to "fix" it are to delete an
+# accessibility affordance or to hand-edit the stem. Neither is this check's
+# business, so both sides are reduced to their visible text first.
+TWIN = re.compile(r'<span aria-hidden="true">(.*?)</span>\s*'
+                  r'<span class="sr-only"[^>]*>.*?</span>', re.S)
+SR_ONLY = re.compile(r'<span class="sr-only"[^>]*>.*?</span>', re.S)
+
+# A tutor Header that adds the FIGURE is obeying §1, not breaking §1a: "the
+# Header must carry the graph/table". 6.1.RD2's statement has no figure block
+# and its tutor header adds one, which the raw comparison reported as a
+# rewording. Compared again with the centred figure blocks removed from both
+# sides, so the check stays about the PROSE.
+FIGURE_BLOCK = re.compile(
+    r'(?is)(?:\|)?\s*<(?:p|div)[^>]*text-(?:align|center)[^>]*>.*?</(?:p|div)>'
+    r'|(?:\|)?\s*<svg.*?</svg>'
+    r'|(?:\|)?\s*@Graph\[\d+\]')
+
+
+def _prose_only(t):
+    return re.sub(r"\s+", " ", FIGURE_BLOCK.sub("", t)).strip().strip("|").strip()
+
+
 def normalise(t):
     """Whitespace-insensitive, STRUCTURE-sensitive form for comparison.
 
     Break runs survive as `|` tokens, so a setup split into two paragraphs does
     NOT compare equal to a one-paragraph questionHeader. Trailing breaks and
     the GEE's `<br />&nbsp;` tail are dropped -- they are spacing, not content.
+    Spoken twins are reduced to their visible half (see TWIN above).
     """
     t = _strip_apparatus(t)
+    t = TWIN.sub(r"\1", t)
+    t = SR_ONLY.sub("", t)
     t = t.replace("&nbsp;", " ")
     # collapse each run of <br /> (and the whitespace around it) to one token
     t = re.sub(r"(?:\s*<br\s*/?>\s*)+", "|", t)
     t = re.sub(r"[ \t\r\n]+", " ", t)
     return t.strip().strip("|").strip()
+
+
+def source_setup(data):
+    """The text a tutor Header's setup must reproduce, or None if not derivable.
+
+    multi-step  -> questionHeader (§1a).
+    single-step -> steps[0].questionStatement MINUS its asking sentence. §1a
+        calls that "minus its final asking sentence", which sounds like a
+        judgement call and usually is not: the statement itself separates the
+        setup from the ask with a DIVIDER, so the part before the first divider
+        is the setup, verbatim and unambiguous.
+
+        Single-step questions were skipped entirely in the first version of this
+        check, on the grounds that no regex should guess where the ask begins.
+        That was too cautious and it cost real coverage — 6.4.CQ4 and CQ5 both
+        split their setup across two paragraphs and both reported clean, and it
+        took a human reading the GEE on screen to notice. When the statement
+        carries no divider the boundary genuinely is a judgement call, and those
+        are still skipped.
+    """
+    steps = data.get("steps") or []
+    if len(steps) >= 2:
+        qh = data.get("questionHeader") or ""
+        return qh if normalise(qh) else None
+    if not steps:
+        return None
+    stmt = str(steps[0].get("questionStatement") or "")
+    if not DIVIDER.search(stmt):
+        return None                      # no marked boundary -> leave to review
+    setup = DIVIDER.split(stmt, 1)[0]
+    norm = normalise(setup)
+    # A setup that is nothing but a variable reference carries no comparable
+    # text -- the scenario lives in the variable column and is injected per
+    # iteration. 6.5.CQ1a's whole setup is "@Variable.BEG4e[C]"; comparing that
+    # against the tutor's expanded prose reports a rewording that is not one.
+    if not norm or re.fullmatch(r"(?:@Variable\.\w+\[\w+\]|\||\s)+", norm):
+        return None
+    return setup
+
+
+def source_variants(data):
+    """The acceptable setups, most complete first.
+
+    On a single-step question the ask does not always sit after the divider --
+    6.4.RD3 puts "What is the error in this solution?" in its own PARAGRAPH
+    before it, so "everything before the first divider" over-reaches by one
+    paragraph and the tutor is right to omit it. §1a's "minus its final asking
+    sentence" is exactly this case.
+
+    Rather than guess where the ask starts, offer both readings: the setup as
+    taken, and the setup minus its last paragraph. A tutor matching EITHER is
+    correct. That keeps the paragraph-split defect visible -- a split matches
+    neither -- without inventing an ask detector.
+    """
+    src = source_setup(data)
+    if src is None:
+        return []
+    out = [src]
+    parts = SEP_PARA.split(src)
+    if len(parts) > 1:
+        trimmed = SEP_PARA.split(src)[:-1]
+        joined = "<br /><br />".join(trimmed)
+        if normalise(joined):
+            out.append(joined)
+    return out
 
 
 def setup_of(field_text):
@@ -108,14 +200,11 @@ def setup_of(field_text):
 
 def check_tutor_shape(data, errors, warnings):
     steps = data.get("steps") or []
-    qh_raw = data.get("questionHeader") or ""
-    # §1a's verbatim rule names questionHeader as the source, which only exists
-    # on a multi-step question. For a single step the setup is questionStatement
-    # "minus its final asking sentence" -- a judgement call no regex should make,
-    # so it is left to review. (§1c already bans a single-step questionHeader.)
-    if len(steps) < 2 or not normalise(qh_raw):
+    variants = [normalise(v) for v in source_variants(data)]
+    variants = [v for v in variants if v]
+    if not variants:
         return
-    qh = normalise(qh_raw)
+    qh = variants[0]
 
     for si, step in enumerate(steps):
         if not isinstance(step, dict):
@@ -136,8 +225,14 @@ def check_tutor_shape(data, errors, warnings):
                     f"[tutor-shape-no-break]")
                 continue
             setup = normalise(setup_raw)
-            if setup == qh:
+            if setup in variants:
                 continue
+            # a tutor that only ADDS the figure is obeying §1 (see FIGURE_BLOCK)
+            if any(_prose_only(setup) == _prose_only(v) for v in variants):
+                continue
+            # compare against the closest reading, so the reported difference
+            # points at the real one rather than at the ask
+            qh = min(variants, key=lambda v: abs(len(v) - len(setup)))
             if qh and qh in setup:
                 extra = setup.replace(qh, "").strip(" |")
                 warnings.append(
@@ -154,8 +249,10 @@ def check_tutor_shape(data, errors, warnings):
                     f"screen hides the question, so anything dropped here the "
                     f"student cannot recover [tutor-shape-truncated]")
             else:
+                src = ("questionHeader" if len(steps) >= 2
+                       else "the question statement's setup")
                 warnings.append(
-                    f"{label}: the setup does not reproduce questionHeader. "
+                    f"{label}: the setup does not reproduce {src}. "
                     f"§1a is a copy, not a re-typing — the usual cause is a "
                     f"'<br /><br />' splitting one paragraph into two. "
                     f"{_first_difference(qh, setup)} [tutor-shape-reworded]")

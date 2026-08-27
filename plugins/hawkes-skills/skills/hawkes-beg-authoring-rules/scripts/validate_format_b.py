@@ -2155,8 +2155,17 @@ def check_cross_field(data, errors, warnings):
                             f"({m.group(2)}) — it is already emphasised. Keep bold "
                             f"for keystrokes and control names only.")
             break
-        if re.search(r'\bStep \d', text):
-            warnings.append(f"{label}: refer back with \"part N\", not \"Step N\"")
+        # "part N" is how a tutor REFERS BACK to another step of a MULTI-step
+        # question, because "part" is what QB shows the student. It is not a ban
+        # on the word "Step": a SINGLE-step question whose solution walks through
+        # stages has no parts to refer to, so "Step 1 — Find the z-scores" is
+        # correct there and "part 1" would point at something that does not
+        # exist. The check matched \bStep \d in every field regardless, so it
+        # fired on 6.4.CQ4 and CQ5 for labelling their own working.
+        # (Author ruling, 2026-08-27.)
+        if len(data.get("steps") or []) > 1 and re.search(r'\bStep \d', text):
+            warnings.append(f"{label}: refer back with \"part N\", not \"Step N\" "
+                            f"— QB shows the student parts, not steps")
     # Per-CITATION, and across step statements too. The old check concatenated
     # only the two TOP-LEVEL fields and asked whether "<small" appeared anywhere
     # in the result -- so a citation inside steps[*].questionStatement was
