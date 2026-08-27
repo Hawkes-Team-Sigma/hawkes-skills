@@ -1276,6 +1276,37 @@ Group D — Delivery
 - 16 Answer text boxes are sized to the expected answer, never `Auto` — the
      visible width is the strongest cue a student has about the expected form of
      the answer. — cf. `qb_all` 12
+- 15a **§1a shape: the setup under the opener is `questionHeader` COPIED, not
+     re-typed.** *(auto: `tutor_shape_check.py`, ids `tutor-shape-reworded`,
+     `tutor-shape-extra`, `tutor-shape-truncated`, `tutor-shape-no-break`)*
+     Multi-step questions only. The commonest break is a `<br /><br />`
+     splitting one scenario paragraph into two — BEG 4e 6.3.TB5 shipped that in
+     all nine of its tutor fields and passed validation, because the older
+     completeness check only asks whether every `@Expression` is *present*
+     somewhere in the Header. Also flags a setup that appends the ask (it
+     belongs in the opening paraphrase, once) and one that truncates the
+     scenario, which the student cannot recover on the tutor screen.
+- 16a **Tolerance is on the ladder: half a decimal place when the table and the
+     technology agree, one decimal place when they differ in the last place —
+     nothing else.** *(auto: `tolerance_check.py`, ids `tolerance-ladder`,
+     `tolerance-too-tight`, `tolerance-missing`)* At 4 dp that is `0.00005` or
+     `0.0001`; `0.0005` accepts an answer rounded to 3 decimals on a question
+     that asked for 4, which is how BEG 4e 6.3.TB5 reached review. Tighter than
+     half a place marks a student wrong for rounding as instructed.
+     **Which rung is not derivable from the file** — compute the table and the
+     technology values (`hawkes-qb-tech-answers`) rather than trusting the
+     tolerance already there.
+- 16b **No distractor sits inside the accepted band, in any iteration.**
+     *(auto: `tolerance-collision`)* This is the one that hands out free marks:
+     in `BEG_3e_10_5_PCN11_SD` the correct statistic is `0.031`, the distractors
+     are `0.006` and `0.033`, and `Tolerance "0.05"` accepts all three — the
+     question cannot be answered wrongly. Check the worst iteration, never the
+     first.
+- 16c **The stored answer is the technology value, and the number a technology
+     card prints is inside the band that grades it.** *(auto:
+     `answer-not-technology`, `full-precision-rejected`)* Storing the table
+     value fails every student who used a calculator, and a card that displays a
+     full-precision result the grader rejects is worse than no card at all.
 - 17 One iteration read end-to-end with NVDA (or VoiceOver) before sign-off.
      **`na`** when no reader is available, but never silently skipped — the
      markup rules are necessary, not sufficient.

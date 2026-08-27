@@ -121,3 +121,67 @@ correct answers, both `credit: 100`, so either route earns full marks:
 `step_metadata` -> the FR step's `metadata`. `answers[].value` -> the answer `value`(s).
 `dual_correct_answer: true` -> emit both answers at credit 100. `collision_free: false`
 -> fix before shipping.
+
+---
+
+## What is ENFORCED, and what is still on you  (added 2026-08-27)
+
+Until this date none of the above was checked by anything. The registry tracked
+33 rules and not one mentioned Tolerance; `validate_format_b.py` contained the
+word once, in a comment; and `tech_answers.py` — which computes the right number
+— has no `json.load()` at all, so it never sees a question file. BEG 4e 6.3.TB5
+therefore shipped `Tolerance "0.0005"` on two four-decimal steps and passed the
+validator, the ratchet and the pre-commit hook.
+
+`hawkes-beg-authoring-rules/scripts/tolerance_check.py` now runs inside
+`validate_format_b.py` on every question. It checks the parts that are derivable
+from the file alone:
+
+| Rule id | Level | What it catches |
+|---|---|---|
+| `tolerance-missing` | WARN | `Tolerance` absent, or `"0"` — an exact match with no room for the table-vs-technology last place |
+| `tolerance-too-tight` | ERROR | below half a ULP — a student who rounds as instructed can be marked wrong |
+| `tolerance-ladder` | WARN | neither half a ULP nor one ULP. `0.0005` at 4 dp accepts an answer rounded to 3 |
+| `tolerance-collision` | ERROR | a distractor sits inside the accepted band, in any iteration |
+| `tolerance-answer-drift` | WARN | a correct answer's own `tolerance` disagrees with the step's |
+| `answer-not-technology` | ERROR | the stored answer is the table value where round-half-up of the full-precision column says otherwise |
+| `full-precision-rejected` | ERROR | the un-rounded number a technology card prints falls outside the band it is graded by |
+
+Run it on its own over a chapter or the whole book:
+
+```bash
+python3 tolerance_check.py --quiet "QB-source/BEG4/json writer"
+```
+
+**`DecimalAccuracy "0"` is a SENTINEL, not "round to whole numbers."** 27 steps
+carry it alongside tolerances of `0`, `0.0001` and `0.5` — three settings that
+cannot all mean zero decimals. The checker skips `dp <= 0` for exactly that
+reason; a first pass that did not reported all ten of the `0.0001` ones as
+"tighter than half of 0.5", which was the check being wrong, not the questions.
+
+### What it still CANNOT check
+
+Whether the table read-off and the technology value actually diverge. That needs
+to know what the question computes, and it stays the job of `tech_answers.py`
+and Step 0 of this skill. The consequence is that a tolerance can be *on the
+ladder* and still be the wrong rung — 6.3.TB5 Step 3 needs `0.0001` rather than
+`0.00005` because subtracting two rounded table areas drifts one unit in the
+fourth decimal in 3 of its 10 iterations, and nothing in the file says so.
+**Compute it; do not infer it from the tolerance that is already there.**
+
+### The first sweep, 2026-08-27
+
+1057 files: **47 errors, 301 warnings across 216 files.** Two findings worth
+naming, because both let a wrong answer score full marks:
+
+- **BEG3 Chapter 10 — 124 FR steps at `DecimalAccuracy "3"` with
+  `Tolerance "0.05"`**, one authoring decision carried across a whole chapter.
+  In `BEG_3e_10_5_PCN11_SD` the correct test statistic is `0.031` and the
+  distractors are `0.006` and `0.033`; a band of ±0.05 accepts every one of
+  them, so the question cannot be answered wrongly.
+- **BEG 4e 4.4.DIS2 — `DecimalAccuracy "4"` with `Tolerance "0.003"`**, 30× the
+  one-place band. In iteration 14 the correct answer and distractor `DBS577[J]`
+  are 0.0015 apart, so the distractor scores 100.
+
+A further 18 steps in BEG4 Chapters 4 and 5 carry the same `0.0005`-at-4-dp
+setting Elite flagged on 6.3.TB5.

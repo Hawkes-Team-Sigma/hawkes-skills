@@ -23,8 +23,34 @@ Usage:
     python validate_format_b.py question.json
 """
 import json
+import os
 import re
 import sys
+
+# Tolerance checks live in their own module (tolerance_check.py, same folder) --
+# they need per-iteration arithmetic over the variable columns, which is a
+# different shape from the string checks here. Added 2026-08-27 after 6.3.TB5
+# shipped Tolerance "0.0005" on a four-decimal step and NOTHING flagged it: the
+# registry had 33 rules and none mentioned Tolerance, this file mentioned it
+# once in a comment, and tech_answers.py has no json.load() at all.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from tolerance_check import check_tolerance
+except ImportError:                                    # pragma: no cover
+    def check_tolerance(data, errors, warnings):       # noqa: ARG001
+        warnings.append("tolerance_check.py not found — tolerance, distractor "
+                        "collision and full-precision checks were SKIPPED")
+
+# §1a's "copy the setup as is" half, which check_header_field() deliberately
+# does NOT test (it checks informational completeness, not a verbatim copy).
+# 6.3.TB5 shipped a setup split into two paragraphs in all nine tutor fields
+# and passed, because every @Expression reference was still present.
+try:
+    from tutor_shape_check import check_tutor_shape
+except ImportError:                                    # pragma: no cover
+    def check_tutor_shape(data, errors, warnings):     # noqa: ARG001
+        warnings.append("tutor_shape_check.py not found — the §1a Header shape "
+                        "check was SKIPPED")
 
 UUID_RE = re.compile(
     r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I
@@ -2476,6 +2502,7 @@ def main():
 
     check_textbox_size(data, errors)
     check_decimal_accuracy(data, errors)
+    check_tolerance(data, errors, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(
@@ -2538,6 +2565,9 @@ def main():
 
     # tutor-header standard (the rule that kept getting missed)
     check_tutor_standard(data, errors, warnings)
+
+    # ...and its §1a SHAPE half: the setup is questionHeader COPIED, not re-typed
+    check_tutor_shape(data, errors, warnings)
 
     # house conventions: table format, Copy Data placement, wording, no italics
     check_house_conventions(data, errors, warnings)

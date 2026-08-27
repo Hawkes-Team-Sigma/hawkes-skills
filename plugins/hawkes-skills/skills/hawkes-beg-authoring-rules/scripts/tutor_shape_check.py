@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""TUTOR_HEADER_STANDARD §1a — the Header SHAPE, checked.  (2026-08-27)
+
+WHY THIS EXISTS
+    §1a has been the rule since 2026-08-19:
+
+        You were asked to <paraphrase of the QUESTION only>.<br /><br />
+        <the SETUP, copied as is>     <- multi-step: questionHeader, verbatim
+        <br />\\n<br />\\n             <- the one divider
+        <body>
+
+    Nothing enforced the "copied as is" half. `check_header_field()` in
+    validate_format_b.py tests INFORMATIONAL COMPLETENESS -- it collects the
+    @Expression / @Variable references from the statement and asserts they all
+    appear somewhere in the Header -- and says so in its own comment: "the test
+    is informational completeness, not a verbatim copy". It is also a WARNING.
+
+    So a setup broken into two paragraphs keeps every reference and passes
+    silently. BEG 4e 6.3.TB5 shipped that way in all NINE of its tutor fields
+    and it took Elite reading it by eye to find:
+
+        ...standard deviation of @Expression[1] calories.<br /><br />Assume
+        that calorie intakes follow a normal distribution.
+                                       vs. questionHeader, which is one sentence
+        ...standard deviation of @Expression[1] calories. Assume that calorie
+        intakes follow a normal distribution.
+
+    That is the whole point of the rule: on the tutor screen the student can no
+    longer see the question, so the setup is REPRODUCED, not re-typed.
+
+THE COMPARISON MUST KEEP THE PARAGRAPH STRUCTURE
+    The first version of this check normalised `<br />` to a space -- and would
+    have reported 6.3.TB5 as clean, because "calories.<br /><br />Assume" and
+    "calories. Assume" collapse to the same string. A check that cannot see the
+    defect that motivated it is worse than no check (§8b). `_norm()` therefore
+    keeps break runs as tokens.
+
+WHAT IS STRIPPED BEFORE COMPARING, AND WHY
+    `questionHeader` legitimately carries apparatus a tutor is REQUIRED to drop:
+    the Copy Data button (§4), the `Source:` line (§8), and the rounding
+    instruction (§1 rule 6). Comparing without stripping those reported 717
+    violations where the true number is 470 -- 247 of them questions obeying
+    three other rules correctly. That is the same trap `check_header_field`
+    already records hitting on 6.3.TB5 and 6.4.RD1/RD2.
+
+RULE IDS
+    tutor-shape-no-break    the opener is not followed by <br /><br />
+    tutor-shape-reworded    the setup is neither questionHeader nor a sub/superset
+    tutor-shape-extra       the setup carries questionHeader PLUS something more
+                            (usually the step's ask -- §1a: the ask appears ONCE)
+    tutor-shape-truncated   the setup is a truncation -- information is lost
+
+    All WARN. 71 BEG4 files break §1a today; an ERROR would fail the gate on
+    every one of them and the gate would be switched off by lunchtime. Promote
+    once the back catalogue is clean -- that is what ratchet.py is for.
+"""
+from __future__ import annotations
+
+import re
+
+__all__ = ["check_tutor_shape", "setup_of", "normalise"]
+
+DIVIDER = re.compile(r"<br\s*/?>\s*\n\s*<br\s*/?>")
+# SEP_PARA: two breaks with NO newline between them. The newline form is the
+# divider and is handled above -- see §5, the distinction 726 fields were once
+# rewritten across.
+SEP_PARA = re.compile(r"<br\s*/?>\s*<br\s*/?>")
+TUTOR_FIELDS = ("hint", "solution", "explainError")
+
+
+def _strip_apparatus(t):
+    """Remove what the stem carries and a tutor field must NOT repeat."""
+    t = t or ""
+    t = re.sub(r"(?is)<div[^>]*text-align\s*:\s*right[^>]*>.*?</div>", "", t)
+    t = re.sub(r"(?is)<button.*?</button>", "", t)
+    t = re.sub(r"(?is)<small>.*?</small>", "", t)
+    t = re.sub(r"(?is)<em>\s*Source\s*:.*?</em>", "", t)
+    t = re.sub(r"(?is)Round(?:ed)?\s+your\s+answer.*?(?:\.|$)", " ", t)
+    # the tutor copy of a data-table keeps data-clipboard-source; the stem's
+    # copy may carry extra clipboard wiring. Neither is content.
+    t = re.sub(r'\sdata-clipboard-\w+="[^"]*"', "", t)
+    return t
+
+
+def normalise(t):
+    """Whitespace-insensitive, STRUCTURE-sensitive form for comparison.
+
+    Break runs survive as `|` tokens, so a setup split into two paragraphs does
+    NOT compare equal to a one-paragraph questionHeader. Trailing breaks and
+    the GEE's `<br />&nbsp;` tail are dropped -- they are spacing, not content.
+    """
+    t = _strip_apparatus(t)
+    t = t.replace("&nbsp;", " ")
+    # collapse each run of <br /> (and the whitespace around it) to one token
+    t = re.sub(r"(?:\s*<br\s*/?>\s*)+", "|", t)
+    t = re.sub(r"[ \t\r\n]+", " ", t)
+    return t.strip().strip("|").strip()
+
+
+def setup_of(field_text):
+    """(opener, setup) from a tutor field, or (opener, None) if §1a's break is absent."""
+    head = DIVIDER.split(field_text, 1)[0]
+    parts = SEP_PARA.split(head, 1)
+    if len(parts) < 2:
+        return head, None
+    return parts[0], parts[1]
+
+
+def check_tutor_shape(data, errors, warnings):
+    steps = data.get("steps") or []
+    qh_raw = data.get("questionHeader") or ""
+    # §1a's verbatim rule names questionHeader as the source, which only exists
+    # on a multi-step question. For a single step the setup is questionStatement
+    # "minus its final asking sentence" -- a judgement call no regex should make,
+    # so it is left to review. (§1c already bans a single-step questionHeader.)
+    if len(steps) < 2 or not normalise(qh_raw):
+        return
+    qh = normalise(qh_raw)
+
+    for si, step in enumerate(steps):
+        if not isinstance(step, dict):
+            continue
+        for f in TUTOR_FIELDS:
+            v = step.get(f)
+            if not isinstance(v, str) or not v.strip():
+                continue
+            if not DIVIDER.search(v):
+                continue          # check_header_field owns the missing divider
+            label = f"steps[{si}].{f}"
+            opener, setup_raw = setup_of(v)
+            if setup_raw is None:
+                warnings.append(
+                    f"{label}: the opener is not followed by '<br /><br />' — "
+                    f"§1a's shape is the paraphrase, then the break, then the "
+                    f"setup copied from questionHeader "
+                    f"[tutor-shape-no-break]")
+                continue
+            setup = normalise(setup_raw)
+            if setup == qh:
+                continue
+            if qh and qh in setup:
+                extra = setup.replace(qh, "").strip(" |")
+                warnings.append(
+                    f"{label}: the setup carries questionHeader plus "
+                    f"{len(extra)} more characters — §1a says copy the setup "
+                    f"only; the ask belongs in the opening paraphrase and "
+                    f"appears ONCE. Extra begins: {extra[:70]!r} "
+                    f"[tutor-shape-extra]")
+            elif setup and setup in qh:
+                lost = len(qh) - len(setup)
+                warnings.append(
+                    f"{label}: the setup is a truncation of questionHeader — "
+                    f"{lost} characters of the scenario are missing. The tutor "
+                    f"screen hides the question, so anything dropped here the "
+                    f"student cannot recover [tutor-shape-truncated]")
+            else:
+                warnings.append(
+                    f"{label}: the setup does not reproduce questionHeader. "
+                    f"§1a is a copy, not a re-typing — the usual cause is a "
+                    f"'<br /><br />' splitting one paragraph into two. "
+                    f"{_first_difference(qh, setup)} [tutor-shape-reworded]")
+
+
+def _first_difference(a, b):
+    """A short, quotable pointer at where the two strings part company."""
+    n = min(len(a), len(b))
+    i = 0
+    while i < n and a[i] == b[i]:
+        i += 1
+    if i == n and len(a) == len(b):
+        return ""
+    lo = max(0, i - 25)
+    return (f"First difference at char {i}: questionHeader has "
+            f"{a[lo:i + 35]!r}, the header has {b[lo:i + 35]!r}")
+
+
+# --------------------------------------------------------------------------- CLI
+def _main(argv=None):
+    import argparse
+    import collections
+    import json
+    import pathlib
+
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("paths", nargs="+")
+    ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--summary", action="store_true",
+                    help="counts by rule id and by file, no per-finding detail")
+    args = ap.parse_args(argv)
+
+    files = []
+    for p in args.paths:
+        path = pathlib.Path(p)
+        files += (sorted(x for x in path.rglob("*.json") if ".bak" not in x.name)
+                  if path.is_dir() else [path])
+
+    kinds = collections.Counter()
+    per_file = collections.Counter()
+    for f in files:
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:                                   # noqa: BLE001
+            continue
+        if not isinstance(data, dict):
+            continue
+        errors, warnings = [], []
+        check_tutor_shape(data, errors, warnings)
+        for w in warnings:
+            m = re.search(r"\[([a-z-]+)\]$", w)
+            kinds[m.group(1) if m else "?"] += 1
+        per_file[f.name] += len(warnings)
+        if warnings and not args.summary:
+            print(f"\n=== {f.name}")
+            for w in warnings:
+                print(f"  WARN  {w}")
+        elif not warnings and not args.quiet and not args.summary:
+            print(f"ok    {f.name}")
+
+    print(f"\n{len(files)} file(s) checked — {sum(kinds.values())} finding(s) "
+          f"across {sum(1 for v in per_file.values() if v)} file(s).")
+    for k, n in kinds.most_common():
+        print(f"   {n:>5}  {k}")
+    if args.summary:
+        print("\n  worst files:")
+        for name, n in per_file.most_common(15):
+            if n:
+                print(f"   {n:>5}  {name}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

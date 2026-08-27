@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""Tolerance checks for a Format B question -- the gap found on 2026-08-27.
+
+WHY THIS EXISTS
+    BEG 4e 6.3.TB5 came back from Elite with `Tolerance = "0.0005"` on two
+    four-decimal steps. Half of the last decimal place at 4 dp is 0.00005, so
+    the live record accepted an answer rounded to THREE decimals on a question
+    that says "round your answer to four decimal places."
+
+    Nothing caught it. At the time this file was written the bank had:
+
+      * 33 rules in RULES.json, none of which mentioned Tolerance;
+      * one mention of "Tolerance" in validate_format_b.py -- inside a comment;
+      * tech_answers.py, which computes the right number but has no json.load()
+        and no open(): you feed it values by hand, so it never sees a question.
+
+    That is the §8b failure in its worst form -- not a check that matches
+    nothing, but a check nobody ever wrote. These are the parts that ARE
+    derivable from the question file alone.
+
+WHAT IT CANNOT DO
+    It cannot tell whether the table read-off and the technology value diverge,
+    because that needs to know what the question computes. That stays the job of
+    `hawkes-qb-tech-answers` and its `tech_answers.py` engine. What this does is
+    make the ARITHMETIC consequences checkable: a tolerance off the ladder, a
+    distractor inside the accepted band, a stored answer that is the table value
+    instead of the technology value, and a full-precision entry the tool card
+    itself prints that grading would reject.
+
+RULE IDS (for RULES.json / the reviewer checklist)
+    tolerance-missing        ERROR  FR step grades with no Tolerance at all
+    tolerance-too-tight      ERROR  below half a ULP -- rejects a correct rounding
+    tolerance-ladder         WARN   neither half-a-ULP nor the 1-ULP table band
+    tolerance-collision      ERROR  a distractor sits inside the accepted band
+    tolerance-answer-drift   WARN   correct answer's own tolerance != the step's
+    answer-not-technology    ERROR  stored answer != round-half-up(full precision)
+    full-precision-rejected  ERROR  the value a tool card prints would be marked wrong
+"""
+from __future__ import annotations
+
+import math
+import re
+from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
+
+__all__ = ["check_tolerance"]
+
+VAR_REF = re.compile(r"^\\variable\[(\w+)\]\[(\w+)\]$")
+FR_TYPES = ("freeresponse", "fr")
+
+
+# --------------------------------------------------------------------------- utils
+def _num(x):
+    """Parse a cell/answer to float. Accepts U+2212, thin spaces and 1{,}234."""
+    if x is None:
+        return None
+    s = str(x).strip().replace("−", "-").replace(" ", "")
+    s = s.replace("{,}", "").replace(",", "")
+    if not s or s in ("-", "."):
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def _round_half_up(x, dp):
+    """QB displays the answer half-up. Python's default is banker's rounding."""
+    try:
+        return float(Decimal(repr(float(x))).quantize(
+            Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP))
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
+def _col_index(letter):
+    """'A'->0, 'Z'->25, 'AA'->26. Past 26 columns the names go Excel-style."""
+    n = 0
+    for ch in str(letter).upper():
+        if not ("A" <= ch <= "Z"):
+            return None
+        n = n * 26 + (ord(ch) - 64)
+    return n - 1
+
+
+def _decimals(x):
+    s = str(x).strip().replace("−", "-")
+    return len(s.split(".", 1)[1]) if "." in s else 0
+
+
+def _fmt(x, dp):
+    return f"{x:.{dp}f}"
+
+
+def _var_columns(data):
+    """{var name: [[row cells], ...]} for every variable that carries a set."""
+    out = {}
+    for v in data.get("variables", []) or []:
+        if isinstance(v, dict) and v.get("name") and isinstance(v.get("set"), list):
+            out[str(v["name"])] = v["set"]
+    return out
+
+
+def _resolve(value, varsets):
+    """An answer value -> (label, [per-iteration floats]) or (label, None).
+
+    Handles the two shapes that actually grade: a bare \\variable[NAME][COL]
+    reference, and a literal number baked into the answer.
+    """
+    s = str(value or "").strip()
+    m = VAR_REF.match(s)
+    if m:
+        name, col = m.group(1), m.group(2)
+        rows = varsets.get(name)
+        ci = _col_index(col)
+        if rows is None or ci is None or ci >= len(rows[0]):
+            return f"{name}[{col}]", None
+        vals = [_num(r[ci]) for r in rows]
+        return f"{name}[{col}]", (vals if all(v is not None for v in vals) else None)
+    lit = _num(s)
+    if lit is not None:
+        return s, [lit]
+    return s, None
+
+
+def _steps_dp_tol(step):
+    """(dp, tolerance, where_tol_came_from) for one step, or (None, ...)."""
+    md = step.get("metadata") or {}
+    dp = md.get("DecimalAccuracy")
+    tol = md.get("Tolerance")
+    src = "metadata"
+    corrects = [a for a in step.get("answers", []) or []
+                if isinstance(a, dict) and str(a.get("credit")) == "100"]
+    if dp is None:
+        per = [a.get("decimalAccuracy") for a in corrects]
+        dp = next((x for x in per if x is not None), None)
+        src = "answer"
+    if tol is None:
+        per = [a.get("tolerance") for a in corrects]
+        tol = next((x for x in per if x is not None), None)
+        src = "answer"
+    try:
+        dp = int(str(dp).strip()) if dp is not None else None
+    except ValueError:
+        dp = None
+    return dp, tol, src
+
+
+# --------------------------------------------------------------------------- check
+def check_tolerance(data, errors, warnings):
+    varsets = _var_columns(data)
+
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        atype = step.get("answerType") or data.get("answerType") or ""
+        if str(atype).lower() not in FR_TYPES:
+            continue          # an MC step grades by choice, not by tolerance
+
+        answers = [a for a in step.get("answers", []) or [] if isinstance(a, dict)]
+        if not answers:
+            continue
+
+        dp, tol_raw, src = _steps_dp_tol(step)
+        if dp is None:
+            continue          # check_decimal_accuracy() owns the missing-dp case
+        if dp <= 0:
+            # DecimalAccuracy "0" is a SENTINEL, not "round to whole numbers".
+            # 27 steps in the bank carry it alongside tolerances of 0, 0.0001
+            # and 0.5 — three settings that cannot all mean zero decimals. A
+            # first pass reported all 10 of the 0.0001 ones as "tighter than
+            # half of 0.5", which is the check being wrong, not the questions.
+            continue
+
+        half = 0.5 * (10.0 ** -dp)
+        one = 10.0 ** -dp
+        tol = _num(tol_raw)
+
+        # ---------------------------------------------------- the tolerance value
+        if tol_raw is None:
+            errors.append(
+                f"steps[{si}]: FR step grades to {dp} decimal places but no "
+                f"Tolerance is set — the writer default is \"0\", which rejects "
+                f"every answer that is not bit-identical. Set "
+                f'metadata.Tolerance to "{_fmt(half, dp + 1)}" '
+                f"[tolerance-missing]")
+            tol = None
+        elif tol is None:
+            errors.append(
+                f"steps[{si}]: metadata.Tolerance is {tol_raw!r}, which is not a "
+                f"number [tolerance-missing]")
+        elif tol == 0:
+            # WARNING, not an error -- and the reason is written down.
+            # TOLERANCE_DECIMALS.md: the comparison is |a - stored| <= Tolerance
+            # "after both are read at DecimalAccuracy places". So Tolerance "0"
+            # with a CORRECT DecimalAccuracy is an exact match at the precision
+            # the student was told to use, which is defensible. What it has no
+            # room for is the table-vs-technology last-place difference: when a
+            # table read-off lands one unit off the technology value, "0"
+            # rejects half the class. 67 steps carry it, 56 of them in BEG3.
+            warnings.append(
+                f"steps[{si}]: metadata.Tolerance is \"0\" at {dp} decimal "
+                f"places — an exact match with no room for the table-vs-"
+                f"technology last-place difference. Fine if only one route "
+                f"reaches this answer; if a student can get here from the "
+                f'table AND from a calculator, set "{_fmt(one, dp)}" '
+                f"[tolerance-missing]")
+        elif tol < half * 0.999999:
+            errors.append(
+                f"steps[{si}]: Tolerance {tol_raw!r} is tighter than half the "
+                f"last decimal place ({_fmt(half, dp + 1)}) — a student who "
+                f"rounds to {dp} decimals exactly as instructed can be marked "
+                f"wrong [tolerance-too-tight]")
+        elif tol > one * 1.000001:
+            # a tolerance of t accepts anything inside a band 2t wide, which is
+            # the rounding interval of round(-log10(2t)) decimal places
+            asked = int(round(-math.log10(2 * tol)))
+            warnings.append(
+                f"steps[{si}]: Tolerance {tol_raw!r} is looser than one decimal "
+                f"place at {dp} dp ({_fmt(one, dp)}) — it accepts an answer "
+                f"rounded to about {max(asked, 1)} decimals on a question that "
+                f"asks for {dp}. The ladder is \"{_fmt(half, dp + 1)}\" "
+                f"(table and technology agree) or \"{_fmt(one, dp)}\" (they "
+                f"differ by one unit in the last place) [tolerance-ladder]")
+        elif abs(tol - half) > half * 1e-6 and abs(tol - one) > one * 1e-6:
+            warnings.append(
+                f"steps[{si}]: Tolerance {tol_raw!r} is neither half a decimal "
+                f"place (\"{_fmt(half, dp + 1)}\") nor the one-place "
+                f"table-vs-technology band (\"{_fmt(one, dp)}\") "
+                f"[tolerance-ladder]")
+
+        # ------------------------------------------- per-answer drift on a CA
+        for a in answers:
+            if str(a.get("credit")) != "100":
+                continue      # a distractor's own tolerance never grades
+            at = _num(a.get("tolerance"))
+            if at is not None and tol is not None and abs(at - tol) > tol * 1e-6:
+                warnings.append(
+                    f"steps[{si}]: the correct answer {a.get('value')!r} carries "
+                    f"tolerance {a.get('tolerance')!r} but the step says "
+                    f"{tol_raw!r} — QB grades on one of them and a round trip "
+                    f"can swap which [tolerance-answer-drift]")
+
+        if tol is None or tol <= 0:
+            continue
+
+        # -------------------------------------------------------- resolve values
+        resolved = []
+        for a in answers:
+            label, vals = _resolve(a.get("value"), varsets)
+            resolved.append((a, label, vals))
+
+        corrects = [(a, l, v) for a, l, v in resolved
+                    if str(a.get("credit")) == "100" and v]
+        wrongs = [(a, l, v) for a, l, v in resolved
+                  if str(a.get("credit")) != "100" and v]
+
+        # ------------------------------------------------- collision, per iteration
+        for ca, clab, cvals in corrects:
+            for da, dlab, dvals in wrongs:
+                n = min(len(cvals), len(dvals))
+                worst, worst_it = None, None
+                for r in range(n):
+                    gap = abs(cvals[r] - dvals[r])
+                    if worst is None or gap < worst:
+                        worst, worst_it = gap, r + 1
+                if worst is None:
+                    continue
+                if worst <= tol:
+                    errors.append(
+                        f"steps[{si}]: distractor {dlab} is INSIDE the accepted "
+                        f"band of the correct answer {clab} in iteration "
+                        f"{worst_it} (gap {worst:.6g} <= Tolerance {tol:g}) — a "
+                        f"wrong answer scores 100 [tolerance-collision]")
+                elif worst < 2 * tol:
+                    warnings.append(
+                        f"steps[{si}]: Tolerance {tol:g} is more than half the "
+                        f"distance to distractor {dlab} (gap {worst:.6g} in "
+                        f"iteration {worst_it}) — house guardrail is to never "
+                        f"widen past half that distance [tolerance-collision]")
+
+        # ------------------------------- the full-precision twin the tool cards show
+        for ca, clab, cvals in corrects:
+            twin = _find_full_precision_twin(varsets, clab, cvals, dp, one)
+            if not twin:
+                continue
+            tlab, tvals = twin
+            for r, (full, stored) in enumerate(zip(tvals, cvals), start=1):
+                want = _round_half_up(full, dp)
+                if want is not None and abs(want - stored) > 10.0 ** -(dp + 6):
+                    errors.append(
+                        f"steps[{si}]: the stored answer {clab} is "
+                        f"{_fmt(stored, dp)} in iteration {r}, but the "
+                        f"full-precision column {tlab} rounds to "
+                        f"{_fmt(want, dp)} — the table value was stored where "
+                        f"the technology value belongs, so every student who "
+                        f"used a calculator is marked wrong "
+                        f"[answer-not-technology]")
+                    break
+            worst = max(abs(f - s) for f, s in zip(tvals, cvals))
+            if worst > tol * 1.000001:
+                bad = max(range(len(tvals)),
+                          key=lambda i: abs(tvals[i] - cvals[i])) + 1
+                errors.append(
+                    f"steps[{si}]: the full-precision value the technology card "
+                    f"prints ({tlab} = {tvals[bad - 1]}) is {worst:.3g} from the "
+                    f"stored answer in iteration {bad}, outside Tolerance "
+                    f"{tol:g} — a student who types what the tool showed them is "
+                    f"marked wrong [full-precision-rejected]")
+
+
+def _find_full_precision_twin(varsets, clab, cvals, dp, one):
+    """The un-rounded column the tool cards display for this answer, if any.
+
+    Identified positively: same variable, more decimals than the answer, and
+    within one unit in the last place of the stored answer in EVERY iteration.
+    That shape only fits the full-precision twin -- a distractor column sits
+    orders of magnitude further away.
+    """
+    if "[" not in clab:
+        return None
+    name = clab.split("[", 1)[0]
+    rows = varsets.get(name)
+    if not rows or len(rows) != len(cvals):
+        return None
+    want_col = clab.split("[", 1)[1].rstrip("]")
+    ncols = len(rows[0])
+    for ci in range(ncols):
+        vals = [_num(r[ci]) for r in rows]
+        if any(v is None for v in vals):
+            continue
+        letter = _letter(ci)
+        if letter == want_col:
+            continue
+        if max(_decimals(r[ci]) for r in rows) <= dp:
+            continue                      # not a full-precision column
+        if all(abs(v - s) < one for v, s in zip(vals, cvals)):
+            return f"{name}[{letter}]", vals
+    return None
+
+
+def _letter(i):
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+# --------------------------------------------------------------------------- CLI
+def _main(argv=None):
+    import argparse
+    import json
+    import pathlib
+    import sys
+
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("paths", nargs="+", help="question .json file(s) or a directory")
+    ap.add_argument("--quiet", action="store_true",
+                    help="only print files that have a finding")
+    args = ap.parse_args(argv)
+
+    files = []
+    for p in args.paths:
+        path = pathlib.Path(p)
+        if path.is_dir():
+            files += sorted(x for x in path.rglob("*.json")
+                            if ".bak" not in x.name)
+        else:
+            files.append(path)
+
+    n_err = n_warn = n_files = 0
+    for f in files:
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except Exception as exc:                       # noqa: BLE001
+            print(f"SKIP  {f.name}: {exc}")
+            continue
+        if not isinstance(data, dict):
+            continue
+        errors, warnings = [], []
+        check_tolerance(data, errors, warnings)
+        if errors or warnings:
+            n_files += 1
+            print(f"\n=== {f.name}")
+            for w in warnings:
+                print(f"  WARN  {w}")
+            for e in errors:
+                print(f"  ERROR {e}")
+        elif not args.quiet:
+            print(f"ok    {f.name}")
+        n_err += len(errors)
+        n_warn += len(warnings)
+
+    print(f"\n{len(files)} file(s) checked — {n_err} error(s), {n_warn} "
+          f"warning(s) across {n_files} file(s).")
+    return 1 if n_err else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

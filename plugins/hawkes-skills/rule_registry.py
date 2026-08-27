@@ -46,6 +46,13 @@ import re, json, os, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.join(HERE, "skills")
 VALIDATOR = os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/validate_format_b.py")
+# Checks the validator CALLS but does not contain. A rule enforced from an
+# imported module was invisible here and reported "not enforced at all" —
+# which is exactly the false reassurance this registry exists to prevent.
+VALIDATOR_MODULES = [
+    os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/tolerance_check.py"),
+    os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/tutor_shape_check.py"),
+]
 RUBRIC = os.path.join(SKILLS, "qb-question-review/reference/review_rubric.md")
 AUTHOR_DOCS = [
     "hawkes-beg-authoring-rules/SKILL.md",
@@ -56,6 +63,10 @@ AUTHOR_DOCS = [
     "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
     "hawkes-qb-authoring/references/ANATOMY.md",
     "hawkes-qb-method-blocks/SKILL.md",
+    # Tolerance is authored here, not in the two authoring skills. Without this
+    # line all seven tolerance rules reported "not in any authoring doc" while
+    # sitting in the doc that owns them. (2026-08-27.)
+    "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md",
 ]
 
 # Topics we care about tracking end to end. Each is matched against all three
@@ -73,6 +84,16 @@ TOPICS = [
       "step 1 of 1"]),
     ("tutor-header-divider",  "Every tutor field carries exactly ONE Header/Body divider",
      ["header/body divider", "no header/body divider", "divider"]),
+    # --- §1a's SHAPE half. Documented 2026-08-19, unenforced until 2026-08-27:
+    # check_header_field() tests informational completeness and says so in its
+    # own comment, so a setup split into two paragraphs kept every @Expression
+    # reference and passed. 6.3.TB5 shipped that way in all nine tutor fields.
+    ("tutor-shape-verbatim",  "§1a: the setup under the opener is questionHeader COPIED "
+                              "as is — not re-typed, not re-paragraphed",
+     ["tutor-shape-reworded", "tutor-shape-truncated", "tutor-shape-extra"]),
+    ("tutor-shape-break",     "§1a: the opening paraphrase is followed by '<br /><br />', "
+                              "then the setup",
+     ["tutor-shape-no-break"]),
     ("sep-para",              "SEP_PARA (<br /><br />) is a paragraph break, never a divider",
      ["sep_para", "paragraph break"]),
     ("expr-refs-variable-only",
@@ -149,6 +170,31 @@ TOPICS = [
      ["source citation", "<small>"]),
     ("decimal-accuracy",      "Stated rounding matches metadata.DecimalAccuracy",
      ["decimal places", "decimalaccuracy"]),
+    # --- Tolerance. Added 2026-08-27. Until this date the registry tracked 33
+    # rules and NOT ONE of them mentioned Tolerance, so 6.3.TB5's "0.0005" on a
+    # four-decimal step passed the validator, the ratchet and the pre-commit
+    # hook. DecimalAccuracy was checked; the number that actually decides
+    # whether a correct answer scores was not.
+    ("tolerance-missing",     "An FR step that grades to N decimals sets a Tolerance — "
+                              "the writer default \"0\" rejects every correctly rounded answer",
+     ["tolerance-missing"]),
+    ("tolerance-too-tight",   "Tolerance is never below half the last decimal place — "
+                              "below that, a student who rounds as instructed is marked wrong",
+     ["tolerance-too-tight"]),
+    ("tolerance-ladder",      "Tolerance is half a ULP (table and technology agree) or one ULP "
+                              "(they differ in the last place) — nothing else",
+     ["tolerance-ladder"]),
+    ("tolerance-collision",   "The accepted band never reaches a distractor, in ANY iteration",
+     ["tolerance-collision"]),
+    ("tolerance-answer-drift", "A correct answer's own tolerance matches the step's — "
+                               "QB grades on one of them and a round trip can swap which",
+     ["tolerance-answer-drift"]),
+    ("answer-not-technology", "The stored answer is round-half-up(full precision), not the "
+                              "table value — storing the table value fails every calculator user",
+     ["answer-not-technology"]),
+    ("full-precision-rejected", "The un-rounded value a technology card prints is inside the "
+                                "accepted band — the card must not show a rejected answer",
+     ["full-precision-rejected"]),
     ("answer-order-lock",     "Answer order locked when several boxes form one answer",
      ["answer order", "locked"]),
     ("show-prev-step",        "ShowPreviousStepAnswer true when a part reuses an earlier answer",
@@ -165,7 +211,7 @@ def read(path):
 
 def enforced_checks():
     """(severity, message) for every check the validator can emit."""
-    src = read(VALIDATOR)
+    src = "\n".join([read(VALIDATOR)] + [read(p) for p in VALIDATOR_MODULES])
     out = []
     for sev, kind in (("ERROR", "errors"), ("WARN", "warnings")):
         for m in re.finditer(r"%s\.append\((.*?)\)\n" % kind, src, re.S):

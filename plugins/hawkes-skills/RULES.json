@@ -22,7 +22,7 @@
   "statement": "Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
@@ -59,6 +59,32 @@
   ]
  },
  {
+  "id": "tutor-shape-verbatim",
+  "statement": "§1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 3,
+  "reviewer_items": [
+   "15a"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
+ },
+ {
+  "id": "tutor-shape-break",
+  "statement": "§1a: the opening paraphrase is followed by '<br /><br />', then the setup",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "15a"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
+ },
+ {
   "id": "sep-para",
   "statement": "SEP_PARA (<br /><br />) is a paragraph break, never a divider",
   "enforced": "ERROR",
@@ -84,6 +110,7 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
@@ -245,10 +272,10 @@
  },
  {
   "id": "highlight-announce",
-  "statement": "Highlighted lookup cell announced in real text as the LEADING sr-only <thead> row, after the <caption> and before the header row (Elite 6.3.RD1, 2026-08-26). Never in the <caption>, never after </table>.",
+  "statement": "Highlighted lookup cell announced in real text AFTER </table>",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 8,
+  "warn_checks": 9,
   "reviewer_items": [
    "12"
   ],
@@ -312,6 +339,7 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
@@ -357,11 +385,12 @@
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
   "error_checks": 3,
-  "warn_checks": 2,
+  "warn_checks": 5,
   "reviewer_items": [
    "1",
    "7",
    "8",
+   "12",
    "12c",
    "15"
   ],
@@ -407,10 +436,13 @@
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "12e"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md"
   ]
  },
@@ -460,8 +492,8 @@
   "id": "decimal-accuracy",
   "statement": "Stated rounding matches metadata.DecimalAccuracy",
   "enforced": "ERROR",
-  "error_checks": 3,
-  "warn_checks": 1,
+  "error_checks": 4,
+  "warn_checks": 2,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -470,7 +502,97 @@
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-qb-method-blocks/SKILL.md",
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "tolerance-missing",
+  "statement": "An FR step that grades to N decimals sets a Tolerance — the writer default \"0\" rejects every correctly rounded answer",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "16a"
+  ],
+  "documented_in": [
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "tolerance-too-tight",
+  "statement": "Tolerance is never below half the last decimal place — below that, a student who rounds as instructed is marked wrong",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "16a"
+  ],
+  "documented_in": [
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "tolerance-ladder",
+  "statement": "Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 2,
+  "reviewer_items": [
+   "16a"
+  ],
+  "documented_in": [
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "tolerance-collision",
+  "statement": "The accepted band never reaches a distractor, in ANY iteration",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 1,
+  "reviewer_items": [
+   "16b"
+  ],
+  "documented_in": [
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "tolerance-answer-drift",
+  "statement": "A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "answer-not-technology",
+  "statement": "The stored answer is round-half-up(full precision), not the table value — storing the table value fails every calculator user",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "16c"
+  ],
+  "documented_in": [
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "full-precision-rejected",
+  "statement": "The un-rounded value a technology card prints is inside the accepted band — the card must not show a rejected answer",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "reviewer_items": [
+   "16c"
+  ],
+  "documented_in": [
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
   ]
  },
  {

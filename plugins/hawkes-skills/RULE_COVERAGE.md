@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 33 |
+| tracked rules | 42 |
 | **not enforced at all** (manual review only) | **4** |
-| enforced as a WARNING only (never blocks) | 10 |
+| enforced as a WARNING only (never blocks) | 14 |
 | not in any authoring doc | 3 |
 | not on the reviewer checklist | 14 |
-| validator checks total | 50 ERROR / 76 WARN |
-| reviewer checklist items | 87 |
+| validator checks total | 56 ERROR / 88 WARN |
+| reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -29,15 +29,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
-- **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (1 warn checks)
+- **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
+- **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
+- **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (2 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
-- **highlight-announce** — Highlighted lookup cell announced in real text AFTER </table>  (8 warn checks)
+- **highlight-announce** — Highlighted lookup cell announced in real text AFTER </table>  (9 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (1 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
 - **negative-braces** — A negative number is one braced token, {-1.45}  (1 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (2 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
+- **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
+- **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
 - **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (2 warn checks)
 
 ## Full registry
@@ -48,32 +52,41 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-desc-from-data` | NONE | 0/0 | — | 0 |
-| `dotted-names` | WARN | 0/1 | 12c | 5 |
+| `dotted-names` | WARN | 0/1 | 12c | 6 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
-| `highlight-announce` | WARN | 0/8 | 12 | 7 |
+| `highlight-announce` | WARN | 0/9 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
-| `negative-braces` | WARN | 0/1 | — | 3 |
+| `negative-braces` | WARN | 0/1 | 12e | 4 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
 | `source-small` | WARN | 0/2 | — | 3 |
-| `tutor-header-complete` | WARN | 0/1 | — | 1 |
+| `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
+| `tolerance-ladder` | WARN | 0/2 | 16a | 1 |
+| `tutor-header-complete` | WARN | 0/2 | — | 1 |
+| `tutor-shape-break` | WARN | 0/1 | 15a | 1 |
+| `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
 | `units-form` | WARN | 0/2 | 7 | 3 |
+| `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `aria-label-retired` | ERROR | 2/7 | 0, 7, 8 | 5 |
 | `copy-data` | ERROR | 3/1 | 17 | 5 |
-| `decimal-accuracy` | ERROR | 3/1 | — | 7 |
+| `decimal-accuracy` | ERROR | 4/2 | — | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 4 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 4 |
-| `expr-refs-variable-only` | ERROR | 2/5 | 12d | 6 |
+| `expr-refs-variable-only` | ERROR | 2/5 | 12d | 7 |
 | `expression-builder` | ERROR | 4/10 | 18a, 18, 12c | 6 |
+| `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 3/2 | 1, 7, 8, 12c, 15 | 5 |
+| `sronly-twin` | ERROR | 3/5 | 1, 7, 8, 12, 12c, 15 | 5 |
 | `table-caption` | ERROR | 2/4 | 12, 13, 14 | 5 |
 | `table-width` | ERROR | 1/0 | — | 4 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
 | `textbox-size` | ERROR | 3/0 | 12 | 4 |
+| `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
+| `tolerance-missing` | ERROR | 2/1 | 16a | 1 |
+| `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
 | `tutor-header-divider` | ERROR | 3/1 | 9 | 5 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 6 |
 | `var-tag` | ERROR | 2/3 | — | 7 |

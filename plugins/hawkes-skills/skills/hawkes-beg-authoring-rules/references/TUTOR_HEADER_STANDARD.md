@@ -291,3 +291,63 @@ re-scrape never washes it out. Both halves have to change or they come back.
 `validate_format_b.py` now reports this as an **ERROR**. When you hit it, do not
 just blank the field: check whether the header held anything the statement does
 not (a scenario, a figure, a citation) and merge that into the statement first.
+
+---
+
+## §1a is ENFORCED as of 2026-08-27 — `tutor_shape_check.py`
+
+For eight days §1a was documented and unchecked, and the gap was not obvious:
+`check_header_field()` in `validate_format_b.py` *does* look at the Header, so
+it read as covered. What it actually tests is **informational completeness** —
+it collects the `@Expression` / `@Variable` references from the statement and
+asserts each appears somewhere in the Header — and its own comment says so:
+*"the test is informational completeness, not a verbatim copy."*
+
+A setup broken into two paragraphs keeps every reference. So this passed:
+
+```html
+<!-- questionHeader — ONE paragraph -->
+...standard deviation of @Expression[1] calories. Assume that calorie intakes
+follow a normal distribution.
+
+<!-- the tutor Header that shipped, in all NINE fields of BEG 4e 6.3.TB5 -->
+...standard deviation of @Expression[1] calories.<br /><br />Assume that
+calorie intakes follow a normal distribution.
+```
+
+Elite found it by reading. `tutor_shape_check.py` now compares the setup against
+`questionHeader` on every multi-step question:
+
+| Rule id | Meaning |
+|---|---|
+| `tutor-shape-no-break` | the opener is not followed by `<br /><br />` |
+| `tutor-shape-reworded` | the setup is neither `questionHeader` nor a sub/superset of it |
+| `tutor-shape-extra` | the setup is `questionHeader` **plus** more — usually the ask, repeated |
+| `tutor-shape-truncated` | the setup drops part of the scenario the student can no longer see |
+
+All **WARN**. 71 BEG4 files break §1a today; shipping this as an ERROR would
+fail the gate on all of them, and a gate that fails everything gets switched
+off. `ratchet.py` is what stops the count growing meanwhile.
+
+### Two things that make or break this check
+
+**The comparison must keep the paragraph structure.** The first version
+normalised `<br />` to a space — which made `calories.<br /><br />Assume` and
+`calories. Assume` identical, so it would have reported 6.3.TB5 clean. A check
+that cannot see the defect that motivated it is worse than none (§8b).
+`normalise()` collapses each break run to a `|` token instead.
+
+**The apparatus must be stripped first.** `questionHeader` legitimately carries
+the Copy Data button (§4), the `Source:` line (§8) and the rounding instruction
+(§1 rule 6) — all of which a tutor field is *required* to drop. Comparing
+without stripping them reported **717** violations where the true count is
+**470**: 247 questions obeying three other rules correctly. `check_header_field`
+had already been bitten by exactly this on 6.3.TB5 and 6.4.RD1/RD2; the note is
+in its source.
+
+### Scope
+
+Multi-step questions only. §1a names `questionHeader` as the source, and that
+field exists only on a multi-step question (§1c bans it on a single step). For a
+single step the setup is `questionStatement` *"minus its final asking
+sentence"* — a judgement call no regex should make, so it stays with review.

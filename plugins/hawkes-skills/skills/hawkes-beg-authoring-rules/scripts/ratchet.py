@@ -94,6 +94,13 @@ def main():
     ap.add_argument("--baseline", default=DEFAULT_BASELINE)
     ap.add_argument("--update", action="store_true",
                     help="bank the current state (only lowers recorded debt)")
+    ap.add_argument("--rebaseline", action="store_true",
+                    help="bank the current state EXACTLY, raising figures where "
+                         "they grew. Only legitimate when a NEW CHECK shipped "
+                         "and the extra findings are its output, not a "
+                         "regression. Requires --reason.")
+    ap.add_argument("--reason", default="",
+                    help="why a --rebaseline is justified; printed and required")
     args = ap.parse_args()
 
     base = {}
@@ -150,6 +157,38 @@ def main():
         print(f"\nNEW FILES must be clean (not in the baseline):")
         for n, c in new_dirty:
             print(f"  {n:38} {dict(c)}")
+
+    # A NEW CHECK is the one thing --update cannot express. It banks
+    # `min(new, recorded)`, so a file already in the baseline keeps its old,
+    # lower figure and fails forever against findings that did not exist when
+    # the figure was banked. Without this flag, shipping any new WARN means
+    # either fixing the whole back catalogue first or leaving the gate broken
+    # for everyone -- and a gate that fails everything gets switched off.
+    # Deliberately separate from --update, loudly named, and it demands a reason.
+    if args.rebaseline:
+        if not args.reason.strip():
+            print("\n--rebaseline requires --reason \"<why this is not a "
+                  "regression>\". Refusing to raise recorded debt silently.")
+            return 2
+        merged = dict(base)
+        raised = []
+        for name, counts in current.items():
+            was = base.get(name, {})
+            for k, v in counts.items():
+                if v > was.get(k, 0):
+                    raised.append((name, k, was.get(k, 0), v))
+            merged[name] = dict(counts)
+        json.dump(merged, open(args.baseline, "w", encoding="utf-8"),
+                  indent=1, sort_keys=True)
+        print(f"\nREBASELINED: {args.baseline}")
+        print(f"  reason: {args.reason}")
+        print(f"  {len(current)} scanned, {len(merged)} recorded, "
+              f"{len(raised)} figure(s) RAISED")
+        for n, c, a, b in raised[:15]:
+            print(f"    {n:38} {c:20} {a} -> {b}")
+        if len(raised) > 15:
+            print(f"    ... and {len(raised) - 15} more")
+        return 0
 
     if args.update:
         # Start from the EXISTING baseline and update only what we just scanned.
