@@ -1091,6 +1091,56 @@ treatment (a text description adjacent to the video, since `alt` does not apply)
 and still shows the pre-standard markup; treat it as a layout reference only,
 not an accessibility reference, until it is regenerated.
 
+## Two things that bit every OT file in chapters 2-6 (BINDING, 2026-08-27)
+
+Both were found by the Beginning Statistics 4E accessibility review and fixed
+across 91 files. Build them in; do not wait for a review to catch them again.
+
+### 1. En-dash class intervals need a spoken twin
+
+A frequency table's class column is written `1.0&ndash;2.9`. A screen reader says
+**"1.0 minus 2.9"**. In a statistics table that is not a harmless mis-read — it
+turns a class interval into a subtraction, which is a different quantity.
+
+```html
+<td><span aria-hidden="true">1.0&ndash;2.9</span><span class="sr-only">1.0 to 2.9</span></td>
+```
+
+Same rule for any numeric range in prose. It does NOT apply to a hyphen inside a
+command a student types — `=COUNTIF(A1:A135,"<=21.1")`, `names.arg = c("1.0-2.9", ...)`,
+the tab-separated Raw data block. Those must stay literal ASCII: a typographic
+minus there breaks the paste or the formula. Keep command text inside
+`<span class="kbd">` / `<span class="mono">` so the distinction is visible in the
+markup, and so a checker can tell them apart.
+
+### 2. Name the Desmos video with the caption it already has
+
+Every tool panel carries a `<span class="cap">`. Giving the `<video>` its own
+`aria-label` as well means a reader hears the same words twice — once as the
+element's name, once as caption text on the way down the panel.
+
+```html
+<video ... aria-labelledby="desmos-cap"></video>
+<span class="cap" id="desmos-cap">Desmos live session &middot; click to enlarge</span>
+```
+
+`aria-label` on a media element is not wrong in itself; the duplication is.
+
+### Verify with the repo audit, not by eye
+
+`python tools/a11y/audit_a11y.py <file-or-dir>` exits 1 on any ERR, so it gates
+a build. It carries the rules above plus the WCAG criteria they assume. Chapters
+2-6 sit at 0 ERR as of 2026-08-27.
+
+### While you are in the stylesheet
+
+- **Nothing below 12px.** The tool-bar label, the screenshot caption and the
+  Sources / Raw data disclosures were all at 11–11.5px. 12.5px is the house size.
+- **`min-height`, never `height`** on `#hw-otech` — see the frame section above.
+- **The scoped `.sr-only` rule must be present.** 20 chapter-4 files hid their
+  screen-reader heading with an inline `clip` style and defined no class, so the
+  next plain `sr-only` span added to them would have rendered visibly.
+
 ## Colour contrast (BINDING, 2026-08-13)
 
 Caption text under every screenshot uses `#6d7681`. The old `#8a96a3` was

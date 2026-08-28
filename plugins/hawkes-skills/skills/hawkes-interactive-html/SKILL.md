@@ -192,6 +192,20 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 - `python scripts/check_contrast.py file.html` → `all clear`.
 - `grep -n "aria-label" file.html` → only interactive controls. Any hit on a `<math>`, `<span>`, `<code>`, `<canvas>` or `<svg>` is a sec 0 violation.
 - `grep -n "sr-only" file.html` → the CSS rule is present, not just the spans.
+- **Gate on the audit.** `python tools/a11y/audit_a11y.py <file-or-dir>` exits 1
+  on any ERR, so it can fail a build. It is the ONE audit in the repo -- do not
+  add a second one beside it. Chapters 2-6 are at 0 ERR as of 2026-08-27; keep
+  them there.
+- **Then the four jsdom suites** in `tools/a11y/`: `ti_keyboard_test.js` (dialog
+  focus and containment), `cyu_keyboard_test.js` (arrows move, Enter commits),
+  `newvals_announce_test.js` (the regenerate control announces),
+  `canvas_runtime_test.js` (figures named in the rendered DOM). Each was written
+  against a real defect and fails on the pre-fix files, so a pass means
+  something. Run one against a known-bad file before trusting a green result.
+- **Check the RENDERED DOM, not the source, for anything a script sets up.** Two
+  findings in Aug 2026 were phantom: canvases that look unnamed in the HTML are
+  converted on `DOMContentLoaded`, and a figure's `<title>` is built in JS. Both
+  were "fixed" before anyone loaded the page.
 - Extract the script and `node --check` it after any a11y edit — the canvas rewiring is the step most likely to break syntax. It flags any pair under its floor, any retired grey, and warns when a colour passes on white but would fail on the page bg `#eef0ea`. It cannot judge text sitting on a screenshot or tell decorative from meaningful, so eyeball the built widget too.
 
 ## Embed frame — NOT a hard constraint any more (corrected Aug 2026)
@@ -445,7 +459,7 @@ Use these for secondary text. Every one clears 4.5:1 on `#fff`; `#676c73` is the
 
 Two colours are never repainted to a family colour: **CYU correct/incorrect feedback** (green/red — they mean right and wrong) and **technology vendor swatches** on Other Technologies cards (Excel green, Hawkes red, Desmos blue — they identify the tool).
 
-## ACCESSIBILITY — the six things a widget must ship (BINDING)
+## ACCESSIBILITY — the eight things a widget must ship (BINDING)
 
 Full rules: `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
 These six are the ones a self-contained interactive gets wrong most often.
@@ -507,6 +521,57 @@ MC widgets do the same with the scenario and the current part's prompt
 description living in the document, not an ARIA attribute carrying content:
 `aria-describedby="instr"` on the `<input>`, or on the `role="radiogroup"` in an MC
 widget.
+
+**7. Arrow keys MOVE; Enter or Space COMMITS.** In a CYU the choice list is a
+radiogroup, and the plain ARIA radio pattern selects on arrow. Do NOT use it
+here: selecting reveals the answer, so a student arrowing through the options to
+read them gets graded on whichever one they passed over. Use the APG variant for
+a radiogroup whose selection carries a consequence — focus moves, the roving tab
+stop follows, and Space/Enter selects.
+
+```js
+d.addEventListener("keydown", function (e) {
+  var k = e.key, n = choices.length, j;
+  if (k === " " || k === "Enter") { e.preventDefault(); pick(i); return; }   // commit
+  if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % n;
+  else if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + n) % n;
+  else return;
+  e.preventDefault();
+  for (var q = 0; q < elChoices.children.length; q++) {                      // move only
+    elChoices.children[q].setAttribute("tabindex", q === j ? "0" : "-1");
+  }
+  elChoices.children[j].focus();
+});
+```
+
+*History (Aug 2026): 31 widgets across chapters 2–6 shipped the selecting form.
+It is the defect the reviewer logged as systematic issue 19.*
+
+**8. A dialog takes focus, gives it back, and marks the rest INERT.** The
+Technology Instructions partial does all three — if you paste it unmodified you
+inherit them. Opening without moving focus leaves a reader on the question
+behind the overlay with no way to reach Close; closing without restoring drops
+them at the top of the widget.
+
+`aria-modal="true"` only *promises* the background is unreachable; nothing
+enforces it. **`inert` on the card is what enforces it** — it removes the
+background from the tab order and the accessibility tree, and unlike a Tab trap
+it also stops the mouse and the screen-reader virtual cursor and keeps holding
+once focus is inside the Function Finder iframe (whose keydown events fire in
+another document, where a trap cannot see them).
+
+```js
+function open(){ lastFocus = document.activeElement;
+  ov.hidden = false;
+  if (card) { card.inert = true; }
+  document.getElementById('ti-close').focus(); }
+function close(){ ov.hidden = true;
+  if (card) { card.inert = false; }
+  if (lastFocus) { lastFocus.focus(); } }
+```
+
+Put the overlay on the widget root, not inside `.card`, or `inert` hides the
+dialog along with everything else.
 
 ## QR code
 
