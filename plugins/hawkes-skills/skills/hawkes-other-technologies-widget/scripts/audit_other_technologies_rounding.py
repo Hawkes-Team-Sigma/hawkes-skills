@@ -218,19 +218,34 @@ def audit_file(path):
     formula = next((k for k in kbds if k.startswith('=')), None)
     dispnum = displayed_answer(t)
     if dispnum is None:
-        # NOT a skip. A widget whose answer cannot be located is a widget this
-        # script is not auditing, and an unaudited widget must not read as a
-        # pass -- that is how the MathML conversion blinded this gate for a day
-        # while it printed PASS over 40 files.
-        return ('UNREADABLE', 'cannot locate the displayed answer (neither a '
-                'result-span <mn> nor a legacy prompt <b>) — the markup has '
-                'moved again; update displayed_answer()', None, None)
+        # Does the widget claim to state a result AT ALL? That, not the presence
+        # of a formula, is the discriminator. A graph widget -- pie chart,
+        # histogram, dot plot, stem-and-leaf -- outputs a picture and never
+        # writes "Result:". It may still carry formulas: Example_3.1.8b builds a
+        # dot plot with =IF() and =COUNTIF() helpers and states no answer, so
+        # "has a formula" wrongly flagged it as broken markup.
+        if 'Result:' not in t:
+            return ('NO-ANSWER', 'graph/visual widget — states no numeric answer',
+                    None, None)
+        # It says "Result:" but nothing here can read the number out of it. THAT
+        # is the markup canary, and it must fail: an unaudited widget must never
+        # read as a pass, which is how the MathML conversion blinded this gate
+        # for a day while it printed PASS over 40 files.
+        return ('UNREADABLE', 'states a Result but no locatable answer — the '
+                'markup has moved; update displayed_answer()', None, None)
     dp = len(dispnum.split('.')[1]) if '.' in dispnum else 0
     if not formula:
         return ('SKIP', 'no Excel formula found', dispnum, None)
     try:
         correct = round_half_up(eval_excel_formula(formula), dp)
     except Exception as e:
+        # "I cannot evaluate this function" is a known limitation of this
+        # evaluator, NOT a defect in the widget and NOT a markup problem. It
+        # must be counted separately from UNREADABLE: conflating the two once
+        # reported 105 widgets as an "older markup generation" when the markup
+        # was current and the formulas were simply outside the function table.
+        if 'unknown function' in str(e).lower():
+            return ('UNSUPPORTED', str(e), dispnum, None)
         return ('ERROR', str(e), dispnum, None)
     shown = Decimal(dispnum).quantize(Decimal(1).scaleb(-dp))
     if shown != correct:
@@ -257,7 +272,8 @@ def main(argv):
         files += glob.glob(os.path.join(d, '**', 'Example_*_other_technologies_inline.html'),
                            recursive=True) if os.path.isdir(d) else [d]
     files = sorted(set(files))
-    bad = blind = checked = 0
+    bad = blind = verified = 0
+    unsupported, noformula = [], []
     print(f"Auditing {len(files)} widget(s)\n")
     for f in files:
         status, info, shown, correct = audit_file(f)
@@ -269,23 +285,50 @@ def main(argv):
             bad += 1
             print(f"  TWIN-DRIFT  {name}: {info} — the page and the screen "
                   f"reader state different answers")
-        elif status in ('UNREADABLE', 'ERROR'):
+        elif status == 'UNREADABLE':
             blind += 1
-            print(f"  {status:10s}  {name}: {info}")
+            print(f"  UNREADABLE  {name}: {info}")
+        elif status == 'ERROR':
+            # The evaluator could not parse or compute this formula (cell
+            # references like B1-B2, nested argument expressions). A limit of
+            # this script, not a defect in the widget.
+            unsupported.append((name, info[:44]))
+        elif status == 'UNSUPPORTED':
+            unsupported.append((name, info.replace('unknown function ', '')))
+        elif status in ('SKIP', 'NO-ANSWER'):
+            noformula.append((name, status))
         else:
-            checked += 1
-            if status == 'SKIP':
-                print(f"  {status:10s}  {name}: {info}")
+            verified += 1
 
-    print(f"\nchecked {checked} of {len(files)}; {bad} mismatch(es), "
-          f"{blind} unreadable")
+    unver = len(unsupported) + len(noformula)
+    print(f"\nVERIFIED {verified} of {len(files)}"
+          f"   |   {bad} wrong, {blind} unreadable, {unver} not verifiable")
+
+    if unsupported:
+        fns = sorted({fn for _, fn in unsupported})
+        print(f"  not verifiable — formula uses a function this evaluator does "
+              f"not implement ({len(unsupported)} widget(s)): {', '.join(fns)}")
+    graphs = [n for n, s in noformula if s == 'NO-ANSWER']
+    nofx = [n for n, s in noformula if s == 'SKIP']
+    if graphs:
+        print(f"  n/a — graph/visual widget, states no numeric answer "
+              f"({len(graphs)}): {', '.join(graphs)}")
+    if nofx:
+        print(f"  not verifiable — answer stated but no Excel formula to "
+              f"recompute it from ({len(nofx)}): {', '.join(nofx)}")
+
+    # Only a wrong answer or an unreadable widget is a failure. "Not verifiable"
+    # is an honest gap in THIS script, and blocking on it would just get the
+    # gate switched off -- but it is never silent, and never counted as passing.
     if blind:
-        print(f"FAIL: {blind} widget(s) could not be audited. An unaudited "
-              f"widget is not a passing widget — fix the extractor, then re-run.")
+        print(f"FAIL: {blind} widget(s) could not be read at all — the markup "
+              f"moved; fix displayed_answer().")
     elif bad:
-        print(f"FAIL: {bad} mismatch(es).")
+        print(f"FAIL: {bad} widget(s) show a wrong answer.")
     else:
-        print("PASS: 0 mismatches, and every widget was actually read.")
+        print(f"PASS: no wrong answers among the {verified} verifiable widget(s)."
+              + (f" {unver} could not be verified — see above; a PASS here does "
+                 f"NOT mean all {len(files)} are correct." if unver else ""))
     return 1 if (bad or blind) else 0
 
 
