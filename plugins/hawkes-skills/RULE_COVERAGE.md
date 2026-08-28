@@ -5,11 +5,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | | count |
 |---|---|
 | tracked rules | 42 |
-| **not enforced at all** (manual review only) | **4** |
+| **not enforced at all** (manual review only) | **3** |
 | enforced as a WARNING only (never blocks) | 14 |
 | not in any authoring doc | 3 |
 | not on the reviewer checklist | 14 |
-| validator checks total | 56 ERROR / 88 WARN |
+| validator checks total | 59 ERROR / 89 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -23,9 +23,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **ee-redirect-separator** — A per-answer EE separates its closer with SEP_PARA (<br /><br />), never the Header/Body divider — the writer turns the FIRST <br />\n<br />\n into the divider, which would promote the diagnosis into a Header. NO CHECK YET: adding one needs a bank-wide ratchet re-bank first  
   documented in: **nowhere**  
   reviewer: **not checked**
-- **answer-order-lock** — Answer order locked when several boxes form one answer  
-  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-qb-authoring/SKILL.md, hawkes-qb-authoring/references/ANATOMY.md  
-  reviewer: 13
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
@@ -48,7 +45,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
-| `answer-order-lock` | NONE | 0/0 | 13 | 3 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-desc-from-data` | NONE | 0/0 | — | 0 |
@@ -67,6 +63,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
 | `units-form` | WARN | 0/2 | 7 | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
+| `answer-order-lock` | ERROR | 3/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/7 | 0, 7, 8 | 5 |
 | `copy-data` | ERROR | 3/1 | 17 | 5 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |

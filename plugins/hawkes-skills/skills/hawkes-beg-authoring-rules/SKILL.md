@@ -898,6 +898,13 @@ None of them errored. A silent revert is the failure mode of this pipeline, so:
   (`frPattern: "multipleTextBoxes"` + `textBoxes[]`) and **verify the lock in QB
   after saving**. Unlocked multi-box answers let a student swap the values
   between boxes and still score.
+  `validate_format_b.py` enforces the authorable half as a hard **ERROR**:
+  `multipleTextBoxes` with no `textBoxes[]` (the separate-top-level-answers
+  shape), and any hand-written `AnswerOrder` / `AllAnswersAreLocked` /
+  `OrderLocked`. It cannot check the derived half — the two fields the edit
+  screen and the preview read live in QB, not the writer input — so **reviewer
+  item 13 still stands**: read Answer Order off the Free Response Answers panel
+  after a hard refresh.
 - **Multiple answer boxes are spaced by the SUFFIX of the box before them** —
   `"suffix": "&nbsp;&nbsp;"` on every box except the last, so they do not sit
   flush. It is a per-`textBox` field, not step metadata.

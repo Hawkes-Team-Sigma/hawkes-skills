@@ -604,6 +604,81 @@ def check_textbox_size(data, errors):
                           f"dropdown value (Auto/{'/'.join(TEXTBOX_SIZES)})")
 
 
+ORDER_FIELDS = ("AnswerOrder", "AllAnswersAreLocked", "OrderLocked")
+
+
+def _iter_steps(data):
+    """(label, step) for every step and SBS sub-step in the question."""
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        yield f"steps[{si}]", step
+        for bi, sub in enumerate(step.get("stepByStep", []) or []):
+            if isinstance(sub, dict):
+                yield f"steps[{si}].stepByStep[{bi}]", sub
+
+
+def check_answer_order_lock(data, errors, warnings):
+    """Multi-box answers: the boxes must not be independently swappable.
+
+    ANATOMY #11 (3.1.RD1 review, Aug 2026). When several boxes together form ONE
+    answer (mean AND median, lower AND upper), a student who swaps them must not
+    score. The house shape is ONE answer carrying a `textBoxes[]` array -- the
+    writer then emits N FreeResponseAnswers x M TextBoxes and derives
+    `AllAnswersAreLocked` / `OrderLocked`. Separate top-level answers, one per
+    quantity, are independently swappable and DO score on a swap.
+
+    Only the authorable half is checkable here. The lock itself is DERIVED by the
+    writer and the edit screen and the preview read two different fields, so the
+    final proof stays reviewer item 13: read Answer Order off the Free Response
+    Answers panel after a HARD REFRESH. See SKILL.md 'Order lock is DERIVED'.
+    """
+    for label, step in _iter_steps(data):
+        answers = [a for a in (step.get("answers") or []) if isinstance(a, dict)]
+
+        # (a) the shape the writer's lock branch actually fires on
+        if step.get("frPattern") == "multipleTextBoxes" and \
+                not any("textBoxes" in a for a in answers):
+            errors.append(
+                f"{label}: frPattern 'multipleTextBoxes' but no answer carries a "
+                f"textBoxes[] array — the boxes are separate top-level answers, "
+                f"so the answer order is NOT locked and a student who swaps the "
+                f"values still scores. Author ONE answer with textBoxes[] "
+                f"(ANATOMY #11)")
+
+        # (b) the lock is derived, never authored -- a guessed value risks a 400
+        for ai, ans in enumerate(answers):
+            for field in ORDER_FIELDS:
+                if field in ans:
+                    errors.append(
+                        f"{label}.answers[{ai}]: {field} hand-written into the "
+                        f"writer input — the answer order lock is DERIVED by the "
+                        f"writer from textBoxes[]; no observed value exists in "
+                        f"the bank and a guess risks a 400. Remove it and verify "
+                        f"the lock in QB after saving")
+        for field in ORDER_FIELDS:
+            if field in step or field in (step.get("metadata") or {}):
+                errors.append(
+                    f"{label}: {field} hand-written into the writer input — the "
+                    f"answer order lock is DERIVED, not authored. Remove it and "
+                    f"verify in QB after saving")
+
+        # (c) boxes render flush unless every box but the last is spaced
+        for ai, ans in enumerate(answers):
+            boxes = ans.get("textBoxes")
+            if not isinstance(boxes, list) or len(boxes) < 2:
+                continue
+            for bi, box in enumerate(boxes[:-1]):
+                if not isinstance(box, dict):
+                    continue
+                if "&nbsp;&nbsp;" not in (box.get("suffix") or ""):
+                    warnings.append(
+                        f"{label}.answers[{ai}].textBoxes[{bi}]: locked multi-box "
+                        f"answer whose non-final box has no '&nbsp;&nbsp;' suffix "
+                        f"— the boxes render flush against each other "
+                        f"(ANATOMY #11)")
+
+
 # "Round your answer to two decimal places, if necessary." -> 2
 ROUND_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
                "seven": 7, "eight": 8, "nine": 9, "ten": 10}
@@ -2510,6 +2585,7 @@ def main():
             errors.append(f"missing required field: {field}")
 
     check_textbox_size(data, errors)
+    check_answer_order_lock(data, errors, warnings)
     check_decimal_accuracy(data, errors)
     check_tolerance(data, errors, warnings)
 

@@ -1,6 +1,6 @@
 {
  "answer-not-technology": "ERROR",
- "answer-order-lock": "NONE",
+ "answer-order-lock": "ERROR",
  "aria-label-retired": "ERROR",
  "citation-label-plain": "NONE",
  "copy-data": "ERROR",
