@@ -637,6 +637,101 @@ fixed.
 rewrites each Finder's `EXAMPLES` manifest and `WIDGETS` map and preserves the
 shell/UI, so the listener lives safely in the Finder HTML and survives a rebuild.
 
+### A frame 5px short is a MOBILE bug, not a rounding error (Aug 2026)
+
+The clamping fix above lands the widget at very nearly the right height, and
+"very nearly" is not good enough. **The frame must be at least as tall as the
+widget's DOCUMENT, or touch scrolling dies on iOS.**
+
+The mechanism, because the symptom does not look like a sizing problem at all:
+if the frame is even a few px short, the iframe's own document has a small
+scroll range. A touch that lands on the widget goes to THAT document first. It
+consumes the swipe, scrolls its ~5px, hits its end — and the momentum does
+**not** chain out to `.embody`. The student swipes again, gets another 5px of
+nothing, and reports the widget as "stuck" or "fixed in place". Reported by the
+author as *"I have to keep trying to scroll down."*
+
+Measured on the deployed 2.3 widgets, all eight tool panels, both test widths:
+
+| | frame set to | document needs | short by |
+|---|---|---|---|
+| Excel | 818 | 823 | 5px |
+| Minitab | 1053 | 1058 | 5px |
+| Desmos | 603 | 609 | 6px |
+
+Two causes stacking, and BOTH must be fixed:
+
+1. **The posted height measures the wrong thing.** The widget posts
+   `root.getBoundingClientRect().height + 12` — the ROOT element, while the
+   DOCUMENT runs 4-6px taller. The `message` listener then overwrites
+   `flowFrame()`'s correct document measurement with the smaller posted value,
+   so the load-time fix is undone a moment later by the resize handler.
+2. **`#eframe` is `box-sizing:border-box` with a 1px border.** Setting
+   `height:820px` yields an 818px content box, eating 2px of any cushion.
+
+**The fix is a convergence loop, not a bigger constant.** A fixed `+N` is
+another guess of the kind this section keeps retiring:
+
+```js
+var FRAME_CUSHION=24;
+function fitFrame(){
+  var f=$('eframe'); if(!f) return;
+  var d; try{ d=f.contentDocument; }catch(e){ return; }
+  if(!d||!d.documentElement) return;
+  for(var i=0;i<4;i++){
+    var over=d.documentElement.scrollHeight-f.clientHeight;
+    if(over<=0) break;
+    f.style.height=(f.offsetHeight+over+FRAME_CUSHION)+'px';
+  }
+}
+```
+
+Call it at the end of `applyFrameHeight()`, so EVERY path (load, posted height,
+resize, orientation) converges. It only grows, and only while overflow exists,
+so a widget whose `html/body` is `height:100%` measures zero overflow and
+nothing happens — no runaway. The loop guard caps a pathological case at 4.
+
+**Also observe the frame, not just `load`.** Images and web fonts land after
+`load`, and a CYU Technology Instructions popup grows its panel later still;
+measuring once leaves those short again, which is the same bug back. A
+`ResizeObserver` on the iframe's `documentElement` calling `fitFrame()` covers
+it. Re-observe on every `load` and disconnect the previous one.
+
+**Applies to all THREE finders** — Other Technologies, Check Your Understanding,
+and Interactives carry identical height code, so patch all three. The patch sits
+after the `WIDGETS` map, so `build_finders.py` preserves it.
+
+**Verifying: `residualScroll` must be 0, and re-running must not grow.** The
+check that matters is `documentElement.scrollHeight - iframeWindow.innerHeight`
+per panel — 0 on every one — plus calling `fitFrame()` three more times and
+confirming the height does not change. A frame that keeps growing on repeat is
+the `height:100%` feedback loop, and the "only while overflow exists" guard is
+what prevents it.
+
+**A desktop browser CANNOT reproduce this**, at any emulated width. A mouse
+wheel over an iframe DOES chain to the parent scroller; touch does not. Device
+emulation gets the layout right and the input model wrong, so the frame maths is
+the thing to verify programmatically — the final confirmation has to be a real
+phone.
+
+### The full-screen sheet on a short panel is CORRECT — do not "fix" it
+
+Checked and retracted, Aug 2026. `.embox` was reported as locked to the viewport
+because `getComputedStyle` returned `height: 932px` on a 932px screen. It is not
+locked: `height:auto; max-height:100dvh` is working, and `getComputedStyle`
+returns the USED height, so a panel whose content genuinely exceeds the screen
+reports exactly the viewport height and looks identical to a lock.
+
+Measured across all eight panels at 430x932: grey below the frame was **0px on
+every panel that fits**, and the sheet reached full height only on the three
+that genuinely overflow (Minitab, Rguroo, Hawkes). The sheet hugs the frame
+exactly — `sheet = emhead + frame + 16` to the pixel.
+
+The lesson is the one already written above under NO CLAIM WITHOUT A VERIFIED
+SOURCE, in a new costume: **a computed value read in one state was promoted into
+a property of the CSS.** Before reporting that a rule is being overridden, read
+it in the state where the rule would actually be visible — here, a SHORT panel.
+
 **The script line lives in every chapter's builder.** `build_ch03/5/6/7_otech.py` carry
 their own inline `script='''...'''` block and each needs the line. `build_ch5_1` delegates
 to ch03, and `build_ch04/08/09` lift the script out of `build_ch7_otech.py` at build time

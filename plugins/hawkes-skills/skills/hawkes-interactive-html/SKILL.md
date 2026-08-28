@@ -394,6 +394,21 @@ CYU widgets post a *larger* height when their Technology Instructions popup open
 and the natural height when it closes, so the frame must be free to shrink as well
 as grow. Don't clamp it with a `min-height` in CSS.
 
+**Being unclamped is not enough — the frame must clear the widget's DOCUMENT, not
+its root.** Interactives and CYU flow, but they are sized from the height the
+widget posts (`root + 12`), and the document runs several px taller than the root;
+`#eframe` is `box-sizing:border-box` with a 1px border, which eats 2 more. A frame
+even 5px short leaves the iframe's own document a small scroll range, and on iOS
+the touch goes to that document, moves 5px, hits its end, and never chains out to
+`.embody` — the student swipes over and over and the panel barely moves. Measured
+Aug 2026: all eight OT panels sat 5-6px short; CYU and Interactives share the
+identical Finder height code, so patch all three. The fix is a convergence loop
+(`fitFrame()`) plus a `ResizeObserver`, because a CYU popup and late-decoding
+images both change the height after `load` — full code and the verification
+procedure in `hawkes-other-technologies-widget`, "A frame 5px short is a MOBILE
+bug". A desktop browser cannot reproduce it at any width: a mouse wheel over an
+iframe chains to the parent, touch does not.
+
 ### Never put `about:blank` in `srcdoc`
 
 All three Finders shipped this in `closeEx`:
