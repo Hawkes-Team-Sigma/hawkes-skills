@@ -438,8 +438,16 @@ The two headlines:
   Tables and TI-83/84); phone width when opened from a printed **QR code**. **Learn
   governs the real width, not GT** — GT is the authoring tool, Learn is where students
   read it, and the Learn column itself moves with viewport width.
-- Outer `#hw-otech`: `max-width:740px; height:480px; display:flex; flex-direction:column;
-  overflow:hidden`. **740 is the standard width and it IS the target** (corrected Aug
+- Outer `#hw-otech`: `max-width:740px; min-height:480px; display:flex; flex-direction:column;
+  overflow:hidden`. **`min-height`, not `height` (corrected 2026-08-27).** The author
+  confirms the embed frame is flexible, so a fixed `height` is a defect rather than a
+  constraint to design around: it cannot grow, so enlarged type, a long Minitab panel or
+  browser zoom clips instead of expanding. This was the rule that pushed the tool-bar
+  label and screenshot caption down to 11px, below the 12px floor, in all 60 Ch 3/5/6
+  files. **Consequence to know:** with `min-height` the widget grows instead of scrolling
+  `.panels` internally. That is the intended behaviour on a flexible frame; if a
+  particular embed is ever pinned to a fixed Dimensions height again, that one will need
+  the height raised to match. **740 is the standard width and it IS the target** (corrected Aug
   2026; this line used to read "a CEILING, never a target"). The widget is a block
   element, so it fills whatever its container grants and never overflows. Do not set a
   fixed `width`.

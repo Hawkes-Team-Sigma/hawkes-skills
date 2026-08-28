@@ -73,9 +73,26 @@
   btn.type='button'; btn.className='ti-btn';
   btn.innerHTML='<span class="ti-ic">&#128295;</span>Technology Instructions';
   if(hdr){ hdr.classList.add('ti-flex'); hdr.appendChild(btn); }
-  function open(){ if(!frame.getAttribute('src')) frame.setAttribute('src', FINDER+'?'+QUERY+'&compact=1');
-    ov.hidden=false; document.addEventListener('keydown', onKey); }
-  function close(){ ov.hidden=true; document.removeEventListener('keydown', onKey); }
+  // A dialog that opens without taking focus leaves a screen-reader student
+  // reading the question behind it, with no way to reach the Close button;
+  // closing without giving focus back drops them at the top of the widget.
+  /* aria-modal only PROMISES the rest of the widget is out of reach; nothing
+     enforces it, so Tab still walks out of the dialog and into the question
+     behind it. `inert` on the card is what actually removes it from the tab
+     order AND the accessibility tree -- and unlike a Tab trap it also stops the
+     mouse and the screen-reader virtual cursor, and needs no key handling, so
+     it holds even once focus is inside the Finder iframe. The overlay is moved
+     onto the widget root above, not into .card, so it stays reachable. */
+  var card = root.querySelector('.card');
+  var lastFocus = null;
+  function open(){ lastFocus = document.activeElement;
+    if(!frame.getAttribute('src')) frame.setAttribute('src', FINDER+'?'+QUERY+'&compact=1');
+    ov.hidden=false; document.addEventListener('keydown', onKey);
+    if(card){ card.inert = true; }
+    var cl=document.getElementById('ti-close'); if(cl){ cl.focus(); } }
+  function close(){ ov.hidden=true; document.removeEventListener('keydown', onKey);
+    if(card){ card.inert = false; }
+    if(lastFocus && lastFocus.focus){ lastFocus.focus(); } else { btn.focus(); } }
   function onKey(e){ if(e.key==='Escape') close(); }
   btn.addEventListener('click', open);
   document.getElementById('ti-close').addEventListener('click', close);
