@@ -8,7 +8,13 @@ description: >
   LIVE-SESSION MP4 recording (cursor moves, clicks, types in the real calculator),
   base64-inlined for the GT CMS. Use WHENEVER building or refreshing the third "Other Technologies" tab (next to
   Tables and TI-83/84 Plus) for a learn-screen example, a technology-instructions tool
-  picker, or the Example_X.Y.Z_other_technologies HTML. 
+  picker, or the Example_X.Y.Z_other_technologies HTML.
+  This skill assembles the widget but does NOT own the captures: each tool's screenshots,
+  syntax and spec CSV belong to its own capture skill — hawkes-tech-capture-excel, -r,
+  -minitab, -rguroo, -spss, -desmos, -jmp — so load the matching capture skill before
+  regenerating any shot ("redo the Minitab screenshots for chapter 7" is that skill's job,
+  not this one's). Sibling: hawkes-interactive-html, which owns the Interactive and CYU
+  widgets sharing this frame.
   Triggers: "accessibility", "NVDA", "screen reader", "aria-label", "alt text for
   the screenshot", "other technologies tab",
   "tech picker widget", "learn screen technology instructions", "inline screenshots for GT",
@@ -1246,7 +1252,9 @@ control borders need 3:1. Vendor swatches and disabled controls are exempt.
 
 Full rule + retired-grey table:
 `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §7.
-Check a built card with `hawkes-interactive-html/scripts/check_contrast.py`.
+Verify before delivering: `python hawkes-interactive-html/scripts/check_contrast.py
+file.html` → `all clear`. Same standard as the Interactive and CYU widgets — this
+is delivered HTML on the same frame, so it is a gate here too, not a spot check.
 
 ## Panel prose — house style (BINDING, 2026-08-23)
 
@@ -1270,6 +1278,14 @@ Check a built card with `hawkes-interactive-html/scripts/check_contrast.py`.
 
 ## Build rules
 
+- **Run the rounding auditor before delivery — it is the gate, not a spot check:**
+  `python3 scripts/audit_other_technologies_rounding.py <Other_Technologies dir>`
+  It recomputes every widget's answer from the Excel formula embedded in its own
+  steps, rounds half-up, and exits 1 on any file whose shown value is wrong.
+  **0 mismatches required.** The generator's build-time `assert`s only prove the
+  panels agree with each other; the auditor is what proves they agree with the
+  maths. It caught Example_5.2.6 (shown 0.6562, correct 0.6563), and a widget
+  that displays a wrong answer is worse than no widget.
 - Pure ASCII source (entities / `\uXXXX`); verify `grep -nP '[^\x00-\x7F]'` returns
   nothing.
 - Scope all CSS under the unique id `#hw-otech`.
@@ -1306,7 +1322,43 @@ the identical pattern every time:
    (plus a combined `<slug>.png`) — produced by `minitab_capture.py`, `rguroo_capture.py`,
    and `spss_shots_capture.py` respectively. JMP/Hawkes get no capture.
 
+**Nothing is delivered until the rounding auditor is clean.** Run it over the
+chapter folder you just wrote and require 0 mismatches:
+
+    python3 scripts/audit_other_technologies_rounding.py \
+        <FAMILY>/<VERSION>/learn-screen/Other_Technologies/ch<NN>/
+
+## Which skill owns which tool
+
+The captures are **not** built here. Each tool has its own skill that owns its
+syntax, its capture driver, and its spec CSV — load that skill before
+regenerating any shot, rather than calling the capture script from memory:
+
+| # | Tool | Skill |
+|---|---|---|
+| 1 | Excel | `hawkes-tech-capture-excel` |
+| 2 | R | `hawkes-tech-capture-r` |
+| 3 | Minitab | `hawkes-tech-capture-minitab` |
+| 4 | Rguroo | `hawkes-tech-capture-rguroo` |
+| 5 | SPSS | `hawkes-tech-capture-spss` |
+| 6 | Desmos | `hawkes-tech-capture-desmos` |
+| 7 | JMP | `hawkes-tech-capture-jmp` |
+| 8 | Hawkes | *no capture skill* — instructions-only panel, hand-authored here |
+| 9 | TI-84 | *no capture skill* — has its own GT tab, out of scope for this widget |
+
+Tools 8 and 9 are the two of the nine with no skill of their own, by design: JMP
+and Hawkes get no capture, and TI-83/84 and Tables have separate GT tabs. Every
+other panel's screenshots come from the skill named above.
+
+Sibling: `hawkes-interactive-html` owns the Interactive / CYU widgets that share
+this frame and CSS.
+
 ## Scripts
+
+- `scripts/audit_other_technologies_rounding.py` — **the delivery gate.** Recomputes
+  every widget's displayed answer from the Excel formula in its own steps, rounds
+  half-up, exits 1 on any mismatch. Run it over the chapter folder before delivery;
+  see Build rules.
 
 - `scripts/other_technologies_widget_generator.py` — builds the widget HTML from the
   per-tool panel spec (lead + numbered steps + result; screenshot slot for Excel, Desmos,

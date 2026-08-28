@@ -384,7 +384,8 @@ When a card and a method note disagree about what a tool *does*, do not open the
 tool and do not guess. **`hawkes-other-technologies-widget/references/QUARTILE_METHOD_NOTE.md`
 is the live-capture record** — dated, per-tool, with the observed values (Rguroo,
 JMP, R's `boxplot()`, SPSS EXAMINE, Excel's Box and Whisker chart). The per-tool
-capture skills (`hawkes-tech-capture-rguroo`, `-minitab`, `-spss`, …) hold the CSVs
+capture skills (`hawkes-tech-capture-excel`, `-r`, `-minitab`, `-rguroo`, `-spss`,
+`-desmos`, `-jmp` — all seven) hold the CSVs
 and screenshots behind it. The 3.3.TH6 Rguroo quartile conflict was resolved
 entirely from that file.
 

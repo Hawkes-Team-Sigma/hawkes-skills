@@ -15,7 +15,8 @@ Close an item by recording the observed value and the date, then updating the ca
 Live tool behaviour is recorded in the **`hawkes-other-technologies-widget`** skill,
 not here: `references/QUARTILE_METHOD_NOTE.md` carries dated live captures per tool
 (Rguroo, JMP, R's `boxplot()`, SPSS EXAMINE, Excel's Box and Whisker chart), and the
-per-tool capture skills (`hawkes-tech-capture-rguroo`, `-minitab`, `-spss`, …) hold
+per-tool capture skills (`hawkes-tech-capture-excel`, `-r`, `-minitab`, `-rguroo`,
+`-spss`, `-desmos`, `-jmp` — all seven) hold
 the CSVs and screenshots behind them. Item 1 below was closed from that file without
 opening Rguroo at all. **Read it first.**
 

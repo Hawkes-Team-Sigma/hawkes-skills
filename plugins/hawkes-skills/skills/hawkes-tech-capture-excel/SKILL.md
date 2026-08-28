@@ -93,7 +93,9 @@ ex_5_2_7,binomial,ge,,x=4;n=8;p=0.2,0.0562816,,
 ex_6_4_4,norminv,,,area=0.05,-1.6448536,-z value,area to left (one tail)
 ```
 
-A worked example ships as `scripts/spec_example.csv`.
+A worked example ships as `hawkes-tech-capture-excel/scripts/spec_example.csv`. Every
+capture skill ships a file of that name in the shared spec format; they differ only in
+which example rows they carry, so take the one from the skill you are working in.
 
 ### Reading the region correctly is the whole job
 

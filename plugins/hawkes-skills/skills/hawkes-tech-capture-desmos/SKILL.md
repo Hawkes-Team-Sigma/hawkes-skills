@@ -401,7 +401,7 @@ This skill cannot run the recording — say so plainly.
 | `probe_desmos_dist.py` | dumps the builder's real DOM; pins its selectors |
 | `probe_desmos_layout.py` | measures the panel/graph geometry behind `pw` |
 | `probe_histmode.py` | one-off: dumps what changes in an expression when a viz option is set BY HAND. Generalises to any option -- use it before ever writing "this option cannot be automated" |
-| `spec_example.csv`, `spec_dist_example.csv` | worked specs for the two generators |
+| `spec_example.csv`, `spec_dist_example.csv` | worked specs for the two generators — this skill's own copies; every capture skill ships a `spec_example.csv` in the shared format, differing only in example rows |
 | `spec_savedgraph_example.csv` | a worked SAVED-GRAPH spec (ch2 stem-and-leaf): loadgraph, openfolders, delexpr, blankat, type, tidy, expect, bounds |
 
 ## Family
