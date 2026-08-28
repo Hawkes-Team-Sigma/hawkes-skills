@@ -1,0 +1,48 @@
+name: Rule coverage
+
+# A rule is only real if something fails when it is broken. This job is that
+# something, for the registry itself: it fails when RULE_COVERAGE.md no longer
+# matches reality, or when any rule gets weaker than the committed baseline.
+#
+# It does NOT fail on the rules that are unenforced today — that debt is tracked
+# in RULE_BASELINE.json and paid down deliberately. The ratchet only forbids
+# going backwards.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate the registry and ratchet it
+        working-directory: plugins/hawkes-skills
+        run: python rule_coverage_gate.py
+
+      - name: Show the coverage report
+        if: always()
+        working-directory: plugins/hawkes-skills
+        run: |
+          {
+            echo "### Rule coverage"
+            echo
+            cat RULE_COVERAGE.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the regenerated report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rule-coverage
+          path: |
+            plugins/hawkes-skills/RULE_COVERAGE.md
+            plugins/hawkes-skills/RULES.json

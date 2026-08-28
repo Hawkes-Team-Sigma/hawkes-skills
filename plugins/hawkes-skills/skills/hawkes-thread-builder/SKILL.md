@@ -54,8 +54,10 @@ design-check ──▶ author JSONs ──▶ build review ──▶ [JSON APPRO
    Each is a Format B question — build it via `hawkes-qb-authoring`. **Every
    thread question is ALSO a full QB question:** it must satisfy the
    `hawkes-qb-authoring` + `hawkes-beg-authoring-rules` conventions and pass
-   `validate_format_b.py`. The thread rules are ADDITIONAL to — never a
-   replacement for — the QB authoring rules.
+   **both** validators: `hawkes-qb-authoring/scripts/validate_format_b.py`
+   (structural pre-flight) *and* `hawkes-beg-authoring-rules/scripts/validate_format_b.py`
+   (house rules — the one that gates delivery). The thread rules are ADDITIONAL
+   to — never a replacement for — the QB authoring rules.
 3. **Build review (gate, rule 10).** Read the finished scaffolding as BOTH a
    student and an instructor; hunt for inconsistencies and contradictions.
    Resolve them before approval.

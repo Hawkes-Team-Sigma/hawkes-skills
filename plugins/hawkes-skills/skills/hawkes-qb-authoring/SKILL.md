@@ -1,12 +1,38 @@
 ---
 name: hawkes-qb-authoring
-description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, var vs em tags for single-character variables, the dollar sign as \unit{$}\invistimes, summation as \displaystyle \sum, using \eqalign for a multi-line expression instead of two stacked expressions, \left( \right) parentheses, symbols like lambda in var tags, poissoncdf being read as only Poisson, br nbsp before a div and a single br after it, not repeating the rounding instruction in the tutor, making the Solution follow the same sequence as the Step-By-Step, or asks why a question save returned a 400/500 error. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
+description: Build Hawkes question-bank questions as writer-input ("Format B") JSON that loads into the HQ Writer v2.11 Tampermonkey extension and pastes into the Hawkes QB editor. Use this whenever the user is authoring, building, or generating a new Hawkes QB question (statistics/math item banks, BEG/CLC/VLM/DEV textbooks), needs a writer-input JSON, mentions "Format B", "_writerMode", the HQ Writer, the QB editor, iteration tables, accessibility/NVDA/screen-reader fixes, text box size, Copy Data placement, caption vs summary, var vs em tags for single-character variables, the dollar sign as \unit{$}\invistimes, summation as \displaystyle \sum, using \eqalign for a multi-line expression instead of two stacked expressions, \left( \right) parentheses, symbols like lambda in var tags, poissoncdf being read as only Poisson, br nbsp before a div and a single br after it, not repeating the rounding instruction in the tutor, making the Solution follow the same sequence as the Step-By-Step, or asks why a question save returned a 400/500 error. This skill does NOT stand alone — authoring a question ALWAYS composes it with hawkes-beg-authoring-rules (house conventions and the delivery-gating validator), hawkes-qb-objectives (the objective and its ID), hawkes-qb-method-blocks (any table/technology block), and hawkes-qb-tech-answers (the answer value, tolerance and decimal accuracy); load those alongside this one. If the target came from the build queue or the backlog, load hawkes-qb-build-from-queue FIRST; if it belongs to a threaded dataset (TH1-TH12), load hawkes-thread-builder FIRST. This is the authoring/build side (JSON goes INTO the writer) — distinct from the proofing side (qb-question-review, which scrapes questions OUT and reports on them).
 ---
 
 # Hawkes QB Authoring (Format B writer input)
 
 Produce a single Format B JSON object that loads cleanly into the HQ Writer
 v2.11 extension and saves in the Hawkes QB editor without 400/500 errors.
+
+## LOAD FIRST — this skill does not stand alone
+
+This skill owns the Format B **schema and the writer**. It does not own the house
+conventions, the objective, the method block, or the answer value. Authoring
+against this file alone is how a rule reaches review.
+
+**Before writing any JSON, check this routing:**
+
+| If… | Load FIRST |
+|---|---|
+| the target came from the BUILD QUEUE / backlog / "build priority N" | `hawkes-qb-build-from-queue` — it owns the exact QB name, and the name is what keeps the coverage tracker working |
+| the question belongs to a threaded dataset (TH1–TH12) | `hawkes-thread-builder` — thread rules are additional to these, never a replacement |
+
+**Then load ALL of these alongside this skill — none is optional:**
+
+| Skill | Owns |
+|---|---|
+| `hawkes-beg-authoring-rules` | House conventions, accessibility/markup, and the **delivery-gating validator** |
+| `hawkes-qb-objectives` | The objective and its ObjectiveID — never hand-pick a code |
+| `hawkes-qb-method-blocks` | Any table / technology method block in a Solution or SBS |
+| `hawkes-qb-tech-answers` | The answer VALUE, `Tolerance`, and `DecimalAccuracy` |
+
+Skip one and the failure is silent: the JSON saves, the question looks finished,
+and the rule surfaces in SME review instead. The sections below expand each of
+these, but the load decision happens here, before the first line of JSON.
 
 > For the **table / technology method block** in a Solution or SBS, use the
 > `hawkes-qb-method-blocks` skill. Its embedded Technology Instructions tool now
@@ -191,8 +217,20 @@ Saving is a four-beat sequence. Skipping the disarm is the #1 cause of 500s:
   to match the collector-scraped reference shape.
 - MC answers use a `text` field; FR answers use a `value` field.
 
-Always validate before delivering — run `scripts/validate_format_b.py` (it
-catches the array-vs-object, missing-field, bad-UUID, and separator mistakes).
+Always validate before delivering — run **both** validators, in this order:
+
+1. `scripts/validate_format_b.py` (this skill) — the structural pre-flight. Catches
+   the array-vs-object, missing-field, bad-UUID, and separator mistakes, i.e. the
+   shapes QB rejects on save. Fast, dependency-free, run it on every write.
+2. `hawkes-beg-authoring-rules/scripts/validate_format_b.py` — the **house-rules**
+   validator, and the one that gates delivery. It carries the tutor-header,
+   data-table, TextBoxSize, `<var>`/`<em>`, DecimalAccuracy, tolerance and
+   accessibility checks. Step 1 passing means the save will succeed; it says
+   nothing about whether the question is correct.
+
+A question is not done until #2 reports 0 errors. Running only #1 is the single
+most common way a house rule reaches review — see `../../RULE_COVERAGE.md`.
+
 Use `scripts/build_format_b.py` to stamp fresh UUIDs into a draft.
 
 ## Don't conflate the three formats

@@ -21,8 +21,12 @@ description: >
 
 # Hawkes QB Tech Answers -- accuracy & tolerance across the 9 technologies
 
-Use this WITH `hawkes-qb-authoring` (which owns the Format B JSON) and
-`hawkes-qb-method-blocks` (which owns the *instructions* block). This skill owns one
+Use this WITH `hawkes-qb-authoring` (which owns the Format B JSON),
+`hawkes-qb-method-blocks` (which owns the *instructions* block), and
+`hawkes-beg-authoring-rules` (which owns the house conventions the tolerance
+ladder is written against, and the validator that gates delivery — run
+`hawkes-beg-authoring-rules/scripts/validate_format_b.py` after writing these
+settings, not just the structural pre-flight). This skill owns one
 thing and owns it completely: **the answer VALUE of a calculation question, and the
 Tolerance / DecimalAccuracy / dual-answer settings that make it correct for every
 technology and every iteration.**

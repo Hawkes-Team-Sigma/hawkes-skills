@@ -47,11 +47,15 @@ description: >
 # Hawkes BEG Authoring Rules (house conventions)
 
 Use this with `hawkes-qb-authoring` (which covers the Format B schema and the
-writer), and `hawkes-qb-method-blocks` for any table/technology method block —
+writer), `hawkes-qb-method-blocks` for any table/technology method block —
 which now carries the verified **Desmos** instructions (see
-`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`). This skill adds the
+`BEG/BEG4/docs/Desmos_Technology_Instructions.docx`) — `hawkes-qb-tech-answers`
+for the answer VALUE and the `Tolerance` / `DecimalAccuracy` those conventions
+assume, and `hawkes-qb-objectives` for the objective. This skill adds the
 conventions an SME has locked in for the BEG textbook. **Run `scripts/validate_format_b.py question.json` before every
-delivery — 0 errors required.** Deep-dive docs are in `references/`.
+delivery — 0 errors required. This is the validator that gates delivery; the
+one in `hawkes-qb-authoring` is a structural pre-flight only and passing it
+proves nothing about the house rules.** Deep-dive docs are in `references/`.
 
 > **Accessibility is not optional.** Read
 > `references/ACCESSIBILITY_MARKUP_STANDARDS.md` before emitting any table,

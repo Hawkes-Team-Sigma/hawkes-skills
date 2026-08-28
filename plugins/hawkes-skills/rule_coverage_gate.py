@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""
+THE RATCHET FOR THE REGISTRY ITSELF.
+
+`rule_registry.py` answers "is this rule enforced?" — but a report nobody runs is
+failure mode #4 from its own docstring ("the gate not actually running") applied
+to the gate. This script is the gate.
+
+It fails a build on two things, and only two:
+
+  1. STALE  — RULES.json / RULE_COVERAGE.md do not match what rule_registry.py
+     produces right now. Someone changed a rule, a check, or a checklist item and
+     did not regenerate. The committed coverage report has to be true.
+
+  2. REGRESSION — a rule got WEAKER than the committed baseline: enforcement
+     dropped (ERROR -> WARN -> NONE), or a brand-new rule arrived unenforced.
+
+It deliberately does NOT fail on the 4 rules that are unenforced today. Those are
+a known, documented debt; blocking every build on them would mean turning the gate
+off within a week. The ratchet only forbids going backwards. To pay one down,
+enforce it and run `--update` to lower the baseline — which can never be raised
+again without an explicit, reviewable commit to RULE_BASELINE.json.
+
+Usage:
+    python rule_coverage_gate.py            # check; exit 1 on stale or regression
+    python rule_coverage_gate.py --update   # accept current state as the baseline
+"""
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RULES = os.path.join(HERE, "RULES.json")
+COVERAGE = os.path.join(HERE, "RULE_COVERAGE.md")
+BASELINE = os.path.join(HERE, "RULE_BASELINE.json")
+REGISTRY = os.path.join(HERE, "rule_registry.py")
+
+# Higher is stronger. A rule may only move up.
+RANK = {"NONE": 0, "WARN": 1, "ERROR": 2}
+
+
+def read(path):
+    """Read a file, normalising CRLF so a Windows checkout never fails the gate."""
+    with open(path, "rb") as fh:
+        return fh.read().replace(b"\r\n", b"\n")
+
+
+def main():
+    update = "--update" in sys.argv
+
+    before = {p: read(p) for p in (RULES, COVERAGE) if os.path.exists(p)}
+
+    result = subprocess.run([sys.executable, REGISTRY],
+                            capture_output=True, text=True, cwd=HERE)
+    if result.returncode != 0:
+        print("rule_registry.py failed to run:\n" + result.stderr)
+        return 1
+    print(result.stdout.strip())
+
+    failures = []
+
+    # ---- 1. staleness -------------------------------------------------------
+    for path in (RULES, COVERAGE):
+        name = os.path.basename(path)
+        if path not in before:
+            failures.append("%s was missing from the repo" % name)
+        elif before[path] != read(path):
+            failures.append(
+                "%s is STALE — regenerate with `python rule_registry.py` and "
+                "commit the result" % name)
+
+    current = {r["id"]: r["enforced"] for r in json.load(open(RULES, encoding="utf-8"))}
+
+    # ---- 2. regression against the baseline ---------------------------------
+    if update:
+        json.dump(current, open(BASELINE, "w", encoding="utf-8"),
+                  indent=1, sort_keys=True, ensure_ascii=False)
+        print("baseline updated: %d rules" % len(current))
+        return 0
+
+    if not os.path.exists(BASELINE):
+        print("no RULE_BASELINE.json — create it with `--update`")
+        return 1
+
+    baseline = json.load(open(BASELINE, encoding="utf-8"))
+
+    for rule_id, was in sorted(baseline.items()):
+        now = current.get(rule_id)
+        if now is None:
+            failures.append("rule `%s` disappeared from the registry (was %s)"
+                            % (rule_id, was))
+        elif RANK[now] < RANK[was]:
+            failures.append("rule `%s` WEAKENED: %s -> %s" % (rule_id, was, now))
+
+    for rule_id, now in sorted(current.items()):
+        if rule_id not in baseline and RANK[now] == 0:
+            failures.append(
+                "new rule `%s` arrived with NO enforcement — add a check, or "
+                "accept the debt explicitly with `--update`" % rule_id)
+
+    if failures:
+        print("\nRULE COVERAGE GATE FAILED\n")
+        for f in failures:
+            print("  - " + f)
+        print("\nSee RULE_COVERAGE.md for the full table.")
+        return 1
+
+    weak = sorted(r for r, e in current.items() if RANK[e] == 0)
+    print("gate passed — no rule weakened. carrying %d unenforced: %s"
+          % (len(weak), ", ".join(weak) or "none"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
