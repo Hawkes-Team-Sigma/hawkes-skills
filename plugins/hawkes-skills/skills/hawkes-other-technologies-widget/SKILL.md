@@ -1278,6 +1278,27 @@ is delivered HTML on the same frame, so it is a gate here too, not a spot check.
 
 ## Build rules
 
+- **Two checks, two surfaces — neither substitutes for the other.** The capture
+  `.bat` verifies the *tool*: it compares what Excel/SPSS/Minitab printed against
+  the spec's `expected` value and re-runs on a mismatch, so it validates the
+  SCREENSHOT. The rounding auditor verifies the *text*: the headline, the sr-only
+  summary and each Result line the widget writes next to that screenshot. A
+  correct screenshot with a wrong headline passes capture and fails the auditor —
+  which is precisely Example_5.2.6. The true value is exactly 0.65625; Excel
+  displayed it correctly; the widget text rounded half-even to 0.6562 where the
+  house standard is half-up, 0.6563. No capture check can see that, because
+  nothing the tool produced was wrong.
+- **Capture-time verification is NOT universal — do not assume the shots are
+  value-checked.** Only the shared `spec_ch<NN>.csv` files carry an `expected`
+  column, so only the scripts that read them compare anything
+  (`spss_shots_capture.py`, `minitab_desc_capture.py`, `jmp_shots_capture.py`,
+  `chart_capture.py`, and the graph captures). The per-tool CSVs — Excel
+  `functions_ch<NN>.csv`, `r_ch<NN>.csv`, `minitab_capture_ch<NN>.csv`,
+  `rguroo_capture_ch<NN>.csv`, `desmos_live_ch<NN>.csv` — have no `expected`
+  column at all, and `excel_func_shots.py`, `r_capture.py`, `minitab_capture.py`
+  and `spss_capture.py` contain no comparison logic. Those shots are captured
+  unverified; `hawkes-tech-capture-excel/scripts/validate_excel_csv.py` reports
+  this as a known gap. For those tools the auditor is the ONLY value check.
 - **Run the rounding auditor before delivery — it is the gate, not a spot check:**
   `python3 scripts/audit_other_technologies_rounding.py <Other_Technologies dir>`
   It recomputes every widget's answer from the Excel formula embedded in its own

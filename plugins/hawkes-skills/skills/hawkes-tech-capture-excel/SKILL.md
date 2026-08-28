@@ -178,7 +178,24 @@ cumulative is always `P(X <= k)`, so a lesson's `P(X >= 4)` becomes `1 - P(X <= 
 in the worksheet is 3 while the label still reads `P(X >= 4)`. Continuous distributions are not
 shifted.
 
-Cross-check the file if you want a second opinion:
+**What this skill does and does not verify.** `functions_ch<NN>.csv` has no
+`expected` column and `excel_func_shots.py` has no comparison logic, so the Excel
+shots are captured **unverified** — whatever the formula returns is what gets
+photographed. (The shared `spec_ch<NN>.csv` path used by SPSS, JMP and the desc
+captures does compare against `expected` and re-runs on a mismatch; Excel's does
+not.) Two consequences:
+
+- Run `validate_excel_csv.py` before capturing. It is the only pre-capture check
+  Excel has, and it reports the missing-`expected` gap.
+- The value a student finally reads is gated downstream by
+  `hawkes-other-technologies-widget/scripts/audit_other_technologies_rounding.py`,
+  which recomputes the answer from this formula and checks the widget's TEXT.
+  That is a different surface from the screenshot: Example_5.2.6 had a correct
+  Excel picture (0.65625) beside a headline rounded half-even to 0.6562 instead
+  of the house half-up 0.6563. For Excel, that auditor is the only value check
+  in the pipeline — do not treat a captured shot as a verified one.
+
+Cross-check the file:
 
 ```
 python validate_excel_csv.py functions_ch06.csv
