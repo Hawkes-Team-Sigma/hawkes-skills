@@ -947,6 +947,52 @@ MATH_IN_ANNOUNCE = re.compile(
 # level -- the spoken half of the twin is what carries it.
 BARE_MINUS_TH = re.compile(r'<th\b[^>]*>\s*(?:&#8722;|&minus;|−)[\d.]+\s*</th>', re.I)
 
+# §"a real MINUS SIGN", CORRECTED 2026-08-30 (Elite, 6.4.CQ5). A sign stored
+# INSIDE the number token is spelled out by MathJax's speech string -- 6.4.CQ5
+# was U+2212 + <mn> + braced, the state every rule called correct, and Elite
+# still heard "minus 1 period 5 5". Only the lift (<mo>&#x2212;</mo><mn>N</mn>)
+# reads "negative". So: a column that is negative in EVERY iteration and is
+# referenced from an expression must be lifted. A mixed-sign column has no
+# working form and is deliberately NOT flagged here -- it is an open problem,
+# not a fixable defect (see SKILL.md).
+_NUMERIC = re.compile(r'^[-−]?\d+(\.\d+)?$')
+_LIFT = '<mo>&#x2212;</mo>'
+
+
+def _col_name(i):
+    s = ''
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def check_negative_columns_lifted(q, warnings):
+    for var in q.get("variables") or []:
+        rows = var.get("set") or []
+        if not rows:
+            continue
+        name = var.get("name")
+        for i in range(len(rows[0])):
+            vals = [str(r[i]).strip() for r in rows if i < len(r)]
+            if not vals or not all(_NUMERIC.fullmatch(v) for v in vals):
+                continue
+            if not all(v.startswith(("-", "−")) for v in vals):
+                continue                      # mixed-sign or positive: not this rule
+            ref = "\\variable[%s][%s]" % (name, _col_name(i))
+            refs = [e for e in (q.get("expressions") or []) if ref in (e.get("value") or "")]
+            if refs and not all(_LIFT in (e.get("mathml") or "") for e in refs):
+                warnings.append(
+                    "variables[%s][%s]: the column is negative in every iteration but "
+                    "its sign is stored inside the number token, so MathJax reads it "
+                    "\"minus 1 period 5 5\" instead of \"negative 1 point 55\". Lift "
+                    "the sign: value {-\\variable[%s][ABS]}, mathml "
+                    "<mo>&#x2212;</mo><mn>@Variable.%s[ABS]</mn> against an "
+                    "absolute-value column (Elite, 6.4.CQ5, 2026-08-30)."
+                    % (name, _col_name(i), name, name))
+
+
 # §Card shape (METHOD_STEPS, Elite 6.4.CQ4 2026-08-30): a Technology Instruction
 # card is <ol>/<li> steps, matching the lesson's reviewed sibling -- never a
 # paragraph of prose. Checked only when a tech widget is present.
@@ -2661,6 +2707,7 @@ def main():
     check_answer_order_lock(data, errors, warnings)
     check_decimal_accuracy(data, errors)
     check_tolerance(data, errors, warnings)
+    check_negative_columns_lifted(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(
