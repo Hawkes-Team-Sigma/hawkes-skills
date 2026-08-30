@@ -33,6 +33,11 @@ EXEMPT=re.compile(r"""
  | \bround(?:ed|ing)?\b[^.]{0,40}?\b\d+\b   # any rounding instruction
  | \bcolumn\s*\.\d+\b
  | \b(?:19|20)\d{2}\b               # years
+ | (?:\b\w+|μ|σ|&mu;|&sigma;)\s*=\s*(?=EXPR)   # a FORM-FIELD LABEL before a ref
+                                     # ("Enter area = EXPR, mu = EXPR"). 6.4.CQ2 ships
+                                     # this and Elite reviewed it clean: it mirrors the
+                                     # calculator's own screen, it is not a relation.
+ | =\s*(?=NORM|CDF|IDF|invNorm|normalcdf|pnorm|qnorm)     # "type =NORM.S.INV" is the formula name
  | \d+\s*(?:–|-|—|to)\s*(?:to\s*)?\d+                 # a printed range, incl. the en-dash twin
  | \b\d+\s*(?:and\s+(?:older|above|over|under|below))\b
  | \bnegative\s+\d+(?:\.\d+)?\b     # the sr-only twin of a row label
