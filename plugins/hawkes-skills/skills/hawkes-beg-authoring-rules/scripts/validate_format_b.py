@@ -22,6 +22,7 @@ Exit code 0 = clean (warnings allowed), 1 = errors found.
 Usage:
     python validate_format_b.py question.json
 """
+import html as _html
 import json
 import os
 import re
@@ -983,19 +984,40 @@ def check_value_mathml_refs_agree(q, errors):
     what is LEFT. This check is the mechanical half of that -- a mismatch here
     is always a defect, whatever produced it.
     """
+    # Two columns may legitimately hold the SAME content in different
+    # encodings -- 6.2.RD1 carries the operator as ">" for the LaTeX and
+    # "&gt;" for the XML, because a bare > is invalid in MathML. Comparing
+    # column NAMES calls that a defect, so compare what the columns CONTAIN
+    # before reporting. (False positive found on the first bank sweep.)
+    cells = {}
+    for var in q.get("variables") or []:
+        rows = var.get("set") or []
+        for i in range(len(rows[0]) if rows else 0):
+            col = _col_name(i)
+            cells[(var.get("name"), col)] = tuple(
+                _html.unescape(str(r[i])).strip() for r in rows if i < len(r))
+
+    def _same(a, b):
+        va, vb = cells.get(a), cells.get(b)
+        return va is not None and va == vb
+
     for e in q.get("expressions") or []:
         val = e.get("value") or ""
         mml = e.get("mathml") or ""
         vs = set(re.findall(r'\\variable\[(\w+)\]\[(\w+)\]', val))
         ms = set(re.findall(r'@Variable\.(\w+)\[(\w+)\]', mml))
-        if vs and ms and vs != ms:
-            only_v = sorted("%s[%s]" % r for r in vs - ms)
-            only_m = sorted("%s[%s]" % r for r in ms - vs)
+        if not (vs and ms) or vs == ms:
+            continue
+        only_v = {r for r in vs - ms if not any(_same(r, o) for o in ms - vs)}
+        only_m = {r for r in ms - vs if not any(_same(r, o) for o in vs - ms)}
+        if only_v or only_m:
             errors.append(
                 "expressions[%s]: value and mathml reference different "
                 "variable columns — the expression will render wrong or empty. "
                 "value only: %s; mathml only: %s."
-                % (e.get("index"), only_v or "-", only_m or "-"))
+                % (e.get("index"),
+                   sorted("%s[%s]" % r for r in only_v) or "-",
+                   sorted("%s[%s]" % r for r in only_m) or "-"))
 
 
 def check_negative_columns_lifted(q, warnings):
