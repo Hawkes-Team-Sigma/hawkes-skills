@@ -44,6 +44,33 @@
 >   `\text{inv}\text{Norm}\left(`, `\text{qnorm}\left({\variable[V][D]}\right)`,
 >   split function names, `\left( \right)`, braced refs.
 >
+> **The refs contract (all four tails, corrected 2026-08-30).** The templates no
+> longer compose any mathematics; the caller supplies it built:
+>
+> | ref | what it holds |
+> |---|---|
+> | `{z}` `{phi}` `{ans}` | the z-score, the left area, the answer |
+> | `{one}` | a built `1`, for "subtract from …" |
+> | `{mu}` `{sd}` | the standard normal's mean and SD |
+> | `{e99}` `{ninf}` | the TI bounds `1E99` / `{-1E99}` |
+> | `{ncmd}` | the TI DISTR entry, `\text{normal}\text{cdf}\left(` |
+> | `{dnorm}` `{dargs}` | `normaldist(0,1)` and the `.cdf` argument list |
+> | `{xlargs}` `{rcmd}` `{spargs}` `{jmp}` | the per-tool argument lists / whole commands |
+> | `{sub}` | the subtraction, as ONE expression |
+> | `{z1}` `{z2}` `{phi1}` `{phi2}` `{sub2}` `{xlargs1/2}` `{spargs1/2}` | the between-tail equivalents |
+>
+> **Dotted names keep the twin, only their ARGUMENTS are built** — `NORM.S.DIST`
+> and `CDF.NORMAL` cannot enter the Builder, because every MathML variant speaks
+> "period". Run-together names are split in the Builder (`{ncmd}`) or twinned in
+> the header (`normalcdf`, `invNorm`).
+>
+> **Where a leading `1 −` would sit as literal text, the step is reworded** —
+> "enter `CDF.NORMAL(…)`, then subtract the result from `{one}`" — rather than
+> building a dangling operator expression. Author's ruling, 2026-08-30.
+>
+> **Infinity bounds are glossed in words** — "(for positive infinity)", not
+> "(for +∞)". The character and the minus entity both read unpredictably.
+
 > **The "You may also use technology" sentence has a carve-out.** §4's rule
 > (linked in the Hint, plain above the block in the Solution) assumes a
 > technology-only block. When the widget's first tab is **Table**, the lead-in

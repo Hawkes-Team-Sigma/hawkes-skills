@@ -8,7 +8,11 @@ import a11y                  # screen-reader labelling (3.1.CQ6 review, Aug 2026
 
 BG = {"ti": "#3a3a3c", "xl": "#217346", "ds": "#2f9e44", "r": "#276DC3",
       "mt": "#4b2e83", "rg": "#6f42c1", "sp": "#1f5fa6", "jmp": "#e36c0a", "hk": "#b8121b"}
-HDR = {"ti": "TI-84 Plus &middot; normalcdf", "xl": "Excel &middot; NORM.S.DIST",
+# normalcdf is RUN-TOGETHER: a reader announces "normal" and drops the tail,
+# and say_dotted() only handles DOTTED names. Same fix as HDR_INV's invNorm.
+_NORMALCDF = ('<span aria-hidden="true">normalcdf</span>'
+              '<span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;">normal cdf</span>')
+HDR = {"ti": "TI-84 Plus &middot; " + _NORMALCDF, "xl": "Excel &middot; NORM.S.DIST",
        "ds": "Desmos &middot; normaldist", "r": "R &middot; pnorm",
        "mt": "Minitab &middot; Normal", "rg": "Rguroo &middot; Probability Calculator",
        "sp": "SPSS &middot; CDF.NORMAL", "jmp": "JMP &middot; Normal Distribution",
@@ -26,44 +30,66 @@ def _c(t):
 def _g(t): return '<span style="%s">%s</span>' % (G, t)
 
 # Customized steps per tail/tool. {z}=z-score ref, {phi}=left-area ref, {ans}=answer ref.
+# CORRECTED 2026-08-30, same four faults as STEP['invnorm'] (see its note):
+# <b> around an expression ref, bare numbers (0, 1, 1E99, infinity), argument
+# lists composed as literal text, and the MIXED PIPELINE error that follows.
+# Everything mathematical is now PASSED IN as a built reference.
+#
+#   {z} {phi} {ans}     the z-score, the left area, the answer
+#   {one}               a built 1, for "subtract from 1"
+#   {mu} {sd}           the standard normal's mean and SD, built
+#   {e99} {ninf}        the TI bounds 1E99 / -1E99, built
+#   {ncmd}              the TI DISTR entry, \text{normal}\text{cdf}\left(
+#   {dnorm} {dargs}     normaldist(0,1) and the .cdf argument list
+#   {xlargs} {rcmd}     the Excel argument list, the whole R command
+#   {spargs} {jmp}      the SPSS argument list, the whole JMP formula
+#   {sub}               the subtraction, as ONE expression (right/left)
+#   {z1} {z2} {phi1} {phi2} {sub2}   the between-tail equivalents
+#
+# Dotted names (NORM.S.DIST, CDF.NORMAL) cannot enter the Builder -- every
+# MathML variant speaks "period" -- so they keep the sr-only twin and only
+# their ARGUMENTS are built. Where a leading "1 -" would otherwise sit as
+# literal text, the step is reworded to "..., then subtract the result from
+# {one}" (author's ruling, 2026-08-30).
 STEP = {
  "right": {
-  "ti": ["Press <b>2nd</b> then <b>VARS</b> to open DISTR and select %s." % _c("normalcdf("),
-         "Enter lower = <b>{z}</b>, upper = <b>1E99</b> (for +&infin;), mean = <b>0</b>, SD = <b>1</b>.",
+  "ti": ["Press <b>2nd</b> then <b>VARS</b> to open DISTR and select <code style=\"%s\">{ncmd}</code>." % C,
+         "Enter lower = {z}, upper = {e99} (for positive infinity), mean = {mu}, SD = {sd}.",
          "Press <b>ENTER</b>: the right-tail area is " + _g("{ans}") + "."],
-  "xl": ["Type %s and press Enter&mdash;this returns {phi}, the area to the <b>left</b>." % _c("=NORM.S.DIST({z}, TRUE)"),
-         "The question asks for the right tail, so subtract from 1: {sub}."],
-  "ds": ["On an empty expression line, type %s." % _c("normaldist(0, 1)"),
-         "Click <b>Cumulative Probability</b>, set <b>Region: Right</b>, and enter the bound <b>{z}</b>&mdash;the shaded area is %s." % _g("{ans}"),
-         "Shortcut: %s." % _c("normaldist(0,1).cdf({z}, &infin;) = {ans}")],
-  "r":  ["Type %s and press Enter: %s." % (_c("pnorm({z}, lower.tail=FALSE)"), _g("{ans}"))],
-  "mt": ["Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>.",
-         "Enter <b>Input constant {z}</b> and click OK&mdash;this gives {phi}, the area to the left.",
-         "For the right tail, subtract from 1: {sub}."],
-  "rg": ["Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>.",
-         "Choose region <b>Above</b>, type <b>{z}</b>, and preview: %s." % _g("{ans}")],
-  "sp": ["In <b>Transform &rsaquo; Compute Variable</b>, enter %s: %s." % (_c("1 - CDF.NORMAL({z}, 0, 1)"), _g("{ans}"))],
-  "jmp": ["Add a formula column (<b>Normal Distribution</b>): %s = %s." % (_c("1 - Normal Distribution({z}, 0, 1)"), _g("{ans}"))],
-  "hk": ["Open <b>Continuous Distributions &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>, and choose the area to the <b>right</b> of <b>{z}</b>: %s." % _g("{ans}")],
+  "xl": ["Type <code style=\"%s\">%s{xlargs}</code> and press <b>Enter</b>&mdash;this returns {phi}, the area to the <b>left</b>." % (C, a11y.say_dotted("=NORM.S.DIST")),
+         "The question asks for the right tail, so subtract from {one}: {sub}."],
+  "ds": ["On an empty expression line, type <code style=\"%s\">{dnorm}</code>." % C,
+         "Click <b>Cumulative Probability</b>, set <b>Region: Right</b>, and enter the bound {z}&mdash;the shaded area is %s." % _g("{ans}"),
+         "Shortcut: <code style=\"%s\">{dnorm}%s{dargs}</code>; the result is %s." % (C, a11y.say_dotted(".cdf"), _g("{ans}"))],
+  "r":  ["Type <code style=\"%s\">{rcmd}</code> and press <b>Enter</b>: %s." % (C, _g("{ans}"))],
+  "mt": ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Normal</b>; select <b>Cumulative probability</b>, Mean {mu}, SD {sd}.",
+         "Enter <b>Input constant</b> {z} and click <b>OK</b>&mdash;this gives {phi}, the area to the left.",
+         "For the right tail, subtract from {one}: {sub}."],
+  "rg": ["Open <b>Probability Calculator</b> then <b>Continuous</b> then <b>Normal</b>; set Mean {mu}, SD {sd}.",
+         "Choose region <b>Above</b>, type {z}, and preview: %s." % _g("{ans}")],
+  "sp": ["In <b>Transform</b> then <b>Compute Variable</b>, enter <code style=\"%s\">%s{spargs}</code>, then subtract the result from {one}: %s." % (C, a11y.say_dotted("CDF.NORMAL"), _g("{ans}"))],
+  "jmp":["Add a formula column (<b>Normal Distribution</b>) using <code style=\"%s\">{jmp}</code>; the result is %s." % (C, _g("{ans}"))],
+  "hk": ["Open <b>Continuous Distributions</b> then <b>Normal</b>; set Mean {mu}, SD {sd}, and choose the area to the <b>right</b> of {z}: %s." % _g("{ans}")],
  },
  "left": {
-  "ti": ["Press <b>2nd</b> then <b>VARS</b> (DISTR) and select %s." % _c("normalcdf("),
-         "Enter lower = <b>-1E99</b> (for &minus;&infin;), upper = <b>{z}</b>, mean = <b>0</b>, SD = <b>1</b>.",
+  "ti": ["Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style=\"%s\">{ncmd}</code>." % C,
+         "Enter lower = {ninf} (for negative infinity), upper = {z}, mean = {mu}, SD = {sd}.",
          "Press <b>ENTER</b>: the left-tail area is %s." % _g("{ans}")],
-  "xl": ["Type %s and press Enter&mdash;the area to the <b>left</b> is %s." % (_c("=NORM.S.DIST({z}, TRUE)"), _g("{ans}"))],
-  "ds": ["On an empty expression line, type %s." % _c("normaldist(0, 1)"),
-         "Click <b>Cumulative Probability</b>, set <b>Region: Left</b>, and enter the bound <b>{z}</b>: %s." % _g("{ans}"),
-         "Shortcut: %s." % _c("normaldist(0,1).cdf(-&infin;, {z}) = {ans}")],
-  "r":  ["Type %s and press Enter: %s." % (_c("pnorm({z})"), _g("{ans}"))],
-  "mt": ["Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>.",
-         "Enter <b>Input constant {z}</b> and click OK&mdash;the cumulative (left) area is %s." % _g("{ans}")],
-  "rg": ["Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>.",
-         "Choose region <b>Below</b>, type <b>{z}</b>, and preview: %s." % _g("{ans}")],
-  "sp": ["In <b>Transform &rsaquo; Compute Variable</b>, enter %s: %s." % (_c("CDF.NORMAL({z}, 0, 1)"), _g("{ans}"))],
-  "jmp": ["Add a formula column (<b>Normal Distribution</b>): %s = %s." % (_c("Normal Distribution({z}, 0, 1)"), _g("{ans}"))],
-  "hk": ["Open <b>Continuous Distributions &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>, and choose the area to the <b>left</b> of <b>{z}</b>: %s." % _g("{ans}")],
+  "xl": ["Type <code style=\"%s\">%s{xlargs}</code> and press <b>Enter</b>&mdash;the area to the <b>left</b> is %s." % (C, a11y.say_dotted("=NORM.S.DIST"), _g("{ans}"))],
+  "ds": ["On an empty expression line, type <code style=\"%s\">{dnorm}</code>." % C,
+         "Click <b>Cumulative Probability</b>, set <b>Region: Left</b>, and enter the bound {z}: %s." % _g("{ans}"),
+         "Shortcut: <code style=\"%s\">{dnorm}%s{dargs}</code>; the result is %s." % (C, a11y.say_dotted(".cdf"), _g("{ans}"))],
+  "r":  ["Type <code style=\"%s\">{rcmd}</code> and press <b>Enter</b>: %s." % (C, _g("{ans}"))],
+  "mt": ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Normal</b>; select <b>Cumulative probability</b>, Mean {mu}, SD {sd}.",
+         "Enter <b>Input constant</b> {z} and click <b>OK</b>&mdash;the cumulative (left) area is %s." % _g("{ans}")],
+  "rg": ["Open <b>Probability Calculator</b> then <b>Continuous</b> then <b>Normal</b>; set Mean {mu}, SD {sd}.",
+         "Choose region <b>Below</b>, type {z}, and preview: %s." % _g("{ans}")],
+  "sp": ["In <b>Transform</b> then <b>Compute Variable</b>, enter <code style=\"%s\">%s{spargs}</code>: %s." % (C, a11y.say_dotted("CDF.NORMAL"), _g("{ans}"))],
+  "jmp":["Add a formula column (<b>Normal Distribution</b>) using <code style=\"%s\">{jmp}</code>; the result is %s." % (C, _g("{ans}"))],
+  "hk": ["Open <b>Continuous Distributions</b> then <b>Normal</b>; set Mean {mu}, SD {sd}, and choose the area to the <b>left</b> of {z}: %s." % _g("{ans}")],
  },
 }
+
 
 def _li_punctuation(steps):
     """Semicolon on every item, period on the last (SME 2026-08-14).
@@ -113,24 +139,26 @@ def build_tech_steps(suf, tail, table_inner, refs, title="Find the Area"):
     return css + '<div class="qbx-w-%s">%s%s%s<div class="qbx-pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
 
 STEP['between'] = {
- 'ti': ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">normalcdf(</code>.' % C,
-        'Enter lower = <b>{z1}</b>, upper = <b>{z2}</b>, mean = <b>0</b>, SD = <b>1</b>.',
+ # Same contract as right/left; the between tail adds {z1} {z2} {phi1} {phi2}
+ # {sub2} and needs TWO argument lists per tool ({xlargs1}/{xlargs2} etc.).
+ 'ti': ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">{ncmd}</code>.' % C,
+        'Enter lower = {z1}, upper = {z2}, mean = {mu}, SD = {sd}.',
         'Press <b>ENTER</b>: the area between is ' + _g('{ans}') + '.'],
- 'xl': ['Type <code style="%s">=NORM.S.DIST({z2}, TRUE)</code> = {phi2} (area left of the upper z).' % C,
-        'Type <code style="%s">=NORM.S.DIST({z1}, TRUE)</code> = {phi1} (area left of the lower z).' % C,
+ 'xl': ['Type <code style="%s">%s{xlargs2}</code>&mdash;this returns {phi2}, the area left of the upper z.' % (C, a11y.say_dotted('=NORM.S.DIST')),
+        'Type <code style="%s">%s{xlargs1}</code>&mdash;this returns {phi1}, the area left of the lower z.' % (C, a11y.say_dotted('=NORM.S.DIST')),
         'Subtract: {sub2}.'],
- 'ds': ['On an expression line, type <code style="%s">normaldist(0, 1)</code>.' % C,
-        'Click <b>Cumulative Probability</b>, set <b>Region: Inner</b>, and enter bounds <b>{z1}</b> and <b>{z2}</b>: ' + _g('{ans}') + '.',
-        'Shortcut: <code style="%s">normaldist(0,1).cdf({z1}, {z2}) = {ans}</code>.' % C],
- 'r':  ['Type <code style="%s">pnorm({z2}) - pnorm({z1})</code> and press Enter: ' % C + _g('{ans}') + '.'],
- 'mt': ['Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>.',
-        'Input constant <b>{z2}</b> gives {phi2}; Input constant <b>{z1}</b> gives {phi1}.',
+ 'ds': ['On an expression line, type <code style="%s">{dnorm}</code>.' % C,
+        'Click <b>Cumulative Probability</b>, set <b>Region: Inner</b>, and enter bounds {z1} and {z2}: ' + _g('{ans}') + '.',
+        'Shortcut: <code style="%s">{dnorm}%s{dargs}</code>; the result is %s.' % (C, a11y.say_dotted('.cdf'), _g('{ans}'))],
+ 'r':  ['Type <code style="%s">{rcmd}</code> and press <b>Enter</b>: ' % C + _g('{ans}') + '.'],
+ 'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Normal</b>; select <b>Cumulative probability</b>, Mean {mu}, SD {sd}.',
+        'Input constant {z2} gives {phi2}; Input constant {z1} gives {phi1}.',
         'Subtract the two: {sub2}.'],
- 'rg': ['Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>.',
-        'Choose region <b>Between</b>, type <b>{z1}</b> and <b>{z2}</b>, and preview: ' + _g('{ans}') + '.'],
- 'sp': ['In <b>Transform &rsaquo; Compute Variable</b>, enter <code style="%s">CDF.NORMAL({z2}, 0, 1) - CDF.NORMAL({z1}, 0, 1)</code>: ' % C + _g('{ans}') + '.'],
- 'jmp':['Formula column: <code style="%s">Normal Distribution({z2}, 0, 1) - Normal Distribution({z1}, 0, 1)</code> = ' % C + _g('{ans}') + '.'],
- 'hk': ['Open <b>Continuous Distributions &rsaquo; Normal</b>; set Mean <b>0</b>, SD <b>1</b>, and choose the area <b>between</b> {z1} and {z2}: ' + _g('{ans}') + '.'],
+ 'rg': ['Open <b>Probability Calculator</b> then <b>Continuous</b> then <b>Normal</b>; set Mean {mu}, SD {sd}.',
+        'Choose region <b>Between</b>, type {z1} and {z2}, and preview: ' + _g('{ans}') + '.'],
+ 'sp': ['In <b>Transform</b> then <b>Compute Variable</b>, enter <code style="%s">%s{spargs2}</code> and <code style="%s">%s{spargs1}</code>, then subtract the second from the first: %s.' % (C, a11y.say_dotted('CDF.NORMAL'), C, a11y.say_dotted('CDF.NORMAL'), _g('{ans}'))],
+ 'jmp':['Add a formula column (<b>Normal Distribution</b>) using <code style="%s">{jmp}</code>; the result is %s.' % (C, _g('{ans}'))],
+ 'hk': ['Open <b>Continuous Distributions</b> then <b>Normal</b>; set Mean {mu}, SD {sd}, and choose the area <b>between</b> {z1} and {z2}: ' + _g('{ans}') + '.'],
 }
 
 
