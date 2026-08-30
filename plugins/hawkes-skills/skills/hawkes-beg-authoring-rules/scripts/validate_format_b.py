@@ -968,6 +968,36 @@ def _col_name(i):
     return s
 
 
+def check_value_mathml_refs_agree(q, errors):
+    """An expression's LaTeX and its MathML must reference the SAME columns.
+
+    Added 2026-08-30 after a chapter-wide lift pass rewrote seven expressions'
+    `value` to a new absolute-value column while leaving `mathml` pointing at
+    the old one -- because the pass matched `<mn>@Variable...` and those seven
+    used `<mtext>`. The result renders as an EMPTY expression ("look up the
+    unrounded z =:"), and every one of them passed this validator, the ratchet
+    and the div-spacing check. It was caught by a human looking at the page.
+
+    That is the failure mode SKILL.md's "ONE QUESTION AT A TIME" section is
+    about: derive from the data, never assume the markup shape, and audit by
+    what is LEFT. This check is the mechanical half of that -- a mismatch here
+    is always a defect, whatever produced it.
+    """
+    for e in q.get("expressions") or []:
+        val = e.get("value") or ""
+        mml = e.get("mathml") or ""
+        vs = set(re.findall(r'\\variable\[(\w+)\]\[(\w+)\]', val))
+        ms = set(re.findall(r'@Variable\.(\w+)\[(\w+)\]', mml))
+        if vs and ms and vs != ms:
+            only_v = sorted("%s[%s]" % r for r in vs - ms)
+            only_m = sorted("%s[%s]" % r for r in ms - vs)
+            errors.append(
+                "expressions[%s]: value and mathml reference different "
+                "variable columns — the expression will render wrong or empty. "
+                "value only: %s; mathml only: %s."
+                % (e.get("index"), only_v or "-", only_m or "-"))
+
+
 def check_negative_columns_lifted(q, warnings):
     for var in q.get("variables") or []:
         rows = var.get("set") or []
@@ -2707,6 +2737,7 @@ def main():
     check_answer_order_lock(data, errors, warnings)
     check_decimal_accuracy(data, errors)
     check_tolerance(data, errors, warnings)
+    check_value_mathml_refs_agree(data, errors)
     check_negative_columns_lifted(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
