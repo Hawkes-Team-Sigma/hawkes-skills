@@ -39,7 +39,7 @@ EXEMPT=re.compile(r"""
                                      # calculator's own screen, it is not a relation.
  | =\s*(?=NORM|CDF|IDF|invNorm|normalcdf|pnorm|qnorm)     # "type =NORM.S.INV" is the formula name
  | \d+\s*(?:–|-|—|to)\s*(?:to\s*)?\d+                 # a printed range, incl. the en-dash twin
- | \b\d+\s*(?:and\s+(?:older|above|over|under|below))\b
+ | \b\d+[\s-]*and[\s-]*(?:older|above|over|under|below)\b   # "60-and-older" band label
  | \bnegative\s+\d+(?:\.\d+)?\b     # the sr-only twin of a row label
 """,re.I|re.X)
 
@@ -49,12 +49,16 @@ def audit(path):
     q=json.load(open(path,encoding='utf-8'))
     if not isinstance(q,dict): return []
     hits=[]
-    def walk(o,where):
+    def walk(o,where,key=None):
+        # The field marker is the IMMEDIATE key, never inherited: stepByStep is a
+        # list of dicts whose numeric metadata (sbsStep, decimalAccuracy) is
+        # stored as strings, and an inherited marker read those as prose --
+        # 8 phantom hits in 6.2.CQ2 alone.
         if isinstance(o,dict):
-            for k,v in o.items(): walk(v, where if k not in FIELDS else f'{where}.{k}')
+            for k,v in o.items(): walk(v, where if k not in FIELDS else f'{where}.{k}', k)
         elif isinstance(o,list):
-            for v in o: walk(v,where)
-        elif isinstance(o,str) and where.split('.')[-1] in FIELDS:
+            for v in o: walk(v,where,key)
+        elif isinstance(o,str) and key in FIELDS:
             r=EXEMPT.sub(' ',strip(o))
             for m in MATHS.finditer(r):
                 ctx=re.sub(r'\s+',' ',r[max(0,m.start()-45):m.end()+30]).strip()
