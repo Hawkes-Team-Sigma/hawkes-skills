@@ -78,6 +78,136 @@ of them reused in more than one file** (`ch6Title3` appears in 37). No live
 collision today, because one question renders at a time; it is one shared page
 away from being one.
 
+---
+
+## 0a. WHY the twin, and not MathML — measured on the live page, 2026-08-30
+## (BINDING. This is the mechanism behind §0; read it before proposing MathML.)
+
+§0 says "real text… which every reader speaks in every reading mode". Here is
+what happens when you ignore it, captured from the DOM of a live BEG 6.4.CQ4:
+
+```html
+<mjx-math class="NCM-N" aria-hidden="true">
+  <mjx-mn data-semantic-speech-none="number minus 2 period 5"> … </mjx-mn>
+</mjx-math>
+<mjx-assistive-mml aria-hidden="true"> … </mjx-assistive-mml>
+<mjx-speech aria-label="number minus 2 period 5, math" role="img"></mjx-speech>
+```
+
+**MathJax generates its own speech string and attaches it as an `aria-label` on
+an element with `role="img"`.** The screen reader never sees our MathML — it
+reads MathJax's precomputed sentence. So `<mn>−2.5</mn>` is announced as
+*"number minus 2 period 5"*, and every `<math>` we place in content becomes the
+exact `aria-label`-on-`role="img"` shape §0 retired.
+
+Three consequences, all HARD:
+
+1. **NEVER put `<math>` in a lookup-table cell (`<th>` / `<td>`).** Not
+   `<mn>−3.4</mn>`, not the `<mo>&#x2212;</mo><mn>3.4</mn>` lift, not braces.
+   All three were tried on 6.4.CQ4 and all three speak "minus … period".
+   A negative row label is `<span aria-hidden="true">&#8722;3.4</span><span
+   class="sr-only">negative 3.4</span>` — the §0 twin, nothing else.
+2. **NEVER put `<math>` in a highlight announcement.** MathJax double-announces
+   it: once inline, once as its own speech string. 6.3.CQ3–CQ6 (Elite-approved)
+   were always plain text; 18 files carrying MathML were converted 2026-08-30.
+   The announcement is prose, spoken once — plain digits, `&#8722;` for the sign.
+3. **A bare `&#8722;` in PLAIN text is silent by default.** NVDA speaks symbols
+   by punctuation level, and at the default level the minus is suppressed — a
+   screen-reader student hears "3.4" for the row that reads −3.4 and looks up
+   the wrong value. This is a *reader setting*, so no markup fixes it; only the
+   spoken half of the twin does. Verified with real NVDA, 2026-08-30.
+
+**MathML is still correct where §0 already allows it** — inside the Expression
+Builder for displayed mathematics, and in an sr-only SVG description. The ban is
+on hand-written `<math>` in table cells and announcements.
+
+### The same mechanism explains the negative-number defect (6.4.CQ5, 2026-08-30)
+
+Because MathJax writes the speech string, a sign **inside** a number token is
+spelled out with the digits. 6.4.CQ5 was in the state every rule called correct —
+U+2212 stored, `<mn>` not `<mtext>`, both references braced — and Elite still
+reported *"read as 'minus 1 period 5 5' instead of 'negative 1 point 55'"*.
+
+| form | what MathJax says |
+|---|---|
+| `<mtext>@Variable.V[E]</mtext>` | "minus 1 period 5 5" |
+| `<mn>−1.55</mn>` (U+2212 **inside** the token) | "minus 1 period 5 5" |
+| `<mo>&#x2212;</mo><mn>1.55</mn>` (the **lift**) | "negative 1 point 55" |
+
+**The lift is the fix, not an alternative to U+2212.** SKILL.md's
+"real MINUS SIGN" item was corrected the same day. It needs a column that is
+negative in *every* iteration; a mixed-sign column has no form that works and
+should be raised rather than papered over.
+
+### Ordinals: out of the Builder, but they still take the twin
+
+The Expression Builder rule exempts ordinals — `35<sup>th</sup>` stays HTML. That
+exemption is about the *Builder*, not about accessibility: the §0 table above
+still applies, so an ordinal in a variable cell or in prose carries the spoken
+half. Elite reported this on 6.4.CQ5, where `5th` / `95th` were bare text in the
+variable columns feeding the stem.
+
+```html
+<span aria-hidden="true">5<sup>th</sup></span><span class="sr-only">fifth</span>
+```
+
+Elite's note offered `^{\text{th}}` in the Builder as the first option; the house
+rule takes the second, because ordinals are the documented Builder exception.
+
+### Tested dead end — do not retry `aria-describedby` on a `<table>`
+
+Elite's 2026-08-26 order (table information → caption → highlighted values →
+Row 1) has exactly one legal home, the leading `<thead>` row. The obvious
+alternative was tried and **fails**: `aria-describedby` on the `<table>`,
+pointing at an sr-only div after `</table>`. NVDA reads it **after the entire
+grid** — "the bottom of the table", the position Elite named as wrong. Tested on
+6.4.CQ4 with real NVDA, 2026-08-30. The candidate build was deleted.
+
+Order confirmed working, same test, with the leading `<thead>` row in place:
+
+```
+Standard normal distribution table — cumulative area to the left of z   <- .ztcap
+Rows are the z-score to one decimal place, columns are the hundredths   <- <caption>
+  digit, and each cell is the cumulative area to the left of that z-score.
+The highlighted row is z = 2.0 and the highlighted column is .05.       <- thead row
+  Their intersection, 0.9798, is the cumulative area to use.
+z .00 .01 .02 …                                                          <- Row 1
+```
+
+### The `<caption>` carries STRUCTURE, never the title again
+
+The visible `.ztcap` title sits outside the scroll container and the `<caption>`
+sits inside it, so both are announced. When they hold the same sentence the
+reader hears it twice. The `<caption>` therefore carries what the title does not
+— how to read the grid:
+
+> Rows are the `<var>z</var>`-score to one decimal place, columns are the
+> hundredths digit, and each cell is the cumulative area to the left of that
+> `<var>z</var>`-score.
+
+This is the wording put to Elite on 2026-08-25 and never answered; implemented
+and NVDA-verified 2026-08-30. It is the §4 caption/summary rule — *don't repeat,
+add* — applied to the same pair.
+
+### Test instruments: real NVDA only
+
+**A browser extension is not a screen reader.** An "NVDA WEB READER" extension
+walks the DOM and reads text nodes, so it does **not** honour `aria-hidden` — it
+reads both halves of every twin and reports a correct twin as a defect. Two
+hours were spent on 6.4.CQ4 chasing a doubling that only the extension produced.
+
+- Verify with **real NVDA**. It runs portable: download the installer from
+  nvaccess.org, run it, choose **Create portable copy** — no install, no admin.
+  Speech Viewer is under Tools in the NVDA menu (`Insert`+`N`).
+- **Narrator is not a substitute for math**; its MathML handling differs and
+  Elite tests on NVDA.
+- The zero-install check for wiring is **DevTools → Accessibility pane →
+  Computed Properties → Name** on the element. That is the browser computing
+  what a real reader receives, and it outranks anything an extension says.
+- NVDA cannot read MathML at all without **MathCAT** (MathPlayer is
+  discontinued); it is built in from NVDA 2026.1. Without it, MathML falls back
+  to characters. One more reason content does not rely on it.
+
 **The id format, read from the source document 2026-08-18** (`SVG Alt Text.html`
 in `$/Hawkes/ContentTools/DEV/Documents/Best Practices/SVG Best Practices`):
 

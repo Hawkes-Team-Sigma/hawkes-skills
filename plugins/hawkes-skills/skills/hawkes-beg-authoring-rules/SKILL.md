@@ -479,15 +479,59 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   yellow intersection of a standard normal or cumulative binomial table are
   *colour only*, and colour has no accessible name, so a screen-reader student
   gets an undifferentiated grid with nothing marking the cell that was looked
-  up. State the row, the column, and the value **immediately AFTER `</table>`,
-  never ahead of the table and never in the `<caption>`** (SME, 6.3.CQ6/CQ7,
-  2026-08-25: *"we should not mention the highlighted values in the table
-  caption… described after the table information, not in the caption itself"*).
-  The `<caption>` carries the table's own information. This sentence has moved
-  three times — the full history, and the reading that reconciles all three Elite
-  notes, is in ACCESSIBILITY §4a. **Do not move it again without moving it in all
-  five places** (that file, this bullet, `a11y_table.py`, `validate_format_b.py`,
-  `RULES.json`).
+  up. State the row, the column, and the value in **a LEADING sr-only row of
+  `<thead>` — after the `<caption>`, before the header row — never in the
+  `<caption>` and never after `</table>`** (Elite, 6.3.RD1, 2026-08-26, stating
+  the order as a list: *"Table information; Table caption; Highlighted values or
+  rows; All values in the table. The highlighted values should not be mentioned
+  in the table caption or at the bottom of the table."*). The `<caption>` carries
+  the table's own information. Use a `<td colspan="N">`, not a `<th>` — it heads
+  nothing — carrying the sr-only style itself, so the row has no visible height
+  and `tbody tr:nth-child(k)` highlight rules are untouched. This sentence has
+  moved **four** times — the full history, and the reading that reconciles all
+  four Elite notes, is in ACCESSIBILITY §4a. **Do not move it again without
+  moving it in all five places** (that file, this bullet, `a11y_table.py`,
+  `validate_format_b.py`, `RULES.json` via `rule_registry.py`).
+
+  > **Open, 2026-08-30 (Elite, 6.4.CQ4).** The `<thead>` row satisfies the stated
+  > order but a screen reader announces it **as Row 1**, so the highlight is
+  > heard as table row data and the real header row becomes Row 2. Elite's order
+  > is unchanged; the mechanism is what is in question. Candidate fix —
+  > `aria-describedby` on the `<table>` pointing at an sr-only div after
+  > `</table>`, which is announced on entering the table (after the name, before
+  > the first row) without being a row. **Not adopted** until NVDA confirms it
+  > voices in browse mode; table description support is thinner than for images.
+  > **CLOSED 2026-08-30 — the `<thead>` row stands; there is no alternative.**
+  > `aria-describedby` on the `<table>` was built and tested with real NVDA: it
+  > is read **after the entire grid**, which is "the bottom of the table", the
+  > position Elite excluded. `<table>` accepts only
+  > `caption`/`colgroup`/`thead`/`tbody`, so a leading `<thead>` row is the only
+  > legal home. In continuous reading the order Elite asked for is already
+  > delivered; their "announced as Row 1" note comes from table-navigation mode.
+  > Do not retry this. ACCESSIBILITY §0a.
+
+- **NEVER put `<math>` in a lookup-table cell or a highlight announcement**
+  (BINDING, 2026-08-30). MathJax generates its own speech string and attaches it
+  as `aria-label` on `role="img"` — the shape §0 retired — so `<mn>&#8722;2.5</mn>`
+  is announced *"number minus 2 period 5"*. Captured from the live DOM on
+  6.4.CQ4; the `<mn>`, the `<mo>&#x2212;</mo><mn>` lift, and braces were all
+  tried and all speak "minus … period". A negative row label is the §0 twin:
+  `<span aria-hidden="true">&#8722;3.4</span><span class="sr-only">negative 3.4</span>`.
+  A bare `&#8722;` in plain text is **silent** at NVDA's default punctuation
+  level, so the spoken half is not optional. The announcement is plain prose —
+  plain digits, `&#8722;` for the sign, no `<math>`. Full mechanism and the
+  evidence: ACCESSIBILITY §0a.
+- **The z-table `<caption>` carries STRUCTURE, never the visible title again.**
+  The `.ztcap` title sits outside the scroll box and the `<caption>` inside it,
+  so a duplicate is announced twice. Use *"Rows are the `<var>z</var>`-score to
+  one decimal place, columns are the hundredths digit, and each cell is the
+  cumulative area to the left of that `<var>z</var>`-score."* (Elite's own
+  2026-08-25 proposal; implemented and NVDA-verified 2026-08-30.)
+- **Verify with real NVDA — a browser extension is not a screen reader.** An
+  "NVDA WEB READER" extension does not honour `aria-hidden`, so it reads both
+  halves of every twin and reports correct markup as broken. NVDA runs portable
+  (installer → *Create portable copy*, no admin). For wiring only, DevTools →
+  Accessibility → **Name** is the zero-install check and outranks any extension.
   `hawkes-qb-method-blocks`' `table_highlight()` emits it automatically
   (`scripts/a11y_table.py`). **Real text hidden by an inline `style`, not
   `aria-*`** — QB stores `role`/`aria-*` fine (verified 2026-08-12), but Elite
@@ -537,10 +581,27 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
      mathml: <mo>&#x2212;</mo><mn>@Variable.var[ABS]</mn>
      ```
 
-     The lift is the stronger form but only works on an always-negative column;
-     a mixed-sign column takes U+2212 in the stored value. 6.2.CQ2 uses the
-     lift, the other 20 Chapter 6 files use U+2212 — deliberately, not
-     inconsistently.
+     **CORRECTED 2026-08-30 (Elite, 6.4.CQ5) — these are NOT equal
+     alternatives. The LIFT is the only form that works; U+2212 inside `<mn>`
+     is not sufficient.** 6.4.CQ5 was already in the "correct" state — U+2212
+     stored, `<mn>` not `<mtext>`, both references braced per the 2026-08-26
+     rule — and Elite still reported *"negative values are being read as
+     'minus 1 period 5 5' instead of 'negative 1 point 55'… wherever negative
+     numbers appear across the Tutor Screens."* MathJax generates the speech
+     (§0a) and does not treat a sign **inside** a number token as negative; it
+     spells the token out. Lifted into its own `<mo>`, the same engine reads a
+     unary minus as "negative".
+
+     **So: any column that is negative in every iteration takes the lift.**
+     Braced as `{-\variable[VAR][ABS]}`, with
+     `<mo>&#x2212;</mo><mn>@Variable.VAR[ABS]</mn>` in the `mathml`. The old
+     claim that "the other 20 Chapter 6 files use U+2212 — deliberately" is
+     withdrawn; those are unfixed, not a considered choice.
+
+     **A MIXED-SIGN column is an open problem.** The lift needs an
+     absolute-value column and a sign that never changes, so it cannot express
+     one. Do not pretend U+2212 solves it — flag the question and raise it,
+     or split the column so each iteration's sign is fixed.
 
   3. **An unbraced negative in the LaTeX `value` is a third fault.** (Elite,
      6.3.RD1, 2026-08-26.) Wrap the whole negative number, sign included, in
@@ -1582,6 +1643,29 @@ SME's description rules are met or replaced. Full write-up:
 Gaussian path, **area-normalized heights** (wider = shorter).
 **No answer-giveaway labels** (don't print the percentage/area the student must
 find).
+
+> **A tick label names the quantity the surrounding prose reasons about.**
+> (Elite, 6.4.CQ5, 2026-08-30.) The Solution read *"The two scores are 75.4 and
+> 124.6. Each is 24.6 IQ points from the mean of 100 — one below, one above —
+> which confirms the symmetry argument. The marks on the curve are mirror
+> images across the mean."* — above a figure whose ticks read `5th`, `100`,
+> `95th`. The ranks are not what the sentence compares, so the picture showed
+> none of the symmetry it claimed. Ticks now read `75.4  100  124.6`.
+>
+> **The giveaway rule does not conflict**, because it is scoped by *where the
+> figure appears*: CQ5's figure is referenced only from the Solution, never the
+> stem, so the values are shown after the student has answered. Check that
+> before adding any value to a figure — in a stem, the same label would be the
+> giveaway defect.
+>
+> **And read a "not marked / no label" finding twice.** All three of Elite's
+> figure findings on CQ5 — no axis label, both values not marked, both values
+> not mentioned — looked stale: the axis label was present in all 8 figures,
+> both percentiles were marked, and the description named both. The scrape was
+> byte-identical to `git HEAD`. The real reading was that the **wrong
+> quantity** was labelled, which makes all three one finding. A missing-element
+> reading would have sent someone to re-cut 8 figures in the wrong direction;
+> §4c-bis's "diff the content" is what stopped that.
 
 > **Measure figure contrast at authoring time — no scanner will do it for you.**
 > WAVE reports "no contrast errors" on every SVG figure in the bank and always

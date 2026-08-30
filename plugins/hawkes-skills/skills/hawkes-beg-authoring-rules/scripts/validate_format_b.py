@@ -928,6 +928,30 @@ RUNTOG_TAILS = ("pdf", "cdf", "dist", "Norm")
 ADJACENT_MI = re.compile(r'<mi>([A-Za-z]+)</mi>\s*<mi>([A-Za-z]+)</mi>')
 TECH_WIDGET = re.compile(r'\.mp-|class="[^"]*\b(?:qbx-)?(?:mp|pan)-', re.I)
 
+# §0a, 2026-08-30 (BINDING). MathJax generates its OWN speech string and hangs it
+# on <mjx-speech aria-label="number minus 2 period 5, math" role="img"> -- the
+# exact aria-label-on-role=img shape §0 retired. So hand-written <math> inside a
+# lookup-table cell speaks "minus ... period", and inside a highlight
+# announcement it is announced twice. Captured from the live DOM of 6.4.CQ4.
+# The fix is the §0 twin, never a different MathML form: <mn>-3.4</mn>, the
+# <mo>&#x2212;</mo><mn>3.4</mn> lift and braces were all tried and all fail.
+# SCOPE: row/column HEADERS of a LOOKUP table only. §4 positively REQUIRES
+# MathML in a data-table's numeric <td> ("each numeric <td> holds the expression
+# MathML"), so a blanket <t[hd]> test contradicts a binding rule -- it fired on
+# 6.1.CQ8's legitimate probability cells the first time it was written.
+MATH_IN_CELL = re.compile(r'<th\b[^>]*>\s*(?:<[^>]+>\s*)*<math\b', re.I)
+MATH_IN_ANNOUNCE = re.compile(
+    r'(?:highlighted\s+(?:row|column|cell|values?)|(?:row|column|cell)\s+is\s+highlighted)'
+    r'[^<]{0,120}<math\b', re.I)
+# A bare U+2212 alone in a row header is silent at NVDA's default punctuation
+# level -- the spoken half of the twin is what carries it.
+BARE_MINUS_TH = re.compile(r'<th\b[^>]*>\s*(?:&#8722;|&minus;|−)[\d.]+\s*</th>', re.I)
+
+# §Card shape (METHOD_STEPS, Elite 6.4.CQ4 2026-08-30): a Technology Instruction
+# card is <ol>/<li> steps, matching the lesson's reviewed sibling -- never a
+# paragraph of prose. Checked only when a tech widget is present.
+TECH_CARD_OL = re.compile(r'<ol\b', re.I)
+
 
 def _strip_tags(s):
     return re.sub(r"<[^>]+>", "", s).strip()
@@ -2471,6 +2495,55 @@ def check_cross_field(data, errors, warnings):
                     f"of the table\" (§4a, Elite 6.3.RD1, 2026-08-26). Emit it "
                     f"with a11y_table.announce_row(); only the highlight "
                     f"<style> column stays after </table>.")
+        # §0a (2026-08-30, BINDING): no hand-written <math> in a lookup-table
+        # cell or a highlight announcement. MathJax speaks its own string.
+        # WARNING while the back catalogue is cleaned up; promote to ERROR once
+        # the bank is clean (same discipline as the 2026-08-11 additions).
+        if MATH_IN_CELL.search(text) and ("mathcell", key) not in _SEEN:
+            _SEEN.add(("mathcell", key))
+            warnings.append(
+                f"{key}: <math> inside a lookup-table header — MathJax attaches its own "
+                f"speech string as aria-label on role=\"img\", so this is "
+                f"announced \"number minus 2 period 5\". Use the §0 twin: "
+                f"<span aria-hidden=\"true\">&#8722;3.4</span>"
+                f"<span class=\"sr-only\">negative 3.4</span> (ACCESSIBILITY §0a).")
+        if MATH_IN_ANNOUNCE.search(text) and ("mathann", key) not in _SEEN:
+            _SEEN.add(("mathann", key))
+            warnings.append(
+                f"{key}: <math> inside the highlight announcement — MathJax "
+                f"announces it twice (once inline, once as its own speech "
+                f"string). The announcement is plain prose: plain digits, "
+                f"&#8722; for the sign (ACCESSIBILITY §0a).")
+        if BARE_MINUS_TH.search(text) and ("baremin", key) not in _SEEN:
+            _SEEN.add(("baremin", key))
+            warnings.append(
+                f"{key}: a negative row header carries a bare minus sign with "
+                f"no spoken twin — NVDA suppresses it at the default "
+                f"punctuation level, so the row announces as positive and the "
+                f"student looks up the wrong value (ACCESSIBILITY §0a).")
+        # The z-table <caption> must carry STRUCTURE, not a repeat of the
+        # visible .ztcap title — both are announced (Elite 2026-08-25).
+        _zt = re.search(r'<span class="ztcap">(.*?)</span>', text, re.S)
+        _cp = re.search(r'<caption[^>]*>(.*?)</caption>', text, re.S)
+        if (_zt and _cp and _zt.group(1).strip() == _cp.group(1).strip()
+                and ("ztcapdup", key) not in _SEEN):
+            _SEEN.add(("ztcapdup", key))
+            warnings.append(
+                f"{key}: the <caption> repeats the visible .ztcap title word for "
+                f"word, so a screen reader announces the same sentence twice. "
+                f"The caption carries the table's STRUCTURE instead — rows, "
+                f"columns, what each cell holds (ACCESSIBILITY §0a).")
+        # Technology Instruction cards are <ol>/<li> steps, never prose.
+        if (TECH_WIDGET.search(text) and "Technology Instructions" in text
+                and not TECH_CARD_OL.search(text)
+                and ("techsteps", key) not in _SEEN):
+            _SEEN.add(("techsteps", key))
+            warnings.append(
+                f"{key}: the Technology Instruction cards carry no <ol>/<li> "
+                f"steps — a card is numbered steps matching the lesson's "
+                f"reviewed sibling, not a paragraph of prose, with every value "
+                f"an @Expression ref and the result in green on the last step "
+                f"(METHOD_STEPS, Elite 6.4.CQ4 2026-08-30).")
         # A highlighted table still needs a caption — for its own description.
         if ("<table" in text
                 and (HL_WRAPPER.search(text) or HL_STYLE.search(text)

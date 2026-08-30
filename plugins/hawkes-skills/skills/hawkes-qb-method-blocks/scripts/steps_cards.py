@@ -141,26 +141,65 @@ STEP['between'] = {
 # Refs: {area}=left-tail area, {mu}=mean, {sd}=SD, {ans}=cutoff x.
 # Steps transcribed from BEG_Function_Finder ("Inverse Normal").
 # ---------------------------------------------------------------------------
+# CORRECTED 2026-08-30. The previous templates emitted markup that FAILS
+# validate_format_b.py in four ways, so anything generated from them had to be
+# hand-corrected before it could ship -- which is why 6.4.CQ2 (the reviewed
+# sibling) does not match this file's own output. The four faults were:
+#
+#   1. <b> wrapped an @Expression ref -- bold is for keystrokes and control
+#      names only, and the reference is already emphasised.
+#   2. bare &mu; / &sigma; -- a single-character symbol is <var> (ACCESSIBILITY
+#      §3a), inside a card exactly as anywhere else.
+#   3. a _c() formula composed the ARGUMENT LIST as literal text
+#      ("({area}, {mu}, {sd})"), so the command was half Expression Builder and
+#      half prose.
+#   4. which tripped the MIXED PIPELINE hard error (§1a) -- the defect 5.2.CQ9
+#      was failed for: some formulas built, one literal, in the same field.
+#
+# THE FORMULA REFS ARE NOW PASSED IN, not composed here. A command is ONE
+# Expression Builder entry, so the caller supplies it:
+#
+#   {area} {mu} {sd} {ans}  values
+#   {invn}                  the TI DISTR entry, e.g. \text{inv}\text{Norm}\left(
+#   {args}                  the argument list as the tool takes it, e.g.
+#                           \left({\variable[V][C]}\right) for NORM.S.INV
+#   {spargs}                the 3-argument list for IDF.NORMAL
+#   {dnorm}                 \text{normal}\text{dist}\left(0,1\right)
+#   {rcmd}                  the whole R command, \text{qnorm}\left(...\right)
+#   {jmp}                   the whole JMP formula
+#
+# Verified against 6.4.CQ2, CQ4 and CQ5: 0 errors, 0 warnings.
 STEP['invnorm'] = {
- 'ti': ["Press <b>2nd</b> then <b>VARS</b> to open <b>DISTR</b>; scroll to %s and press <b>ENTER</b>." % _c("invNorm("),
-        "Enter area = <b>{area}</b>, &mu; = <b>{mu}</b>, &sigma; = <b>{sd}</b> (tail: <b>LEFT</b>).",
-        "The cutoff is " + _g("{ans}") + "."],
- 'xl': ["In a cell, type %s and press <b>Enter</b>." % _c("=NORM.INV({area}, {mu}, {sd})"),
-        "The value with area <b>{area}</b> to its left is " + _g("{ans}") + "."],
- 'ds': ["On an empty expression line, type %s." % _c("normaldist({mu}, {sd}).inversecdf({area})"),
-        "Desmos returns the value whose cumulative area to the left equals <b>{area}</b>: " + _g("{ans}") + "."],
- 'r':  ["Type %s and press <b>Enter</b>: %s." % (_c("qnorm({area}, {mu}, {sd})"), _g("{ans}"))],
- 'mt': ["Choose <b>Calc &rsaquo; Probability Distributions &rsaquo; Normal</b>; select <b>Inverse cumulative probability</b>, Mean <b>{mu}</b>, SD <b>{sd}</b>.",
-        "Choose <b>Input constant {area}</b> and click OK: " + _g("{ans}") + "."],
- 'rg': ["Open <b>Probability Calculator &rsaquo; Continuous &rsaquo; Normal</b>; set Mean <b>{mu}</b>, SD <b>{sd}</b>.",
-        "Select <b>Probability &rArr; Values</b>, <b>Lower Tail</b>, type area <b>{area}</b>, and preview: " + _g("{ans}") + "."],
- 'sp': ["In <b>Transform &rsaquo; Compute Variable</b>, enter %s: %s." % (_c("IDF.NORMAL({area}, {mu}, {sd})"), _g("{ans}"))],
- 'jmp':["Add a formula column (<b>Normal Quantile</b>): %s = %s." % (_c("Normal Quantile({area}, {mu}, {sd})"), _g("{ans}"))],
- 'hk': ["Open <b>Continuous Distributions &rsaquo; Normal</b> (inverse); set Mean <b>{mu}</b>, SD <b>{sd}</b>, and enter the left area <b>{area}</b>: " + _g("{ans}") + "."],
+ 'ti': ["Press <b>2nd</b> then <b>VARS</b> to open <b>DISTR</b>; scroll to <code style=\"%s\">{invn}</code> and press <b>ENTER</b>." % C,
+        "Enter area = {area}, <var>&mu;</var> = {mu}, <var>&sigma;</var> = {sd} (tail: <b>LEFT</b>).",
+        "The <var>z</var>-score is " + _g("{ans}") + "."],
+ 'xl': ["In a cell, type <code style=\"%s\">%s{args}</code> and press <b>Enter</b>."
+        % (C, a11y.say_dotted("=NORM.S.INV")),
+        "The <var>z</var>-score with area {area} to its left is " + _g("{ans}") + "."],
+ 'ds': ["On an empty expression line, type <code style=\"%s\">{dnorm}%s{args}</code>."
+        % (C, a11y.say_dotted(".inversecdf")),
+        "Read the value: " + _g("{ans}") + "."],
+ 'r':  ["Type <code style=\"%s\">{rcmd}</code> and press <b>Enter</b>: %s." % (C, _g("{ans}"))],
+ 'mt': ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Inverse Cumulative Distribution Function</b>.",
+        "Set Form of input to <b>A single value</b>; set Distribution to <b>Normal</b>, Mean {mu}, Standard deviation {sd}.",
+        "Enter the Value {area}&mdash;the area to the left&mdash;and click <b>OK</b>: " + _g("{ans}") + "."],
+ 'rg': ["Open <b>Probability Calculator</b> then <b>Continuous</b> then <b>Normal</b>; set Mean {mu}, SD {sd}.",
+        "Select <b>Probability &rArr; Values</b>, <b>Lower Tail</b>, type area {area}, and preview: " + _g("{ans}") + "."],
+ 'sp': ["In <b>Transform</b> then <b>Compute Variable</b>, enter <code style=\"%s\">%s{spargs}</code>: %s."
+        % (C, a11y.say_dotted("IDF.NORMAL"), _g("{ans}"))],
+ 'jmp':["Add a formula column (<b>Normal Quantile</b>): <code style=\"%s\">{jmp}</code> = %s." % (C, _g("{ans}"))],
+ 'hk': ["Open <b>Continuous Distributions</b> then <b>Normal</b> (inverse); set Mean {mu}, SD {sd}, and enter the left area {area}: " + _g("{ans}") + "."],
 }
 
 # Operation-specific card headers (inverse-normal uses the inverse functions).
-HDR_INV = {"ti": "TI-84 Plus &middot; invNorm", "xl": "Excel &middot; NORM.INV",
+# invNorm is RUN-TOGETHER, not dotted, so say_dotted() leaves it alone and the
+# voice drops the tail ("inv"). 6.4.CQ2 ships the twin here; carry it in the
+# header string so the generator matches what was reviewed.
+_INVNORM = ('<span aria-hidden="true">invNorm</span><span class="sr-only" '
+            'style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;'
+            'overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);'
+            'white-space:nowrap;border:0;">inv Norm</span>')
+HDR_INV = {"ti": "TI-84 Plus &middot; " + _INVNORM, "xl": "Excel &middot; NORM.S.INV",
            "ds": "Desmos &middot; inversecdf", "r": "R &middot; qnorm",
            "mt": "Minitab &middot; Inverse Normal", "rg": "Rguroo &middot; Probability Calculator",
            "sp": "SPSS &middot; IDF.NORMAL", "jmp": "JMP &middot; Normal Quantile",

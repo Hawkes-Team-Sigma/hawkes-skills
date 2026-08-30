@@ -225,7 +225,7 @@
   "statement": "Data table has a <caption>; summary never duplicates it",
   "enforced": "ERROR",
   "error_checks": 2,
-  "warn_checks": 4,
+  "warn_checks": 5,
   "reviewer_items": [
    "12",
    "13",
@@ -272,10 +272,10 @@
  },
  {
   "id": "highlight-announce",
-  "statement": "Highlighted lookup cell announced in real text AFTER </table>",
-  "enforced": "WARN",
-  "error_checks": 0,
-  "warn_checks": 9,
+  "statement": "Highlighted lookup cell announced in real text as a LEADING sr-only <thead> row (after the caption, before the header row)",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 11,
   "reviewer_items": [
    "12"
   ],
@@ -286,6 +286,48 @@
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "no-math-in-table-cell",
+  "statement": "NEVER <math> in a lookup-table cell or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md"
+  ]
+ },
+ {
+  "id": "ztable-caption-structure",
+  "statement": "The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "tech-card-steps-shape",
+  "statement": "Technology Instruction cards are <ol>/<li> steps matching the lesson's reviewed sibling — never prose; values as @Expression refs; result in green on the last step",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 2,
+  "reviewer_items": [
+   "12a"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -365,7 +407,7 @@
   "id": "aria-label-retired",
   "statement": "No aria-label in content — retired 2026-08-13",
   "enforced": "ERROR",
-  "error_checks": 2,
+  "error_checks": 3,
   "warn_checks": 7,
   "reviewer_items": [
    "0",
@@ -384,8 +426,8 @@
   "id": "sronly-twin",
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
-  "error_checks": 3,
-  "warn_checks": 5,
+  "error_checks": 4,
+  "warn_checks": 6,
   "reviewer_items": [
    "1",
    "7",
@@ -433,9 +475,9 @@
  {
   "id": "negative-braces",
   "statement": "A negative number is one braced token, {-1.45}",
-  "enforced": "WARN",
-  "error_checks": 0,
-  "warn_checks": 1,
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 2,
   "reviewer_items": [
    "12e"
   ],

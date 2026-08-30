@@ -1,5 +1,56 @@
 # Steps-driven method-block cards (current house standard)
 
+> ## THE CARD SHAPE IS FIXED — copy the lesson's sibling, don't compose one
+> ## (Elite, 6.4.CQ4, 2026-08-30. HARD.)
+>
+> Elite's finding was *"the Technology Instructions are significantly different
+> from the previously reviewed cases … no clear guidance on how to perform the
+> required steps"*. The defect was a card written as a **paragraph of prose**
+> instead of the house shape. Consistency here is checked by eye, across
+> questions in the same lesson, so **open the sibling question that has already
+> passed review and match it** — for an inverse-normal item in 6.4 that is
+> 6.4.CQ2. Do not invent wording.
+>
+> ```html
+> <div style="border:1px solid #e1e4e8;border-radius:8px;margin:6px 0;overflow:hidden">
+>   <div style="background:#3a3a3c;color:#fff;font-weight:600;padding:7px 12px">TI-84 Plus &middot; [fn]</div>
+>   <ol style="margin:8px 0 8px;padding-left:22px;font-size:13px;line-height:1.55">
+>     <li>Press 2nd then VARS to open DISTR; scroll to <code>@Expression[n]</code> and press ENTER;</li>
+>     <li>Enter area = @Expression[a], <var>&mu;</var> = @Expression[m], <var>&sigma;</var> = @Expression[s] (tail: LEFT);</li>
+>     <li>The <var>z</var>-score is <span style="color:#1e7e34;font-weight:600">@Expression[r]</span>.</li>
+>   </ol>
+> </div>
+> ```
+>
+> Binding details, all of them findings someone has already had:
+>
+> - **`<ol>`/`<li>`, never a prose `<span>`.** One step per action the student
+>   performs — open the menu, fill the fields, read the result.
+> - **List punctuation §5a.4:** every item ends `;`, the last ends `.`
+> - **The last step states the result**, in `color:#1e7e34;font-weight:600`.
+> - **Every value is an `@Expression[…]` ref** — including the distribution's
+>   mean and standard deviation. `Mean 0, SD 1` typed as text is the §2 defect
+>   Elite reported alongside the shape one; build `0` and `1` as expressions.
+> - **Dotted and run-together names take their twin** — `NORM dot S dot INV`,
+>   `IDF dot NORMAL`, `inv Norm`, `dot inverse cdf`.
+> - **Menu paths are written out as chips or plain words**, one per step:
+>   *"Choose Calc then Probability Distributions then Inverse Cumulative
+>   Distribution Function;"*
+> - **The header names the tool and the function**, `Tool &middot; function`.
+> - **Card colours are per tool and fixed:** TI `#3a3a3c`, Excel `#217346`,
+>   Desmos `#2f9e44`, R `#276DC3`, Minitab `#4b2e83`, Rguroo `#6f42c1`,
+>   SPSS `#1f5fa6`, JMP `#e36c0a`, Hawkes `#b8121b`.
+> - **LaTeX in the card's expressions follows the sibling too** —
+>   `\text{inv}\text{Norm}\left(`, `\text{qnorm}\left({\variable[V][D]}\right)`,
+>   split function names, `\left( \right)`, braced refs.
+>
+> **The "You may also use technology" sentence has a carve-out.** §4's rule
+> (linked in the Hint, plain above the block in the Solution) assumes a
+> technology-only block. When the widget's first tab is **Table**, the lead-in
+> names both routes and there is no separate house sentence:
+> `<p>Read the <var>z</var>-score with a table or technology.</p>`
+> (Elite's own edit on 6.4.CQ4, 2026-08-30.)
+
 The **Technology Instructions** cards in a method block show, per tool, the **actual
 documented steps** to get *this* value — not a single syntax line, and not a generic
 example followed by a "for this problem" line. The steps are **customized**: the
