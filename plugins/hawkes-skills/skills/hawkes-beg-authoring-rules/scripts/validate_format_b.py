@@ -982,6 +982,50 @@ OP_IN_PROSE = re.compile(
     + _OP + r'\s*(?:<[^>]+>\s*)*@Expression\[\d+\]')
 
 
+def check_residual_maths(q, warnings):
+    """THE shape-independent Expression Builder check (2026-08-30).
+
+    Every other Builder check keys on a SHAPE -- bold around a ref, a literal
+    argument list, MathML in a cell, an operator in prose. Each one catches the
+    case that just bit us and misses the next shape; that is why Builder misses
+    kept recurring. SKILL.md already named the fix and nobody had built it:
+
+        "Audit by what is LEFT, not by what matched. Strip everything
+         legitimately marked up and assert that no maths remains in the
+         residue. That residual test is shape-independent."
+
+    So: strip expressions, variable refs, MathML, SVG, style blocks, the
+    standard-normal lookup grid and citation lines, then report any number or
+    operator still standing in prose.
+
+    WARNING, and ratcheted. Measured across the 450-file bank the day it was
+    written: 2,318 hits in 146 files (32%). Shipping it as an ERROR would fail
+    a third of the bank on day one, and "a gate that fails everything gets
+    switched off". Under the ratchet the existing debt blocks nobody and cannot
+    grow. Full detail and the tuning history: scripts/residual_maths_audit.py.
+    """
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import residual_maths_audit as rma
+    except Exception:
+        return                      # audit script absent: silent, like the other optional checks
+    for si, step in enumerate(q.get("steps") or []):
+        if not isinstance(step, dict):
+            continue
+        for k, v in step.items():
+            if not isinstance(v, str) or k not in rma.FIELDS:
+                continue
+            residue = rma.EXEMPT.sub(" ", rma.strip(v))
+            toks = [m.group(0) for m in rma.MATHS.finditer(residue)]
+            if toks:
+                warnings.append(
+                    "steps[%d].%s: %d number(s)/operator(s) remain in prose "
+                    "after stripping every built form — e.g. %s. Anything "
+                    "mathematical goes through the Expression Builder (§2); "
+                    "run residual_maths_audit.py for the full list."
+                    % (si, k, len(toks), ", ".join(repr(t) for t in toks[:4])))
+
+
 def check_operator_in_prose(q, warnings):
     seen = set()
     def scan(text, where):
