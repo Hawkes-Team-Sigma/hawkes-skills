@@ -4,12 +4,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 45 |
-| **not enforced at all** (manual review only) | **4** |
-| enforced as a WARNING only (never blocks) | 13 |
+| tracked rules | 46 |
+| **not enforced at all** (manual review only) | **5** |
+| enforced as a WARNING only (never blocks) | 15 |
 | not in any authoring doc | 3 |
-| not on the reviewer checklist | 16 |
-| validator checks total | 61 ERROR / 92 WARN |
+| not on the reviewer checklist | 17 |
+| validator checks total | 60 ERROR / 95 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -26,6 +26,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **no-math-in-table-cell** — NEVER <math> in a lookup-table cell or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
   reviewer: **not checked**
+- **figure-label-consistency** — A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
@@ -34,9 +37,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (2 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
+- **highlight-announce** — Highlighted lookup cell announced in real text as a LEADING sr-only <thead> row (after the caption, before the header row)  (13 warn checks)
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (1 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
+- **negative-braces** — A negative number is one braced token, {-1.45}  (4 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (2 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
@@ -50,10 +55,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-desc-from-data` | NONE | 0/0 | — | 0 |
+| `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `no-math-in-table-cell` | NONE | 0/0 | — | 2 |
 | `dotted-names` | WARN | 0/1 | 12c | 6 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
+| `highlight-announce` | WARN | 0/13 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
+| `negative-braces` | WARN | 0/4 | 12e | 4 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
 | `source-small` | WARN | 0/2 | — | 3 |
@@ -66,7 +74,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 3/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 3/7 | 0, 7, 8 | 5 |
+| `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 5 |
 | `copy-data` | ERROR | 3/1 | 17 | 5 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 4 |
@@ -74,13 +82,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `expr-refs-variable-only` | ERROR | 2/5 | 12d | 7 |
 | `expression-builder` | ERROR | 4/10 | 18a, 18, 12c | 6 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
-| `highlight-announce` | ERROR | 2/11 | 12 | 7 |
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
-| `negative-braces` | ERROR | 1/2 | 12e | 4 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 4/6 | 1, 7, 8, 12, 12c, 15 | 5 |
+| `sronly-twin` | ERROR | 3/7 | 1, 7, 8, 12, 12c, 15 | 5 |
 | `table-caption` | ERROR | 2/5 | 12, 13, 14 | 5 |
 | `table-width` | ERROR | 1/0 | — | 4 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 5 |

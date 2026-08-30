@@ -148,6 +148,8 @@ TOPICS = [
      ["math in table", "mathml in announcement", "number minus period", "negative row label", "silent minus"]),
     ("ztable-caption-structure", "The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title",
      ["caption repeats title", "ztcap", "caption structure", "announced twice"]),
+    ("figure-label-consistency", "A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description",
+     ["V1 and V2", "subscript in the solution text", "formatted the same way", "figure label", "plain text without subscripts"]),
     ("tech-card-steps-shape",  "Technology Instruction cards are <ol>/<li> steps matching the lesson's reviewed sibling — never prose; values as @Expression refs; result in green on the last step",
      ["technology instructions", "tech card", "steps format", "not consistent with previous cases"]),
     ("expression-builder",    "Every mathematical string goes through the Expression Builder",

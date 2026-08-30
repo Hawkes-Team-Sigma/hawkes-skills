@@ -969,6 +969,46 @@ def _col_name(i):
     return s
 
 
+# §5c: "The operator is the tell: if an =, <, > or - is sitting in prose between
+# two expression references, it belongs inside one expression with them."
+# Documented since 2026-08-14 with nothing enforcing it, which is how
+# "1 &minus; @Expression[27] = @Expression[5]" shipped in a technology card --
+# a literal 1, a prose minus, two refs and a prose equals, in place of one
+# expression. Reported by the author 2026-08-30 against a lesson this validator
+# had just called clean.
+_OP = r'(?:&minus;|&#8722;|−|=|&gt;|&lt;|&plusmn;|&times;)'
+OP_IN_PROSE = re.compile(
+    r'(?:@Expression\[\d+\]|(?<![\w.])\d+(?:\.\d+)?)\s*(?:<[^>]+>\s*)*'
+    + _OP + r'\s*(?:<[^>]+>\s*)*@Expression\[\d+\]')
+
+
+def check_operator_in_prose(q, warnings):
+    seen = set()
+    def scan(text, where):
+        for m in OP_IN_PROSE.finditer(text or ""):
+            frag = re.sub(r'<[^>]+>', '', m.group(0)).strip()
+            key = (where, frag[:60])
+            if key in seen:
+                continue
+            seen.add(key)
+            warnings.append(
+                "%s: an operator sits in prose between expression references — "
+                "\"%s\". A relation is ONE mathematical object: build it as a "
+                "single expression, or a reader announces two fragments with a "
+                "stray operator between them (§5c)." % (where, frag[:70]))
+    for si, step in enumerate(q.get("steps") or []):
+        if not isinstance(step, dict):
+            continue
+        for k, v in step.items():
+            if isinstance(v, str):
+                scan(v, "steps[%d].%s" % (si, k))
+    for var in q.get("variables") or []:
+        for row in var.get("set") or []:
+            for cell in row:
+                if isinstance(cell, str):
+                    scan(cell, "variables[%s].set" % var.get("name"))
+
+
 def check_value_mathml_refs_agree(q, errors):
     """An expression's LaTeX and its MathML must reference the SAME columns.
 
@@ -2759,6 +2799,7 @@ def main():
     check_answer_order_lock(data, errors, warnings)
     check_decimal_accuracy(data, errors)
     check_tolerance(data, errors, warnings)
+    check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
     check_negative_columns_lifted(data, warnings)
 

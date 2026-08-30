@@ -1644,6 +1644,25 @@ Gaussian path, **area-normalized heights** (wider = shorter).
 **No answer-giveaway labels** (don't print the percentage/area the student must
 find).
 
+> **A label drawn on a figure is formatted the same way everywhere it is
+> referenced.** (Elite, 6.4.CQ4, 2026-08-30.) *"If variables such as V₁ and V₂
+> are used in the graph with Math formatting and subscripts, they should be
+> formatted the same way wherever they are referenced in the solution text.
+> Currently they are written as plain text without subscripts."*
+>
+> The two halves take different mechanisms, because §7 forbids `<math>` inside
+> an `<svg>`:
+>
+> | where | form |
+> |---|---|
+> | on the figure | `<text …>V<tspan dy="3.5" font-size="9.5">1</tspan></text>` |
+> | in the solution prose | an Expression Builder ref — `V_{1}` / `<msub><mi>V</mi><mn>1</mn></msub>` |
+> | in the sr-only description | words: "V subscript 1" (§0's subscript row) |
+>
+> A figure that draws `V₁` while the text beside it says "the marks V1 and V2"
+> is the defect. Check the description too — it is the third place the same
+> label appears, and the one most often left behind.
+
 > **A tick label names the quantity the surrounding prose reasons about.**
 > (Elite, 6.4.CQ5, 2026-08-30.) The Solution read *"The two scores are 75.4 and
 > 124.6. Each is 24.6 IQ points from the mean of 100 — one below, one above —

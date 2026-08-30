@@ -187,7 +187,7 @@ STEP['invnorm'] = {
         "Select <b>Probability &rArr; Values</b>, <b>Lower Tail</b>, type area {area}, and preview: " + _g("{ans}") + "."],
  'sp': ["In <b>Transform</b> then <b>Compute Variable</b>, enter <code style=\"%s\">%s{spargs}</code>: %s."
         % (C, a11y.say_dotted("IDF.NORMAL"), _g("{ans}"))],
- 'jmp':["Add a formula column (<b>Normal Quantile</b>): <code style=\"%s\">{jmp}</code> = %s." % (C, _g("{ans}"))],
+ 'jmp':["Add a formula column (<b>Normal Quantile</b>) using <code style=\"%s\">{jmp}</code>; the result is %s." % (C, _g("{ans}"))],
  'hk': ["Open <b>Continuous Distributions</b> then <b>Normal</b> (inverse); set Mean {mu}, SD {sd}, and enter the left area {area}: " + _g("{ans}") + "."],
 }
 
