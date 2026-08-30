@@ -116,10 +116,13 @@ writing a card so the method (and any `1 −` step) matches what each tool actua
 
 - `build_tech_steps(suf, tail, table_inner, refs, title="Find the Area")` — the pill-tab
   widget (Table + the 9 tool tabs) with steps-driven cards. `tail` ∈ `"right"`, `"left"`,
-  `"between"`. `refs` supplies the value refs the steps interpolate:
-  - right / left: `{"z", "phi", "ans"}`
-  - between: `{"z1", "z2", "phi1", "phi2", "ans"}`
-  Pass `@Expression[...]` refs (so the steps value-fill per iteration).
+  `"between"`. `refs` supplies EVERY mathematical string the steps interpolate —
+  see the refs-contract table at the top of this file. It is no longer just the
+  values: since 2026-08-30 the templates compose no mathematics at all, so the
+  argument lists, commands, bounds and the standard normal's mean and SD are
+  passed in built too. Pass `@Expression[...]` refs throughout (so the steps
+  value-fill per iteration); a missing key raises `KeyError` at generation
+  time rather than shipping a literal `{placeholder}`.
 - `STEP[tail][toolkey]` — the per-tool customized step templates. To add an operation
   (t-interval, chi-square, binomial, …), add a `STEP` section keyed by that op/tail,
   transcribing the tool's documented steps from the Function Finder and weaving the
