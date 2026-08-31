@@ -992,6 +992,99 @@ OP_IN_PROSE = re.compile(
     + _OP + r'\s*(?:<[^>]+>\s*)*@Expression\[\d+\]')
 
 
+# --------------------------------------------------------------------------
+# Four rules that were WRITTEN DOWN and enforced by nothing. All three of the
+# first ones reached Team Elite on the 6.4 review (2026-08-30/31) while the
+# rule sat on the page -- registry failure #3, "a warning that never blocks
+# anything is a log line, not a rule", in its purest form: there was not even
+# a warning.
+# --------------------------------------------------------------------------
+
+# §7: "Say what is shaded exactly ONCE." The doc even names the cause -- a
+# generator appending a shading summary to a description that already opened
+# with one. 30 descriptions shipped that way in 6.4.CQ2/CQ3/RD1.
+SHADE_CLAUSE = re.compile(r'\b(?:the )?area[^.]{0,60}\bis shaded\b', re.I)
+
+# §2: currency is \unit{$}\invistimes INSIDE the expression, never a $ typed
+# in prose ahead of the reference. 32 occurrences in 6.4.CQ2.
+BARE_DOLLAR = re.compile(r'\$\s*@Expression\[\d+\]')
+
+# §Units: an ABBREVIATED unit goes through \unitapplication\unit{}; typed after
+# a reference it is prose, spoken as a word and caught by the spellchecker.
+# Full-form units (years, students) legitimately stay plain text.
+ABBREV_UNIT = re.compile(
+    r'@Expression\[\d+\]\s*(?:&nbsp;|\s)*'
+    # 'in' is excluded deliberately: it is the English preposition far more
+    # often than inches ("find X in the table", "the SD in the denominator"),
+    # and it produced 2 false positives out of 3 hits on the first sweep.
+    r'(ms|mg|kg|cm|mm|km|mL|dL|oz|lb|mmHg|mEq|bpm|kcal)\b')
+
+# ACCESSIBILITY: R/Python names split after the LEADING letter (Elite, 6.4.CQ6).
+RSTYLE = ("qnorm", "pnorm", "dnorm", "rnorm", "dbinom", "pbinom", "qbinom",
+          "rbinom", "ppois", "dpois", "qpois", "dgeom", "pgeom")
+
+
+def check_written_but_unenforced(q, warnings):
+    """Four rules that were documented and enforced by NOTHING.
+
+    All four reached Team Elite on the 6.4 review (2026-08-30/31) while the
+    rule sat on the page. Note the shape of the calls below: the registry finds
+    a check by parsing `warnings.append(` for its literal message, so a helper
+    that wraps the append is invisible to it and the rule reports NONE forever
+    -- which is exactly the false reassurance the registry exists to prevent.
+    Keep the appends inline.
+    """
+    seen = set()
+    texts = []
+
+    def collect(o, where):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                collect(v, k if isinstance(v, str) else "%s.%s" % (where, k))
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                collect(v, "%s[%d]" % (where, i))
+        elif isinstance(o, str):
+            texts.append((where, o))
+    collect(q, "")
+
+    for where, text in texts:
+        if "sr-only" in text and text.count("is shaded") > 1 \
+                and len(SHADE_CLAUSE.findall(re.sub(r"<[^>]+>", "", text))) > 1 \
+                and ("shade", where) not in seen:
+            seen.add(("shade", where))
+            warnings.append(
+                f"{where}: a figure description says what is shaded more than "
+                f"once — the listener hears the same fact twice and waits for a "
+                f"third. One shading clause per description (§7).")
+        m = BARE_DOLLAR.search(text)
+        if m and ("dollar", where) not in seen:
+            seen.add(("dollar", where))
+            warnings.append(
+                f"{where}: '{m.group(0)}' — the currency symbol is split between "
+                f"text and math. Build it into the expression as "
+                f"\\unit{{$}}\\invistimes (§2).")
+        m = ABBREV_UNIT.search(text)
+        if m and ("unit", where) not in seen:
+            seen.add(("unit", where))
+            warnings.append(
+                f"{where}: the unit '{m.group(1)}' is typed after the expression, "
+                f"so it reads as prose rather than a unit. Build it in: "
+                f"\\unitapplication\\unit{{{m.group(1)}}} (§Units).")
+
+    for e in q.get("expressions") or []:
+        val = e.get("value") or ""
+        for nm in RSTYLE:
+            if ("\\text{%s}" % nm) in val or ("\\mmlToken{mi}{%s}" % nm) in val:
+                if ("rstyle", e.get("index"), nm) in seen:
+                    continue
+                seen.add(("rstyle", e.get("index"), nm))
+                warnings.append(
+                    f"expressions[{e.get('index')}]: '{nm}' is unsplit — a reader "
+                    f"announces the leading letter and drops the rest. Split it "
+                    f"after the first letter (Elite, 6.4.CQ6, 2026-08-30).")
+
+
 def check_residual_maths(q, warnings):
     """THE shape-independent Expression Builder check (2026-08-30).
 
@@ -2848,6 +2941,7 @@ def main():
     check_answer_order_lock(data, errors, warnings)
     check_decimal_accuracy(data, errors)
     check_tolerance(data, errors, warnings)
+    check_written_but_unenforced(data, warnings)
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
     check_negative_columns_lifted(data, warnings)

@@ -139,6 +139,30 @@ reported *"read as 'minus 1 period 5 5' instead of 'negative 1 point 55'"*.
 negative in *every* iteration; a mixed-sign column has no form that works and
 should be raised rather than papered over.
 
+### "Clickable math" — when MathJax offers exploration, and when it should not
+### (author, 2026-08-31)
+
+NVDA prefixes an expression with *"clickable math"* when MathJax has made it
+explorable — arrow keys walk its sub-terms. That is right for a formula and
+wrong for a bare value: `z = −1.55` is one fact, not something to explore.
+
+MathJax decides from STRUCTURE. Two sibling tokens are structure; one braced
+ORD group is not:
+
+| stored MathML | announced |
+|---|---|
+| `<mo>−</mo><mn>@Variable.V[V]</mn>` (hand-written) | "clickable math, negative one point five five" |
+| QB's braced ORD group with `<mstyle><mtext>` | "negative one point five five" |
+
+**The fix is to store what QB generates**, and the way to get that exactly is to
+retype the expression in the Builder, click OK, save, and scrape — not to
+reconstruct MathJax's output by hand. Nine expressions in Chapter 6 were
+normalised this way on 2026-08-31 and are byte-identical to QB's own.
+
+**Leave longer formulas alone.** `x = μ + zσ = 250 + (−1.55)(12) ≈ 231.4` is
+genuinely compound and *should* be explorable. The defect is only a bare value
+announcing as if it had parts.
+
 ### R-style names split after the LEADING LETTER (Elite, 6.4.CQ6, 2026-08-30)
 
 The existing split rule targets the *tail* — before `pdf` / `cdf` / `dist` /

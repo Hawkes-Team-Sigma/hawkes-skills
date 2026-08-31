@@ -583,9 +583,40 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
      mathml: <mo>&#x2212;</mo><mn>@Variable.var[ABS]</mn>
      ```
 
-     **CORRECTED 2026-08-30 (Elite, 6.4.CQ5) — these are NOT equal
-     alternatives. The LIFT is the only form that works; U+2212 inside `<mn>`
-     is not sufficient.** 6.4.CQ5 was already in the "correct" state — U+2212
+     **CORRECTED AGAIN 2026-08-31 — read this before the note below it.**
+     The braces settle it, and the shape QB itself generates is the target:
+
+     ```
+     value : z={-\variable[V][V]}
+     mathml: <mrow data-mjx-texclass="ORD" data-latex="{-{\mbox{@Variable.V[V]}}}">
+               <mo data-latex="-">&#x2212;</mo>
+               <mrow data-mjx-texclass="ORD" data-latex="{\mbox{@Variable.V[V]}}">
+                 <mstyle data-latex="\mbox{@Variable.V[V]}">
+                   <mtext>@Variable.V[V]</mtext></mstyle></mrow></mrow>
+     ```
+
+     Tested on the student page with real NVDA (author, 2026-08-31): it reads
+     **"negative one point five five"**, and — unlike the hand-written
+     `<mo>&#x2212;</mo><mn>…</mn>` form — it is NOT announced as
+     *"clickable math"*. MathJax offers exploration when an expression has
+     internal structure; two sibling tokens are structure, one braced ORD group
+     is not.
+
+     **So `<mtext>` is not the enemy; an UNBRACED value was.** That reconciles
+     the schema line (which has always said variables go in `<mtext>`) with the
+     2026-08-14 finding, and it means the `<mn>` rule below was a workaround for
+     the pre-brace state rather than a standing requirement.
+
+     **Get the shape by retyping, not by reconstructing it.** Open the
+     expression in the Builder, click OK, save, scrape — QB writes the MathML
+     and you copy it. Nine bare `z = −value` expressions across Chapter 6 were
+     normalised that way on 2026-08-31; the result is byte-identical to QB's own
+     output. Longer formulas keep the hand-written form and stay explorable,
+     which is correct — a student *should* be able to arrow through a formula.
+
+     ---
+
+     *Superseded note, 2026-08-30 (Elite, 6.4.CQ5), kept for the reasoning:* 6.4.CQ5 was already in the "correct" state — U+2212
      stored, `<mn>` not `<mtext>`, both references braced per the 2026-08-26
      rule — and Elite still reported *"negative values are being read as
      'minus 1 period 5 5' instead of 'negative 1 point 55'… wherever negative

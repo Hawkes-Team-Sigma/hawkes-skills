@@ -4,12 +4,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 47 |
-| **not enforced at all** (manual review only) | **6** |
-| enforced as a WARNING only (never blocks) | 15 |
+| tracked rules | 51 |
+| **not enforced at all** (manual review only) | **5** |
+| enforced as a WARNING only (never blocks) | 20 |
 | not in any authoring doc | 3 |
-| not on the reviewer checklist | 18 |
-| validator checks total | 60 ERROR / 97 WARN |
+| not on the reviewer checklist | 22 |
+| validator checks total | 60 ERROR / 101 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -17,17 +17,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **citation-label-plain** — Citation coordinates (journal year/volume/issue/page, 'Table 226.40') stay PLAIN TEXT; a quoted statistic in the same source line is data and goes through the Expression Builder  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md  
   reviewer: **not checked**
-- **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  
-  documented in: **nowhere**  
-  reviewer: **not checked**
 - **ee-redirect-separator** — A per-answer EE separates its closer with SEP_PARA (<br /><br />), never the Header/Body divider — the writer turns the FIRST <br />\n<br />\n into the divider, which would promote the diagnosis into a Header. NO CHECK YET: adding one needs a bank-wide ratchet re-bank first  
   documented in: **nowhere**  
   reviewer: **not checked**
 - **no-math-in-table-cell** — NEVER <math> in a lookup-table cell or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
   reviewer: **not checked**
-- **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  
-  documented in: hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
+- **bare-value-not-explorable** — A bare value expression stores QB's braced ORD shape so it is not announced as "clickable math"; longer formulas stay explorable  
+  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
   reviewer: **not checked**
 - **figure-label-consistency** — A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
@@ -38,14 +35,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
 - **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
+- **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  (1 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (2 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
-- **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (14 warn checks)
+- **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (15 warn checks)
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
+- **shading-clause-once** — A figure description states what is shaded exactly ONCE -- never an opening clause plus a closing repeat  (1 warn checks)
+- **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
+- **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (1 warn checks)
+- **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (1 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
 - **negative-braces** — A negative number is one braced token, {-1.45}  (4 warn checks)
-- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (2 warn checks)
+- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (3 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
@@ -55,18 +57,22 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
+| `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
-| `figure-desc-from-data` | NONE | 0/0 | — | 0 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `no-math-in-table-cell` | NONE | 0/0 | — | 2 |
-| `rstyle-fn-split` | NONE | 0/0 | — | 1 |
+| `abbrev-unit-built` | WARN | 0/1 | — | 2 |
+| `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `dotted-names` | WARN | 0/1 | 12c | 6 |
+| `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
-| `highlight-announce` | WARN | 0/14 | 12 | 7 |
+| `highlight-announce` | WARN | 0/15 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
+| `rstyle-fn-split` | WARN | 0/1 | — | 1 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
+| `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
 | `source-small` | WARN | 0/2 | — | 3 |
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
@@ -74,7 +80,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 1 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
-| `units-form` | WARN | 0/2 | 7 | 3 |
+| `units-form` | WARN | 0/3 | 7 | 3 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 3/1 | 13 | 3 |
