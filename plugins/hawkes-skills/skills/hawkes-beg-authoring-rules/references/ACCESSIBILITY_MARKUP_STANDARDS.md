@@ -830,10 +830,12 @@ numbers, with nothing saying which cell was looked up or that its value is the
 one to carry into the calculation. The sighted student is handed the answer's
 location; the non-sighted student is handed 700 numbers.
 
-**The rule -- the highlight is described in words, in ONE sentence, delivered as
-the LEADING sr-only row of `<thead>`: after the `<caption>`, before the header
-row. The `<caption>` carries the table's own information and never the
-highlight, and nothing about the highlight follows `</table>`.**
+**The rule -- the highlight is described in words, in ONE sentence, appended to
+the `<caption>` after the sentence describing the table's structure. Nothing
+about the highlight sits in a `<thead>` row, and nothing follows `</table>`.**
+(Elite, 2026-08-30, answering the Row 1 question: *"Instead of keeping the
+highlighted-value information outside the table, we can include it in the table
+caption itself."*)
 
 ```html
 <span class="ztcap">Standard normal distribution table&mdash;…</span>  <!-- 1. table information -->
@@ -870,6 +872,15 @@ so the row has no visible height, and because it lives in `<thead>` it leaves
 > | 2026-08-21 | "…or not at the end of the table" read as excluding that too | into the `<caption>` |
 > | 2026-08-25 | "not in the caption itself" | back after `</table>` |
 > | 2026-08-26 | the required order stated as a list | leading `<thead>` row |
+> | 2026-08-30 | *"we can include it in the table caption itself"* | into the `<caption>`, after the structure sentence |
+>
+> **The 2026-08-30 note REVERSES 2026-08-25**, which said in terms *"we should
+> not mention the highlighted values in the table caption… not in the caption
+> itself."* The reversal was noted and the newer instruction taken as FINAL
+> (author, 2026-08-30) — it is not pending any further confirmation.
+> It is the answer to the Row 1 problem the `<thead>` row created: a `<caption>`
+> is announced on entering the table, before Row 1, and is not a row, so it
+> satisfies the stated order without being counted as table content.
 >
 > The 2026-08-26 note is the one that closes it, because it is the first to give
 > the order as a list rather than as a set of exclusions:

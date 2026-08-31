@@ -247,7 +247,26 @@ def zcell_announcement(zstr, both_tails=False, area=None, visible=False):
 
 
 def announce_row(inner, colspan):
-    """Wrap a highlight announcement as the LEADING sr-only row of `<thead>`.
+    """RETIRED 2026-08-30 -- the announcement belongs in the `<caption>` now.
+
+    Elite, answering the Row 1 note: *"Instead of keeping the highlighted-value
+    information outside the table, we can include it in the table caption
+    itself."* A leading `<thead>` row IS a row, so a screen reader counts it as
+    Row 1 -- which is what they reported on 6.4.CQ4/CQ5. Pass the announcement
+    to `caption()` as its second argument instead. This reverses their
+    2026-08-25 note; the full five-move history is in ACCESSIBILITY §4a.
+
+    Kept so existing callers fail loudly rather than silently emitting the old
+    shape.
+    """
+    raise RuntimeError(
+        "announce_row() is retired (Elite, 2026-08-30). The highlight "
+        "announcement goes in the <caption>, after the structure sentence: "
+        "caption(structure_sentence, announcement).")
+
+
+def _announce_row_legacy(inner, colspan):
+    """The pre-2026-08-30 shape, kept only for reading the history.
 
     This is the delivery shape as of 2026-08-26 (Elite, 6.3.RD1). The required
     reading order is: table information, table caption, highlighted values, all
@@ -273,33 +292,29 @@ def announce_row(inner, colspan):
             % (colspan, SR_STYLE, inner))
 
 
-def caption(inner):
-    """The table's spoken caption -- the table's OWN information, never the
-    highlight (Elite, 2026-08-25: "we should not mention the highlighted values
-    in the table caption").
+def caption(structure, announcement=None):
+    """The table's spoken caption: the table's STRUCTURE, then the highlight.
 
-    `inner` is the table's name/description, e.g. "Standard normal distribution
-    table - cumulative area to the left of z". Emit it as the FIRST child of
-    `<table>`:
+    Elite, 2026-08-30, answering the Row 1 note: *"Instead of keeping the
+    highlighted-value information outside the table, we can include it in the
+    table caption itself."* This REVERSES their 2026-08-25 "not in the caption
+    itself" and retires the leading `<thead>` row, which a screen reader counted
+    as Row 1. Fifth position for this sentence; history in ACCESSIBILITY §4a.
 
-        <table class="zt">%s ...   % caption("Standard normal distribution table...")
+    `structure` says how to read the grid -- rows, columns, what a cell holds --
+    rather than repeating the visible title above the scroll box, which would be
+    announced twice.
 
-    Do NOT pass the highlight sentence here. That goes in the leading `<thead>`
-    row emitted by `announce_row()`, fed by `zcell_announcement()` /
-    `row_highlight_sentence()` / `all_highlighted_note()`.
+        caption("Rows are the z-score to one decimal place, columns are the "
+                "hundredths digit, and each cell is the cumulative area to the "
+                "left of that z-score.",
+                "@Variable.V[P]")
 
-    Keep the visible description (the `.ztcap` span) OUTSIDE the table and do
-    NOT `aria-hidden` it -- it precedes the table in reading order, which is the
-    "table information first" half of the rule, and a lone aria-hidden span with
-    no `sr-only` twin is its own finding.
+    `announcement` is normally a per-iteration `@Variable` reference, fed by
+    `zcell_announcement()` / `row_highlight_sentence()` / `all_highlighted_note()`,
+    because the table markup is static and shared by every iteration.
     """
-    if "@Variable." in inner:
-        raise ValueError(
-            "caption() received %r. A per-iteration @Variable reference here is "
-            "almost always the HIGHLIGHT sentence, which no longer belongs in "
-            "the caption (Elite 2026-08-25). Pass it to announce_row() instead, "
-            "as the leading <thead> row (Elite 2026-08-26); the caption carries "
-            "the table's static name/description." % inner)
+    inner = structure if announcement is None else "%s %s" % (structure.rstrip(), announcement)
     return '<caption style="%s">%s</caption>' % (SR_STYLE, inner)
 
 

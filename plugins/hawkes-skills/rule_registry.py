@@ -142,7 +142,7 @@ TOPICS = [
      ["fixed width", "width:"]),
     ("copy-data",             "Copy Data button: required, right-aligned, question statement only",
      ["copy data"]),
-    ("highlight-announce",    "Highlighted lookup cell announced in real text as a LEADING sr-only <thead> row (after the caption, before the header row)",
+    ("highlight-announce",    "Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)",
      ["highlight announcement", "highlighted", "announce"]),
     ("no-math-in-table-cell", "NEVER <math> in a lookup-table cell or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin",
      ["math in table", "mathml in announcement", "number minus period", "negative row label", "silent minus"]),

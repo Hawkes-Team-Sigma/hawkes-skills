@@ -272,10 +272,10 @@
  },
  {
   "id": "highlight-announce",
-  "statement": "Highlighted lookup cell announced in real text as a LEADING sr-only <thead> row (after the caption, before the header row)",
+  "statement": "Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 13,
+  "warn_checks": 14,
   "reviewer_items": [
    "12"
   ],
@@ -347,7 +347,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 4,
-  "warn_checks": 10,
+  "warn_checks": 11,
   "reviewer_items": [
    "18a",
    "18",

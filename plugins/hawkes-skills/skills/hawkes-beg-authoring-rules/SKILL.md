@@ -479,17 +479,19 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   yellow intersection of a standard normal or cumulative binomial table are
   *colour only*, and colour has no accessible name, so a screen-reader student
   gets an undifferentiated grid with nothing marking the cell that was looked
-  up. State the row, the column, and the value in **a LEADING sr-only row of
-  `<thead>` — after the `<caption>`, before the header row — never in the
-  `<caption>` and never after `</table>`** (Elite, 6.3.RD1, 2026-08-26, stating
-  the order as a list: *"Table information; Table caption; Highlighted values or
+  up. State the row, the column, and the value **in the `<caption>`, appended
+  after the sentence describing the table's structure — never as a `<thead>`
+  row and never after `</table>`** (Elite, 2026-08-30: *"we can
+  include it in the table caption itself"* — answering the Row 1 note and
+  REVERSING their 2026-08-25 "not in the caption itself". Their 2026-08-26
+  ordering still stands: *"Table information; Table caption; Highlighted values or
   rows; All values in the table. The highlighted values should not be mentioned
   in the table caption or at the bottom of the table."*). The `<caption>` carries
   the table's own information. Use a `<td colspan="N">`, not a `<th>` — it heads
   nothing — carrying the sr-only style itself, so the row has no visible height
   and `tbody tr:nth-child(k)` highlight rules are untouched. This sentence has
-  moved **four** times — the full history, and the reading that reconciles all
-  four Elite notes, is in ACCESSIBILITY §4a. **Do not move it again without
+  moved **five** times — the full history, and the reading that reconciles all
+  five Elite notes, is in ACCESSIBILITY §4a. **Do not move it again without
   moving it in all five places** (that file, this bullet, `a11y_table.py`,
   `validate_format_b.py`, `RULES.json` via `rule_registry.py`).
 

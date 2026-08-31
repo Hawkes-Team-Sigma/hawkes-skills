@@ -9,7 +9,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | enforced as a WARNING only (never blocks) | 15 |
 | not in any authoring doc | 3 |
 | not on the reviewer checklist | 17 |
-| validator checks total | 60 ERROR / 95 WARN |
+| validator checks total | 60 ERROR / 97 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -37,7 +37,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (2 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
-- **highlight-announce** — Highlighted lookup cell announced in real text as a LEADING sr-only <thead> row (after the caption, before the header row)  (13 warn checks)
+- **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (14 warn checks)
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (1 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
@@ -59,7 +59,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `no-math-in-table-cell` | NONE | 0/0 | — | 2 |
 | `dotted-names` | WARN | 0/1 | 12c | 6 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
-| `highlight-announce` | WARN | 0/13 | 12 | 7 |
+| `highlight-announce` | WARN | 0/14 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
@@ -80,7 +80,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `div-spacing` | ERROR | 1/7 | — | 4 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 4 |
 | `expr-refs-variable-only` | ERROR | 2/5 | 12d | 7 |
-| `expression-builder` | ERROR | 4/10 | 18a, 18, 12c | 6 |
+| `expression-builder` | ERROR | 4/11 | 18a, 18, 12c | 6 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
 | `sep-para` | ERROR | 1/0 | — | 4 |

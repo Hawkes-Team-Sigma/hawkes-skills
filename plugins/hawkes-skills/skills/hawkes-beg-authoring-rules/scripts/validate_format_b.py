@@ -913,7 +913,17 @@ HL_STALE_DIR = re.compile(r'in the table (?:above|below)|the table (?:above|belo
 # <td> that holds the per-iteration announcement reference. Matched positively,
 # because the highlight <style> column legitimately still follows </table> and a
 # tail-based test would flag every question.
+# 2026-08-30, Elite: the announcement lives INSIDE the <caption>, appended after
+# the structure sentence -- "Instead of keeping the highlighted-value information
+# outside the table, we can include it in the table caption itself." This
+# REVERSES their 2026-08-25 "not in the caption itself"; it is the answer to the
+# Row 1 problem, because a <caption> is announced on entering the table, before
+# Row 1, and is not counted as a row. Fifth position; see ACCESSIBILITY §4a.
 HL_ANNOUNCE_ROW = re.compile(
+    r'<caption[^>]*>(?:(?!</caption>).)*@Variable\.\w+\[\w+\](?:(?!</caption>).)*</caption>',
+    re.I | re.S)
+# and a leftover <thead> announcement row is now itself the defect
+HL_STALE_ROW = re.compile(
     r'<thead>\s*<tr>\s*<td[^>]*colspan="\d+"[^>]*>\s*@Variable\.\w+\[\w+\]\s*</td>\s*</tr>',
     re.I | re.S)
 
@@ -2644,22 +2654,11 @@ def check_cross_field(data, errors, warnings):
             warnings.append(
                 f"{key}: the highlight announcement says \"{hit.group(0)}\" — "
                 f"drop the direction word; the sentence sits inside the table, "
-                f"as the leading <thead> row, and needs no pointer (§4a).")
-        # The highlight must not be IN the caption. A caption holding a
-        # per-iteration @Variable reference is the 2026-08-21 shape.
-        for cm in CAPTION_TXT.finditer(text):
-            inner = cm.group(1)
-            if (re.search(r'@Variable\.\w+\[\w+\]', inner)
-                    or HL_SPOKEN.search(_strip_tags(inner))):
-                if ("hlincap", key) not in _SEEN:
-                    _SEEN.add(("hlincap", key))
-                    warnings.append(
-                        f"{key}: the highlight announcement is in the <caption>. "
-                        f"It belongs in the leading sr-only <thead> row; the "
-                        f"caption carries the table's own information (§4a, "
-                        f"Elite 2026-08-25/26). a11y_table.caption() now "
-                        f"refuses a @Variable reference for this reason.")
-                break
+                f"in the caption, and needs no pointer (§4a).")
+        # REVERSED 2026-08-30 (Elite): the highlight announcement now BELONGS
+        # in the <caption>, appended after the structure sentence. The check
+        # that forbade it -- written for the 2026-08-25 note -- is retired;
+        # HL_ANNOUNCE_ROW below now tests for its PRESENCE there instead.
         # 2026-08-26: and it must not sit AFTER </table> either — Elite named
         # that "the bottom of the table". Test it positively, on the markup we
         # can see: a highlighted table's <thead> must OPEN with the sr-only
@@ -2671,12 +2670,18 @@ def check_cross_field(data, errors, warnings):
             if not HL_ANNOUNCE_ROW.search(text) and ("hlaftertbl", key) not in _SEEN:
                 _SEEN.add(("hlaftertbl", key))
                 warnings.append(
-                    f"{key}: the highlighted table's <thead> does not open with "
-                    f"the sr-only announcement row, so the highlight is being "
-                    f"announced in the caption or after </table> — \"the bottom "
-                    f"of the table\" (§4a, Elite 6.3.RD1, 2026-08-26). Emit it "
-                    f"with a11y_table.announce_row(); only the highlight "
-                    f"<style> column stays after </table>.")
+                    f"{key}: the highlighted table's <caption> does not carry the "
+                    f"announcement, so the highlight is being announced as a "
+                    f"<thead> row or after </table> (§4a, Elite 2026-08-30). "
+                    f"Append the announcement reference to the caption, after "
+                    f"the sentence describing the table's structure.")
+        if HL_STALE_ROW.search(text) and ("hlstalerow", key) not in _SEEN:
+            _SEEN.add(("hlstalerow", key))
+            warnings.append(
+                f"{key}: the announcement is still a leading <thead> row — a "
+                f"screen reader counts it as Row 1, which is what Elite "
+                f"reported on 6.4.CQ4/CQ5. It belongs in the <caption> "
+                f"(§4a, 2026-08-30).")
         # §0a (2026-08-30, BINDING): no hand-written <math> in a lookup-table
         # cell or a highlight announcement. MathJax speaks its own string.
         # WARNING while the back catalogue is cleaned up; promote to ERROR once
