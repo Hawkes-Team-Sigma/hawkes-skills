@@ -139,6 +139,36 @@ reported *"read as 'minus 1 period 5 5' instead of 'negative 1 point 55'"*.
 negative in *every* iteration; a mixed-sign column has no form that works and
 should be raised rather than papered over.
 
+### R-style names split after the LEADING LETTER (Elite, 6.4.CQ6, 2026-08-30)
+
+The existing split rule targets the *tail* — before `pdf` / `cdf` / `dist` /
+`Norm`, so `normalcdf` becomes `<mi>normal</mi><mi>cdf</mi>`. R and Python name
+their distribution functions the other way round, with a one-letter prefix, and
+that family needs the split at the **front**:
+
+> *"Functions such as qnorm, dbinom, ppois, and dpois are not being read
+> correctly by screen readers. They should be read clearly as 'q norm',
+> 'd binom', 'p pois', and 'd pois.' Please review similar functions and update
+> their formatting to ensure they are read clearly and consistently."*
+
+| prefix | means | examples |
+|---|---|---|
+| `d` | density / mass | `dnorm`, `dbinom`, `dpois`, `dgeom` |
+| `p` | cumulative | `pnorm`, `pbinom`, `ppois` |
+| `q` | quantile / inverse | `qnorm`, `qbinom`, `qpois` |
+| `r` | random draw | `rnorm`, `rbinom` |
+
+**In the Builder:** `\text{q}\text{norm}` → `<mi>q</mi><mi>norm</mi>`. Adjacent
+multi-character `<mi>` carry no lspace, so the split is rendering-neutral.
+
+**In a card header,** which is plain text and cannot enter the Builder, the §0
+twin: `<span aria-hidden="true">qnorm</span><span class="sr-only">q norm</span>`.
+
+**Both halves, or the fix is half-applied** — that was Elite's 6.3.CQ4 finding
+("not applied to all the areas where these type of functions are used"). Chapter
+6 had it exactly that way on 2026-08-30: the 6.3 files carried the header twin
+and *not* the Builder split; the 6.4 files carried neither.
+
 ### Ordinals: out of the Builder, but they still take the twin
 
 The Expression Builder rule exempts ordinals — `35<sup>th</sup>` stays HTML. That

@@ -4,11 +4,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 46 |
-| **not enforced at all** (manual review only) | **5** |
+| tracked rules | 47 |
+| **not enforced at all** (manual review only) | **6** |
 | enforced as a WARNING only (never blocks) | 15 |
 | not in any authoring doc | 3 |
-| not on the reviewer checklist | 17 |
+| not on the reviewer checklist | 18 |
 | validator checks total | 60 ERROR / 97 WARN |
 | reviewer checklist items | 93 |
 
@@ -25,6 +25,9 @@ A rule is only real if something fails when it is broken. This table is the answ
   reviewer: **not checked**
 - **no-math-in-table-cell** — NEVER <math> in a lookup-table cell or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
+  reviewer: **not checked**
+- **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  
+  documented in: hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
   reviewer: **not checked**
 - **figure-label-consistency** — A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
@@ -57,6 +60,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `figure-desc-from-data` | NONE | 0/0 | — | 0 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `no-math-in-table-cell` | NONE | 0/0 | — | 2 |
+| `rstyle-fn-split` | NONE | 0/0 | — | 1 |
 | `dotted-names` | WARN | 0/1 | 12c | 6 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
 | `highlight-announce` | WARN | 0/14 | 12 | 7 |
@@ -86,8 +90,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 3/7 | 1, 7, 8, 12, 12c, 15 | 5 |
-| `table-caption` | ERROR | 2/5 | 12, 13, 14 | 5 |
+| `sronly-twin` | ERROR | 3/5 | 1, 7, 8, 12, 12c, 15 | 5 |
+| `table-caption` | ERROR | 2/6 | 12, 13, 14 | 5 |
 | `table-width` | ERROR | 1/0 | — | 4 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 5 |
 | `technology-link` | ERROR | 3/1 | — | 2 |

@@ -225,7 +225,7 @@
   "statement": "Data table has a <caption>; summary never duplicates it",
   "enforced": "ERROR",
   "error_checks": 2,
-  "warn_checks": 5,
+  "warn_checks": 6,
   "reviewer_items": [
    "12",
    "13",
@@ -312,6 +312,17 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "rstyle-fn-split",
+  "statement": "R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md"
   ]
  },
  {
@@ -438,7 +449,7 @@
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
   "error_checks": 3,
-  "warn_checks": 7,
+  "warn_checks": 5,
   "reviewer_items": [
    "1",
    "7",
