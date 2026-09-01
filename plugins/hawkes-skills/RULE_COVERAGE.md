@@ -74,7 +74,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `highlight-announce` | WARN | 0/15 | 12 | 7 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
-| `rstyle-fn-split` | WARN | 0/1 | — | 1 |
+| `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |

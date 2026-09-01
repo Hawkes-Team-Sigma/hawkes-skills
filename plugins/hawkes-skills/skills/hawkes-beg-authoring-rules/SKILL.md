@@ -2286,6 +2286,64 @@ SVG tick label or a variable cell is legitimate.
 `BARE_STAT_LETTER` never saw. `"The z-score still needs to be converted"` validated
 clean while the identical phrase in the Solution was flagged. Now checked.
 
+### The Technology Instructions card — the shape Elite approved
+### (6.4.RD2, 2026-09-01)
+
+**Layout.** RD2 is the reference, not RD1. The two style blocks sit together
+immediately before the widget, and the word *technology* appears **once** in the
+prose, folded into the lead-in sentence:
+
+```
+…find it using a table or technology:      <- the ONLY prose mention
+<style>.ztcap…</style><style>.mp-…</style> <- adjacent, nothing between them
+<div class="mp-…">                         <- the widget, whose bar says
+                                              "Technology Instructions:"
+```
+
+The standalone `<p>You may also use technology.</p>` is **deleted** — with the
+widget's own label it was the second mention. RD1 still carried the duplicate
+when Elite removed it from RD2, so copying RD1 reintroduces the defect; all 11
+questions in 6.4 were brought to the RD2 shape on 2026-09-01.
+
+**A technology COMMAND is one Builder expression.** The whole command — function
+name, parentheses and arguments — goes through the Builder together, in the
+5.2.CQ9 form:
+
+```
+value : =\text{NORM.INV}\left(\variable[V][E],\variable[V][A],\variable[V][B]\right)
+mathml: <mo>=</mo><mi>NORM.INV</mi><mo stretchy="false">(</mo>
+        <mtext>@Variable.V[E]</mtext>…<mo stretchy="false">)</mo>
+```
+
+`<code>=NORM.INV</code>` as literal text with only the argument list built is the
+**MIXED PIPELINE** error — "if one string in a Technology Instructions card goes
+through the Builder, they all do", the defect 5.2.CQ9 was failed for. Going the
+other way (demoting the arguments to plain text to match the `<code>`) is not an
+escape: it trips §2, because a numeric column may not sit raw in tutor prose.
+
+**A split function NAME is a defect too.** `\text{inv}\text{Norm}` is one name
+written as two identifiers; it is `\minorm{invNorm}`, which is what Elite did in
+RD4. This is the opposite of the R-style rule, where `qnorm` **must** split to
+`\text{q}\text{norm}` — R's one-letter prefix is a separate morpheme, `inv` is
+not. Judge by whether the pieces are meaningful names, not by appearance.
+
+#### TWO LIVE CONTRADICTIONS — do not "fix" either without a ruling
+
+Both are Elite against Elite, and both were left as-is on 2026-09-01:
+
+- **`Enter area = EXPR`.** The residual-maths EXEMPT list records that 6.4.CQ2
+  ships this and **Elite reviewed it clean** — it mirrors the calculator's own
+  screen and is not a relation. The 6.4.RD2 note asks for the label and value to
+  be joined into one expression. Decides ~13 questions in Chapter 6.
+  *Distinguish the symbol case:* `μ = 1024` and `σ = 229` **were** joined, because
+  a symbol carrying a numeric value belongs in the Builder (QB editors,
+  2026-08-11) and a loose `<var>μ</var>` is announced at the mercy of the
+  reader's symbol dictionary. `area` is a word, not a symbol.
+- **A number inside a rounding instruction.** EXEMPT covers it
+  (`\bround(?:ed|ing)?\b[^.]{0,40}?\b\d+\b`), so "Rounding to the nearest 10
+  points" is clean; a reviewer flagged the bare `10` anyway. Removing the
+  exemption fires bank-wide.
+
 #### A unit trailing an expression as plain text is a DEFECT
 #### (SME, 6.2.CQ7, 2026-08-18)
 

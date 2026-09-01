@@ -3077,6 +3077,13 @@ def main():
     # and the §4a highlight announcement
     check_cross_field(data, errors, warnings)
 
+    # §2 residual maths. WIRED IN 2026-09-01 — it was defined and never called,
+    # registry failure mode #4 ("the gate not actually running"). Elite found
+    # the bare "10" in "Rounding to the nearest 10 points" on 6.4.RD2 by eye,
+    # which is exactly what this check is for. 36 residues across 7 questions in
+    # Chapter 6 on the day it was connected, every one of them an RD.
+    check_residual_maths(data, warnings)
+
     for w in warnings:
         print(f"WARN  {w}")
     # NOTE is advisory: ratchet.py counts only "WARN" lines, so these never
