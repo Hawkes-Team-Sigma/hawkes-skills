@@ -95,6 +95,53 @@ visible without it:
 `validate_format_b.py`, and add the reviewer-checklist line. A rule that lands in
 only one of those four places is how this list got long.
 
+## Three severities: ERROR, WARN, NOTE
+## (added 2026-09-01)
+
+`ratchet.py` counts only lines beginning `WARN`, so the severity a check emits
+decides whether it can block a commit:
+
+| severity | blocks a save | enters the ratchet baseline | for |
+|---|---|---|---|
+| `ERROR` | yes | — | a defect that must not ship |
+| `WARN`  | no, but the ratchet blocks *new* ones | yes | a defect with back-catalogue debt |
+| `NOTE`  | never | never | a **judgment call** the author decides |
+
+`NOTE` exists because a rule two reviewers disagree about is not a rule. The
+closing-statement rule is the case that created it: Elite cut *"Therefore, the
+correct answer is…"* from 6.2.CQ2 (2026-08-13); the 6.4.RD5 reviewer asked for it
+(2026-09-01). Both readings are defensible — a closer that only repeats the
+sentence above it is padding, a Solution that trails off without naming the answer
+is unfinished — and no regex separates them. Enforcing either breaks questions the
+other reviewer approved, so the check reports and the author chooses.
+
+Emit one with `NOTES.append(...)`. Say **advisory, not enforced** in the message,
+and name both rulings so the next reader does not "fix" it back. Reserve it for
+genuine editorial judgment: a NOTE for something objectively wrong is just a
+warning nobody sees.
+
+## A REFERENCE RESOLVES BY `index`, NOT BY ARRAY POSITION
+## (cost a false alarm, 2026-09-01)
+
+`@Expression[N]` means *the expression whose `index` field is N* — the
+`expressions[]` array is **not** stored in index order, and in a scraped file it
+usually is not. Resolving by array position makes a correct question look
+catastrophically broken: it reported 47 of 48 references "scrambled" on 6.4.RD2,
+51 of 51 on RD4, 38 of 38 on RD5, and three good syncs were reverted before a
+screenshot from QB showed the question rendering perfectly.
+
+```python
+BY = {e["index"]: e["value"] for e in q["expressions"]}   # RIGHT
+q["expressions"][n]["value"]                              # WRONG
+```
+
+Two lessons worth keeping. **A clean validator run is not evidence the references
+are right** — every reference resolved to a real expression, just the wrong one, so
+nothing flagged. And **100 % mismatch is a bug in the checker, not the data**; a
+real insertion shift leaves everything before the insertion point intact. Before
+any sync, resolve one known reference by index and eyeball it — "a mean of …"
+should be a number.
+
 ## ONE QUESTION AT A TIME — never a chapter-wide pass
 ## (author's standing instruction, 2026-08-20)
 
@@ -2212,6 +2259,32 @@ The rendered MathML — match it exactly when hand-writing the `mathml` field:
 \unit{oz}         ->  <mi class="MathML-Unit" mathvariant="normal">oz</mi>
 120/80            ->  <mn>120</mn><mrow class="MJX-TeXAtom-ORD"><mo>/</mo></mrow><mn>80</mn>
 ```
+
+#### The DEGREE unit is built in too — `&deg;F` in prose is a DEFECT
+#### (Elite, 6.4.RD5, 2026-09-01)
+
+`@Expression[0]&deg;F` reads as maths-then-prose exactly like the case below, but
+`ABBREV_UNIT` listed only letter-abbreviations (`mg`, `cm`, `mmHg`…), so the degree
+symbol had **no check at all** and passed every run at 0 errors while this page
+said `\unitapplication\unit{℉}`. Elite rebuilt all 12 occurrences in 6.4.RD5 by
+hand. Build it in:
+
+```
+WRONG   a mean of @Expression[0]&deg;F
+RIGHT   a mean of @Expression[0]     where expression[0] = 98.25 \unitapplication\unit{℉}
+```
+
+`DEGREE_UNIT` in `validate_format_b.py` now flags it (WARNING). Bound to a
+preceding `@Expression`/`@Variable` reference on purpose — a bare `&deg;` inside an
+SVG tick label or a variable cell is legitimate.
+
+#### Single-character variables are `<var>` in ANSWER CHOICES too
+#### (Elite, 6.4.RD5, 2026-09-01)
+
+§3 says every field; `_iter_text_fields` yielded `answers[i].explainError` and
+**not** `answers[i].text`, so answer choices were the one student-facing field
+`BARE_STAT_LETTER` never saw. `"The z-score still needs to be converted"` validated
+clean while the identical phrase in the Solution was flagged. Now checked.
 
 #### A unit trailing an expression as plain text is a DEFECT
 #### (SME, 6.2.CQ7, 2026-08-18)

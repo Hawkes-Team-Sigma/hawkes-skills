@@ -172,6 +172,22 @@ GEE_BR_LIST = re.compile(r'(<br\s*/?>\s*[^<>\n]{12,}){3,}', re.I)
 ANSWER_RESTATED = re.compile(
     r'(?:therefore|thus|so)\s*,?\s*the\s+(?:correct\s+)?answer\s+is\b', re.I)
 
+# --- the NOTE channel (added 2026-09-01) ----------------------------------
+# A third severity below WARN, for a rule that is a JUDGMENT CALL rather than a
+# defect. ratchet.py counts only lines beginning "WARN", so a NOTE is advisory
+# by construction: it prints, it never blocks a commit, and it never enters a
+# file's baseline.
+#
+# WHY: the closing-statement rule reached the bank as a WARN and two reviewers
+# then gave opposite instructions on it -- Elite cut the closer from 6.2.CQ2
+# (2026-08-13), the 6.4.RD5 reviewer asked for it (2026-09-01). Both are
+# defensible: a closer that merely repeats the sentence above it is padding, a
+# Solution that trails off without naming the answer is unfinished. Which one a
+# given Solution is depends on how the preceding sentence reads, and no regex
+# settles that. Enforcing either reading breaks questions the other reviewer
+# approved, so the check reports and the author decides.
+NOTES = []
+
 # A Tutor Header that has turned into a solution step.
 #
 # NARROW ON PURPOSE. An early version matched "calculat\w+" and flagged 171
@@ -1019,6 +1035,18 @@ ABBREV_UNIT = re.compile(
     # and it produced 2 false positives out of 3 hits on the first sweep.
     r'(ms|mg|kg|cm|mm|km|mL|dL|oz|lb|mmHg|mEq|bpm|kcal)\b')
 
+# §Units, added 2026-09-01 (6.4.RD5, Elite). The DEGREE symbol had no check at
+# all: ABBREV_UNIT lists letter-abbreviations only, so a temperature typed as
+# '@Expression[0]&deg;F' passed every run at 0 errors while the rule ("Degrees:
+# ^\unit{°}; \unitapplication\unit{℉} / \unit{℃}") sat in hawkes-qb-authoring
+# the whole time. The SME rebuilt all 12 of them in QB by hand. Bound to a
+# preceding reference for the same reason ABBREV_UNIT is -- a bare &deg; also
+# occurs inside SVG tick labels and variable cells, where it is legitimate.
+# 57 expression-adjacent occurrences across the bank when this was written.
+DEGREE_UNIT = re.compile(
+    r'@(?:Expression\[\d+\]|Variable\.\w+\[\w+\])\s*(?:&nbsp;|\s)*'
+    r'(&deg;[CF]?|°[CF]?|℉|℃)')
+
 # ACCESSIBILITY: R/Python names split after the LEADING letter (Elite, 6.4.CQ6).
 RSTYLE = ("qnorm", "pnorm", "dnorm", "rnorm", "dbinom", "pbinom", "qbinom",
           "rbinom", "ppois", "dpois", "qpois", "dgeom", "pgeom")
@@ -1071,6 +1099,13 @@ def check_written_but_unenforced(q, warnings):
                 f"{where}: the unit '{m.group(1)}' is typed after the expression, "
                 f"so it reads as prose rather than a unit. Build it in: "
                 f"\\unitapplication\\unit{{{m.group(1)}}} (§Units).")
+        m = DEGREE_UNIT.search(text)
+        if m and ("degree", where) not in seen:
+            seen.add(("degree", where))
+            warnings.append(
+                f"{where}: the degree unit '{m.group(1)}' is typed after the "
+                f"expression, so it reads as prose rather than a unit. Build it "
+                f"in: \\unitapplication\\unit{{℉}} (§Units).")
 
     for e in q.get("expressions") or []:
         val = e.get("value") or ""
@@ -1083,6 +1118,26 @@ def check_written_but_unenforced(q, warnings):
                     f"expressions[{e.get('index')}]: '{nm}' is unsplit — a reader "
                     f"announces the leading letter and drops the rest. Split it "
                     f"after the first letter (Elite, 6.4.CQ6, 2026-08-30).")
+
+    # §3, added 2026-09-01 (6.4.RD5, Elite). BARE_STAT_LETTER has existed since
+    # 2026-08-13, but _iter_text_fields yields answers[i].explainError and NOT
+    # answers[i].text -- so the ANSWER CHOICES were the one student-facing field
+    # the check never saw. "The z-score still needs to be converted" validated
+    # clean while the identical phrase in the solution was flagged. 28 answer
+    # choices across 17 files when this was written.
+    for si, step in enumerate(q.get("steps") or []):
+        if not isinstance(step, dict):
+            continue
+        for ai, a in enumerate(step.get("answers") or []):
+            if not isinstance(a, dict):
+                continue
+            m = BARE_STAT_LETTER.search(a.get("text") or "")
+            if m:
+                warnings.append(
+                    f"steps[{si}].answers[{ai}].text: '{m.group(0)}' — the "
+                    f"variable carries no tag. Single-character variables are "
+                    f"<var>{m.group(1)}</var> in every field, answer choices "
+                    f"included (§3).")
 
 
 def check_residual_maths(q, warnings):
@@ -2177,8 +2232,10 @@ def check_cross_field(data, errors, warnings):
 
     # -- the Solution restating an answer it has already given --------------
     # "Therefore, the correct answer is X" after a sentence that already gave X
-    # in context. If the conclusion is already a complete sentence, the tag-on
-    # repeats it. (Elite 2026-08-13; the SME cut exactly this from 6.2.CQ2.)
+    # in context. (Elite 2026-08-13 cut exactly this from 6.2.CQ2; the 6.4.RD5
+    # reviewer asked for it on 2026-09-01.) DOWNGRADED to a NOTE 2026-09-01 --
+    # see the NOTES comment above: this is an editorial judgment call, not a
+    # defect, so it reports and the author decides.
     for label, text in _iter_text_fields(data):
         if not label.endswith("solution"):
             continue
@@ -2193,10 +2250,12 @@ def check_cross_field(data, errors, warnings):
         # \b guards added 2026-08-20: the bare alternation matched "are" inside
         # "barely"/"compare" and reported clean prose as a restated conclusion.
         if re.search(r'(?:\b(?:is|are|equals)\b|=)\s*[^.]{0,60}[.]\s*$', before[-120:]):
-            warnings.append(f"{label}: {tail[:52]!r} — the conclusion is "
-                            f"already stated as a complete sentence, so this "
-                            f"repeats the answer. Connect the value back to "
-                            f"the question instead (Elite 2026-08-13)")
+            NOTES.append(f"{label}: {tail[:52]!r} — the sentence before this "
+                         f"already states the result, so the closer may read "
+                         f"as a repeat. Keep it if the Solution needs a clear "
+                         f"ending; otherwise connect the value back to the "
+                         f"question. Author's call — advisory, not enforced "
+                         f"(Elite 2026-08-13 vs 6.4.RD5 review 2026-09-01)")
         break
 
     # -- maths typed into a prefix/suffix box (Elite 2026-08-13) ------------
@@ -3020,13 +3079,19 @@ def main():
 
     for w in warnings:
         print(f"WARN  {w}")
+    # NOTE is advisory: ratchet.py counts only "WARN" lines, so these never
+    # block a commit or enter a baseline. Printed last so they read as the
+    # editorial pass after the defects.
+    for n in NOTES:
+        print(f"NOTE  {n}")
     for e in errors:
         print(f"ERROR {e}")
 
+    tail = f", {len(NOTES)} note(s)" if NOTES else ""
     if errors:
-        print(f"\n{len(errors)} error(s), {len(warnings)} warning(s) — NOT ready to save.")
+        print(f"\n{len(errors)} error(s), {len(warnings)} warning(s){tail} — NOT ready to save.")
         sys.exit(1)
-    print(f"\nOK — 0 errors, {len(warnings)} warning(s). Ready to load.")
+    print(f"\nOK — 0 errors, {len(warnings)} warning(s){tail}. Ready to load.")
 
 
 if __name__ == "__main__":

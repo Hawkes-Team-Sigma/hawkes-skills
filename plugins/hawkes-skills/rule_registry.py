@@ -132,6 +132,23 @@ TOPICS = [
                               "into a Header. NO CHECK YET: adding one needs a bank-wide ratchet "
                               "re-bank first",
      ["redirect separator"]),
+    # Added 2026-09-01 from the 6.4.RD5 review. All three were DOCUMENTED and
+    # enforced by nothing -- the units rule and the <var> rule sat in
+    # hawkes-qb-authoring the whole time while the SME fixed both by hand in QB.
+    ("degree-unit",           "A degree unit after an expression is built in as "
+                              "\\unitapplication\\unit{℉}, never typed as &deg;F prose "
+                              "(§Units; ABBREV_UNIT listed letter-abbreviations only)",
+     ["degree unit", "&deg;"]),
+    ("var-in-answer-text",    "Single-character variables are <var> in EVERY field, answer "
+                              "choices included — _iter_text_fields yielded answers[].EE "
+                              "but not answers[].text, so choices were never checked (§3)",
+     ["answer choices included"]),
+    ("solution-closer",       "ADVISORY (NOTE, never blocks). Whether a Solution ends with "
+                              "'Therefore, the correct answer is …' is an editorial judgment "
+                              "call: Elite cut it from 6.2.CQ2 (2026-08-13), the 6.4.RD5 "
+                              "reviewer asked for it (2026-09-01). Both readings are "
+                              "defensible and no regex settles it — the author decides",
+     ["closer may read as a repeat", "author's call"]),
     ("list-markup",           "Lists use <ol>/<ul>, never &bull; or <br />-separated lines",
      ["hand-built bullet", "&bull;", "list markup"]),
     ("list-punctuation",      "List items end ';', the last ends '.' (SME 2026-08-14)",
@@ -231,7 +248,12 @@ def enforced_checks():
     """(severity, message) for every check the validator can emit."""
     src = "\n".join([read(VALIDATOR)] + [read(p) for p in VALIDATOR_MODULES])
     out = []
-    for sev, kind in (("ERROR", "errors"), ("WARN", "warnings")):
+    # NOTE added 2026-09-01: a third severity for judgment calls. Without it a
+    # NOTES.append() rule reports as "not enforced at all", which is the exact
+    # false reassurance this file exists to prevent — the check DOES run, it
+    # just does not block.
+    for sev, kind in (("ERROR", "errors"), ("WARN", "warnings"),
+                      ("NOTE", "NOTES")):
         for m in re.finditer(r"%s\.append\((.*?)\)\n" % kind, src, re.S):
             parts = re.findall(r'f?"([^"]*)"', m.group(1)) or \
                     re.findall(r"f?'([^']*)'", m.group(1))
@@ -267,11 +289,15 @@ def build():
               and any(k.lower() in m.lower() for k in keys)]
         cw = [m for sev, m in checks if sev == "WARN"
               and any(k.lower() in m.lower() for k in keys)]
+        cn = [m for sev, m in checks if sev == "NOTE"
+              and any(k.lower() in m.lower() for k in keys)]
         rb = [n for n, t in rubric if any(k.lower() in t.lower() for k in keys)]
         docs = doc_hits(keys)
-        severity = "ERROR" if ce else ("WARN" if cw else "NONE")
+        severity = ("ERROR" if ce else "WARN" if cw
+                    else "NOTE" if cn else "NONE")
         reg.append(dict(id=rid, statement=statement, enforced=severity,
                         error_checks=len(ce), warn_checks=len(cw),
+                        note_checks=len(cn),
                         reviewer_items=rb, documented_in=docs))
     return reg, checks, rubric
 
@@ -292,6 +318,8 @@ def report(reg, checks, rubric):
     A("| tracked rules | %d |" % len(reg))
     A("| **not enforced at all** (manual review only) | **%d** |" % len(unenf))
     A("| enforced as a WARNING only (never blocks) | %d |" % len(warn_only))
+    A("| ADVISORY only — a NOTE, deliberately not enforced | %d |"
+      % sum(1 for r in reg if r["enforced"] == "NOTE"))
     A("| not in any authoring doc | %d |" % len(undoc))
     A("| not on the reviewer checklist | %d |" % len(unrev))
     A("| validator checks total | %d ERROR / %d WARN |"

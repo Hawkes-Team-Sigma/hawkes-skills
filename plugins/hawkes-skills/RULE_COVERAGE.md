@@ -4,12 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 51 |
+| tracked rules | 54 |
 | **not enforced at all** (manual review only) | **5** |
-| enforced as a WARNING only (never blocks) | 20 |
-| not in any authoring doc | 3 |
-| not on the reviewer checklist | 22 |
-| validator checks total | 60 ERROR / 101 WARN |
+| enforced as a WARNING only (never blocks) | 22 |
+| ADVISORY only — a NOTE, deliberately not enforced | 1 |
+| not in any authoring doc | 5 |
+| not on the reviewer checklist | 25 |
+| validator checks total | 60 ERROR / 102 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -37,17 +38,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
 - **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  (1 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (2 warn checks)
+- **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
+- **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (15 warn checks)
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **shading-clause-once** — A figure description states what is shaded exactly ONCE -- never an opening clause plus a closing repeat  (1 warn checks)
 - **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
-- **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (1 warn checks)
+- **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (2 warn checks)
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (1 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
 - **negative-braces** — A negative number is one braced token, {-1.45}  (4 warn checks)
-- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (3 warn checks)
+- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (4 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
@@ -62,8 +65,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `no-math-in-table-cell` | NONE | 0/0 | — | 2 |
-| `abbrev-unit-built` | WARN | 0/1 | — | 2 |
+| `abbrev-unit-built` | WARN | 0/2 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
+| `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-names` | WARN | 0/1 | 12c | 6 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
@@ -80,7 +84,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 1 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
-| `units-form` | WARN | 0/3 | 7 | 3 |
+| `units-form` | WARN | 0/4 | 7 | 3 |
+| `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 3/1 | 13 | 3 |
@@ -95,6 +100,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
+| `solution-closer` | NOTE | 0/0 | — | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 3/5 | 1, 7, 8, 12, 12c, 15 | 5 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 5 |
@@ -107,4 +113,4 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
 | `tutor-header-divider` | ERROR | 3/1 | 9 | 5 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 6 |
-| `var-tag` | ERROR | 2/3 | — | 7 |
+| `var-tag` | ERROR | 2/4 | — | 7 |
