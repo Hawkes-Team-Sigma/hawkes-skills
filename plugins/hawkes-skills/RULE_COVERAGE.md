@@ -4,17 +4,29 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 54 |
-| **not enforced at all** (manual review only) | **5** |
+| tracked rules | 59 |
+| **not enforced at all** (manual review only) | **9** |
 | enforced as a WARNING only (never blocks) | 22 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
 | not in any authoring doc | 5 |
-| not on the reviewer checklist | 25 |
+| not on the reviewer checklist | 30 |
 | validator checks total | 60 ERROR / 102 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **figure-at-deriving-step** — A Solution figure labelled with a DERIVED value sits at the step that derives it, never under Step 1 'Picture the distribution' where it pre-empts the working  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **table-highlight-single-lookup** — When Step 2 names ONE area, exactly one table row is highlighted -- table_highlight() defaults to both_tails=True and lights the mirror, whose cell holds 1-area  
+  documented in: hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md, hawkes-qb-method-blocks/SKILL.md  
+  reviewer: **not checked**
+- **tech-sentence-hint-only** — The 'You may also use technology' sentence goes in the HINT only, never added to a Solution that does not already carry it (the bank does hint-only, 17 questions to 3)  
+  documented in: hawkes-qb-method-blocks/SKILL.md  
+  reviewer: **not checked**
+- **proofed-question-outranks-doc** — On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill  
+  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-qb-method-blocks/SKILL.md  
+  reviewer: **not checked**
 - **citation-label-plain** — Citation coordinates (journal year/volume/issue/page, 'Table 226.40') stay PLAIN TEXT; a quoted statistic in the same source line is data and goes through the Expression Builder  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md  
   reviewer: **not checked**
@@ -63,15 +75,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
+| `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `no-math-in-table-cell` | NONE | 0/0 | — | 2 |
+| `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
+| `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
+| `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-names` | WARN | 0/1 | 12c | 6 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
-| `highlight-announce` | WARN | 0/15 | 12 | 7 |
+| `highlight-announce` | WARN | 0/15 | 12 | 8 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
@@ -84,27 +100,28 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 1 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
-| `units-form` | WARN | 0/4 | 7 | 3 |
+| `units-form` | WARN | 0/4 | 7 | 4 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 3/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 5 |
+| `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 6 |
 | `copy-data` | ERROR | 3/1 | 17 | 5 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
-| `div-spacing` | ERROR | 1/7 | — | 4 |
+| `div-spacing` | ERROR | 1/7 | — | 5 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 4 |
 | `expr-refs-variable-only` | ERROR | 2/5 | 12d | 7 |
 | `expression-builder` | ERROR | 4/11 | 18a, 18, 12c | 6 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `list-markup` | ERROR | 1/0 | 16 | 6 |
+| `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-closer` | NOTE | 0/0 | — | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 3/5 | 1, 7, 8, 12, 12c, 15 | 5 |
+| `sronly-twin` | ERROR | 3/5 | 1, 7, 8, 12, 12c, 15 | 6 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 5 |
-| `table-width` | ERROR | 1/0 | — | 4 |
+| `table-width` | ERROR | 1/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 5 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
 | `textbox-size` | ERROR | 3/0 | 12 | 4 |
@@ -113,4 +130,4 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
 | `tutor-header-divider` | ERROR | 3/1 | 9 | 5 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 6 |
-| `var-tag` | ERROR | 2/4 | — | 7 |
+| `var-tag` | ERROR | 2/4 | — | 8 |

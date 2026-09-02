@@ -1,5 +1,69 @@
 [
  {
+  "id": "figure-at-deriving-step",
+  "statement": "A Solution figure labelled with a DERIVED value sits at the step that derives it, never under Step 1 'Picture the distribution' where it pre-empts the working",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "math-in-svg-wrapped",
+  "statement": "A bare <math> inside an <svg> draws nothing; wrapped as foreignObject -> XHTML div -> math it renders (verified in QB 2026-09-02). Judge each <math>, not the whole <svg>",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
+  ]
+ },
+ {
+  "id": "table-highlight-single-lookup",
+  "statement": "When Step 2 names ONE area, exactly one table row is highlighted -- table_highlight() defaults to both_tails=True and lights the mirror, whose cell holds 1-area",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "tech-sentence-hint-only",
+  "statement": "The 'You may also use technology' sentence goes in the HINT only, never added to a Solution that does not already carry it (the bank does hint-only, 17 questions to 3)",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "proofed-question-outranks-doc",
+  "statement": "On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
   "id": "tutor-header-wording",
   "statement": "Tutor header opens 'You were asked to' and names the ACTUAL question",
   "enforced": "ERROR",
@@ -300,7 +364,8 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-qb-method-blocks/SKILL.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
  {
@@ -338,7 +403,8 @@
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-qb-method-blocks/SKILL.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
  {
@@ -499,7 +565,8 @@
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-qb-method-blocks/SKILL.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
  {
@@ -556,7 +623,8 @@
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-qb-method-blocks/SKILL.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
  {
@@ -579,7 +647,8 @@
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-qb-method-blocks/SKILL.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
  {
@@ -642,7 +711,8 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
-   "hawkes-qb-authoring/SKILL.md"
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
  {
@@ -657,7 +727,8 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
-   "hawkes-qb-authoring/SKILL.md"
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
  {

@@ -67,11 +67,49 @@ AUTHOR_DOCS = [
     # line all seven tolerance rules reported "not in any authoring doc" while
     # sitting in the doc that owns them. (2026-08-27.)
     "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md",
+    # Same omission, same consequence: the figure rules are authored here and
+    # nowhere else, so every one of them reported "not in any authoring doc".
+    # (2026-09-02.)
+    "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md",
 ]
 
 # Topics we care about tracking end to end. Each is matched against all three
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
+    # --- Added 2026-09-02. Four of these are DOCUMENTED-ONLY on purpose: they
+    # are judgment calls a validator cannot make (which step derives a value,
+    # whether a reviewer's removal was deliberate). Registering them unenforced
+    # is the honest state and is what the coverage table exists to show --
+    # better than the §"why rules don't stick" failure mode of a rule that
+    # lives only in a review thread.
+    ("figure-at-deriving-step",
+     "A Solution figure labelled with a DERIVED value sits at the step that derives it, "
+     "never under Step 1 'Picture the distribution' where it pre-empts the working",
+     ["derives it", "picture the distribution"]),
+    ("math-in-svg-wrapped",
+     "A bare <math> inside an <svg> draws nothing; wrapped as foreignObject -> XHTML div "
+     "-> math it renders (verified in QB 2026-09-02). Judge each <math>, not the whole <svg>",
+     ["foreignobject", "mathml numerals"]),
+    ("table-highlight-single-lookup",
+     "When Step 2 names ONE area, exactly one table row is highlighted -- table_highlight() "
+     "defaults to both_tails=True and lights the mirror, whose cell holds 1-area",
+     ["both_tails", "mirror row"]),
+    # NB the keyword is deliberately NOT "hint only": that phrase also appears in
+    # the ERROR "the Solution's technology sentence is PLAIN TEXT -- the link
+    # belongs in the hint only", which is a DIFFERENT rule (if a Solution carries
+    # the sentence it must be unlinked). Matching it reported this rule as
+    # ERROR-enforced when nothing enforces it -- the false reassurance this file
+    # exists to prevent. (2026-09-02.)
+    ("tech-sentence-hint-only",
+     "The 'You may also use technology' sentence goes in the HINT only, never added to a "
+     "Solution that does not already carry it (the bank does hint-only, 17 questions to 3)",
+     ["17 have no such"]),
+    ("proofed-question-outranks-doc",
+     "On a question that has already been reviewed the FILE is the standard and these docs "
+     "are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is "
+     "evidence of intent, not a gap to fill",
+     ["proofed question outranks", "absence in a proofed file"]),
+
     ("tutor-header-wording",  "Tutor header opens 'You were asked to' and names the ACTUAL question",
      ["you were asked to", "generic tutor restatement", "restate the actual"]),
     ("tutor-header-complete",  "Header is SELF-SUFFICIENT — the tutor screen hides the question, so it "
