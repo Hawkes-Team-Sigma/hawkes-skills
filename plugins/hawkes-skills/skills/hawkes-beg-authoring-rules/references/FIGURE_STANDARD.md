@@ -167,6 +167,52 @@ data across more of the canvas, which is rule 2.
 - **Figure precision matches the step's answer accuracy.** CQ2's z-labels
   carried 4 decimals while its Step-By-Step grades to 2.
 
+## 5a. MathML numerals on a figure (verified in QB, 2026-09-02)
+
+Plain `<text>` remains the default. Use this **only** when a reviewer asks for
+the figure's numbers "as maths rather than plain text" — it is a typographic
+change, not an accessibility one (the drawing sits inside `<g aria-hidden>`, so
+a screen reader never sees these labels either way; the sr-only description
+still carries the content).
+
+**The form.** `<foreignObject>` → XHTML `<div>` → `<math>`. The `<div>` is
+load-bearing twice over: `foreignObject` takes no `text-anchor`, so the `<div>`
+does the centring over a fixed width, and it is the only element of the three
+that accepts a `style` attribute for size and colour.
+
+```html
+<foreignObject x="{cx-60}" y="204" width="120" height="22">
+  <div xmlns="http://www.w3.org/1999/xhtml"
+       style="font-size:11px;line-height:1;text-align:center;width:120px;color:#1e5631;font-weight:700;">
+    <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>97.32</mn></math>
+  </div>
+</foreignObject>
+```
+
+- **11px**, not 12. MathML renders serif and optically larger than the sans
+  `<text>` it replaces, so 12 reads as the "maths in a large font" complaint
+  this whole document exists to prevent. 11 is the ceiling of §5's 10–11
+  rendered-pixel range; the 460-wide canvas is 1:1, so nominal = rendered.
+- **The labels will not *match* the plain ones, only clear them.** MathML is
+  serif, the tick labels are sans. Converting the numerals changes the look of
+  every figure in the question — get that approved before a bulk pass.
+- **Collision threshold rises to ~40px centre-to-centre** (vs ~34.5px for 12px
+  sans), because serif digits are wider. At 11px, any boundary within ~0.55σ of
+  the mean will overlap it. Across 6.4's four RD questions that fired on 5 of 32
+  iterations — treat it as systemic, not a per-figure surprise.
+- **When it fires, the mean moves to the top of the dashed line** (§0.4's
+  conditional, and 6.3.CQ3/CQ6's remedy), carrying its own MathML:
+  `mean = <math><mn>98.25</mn></math>`. Never shrink one iteration's type to fit,
+  and never drop a second baseline under it — both are defects elsewhere in this
+  document.
+- **Regenerate the sr-only description from the labels actually drawn.** When
+  the mean leaves the tick row, the description must stop saying the axis is
+  marked there. Sighted and non-sighted versions disagreeing is the failure the
+  SME called indefensible on 6.2.CQ2.
+- **Word export does not apply** to a figure referenced only from `solution` —
+  tutor fields do not print or export (SKILL.md §4b). Check the field before
+  treating `foreignObject` rasterisation as a risk.
+
 ## 6. Accessibility
 
 The four-part shape from `ACCESSIBILITY_MARKUP_STANDARDS.md` §4b:

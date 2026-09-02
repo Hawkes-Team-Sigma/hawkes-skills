@@ -1453,8 +1453,19 @@ def check_house_conventions(data, errors, warnings):
             # which is why it sat unactioned for months: a check that cries wolf
             # trains people to skim the whole list, so the REAL findings get
             # skimmed too. Depth-aware counting leaves 108 genuine cases.
+            # 2026-09-02: a <div> inside a <foreignObject> is SVG foreign
+            # content -- the XHTML wrapper that carries font-size and centring
+            # for a MathML figure label (see the math-in-svg note below). It is
+            # not a content panel and nothing precedes it inside the graphic.
+            # Without this, every figure using wrapped MathML warns once per
+            # question.
+            _fo = [m.span() for m in
+                   re.finditer(r'<foreignObject\b.*?</foreignObject\s*>', text,
+                               re.S | re.I)]
             depth = 0
             for dm in re.finditer(r'<div\b[^>]*>|</div\s*>', text, re.I):
+                if any(a <= dm.start() < b for a, b in _fo):
+                    continue            # inside an <svg>, not a panel
                 if dm.group(0).startswith('</'):
                     depth = max(0, depth - 1)
                     continue
@@ -1695,9 +1706,17 @@ def check_house_conventions(data, errors, warnings):
         # MathML and disappeared, the negative ones were plain text and stayed),
         # and "numbers on the graph should go through the Expression Builder".
         # Inside a figure, a label is PLAIN TEXT in a <text> element.
+        # 2026-09-02: judge each <math> INDIVIDUALLY, not the whole <svg>.
+        # The old test exempted an entire figure as soon as any <foreignObject>
+        # appeared anywhere in it, so one wrapped label let every bare one
+        # through -- and a bare <math> still draws nothing. Verified live in QB
+        # on 2026-09-02: bare <math> in a <text> renders blank, while
+        # <foreignObject> -> XHTML <div> -> <math> renders correctly.
         for sm in re.finditer(r'<svg\b.*?</svg>', text, re.S | re.I):
-            n = len(re.findall(r'<math\b', sm.group(0), re.I))
-            if n and "<foreignObject" not in sm.group(0):
+            bare = re.sub(r'<foreignObject\b.*?</foreignObject\s*>', '',
+                          sm.group(0), flags=re.S | re.I)
+            n = len(re.findall(r'<math\b', bare, re.I))
+            if n:
                 key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
                 if ("mathinsvg", key) not in _SEEN:
                     _SEEN.add(("mathinsvg", key))

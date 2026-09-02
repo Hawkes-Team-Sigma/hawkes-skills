@@ -78,8 +78,20 @@ Do not assume. The objective wording follows the answer ("using a table",
 
 ## The "You may also use technology" sentence — hint vs. solution (QB editors, 2026-08-04)
 
-Any question that carries a tech block gets the **same sentence in two places, with
-different markup**. This is a house standard; do not vary the wording.
+> **CORRECTED 2026-09-02 — the sentence goes in the HINT ONLY.** This section
+> used to require it in the Solution as well. The bank disagrees, and the bank
+> wins: of the 20 Chapter 6 questions carrying a tech block, **17 have no such
+> sentence in the Solution** and 3 do. The three are the outliers.
+>
+> This was not a harmless doc error. A proofed question (6.4.RD3) had the
+> sentence deliberately REMOVED from its Solution — kept in the hint, taken out
+> of the solution — and the rule as written was used to justify putting it back,
+> reverting a reviewed editorial decision. **Absence in a proofed file is
+> evidence of intent, not a gap to fill from documentation.** When a proofed
+> question and this skill disagree, flag it; do not "fix" the question.
+
+Any question that carries a tech block gets the sentence **in the hint**. Do not
+vary the wording.
 
 **Sentence:** "You may also use technology" (**not** "You can also use…", **not**
 "You can also solve this using…" — that older phrasing is retired).
@@ -87,7 +99,7 @@ different markup**. This is a house standard; do not vary the wording.
 | Field | Markup | Why |
 |---|---|---|
 | **Hint** | the sentence **with the link** on the word `technology`, opening in a new tab | the hint is where the student is sent to go learn the tool |
-| **Solution** | the same sentence as **plain text, no link**, sitting directly **above the tech block** | the instructions are already right there in the widget — a link would send the student away from them |
+| **Solution** | **nothing** — the 9-tool widget sits there and speaks for itself | the instructions are already right there; a sentence announcing them adds nothing, which is what the bank settled on |
 
 **Hint (linked):**
 
@@ -95,14 +107,10 @@ different markup**. This is a house standard; do not vary the wording.
 <p>You may also use <a href="https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&amp;topic=Chi-Square%20Distribution%20%3E%20Critical%20Value" target="_blank" rel="noopener">technology</a>.</p>
 ```
 
-**Solution (plain, immediately before the widget):**
-
-```html
-<p>You may also use technology.</p>
-<!-- the 9-tool Technology Instructions widget follows -->
-```
-
-Never put the linked form in the Solution, and never put the bare form in the Hint.
+Never put the linked form in the Solution, and never add the bare form to a
+Solution that does not already have it. The three questions that carry it
+(6.2.RD1, 6.3.TB5, 6.5.CQ2_compare) are unreviewed drift — leave them alone
+unless an editor asks.
 
 ## Technology instruction links ALWAYS open in a new tab (QB editors, 2026-08-04)
 
@@ -180,6 +188,27 @@ Minitab, Rguroo, SPSS, JMP, Hawkes. Each tab is a card whose syntax/steps are
 filled with THIS iteration's values. Reference question:
 `BEG_4e_6.2.28_RD_table_tech_tabs.json`; lesson 6.4 CQ2-CQ6 use it for
 `inverse-normal`.
+
+> **`both_tails=False` is not optional here — it is what makes the highlight
+> correct.** The parameter defaults to `True`, which lights the mirror row as
+> well. For an inverse-normal (and any one-tail lookup) that is wrong: Step 2
+> names one area, so one row may be lit. Left at the default the student can
+> scroll to the mirror and find a highlighted cell holding `1 − area`. Shipped
+> that way in 6.4.RD4, CQ5, CQ6 and RD6; caught 2026-09-02 when RD4's
+> instruction said "find the area 0.8000" above a highlight reading 0.2005.
+>
+> **Verify, don't assume:** the highlighted cell's value must equal the area the
+> prose names. That check also tells you when two rows ARE right — a symmetric
+> interval looks up ±z legitimately, and 6.2.CQ2 / 6.3.CQ3 / 6.3.CQ6 / 6.3.TB5
+> light two rows because theirs are two *distinct* z-values, not a ± pair.
+>
+> **`table_highlight()` itself is sound** (re-verified 2026-09-02): it splits `z`
+> into a one-decimal row and a hundredths column correctly. Questions carrying
+> the integer-split defect — row = ⌊z⌋, column = the *first* decimal, so `1.64`
+> lit row `−1.0`/col `.06` = 0.1446 — were built before the `zthl` → `qbx-zthl`
+> rename and predate this helper. **Detection:** a highlight `<style>` still
+> scoped to `.zthl` rather than `.qbx-zthl` is a pre-rename build; re-check its
+> rows against the areas. Found in 6.4.RD3 and 6.4.RD5, all 8 iterations each.
 
 ```python
 from method_blocks import normal_table, table_highlight, build_table_tab, tech_tabs

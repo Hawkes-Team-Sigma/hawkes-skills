@@ -77,6 +77,21 @@ def table_highlight(zstr, both_tails=True, announce=True, area=None):
     """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .qbx-zthl.
     both_tails=True highlights -z and +z rows (area-between style); False = +z only.
 
+    !! both_tails DEFAULTS TO TRUE AND IS WRONG FOR EVERY SINGLE-LOOKUP QUESTION.
+    Pass both_tails=False whenever Step 2 names ONE area -- every inverse-normal,
+    every one-tail cdf. The tell is the read-off sentence: "find the area X and
+    read off the matching z-score" is singular, so exactly one row may be lit.
+    Left at the default, the mirror row is also highlighted; the student scrolls
+    to the wrong half of the table and meets a highlighted cell holding 1-X.
+    Found 2026-09-02 in 6.4.RD4 (instruction said 0.8000, the visible highlight
+    was 0.2005), and in 6.4.CQ5, 6.4.CQ6 and 6.4.RD6.
+
+    A mirror pair is not automatically wrong -- a symmetric two-sided interval
+    genuinely looks up +/-z. Decide by the INSTRUCTION, not the geometry, and
+    verify by reading the highlighted cell: its value must equal the area the
+    prose names. 6.2.CQ2 / 6.3.CQ3 / 6.3.CQ6 / 6.3.TB5 light two rows correctly,
+    because theirs are two DISTINCT z-values, not a +/- pair.
+
     Returns the <style> block PLUS a visually-hidden sentence naming the
     highlighted row, column and value (ACCESSIBILITY_MARKUP_STANDARDS.md 4a).
     Background colour carries no accessible name: without the sentence a

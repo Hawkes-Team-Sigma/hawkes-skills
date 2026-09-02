@@ -57,6 +57,33 @@ delivery — 0 errors required. This is the validator that gates delivery; the
 one in `hawkes-qb-authoring` is a structural pre-flight only and passing it
 proves nothing about the house rules.** Deep-dive docs are in `references/`.
 
+> ## A PROOFED QUESTION OUTRANKS THIS DOCUMENT (2026-09-02)
+>
+> These rules are for **building new questions**. On a question that has already
+> been through review, the file is the standard and this document is the
+> commentary. When they disagree, **flag it and change nothing** until an editor
+> says otherwise — including when the discrepancy looks provably wrong.
+>
+> **Absence in a proofed file is evidence of intent, not a gap to fill.**
+> 6.4.RD3 had the "You may also use technology" sentence deliberately removed
+> from its Solution and kept in its Hint. The rule then said both places, so it
+> was re-added — reverting a reviewed editorial decision. The bank had already
+> settled it 17-to-3 the other way; one grep across the chapter would have shown
+> that, and the rule has since been corrected. **Check what the bank does before
+> trusting what a rule says**, especially for anything phrased as "always" or
+> "never".
+>
+> Two corollaries, both learned the same day:
+>
+> - **Read the section, not the grep hit.** A blocker was raised across four
+>   questions from "Word export flattens inline SVG" — four lines above the
+>   sentence saying tutor fields never export at all. Fragmentary reading finds
+>   only what you already suspect.
+> - **Verify the generator before fixing it.** `table_highlight()` was assumed
+>   broken because six questions carried bad highlights; it computes correctly
+>   and the questions predate it. Reproduce a defect from the tool that emits it
+>   before editing that tool.
+
 > **Accessibility is not optional.** Read
 > `references/ACCESSIBILITY_MARKUP_STANDARDS.md` before emitting any table,
 > formula, list, Roman numeral, or Technology Instructions block. Those rules came
@@ -1757,6 +1784,25 @@ find).
 > before adding any value to a figure — in a stem, the same label would be the
 > giveaway defect.
 >
+> **But position WITHIN the Solution matters too** (SME, 6.4.RD5, 2026-09-02):
+> *"this graph is placed in the wrong spot since it carries the solution — it
+> needs to be at step 3 not 1."* A Solution-only figure is safe to label, yet a
+> figure drawn under **Step 1 "Picture the distribution"** while carrying the
+> cutoff that **Step 3** derives hands over the conclusion before Steps 2 and 3
+> do any work. **A figure labelled with a derived value belongs at the step that
+> derives it**, with the lead-in after the conversion — "The cutoff now sits on
+> the axis, with the lowest 15% shaded to its left" — and Step 1 keeps its
+> sentence about which tail, minus any "as shaded below".
+>
+> This is a property of the Step 1/2/3 critique template, not of one question:
+> a Chapter 6 sweep found it in **4 of the 6 RD questions in 6.4** (RD3, RD4,
+> RD5, RD6) and nowhere else in 37 figure-bearing questions. **How to check:**
+> compare the step the figure sits in against the step that first references the
+> column whose value the figure draws, counting anything in `questionStatement`
+> *or* `questionHeader` as given. Omitting the header inflates this from 3 hits
+> to 13 — every question whose setup lives in the header reads as if its given
+> mean were derived.
+>
 > **And read a "not marked / no label" finding twice.** All three of Elite's
 > figure findings on CQ5 — no axis label, both values not marked, both values
 > not mentioned — looked stale: the axis label was present in all 8 figures,
@@ -1843,10 +1889,36 @@ find).
     house panels, 460×256, 520×226, 440×200, 560×296). Each needs its own
     geometry constants; only the house one comes from `house_figure.py`. Do not
     assume the figure in front of you is a house panel.
-- **NEVER put `<math>` inside an `<svg>`. A figure label is plain text.**
+- **A BARE `<math>` inside an `<svg>` draws nothing. Wrapped in a
+  `<foreignObject>`, it renders — verified live in QB, 2026-09-02.**
   SVG is its own namespace; MathML is foreign content there and needs a
   `<foreignObject>` wrapper. Without one the browser draws **nothing** — the
   source looks perfect and the screen has a hole where the number should be.
+
+  > **REVISED 2026-09-02.** This rule used to read "NEVER put `<math>` inside an
+  > `<svg>`; a figure label is plain text", which over-generalised from the
+  > 6.2.CQ3 defect below. A four-way test question was loaded into QB with the
+  > same number rendered four ways in one figure:
+  >
+  > | | form | result on screen |
+  > |---|---|---|
+  > | A | `<math>` directly inside `<text>` | **blank** — the CQ3 defect, reproduced |
+  > | B | `<foreignObject>` → `<math>` | renders |
+  > | C | `<foreignObject>` → XHTML `<div>` → `<math>` | renders |
+  > | D | plain `<text>` (control) | renders |
+  >
+  > QB's sanitizer strips neither `<foreignObject>` nor `<math>`. **C is the
+  > house form** — the XHTML `<div>` is the only one of the two that takes a
+  > `style` attribute, and `foreignObject` ignores `text-anchor`, so the `<div>`
+  > is also what does the centring. See `references/FIGURE_STANDARD.md` §5a for
+  > the geometry, sizing and collision rules.
+  >
+  > **Word export does not constrain this.** Print and Word cover
+  > student-facing content only (§4b, "Test scope follows the field"); a figure
+  > referenced from `solution` never reaches an export, so whether a rasteriser
+  > keeps `foreignObject` is moot for tutor figures. Check the field before
+  > raising it — that caveat was wrongly cited as a blocker across four
+  > questions on 2026-09-02 before anyone checked which field the figure sat in.
 
   This one defect produced three separate reviewer items on 6.2.CQ3:
   *"the mean label displays `mean (z = )`"* (the value vanished),
@@ -1858,11 +1930,21 @@ find).
   ```html
   <!-- WRONG — renders as "mean (z = )" -->
   <text …>mean (z = <math xmlns="…"><mn>0</mn></math>)</text>
-  <!-- RIGHT -->
+  <!-- RIGHT — plain text, still correct and still the default -->
   <text …>mean (<tspan font-style="italic">z</tspan> = 0)</text>
+  <!-- ALSO RIGHT — when a reviewer asks for the numerals as maths -->
+  <foreignObject x="170" y="204" width="120" height="22">
+    <div xmlns="http://www.w3.org/1999/xhtml"
+         style="font-size:11px;line-height:1;text-align:center;width:120px;color:#222;">
+      <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>98.25</mn></math>
+    </div>
+  </foreignObject>
   ```
 
-  `validate_format_b.py` treats this as a hard **ERROR**.
+  `validate_format_b.py` treats an **unwrapped** `<math>` as a hard **ERROR**.
+  It judges each `<math>` individually (fixed 2026-09-02); before that it
+  exempted a whole `<svg>` as soon as one `<foreignObject>` appeared anywhere in
+  it, so a single wrapped label let every bare one through.
 
 - **`<title>` is PLAIN TEXT. The description MAY be MathML.**
   *(REVISED 2026-08-18 — Syam, answering the 2026-08-14 clarification. The two
