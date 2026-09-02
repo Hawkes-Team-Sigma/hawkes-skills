@@ -1622,6 +1622,16 @@ def check_house_conventions(data, errors, warnings):
         if any(t in label for t in TUTOR_LABELS) or label.endswith("questionStatement"):
             bare = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>', ' ',
                           text, flags=re.S)
+            # 2026-09-02: an operator inside the house ACCESSIBILITY TWIN is not
+            # "plain text" -- <span aria-hidden="true">&radic;</span> followed by
+            # <span class="sr-only">the square root of</span> is the documented
+            # fix for a symbol a reader mis-speaks (§4c). Scanning it fired on
+            # 3.2.CQ1_elite, which had done exactly the right thing, and the
+            # advice ("wrap it in MathML") would have UNDONE the twin. Drop the
+            # pair before the scan; a bare operator in prose still fires.
+            bare = re.sub(
+                r'<span[^>]*aria-hidden="true"[^>]*>.*?</span>\s*'
+                r'<span[^>]*class="sr-only"[^>]*>.*?</span>', ' ', bare, flags=re.S)
             for pat, what in PROSE_MATH:
                 m = pat.search(bare)
                 if m:
@@ -2548,6 +2558,13 @@ def check_cross_field(data, errors, warnings):
                 list, unrelated on the page. Without this test the pair reads
                 as a split derivation and the advice is to merge a general
                 formula into a specific evaluation."""
+                # 2026-09-02: expressions[].index is normally an int, but three
+                # entries in 5.1.CQ2 carry it as a STRING ('78'). '%d' % '78'
+                # raises TypeError and the whole validator dies, so that file was
+                # silently unchecked -- a crash reports nothing, which reads as a
+                # pass in any sweep. Coerce here; the malformed type is reported
+                # separately by the schema check.
+                i = int(i)
                 refs = len(re.findall(r'@Expression\[%d\]' % i, blob))
                 shown = len(re.findall(
                     r'<div[^>]*text-align:\s*center[^>]*>\s*@Expression\[%d\]' % i,
