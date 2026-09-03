@@ -185,6 +185,15 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   left=397 px whatever the panel CSS says, so a forced width covers `pw - 396` px of
   the plot. See the `hawkes-tech-capture-desmos` skill.
 
+## The Hawkes panel carries an availability note
+
+The Hawkes Tool ships with **BEG4 only** and a BEG4 instructor can hide it, but
+this widget runs in BEG4, DBS and CLC alike — so a student can follow the Hawkes
+panel's step 1 and find nothing in their course menu. The note that closes that
+gap, its slate tint, and the rule that Hawkes stays **last** in the chip row and
+never opens by default live in **`hawkes-tool-availability-note`**. Read it before
+building or refreshing a Hawkes panel; do not reword the sentence locally.
+
 ## One method per tool per chapter
 
 A student meets these panels example after example. If Rguroo's steps say

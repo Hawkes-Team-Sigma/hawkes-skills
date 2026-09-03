@@ -51,6 +51,18 @@
   ]
  },
  {
+  "id": "hawkes-availability-note",
+  "statement": "The Hawkes card carries the availability note -- Hawkes ships with BEG4 only and a BEG4 instructor can hide it, while the 9-tool widget runs in BEG4, DBS and CLC. Approved string, slate tint, QB-only border, Hawkes last and never default-open",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-tool-availability-note/SKILL.md"
+  ]
+ },
+ {
   "id": "proofed-question-outranks-doc",
   "statement": "On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill",
   "enforced": "NONE",
@@ -412,7 +424,8 @@
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
    "hawkes-qb-method-blocks/SKILL.md",
-   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md",
+   "hawkes-tool-availability-note/SKILL.md"
   ]
  },
  {
@@ -573,7 +586,8 @@
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-qb-method-blocks/SKILL.md",
+   "hawkes-tool-availability-note/SKILL.md"
   ]
  },
  {
@@ -672,7 +686,8 @@
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
    "hawkes-qb-method-blocks/SKILL.md",
-   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md",
+   "hawkes-tool-availability-note/SKILL.md"
   ]
  },
  {
@@ -696,7 +711,8 @@
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
    "hawkes-qb-method-blocks/SKILL.md",
-   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
+   "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md",
+   "hawkes-tool-availability-note/SKILL.md"
   ]
  },
  {

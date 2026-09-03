@@ -4,12 +4,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 62 |
-| **not enforced at all** (manual review only) | **9** |
+| tracked rules | 63 |
+| **not enforced at all** (manual review only) | **10** |
 | enforced as a WARNING only (never blocks) | 25 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
 | not in any authoring doc | 5 |
-| not on the reviewer checklist | 33 |
+| not on the reviewer checklist | 34 |
 | validator checks total | 60 ERROR / 105 WARN |
 | reviewer checklist items | 93 |
 
@@ -23,6 +23,9 @@ A rule is only real if something fails when it is broken. This table is the answ
   reviewer: **not checked**
 - **tech-sentence-hint-only** — The 'You may also use technology' sentence goes in the HINT only, never added to a Solution that does not already carry it (the bank does hint-only, 17 questions to 3)  
   documented in: hawkes-qb-method-blocks/SKILL.md  
+  reviewer: **not checked**
+- **hawkes-availability-note** — The Hawkes card carries the availability note -- Hawkes ships with BEG4 only and a BEG4 instructor can hide it, while the 9-tool widget runs in BEG4, DBS and CLC. Approved string, slate tint, QB-only border, Hawkes last and never default-open  
+  documented in: hawkes-tool-availability-note/SKILL.md  
   reviewer: **not checked**
 - **proofed-question-outranks-doc** — On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-qb-method-blocks/SKILL.md  
@@ -81,6 +84,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
+| `hawkes-availability-note` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
@@ -92,7 +96,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `dotted-names` | WARN | 0/2 | 12c | 6 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 5 |
-| `highlight-announce` | WARN | 0/16 | 12 | 8 |
+| `highlight-announce` | WARN | 0/16 | 12 | 9 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
@@ -111,7 +115,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 3/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 6 |
+| `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `copy-data` | ERROR | 3/1 | 17 | 6 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 6 |
@@ -125,10 +129,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-closer` | NOTE | 0/0 | — | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 3/6 | 1, 7, 8, 12, 12c, 15 | 6 |
+| `sronly-twin` | ERROR | 3/6 | 1, 7, 8, 12, 12c, 15 | 7 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-width` | ERROR | 1/0 | — | 5 |
-| `tech-card-steps-shape` | ERROR | 1/2 | 12a | 5 |
+| `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
 | `textbox-size` | ERROR | 3/0 | 12 | 4 |
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |

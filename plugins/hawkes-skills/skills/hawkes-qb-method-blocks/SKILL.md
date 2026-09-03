@@ -37,6 +37,13 @@ not emit an `<iframe>` in any question field, Solution, SBS, or statement. The o
 single-line formula cards (`tech_cards`) are also legacy. The section header reads
 **"Technology Instructions"** (not "external technology software").
 
+> **The Hawkes card carries an availability note — see
+> `hawkes-tool-availability-note`.** The Hawkes Tool ships with **BEG4 only** and
+> a BEG4 instructor can hide it, but the 9-tool widget runs in BEG4, DBS and CLC
+> alike. That skill owns the approved string, the slate tint, the QB-only border,
+> and the rule that Hawkes stays **last** and never opens by default. Do not
+> reword the sentence here.
+
 **Card content rules (the TH6 3.3 standard):**
 
 - **Steps only** — a Setup line plus one labeled `&rsaquo;` row per step. Do NOT

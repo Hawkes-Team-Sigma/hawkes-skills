@@ -1,0 +1,194 @@
+---
+name: hawkes-tool-availability-note
+description: >
+  The house rule for telling students the Hawkes Tool may not be in their course.
+  Use WHENEVER a Hawkes panel is built or edited in any of the three surfaces that
+  carry the nine tools — the Function Finder (BEG_Function_Finder.html), the Other
+  Technologies learn-screen widget, or a QB Solution/SBS Technology Instructions
+  tech block. It owns the approved availability string, the slate tint, where the
+  note sits, and the ordering rules that go with it. Triggers: "Hawkes Tool",
+  "hawkes panel", "hk card", "availability note", "if available", "if enabled",
+  "when available", "select courses", "instructor turned it off", "instructor
+  toggle", "hidden by the instructor", "not in my course menu", "BEG4 only",
+  "ninth tool", "nine tools", "9-tool widget", "tech block", "Technology
+  Instructions", "other technologies tab", "function finder", "FF Hawkes tab",
+  "student can't find the tool", "tool not available in DBS or CLC".
+---
+
+# Hawkes Tool availability note — FF / OT / QB
+
+The Hawkes Tool is the **ninth** technology in the nine-tool family (TI-84, Excel,
+Desmos, R, Minitab, Rguroo, SPSS, JMP, **Hawkes**). Those nine appear in three
+places, and all three are seen by students in **BEG4, DBS and CLC**:
+
+| Surface | Where |
+|---|---|
+| **FF** — Function Finder | `BEG_Function_Finder.html`, per-operation tool tabs |
+| **OT** — Other Technologies widget | the learn-screen tab beside Tables and TI-83/84 |
+| **QB** — Technology Instructions tech block | the 9-tool widget in a Solution / SBS |
+
+**But the Hawkes Tool ships with BEG4 only, and a BEG4 instructor can hide it.**
+So a student in DBS or CLC — or in a BEG4 course whose instructor turned it off —
+can follow the Hawkes card's step 1 and find nothing in their course menu.
+
+This skill owns the one note that closes that gap, and the ordering rules that
+keep the note from being load-bearing. **Decided with the SME, Sep 2026** (option
+W1 + T1 of the availability-note review).
+
+---
+
+## 1. The string — do not reword
+
+```
+Available in select courses. If you don't see it in your course menu, use another technology above.
+```
+
+Ship it as **one shared constant** consumed by all three generators
+(`HAWKES_AVAILABILITY_NOTE`). When Hawkes ships to DBS and CLC, or the instructor
+toggle goes away, retiring this is one edit instead of a sweep through every built
+question.
+
+**Why this wording and not the alternatives** — recorded so the decision is not
+reopened without knowing the trade:
+
+- **Not "if enabled."** It reads as something the student can switch on, and it
+  leaks a mechanism they cannot act on.
+- **Not "when available."** Vague about *when*, which is the one thing it sounds
+  like it is answering.
+- **Not "Included with Beginning Statistics; your instructor may have turned it
+  off."** Considered and rejected. It is the honest answer to "why can't I see
+  it?", but the same string runs in DBS and CLC, where naming BEG4 advertises a
+  book the student did not buy — and it tells every student a switch exists,
+  which becomes "please turn on the Hawkes Tool" support traffic.
+- **"Select courses" is deliberately vague** so the sentence stays true in all
+  three products. If a reviewer calls it evasive, that is the known trade —
+  escalate rather than quietly making it specific.
+
+**Never promise the tools agree** ("gives the same result"). They do not, for
+quartiles, IQR, mode, percentiles and Welch df — see `hawkes-qb-method-blocks`
+and its `references/METHOD_NOTES.md`.
+
+## 2. The tint — slate, achromatic
+
+| Token | Light | Dark |
+|---|---|---|
+| Fill | `#EDEFF1` | `#23272C` |
+| Marker / icon | `#5A6572` | `#9AA6B2` |
+| Border — **QB only** | `#DADEE3` | `#31363D` |
+| Text | the panel's own secondary grey — **never tinted** | |
+
+GT and QB render light, so the light column is what ships; the dark values are for
+any surface that gains a dark mode later.
+
+**Two things make a note loud, and both are banned here:** a hue that means
+caution (amber, red), and tinting the body text as well as the fill. The marker
+carries the colour; the text stays the panel's normal grey.
+
+Slate was chosen over blue because it claims no meaning at all — no caution, no
+correctness, and nothing that collides with whatever the solution renderer already
+uses for hints. **Green is specifically wrong**: in a stats product it reads as
+"correct", so the note gets mistaken for feedback on the answer.
+
+**The border is QB-only.** In the FF and OT widget the note sits under a tab strip
+that already separates it. In a QB Solution it sits directly beneath solution
+prose with no strip above it, and slate is pale enough to blur into the panel
+without an edge.
+
+## 3. Placement — first thing in the Hawkes panel
+
+**Before step 1, always.** A student who cannot find the menu has already given up
+before reaching a footnote; an availability note has to arrive before the step
+that depends on it.
+
+- **Real text in a paragraph.** Never a `title` tooltip and never `aria-label`
+  alone — neither reaches touch, and QB's aria handling is not a substitute for
+  text (5.2.CQ9: Elite tested that question with 24 aria-labels in place and
+  still reported the value not announced).
+- **Inside the Hawkes panel only.** Not the tab strip, not the question stem, not
+  the OT chip row.
+- It must survive **styles disabled** — it is a plain `<p>`, so it does.
+
+## 4. What must NOT change
+
+1. **The tab / chip label stays `Hawkes Tool`.** No "(if available)" appended.
+   That string would repeat on every question in three products, and Hawkes would
+   be the only tool of nine carrying a parenthetical — which reads as a warning
+   label on the tool itself.
+2. **Hawkes stays last, and never opens by default.** Both surfaces already do
+   this — `solm_widget.py`'s tool order ends `…jmp/hk`, and the OT chip row ends
+   `… JMP, Hawkes`. Keep it. If the panel a student lands on is one that half the
+   audience cannot reach, no sentence rescues it.
+3. **The QB stem is untouched**, and so is the house sentence **"You may also use
+   technology."** (linked in the Hint, plain text in the Solution — that rule
+   lives in `hawkes-qb-method-blocks`). The caveat lives inside the panel, seen
+   only by the student who opened it.
+4. **No solution narrative depends on Hawkes.** The prose stays tool-neutral;
+   Hawkes is one card of nine, never the route the answer is written from. If a
+   Solution says "using the Hawkes Tool we get…", that is a defect regardless of
+   this note.
+
+## 5. Per-surface markup
+
+### QB — Technology Instructions tech block
+
+Follows the QB CSS policy (`hawkes-qb-method-blocks` →
+`references/CSS_POLICY.md`): **every class `qbx-` prefixed and scoped to a
+container**, no bare tag selectors, no `!important`, and nothing that gates
+content — the note is visible in the default no-interaction state.
+
+```html
+<style>
+.qbx-hkavail{background:#EDEFF1;border:1px solid #DADEE3;border-radius:4px;
+  padding:8px 10px;margin:0 0 12px;font-size:13px;line-height:1.5;color:#5B636C;
+  display:flex;gap:8px;align-items:flex-start}
+.qbx-hkavail .qbx-hkmark{flex:none;color:#5A6572;font-weight:600}
+</style>
+<div class="qbx-hkavail">
+  <span class="qbx-hkmark" aria-hidden="true">&#9432;</span>
+  <span>Available in select courses. If you don't see it in your course menu, use another technology above.</span>
+</div>
+```
+
+Place it as the **first child of the Hawkes card** (`hk`) inside the 9-tool
+widget, above the Setup line. Solution and SBS both. It is a tutor field, so it
+neither prints nor goes to Word export — no `@media print` needed.
+
+### OT — Other Technologies learn-screen widget
+
+The note is prose, so it takes the widget's prose font
+(`"Times New Roman",Times,Georgia,serif`), matching `.steps` — **not** the
+system-ui used by the chips and the green tool-header badges.
+
+```css
+.hkavail{background:#EDEFF1;border-radius:4px;padding:8px 10px;margin:0 0 10px;
+  font-size:13px;line-height:1.5;color:#5B636C;
+  font-family:"Times New Roman",Times,Georgia,serif}
+```
+
+First element in the Hawkes panel's `.steps-col`, above the lead line. No border
+(the chip row above already separates it). Hawkes carries no `.shot`, so the note
+is the panel's first content.
+
+### FF — Function Finder
+
+Same block as OT, in the Hawkes (`hk`) tab of every operation, above that
+operation's `STEPS`. Because the FF is the source of truth the other two surfaces
+read from, put it in the **panel chrome once** — not into all 46 operations' step
+data, which `ff_snapshot.py` / `ff_cards.py` would then have to strip on the way
+into cards.
+
+> **Consequence for card generators:** `op_steps()` must not pull the note into a
+> QB or OT card as if it were a step. The note is chrome; the steps are data. If a
+> snapshot starts carrying it, that is the bug.
+
+## 6. Before shipping — check
+
+- [ ] String matches §1 **exactly**, from the shared constant.
+- [ ] Slate values from §2; text is the panel's grey, not tinted.
+- [ ] Border present in QB, absent in FF and OT.
+- [ ] Note is the first thing in the Hawkes panel, above step 1.
+- [ ] Tab / chip label is plain `Hawkes Tool`.
+- [ ] Hawkes is last in the tool order and is not the default-open panel.
+- [ ] Stem, hint, and the "You may also use technology." sentence unchanged.
+- [ ] Renders with styles disabled (QB tutor-field check).
+- [ ] No `title` tooltip and no aria-only variant anywhere.

@@ -76,6 +76,10 @@ AUTHOR_DOCS = [
     # nowhere else, so every one of them reported "not in any authoring doc".
     # (2026-09-02.)
     "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md",
+    # Same omission, fourth time: the Hawkes-availability rule is authored here
+    # and nowhere else, so without this line it reports "not in any authoring
+    # doc" while sitting in the doc that owns it. (2026-09-03.)
+    "hawkes-tool-availability-note/SKILL.md",
 ]
 
 # Topics we care about tracking end to end. Each is matched against all three
@@ -109,6 +113,17 @@ TOPICS = [
      "The 'You may also use technology' sentence goes in the HINT only, never added to a "
      "Solution that does not already carry it (the bank does hint-only, 17 questions to 3)",
      ["17 have no such"]),
+    # Added 2026-09-03 with the SME decision (W1 + T1). DOCUMENTED-ONLY on
+    # purpose: the string ships from three generators — the Function Finder, the
+    # OT learn-screen widget and the QB tech block — and the validator sees only
+    # the third. A check here would pass a question whose OT panel is wrong and
+    # report as coverage, which is the false reassurance this file exists to
+    # prevent. Registered unenforced until one constant feeds all three.
+    ("hawkes-availability-note",
+     "The Hawkes card carries the availability note -- Hawkes ships with BEG4 only and a "
+     "BEG4 instructor can hide it, while the 9-tool widget runs in BEG4, DBS and CLC. "
+     "Approved string, slate tint, QB-only border, Hawkes last and never default-open",
+     ["available in select courses", "hawkes tool availability note"]),
     ("proofed-question-outranks-doc",
      "On a question that has already been reviewed the FILE is the standard and these docs "
      "are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is "
