@@ -37,7 +37,19 @@ BASELINE = os.path.join(HERE, "RULE_BASELINE.json")
 REGISTRY = os.path.join(HERE, "rule_registry.py")
 
 # Higher is stronger. A rule may only move up.
-RANK = {"NONE": 0, "WARN": 1, "ERROR": 2}
+#
+# NOTE ranks with NONE, not above it. An ADVISORY note is deliberately not
+# enforced -- nothing fails when the rule breaks -- so for the ratchet's purpose
+# it is exactly as strong as no check at all. Ranking it 1 would let a rule be
+# downgraded from WARN to NOTE and call that progress.
+#
+# It was missing entirely until 2026-09-03, which crashed the gate outright:
+# RANK[now] is evaluated for every rule absent from the baseline, `solution-closer`
+# is a NOTE rule and was absent, so the gate raised KeyError('NOTE') and CI failed
+# on main without ever reporting a finding. The gate that guards the registry was
+# itself unguarded -- failure mode #4 from rule_registry.py's docstring, one level
+# up.
+RANK = {"NONE": 0, "NOTE": 0, "WARN": 1, "ERROR": 2}
 
 
 def read(path):
