@@ -758,6 +758,24 @@ period is "stranded" and should be deleted -- and it supersedes finding F3 in
 `QB-source/fix_a11y_5_3_TB7-10.py`, whose write path is now guarded because
 running it strips 541 correct final periods across the bank.
 
+> **TWO EXCEPTIONS, both found on 5.4.CQ7 (author, 2026-09-03).**
+>
+> **1. A menu name that ends in an ellipsis is already terminated.** Minitab and
+> SPSS write `Probability Density Function…` to signal that the item opens a
+> dialog. Appending the separator gives `&hellip;;`, which reads as a doubled
+> mark. Keep the ellipsis, drop the separator on that item only. Five occurrences
+> across 5.4.CQ7 and the four 5.3 TB questions; the validator now skips an item
+> whose stripped text ends in `&hellip;`.
+>
+> **2. The mark goes with the VALUE, not after the block.** Where an item ends in
+> a `<div>` holding the computed value, the separator belongs **inside** that
+> div's span, beside the value. Putting it after `</div>` puts it after a block
+> element, so it renders alone on the next line -- a floating `;` under the
+> answer. 5.4.CQ7 shipped 18 of these, and they were doubled as well: the span
+> already carried the mark. The validator strips tags before testing, so a mark
+> inside the final element satisfies the rule; do not "fix" it by moving the mark
+> out.
+
 ```html
 <ol>
  <li>Press 2nd then VARS to open DISTR and select @Expression[14];</li>

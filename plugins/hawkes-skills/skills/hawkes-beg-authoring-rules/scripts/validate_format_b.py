@@ -3029,7 +3029,15 @@ def check_cross_field(data, errors, warnings):
                 continue
             bad = 0
             for n, it in enumerate(items):
-                seen = _strip_tags(it)
+                seen = _strip_tags(it).rstrip()
+                # MENU-NAME EXCEPTION (author, 2026-09-03). A Minitab/SPSS menu
+                # item ends in an ellipsis -- that is how the product signals
+                # "this opens a dialog" -- and appending the list separator to it
+                # renders as a doubled mark: "Probability Density Function&hellip;;".
+                # The ellipsis IS the item's terminator. Found on 5.4.CQ7 and the
+                # four 5.3 TB questions, 5 occurrences.
+                if seen.endswith("&hellip;") or seen.endswith("…"):
+                    continue
                 # &hellip; and friends end in ';' as characters, not punctuation
                 probe = re.sub(r'&(?:hellip|mdash|ndash|nbsp|rsquo|rArr|middot);',
                                'X', seen)
