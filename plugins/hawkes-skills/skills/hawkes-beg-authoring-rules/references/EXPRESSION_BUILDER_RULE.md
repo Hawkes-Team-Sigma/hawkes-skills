@@ -44,6 +44,60 @@ such a cell is announced by MathJax's own speech string as "number 0 period 2 6 
 what the table is *for*, not how big it is: read-from is a lookup table,
 compute-with is a data table.
 
+## An INTERVAL is two expressions and a text dash — never one cell
+## (3.1.TB26, 2026-09-03)
+
+A frequency-distribution class was stored as a single variable cell:
+
+```
+❌  col C = "14.5–15.49"      <td>@Variable.var[C]</td>
+✅  col AB = "14.5", col AC = "15.49"
+    <td>@Expression[22]<span aria-hidden="true">&ndash;</span><span class="sr-only">to</span>@Expression[23]</td>
+```
+
+Three rules land on that one cell:
+
+1. **Variable columns hold bare numbers** — `"14.5–15.49"` is a number, a dash
+   and another number.
+2. **An interval of math content splits**: math for each bound, the en dash is
+   text (author ruling — the same reading as `14–15`).
+3. **A data table is not exempt.** The student computes with a frequency
+   distribution, so every numeric cell goes through the Builder. (A *lookup*
+   table — read a published constant from it — is exception 5 and stays plain
+   text. The test is what the table is for.)
+
+There is an accessibility gain on top: a dash buried inside a variable cell can
+carry no §0 twin, so the reader ran the two bounds together. Split out, the dash
+takes `aria-hidden` + `sr-only "to"` and the class reads "14.5 to 15.49".
+
+**Watch the neighbouring column.** In the same table the Frequency column was
+already correct (`<td>@Expression[0]</td>` → `\variable[var][M]`). One column
+right, one wrong, in one table — check every column, not the table as a whole.
+
+Audited across BEG4: 3.1.TB26's five class columns were the only instance.
+
+## A cell serves BOTH the LaTeX and the MathML — so never `{,}` in a column
+## (measured on 3.2.TB40, 2026-09-03)
+
+`62{,}500` in a variable cell rendered to the student as **`62{,}500 psi²`**,
+braces and all.
+
+`{,}` is LaTeX comma-grouping and it is correct in an expression's `value` — the
+writer's `generateMathMLForFRValue` strips it (v2.11.32). But QB substitutes a
+cell's **raw text** wherever the reference appears, and the same column is
+usually referenced from both sides: `\variable[var][F]` in the `value` *and*
+`<mn>@Variable.var[F]</mn>` in the `mathml`. One cell cannot be `{,}` for one
+and `,` for the other.
+
+**So a column whose value lands inside `<mn>` holds a plain comma** —
+`62,500` — which is also the bank's own form for a literal (`<mn>1,057,315</mn>`).
+The cost is standard comma spacing in the LaTeX rendering instead of the tight
+`{,}` kerning; the alternative is a defect the student can see.
+
+Audited across BEG4 the same day: 901 cells carry `{,}`, but only **9 columns**
+in 2 files reach an `<mn>`. The other 27 are LaTeX-only and are correct as they
+stand — check where a column is *referenced* before changing it.
+
 ## Variable columns hold BARE NUMBERS only
 
 Put the raw number in the variable set (no `%`, no surrounding math). Add the

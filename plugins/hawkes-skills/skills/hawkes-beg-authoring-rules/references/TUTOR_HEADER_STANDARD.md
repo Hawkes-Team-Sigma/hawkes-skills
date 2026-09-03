@@ -70,6 +70,23 @@ must:
    > applicable is an authoring decision, not a cleanup — do not make it in a
    > sweep. (Author ruling, 2026-08-19, after exactly that edit was made and
    > had to be reverted.)
+   >
+   > **The openers that fail the precondition** (added 2026-09-03, after a
+   > Chapter 3 dry run would have stripped the ask from 39 fields across 12
+   > questions, every one of them opening the same way):
+   >
+   > - `choose the best answer …`
+   > - `select the best / correct answer / option …`
+   > - `answer the following question`
+   > - `solve the following problem`
+   > - anything ending `for the question shown` / `for the question above`
+   >
+   > Only the §1 string is *banned*; these are merely non-naming, which is a
+   > different thing — the question is fine, the transform just cannot run on
+   > it. `fix_tutor_headers_2026-08-19.py` now refuses them by name rather than
+   > testing only whether a "You were asked to" sentence exists. That original
+   > test passes on every opener above while none of them names a task, which is
+   > how the sweep came to be dangerous.
 
    **Why the shape is prescriptive.** On the tutor screen the student can no
    longer see the question — that is the whole reason it is repeated here. A

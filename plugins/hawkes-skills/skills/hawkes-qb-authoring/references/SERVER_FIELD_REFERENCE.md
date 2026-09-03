@@ -269,6 +269,14 @@ This is not something we author. Two things follow from it:
    runner captures one seed per question shape because the writer's engine can
    trim surplus answer slots but cannot create missing ones. Confirm this with
    engineering before more work goes into the runner.
+
+   > **NARROWED 2026-09-03.** "Cannot create missing ones" is true of exactly
+   > one code path — `patchPayloadNativeSynthesis`'s MC main step, which does
+   > `Math.min(qAnswers, slots)` and truncates. `multiStepMixed` MC, the
+   > nativeSynthesis FR step and every SBS sub-step all grow the array. The
+   > constraint that actually binds a batch is **step count**, not answer count.
+   > See `BATCH_SAVE_MECHANISM.md` §3 — and §2 of the same file before writing
+   > any runner, because a payload-only save commits no variable values.
 2. Whatever the path, the content standards are unchanged. A bulk endpoint
    validates structure, not whether a distractor is plausible, an EE names the
    right quantity, or a table has an accessible caption.

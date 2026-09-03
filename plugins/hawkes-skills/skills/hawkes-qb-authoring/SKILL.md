@@ -246,6 +246,13 @@ Use `scripts/build_format_b.py` to stamp fresh UUIDs into a draft.
   this format (as an array of questions); its allowed values, defaults and
   rejection messages are distilled in `references/SERVER_FIELD_REFERENCE.md`.
 
+**Saving in bulk, or writing any tool that saves:** read
+`references/BATCH_SAVE_MECHANISM.md` first. It documents what a save actually
+does — the armed save patches the payload, the **disarmed** second save is what
+commits the variable values, and there is no read endpoint at all. Skipping the
+second save returns `200` and leaves every variable empty; that cost 38
+questions on 2026-09-03.
+
 ## Inline CSS / interactive elements (engineering ruling, 2026-07-27)
 
 Any question that carries a `<style>` block, a click-to-reveal, or a tab widget is
