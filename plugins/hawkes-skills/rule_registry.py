@@ -62,6 +62,11 @@ AUTHOR_DOCS = [
     "hawkes-qb-authoring/SKILL.md",
     "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
     "hawkes-qb-authoring/references/ANATOMY.md",
+    # Third time this omission has bitten (see the tolerance and figure notes
+    # below). The EE / GEE / SBS rules are authored HERE and nowhere else, so
+    # every distractor and explain-error rule reported "not in any authoring
+    # doc" while sitting in the doc that owns them. (2026-09-03.)
+    "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
     "hawkes-qb-method-blocks/SKILL.md",
     # Tolerance is authored here, not in the two authoring skills. Without this
     # line all seven tolerance rules reported "not in any authoring doc" while
@@ -201,6 +206,10 @@ TOPICS = [
      ["highlight announcement", "highlighted", "announce"]),
     ("no-math-in-table-cell", "NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way",
      ["lookup-table cell", "lookup-table header", "highlight announcement", "number minus 2 period 5", "math in table", "negative row label", "silent minus", "lookup vs data", "table f excerpt"]),
+    ("ee-names-misconception-only", "A per-distractor EE names the misconception and STOPS -- no formula, no function name, no 'instead do X'. The student has another attempt coming and the Hint/Solution are where the method lives. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer",
+     ["gives away the method", "prescribe the fix", "names the misconception", "so use the", "instead do"]),
+    ("answer-choice-count", "One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration",
+     ["incorrect answer choice", "anticipated wrong answer", "three incorrect", "distractor count", "house practice is"]),
     ("dotted-function-name-twin", "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens",
      ["dotted function name", "as \\\"period\\\"", "reads as period", "POISSON.DIST", "CDF.POISSON", "function name twin"]),
     ("ztable-caption-structure", "The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title",

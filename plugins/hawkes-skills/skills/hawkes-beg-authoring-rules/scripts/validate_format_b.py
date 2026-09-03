@@ -1295,6 +1295,59 @@ def check_value_mathml_refs_agree(q, errors):
                    sorted("%s[%s]" % r for r in only_m) or "-"))
 
 
+def check_answer_choice_count(q, warnings):
+    """House practice: one correct answer and THREE incorrect ones.
+
+    Added 2026-09-03 from the 5.4.CQ7 review -- "typically we provide three
+    incorrect answer choices and one correct answer" -- which until now lived
+    only in a reviewer's note. That is failure mode 6 in the registry header, so
+    it gets a check rather than another undocumented convention.
+
+    MEASURED before enforcing, because the reviewer's one sentence does not
+    describe FR steps correctly:
+
+        multiple choice   1 wrong:  32 | 2 wrong:  36 | 3 wrong: 571
+        free response     0 wrong:  34 | 1 wrong:  12 | 2 wrong:  25 | 3 wrong: 72
+
+    So MC is a flat requirement, while an FR step legitimately carries NO
+    anticipated wrong answers -- 34 do, and demanding three of them everywhere
+    would be inventing a rule the bank has never followed. The defect is an FR
+    step that catches SOME wrong answers but stops short of three: it has already
+    decided the misconceptions are worth catching, and 5.4.CQ7 stopped at one.
+
+    WARNING, not error: 68 MC and 37 FR steps are below standard today, and a
+    check that blocks the whole bank on day one gets switched off. Promote once
+    the backlog is worked, same discipline as the 2026-08-11 additions.
+    """
+    for si, step in enumerate(q.get("steps") or []):
+        if not isinstance(step, dict):
+            continue
+        ans = [a for a in (step.get("answers") or []) if isinstance(a, dict)]
+        if not ans:
+            continue
+        wrong = sum(1 for a in ans
+                    if not a.get("isCorrect") and not (a.get("credit") or 0))
+        kind = (step.get("answerType") or "").lower()
+        is_mc = "multiple" in kind or "choice" in kind
+        is_fr = not is_mc and ("free" in kind or "response" in kind)
+        if is_mc and wrong < 3:
+            warnings.append(
+                "steps[%d]: %d incorrect answer choice(s) — house practice is one "
+                "correct and THREE incorrect (571 of 639 MC steps in the bank). "
+                "Add distractors for real misconceptions, and re-check that none "
+                "lands inside the correct answer's accepted band."
+                % (si, wrong))
+        elif is_fr and 0 < wrong < 3:
+            warnings.append(
+                "steps[%d]: %d anticipated wrong answer(s) on a free-response step "
+                "— house practice is THREE. A free-response step may carry none at "
+                "all (34 in the bank do), but one that catches some misconceptions "
+                "should catch three (5.4.CQ7, 2026-09-03). Each needs its own EE, "
+                "and the values must clear the FR Tolerance against the correct "
+                "answer and each other in EVERY iteration."
+                % (si, wrong))
+
+
 def check_dotted_function_names(q, warnings):
     """§3: a DOTTED function name is spoken "period" in every MathML form.
 
@@ -3125,6 +3178,7 @@ def main():
     check_value_mathml_refs_agree(data, errors)
     check_negative_columns_lifted(data, warnings)
     check_dotted_function_names(data, warnings)
+    check_answer_choice_count(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

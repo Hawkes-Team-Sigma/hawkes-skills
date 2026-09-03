@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 60 |
-| **not enforced at all** (manual review only) | **8** |
-| enforced as a WARNING only (never blocks) | 24 |
+| tracked rules | 62 |
+| **not enforced at all** (manual review only) | **9** |
+| enforced as a WARNING only (never blocks) | 25 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
 | not in any authoring doc | 5 |
-| not on the reviewer checklist | 31 |
-| validator checks total | 60 ERROR / 103 WARN |
+| not on the reviewer checklist | 33 |
+| validator checks total | 60 ERROR / 105 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -33,6 +33,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **ee-redirect-separator** — A per-answer EE separates its closer with SEP_PARA (<br /><br />), never the Header/Body divider — the writer turns the FIRST <br />\n<br />\n into the divider, which would promote the diagnosis into a Header. NO CHECK YET: adding one needs a bank-wide ratchet re-bank first  
   documented in: **nowhere**  
   reviewer: **not checked**
+- **ee-names-misconception-only** — A per-distractor EE names the misconception and STOPS -- no formula, no function name, no 'instead do X'. The student has another attempt coming and the Hint/Solution are where the method lives. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer  
+  documented in: hawkes-qb-authoring/references/ANATOMY.md, hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md  
+  reviewer: **not checked**
 - **bare-value-not-explorable** — A bare value expression stores QB's braced ORD shape so it is not announced as "clickable math"; longer formulas stay explorable  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
   reviewer: **not checked**
@@ -52,6 +55,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (16 warn checks)
 - **no-math-in-table-cell** — NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way  (3 warn checks)
+- **answer-choice-count** — One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration  (2 warn checks)
 - **dotted-function-name-twin** — A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens  (1 warn checks)
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **shading-clause-once** — A figure description states what is shaded exactly ONCE -- never an opening clause plus a closing repeat  (1 warn checks)
@@ -73,19 +77,21 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|---|---|---|
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
+| `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
-| `abbrev-unit-built` | WARN | 0/2 | — | 2 |
+| `abbrev-unit-built` | WARN | 0/2 | — | 3 |
+| `answer-choice-count` | WARN | 0/2 | — | 1 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 1 |
 | `dotted-names` | WARN | 0/2 | 12c | 6 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
-| `gee-header-nbsp` | WARN | 0/2 | 9 | 4 |
+| `gee-header-nbsp` | WARN | 0/2 | 9 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 8 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
@@ -100,27 +106,27 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 1 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
-| `units-form` | WARN | 0/4 | 7 | 4 |
+| `units-form` | WARN | 0/4 | 7 | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 3/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 6 |
-| `copy-data` | ERROR | 3/1 | 17 | 5 |
+| `copy-data` | ERROR | 3/1 | 17 | 6 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
-| `div-spacing` | ERROR | 1/7 | — | 5 |
-| `ee-gee-wording` | ERROR | 2/1 | — | 4 |
-| `expr-refs-variable-only` | ERROR | 2/5 | 12d | 7 |
-| `expression-builder` | ERROR | 4/12 | 18a, 18, 12c | 6 |
+| `div-spacing` | ERROR | 1/7 | — | 6 |
+| `ee-gee-wording` | ERROR | 2/1 | — | 5 |
+| `expr-refs-variable-only` | ERROR | 2/5 | 12d | 8 |
+| `expression-builder` | ERROR | 4/12 | 18a, 18, 12c | 7 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
-| `list-markup` | ERROR | 1/0 | 16 | 6 |
+| `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-closer` | NOTE | 0/0 | — | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 3/6 | 1, 7, 8, 12, 12c, 15 | 6 |
-| `table-caption` | ERROR | 2/6 | 12, 13, 14 | 5 |
+| `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-width` | ERROR | 1/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 5 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
@@ -128,6 +134,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
 | `tolerance-missing` | ERROR | 2/1 | 16a | 1 |
 | `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
-| `tutor-header-divider` | ERROR | 3/1 | 9 | 5 |
-| `tutor-header-wording` | ERROR | 1/0 | 8 | 6 |
+| `tutor-header-divider` | ERROR | 3/1 | 9 | 6 |
+| `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `var-tag` | ERROR | 2/4 | — | 8 |

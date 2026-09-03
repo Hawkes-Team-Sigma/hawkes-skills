@@ -1524,6 +1524,24 @@ random variable? Why or why not?"). Mirrors hawkes-beg-authoring-rules §
   "It is impossible to determine from the information provided"; flag items that
   force a Yes/No classification onto an under-specified prompt.
 
+- **EE gives away the method (copy + SME FAIL).** FAIL a per-distractor EE that
+  goes past naming the misconception and prescribes the fix — "so use the
+  hypergeometric probability of exactly 1", "found as 1 minus the probability of
+  none". The student has another attempt coming; the Hint and Solution are where
+  the method lives. Name what the submitted value *is* and what was asked for
+  instead — no formula, no function name, no "instead do X".
+  (5.4.CQ7, 2026-09-03. Cannot be automated; this checklist is its only gate.)
+- **Stem names the answer (SME FAIL).** FAIL a stem that states the thing the
+  item exists to test — 5.4.CQ7 opened "the correct model is the hypergeometric
+  distribution" on a question whose objective was to critique a binomial
+  approximation. The *condition* that determines the model is a given and stays;
+  the model's name goes.
+- **Distractor count (flag).** House practice is one correct and three incorrect.
+  Flag an MC step with fewer than three, and an FR step that carries some
+  anticipated wrong answers but fewer than three (none at all is fine). Each
+  needs its own EE, and each value must clear the FR Tolerance against the
+  correct answer and the other distractors in every iteration.
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but

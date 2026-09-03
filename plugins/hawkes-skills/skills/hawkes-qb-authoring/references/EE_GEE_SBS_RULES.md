@@ -81,7 +81,40 @@ Body order:
 
 ### Per-distractor EEs
 
-n/a for FR. There are no answer choices.
+**CORRECTED 2026-09-03. "n/a for FR" is wrong** — an FR step can carry
+*anticipated wrong answers*: extra `answers[]` entries at credit 0 whose value is
+a wrong result the student is likely to type. QB matches the submission against
+them and shows that entry's own EE instead of the general one. **114 FR steps in
+BEG4 already use this**, so the old line was describing the schema, not the bank.
+
+Count: **three**, the same as MC. An FR step may carry none at all (34 do), but
+one that catches some misconceptions should catch three — 5.4.CQ7 shipped with
+one. Every added value must clear the FR `Tolerance` against the correct answer
+*and* against the other distractors in **every** iteration, or a wrong answer
+scores 100. Checked by `check_answer_choice_count`.
+
+**The EE names the misconception. It does not prescribe the fix.** This is the
+recurring defect and it is easy to write by accident, because explaining the
+error well and explaining the method are one sentence apart. The student has
+another attempt coming; handing over the method spends it.
+
+| | |
+|---|---|
+| ✗ | "Remember that this is the cumulative probability … **so use the hypergeometric probability of exactly 1**." |
+| ✗ | "Remember that this is the probability of at least 1, **found as 1 minus the probability of none**." |
+| ✓ | "Remember that this value covers every outcome up to and including that number of defective chips, not the single count the question asks about." |
+| ✓ | "Remember that this value treats every draw as having the same chance of a defect, which is not the case when chips are removed from a finite batch and not replaced." |
+
+Name what the submitted value *is*, and what the question asked for instead. No
+formula, no function name, no "instead do X". The Hint and the Solution are where
+the method lives.
+
+**The same applies to the stem.** 5.4.CQ7 opened *"Because the chips are selected
+without replacement from a finite batch, **the correct model is the
+hypergeometric distribution**"* — on a question whose objective is to critique a
+binomial approximation and compute the correct value. The condition that
+determines the model is a given and stays; the model's name is the answer to half
+the item and goes.
 
 ---
 

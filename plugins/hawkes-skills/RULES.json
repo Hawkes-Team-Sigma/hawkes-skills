@@ -79,6 +79,7 @@
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -123,7 +124,8 @@
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-qb-authoring/SKILL.md",
-   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md"
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
   ]
  },
  {
@@ -186,6 +188,7 @@
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -236,7 +239,8 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-qb-authoring/SKILL.md",
-   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md"
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
   ]
  },
  {
@@ -251,7 +255,8 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
-   "hawkes-qb-authoring/SKILL.md"
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
   ]
  },
  {
@@ -312,6 +317,7 @@
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -349,6 +355,7 @@
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -383,6 +390,7 @@
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -419,6 +427,31 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md"
+  ]
+ },
+ {
+  "id": "ee-names-misconception-only",
+  "statement": "A per-distractor EE names the misconception and STOPS -- no formula, no function name, no 'instead do X'. The student has another attempt coming and the Hint/Solution are where the method lives. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
+  ]
+ },
+ {
+  "id": "answer-choice-count",
+  "statement": "One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 2,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
   ]
  },
  {
@@ -496,7 +529,8 @@
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
-   "hawkes-qb-authoring/SKILL.md"
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
   ]
  },
  {
@@ -560,6 +594,7 @@
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -725,6 +760,7 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
  },
@@ -738,6 +774,7 @@
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
