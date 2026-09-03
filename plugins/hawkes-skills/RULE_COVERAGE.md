@@ -118,7 +118,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `copy-data` | ERROR | 3/1 | 17 | 6 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
-| `div-spacing` | ERROR | 1/7 | — | 6 |
+| `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `expr-refs-variable-only` | ERROR | 2/5 | 12d | 8 |
 | `expression-builder` | ERROR | 4/12 | 18a, 18, 12c | 7 |

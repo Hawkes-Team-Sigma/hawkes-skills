@@ -43,10 +43,21 @@ W1 + T1 of the availability-note review).
 Available in select courses. If you don't see it in your course menu, use another technology above.
 ```
 
-Ship it as **one shared constant** consumed by all three generators
-(`HAWKES_AVAILABILITY_NOTE`). When Hawkes ships to DBS and CLC, or the instructor
-toggle goes away, retiring this is one edit instead of a sweep through every built
-question.
+Ship it as **one shared constant** per generator family. When Hawkes ships to DBS
+and CLC, or the instructor toggle goes away, retiring this is one edit instead of
+a sweep through every built question.
+
+Where it lives today:
+
+| Surface | The one copy |
+|---|---|
+| OT widget | `Other_Technologies/_build/hk_availability.py` — `hkavail(k)`, imported by all eight `build_ch*_otech.py`. CSS `.hkavail` / `.hkavm` in the shared `style_block.css` |
+| FF | the `t.k==="hk"` branch of `toolRow()` in `stat-tools/BEG_Function_Finder.html`; CSS `.cavail` / `.cavm` beside the other card classes, with a `#hw-find.dark` override |
+| QB | inlined per card in the question JSON (no runtime shared constant — see §5) |
+
+**Never copy the sentence into a builder or a card by hand.** Eight separate
+copies in eight builders is how the wording drifts; the shared module exists to
+prevent exactly that.
 
 **Why this wording and not the alternatives** — recorded so the decision is not
 reopened without knowing the trade:
@@ -131,27 +142,28 @@ that depends on it.
 
 ### QB — Technology Instructions tech block
 
-Follows the QB CSS policy (`hawkes-qb-method-blocks` →
-`references/CSS_POLICY.md`): **every class `qbx-` prefixed and scoped to a
-container**, no bare tag selectors, no `!important`, and nothing that gates
-content — the note is visible in the default no-interaction state.
+**Inline styles on a `<span>`, not a class on a `<div>`** — matching the card's
+own idiom. The shipped 9-tool cards are built entirely from
+`<span style="display:block">` elements (a `<div>` inside a `<span>` is invalid),
+and they carry inline styles throughout, pre-dating the `qbx-` CSS policy. The
+policy's hard rule is that **CSS may enhance content, never gate it**: this note
+is visible in the default no-interaction state and hides nothing, so inline
+styles satisfy it without adding a `<style>` block to every question.
 
 ```html
-<style>
-.qbx-hkavail{background:#EDEFF1;border:1px solid #DADEE3;border-radius:4px;
-  padding:8px 10px;margin:0 0 12px;font-size:13px;line-height:1.5;color:#5B636C;
-  display:flex;gap:8px;align-items:flex-start}
-.qbx-hkavail .qbx-hkmark{flex:none;color:#5A6572;font-weight:600}
-</style>
-<div class="qbx-hkavail">
-  <span class="qbx-hkmark" aria-hidden="true">&#9432;</span>
-  <span>Available in select courses. If you don't see it in your course menu, use another technology above.</span>
-</div>
+<span style="background:#edeff1; border-radius:4px; color:#5b636c; display:block; font-size:12.5px; line-height:1.45; padding:7px 12px"><span aria-hidden="true" style="color:#5a6572; font-weight:700; margin-right:6px">&#9432;</span>Available in select courses. If you don't see it in your course menu, use another technology above.</span>
 ```
 
-Place it as the **first child of the Hawkes card** (`hk`) inside the 9-tool
-widget, above the Setup line. Solution and SBS both. It is a tutor field, so it
-neither prints nor goes to Word export — no `@media print` needed.
+Insert it **immediately after the Hawkes card's coloured header `</span>`**, so
+it is the first thing in the card body, above the Setup line. That anchor is
+stable across every card variant in the bank — including the two 3.1 CQs whose
+style attributes are alphabetically sorted rather than in authoring order.
+Solution and SBS both. It is a tutor field, so it neither prints nor goes to Word
+export — no `@media print` needed.
+
+> If you are building a NEW widget with `qbx-` classes rather than editing a
+> shipped card, use a class instead and put the same declarations in the widget's
+> own `<style>`. The border is the only value that differs from the OT widget.
 
 ### OT — Other Technologies learn-screen widget
 
