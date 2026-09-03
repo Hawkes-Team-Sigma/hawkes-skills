@@ -418,6 +418,15 @@ variable-column table each numeric `<td>` holds the expression MathML:
 Text cells (addresses, labels, units) stay plain. Recurring review finding: the
 tables are the last place raw numbers survive — sweep every `<td>` before delivery.
 
+> **This is a DATA table rule. A LOOKUP table is the opposite** (scope resolved
+> 2026-09-03). A table the student reads a published constant *from* — standard
+> normal, t, chi-square, a Table F Poisson excerpt — keeps its cells as **plain
+> text**, because MathJax hangs its own speech string on the cell as an
+> `aria-label` on `role="img"` and it is announced "number 0 period 2 6 7 8".
+> That is `ACCESSIBILITY_MARKUP_STANDARDS.md` §0a, which is BINDING and measured
+> on a live page. An excerpt counts: five rows of Table F is still a lookup
+> table. Do not sweep `<td>`s in one.
+
 **`<var>` applies inside the table code too** (QB editors, 2026-08-04). A
 single-character variable in a `<caption>`, a `<th>`, or a `<td>` is
 `<var>n</var>` / `<var>x</var>` — **not** `<em>n</em>`. There is no table

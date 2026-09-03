@@ -391,7 +391,7 @@
   "statement": "Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 15,
+  "warn_checks": 16,
   "note_checks": 0,
   "reviewer_items": [
    "12"
@@ -409,14 +409,27 @@
  },
  {
   "id": "no-math-in-table-cell",
-  "statement": "NEVER <math> in a lookup-table cell or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin",
-  "enforced": "NONE",
+  "statement": "NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
+  "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md"
+  ]
+ },
+ {
+  "id": "dotted-function-name-twin",
+  "statement": "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md"
   ]
  },
@@ -534,7 +547,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 4,
-  "warn_checks": 11,
+  "warn_checks": 12,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
@@ -574,7 +587,7 @@
   "statement": "Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
    "12c"
@@ -632,7 +645,7 @@
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
   "error_checks": 3,
-  "warn_checks": 5,
+  "warn_checks": 6,
   "note_checks": 0,
   "reviewer_items": [
    "1",

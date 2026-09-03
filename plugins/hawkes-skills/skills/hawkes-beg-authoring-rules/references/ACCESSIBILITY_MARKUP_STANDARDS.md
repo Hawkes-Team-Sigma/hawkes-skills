@@ -121,6 +121,36 @@ Three consequences, all HARD:
 Builder for displayed mathematics, and in an sr-only SVG description. The ban is
 on hand-written `<math>` in table cells and announcements.
 
+> ### SCOPE: LOOKUP tables, not DATA tables (RESOLVED 2026-09-03)
+>
+> Consequence 1 says "lookup-table cell", and that word is load-bearing. It was
+> never spelled out, and the omission cost four questions:
+> 5.3.TB7-10 / 11-12 / 13-14 / 15-16 were each reviewed with *"the values in the
+> table should also be formatted in Math"* and one of them was actually rewritten
+> that way before the conflict surfaced.
+>
+> | | what it is | rule |
+> |---|---|---|
+> | **Lookup table** | the student reads a published constant FROM it — standard normal, t, chi-square, a Table F Poisson excerpt | **§0a.** No `<math>` in `<th>` **or** `<td>`. Cells are plain text; a sign or operator that must be spoken takes the §0 twin. |
+> | **Data table** | question data the student computes WITH — populations, measured counts, a given probability distribution | **§4.** Every numeric `<td>` holds Expression Builder MathML. |
+>
+> An excerpt is still a lookup table. Five rows of Table F is the same kind of
+> object as the 690-cell z-table — the student reads a value out of it — so the
+> row count does not move it into the §4 column.
+>
+> **This is why the two rules never actually conflicted**, and why
+> `validate_format_b.py` used to split them by TAG (`<th>` banned, `<td>`
+> required), which satisfies neither. `MATH_IN_CELL` now covers `<td>` and is
+> gated on `REFERENCE_TABLE`; `RULES.json` carries the scope in the
+> `no-math-in-table-cell` statement. Change it in all four places or not at all:
+> this file, `SKILL.md` §4, `EXPRESSION_BUILDER_RULE.md`, and the validator.
+>
+> **A reviewer asking for Math in a lookup table is asking for the retired
+> shape.** Answer with the measurement in this section rather than implementing
+> it — and note that a lookup table whose header already carries MathML (such as
+> a `P(X = x)` column head) is itself the defect: consistency means converting
+> *that* to a twin, not converting the numbers to MathML.
+
 ### The same mechanism explains the negative-number defect (6.4.CQ5, 2026-08-30)
 
 Because MathJax writes the speech string, a sign **inside** a number token is
@@ -842,6 +872,34 @@ so the expansion is heard at least once.
 > **only in a tutor field** -- in student-facing copy Word export drops the CSS
 > and the hidden half renders as visible duplicate text. Elite files the two as
 > separate findings; collapsing them is the most repeated mistake in this area.
+>
+> **The worked pattern — copy it, do not re-derive it.** Reference
+> implementation: `BEG4/json writer/Chapter 6/BEG_4e_6_3_TB5.json` (Excel, SPSS
+> and Desmos panels), replicated into 5.3.TB7-10 / 11-12 / 13-14 / 15-16 on
+> 2026-09-03. The function NAME leaves the Builder and becomes plain text with a
+> twin; the ARGUMENTS stay in the Builder, which is what keeps per-iteration
+> values out of the spoken half:
+>
+> ```html
+> <code style="font-family:Consolas,monospace"><span aria-hidden="true">=NORM.S.DIST</span><span class="sr-only" style="…">equals NORM dot S dot DIST</span>@Expression[42]</code>
+> ```
+>
+> where `@Expression[42]` is `\left({-\variable[V][AE]}, \text{TRUE}\right)` —
+> the argument list and nothing else.
+>
+> Three shapes cover every case seen so far:
+>
+> | source | visible (aria-hidden) | spoken (sr-only) | Builder keeps |
+> |---|---|---|---|
+> | `=POISSON.DIST(x, λ, FALSE)` | `=POISSON.DIST` | equals POISSON dot DIST | `(x, λ, FALSE)` |
+> | `PDF.POISSON(x, λ)` | `PDF.POISSON` | PDF dot POISSON | `(x, λ)` |
+> | `poissondist(λ).pdf(x)` | `.pdf` | dot PDF | `poissondist(λ)` **and** `(x)` — two expressions, twin between them |
+>
+> A constant prefix rides in the visible half (`=1 &minus; POISSON.DIST` →
+> "equals 1 minus POISSON dot DIST"); it carries no per-iteration value, so the
+> twin rule is satisfied. Retire the old dotted expression afterwards — leaving
+> it orphaned in `expressions[]` is what makes the next audit report the finding
+> as unfixed.
 >
 > **Never put a per-iteration VALUE in a spoken twin.** Spelling the arguments
 > needs `@Variable` refs in the twin's text, which trips the *NUMERIC column used

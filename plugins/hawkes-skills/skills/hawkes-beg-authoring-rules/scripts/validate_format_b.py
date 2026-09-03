@@ -548,6 +548,10 @@ def _iter_text_fields(data):
                     yield f"variables[{vi}].set[{ri}][{chr(65+ci)}]", cell
 
 
+# Any table, however it is classed. DT_BLOCK below requires class="data-table",
+# which a hand-built lookup excerpt does not carry -- 5.3.TB7-10's Table F block
+# is <table style="border-collapse:..."> and so escaped every §4 table check.
+ANY_TABLE = re.compile(r'<table\b[^>]*>.*?</table>', re.S | re.I)
 DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>',
                       re.S)
 # A REFERENCE table -- the standard normal / t / chi-square lookup a student
@@ -556,10 +560,15 @@ DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>
 # 10 cumulative probabilities through the builder would be meaningless. Newer
 # questions render these as class="zt" (which DT_BLOCK never matched); older
 # ones use class="data-table", which is why 6.2.CQ2 reported 16 false errors.
+# NOTE 2026-09-03: the opening tag must allow ATTRIBUTES. A bare "<caption>" did
+# not match 5.3.TB7-10's <caption style="font-size:11px;...">Table F excerpt—
+# Poisson …</caption>, so its Table F block counted as a DATA table. Combined
+# with DT_BLOCK requiring class="data-table" (which a hand-built excerpt does not
+# carry) that table was invisible to every §4 and §0a check at once.
 REFERENCE_TABLE = re.compile(
-    r"<caption>[^<]*\b(?:standard normal|z-table|t-distribution|t table|"
+    r"<caption\b[^>]*>[^<]*\b(?:standard normal|z-table|t-distribution|t table|"
     r"chi-square|critical value|cumulative binomial|binomial probabilit|"
-    r"poisson)\b", re.I)
+    r"table [a-z]\b|poisson)\b", re.I)
 RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
 # A <td> holding MATHEMATICAL content that is not Expression-Builder MathML.
 # RAW_TD_NUM only caught bare numbers, so an inequality cell like
@@ -953,6 +962,17 @@ RUNTOG_NAMES = ("poissonpdf", "poissoncdf", "poissondist", "normalcdf",
                 "geometcdf", "invNorm", "tcdf")
 RUNTOG_TAILS = ("pdf", "cdf", "dist", "Norm")
 ADJACENT_MI = re.compile(r'<mi>([A-Za-z]+)</mi>\s*<mi>([A-Za-z]+)</mi>')
+# §3 dotted function name: <mi>POISSON</mi><mo>.</mo><mi>DIST</mi>. SRE says
+# "period" for this and for every other MathML spelling of the dot, so it is a
+# twin case, not a Builder case. Also catches the mid-string form
+# poissondist(x)<mo>.</mo>pdf(y) via the closing paren before the dot.
+# Match on the DOT itself plus the name after it. Anchoring on an <mi> before the
+# dot missed the mid-string form poissondist(x).pdf(y), where the token before the
+# dot is the call's closing paren, not an identifier -- 1 of the 3 dotted
+# expressions per 5.3 file went unreported the first time this was written.
+DOTTED_MI = re.compile(r'<mo>\.</mo>\s*<mi>([A-Za-z]+)</mi>')
+# The identifier(s) immediately BEFORE the dot, for the message only.
+DOTTED_LEAD = re.compile(r'<mi>([A-Za-z]+)</mi>(?:\s*<mo[^>]*>\)</mo>)?\s*<mo>\.</mo>')
 TECH_WIDGET = re.compile(r'\.mp-|class="[^"]*\b(?:qbx-)?(?:mp|pan)-', re.I)
 
 # §0a, 2026-08-30 (BINDING). MathJax generates its OWN speech string and hangs it
@@ -962,11 +982,24 @@ TECH_WIDGET = re.compile(r'\.mp-|class="[^"]*\b(?:qbx-)?(?:mp|pan)-', re.I)
 # announcement it is announced twice. Captured from the live DOM of 6.4.CQ4.
 # The fix is the §0 twin, never a different MathML form: <mn>-3.4</mn>, the
 # <mo>&#x2212;</mo><mn>3.4</mn> lift and braces were all tried and all fail.
-# SCOPE: row/column HEADERS of a LOOKUP table only. §4 positively REQUIRES
-# MathML in a data-table's numeric <td> ("each numeric <td> holds the expression
-# MathML"), so a blanket <t[hd]> test contradicts a binding rule -- it fired on
-# 6.1.CQ8's legitimate probability cells the first time it was written.
-MATH_IN_CELL = re.compile(r'<th\b[^>]*>\s*(?:<[^>]+>\s*)*<math\b', re.I)
+# SCOPE -- RESOLVED 2026-09-03. The apparent contradiction with §4 ("each numeric
+# <td> holds the expression MathML") is a LOOKUP vs DATA table distinction that
+# was never written down, so the code split it by TAG instead: <th> banned, <td>
+# required. That split satisfies neither document and is what let 5.3.TB7-10 /
+# 11-12 / 13-14 / 15-16 be "fixed" the wrong way.
+#
+#   LOOKUP table  -- the student reads a published constant FROM it (standard
+#                    normal, t, chi-square, Table F Poisson excerpt). Cells are
+#                    reference data. §0a applies: NO <math> in <th> OR <td>;
+#                    a negative label takes the §0 twin.
+#   DATA table    -- question data the student computes WITH (populations,
+#                    measured probabilities). §4 applies: every numeric <td>
+#                    holds Expression Builder MathML.
+#
+# REFERENCE_TABLE is what tells them apart, so the ban now covers <td> as well
+# and is gated on that flag -- which is why it no longer fires on 6.1.CQ8's
+# legitimate probability cells.
+MATH_IN_CELL = re.compile(r'<t[hd]\b[^>]*>\s*(?:<[^>]+>\s*)*<math\b', re.I)
 MATH_IN_ANNOUNCE = re.compile(
     r'(?:highlighted\s+(?:row|column|cell|values?)|(?:row|column|cell)\s+is\s+highlighted)'
     r'[^<]{0,120}<math\b', re.I)
@@ -1260,6 +1293,42 @@ def check_value_mathml_refs_agree(q, errors):
                 % (e.get("index"),
                    sorted("%s[%s]" % r for r in only_v) or "-",
                    sorted("%s[%s]" % r for r in only_m) or "-"))
+
+
+def check_dotted_function_names(q, warnings):
+    """§3: a DOTTED function name is spoken "period" in every MathML form.
+
+    Measured against speech-rule-engine 4.1.4 in both rule sets: the split
+    <mi>NORM</mi><mo>.</mo><mi>S</mi>, the merged <mi>NORM.S.DIST</mi> and
+    <mtext>NORM.S.DIST</mtext> all say "period", and intent= is ignored. The
+    Builder cannot fix it, so the NAME leaves the Builder as plain text with an
+    aria-hidden + sr-only twin and only the ARGUMENTS stay in an expression.
+    Reference implementation: Chapter 6 BEG_4e_6_3_TB5.json.
+
+    Added 2026-09-03, after 5.3.TB7-10 / 11-12 / 13-14 / 15-16 each shipped the
+    finding twice: the rule was documented in §3 with no check behind it.
+
+    NOTE this is NOT the run-together case (poissoncdf). That one IS fixed in
+    the Builder, by splitting into adjacent <mi> tokens, and is checked by
+    ADJACENT_MI elsewhere.
+    """
+    for e in q.get("expressions") or []:
+        mml = e.get("mathml") or ""
+        after = DOTTED_MI.search(mml)
+        if not after:
+            continue
+        lead = DOTTED_LEAD.search(mml)
+        before = lead.group(1) if lead else "…"
+        warnings.append(
+            "expressions[%s]: dotted function name %s.%s — SRE speaks the "
+            "<mo>.</mo> as \"period\" in every MathML form (split, merged and "
+            "<mtext> were all measured), so this is announced \"%s period %s\". "
+            "The Builder cannot fix it: move the NAME out as plain text with an "
+            "aria-hidden + sr-only twin (\"%s dot %s\") and keep ONLY the "
+            "argument list in the expression, so no per-iteration value lands in "
+            "the twin (ACCESSIBILITY §3; pattern in Ch6 BEG_4e_6_3_TB5.json)."
+            % (e.get("index"), before, after.group(1),
+               before, after.group(1), before, after.group(1)))
 
 
 def check_negative_columns_lifted(q, warnings):
@@ -2874,14 +2943,21 @@ def check_cross_field(data, errors, warnings):
         # cell or a highlight announcement. MathJax speaks its own string.
         # WARNING while the back catalogue is cleaned up; promote to ERROR once
         # the bank is clean (same discipline as the 2026-08-11 additions).
-        if MATH_IN_CELL.search(text) and ("mathcell", key) not in _SEEN:
+        # Gated on REFERENCE_TABLE: the ban is a LOOKUP-table rule (see the
+        # MATH_IN_CELL scope note). A DATA table's numeric <td> still REQUIRES
+        # Builder MathML under §4, and firing there would contradict it.
+        _mathcell = any(MATH_IN_CELL.search(t) for t in ANY_TABLE.findall(text)
+                        if REFERENCE_TABLE.search(t))
+        if _mathcell and ("mathcell", key) not in _SEEN:
             _SEEN.add(("mathcell", key))
             warnings.append(
-                f"{key}: <math> inside a lookup-table header — MathJax attaches its own "
+                f"{key}: <math> inside a lookup-table cell — MathJax attaches its own "
                 f"speech string as aria-label on role=\"img\", so this is "
-                f"announced \"number minus 2 period 5\". Use the §0 twin: "
-                f"<span aria-hidden=\"true\">&#8722;3.4</span>"
-                f"<span class=\"sr-only\">negative 3.4</span> (ACCESSIBILITY §0a).")
+                f"announced \"number minus 2 period 5\". Lookup-table cells stay "
+                f"PLAIN TEXT; where a sign or operator needs saying, use the §0 "
+                f"twin: <span aria-hidden=\"true\">&#8722;3.4</span>"
+                f"<span class=\"sr-only\">negative 3.4</span> (ACCESSIBILITY §0a). "
+                f"This is NOT the §4 data-table rule — see the lookup-vs-data note.")
         if MATH_IN_ANNOUNCE.search(text) and ("mathann", key) not in _SEEN:
             _SEEN.add(("mathann", key))
             warnings.append(
@@ -3040,6 +3116,7 @@ def main():
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
     check_negative_columns_lifted(data, warnings)
+    check_dotted_function_names(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

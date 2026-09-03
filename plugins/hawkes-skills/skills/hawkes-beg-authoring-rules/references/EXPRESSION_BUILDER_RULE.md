@@ -36,6 +36,14 @@ cell holds the expression MathML directly:
 `<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.
 Text cells (addresses, category labels) stay plain HTML.
 
+**LOOKUP tables ARE exempt — exception 5** (scope resolved 2026-09-03). A table
+the student reads a published constant *from* (standard normal, t, chi-square, a
+Table F Poisson excerpt, at any size) keeps every cell as plain text. `<math>` in
+such a cell is announced by MathJax's own speech string as "number 0 period 2 6 7
+8"; see `ACCESSIBILITY_MARKUP_STANDARDS.md` §0a, which is BINDING. The test is
+what the table is *for*, not how big it is: read-from is a lookup table,
+compute-with is a data table.
+
 ## Variable columns hold BARE NUMBERS only
 
 Put the raw number in the variable set (no `%`, no surrounding math). Add the
