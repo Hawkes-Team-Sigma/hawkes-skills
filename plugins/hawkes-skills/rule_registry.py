@@ -217,6 +217,18 @@ TOPICS = [
      ["fixed width", "width:"]),
     ("copy-data",             "Copy Data button: required, right-aligned, question statement only",
      ["copy data"]),
+    # --- added 2026-09-04, all four found shipping in Chapter 3 with no check
+    #     watching them. Each one is now wired into validate_format_b.py AND
+    #     into ratchet.py's CATEGORIES, so existing debt is capped per file and
+    #     a new file must be clean.
+    ("html-in-expression",    "NEVER HTML inside an expression's value or mathml. The aria-hidden/sr-only twin is a PROSE pattern; in LaTeX the angle brackets and quotes break the parse ('Math input error') and the sr-only half prints on top of the visible text. 6 expressions on 3.3.TB6/TB8/TB5,7,9 — every Excel cell range in the chapter",
+     ["html markup inside an expression", "no html inside an expression", "math input error", "sr-only half"]),
+    ("prose-mathml",          "NEVER hand-written <math> in an authored field. An equation is an expression, a single-character variable is <var>, a sub/sup or x-bar is an aria-hidden/sr-only twin. 15 blocks on 3.1.RD1 + 3.2.RD1; 207 across the bank",
+     ["hand-written <math>", "hand-written mathml", "raw mathml in a field", "inline <math> in prose"]),
+    ("ask-repeated",          "§1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all",
+     ["the ask appears once", "ask is repeated", "repeated below a paraphrase"]),
+    ("list-break-spacing",    "A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\\n<br />\\n', with newlines) legitimately follows a list and is not this defect",
+     ["second blank line", "one blank line between paragraphs", "list's own bottom margin"]),
     ("highlight-announce",    "Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)",
      ["highlight announcement", "highlighted", "announce"]),
     ("no-math-in-table-cell", "NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way",

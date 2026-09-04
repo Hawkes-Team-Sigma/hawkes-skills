@@ -776,11 +776,49 @@ nothing changed. Escalating them to ERROR was not the answer either: 30 of the
 fails everything gets switched off.
 
 **The ratchet** (`scripts/ratchet.py`, baseline in
-`QB-source/tools/house_rules_baseline.json`) is what made them stick:
+`QB-source/tools/house_rules_baseline.json`):
 
 - a file may never exceed **its own** recorded warning count → regressions fail
 - a file **not** in the baseline must be clean → new questions comply from day one
 - counts that drop are banked on `--update` → debt only ever shrinks
+- a file with **validator ERRORS never passes**, baseline or not
+
+> ### The ratchet was written and then never armed (found 2026-09-04)
+>
+> The paragraph above said "is what made them stick" for two weeks. It had not.
+> **`house_rules_baseline.json` did not exist**, and neither did the script's own
+> `DEFAULT_BASELINE` — so every run banked nothing, blocked nothing, and the
+> section describing the mechanism read as though it were live. `.github/
+> workflows/rule-coverage.yml` ratchets the *registry* (no rule may get weaker)
+> and gave the impression the content was gated too; it is a different repo and
+> never touched a question file.
+>
+> That is the whole reason Chapter 3 shipped a repeated ask in 27 files, 207
+> hand-written `<math>` blocks, and six expressions carrying raw HTML. **Every
+> defect found in that review was in the warn-only or no-check bucket.** Nothing
+> that could fail a build failed. 36 of the 63 tracked rules still cannot fail
+> one — `rule_registry.py` prints the split.
+>
+> **Armed 2026-09-04.** Bank a chapter, then check it:
+>
+> ```
+> B="QB-source/tools/house_rules_baseline.json"
+> ratchet.py --root "QB-source/BEG4/json writer/Chapter 3" --baseline "$B" --update
+> ratchet.py --root "QB-source/BEG4/json writer/Chapter 3" --baseline "$B"
+> ```
+>
+> Run the second form before delivering any question. ~4.5s per chapter; the
+> whole bank in one pass exceeds two minutes, which is why the unit is a chapter.
+>
+> **Green today: Chapters 2 and 3.** A regression in either now exits 1 — verified
+> by injecting `</ul><br /><br />` into 3.2.CQ7 and watching it fail, and by
+> dropping in a new file and watching "NEW FILES must be clean" catch it. The
+> rest of the bank still carries **hard errors** (Ch 1: 50 files, Ch 12: 28,
+> Ch 9: 20, Ch 8: 12, Ch 7 and Projects: 6 each), so those chapters cannot be
+> gated until the errors are cleared. Bank each chapter as it is swept.
+>
+> The baseline lives in **QB-source**, not here: it describes that repo's
+> content, so it has to version with it.
 
 ### State of the bank, measured 2026-08-26
 

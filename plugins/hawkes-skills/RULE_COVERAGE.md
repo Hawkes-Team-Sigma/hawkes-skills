@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 63 |
+| tracked rules | 67 |
 | **not enforced at all** (manual review only) | **10** |
-| enforced as a WARNING only (never blocks) | 25 |
+| enforced as a WARNING only (never blocks) | 28 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
-| not in any authoring doc | 5 |
-| not on the reviewer checklist | 34 |
-| validator checks total | 63 ERROR / 105 WARN |
+| not in any authoring doc | 6 |
+| not on the reviewer checklist | 38 |
+| validator checks total | 63 ERROR / 108 WARN |
 | reviewer checklist items | 93 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -56,6 +56,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
 - **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
+- **prose-mathml** — NEVER hand-written <math> in an authored field. An equation is an expression, a single-character variable is <var>, a sub/sup or x-bar is an aria-hidden/sr-only twin. 15 blocks on 3.1.RD1 + 3.2.RD1; 207 across the bank  (1 warn checks)
+- **ask-repeated** — §1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all  (1 warn checks)
+- **list-break-spacing** — A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\n<br />\n', with newlines) legitimately follows a list and is not this defect  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (16 warn checks)
 - **no-math-in-table-cell** — NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way  (3 warn checks)
 - **answer-choice-count** — One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration  (2 warn checks)
@@ -90,6 +93,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | — | 3 |
 | `answer-choice-count` | WARN | 0/2 | — | 1 |
+| `ask-repeated` | WARN | 0/1 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 1 |
@@ -97,9 +101,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
+| `list-break-spacing` | WARN | 0/1 | — | 0 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
+| `prose-mathml` | WARN | 0/1 | — | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
@@ -121,15 +127,16 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `expr-refs-variable-only` | ERROR | 2/5 | 12d | 8 |
-| `expression-builder` | ERROR | 4/12 | 18a, 18, 12c | 7 |
+| `expression-builder` | ERROR | 4/13 | 18a, 18, 12c | 7 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
+| `html-in-expression` | ERROR | 1/0 | — | 1 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-closer` | NOTE | 0/0 | — | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 4/6 | 1, 7, 8, 12, 12c, 15 | 8 |
+| `sronly-twin` | ERROR | 4/7 | 1, 7, 8, 12, 12c, 15 | 8 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-width` | ERROR | 1/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
@@ -140,4 +147,4 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
 | `tutor-header-divider` | ERROR | 3/1 | 9 | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
-| `var-tag` | ERROR | 2/4 | — | 8 |
+| `var-tag` | ERROR | 2/5 | — | 8 |

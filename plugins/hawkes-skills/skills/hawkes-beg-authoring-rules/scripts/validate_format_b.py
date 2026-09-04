@@ -1281,6 +1281,99 @@ def check_residual_maths(q, warnings):
                     % (si, k, len(toks), ", ".join(repr(t) for t in toks[:4])))
 
 
+_ASK_VERB = re.compile(r'^(determine|estimate|calculate|find|compute|identify|use|'
+                       r'select|choose|state|explain|decide|which|what|is|how|why)\b', re.I)
+_NONAMING = re.compile(r'you were asked to (choose|select|answer the following|'
+                       r'solve the following)|for the question (shown|above)', re.I)
+_SEP_RE = re.compile(r'<br\s*/?>\s*\n\s*<br\s*/?>\s*\n')
+
+
+def _plain(s):
+    s = re.sub(r'<svg.*?</svg>', '', s, flags=re.S)
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip()
+
+
+def _key(s):
+    return re.sub(r'[^a-z0-9]+', ' ', _plain(s).lower()).strip()
+
+
+def check_prose_mathml(q, warnings):
+    """No hand-written <math> in an authored field.
+
+    Added 2026-09-04 after 3.1.RD1 and 3.2.RD1 shipped 15 inline <math> blocks
+    written straight into solution prose. A single-character variable is <var>;
+    a sub/sup or x-bar is an aria-hidden/sr-only twin; an equation is an
+    expression. Raw MathML in a field is none of those and no check saw it.
+    """
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        for _ in re.finditer(r'<math[ >]', text):
+            warnings.append(
+                f"{label}: hand-written <math> in prose — an equation belongs in "
+                f"the Expression Builder, a single-character variable in <var>, "
+                f"a sub/sup or x-bar in an aria-hidden/sr-only twin (§2/§3; "
+                f"3.1.RD1 + 3.2.RD1, 2026-09-04)")
+
+
+def check_ask_not_repeated(q, warnings):
+    """§1a: the ask appears ONCE, in the opening paraphrase.
+
+    Added 2026-09-04. tutor_shape_check.py compared the copied setup against
+    `questionHeader`, so on a single-step question -- where there is no
+    questionHeader -- it could not see the repeat at all. This compares the
+    STEM's own ask sentences against the text below the paraphrase, which is
+    what actually found the 6 files a pattern-based sweep had missed.
+    """
+    for si, step in enumerate(q.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        stem = step.get("questionStatement") or ""
+        sents = [x.strip() for x in re.split(r'(?<=[.?])\s+', _plain(stem))
+                 if len(x.strip()) > 18]
+        asks = [s for s in sents if s.rstrip().endswith("?") or _ASK_VERB.match(s)]
+        if not asks:
+            continue
+        for k in ("hint", "solution", "explainError"):
+            v = step.get(k) or ""
+            if not v or not _SEP_RE.search(v):
+                continue
+            head = _SEP_RE.split(v, 1)[0]
+            parts = re.split(r'<br\s*/?>\s*<br\s*/?>', head, 1)
+            if len(parts) < 2 or "You were asked" not in head:
+                continue
+            if _NONAMING.search(_plain(parts[0])):
+                continue          # opener names no task; the ask cannot be dropped
+            below = _key(parts[1])
+            for a in asks:
+                if _key(a) and _key(a) in below:
+                    warnings.append(
+                        f"steps[{si}].{k}: the ask is repeated below a paraphrase "
+                        f"that already names it — §1a, the ask appears ONCE. "
+                        f"“{_plain(a)[:60]}”")
+                    break
+
+
+def check_list_break_spacing(q, warnings):
+    """A list already carries its own bottom margin.
+
+    Added 2026-09-04 (author ruling): '</ul><br /><br />' renders as a SECOND
+    blank line. One blank line between paragraphs, not two.
+    """
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        # SEP (the Header/Body divider) is '<br />\n<br />\n' and legitimately
+        # follows a list; SEP_PARA is '<br /><br />' with no newline. Match only
+        # the latter, or this fires on every header whose givens end in a list.
+        n = len(re.findall(r'</(?:ul|ol)>(?:<br\s*/?>){2,}', text))
+        for _ in range(n):
+            warnings.append(
+                f"{label}: '</ul><br /><br />' — the list's own bottom margin is "
+                f"the paragraph gap, so this renders as a second blank line. "
+                f"One blank line between paragraphs, not two (2026-09-04)")
+
+
 def check_operator_in_prose(q, warnings):
     seen = set()
     def scan(text, where):
@@ -3261,6 +3354,9 @@ def main():
     check_decimal_accuracy(data, errors)
     check_tolerance(data, errors, warnings)
     check_written_but_unenforced(data, warnings)
+    check_prose_mathml(data, warnings)
+    check_ask_not_repeated(data, warnings)
+    check_list_break_spacing(data, warnings)
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
     check_negative_columns_lifted(data, warnings)

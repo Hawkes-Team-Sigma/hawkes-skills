@@ -407,6 +407,53 @@
   ]
  },
  {
+  "id": "html-in-expression",
+  "statement": "NEVER HTML inside an expression's value or mathml. The aria-hidden/sr-only twin is a PROSE pattern; in LaTeX the angle brackets and quotes break the parse ('Math input error') and the sr-only half prints on top of the visible text. 6 expressions on 3.3.TB6/TB8/TB5,7,9 — every Excel cell range in the chapter",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "prose-mathml",
+  "statement": "NEVER hand-written <math> in an authored field. An equation is an expression, a single-character variable is <var>, a sub/sup or x-bar is an aria-hidden/sr-only twin. 15 blocks on 3.1.RD1 + 3.2.RD1; 207 across the bank",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "ask-repeated",
+  "statement": "§1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
+ },
+ {
+  "id": "list-break-spacing",
+  "statement": "A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\\n<br />\\n', with newlines) legitimately follows a list and is not this defect",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
   "id": "highlight-announce",
   "statement": "Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)",
   "enforced": "WARN",
@@ -595,7 +642,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 4,
-  "warn_checks": 12,
+  "warn_checks": 13,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
@@ -617,7 +664,7 @@
   "statement": "Single-character variables are <var>, never <em>",
   "enforced": "ERROR",
   "error_checks": 2,
-  "warn_checks": 4,
+  "warn_checks": 5,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
@@ -695,7 +742,7 @@
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
   "error_checks": 4,
-  "warn_checks": 6,
+  "warn_checks": 7,
   "note_checks": 0,
   "reviewer_items": [
    "1",

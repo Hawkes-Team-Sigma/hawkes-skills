@@ -64,6 +64,13 @@ CATEGORIES = [
     (re.compile(r"highlight"), "highlight-announce"),
     (re.compile(r"punctuation inside <mn>"), "mn-punctuation"),
     (re.compile(r"two assignments in a row"), "stacked-expressions"),
+    # added 2026-09-04 -- every one of these shipped through Chapter 3 with no
+    # check watching it. They are warnings because the back catalogue carries
+    # real debt (38, 27 and 5 files); the ratchet is what makes them binding.
+    (re.compile(r"hand-written <math> in prose"), "prose-mathml"),
+    (re.compile(r"the ask is repeated below a paraphrase"), "ask-repeated"),
+    (re.compile(r"second blank line"), "list-break-spacing"),
+    (re.compile(r"HTML markup inside an expression"), "html-in-expression"),
 ]
 
 
