@@ -708,6 +708,7 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
    "hawkes-qb-method-blocks/SKILL.md",
@@ -931,7 +932,7 @@
   "id": "answer-order-lock",
   "statement": "Answer order locked when several boxes form one answer",
   "enforced": "ERROR",
-  "error_checks": 3,
+  "error_checks": 1,
   "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [

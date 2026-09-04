@@ -1062,26 +1062,144 @@ correctly, saved, and then quietly undone by a collector→writer round trip:
 
 None of them errored. A silent revert is the failure mode of this pipeline, so:
 
-- **Version floor before any sync: Writer ≥ v2.11.46, Collector ≥ v4.26.**
+- **Version floor before any sync: Writer ≥ v2.11.49, Collector ≥ v4.26.**
+  (v2.11.46 covers the three settings in the table; **v2.11.49** is the floor for
+  the answer-order lock on a main step — see 4e.)
   Below that floor these three revert on every save regardless of what the JSON
   says. `Auto` is a hard ERROR under ANATOMY #10, so a round trip on an old
   writer makes a compliant question non-compliant on the way in. Check the
   script version first when a reviewer reports a reverted setting — do not
   re-apply the setting and hope.
-- **Order lock is DERIVED, not authored.** The writer sets
-  `AllAnswersAreLocked = true` whenever one FR answer carries more than one
-  `TextBox`. Do not hand-write an `AnswerOrder` value into the JSON — no
-  observed value exists in the bank and a guess risks a 400. Author the shape
-  (`frPattern: "multipleTextBoxes"` + `textBoxes[]`) and **verify the lock in QB
-  after saving**. Unlocked multi-box answers let a student swap the values
-  between boxes and still score.
-  `validate_format_b.py` enforces the authorable half as a hard **ERROR**:
-  `multipleTextBoxes` with no `textBoxes[]` (the separate-top-level-answers
-  shape), and any hand-written `AnswerOrder` / `AllAnswersAreLocked` /
-  `OrderLocked`. It cannot check the derived half — the two fields the edit
-  screen and the preview read live in QB, not the writer input — so **reviewer
-  item 13 still stands**: read Answer Order off the Free Response Answers panel
-  after a hard refresh.
+- **Order lock: AUTHOR BOTH FIELDS.** Full spec in **4e** below — read it before
+  touching a multi-box answer. Short form: `allAnswersAreLocked: true` on the
+  step (sibling of `metadata`) **and** `orderLocked: true` on every answer that
+  carries more than one `textBox`. Both lower-camel, both required.
+  `validate_format_b.py` ERRORs when either is missing.
+
+### 4e. The answer-order lock — the exact JSON  (CONFIRMED 2026-09-04)
+
+**Supersedes "Order lock is DERIVED, not authored" (Aug 2026), which was wrong
+and cost several rounds of rework.** The lock does **not** appear on its own from
+`textBoxes[]`. If it is not in the JSON, it does not paste, and QB shows
+*Answer Order: Not Locked* however correct the rest of the shape is.
+
+**The provenance, because this got re-litigated three times in one session.**
+Commit `9f64343` (2026-08-14, *"BEG4 Ch6: apply the house rules the reviewer kept
+fixing by hand"*) says it in the message — *"both lock fields set"* — and adds to
+6.2.CQ2 exactly `"allAnswersAreLocked": true` on the step and `"orderLocked":
+true` on the multi-box answer, plus explicit `false` on the single-box sub-steps.
+**6.2.CQ2 is the only question in BEG4 that comes back Locked**, and that is why.
+
+Two pieces of evidence look like they contradict this and do not:
+
+- **A live payload shows `AllAnswersAreLocked: true` with `OrderLocked: false`
+  on every answer.** That was 3.2.RD1 *with neither field in its JSON* — the
+  writer derives the step half and never the per-answer half, so the edit screen
+  read Locked and the preview read Not Locked. It is the symptom of the fields
+  being absent, not proof they are unauthorable.
+- **`FORMAT_B_SCHEMA.md` does not list either field** among the ones the writer
+  reads. The schema table is incomplete here; the commit above and 6.2.CQ2's
+  behaviour are the authority.
+
+**Both fields, on MAIN steps and SBS sub-steps alike — and it REQUIRES HQ Writer
+≥ v2.11.49.** Below that version the JSON is correct and simply does not reach QB.
+
+**Why there are two fields, and what reads each** (root-caused 2026-09-04):
+
+| screen | field it reads | how it gets there |
+|---|---|---|
+| **Edit screen** | `Steps[i].AllAnswersAreLocked` | writer derives it from `textBoxes[]` via `anyAnswerHasMultiBox()` |
+| **Preview** | `Answers[j].OrderLocked` | GETs `/QuestionBuilder.Api/api/questions/preview/{id}` — its **own network fetch**, not the editor's scope |
+
+They are separate data paths, so they can disagree, and both screens are then
+reporting correctly. The classic symptom — **edit says Locked, preview says Not
+Locked, a swap still scores** — is a record with the step field true and the
+answer fields false.
+
+**The writer bug behind it.** In the four `multipleAnswers` FR branches (scope +
+payload × nativeSynthesis + multiStepMixed) every `FreeResponseAnswer` was created
+with `OrderLocked: false` and the `forEach` never revisited it; only the step field
+was set. **v2.11.48 fixed exactly this for the SBS builders and left the main-step
+twins** — the same "fixed one half" pattern as v2.11.43 and v2.11.46. **v2.11.49**
+gives all four the expression the SBS builders already used:
+
+```js
+fr.OrderLocked = (qa.orderLocked !== undefined ? !!qa.orderLocked
+                   : !!(Array.isArray(qa.textBoxes) && qa.textBoxes.length > 1));
+```
+
+It honours an authored `orderLocked` and otherwise derives it from the same
+trigger the step field uses, so the two can no longer diverge. Verified end to
+end on 3.2.RD1: paste, hard refresh, preview reads **Locked**, no editor touch.
+
+**If the preview still disagrees**, check the writer version before anything else,
+then read `orderLocked` out of the `/questions/preview/{id}` GET — that response
+is the record the preview is judging, and it settles which side is wrong.
+
+**When it applies:** any step where an answer carries **more than one**
+`textBox` — the boxes together form ONE answer (mean AND median, Q1 AND Q3,
+lower AND upper), so a student who swaps them must not score.
+
+**The two fields — both, always:**
+
+```json
+"steps": [{
+  "frPattern": "multipleAnswers",
+  "metadata": { ... },
+  "allAnswersAreLocked": true,          // ← SIBLING of metadata, not inside it
+  "answers": [
+    { "isCorrect": true, "credit": 100, "orderLocked": true,
+      "textBoxes": [
+        { "value": "\\variable[var][C]", "prefix": "@Expression[0]", "suffix": "&nbsp;&nbsp;" },
+        { "value": "\\variable[var][D]", "prefix": "@Expression[1]" }
+      ] }
+  ]
+}]
+```
+
+| field | where | who reads it |
+|---|---|---|
+| `allAnswersAreLocked: true` | on the **step**, sibling of `metadata` | the **edit screen** |
+| `orderLocked: true` | on **each** multi-box answer | the **preview** |
+
+**Set only one and the two screens disagree** — Locked on the edit screen, Not
+Locked in the preview (6.2.CQ2, 2026-08-14). Both must be true.
+
+**Verify the way the record verifies, not the way the editor does.** The editor
+reflects the writer's scope, so it shows the value it *tried* to save. Read the
+lock off the **Free Response Answers** panel after a **HARD REFRESH** (§4d), or
+read `orderLocked` straight out of the `questions` response in the Network tab —
+that is the record. Clicking the Answer Order control by hand also sets the
+per-answer field, so it is a valid repair for one already-saved question, but it
+does not put the fields in the JSON and the next paste loses them again.
+
+**Four ways to get this wrong, all of them tried:**
+
+1. **`AnswerOrder` does not exist.** Not as a metadata key, not anywhere. Zero
+   hits across the whole bank and a live scrape. The Aug 2026 note sending
+   authors to look for it is what made this take so long — chasing a field name
+   that has no record behind it, concluding "no observed value exists," and
+   reading the absent lock as correct.
+2. **PascalCase is the QB MODEL spelling, not writer input.** The editor, the
+   docs and `ANATOMY.md` all show `AllAnswersAreLocked` / `OrderLocked`. Writer
+   input is **lower-camel**. Authoring the capitalized name writes a field the
+   writer never reads — and it silently bypassed the validator until 2026-09-04.
+3. **Not inside `metadata`.** `allAnswersAreLocked` is a sibling of it.
+4. **Do not switch `frPattern` to `multipleTextBoxes` to get the lock.** It does
+   not do that, and with `textBoxes[]` present the writer collapses the boxes —
+   the validator ERRORs on the combination. The golden shape stays
+   `multipleAnswers` + per-answer `textBoxes[]`.
+
+**Author the FULL metadata object while you are here.** `metadata` is copied
+into `pStep.Metadata` **before** defaults, so every key you omit gets a writer
+default. A scraped step carries 15 keys; hand-authored steps often carry 6. The
+nine usually missing: `AnswersPerLine`, `FRAnswersPerLine`, `MCAnswersPerLine`,
+`Separator`, `CaseSensitive`, `RequireUnsimplifiedCheck`, `ShuffleSetOfValues`,
+`CheckAdditionalUnsimplifiedForms`, `CheckUnsimplifiedCoefficientInFraction`.
+
+**Authoring it is necessary, not sufficient.** Still read Answer Order off the
+**Free Response Answers** panel after a **hard refresh** — reviewer item 13
+stands, and the writer/collector version floor in 4d still applies.
 - **Multiple answer boxes are spaced by the SUFFIX of the box before them** —
   `"suffix": "&nbsp;&nbsp;"` on every box except the last, so they do not sit
   flush. It is a per-`textBox` field, not step metadata.

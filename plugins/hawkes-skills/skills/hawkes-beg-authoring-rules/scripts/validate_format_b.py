@@ -630,7 +630,27 @@ def check_textbox_size(data, errors):
                           f"dropdown value (Auto/{'/'.join(TEXTBOX_SIZES)})")
 
 
+# The two fields that carry the answer-order lock in WRITER INPUT. Both are
+# lower-camel and both are authored; see SKILL.md 4e. `AnswerOrder` is NOT one
+# of them -- it appears in no QB record anywhere (0 hits across the bank and a
+# live scrape, 2026-09-04) and the metadata key of that name does not exist.
+STEP_LOCK = "allAnswersAreLocked"      # sibling of metadata; the EDIT SCREEN reads it
+ANSWER_LOCK = "orderLocked"            # on each answer;      the PREVIEW reads it
+
+# PascalCase spellings are QB's internal model names. They are what the docs and
+# the editor show, and they are wrong in writer input -- authoring one of these
+# writes a field the writer never reads.
 ORDER_FIELDS = ("AnswerOrder", "AllAnswersAreLocked", "OrderLocked")
+ORDER_FIELDS_FOLDED = {f.lower() for f in ORDER_FIELDS}
+
+
+def _order_fields(obj):
+    """(actual_key, value) for every answer-order field, whatever its casing."""
+    if not isinstance(obj, dict):
+        return
+    for k, v in obj.items():
+        if k.lower() in ORDER_FIELDS_FOLDED:
+            yield k, v
 
 
 def _iter_steps(data):
@@ -649,45 +669,89 @@ def check_answer_order_lock(data, errors, warnings):
 
     ANATOMY #11 (3.1.RD1 review, Aug 2026). When several boxes together form ONE
     answer (mean AND median, lower AND upper), a student who swaps them must not
-    score. The house shape is ONE answer carrying a `textBoxes[]` array -- the
-    writer then emits N FreeResponseAnswers x M TextBoxes and derives
-    `AllAnswersAreLocked` / `OrderLocked`. Separate top-level answers, one per
-    quantity, are independently swappable and DO score on a swap.
+    score. The house shape is `frPattern: "multipleAnswers"` with a per-answer
+    `textBoxes[]` array. Separate top-level answers, one per quantity, are
+    independently swappable and DO score on a swap.
 
-    Only the authorable half is checkable here. The lock itself is DERIVED by the
-    writer and the edit screen and the preview read two different fields, so the
-    final proof stays reviewer item 13: read Answer Order off the Free Response
-    Answers panel after a HARD REFRESH. See SKILL.md 'Order lock is DERIVED'.
+    THE LOCK IS AUTHORED, NOT DERIVED (corrected 2026-09-04, confirmed working
+    on 3.2.RD1). Two lower-camel fields, both required, both true:
+
+        steps[i].allAnswersAreLocked = true      <- sibling of metadata
+        steps[i].answers[j].orderLocked = true   <- on each multi-box answer
+
+    The edit screen reads the step field and the preview reads the answer field,
+    so setting only one shows Locked on one screen and Not Locked on the other
+    (6.2.CQ2, 2026-08-14). Neither goes inside `metadata`, and `AnswerOrder`
+    does not exist. Still read Answer Order off the Free Response Answers panel
+    after a HARD REFRESH -- authoring it is necessary, not proof. See SKILL.md 4e.
     """
     for label, step in _iter_steps(data):
         answers = [a for a in (step.get("answers") or []) if isinstance(a, dict)]
 
-        # (a) the shape the writer's lock branch actually fires on
-        if step.get("frPattern") == "multipleTextBoxes" and \
-                not any("textBoxes" in a for a in answers):
-            errors.append(
-                f"{label}: frPattern 'multipleTextBoxes' but no answer carries a "
-                f"textBoxes[] array — the boxes are separate top-level answers, "
-                f"so the answer order is NOT locked and a student who swaps the "
-                f"values still scores. Author ONE answer with textBoxes[] "
-                f"(ANATOMY #11)")
+        # (a) WITHDRAWN 2026-09-04 -- this fired on a shape that is actually fine.
+        #     It errored when frPattern was 'multipleTextBoxes' and no answer
+        #     carried textBoxes[], on the premise that the boxes stay separate
+        #     top-level answers and a swap scores. They do not: that frPattern is
+        #     exactly the writer's COLLAPSE branch, which folds N answers into one
+        #     FreeResponseAnswer with N TextBoxes and sets the lock. Measured on
+        #     3.2.CQ1: two authored answers came back from QB as 1 answer, 2 boxes,
+        #     allAnswersAreLocked + orderLocked true. It flagged 3.2.CQ1_elite and
+        #     3.3.CQ1_elite, both correct in QB.
+        #
+        #     The swappable shape the rule cares about is caught by (b) below,
+        #     which checks the LOCK on whatever answers actually carry >1 box --
+        #     regardless of which frPattern produced them.
 
-        # (b) the lock is derived, never authored -- a guessed value risks a 400
-        for ai, ans in enumerate(answers):
-            for field in ORDER_FIELDS:
-                if field in ans:
-                    errors.append(
-                        f"{label}.answers[{ai}]: {field} hand-written into the "
-                        f"writer input — the answer order lock is DERIVED by the "
-                        f"writer from textBoxes[]; no observed value exists in "
-                        f"the bank and a guess risks a 400. Remove it and verify "
-                        f"the lock in QB after saving")
-        for field in ORDER_FIELDS:
-            if field in step or field in (step.get("metadata") or {}):
+        # (b) BOTH lock fields are AUTHORED in the JSON, lower-camel, both true.
+        #     Established by commit 9f64343 (2026-08-14, "the house rules the
+        #     reviewer kept fixing by hand"): "both lock fields set". It added
+        #       "allAnswersAreLocked": true   on the step
+        #       "orderLocked": true           on the multi-box answer
+        #     to 6.2.CQ2 -- which is the ONE question in the bank that comes back
+        #     Locked. 3.2.RD1's payload shows OrderLocked:false precisely because
+        #     its JSON carries neither field. SKILL.md 4e.
+        multi = [i for i, a in enumerate(answers)
+                 if len(a.get("textBoxes") or []) > 1]
+        if multi:
+            # Both fields, on MAIN steps and SBS sub-steps alike. Settled by a
+            # controlled A/B on 3.2.CQ1's MAIN step (2026-09-04): toggling Answer
+            # Order in the editor and saving flipped exactly two things in the
+            # payload -- Steps[0].AllAnswersAreLocked false->true and every
+            # answer's OrderLocked false->true. Nothing else moved. SKILL.md 4e.
+            if step.get(STEP_LOCK) is not True:
                 errors.append(
-                    f"{label}: {field} hand-written into the writer input — the "
-                    f"answer order lock is DERIVED, not authored. Remove it and "
-                    f"verify in QB after saving")
+                    f"{label}: {len(multi)} answer(s) carry more than one textBox, "
+                    f"but the step does not set \"{STEP_LOCK}\": true. The EDIT "
+                    f"SCREEN reads this field. Add it as a sibling of metadata "
+                    f"(SKILL.md 4e)")
+            missing = [i for i in multi if answers[i].get(ANSWER_LOCK) is not True]
+            if missing:
+                errors.append(
+                    f"{label}: answers{missing} carry more than one textBox but do "
+                    f"not set \"{ANSWER_LOCK}\": true. The PREVIEW reads the "
+                    f"per-answer field — with only the step field set the edit "
+                    f"screen says Locked and the preview says Not Locked, and a "
+                    f"student who swaps the values between boxes still scores "
+                    f"(SKILL.md 4e)")
+
+        # (b2) PascalCase is QB's model spelling; writer input is lower-camel
+        for ai, ans in enumerate(answers):
+            for field, _v in _order_fields(ans):
+                if field in ORDER_FIELDS:
+                    errors.append(
+                        f"{label}.answers[{ai}]: {field} is the QB MODEL spelling. "
+                        f"Writer input is lower-camel — use \"{ANSWER_LOCK}\"")
+        for holder, where in ((step, ""), (step.get("metadata") or {}, ".metadata")):
+            for field, _v in _order_fields(holder):
+                if field in ORDER_FIELDS:
+                    errors.append(
+                        f"{label}{where}: {field} is the QB MODEL spelling. Writer "
+                        f"input is lower-camel — use \"{STEP_LOCK}\" as a sibling "
+                        f"of metadata")
+                elif where == ".metadata":
+                    errors.append(
+                        f"{label}: \"{field}\" is inside metadata. The lock is a "
+                        f"SIBLING of metadata, not a key in it (SKILL.md 4e)")
 
         # (c) boxes render flush unless every box but the last is spaced
         for ai, ans in enumerate(answers):
