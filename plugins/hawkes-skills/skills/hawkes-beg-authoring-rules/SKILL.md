@@ -284,6 +284,30 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   `mathml` side is unchanged (`<mo>%</mo>`).
 - Each entry: `id` (uuid4), `index` (= position = N), `value` (LaTeX, vars as
   `\variable[VAR][COL]`), `mathml` (vars as `@Variable.VAR[COL]` in `<mtext>`).
+- **No HTML inside an expression — the sr-only twin is a PROSE pattern**
+  (2026-09-04). §3's `<span aria-hidden="true">…</span><span class="sr-only">…</span>`
+  belongs in field HTML. Put it inside an expression's `value` or `mathml` and
+  two things go wrong at once: `<`, `>` and `"` break the LaTeX parse, so the
+  formula ships as a red **"Math input error"**; and where it does parse, the
+  `sr-only` half has no CSS to hide it inside `<math>` and prints **on top of**
+  the visible text.
+
+  ```
+  ❌  \text{PERCENTILE.EXC}\left(\text{<span aria-hidden="true">A2:A53</span>
+      <span class="sr-only">A2 to A53</span>},\variable[var][F]\right)
+  ✅  \text{PERCENTILE.EXC}\left(\text{A2:A53},\variable[var][F]\right)
+  ```
+
+  > **The speech cost is accepted here.** The Builder says "A2 colon A53" and
+  > §3's table wants "A2 to A53" — but the HTML twin needs the whole formula in
+  > `<code>`, and these formulas carry a numeric column, so demoting them to
+  > prose trips §2. The MIXED PIPELINE ruling already settled that direction:
+  > demoting the arguments "is not an escape". Formula stays built; the twin is
+  > for a formula with **no** variable in it.
+
+  Six expressions shipped this way on 3.3.TB6, 3.3.TB8 and 3.3.TB5,7,9 — every
+  Excel cell range in the chapter — and **every other expression check passed**,
+  which is why `validate_format_b.py` now raises it as an ERROR.
 - **An expression may reference a VARIABLE and nothing else — never another
   expression** (QB, 2026-08-20). `@Expression[N]` resolves in field HTML only.
   Put one inside an expression's `value` or `mathml` and the save fails:

@@ -2220,6 +2220,29 @@ def check_cross_field(data, errors, warnings):
             warnings.append(f"expressions[{e.get('index')}]: \\% is the LaTeX escape; "
                             f"the Hawkes unit macro is \\percent (QB editors, 2026-08-05)")
 
+    # -- RULE html-in-expression (added 2026-09-04) ------------------------
+    # The aria-hidden/sr-only twin is an HTML pattern. Inside an expression it
+    # does not merely fail to help: `<`, `>` and `"` break the LaTeX parse, so
+    # the formula renders as a red "Math input error", and where it does parse
+    # the sr-only half has no CSS to hide it and prints on top of the visible
+    # text. Found on 3.3.TB6 / TB8 / TB5,7,9, where every Excel cell range had
+    # been given a twin inside \text{}. ERROR, not a warning: it is a hard
+    # render failure that the other expression checks all passed.
+    for e in data.get("expressions") or []:
+        for fld in ("value", "mathml"):
+            s = str(e.get(fld) or "")
+            m = re.search(r'<span[^>]*(?:aria-hidden|sr-only)[^>]*>', s)
+            if m:
+                errors.append(
+                    f"expressions[{e.get('index')}].{fld}: HTML markup inside an "
+                    f"expression — {m.group(0)}. The aria-hidden/sr-only twin is "
+                    f"an HTML pattern for prose; in LaTeX the angle brackets and "
+                    f"quotes break the parse ('Math input error') and the sr-only "
+                    f"half renders on top of the visible text. Put the bare string "
+                    f"in \\text{{...}} and let the Builder generate the speech "
+                    f"(3.3.TB6/TB8/TB5,7,9, 2026-09-04)")
+                break
+
     # -- RULE negative-braces (added 2026-08-19) ---------------------------
     # A negative number is ONE braced token, {-1.45}, so it is grouped and read
     # as "negative" rather than a stray minus. A ref into a column that holds
