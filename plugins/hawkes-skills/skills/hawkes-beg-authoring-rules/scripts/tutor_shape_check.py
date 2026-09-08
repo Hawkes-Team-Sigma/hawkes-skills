@@ -271,10 +271,77 @@ def setup_of(field_text):
     return parts[0], parts[1]
 
 
+_COPY_BTN = re.compile(
+    r'<div[^>]*>\s*<button[^>]*>\s*Copy\s*Data\s*</button>\s*</div>(?:\s*<br\s*/?>)?',
+    re.I | re.S)
+_CLIP_ATTR = re.compile(r'\s*data-clipboard-(?:source|target|transpose)="[^"]*"', re.I)
+
+
+def copy_data_twins(data):
+    """ref -> set of refs holding the SAME content minus the Copy Data button.
+
+    Ported from validate_format_b.copy_data_twins (2026-09-08) for the same
+    reason. §7 says the tutor repeats the <table> but NOT the Copy Data button,
+    so a question whose table is baked into a variable column authors TWO
+    columns: the stem points at the one with the button, the tutor at its
+    button-free twin. This check compares the setups as literal strings, so
+    obeying §7 made it report the tutor as REWORDED -- three warnings on
+    3.3.TB6, whose header carries @Variable.var[I] exactly where the statement
+    carries @Variable.var[H].
+
+    Deliberately narrow: two columns are twins only when EVERY row matches once
+    the button markup and the clipboard attributes are removed, so a column
+    that differs in any cell is still reported.
+    """
+    def norm(cell):
+        if not isinstance(cell, str):
+            return None
+        return re.sub(r"\s+", " ", _CLIP_ATTR.sub("", _COPY_BTN.sub("", cell))).strip()
+
+    twins = {}
+    for v in data.get("variables", []) or []:
+        if not isinstance(v, dict):
+            continue
+        name = v.get("name")
+        rows = [r for r in (v.get("set") or []) if isinstance(r, list)]
+        if not rows:
+            continue
+        width = max(len(r) for r in rows)
+        cols = {}
+        for ci in range(width):
+            sig = tuple(norm(r[ci]) if ci < len(r) else None for r in rows)
+            if not any(x for x in sig):
+                continue
+            cols.setdefault(sig, []).append(ci)
+        for sig, idxs in cols.items():
+            if len(idxs) < 2:
+                continue
+            refs = {"@Variable.%s[%s]" % (name, _letter(ci)) for ci in idxs}
+            for r in refs:
+                twins.setdefault(r, set()).update(refs - {r})
+    return twins
+
+
+def _twin_canoniser(data):
+    """Rewrite every Copy-Data-twinned ref to one representative of its group,
+    so the stem's with-button column and the tutor's button-free twin compare
+    equal (2026-09-08, 3.3.TB6)."""
+    twins = copy_data_twins(data)
+    if not twins:
+        return lambda t: t
+    canon = {}
+    for ref, others in twins.items():
+        canon[ref] = sorted({ref} | others)[0]
+    pat = re.compile("|".join(re.escape(k) for k in
+                              sorted(canon, key=len, reverse=True)))
+    return lambda t: pat.sub(lambda m: canon[m.group(0)], t) if t else t
+
+
 def check_tutor_shape(data, errors, warnings):
     steps = data.get("steps") or []
-    figs = figure_refs(data)
-    variants = [normalise(v) for v in source_variants(data)]
+    _canon = _twin_canoniser(data)
+    figs = {_canon(f) for f in figure_refs(data)}
+    variants = [normalise(_canon(v)) for v in source_variants(data)]
     variants = [v for v in variants if v]
     if not variants:
         return
@@ -298,7 +365,7 @@ def check_tutor_shape(data, errors, warnings):
                     f"setup copied from questionHeader "
                     f"[tutor-shape-no-break]")
                 continue
-            setup = normalise(setup_raw)
+            setup = normalise(_canon(setup_raw))
             if setup in variants:
                 continue
             # a tutor that only ADDS the figure is obeying §1 (see FIGURE_BLOCK

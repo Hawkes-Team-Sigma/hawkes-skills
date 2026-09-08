@@ -298,6 +298,168 @@ def visual_ref_set(data):
     return refs
 
 
+_COPY_BTN = re.compile(
+    r'<div[^>]*>\s*<button[^>]*>\s*Copy\s*Data\s*</button>\s*</div>(?:\s*<br\s*/?>)?',
+    re.I | re.S)
+_CLIP_ATTR = re.compile(r'\s*data-clipboard-(?:source|target|transpose)="[^"]*"', re.I)
+
+
+def copy_data_twins(data):
+    """ref -> set of refs holding the SAME content minus the Copy Data button.
+
+    §7 says the tutor repeats the <table> but NOT the button, so a question whose
+    table is baked into a variable column authors TWO columns: the stem points at
+    the one with the button, the tutor at its button-free twin. The header
+    completeness scan compares @Variable tokens as literal strings, so obeying §7
+    made it report the stem's column as a "missing given" -- a false positive on
+    every correctly-fixed file (3.3.TB6, 3.3.TB8, 3.3.TB5,7,9; 2026-09-08).
+    """
+    def norm(cell):
+        if not isinstance(cell, str):
+            return None
+        return re.sub(r"\s+", " ", _CLIP_ATTR.sub("", _COPY_BTN.sub("", cell))).strip()
+
+    twins = {}
+    for v in data.get("variables", []) or []:
+        if not isinstance(v, dict):
+            continue
+        name = v.get("name")
+        rows = [r for r in (v.get("set") or []) if isinstance(r, list)]
+        if not rows:
+            continue
+        width = max(len(r) for r in rows)
+        cols = {}
+        for ci in range(width):
+            sig = tuple(norm(r[ci]) if ci < len(r) else None for r in rows)
+            if not any(x for x in sig):
+                continue
+            cols.setdefault(sig, []).append(ci)
+        for sig, idxs in cols.items():
+            if len(idxs) < 2:
+                continue
+            refs = {f"@Variable.{name}[{chr(ord('A') + ci)}]" for ci in idxs}
+            for r in refs:
+                twins.setdefault(r, set()).update(refs - {r})
+    return twins
+
+
+_VAR_TOKEN = re.compile(r'@Variable\.(\w+)\[(\w+)\]')
+_MATH_WRAP = re.compile(r'(?is)^\s*<math\b[^>]*>\s*|\s*</math\s*>\s*$')
+
+
+def _var_cells(data):
+    """(name, COL) -> list of that column's cells, one per iteration row."""
+    cells = {}
+    for v in data.get("variables", []) or []:
+        if not isinstance(v, dict):
+            continue
+        name = v.get("name")
+        rows = [r for r in (v.get("set") or []) if isinstance(r, list)]
+        if not rows:
+            continue
+        for ci in range(max(len(r) for r in rows)):
+            col = chr(ord("A") + ci) if ci < 26 else None
+            if col is None:
+                continue
+            cells[(name, col)] = [
+                r[ci] if ci < len(r) and isinstance(r[ci], str) else ""
+                for r in rows]
+    return cells
+
+
+def header_given_reaches(data):
+    """(head, ref) -> True when `ref`'s VALUE is on the tutor screen already.
+
+    §1a is informational completeness, and this scan tested it by comparing
+    tokens as literal strings. That misses the commonest correct shape: the
+    given is a row of the data table, the header reproduces that table by
+    referencing its variable column, and the stem names the same number through
+    the Expression Builder. The token never matches, so a header that carries
+    EVERY given reported five of them missing (2026-09-08, 3.3.RD2 -- the mean
+    250, the SD 50, the district score var[C] and the percentile var[D] all sit
+    in var[J]'s <td> cells, which the header prints verbatim).
+
+    So expand the header: substitute each @Variable.NAME[COL] it contains with
+    that column's cell, resolve the wanted @Expression[N] to its built MathML
+    with the same substitution, and ask whether the built form is THERE.
+
+    Deliberately narrow:
+      * the comparison is the expression's own MathML, not its digits, so a
+        number that merely happens to appear in the table does not count;
+      * it must hold in EVERY iteration row, so a value that coincides in one
+        iteration and not the rest is still reported;
+      * only columns the header actually references are expanded.
+    """
+    cells = _var_cells(data)
+    nrows = max((len(v) for v in cells.values()), default=0)
+    forms = {}
+    for e in data.get("expressions", []) or []:
+        if isinstance(e, dict) and isinstance(e.get("index"), int):
+            forms[e["index"]] = _MATH_WRAP.sub("", e.get("mathml") or "")
+
+    def sub_row(text, i):
+        return _VAR_TOKEN.sub(
+            lambda m: (cells.get((m.group(1), m.group(2))) or [""] * nrows)[i]
+            if (m.group(1), m.group(2)) in cells else m.group(0),
+            text)
+
+    def reaches(head, ref):
+        if not nrows:
+            return False
+        m = re.fullmatch(r'@Expression\[(\d+)\]', ref)
+        if not m:
+            return False                       # @Variable refs: twins own those
+        built = forms.get(int(m.group(1)))
+        if not built or not built.strip():
+            return False
+        for i in range(nrows):
+            want = re.sub(r"\s+", " ", sub_row(built, i)).strip()
+            have = re.sub(r"\s+", " ", sub_row(head, i))
+            if not want or want not in have:
+                return False
+        return True
+
+    return reaches
+
+
+def prev_answer_var_refs(data):
+    """si -> the variable refs a step's ShowPreviousStepAnswer puts on screen.
+
+    When a step sets ShowPreviousStepAnswer the platform prints the earlier
+    step's answer above the tutor, so a given the stem restates as that answer
+    is not missing from the Header -- it is supplied. 3.3.RD2 step 1 restates
+    part 1's z-score as @Expression[1] ("z = var[E]"), and var[E] IS step 0's
+    correct answer (2026-09-08).
+
+    Deliberately narrow: only the CORRECT answers of STRICTLY EARLIER steps,
+    only when the step itself declares ShowPreviousStepAnswer.
+    """
+    out = {}
+    seen = set()
+    for si, step in enumerate(data.get("steps", []) or []):
+        if not isinstance(step, dict):
+            continue
+        meta = step.get("metadata") or {}
+        flag = meta.get("ShowPreviousStepAnswer", step.get("ShowPreviousStepAnswer"))
+        out[si] = set(seen) if str(flag).lower() == "true" else set()
+        for a in step.get("answers") or []:
+            if not isinstance(a, dict) or not a.get("isCorrect"):
+                continue
+            for tb in a.get("textBoxes") or []:
+                if not isinstance(tb, dict):
+                    continue
+                for part in (tb.get("value"), tb.get("prefix"), tb.get("suffix")):
+                    if not isinstance(part, str):
+                        continue
+                    for nm, col in re.findall(r'\\?variable\[(\w+)\]\[(\w+)\]',
+                                              part):
+                        seen.add("@Variable.%s[%s]" % (nm, col))
+                    seen.update(_VAR_TOKEN.findall(part) and
+                                ["@Variable.%s[%s]" % t
+                                 for t in _VAR_TOKEN.findall(part)])
+    return out
+
+
 def check_tutor_standard(data, errors, warnings):
     """Enforce the Hawkes tutor STANDARD:
 
@@ -308,11 +470,20 @@ def check_tutor_standard(data, errors, warnings):
         NOT repeat the graph/table, and should close with "... try again."
     """
     vrefs = visual_ref_set(data)
+    _twins = copy_data_twins(data)
+    _reaches = header_given_reaches(data)
+    _prev_ans = prev_answer_var_refs(data)
+    _expr_vars = {}
+    for _e in data.get("expressions", []) or []:
+        if isinstance(_e, dict) and isinstance(_e.get("index"), int):
+            _expr_vars[_e["index"]] = {
+                "@Variable.%s[%s]" % t
+                for t in _VAR_TOKEN.findall(_e.get("mathml") or "")}
 
     def has_visual(text):
         return bool(VISUAL.search(text)) or bool(DATA_DIV.search(text)) or any(r in text for r in vrefs)
 
-    _hdr_stmt = {"cur": ""}
+    _hdr_stmt = {"cur": "", "si": None}
 
     def check_header_field(label, value, stmt_has_visual):
         _stmt_for_header = _hdr_stmt["cur"]
@@ -359,7 +530,25 @@ def check_tutor_standard(data, errors, warnings):
                            _scan)
             want = set(re.findall(r"@(?:Expression\[\d+\]|Variable\.\w+\[\w+\])",
                                   _scan))
-            missing = sorted(w for w in want if w not in head)
+            # 2026-09-08: a given can reach the Header by VALUE rather than
+            # by token -- printed in the data table the Header reproduces, or
+            # printed by ShowPreviousStepAnswer. See header_given_reaches /
+            # prev_answer_var_refs for why each is narrow.
+            _shown = _prev_ans.get(_hdr_stmt["si"], set())
+            def _supplied(w, _head=head, _shown=_shown):
+                if w in _head:
+                    return True
+                if any(t in _head for t in _twins.get(w, ())):
+                    return True
+                if _reaches(_head, w):
+                    return True
+                _m = re.fullmatch(r"@Expression\[(\d+)\]", w)
+                if _m and _shown:
+                    _uses = _expr_vars.get(int(_m.group(1)))
+                    if _uses and _uses <= _shown:
+                        return True
+                return False
+            missing = sorted(w for w in want if not _supplied(w))
             if missing:
                 warnings.append(
                     f"{label}: Header is missing {len(missing)} given(s) the "
@@ -390,6 +579,19 @@ def check_tutor_standard(data, errors, warnings):
         # opener; its verb belongs to the question.
         body_of_head = HEADER_OPENER.sub('', plain_head, count=1)
         m = HEADER_IS_WORKING.search(body_of_head)
+        # A working-word the header INHERITED from the stem is not the header
+        # writing out a solution step -- §1a/§15a require the setup to be
+        # copied verbatim, so the word is the scenario's own verb and obeying
+        # the copy rule is what triggered this. 3.3.TB39's scenario is literally
+        # "<name> is standardizing the <stat> of the <n> <units>", and all three
+        # tutor fields were reported for repeating it (2026-09-08).
+        #
+        # Deliberately narrow: the EXACT matched phrase must appear in the
+        # statement, so a header that adds "First, standardize ..." to a stem
+        # that only says "standardizing" still fires.
+        if m and _stmt_for_header:
+            if m.group(0).lower() in _strip_tags(_stmt_for_header).lower():
+                m = None
         if m:
             warnings.append(f"{label}: the Tutor Header reads like a solution "
                             f"step ({m.group(0)!r}) — the Header carries only "
@@ -443,6 +645,7 @@ def check_tutor_standard(data, errors, warnings):
         sv = has_visual(stmt) or qh_visual
         # the stem this step's tutor Header must carry in full (§1a)
         _hdr_stmt["cur"] = stmt or (data.get("questionHeader") or "")
+        _hdr_stmt["si"] = si
 
         for f in ("hint", "solution"):
             check_header_field(f"steps[{si}].{f}", step.get(f), sv)
@@ -1582,6 +1785,41 @@ def _strip_tags(s):
 _SEEN = set()
 
 
+_ORD_SUFFIX = {"st", "nd", "rd", "th"}
+
+
+def ordinal_suffix_cols(data):
+    """Set of @Variable.NAME[COL] refs whose every non-empty cell is st/nd/rd/th.
+
+    The house form for an ordinal is 35<sup>th</sup>, and the sub/superscript
+    check exempts it by matching a LITERAL st/nd/rd/th inside the tag. But when
+    the ordinal's number iterates, the suffix must iterate with it, so the
+    suffix lives in its own variable column and the markup reads
+    <sup>@Variable.var[O]</sup> -- the same exempt ordinal, assembled at render
+    time. The literal-only exemption reported all nine of those as HTML
+    superscripts (found 2026-09-08 in 3.3.TB5,7,9 var[O] and 3.3.TB6 var[G]).
+
+    Deliberately narrow: EVERY non-empty cell of the column must be an ordinal
+    suffix, so a column that also carries exponents, units or anything else is
+    still reported.
+    """
+    refs = set()
+    for v in data.get("variables", []) or []:
+        if not isinstance(v, dict):
+            continue
+        name = v.get("name")
+        rows = [r for r in (v.get("set") or []) if isinstance(r, list)]
+        if not rows:
+            continue
+        for ci in range(max(len(r) for r in rows)):
+            cells = [r[ci].strip().lower() for r in rows
+                     if ci < len(r) and isinstance(r[ci], str)]
+            cells = [c for c in cells if c]
+            if cells and all(c in _ORD_SUFFIX for c in cells):
+                refs.add("@Variable.%s[%s]" % (name, chr(ord("A") + ci)))
+    return refs
+
+
 def check_house_conventions(data, errors, warnings):
     """Hard-enforce the SME-locked conventions that kept getting missed:
     data-table format (NO fixed width, caption, summary distinct from the
@@ -1592,6 +1830,7 @@ def check_house_conventions(data, errors, warnings):
 
     Accessibility rules: 3.1.CQ6 NVDA review, Aug 2026 — see
     references/ACCESSIBILITY_MARKUP_STANDARDS.md."""
+    _ord_cols = ordinal_suffix_cols(data)
     for label, text in _iter_text_fields(data):
         # -- data-table blocks --------------------------------------------
         for m in DT_BLOCK.finditer(text):
@@ -1695,7 +1934,16 @@ def check_house_conventions(data, errors, warnings):
         # Ordinals are exempt: "35<sup>th</sup>" is the standing house form.
         sub_src = re.sub(r'<math.*?</math>|<style.*?</style>|<svg.*?</svg>',
                          ' ', text, flags=re.S)
-        m = SUBSUP_HTML.search(sub_src)
+        # 2026-09-08: skip past an ordinal whose suffix comes from a
+        # variable column (see ordinal_suffix_cols) and keep looking, so a
+        # real HTML superscript later in the same field is still reported.
+        m = None
+        for _m in SUBSUP_HTML.finditer(sub_src):
+            if (_m.group(1).lower() == "sup"
+                    and _m.group(2).strip() in _ord_cols):
+                continue
+            m = _m
+            break
         if m and not ORDINAL_SUP.fullmatch(m.group(0)):
             key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
             if ("subsup", key) not in _SEEN:
@@ -2447,8 +2695,19 @@ def check_cross_field(data, errors, warnings):
                 if not (_lbl.endswith((".text", ".EE")) or "questionStatement" in _lbl
                         or "questionHeader" in _lbl):
                     continue
+                # The SOURCE LINE is a citation, not scenario data: §11a puts
+                # it in <small><em>Sources: ...</em></small> and §8 says it is
+                # the same for every iteration, so its years and table numbers
+                # are FIXED by definition and must not track a column. The
+                # header-completeness scan above already strips it for exactly
+                # this reason; not stripping it here made 3.3.RD1's citation
+                # ("Classes of 2022, 2023, 2024") collide with var[O], the
+                # iterated report year -- 2 warnings, both on a literal the
+                # student must see unchanged (2026-09-08).
+                _txt_nc = re.sub(r'(?is)<small>.*?</small>|<em>\s*Sources?:.*?</em>',
+                                 ' ', _txt)
                 _bare = re.sub(r'<[^>]+>|@Expression\[\d+\]|@Variable\.\w+\[\w+\]',
-                               ' ', _txt)
+                               ' ', _txt_nc)
                 # "Part 1", "Step 2" — a part reference, never scenario data.
                 # 6.1.RD1_sat's "Based on your answer in Part 1" matched a
                 # varying column in 6 of 8 iterations purely by coincidence.
@@ -2667,7 +2926,14 @@ def check_cross_field(data, errors, warnings):
     for label, text in _iter_text_fields(data):
         for m in LONE_HIDDEN.finditer(text):
             inner = _strip_tags(m.group(0))
-            if not inner.strip() or inner.strip() in ("&rsaquo;", "›", "·", "&middot;"):
+            if not inner.strip() or inner.strip() in (
+                    "&rsaquo;", "›", "·", "&middot;",
+                    # disclosure triangles on a reveal panel: the <label>
+                    # carries the name and the checkbox carries the state,
+                    # so the glyph is decoration. Added 2026-09-08 after the
+                    # 3.3 RD fixes silenced them and this fired on all three.
+                    "&#9654;", "▶", "&#9660;", "▼", "&#9658;", "&#9660", "&blacktriangleright;",
+            ):
                 continue                     # decorative separator: silence is right
             warnings.append(f"{label}: {inner[:40]!r} is aria-hidden with no "
                             f"sr-only twin — a screen reader hears nothing "
@@ -3088,12 +3354,28 @@ def check_cross_field(data, errors, warnings):
     # warning on every later step: 6.3.TB5's three parts are independent
     # probabilities and 6.4.CQ6's part 2 re-derives from the same two rules, and
     # flagging those made a correct question look defective. (2026-08-21.)
+    # 2026-09-08: "Step N" alongside "Part N". 12.3.RD1 part 2 opens "Using
+    # your regression equation from Step 1" -- a textbook back-reference that
+    # this pattern never actually matched; it fired only because the rounding
+    # instruction later in the same sentence contains the words "your answer".
+    # Scrubbing that instruction (below) would have silenced a TRUE positive,
+    # so name the real back-reference instead of relying on the coincidence.
     _BACKREF = re.compile(r"your (?:probability|answer|result|value|cutoff)"
-                          r"|you found|(?:in|from) Part \d|Based on the",
+                          r"|you found|(?:in|from) (?:Part|Step) \d"
+                          r"|Based on the",
                           re.I)
     for _s in _steps[1:]:
         _txt = _strip_tags((_s.get("questionStatement") or "")
                            + (_s.get("questionTemplate") or ""))
+        # "Round your answer to ..." is the ROUNDING INSTRUCTION every step
+        # carries (§1 rule 6); "your answer" there means the one being typed
+        # now, not an earlier part's. 3.3.TB5,7,9 part 2 re-derives its
+        # percentile from var[K] and never touches part 1's answer, and this
+        # fired on it purely because the two words sit next to "Round"
+        # (2026-09-08). Drop the instruction's own phrase -- not the rest of
+        # the sentence -- so a real back-reference alongside it still counts.
+        _txt = re.sub(r'(?i)\bround(?:ed|ing|s)?\s+(?:off\s+)?your\s+'
+                      r'(?:final\s+)?answers?\b', ' ', _txt)
         if not _BACKREF.search(_txt):
             continue
         if not (_s.get("metadata") or {}).get("ShowPreviousStepAnswer"):

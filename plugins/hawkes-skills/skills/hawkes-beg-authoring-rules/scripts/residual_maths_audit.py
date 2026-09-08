@@ -8,12 +8,58 @@ import json,re,sys,glob,collections,html
 FIELDS=('questionStatement','questionTemplate','questionHeader','hint','solution',
         'explainError','stepByStep','instruction')
 
+_FIG_DESC_OPEN = re.compile(
+    r'(?is)(?:</svg\s*>|<img\b[^>]*>)\s*(?:<br\s*/?>\s*|&nbsp;\s*)*'
+    r'(<div\b(?=[^>]*\bid\s*=)(?=[^>]*\bclass\s*=\s*"[^"]*\bsr-only\b)[^>]*>)')
+_DIV_TAG = re.compile(r'(?is)<div\b[^>]*>|</div\s*>')
+
+
+def _drop_figure_descriptions(t):
+    """Blank each sr-only figure description (see the call site for why)."""
+    while True:
+        m = _FIG_DESC_OPEN.search(t)
+        if not m:
+            return t
+        start = m.start(1)
+        depth, end = 0, None
+        for tag in _DIV_TAG.finditer(t, start):
+            depth += -1 if tag.group(0).startswith('</') else 1
+            if depth == 0:
+                end = tag.end()
+                break
+        if end is None:
+            return t[:start] + ' ' + t[start:].replace('<div', ' <div ', 0)
+        t = t[:start] + ' ' + t[end:]
+
+
 def strip(t):
+    # Ordinals are the documented Expression Builder exception and are written
+    # 50<sup>th</sup>. Tag stripping below inserts a space, so "50 th" no longer
+    # matches EXEMPT's \b\d+(?:st|nd|rd|th)\b and every correct ordinal was
+    # reported as residue (found 2026-09-08 across 3.3.CQ3/TB37/TB38/TB40).
+    # Rejoin the digits and the suffix BEFORE anything else runs.
+    t = re.sub(r'(\d+)\s*<sup>\s*(st|nd|rd|th)\s*</sup>', r'\1\2', t, flags=re.I)
     # the standard-normal / binomial LOOKUP table is a reference grid; its cells
     # are baked numerals, the same documented exception as SVG tick labels
     t=re.sub(r'<div class="zthl".*?</table>\s*</div>\s*</div>',' ',t,flags=re.S|re.I)
     t=re.sub(r'<table class="(?:qbx-)?zt".*?</table>',' ',t,flags=re.S|re.I)
     t=re.sub(r'<style\b.*?</style>',' ',t,flags=re.S|re.I)
+    # §11 Group B: a figure's DESCRIPTION lives in a <div class="sr-only"
+    # id="..."> placed straight after the graphic, and the id is what the
+    # <svg>/<img> points at with aria-describedby. Its numbers ARE the drawing
+    # -- "first quartile about 15, median about 18" is the spoken twin of the
+    # tick labels the <svg> strip below already exempts for exactly this reason,
+    # so a rule that exempts the picture but not its description asks the author
+    # to build maths that only a screen reader ever hears. Seven hits across
+    # 3.3.CQ1 (an <img> + img-desc) and 3.3.CQ3 (an inline <svg>), 2026-09-08.
+    #
+    # Deliberately narrow, and NOT a general sr-only exemption:
+    #   * <div> only -- an sr-only SPAN in prose is a spoken twin of visible
+    #     text and can legitimately hide unbuilt maths, so it stays audited;
+    #   * the div must carry an id (that is what aria-describedby binds to);
+    #   * it must FOLLOW an <svg> or <img>, so a bare sr-only div is unaffected.
+    # Runs BEFORE the <svg> strip below, which would eat the anchor.
+    t=_drop_figure_descriptions(t)
     t=re.sub(r'<svg\b.*?</svg>',' ',t,flags=re.S|re.I)          # §7: tick labels exempt
     t=re.sub(r'<math\b.*?</math>',' ',t,flags=re.S|re.I)
     t=re.sub(r'<small><em>Source:.*?</em></small>',' ',t,flags=re.S|re.I)

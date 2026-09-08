@@ -160,6 +160,22 @@ def check_tolerance(data, errors, warnings):
         if not answers:
             continue
 
+        # A free-response step whose answers are TEXT does not grade by a
+        # tolerance at all, so the ladder has nothing to say about it. BEG 4e
+        # 3.3.CQ1 matches four boxplot statements to the letters "A"/"B" and was
+        # reported as an exact-match risk on every run; there is no last decimal
+        # place for the table and the technology to disagree about.
+        # (2026-09-08.)
+        _vals = []
+        for _a in answers:
+            for _tb in (_a.get("textBoxes") or []):
+                if isinstance(_tb, dict):
+                    _vals.append(_tb.get("value"))
+            if _a.get("value") is not None:
+                _vals.append(_a.get("value"))
+        if _vals and not any(_resolve(v, varsets)[1] for v in _vals):
+            continue
+
         dp, tol_raw, src = _steps_dp_tol(step)
         if dp is None:
             continue          # check_decimal_accuracy() owns the missing-dp case
