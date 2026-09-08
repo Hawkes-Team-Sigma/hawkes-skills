@@ -235,10 +235,16 @@ files, and the six regained `min-height: 470 → 560`.
 
 ### 14px, not 12px — the Learn-screen target (2026-09-08)
 
-Accessibility testing on the Learn screen asked for 14. This section used to say
-"nothing below 12px", which is the floor the **August 19 audit** measured against
-— all 288 of its type-size findings are text *below* 12px. But a floor is not a
-target, and with only a floor written down the corpus drifted onto it.
+This section used to say "nothing below 12px", which is the floor the **August
+19 audit** measured against — all 288 of its type-size findings are text *below*
+12px. But a floor is not a target, and with only a floor written down the corpus
+drifted onto it.
+
+**To be clear about provenance:** the BEG4 accessibility testing spreadsheet does
+NOT specify a type size. Its only size findings are that images and graph
+elements are *too large* (systematic 32) and the Z-labels on the 6.2 graph. 14px
+is a house decision here, made because it matches the Learn screen's own body
+text — not a finding handed down from testing. Record it as ours.
 
 Measured across ch01–ch06 on 2026-09-08, before any sweep:
 
@@ -260,6 +266,41 @@ Two things learned doing it:
 - **Re-run `check_contrast.py` after the bump, not before.** Nothing about the
   ratios changes, but a colour that was only ever used at 12px in a corner is
   suddenly body text, and it is worth confirming which surface it lands on.
+
+### Focus must land on what was just revealed (BEG4 testing, systematic 17)
+
+Three findings in the BEG4 accessibility spreadsheet are the same defect wearing
+different clothes, and all three are about a widget revealing content without
+sending focus to it:
+
+- **Systematic 17.** "After selecting the first radio-button option, feedback is
+  displayed, but focus does not move directly to the feedback. Users have to
+  navigate through the remaining radio-button options before reaching the
+  feedback."
+- **3.1 Learn 14 / 3.3 Learn 9.** A revealed "Next Step" button that cannot be
+  reached directly with Tab; selecting a step "jumps straight to the math
+  instead of reading content in order".
+- **"Another Example" does not behave as expected.** A button named for an
+  action has to perform it.
+
+So, for any widget that reveals content in response to an answer or a step:
+
+| Event | Focus goes to |
+|---|---|
+| An answer is selected | the **feedback panel** (`tabindex="-1"`), never the advance button — jumping past the feedback IS systematic 17 |
+| An advance button reveals a new question | the **new question**, so Tab from there enters the answers |
+| An advance button reveals a summary | the **top of the revealed block**, so it reads in order |
+| The student changes a `<select>` | **nowhere** — they are working in that control; announce in the live region instead |
+
+Two consequences worth writing down:
+
+- **Do not also announce the focused text in the live region.** Focusing it is
+  what reads it; doing both makes a screen reader say it twice.
+- **Give every script-focused block a visible ring.** `el.focus()` is a `:focus`
+  without `:focus-visible` in most browsers, so a `:focus-visible`-only rule
+  leaves a sighted keyboard user with no idea where they were sent.
+
+Reference build: `Interactive_1.2_What_Does_Zero_Mean` (ch01).
 
 ### Design rules now
 
