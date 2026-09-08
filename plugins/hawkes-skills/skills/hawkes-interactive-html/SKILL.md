@@ -302,6 +302,75 @@ Two consequences worth writing down:
 
 Reference build: `Interactive_1.2_What_Does_Zero_Mean` (ch01).
 
+### Writing the choices (what the 1.2 review cost)
+
+Four defects, all found by a reviewer rather than by a tool, all cheap to avoid:
+
+- **Every option must be a complete statement.** "Nothing &mdash; the scale stops
+  at 400" is meaningless read on its own, and read on its own is exactly how a
+  student meets it after the prompt scrolls out of view. Write "A score of 0 is
+  impossible; the section scale stops at 200."
+- **Every scenario needs a setting and enough of the scale for the numbers to
+  mean anything.** "One student scored 1200" is not a question &mdash; 1200 out of
+  what? Give the range in the stem: "The SAT Math section is scored from 200 to
+  800."
+- **Make each option pair strictly parallel, or length becomes the answer.**
+  Measured on the 1.2 build before the fix: the correct answer was the longer
+  tile in **8 of 10** scenarios, so always clicking the longer one scored 80%
+  without reading. The fix is the same sentence with and without "not"; since
+  the "No" answer is correct in half the items, the longer option is then correct
+  exactly half the time. Check it, don't assume it.
+- **Check the numbers against the world, not just the arithmetic.** A 12-minute
+  mile is fine in a PE class and impossible at a track meet. A 40&deg;F high does
+  not happen in Phoenix. A 600 SAT total is roughly the 1st percentile.
+
+And one that only shows up in the tutor text: **for an interval variable, say
+what a true zero WOULD look like.** Telling a student sea level was chosen leaves
+them where they started; telling them that measured from the Earth's centre the
+same two overlooks differ by 0.0001 shows what the real ratio is and why the 2
+was never about the mountains. Kelvin for temperature, questions-correct for a
+scaled score, years-elapsed for a calendar year, elapsed time for a clock.
+
+### Verifying behaviour: the source will lie to you
+
+**Static source cannot answer any of this.** Across the BEG4 corpus, 37 widgets
+declare `role="radiogroup"` and only 4 contain `role="radio"` &mdash; the rest build
+their options at runtime. A grep-based check reports them clean.
+
+The repo's suites have a matching blind spot: `cyu_keyboard_test.js` skipped
+**35 of 36 Interactives**, because it recognises one choice structure, and jsdom
+has no canvas so a canvas widget throws before the code under test runs. A green
+run over a directory can mean "nothing was tested".
+
+So, when checking a behavioural rule across widgets:
+
+- **Count what was tested, not what passed.** `28 passed, 15 skipped` is not a
+  clean sweep.
+- **Drive it in a real browser** (Playwright) when jsdom skips or the widget
+  draws to canvas.
+- **Wait a tick before asserting.** A widget that moves focus from a
+  `MutationObserver` or a `setTimeout(0)` reports a false FAIL if you read
+  `document.activeElement` synchronously.
+- **Target the answer group.** Some widgets mark their FIGURES `role="radio"`
+  too (`CYU_2.2b`), and a disabled figure button is not the thing under test.
+- **Read the file before reporting a defect.** Two of the findings in the 2026-09
+  pass were already fixed &mdash; `CYU_2.1a` and `CYU_2.3b` both guard a blank answer
+  with "Fill in every cell first" &mdash; and were reported as open because the grep
+  looked for wording they do not use.
+
+`tools/a11y/sys17_focus_test.js` is the fifth behavioural suite, alongside the
+four in `tools/a11y/README.md`. It drives each widget, clicks an answer and
+asserts focus lands in the feedback:
+
+```
+node tools/a11y/sys17_focus_test.js <files>
+```
+
+Prove a suite can fail before you trust it. Copy a widget, reintroduce the
+defect &mdash; for A2, add `commit(j)` to the arrow branch &mdash; and confirm the suite
+catches it. Three times in the August pass a suite passed only because it was
+reading the wrong path.
+
 ### Design rules now
 
 | | Rule |
