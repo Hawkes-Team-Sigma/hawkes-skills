@@ -1,5 +1,5 @@
 {
- "count": 691,
+ "count": 696,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -2224,6 +2224,17 @@
    "source": "seed"
   },
   {
+   "objective": "Distinguish between an infographic and a data dashboard",
+   "objectiveId": "DS-40-U-08",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Data Science and Data Storytelling",
+   "cognitiveType": "Understanding",
+   "gaise": "Formulate statistical questions",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Distinguish between descriptive and inferential statistics",
    "objectiveId": "DS-10-U-03",
    "unit": "DS",
@@ -2286,6 +2297,17 @@
    "subtopic": "Sampling Methods and Sources of Bias",
    "cognitiveType": "Reasoning",
    "gaise": "Collect data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate which metrics on a dashboard are needed for a stated decision",
+   "objectiveId": "DS-40-R-01",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Data Science and Data Storytelling",
+   "cognitiveType": "Reasoning",
+   "gaise": "Formulate statistical questions",
    "questionType": "Reasoning",
    "source": "seed"
   },
@@ -2418,6 +2440,17 @@
    "subtopic": "Data Science and Data Storytelling",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a data dashboard to answer a question about a data set",
+   "objectiveId": "DS-40-U-07",
+   "unit": "DS",
+   "topic": "Descriptive Statistics",
+   "subtopic": "Data Science and Data Storytelling",
+   "cognitiveType": "Understanding",
+   "gaise": "Formulate statistical questions",
    "questionType": "Understanding",
    "source": "seed"
   },
@@ -4138,6 +4171,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine which of a side-by-side and a stacked bar graph answers a given question about two groups",
+   "objectiveId": "GD-10-U-04",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Categorical",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Evaluate when a class midpoint misrepresents the typical value in its class",
    "objectiveId": "GD-20-R-05",
    "unit": "GD",
@@ -4187,6 +4231,17 @@
    "unit": "GD",
    "topic": "Graphical Data Representation",
    "subtopic": "Graphical Displays – Quantitative",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the most frequent term in a word cloud of qualitative data",
+   "objectiveId": "GD-10-U-06",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Categorical",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
