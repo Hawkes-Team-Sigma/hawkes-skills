@@ -60,7 +60,7 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 - **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
 - **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
 - **No bell curve / figure.** A CYU is text + choices only — do NOT include a bell-curve SVG or any figure. (Dropping it keeps the widget inside the frame and focuses the question on the computation.)
-- **Size:** `max-width:740px` — the standard width every learn-screen widget targets — and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. Never a fixed `height`, and nothing a student reads below 12px.
+- **Size:** `max-width:740px` — the standard width every learn-screen widget targets — and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. Never a fixed `height`, and nothing a student reads below **14px** (see the Type row under **Embed frame**).
 - **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
 - **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the teal header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
@@ -233,13 +233,41 @@ That is a legibility and accessibility defect, and it was self-inflicted by this
 section. Fixed Aug 2026: every size under 13px scaled up one step across 13
 files, and the six regained `min-height: 470 → 560`.
 
+### 14px, not 12px — the Learn-screen target (2026-09-08)
+
+Accessibility testing on the Learn screen asked for 14. This section used to say
+"nothing below 12px", which is the floor the **August 19 audit** measured against
+— all 288 of its type-size findings are text *below* 12px. But a floor is not a
+target, and with only a floor written down the corpus drifted onto it.
+
+Measured across ch01–ch06 on 2026-09-08, before any sweep:
+
+| Family | Most common sizes |
+|---|---|
+| Interactives | 13px (98 declarations), 12.5px (88), 12px (74), tailing to 9.5px |
+| Check Your Understanding | 12.5px (151), 14px (117), 12px (98) |
+
+CYU is already close to 14. **Interactives are the family that lagged**, and they
+are the ones to sweep. `Interactive_1.2_What_Does_Zero_Mean` (ch01) is the first
+built to 14 throughout and is the reference: its card floor went 420 → 530px in
+the process, which is the trade this section already demands — raise the height,
+never shrink the type.
+
+Two things learned doing it:
+
+- **An uppercase micro-label does not survive the bump.** Set in caps at 14px a
+  section label shouts. Drop the `text-transform:uppercase` and keep the weight.
+- **Re-run `check_contrast.py` after the bump, not before.** Nothing about the
+  ratios changes, but a colour that was only ever used at 12px in a corner is
+  suddenly body text, and it is worth confirming which surface it lands on.
+
 ### Design rules now
 
 | | Rule |
 |---|---|
 | Width | **`width:100%; max-width:740px` — BOTH, always.** `max-width` alone does nothing: the card is a flex item of `body{display:flex}`, and a flex item sizes to its CONTENT, so the card stops wherever its content stops and 740 is a number that never happens. Most widgets hide this because four sentence-length choice buttons or a nine-tool tab strip push the card out to 740 anyway; a widget whose content is narrow (a short prompt plus figures) renders visibly narrow beside its siblings while every declaration in it says 740. Found Aug 2026 on CYU 2.2a; 211 of 220 widgets were missing `width:100%`. **`max-width:740px` is the STANDARD, and it is a target.** Every learn-screen widget takes it — CYU, Interactives, and Other Technologies alike — so the three families line up when a student meets them one after another in a lesson. No fixed `width`; the card still shrinks below 740 on a narrow frame. Corrected Aug 2026: this row read "744px as a CEILING, never a target", which is why widgets shipped with inner figures capped well under the card and 50px of dead space down each side. Retarget swept 220 widget files and the three Finder iframes to 740. |
 | Height | Use **`min-height`, never `height`**. A `min-height` floor can grow when content needs it; a fixed `height` cannot, and clips. |
-| Type | **Nothing below 12px** for anything a student reads. Figure micro-labels may go to ~10px only when the figure genuinely has no room. Do not shrink type to hit a height budget — raise the GT Dimensions height instead. |
+| Type | **14px is the floor for anything a student reads.** It matches the Learn screen's own body text (~14–16px); type a step below that reads as a caption on the page it sits in. **12px is the absolute hard floor** — a remediation target, not a design choice. Figure micro-labels may go to ~10px only when the figure genuinely has no room. Never shrink type to hit a height budget — raise the `min-height` floor and the GT Dimensions height instead. |
 
 ### Page padding belongs to `body.hw-standalone`, never bare `body` (Aug 2026)
 
