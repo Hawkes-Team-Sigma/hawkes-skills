@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 67 |
-| **not enforced at all** (manual review only) | **10** |
-| enforced as a WARNING only (never blocks) | 28 |
+| tracked rules | 72 |
+| **not enforced at all** (manual review only) | **11** |
+| enforced as a WARNING only (never blocks) | 26 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
 | not in any authoring doc | 6 |
-| not on the reviewer checklist | 38 |
-| validator checks total | 63 ERROR / 108 WARN |
-| reviewer checklist items | 93 |
+| not on the reviewer checklist | 37 |
+| validator checks total | 68 ERROR / 109 WARN |
+| reviewer checklist items | 98 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **static-question-variables** — A static question has an EMPTY Variable Manager -- a question is not dynamic because leftovers are listed there. DOCUMENTED-ONLY on purpose: the leftovers live in QB and the JSON cannot see them, so this is a post-save check, not a validator rule  
+  documented in: hawkes-qb-authoring/references/ANATOMY.md  
+  reviewer: 14e
 - **figure-at-deriving-step** — A Solution figure labelled with a DERIVED value sits at the step that derives it, never under Step 1 'Picture the distribution' where it pre-empts the working  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -48,6 +51,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
 - **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
@@ -56,7 +60,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
 - **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
-- **prose-mathml** — NEVER hand-written <math> in an authored field. An equation is an expression, a single-character variable is <var>, a sub/sup or x-bar is an aria-hidden/sr-only twin. 15 blocks on 3.1.RD1 + 3.2.RD1; 207 across the bank  (1 warn checks)
 - **ask-repeated** — §1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all  (1 warn checks)
 - **list-break-spacing** — A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\n<br />\n', with newlines) legitimately follows a list and is not this defect  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (16 warn checks)
@@ -66,12 +69,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **shading-clause-once** — A figure description states what is shaded exactly ONCE -- never an opening clause plus a closing repeat  (1 warn checks)
 - **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
-- **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (2 warn checks)
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (2 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
 - **negative-braces** — A negative number is one braced token, {-1.45}  (4 warn checks)
-- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (4 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
@@ -89,15 +90,15 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `hawkes-availability-note` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
+| `static-question-variables` | NONE | 0/0 | 14e | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
-| `abbrev-unit-built` | WARN | 0/2 | — | 3 |
 | `answer-choice-count` | WARN | 0/2 | — | 1 |
 | `ask-repeated` | WARN | 0/1 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 1 |
-| `dotted-names` | WARN | 0/2 | 12c | 6 |
+| `dotted-names` | WARN | 0/2 | 12c | 7 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `gee-header-nbsp` | WARN | 0/2 | 9 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
@@ -105,20 +106,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
 | `negative-braces` | WARN | 0/4 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
-| `prose-mathml` | WARN | 0/1 | — | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
+| `solution-full-stop` | WARN | 0/1 | 14d | 1 |
 | `source-small` | WARN | 0/2 | — | 3 |
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
 | `tolerance-ladder` | WARN | 0/2 | 16a | 1 |
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 1 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
-| `units-form` | WARN | 0/4 | 7 | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
+| `abbrev-unit-built` | ERROR | 1/2 | 14c | 4 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 1/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
@@ -126,18 +127,21 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
-| `expr-refs-variable-only` | ERROR | 2/5 | 12d | 8 |
-| `expression-builder` | ERROR | 4/13 | 18a, 18, 12c | 7 |
+| `expr-refs-variable-only` | ERROR | 6/5 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expression-builder` | ERROR | 6/13 | 18a, 18, 12c, 14, 14a | 7 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `html-in-expression` | ERROR | 1/0 | — | 1 |
+| `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
+| `prose-mathml` | ERROR | 1/1 | — | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-closer` | NOTE | 0/0 | — | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 4/7 | 1, 7, 8, 12, 12c, 15 | 8 |
+| `sronly-twin` | ERROR | 5/7 | 1, 7, 8, 12, 12c, 14b, 15 | 8 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
+| `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 1/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
@@ -147,4 +151,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
 | `tutor-header-divider` | ERROR | 3/1 | 9 | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
+| `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
+| `units-form` | ERROR | 1/4 | 7, 14c | 5 |
 | `var-tag` | ERROR | 2/5 | — | 8 |

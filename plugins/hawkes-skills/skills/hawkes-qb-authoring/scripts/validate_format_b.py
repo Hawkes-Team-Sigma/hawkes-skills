@@ -181,9 +181,14 @@ def main():
         if field not in data:
             errors.append(f"missing required field: {field}")
 
-    if data.get("_writerMode") != "nativeSynthesis":
+    # CORRECTED 2026-09-09. This was `!= "nativeSynthesis"`, which reported an
+    # ERROR on every multi-step question in the bank -- 127 files whose mode is
+    # documented as valid in FORMAT_B_SCHEMA and accepted by the house-rules
+    # validator. A gate that fails correct files is a gate people learn to
+    # ignore, which is how the real findings in the same run got skipped.
+    if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(
-            f'_writerMode should be "nativeSynthesis", got '
+            f'_writerMode should be "nativeSynthesis" or "multiStepMixed", got '
             f'{data.get("_writerMode")!r}')
 
     if data.get("iterations"):

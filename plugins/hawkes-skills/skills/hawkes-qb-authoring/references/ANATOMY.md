@@ -492,3 +492,16 @@ When you finish converting AC to YAML, walk this list:
 - [ ] FR answer values use `\variable[var][X]` (LaTeX); MC answer text uses `@Variable.var[X]` (HTML)
 - [ ] All apostrophes encoded as `&apos;`
 - [ ] HTML entities used for special characters: `&mdash;`, `&divide;`, `&times;`, etc.
+
+## A static question has an EMPTY Variable Manager (reviewer, 2.1.RD2, 2026-09-09)
+
+A question is dynamic because its content REFERENCES `@Variable.NAME[COL]`, not
+because rows are listed in the Variable Manager. If a question uses no variable
+reference, `variables` is `[]` and the manager should be empty.
+
+This one cannot be validated from the file: leftover rows live in QB, and a
+Format B JSON that declares `"variables": []` does not necessarily clear them on
+save (the writer patches the payload — see BATCH_SAVE_MECHANISM). So it is a
+POST-SAVE check in the editor, alongside the text box size, the SBS
+rounding/tolerance and the answer-order lock: open the Variable Manager and
+delete anything the question does not reference.

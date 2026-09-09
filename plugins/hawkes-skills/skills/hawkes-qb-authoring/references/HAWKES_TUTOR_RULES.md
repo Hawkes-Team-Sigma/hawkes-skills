@@ -366,3 +366,21 @@ Before calling a writer JSON done, verify:
 - [ ] Every list uses `<ol><li>` / `<ul><li>` — no `&bull;`, `•`, `-`+`<br />`, or hand-numbered lines
 - [ ] FR GEE bullets describe mistakes generically (no value reveals)
 - [ ] Per-distractor SEEs diagnose the misconception (no value reveals)
+
+
+## A Solution must end with a full stop (reviewer, 2.1.RD2, 2026-09-09)
+
+The last thing a Solution renders is punctuated: `Therefore, the answer is
+"@Expression[3]".` A Solution that ends on a bare value, a trailing `<br />`, a
+blank line or an unpunctuated closing quote is a finding.
+
+Note what this is NOT. Whether a Solution carries a "Therefore, the correct
+answer is …" closer at all is an editorial judgment call and stays one — Elite
+cut it from 6.2.CQ2, the 6.4.RD5 reviewer asked for it, and the registry keeps
+that as `solution-closer`, an advisory NOTE. This rule is only the punctuation
+on whatever the Solution does end with.
+
+A check has to RESOLVE `@Expression` and `@Variable` references before reading
+the last character: 101 Solutions in BEG4 end on a reference, and most of those
+variable cells carry the period themselves. Resolved, 14 in 11 files are real.
+An expression never supplies one — its value is LaTeX.

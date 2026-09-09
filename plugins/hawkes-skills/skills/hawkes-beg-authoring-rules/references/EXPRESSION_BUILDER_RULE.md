@@ -31,10 +31,39 @@ each one as a top-level `expressions[]` entry and reference it inline with
    went through the Builder.)*
 
 **Data-tables are NOT exempt.** Every numeric `<td>` in a Hawkes data-table goes
-through the Expression Builder. In a baked variable-column table that means the
-cell holds the expression MathML directly:
-`<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>975,000</mn></math></td>`.
-Text cells (addresses, category labels) stay plain HTML.
+through the Expression Builder, and what the AUTHOR writes is always a
+reference: `<td>@Expression[7]</td>`. Text cells (addresses, category labels)
+stay plain HTML.
+
+> **CORRECTED 2026-09-09, and SCOPED the same day.** This paragraph used to end:
+> "In a baked variable-column table that means the cell holds the expression
+> MathML directly: `<td><math …><mn>975,000</mn></math></td>`." That sentence is
+> true of a BAKED table and false of every other one, and it was written as if it
+> covered them all — so it read as blanket permission to type `<math>` into any
+> data table. That is what shipped on 2.1.RD1 and 2.1.RD2, both of which carry a
+> LITERAL table in the question statement, and both of which the reviewer
+> flagged: *"Even in static cases, all mathematical numbers and other
+> math-related content should be added only through the Expression Builder."*
+>
+> The two cases, which are not the same case:
+>
+> **A table written into a FIELD** — `questionStatement`, `questionHeader`, a
+> step statement, a tutor field. Every numeric cell is `@Expression[N]`, in a
+> STATIC question too: a literal takes its own `expressions[]` entry
+> (`"value": "54"`) and the cell references it by index. One expression per
+> cell, so an index names one place in the table. **ERROR-enforced.**
+>
+> **A table BAKED INTO A VARIABLE COLUMN** — the whole table is one HTML string
+> in `variables[N].set[row][col]`, injected with `@Variable.VAR[K]`. The cell is
+> substituted whole, so what it holds is the rendered form:
+> `<td><math …><mn>@Variable.VAR[G]</mn></math></td>`, or a literal `<mn>`. This
+> is the bank's established shape — 538 cells across 40 files — and it is NOT
+> the defect the reviewer described. Not enforced, deliberately.
+>
+> One file (10.7.CQ7, 8 cells) does put `@Expression[…]` inside a baked cell.
+> Whether a reference resolves through variable substitution has never been
+> verified, so that is not the standard and is not something to copy until
+> someone checks it in the student view.
 
 **LOOKUP tables ARE exempt — exception 5** (scope resolved 2026-09-03). A table
 the student reads a published constant *from* (standard normal, t, chi-square, a
@@ -76,6 +105,23 @@ right, one wrong, in one table — check every column, not the table as a whole.
 
 Audited across BEG4: 3.1.TB26's five class columns were the only instance.
 
+**The STATIC case — and why that audit missed it** (2.1.RD1 / RD2 / RD3,
+2026-09-09). The sweep above looked for an interval stored in a VARIABLE cell,
+and concluded TB26's five columns were the only instance. An interval typed
+straight into the table as a §0 twin is the same defect and was invisible to it:
+
+```
+❌  <th scope="row"><span aria-hidden="true">50&ndash;54</span>
+                    <span class="sr-only">50 to 54</span></th>
+✅  <th scope="row">@Expression[5]<span aria-hidden="true">&ndash;</span>
+                    <span class="sr-only">to</span>@Expression[6]</th>
+```
+
+The twin is right for the DASH and wrong for the BOUNDS. 50 and 54 are numbers:
+they go through the Builder whether the question iterates or not. The same holds
+for a class named in prose ("the 60–64 class") and in an answer choice — the
+bounds are two expression references there too, not a plain-text label.
+
 ## A cell serves BOTH the LaTeX and the MathML — so never `{,}` in a column
 ## (measured on 3.2.TB40, 2026-09-03)
 
@@ -97,6 +143,35 @@ The cost is standard comma spacing in the LaTeX rendering instead of the tight
 Audited across BEG4 the same day: 901 cells carry `{,}`, but only **9 columns**
 in 2 files reach an `<mn>`. The other 27 are LaTeX-only and are correct as they
 stand — check where a column is *referenced* before changing it.
+
+## A UNIT in an answer-box suffix is BUILT, never typed
+## (reviewer, 2.1.RD2, 2026-09-09)
+
+The rule that everything mathematical goes through the Builder does not stop at
+the prose. An answer box's `prefix` / `suffix` is mathematical content too:
+
+```
+❌  "suffix": "%"                ❌  "prefix": "$"
+❌  "suffix": "\percent"         ← the affix box is PLAIN TEXT, so this puts
+                                   the literal characters on the screen
+✅  "suffix": "@Expression[21]"   with expressions[21].value = "\percent"
+✅  "prefix": "@Expression[3]"    with expressions[3].value  = "\unit{$}"
+```
+
+`\unitapplication` is **omitted** when the unit is the answer box's own affix
+(wiki, § Units) — it belongs only where a unit follows a number inside an
+expression. Spacing and punctuation between boxes are NOT units and stay plain
+text: `&nbsp;&nbsp;`, `,`, `;&nbsp;&nbsp;`.
+
+**The affix field holds a REFERENCE, never the macro** (screenshot, 2.1.RD2,
+2026-09-09). QB's prefix/suffix box does not run LaTeX. This is the shape the
+bank already uses for every other mathematical affix: 12.3.RD1's suffix is
+`@Expression[18]` with `value: "\unit{mpg}"`, and 4.1.RD1's prefix is
+`@Expression[0]` with `value: "P\left(E\right)="`.
+
+Audited across BEG4 on 2026-09-09: 22 answer-box affixes in 7 files were typed
+units, and 2.2.TB9-10's `\percent` was wrong the same way — the macro in the
+text box rather than a reference. All were converted to `@Expression[N]`.
 
 ## Variable columns hold BARE NUMBERS only
 

@@ -85,6 +85,38 @@ AUTHOR_DOCS = [
 # Topics we care about tracking end to end. Each is matched against all three
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
+    # --- Added 2026-09-09 from the 2.1.RD1 / 2.1.RD2 review. Every one of these
+    # defects shipped through a gate that reported "0 errors, ready to load":
+    # the raw <math> was a WARNING nobody reads, and the interval, the suffix and
+    # the missing full stop had no check at all. The first one is worse than a
+    # gap -- EXPRESSION_BUILDER_RULE actively told authors to write it. That is
+    # failure mode (1) and (3) in this file's header, in one question.
+    ("table-cell-expression",
+     "Every numeric cell of a DATA table is an @Expression reference, static questions "
+     "included. A table BAKED into a variable column is the exception and keeps the "
+     "rendered MathML -- the old doc stated that one case as if it covered them all, "
+     "which read as permission to type <math> into any table",
+     ["data-table cell", "data-tables are not exempt"]),
+    ("interval-bounds-built",
+     "An interval is two expression references and a text dash. The 2026-09-03 audit only "
+     "looked at variable-cell intervals; one typed into the table as a plain-text twin is "
+     "the same defect and was invisible to it",
+     ["interval bound", "an interval is two expressions"]),
+    ("unit-suffix-built",
+     "A UNIT in an answer box's prefix/suffix goes through the Expression Builder -- "
+     "\\percent, not a typed '%'. Spacers and punctuation stay plain text",
+     ["answer-box suffix"]),
+    ("solution-full-stop",
+     "A Solution ends with a full stop, never a blank, a bare value or an unpunctuated "
+     "quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' "
+     "closer at all and stays an editorial call. A check must resolve @Expression / "
+     "@Variable refs first or it is 87% false positives",
+     ["end with a full stop"]),
+    ("static-question-variables",
+     "A static question has an EMPTY Variable Manager -- a question is not dynamic because "
+     "leftovers are listed there. DOCUMENTED-ONLY on purpose: the leftovers live in QB and "
+     "the JSON cannot see them, so this is a post-save check, not a validator rule",
+     ["empty variable manager"]),
     # --- Added 2026-09-02. Four of these are DOCUMENTED-ONLY on purpose: they
     # are judgment calls a validator cannot make (which step derives a value,
     # whether a reviewer's removal was deliberate). Registering them unenforced

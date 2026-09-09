@@ -768,8 +768,15 @@ DT_BLOCK = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>.*?</table>
 # Poisson …</caption>, so its Table F block counted as a DATA table. Combined
 # with DT_BLOCK requiring class="data-table" (which a hand-built excerpt does not
 # carry) that table was invisible to every §4 and §0a check at once.
+# EXTENDED 2026-09-09. The caption is not the only tell: 5.3.TH4's Poisson
+# cumulative table is <table class="zt"> with NO caption at all, so it read as a
+# DATA table and check_table_cell_expressions errored on its P(X <= x) header --
+# a false positive on a table whose cells are published constants. The code
+# comment above already noted that newer questions use class="zt"; the pattern
+# never actually looked for it.
 REFERENCE_TABLE = re.compile(
-    r"<caption\b[^>]*>[^<]*\b(?:standard normal|z-table|t-distribution|t table|"
+    r'<table\b[^>]*class="[^"]*\bzt\b[^"]*"'
+    r"|<caption\b[^>]*>[^<]*\b(?:standard normal|z-table|t-distribution|t table|"
     r"chi-square|critical value|cumulative binomial|binomial probabilit|"
     r"table [a-z]\b|poisson)\b", re.I)
 RAW_TD_NUM = re.compile(r'<td>\s*[\d][\d,\.]*\s*</td>')
@@ -1500,6 +1507,178 @@ def _key(s):
     return re.sub(r'[^a-z0-9]+', ' ', _plain(s).lower()).strip()
 
 
+# --------------------------------------------------------------------------
+# Added 2026-09-09 (reviewer notes on 2.1.RD1 / 2.1.RD2). Every defect below
+# sat in a question that passed this gate with 0 errors.
+# --------------------------------------------------------------------------
+DATA_TABLE_MATH_CELL = re.compile(
+    r'<t[hd]\b[^>]*>\s*(?:<(?!math)[^>]+>\s*)*<math\b', re.I)
+PLAINTEXT_INTERVAL = re.compile(
+    r'<span[^>]*aria-hidden="true"[^>]*>\s*\d[\d,.]*\s*'
+    r'(?:&ndash;|&mdash;|–|—|-)\s*\d[\d,.]*\s*</span>', re.I)
+BARE_UNIT_SUFFIX = re.compile(r'^(?:&nbsp;|\s)*(%|\$|&deg;|°)(?:&nbsp;|\s)*$')
+# The affix box is PLAIN TEXT -- a typed \percent renders as seven characters.
+LATEX_IN_AFFIX = re.compile(r'\\[a-zA-Z]+')
+COPY_BTN = re.compile(r'<button[^>]*data-clipboard-target[^>]*>\s*Copy Data\s*</button>', re.I)
+BTN_RIGHT_LEAD = re.compile(r'text-align\s*:\s*right|text-(?:right|end)', re.I)
+STEM_LABELS = ("questionStatement", "questionHeader", "questionTemplate")
+
+
+def check_table_cell_expressions(q, errors):
+    """Every numeric cell of a DATA table is an @Expression reference.
+
+    Scoped to authored fields: a table BAKED into a variable column is one HTML
+    string substituted whole, so its cells hold the RENDERED MathML (538 cells
+    in 40 files) and that is not this defect.
+    """
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        for tb in ANY_TABLE.findall(text):
+            if REFERENCE_TABLE.search(tb):
+                continue
+            n = len(DATA_TABLE_MATH_CELL.findall(tb))
+            if n:
+                errors.append(
+                    f"{label}: {n} hand-written <math> in a DATA-table cell — an "
+                    f"authored cell is an Expression Builder reference, "
+                    f"<td>@Expression[N]</td>, in a STATIC question too "
+                    f"(EXPRESSION_BUILDER_RULE, corrected 2026-09-09)")
+                break
+
+
+# A DATE range is a label, not a quantity -- exception 4. "May 10&ndash;16, 2026"
+# is not two bounds to build; routing it through the Builder makes the speech
+# worse, exactly as it does for a year. Added 2026-09-09 after the check fired
+# on all nine of 3.2.RD1's caption and prose date ranges.
+_MONTHS = (r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
+           r"jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?")
+DATE_CONTEXT = re.compile(r"(?:%s)\s*(?:&nbsp;|\s)*$" % _MONTHS, re.I)
+DATE_TRAIL = re.compile(r"^\s*(?:</span>)?\s*,?\s*(?:&nbsp;|\s)*(?:19|20)\d{2}\b", re.I)
+
+
+def _is_date_range(text, start, end):
+    """True when the interval sits in a date label -- a month before it, or a
+    year straight after."""
+    before = re.sub(r'<[^>]+>', '', text[max(0, start - 40):start])
+    after = text[end:end + 40]
+    return bool(DATE_CONTEXT.search(before) or DATE_TRAIL.search(
+        re.sub(r'<span[^>]*>[^<]*</span>', '', after)))
+
+
+def check_interval_bounds_built(q, errors):
+    """An interval is two expression references and a text dash."""
+    seen = set()
+    for label, text in _iter_text_fields(q):
+        for tb in ANY_TABLE.findall(text):
+            if REFERENCE_TABLE.search(tb):
+                continue
+            _hit = PLAINTEXT_INTERVAL.search(tb)
+            if _hit and not _is_date_range(tb, _hit.start(), _hit.end()) \
+                    and label not in seen:
+                seen.add(label)
+                errors.append(
+                    f"{label}: an interval bound is plain text inside a data table — "
+                    f"the dash is a §0 twin, the two BOUNDS go through the Builder: "
+                    f'@Expression[a]<span aria-hidden="true">&ndash;</span>'
+                    f'<span class="sr-only">to</span>@Expression[b]')
+    for vi, v in enumerate(q.get("variables") or []):
+        for row in ((v or {}).get("set") or []):
+            for ci, cell in enumerate(row or []):
+                key = "variables[%d][%s]" % (vi, _col_name(ci))
+                _h = PLAINTEXT_INTERVAL.search(cell) if isinstance(cell, str) else None
+                if (_h and key not in seen
+                        and not _is_date_range(cell, _h.start(), _h.end())):
+                    seen.add(key)
+                    errors.append(
+                        f"{key}: an interval bound is plain text in a variable cell — "
+                        f"a variable column holds BARE NUMBERS, so a class is two "
+                        f"columns referenced as two expressions with a text dash")
+
+
+def check_unit_suffix_built(q, errors):
+    """A UNIT in an answer-box affix goes through the Expression Builder."""
+    for si, step in enumerate(q.get("steps") or []):
+        if not isinstance(step, dict):
+            continue
+        for ai, a in enumerate(step.get("answers") or []):
+            if not isinstance(a, dict):
+                continue
+            for k in ("prefix", "suffix"):
+                v = a.get(k)
+                if isinstance(v, str) and BARE_UNIT_SUFFIX.match(v):
+                    errors.append(
+                        f"steps[{si}].answers[{ai}].{k}: the unit {v.strip()} is plain "
+                        f"text in an answer-box affix — the field holds a REFERENCE, "
+                        f"@Expression[N], and the expression carries \\percent or "
+                        f"\\unit{{$}}")
+                if isinstance(v, str) and LATEX_IN_AFFIX.search(v):
+                    errors.append(
+                        f"steps[{si}].answers[{ai}].{k}: raw LaTeX in an answer-box "
+                        f"affix — the box is a PLAIN TEXT field and renders the literal "
+                        f"characters. Build an expression and reference it: "
+                        f"@Expression[N] (shape: 12.3.RD1 suffix, value \\unit{{mpg}})")
+
+
+def check_copy_data_right(q, errors):
+    """EACH Copy Data button is right-aligned.
+
+    The old check looked only at the two TOP-LEVEL keys (a nativeSynthesis stem
+    lives in steps[0].questionStatement), searched the WHOLE field so one wrapped
+    button excused its unwrapped neighbours, and warned rather than blocked.
+    22 questions carried a left-aligned button unreported.
+    """
+    # NO label gate. 12.1.CQ1 and 21 others bake the table AND its button into a
+    # variable column, so gating on stem labels found 0 of 10 buttons in that
+    # file -- the §8b trap again: a check that matches nothing reports clean.
+    # Placement (never in a tutor) is a separate check; this one is alignment,
+    # which applies wherever the button ends up.
+    for label, text in _iter_text_fields(q):
+        for m in COPY_BTN.finditer(text):
+            if not BTN_RIGHT_LEAD.search(text[max(0, m.start() - 80):m.start()]):
+                errors.append(
+                    f"{label}: a Copy Data button is not right-aligned — wrap EACH "
+                    f'button in <div style="text-align:right"> directly after its '
+                    f"</table>, then a single <br /> (check re-scoped 2026-09-09)")
+
+
+_TRAILING_JUNK = re.compile(
+    r'(?:\s|&nbsp;|&rdquo;|&ldquo;|&quot;|&rsquo;|<br\s*/?>|'
+    r'</?[a-zA-Z][^>]*>|["”’\'])+$')
+
+
+def _resolve_refs(text, q):
+    """Substitute refs so the LAST CHARACTER is the real one."""
+    text = re.sub(r'@Expression\[\d+\]', 'X', text)
+    cells = {}
+    for v in q.get("variables") or []:
+        name = (v or {}).get("name")
+        rows = (v or {}).get("set") or []
+        if not name or not rows:
+            continue
+        for ci, cell in enumerate(rows[0] or []):
+            cells["%s[%s]" % (name, _col_name(ci))] = (
+                cell if isinstance(cell, str) else str(cell))
+    return re.sub(r'@Variable\.([A-Za-z0-9_]+\[[A-Z]+\])',
+                  lambda m: cells.get(m.group(1), 'X'), text)
+
+
+def check_solution_full_stop(q, warnings):
+    """A Solution ends with a full stop. NOT the solution-closer question."""
+    for si, step in enumerate(q.get("steps") or []):
+        if not isinstance(step, dict):
+            continue
+        sol = (step.get("solution") or "").strip()
+        if not sol:
+            continue
+        core = _TRAILING_JUNK.sub('', _resolve_refs(sol, q)).strip()
+        if core and core[-1] not in '.!?:':
+            warnings.append(
+                f"steps[{si}].solution: does not end with a full stop — it ends "
+                f"{core[-30:]!r}. A Solution closes with '.', never a bare value "
+                f"or an unpunctuated quote")
+
+
 def check_prose_mathml(q, warnings):
     """No hand-written <math> in an authored field.
 
@@ -1853,15 +2032,21 @@ def check_house_conventions(data, errors, warnings):
                 errors.append(f"{label}: data-table summary duplicates the "
                               f"<caption> — drop the summary attribute, or give "
                               f"it context the caption does not have")
+            # CORRECTED 2026-09-09: both messages used to prescribe raw
+            # MathML, the exact markup check_table_cell_expressions errors on,
+            # so a cell could satisfy neither. @Expression[N] satisfies both.
+            _baked = label.startswith("variables[")
+            _fix = ("wrap it in Expression Builder MathML "
+                    "(<td><math ...><mn>value</mn></math></td>) — this cell is "
+                    "baked into a variable column, so it holds the rendered form"
+                    if _baked else
+                    "put it through the Expression Builder and reference it: "
+                    "<td>@Expression[N]</td>")
             if RAW_TD_MATH.search(tbl) and not is_reference:
                 errors.append(f"{label}: a data-table <td> holds a mathematical "
-                              f"expression as plain text — wrap it in Expression "
-                              f"Builder MathML (numbers <mn>, operators <mo>, "
-                              f"variables <mi>), not just the numeric cells")
+                              f"expression as plain text — {_fix}")
             if RAW_TD_NUM.search(tbl) and not is_reference:
-                errors.append(f"{label}: raw number in a data-table <td> — wrap "
-                              f"it in Expression Builder MathML "
-                              f"(<td><math ...><mn>value</mn></math></td>)")
+                errors.append(f"{label}: raw number in a data-table <td> — {_fix}")
         # -- Copy Data button placement -----------------------------------
         if BTN_BELOW_DIVIDER.search(text):
             errors.append(f"{label}: Copy Data button fell BELOW the divider — "
@@ -1873,12 +2058,7 @@ def check_house_conventions(data, errors, warnings):
             errors.append(f"{label}: data-table has no Copy Data button — the "
                           f"button is REQUIRED (right-aligned <div> directly "
                           f"after </table>, then <br />)")
-        if (label in ("questionStatement", "questionHeader")
-                and "Copy Data" in text
-                and not BTN_RIGHT.search(text)):
-            warnings.append(f"{label}: Copy Data button is not right-aligned — "
-                            f'wrap it in <div style="text-align:right"> directly '
-                            f"after </table>, then a <br /> (3.1.CQ6, Aug 2026)")
+        # superseded 2026-09-09 by check_copy_data_right (per button, ERROR)
         # -- the source line belongs to the stem only ------------------------
         # It is already on screen in the statement / questionHeader. Same
         # principle as the Copy Data button, and the same exception to the
@@ -3637,6 +3817,11 @@ def main():
     check_tolerance(data, errors, warnings)
     check_written_but_unenforced(data, warnings)
     check_prose_mathml(data, warnings)
+    check_table_cell_expressions(data, errors)
+    check_interval_bounds_built(data, errors)
+    check_unit_suffix_built(data, errors)
+    check_copy_data_right(data, errors)
+    check_solution_full_stop(data, warnings)
     check_ask_not_repeated(data, warnings)
     check_list_break_spacing(data, warnings)
     check_operator_in_prose(data, warnings)

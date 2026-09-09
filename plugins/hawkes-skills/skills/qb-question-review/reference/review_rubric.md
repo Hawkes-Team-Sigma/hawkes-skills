@@ -1265,9 +1265,49 @@ Group C — Tables and highlighted values
 - 13 `<caption>` holds the table's name only; the longer description is a `<p>`
      above the table. `summary` carries nothing the caption already has.
 - 14 Table furniture (caption, header axes) with an operator or a variable in it
-     goes through MathML; bare numeric cells stay plain.
+     goes through MathML.
+     **CORRECTED 2026-09-09:** this item used to end "bare numeric cells stay
+     plain", which contradicted §4 and the Expression Builder rule and matched
+     the wrong half of the LOOKUP-vs-DATA split. A **lookup** table's cells stay
+     plain text (§0a). A **data** table's numeric cells are Expression Builder
+     references — see 14a.
+- 14a **Every numeric cell of a DATA table is an `@Expression[N]` reference,
+     static questions included.** Data-tables are NOT exempt: raw `<math>` typed
+     into a data-table cell is the defect
+     the reviewer flagged on 2.1.RD1 and 2.1.RD2, both of which carry a LITERAL
+     table in the question statement: *"Even in static cases, all
+     mathematical numbers and other math-related content should be added only
+     through the Expression Builder."* Check EVERY column — one right column
+     beside one wrong column in the same table is the usual shape.
+     **Does NOT apply to a table BAKED into a variable column** — that cell is one
+     HTML string substituted whole, so it holds the rendered MathML, which is the
+     bank's established shape (538 cells, 40 files) and not a finding.
+     *(2026-09-09; ERROR-enforced on authored fields only)*
+- 14b **An interval is two expressions and a text dash** — two expression
+     references,
+     `@Expression[a]` + `&ndash;` twin + `@Expression[b]`. A class written as one
+     plain-text twin (`<span aria-hidden="true">50&ndash;54</span>`) has its
+     bounds outside the Builder. Applies to the table, to a class named in prose,
+     and to an answer choice. *(2026-09-09; ERROR-enforced)*
+- 14c **A UNIT in an answer-box suffix (or prefix) goes through the Builder** —
+     and the affix field holds the **reference**, `@Expression[N]`, never the
+     macro — the box is plain text, so a typed `\percent` renders as the literal
+     seven characters. The expression carries `\percent` / `\unit{$}` (no
+     `\unitapplication` when it is the box's own affix). Spacers (`&nbsp;`, `,`,
+     `;`) stay plain text. *(2026-09-09; ERROR-enforced)*
 
 Group D — Delivery
+- 14d **The Solution must end with a full stop.** Not a blank, not a bare value, not
+     an unpunctuated closing quote — `Therefore, the answer is "@Expression[3]".`
+     Whether to write a "Therefore …" closer at all stays an editorial call
+     (`solution-closer`); this is only the punctuation on whatever it does end
+     with. *(2026-09-09; WARNING)*
+- 14e **A static question has an EMPTY Variable Manager.** If the question uses
+     no `@Variable` reference, no variables should be listed — a question is not
+     dynamic because leftovers sit in the manager. This one is checked in QB
+     after the save, not in the JSON: the file cannot see them. *(2026-09-09;
+     manual, QB-side)*
+
 - 15 **`.sr-only` renders hidden in the student preview.** If the platform CSS
      lacks the class, every spoken twin renders **visibly**. This is a FAIL
      against the question as delivered even when the markup is correct, and it
