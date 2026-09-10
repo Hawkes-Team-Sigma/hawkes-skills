@@ -105,7 +105,7 @@ TOPICS = [
     ("unit-suffix-built",
      "A UNIT in an answer box's prefix/suffix goes through the Expression Builder -- "
      "\\percent, not a typed '%'. Spacers and punctuation stay plain text",
-     ["answer-box suffix"]),
+     ["answer-box affix", "answer-box suffix"]),
     ("solution-full-stop",
      "A Solution ends with a full stop, never a blank, a bare value or an unpunctuated "
      "quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' "
@@ -306,7 +306,7 @@ TOPICS = [
     ("negative-braces",       "A negative number is one braced token, {-1.45}",
      ["negative", "braced", "{-"]),
     ("units-form",            "Full-form units plain text; abbreviated units via \\unit{}",
-     ["unitapplication", "\\unit{", "units"]),
+     ["unitapplication", "MIXES forms", "units"]),
     ("div-spacing",           "<br />&nbsp; before a panel <div>, single <br /> after",
      ["<div>", "div-spacing", "not preceded by"]),
     ("source-small",          "Source citation wrapped in <small>",

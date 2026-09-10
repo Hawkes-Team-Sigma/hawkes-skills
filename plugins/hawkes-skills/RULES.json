@@ -197,7 +197,7 @@
   "statement": "Every tutor field carries exactly ONE Header/Body divider",
   "enforced": "ERROR",
   "error_checks": 3,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
    "9"
@@ -258,7 +258,7 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 6,
+  "error_checks": 5,
   "warn_checks": 5,
   "note_checks": 0,
   "reviewer_items": [
@@ -318,7 +318,7 @@
   "statement": "GEE header ends with <br />&nbsp; before the divider",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 2,
+  "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [
    "9"
@@ -467,8 +467,8 @@
   "id": "copy-data",
   "statement": "Copy Data button: required, right-aligned, question statement only",
   "enforced": "ERROR",
-  "error_checks": 3,
-  "warn_checks": 1,
+  "error_checks": 4,
+  "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [
    "17"
@@ -658,8 +658,8 @@
  {
   "id": "abbrev-unit-built",
   "statement": "An ABBREVIATED unit goes through \\unitapplication\\unit{} -- typed after a reference it is prose",
-  "enforced": "ERROR",
-  "error_checks": 1,
+  "enforced": "WARN",
+  "error_checks": 0,
   "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
@@ -720,7 +720,7 @@
   "id": "expression-builder",
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
-  "error_checks": 6,
+  "error_checks": 5,
   "warn_checks": 13,
   "note_checks": 0,
   "reviewer_items": [
@@ -896,8 +896,8 @@
  {
   "id": "units-form",
   "statement": "Full-form units plain text; abbreviated units via \\unit{}",
-  "enforced": "ERROR",
-  "error_checks": 1,
+  "enforced": "WARN",
+  "error_checks": 0,
   "warn_checks": 4,
   "note_checks": 0,
   "reviewer_items": [
