@@ -27,6 +27,37 @@ The registry cannot fix (6) by itself, but it makes (1)-(5) visible in one
 table, and it gives a rule with no check a permanent, named home so nobody
 assumes coverage that does not exist.
 
+FAILURE MODE 7 — A KEYWORD THAT NO LONGER MATCHES ITS CHECK  (2026-09-10)
+
+  A rule is bound to its checks by matching TOPICS keywords against check
+  MESSAGE TEXT (see enforced_checks / build). Reword a message and the binding
+  breaks silently: the check still runs, still blocks, still catches the defect
+  — and the rule reports NONE, "not enforced at all".
+
+  This is (5) inverted, and more dangerous than a missing check, because the
+  report now LIES IN THE SAFE-LOOKING DIRECTION. It reads as a regression, and
+  the obvious response — `rule_coverage_gate.py --update` — writes the false
+  NONE into RULE_BASELINE.json, where by that file's own contract it can never
+  be raised again without an explicit reviewable commit. One reworded sentence
+  becomes a permanently recorded enforcement loss that never happened.
+
+  Both live instances came from ONE commit (f0b6aad, which reworded checks
+  while correcting the data-table guidance):
+
+    unit-suffix-built  keyword "answer-box suffix"; the checks now say
+                       "answer-box affix". Two ERROR checks, invisible.
+    units-form         keyword "\\unit{" — unmatchable BY CONSTRUCTION, because
+                       enforced_checks() strips {...} as f-string placeholders,
+                       so \\unit{mpg} reaches the matcher as "\\unit}".
+
+  RULES WHEN YOU TOUCH A CHECK MESSAGE
+    - Move the keyword with the wording, in the same commit.
+    - Never pick a keyword containing { or }: placeholder-stripping eats it.
+      Anchor on stable prose the message will keep ("MIXES forms").
+    - A rule that drops to NONE is a claim to VERIFY, not to baseline. Confirm
+      the check function is gone before accepting the debt — grep for it. If it
+      still exists, you have a keyword bug, not an enforcement loss.
+
 WHAT IT READS  (all three, so drift between them is the headline output)
   authoring   hawkes-beg-authoring-rules/SKILL.md + references/
               hawkes-qb-authoring/SKILL.md + references/
