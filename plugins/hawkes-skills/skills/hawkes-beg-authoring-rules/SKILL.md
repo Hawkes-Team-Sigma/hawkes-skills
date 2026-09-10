@@ -137,10 +137,37 @@ decides whether it can block a commit:
 `NOTE` exists because a rule two reviewers disagree about is not a rule. The
 closing-statement rule is the case that created it: Elite cut *"Therefore, the
 correct answer is…"* from 6.2.CQ2 (2026-08-13); the 6.4.RD5 reviewer asked for it
-(2026-09-01). Both readings are defensible — a closer that only repeats the
-sentence above it is padding, a Solution that trails off without naming the answer
-is unfinished — and no regex separates them. Enforcing either breaks questions the
-other reviewer approved, so the check reports and the author chooses.
+(2026-09-01). Both readings looked defensible and no regex seemed to separate
+them, so the check reported and the author chose.
+
+> **RESOLVED 2026-09-10 (Elite, via the 2.1 review).** The two rulings were never
+> in conflict — they are the same rule applied to two different Solutions:
+>
+> **Elite adds the closer only when the final Solution does not already state the
+> correct answer. If the last step already closes on the answer, the phrase is
+> not repeated.**
+>
+> 6.2.CQ2 already named its answer, so the closer was padding and Elite cut it.
+> 6.4.RD5 trailed off, so the reviewer asked for it. One rule, two outcomes.
+>
+> Two consequences for authoring:
+>
+> - **A question Elite passed WITHOUT flagging the closer is passing on purpose.**
+>   Do not propagate the phrase into it for consistency with a sibling question
+>   that was flagged. In the 2.1 review, RD1, RD2 and TB25 kept
+>   *"Therefore, the answer is…"* while five siblings were changed — that is
+>   correct, not an inconsistency to sweep.
+> - **When the question asks for a named quantity, name the quantity** rather than
+>   using the phrase: *"Therefore, the class width is 3.7."*, *"Therefore, the
+>   number of countries that fall in the first class is 3."* Naming the quantity
+>   IS stating the answer, so the phrase on top of it would be the repetition the
+>   rule exists to prevent. Reserve the phrase for a Solution closing on a
+>   description or a choice rather than a value (2.1.RD3 Step 3 takes it;
+>   Steps 1 and 2 do not).
+>
+> The check stays a NOTE: deciding whether a Solution "already states the answer"
+> still reads prose. But the author now has a rule to decide WITH, so a NOTE on a
+> Solution that already names its answer should be actioned, not waved through.
 
 Emit one with `NOTES.append(...)`. Say **advisory, not enforced** in the message,
 and name both rulings so the next reader does not "fix" it back. Reserve it for
@@ -231,6 +258,21 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
 - **GEE header ends with `<br />&nbsp;`** — after the restatement, before the
   `<br />\n<br />\n` divider, so an invisible blank line separates the question
   from the explanation. House formatting; apply to every General Error Explanation.
+
+  > **ONE `<br />`, not two.** The failure mode is `<br /><br />&nbsp;<br />`,
+  > which reads as correct because the `&nbsp;` is present — it is the break in
+  > front of it that is doubled. Elite flagged this on 2.1.TB27, 2.1.TB30 and all
+  > three steps of 2.1.RD3 with identical wording ("we usually use only one
+  > `<br/>` and one `&nbsp;` at the end of the information in the general error
+  > explanation tutor header section"), and a sweep found it in five Chapter 2
+  > files. Unlike the closing statement this one is NOT a judgment call and NOT
+  > per-question — it is regex-clean and swept lesson-wide. `validate_format_b.py`
+  > warns on it (`gee-header-double-break`).
+  >
+  > ```
+  > ❌ …@Variable.VAR[H]<br /><br />&nbsp;<br />\n<br />\n
+  > ✅ …@Variable.VAR[H]<br />&nbsp;<br />\n<br />\n
+  > ```
 - Per-distractor EE: **no** "You were asked to", **no** graph/table; start
   "Remember that ..." and end **"You may want to check your work and try again."**
 - **A multiple-choice step's GEE has the normal header and a ONE-SENTENCE body**
@@ -392,6 +434,24 @@ visual — it appears in the tutor Header like a graph.
   that repeats the caption is announced twice and tells the student nothing —
   **omit the attribute entirely** in that case. When kept, it carries what the
   caption does not: structure, units, how to read the table.
+- **`<br />&nbsp;<br />` goes IN FRONT of the table** — the same spacer the
+  `<div>` rule uses (§5b), for the same reason: a bare `<br /><br />` collapses and
+  the statement runs into the table. Elite flagged the missing spacer on 2.1.TB27
+  and 2.1.TB30; 2.1.TB25 already had it and passed, which is the reference form.
+
+  ```
+  ❌ …recorded in @Variable.VAR[C].<br /><br />@Variable.VAR[K]
+  ✅ …recorded in @Variable.VAR[C].<br />&nbsp;<br />@Variable.VAR[K]
+  ```
+
+  Apply it in **every** field that restates the statement — the question
+  statement, `questionTemplate`, and the hint / solution / GEE tutor headers — so
+  the restatements stay byte-identical to the statement. Six places in a
+  single-step question.
+- **Something always follows `</table>`** — the Copy Data `<div>` in the
+  statement, or a single `<br />` when prose comes next. A table whose closing tag
+  runs straight into text is the 2.1.RD3 Step 3 defect
+  (`</table>A health agency wants…`).
 - **"Copy Data" is RIGHT-aligned** — the button sits in a
   `<div style="text-align:right">` placed directly after `</table>`, followed by a
   `<br />`. (This replaces the old `</table><button …>&nbsp;` pattern; the `&nbsp;`
@@ -2315,6 +2375,37 @@ find).
   last clause before emitting. (SME, 6.2.CQ2, 2026-08-14.)
 
 ### 8. Content rules
+
+#### Four findings from the 2.1 Elite review (2026-09-10)
+
+- **The rounding INSTRUCTION must match the direction the Solution rounds.** A
+  class width is always rounded **up**, so the stem says *"Round **up** your
+  answer to one decimal place."* — not *"Round your answer to…"*. Elite flagged
+  the mismatch on 2.1.RD3 Step 1, where the Solution rounded up and the
+  instruction did not say so. `DecimalAccuracy` pins what is ACCEPTED; it does not
+  tell the student what to DO. Change the instruction in the statement and its
+  `questionTemplate` only — never in the tutor headers, which do not carry the
+  rounding instruction (§ "not repeating the rounding instruction in the tutor").
+- **Do not re-run a calculation the stem already showed.** When the question
+  information displays the working — a centred `<div>` with the division in it —
+  the Solution body explains what the working MEANS; it does not print the same
+  expression again. The tutor header legitimately restates the stem (§1), so a
+  repeat in the body is the THIRD appearance. Elite on 2.1.TB26: *"Repeating the
+  same calculation again in the Solution makes the content repetitive."* Rewrite
+  the lead-in to refer back (*"Rounding it down, as shown above, gives…"*) rather
+  than deleting the sentence and leaving a gap.
+- **A Solution that says "these three questions" must list them.** Any phrase
+  counting or pointing at options — *"three of these questions"*, *"the remaining
+  question"* — has to name what it points at, or the student cannot tell which is
+  which. Quote each option verbatim in a `<ul>` and pair it with the reason
+  (2.1.TB27). Quoting beats paraphrasing: the student is matching against the
+  answer list on screen.
+- **Keep one name for one quantity across a GEE's points.** 2.1.RD3 Step 1 listed
+  *"subtracting the smallest percentage from the largest"* as point 1 and
+  *"dividing the range"* as point 2 — the same quantity under two names, in a
+  numbered list a student reads as three distinct mistakes. Pick the term the
+  lesson uses (*range*) and hold it across every point.
+
 - **No unrequested emphasis — and ALL-CAPS counts** (QB editors, 2026-08-05).
   `STANDARDS_LOG.md` bans italics and bolding unless the AC asks for them; the
   same applies to **capitalising a word for stress** — `BOTH np and n(1 − p)`,

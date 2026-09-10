@@ -168,6 +168,10 @@ SINGLE_BR_PARA = re.compile(
 # A GEE that lists points with <br /> instead of <ol><li>.
 GEE_BR_LIST = re.compile(r'(<br\s*/?>\s*[^<>\n]{12,}){3,}', re.I)
 
+# A GEE header whose &nbsp; spacer is preceded by TWO breaks instead of one.
+# Anchored on the &nbsp; so it cannot match ordinary prose spacing.
+GEE_DOUBLE_BREAK = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*&nbsp;\s*<br\s*/?>', re.I)
+
 # The Solution closing by restating an answer it has already given.
 ANSWER_RESTATED = re.compile(
     r'(?:therefore|thus|so)\s*,?\s*the\s+(?:correct\s+)?answer\s+is\b', re.I)
@@ -2962,6 +2966,26 @@ def check_cross_field(data, errors, warnings):
                                 f"\\left( \\right) throughout, so the pair still "
                                 f"sizes correctly if the contents grow later "
                                 f"({v[:44]!r})")
+
+    # -- GEE header: ONE <br /> before the &nbsp;, never two ----------------
+    # (Elite, 2.1 review 2026-09-10 -- flagged with identical wording on
+    # 2.1.TB27, 2.1.TB30 and all three steps of 2.1.RD3: "we usually use only
+    # one <br/> and one &nbsp; at the end of the information in the general
+    # error explanation tutor header section".)
+    #
+    # NOT the same rule as the closing statement, which is a NOTE. This one is
+    # regex-clean and swept lesson-wide: the &nbsp; is present and correct, so
+    # the header LOOKS right; it is the break in front of it that is doubled.
+    # A Chapter 2 sweep on 2026-09-10 found it in five files.
+    for label, text in _iter_text_fields(data):
+        if "explainError" not in label:
+            continue
+        m = GEE_DOUBLE_BREAK.search(text)
+        if m:
+            warnings.append(f"{label}: gee-header-double-break — "
+                            f"{m.group(0)!r} before the divider. The GEE header "
+                            f"takes ONE <br /> and one &nbsp;, not two breaks "
+                            f"(Elite 2.1 review 2026-09-10)")
 
     # -- GEE list markup and punctuation (Elite 2026-08-13) -----------------
     # A GEE's points are an <ol>, each <li> closing with a semicolon except the

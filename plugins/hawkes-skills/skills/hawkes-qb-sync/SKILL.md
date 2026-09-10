@@ -106,6 +106,47 @@ any repo file. Match by the question **name/slot** (e.g. `BEG 4e 1.1.CQ3` →
 `BEG_4e_1_1_CQ3_writer.json`). The name may gain an editor tag like
 `(Business)`; map letter→field from the editor (CQ1a=Business, CQ1b=Sports…).
 
+## FIRST: no repo file is not the same as a missing question
+
+A scrape whose `name` matches **nothing** in the repo has two very different
+causes, and they need opposite actions:
+
+| | |
+|---|---|
+| never built in the repo | sync it in, then re-tag via `hawkes-qb-objectives` and set `field` |
+| **built, then deliberately reverted** | do NOT sync it — the repo is correct and QB is stale |
+
+**Check git before syncing an unmatched scrape:**
+
+```bash
+git log --oneline --all -- "*<slot>*"        # e.g. "*2_2_TB8*"
+git log --oneline --all --grep="<slot>" -i   # e.g. --grep="TB8"
+```
+
+A revert commit is the answer. Real case, 2026-09-10: `BEG 4e 2.2.TB8` showed up
+in a QB-vs-repo folder comparison as "in QB, no repo file", was scraped in as a
+missing question, and was one step from being tagged — when
+`3f45026 Revert 2.2.TB8 — the objective is already covered by TB7` turned out to
+be the reason it was absent. That revert had removed the builder, the JSON, the
+iteration table, the TOC row **and the minted objective `GD-10-R-06`**, which
+existed only for that question.
+
+Two tells that should stop you even before the git check:
+
+- **The objective matcher points at a sibling question's objective.** That is the
+  duplication the revert was usually about. Re-tagging would either double up the
+  sibling's `objectiveId` or re-mint a code that was deliberately deleted. For
+  2.2.TB8 the matcher's top hit was `GD-10-U-04` — which is 2.2.TB7's objective,
+  and the exact reason for the revert.
+- **The scrape has no `objectiveId`/`objective`/`field` AND no repo file.** Tags
+  are always lost in a scrape (§ below), but a question that was ever synced has a
+  repo file to restore them from. Nothing to restore from at all means it was never
+  carried in the pipeline — ask why before assuming it should be.
+
+When a question is confirmed reverted, the repo is right and **QB is the stale
+side**: it stays live in its QB folder and re-appears in every folder comparison
+until it is deleted there. Say so rather than syncing it back.
+
 ## The sync steps
 
 1. Identify the scrape's `name`; find the matching active repo JSON by name/slot.

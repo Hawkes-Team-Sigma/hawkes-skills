@@ -176,6 +176,36 @@ iterations at once.
   iterations' values into `plan`), and use ONE step-level Tolerance that clears the
   collision check for every row. If one iteration collides, fix or drop that row.
 
+## Tolerance ZERO is legitimate on a single-route answer (Elite, 2026-09-10)
+
+`tolerance_check.py` treats a missing tolerance as `tolerance-missing` and the
+half-a-ULP value as the floor — at 1 dp that floor is exactly **0.05**. That ladder
+exists because 6.3.TB5 shipped with a tolerance that accepted 3-decimal answers on
+a 4-decimal question, so do not weaken it in general.
+
+But the ladder is about **route divergence**: the band exists so a student who read
+a table and a student who used a calculator both land inside it. When there is only
+ONE route to the answer, there is nothing to diverge, and a band on top of
+`decimalAccuracy` only widens what is accepted.
+
+**Ruling on 2.1.RD3 Step 1** (class width = range ÷ classes, rounded up, 1 dp):
+Elite asked for the 0.05 to be removed because the accuracy setting already rounds
+the entry before comparison. It was set to `0` in both places — `metadata.Tolerance`
+and the correct answer's own `tolerance` — and Hala confirmed keeping it.
+
+So the shape of the rule:
+
+| the answer can be reached by | tolerance |
+|---|---|
+| a table read-off AND technology | the ladder — half a ULP, or the 1-ULP table band |
+| **arithmetic only, one route** | **`0` is correct**; `decimalAccuracy` is doing the work |
+
+`validate_format_b.py` still emits `tolerance-missing` as a WARN on the zero case,
+and its own message carries the carve-out — *"Fine if only one route reaches this
+answer"*. **On a single-route question that WARN is expected and should not be
+"fixed" back to 0.05.** Set it to zero deliberately, and leave a reviewer no reason
+to reverse it.
+
 ## Guardrails learned the hard way
 
 - **Never widen tolerance past half the distance to the nearest distractor.** A fat
