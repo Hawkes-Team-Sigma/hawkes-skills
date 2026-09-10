@@ -434,10 +434,11 @@ visual — it appears in the tutor Header like a graph.
   that repeats the caption is announced twice and tells the student nothing —
   **omit the attribute entirely** in that case. When kept, it carries what the
   caption does not: structure, units, how to read the table.
-- **`<br />&nbsp;<br />` goes IN FRONT of the table** — the same spacer the
-  `<div>` rule uses (§5b), for the same reason: a bare `<br /><br />` collapses and
-  the statement runs into the table. Elite flagged the missing spacer on 2.1.TB27
-  and 2.1.TB30; 2.1.TB25 already had it and passed, which is the reference form.
+- **`<br />&nbsp;<br />` goes IN FRONT of a VARIABLE-INJECTED table** — the same
+  spacer the `<div>` rule uses (§5b), for the same reason: `@Variable.VAR[K]` sits
+  in the text flow, so a bare `<br /><br />` collapses and the statement runs into
+  the table. Elite flagged the missing spacer on 2.1.TB27 and 2.1.TB30; 2.1.TB25
+  already had it and passed, which is the reference form.
 
   ```
   ❌ …recorded in @Variable.VAR[C].<br /><br />@Variable.VAR[K]
@@ -448,6 +449,22 @@ visual — it appears in the tutor Header like a graph.
   statement, `questionTemplate`, and the hint / solution / GEE tutor headers — so
   the restatements stay byte-identical to the statement. Six places in a
   single-step question.
+
+  > **SCOPE — a literal `<table>` is NOT covered** (narrowed 2026-09-10, and this
+  > correction is the point of the entry). The first draft of this rule said the
+  > spacer goes in front of *the table*, full stop. The 2.1 review does not support
+  > that: Elite reviewed six questions and flagged spacing on the three that inject
+  > the table through a variable — TB25, TB27, TB30 — while **2.1.RD1, RD2 and RD3
+  > carry `<br /><br />` straight into a literal `<table>` and passed untouched**.
+  > A literal `<table>` is a block element the renderer already gives margin to; an
+  > inline variable reference is not. Measured across BEG4, the broad reading would
+  > have swept 888 lead-ins in 140 files on an inference the review never made.
+  >
+  > So: variable-injected table → spacer required. Literal `<table>` in a field →
+  > leave it as the author wrote it. **The exception is a file that contradicts
+  > itself** — 3.1.CQ7 had `<br />\n&nbsp;\n` before its products table and a bare
+  > `<br />` before its main data table, in the same solution. One file, one
+  > convention: match the sibling that is already right.
 - **Something always follows `</table>`** — the Copy Data `<div>` in the
   statement, or a single `<br />` when prose comes next. A table whose closing tag
   runs straight into text is the 2.1.RD3 Step 3 defect
