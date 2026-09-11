@@ -1702,6 +1702,55 @@ def check_prose_mathml(q, warnings):
                 f"3.1.RD1 + 3.2.RD1, 2026-09-04)")
 
 
+_SVG_BLOCK = re.compile(r'<svg\b.*?</svg>', re.S | re.I)
+_SPACED_DASH = re.compile(r'(?:&nbsp;|\s)(?:&mdash;|&ndash;|\u2014|\u2013)|'
+                          r'(?:&mdash;|&ndash;|\u2014|\u2013)(?:&nbsp;|\s)')
+
+
+def check_dash_spacing(q, warnings):
+    """An en or em dash is set CLOSED UP -- no space on either side.
+
+    Added 2026-09-11 (author, during the Ch 2 2.2 Elite round). The house form is
+    `once&mdash;which`, never `once &mdash; which`, and it holds everywhere a dash
+    appears in prose: a Solution body, a tutor header, an EE, a per-iteration
+    variable cell. Range dashes between class limits were already closed up, so
+    this only ever fires on a parenthetical dash.
+
+    SVG text is skipped: a label baked into a figure is the documented §2/§7
+    exemption and its spacing is a drawing decision, not prose.
+
+    Measured when it was written: 7 hits in 2.2.TB5, 24 in 2.4.TB27, 4 in
+    2.4.TB26, 2 in 2.2.RD2, 1 in 2.2.TB4 -- 38 across a chapter that was
+    otherwise reporting 0 errors, because nothing had ever looked.
+    """
+    seen = set()
+
+    def _scan(label, text):
+        prose = _SVG_BLOCK.sub('', text)
+        hits = _SPACED_DASH.findall(prose)
+        if not hits or label in seen:
+            return
+        seen.add(label)
+        n = len(hits)
+        warnings.append(
+            f"{label}: {n} spaced en/em dash{'es' if n > 1 else ''} — dashes are "
+            f"set closed up, `once&mdash;which` not `once &mdash; which` "
+            f"(author, 2026-09-11)")
+
+    for label, text in _iter_text_fields(q):
+        _scan(label, text)
+    # _iter_text_fields yields only the variable cells that carry a table, an SVG
+    # or a highlight <style> -- a PROSE column (a per-iteration solution body, an
+    # EE) is invisible to it. The first draft of this check inherited that blind
+    # spot and reported 0 on 2.4.TB27's 24 dashes and 2.2.TB5's 7, every one of
+    # them in a prose column. Walk the cells directly.
+    for vi, v in enumerate(q.get("variables", []) or []):
+        for ri, row in enumerate((v or {}).get("set", []) or []):
+            for ci, cell in enumerate(row or []):
+                if isinstance(cell, str):
+                    _scan(f"variables[{vi}].set[*][{_col_name(ci)}]", cell)
+
+
 def check_ask_not_repeated(q, warnings):
     """§1a: the ask appears ONCE, in the opening paraphrase.
 
@@ -3847,6 +3896,7 @@ def main():
     check_copy_data_right(data, errors)
     check_solution_full_stop(data, warnings)
     check_ask_not_repeated(data, warnings)
+    check_dash_spacing(data, warnings)
     check_list_break_spacing(data, warnings)
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)

@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 72 |
-| **not enforced at all** (manual review only) | **11** |
-| enforced as a WARNING only (never blocks) | 28 |
+| tracked rules | 75 |
+| **not enforced at all** (manual review only) | **13** |
+| enforced as a WARNING only (never blocks) | 29 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
 | not in any authoring doc | 6 |
-| not on the reviewer checklist | 37 |
-| validator checks total | 69 ERROR / 109 WARN |
+| not on the reviewer checklist | 40 |
+| validator checks total | 69 ERROR / 110 WARN |
 | reviewer checklist items | 98 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -29,6 +29,12 @@ A rule is only real if something fails when it is broken. This table is the answ
   reviewer: **not checked**
 - **hawkes-availability-note** — The Hawkes card carries the availability note -- Hawkes ships with BEG4 only and a BEG4 instructor can hide it, while the 9-tool widget runs in BEG4, DBS and CLC. Approved string, slate tint, QB-only border, Hawkes last and never default-open  
   documented in: hawkes-tool-availability-note/SKILL.md  
+  reviewer: **not checked**
+- **option-terminal-punctuation** — A CLAUSE-style option takes a terminal period; a short noun phrase does not. Where the options are variable-driven the period goes in the VARIABLE CELLS, and the Solution's closer then quotes the option verbatim so the answer's own period closes the sentence rather than stacking a second one outside the quotes  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **svg-font-size-inline** — PROVISIONAL, not enforced: a font-size PRESENTATION ATTRIBUTE loses to any portal stylesheet rule, which is the likely cause of 2.2.TB1-2 rendering every word of its word cloud at one size. Repaired there by carrying an inline style as well. NOT confirmed on the portal -- confirm TB1-2 before treating the other 41 figures  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **proofed-question-outranks-doc** — On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-qb-method-blocks/SKILL.md  
@@ -52,6 +58,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 ## WARNING ONLY — ratcheted, but never blocks a save
 
 - **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
+- **dash-spacing-closed-up** — An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label is exempt. Note the prose variable columns: _iter_text_fields yields only the cells carrying a table, an SVG or a highlight style, so a check that relies on it is blind to exactly the columns most of the debt lives in  (1 warn checks)
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
 - **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
@@ -91,14 +98,17 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `hawkes-availability-note` | NONE | 0/0 | — | 1 |
+| `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
 | `static-question-variables` | NONE | 0/0 | 14e | 1 |
+| `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
 | `answer-choice-count` | WARN | 0/2 | — | 1 |
 | `ask-repeated` | WARN | 0/1 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
+| `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 1 |
 | `dotted-names` | WARN | 0/2 | 12c | 7 |
@@ -118,7 +128,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
 | `tolerance-ladder` | WARN | 0/2 | 16a | 1 |
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
-| `tutor-shape-break` | WARN | 0/1 | 15a | 1 |
+| `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
 | `units-form` | WARN | 0/4 | 7, 14c | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |

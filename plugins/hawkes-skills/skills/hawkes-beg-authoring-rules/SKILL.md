@@ -465,6 +465,25 @@ visual — it appears in the tutor Header like a graph.
   > itself** — 3.1.CQ7 had `<br />\n&nbsp;\n` before its products table and a bare
   > `<br />` before its main data table, in the same solution. One file, one
   > convention: match the sibling that is already right.
+  >
+  > **Second instance, 2.3.RD1 (2026-09-11).** Its stem led into a literal
+  > `<table>` with a single `<br />` while all three tutor fields used
+  > `<br /><br />`; the stem was brought to the tutors' form, not given the
+  > spacer. Worth knowing that the reasoning behind this scope note — a
+  > block-level `<table>` already gets margin from the renderer — is an inference
+  > about the renderer that nobody has measured on the portal. If Elite flags a
+  > literal-table gap as too tight, that is evidence against this note, not a
+  > one-off fix.
+  > **TRAP — in a TUTOR field the break after the opener is NOT this spacer**
+  > (2026-09-11). §1a's shape is `You were asked to …` + `<br /><br />` + the
+  > setup. When the table follows the opener with no scenario sentence between
+  > them, those two breaks are doing §1a's job, and replacing them with
+  > `<br />&nbsp;<br />` blanks the header's blank line — `validate_format_b.py`
+  > reports it as `tutor-shape-no-break`. Applied to 2.2.RD1 and caught on the
+  > next run. The spacer belongs only where a scenario sentence sits between the
+  > opener and the table (2.1.TB27 is the shape: opener, break, restated
+  > scenario, `<br />&nbsp;<br />`, table).
+
 - **Something always follows `</table>`** — the Copy Data `<div>` in the
   statement, or a single `<br />` when prose comes next. A table whose closing tag
   runs straight into text is the 2.1.RD3 Step 3 defect
@@ -2296,6 +2315,23 @@ find).
 - **No label may exceed the panel type size.** Chapter 6 shipped `−` and `=` at
   font-size **20** against 10–13 labels — that is what "the maths is displayed
   in a large font and overlaps" meant. Operators cap at 13.
+- **PROVISIONAL (2026-09-11) — a `font-size` PRESENTATION ATTRIBUTE can be
+  overridden by the portal's own stylesheet.** Elite reported 2.2.TB1-2's word
+  cloud rendering every term at the same size on the student portal while the
+  sizes were correct in QB. The markup was `<text … font-size="34">`, and a
+  presentation attribute sits at the bottom of the CSS cascade: any rule in the
+  portal's stylesheet that touches `text` beats it, where an inline `style`
+  would not. The repair applied there was to carry both —
+  `font-size="34" style="font-size:34px"` — on all 81 text nodes.
+
+  **Not yet confirmed on the portal, so do not sweep it.** 41 further figures in
+  Chapter 2 alone carry attribute-only sizing (2.2.RD2, 2.2.TB7, 2.2.TB9-10,
+  2.4.TB19, 2.4.TB21, 2.4.TB27) and the whole bank carries far more. Confirm
+  TB1-2 renders correctly before treating any of them, and if it does not, the
+  cause is something other than the cascade and this note should be deleted
+  rather than generalised. Deliberately NOT registered as an enforced rule for
+  that reason.
+
 - **Size type in RENDERED pixels, not in `font-size` units.** A `font-size` is
   in viewBox units, so an SVG scaled up by its `width` renders type larger than
   the number says. 6.2.CQ2's question figure was `viewBox="0 0 255 150"` drawn
@@ -2422,6 +2458,32 @@ find).
   *"dividing the range"* as point 2 — the same quantity under two names, in a
   numbered list a student reads as three distinct mistakes. Pick the term the
   lesson uses (*range*) and hold it across every point.
+
+#### Three findings from the 2.2 Elite review (2026-09-11)
+
+- **Dashes are set CLOSED UP.** No space either side of an en or em dash,
+  anywhere in prose — a Solution body, a tutor header, an EE, a per-iteration
+  variable cell: `once&mdash;which`, never `once &mdash; which`. A range dash
+  between class limits was already closed up, so in practice this only fires on
+  a parenthetical dash. Text baked into an SVG label is exempt, like every other
+  §2/§7 figure numeral. `validate_format_b.py` warns (`check_dash_spacing`).
+  Measured when the rule landed: 38 across Chapter 2, in a chapter otherwise
+  reporting 0 errors, and ~134 across the live bank — most of them in the
+  Threads.
+- **A CLAUSE-style option takes a terminal period; a short noun phrase does
+  not.** Elite asked for the period on 2.2.TB3 and 2.2.TB4, whose options read
+  *"No, because these categories have a natural order to them."* — and passed
+  2.2.RD1's *"A pie chart"* and 2.3.CQ1's *"Histogram"* untouched in the same
+  round. So this is not "every option ends with a period": it is a period on an
+  option that is a sentence. **Where the options are variable-driven the period
+  goes in the variable cells**, not in `answers[].text`, which holds only the
+  `@Variable` reference.
+- **Then the Solution's closer quotes the option verbatim.** Once the option
+  carries its own period, `Therefore, the correct answer is &ldquo;…&rdquo;.`
+  stacks a second full stop outside the quotes. Write `Therefore, the correct
+  answer is &ldquo;No, because these categories have a natural order to
+  them.&rdquo;` — the answer's own period closes the sentence, which still
+  satisfies the ends-with-a-full-stop rule.
 
 - **No unrequested emphasis — and ALL-CAPS counts** (QB editors, 2026-08-05).
   `STANDARDS_LOG.md` bans italics and bolding unless the AC asks for them; the

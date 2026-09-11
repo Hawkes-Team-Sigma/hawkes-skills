@@ -134,6 +134,42 @@
   ]
  },
  {
+  "id": "dash-spacing-closed-up",
+  "statement": "An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label is exempt. Note the prose variable columns: _iter_text_fields yields only the cells carrying a table, an SVG or a highlight style, so a check that relies on it is blind to exactly the columns most of the debt lives in",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "option-terminal-punctuation",
+  "statement": "A CLAUSE-style option takes a terminal period; a short noun phrase does not. Where the options are variable-driven the period goes in the VARIABLE CELLS, and the Solution's closer then quotes the option verbatim so the answer's own period closes the sentence rather than stacking a second one outside the quotes",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "svg-font-size-inline",
+  "statement": "PROVISIONAL, not enforced: a font-size PRESENTATION ATTRIBUTE loses to any portal stylesheet rule, which is the likely cause of 2.2.TB1-2 rendering every word of its word cloud at one size. Repaired there by carrying an inline style as well. NOT confirmed on the portal -- confirm TB1-2 before treating the other 41 figures",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "proofed-question-outranks-doc",
   "statement": "On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill",
   "enforced": "NONE",
@@ -236,6 +272,7 @@
    "15a"
   ],
   "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
   ]
  },

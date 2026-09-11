@@ -187,6 +187,32 @@ TOPICS = [
      "BEG4 instructor can hide it, while the 9-tool widget runs in BEG4, DBS and CLC. "
      "Approved string, slate tint, QB-only border, Hawkes last and never default-open",
      ["available in select courses", "hawkes tool availability note"]),
+    # --- Added 2026-09-11 from the 2.2 Elite round (2.1.TB28, 2.2.RD1/RD2/
+    # TB1-2/TB3/TB4). The dash rule is enforced; the other two are
+    # DOCUMENTED-ONLY on purpose. Whether an option is a sentence or a noun
+    # phrase is a prose judgment -- Elite asked for the period on TB3/TB4 and
+    # passed RD1's "A pie chart" in the same round -- and the SVG one is an
+    # unconfirmed diagnosis, which is exactly the thing this file exists to stop
+    # being recorded as settled.
+    ("dash-spacing-closed-up",
+     "An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a "
+     "tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label "
+     "is exempt. Note the prose variable columns: _iter_text_fields yields only the cells "
+     "carrying a table, an SVG or a highlight style, so a check that relies on it is blind "
+     "to exactly the columns most of the debt lives in",
+     ["set closed up", "spaced en/em dash"]),
+    ("option-terminal-punctuation",
+     "A CLAUSE-style option takes a terminal period; a short noun phrase does not. Where "
+     "the options are variable-driven the period goes in the VARIABLE CELLS, and the "
+     "Solution's closer then quotes the option verbatim so the answer's own period closes "
+     "the sentence rather than stacking a second one outside the quotes",
+     ["clause-style option", "terminal period"]),
+    ("svg-font-size-inline",
+     "PROVISIONAL, not enforced: a font-size PRESENTATION ATTRIBUTE loses to any portal "
+     "stylesheet rule, which is the likely cause of 2.2.TB1-2 rendering every word of its "
+     "word cloud at one size. Repaired there by carrying an inline style as well. NOT "
+     "confirmed on the portal -- confirm TB1-2 before treating the other 41 figures",
+     ["presentation attribute", "attribute-only sizing"]),
     ("proofed-question-outranks-doc",
      "On a question that has already been reviewed the FILE is the standard and these docs "
      "are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is "
