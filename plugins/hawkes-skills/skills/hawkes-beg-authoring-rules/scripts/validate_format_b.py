@@ -649,6 +649,13 @@ def check_tutor_standard(data, errors, warnings):
         sv = has_visual(stmt) or qh_visual
         # the stem this step's tutor Header must carry in full (§1a)
         _hdr_stmt["cur"] = stmt or (data.get("questionHeader") or "")
+        # 2026-09-16 (2.2.TB7). In a multi-step question a statement that is ONE
+        # variable reference is the step's ask, not a given: §1a puts the ask in
+        # the paraphrase and the setup comes from questionHeader. Counting the
+        # token as a missing given told the author to put back the very repeat
+        # the reviewer had asked to remove.
+        if data.get("_writerMode") == "multiStepMixed" and _variable_ask_token(data, stmt):
+            _hdr_stmt["cur"] = data.get("questionHeader") or ""
         _hdr_stmt["si"] = si
 
         for f in ("hint", "solution"):
@@ -1751,6 +1758,31 @@ def check_dash_spacing(q, warnings):
                     _scan(f"variables[{vi}].set[*][{_col_name(ci)}]", cell)
 
 
+def _col_index(col):
+    n = 0
+    for ch in col:
+        n = n * 26 + (ord(ch.upper()) - 64)
+    return n - 1
+
+
+def _variable_ask_token(q, stem):
+    """The @Variable token when a step statement is nothing but that token AND
+    its cells read as questions (end in '?' or open with an ask verb)."""
+    m = re.fullmatch(r'\s*(@Variable\.(\w+)\[(\w+)\])\s*', _plain(stem))
+    if not m:
+        return None
+    tok, name, col = m.groups()
+    for v in q.get("variables", []) or []:
+        if isinstance(v, dict) and v.get("name") == name:
+            ci = _col_index(col)
+            cells = [r[ci] for r in (v.get("set") or [])
+                     if isinstance(r, list) and ci < len(r) and isinstance(r[ci], str)]
+            if cells and all(_plain(c).rstrip().endswith("?") or _ASK_VERB.match(_plain(c))
+                             for c in cells):
+                return tok
+    return None
+
+
 def check_ask_not_repeated(q, warnings):
     """§1a: the ask appears ONCE, in the opening paraphrase.
 
@@ -1767,7 +1799,16 @@ def check_ask_not_repeated(q, warnings):
         sents = [x.strip() for x in re.split(r'(?<=[.?])\s+', _plain(stem))
                  if len(x.strip()) > 18]
         asks = [s for s in sents if s.rstrip().endswith("?") or _ASK_VERB.match(s)]
-        if not asks:
+        # 2026-09-16 (2.2.TB7). A step whose whole statement is ONE variable
+        # reference carries its ask in the variable cells, so the sentence test
+        # above sees a 16-character token and finds no ask -- and the repeat went
+        # to review. Treat the token as the ask when its cells read as questions.
+        # Multi-step only: in a single-step question the one variable usually
+        # holds the WHOLE stem -- scenario and givens as well as the ask -- and
+        # the header must carry it (6.3.CQ1_elite is that shape).
+        var_ask = (_variable_ask_token(q, stem)
+                   if q.get("_writerMode") == "multiStepMixed" else None)
+        if not asks and not var_ask:
             continue
         for k in ("hint", "solution", "explainError"):
             v = step.get(k) or ""
@@ -1779,6 +1820,12 @@ def check_ask_not_repeated(q, warnings):
                 continue
             if _NONAMING.search(_plain(parts[0])):
                 continue          # opener names no task; the ask cannot be dropped
+            if var_ask and var_ask in parts[1]:
+                warnings.append(
+                    f"steps[{si}].{k}: the ask is repeated below a paraphrase "
+                    f"that already names it — §1a, the ask appears ONCE. "
+                    f"“{var_ask}” is the step's whole question")
+                continue
             below = _key(parts[1])
             for a in asks:
                 if _key(a) and _key(a) in below:

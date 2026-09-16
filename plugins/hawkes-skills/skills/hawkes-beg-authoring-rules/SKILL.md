@@ -474,6 +474,18 @@ visual — it appears in the tutor Header like a graph.
   > about the renderer that nobody has measured on the portal. If Elite flags a
   > literal-table gap as too tight, that is evidence against this note, not a
   > one-off fix.
+  >
+  > **REVISED 2026-09-16 — Elite flagged exactly that, so the scope note above no
+  > longer stands for a stem.** 2.4.RD1's stem ran `…shown below.<br />` straight
+  > into a literal `<table>`, and the review said *"There should be sufficient
+  > spacing between the Question Statement and the Table."* So in the **question
+  > statement and its template**, a table that follows a sentence takes
+  > `<br />&nbsp;<br />` whether it is literal or variable-injected. In a tutor
+  > header the TRAP below still decides it: the spacer goes where a scenario
+  > sentence sits between the opener and the table (2.4.RD1's headers are that
+  > shape and took it too), never on the opener's own `<br /><br />`. 2.1.RD1–RD3
+  > passing with `<br /><br />` is now read as that form being *enough*, not as
+  > a single `<br />` being enough.
   > **TRAP — in a TUTOR field the break after the opener is NOT this spacer**
   > (2026-09-11). §1a's shape is `You were asked to …` + `<br /><br />` + the
   > setup. When the table follows the opener with no scenario sentence between
@@ -2315,8 +2327,8 @@ find).
 - **No label may exceed the panel type size.** Chapter 6 shipped `−` and `=` at
   font-size **20** against 10–13 labels — that is what "the maths is displayed
   in a large font and overlaps" meant. Operators cap at 13.
-- **PROVISIONAL (2026-09-11) — a `font-size` PRESENTATION ATTRIBUTE can be
-  overridden by the portal's own stylesheet.** Elite reported 2.2.TB1-2's word
+- **CONFIRMED 2026-09-16 (was provisional, 2026-09-11) — a `font-size`
+  PRESENTATION ATTRIBUTE is overridden by the portal's own stylesheet.** Elite reported 2.2.TB1-2's word
   cloud rendering every term at the same size on the student portal while the
   sizes were correct in QB. The markup was `<text … font-size="34">`, and a
   presentation attribute sits at the bottom of the CSS cascade: any rule in the
@@ -2324,13 +2336,28 @@ find).
   would not. The repair applied there was to carry both —
   `font-size="34" style="font-size:34px"` — on all 81 text nodes.
 
-  **Not yet confirmed on the portal, so do not sweep it.** 41 further figures in
-  Chapter 2 alone carry attribute-only sizing (2.2.RD2, 2.2.TB7, 2.2.TB9-10,
-  2.4.TB19, 2.4.TB21, 2.4.TB27) and the whole bank carries far more. Confirm
-  TB1-2 renders correctly before treating any of them, and if it does not, the
-  cause is something other than the cascade and this note should be deleted
-  rather than generalised. Deliberately NOT registered as an enforced rule for
-  that reason.
+  **Confirmed by a student-view screenshot of 2.2.TB7 (author, 2026-09-16).**
+  Every label rendered larger than drawn, so the "Number of students" axis title
+  crowded the legend and ran into the tallest bar's value. Adding
+  `svg text{font-size:14px}` to a test page reproduced the screenshot exactly,
+  and the same override reproduced the other two review findings of that round
+  — 2.4.TB19's "Leaks and other uses" running into its bar, and 2.4.TB21's
+  "MOST POPULAR CATEGORY" spilling out of its dashboard card. Three figures,
+  three findings, one cause.
+
+  **The rule for any figure with text:**
+  1. every `<text>` carries both `font-size="N"` and `style="font-size:Npx"`;
+  2. leave room for the label as drawn — a label that only just fits is the one
+     that breaks first (TB7's axis title moved to a vertical title beside a new
+     vertical axis line; TB19's bars moved right);
+  3. test by rendering the figure with that one-line override switched on,
+     for every iteration, before shipping.
+
+  **Still open: whether the portal keeps the inline `style`.** It should — only
+  an `!important` rule beats it — but nobody has yet seen a re-uploaded figure on
+  the student view. Check TB7, TB19 or TB21 there before sweeping. The other
+  attribute-only figures (2.2.RD2, 2.2.TB9-10, 2.4.TB27 and far more across the
+  bank) are fixed per question when next touched, not in a batch.
 
 - **Size type in RENDERED pixels, not in `font-size` units.** A `font-size` is
   in viewBox units, so an SVG scaled up by its `width` renders type larger than
@@ -2484,6 +2511,80 @@ find).
   answer is &ldquo;No, because these categories have a natural order to
   them.&rdquo;` — the answer's own period closes the sentence, which still
   satisfies the ends-with-a-full-stop rule.
+
+#### Findings from the second 2.2 review round (2026-09-16)
+
+Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
+2.2 but live in 2.4 (RD1, TB19, TB21).
+
+- **Find the question by its CONTENT, not the number on the note.** Three notes
+  were labelled 2.2 and belonged to 2.4 — the "SQL" note matched only 2.4.RD1
+  and the only TB19 in the chapter is 2.4.TB19. Before editing, grep for a phrase
+  the note quotes. Editing the question the number names would have rewritten
+  2.2.RD1 (electricity) for a finding about a programming-languages table.
+- **"You may want to check your work and try again." is STATIC text in the
+  answer's Error Explanation, never inside a variable cell.** When a
+  per-distractor EE is variable-driven, the cell holds only the "Remember that…"
+  sentence and the answer carries `@Variable.VAR[F]<br /><br />You may want to
+  check your work and try again.` (2.2.TB7, both steps — reviewer: *static
+  information should not be written in a variable*).
+- **An Error Explanation never points at another answer choice.** 2.2.TB7's
+  *"that is an extra step the stacked graph has already done"* names the other
+  option and hands over the answer. Say why the chosen option falls short —
+  *"the side-by-side bar graph shows the freshmen and sophomores as separate bars
+  and does not print a course's total"* — without comparing it to anything.
+- **The Hint is specific to the question, and the Solution follows the Hint.**
+  A Hint that restates the general concept (the GEE's job) was flagged on
+  2.2.TB5, TB7 and 2.4.TB19. Turn the concept into steps for THIS question —
+  start from the textbook definition, name the actual columns, bars or graphs
+  (TB7: *"use the actual graph names instead of 'one graph', 'the other
+  graph'"*), and end where the student can act. The Solution then walks the same
+  steps in the same order, so the student sees the Hint lead to the answer. A
+  per-iteration detail the Hint needs (a column name, a course) goes in its own
+  variable column.
+- **A Solution that uses a value from an earlier part says so** —
+  *"From Part 1, we know that today's sales total $2,847."* (2.4.TB21). This
+  is the multi-step twin of "Solution must mirror the Step-By-Step".
+- **General Error Explanation lists are NUMBERED points (`<ol>`), each point
+  capitalized, under Elite's opener** *"It appears you made a mistake in one or
+  more of the following areas:"* — not `<ul>` bullets (2.4.TB21) and not
+  lower-case items (2.2.TB7, 2.2.TB9-10). Semicolons and the final period (§5a.4)
+  are unchanged. Read each point as an *area*: TB21 had two points describing the
+  correct step as the mistake ("multiplying by today's sales rather than by
+  another card's total").
+- **A variable holding a single value is not a variable.** 2.4.RD1 defined a
+  one-row, one-column set (`2024`) and referenced it from one expression; type
+  the value into the Expression Builder and delete the variable.
+- **Letters that must be read one at a time get a spoken twin with spaces.**
+  "SQL" was announced *"sequel"* (2.4.RD1): `<span aria-hidden="true">SQL</span><span
+  class="sr-only">S Q L</span>`. The same goes for an sr-only half that is itself
+  run together — 2.3.RD1's CO₂ twin said `CO2`, which can be read as "co"; it is
+  `C O 2`.
+- **A variable column that holds single letters is a single-character variable
+  where it is used.** 2.2.TB9-10's wedge labels (A–D) are `wedge
+  <var>@Variable.VAR[C]</var>` in every statement, template and tutor field. The
+  `<var>` checks cannot see this — the letter is inside the cell — so check any
+  column of one-letter cells by hand.
+- **Tolerance: our rule stands** (author, 2026-09-16). 2.4.TB19's reviewer asked
+  for Tolerance 0 once DecimalAccuracy was set, and TB19 got it — but the house
+  rule in `hawkes-qb-tech-answers` and the `tolerance_check` warning are NOT
+  changed. Apply such a request to the question it was made on; do not sweep it.
+- **The MC closer keeps NO colon** (author, 2026-09-16): `Therefore, the correct
+  answer is &ldquo;…&rdquo;`. Reviewer notes write *"Therefore, the correct
+  answer is:"*; the bank and Elite's own questions have no colon, and the
+  author chose to leave it that way.
+
+**Two validator gaps closed the same day (2.2.TB7).** A multi-step step whose
+whole `questionStatement` is one `@Variable` reference carries its ask in the
+variable cells. The repeated-ask check read a 16-character token, found no
+sentence, and passed a header that restated the ask twice — which is what the
+reviewer found. It now resolves the token and warns when it reappears below the
+paraphrase. And the missing-given check counted that same token as a given, so
+after the fix it told the author to put the repeat back; in a multi-step
+question such a token is now treated as the ask and the givens come from
+`questionHeader`. Single-step questions are excluded from both: there the one
+variable usually holds the whole stem (6.3.CQ1_elite). Verified against all 459
+chapter files — the only changes were TB7's three false warnings disappearing.
 
 - **No unrequested emphasis — and ALL-CAPS counts** (QB editors, 2026-08-05).
   `STANDARDS_LOG.md` bans italics and bolding unless the AC asks for them; the

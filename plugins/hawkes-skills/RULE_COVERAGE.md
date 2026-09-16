@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 75 |
-| **not enforced at all** (manual review only) | **13** |
+| tracked rules | 84 |
+| **not enforced at all** (manual review only) | **22** |
 | enforced as a WARNING only (never blocks) | 29 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
 | not in any authoring doc | 6 |
-| not on the reviewer checklist | 40 |
-| validator checks total | 69 ERROR / 110 WARN |
+| not on the reviewer checklist | 49 |
+| validator checks total | 69 ERROR / 111 WARN |
 | reviewer checklist items | 98 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -33,7 +33,34 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **option-terminal-punctuation** — A CLAUSE-style option takes a terminal period; a short noun phrase does not. Where the options are variable-driven the period goes in the VARIABLE CELLS, and the Solution's closer then quotes the option verbatim so the answer's own period closes the sentence rather than stacking a second one outside the quotes  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **svg-font-size-inline** — PROVISIONAL, not enforced: a font-size PRESENTATION ATTRIBUTE loses to any portal stylesheet rule, which is the likely cause of 2.2.TB1-2 rendering every word of its word cloud at one size. Repaired there by carrying an inline style as well. NOT confirmed on the portal -- confirm TB1-2 before treating the other 41 figures  
+- **svg-font-size-inline** — CONFIRMED 2026-09-16 (2.2.TB7 student-view screenshot; the same portal override reproduced 2.4.TB19 and 2.4.TB21): a font-size PRESENTATION ATTRIBUTE loses to the portal stylesheet, so labels render larger than drawn and collide. Every text node carries an inline style as well, with room left for the label. Whether the portal keeps the inline style is not yet seen on a re-uploaded figure -- fix per question, do not sweep  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **review-note-find-by-content** — A review note's lesson number can be wrong -- three notes filed under 2.2 belonged to 2.4. Find the question by a phrase the note quotes before editing anything  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **ee-static-footer-not-in-variable** — The 'You may want to check your work and try again.' footer is static text in the answer's Error Explanation; a variable cell holds only the 'Remember that' sentence  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **ee-no-pointing-at-other-option** — An Error Explanation says why the chosen option falls short without naming or comparing it to another answer choice  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **hint-question-specific-solution-follows** — The Hint turns the concept into steps for THIS question (actual names, columns, graphs) and the Solution walks the same steps in the same order  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **solution-references-previous-part** — A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **gee-list-numbered-capitalized** — A General Error Explanation list is numbered (<ol>), each point capitalized, under Elite's opener 'It appears you made a mistake in one or more of the following areas:'  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **single-value-variable** — A variable holding a single value is typed into the Expression Builder instead; the variable is deleted  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **acronym-spoken-letters** — Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', 'C O 2' -- including an sr-only half that is itself run together  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **single-letter-variable-column-var** — A variable column whose cells are single letters (wedge labels) is wrapped as <var>@Variable...</var> wherever it is referenced; the var checks cannot see it  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **proofed-question-outranks-doc** — On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill  
@@ -67,7 +94,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
 - **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
-- **ask-repeated** — §1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all  (1 warn checks)
+- **ask-repeated** — §1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all  (2 warn checks)
 - **list-break-spacing** — A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\n<br />\n', with newlines) legitimately follows a list and is not this defect  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (16 warn checks)
 - **no-math-in-table-cell** — NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way  (3 warn checks)
@@ -91,22 +118,31 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
+| `acronym-spoken-letters` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
+| `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
+| `ee-static-footer-not-in-variable` | NONE | 0/0 | — | 1 |
 | `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
+| `gee-list-numbered-capitalized` | NONE | 0/0 | — | 1 |
 | `hawkes-availability-note` | NONE | 0/0 | — | 1 |
+| `hint-question-specific-solution-follows` | NONE | 0/0 | — | 1 |
 | `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
+| `review-note-find-by-content` | NONE | 0/0 | — | 1 |
+| `single-letter-variable-column-var` | NONE | 0/0 | — | 1 |
+| `single-value-variable` | NONE | 0/0 | — | 1 |
+| `solution-references-previous-part` | NONE | 0/0 | — | 1 |
 | `static-question-variables` | NONE | 0/0 | 14e | 1 |
 | `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
 | `answer-choice-count` | WARN | 0/2 | — | 1 |
-| `ask-repeated` | WARN | 0/1 | — | 2 |
+| `ask-repeated` | WARN | 0/2 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
 | `degree-unit` | WARN | 0/1 | — | 1 |

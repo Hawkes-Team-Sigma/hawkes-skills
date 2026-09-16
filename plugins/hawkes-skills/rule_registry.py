@@ -208,11 +208,53 @@ TOPICS = [
      "the sentence rather than stacking a second one outside the quotes",
      ["clause-style option", "terminal period"]),
     ("svg-font-size-inline",
-     "PROVISIONAL, not enforced: a font-size PRESENTATION ATTRIBUTE loses to any portal "
-     "stylesheet rule, which is the likely cause of 2.2.TB1-2 rendering every word of its "
-     "word cloud at one size. Repaired there by carrying an inline style as well. NOT "
-     "confirmed on the portal -- confirm TB1-2 before treating the other 41 figures",
+     "CONFIRMED 2026-09-16 (2.2.TB7 student-view screenshot; the same portal override "
+     "reproduced 2.4.TB19 and 2.4.TB21): a font-size PRESENTATION ATTRIBUTE loses to the "
+     "portal stylesheet, so labels render larger than drawn and collide. Every text node "
+     "carries an inline style as well, with room left for the label. Whether the portal "
+     "keeps the inline style is not yet seen on a re-uploaded figure -- fix per question, "
+     "do not sweep",
      ["presentation attribute", "attribute-only sizing"]),
+    # --- Added 2026-09-16 from the second 2.2 review round (2.2.TB5/TB7/TB9-10,
+    # 2.3.RD1, 2.4.RD1/TB19/TB21). All DOCUMENTED-ONLY: each is a judgment about
+    # prose or about which cell a sentence lives in, and the one mechanical case
+    # (the ask repeated through a variable) extends an existing check instead.
+    ("review-note-find-by-content",
+     "A review note's lesson number can be wrong -- three notes filed under 2.2 belonged to "
+     "2.4. Find the question by a phrase the note quotes before editing anything",
+     ["find the question by its content"]),
+    ("ee-static-footer-not-in-variable",
+     "The 'You may want to check your work and try again.' footer is static text in the "
+     "answer's Error Explanation; a variable cell holds only the 'Remember that' sentence",
+     ["never inside a variable cell"]),
+    ("ee-no-pointing-at-other-option",
+     "An Error Explanation says why the chosen option falls short without naming or "
+     "comparing it to another answer choice",
+     ["never points at another answer choice"]),
+    ("hint-question-specific-solution-follows",
+     "The Hint turns the concept into steps for THIS question (actual names, columns, "
+     "graphs) and the Solution walks the same steps in the same order",
+     ["the solution follows the hint"]),
+    ("solution-references-previous-part",
+     "A Solution that uses a value from an earlier part says so: 'From Part 1, we know "
+     "that ...'",
+     ["from part 1, we know"]),
+    ("gee-list-numbered-capitalized",
+     "A General Error Explanation list is numbered (<ol>), each point capitalized, under "
+     "Elite's opener 'It appears you made a mistake in one or more of the following areas:'",
+     ["numbered points (`<ol>`)"]),
+    ("single-value-variable",
+     "A variable holding a single value is typed into the Expression Builder instead; the "
+     "variable is deleted",
+     ["a variable holding a single value"]),
+    ("acronym-spoken-letters",
+     "Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', "
+     "'C O 2' -- including an sr-only half that is itself run together",
+     ["read one at a time get a spoken twin"]),
+    ("single-letter-variable-column-var",
+     "A variable column whose cells are single letters (wedge labels) is wrapped as "
+     "<var>@Variable...</var> wherever it is referenced; the var checks cannot see it",
+     ["column that holds single letters"]),
     ("proofed-question-outranks-doc",
      "On a question that has already been reviewed the FILE is the standard and these docs "
      "are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is "
