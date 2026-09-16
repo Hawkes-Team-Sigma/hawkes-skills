@@ -15,6 +15,7 @@ sigme-hawkes-skills/
 │       ├── .claude-plugin/
 │       │   └── plugin.json
 │       └── skills/
+│           ├── beg4-widget-simplify/
 │           ├── hawkes-beg-authoring-rules/
 │           ├── hawkes-interactive-html/
 │           ├── hawkes-qb-authoring/
