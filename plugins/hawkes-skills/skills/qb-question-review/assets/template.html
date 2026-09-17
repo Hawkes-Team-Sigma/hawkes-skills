@@ -912,6 +912,31 @@ function resolveText(rawHtml, iterValues, exprMap) {
   return html;
 }
 
+// answerColsNumericFallback: the all-decimal / first-numeric heuristic.
+// Hoisted out of findAnswerCols on 2026-09-17. It used to live inside an arrow
+// function there, and findAnswerColsSets reached it by calling findAnswerCols —
+// which calls findAnswerColsSets. With no stepByStep answers to return early on,
+// the two called each other until the stack blew, and because the whole bake-in
+// runs inside one try/catch the report rendered as "No file loaded" with no
+// visible error. It only fired on a question whose correct answer text is a bare
+// "@Expression[N]" (BEG 4e 7.2.TB31, whose MC choices ARE expressions), which is
+// why it went unseen until then.
+function answerColsNumericFallback(q, iterValues, n) {
+  const colOrder = k => { const m = k.match(/\[([A-Z]{1,2})\]$/); if (!m) return 999; const c = m[1]; return c.length===1 ? c.charCodeAt(0)-65 : 26+(c.charCodeAt(0)-65)*26+(c.charCodeAt(1)-65); };
+  const allKeys = Object.keys(iterValues).filter(k => /\[[A-Z]{1,2}\]$/.test(k));
+  const seen = new Set();
+  const sorted = allKeys.filter(k => { const o=colOrder(k); if(seen.has(o)) return false; seen.add(o); return true; }).sort((a,b)=>colOrder(a)-colOrder(b));
+  let first = [];
+  for (let ki = 0; ki <= sorted.length-n; ki++) {
+    const cands = sorted.slice(ki, ki+n);
+    const allNum = cands.every(k => { const v=String(iterValues[k]||'').replace(/\{,\}/g,'').replace(/[{}]/g,'').trim(); return /^-?[\d,]+(\.\d+)?$/.test(v) && v.length>0 && v.length<20; });
+    if (!allNum) continue;
+    if (cands.every(k => String(iterValues[k]||'').replace(/\{,\}/g,'').includes('.'))) return cands;
+    if (!first.length) first = cands;
+  }
+  return first;
+}
+
 // ── ANSWER COLUMN DETECTION ────────────────────────────────────────────────
 // Finds the N consecutive variable columns that hold the correct answer values.
 // Returns an array of column-key arrays — one per distinct accepted answer form.
@@ -984,30 +1009,16 @@ function findAnswerColsSets(q, iterValues, n) {
     if (result.length) return result;
   }
   
-  // Fallback: single set via original heuristic
-  const single = findAnswerCols(q, iterValues, n);
+  // Fallback: single set via the numeric heuristic. Calls it DIRECTLY — routing
+  // through findAnswerCols here is what caused the mutual recursion (see above).
+  const single = answerColsNumericFallback(q, iterValues, n);
   return single.length ? [single] : [];
 }
 
 // findAnswerCols: returns the first/primary answer column set (for backward compatibility)
 function findAnswerCols(q, iterValues, n) {
   const sets = findAnswerColsSets(q, iterValues, n);
-  return sets.length ? sets[0] : (() => {
-    // All-decimal or first-numeric fallback
-    const colOrder = k => { const m = k.match(/\[([A-Z]{1,2})\]$/); if (!m) return 999; const c = m[1]; return c.length===1 ? c.charCodeAt(0)-65 : 26+(c.charCodeAt(0)-65)*26+(c.charCodeAt(1)-65); };
-    const allKeys = Object.keys(iterValues).filter(k => /\[[A-Z]{1,2}\]$/.test(k));
-    const seen = new Set();
-    const sorted = allKeys.filter(k => { const o=colOrder(k); if(seen.has(o)) return false; seen.add(o); return true; }).sort((a,b)=>colOrder(a)-colOrder(b));
-    let first = [];
-    for (let ki = 0; ki <= sorted.length-n; ki++) {
-      const cands = sorted.slice(ki, ki+n);
-      const allNum = cands.every(k => { const v=String(iterValues[k]||'').replace(/\{,\}/g,'').replace(/[{}]/g,'').trim(); return /^-?[\d,]+(\.\d+)?$/.test(v) && v.length>0 && v.length<20; });
-      if (!allNum) continue;
-      if (cands.every(k => String(iterValues[k]||'').replace(/\{,\}/g,'').includes('.'))) return cands;
-      if (!first.length) first = cands;
-    }
-    return first;
-  })();
+  return sets.length ? sets[0] : answerColsNumericFallback(q, iterValues, n);
 }
 // ──────────────────────────────────────────────────────────────────────────
 
