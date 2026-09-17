@@ -110,6 +110,33 @@ writing a card so the method (and any `1 −` step) matches what each tool actua
 - **SPSS / JMP / Hawkes** — CDF.NORMAL / Normal Distribution / the Normal tool; left
   directly, right via `1 −`, between via the difference.
 
+### Minitab is the WEB app, and Rguroo starts at the toolbox (2026-09-17)
+
+Two routes that the cards used to get wrong, found by checking chapters 6 and 7
+against the Other Technologies panels and the Function Finder:
+
+- **Minitab web, not desktop.** The card goes `Calc > Probability Distributions >
+  Cumulative Distribution Function` (or `Inverse Cumulative Distribution
+  Function`), then **Form of input: A single value** and **Value**. The desktop
+  dialog &mdash; `Calc > Probability Distributions > Normal`, *Cumulative
+  probability*, *Input constant* &mdash; is a different app and does not belong in a
+  BEG4 card. Chapter 7 shipped five cards on the desktop route before this was
+  caught.
+- **The Value goes in with Form of input.** The dialog reads Form of input, Value,
+  Distribution, Mean, Standard deviation, so the steps go down it in that order.
+  Setting the distribution first and typing the Value afterwards is not how the
+  box reads. The only exception is a between-area, whose two runs take different
+  values &mdash; there the Value stays in its own step.
+- **Rguroo names the way in and the radio.** `Probability-Simulation` toolbox, then
+  `Probability > Probability Calculator > Continuous`; then **Values &rArr;
+  Probability** (or **Probability &rArr; Values** for an inverse) before the
+  distribution and the region. "Open Probability Calculator then Continuous then
+  Normal" is where you arrive, not how you get there, and the forward cards used
+  to leave the radio unmentioned though the inverse cards named theirs.
+
+Still on the desktop route, for whenever chapter 5 gets the same pass: the
+binomial and Poisson entries in `scripts/method_blocks.py`.
+
 ## Building the widget
 
 `scripts/steps_cards.py`:

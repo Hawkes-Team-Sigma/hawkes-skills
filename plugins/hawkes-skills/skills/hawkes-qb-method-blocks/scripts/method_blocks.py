@@ -256,10 +256,14 @@ TAB_OPS = {
       ("r",  "R &middot; console",        "#276DC3", "qnorm",       "({a})"),
     ],
     "menus": [
-      ("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Normal&hellip;"],
-       "Choose <b>Inverse cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; enter the left area {a} as the <b>Input constant</b>."),
-      ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Continuous", "Normal (inverse)"],
-       "Set Mean <b>0</b>, SD <b>1</b>; enter the left area {a}."),
+      ("mt", "Minitab &middot; menu", "#4b2e83",
+       ["Calc", "Probability Distributions", "Inverse Cumulative Distribution Function&hellip;"],
+       "Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {a}&mdash;the area to "
+       "the left; set <b>Distribution</b> to <b>Normal</b>, Mean <b>0</b>, Standard deviation <b>1</b>."),
+      ("rg", "Rguroo &middot; menu", "#6f42c1",
+       ["Probability-Simulation", "Probability", "Probability Calculator", "Continuous"],
+       "Select <b>Probability &rArr; Values</b> and <b>Normal</b>; set Mean <b>0</b>, SD <b>1</b>, choose "
+       "<b>Lower Tail</b> and type the left area {a}."),
       ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
        'Use <span style="font-family:Consolas,monospace;">IDF.NORMAL({a}, 0, 1)</span>.'),
       ("jmp", "JMP &middot; formula", "#e36c0a", ["Cols", "New Formula Column", "Normal Quantile"],
@@ -278,10 +282,15 @@ TAB_OPS = {
       ("r",  "R &middot; console",        "#276DC3", "pnorm",        "({z})"),
     ],
     "menus": [
-      ("mt", "Minitab &middot; menu", "#4b2e83", ["Calc", "Probability Distributions", "Normal&hellip;"],
-       "Choose <b>Cumulative probability</b>, Mean <b>0</b>, SD <b>1</b>; enter the bound as the <b>Input constant</b> (for a between-area, subtract two cumulative results)."),
-      ("rg", "Rguroo &middot; menu", "#6f42c1", ["Probability Calculator", "Continuous", "Normal"],
-       "Set Mean <b>0</b>, SD <b>1</b>; read the left area at the bound(s)."),
+      ("mt", "Minitab &middot; menu", "#4b2e83",
+       ["Calc", "Probability Distributions", "Cumulative Distribution Function&hellip;"],
+       "Set <b>Form of input</b> to <b>A single value</b> and enter the bound as the <b>Value</b>; set "
+       "<b>Distribution</b> to <b>Normal</b>, Mean <b>0</b>, Standard deviation <b>1</b> (for a "
+       "between-area, run it twice and subtract the two cumulative results)."),
+      ("rg", "Rguroo &middot; menu", "#6f42c1",
+       ["Probability-Simulation", "Probability", "Probability Calculator", "Continuous"],
+       "Select <b>Values &rArr; Probability</b> and <b>Normal</b>; set Mean <b>0</b>, SD <b>1</b>, then "
+       "choose the region and type the bound(s)."),
       ("sp", "SPSS &middot; Compute", "#1f5fa6", ["Transform", "Compute Variable&hellip;"],
        'Use <span style="font-family:Consolas,monospace;">CDF.NORMAL(z, 0, 1)</span>.'),
       ("jmp", "JMP &middot; formula", "#e36c0a", ["Cols", "New Formula Column", "Normal Distribution"],
