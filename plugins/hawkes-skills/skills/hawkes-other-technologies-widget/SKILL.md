@@ -73,6 +73,30 @@ screenshot** — every other tool is instructions only.
 Sibling skill: `hawkes-interactive-html` (general learn-screen interactives + QR). Use
 THIS skill specifically for the Other-Technologies tab picker.
 
+## Auditing a finished chapter — read the checklist
+
+A chapter that is BUILT is not a chapter that is CHECKED. Before sign-off, work
+through `references/CHAPTER_AUDIT_CHECKLIST.md`. It is the procedure that came out
+of the Chapter 6 / Chapter 7 final audit, and every check in it caught something
+real in those two chapters — 30 Excel panels describing a route their screenshots
+never showed, a Desmos recording carrying a standard deviation the steps never
+asked for, a JMP script that had been failing silently since August, and an SPSS
+driver reading its expression from a file nobody had edited.
+
+Two things from it are worth repeating here because they decide most arguments:
+
+**The screenshot is the source of truth, digits included.** Steps and answers
+describe the picture beside them. When they disagree, which one changes is an
+editorial call.
+
+**Check a claim against the artefact that can prove it.** A capture proves what is
+on screen; vendor documentation proves what the vendor says. Neither proves the
+other. Every wrong conclusion this corpus has recorded came from confusing the two.
+
+Order: verify the examples first, then one tool at a time across the chapter.
+Auditing example-by-example finds the same defect thirty times and calls it thirty
+findings.
+
 ## Tools
 
 Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
