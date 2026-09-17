@@ -58,9 +58,16 @@ STEP = {
          "Press <b>ENTER</b>: the right-tail area is " + _g("{ans}") + "."],
   "xl": ["Type <code style=\"%s\">%s{xlargs}</code> and press <b>Enter</b>&mdash;this returns {phi}, the area to the <b>left</b>." % (C, a11y.say_dotted("=NORM.S.DIST")),
          "The question asks for the right tail, so subtract from {one}: {sub}."],
-  "ds": ["On an empty expression line, type <code style=\"%s\">{dnorm}</code>." % C,
-         "Click <b>Cumulative Probability</b>, set <b>Region: Right</b>, and enter the bound {z}&mdash;the shaded area is %s." % _g("{ans}"),
-         "Shortcut: <code style=\"%s\">{dnorm}%s{dargs}</code>; the result is %s." % (C, a11y.say_dotted(".cdf"), _g("{ans}"))],
+  # THE BUILDER IS THE METHOD, SUMMARIZED (2026-09-17). The card opened by
+  # typing the expression while the Other Technologies panel and the Function
+  # Finder card both build the distribution. Both routes work -- checked in
+  # Desmos -- but one operation taught two ways across three surfaces is the
+  # drift the sync exists to stop. OT's six steps fold into four here, and the
+  # typed form stays last, which is where OT and the Finder put it.
+  "ds": ["Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.",
+         "Choose <b>Normal distribution</b>, fill in the mean and stdev, and click <b>Create Distribution</b>.",
+         "Expand <b>Cumulative Probability</b>, click the <b>Right</b> region, and enter the bound {z}: %s." % _g("{ans}"),
+         "To type it instead: <code style=\"%s\">{dnorm}%s{dargs}</code>." % (C, a11y.say_dotted(".cdf"))],
   "r":  ["Type <code style=\"%s\">{rcmd}</code> and press <b>Enter</b>: %s." % (C, _g("{ans}"))],
   "mt": ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.",
          "Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {z}.",
@@ -83,9 +90,10 @@ STEP = {
          "Enter lower = {ninf} (for negative infinity), upper = {z}, mean = {mu}, SD = {sd}.",
          "Press <b>ENTER</b>: the left-tail area is %s." % _g("{ans}")],
   "xl": ["Type <code style=\"%s\">%s{xlargs}</code> and press <b>Enter</b>&mdash;the area to the <b>left</b> is %s." % (C, a11y.say_dotted("=NORM.S.DIST"), _g("{ans}"))],
-  "ds": ["On an empty expression line, type <code style=\"%s\">{dnorm}</code>." % C,
-         "Click <b>Cumulative Probability</b>, set <b>Region: Left</b>, and enter the bound {z}: %s." % _g("{ans}"),
-         "Shortcut: <code style=\"%s\">{dnorm}%s{dargs}</code>; the result is %s." % (C, a11y.say_dotted(".cdf"), _g("{ans}"))],
+  "ds": ["Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.",
+         "Choose <b>Normal distribution</b>, fill in the mean and stdev, and click <b>Create Distribution</b>.",
+         "Expand <b>Cumulative Probability</b>, click the <b>Left</b> region, and enter the bound {z}: %s." % _g("{ans}"),
+         "To type it instead: <code style=\"%s\">{dnorm}%s{dargs}</code>." % (C, a11y.say_dotted(".cdf"))],
   "r":  ["Type <code style=\"%s\">{rcmd}</code> and press <b>Enter</b>: %s." % (C, _g("{ans}"))],
   "mt": ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.",
          "Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {z}.",
@@ -161,9 +169,10 @@ STEP['between'] = {
  'xl': ['Type <code style="%s">%s{xlargs2}</code>&mdash;this returns {phi2}, the area left of the upper z.' % (C, a11y.say_dotted('=NORM.S.DIST')),
         'Type <code style="%s">%s{xlargs1}</code>&mdash;this returns {phi1}, the area left of the lower z.' % (C, a11y.say_dotted('=NORM.S.DIST')),
         'Subtract: {sub2}.'],
- 'ds': ['On an expression line, type <code style="%s">{dnorm}</code>.' % C,
-        'Click <b>Cumulative Probability</b>, set <b>Region: Inner</b>, and enter bounds {z1} and {z2}: ' + _g('{ans}') + '.',
-        'Shortcut: <code style="%s">{dnorm}%s{dargs}</code>; the result is %s.' % (C, a11y.say_dotted('.cdf'), _g('{ans}'))],
+ 'ds': ['Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.',
+        'Choose <b>Normal distribution</b>, fill in the mean and stdev, and click <b>Create Distribution</b>.',
+        'Expand <b>Cumulative Probability</b>, click the <b>Inner</b> region, and enter bounds {z1} and {z2}: ' + _g('{ans}') + '.',
+        'To type it instead: <code style="%s">{dnorm}%s{dargs}</code>.' % (C, a11y.say_dotted('.cdf'))],
  'r':  ['Type <code style="%s">{rcmd}</code> and press <b>Enter</b>: ' % C + _g('{ans}') + '.'],
  'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.',
         'Set <b>Form of input</b> to <b>A single value</b>; set <b>Distribution</b> to <b>Normal</b>, Mean {mu}, Standard deviation {sd}.',
@@ -225,9 +234,11 @@ STEP['invnorm'] = {
  'xl': ["In a cell, type <code style=\"%s\">%s{args}</code> and press <b>Enter</b>."
         % (C, a11y.say_dotted("=NORM.S.INV")),
         "The <var>z</var>-score with area {area} to its left is " + _g("{ans}") + "."],
- 'ds': ["On an empty expression line, type <code style=\"%s\">{dnorm}%s{args}</code>."
-        % (C, a11y.say_dotted(".inversecdf")),
-        "Read the value: " + _g("{ans}") + "."],
+ 'ds': ["Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.",
+        "Choose <b>Normal distribution</b>, fill in the mean and stdev, and click <b>Create Distribution</b>.",
+        "Expand <b>Cumulative Probability</b>, click the <b>Left</b> region, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and type the area {area}.",
+        "Read the bound: %s. To type it instead: <code style=\"%s\">{dnorm}%s{args}</code>."
+        % (_g("{ans}"), C, a11y.say_dotted(".inversecdf"))],
  'r':  ["Type <code style=\"%s\">{rcmd}</code> and press <b>Enter</b>: %s." % (C, _g("{ans}"))],
  'mt': ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Inverse Cumulative Distribution Function</b>.",
         "Set Form of input to <b>A single value</b> and enter the Value {area}&mdash;the area to the left.",
