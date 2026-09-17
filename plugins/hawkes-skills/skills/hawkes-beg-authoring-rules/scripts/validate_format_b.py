@@ -662,7 +662,14 @@ def check_tutor_standard(data, errors, warnings):
             check_header_field(f"steps[{si}].{f}", step.get(f), sv)
 
         # explainError = GEE. Shape depends on the step's answer type.
-        if step.get("answerType") == "multipleChoice":
+        # A select-all (Checkbox) step with no per-answer EEs is the exception:
+        # the student can pick any mix of choices, so the General Error
+        # Explanation IS what they see and carries a full body (Elite,
+        # 2.4.TB27, 2026-09-17).
+        _ans = step.get("answers") or []
+        _select_all_gee = (sum(1 for a in _ans if a.get("isCorrect")) > 1 and
+                           not any((a.get("explainError") or "").strip() for a in _ans))
+        if step.get("answerType") == "multipleChoice" and not _select_all_gee:
             check_gee_filler(f"steps[{si}].explainError",
                              step.get("explainError"), sv)
         else:

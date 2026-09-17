@@ -293,6 +293,15 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   > header and nothing says why. This was shipped once across lesson 6.5 and
   > had to be reverted.
 
+  **Exception — a select-all (Checkbox) step** (Elite, 2.4.TB27, 2026-09-17).
+  With several correct choices the student can submit any mix, so per-answer
+  EEs are not written at all. The step carries **one General Error
+  Explanation** addressing the common mistakes across the incorrect choices
+  (Elite's list form: "It appears you made a mistake in one or more of the
+  following areas:" + `<ol>`), and every answer's `explainError` is empty.
+  The Solution then takes each choice in turn, says why it is or is not
+  relevant, and concludes with the correct choices.
+
   A **free-response** GEE is the real EE — full header *and* a full body
   addressing the misconceptions. `validate_format_b.py` enforces both shapes
   off the step's `answerType` (and per sub-step for SBS).
