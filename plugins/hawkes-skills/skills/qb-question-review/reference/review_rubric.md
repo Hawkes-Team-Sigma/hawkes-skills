@@ -1102,10 +1102,13 @@ Group E — Hint vs Step-by-Step
 ## ROLE 2 — `qb_all` · QB / Platform / Technical  (19 items, idx 0–18)
 
 Group A — Answer Setup
-- 0  MC: exactly one answer marked correct (100%).
+- 0  MC: exactly one answer marked correct (100%) — except a select-all step
+     ("Select all that apply", Checkbox), where every correct choice is 100%.
 - 1  MC: all wrong choices are plausible distractors.
 - 2  MC: no answer choices blank or duplicated.
-- 3  MC: each wrong choice has a per-answer EE.
+- 3  MC: each wrong choice has a per-answer EE — except a select-all step, which has
+     NO per-answer EEs and one General Error Explanation with a full body covering the
+     common mistakes across the incorrect choices (Elite, 2.4.TB27, 2026-09-17).
 - 4  FR: ≥1 100%-credit answer; others 0% with per-answer EE. Several at 100% is the
      multi-technology tolerance pattern. Credit is 0% or 100%, never partial.
 

@@ -672,6 +672,19 @@ def check_tutor_standard(data, errors, warnings):
         if step.get("answerType") == "multipleChoice" and not _select_all_gee:
             check_gee_filler(f"steps[{si}].explainError",
                              step.get("explainError"), sv)
+        if (step.get("answerType") == "multipleChoice"
+                and sum(1 for a in _ans if a.get("isCorrect")) > 1):
+            if any((a.get("explainError") or "").strip() for a in _ans):
+                warnings.append(f"steps[{si}]: a select-all step uses ONE General "
+                                f"Error Explanation -- leave every per-answer EE "
+                                f"empty (EE_GEE_SBS_RULES, Elite 2.4.TB27)")
+            _g = DIVIDER.split(step.get("explainError") or "", 1)
+            _gb = re.sub(r"<[^>]+>", "", _g[1] if len(_g) > 1 else "").strip()
+            if len(_gb) < 120:
+                warnings.append(f"steps[{si}].explainError: a select-all step's "
+                                f"General Error Explanation needs a full body "
+                                f"listing the common mistakes, not the "
+                                f"one-sentence safety net")
         else:
             check_header_field(f"steps[{si}].explainError",
                                step.get("explainError"), sv)

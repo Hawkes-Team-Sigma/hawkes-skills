@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 84 |
+| tracked rules | 85 |
 | **not enforced at all** (manual review only) | **22** |
-| enforced as a WARNING only (never blocks) | 29 |
+| enforced as a WARNING only (never blocks) | 30 |
 | ADVISORY only — a NOTE, deliberately not enforced | 1 |
 | not in any authoring doc | 6 |
 | not on the reviewer checklist | 49 |
-| validator checks total | 69 ERROR / 111 WARN |
+| validator checks total | 69 ERROR / 113 WARN |
 | reviewer checklist items | 98 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -86,6 +86,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 - **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
 - **dash-spacing-closed-up** — An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label is exempt. Note the prose variable columns: _iter_text_fields yields only the cells carrying a table, an SVG or a highlight style, so a check that relies on it is blind to exactly the columns most of the debt lives in  (1 warn checks)
+- **select-all-one-gee** — A select-all (Checkbox) MC step has NO per-answer EEs; one General Error Explanation with a full body addresses the common mistakes across the incorrect choices, and the Solution takes each choice in turn before concluding  (2 warn checks)
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
 - **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
@@ -157,6 +158,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/1 | 12b | 5 |
+| `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
 | `solution-full-stop` | WARN | 0/1 | 14d | 1 |

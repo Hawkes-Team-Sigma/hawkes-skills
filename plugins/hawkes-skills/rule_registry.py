@@ -239,6 +239,12 @@ TOPICS = [
      "A Solution that uses a value from an earlier part says so: 'From Part 1, we know "
      "that ...'",
      ["from part 1, we know"]),
+    # Added 2026-09-17 from the 2.4.TB27 review (Elite).
+    ("select-all-one-gee",
+     "A select-all (Checkbox) MC step has NO per-answer EEs; one General Error Explanation "
+     "with a full body addresses the common mistakes across the incorrect choices, and the "
+     "Solution takes each choice in turn before concluding",
+     ["select-all step"]),
     ("gee-list-numbered-capitalized",
      "A General Error Explanation list is numbered (<ol>), each point capitalized, under "
      "Elite's opener 'It appears you made a mistake in one or more of the following areas:'",

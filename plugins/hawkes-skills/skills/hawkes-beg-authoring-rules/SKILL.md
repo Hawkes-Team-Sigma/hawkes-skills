@@ -300,7 +300,8 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   (Elite's list form: "It appears you made a mistake in one or more of the
   following areas:" + `<ol>`), and every answer's `explainError` is empty.
   The Solution then takes each choice in turn, says why it is or is not
-  relevant, and concludes with the correct choices.
+  relevant, and concludes with the correct choices. Full rule and the GEE
+  shape: `hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md`, "Select-all step".
 
   A **free-response** GEE is the real EE — full header *and* a full body
   addressing the misconceptions. `validate_format_b.py` enforces both shapes

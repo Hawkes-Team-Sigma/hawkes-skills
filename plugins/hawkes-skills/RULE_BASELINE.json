@@ -46,6 +46,7 @@
  "review-note-find-by-content": "NONE",
  "rstyle-fn-split": "WARN",
  "runtogether-names": "WARN",
+ "select-all-one-gee": "WARN",
  "sep-para": "ERROR",
  "shading-clause-once": "WARN",
  "show-prev-step": "WARN",

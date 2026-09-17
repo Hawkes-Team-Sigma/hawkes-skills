@@ -59,6 +59,47 @@ incorrect. Review your work and try again.
 > other tutor field, and warns only if the BODY runs long. A free-response GEE
 > keeps both the header and a full body. Same per SBS sub-step.
 
+### Select-all step (Checkbox) — ONE General Error Explanation, no per-answer EEs
+### (Elite, 2.4.TB27, 2026-09-17)
+
+A multiple-choice step with **more than one correct answer** ("Select all that
+apply", saved as `Mode: Checkbox`) is the exception to the safety-net GEE above.
+The student can submit any mix of choices, so no single per-answer EE fits what
+they chose.
+
+- **No per-answer EEs.** Every answer's `explainError` is `""` — correct and
+  incorrect alike.
+- **The GEE carries the explanation.** Normal header (restatement,
+  `<br />&nbsp;`, divider), then a full body that addresses the common mistakes
+  **across** the incorrect choices, so it helps whichever wrong answer was picked.
+  Use Elite's list form:
+
+```
+You were asked to …<full statement><br />&nbsp;<SEP>The answer you submitted is
+incorrect.<br /><br />It appears you made a mistake in one or more of the
+following areas:<br />
+&nbsp;
+<ol>
+	<li>Selecting a metric that is interesting but does not drive the decision;</li>
+	<li>Leaving out a metric that acts as a warning signal for the goal;</li>
+	<li>Stopping after one useful metric instead of checking each choice.</li>
+</ol>
+<br />
+You may want to check your work and try again.
+```
+
+- **The Solution takes each choice in turn**, the way the Hint does: a list of
+  every answer choice, each quoted and paired with why it is or is not relevant,
+  then the conclusion naming the correct choices.
+- Distractor-specific wording that used to sit in per-answer EEs moves into the
+  Solution's list (one reason per choice), not into the GEE.
+- The writer cannot set Checkbox mode; flip the step to Checkbox in the QB editor
+  before pasting (see `hawkes-qb-authoring` SKILL.md, "Only one answer can be
+  marked correct in Radio mode").
+
+`validate_format_b.py` warns on a select-all step that still carries per-answer
+EEs, or whose GEE body is only the one-sentence safety net.
+
 ---
 
 ## Free Response questions (top-level, not SBS)
