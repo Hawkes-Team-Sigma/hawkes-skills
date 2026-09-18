@@ -121,6 +121,7 @@ memory.
 
 | The example is about | Condition | Stated in |
 |---|---|---|
+| the normal approximation to the binomial (6.5) | np >= 10 and n(1 - p) >= 10 | 6.5.CQ1a, 6.5.CQ1b |
 | a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 | 7.1.CQ3, 10.2.CQ1-CQ3 |
 | a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | 7.3.CQ1 |
 | a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
@@ -129,7 +130,17 @@ memory.
 | chi-square test for association (10.7) | the same three requirements as 10.6 | the book's 10.7 Requirements box |
 
 A section not in this table has its own condition. Find it in that section's CQ items or
-the book before building, and add the row.
+the book before building, and add the row. Two that are NOT yet sourced: 9.4, comparing
+two proportions, states no threshold anywhere in the repo -- every other np condition in
+BEG4 is 10, but that is an inference, not the book. And the small-sample mean examples
+depend on a normal population stated in the stem.
+
+**The numeric condition is never the whole Requirements box.** Every section lists more:
+the sample data are randomly selected; for chi-square, calculations use frequency counts
+and not percentages; for 6.5, a fixed number of identical independent trials with only two
+outcomes (6.5.CQ1a). Those live in the example's STEM, not in a technology panel, so a
+panel's silence about them is not evidence either way -- read the stem. The numeric one is
+simply the only one arithmetic can settle.
 
 **Chi-square is one rule across both tests**, and it is the condition most often supplied
 from memory or from the wrong book. It is about EXPECTED frequencies, never the observed
