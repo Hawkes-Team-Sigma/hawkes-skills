@@ -23,59 +23,77 @@ description: >
 
 # Hawkes QB Method Blocks — table / technology / both
 
-## A two-tail region has TWO methods, and the bounds decide which (BINDING, 2026-09-18)
+## A two-tail region: the BOOK names the method, example by example (BINDING, 2026-09-18)
 
-Chapters 6 and 7 both ask for the area in two tails. The book does not compute it as the
-complement of the middle. It uses one of two routes, and which one depends on whether the
-bounds sit the same distance from the mean.
+Chapters 6 and 7 both ask for the area in two tails. There is more than one correct way to
+get it, the book picks one per example and says which, and **that choice is read off the
+example, never derived from the numbers.**
 
-**First: does the tool give both tails by itself?** Four do, and they need no arithmetic at
-all -- pick the region and read the area:
+**First: does the tool give both tails by itself?** Three do, and they need no arithmetic --
+pick the region and read the area. The method question below does not apply to them at all:
 
 | Tool | The control | Evidence |
 |---|---|---|
 | Desmos | **Outer** region in the Cumulative Probability builder | captured |
 | Rguroo | **Outside** in the Probability Calculator | captured |
 | JMP, Distribution Calculator | **X <= q1 OR X > q2** under Probability Options | captured |
-| Hawkes tool | "the region in the two tails" | **steps only -- the Hawkes tool has never been captured, so this one is a claim, not a verified control** |
+| Hawkes tool | "the region in the two tails" | **steps only -- the Hawkes tool has never been captured, so this is a claim, not a verified control** |
 
-Everything else computes cumulative areas only -- Excel (`NORM.DIST`, `NORM.S.DIST`), R
-(`pnorm`), Minitab's Cumulative Distribution Function, SPSS's `CDF.NORMAL`, JMP's formula
-column, and the TI's `normalcdf`. Those follow the book:
+Every other tool computes cumulative areas only -- Excel, R, Minitab, SPSS, JMP's formula
+column, the TI -- and uses whichever method the example uses:
 
-**Symmetric bounds -- one tail, doubled.** When the two bounds are the same distance from
-the mean, the tails are equal, so find the LEFT tail and multiply by two. This is the
-book's own route: it computes the left area and doubles it, and the TI step is written
-`2*normalcdf(-1E99, <lower>, mu, sigma)`.
+**Double the tail.** `2 * P(X <= lower)`. Available only when the two bounds are the same
+distance from the mean, because only then are the tails equal.
 
-**Asymmetric bounds -- each tail, added.** When the distances differ, the tails differ and
-doubling is simply wrong. Find each one and add: `P(X <= lower) + (1 - P(X <= upper))`.
+**Subtract the middle from one.** `1 - (P(X <= upper) - P(X <= lower))`. Always available.
+`P(X <= lower) + (1 - P(X <= upper))` is the same quantity written as a sum, which is what
+Minitab, SPSS and JMP's formula column say today.
 
-**Check symmetry from the numbers, never by eye.** Chapter 6's 6.3.3b and 6.3.3c are
-adjacent parts of ONE book example and they are different cases -- 97 and 100 about a mean
-of 98.6 are 1.6 and 1.4 apart, while 97.6 and 99.6 are 1.0 and 1.0. A reader skimming would
-treat them the same and be wrong on one of them.
+**Symmetric bounds do NOT mean "double".** When the bounds are symmetric BOTH methods are
+open and the book chooses. 6.2.10d says so outright -- "we actually have two methods to
+choose from ... we will use the second method here" -- and then enters
+`1-normalcdf(-2.5, 2.5)`. 7.3.4, equally symmetric, doubles instead. A rule inferred from
+symmetry gets one of those two wrong, which is how this section was first written on
+2026-09-18 and corrected the same day.
 
-The five two-tail examples in these chapters, checked 2026-09-18:
+**Asymmetric bounds are the one place the numbers decide anything:** doubling is unavailable,
+so the method is the subtraction. Check the distances from the numbers, never by eye --
+6.3.3b and 6.3.3c are adjacent parts of ONE book example and differ, 97 and 100 about 98.6
+being 1.6 and 1.4 apart while 97.6 and 99.6 are 1.0 and 1.0.
 
-| Example | Centre | Bounds | Gaps | Method |
-|---|---|---|---|---|
-| 6.2.10d | 0 | -2.5, 2.5 | 2.5, 2.5 | double one tail |
-| 6.3.3b | 98.6 | 97, 100 | 1.6, 1.4 | **add each tail** |
-| 6.3.3c | 98.6 | 97.6, 99.6 | 1.0, 1.0 | double one tail |
-| 7.2.4 | 1.625 | 1.621, 1.629 | 0.004, 0.004 | double one tail |
-| 7.3.4 | 0.083 | 0.063, 0.103 | 0.02, 0.02 | double one tail |
+The five two-tail examples in these chapters:
 
-**The complement of the middle is not one of the two methods.** `1 - (P(upper) - P(lower))`
-is algebraically correct and reaches the same number, but it is not what the book teaches
-and it hides which case the example is. As of 2026-09-18 every Excel, R and JMP-formula
-panel in these five examples still uses it; Minitab and SPSS already say "Add the tails:
-P(lower) + (1 - P(upper))", which IS the asymmetric method and is right for 6.3.3b but
-should double for the other four.
+| Example | Centre | Bounds | Gaps | Symmetric | Book's method | Panels |
+|---|---|---|---|---|---|---|
+| 6.2.10d | 0 | -2.5, 2.5 | 2.5, 2.5 | yes | **subtract the middle** (stated in the TI passage) | already match -- leave alone |
+| 6.3.3b | 98.6 | 97, 100 | 1.6, 1.4 | no | subtraction is the only option | already match |
+| 6.3.3c | 98.6 | 97.6, 99.6 | 1.0, 1.0 | yes | **not yet read from the book** | unchanged pending that |
+| 7.2.4 | 1.625 | 1.621, 1.629 | 0.004, 0.004 | yes | **not yet read from the book** | unchanged pending that |
+| 7.3.4 | 0.083 | 0.063, 0.103 | 0.02, 0.02 | yes | **double the lower tail** (the book's solution doubles) | CHANGED 2026-09-18 to match |
 
-**The answer does not change either way**, so this is a steps-and-screenshots change, never
-an answer change. On 7.3.4 the two routes agree to twelve decimal places, and every panel's
-displayed Result value is identical under both.
+**The panel uses the method the book's solution uses for that example.** Author's decision,
+2026-09-18. The panel exists to carry out the procedure the example just did, so when the
+book doubles, the panel doubles; when it subtracts, the panel subtracts. The two examples
+reading differently is the BOOK's difference, not an inconsistency the panels should smooth
+over -- a student has the text open beside the widget.
+
+This is also why no panel carries an "or you could double it instead" sentence. Matching the
+example means there is no second route to explain, which keeps the house rule that panels
+never compare methods (see the panel-prose section).
+
+**Mechanically** it is one flag per example -- `dbl=True` on the chapter builder's `EX`
+entry, read by `is_double()`. Only the five tools that compute the area arithmetically
+branch on it: Excel, R, Minitab, SPSS and JMP's formula column. Desmos, Rguroo, JMP's
+calculator and the Hawkes tool pick a two-tails region and never see it. The capture specs
+branch on the same flag, or the screenshots would show a procedure the steps do not describe.
+
+**When an example doubles, Minitab and SPSS enter ONE bound, not two**, and their captures
+then show a single cumulative area which the step doubles. Their Result values do not move:
+the doubled displayed value equals what the subtraction displayed, to the digit.
+
+**The answer is the same under either method**, so this is never an answer change. On 7.3.4
+the two routes agree to twelve decimal places and every panel's displayed Result value is
+identical under both.
 
 
 Use this WITH `hawkes-qb-authoring` and `hawkes-beg-authoring-rules`. It owns one
