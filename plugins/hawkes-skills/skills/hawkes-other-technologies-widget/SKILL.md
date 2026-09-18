@@ -190,6 +190,60 @@ clears 10 at n = 121." Not "the sample looks small".
 **This is not a panel's business.** A technology panel gives the steps for that tool and
 says nothing about conditions. The check happens to the EXAMPLE, before the panels exist.
 
+## A two-tail region has TWO methods, and the bounds decide which (BINDING, 2026-09-18)
+
+Chapters 6 and 7 both ask for the area in two tails. The book does not compute it as the
+complement of the middle. It uses one of two routes, and which one depends on whether the
+bounds sit the same distance from the mean.
+
+**First: does the tool give both tails by itself?** Four do, and they need no arithmetic at
+all -- pick the region and read the area:
+
+| Tool | The control | Evidence |
+|---|---|---|
+| Desmos | **Outer** region in the Cumulative Probability builder | captured |
+| Rguroo | **Outside** in the Probability Calculator | captured |
+| JMP, Distribution Calculator | **X <= q1 OR X > q2** under Probability Options | captured |
+| Hawkes tool | "the region in the two tails" | **steps only -- the Hawkes tool has never been captured, so this one is a claim, not a verified control** |
+
+Everything else computes cumulative areas only -- Excel (`NORM.DIST`, `NORM.S.DIST`), R
+(`pnorm`), Minitab's Cumulative Distribution Function, SPSS's `CDF.NORMAL`, JMP's formula
+column, and the TI's `normalcdf`. Those follow the book:
+
+**Symmetric bounds -- one tail, doubled.** When the two bounds are the same distance from
+the mean, the tails are equal, so find the LEFT tail and multiply by two. This is the
+book's own route: it computes the left area and doubles it, and the TI step is written
+`2*normalcdf(-1E99, <lower>, mu, sigma)`.
+
+**Asymmetric bounds -- each tail, added.** When the distances differ, the tails differ and
+doubling is simply wrong. Find each one and add: `P(X <= lower) + (1 - P(X <= upper))`.
+
+**Check symmetry from the numbers, never by eye.** Chapter 6's 6.3.3b and 6.3.3c are
+adjacent parts of ONE book example and they are different cases -- 97 and 100 about a mean
+of 98.6 are 1.6 and 1.4 apart, while 97.6 and 99.6 are 1.0 and 1.0. A reader skimming would
+treat them the same and be wrong on one of them.
+
+The five two-tail examples in these chapters, checked 2026-09-18:
+
+| Example | Centre | Bounds | Gaps | Method |
+|---|---|---|---|---|
+| 6.2.10d | 0 | -2.5, 2.5 | 2.5, 2.5 | double one tail |
+| 6.3.3b | 98.6 | 97, 100 | 1.6, 1.4 | **add each tail** |
+| 6.3.3c | 98.6 | 97.6, 99.6 | 1.0, 1.0 | double one tail |
+| 7.2.4 | 1.625 | 1.621, 1.629 | 0.004, 0.004 | double one tail |
+| 7.3.4 | 0.083 | 0.063, 0.103 | 0.02, 0.02 | double one tail |
+
+**The complement of the middle is not one of the two methods.** `1 - (P(upper) - P(lower))`
+is algebraically correct and reaches the same number, but it is not what the book teaches
+and it hides which case the example is. As of 2026-09-18 every Excel, R and JMP-formula
+panel in these five examples still uses it; Minitab and SPSS already say "Add the tails:
+P(lower) + (1 - P(upper))", which IS the asymmetric method and is right for 6.3.3b but
+should double for the other four.
+
+**The answer does not change either way**, so this is a steps-and-screenshots change, never
+an answer change. On 7.3.4 the two routes agree to twelve decimal places, and every panel's
+displayed Result value is identical under both.
+
 ## Tools
 
 Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
