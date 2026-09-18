@@ -108,9 +108,18 @@ def check(path):
         # bare numbers only; add %, =, ( ) in the expression value." The Builder
         # then references it as \variable[VAR][COL]. Only numbers baked into
         # PROSE are the defect (a whole-cell number is not).
-        if lbl.startswith("var ") and re.fullmatch(r'\s*-?\d+(?:[.,]\d+)?\s*', t or ''):
+        # The house writes a thousands separator as {,} so that LaTeX sets it
+        # without a spurious thin space -- "10{,}000", "7{,}307{,}872{,}110".
+        # The braces used to defeat both tests below: the whole-cell exemption
+        # did not match, and the prose scan then split the cell into "10" and
+        # "000" and reported two bare numerals. 708 phantom findings across six
+        # files, which is how a real one gets lost. Normalise first, and allow
+        # a number to carry several groups. 2026-09-18.
+        cell = (t or '').replace('{,}', ',')
+        if lbl.startswith("var ") and re.fullmatch(
+                r'\s*-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*', cell):
             continue
-        txt = re.sub(r'<small>.*?</small>', ' ', t or '', flags=re.S | re.I)   # source citations exempt
+        txt = re.sub(r'<small>.*?</small>', ' ', cell, flags=re.S | re.I)   # source citations exempt
         txt = strip(txt)
         txt = ORD.sub(' ', txt)
         txt = re.sub(r'\b[A-Z][A-Za-z]*[-\u2011]\d+\b', ' ', txt)             # TI-84 style proper nouns
