@@ -2558,11 +2558,10 @@ memory.
 A section not in this table has its own condition. Find it in that section's CQ items or
 the book before choosing numbers, and add the row.
 
-**Chi-square is two different rules**, and it is the condition most often got wrong from
-memory. Both are about EXPECTED frequencies, never the observed counts in the data.
-
-Both chi-square sections state the SAME three requirements, in the same Requirements box.
-Goodness of fit (10.6) and test for association (10.7):
+**Chi-square is one rule across both tests**, and it is the condition most often supplied
+from memory or from the wrong book. It is about EXPECTED frequencies, never the observed
+counts collected in the data. Goodness of fit (10.6) and test for association (10.7) state
+the same three requirements, in the same Requirements box:
 
 - The sample data are randomly selected.
 - Calculations use frequency counts of the data for each category, **not percentages**.
