@@ -1,5 +1,159 @@
 [
  {
+  "id": "question-trailing-spacing",
+  "statement": "Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "tutor-header-comma",
+  "statement": "The tutor header connector takes a comma: 'You were asked to <ask>, for the following information/data/graph.' It separates what the learner was asked to determine from the information given to answer it. The connector itself was already house ('for the following', never 'given the following'); the comma was in no document",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19a"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "list-lead-spacer",
+  "statement": "<br />&nbsp; before a list, exactly as before a panel div. div-spacing has said this for <div> since 2026-08-11 and list-break-spacing covers only what FOLLOWS a list, so the lead-in was the uncovered half. SEP (with newlines) legitimately precedes a list that opens a body and is not this defect",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19b"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "mc-closer-quoted",
+  "statement": "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the student can match it against the choice on screen: Therefore, the correct answer is: &ldquo;<option>&rdquo;. ADVISORY (NOTE) like its parent solution-closer -- that one is about WHETHER to carry a closer, this is about its shape once there is one",
+  "enforced": "NOTE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 1,
+  "reviewer_items": [
+   "19c"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "mc-gee-short-fallback",
+  "statement": "On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19d"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "abbrev-minorm",
+  "statement": "Short forms set as maths go through \\minorm{} -- SD, CV, IQR, MAD -- the same way \\miitalic{df} carries degrees of freedom, so they are formatted and highlighted as the maths they are rather than typed as two capital letters in a sentence",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19e"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "subscript-label-size",
+  "statement": "A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant=\"normal\">. NOT \\text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19f"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "thousands-separator",
+  "statement": "A DISPLAY number over 9,999 carries a comma separator; the house form is 10{,}000. Two carve-outs measured on the bank, not reasoned: a value a grader compares against, or one shown as the number a TECHNOLOGY displays, stays bare; and a plain-comma cell pairs with <mn> (33 columns in BEG4) while the braced form pairs with <mtext> (14) -- two dialects, and value/mathml may not be split across them, which check_value_mathml_refs_agree rejects outright. ADVISORY: telling a display column from a tool-output column reads prose",
+  "enforced": "NOTE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 1,
+  "reviewer_items": [
+   "19g"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "signed-number-token",
+  "statement": "A sign INSIDE the number token is read 'minus 1 period 71'. The expression-side rules have said this since 2026-08-26; what had no check was hand-written MathML in a VARIABLE CELL, where 3.2.RD1's squared-deviation tables carried <mn>-1.71</mn> in every row. The sign is its own <mo> inside a braced ORD row",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 2,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19h"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "ordinal-spoken",
+  "statement": "An ordinal stays plain HTML per the Expression Builder exception AND still takes §0's spoken twin. Two rules that look like one, which is why the second went unwritten: a numeric ordinal reads as the word ('fourth'), a VARIABLE one as 'i superscript t h'",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19i"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "runtogether-spoken",
+  "statement": "stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19j"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "table-cell-expression",
   "statement": "Every numeric cell of a DATA table is an @Expression reference, static questions included. A table BAKED into a variable column is the exception and keeps the rendered MathML -- the old doc stated that one case as if it covered them all, which read as permission to type <math> into any table",
   "enforced": "ERROR",
@@ -248,7 +402,7 @@
  },
  {
   "id": "gee-list-numbered-capitalized",
-  "statement": "A General Error Explanation list is numbered (<ol>), each point capitalized, under Elite's opener 'It appears you made a mistake in one or more of the following areas:'",
+  "statement": "A General Error Explanation list is numbered (<ol>), each point capitalized, under the house opener 'You may have made a mistake in one of the following:'. CORRECTED 2026-09-18: this entry used to quote 'It appears you made a mistake in one or more of the following areas:' -- the exact phrase ee-gee-wording bans at ERROR level and the review rubric has listed as out of standard since 2026-08-12. One rule prescribed what another blocked, which is failure mode (1) in this file's header, inside this file",
   "enforced": "NONE",
   "error_checks": 0,
   "warn_checks": 0,
@@ -260,7 +414,7 @@
  },
  {
   "id": "single-value-variable",
-  "statement": "A variable holding a single value is typed into the Expression Builder instead; the variable is deleted",
+  "statement": "A variable holding a single value is typed into the Expression Builder instead; the variable is deleted. SCOPED 2026-09-18: NOT a column whose cells hold a whole baked TABLE. 3.3.TB6's two constant columns carry the data table itself, and typing them in moved 52 hand-written <math> cells out of the variable channel into six authored fields, where table-cell-expression fails them",
   "enforced": "NONE",
   "error_checks": 0,
   "warn_checks": 0,
@@ -272,12 +426,14 @@
  },
  {
   "id": "acronym-spoken-letters",
-  "statement": "Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', 'C O 2' -- including an sr-only half that is itself run together",
-  "enforced": "NONE",
+  "statement": "Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', 'C O 2' -- including an sr-only half that is itself run together. EXTENDED 2026-09-18 (3.2.RD1): the '<place>, XX' state abbreviation is the same defect and is where it actually bites -- 'Denver, CO' and 'Boston, MA' were read as words. The check is scoped to that shape on purpose; a general two-capital rule fires on CSS hex, MathML entities and every variable-column letter in the file",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "19k"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
   ]
@@ -361,7 +517,8 @@
   "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
-   "9"
+   "9",
+   "19b"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -483,7 +640,8 @@
   "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [
-   "9"
+   "9",
+   "19"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -547,8 +705,10 @@
   "enforced": "NOTE",
   "error_checks": 0,
   "warn_checks": 0,
-  "note_checks": 1,
-  "reviewer_items": [],
+  "note_checks": 2,
+  "reviewer_items": [
+   "19c"
+  ],
   "documented_in": []
  },
  {
@@ -633,7 +793,8 @@
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [
-   "17"
+   "17",
+   "19"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -663,7 +824,9 @@
   "error_checks": 1,
   "warn_checks": 1,
   "note_checks": 0,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "19h"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
   ]
@@ -926,10 +1089,11 @@
   "statement": "Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 2,
+  "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [
-   "12c"
+   "12c",
+   "19h"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -946,10 +1110,11 @@
   "statement": "Run-together names split before pdf/cdf/dist/Norm",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
-   "12b"
+   "12b",
+   "19j"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -986,7 +1151,7 @@
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
   "error_checks": 5,
-  "warn_checks": 7,
+  "warn_checks": 9,
   "note_checks": 0,
   "reviewer_items": [
    "1",
@@ -1043,7 +1208,7 @@
   "statement": "A negative number is one braced token, {-1.45}",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 4,
+  "warn_checks": 5,
   "note_checks": 0,
   "reviewer_items": [
    "12e"

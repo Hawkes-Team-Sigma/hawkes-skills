@@ -1783,6 +1783,58 @@ in `references/EXPRESSION_BUILDER_RULE.md`. A reference must be a **chip**
 words `\text{Variable}.\text{VAR}\text{A}`, which render as "Variable . VAR A"
 and never take the iteration's value.
 
+### 5f. The lesson 3.2 review — eleven rules that had nothing behind them
+### (Elite, CQ2–CQ8 / RD1 / TB39 / TB40, 2026-09-18)
+
+Ten review notes across ten questions. Three had a rule already
+(`decimal-accuracy`, `tutor-header-wording`, `single-value-variable`). The rest
+had **no check, no doc line and no reviewer item** — and every question they
+were raised against had passed the gate at *0 errors, ready to load*. That is
+the same shape as the 2.1 entry above, and it is why the registry exists.
+
+| Finding | Rule |
+|---|---|
+| Spacing after the question | **No trailing spacing after the question ends.** A trailing break RUN, or a trailing `&nbsp;`, on `questionStatement` / `questionHeader` / `questionTemplate`. A *single* `<br />` is the house form after the Copy Data div and is not this defect. The `<br />&nbsp;` belongs to the GEE header alone (§1). |
+| Tutor header | **The connector takes a comma** — *"You were asked to determine the median home price**,** for the following data."* The comma before `for the following` separates the ask from the information given to answer it. |
+| Lists | **`<br />&nbsp;` is the spacer before a list**, exactly as before a panel `<div>`. §5b said it for `<div>`; `list-break-spacing` covered only what *follows* a list. The lead-in was the uncovered half. |
+| Closing statement | **The closing statement quotes the option, verbatim:** `Therefore, the correct answer is: &ldquo;<option>&rdquo;` — the student is matching it against the choice on screen, so a paraphrase is worse than no closer. Whether to carry one at all is still `solution-closer`'s editorial call; this is its shape once it exists. Where the option ends in a period that period closes the sentence inside the quotes (§8, the 2.2 ruling); where it is a short noun phrase the period sits outside. |
+| General error explanation | **On an MC step where EVERY incorrect option carries its own EE, the general error explanation is the short fallback** — it redirects, it does not explain. **Two sentences are approved and a check may not demand one:** §1's MC filler *"The answer you submitted is incorrect. Review your work and try again."* (SME 2026-08-05, scoped EXEMPT in the review rubric 2026-08-24) and Elite's *"You may want to check your work and try again."* (3.2.TB40). The defect is a body that explains. |
+| Abbreviations | **A short form goes through `\minorm{}`** — `SD`, `CV`, `IQR`, `MAD` — the way `\miitalic{df}` carries degrees of freedom, so it is set as the maths it is rather than two capital letters in a sentence. |
+| Subscripts | **A word subscript renders at full size** when it carries a variable placeholder in `<mtext>`: MathJax applies scriptlevel to `<mi>` and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML `<sub>` beside it shrank. Write `<mi mathvariant="normal">`. **Not `\text{SAT}` from the Builder**, which sizes correctly — matching that flagged seven correct expressions in 3.3.RD1. |
+| Thousands | **A display number over 9,999 carries a comma separator**, house form `10{,}000`. |
+| Negatives | **A sign inside the number token** is read *"minus 1 period 71"*. The expression side has said this since 2026-08-26; the gap was hand-written MathML in a **variable cell** — 3.2.RD1's squared-deviation tables carried `<mn>-1.71</mn>` in every row. Lift the sign into its own `<mo>` inside a braced ORD row. |
+| Ordinals | **An ordinal takes a spoken form.** It stays plain HTML per the Builder exception *and* still takes §0's twin — two rules that look like one, which is why the second went unwritten. A numeric ordinal reads as the word (*"fourth"*); a **variable** one reads *"i superscript t h"*. |
+| Run-together names | `stdev` / `stdevp` take the twin, spoken **"S T dev"** / "S T dev p". The split that repairs `poissoncdf` does not apply — the pieces are not separate morphemes — so the run-together debt the dotted-name rule parks is discharged with a twin here. |
+
+**The CO/MA finding is not in that table on purpose.** `acronym-spoken-letters`
+already owned it; it was widened to name the `<place>, XX` shape rather than
+registered twice. A second entry for one rule is failure mode (1), and this
+document has been bitten by it before.
+
+#### Two carve-outs on the thousands separator, and why they are measured
+
+Neither is reasoned from the rule — both come from counting the bank on
+2026-09-18, because the first draft of the fix was wrong:
+
+- **A graded value, and a value shown as the number a TECHNOLOGY displays, stay
+  bare.** 3.1.RD1's three bare figures are the answer-box values and the numbers
+  each tool prints; a comma in the first breaks grading and in the second
+  misreports the tool. Its data table already carries commas, so the question is
+  consistent where a reader sees it.
+- **A plain-comma cell pairs with `<mn>`; the braced `{,}` form pairs with
+  `<mtext>`.** 33 columns against 14 across BEG4 — two dialects, not one right
+  and one wrong. **They cannot be split across an expression**: putting the
+  braced form in `value` and the plain one in `mathml` is exactly what
+  `check_value_mathml_refs_agree` rejects, and that was tried on 3.2.TB40 before
+  the count settled it.
+
+#### One thing for whoever writes the next checker
+
+**`</ol></div>` is not a missing break.** A "text runs straight out of a list"
+pattern that allows `<` after the close fires on every technology panel in the
+bank — thirty-odd times in Chapter 3 alone, every one false. Require a letter or
+an `@` after the closing tag, not any character.
+
 ### 6. UUIDs
 RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 `expressions[].id`, `visuals[].graphId`. Non-UUID -> 400.

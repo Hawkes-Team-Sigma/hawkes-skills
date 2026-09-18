@@ -116,6 +116,83 @@ AUTHOR_DOCS = [
 # Topics we care about tracking end to end. Each is matched against all three
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
+
+    # --- Added 2026-09-18 from the lesson 3.2 review (CQ2-CQ8, RD1, TB39,
+    # TB40). Ten review notes; three already had a rule behind them. The rest
+    # had nothing, and every one shipped through a gate reporting "0 errors,
+    # ready to load" -- the same shape as the 2.1 entry above. The CO/MA
+    # finding is NOT here: acronym-spoken-letters already owned it and was
+    # widened instead, because a second entry for one rule is failure mode (1).
+    ("question-trailing-spacing",
+     "Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, "
+     "or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the "
+     "defect; a single <br /> is the house form after the Copy Data div. DISTINCT from "
+     "gee-header-nbsp, which is the one place the spacer belongs",
+     ["trailing spacing after the question"]),
+    ("tutor-header-comma",
+     "The tutor header connector takes a comma: 'You were asked to <ask>, for the following "
+     "information/data/graph.' It separates what the learner was asked to determine from the "
+     "information given to answer it. The connector itself was already house ('for the "
+     "following', never 'given the following'); the comma was in no document",
+     # Keyword kept punctuation-free on purpose: the doc and the rubric set
+     # `for the following` in backticks, so a keyword carrying quote marks
+     # matched the check and neither document.
+     ["comma before"]),
+    ("list-lead-spacer",
+     "<br />&nbsp; before a list, exactly as before a panel div. div-spacing has said this for "
+     "<div> since 2026-08-11 and list-break-spacing covers only what FOLLOWS a list, so the "
+     "lead-in was the uncovered half. SEP (with newlines) legitimately precedes a list that "
+     "opens a body and is not this defect",
+     ["spacer before a list"]),
+    ("mc-closer-quoted",
+     "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the "
+     "student can match it against the choice on screen: Therefore, the correct answer is: "
+     "&ldquo;<option>&rdquo;. ADVISORY (NOTE) like its parent solution-closer -- that one is "
+     "about WHETHER to carry a closer, this is about its shape once there is one",
+     ["closing statement quotes the option"]),
+    ("mc-gee-short-fallback",
+     "On an MC step where EVERY incorrect option carries its own Error Explanation, the "
+     "General Error Explanation body redirects and does not explain. TWO sentences are "
+     "approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT "
+     "in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' "
+     "(3.2.TB40). The defect is a body that explains, not whichever of the two is used",
+     ["general error explanation is the short fallback"]),
+    ("abbrev-minorm",
+     "Short forms set as maths go through \\minorm{} -- SD, CV, IQR, MAD -- the same way "
+     "\\miitalic{df} carries degrees of freedom, so they are formatted and highlighted as the "
+     "maths they are rather than typed as two capital letters in a sentence",
+     ["short form goes through"]),
+    ("subscript-label-size",
+     "A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: "
+     "MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is "
+     "sized, so the MathML subscript matched the body text while the HTML <sub> beside it "
+     'shrank. Write <mi mathvariant="normal">. NOT \\text{SAT} from the Builder, which sizes '
+     "correctly -- matching that flagged seven correct expressions in 3.3.RD1",
+     ["word subscript renders at full size"]),
+    ("thousands-separator",
+     "A DISPLAY number over 9,999 carries a comma separator; the house form is 10{,}000. Two "
+     "carve-outs measured on the bank, not reasoned: a value a grader compares against, or one "
+     "shown as the number a TECHNOLOGY displays, stays bare; and a plain-comma cell pairs with "
+     "<mn> (33 columns in BEG4) while the braced form pairs with <mtext> (14) -- two dialects, "
+     "and value/mathml may not be split across them, which check_value_mathml_refs_agree "
+     "rejects outright. ADVISORY: telling a display column from a tool-output column reads prose",
+     ["number over 9,999"]),
+    ("signed-number-token",
+     "A sign INSIDE the number token is read 'minus 1 period 71'. The expression-side rules "
+     "have said this since 2026-08-26; what had no check was hand-written MathML in a VARIABLE "
+     "CELL, where 3.2.RD1's squared-deviation tables carried <mn>-1.71</mn> in every row. The "
+     "sign is its own <mo> inside a braced ORD row",
+     ["inside the number token"]),
+    ("ordinal-spoken",
+     "An ordinal stays plain HTML per the Expression Builder exception AND still takes §0's "
+     "spoken twin. Two rules that look like one, which is why the second went unwritten: a "
+     "numeric ordinal reads as the word ('fourth'), a VARIABLE one as 'i superscript t h'",
+     ["ordinal takes a spoken form"]),
+    ("runtogether-spoken",
+     "stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that "
+     "repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the "
+     "run-together debt the dotted-name rule parks is discharged with a twin here",
+     ["S T dev"]),
     # --- Added 2026-09-09 from the 2.1.RD1 / 2.1.RD2 review. Every one of these
     # defects shipped through a gate that reported "0 errors, ready to load":
     # the raw <math> was a WARNING nobody reads, and the interval, the suffix and
@@ -247,16 +324,27 @@ TOPICS = [
      ["select-all step"]),
     ("gee-list-numbered-capitalized",
      "A General Error Explanation list is numbered (<ol>), each point capitalized, under "
-     "Elite's opener 'It appears you made a mistake in one or more of the following areas:'",
+     "the house opener 'You may have made a mistake in one of the following:'. CORRECTED "
+     "2026-09-18: this entry used to quote 'It appears you made a mistake in one or more of "
+     "the following areas:' -- the exact phrase ee-gee-wording bans at ERROR level and the "
+     "review rubric has listed as out of standard since 2026-08-12. One rule prescribed what "
+     "another blocked, which is failure mode (1) in this file's header, inside this file",
      ["numbered points (`<ol>`)"]),
     ("single-value-variable",
      "A variable holding a single value is typed into the Expression Builder instead; the "
-     "variable is deleted",
+     "variable is deleted. SCOPED 2026-09-18: NOT a column whose cells hold a whole baked "
+     "TABLE. 3.3.TB6's two constant columns carry the data table itself, and typing them in "
+     "moved 52 hand-written <math> cells out of the variable channel into six authored "
+     "fields, where table-cell-expression fails them",
      ["a variable holding a single value"]),
     ("acronym-spoken-letters",
      "Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', "
-     "'C O 2' -- including an sr-only half that is itself run together",
-     ["read one at a time get a spoken twin"]),
+     "'C O 2' -- including an sr-only half that is itself run together. EXTENDED 2026-09-18 "
+     "(3.2.RD1): the '<place>, XX' state abbreviation is the same defect and is where it "
+     "actually bites -- 'Denver, CO' and 'Boston, MA' were read as words. The check is scoped "
+     "to that shape on purpose; a general two-capital rule fires on CSS hex, MathML entities "
+     "and every variable-column letter in the file",
+     ["read one at a time get a spoken twin", "letter pair is spoken"]),
     ("single-letter-variable-column-var",
      "A variable column whose cells are single letters (wedge labels) is wrapped as "
      "<var>@Variable...</var> wherever it is referenced; the var checks cannot see it",

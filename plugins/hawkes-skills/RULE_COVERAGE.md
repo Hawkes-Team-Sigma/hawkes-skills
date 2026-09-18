@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 85 |
-| **not enforced at all** (manual review only) | **22** |
-| enforced as a WARNING only (never blocks) | 30 |
-| ADVISORY only — a NOTE, deliberately not enforced | 1 |
+| tracked rules | 96 |
+| **not enforced at all** (manual review only) | **21** |
+| enforced as a WARNING only (never blocks) | 40 |
+| ADVISORY only — a NOTE, deliberately not enforced | 3 |
 | not in any authoring doc | 6 |
-| not on the reviewer checklist | 49 |
-| validator checks total | 69 ERROR / 113 WARN |
-| reviewer checklist items | 98 |
+| not on the reviewer checklist | 46 |
+| validator checks total | 69 ERROR / 123 WARN |
+| reviewer checklist items | 110 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -51,13 +51,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **solution-references-previous-part** — A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **gee-list-numbered-capitalized** — A General Error Explanation list is numbered (<ol>), each point capitalized, under Elite's opener 'It appears you made a mistake in one or more of the following areas:'  
+- **gee-list-numbered-capitalized** — A General Error Explanation list is numbered (<ol>), each point capitalized, under the house opener 'You may have made a mistake in one of the following:'. CORRECTED 2026-09-18: this entry used to quote 'It appears you made a mistake in one or more of the following areas:' -- the exact phrase ee-gee-wording bans at ERROR level and the review rubric has listed as out of standard since 2026-08-12. One rule prescribed what another blocked, which is failure mode (1) in this file's header, inside this file  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **single-value-variable** — A variable holding a single value is typed into the Expression Builder instead; the variable is deleted  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
-  reviewer: **not checked**
-- **acronym-spoken-letters** — Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', 'C O 2' -- including an sr-only half that is itself run together  
+- **single-value-variable** — A variable holding a single value is typed into the Expression Builder instead; the variable is deleted. SCOPED 2026-09-18: NOT a column whose cells hold a whole baked TABLE. 3.3.TB6's two constant columns carry the data table itself, and typing them in moved 52 hand-written <math> cells out of the variable channel into six authored fields, where table-cell-expression fails them  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **single-letter-variable-column-var** — A variable column whose cells are single letters (wedge labels) is wrapped as <var>@Variable...</var> wherever it is referenced; the var checks cannot see it  
@@ -84,9 +81,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
+- **tutor-header-comma** — The tutor header connector takes a comma: 'You were asked to <ask>, for the following information/data/graph.' It separates what the learner was asked to determine from the information given to answer it. The connector itself was already house ('for the following', never 'given the following'); the comma was in no document  (1 warn checks)
+- **list-lead-spacer** — <br />&nbsp; before a list, exactly as before a panel div. div-spacing has said this for <div> since 2026-08-11 and list-break-spacing covers only what FOLLOWS a list, so the lead-in was the uncovered half. SEP (with newlines) legitimately precedes a list that opens a body and is not this defect  (1 warn checks)
+- **mc-gee-short-fallback** — On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used  (1 warn checks)
+- **abbrev-minorm** — Short forms set as maths go through \minorm{} -- SD, CV, IQR, MAD -- the same way \miitalic{df} carries degrees of freedom, so they are formatted and highlighted as the maths they are rather than typed as two capital letters in a sentence  (1 warn checks)
+- **subscript-label-size** — A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant="normal">. NOT \text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1  (1 warn checks)
+- **signed-number-token** — A sign INSIDE the number token is read 'minus 1 period 71'. The expression-side rules have said this since 2026-08-26; what had no check was hand-written MathML in a VARIABLE CELL, where 3.2.RD1's squared-deviation tables carried <mn>-1.71</mn> in every row. The sign is its own <mo> inside a braced ORD row  (2 warn checks)
+- **ordinal-spoken** — An ordinal stays plain HTML per the Expression Builder exception AND still takes §0's spoken twin. Two rules that look like one, which is why the second went unwritten: a numeric ordinal reads as the word ('fourth'), a VARIABLE one as 'i superscript t h'  (1 warn checks)
+- **runtogether-spoken** — stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here  (1 warn checks)
 - **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
 - **dash-spacing-closed-up** — An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label is exempt. Note the prose variable columns: _iter_text_fields yields only the cells carrying a table, an SVG or a highlight style, so a check that relies on it is blind to exactly the columns most of the debt lives in  (1 warn checks)
 - **select-all-one-gee** — A select-all (Checkbox) MC step has NO per-answer EEs; one General Error Explanation with a full body addresses the common mistakes across the incorrect choices, and the Solution takes each choice in turn before concluding  (2 warn checks)
+- **acronym-spoken-letters** — Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', 'C O 2' -- including an sr-only half that is itself run together. EXTENDED 2026-09-18 (3.2.RD1): the '<place>, XX' state abbreviation is the same defect and is where it actually bites -- 'Denver, CO' and 'Boston, MA' were read as words. The check is scoped to that shape on purpose; a general two-capital rule fires on CSS hex, MathML entities and every variable-column letter in the file  (1 warn checks)
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
 - **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
@@ -106,9 +113,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
 - **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (2 warn checks)
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
-- **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (2 warn checks)
-- **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (1 warn checks)
-- **negative-braces** — A negative number is one braced token, {-1.45}  (4 warn checks)
+- **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (3 warn checks)
+- **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (2 warn checks)
+- **negative-braces** — A negative number is one braced token, {-1.45}  (5 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (4 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
@@ -119,7 +126,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
-| `acronym-spoken-letters` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
@@ -141,30 +147,40 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
+| `abbrev-minorm` | WARN | 0/1 | 19e | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
+| `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
 | `answer-choice-count` | WARN | 0/2 | — | 1 |
 | `ask-repeated` | WARN | 0/2 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 1 |
-| `dotted-names` | WARN | 0/2 | 12c | 7 |
+| `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
-| `gee-header-nbsp` | WARN | 0/3 | 9 | 5 |
+| `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
+| `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/1 | 12a | 4 |
-| `negative-braces` | WARN | 0/4 | 12e | 4 |
+| `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
+| `negative-braces` | WARN | 0/5 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
+| `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
+| `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
-| `runtogether-names` | WARN | 0/1 | 12b | 5 |
+| `runtogether-names` | WARN | 0/2 | 12b, 19j | 5 |
+| `runtogether-spoken` | WARN | 0/1 | 19j | 1 |
 | `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
+| `signed-number-token` | WARN | 0/2 | 19h | 1 |
 | `solution-full-stop` | WARN | 0/1 | 14d | 1 |
 | `source-small` | WARN | 0/2 | — | 3 |
+| `subscript-label-size` | WARN | 0/1 | 19f | 1 |
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
 | `tolerance-ladder` | WARN | 0/2 | 16a | 1 |
+| `tutor-header-comma` | WARN | 0/1 | 19a | 1 |
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
@@ -174,7 +190,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 1/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
-| `copy-data` | ERROR | 4/0 | 17 | 6 |
+| `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
@@ -185,22 +201,24 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
-| `prose-mathml` | ERROR | 1/1 | — | 1 |
+| `mc-closer-quoted` | NOTE | 0/0 | 19c | 1 |
+| `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
-| `solution-closer` | NOTE | 0/0 | — | 0 |
+| `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 5/7 | 1, 7, 8, 12, 12c, 14b, 15 | 8 |
+| `sronly-twin` | ERROR | 5/9 | 1, 7, 8, 12, 12c, 14b, 15 | 8 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 1/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
 | `textbox-size` | ERROR | 3/0 | 12 | 4 |
+| `thousands-separator` | NOTE | 0/0 | 19g | 1 |
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
 | `tolerance-missing` | ERROR | 2/1 | 16a | 1 |
 | `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
-| `tutor-header-divider` | ERROR | 3/2 | 9 | 6 |
+| `tutor-header-divider` | ERROR | 3/2 | 9, 19b | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
 | `var-tag` | ERROR | 2/5 | — | 8 |

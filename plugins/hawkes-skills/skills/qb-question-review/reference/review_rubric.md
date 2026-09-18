@@ -1377,6 +1377,49 @@ Group D — Delivery
 
 ---
 
+- 19 **No trailing spacing after the question ends.** *(auto:
+     `question-trailing-spacing`)* A trailing break RUN, or a trailing `&nbsp;`,
+     on the question statement, header or template. A single `<br />` after the
+     Copy Data div is the house form and is not this. The `<br />&nbsp;` belongs
+     to the GEE header alone. *(Elite, lesson 3.2, 2026-09-18.)*
+- 19a **The tutor header connector takes a comma** — *"…the median home price,
+     for the following data."* *(auto: `tutor-header-comma`)* The comma before
+     `for the following` separates the ask from the information given to answer
+     it.
+- 19b **`<br />&nbsp;` is the spacer before a list**, the same as before a panel
+     div; a single `<br />` follows it. *(auto: `list-lead-spacer`)* The
+     Header/Body divider legitimately precedes a list that opens a body — that
+     is not this finding.
+- 19c **The closing statement quotes the option, verbatim.** *(auto, NOTE:
+     `mc-closer-quoted`)* `Therefore, the correct answer is: &ldquo;<option>&rdquo;`.
+     A paraphrase is worse than no closer — the student is matching it against
+     the choice on screen. Whether to carry a closer at all stays the author's
+     call.
+- 19d **On an MC step where every incorrect option carries its own EE, the
+     general error explanation is the short fallback.** *(auto:
+     `mc-gee-short-fallback`)* It redirects, it does not explain. **Two
+     sentences are approved** — the MC filler of the EE/GEE section above, and
+     *"You may want to check your work and try again."* Do not fail a question
+     for using either; fail a body that explains.
+- 19e **A short form goes through `\minorm{}`** — `SD`, `CV`, `IQR`, `MAD`.
+     *(auto: `abbrev-minorm`)*
+- 19f **A word subscript renders at full size** when it carries a variable
+     placeholder in `<mtext>`; write `<mi mathvariant="normal">`. *(auto:
+     `subscript-label-size`)* `\text{SAT}` written by the Builder sizes
+     correctly — do not raise it.
+- 19g **A display number over 9,999 carries a comma separator.** *(auto, NOTE:
+     `thousands-separator`)* A graded value, and a value shown as the number a
+     technology displays, stay bare.
+- 19h **A sign inside the number token** is read "minus 1 period 71" — including
+     in hand-written MathML in a variable cell. *(auto: `signed-number-token`)*
+- 19i **An ordinal takes a spoken form.** *(auto: `ordinal-spoken`)* Numeric
+     reads as the word ("fourth"); a variable one reads "i superscript t h".
+- 19j **`stdev` / `stdevp` take the twin, spoken "S T dev".** *(auto:
+     `runtogether-spoken`)* The `poissoncdf` split does not apply here.
+- 19k **A letter pair is spoken as a word** in the `<place>, XX` shape — "Denver,
+     CO", "Boston, MA". *(auto: `acronym-spoken-letters`)*
+
+
 ## Chapter-specific statistics rules (apply by folder name)
 
 Detect the chapter from the question's `folder` field and apply the matching rules.

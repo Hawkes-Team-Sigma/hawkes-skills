@@ -3935,6 +3935,396 @@ def check_cross_field(data, errors, warnings):
                     f"'{good}'.")
 
 
+
+# ---------------------------------------------------------------------------
+# The lesson 3.2 review, 2026-09-18.  Ten reviewed questions produced ten
+# findings, of which only three had a rule behind them.  The seven below are
+# the ones that had nothing -- every one of them shipped through a gate that
+# said "0 errors, ready to load".
+# ---------------------------------------------------------------------------
+
+# A single trailing <br /> is the house form after the Copy Data <div>, so only
+# a RUN of breaks, or a trailing &nbsp;, is the defect.  Matching one break
+# would fire on every question that carries a data table.
+_TRAILING_RUN = re.compile(r'(?:<br\s*/?>\s*){2,}$|&nbsp;\s*(?:<br\s*/?>\s*)*$')
+
+
+def _question_fields(q):
+    for k in ("questionStatement", "questionHeader"):
+        if isinstance(q.get(k), str) and q[k].strip():
+            yield k, q[k]
+    for si, s in enumerate(q.get("steps", []) or []):
+        if not isinstance(s, dict):
+            continue
+        for k in ("questionStatement", "questionTemplate"):
+            if isinstance(s.get(k), str) and s[k].strip():
+                yield f"steps[{si}].{k}", s[k]
+
+
+def check_question_trailing_spacing(q, warnings):
+    """Nothing follows the question, so nothing needs spacing after it.
+
+    Elite, lesson 3.2 (CQ2-CQ8, 2026-09-18): "once the question is complete, no
+    extra spacing is necessary. The extra spacing is only needed in the general
+    Explain Error section."  The <br />&nbsp; at the end of a GEE header is a
+    DIFFERENT rule (gee-header-nbsp) and is not this one.
+    """
+    for label, text in _question_fields(q):
+        if _TRAILING_RUN.search(text):
+            warnings.append(
+                f"{label}: trailing spacing after the question ends — nothing "
+                f"follows it, so the break run only opens a gap. The "
+                f"<br />&nbsp; belongs to the general error explanation header "
+                f"alone (Elite, lesson 3.2, 2026-09-18)")
+
+
+def check_tutor_header_connector(q, warnings):
+    """"You were asked to <ask>, for the following <noun>."
+
+    Elite, lesson 3.2 (CQ5-CQ7, TB40): the comma separates what the learner was
+    asked to determine from the information provided to answer it.  The
+    connector itself was already house ("for the following", not "given the
+    following"); the comma was not written down anywhere.
+    """
+    for si, s in enumerate(q.get("steps", []) or []):
+        if not isinstance(s, dict):
+            continue
+        for k in ("hint", "solution", "explainError"):
+            t = s.get(k)
+            if not isinstance(t, str) or not t:
+                continue
+            head = t.split("<br />\n<br />\n")[0]
+            if "for the following" not in head:
+                continue
+            if not re.search(r",\s*for the following", head):
+                warnings.append(
+                    f"steps[{si}].{k}: no comma before 'for the following' — "
+                    f"the comma separates the ask from the information given "
+                    f"to answer it (Elite, lesson 3.2, 2026-09-18)")
+
+
+def check_list_lead_spacer(q, warnings):
+    """<br />&nbsp; before a list, the same as before a panel <div>.
+
+    div-spacing has said this for a <div> since 2026-08-11; Elite restated it
+    for <ol>/<ul> on lesson 3.2.  SEP (the Header/Body divider, with newlines)
+    legitimately precedes a list that opens a body, so match SEP_PARA only.
+    """
+    for label, text in _iter_text_fields(q):
+        for _ in re.finditer(r'(?<!&nbsp;)(?:<br\s*/?>){2,}\s*<(?:ul|ol)\b', text):
+            warnings.append(
+                f"{label}: two breaks before a list — the house spacer before a "
+                f"list is <br />&nbsp;, exactly as it is before a panel div "
+                f"(§5b; Elite restated it on lesson 3.2, 2026-09-18)")
+
+
+def check_mc_closer_shape(q, notes):
+    """WHETHER to write a closer is editorial; its SHAPE is not.
+
+    solution-closer stays advisory — Elite cut the closer from 6.2.CQ2 and the
+    6.4.RD5 reviewer asked for it, and no regex separates those.  But once a
+    Solution has one, lesson 3.2 pins the form: the option quoted verbatim, so
+    the student can match it against the choice on screen.  Reported as a NOTE
+    for the same reason the parent rule is one.
+    """
+    for si, s in enumerate(q.get("steps", []) or []):
+        if not isinstance(s, dict) or s.get("answerType") != "multipleChoice":
+            continue
+        sol = s.get("solution") or ""
+        m = re.search(r"Therefore,?\s+the\s+correct\s+answer\s+is[:,]?\s*(.{0,12})",
+                      sol)
+        if not m:
+            continue
+        after = m.group(1)
+        if "&ldquo;" in after or "&quot;" in after or '"' in after:
+            continue
+        NOTES.append(
+            f"steps[{si}].solution: the closing statement quotes the option — "
+            f"Therefore, the correct answer is: &ldquo;<option, verbatim>&rdquo; "
+            f"(Elite, lesson 3.2, 2026-09-18). Advisory, not enforced: whether "
+            f"to carry a closer at all remains the author's call "
+            f"(solution-closer)")
+
+
+def check_mc_gee_short_fallback(q, warnings):
+    """A general explanation that repeats what each option already says.
+
+    Elite, 3.2.TB40: "if specific Error Explanations are provided for each of
+    the remaining incorrect options, the information in the General Error
+    Explanation Tutor becomes unnecessary because the learner is already
+    receiving specific guidance for the selected incorrect answer."  Scoped to
+    MC steps where EVERY incorrect option carries its own explanation -- with a
+    gap anywhere in that set the general body is the only thing the student
+    gets.
+    """
+    # TWO sentences are approved here and a check that demands one fights the
+    # other.  §1's MC filler ("The answer you submitted is incorrect. Review
+    # your work and try again.") was set by an SME on 2026-08-05 and scoped as
+    # EXEMPT in the review rubric on 2026-08-24; Elite asked for the redirect
+    # line on 3.2.TB40.  Both are one short sentence the student never sees, so
+    # the defect is a BODY that explains — not whichever of the two is used.
+    approved = ("You may want to check your work and try again.",
+                "The answer you submitted is incorrect. Review your work and "
+                "try again.")
+    want = approved[0]
+    for si, s in enumerate(q.get("steps", []) or []):
+        if not isinstance(s, dict) or s.get("answerType") != "multipleChoice":
+            continue
+        wrong = [a for a in (s.get("answers") or [])
+                 if isinstance(a, dict) and not a.get("isCorrect")]
+        if not wrong or not all((a.get("explainError") or "").strip()
+                                for a in wrong):
+            continue
+        gee = s.get("explainError") or ""
+        if "<br />\n<br />\n" not in gee:
+            continue
+        # A body may carry BOTH approved sentences -- 2.1.CQ1 pairs the filler
+        # with the redirect line and is not a defect. Strip what is approved and
+        # look at what is LEFT; an exact-match check reported that question as
+        # broken, which is the residue lesson from §8b in another costume.
+        body = gee.split("<br />\n<br />\n")[-1].strip()
+        residue = body
+        # The filler is also written across two lines -- 2.4.TB19 and 2.4.TB21
+        # break it at the full stop. Same words, same slot.
+        for ok in approved + ("The answer you submitted is incorrect.",
+                              "Review your work and try again."):
+            residue = residue.replace(ok, "")
+        residue = re.sub(r"(?:<br\s*/?>|&nbsp;|\s)+", "", residue)
+        if body and residue:
+            warnings.append(
+                f"steps[{si}].explainError: the general error explanation is "
+                f"the short fallback when every incorrect option carries its "
+                f"own — the body explains nothing, it redirects: '{want}' "
+                f"(Elite, 3.2.TB40, 2026-09-18). §1's MC filler is equally "
+                f"acceptable here")
+
+
+# Short forms that are set as upright maths, not typed as letters.  \minorm is
+# the same macro \miitalic{df} uses for degrees of freedom; these are the ones
+# the bank actually writes.
+_MINORM_ABBREV = ("SD", "CV", "IQR", "MAD")
+
+
+def check_abbrev_minorm(q, warnings):
+    """CV and SD are maths, not two capital letters in a sentence.
+
+    Elite, 3.2.CQ5 / CQ6: "Use \\minorm for abbreviations such as CV, SD so that
+    the short forms are formatted and highlighted appropriately when required."
+    """
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        plain = re.sub(r"<style>.*?</style>", "", text, flags=re.S)
+        plain = re.sub(r"<svg.*?</svg>", "", plain, flags=re.S)
+        plain = re.sub(r"<[^>]+>", "", plain)
+        for ab in _MINORM_ABBREV:
+            if re.search(r"(?<![A-Za-z\\])%s(?![A-Za-z])" % ab, plain):
+                warnings.append(
+                    f"{label}: '{ab}' typed as letters — a short form goes "
+                    f"through \\minorm{{{ab}}} so it is set as maths "
+                    f"(Elite, lesson 3.2, 2026-09-18)")
+                break
+
+
+def check_subscript_label_size(q, warnings):
+    """A WORD subscript in <mtext> renders at full size.
+
+    Elite, 3.2.RD1: "the font size of the subscript text is inconsistent. For
+    example, in SD_Denver, the subscript 'Denver' appears larger in some
+    instances and smaller in others."  MathJax applies scriptlevel to <mi> and
+    not reliably to a text token, so the MathML subscript ended up matching the
+    body text while the HTML <sub> beside it shrank correctly.
+
+    A NUMERIC placeholder in <mtext> is a different rule (the braced form of
+    EXPRESSION_BUILDER_RULE) and is left alone here.
+    """
+    pat = re.compile(r"<msub>.*?</msub>", re.S)
+    inner = re.compile(r"<mtext>\s*([^<>]*?)\s*</mtext>")
+    for e in q.get("expressions", []) or []:
+        mm = e.get("mathml") or ""
+        for block in pat.findall(mm):
+            head = block.split("</m", 1)[0]
+            for word in inner.findall(block):
+                # QB's own <mtext>SAT</mtext> from \text{SAT} sizes correctly --
+                # 3.3.RD1 carries seven of them and renders fine.  What does not
+                # is a VARIABLE placeholder, substituted after MathJax has sized
+                # the row, which is the SD_Denver shape.  Matching \text{} too
+                # would have flagged seven correct expressions in one file.
+                if "@Variable." in word and "displaystyle" not in head:
+                    warnings.append(
+                        f"expressions[{e.get('index')}]: a word subscript "
+                        f"renders at full size in <mtext> — write it as "
+                        f"<mi mathvariant=\"normal\">…</mi> so the subscript "
+                        f"shrinks the way the HTML <sub> beside it does "
+                        f"(Elite, 3.2.RD1, 2026-09-18)")
+                    break
+
+
+def _answer_referenced_columns(q):
+    """Columns a grader reads. Their formatting is not ours to change."""
+    cols = set()
+    def walk(o):
+        if isinstance(o, str):
+            cols.update(re.findall(r"\\variable\[[^\]]+\]\[([A-Z]{1,2})\]", o))
+            cols.update(re.findall(r"@Variable\.[^\[]+\[([A-Z]{1,2})\]", o))
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+        elif isinstance(o, dict):
+            for x in o.values():
+                walk(x)
+    for s in q.get("steps", []) or []:
+        if isinstance(s, dict):
+            walk(s.get("answers"))
+    return cols
+
+
+def check_thousands_separator(q, notes):
+    """Over 9,999 takes a comma -- but only where the number is DISPLAY.
+
+    Elite, 3.2.TB40: "values greater than 9,999 are not formatted with a comma
+    separator. We usually follow the 10{,}000 format for numbers of this type."
+
+    Two carve-outs, both measured on the bank (2026-09-18) rather than reasoned:
+
+      * a value a grader compares against, or one shown as the number a
+        TECHNOLOGY displays, stays bare -- a comma there breaks grading, or
+        misreports what the tool put on screen;
+      * a plain-comma cell pairs with <mn> (33 columns across BEG4); the braced
+        {,} form pairs with <mtext> (14). They are two dialects, not one right
+        and one wrong, and value/mathml may not be split across them --
+        check_value_mathml_refs_agree rejects that outright.
+
+    A NOTE, because telling a display column from a tool-output column reads
+    prose.
+    """
+    graded = _answer_referenced_columns(q)
+    for vi, v in enumerate(q.get("variables", []) or []):
+        rows = (v or {}).get("set") or []
+        if not rows:
+            continue
+        for ci in range(len(rows[0])):
+            col = _col_name(ci) if "_col_name" in globals() else chr(65 + ci)
+            if col in graded:
+                continue
+            for row in rows:
+                if ci >= len(row):
+                    continue
+                cell = row[ci]
+                if isinstance(cell, str) and re.fullmatch(r"\d{5,}(\.\d+)?", cell):
+                    NOTES.append(
+                        f"variables[{vi}] column {col}: a number over 9,999 with "
+                        f"no comma separator ({cell}) — the house display form "
+                        f"is 10{{,}}000. Advisory, not enforced: a graded value "
+                        f"and the number a technology displays both stay bare "
+                        f"(Elite, 3.2.TB40, 2026-09-18)")
+                    break
+
+
+# Pairs a reader says as a word rather than as letters.  Deliberately tiny:
+# a general two-capital rule fires on CSS hex, MathML entities and every
+# variable-column letter in the file.
+_SPOKEN_PAIR = re.compile(r"(?<=, )([A-Z]{2})(?![A-Za-z])")
+
+
+def check_letter_pair_spoken(q, warnings):
+    """"Denver, CO" is read as one word.
+
+    Elite, 3.2.RD1: "CO and MA are being read as single words instead of being
+    read as individual letters."  Scoped to the "<place>, XX" shape, which is
+    where it actually bites, and skipped where the twin is already present.
+    """
+    for label, text in _iter_text_fields(q):
+        if "<svg" in text[:20]:
+            continue
+        for m in _SPOKEN_PAIR.finditer(text):
+            tail = text[m.end():m.end() + 160]
+            if "sr-only" in tail:
+                continue
+            warnings.append(
+                f"{label}: '{m.group(1)}' — a letter pair is spoken as a word "
+                f"unless it carries the twin: <span aria-hidden=\"true\">"
+                f"{m.group(1)}</span><span class=\"sr-only\">"
+                f"{' '.join(m.group(1))}</span> (Elite, 3.2.RD1, 2026-09-18)")
+            break
+
+
+def check_signed_number_token(q, warnings):
+    """A sign inside the number token is read "minus … period".
+
+    The expression-side rules have said this since 2026-08-26.  What had no
+    check was hand-written MathML in a VARIABLE CELL: 3.2.RD1's squared-
+    deviation tables carried <mn>-1.71</mn> in every row and read "minus 1
+    period 71" all the way down.  The sign is its own operator:
+
+        <mrow data-mjx-texclass="ORD"><mo data-latex="-">&#x2212;</mo>
+          <mn>1.71</mn></mrow>
+    """
+    for label, text in _iter_text_fields(q):
+        n = len(re.findall(r"<mn>\s*[-+\u2212]", text))
+        if n:
+            warnings.append(
+                f"{label}: {n} sign(s) inside the number token — MathJax spells "
+                f"the token out, so <mn>-1.71</mn> is read 'minus 1 period 71'. "
+                f"Lift the sign into its own <mo> inside a braced ORD row "
+                f"(Elite, 3.2.RD1, 2026-09-18)")
+
+
+_ORDINAL = re.compile(r"<sup>\s*(?:th|st|nd|rd)\s*</sup>", re.I)
+
+
+def check_ordinal_spoken(q, warnings):
+    """An ordinal stays plain HTML -- and still needs a spoken form.
+
+    Two rules that look like one.  The Expression Builder exception keeps
+    35<sup>th</sup> out of the Builder; §0's twin rule still applies to it.
+    Elite, 3.2.RD1 asked for the VARIABLE case by name: i<sup>th</sup> is read
+    "i superscript t h", not "ith" and not "eyeth".
+    """
+    for label, text in _iter_text_fields(q):
+        for m in _ORDINAL.finditer(text):
+            pre = text[max(0, m.start() - 260):m.start()]
+            if "aria-hidden" in pre and "sr-only" in text[m.end():m.end() + 260]:
+                continue
+            warnings.append(
+                f"{label}: an ordinal takes a spoken form — a numeric one reads "
+                f"as the word ('fourth'), a variable one as "
+                f"'i superscript t h' (Elite, 3.2.RD1, 2026-09-18)")
+            break
+
+
+# Run-together names the Builder cannot split because the pieces are not
+# separate morphemes.  poissoncdf splits before cdf; stdev does not split at
+# all, so it takes the twin instead.
+_RUNTOGETHER_SPOKEN = {"stdevp": "S T dev p", "stdev": "S T dev"}
+
+
+def check_runtogether_spoken(q, warnings):
+    """"stdev" is announced as one word and the reader loses the "dev".
+
+    Elite, 3.2.RD1: "'stdev' is not being read properly. It should be read as
+    either 'standard deviation' or 'S T dev'."  The dotted-name family already
+    had a rule; this is the run-together name that no split repairs.
+    """
+    for label, text in _iter_text_fields(q):
+        for name, spoken in _RUNTOGETHER_SPOKEN.items():
+            for m in re.finditer(re.escape(name), text):
+                if "sr-only" in text[m.end():m.end() + 160]:
+                    continue
+                # The literal "S T dev" stays in the message text. Written
+                # only as {spoken} it is stripped by rule_registry's extractor,
+                # and the rule reports NONE while the check is running — the
+                # false-safe direction that file's header warns about.
+                warnings.append(
+                    f"{label}: '{name}' — a run-together function name is "
+                    f"spoken in full, S T dev: pair it with an sr-only twin "
+                    f"reading '{spoken}' (Elite, 3.2.RD1, 2026-09-18)")
+                break
+            else:
+                continue
+            break
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("usage: validate_format_b.py question.json")
@@ -3970,6 +4360,20 @@ def main():
     check_negative_columns_lifted(data, warnings)
     check_dotted_function_names(data, warnings)
     check_answer_choice_count(data, warnings)
+
+    # --- lesson 3.2 review, 2026-09-18 ---
+    check_question_trailing_spacing(data, warnings)
+    check_tutor_header_connector(data, warnings)
+    check_list_lead_spacer(data, warnings)
+    check_mc_closer_shape(data, NOTES)
+    check_mc_gee_short_fallback(data, warnings)
+    check_abbrev_minorm(data, warnings)
+    check_subscript_label_size(data, warnings)
+    check_thousands_separator(data, NOTES)
+    check_letter_pair_spoken(data, warnings)
+    check_signed_number_token(data, warnings)
+    check_ordinal_spoken(data, warnings)
+    check_runtogether_spoken(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(
