@@ -392,8 +392,8 @@ STEP['right-prop'] = {
 #   {se}                      the standard error as a DECIMAL (mt, jmp, hk)
 #   {seti} {seds} {serg}      the standard error written as that tool takes it
 #   {xlargs1} {xlargs2}       the two Excel argument lists, lower and upper
-#   {rcmd}                    the whole R command, both terms
-#   {spargs1} {spargs2}       the two SPSS argument lists
+#   {rcmd1} {rcmd2}           the two R argument lists, lower and upper
+#   {spargs}                  the SPSS argument list (one pass, both rows)
 #   {sub}                     the subtraction written out, upper minus lower
 #   {ans}                     the area between, at that tool's own precision
 STEP['between-prop'] = {
@@ -408,8 +408,9 @@ STEP['between-prop'] = {
         'Choose <b>Normal distribution</b>, enter {p} as the mean and the standard error {seds} in the '
         '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> box&mdash;it accepts a formula, so it can be typed the way it is written.',
         'Click <b>Create Distribution</b>, expand <b>Cumulative Probability</b>, click the <b>Inner</b> region and enter the bounds {lo} and {hi}: ' + _g('{ans}') + '.'],
- 'r':  ['At the console, type <code style="%s">{rcmd}</code> and press <b>Enter</b>&mdash;one call for each boundary, the lower subtracted from the upper.' % C,
-        'R evaluates the square root itself, so the standard error is never rounded: ' + _g('{ans}') + '.'],
+ 'r':  ['At the console, type <code style="%s">%s</code>{rcmd2} and press <b>Enter</b> for the area below the upper boundary.' % (C, 'pnorm'),
+        'Type <code style="%s">%s</code>{rcmd1} for the area below the lower boundary.' % (C, 'pnorm'),
+        'R evaluates the square root itself, so neither area is rounded first. Subtract the second from the first, {sub}: the area between is ' + _g('{ans}') + '.'],
  'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.',
         'Set <b>Form of input</b> to <b>A single value</b>; set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {p}, <b>Standard deviation</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
         'Run it twice: <b>Value</b> {hi} gives the area below the upper boundary, and <b>Value</b> {lo} gives the area below the lower one.',
@@ -420,8 +421,8 @@ STEP['between-prop'] = {
  'sp': ['In <b>Variable View</b> name a variable <code style="%s">z</code>; in <b>Data View</b>, row 1, type {hi} and in row 2 type {lo}.' % C,
         'Choose <b>Transform</b> then <b>Compute Variable&hellip;</b> and enter <code style="%s">p</code> as the <b>Target Variable</b>.' % C,
         'In <b>Function group</b> choose <b>CDF &amp; Noncentral CDF</b>, then <b>Cdf.Normal</b> in <b>Functions and Special Variables</b>.',
-        'Enter <code style="%s">%s</code>{spargs2} as the <b>Numeric Expression</b> and click <b>OK</b> for the upper boundary, then repeat with <code style="%s">%s</code>{spargs1} for the lower one.' % (C, a11y.say_dotted('CDF.NORMAL'), C, a11y.say_dotted('CDF.NORMAL')),
-        'Subtract the second from the first, {sub}: the area between is ' + _g('{ans}') + '.'],
+        'Enter <code style="%s">%s</code>{spargs} as the <b>Numeric Expression</b> and click <b>OK</b>&mdash;the function runs down the column, so one pass returns an area for each boundary.' % (C, a11y.say_dotted('CDF.NORMAL')),
+        'Read <code style="%s">p</code> in <b>Data View</b> (widen <b>Decimals</b> in Variable View to see the full value): row 1 is the area below the upper boundary and row 2 the area below the lower one. Subtract the second from the first, {sub}: the area between is ' % C + _g('{ans}') + '.'],
  'jmp':['Choose <b>Help</b> then <b>Sample Index</b>, set <b>Content Type</b> to <b>Tool</b> and <b>Tool Type</b> to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.',
         'Leave <b>Distribution</b> on <b>Normal</b> and enter <b>Mean</b> {p} and <b>Std. Dev.</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
         'Leave <b>Input values and calculate probability</b> selected; under <b>Probability Options</b> choose <b>q1 &lt; X &le; q2</b> with <b>Value 1</b> {lo} and <b>Value 2</b> {hi}.',
@@ -466,8 +467,8 @@ STEP['twotail-prop'] = {
         '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> box&mdash;it accepts a formula, so it can be typed the way it is written.',
         'Click <b>Create Distribution</b>, expand <b>Cumulative Probability</b>, click the <b>Left</b> region and enter the bound {lo}: the single tail is {tail}.',
         'Multiply by {two}, since the two tails are the same size: ' + _g('{ans}') + '.'],
- 'r':  ['At the console, type <code style="%s">{rcmd}</code> and press <b>Enter</b>&mdash;the left-tail area, multiplied by {two} inside the same command.' % C,
-        'R evaluates the square root itself, so the standard error is never rounded: ' + _g('{ans}') + '.'],
+ 'r':  ['At the console, type <code style="%s">%s</code>{rcmd} and press <b>Enter</b> for the area below the lower boundary, {tail}.' % (C, 'pnorm'),
+        'R evaluates the square root itself, so the standard error is never rounded. Multiply that area by {two}, since the two tails are the same size: ' + _g('{ans}') + '.'],
  'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.',
         'Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {lo}.',
         'Set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {p}, <b>Standard deviation</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',

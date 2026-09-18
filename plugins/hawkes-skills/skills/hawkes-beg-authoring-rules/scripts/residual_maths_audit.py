@@ -75,6 +75,14 @@ EXEMPT=re.compile(r"""
    \b\d+(?:st|nd|rd|th)\b            # ordinals: the documented Builder exception
  | \bTI-\d+\b | \bTI-\d+\s*Plus\b
  | \b(?:Step|Row|Column|Chapter|Lesson|Part|Table|Figure)\s+\d+\b
+ | \bValue\s+\d+\b(?=\s+EXPR)   # a dialog's own NUMBERED FIELD LABEL, and only
+                                  # when the field's contents follow it as a built
+                                  # ref. JMP's two-boundary option really is
+                                  # captioned "Value 1" / "Value 2", the same class
+                                  # as Row/Column above. The lookahead is what keeps
+                                  # this off real mathematics: "a value 1 more than"
+                                  # and chapter 4-5's "values 0 and 1" stay audited,
+                                  # and those 13 files were checked before and after.
  | \b\d+\s*(?:decimal\s+)?places?\b        # "to 5 decimal places"
  | \bround(?:ed|ing)?\b[^.]{0,40}?\b\d+\b   # any rounding instruction
  | \bcolumn\s*\.\d+\b

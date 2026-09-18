@@ -233,10 +233,23 @@ def check(path):
     used = {int(x) for x in re.findall(r'@Expression\[(\d+)\]', blob)}
     bad += [f"@Expression[{i}] referenced, not defined" for i in sorted(used - defined)]
     bad += [f"expressions[{i}] defined, never referenced" for i in sorted(defined - used)]
+    # Column names are spreadsheet names: A..Z, then AA, AB, ... A question with
+    # more than 26 columns used to be given names past 'Z' in the ASCII table --
+    # '[', '\\', ']' -- and the single-letter reference pattern could not see a
+    # real AA either, so every such question reported a page of phantom columns
+    # and hid any genuine one. 15 files across the bank; found on 7.3.TB12, which
+    # carries 67 (2026-09-18).
+    def _colname(i):
+        s = ""
+        i += 1
+        while i:
+            i, r = divmod(i - 1, 26)
+            s = chr(65 + r) + s
+        return s
     for v in d.get("variables", []) or []:
         n = len((v.get("set") or [[]])[0])
-        cols = {chr(65 + i) for i in range(n)}
-        ref = set(re.findall(r'@Variable\.\w+\[([A-Z])\]', blob)) | set(re.findall(r'\\variable\[\w+\]\[([A-Z])\]', blob))
+        cols = {_colname(i) for i in range(n)}
+        ref = set(re.findall(r'@Variable\.\w+\[([A-Z]+)\]', blob)) | set(re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', blob))
         bad += [f"variable column {c} defined, never referenced" for c in sorted(cols - ref)]
         bad += [f"variable column {c} referenced, does not exist" for c in sorted(ref - cols)]
     r.verdict("refs-resolve", bad)
