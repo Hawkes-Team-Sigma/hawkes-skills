@@ -433,8 +433,65 @@ STEP['between-prop'] = {
 
 HDR_PROP = dict(HDR, xl="Excel &middot; NORM.DIST")
 
+# BOTH tails of the same sampling distribution, added 2026-09-18 for 7.3.TB12 --
+# "differs from p by MORE than d". The two boundaries are symmetric about the
+# mean, so the two tails are equal and the book finds ONE of them and doubles
+# it, on the calculator as well as from the table:
+#
+#     2*normalcdf(-1E99, p - d, mu, sigma)          BEG 4e, Example 7.3.4
+#
+# That is the method here, in all nine tools. It is deliberately NOT "one minus
+# the area between", which is what the shipped Other Technologies panel for
+# 7.3.4 does -- same answer, different procedure, and the book is what the three
+# surfaces have to agree with.
+#
+#   {ninf}                    negative infinity, braced
+#   {lo}                      the LOWER boundary, p - d
+#   {p} {n}                   the population proportion and the sample size
+#   {se}                      the standard error as a DECIMAL (mt, jmp, hk)
+#   {seti} {seds} {serg}      the standard error written as that tool takes it
+#   {xlargs} {rcmd} {spargs}  the full argument list / command for that tool
+#   {two}                     the number 2
+#   {tail}                    the single-tail area, before doubling
+#   {ans}                     the doubled area
+STEP['twotail-prop'] = {
+ 'ti': ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">{ncmd}</code>.' % C,
+        'Enter lower = {ninf} (for negative infinity), upper = {lo}, mean = {p}, and standard deviation {seti}, the standard error typed as an expression so it is not rounded first.',
+        'Multiply the result by {two}, since the two tails are the same size: the total area in the two tails is ' + _g('{ans}') + '.'],
+ 'xl': ['In column A type the labels and in column B the values: the lower boundary {lo} in row 1, the population proportion {p} in row 2, and the sample size {n} in row 3.',
+        'Click <b>B4</b>, type <code style="%s">%s</code>{xlargs} and press <b>Enter</b> for the area below the lower boundary, {tail}.' % (C, a11y.say_dotted('=NORM.DIST')),
+        'Multiply that area by {two}, since the two tails are the same size: the total area in the two tails is ' + _g('{ans}') + '.'],
+ 'ds': ['Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.',
+        'Choose <b>Normal distribution</b>, enter {p} as the mean and the standard error {seds} in the '
+        '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> box&mdash;it accepts a formula, so it can be typed the way it is written.',
+        'Click <b>Create Distribution</b>, expand <b>Cumulative Probability</b>, click the <b>Left</b> region and enter the bound {lo}: the single tail is {tail}.',
+        'Multiply by {two}, since the two tails are the same size: ' + _g('{ans}') + '.'],
+ 'r':  ['At the console, type <code style="%s">{rcmd}</code> and press <b>Enter</b>&mdash;the left-tail area, multiplied by {two} inside the same command.' % C,
+        'R evaluates the square root itself, so the standard error is never rounded: ' + _g('{ans}') + '.'],
+ 'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.',
+        'Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {lo}.',
+        'Set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {p}, <b>Standard deviation</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Click <b>OK</b> for the single tail {tail}, then multiply by {two}: the total area in the two tails is ' + _g('{ans}') + '.'],
+ 'rg': ['Open the <b>Probability-Simulation</b> toolbox, then <b>Probability</b> then <b>Probability Calculator</b> then <b>Continuous</b>.',
+        'Select <b>Normal</b> as the distribution and enter Mean {p} and standard deviation {serg}, the standard error&mdash;the parameter boxes accept a formula. Type <code style="%s">sqrt</code> in lower case.' % C,
+        'Select <b>Values &rArr; Probability</b>, choose <b>Below</b> and type {lo}; check <b>Graph</b> to shade the region: the single tail is {tail}.',
+        'Multiply by {two}, since the two tails are the same size: ' + _g('{ans}') + '.'],
+ 'sp': ['In <b>Variable View</b> name a variable <code style="%s">z</code>; in <b>Data View</b>, row 1, type {lo}.' % C,
+        'Choose <b>Transform</b> then <b>Compute Variable&hellip;</b> and enter <code style="%s">p</code> as the <b>Target Variable</b>.' % C,
+        'In <b>Function group</b> choose <b>CDF &amp; Noncentral CDF</b>, then <b>Cdf.Normal</b> in <b>Functions and Special Variables</b>.',
+        'Enter <code style="%s">%s</code>{spargs} as the <b>Numeric Expression</b>, multiply the whole expression by {two}, and click <b>OK</b>&mdash;an argument may itself be an expression, so nothing is rounded before the area is computed.' % (C, a11y.say_dotted('CDF.NORMAL')),
+        'Read <code style="%s">p</code> in <b>Data View</b> (widen <b>Decimals</b> in Variable View to see the full value): ' % C + _g('{ans}') + '.'],
+ 'jmp':['Choose <b>Help</b> then <b>Sample Index</b>, set <b>Content Type</b> to <b>Tool</b> and <b>Tool Type</b> to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.',
+        'Leave <b>Distribution</b> on <b>Normal</b> and enter <b>Mean</b> {p} and <b>Std. Dev.</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Leave <b>Input values and calculate probability</b> selected; under <b>Probability Options</b> choose <b>X &le; q</b> and enter <b>Value</b> {lo} for the single tail {tail}.',
+        'Multiply by {two}, since the two tails are the same size: ' + _g('{ans}') + '.'],
+ 'hk': ['In the Hawkes courseware, open <b>Continuous Distributions</b> then <b>Normal</b>.',
+        'Enter <b>Mean</b> {p} and <b>Standard deviation</b> {se}, the standard error.',
+        'Pick the region to the left and enter {lo} for the single tail {tail}, then multiply by {two}: ' + _g('{ans}') + '.'],
+}
+
 HDR_BY_OP = {"invnorm": HDR_INV, "left-prop": HDR_PROP, "right-prop": HDR_PROP,
-             "between-prop": HDR_PROP}
+             "between-prop": HDR_PROP, "twotail-prop": HDR_PROP}
 
 def _hdr_for(op, key):
     # The panel header names the tool's function, so a dotted name lands here
