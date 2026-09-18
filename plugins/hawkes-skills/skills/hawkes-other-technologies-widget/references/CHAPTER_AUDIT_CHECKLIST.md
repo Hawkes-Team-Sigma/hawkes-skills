@@ -35,12 +35,13 @@ difference is the only thing a panel is allowed to mention about another method.
       section -- SKILL.md carries the table -- and write the arithmetic down. Chapter 7's
       7.3.3 and 7.3.4 had np = 6.14 and 7.55 against a required 10, and every existing
       check passed them because every existing check asked about arithmetic.
-- [ ] **Chi-square is not a single threshold, and the two tests differ.** Goodness of fit
-      (10.6): two categories, every expected frequency at least 5; three or more, every
-      one at least 1 with no more than 20% below 5, and none at 0. Association (10.7): at
-      least 80% of the cells at 5 or more, and no cell below 1. Both are about EXPECTED
-      frequencies, never observed counts. A flat ">= 5" is the two-category goodness-of-fit
-      rule and nothing else.
+- [ ] **Chi-square is two rules, and 10.7 is the stricter one.** Goodness of fit (10.6):
+      two categories, every expected frequency at least 5; three or more, every one at
+      least 1 with no more than 20% below 5, and none at 0. Association (10.7): every
+      expected frequency at least 5, no allowance -- plus random selection and frequency
+      counts, not percentages. Both are about EXPECTED frequencies, never observed counts.
+      A general reference offers an "80% of the cells" rule for association; the book does
+      not, and the book governs.
 - [ ] **A condition failure stops the build and is flagged**, with the numbers and the
       smallest n that would satisfy it. It changes the printed example and its printed
       answer, so it is an author decision, not a fix.

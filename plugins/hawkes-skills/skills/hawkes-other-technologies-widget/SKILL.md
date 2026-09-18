@@ -126,7 +126,7 @@ memory.
 | a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
 | a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | 10.4.CQ1-CQ6 |
 | chi-square goodness of fit (10.6) | see below -- NOT a single inequality | the book's "General Rules for Expected Frequencies" |
-| chi-square test for association (10.7) | see below -- NOT a single inequality | the book's expected-frequency rule for a contingency table |
+| chi-square test for association (10.7) | every expected frequency >= 5, plus two more -- see below | the book's 10.7 Requirements box |
 
 A section not in this table has its own condition. Find it in that section's CQ items or
 the book before building, and add the row.
@@ -142,22 +142,38 @@ Goodness of fit (10.6) -- the book's "General Rules for Expected Frequencies" fo
   least 1, and no more than 20% of the categories may have an expected frequency below 5.
 - **Zero counts:** no category may have an expected frequency of 0.
 
-Test for association / independence (10.7) -- the contingency table:
+Test for association (10.7) -- the book's Requirements box lists THREE, and all must hold:
 
-- **The 80% rule:** at least 80% of the cells must have an expected frequency of 5 or more.
-- **Absolute minimum:** no cell may have an expected count below 1.
+- The sample data are randomly selected.
+- Calculations use frequency counts for each category, **not percentages**.
+- **The expected frequency for each category is at least 5.** Every one. The book states
+  no proportion-of-cells allowance here.
 
-Those two are the same arithmetic seen from opposite ends -- "no more than 20% below 5"
-and "at least 80% at 5 or more" are one rule -- so the thing that actually separates them
-is the TWO-category case, which only goodness of fit carries. Check which test the
-example is, then apply that section's wording.
+**10.7 is STRICTER than 10.6's three-or-more case, and it is easy to get backwards.**
+Goodness of fit tolerates up to 20% of the categories below 5 so long as none falls below
+1; association tolerates none -- every expected frequency reaches 5. Do not carry the 20%
+allowance across.
 
-A flat "every expected count >= 5" is the two-category goodness-of-fit rule and nothing
-else. Applying it to a six- or seven-category test states a condition the book does not.
-Checked 2026-09-18: BEG4 10.6.CQ2, CQ3 and CQ4 all print a flat `np >= 5` or `E_i >= 5`
-while running on six and seven categories. Their verdicts still come out right, because
-their failing iterations sit far below the line on every category at once, so nothing in
-those sets lands between the rules -- but the printed condition is the two-category one.
+**The wider literature is looser than 10.7, and that is not licence to relax it.** The
+commonly cited criterion for a chi-square test (Cochran) is no expected count below 1 and
+no more than 20% below 5 -- the same shape as 10.6's, and what a general reference will
+hand you as "the 80% rule" for association. The book does not state it in 10.7, and the
+book governs. That substitution was made and corrected on 2026-09-18, by the rule this
+section exists to enforce.
+
+**10.7 also tells the student not to check.** Its section closes with "You can safely
+assume that all of the necessary conditions have been met for each example and exercise in
+this section." That assurance is only true if we made it true, and nothing downstream
+catches it if we did not -- a reason to check 10.7 harder, not to relax it.
+
+A flat "every expected count >= 5" applied to a GOODNESS-OF-FIT item with three or more
+categories states a condition stricter than the book's -- it is 10.7's threshold, and
+10.6's two-category one. Checked 2026-09-18: BEG4 10.6.CQ2, CQ3 and CQ4 print a flat
+`np >= 5` or `E_i >= 5` while running on six and seven categories. Their verdicts still
+come out right, because their failing iterations sit far below the line on every category
+at once, so nothing in those sets lands between the rules -- but the printed condition is
+not 10.6's.
+
 Raised as a separate QB item, not something this skill fixes.
 
 **A failure is FLAGGED, never quietly fixed.** Changing n, p or a bound changes the
