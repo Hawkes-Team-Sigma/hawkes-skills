@@ -1249,8 +1249,18 @@ HL_STALE_DIR = re.compile(r'in the table (?:above|below)|the table (?:above|belo
 # REVERSES their 2026-08-25 "not in the caption itself"; it is the answer to the
 # Row 1 problem, because a <caption> is announced on entering the table, before
 # Row 1, and is not counted as a row. Fifth position; see ACCESSIBILITY §4a.
+# 2026-09-18: a STATIC question (real data, no iterations) writes the
+# announcement into the caption as literal text, not as a @Variable reference,
+# so a variable-only test reported every one of them as missing the very
+# sentence it was carrying -- 7.2.RD1, 7.2.RD2 and 7.3.RD1 all shipped or built
+# with the announcement in place and the warning still firing. The RULE is
+# unchanged (the announcement lives inside the <caption>, after the structure
+# sentence); only its DETECTION widens: a caption satisfies it when it holds
+# either the iteration reference or the word the announcement is built on.
 HL_ANNOUNCE_ROW = re.compile(
-    r'<caption[^>]*>(?:(?!</caption>).)*@Variable\.\w+\[\w+\](?:(?!</caption>).)*</caption>',
+    r'<caption[^>]*>(?:(?!</caption>).)*'
+    r'(?:@Variable\.\w+\[\w+\]|highlight)'
+    r'(?:(?!</caption>).)*</caption>',
     re.I | re.S)
 # and a leftover <thead> announcement row is now itself the defect
 HL_STALE_ROW = re.compile(
