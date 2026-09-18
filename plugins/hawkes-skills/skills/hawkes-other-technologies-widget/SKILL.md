@@ -24,7 +24,12 @@ description: >
   "stretch to max width", "it feels snug", "744", "608", "the embed dimensions", "GT
   Dimensions control", "widget height", "480 height", "renders on a phone", "iPhone Pro Max",
   "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar",
-  "scroll within scroll", "collapse breakpoint", "media query 420".
+  "scroll within scroll", "collapse breakpoint", "media query 420",
+  "does this example meet the condition", "check the conditions", "np >= 10",
+  "n(1-p) >= 10", "n >= 30", "expected frequency", "expected counts", "chi-square
+  condition", "goodness of fit condition", "test for association", "80% rule",
+  "contingency table cells", "flag the example", "the sample is too small", "is the normal model
+  allowed".
 ---
 
 # Hawkes "Other Technologies" Learn-Screen widget
@@ -96,6 +101,75 @@ other. Every wrong conclusion this corpus has recorded came from confusing the t
 Order: verify the examples first, then one tool at a time across the chapter.
 Auditing example-by-example finds the same defect thirty times and calls it thirty
 findings.
+
+## The example's model conditions are checked BEFORE anything is built (BINDING, 2026-09-18)
+
+An example's arithmetic can be right while its model is not allowed. Check the
+conditions the book states for that section against the example's own numbers, before
+any spec is generated and before any capture is run.
+
+**What went wrong.** Chapter 7's 7.3.3 and 7.3.4 used p = 0.083 with n = 74 and n = 91,
+so np was 6.14 and 7.55 against a stated requirement of 10. Nine tools, twenty-seven
+screenshots and a chapter sign-off went past it. Every check in place asked whether the
+arithmetic was right -- it was, the whole way through. Nothing asked whether the normal
+model applied at all. Fixing it cost a full recapture of the chapter and an edit to the
+printed book.
+
+**The conditions, as BEG4 states them.** Use the threshold the book uses for that
+section. Do not carry one section's threshold into another, and do not supply one from
+memory.
+
+| The example is about | Condition | Stated in |
+|---|---|---|
+| a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 | 7.1.CQ3, 10.2.CQ1-CQ3 |
+| a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | 7.3.CQ1 |
+| a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
+| a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | 10.4.CQ1-CQ6 |
+| chi-square goodness of fit (10.6) | see below -- NOT a single inequality | the book's "General Rules for Expected Frequencies" |
+| chi-square test for association (10.7) | see below -- NOT a single inequality | the book's expected-frequency rule for a contingency table |
+
+A section not in this table has its own condition. Find it in that section's CQ items or
+the book before building, and add the row.
+
+**Chi-square is not a single threshold**, it is two different rules, and it is the
+condition most likely to be got wrong from memory. Both are about EXPECTED frequencies,
+never the observed counts collected in the data.
+
+Goodness of fit (10.6) -- the book's "General Rules for Expected Frequencies" for E_i:
+
+- **Two categories:** every category must have an expected frequency of at least 5.
+- **Three or more categories:** every category must have an expected frequency of at
+  least 1, and no more than 20% of the categories may have an expected frequency below 5.
+- **Zero counts:** no category may have an expected frequency of 0.
+
+Test for association / independence (10.7) -- the contingency table:
+
+- **The 80% rule:** at least 80% of the cells must have an expected frequency of 5 or more.
+- **Absolute minimum:** no cell may have an expected count below 1.
+
+Those two are the same arithmetic seen from opposite ends -- "no more than 20% below 5"
+and "at least 80% at 5 or more" are one rule -- so the thing that actually separates them
+is the TWO-category case, which only goodness of fit carries. Check which test the
+example is, then apply that section's wording.
+
+A flat "every expected count >= 5" is the two-category goodness-of-fit rule and nothing
+else. Applying it to a six- or seven-category test states a condition the book does not.
+Checked 2026-09-18: BEG4 10.6.CQ2, CQ3 and CQ4 all print a flat `np >= 5` or `E_i >= 5`
+while running on six and seven categories. Their verdicts still come out right, because
+their failing iterations sit far below the line on every category at once, so nothing in
+those sets lands between the rules -- but the printed condition is the two-category one.
+Raised as a separate QB item, not something this skill fixes.
+
+**A failure is FLAGGED, never quietly fixed.** Changing n, p or a bound changes the
+printed example and its printed answer, so it is an author decision and a book edit, not
+a build step. Stop, report which example fails and by how much, say the smallest n that
+would satisfy it, and wait. Building the panels first means building them twice.
+
+**Say it in numbers.** "7.3.3 fails np >= 10: p = 0.083, n = 74, np = 6.14. np first
+clears 10 at n = 121." Not "the sample looks small".
+
+**This is not a panel's business.** A technology panel gives the steps for that tool and
+says nothing about conditions. The check happens to the EXAMPLE, before the panels exist.
 
 ## Tools
 

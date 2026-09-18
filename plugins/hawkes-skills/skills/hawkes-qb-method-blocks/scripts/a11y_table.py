@@ -201,9 +201,18 @@ def lookup_sentence(row_label, col_label, value, row_name=None, col_name=None,
 
 
 def _fmt_z(row_tenths):
-    """Row label as the table prints it: -2.0 uses the minus-sign entity."""
+    """Row label as the announcement must SPEAK it: "negative 2.0", in words.
+
+    This label goes into `lookup_sentence()`, whose whole output is sr-only --
+    it is the spoken half of the twin, never seen. ACCESSIBILITY  3: a bare
+    U+2212 in plain text is SILENT at NVDA's default punctuation level, so the
+    entity here made a screen-reader student hear "1.1" for the row that reads
+    -1.1 and look up the wrong value. That is a reader setting, so no markup
+    fixes it; only the word does. Changed 2026-09-18; 7.2.RD1 and three other
+    questions already spelled it out and were the ones that were right.
+    """
     v = row_tenths / 10.0
-    return ('&#8722;%.1f' % abs(v)) if v < 0 else ('%.1f' % v)
+    return ('negative %.1f' % abs(v)) if v < 0 else ('%.1f' % v)
 
 
 def zcell_sentence(zstr, both_tails=False, area=None, neg=False):

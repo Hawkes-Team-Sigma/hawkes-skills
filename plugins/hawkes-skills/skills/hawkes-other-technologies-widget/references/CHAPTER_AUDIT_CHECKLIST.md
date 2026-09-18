@@ -30,6 +30,21 @@ against each other — they share a source and will agree while being wrong toge
 Confirm each answer against the BOOK's value, and note where the book rounds. That
 difference is the only thing a panel is allowed to mention about another method.
 
+- [ ] **The model's conditions hold for THESE numbers.** Recomputing an answer does not
+      test whether the model was allowed. Check the condition the book states for that
+      section -- SKILL.md carries the table -- and write the arithmetic down. Chapter 7's
+      7.3.3 and 7.3.4 had np = 6.14 and 7.55 against a required 10, and every existing
+      check passed them because every existing check asked about arithmetic.
+- [ ] **Chi-square is not a single threshold, and the two tests differ.** Goodness of fit
+      (10.6): two categories, every expected frequency at least 5; three or more, every
+      one at least 1 with no more than 20% below 5, and none at 0. Association (10.7): at
+      least 80% of the cells at 5 or more, and no cell below 1. Both are about EXPECTED
+      frequencies, never observed counts. A flat ">= 5" is the two-category goodness-of-fit
+      rule and nothing else.
+- [ ] **A condition failure stops the build and is flagged**, with the numbers and the
+      smallest n that would satisfy it. It changes the printed example and its printed
+      answer, so it is an author decision, not a fix.
+
 ---
 
 ## 2. Steps against screenshots — one tool at a time

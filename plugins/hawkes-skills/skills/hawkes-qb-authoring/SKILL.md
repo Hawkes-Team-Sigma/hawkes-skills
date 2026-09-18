@@ -131,6 +131,14 @@ If the source material (a screenshot, pasted problem, or AC) already pins the
 scenario and the user just says "build it," still confirm steps + MC/FR if
 ambiguous, but don't stall — a single quick options prompt covers it.
 
+**Then check the model's conditions before the numbers are settled**, and for
+EVERY iteration, not the one in front of you. The conditions and the flag-don't-fix
+rule live in `hawkes-beg-authoring-rules` § 8.0 — np ≥ 10 and n(1 − p) ≥ 10 for a
+proportion, normal population or n ≥ 30 for a mean, and chi-square's two separate
+expected-frequency rules. You choose n and p here, so a new question has no excuse
+for failing one. An existing question that fails is flagged, never quietly
+re-numbered: it changes the printed question, its answer and its answer key.
+
 ## REQUIRED: objective, field, filename, and save location (QB pipeline)
 
 Every authored question MUST carry this metadata, be named exactly, and be saved

@@ -41,7 +41,12 @@ description: >
   "values not aligned", "staggered label", "second baseline", "dashed cutoff line", "no dashed
   line", "operators outside the svg", "three separate svgs", "three-panel subtraction", "area
   label leader", "mean label dropped", "255 by 175 canvas", "data-table", "multistep question",
-  "iteration xlsx", "lesson Word doc like 4.1".
+  "iteration xlsx", "lesson Word doc like 4.1",
+  "does this question meet the condition", "check the conditions", "np >= 10",
+  "n(1-p) >= 10", "n >= 30", "expected frequency", "expected counts", "80% rule",
+  "contingency table cells", "chi-square condition", "goodness of fit condition",
+  "test for association", "the sample is too small", "is the normal model allowed",
+  "flag the question", "every iteration meets the condition".
 ---
 
 # Hawkes BEG Authoring Rules (house conventions)
@@ -2517,6 +2522,80 @@ find).
   last clause before emitting. (SME, 6.2.CQ2, 2026-08-14.)
 
 ### 8. Content rules
+
+#### 8.0 The model's conditions hold for THESE numbers, and for EVERY iteration (BINDING, 2026-09-18)
+
+A question's arithmetic can be right while its model is not allowed. Before the numbers
+are settled, check the condition the book states for that section against them. When
+authoring you CHOOSE n and p, so a new question has no excuse for failing.
+
+**What this costs when it is missed.** BEG4's learn-screen examples 7.3.3 and 7.3.4 used
+p = 0.083 with n = 74 and n = 91, so np was 6.14 and 7.55 against a required 10. Nine
+technology panels, twenty-seven screenshots and a chapter sign-off went past it, because
+every check in place asked whether the arithmetic was right. It was, the whole way
+through. Nothing asked whether the normal model applied. The repair was a full chapter
+recapture and an edit to the printed book.
+
+**Check every iteration, not the one in front of you.** An iterated question fails the
+way iterations always fail -- the set drifts, and the row that breaks the condition is
+never the first one. np = 12 on iteration 1 and np = 8 on iteration 14 is a broken
+question, and a spot check will not find it. Compute the condition across the whole
+iteration table.
+
+**The conditions, as BEG4 states them.** Use the threshold the book uses for THAT
+section. Do not carry one section's threshold into another, and do not supply one from
+memory.
+
+| The question is about | Condition | Stated in |
+|---|---|---|
+| a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 | 7.1.CQ3, 10.2.CQ1-CQ3 |
+| a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | 7.3.CQ1 |
+| a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
+| a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | 10.4.CQ1-CQ6 |
+| chi-square goodness of fit (10.6) | see below -- NOT a single inequality | the book's "General Rules for Expected Frequencies" |
+| chi-square test for association (10.7) | see below -- NOT a single inequality | the book's contingency-table rule |
+
+A section not in this table has its own condition. Find it in that section's CQ items or
+the book before choosing numbers, and add the row.
+
+**Chi-square is two different rules**, and it is the condition most often got wrong from
+memory. Both are about EXPECTED frequencies, never the observed counts in the data.
+
+Goodness of fit (10.6), the book's "General Rules for Expected Frequencies" for E_i:
+
+- **Two categories:** every category must have an expected frequency of at least 5.
+- **Three or more categories:** every category must have an expected frequency of at
+  least 1, and no more than 20% of the categories may have an expected frequency below 5.
+- **Zero counts:** no category may have an expected frequency of 0.
+
+Test for association / independence (10.7), the contingency table:
+
+- **The 80% rule:** at least 80% of the cells must have an expected frequency of 5 or more.
+- **Absolute minimum:** no cell may have an expected count below 1.
+
+Those two are the same arithmetic from opposite ends -- "no more than 20% below 5" and "at
+least 80% at 5 or more" are one rule -- so what separates them is the TWO-category case,
+which only goodness of fit carries. Decide which test the question is, then use that
+section's wording.
+
+A flat "every expected count >= 5" is the two-category goodness-of-fit rule and nothing
+else. Checked 2026-09-18: 10.6.CQ2, CQ3 and CQ4 print a flat `np >= 5` or `E_i >= 5` while
+running on six and seven categories. Their verdicts still come out right -- their failing
+iterations sit far below the line on every category at once, so nothing in those sets
+lands between the rules -- but the printed condition is the two-category one. Fix the
+printed condition when those items are next opened.
+
+**An EXISTING question that fails is FLAGGED, never quietly re-numbered.** Changing n, p
+or a bound changes the printed question, its answer and its answer key, and may change the
+book. Report which question and iteration fails and by how much, say the smallest n that
+would satisfy it, and wait for the author.
+
+**Say it in numbers.** "7.3.3 fails np >= 10: p = 0.083, n = 74, np = 6.14. np first
+clears 10 at n = 121." Not "the sample looks small".
+
+Sibling rule: `hawkes-other-technologies-widget` carries the same table for learn-screen
+examples. If one moves, move both.
+
 
 #### Four findings from the 2.1 Elite review (2026-09-10)
 

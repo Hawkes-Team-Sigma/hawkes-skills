@@ -1,5 +1,5 @@
 {
- "count": 696,
+ "count": 709,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -6107,6 +6107,17 @@
    "source": "seed"
   },
   {
+   "objective": "Apply the permutation and combination formulas to simplify expressions",
+   "objectiveId": "PR-50-A-09",
+   "unit": "PR",
+   "topic": "Probability and Random Processes",
+   "subtopic": "Counting Methods",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate a conditional probability using Bayes' Theorem",
    "objectiveId": "PR-35-A-01",
    "unit": "PR",
@@ -6679,17 +6690,6 @@
    "source": "seed"
   },
   {
-   "objective": "Simplify permutation and combination expressions using the counting formulas",
-   "objectiveId": "PR-50-U-03",
-   "unit": "PR",
-   "topic": "Probability and Random Processes",
-   "subtopic": "Counting Methods",
-   "cognitiveType": "Understanding",
-   "gaise": "Analyze data",
-   "questionType": null,
-   "source": "seed"
-  },
-  {
    "objective": "Solve applications involving combinations",
    "objectiveId": "PR-55-A-04",
    "unit": "PR",
@@ -6745,6 +6745,28 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate and interpret the probability of a sample mean in context",
+   "objectiveId": "SD-30-A-03",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate and interpret the standard error of the mean in context",
+   "objectiveId": "SD-10-A-05",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Properties of the Sampling Distribution of the Mean",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate probabilities for sample proportions using the sampling distribution of the proportion",
    "objectiveId": "SD-40-A-01",
    "unit": "SD",
@@ -6764,6 +6786,17 @@
    "cognitiveType": "Application",
    "gaise": "Analyze data",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the probability of a sample mean and decide on an appropriate course of action based on the result",
+   "objectiveId": "SD-30-R-03",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -6844,6 +6877,17 @@
    "source": "seed"
   },
   {
+   "objective": "Compare the sampling distribution of the sample mean with the population distribution in shape, center, and spread",
+   "objectiveId": "SD-10-R-01",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Properties of the Sampling Distribution of the Mean",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Compare the standardized distances of an individual value and a sample mean to determine which event is more unusual",
    "objectiveId": "SD-30-R-01",
    "unit": "SD",
@@ -6855,11 +6899,33 @@
    "source": "seed"
   },
   {
+   "objective": "Compare the variability of sample means for different sample sizes and decide on an appropriate course of action based on the result",
+   "objectiveId": "SD-10-R-03",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Properties of the Sampling Distribution of the Mean",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Compare the variation of two sample means based on their sample sizes",
    "objectiveId": "SD-20-R-04",
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Normal Approximation and CLT Conditions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Critique a claim about a sample mean and identify the error",
+   "objectiveId": "SD-30-R-05",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
@@ -6921,11 +6987,44 @@
    "source": "seed"
   },
   {
+   "objective": "Determine whether a quantity is described by the population distribution or the sampling distribution of the sample mean",
+   "objectiveId": "SD-10-R-02",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Properties of the Sampling Distribution of the Mean",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine whether the sampling distribution of the sample proportion is approximately normal by checking the required conditions",
    "objectiveId": "SD-40-R-01",
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Sampling Distribution of Sample Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine whether to use the z-score formula for an individual value or for a sample mean",
+   "objectiveId": "SD-30-U-04",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Distinguish between an individual value and a sample mean and decide on an appropriate course of action based on the result",
+   "objectiveId": "SD-10-R-04",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Properties of the Sampling Distribution of the Mean",
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
@@ -6943,6 +7042,17 @@
    "source": "seed"
   },
   {
+   "objective": "Evaluate a concern about a sample mean result and decide on an appropriate course of action",
+   "objectiveId": "SD-30-R-04",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Evaluate statements about the Central Limit Theorem and sampling variability",
    "objectiveId": "SD-20-R-06",
    "unit": "SD",
@@ -6951,6 +7061,17 @@
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain how increasing the sample size changes the probability that a sample mean exceeds a given value",
+   "objectiveId": "SD-30-R-06",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -6981,6 +7102,28 @@
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Properties of the Sampling Distribution of the Mean",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret the center and spread of a sampling distribution of sample means from its graph",
+   "objectiveId": "SD-10-U-05",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Properties of the Sampling Distribution of the Mean",
+   "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret the probability of a sample mean in context",
+   "objectiveId": "SD-30-U-03",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probability Calculations for Sample Means",
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
