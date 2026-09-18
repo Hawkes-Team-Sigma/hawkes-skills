@@ -234,15 +234,32 @@ The five two-tail examples in these chapters:
 |---|---|---|---|---|---|---|
 | 6.2.10d | 0 | -2.5, 2.5 | 2.5, 2.5 | yes | **subtract the middle** (stated in the TI passage) | already match -- leave alone |
 | 6.3.3b | 98.6 | 97, 100 | 1.6, 1.4 | no | subtraction is the only option | already match |
-| 6.3.3c | 98.6 | 97.6, 99.6 | 1.0, 1.0 | yes | **not yet read from the book** | unchanged pending that |
+| 6.3.3c | 98.6 | 97.6, 99.6 | 1.0, 1.0 | yes | tables double; **the TI passage subtracts** | already match |
 | 7.2.4 | 1.625 | 1.621, 1.629 | 0.004, 0.004 | yes | **not yet read from the book** | unchanged pending that |
 | 7.3.4 | 0.083 | 0.063, 0.103 | 0.02, 0.02 | yes | **double the lower tail** (the book's solution doubles) | CHANGED 2026-09-18 to match |
 
-**The panel uses the method the book's solution uses for that example.** Author's decision,
+**The panel uses the method the book's TECHNOLOGY passage uses for that example** -- its
+TI-83/84 Plus paragraph, the analogue of what an Other Technologies panel is. Author's decision,
 2026-09-18. The panel exists to carry out the procedure the example just did, so when the
 book doubles, the panel doubles; when it subtracts, the panel subtracts. The two examples
 reading differently is the BOOK's difference, not an inconsistency the panels should smooth
 over -- a student has the text open beside the widget.
+
+**Read the TI paragraph, not the Tables paragraph.** One example can use different routes in
+the two, and 6.3.3c does: its Tables method converts to z-scores and says "these z-scores are
+equal distances from the mean ... the easiest way to calculate the total area is to find the
+area to the left of z1 = -1.37 and simply double it", while its TI paragraph says the area
+"can be found in one step on the calculator by SUBTRACTING the area between the two z-values
+from one", entering `1-normalcdf(lower bound, upper bound, mu, sigma)`. A panel that followed
+the Tables paragraph there would teach a procedure the book's technology section does not.
+
+Checked against the three pages read so far: 6.2.10d's TI subtracts, 6.3.3c's TI subtracts,
+7.3.4's TI doubles (`2*normalcdf(-1E99, 0.063, mu, sigma)`). The panels match all three.
+
+**The two routes can also print different answers**, and the panel quotes the technology one.
+6.3.3c's book text says "0.1706 if using the tables or 0.1707 if using the calculator"; the
+panels carry 0.1707. That is the same rule as everywhere else -- the panel says what the tool
+on screen says.
 
 This is also why no panel carries an "or you could double it instead" sentence. Matching the
 example means there is no second route to explain, which keeps the house rule that panels
