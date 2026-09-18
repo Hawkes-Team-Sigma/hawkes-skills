@@ -372,9 +372,69 @@ STEP['right-prop'] = {
 
 # Excel is the one header that changes: the sampling-distribution route uses
 # NORM.DIST (mean and standard deviation), not the standard normal NORM.S.DIST.
+# The area BETWEEN two boundaries of the same sampling distribution, added
+# 2026-09-18 for 7.3.TB12. Same method as left-prop and right-prop with the
+# region changed, which is what the file's own note anticipated.
+#
+# The two boundaries are p - d and p + d, so they are SYMMETRIC about the mean
+# and there is only one |z|. Five tools take the region directly (TI-84,
+# Desmos, Rguroo, JMP, Hawkes); the four that only return a cumulative area
+# (Excel, R, Minitab, SPSS) subtract the lower from the upper INSIDE the card,
+# never as a note after the widget.
+#
+# JMP's Distribution Calculator has BOTH regions -- its four are X <= q,
+# X > q, q1 < X <= q2 and X <= q1 OR X > q2, confirmed at line 380 of its own
+# source (hawkes-tech-capture-jmp). So the "outside" part needs no subtraction
+# there either.
+#
+#   {lo} {hi}                 the two boundaries, p - d and p + d
+#   {p} {n}                   the population proportion and the sample size
+#   {se}                      the standard error as a DECIMAL (mt, jmp, hk)
+#   {seti} {seds} {serg}      the standard error written as that tool takes it
+#   {xlargs1} {xlargs2}       the two Excel argument lists, lower and upper
+#   {rcmd}                    the whole R command, both terms
+#   {spargs1} {spargs2}       the two SPSS argument lists
+#   {sub}                     the subtraction written out, upper minus lower
+#   {ans}                     the area between, at that tool's own precision
+STEP['between-prop'] = {
+ 'ti': ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">{ncmd}</code>.' % C,
+        'Enter lower = {lo}, upper = {hi}, mean = {p}, and standard deviation {seti}, the standard error typed as an expression so it is not rounded first.',
+        'Press <b>ENTER</b>: the area between the two boundaries is ' + _g('{ans}') + '.'],
+ 'xl': ['In column A type the labels and in column B the values: the lower boundary {lo} in row 1, the upper boundary {hi} in row 2, the population proportion {p} in row 3, and the sample size {n} in row 4.',
+        'Click <b>B5</b>, type <code style="%s">%s</code>{xlargs2} and press <b>Enter</b> for the area below the upper boundary.' % (C, a11y.say_dotted('=NORM.DIST')),
+        'Click <b>B6</b>, type <code style="%s">%s</code>{xlargs1} and press <b>Enter</b> for the area below the lower boundary.' % (C, a11y.say_dotted('=NORM.DIST')),
+        'Subtract the second from the first, {sub}: the area between is ' + _g('{ans}') + '.'],
+ 'ds': ['Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.',
+        'Choose <b>Normal distribution</b>, enter {p} as the mean and the standard error {seds} in the '
+        '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> box&mdash;it accepts a formula, so it can be typed the way it is written.',
+        'Click <b>Create Distribution</b>, expand <b>Cumulative Probability</b>, click the <b>Inner</b> region and enter the bounds {lo} and {hi}: ' + _g('{ans}') + '.'],
+ 'r':  ['At the console, type <code style="%s">{rcmd}</code> and press <b>Enter</b>&mdash;one call for each boundary, the lower subtracted from the upper.' % C,
+        'R evaluates the square root itself, so the standard error is never rounded: ' + _g('{ans}') + '.'],
+ 'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.',
+        'Set <b>Form of input</b> to <b>A single value</b>; set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {p}, <b>Standard deviation</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Run it twice: <b>Value</b> {hi} gives the area below the upper boundary, and <b>Value</b> {lo} gives the area below the lower one.',
+        'Subtract the second from the first, {sub}: the area between is ' + _g('{ans}') + '.'],
+ 'rg': ['Open the <b>Probability-Simulation</b> toolbox, then <b>Probability</b> then <b>Probability Calculator</b> then <b>Continuous</b>.',
+        'Select <b>Normal</b> as the distribution and enter Mean {p} and standard deviation {serg}, the standard error&mdash;the parameter boxes accept a formula. Type <code style="%s">sqrt</code> in lower case.' % C,
+        'Select <b>Values &rArr; Probability</b>, choose <b>Between</b> and type {lo} and {hi}; check <b>Graph</b> to shade the region: ' + _g('{ans}') + '.'],
+ 'sp': ['In <b>Variable View</b> name a variable <code style="%s">z</code>; in <b>Data View</b>, row 1, type {hi} and in row 2 type {lo}.' % C,
+        'Choose <b>Transform</b> then <b>Compute Variable&hellip;</b> and enter <code style="%s">p</code> as the <b>Target Variable</b>.' % C,
+        'In <b>Function group</b> choose <b>CDF &amp; Noncentral CDF</b>, then <b>Cdf.Normal</b> in <b>Functions and Special Variables</b>.',
+        'Enter <code style="%s">%s</code>{spargs2} as the <b>Numeric Expression</b> and click <b>OK</b> for the upper boundary, then repeat with <code style="%s">%s</code>{spargs1} for the lower one.' % (C, a11y.say_dotted('CDF.NORMAL'), C, a11y.say_dotted('CDF.NORMAL')),
+        'Subtract the second from the first, {sub}: the area between is ' + _g('{ans}') + '.'],
+ 'jmp':['Choose <b>Help</b> then <b>Sample Index</b>, set <b>Content Type</b> to <b>Tool</b> and <b>Tool Type</b> to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.',
+        'Leave <b>Distribution</b> on <b>Normal</b> and enter <b>Mean</b> {p} and <b>Std. Dev.</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Leave <b>Input values and calculate probability</b> selected; under <b>Probability Options</b> choose <b>q1 &lt; X &le; q2</b> with <b>Value 1</b> {lo} and <b>Value 2</b> {hi}.',
+        'Read <b>Probability</b> beneath the options: ' + _g('{ans}') + '.'],
+ 'hk': ['In the Hawkes courseware, open <b>Continuous Distributions</b> then <b>Normal</b>.',
+        'Enter <b>Mean</b> {p} and <b>Standard deviation</b> {se}, the standard error.',
+        'Pick the region between the two boundaries and enter {lo} and {hi}; read the area: ' + _g('{ans}') + '.'],
+}
+
 HDR_PROP = dict(HDR, xl="Excel &middot; NORM.DIST")
 
-HDR_BY_OP = {"invnorm": HDR_INV, "left-prop": HDR_PROP, "right-prop": HDR_PROP}
+HDR_BY_OP = {"invnorm": HDR_INV, "left-prop": HDR_PROP, "right-prop": HDR_PROP,
+             "between-prop": HDR_PROP}
 
 def _hdr_for(op, key):
     # The panel header names the tool's function, so a dotted name lands here
