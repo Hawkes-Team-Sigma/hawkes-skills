@@ -68,7 +68,7 @@ The five two-tail examples in these chapters:
 | 6.2.10d | 0 | -2.5, 2.5 | 2.5, 2.5 | yes | **subtract the middle** (stated in the TI passage) | already match -- leave alone |
 | 6.3.3b | 98.6 | 97, 100 | 1.6, 1.4 | no | subtraction is the only option | already match |
 | 6.3.3c | 98.6 | 97.6, 99.6 | 1.0, 1.0 | yes | tables double; **the TI passage subtracts** | already match |
-| 7.2.4 | 1.625 | 1.621, 1.629 | 0.004, 0.004 | yes | **not yet read from the book** | unchanged pending that |
+| 7.2.4 | 1.625 | 1.621, 1.629 | 0.004, 0.004 | yes | **double the lower tail** (TI: `2*normalcdf(-1E99, 1.621, mu, sigma)`) | CHANGED 2026-09-18 to match |
 | 7.3.4 | 0.083 | 0.063, 0.103 | 0.02, 0.02 | yes | **double the lower tail** (the book's solution doubles) | CHANGED 2026-09-18 to match |
 
 **The panel uses the method the book's TECHNOLOGY passage uses for that example** -- its
@@ -86,8 +86,13 @@ area to the left of z1 = -1.37 and simply double it", while its TI paragraph say
 from one", entering `1-normalcdf(lower bound, upper bound, mu, sigma)`. A panel that followed
 the Tables paragraph there would teach a procedure the book's technology section does not.
 
-Checked against the three pages read so far: 6.2.10d's TI subtracts, 6.3.3c's TI subtracts,
-7.3.4's TI doubles (`2*normalcdf(-1E99, 0.063, mu, sigma)`). The panels match all three.
+All five pages have now been read. 6.2.10d's TI subtracts and 6.3.3c's TI subtracts; 6.3.3b
+is asymmetric so subtraction is its only option; 7.2.4's and 7.3.4's TI paragraphs both
+double, with `2*normalcdf(-1E99, <lower>, mu, sigma)`. Every panel matches its example, and
+the two chapters are settled on this question.
+
+6.3.3c is the clearest warning in the set: its TABLES method doubles while its TI method
+subtracts, in one example. Nothing but the TI paragraph decides what a panel does.
 
 **The two routes can also print different answers**, and the panel quotes the technology one.
 6.3.3c's book text says "0.1706 if using the tables or 0.1707 if using the calculator"; the
