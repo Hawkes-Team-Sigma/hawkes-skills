@@ -125,56 +125,44 @@ memory.
 | a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | 7.3.CQ1 |
 | a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
 | a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | 10.4.CQ1-CQ6 |
-| chi-square goodness of fit (10.6) | see below -- NOT a single inequality | the book's "General Rules for Expected Frequencies" |
-| chi-square test for association (10.7) | every expected frequency >= 5, plus two more -- see below | the book's 10.7 Requirements box |
+| chi-square goodness of fit (10.6) | every expected frequency >= 5, plus two more -- see below | the book's 10.6 Requirements box |
+| chi-square test for association (10.7) | the same three requirements as 10.6 | the book's 10.7 Requirements box |
 
 A section not in this table has its own condition. Find it in that section's CQ items or
 the book before building, and add the row.
 
-**Chi-square is not a single threshold**, it is two different rules, and it is the
-condition most likely to be got wrong from memory. Both are about EXPECTED frequencies,
+**Chi-square is one rule across both tests**, and it is the condition most often supplied
+from memory or from the wrong book. Both are about EXPECTED frequencies,
 never the observed counts collected in the data.
 
-Goodness of fit (10.6) -- the book's "General Rules for Expected Frequencies" for E_i:
-
-- **Two categories:** every category must have an expected frequency of at least 5.
-- **Three or more categories:** every category must have an expected frequency of at
-  least 1, and no more than 20% of the categories may have an expected frequency below 5.
-- **Zero counts:** no category may have an expected frequency of 0.
-
-Test for association (10.7) -- the book's Requirements box lists THREE, and all must hold:
+Both chi-square sections state the SAME three requirements, in the same Requirements box.
+Goodness of fit (10.6) and test for association (10.7):
 
 - The sample data are randomly selected.
-- Calculations use frequency counts for each category, **not percentages**.
-- **The expected frequency for each category is at least 5.** Every one. The book states
-  no proportion-of-cells allowance here.
+- Calculations use frequency counts of the data for each category, **not percentages**.
+- **The expected frequency for each category is at least 5.** Every one. The book's
+  Memory Booster gives the expected frequency as E_i = n * p_i, so "np >= 5" and
+  "E_i >= 5" are the same statement in the book's own notation.
 
-**10.7 is STRICTER than 10.6's three-or-more case, and it is easy to get backwards.**
-Goodness of fit tolerates up to 20% of the categories below 5 so long as none falls below
-1; association tolerates none -- every expected frequency reaches 5. Do not carry the 20%
-allowance across.
+There is no proportion-of-categories allowance in either section, no two-category special
+case, and no separate contingency-table rule.
 
-**The wider literature is looser than 10.7, and that is not licence to relax it.** The
-commonly cited criterion for a chi-square test (Cochran) is no expected count below 1 and
-no more than 20% below 5 -- the same shape as 10.6's, and what a general reference will
-hand you as "the 80% rule" for association. The book does not state it in 10.7, and the
-book governs. That substitution was made and corrected on 2026-09-18, by the rule this
-section exists to enforce.
+**Do not substitute the wider literature's version.** The commonly cited criterion
+(Cochran, and the form Sullivan uses) is no expected count below 1 with no more than 20%
+below 5, which a general reference will also hand you as "the 80% rule" for association.
+Triola uses the flat at-least-5. BEG4 uses the flat at-least-5 in both sections. The book
+governs; a reference that is not the book is not evidence about the book. Both halves of
+this were got wrong on 2026-09-18 -- the 20% form written into 10.6 and the 80% form into
+10.7 -- by accepting pasted references as the book. Corrected against the two Requirements
+boxes the same day.
 
-**10.7 also tells the student not to check.** Its section closes with "You can safely
-assume that all of the necessary conditions have been met for each example and exercise in
-this section." That assurance is only true if we made it true, and nothing downstream
-catches it if we did not -- a reason to check 10.7 harder, not to relax it.
+**Both sections tell the student the conditions may be assumed met** for that section's
+examples and exercises. That assurance is only true if we made it true, and nothing
+downstream catches it if we did not -- a reason to check chi-square harder, not to relax it.
 
-A flat "every expected count >= 5" applied to a GOODNESS-OF-FIT item with three or more
-categories states a condition stricter than the book's -- it is 10.7's threshold, and
-10.6's two-category one. Checked 2026-09-18: BEG4 10.6.CQ2, CQ3 and CQ4 print a flat
-`np >= 5` or `E_i >= 5` while running on six and seven categories. Their verdicts still
-come out right, because their failing iterations sit far below the line on every category
-at once, so nothing in those sets lands between the rules -- but the printed condition is
-not 10.6's.
-
-Raised as a separate QB item, not something this skill fixes.
+Retracted on 2026-09-18: an earlier version of this section flagged BEG4 10.6.CQ2, CQ3 and
+CQ4 for printing a flat `np >= 5` on six- and seven-category items. That is the book's
+requirement, in the book's notation. Those three items are correct and need no change.
 
 **A failure is FLAGGED, never quietly fixed.** Changing n, p or a bound changes the
 printed example and its printed answer, so it is an author decision and a book edit, not
