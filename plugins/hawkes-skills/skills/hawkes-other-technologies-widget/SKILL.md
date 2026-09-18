@@ -126,14 +126,20 @@ memory.
 | a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | 7.3.CQ1 |
 | a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
 | a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | 10.4.CQ1-CQ6 |
+| comparing TWO proportions (9.4) | all four: n1*p1 >= 10, n1(1 - p1) >= 10, n2*p2 >= 10, n2(1 - p2) >= 10 | the book's 9.4 Requirements box |
 | chi-square goodness of fit (10.6) | every expected frequency >= 5, plus two more -- see below | the book's 10.6 Requirements box |
 | chi-square test for association (10.7) | the same three requirements as 10.6 | the book's 10.7 Requirements box |
 
 A section not in this table has its own condition. Find it in that section's CQ items or
-the book before building, and add the row. Two that are NOT yet sourced: 9.4, comparing
-two proportions, states no threshold anywhere in the repo -- every other np condition in
-BEG4 is 10, but that is an inference, not the book. And the small-sample mean examples
-depend on a normal population stated in the stem.
+the book before building, and add the row. Still unsourced: the small-sample mean examples
+depend on a normal population stated in the stem, and no CQ item states that threshold.
+
+**9.4 is the one place the book writes the condition with p-hat**, and it names all FOUR
+quantities, one pair per sample -- a two-sample example clears the condition only when the
+smaller sample's smaller count reaches 10, so check both. Its box also requires simple
+random samples, that the samples are INDEPENDENT, and that the binomial conditions are met
+for both. 8.4's conceptual item writes the same threshold with a plain p; for an interval
+it is the sample proportion you actually have.
 
 **The numeric condition is never the whole Requirements box.** Every section lists more:
 the sample data are randomly selected; for chi-square, calculations use frequency counts
