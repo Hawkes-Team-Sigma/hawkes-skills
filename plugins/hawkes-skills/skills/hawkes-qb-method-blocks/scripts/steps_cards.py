@@ -264,7 +264,117 @@ HDR_INV = {"ti": "TI-84 Plus &middot; " + _INVNORM, "xl": "Excel &middot; NORM.S
            "mt": "Minitab &middot; Inverse Normal", "rg": "Rguroo &middot; Probability Calculator",
            "sp": "SPSS &middot; IDF.NORMAL", "jmp": "JMP &middot; Normal Quantile",
            "hk": "Hawkes &middot; Normal (inverse)"}
-HDR_BY_OP = {"invnorm": HDR_INV}
+# ---------------------------------------------------------------- 7.3: the
+# SAMPLING DISTRIBUTION OF THE PROPORTION.
+#
+# WHY THIS EXISTS AND IS NOT STEP['left'] (2026-09-18).
+# STEP['left'] standardizes first and drives the STANDARD normal: Excel
+# NORM.S.DIST, R pnorm(z). The shipped 7.3 Other Technologies panels
+# (Example_7.3.1 ... 7.3.4) do NOT do that. They hand each tool the sampling
+# distribution itself - mean = p, standard deviation = the standard error - and
+# type the standard error as a SQUARE-ROOT EXPRESSION wherever the field accepts
+# one, so nothing is rounded before the area is computed. Minitab's parameter
+# box, JMP's Distribution Calculator and the Hawkes tool take a number only, so
+# those three type the decimal in full and their step says so.
+#
+# The three surfaces that carry the nine tools (Other Technologies widget,
+# Function Finder, QB technology block) must teach the SAME METHOD for an
+# operation. Pointing a 7.3 question at STEP['left'] would teach a different
+# procedure than the panel the student was shown on the learn screen.
+#
+# Ref shape follows STEP['left'] exactly: a dotted or run-together function NAME
+# is a twinned <code> span, and every argument list, parameter and value is an
+# @Expression ref the build script supplies.
+#   {ncmd}                    the TI-84 function name, plain text in <code>
+#   {p} {n} {bound}           population proportion, sample size, boundary
+#   {ninf}                    negative infinity, braced
+#   {se}                      the standard error as a DECIMAL (mt, jmp, hk)
+#   {seti} {seds} {serg}      the standard error written as that tool takes it
+#   {xlargs} {rcmd} {spargs}  the full argument list / command for that tool
+#   {ans}                     the area, at that tool's own display precision
+#
+# Only the left tail is here. The right tail and the between case are the same
+# method with the region changed; add them when their questions are built.
+STEP['left-prop'] = {
+ 'ti': ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">{ncmd}</code>.' % C,
+        'Enter lower = {ninf} (for negative infinity), upper = {bound}, mean = {p}, and standard deviation {seti}, the standard error typed as an expression so it is not rounded first.',
+        'Press <b>ENTER</b>: the area to the left is ' + _g('{ans}') + '.'],
+ 'xl': ['In column A type the labels and in column B the values: the boundary {bound} in row 1, the population proportion {p} in row 2, and the sample size {n} in row 3.',
+        'Click <b>B4</b>, type <code style="%s">%s</code>{xlargs} and press <b>Enter</b>.' % (C, a11y.say_dotted('=NORM.DIST')),
+        'An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first: the area to the left is ' + _g('{ans}') + '.'],
+ 'ds': ['Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.',
+        'Choose <b>Normal distribution</b>, enter {p} as the mean and the standard error {seds} in the '
+        '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> box&mdash;it accepts a formula, so it can be typed the way it is written.',
+        'Click <b>Create Distribution</b>, expand <b>Cumulative Probability</b>, click the <b>Left</b> region and enter the bound {bound}: ' + _g('{ans}') + '.'],
+ 'r':  ['At the console, type <code style="%s">%s</code>{rcmd} and press <b>Enter</b>.' % (C, 'pnorm'),
+        'R evaluates the square root itself, so the standard error is never rounded: ' + _g('{ans}') + '.'],
+ 'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.',
+        'Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {bound}.',
+        'Set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {p}, <b>Standard deviation</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Click <b>OK</b>: the cumulative area is ' + _g('{ans}') + '.'],
+ 'rg': ['Open the <b>Probability-Simulation</b> toolbox, then <b>Probability</b> then <b>Probability Calculator</b> then <b>Continuous</b>.',
+        'Select <b>Normal</b> as the distribution and enter Mean {p} and standard deviation {serg}, the standard error&mdash;the parameter boxes accept a formula. Type <code style="%s">sqrt</code> in lower case.' % C,
+        'Select <b>Values &rArr; Probability</b>, choose <b>Below</b> and type {bound}; check <b>Graph</b> to shade the region: ' + _g('{ans}') + '.'],
+ 'sp': ['In <b>Variable View</b> name a variable <code style="%s">z</code>; in <b>Data View</b>, row 1, type {bound}.' % C,
+        'Choose <b>Transform</b> then <b>Compute Variable&hellip;</b> and enter <code style="%s">p</code> as the <b>Target Variable</b>.' % C,
+        'In <b>Function group</b> choose <b>CDF &amp; Noncentral CDF</b>, then <b>Cdf.Normal</b> in <b>Functions and Special Variables</b>.',
+        'Enter <code style="%s">%s</code>{spargs} as the <b>Numeric Expression</b> and click <b>OK</b>&mdash;an argument may itself be an expression, so nothing is rounded before the area is computed.' % (C, a11y.say_dotted('CDF.NORMAL')),
+        'Read <code style="%s">p</code> in <b>Data View</b> (widen <b>Decimals</b> in Variable View to see the full value): ' % C + _g('{ans}') + '.'],
+ 'jmp':['Choose <b>Help</b> then <b>Sample Index</b>, set <b>Content Type</b> to <b>Tool</b> and <b>Tool Type</b> to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.',
+        'Leave <b>Distribution</b> on <b>Normal</b> and enter <b>Mean</b> {p} and <b>Std. Dev.</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Leave <b>Input values and calculate probability</b> selected; under <b>Probability Options</b> choose <b>X &lt; q</b> and enter <b>Value</b> {bound}.',
+        'Read <b>Probability</b> beneath the options: ' + _g('{ans}') + '.'],
+ 'hk': ['In the Hawkes courseware, open <b>Continuous Distributions</b> then <b>Normal</b>.',
+        'Enter <b>Mean</b> {p} and <b>Standard deviation</b> {se}, the standard error.',
+        'Pick the region to the left and enter {bound}; read the area: ' + _g('{ans}') + '.'],
+}
+
+# The RIGHT tail of the same sampling distribution, added 2026-09-18 for 7.3.TB9.
+# Same method as STEP['left-prop'] with the region flipped, mirroring the shipped
+# Example_7.3.1 panel, which is itself a right tail: the tools with a direct
+# region (TI-84, Desmos, Rguroo, JMP, Hawkes) pick it, and the four that only
+# give a cumulative area (Excel, R, Minitab, SPSS) subtract from one INSIDE the
+# card, never as a blanket note after the widget.
+#   {einf} positive infinity, {one} the number 1 -- both @Expression refs.
+STEP['right-prop'] = {
+ 'ti': ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">{ncmd}</code>.' % C,
+        'Enter lower = {bound}, upper = {einf} (for positive infinity), mean = {p}, and standard deviation {seti}, the standard error typed as an expression so it is not rounded first.',
+        'Press <b>ENTER</b>: the area to the right is ' + _g('{ans}') + '.'],
+ 'xl': ['In column A type the labels and in column B the values: the boundary {bound} in row 1, the population proportion {p} in row 2, and the sample size {n} in row 3.',
+        'Click <b>B4</b>, type <code style="%s">%s</code>{xlargs} and press <b>Enter</b>, then subtract that cumulative area from {one} to turn it into the right tail.' % (C, a11y.say_dotted('=NORM.DIST')),
+        'An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first: the area to the right is ' + _g('{ans}') + '.'],
+ 'ds': ['Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.',
+        'Choose <b>Normal distribution</b>, enter {p} as the mean and the standard error {seds} in the '
+        '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> box&mdash;it accepts a formula, so it can be typed the way it is written.',
+        'Click <b>Create Distribution</b>, expand <b>Cumulative Probability</b>, click the <b>Right</b> region and enter the bound {bound}: ' + _g('{ans}') + '.'],
+ 'r':  ['At the console, type <code style="%s">%s</code>{rcmd} and press <b>Enter</b>, then subtract the result from {one} to give the right tail.' % (C, 'pnorm'),
+        'R evaluates the square root itself, so the standard error is never rounded: ' + _g('{ans}') + '.'],
+ 'mt': ['Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.',
+        'Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {bound}.',
+        'Set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {p}, <b>Standard deviation</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Click <b>OK</b>, then subtract the cumulative result from {one}: ' + _g('{ans}') + '.'],
+ 'rg': ['Open the <b>Probability-Simulation</b> toolbox, then <b>Probability</b> then <b>Probability Calculator</b> then <b>Continuous</b>.',
+        'Select <b>Normal</b> as the distribution and enter Mean {p} and standard deviation {serg}, the standard error&mdash;the parameter boxes accept a formula. Type <code style="%s">sqrt</code> in lower case.' % C,
+        'Select <b>Values &rArr; Probability</b>, choose <b>Above</b> and type {bound}; check <b>Graph</b> to shade the region: ' + _g('{ans}') + '.'],
+ 'sp': ['In <b>Variable View</b> name a variable <code style="%s">z</code>; in <b>Data View</b>, row 1, type {bound}.' % C,
+        'Choose <b>Transform</b> then <b>Compute Variable&hellip;</b> and enter <code style="%s">p</code> as the <b>Target Variable</b>.' % C,
+        'In <b>Function group</b> choose <b>CDF &amp; Noncentral CDF</b>, then <b>Cdf.Normal</b> in <b>Functions and Special Variables</b>.',
+        'Enter <code style="%s">%s</code>{spargs} as the <b>Numeric Expression</b>, subtract it from {one} because this is a right tail, and click <b>OK</b>&mdash;an argument may itself be an expression, so nothing is rounded before the area is computed.' % (C, a11y.say_dotted('CDF.NORMAL')),
+        'Read <code style="%s">p</code> in <b>Data View</b> (widen <b>Decimals</b> in Variable View to see the full value): ' % C + _g('{ans}') + '.'],
+ 'jmp':['Choose <b>Help</b> then <b>Sample Index</b>, set <b>Content Type</b> to <b>Tool</b> and <b>Tool Type</b> to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.',
+        'Leave <b>Distribution</b> on <b>Normal</b> and enter <b>Mean</b> {p} and <b>Std. Dev.</b> {se}, the standard error. This field takes a number only, so type the decimal in full.',
+        'Leave <b>Input values and calculate probability</b> selected; under <b>Probability Options</b> choose <b>X &gt; q</b> and enter <b>Value</b> {bound}.',
+        'Read <b>Probability</b> beneath the options: ' + _g('{ans}') + '.'],
+ 'hk': ['In the Hawkes courseware, open <b>Continuous Distributions</b> then <b>Normal</b>.',
+        'Enter <b>Mean</b> {p} and <b>Standard deviation</b> {se}, the standard error.',
+        'Pick the region to the right and enter {bound}; read the area: ' + _g('{ans}') + '.'],
+}
+
+# Excel is the one header that changes: the sampling-distribution route uses
+# NORM.DIST (mean and standard deviation), not the standard normal NORM.S.DIST.
+HDR_PROP = dict(HDR, xl="Excel &middot; NORM.DIST")
+
+HDR_BY_OP = {"invnorm": HDR_INV, "left-prop": HDR_PROP, "right-prop": HDR_PROP}
 
 def _hdr_for(op, key):
     # The panel header names the tool's function, so a dotted name lands here

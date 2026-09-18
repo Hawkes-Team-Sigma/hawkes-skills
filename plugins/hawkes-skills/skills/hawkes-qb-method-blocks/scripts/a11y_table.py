@@ -206,7 +206,7 @@ def _fmt_z(row_tenths):
     return ('&#8722;%.1f' % abs(v)) if v < 0 else ('%.1f' % v)
 
 
-def zcell_sentence(zstr, both_tails=False, area=None):
+def zcell_sentence(zstr, both_tails=False, area=None, neg=False):
     """The spoken description of the highlighted cell(s) in the normal table.
 
     `zstr` is the same string `table_highlight()` takes ('2.09'), POSITIVE --
@@ -224,8 +224,14 @@ def zcell_sentence(zstr, both_tails=False, area=None):
     whole, tenth, hund = (int(g) for g in m.groups())
     row = whole * 10 + tenth
     col = "0.0%d" % hund
-    pos = _fmt_z(row)
-    a_pos = area if area is not None else "%.4f" % _N.cdf(row / 10.0 + hund / 100.0)
+    # neg=True: the lookup is at MINUS this z and only that row is lit. Every
+    # left-tail sampling-distribution lookup in 7.3 is negative, and without
+    # this the sentence names the positive row while the highlight is on the
+    # negative one -- the sighted and spoken versions disagreeing, which is the
+    # failure the 6.2.CQ2 review called indefensible. 2026-09-18.
+    signed = -row if (neg and not both_tails) else row
+    pos = _fmt_z(signed)
+    a_pos = area if area is not None else "%.4f" % _N.cdf(signed / 10.0 + (hund / 100.0 if signed >= 0 else -hund / 100.0))
 
     s = lookup_sentence(pos, col, a_pos, row_name="z",
                         value_name="cumulative area to use")
@@ -237,13 +243,13 @@ def zcell_sentence(zstr, both_tails=False, area=None):
     return s
 
 
-def zcell_announcement(zstr, both_tails=False, area=None, visible=False):
+def zcell_announcement(zstr, both_tails=False, area=None, visible=False, neg=False):
     """`zcell_sentence()` wrapped for delivery. Deliver it through
     `announce_row()` as the FIRST row of `<thead>`, before the real header row
     -- Solution only. Changed 2026-08-26; see the module docstring for the full
     move history and why neither the `<caption>` nor the markup after
     `</table>` is the right home for it."""
-    return sr_only(zcell_sentence(zstr, both_tails, area), visible=visible)
+    return sr_only(zcell_sentence(zstr, both_tails, area, neg=neg), visible=visible)
 
 
 def announce_row(inner, colspan):

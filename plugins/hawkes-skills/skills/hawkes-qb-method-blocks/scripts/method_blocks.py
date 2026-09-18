@@ -69,11 +69,18 @@ def normal_table():
     for r in range(-34, 35):
         R = r / 10.0
         cells = ''.join('<td>%.4f</td>' % _N.cdf(R + (c / 100.0 if R >= 0 else -c / 100.0)) for c in range(10))
-        lab = ('&#8722;%.1f' % abs(R)) if R < 0 else ('%.1f' % R)
+        # A negative row label needs its spoken half: NVDA suppresses a bare
+        # minus at the default punctuation level, so "-1.1" announces as "1.1"
+        # and a left-tail lookup lands on the positive row. Visible output is
+        # unchanged. ACCESSIBILITY 0a; added 2026-09-18 for lesson 7.3, whose
+        # lookups are all negative (7.2's are not, which is why it never showed).
+        lab = (('<span aria-hidden="true">&#8722;%.1f</span>'
+                '<span class="sr-only">negative %.1f</span>') % (abs(R), abs(R))
+               ) if R < 0 else ('%.1f' % R)
         rows += '<tr><th scope="row">%s</th>%s</tr>' % (lab, cells)
     return ('<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
             '<div class="qbx-ztwrap"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
-def table_highlight(zstr, both_tails=True, announce=True, area=None):
+def table_highlight(zstr, both_tails=True, announce=True, area=None, neg=False):
     """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .qbx-zthl.
     both_tails=True highlights -z and +z rows (area-between style); False = +z only.
 
@@ -129,18 +136,23 @@ def table_highlight(zstr, both_tails=True, announce=True, area=None):
     teal, yel = "#cfe6ec", "#fff2a6"
     s = "<style>" + ".qbx-zthl .qbx-zt thead th:nth-child(%d){background:%s !important;}" % (col, teal)
     s += ".qbx-zthl .qbx-zt tbody td:nth-child(%d){background:%s !important;}" % (col, teal)
-    rowset = [rp, rn] if both_tails else [rp]
+    # neg=True lights the MINUS-z row only. both_tails still wins when set.
+    # A left-tail lookup under the sampling distribution of the proportion
+    # (7.3) is always at a negative z, and neither existing mode reaches it:
+    # both_tails lights the mirror row the student never looked up, and the
+    # default lights the positive row instead of the one they read. 2026-09-18.
+    rowset = [rp, rn] if both_tails else ([rn] if neg else [rp])
     for rr in rowset:
         s += ".qbx-zthl .qbx-zt tbody tr:nth-child(%d) th,.qbx-zthl .qbx-zt tbody tr:nth-child(%d) td{background:%s !important;}" % (rr, rr, teal)
     cells = ",".join(".qbx-zthl .qbx-zt tbody tr:nth-child(%d) td:nth-child(%d)" % (rr, col) for rr in rowset)
     s += "%s{background:%s !important;font-weight:700;color:#1e5631;}" % (cells, yel)
     s += "</style>"
     if announce:
-        s += zcell_announcement(zstr, both_tails=both_tails, area=area)
+        s += zcell_announcement(zstr, both_tails=both_tails, area=area, neg=neg)
     return s
 
 
-def table_highlight_split(zstr, both_tails=True, area=None):
+def table_highlight_split(zstr, both_tails=True, area=None, neg=False):
     """`(style, announcement)` for two SEPARATE variable columns.
 
     The style column is injected after `</table>` exactly as before; the
@@ -157,8 +169,8 @@ def table_highlight_split(zstr, both_tails=True, area=None):
     `a11y_table.caption()`, which refuses a @Variable reference for this reason.
     See ACCESSIBILITY_MARKUP_STANDARDS.md 4a for the full placement history.
     """
-    style = table_highlight(zstr, both_tails=both_tails, announce=False)
-    return style, zcell_announcement(zstr, both_tails=both_tails, area=area)
+    style = table_highlight(zstr, both_tails=both_tails, announce=False, neg=neg)
+    return style, zcell_announcement(zstr, both_tails=both_tails, area=area, neg=neg)
 
 # ---------------------------------------------------------------- reveal
 def collapsible(suf=None, label="Show more", content=""):
