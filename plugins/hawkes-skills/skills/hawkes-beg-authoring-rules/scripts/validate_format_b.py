@@ -919,7 +919,14 @@ def _has_label(answer):
     return bool(text.strip())
 
 
-def check_answer_order_lock(data, errors, warnings):
+def labelled_ok(answers):
+    """Indexes of full-credit answers carrying a visible label."""
+    return [i for i, a in enumerate(answers)
+            if (a.get("credit") == 100 or a.get("isCorrect") is True)
+            and _has_label(a) and "text" not in a and "_template" not in a]
+
+
+def check_answer_order_lock(data, errors, warnings, notes=None):
     """Multi-box answers: the boxes must not be independently swappable.
 
     ANATOMY #11 (3.1.RD1 review, Aug 2026). When several boxes together form ONE
@@ -940,6 +947,7 @@ def check_answer_order_lock(data, errors, warnings):
     does not exist. Still read Answer Order off the Free Response Answers panel
     after a HARD REFRESH -- authoring it is necessary, not proof. See SKILL.md 4e.
     """
+    notes = notes if notes is not None else []
     for label, step in _iter_steps(data):
         answers = [a for a in (step.get("answers") or []) if isinstance(a, dict)]
 
@@ -1030,6 +1038,30 @@ def check_answer_order_lock(data, errors, warnings):
                     f"\"{ANSWER_LOCK}\": true. The PREVIEW reads the per-answer "
                     f"field, so without it the panel says Not Locked however the "
                     f"edit screen reads (SKILL.md 4e)")
+
+        # (b0) WHEN THE RECORD IS CORRECT, SAY SO.
+        #      A validator that is silent on success is useless at the exact
+        #      moment it is needed: the panel reads "Not Locked", the file is
+        #      already right, and the next move is to edit the file anyway. That
+        #      happened on 2026-09-20 -- 21 shipped questions were restructured
+        #      to chase a lock that was never a JSON problem, and reverted.
+        #      Floor is HQ Writer v2.11.50. Each release fixed one half and
+        #      left the twin: v2.11.48 the SBS builders, v2.11.49 the MAIN-step
+        #      textBoxes[] branches, v2.11.50 the MAIN-step COLLAPSE branches --
+        #      the default shape, and the one 5.4.RD2 needed (SKILL.md 4d, 4e).
+        locked_group = [i for i in (multi or labelled_ok(answers))
+                        if answers[i].get(ANSWER_LOCK) is True]
+        if locked_group and step.get(STEP_LOCK) is True:
+            notes.append(
+                f"{label}: answer-order lock is correctly recorded on "
+                f"{len(locked_group)} answer(s). If the panel still reads "
+                f"\"Not Locked\", the JSON is NOT the problem. The writer version "
+                f"floor is v2.11.50 — the COLLAPSE shape (labelled answers, no "
+                f"textBoxes[]) cannot lock below it, whatever the JSON says. "
+                f"Confirm v2.11.50, hard refresh, then scrape the uploaded copy "
+                f"and read what OrderLocked landed as. Do NOT restructure the "
+                f"answers: multipleTextBoxes without textBoxes[] is the writer's "
+                f"collapse branch and is correct (SKILL.md 4e)")
 
         # (b2) PascalCase is QB's model spelling; writer input is lower-camel
         for ai, ans in enumerate(answers):
@@ -4408,7 +4440,7 @@ def main():
             errors.append(f"missing required field: {field}")
 
     check_textbox_size(data, errors)
-    check_answer_order_lock(data, errors, warnings)
+    check_answer_order_lock(data, errors, warnings, NOTES)
     check_decimal_accuracy(data, errors)
     check_tolerance(data, errors, warnings)
     check_written_but_unenforced(data, warnings)

@@ -1247,9 +1247,11 @@ correctly, saved, and then quietly undone by a collector→writer round trip:
 
 None of them errored. A silent revert is the failure mode of this pipeline, so:
 
-- **Version floor before any sync: Writer ≥ v2.11.49, Collector ≥ v4.26.**
+- **Version floor before any sync: Writer ≥ v2.11.50, Collector ≥ v4.26.**
   (v2.11.46 covers the three settings in the table; **v2.11.49** is the floor for
-  the answer-order lock on a main step — see 4e.)
+  the answer-order lock on a main step whose answer carries `textBoxes[]`, and
+  **v2.11.50** for a main step in the COLLAPSE shape — separate labelled answers,
+  no `textBoxes[]`, which is the default. See 4e.)
   Below that floor these three revert on every save regardless of what the JSON
   says. `Auto` is a hard ERROR under ANATOMY #10, so a round trip on an old
   writer makes a compliant question non-compliant on the way in. Check the
@@ -1286,8 +1288,42 @@ Two pieces of evidence look like they contradict this and do not:
   reads. The schema table is incomplete here; the commit above and 6.2.CQ2's
   behaviour are the authority.
 
+### THE PANEL STILL SAYS "Not Locked" — READ THIS FIRST
+
+Asked and answered three times now (2026-09-04 root cause, 2026-09-20 twice in
+one session). The order below is the order to check, and the first item is the
+one that keeps being skipped.
+
+1. **HQ Writer version.** v2.11.49 was confirmed installed on 2026-09-20 and
+   raising it at the author twice in one session was wrong — that version was
+   never the problem for the COLLAPSE shape, because v2.11.49 does not cover it.
+   **v2.11.50 does, and it is the floor now.** Do not ask about the version
+   again beyond confirming v2.11.50 is installed; below it, the collapse shape
+   cannot lock however the JSON is written.
+2. **Hard refresh, then read the Free Response Answers panel.** Until the page
+   reloads from the server you are reading the writer's intent.
+3. **Both fields, lower-camel** — `allAnswersAreLocked` on the step (sibling of
+   `metadata`), `orderLocked` on each answer. One without the other reads Locked
+   on one screen and Not Locked on the other.
+4. **The JSON**, which the validator checks — and when it is already correct it
+   SAYS SO, with this list. Do not "fix" the shape; see the next paragraph.
+5. **What is left is the scrape.** If the record is correct, the writer is
+   current and the panel still reads Not Locked, then nothing in this skill
+   explains it: scrape the uploaded copy and read what `OrderLocked` actually
+   landed as. That measurement is the only thing that can extend this entry.
+
+**DO NOT restructure the answers to chase the lock.** `frPattern:
+"multipleTextBoxes"` with separate answers and no `textBoxes[]` is the writer's
+COLLAPSE branch: it folds N answers into one answer with N boxes and sets the
+lock. Measured on 3.2.CQ1, 2026-09-04. An error on that shape was WITHDRAWN that
+day because it was failing 3.2.CQ1_elite and 3.3.CQ1_elite, both correct in QB.
+Converting such a step to one answer carrying `textBoxes[]` re-breaks exactly
+what that investigation fixed. This was attempted again on 2026-09-20 against 21
+shipped questions and reverted.
+
 **Both fields, on MAIN steps and SBS sub-steps alike — and it REQUIRES HQ Writer
-≥ v2.11.49.** Below that version the JSON is correct and simply does not reach QB.
+≥ v2.11.50** (≥ v2.11.49 for a `textBoxes[]` answer, ≥ v2.11.50 for the collapse
+shape). Below that version the JSON is correct and simply does not reach QB.
 
 **Why there are two fields, and what reads each** (root-caused 2026-09-04):
 
@@ -1316,6 +1352,42 @@ fr.OrderLocked = (qa.orderLocked !== undefined ? !!qa.orderLocked
 It honours an authored `orderLocked` and otherwise derives it from the same
 trigger the step field uses, so the two can no longer diverge. Verified end to
 end on 3.2.RD1: paste, hard refresh, preview reads **Locked**, no editor touch.
+
+**And v2.11.49 was itself a half-fix — v2.11.50 closes the other half**
+(root-caused 2026-09-20 on 5.4.RD2, the same symptom one shape down).
+
+There are THREE shapes that can need the lock, and they take three different
+routes through the writer:
+
+| shape | route | honours authored fields since |
+|---|---|---|
+| SBS sub-step | the step-by-step builders | always — this is why **6.2.CQ2 is the only question in the bank that came back Locked**, and it is not because of what was authored |
+| main step, ONE answer carrying `textBoxes[]` | the four `multipleAnswers` branches | **v2.11.49** |
+| main step, N labelled answers, no `textBoxes[]` (**COLLAPSE** — the DEFAULT) | the four `multipleTextBoxes` branches | **v2.11.50** |
+
+The collapse branches fold N answers into ONE answer with N boxes, set the STEP
+field, then fill that answer's Value / Credit / Order / TextBoxes — and never
+`OrderLocked`. **Your authored `orderLocked` never reaches QB in this shape,
+because the answers you wrote it on do not survive the fold; only their boxes
+do.** The lock has to go on the collapsed answer, which the writer creates.
+
+Two details that make it more than a one-line change, both of them in v2.11.50:
+
+- **The literal in the `push()` is not enough.** The branch trims the answer
+  array to one entry first, and the trim REUSES the editor's existing answer
+  object when there is one — so the `push()` default only runs on an empty
+  array. It must be an explicit assignment on the collapsed answer.
+- **It must be assigned after the TextBoxes are built and before the `Answers[]`
+  mirror**, which deep-copies the FR answers. Assign it late and the mirror
+  carries `false`.
+
+All four sites — scope write and payload write, for both `nativeSynthesis` and
+`multiStepMixed`. Patch one of a pair and the edit screen and the saved record
+disagree, which is exactly the reported symptom.
+
+**Measured on 5.4.RD2, 2026-09-20:** both fields authored correctly, writer at
+v2.11.49, edit screen Locked, preview Not Locked, a swap between the Spring and
+Summer boxes still scored.
 
 **If the preview still disagrees**, check the writer version before anything else,
 then read `orderLocked` out of the `/questions/preview/{id}` GET — that response
