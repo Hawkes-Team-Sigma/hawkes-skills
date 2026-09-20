@@ -1358,6 +1358,29 @@ that is the record. Clicking the Answer Order control by hand also sets the
 per-answer field, so it is a valid repair for one already-saved question, but it
 does not put the fields in the JSON and the next paste loses them again.
 
+**WHICH STEPS NEED THE LOCK — the test, not a guess** (2026-09-20, from 5.4.RD2
+and 22 Thread steps that shipped unlocked).
+
+Lock the step when the student fills **two or more DIFFERENT quantities**:
+
+- one answer carrying **2+ `textBoxes`** — the house shape; or
+- **2+ full-credit answers that each carry a `prefix` label** — "Spring mean =",
+  "1990s standard deviation =", "upper threshold =".
+
+**Do NOT lock these two, which look similar and are not:**
+
+| shape | why it is not a lock case |
+|---|---|
+| several full-credit answers with **no label** | ALTERNATIVE values for ONE box — 5.4.RD1 step 1 accepts `220` or `221`. There is nothing to swap. |
+| answers carrying `text` / `_template` | multiple CHOICE. Locking stops the options shuffling (5.4.RD2 step 3). |
+
+**The label is the test.** It is what makes two answers two quantities instead
+of two accepted spellings of one. Both wrong cases above were produced on the
+day this rule was written by a looser test that counted answer entries, and one
+of them would have frozen a multiple-choice step's options.
+
+`validate_format_b.py` enforces both shapes as ERRORs.
+
 **Four ways to get this wrong, all of them tried:**
 
 1. **`AnswerOrder` does not exist.** Not as a metadata key, not anywhere. Zero

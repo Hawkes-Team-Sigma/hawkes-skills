@@ -905,6 +905,20 @@ def _iter_steps(data):
                 yield f"steps[{si}].stepByStep[{bi}]", sub
 
 
+def _has_label(answer):
+    """True when the answer carries a visible prefix label ("Spring mean =").
+
+    The label is what makes two answers two QUANTITIES instead of two accepted
+    spellings of one. Markup and entities are stripped before the test so an
+    empty <span> does not read as a label.
+    """
+    import re as _re
+    raw = answer.get("prefix") or ""
+    text = _re.sub(r"<[^>]+>", " ", str(raw))
+    text = _re.sub(r"&[a-zA-Z#0-9]+;", " ", text)
+    return bool(text.strip())
+
+
 def check_answer_order_lock(data, errors, warnings):
     """Multi-box answers: the boxes must not be independently swappable.
 
@@ -974,6 +988,48 @@ def check_answer_order_lock(data, errors, warnings):
                     f"screen says Locked and the preview says Not Locked, and a "
                     f"student who swaps the values between boxes still scores "
                     f"(SKILL.md 4e)")
+
+        # (b1) LABELLED ANSWERS ARE THE SAME DEFECT IN A DIFFERENT SHAPE
+        #      (2026-09-20, 5.4.RD2 and 22 Thread steps).
+        #
+        #      Check (b) only sees answers carrying textBoxes[]. A step can ask
+        #      for two values without that shape at all: several full-credit
+        #      answers, each with its own `prefix` label --
+        #
+        #          answers[0] prefix "Spring mean ="     value 106.0  credit 100
+        #          answers[1] prefix "Summer mean ="     value 5.9    credit 100
+        #
+        #      Those are two DIFFERENT quantities, so a student who types them
+        #      the other way round must not score. The panel reported
+        #      "Answer Order: Not Locked" on exactly this shape while (b) passed.
+        #
+        #      WHAT IS **NOT** THIS CASE, and must never be locked -- both were
+        #      got wrong by a looser test on the day this rule was written:
+        #        * several full-credit answers with NO label: those are
+        #          ALTERNATIVE values for ONE box (5.4.RD1 step 1 accepts 220 or
+        #          221). Locking them is meaningless.
+        #        * answers carrying `text` / `_template`: multiple CHOICE.
+        #          Locking stops the options shuffling (5.4.RD2 step 3).
+        #      The label is what distinguishes "two quantities" from "one
+        #      quantity, two spellings".
+        labelled = [i for i, a in enumerate(answers)
+                    if (a.get("credit") == 100 or a.get("isCorrect") is True)
+                    and _has_label(a)
+                    and "text" not in a and "_template" not in a]
+        if not multi and len(labelled) > 1:
+            if step.get(STEP_LOCK) is not True:
+                errors.append(
+                    f"{label}: {len(labelled)} full-credit answers carry a label "
+                    f"(two or more DIFFERENT quantities in one step), but the step "
+                    f"does not set \"{STEP_LOCK}\": true. A student who types them "
+                    f"in the other order still scores (SKILL.md 4e)")
+            missing = [i for i in labelled if answers[i].get(ANSWER_LOCK) is not True]
+            if missing:
+                errors.append(
+                    f"{label}: labelled answers{missing} do not set "
+                    f"\"{ANSWER_LOCK}\": true. The PREVIEW reads the per-answer "
+                    f"field, so without it the panel says Not Locked however the "
+                    f"edit screen reads (SKILL.md 4e)")
 
         # (b2) PascalCase is QB's model spelling; writer input is lower-camel
         for ai, ans in enumerate(answers):
