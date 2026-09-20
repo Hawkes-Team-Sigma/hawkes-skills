@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""NOTHING BUT PROSE may survive in a Technology Instructions card.
+
+WHY THIS EXISTS, AND WHY IT IS SHAPED THE OPPOSITE WAY ROUND
+------------------------------------------------------------
+Every other maths check in this repo names a BAD SHAPE and looks for it. Each
+one therefore catches exactly the shape whoever wrote it had in front of them,
+and nothing else. On 2026-09-20 the author found the same defect on screen four
+separate times, in files the validator had just called clean:
+
+    P(X = 1) as text            the rule was anchored on a literal "P(" and the
+                                >= and <= forms are written as HTML entities, so
+                                two thirds of them never matched
+    E(X) as text                the rule was anchored on a literal "P", so the
+                                expected value could not match it at all
+    =1-BINOM.DIST(x,n,p,TRUE)   the function name was text and only the
+                                arguments were built; the mixed-pipeline check
+                                sees an expression reference inside the span and
+                                calls the whole thing built
+    1 - pbinom(x,n,p)           same, in R, SPSS and Desmos
+
+Four patches to four patterns would have left a fifth shape for the author to
+find. So this check is inverted: it does not look for maths. It REMOVES
+everything that is allowed to be there and asserts that what remains is prose.
+
+WHAT IS ALLOWED TO REMAIN, and nothing else:
+
+  * anything already built -- <math>, @Expression[N], @Variable.NAME[COL]
+  * the nine tool names and the card furniture
+  * control names and screen labels, which must read the way the screen reads
+    (JMP's "P(Success)", Rguroo's "Mean (lambda)", "No. of Trials")
+  * positions -- row 3, column B, cell B4, q1, L1, C2, Value 1
+  * keystrokes -- 2nd, ENTER, DISTR, TI-84
+
+Whatever is left and still looks like mathematics is reported. A new shape
+nobody has thought of is caught by default, which is the whole point: the
+previous checks reported clean forever on shapes they were not written for.
+
+    python tech_card_prose.py <file.json> [...]        exit 1 on a finding
+"""
+import html
+import json
+import re
+import sys
+
+MASK = [
+    (re.compile(r'<math.*?</math>', re.S), ' '),
+    (re.compile(r'@Expression\[\d+\]'), ' \x01 '),
+    (re.compile(r'@Variable\.[A-Za-z0-9_]+\[[A-Z]+\]'), ' \x01 '),
+    (re.compile(r'<span class="sr-only">.*?</span>', re.S), ' '),
+    (re.compile(r'<style.*?</style>', re.S), ' '),
+    (re.compile(r'<[^>]+>'), ' '),
+]
+
+# Screen labels and positions. These must read the way the tool's screen reads,
+# so they are prose here even though they contain a digit or a bracket.
+ALLOW = [
+    re.compile(r'\bP\(Success\)'),                       # JMP field
+    re.compile(r'\(lambda\)|lambda='),                   # Rguroo label; R argument
+    re.compile(r'\bTI-8[34]\b|\b1-Var Stats\b|\b2nd\b'),  # keystrokes and tool names
+    re.compile(r'\b(?:row|column|col|cell|step|part|chapter|lesson|Table|Value)\s+\w+',
+               re.I),
+    re.compile(r'\b[A-L]\d{1,3}\b'),                     # A1, B4, C2, L1
+    re.compile(r'\bq[12]\b'),                            # JMP bound names
+    # A single-letter VARIABLE followed by an English gloss -- "x (successes)",
+    # "n (trials)", "p (success prob)". Correct as it stands: the letter is a
+    # variable and the bracket holds words, not maths. 43 of these in chapter 5.
+    re.compile(r'<?var>?[A-Za-z]</?var>?\s*\([a-z][a-z .]+\)'),
+    re.compile(r'\b[A-Za-z]\s*\([a-z][a-z .]+\)'),
+    # A screen label that names its own symbol -- Hawkes writes "Number of
+    # trials (n)", "Probability of success (p)", "Value (x)". These must read
+    # the way the screen reads.
+    re.compile(r'\b(?:Number of|Probability of|Mean|Value|Size|Draws)[a-z ]*\(\s*\w+\s*\)',
+               re.I),
+]
+
+# What still counts as mathematics once everything above is gone.
+SUSPECT = [
+    # A NUMERAL IN A SENTENCE IS NOT A FINDING. "Subtracting the cumulative
+    # probability from 1 gives ..." is how the bank writes it in all 76 places
+    # it occurs, and "press 1 - 2nd (-)" is a keystroke. A bare number is
+    # reported only where it sits against maths -- beside an operator or beside
+    # something already built. Reporting every numeral buried the real findings
+    # under 28 false ones the first time this ran.
+    # A function CALL has no space before its bracket: "c(", "dbinom(",
+    # "PDF.BINOM(". An English phrase does: "Multiply by ( ... )", "Event count
+    # in population (M)". Requiring the brackets to touch the name is what
+    # separates the two, and it also leaves the house accessibility twin alone
+    # -- inline MathML beside a spoken twin, whose brackets are prose around
+    # maths that is already built.
+    ('a function of something',
+     re.compile(r'\b[A-Za-z][A-Za-z.]{0,12}\(\s*[^)\s][^)]{0,40}\)')),
+    ('a typed formula',
+     re.compile(r'=\s*[A-Za-z][A-Za-z.]{2,}\s*\(')),
+    ('a number against maths',
+     re.compile(r'(?:\x01|[-+*/=<>^])\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:\x01|[-+*/=<>^])')),
+]
+
+
+def visible(field: str) -> str:
+    t = field[field.find('Technology Instructions'):]
+    for pat, rep in MASK:
+        t = pat.sub(rep, t)
+    t = html.unescape(t)
+    for pat in ALLOW:
+        t = pat.sub(' ', t)
+    return re.sub(r'\s+', ' ', t)
+
+
+def check(path):
+    data = json.load(open(path, encoding='utf-8'))
+    found = []
+    for si, step in enumerate(data.get('steps') or []):
+        for key, val in step.items():
+            if not isinstance(val, str) or 'Technology Instructions' not in val:
+                continue
+            text = visible(val)
+            for what, pat in SUSPECT:
+                for m in pat.finditer(text):
+                    found.append((f'steps[{si}].{key}', what, m.group(0).strip(),
+                                  text[max(0, m.start() - 45):m.end() + 25].strip()))
+    return found
+
+
+def main(paths):
+    bad = 0
+    for p in paths:
+        rows = check(p)
+        name = p.rsplit('/', 1)[-1]
+        if not rows:
+            print(f'OK    {name}')
+            continue
+        bad += 1
+        print(f'FOUND {name}: {len(rows)}')
+        for label, what, hit, ctx in rows:
+            print(f'   {label}: {what} left as text -- {hit!r}')
+            print(f'      ...{ctx}...')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
