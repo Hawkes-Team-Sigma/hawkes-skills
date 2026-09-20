@@ -1194,6 +1194,18 @@ LONE_HIDDEN = re.compile(
 PROSE_MATH = [
     (re.compile(r'P\s*\((?:<var>[A-Za-z]+</var>|@\w[\w.\[\]]*|-?\d)[^)]{0,40}\)'),
      'a probability expression'),
+    # ANY single-letter function of a variable, not only P. The line above was
+    # anchored on a literal "P", so "<var>E</var>(<var>X</var>)" -- the expected
+    # value -- passed at 0 errors and shipped in 5.1.CQ2's General Error
+    # Explanation and two of 5.1.RD3's step-by-step instructions, where it
+    # renders cramped beside the same thing built properly, "E (X)". Reported by
+    # the author, 2026-09-20, in a file this checker had just called clean.
+    # The paren must hold a VARIABLE, a reference or a number: "<var>x</var>
+    # (travelers)" is a variable with an English gloss after it, which is
+    # correct and must not fire -- 43 of those are in chapter 5 alone.
+    (re.compile(r'<var>[A-Za-z]</var>\s*\('
+                r'\s*(?:<var>[A-Za-z]+</var>|@\w[\w.\[\]]*|-?\d)[^)]{0,40}\)'),
+     'a function of a variable, such as E(X),'),
     (re.compile(r'<var>[A-Za-z]+</var>\s*=\s*(?:<var>|@\w|-?\d)'), 'an equation'),
     (re.compile(r'&radic;|&sum;|&int;|&plusmn;'), 'a maths operator'),
 ]
