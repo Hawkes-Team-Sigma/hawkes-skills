@@ -211,11 +211,29 @@ def displayed_answer(t):
     return None
 
 
+_CELL_REF = re.compile(r'(?<![A-Za-z0-9.])\$?[A-Z]{1,3}\$?[0-9]{1,7}(?![A-Za-z0-9(])')
+
+def _has_cell_refs(formula):
+    """True if the formula refers to worksheet cells (B1, A1:A5, $C$2).
+
+    Such a formula describes the picture, not a computation this script can
+    carry out, so it is never the one to recompute the answer from."""
+    return bool(_CELL_REF.search(formula))
+
+
 def audit_file(path):
     t = re.sub(r'data:image/[^"]+', '', open(path, encoding='utf-8', errors='replace').read())
     kbds = [html.unescape(re.sub(r'<[^>]+>', '', k)).strip()
             for k in re.findall(r'<span class="kbd">(.*?)</span>', t, re.S)]
-    formula = next((k for k in kbds if k.startswith('=')), None)
+    # A panel may show the SAME formula twice: once against the labelled input
+    # cells the screenshot shows (=BINOM.DIST(B1,B2,B3,FALSE)) and once typed
+    # with the numbers in it. Only the second can be recomputed -- a cell
+    # reference carries no value -- so prefer it and fall back to the first.
+    # Without this, every chapter that moved to labelled cells reports
+    # "not verifiable" and silently loses its only end-to-end answer check.
+    formulas = [k for k in kbds if k.startswith('=')]
+    formula = next((k for k in formulas if not _has_cell_refs(k)),
+                   formulas[0] if formulas else None)
     dispnum = displayed_answer(t)
     if dispnum is None:
         # Does the widget claim to state a result AT ALL? That, not the presence
