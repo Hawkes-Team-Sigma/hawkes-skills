@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Every spacing rule the house has written down, enforced.
+
+WHY THIS EXISTS
+---------------
+The spacing rules are documented in four places and only ONE of them was ever
+checked -- the count of Header/Body dividers. Everything else was left to
+whoever was editing to remember, so on 2026-09-20 the author found four
+different spacing defects on the rendered screen, one after another, in files
+that were reading 0 errors:
+
+    the list sat tight under the sentence that introduces it
+    the answer boxes sat flush against each other
+    the "You were asked ..." line ran straight into the scenario
+    a blank line was missing before a centred expression
+
+A rule nobody checks is a rule that is followed until someone forgets. These
+are mechanical and they are all checkable, so they are checked here.
+
+THE RULES, and where each is written down:
+
+  ASKED   the "You were asked ..." line is followed by a PARAGRAPH break,
+          <br /><br />, before the scenario.                    (bank: 1181 of
+          1275 places already do this)
+  LIST    a sentence ending in ":" that introduces a list is followed by a
+          BLANK line, <br />&nbsp;, before the <ol>/<ul>.       (bank: 62 of 68)
+  BOXES   a multi-box answer carries "&nbsp;&nbsp;" in the suffix of every box
+          but the last, so the boxes do not sit flush.          (SKILL.md 1484)
+  DIV0    a centred <div> that follows prose has <br />&nbsp; in front of it.
+  DIV2    ONE <br /> after </div>, never two -- a block-level <div> already
+          breaks the line and a second break opens a two-line gap.
+                                                                (SKILL.md 1651)
+  NBSP    the failure mode <br /><br />&nbsp;<br /> -- the blank-line device
+          with a paragraph break stacked in front of it.        (SKILL.md 267)
+
+DELIBERATELY NOT CHECKED HERE: the Header/Body divider count, which
+validate_format_b.py already owns. Both run; neither repeats the other.
+
+A <div> that OPENS its field is left alone (nothing precedes it to space it
+from), and so is a <div> directly under its own caption -- both settled
+2026-08-13 and both written down in SKILL.md.
+
+    python spacing_rules.py <file.json> [...]        exit 1 on a finding
+"""
+import json
+import re
+import sys
+
+ASKED = re.compile(r'You were asked(?:(?!<br)[\s\S])*?<br\s*/?>\n(?!\s*(?:<br|&nbsp;))')
+LIST = re.compile(r':(?:<br\s*/?>)?\s*\n?\s*<(?:ol|ul)\b')
+LIST_OK = re.compile(r':\s*<br\s*/?>\s*\n?\s*&nbsp;')
+DIV_OPEN = re.compile(r'([\s\S]{0,40})<div style="text-align:center"')
+DIV_CLOSE = re.compile(r'</div>\s*<br\s*/?>\s*<br\s*/?>(?!\s*\n)')
+NBSP_BAD = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*&nbsp;\s*<br\s*/?>')
+
+TUTOR = ('hint', 'solution', 'explainError', 'stepByStepHeader', 'instruction')
+
+
+def fields(data):
+    for k, v in data.items():
+        if isinstance(v, str):
+            yield k, v
+    for si, s in enumerate(data.get('steps') or []):
+        for k, v in s.items():
+            if isinstance(v, str):
+                yield f'steps[{si}].{k}', v
+        for ssi, ss in enumerate(s.get('stepByStep') or []):
+            for k, v in (ss or {}).items():
+                if isinstance(v, str):
+                    yield f'steps[{si}].stepByStep[{ssi}].{k}', v
+
+
+def check(path):
+    data = json.load(open(path, encoding='utf-8'))
+    out = []
+    for label, text in fields(data):
+        if ASKED.search(text):
+            out.append((label, 'ASKED',
+                        'the "You were asked" line is followed by one break; '
+                        'the house uses a paragraph break, <br /><br />'))
+        for m in LIST.finditer(text):
+            if not LIST_OK.search(text[max(0, m.start() - 30):m.end()]):
+                out.append((label, 'LIST',
+                            'a list sits tight under the sentence that '
+                            'introduces it; it needs <br />&nbsp; before it'))
+        for m in DIV_OPEN.finditer(text):
+            before = m.group(1)
+            if not before.strip():
+                continue                      # the <div> opens the field
+            if 'qbx-ztcap' in before or '</caption>' in before:
+                continue                      # a table under its own caption
+            if re.search(r'<br\s*/?>\s*&nbsp;\s*$', before):
+                continue
+            if re.search(r'</div>\s*$', before):
+                continue                      # div stacked on div
+            if re.search(r'</table>\s*$', before):
+                continue                      # a table already ends its block;
+                                              # 33 in the bank sit this way
+            out.append((label, 'DIV0',
+                        'a centred expression runs into the text above it; '
+                        'it needs <br />&nbsp; in front of the <div>'))
+        if DIV_CLOSE.search(text):
+            out.append((label, 'DIV2',
+                        'two breaks after </div> -- a block-level <div> '
+                        'already breaks the line, so this opens a gap two '
+                        'lines tall. ONE <br />'))
+        if NBSP_BAD.search(text):
+            out.append((label, 'NBSP',
+                        '<br /><br />&nbsp;<br /> -- a paragraph break stacked '
+                        'in front of the blank-line device'))
+    for si, s in enumerate(data.get('steps') or []):
+        groups = [(f'steps[{si}]', s.get('answers') or [])]
+        for ssi, ss in enumerate(s.get('stepByStep') or []):
+            if isinstance(ss, dict):
+                groups.append((f'steps[{si}].stepByStep[{ssi}]', ss.get('answers') or []))
+        for where, answers in groups:
+            for ai, a in enumerate(answers):
+                tb = (a or {}).get('textBoxes') or []
+                if len(tb) < 2:
+                    continue
+                if not all(b.get('suffix') for b in tb[:-1]):
+                    out.append((f'{where}.answers[{ai}]', 'BOXES',
+                                'the boxes sit flush -- every box but the last '
+                                'needs "&nbsp;&nbsp;" in its suffix'))
+    return out
+
+
+def main(paths):
+    bad = 0
+    for p in paths:
+        rows = check(p)
+        name = p.rsplit('/', 1)[-1]
+        if not rows:
+            print(f'OK    {name}')
+            continue
+        bad += 1
+        print(f'FOUND {name}: {len(rows)}')
+        for label, rule, why in rows:
+            print(f'   {rule:5} {label}: {why}')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

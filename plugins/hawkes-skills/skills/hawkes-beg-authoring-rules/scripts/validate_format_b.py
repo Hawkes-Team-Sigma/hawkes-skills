@@ -2966,10 +2966,14 @@ def check_cross_field(data, errors, warnings):
                           f"mathml <mtext>@Variable.VAR[C]</mtext><mo>%</mo>. "
                           f"\\percent, never \\%.")
             break
+    # ERROR, not a warning, since 2026-09-20. This shipped 39 times across five
+    # chapters while the check sat here reporting a warning nobody reads -- the
+    # author found it on the rendered screen. A warning that never blocks is a
+    # log line, not a rule; that is written down in this very skill.
     for e in data.get("expressions") or []:
         if re.search(r'(?<!\\percent)\\%', str(e.get("value") or "")):
-            warnings.append(f"expressions[{e.get('index')}]: \\% is the LaTeX escape; "
-                            f"the Hawkes unit macro is \\percent (QB editors, 2026-08-05)")
+            errors.append(f"expressions[{e.get('index')}]: \\% is the LaTeX escape; "
+                          f"the Hawkes unit macro is \\percent (QB editors, 2026-08-05)")
 
     # -- RULE html-in-expression (added 2026-09-04) ------------------------
     # The aria-hidden/sr-only twin is an HTML pattern. Inside an expression it
