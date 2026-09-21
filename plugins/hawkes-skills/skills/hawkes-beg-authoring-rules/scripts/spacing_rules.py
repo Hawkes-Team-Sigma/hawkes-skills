@@ -66,6 +66,7 @@ DIV_OPEN = re.compile(r'([\s\S]{0,40})<div style="text-align:center"')
 # must be left alone -- "correcting" it deletes the divider and blanks the
 # Header, which is what broke CQ7 and CQ9 (SKILL.md 1651).
 DIV_CLOSE = re.compile(r'</div>\s*<br\s*/?><br\s*/?>')
+DIVIDER_SPLIT = re.compile(r'<br\s*/?>\s*\n\s*<br\s*/?>')
 NBSP_BAD = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*&nbsp;\s*<br\s*/?>')
 # The blank-line device CLOSES with a break: <br />&nbsp;<br />. Left open, the
 # non-breaking space joins the line below and indents it by one space -- which
@@ -74,6 +75,18 @@ NBSP_BAD = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*&nbsp;\s*<br\s*/?>')
 NBSP_OPEN = re.compile(r'<br\s*/?>\s*&nbsp;\s*\n(?!\s*(?:<div|<table|<ol|<ul|<p\b|<br))')
 
 TUTOR = ('hint', 'solution', 'explainError', 'stepByStepHeader', 'instruction')
+
+# THE DIVIDER IN THE WRONG PLACE. The existing rules check that there is exactly
+# ONE divider, that the header opens "You were asked to", and that it carries
+# every given -- and a header that swallows the whole working satisfies all
+# three. 5.2.CQ1's part 3 read ask, scenario, "From Part 1 the expected value is
+# 9", "9 > 4" ABOVE the line, with only the conclusion below it; the author saw
+# it on screen. The header is the ask and the setup: no paragraph inside it may
+# OPEN with a working sentence.
+SEP_PARA = re.compile(r'<br\s*/?><br\s*/?>')
+WORKING = re.compile(
+    r'^(From (?:Part|Step) \d|Now we compare|Since |Substituting|First,'
+    r'|We (?:know|have|can see)|Therefore|Applying|Using the formula)', re.I)
 
 
 def fields(data):
@@ -90,8 +103,19 @@ def fields(data):
                     yield f'steps[{si}].stepByStep[{ssi}].{k}', v
 
 
+class NotAQuestion(Exception):
+    pass
+
+
 def check(path):
     data = json.load(open(path, encoding='utf-8'))
+    if not isinstance(data, dict):
+        # A raw SCRAPE (a one-element array with a url field) saved into the
+        # questions folder. It is not a writer question and has no fields to
+        # check -- but it used to raise here, and a crash in the middle of a
+        # run means every file after it is never looked at. Chapter 4 read
+        # "clean" that way while 55 findings sat behind the crash.
+        raise NotAQuestion(path)
     out = []
     for label, text in fields(data):
         if ASKED.search(text):
@@ -125,6 +149,15 @@ def check(path):
                         'two breaks after </div> -- a block-level <div> '
                         'already breaks the line, so this opens a gap two '
                         'lines tall. ONE <br />'))
+        _head = DIVIDER_SPLIT.split(text, 1)
+        if len(_head) > 1:
+            for _p in SEP_PARA.split(_head[0])[1:]:      # skip the ask itself
+                _t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', _p)).strip()
+                if WORKING.match(_t):
+                    out.append((label, 'SPLIT',
+                                'the divider sits too late -- the header carries '
+                                'the working, starting "%s"' % _t[:48]))
+                    break
         if NBSP_OPEN.search(text):
             out.append((label, 'NBSP',
                         'a blank-line &nbsp; sits directly in front of prose '
@@ -152,8 +185,14 @@ def check(path):
 
 def main(paths):
     bad = 0
+    skipped = 0
     for p in paths:
-        rows = check(p)
+        try:
+            rows = check(p)
+        except NotAQuestion:
+            print(f'SKIP  {p.rsplit(chr(47), 1)[-1]} -- a raw scrape, not a writer question')
+            skipped += 1
+            continue
         name = p.rsplit('/', 1)[-1]
         if not rows:
             print(f'OK    {name}')
@@ -162,6 +201,8 @@ def main(paths):
         print(f'FOUND {name}: {len(rows)}')
         for label, rule, why in rows:
             print(f'   {rule:5} {label}: {why}')
+    if skipped:
+        print(f'({skipped} file(s) skipped -- see above; they are NOT checked)')
     return 1 if bad else 0
 
 
