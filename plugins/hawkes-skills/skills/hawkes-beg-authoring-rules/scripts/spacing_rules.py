@@ -56,6 +56,11 @@ DIV_OPEN = re.compile(r'([\s\S]{0,40})<div style="text-align:center"')
 # Header, which is what broke CQ7 and CQ9 (SKILL.md 1651).
 DIV_CLOSE = re.compile(r'</div>\s*<br\s*/?><br\s*/?>')
 NBSP_BAD = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*&nbsp;\s*<br\s*/?>')
+# The blank-line device CLOSES with a break: <br />&nbsp;<br />. Left open, the
+# non-breaking space joins the line below and indents it by one space -- which
+# is what the author saw on 5.2.CQ3's scenario. Harmless in front of a block
+# tag, which starts its own line anyway.
+NBSP_OPEN = re.compile(r'<br\s*/?>\s*&nbsp;\s*\n(?!\s*(?:<div|<table|<ol|<ul|<p\b|<br))')
 
 TUTOR = ('hint', 'solution', 'explainError', 'stepByStepHeader', 'instruction')
 
@@ -108,6 +113,10 @@ def check(path):
                         'two breaks after </div> -- a block-level <div> '
                         'already breaks the line, so this opens a gap two '
                         'lines tall. ONE <br />'))
+        if NBSP_OPEN.search(text):
+            out.append((label, 'NBSP',
+                        'a blank-line &nbsp; sits directly in front of prose '
+                        'and indents it -- close it with <br />'))
         if NBSP_BAD.search(text):
             out.append((label, 'NBSP',
                         '<br /><br />&nbsp;<br /> -- a paragraph break stacked '

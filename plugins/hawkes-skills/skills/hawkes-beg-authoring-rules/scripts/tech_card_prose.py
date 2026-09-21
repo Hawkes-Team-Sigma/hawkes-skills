@@ -44,7 +44,12 @@ import re
 import sys
 
 MASK = [
-    (re.compile(r'<math.*?</math>', re.S), ' '),
+    # Inline MathML is BUILT, so it masks to the same token as an expression
+    # reference. Blanking it instead hid every relation that sits beside it:
+    # "for x = <math><mn>0</mn></math>" left "for x =" with nothing after
+    # the equals, so the relation pattern could not match. Found on screen,
+    # 2026-09-20, in a chapter this guard had just called clean.
+    (re.compile(r'<math.*?</math>', re.S), ' \x01 '),
     (re.compile(r'@Expression\[\d+\]'), ' \x01 '),
     (re.compile(r'@Variable\.[A-Za-z0-9_]+\[[A-Z]+\]'), ' \x01 '),
     (re.compile(r'<span class="sr-only">.*?</span>', re.S), ' '),

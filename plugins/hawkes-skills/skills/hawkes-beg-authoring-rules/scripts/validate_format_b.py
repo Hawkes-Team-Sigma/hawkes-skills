@@ -1191,6 +1191,10 @@ LONE_HIDDEN = re.compile(
 # the Expression Builder. The data-table <td> rule caught raw numbers in tables
 # but nothing looked at tutor PROSE, so "P(X = x)" and sigma = sqrt(np(1-p))
 # validated clean while the student heard "P X x".
+HALF_BUILT = re.compile(
+    r'(?:<var>[A-Za-z]</var>|(?<![\w>])[a-zA-Z])\s*=\s*'
+    r'(?:<span[^>]*>\s*)?<math')
+
 PROSE_MATH = [
     (re.compile(r'P\s*\((?:<var>[A-Za-z]+</var>|@\w[\w.\[\]]*|-?\d)[^)]{0,40}\)'),
      'a probability expression'),
@@ -2569,6 +2573,18 @@ def check_house_conventions(data, errors, warnings):
             bare = re.sub(
                 r'<span[^>]*aria-hidden="true"[^>]*>.*?</span>\s*'
                 r'<span[^>]*class="sr-only"[^>]*>.*?</span>', ' ', bare, flags=re.S)
+            # HALF-BUILT relation -- one side through the Builder, the other
+            # not: "once for x = <math><mn>0</mn></math> and fill down". This
+            # runs on the RAW text, NOT on `bare`: the line above strips <math>
+            # before scanning, so a pattern in PROSE_MATH cannot see the built
+            # half at all. Putting it there was the first attempt and it matched
+            # nothing, which is the same failure this file warns about twice.
+            _half = HALF_BUILT.search(text)
+            if _half:
+                errors.append(f"{label}: a relation with only one side through "
+                              f"the Expression Builder ({_half.group(0)[:40]!r}) "
+                              f"-- build the whole relation as one expression "
+                              f"(\u00a71a)")
             for pat, what in PROSE_MATH:
                 m = pat.search(bare)
                 if m:
