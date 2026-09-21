@@ -50,7 +50,11 @@ ASKED = re.compile(r'You were asked(?:(?!<br)[\s\S])*?<br\s*/?>\n(?!\s*(?:<br|&n
 LIST = re.compile(r':(?:<br\s*/?>)?\s*\n?\s*<(?:ol|ul)\b')
 LIST_OK = re.compile(r':\s*<br\s*/?>\s*\n?\s*&nbsp;')
 DIV_OPEN = re.compile(r'([\s\S]{0,40})<div style="text-align:center"')
-DIV_CLOSE = re.compile(r'</div>\s*<br\s*/?>\s*<br\s*/?>(?!\s*\n)')
+# Two breaks after </div> with NO newline between them is spacing, and one is
+# enough. Two breaks WITH a newline between them is the Header/Body divider and
+# must be left alone -- "correcting" it deletes the divider and blanks the
+# Header, which is what broke CQ7 and CQ9 (SKILL.md 1651).
+DIV_CLOSE = re.compile(r'</div>\s*<br\s*/?><br\s*/?>')
 NBSP_BAD = re.compile(r'<br\s*/?>\s*<br\s*/?>\s*&nbsp;\s*<br\s*/?>')
 
 TUTOR = ('hint', 'solution', 'explainError', 'stepByStepHeader', 'instruction')
