@@ -47,8 +47,19 @@ import re
 import sys
 
 ASKED = re.compile(r'You were asked(?:(?!<br)[\s\S])*?<br\s*/?>\n(?!\s*(?:<br|&nbsp;))')
-LIST = re.compile(r':(?:<br\s*/?>)?\s*\n?\s*<(?:ol|ul)\b')
-LIST_OK = re.compile(r':\s*<br\s*/?>\s*\n?\s*&nbsp;')
+# INVERTED, like the technology-card guard. The first version of this rule
+# began with a literal ":" and so could only ever see a lead-in that ends in a
+# colon. Both lists the author photographed end in a FULL STOP -- "A binomial
+# distribution requires three conditions." and "It has the following
+# properties." -- so the check reported clean on the exact defect it was written
+# for. Same mistake as the prose-maths rule anchored on a literal "P".
+#
+# So: match EVERY list, and subtract the ones that are allowed. What may sit in
+# front of a list without the blank line is a block that already ends its own
+# line, or the card chrome inside a technology panel.
+LIST = re.compile(r'<(?:ol|ul)\b')
+LIST_OK = re.compile(r'(?:&nbsp;|</p>|</div>|</table>|</ol>|</ul>|</span>|</li>)'
+                     r'(?:<br\s*/?>)?\s*$')
 DIV_OPEN = re.compile(r'([\s\S]{0,40})<div style="text-align:center"')
 # Two breaks after </div> with NO newline between them is spacing, and one is
 # enough. Two breaks WITH a newline between them is the Header/Body divider and
@@ -88,7 +99,8 @@ def check(path):
                         'the "You were asked" line is followed by one break; '
                         'the house uses a paragraph break, <br /><br />'))
         for m in LIST.finditer(text):
-            if not LIST_OK.search(text[max(0, m.start() - 30):m.end()]):
+            before = text[max(0, m.start() - 40):m.start()]
+            if before.strip() and not LIST_OK.search(before):
                 out.append((label, 'LIST',
                             'a list sits tight under the sentence that '
                             'introduces it; it needs <br />&nbsp; before it'))
