@@ -86,7 +86,13 @@ EXEMPT=re.compile(r"""
  | \b\d+\s*(?:decimal\s+)?places?\b        # "to 5 decimal places"
  | \bround(?:ed|ing)?\b[^.]{0,40}?\b\d+\b   # any rounding instruction
  | \bcolumn\s*\.\d+\b
- | \b(?:19|20)\d{2}\b               # years
+ | \b(?:1[6-9]|20)\d{2}\s*(?:&ndash;|–|—|-)\s*\d{2}\b   # a season label, "2024-25"
+                                  # (SME ruling on 5.3.RD3: a season is a date
+                                  # label, not two bounds to build). This sits
+                                  # BEFORE the plain year so the year half does
+                                  # not get eaten first, leaving "-25" as residue.
+ | \b(?:1[6-9]|20)\d{2}\b            # years, incl. historic records (1851, the
+                                  # start of the NOAA hurricane database, 5.3.RD2)
  | (?:\b\w+|μ|σ|&mu;|&sigma;)\s*=\s*(?=EXPR)   # a FORM-FIELD LABEL before a ref
                                      # ("Enter area = EXPR, mu = EXPR"). 6.4.CQ2 ships
                                      # this and Elite reviewed it clean: it mirrors the
