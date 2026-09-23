@@ -42,6 +42,16 @@ at a precision the student was never told about.
 `validate_format_b.py` reads the rounding instruction out of the step's statement and
 reports a mismatch against `metadata.DecimalAccuracy` as an ERROR.
 
+## The precision comes first -- and for some quantities it is not a constant
+
+`references/QUANTITY_DEFAULTS.md` sets the precision by quantity before any of this
+applies. One consequence matters here: for a mean, median, standard deviation, variance,
+range or standard error the book's own rule is *one more decimal place than the largest
+number of decimal places given in the data* -- which changes with the data, and an
+iterated question changes its data every iteration. A single `DecimalAccuracy` written on
+the step is wrong for any iteration whose data carries a different number of decimals, so
+those steps need the precision computed per iteration, the same way the answer is.
+
 ## The tolerance ladder
 
 Set the SMALLEST tolerance that accepts every legitimate route, then confirm it clears

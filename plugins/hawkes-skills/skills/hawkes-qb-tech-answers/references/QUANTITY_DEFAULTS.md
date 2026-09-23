@@ -1,0 +1,129 @@
+# Precision and tolerance by quantity
+
+Measured from live questions, 23 September 2026. Chapters read off the platform: BEG 3e
+3, 6, 8, 9, 10 and 11, plus BEG 2e chapter 8 (still in use). **368 free-response steps
+that carry an ask**; the classifier names the quantity on **92%** of them, and where a
+step also states its own rounding the table agrees with it **215 times out of 222**.
+
+This file answers one question before any computing starts: **what quantity is this step
+asking for, and what precision does the house grade it at?** Once the precision is fixed
+the tolerance follows from the routes, and `TOLERANCE_DECIMALS.md` takes over.
+
+Order of operations for a calculation step:
+
+1. **Name the quantity** from the step's own statement (`scripts/quantity_defaults.py`).
+2. **Take its precision** — unless the stem states a rounding, which always wins.
+3. **Compute every route** (`tech_answers.py`) at that precision.
+4. **Set the band** from the routes, by the rule below.
+5. **Run the collision check** on every iteration. A hit stops the build.
+
+---
+
+## The band rule — one rule, every quantity
+
+| The routes to this answer | Tolerance |
+|---|---|
+| All routes agree at `dp` | **half a unit** — `0.5 x 10^-dp` |
+| A printed-table read-off is one of the routes | **one full unit** — `10^-dp` |
+| Arithmetic only on values given in the stem | **`0`** — the precision does the work |
+| Routes land on genuinely different numbers | **half a unit**, and **one accepted answer per route**, each at credit 100 |
+
+Never widen past half the distance to the nearest distractor, in any iteration. When that
+is impossible the question changes, not the band.
+
+---
+
+## The table
+
+| Quantity | Precision | Accepted answers | Standing |
+|---|---|---|---|
+| **Critical value** | **3** | 1 | Measured, 101 steps. 99 stems state three places; two state four and are exceptions to check. |
+| **Test statistic** (z, t, chi-square, F) | **3**, or **2** where the stem says two | 1 | Measured, 122 steps. Chapters 9 and 10 are uniformly three; chapter 11 splits 25 at three and 12 at two, and the stems agree with the grading in every case. |
+| **Margin of error, recovered from a given interval** | **matches the interval** | 1, band **0** | Measured. `(upper - lower) / 2` on numbers printed in the stem — exact, one route. BEG 3e 8.1 Serial #17 is the only such question in chapter 8. |
+| **Margin of error, computed from a formula** | **4** | 1, or 2 when the critical value has a table route and a technology route | Five live steps, all in chapter 9; every stem says six places and every one grades at two or three. Four is the smallest precision tested that survives 9.2.SN10's distractors. **A house decision, not a measurement.** |
+| **Standard error** | **one more decimal place than the data** | 1 | Measured. It inherits the units of the data: live stems ask for it to the nearest whole number and to two places. Not a constant. |
+| **Point estimate** | **one more decimal place than the data** | 1 | Measured, 38 steps. |
+| **Confidence interval endpoints** | **matches its own margin of error** | 1 per endpoint, both in one step | A relationship, not a number. Stems legitimately vary (whole numbers, 1, 2, 3) with what is being estimated. |
+| **p-value** | **4** | 1, or 2 for a two-sample test with unequal variances | Measured, 7 live steps in chapter 11; every stem states four and every one grades at four. |
+| **Probability, area, proportion** | **4** | 1, with a one-unit band where a printed table is a route | Measured, 50 steps. |
+| **Quartile, percentile** | **2, or one more place than the data — whichever is larger** | **up to 3** | Measured. Across 300 quartile values from live questions, none needs more than two places on integer data; interpolation lands on quarters. |
+| **Mean, median, standard deviation, variance, range** | **one more decimal place than the largest number of decimal places in the data** | 1 | The book's own rule, written into 13 live stems. **Data-dependent — see below.** |
+| **Degrees of freedom** | **0**, band `0` | 1 | Measured. The bank only ever asks for ANOVA degrees of freedom, which are whole numbers. **It never asks a student to compute the two-sample value** — see below. |
+| **Class boundary, class midpoint** | **one more place than the data**, minimum 1 | 1 | Measured, 22 steps. Boundaries land on halves. |
+| **Relative frequency** | **4** | 1 | Measured, 6 steps. It is a proportion. |
+| **Cumulative frequency, class width, counts, sample size** | **0**, band `0` | 1 | Measured. Whole numbers, one route. |
+| **Minimum, maximum, a data value** | **no rounding**, band `0` | 1 | Measured. Values from the data, graded exactly. |
+
+### The stem always wins
+
+When the step tells the student how to round, **that number is the precision**, and it
+outranks this table. It is a promise to the student. Grading at a precision the student
+was never told about is the worst defect of this kind: they follow the instruction exactly
+and are still marked wrong.
+
+If the stated precision cannot separate the correct answer from a distractor, change the
+**distractors** or the scenario numbers. Do not quietly grade at a different precision.
+
+### The two-sample degrees of freedom surfaces in the p-value
+
+There is no objective anywhere in the framework asking a student to calculate the degrees
+of freedom for a two-sample t, and no live question does. It is an intermediate, not an
+answer box.
+
+Where the split shows up is the **p-value**. BEG 3e 11.2.C5 and 11.2.C13 both say the
+variances are unequal, take the degrees of freedom as the smaller of the two values, then
+find the p-value with technology — and both already store two p-values at full credit.
+So the two-accepted-answers rule belongs to the p-value and the test statistic of an
+unequal-variance two-sample test, not to a degrees-of-freedom row.
+
+Both of those questions carry a band of 0.003 on a four-decimal answer, and their two
+accepted values sit as little as 0.0005 apart — so the band around one already reaches the
+other. That is the shape to avoid: two answers held together by a band instead of kept
+apart by precision.
+
+### Degrees of freedom is usually an INPUT
+
+*"Find the value of t for a t-distribution with 12 degrees of freedom"* is a **critical
+value** question. Twelve live steps in chapter 8 read this way. Match the degrees-of-freedom
+row only when a step actually asks for it.
+
+### The quantity is often hidden inside an expression
+
+A quartile step says *"Calculate the @Expression[38] value of the following data"*, and
+`@Expression[38]` is the LaTeX `Q_1`. The word "quartile" never appears. Resolve the
+expression references before naming the quantity — doing that took the quartile row from
+invisible to 21 matched steps. The same applies to `\bar{x}`, `\sigma`, `s^2`, `\hat{p}`
+and `P_{n}`.
+
+### When a step carries no ask
+
+Some steps state a scenario and no quantity — *"Consider the following frequency table..."*.
+The ask lives in the answer boxes or in the question above. These are **flagged for an
+author, never guessed at**: a default applied to a step whose quantity nobody identified is
+the habit this file exists to replace.
+
+### Why the descriptive-statistics row cannot be a constant
+
+The book's rule — *round to one more decimal place than the largest number of decimal places
+given in the data* — depends on the data, and iterated questions change their data every
+iteration. A single `DecimalAccuracy` on the step is therefore wrong for any iteration whose
+data carries a different number of decimals. These steps need the precision **computed per
+iteration**, the same way the answer is.
+
+---
+
+## When a question cannot meet its row
+
+When the collision check fails at a quantity's default precision, fix the question in this
+order:
+
+1. **Move the distractor.** Usually one distractor in one iteration, and the misconception
+   it carries can nearly always be expressed by a value further away.
+2. **Raise that question's precision by one place.** Record it as an exception on the
+   question, with the iteration that forced it.
+3. **Drop the iteration.**
+
+Never lower the precision to make a collision go away — lowering widens the band and brings
+more distractors inside it. Two live examples: at three places one question's two accepted
+answers become the same number in 36 of 50 iterations, and at two places 31 of its 50
+iterations accept a distractor.

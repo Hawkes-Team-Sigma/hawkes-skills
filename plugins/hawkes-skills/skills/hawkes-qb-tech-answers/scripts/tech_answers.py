@@ -361,10 +361,40 @@ def _cluster(methods: List[MethodResult], gap: float) -> List[List[MethodResult]
     return clusters
 
 
+def precision_for_step(statement: str, data=None, inherited=None, expressions=None,
+                      values: Optional[Sequence[float]] = None):
+    """THE precision for a calculation step. Ask this FIRST, before computing.
+
+    Order: the stem's own rounding instruction, then the quantity's row in
+    references/QUANTITY_DEFAULTS.md, then -- only for a quantity the house has
+    not ruled on -- the magnitude fallback below, which is FLAGGED for an author.
+
+    Returns (dp, quantity, source). source is 'stem', 'table' or 'fallback'.
+    A 'fallback' result is not a default to ship: the quantity was not
+    recognised, and an author has to name it.
+
+    Why not magnitude first: a question's answers change magnitude across its
+    own iterations, so the magnitude rule gives different precisions for one
+    setting. Measured on the live bank, 130 of 316 steps would want more than
+    one precision that way. The quantity does not change; the magnitude does.
+    """
+    try:
+        from quantity_defaults import precision_for
+    except ImportError:
+        from .quantity_defaults import precision_for  # type: ignore
+    dp, quantity, source = precision_for(statement, data=data,
+                                         inherited=inherited, expressions=expressions)
+    if source == "fallback" and values:
+        return recommend_dp(values), None, "fallback"
+    return dp, quantity, source
+
+
 def recommend_dp(values: Sequence[float], lo: int = 2, hi: int = 4) -> int:
-    """Pick 2-4 decimals: the fewest that keep every value distinguishable AND
-    show at least 2 significant digits of the smallest magnitude value.
-    Probabilities and areas (0..1) default to 4; large statistics to 2-3."""
+    """FALLBACK ONLY -- use precision_for_step() above.
+
+    Picks 2-4 decimals from the magnitude of the computed values. Kept for a
+    quantity QUANTITY_DEFAULTS.md does not name; unstable across iterations, so
+    anything it returns should be raised with an author, not shipped quietly."""
     vals = [v for v in values if v is not None and not math.isnan(v)]
     if not vals:
         return hi

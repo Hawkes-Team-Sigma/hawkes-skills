@@ -10,13 +10,16 @@ description: >
   Tolerance + DecimalAccuracy so every technology variant and the table read-off are
   accepted for ALL iterations with NO collision between the correct answer and a
   distractor; (3) when a by-hand / table method diverges materially from technology
-  (e.g. the two-sample-t degrees of freedom in 11.2), emits TWO free-response
-  answers both at credit 100 so either route is accepted; (4) recommends the decimal
-  places (2-4). Triggers: technology answer, tolerance, decimal accuracy / places,
+  (e.g. the two p-values of an unequal-variance two-sample t in 11.2), emits TWO free-response
+  answers both at credit 100 so either route is accepted; (4) sets the decimal places
+  from the QUANTITY the step asks for, before any computing. Triggers: technology answer, tolerance, decimal accuracy / places,
   percentile method differs, Excel PERCENTILE, degrees of freedom 11.2, Welch df,
   table vs technology, 0.0001 difference, accept all iterations, no collision with
   distractor, dual correct answer, two 100% answers, which technology, verify the
-  answer, the 55 functions, function finder, method block answer value.
+  answer, the 55 functions, function finder, method block answer value, what decimal
+  accuracy, default decimal places, how many decimals for a margin of error / p-value /
+  quartile / critical value, precision by quantity, quantity defaults, the stem says
+  round to N places.
 ---
 
 # Hawkes QB Tech Answers -- accuracy & tolerance across the 9 technologies
@@ -78,7 +81,35 @@ Reference question for the value-filled 9-tool layout: **BEG 4e 6.2.28**
 `DecimalAccuracy: "4"`, `Tolerance: "0.00005"`. This skill produces those numbers
 from the actual computation instead of by hand.
 
-## Step 0 -- ask which method(s) the answer can come from
+## Step 0 -- name the quantity and take its precision
+
+**Before computing anything**, read the step's own statement and name what it asks for.
+The precision comes from that, not from the size of the answer:
+
+```python
+from quantity_defaults import precision_for
+dp, quantity, source = precision_for(statement, data=..., expressions=...)
+```
+
+`source` tells you where the number came from: `stem` (the rounding the question
+promises the student -- always wins), `table` (the quantity's row in
+`references/QUANTITY_DEFAULTS.md`), or `fallback` (the quantity is not one the house has
+ruled on -- **raise it with the author, do not ship it quietly**).
+
+Two things that trip a text-only reader, both handled by the module:
+
+- The quantity is often inside an expression reference. A quartile step says
+  *"Calculate the @Expression[38] value"* and that expression is `Q_1`; the word
+  "quartile" never appears. Pass `expressions=` so they resolve.
+- *"the value of t for a t-distribution with 12 degrees of freedom"* is a **critical
+  value**. The degrees of freedom is the input, not the ask.
+
+`tech_answers.precision_for_step()` wraps this and falls back to `recommend_dp()` only for
+an unnamed quantity. Do not call `recommend_dp()` first: a question's answers change
+magnitude across its own iterations, so the magnitude rule gives different precisions for
+one setting -- measured on the live bank, 130 of 316 steps would want more than one.
+
+## Step 0b -- ask which method(s) the answer can come from
 
 Before setting the answer, confirm with the author (tappable options):
 
@@ -230,6 +261,9 @@ to reverse it.
 
 ## Bundled references
 
+- `references/QUANTITY_DEFAULTS.md` -- **read this first.** What precision the house
+  grades each quantity at, how many answers it accepts, and the evidence behind every
+  row. Measured from six chapters read live off the platform.
 - `references/FUNCTION_CATALOG.md` -- all 55 operations: slug, name, topic/chapter,
   and the copy-ready Excel / R / Desmos syntax. The canonical map of what exists.
 - `references/METHOD_DIFFERENCES.md` -- the operations where the 9 tools produce
@@ -240,6 +274,8 @@ to reverse it.
 
 ## Deliverable checklist
 
+- [ ] Named the quantity and took its precision from `QUANTITY_DEFAULTS.md` BEFORE
+      computing -- and never shipped a `fallback` precision without an author's say-so.
 - [ ] Ran `tech_answers.py` (or `plan`) on the real inputs -- for every iteration.
 - [ ] `collision_free: true` for every iteration.
 - [ ] `DecimalAccuracy` 2-4; `Tolerance` set from the actual spread (both strings) on
