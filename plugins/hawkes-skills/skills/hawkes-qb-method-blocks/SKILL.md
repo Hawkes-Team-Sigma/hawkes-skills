@@ -203,6 +203,26 @@ vary the wording.
 | **Hint** | the sentence **with the link** on the word `technology`, opening in a new tab | the hint is where the student is sent to go learn the tool |
 | **Solution** | **nothing** — the 9-tool widget sits there and speaks for itself | the instructions are already right there; a sentence announcing them adds nothing, which is what the bank settled on |
 
+> **A topic still in production keeps the nearest one as a PLACEHOLDER — never
+> remove the link** (author, 2026-09-23, settling Elite's 3.3.TB8 note). Elite
+> flagged TB8's hint for linking `topic=One%20Variable` behind a percentile
+> found by counting: *"either replace it with the correct Technology
+> Instructions… or remove the hyperlink if the appropriate instructions are not
+> available."* Of those two, **replace is the house answer and remove is not**:
+> a percentile page exists and is being built, so the link stays on the nearest
+> topic until its URL lands, and is then repointed in one pass.
+>
+> Removing it looks tidy and costs more than it saves. The sentence without a
+> link is the Solution's form, not the hint's, so the question drifts out of
+> the hint-vs-Solution shape above; `validate_format_b.py` reports the missing
+> link (correctly); and nothing then records that a link is owed. **The rule is
+> that every hint carrying a tech block carries a linked "technology" — a
+> placeholder topic does not suspend it.**
+>
+> Chapter 3 points all 11 of its links at `topic=One%20Variable`, so they
+> repoint together. Resolve any NEW anchor against
+> `Function_Finder_Link_Map.html` rather than typing a topic string.
+
 **Hint (linked):**
 
 ```html
@@ -791,6 +811,15 @@ markers are largely unannounced.
 **Also binding in every card:** step lists are `<ol><li>` (never `&bull;` lines);
 single-character variables are `<var>n</var>`; screenshots carry a real `alt` that
 states the value the tool displays, not "Excel screenshot".
+
+**A letter naming the TOOL's own surface is a single-character variable too**
+(Elite, 3.3.TB8, 2026-09-23) — a spreadsheet column (`column <var>A</var>`),
+a dialog's role box (`<var>Y</var>, Columns`), a worksheet column (`<var>C1</var>`
+stays as it is: two characters, and it is a cell name, not a letter). The `<var>`
+rule had only ever been written about statistics variables, so the cards are
+full of untagged letters. The tool's own NAME is not one of them — the `R` in
+"R returns 79 values" is a product, and italicising it is wrong; Elite listed it
+anyway, so it is tagged on 3.3.TB8 pending a ruling and nowhere else.
 
 ### PROVISIONAL — this pattern is awaiting SME/accessibility sign-off
 

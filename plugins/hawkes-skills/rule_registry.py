@@ -462,7 +462,7 @@ TOPICS = [
      ["gives away the method", "prescribe the fix", "names the misconception", "so use the", "instead do"]),
     ("answer-choice-count", "One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration",
      ["incorrect answer choice", "anticipated wrong answer", "three incorrect", "distractor count", "house practice is"]),
-    ("dotted-function-name-twin", "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens",
+    ("dotted-function-name-twin", "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens. EXTENDED 2026-09-23 (Elite, 3.3.TB8): the TAIL inside the twin is spelled out letter by letter -- 'PERCENTRANK dot I N C', not 'dot INC', which is read as the word \"ink\". Space every alphabetic tail of two or more letters (.INC .EXC .SNGL .MULT .DIST .INV); a one-letter tail (.S .P) needs nothing. say_dotted() emits the un-spaced form, so this is bank-wide",
      ["dotted function name", "as \\\"period\\\"", "reads as period", "POISSON.DIST", "CDF.POISSON", "function name twin"]),
     ("ztable-caption-structure", "The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title",
      ["caption repeats title", "ztcap", "caption structure", "announced twice"]),
@@ -482,7 +482,7 @@ TOPICS = [
      ["technology instructions", "tech card", "steps format", "not consistent with previous cases"]),
     ("expression-builder",    "Every mathematical string goes through the Expression Builder",
      ["expression builder", "as plain text", "raw number"]),
-    ("var-tag",               "Single-character variables are <var>, never <em>",
+    ("var-tag",               "Single-character variables are <var>, never <em>. EXTENDED 2026-09-23 (Elite, 3.3.TB8): a letter naming part of a TOOL's own surface counts -- a spreadsheet column (column <var>A</var>), a dialog's role box (<var>Y</var>, Columns). The tool's NAME does not: the R in \"R returns 79 values\" is a product, and tagging it italicises a product name",
      ["single character", "<var>", "carries no tag"]),
     ("dotted-names",          "Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only",
      ["dotted", "norm.s.dist", "period"]),
@@ -494,7 +494,7 @@ TOPICS = [
      ["sr-only", "spoken twin", "aria-hidden"]),
     ("textbox-size",          "FR steps set metadata.TextBoxSize, never Auto",
      ["textboxsize", "text box size"]),
-    ("technology-link",       "Technology sentence: linked in the hint, plain in the Solution",
+    ("technology-link",       "Technology sentence: linked in the hint, plain in the Solution. A topic still in production keeps the NEAREST topic as a placeholder (2026-09-23) -- the link is repointed when the page ships, never removed. Removing it drops the hint into the Solution's shape and leaves nothing recording that a link is owed",
      ["technology link", "technology sentence"]),
     ("negative-braces",       "A negative number is one braced token, {-1.45}",
      ["negative", "braced", "{-"]),
@@ -535,6 +535,42 @@ TOPICS = [
      ["answer order", "locked"]),
     ("show-prev-step",        "ShowPreviousStepAnswer true when a part reuses an earlier answer",
      ["showpreviousstep"]),
+
+    # --- Added 2026-09-23 from the 3.3.TB8 review. Eight notes; three were
+    # already owned (solution-closer, dotted-function-name-twin, var-tag) and
+    # were EXTENDED in place rather than duplicated -- failure mode (1). What
+    # is new below is a NARROWING of an existing ruling, not just additions:
+    # html-in-expression's "the speech cost is accepted here" (2026-09-04)
+    # named 3.3.TB8 by file as a signed-off case, and Elite has now rejected
+    # it. A rule that names the question it exempts is the shape to re-read
+    # when that question comes back.
+    ("tech-command-twin-when-static",
+     "A Technology Instructions command with NO variable column in it leaves the Expression Builder "
+     "and ships as <code> plus an sr-only twin, so a cell range is spoken 'A2 to A53'. One that "
+     "carries a variable stays built and accepts the 'colon' reading (html-in-expression). NARROWS "
+     "the 2026-09-04 note that named 3.3.TB6/TB8/TB5,7,9 as accepted. Mechanism: aria-hidden on an "
+     "ancestor does NOT silence rendered MathML -- MathJax's own speech string is what the reader "
+     "says -- so wrapping a built range in a twin is not a fix, the range has to leave the MathML",
+     ["cell range", "A2 to A53", "A1 to A4", "carries its spoken twin"]),
+    ("eqalign-variable-once",
+     "Inside an \\eqalign the left-hand side is written on the FIRST line only; later lines start at "
+     "the relation. Repeating 'P=' reads as two assertions rather than one derivation. The chain ends "
+     "ON the result, with \\approx whenever ANY iteration does not divide evenly -- and the sentence "
+     "that used to restate the result then goes",
+     ["repeats its left-hand side", "name the variable ONCE"]),
+    ("attached-panel-no-spacer",
+     "Carve-out to div-spacing: a panel drawn with a border-top AGAINST the widget above it takes no "
+     "<br />&nbsp; -- the spacer detaches the border from what it belongs to. Elite read it as 'two "
+     "extra spaces after the Technology Instructions table' (3.3.TB8). New builds put the note INSIDE "
+     "the widget container, where the question does not arise. NOT ENFORCED: the checker cannot tell "
+     "an attached panel from a floating one without reading its border-top",
+     ["attached panel", "border-top"]),
+    ("realdata-links-once",
+     "A real-data question's <ul> of DATA-SET LINKS is source apparatus like the Source: line -- it "
+     "belongs in the stem and is not repeated in the hint, Solution or GEE. Keep the scenario sentence "
+     "and the data table, which are what the student works from. tutor_shape_check._strip_apparatus() "
+     "learned it 2026-09-23, so a tutor that correctly drops the list no longer reports as truncated",
+     ["data-set links", "link list is apparatus"]),
 ]
 
 

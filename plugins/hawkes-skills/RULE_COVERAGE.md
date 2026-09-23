@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 96 |
-| **not enforced at all** (manual review only) | **21** |
-| enforced as a WARNING only (never blocks) | 40 |
+| tracked rules | 100 |
+| **not enforced at all** (manual review only) | **24** |
+| enforced as a WARNING only (never blocks) | 41 |
 | ADVISORY only — a NOTE, deliberately not enforced | 3 |
 | not in any authoring doc | 6 |
-| not on the reviewer checklist | 46 |
-| validator checks total | 69 ERROR / 123 WARN |
+| not on the reviewer checklist | 49 |
+| validator checks total | 73 ERROR / 123 WARN |
 | reviewer checklist items | 110 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -78,6 +78,15 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **figure-label-consistency** — A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
+- **tech-command-twin-when-static** — A Technology Instructions command with NO variable column in it leaves the Expression Builder and ships as <code> plus an sr-only twin, so a cell range is spoken 'A2 to A53'. One that carries a variable stays built and accepts the 'colon' reading (html-in-expression). NARROWS the 2026-09-04 note that named 3.3.TB6/TB8/TB5,7,9 as accepted. Mechanism: aria-hidden on an ancestor does NOT silence rendered MathML -- MathJax's own speech string is what the reader says -- so wrapping a built range in a twin is not a fix, the range has to leave the MathML  
+  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md, hawkes-qb-authoring/SKILL.md, hawkes-qb-authoring/references/ANATOMY.md, hawkes-qb-method-blocks/SKILL.md  
+  reviewer: 6
+- **attached-panel-no-spacer** — Carve-out to div-spacing: a panel drawn with a border-top AGAINST the widget above it takes no <br />&nbsp; -- the spacer detaches the border from what it belongs to. Elite read it as 'two extra spaces after the Technology Instructions table' (3.3.TB8). New builds put the note INSIDE the widget container, where the question does not arise. NOT ENFORCED: the checker cannot tell an attached panel from a floating one without reading its border-top  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **realdata-links-once** — A real-data question's <ul> of DATA-SET LINKS is source apparatus like the Source: line -- it belongs in the stem and is not repeated in the hint, Solution or GEE. Keep the scenario sentence and the data table, which are what the student works from. tutor_shape_check._strip_apparatus() learned it 2026-09-23, so a tutor that correctly drops the list no longer reports as truncated  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
@@ -107,7 +116,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (16 warn checks)
 - **no-math-in-table-cell** — NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way  (3 warn checks)
 - **answer-choice-count** — One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration  (2 warn checks)
-- **dotted-function-name-twin** — A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens  (1 warn checks)
+- **dotted-function-name-twin** — A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens. EXTENDED 2026-09-23 (Elite, 3.3.TB8): the TAIL inside the twin is spelled out letter by letter -- 'PERCENTRANK dot I N C', not 'dot INC', which is read as the word "ink". Space every alphabetic tail of two or more letters (.INC .EXC .SNGL .MULT .DIST .INV); a one-letter tail (.S .P) needs nothing. say_dotted() emits the un-spaced form, so this is bank-wide  (1 warn checks)
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **shading-clause-once** — A figure description states what is shaded exactly ONCE -- never an opening clause plus a closing repeat  (1 warn checks)
 - **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
@@ -121,11 +130,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
 - **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (2 warn checks)
+- **eqalign-variable-once** — Inside an \eqalign the left-hand side is written on the FIRST line only; later lines start at the relation. Repeating 'P=' reads as two assertions rather than one derivation. The chain ends ON the result, with \approx whenever ANY iteration does not divide evenly -- and the sentence that used to restate the result then goes  (1 warn checks)
 
 ## Full registry
 
 | rule | enforced | checks (E/W) | reviewer | authoring docs |
 |---|---|---|---|---|
+| `attached-panel-no-spacer` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
@@ -139,6 +150,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `hint-question-specific-solution-follows` | NONE | 0/0 | — | 1 |
 | `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
+| `realdata-links-once` | NONE | 0/0 | — | 1 |
 | `review-note-find-by-content` | NONE | 0/0 | — | 1 |
 | `single-letter-variable-column-var` | NONE | 0/0 | — | 1 |
 | `single-value-variable` | NONE | 0/0 | — | 1 |
@@ -146,6 +158,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `static-question-variables` | NONE | 0/0 | 14e | 1 |
 | `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
+| `tech-command-twin-when-static` | NONE | 0/0 | 6 | 5 |
 | `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
 | `abbrev-minorm` | WARN | 0/1 | 19e | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
@@ -157,6 +170,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 1 |
 | `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
+| `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
@@ -183,19 +197,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-comma` | WARN | 0/1 | 19a | 1 |
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
-| `tutor-shape-verbatim` | WARN | 0/3 | 15a | 1 |
+| `tutor-shape-verbatim` | WARN | 0/3 | 15a | 2 |
 | `units-form` | WARN | 0/4 | 7, 14c | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
-| `answer-order-lock` | ERROR | 1/1 | 13 | 3 |
+| `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
 | `decimal-accuracy` | ERROR | 4/2 | — | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `expr-refs-variable-only` | ERROR | 5/5 | 12d, 14a, 14b, 14c, 14d | 9 |
-| `expression-builder` | ERROR | 5/13 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 6/13 | 18a, 18, 12c, 14, 14a | 7 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `html-in-expression` | ERROR | 1/0 | — | 1 |
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |

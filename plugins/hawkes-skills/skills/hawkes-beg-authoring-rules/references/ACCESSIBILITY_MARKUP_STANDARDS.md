@@ -83,6 +83,22 @@ away from being one.
 ## 0a. WHY the twin, and not MathML — measured on the live page, 2026-08-30
 ## (BINDING. This is the mechanism behind §0; read it before proposing MathML.)
 
+> **Corollary, 2026-09-23 (Elite, 3.3.TB8): wrapping built maths in
+> `aria-hidden` does NOT silence it.** The twin pattern assumes the visible half
+> leaves the accessibility tree. For rendered MathML it does not reliably do so:
+> MathJax attaches its own speech string to the expression (the `mjx-speech`
+> `role="img"` node above), and a reader can announce that string even with
+> `aria-hidden="true"` on an ancestor span. 3.3.TB8 shipped
+> `<span aria-hidden="true">@Expression[8]</span><span class="sr-only">equals
+> SUBTOTAL of one hundred two comma A2 to A53</span>` — a correct-looking twin
+> — and Elite still heard *"A2 colon A53"*.
+>
+> **So a twin can only fix a string that is NOT built.** If the hostile glyph
+> is inside an expression, the glyph has to leave the expression; see the
+> variable-or-not table in `hawkes-beg-authoring-rules` §2. This is the same
+> lesson as the 5.2.CQ9 aria-label finding, one layer down: ARIA does not
+> decide what a reader says about maths, MathJax does.
+
 §0 says "real text… which every reader speaks in every reading mode". Here is
 what happens when you ignore it, captured from the DOM of a live BEG 6.4.CQ4:
 

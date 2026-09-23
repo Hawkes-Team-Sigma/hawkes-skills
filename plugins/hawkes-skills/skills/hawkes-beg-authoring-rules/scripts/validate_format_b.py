@@ -1160,6 +1160,24 @@ def check_decimal_accuracy(data, errors):
 # `aria-hidden="true"` wrapper (whose sibling `sr-only` span holds the words).
 # Until 2026-08-13 the exemption was `aria-label`, which is now retired and is
 # itself an ERROR (see ARIA_LABEL_IN_CONTENT below).
+#
+# The negative lookahead below only sees `aria-hidden` written ON the <code>
+# (or span) itself -- but the house shape from ACCESSIBILITY 3 puts it on a
+# WRAPPING span:
+#
+#   <span aria-hidden="true"><code>=SUBTOTAL(102,A2:A53)</code></span>
+#   <span class="sr-only">equals SUBTOTAL, open parenthesis, ...</span>
+#
+# so the documented correct form was reported as an unlabeled formula. Found
+# 2026-09-23 on 3.3.TB8, whose Excel command moved OUT of the Expression
+# Builder on Elite's ruling that a cell range must be spoken "A2 to A53"
+# (SKILL.md 2, the variable-or-not table) -- and the corrected question came
+# back with a warning telling the author to put it back. CODE_TWIN spans are
+# skipped below, for the hostile-symbol warning AND for the mixed-pipeline
+# count: a twinned command is neither unlabeled nor a loose literal.
+CODE_TWIN = re.compile(
+    r'<span[^>]*aria-hidden="true"[^>]*>.*?</span>\s*'
+    r'<span[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>.*?</span>', re.S | re.I)
 CODE_BLOCK = re.compile(
     r'<code(?![^>]*aria-hidden)[^>]*>(.*?)</code>'
     r'|<span(?![^>]*aria-hidden)[^>]*(?:class="[^"]*\b(?:mono|kbd)\b|'
@@ -2609,7 +2627,12 @@ def check_house_conventions(data, errors, warnings):
                 f"aria-label into a solution and scraping it back intact."
                 + (f" [{len(_aria)} occurrences in this field]" if len(_aria) > 1 else ""))
         n_ref = n_lit = 0
+        _twins = [mm.span() for mm in CODE_TWIN.finditer(text)]
         for m in CODE_BLOCK.finditer(text):
+            # carries its spoken twin (wrapper form) -- the approved shape for a
+            # command with no variable in it. See CODE_TWIN above.
+            if any(a <= m.start() and m.end() <= b for a, b in _twins):
+                continue
             inner = m.group(1) or m.group(2) or ""
             # Test the PLAIN text: per-symbol wrappers (a11y.py's pattern, which
             # is APPROVED for generated cards -- 3.2.CQ1_elite) split
@@ -3550,6 +3573,23 @@ def check_cross_field(data, errors, warnings):
                             f"any & alignment marker — put & before the = on "
                             f"each line so the lines align on the operator "
                             f"(§5c)")
+        # -- §5c the left-hand side is named ONCE -------------------------
+        # "P = l/n·100 \\ P = 21/52·100" reads as two assertions about P
+        # rather than one derivation; later lines start at the relation.
+        # (Elite, 3.3.TB8, 2026-09-23.) The stored form may carry <br />\n
+        # inside the braces — that is QB's source box, not content (§5c).
+        if "\\eqalign" in v:
+            _body = re.search(r"\\eqalign\{(.*)\}", v, re.S)
+            if _body:
+                _txt = re.sub(r"<br\s*/?>", " ", _body.group(1))
+                _lines = [ln for ln in re.split(r"\\\\", _txt) if ln.strip()]
+                _lhs = [ln.split("&", 1)[0].strip() for ln in _lines]
+                if len(_lhs) > 1 and _lhs[0] and _lhs.count(_lhs[0]) > 1:
+                    warnings.append(
+                        f"expressions[{e.get('index')}]: the \\eqalign repeats "
+                        f"its left-hand side ({_lhs[0]!r}) on a later line — "
+                        f"name the variable ONCE, on the first line, and start "
+                        f"every later line at the relation (§5c)")
 
     # -- §5c one continuous calculation is ONE expression -------------------
     # Two expressions that both open with the same assignment shape, referenced

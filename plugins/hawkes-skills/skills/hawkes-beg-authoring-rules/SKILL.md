@@ -169,6 +169,12 @@ them, so the check reported and the author chose.
 >   rule exists to prevent. Reserve the phrase for a Solution closing on a
 >   description or a choice rather than a value (2.1.RD3 Step 3 takes it;
 >   Steps 1 and 2 do not).
+> - **Third instance, and the first on a FREE-RESPONSE step** (Elite, 3.3.TB8,
+>   2026-09-23): *"This is a free-response question, but the conclusion is
+>   written as 'Therefore, the correct answer is:', which is more appropriate
+>   for an MCQ."* The 2026-09-10 reading holds on every answer type, not just
+>   the 2.1 multiple-choice cases — name the quantity: *"Therefore, the
+>   percentile of the Mean Travel Time to Work (minutes) value 23.5 is 40."*
 >
 > The check stays a NOTE: deciding whether a Solution "already states the answer"
 > still reads prose. But the author now has a rule to decide WITH, so a NOTE on a
@@ -365,6 +371,33 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   Six expressions shipped this way on 3.3.TB6, 3.3.TB8 and 3.3.TB5,7,9 — every
   Excel cell range in the chapter — and **every other expression check passed**,
   which is why `validate_format_b.py` now raises it as an ERROR.
+
+  > **NARROWED 2026-09-23 (Elite, 3.3.TB8) — the accepted speech cost covers
+  > ONLY a command that carries a variable column.** Elite re-tested the chapter
+  > with a screen reader and rejected the reading outright: *"cell ranges such
+  > as A1:A4 are not read as 'A1 to A4'"*. The reconciling rule is the last
+  > sentence of the note above, which nobody had applied — *the twin is for a
+  > formula with no variable in it* — and the Excel COUNT command is exactly
+  > that formula.
+  >
+  > | the command | pipeline |
+  > |---|---|
+  > | carries `\variable[…]` — `SUM(C1 ≤ @var)`, `length(x[x ≤ @var])` | stays in the Builder; the cell-range reading is accepted |
+  > | carries no variable at all — `=SUBTOTAL(102,A2:A53)` | leaves the Builder as `<code>` + an sr-only twin |
+  >
+  > **A twin wrapped AROUND built maths does not work, which is why the defect
+  > survived a fix.** 3.3.TB8 already shipped
+  > `<span aria-hidden="true">@Expression[8]</span><span class="sr-only">…A2 to
+  > A53</span>` and Elite still heard the colon. `aria-hidden` on an ancestor
+  > does not reliably silence rendered MathML — MathJax hangs its own speech
+  > string on the expression (ACCESSIBILITY §0a) and that string is what the
+  > reader speaks. **The range has to LEAVE the MathML; wrapping it is not a
+  > fix.**
+  >
+  > MIXED PIPELINE is not tripped by this, because it counts formulas within
+  > ONE card and the Excel card's only command is the one that moves. A card
+  > holding two commands, one variable-bearing and one not, keeps both built —
+  > the mixed-pipeline error outranks the range.
 - **An expression may reference a VARIABLE and nothing else — never another
   expression** (QB, 2026-08-20). `@Expression[N]` resolves in field HTML only.
   Put one inside an expression's `value` or `mathml` and the save fails:
@@ -694,6 +727,14 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   **Never `<em>`**, and there is no table exception. Multi-character function
   names are `<code>`, not `<var>`; numbers still go through the Expression
   Builder (§2), not `<var>`.
+  - **EXTENDED 2026-09-23 (Elite, 3.3.TB8): a letter naming part of a TOOL's own
+    surface counts too** — a spreadsheet column (`column <var>A</var>`), a
+    dialog's role box (`<var>Y</var>, Columns` in JMP). The rule had only ever
+    been written about statistics variables, so the Technology Instructions
+    cards across the bank carry untagged letters. **A tool's NAME is not one of
+    these**: the `R` in "R returns 79 values" is the software, and tagging it
+    sets a product name in italic. Elite listed it with the other two, so it is
+    tagged on 3.3.TB8 pending a ruling — do not sweep that half.
 - **Plain-text symbols are single characters too** — `<var>&lambda;</var>`,
   `<var>&mu;</var>`, `<var>&sigma;</var>` when the symbol is narrative prose.
   A symbol carrying a value still goes through the Expression Builder. §3a.
@@ -1138,6 +1179,46 @@ the read-off miss.
 **Verify across every file and every iteration**, not the one the pattern was
 built from. A variable's `set[]` repeats the same authored cell per iteration, so
 one file's iteration 1 is the weakest possible sample.
+
+### 8c. A check that fires on the CORRECTED state
+### (3.3.TB8, 2026-09-23)
+
+§8b is a check that can never fire. This is its twin: a check that fires
+**because the question is now right**. Applying Elite's eight findings to
+3.3.TB8 took the file from 3 warnings to 7, and every new one IS a finding:
+
+| new warning | the ruling that caused it |
+|---|---|
+| `tutor-shape-truncated` ×3 | the data-set links left the tutor headers (§8) |
+| `div-spacing` | the attached panel lost its spacer (§5b) |
+| unlabeled `<code>` formula | the Excel command left the Builder (§2) |
+| residual maths — `102` | …and took its literal argument with it |
+
+That is worse than a false positive. The report reads as *work to do* on a
+question that has just been reviewed, so the next author fixes it back and the
+review is silently reverted — the 6.4.RD3 mechanism this document already
+records, arriving by a different door.
+
+**So when a ruling makes a check fire, the check moves in the same commit as
+the rule.** Done on 2026-09-23: `_strip_apparatus()` in `tutor_shape_check.py`
+now drops a list whose every item is a bare link, and the `<code>` check now
+accepts a command carrying an sr-only twin.
+
+**One is still open, and is recorded as a gap rather than left to be
+rediscovered:** `div-spacing` cannot tell an attached panel from a floating one
+without reading the panel's own `border-top`.
+
+A fifth warning — *no hint links "technology"* — appeared for one turn and is
+NOT in this class. It came from removing the hint's hyperlink, and the check was
+right to complain: the link stays on the nearest topic as a placeholder until
+the percentile page ships (`hawkes-qb-method-blocks`). **Read a warning on a
+corrected question as a claim to test, not a verdict either way** — four of
+these were the review, one was a genuine defect, and they arrived in the same
+run.
+
+Until div-spacing is wired, a 3.3.TB8-shaped question carries one warning that
+is a correct state. Re-bank the ratchet at the new count with the reason in the
+commit message, rather than reverting the rule to satisfy the gate.
 
 ### 4c-ter. The Elite review checklist — what they ask for every single time
 ### (from the 6.2.CQ3–CQ10 reviews, 2026-08-18)
@@ -1597,6 +1678,24 @@ arguments needs `@Variable` refs in its text, which trips the *NUMERIC column
 used raw* house rule. Twin the **function name only** and leave the arguments in
 the Builder — SRE speaks them correctly from the MathML.
 
+**1a. A spoken TAIL is spelled out letter by letter.** (Elite, 3.3.TB8,
+2026-09-23.) The dotted rule fixes the separator and stops there, so the twin
+for `PERCENTRANK.INC` was written "PERCENTRANK dot INC" — and the reader says
+*"ink"*. The tail is an abbreviation, so inside the twin it takes
+`acronym-spoken-letters` treatment:
+
+```
+❌  <span class="sr-only">PERCENTRANK dot INC</span>     -> "PERCENTRANK dot ink"
+✅  <span class="sr-only">PERCENTRANK dot I N C</span>   -> "PERCENTRANK dot I N C"
+```
+
+**Space every alphabetic tail of two or more letters** — `.INC`, `.EXC`,
+`.SNGL`, `.MULT`, `.DIST`, `.INV`. Do not judge tail by tail: the reader's
+pronunciation heuristics decide what sounds like a word, not a dictionary, and
+"EXC" was flagged in the same breath as "INC". A single-letter tail (`.S`,
+`.P`) is already a letter and needs nothing. This is bank-wide, not a 3.3
+defect — `say_dotted()` emits the un-spaced form everywhere it runs.
+
 **3a. Do not hand-type the twin — it is generated.** (2026-08-21.) The dotted
 names live in `a11y.DOTTED_FN`, and `a11y.say_dotted()` emits the pair. It runs
 inside `label_symbols()`, so every `_c(...)` formula in a generated card is
@@ -1662,7 +1761,8 @@ student's screen.
 | **S2** | the sentence after an expression starts right at `</div>` | a **single** `<br />` after the closing `</div>` |
 | **S3** | the "You may also use technology" sentence | blank line before it (see below) |
 
-**Two `<div>`s this rule does NOT govern** (both settled 2026-08-13):
+**Three `<div>`s this rule does NOT govern** (the first two settled
+2026-08-13, the third 2026-09-23):
 
 - **A `<div>` that opens its field.** A variable cell whose whole content is a
   figure row starts with `<div>`; nothing precedes it, so there is nothing to
@@ -1671,6 +1771,15 @@ student's screen.
   table's scroll container sits directly beneath `<span class="qbx-ztcap">`.
   A break there separates a caption from the table it captions. The rule spaces
   a centred *panel* away from *prose*; neither applies.
+- **A panel ATTACHED to the widget above it.** The "Important: methods differ!"
+  note is drawn with a `border-top` against the technology instructions, so a
+  blank line in front of it detaches the border from the thing it belongs to.
+  Elite read the `<br />&nbsp;` as *"two extra spaces after the Technology
+  Instructions table"* (3.3.TB8, 2026-09-23). The other 3.3 questions put the
+  note INSIDE the widget container, where the question never arises — that is
+  the shape to copy on a new build; on a shipped one, dropping the spacer is the
+  smaller edit. Again: the rule spaces a panel away from **prose**, and nothing
+  here is prose.
 
 > **`</div><br /><br />` at the end of a Header is the DIVIDER, not spacing.**
 > It looks exactly like the S2 defect and it is the opposite of one. In
@@ -1791,6 +1900,27 @@ the alignment survives the round trip through the editor.
 // ✅ one expression, two rendered lines
 {"index": 10, "value": "\\eqalign{\\mu=np=\\variable[VAR][A]\\left(\\variable[VAR][B]\\right)\\\\\\sigma=\\sqrt{npq}=\\sqrt{\\variable[VAR][C]}}"}
 ```
+
+**Name the variable ONCE.** (Elite, 3.3.TB8, 2026-09-23.) Inside the
+`\eqalign` the left-hand side is written on the first line only; every later
+line starts at the relation.
+
+```
+❌  \eqalign{P&=\dfrac{l}{n}\cdot 100\\P&=\dfrac{21}{52}\cdot 100}
+✅  \eqalign{P&=\dfrac{l}{n}\cdot 100\\&=\dfrac{21}{52}\cdot 100\\&\approx 40}
+```
+
+Repeating it reads as two separate assertions about `P` rather than one
+derivation — the same objection this section already makes about two stacked
+expressions. One object, named once.
+
+**And the chain ends ON the answer, with the right relation.** Elite's example
+closes `= 60`. Use `\approx` the moment ANY iteration does not divide evenly:
+3.3.TB8's four give 40.3846…, 75, 59.615… and 26.923…, so `=` would be false in
+three of them. Check every iteration before choosing the sign; one exact
+iteration does not make the chain exact. Once the chain states the result, the
+sentence that used to restate it — *"The percentile is 40."* — is the
+repetition §8 already bans.
 
 **The same rule applies INLINE, on one line** (SME, 6.2.CQ2, 2026-08-14).
 A relation is one mathematical object even when it fits on a single line:
@@ -2884,6 +3014,19 @@ chapter files — the only changes were TB7's three false warnings disappearing.
   When removing one, take the break that preceded it too — otherwise a doubled
   `<br />` is left behind. On a GEE, check the header still ends with
   `<br />&nbsp;` afterwards (§1).
+
+  > **A real-data question's DATA-SET LINKS are source apparatus too** (Elite,
+  > 3.3.TB8, 2026-09-23): *"For questions based on real-time data, the source
+  > only needs to be included in the question header or question statement. It
+  > is not necessary to repeat it in the tutor sections."* The rule had only
+  > ever been written about the italic `Source:` line, so real-data questions
+  > across the bank repeat their `<ul>` of data-set links in all three tutor
+  > fields. Drop the list; keep the scenario sentence and the data table, which
+  > are the content the student works from.
+  >
+  > The break rule above applies here as well. After the list goes, a hint or
+  > solution header must still end `…@Variable.VAR[E]<br />\n<br />\n` and a GEE
+  > `…@Variable.VAR[E]<br />&nbsp;<br />\n<br />\n` (§1).
 - **Balanced answer lengths & non-obvious correct answer** — the correct
   answer (CA) and all distractors must be **about the same length** (within a
   few words); the CA must **never be the longest** or the most detailed. Do

@@ -44,6 +44,15 @@ def strip(t):
     t=re.sub(r'<div class="zthl".*?</table>\s*</div>\s*</div>',' ',t,flags=re.S|re.I)
     t=re.sub(r'<table class="(?:qbx-)?zt".*?</table>',' ',t,flags=re.S|re.I)
     t=re.sub(r'<style\b.*?</style>',' ',t,flags=re.S|re.I)
+    # A technology command that carries its spoken twin sits OUTSIDE the
+    # Builder by rule, not by oversight: a cell range cannot be spoken
+    # "A2 to A53" from inside MathML, so a command with no variable in it
+    # ships as <code> plus an sr-only twin (SKILL.md 2, the variable-or-not
+    # table; Elite, 3.3.TB8, 2026-09-23). Its arguments travel with it, so
+    # neither half is residue -- otherwise the corrected question reports the
+    # literal "102" the ruling put there.
+    t=re.sub(r'<span[^>]*aria-hidden="true"[^>]*>\s*<code\b.*?</code>\s*</span>\s*'
+             r'<span[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>.*?</span>',' ',t,flags=re.S|re.I)
     # §11 Group B: a figure's DESCRIPTION lives in a <div class="sr-only"
     # id="..."> placed straight after the graphic, and the id is what the
     # <svg>/<img> points at with aria-describedby. Its numbers ARE the drawing

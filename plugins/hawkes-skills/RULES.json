@@ -540,6 +540,7 @@
    "15a"
   ],
   "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
   ]
  },
@@ -917,7 +918,7 @@
  },
  {
   "id": "dotted-function-name-twin",
-  "statement": "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens",
+  "statement": "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens. EXTENDED 2026-09-23 (Elite, 3.3.TB8): the TAIL inside the twin is spelled out letter by letter -- 'PERCENTRANK dot I N C', not 'dot INC', which is read as the word \"ink\". Space every alphabetic tail of two or more letters (.INC .EXC .SNGL .MULT .DIST .INV); a one-letter tail (.S .P) needs nothing. say_dotted() emits the un-spaced form, so this is bank-wide",
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,
@@ -1045,7 +1046,7 @@
   "id": "expression-builder",
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
-  "error_checks": 5,
+  "error_checks": 6,
   "warn_checks": 13,
   "note_checks": 0,
   "reviewer_items": [
@@ -1067,7 +1068,7 @@
  },
  {
   "id": "var-tag",
-  "statement": "Single-character variables are <var>, never <em>",
+  "statement": "Single-character variables are <var>, never <em>. EXTENDED 2026-09-23 (Elite, 3.3.TB8): a letter naming part of a TOOL's own surface counts -- a spreadsheet column (column <var>A</var>), a dialog's role box (<var>Y</var>, Columns). The tool's NAME does not: the R in \"R returns 79 values\" is a product, and tagging it italicises a product name",
   "enforced": "ERROR",
   "error_checks": 2,
   "warn_checks": 5,
@@ -1192,7 +1193,7 @@
  },
  {
   "id": "technology-link",
-  "statement": "Technology sentence: linked in the hint, plain in the Solution",
+  "statement": "Technology sentence: linked in the hint, plain in the Solution. A topic still in production keeps the NEAREST topic as a placeholder (2026-09-23) -- the link is repointed when the page ships, never removed. Removing it drops the hint into the Solution's shape and leaves nothing recording that a link is owed",
   "enforced": "ERROR",
   "error_checks": 3,
   "warn_checks": 1,
@@ -1390,7 +1391,7 @@
   "id": "answer-order-lock",
   "statement": "Answer order locked when several boxes form one answer",
   "enforced": "ERROR",
-  "error_checks": 1,
+  "error_checks": 2,
   "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [
@@ -1415,6 +1416,60 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md"
+  ]
+ },
+ {
+  "id": "tech-command-twin-when-static",
+  "statement": "A Technology Instructions command with NO variable column in it leaves the Expression Builder and ships as <code> plus an sr-only twin, so a cell range is spoken 'A2 to A53'. One that carries a variable stays built and accepts the 'colon' reading (html-in-expression). NARROWS the 2026-09-04 note that named 3.3.TB6/TB8/TB5,7,9 as accepted. Mechanism: aria-hidden on an ancestor does NOT silence rendered MathML -- MathJax's own speech string is what the reader says -- so wrapping a built range in a twin is not a fix, the range has to leave the MathML",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "6"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "eqalign-variable-once",
+  "statement": "Inside an \\eqalign the left-hand side is written on the FIRST line only; later lines start at the relation. Repeating 'P=' reads as two assertions rather than one derivation. The chain ends ON the result, with \\approx whenever ANY iteration does not divide evenly -- and the sentence that used to restate the result then goes",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "attached-panel-no-spacer",
+  "statement": "Carve-out to div-spacing: a panel drawn with a border-top AGAINST the widget above it takes no <br />&nbsp; -- the spacer detaches the border from what it belongs to. Elite read it as 'two extra spaces after the Technology Instructions table' (3.3.TB8). New builds put the note INSIDE the widget container, where the question does not arise. NOT ENFORCED: the checker cannot tell an attached panel from a floating one without reading its border-top",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "realdata-links-once",
+  "statement": "A real-data question's <ul> of DATA-SET LINKS is source apparatus like the Source: line -- it belongs in the stem and is not repeated in the hint, Solution or GEE. Keep the scenario sentence and the data table, which are what the student works from. tutor_shape_check._strip_apparatus() learned it 2026-09-23, so a tutor that correctly drops the list no longer reports as truncated",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
   ]
  }
 ]
