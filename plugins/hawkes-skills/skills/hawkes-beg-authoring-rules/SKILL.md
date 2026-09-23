@@ -1729,12 +1729,26 @@ for `PERCENTRANK.INC` was written "PERCENTRANK dot INC" — and the reader says
 ✅  <span class="sr-only">PERCENTRANK dot I N C</span>   -> "PERCENTRANK dot I N C"
 ```
 
-**Space every alphabetic tail of two or more letters** — `.INC`, `.EXC`,
-`.SNGL`, `.MULT`, `.DIST`, `.INV`. Do not judge tail by tail: the reader's
-pronunciation heuristics decide what sounds like a word, not a dictionary, and
-"EXC" was flagged in the same breath as "INC". A single-letter tail (`.S`,
-`.P`) is already a letter and needs nothing. This is bank-wide, not a 3.3
-defect — `say_dotted()` emits the un-spaced form everywhere it runs.
+**Spell the tail ONLY where Elite has asked for it — this is not a sweep.**
+The first draft of this rule said "space every alphabetic tail of two or more
+letters" and would have swept `.DIST` with the rest. Elite's own 5.3 review
+(2026-08-17) asks for the opposite on that one: *"POISSON.DIST and PDF.POISSON
+should be read as 'Poisson dot Dist' and 'PDF dot Poisson'."* So:
+
+| tail | spoken | ruled |
+|---|---|---|
+| `.INC`, `.EXC` on PERCENTRANK / PERCENTILE | `I N C`, `E X C` | Elite, 3.3, 2026-09-23 |
+| `.DIST` on POISSON, `.POISSON` on PDF | `Dist`, `Poisson` | Elite, 5.3, 2026-08-17 |
+
+**The dividing line is not settled and must not be guessed.** "INC" said as a
+word is *ink* — a different word, which is why it fails; "Dist" is a syllable
+that survives being said. A one-letter tail (`.S`, `.P`) is already a letter and
+needs nothing. For a name neither review covers, follow the nearer precedent and
+say in the review note which one you followed, so the next ruling lands on a
+question rather than on a sweep.
+
+Whichever form is chosen, `say_dotted()` emits it un-spaced, so a spelled tail
+is hand-written today.
 
 **3a. Do not hand-type the twin — it is generated.** (2026-08-21.) The dotted
 names live in `a11y.DOTTED_FN`, and `a11y.say_dotted()` emits the pair. It runs

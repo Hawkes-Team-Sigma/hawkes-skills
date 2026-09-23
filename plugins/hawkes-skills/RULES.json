@@ -918,13 +918,14 @@
  },
  {
   "id": "dotted-function-name-twin",
-  "statement": "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens. EXTENDED 2026-09-23 (Elite, 3.3.TB8): the TAIL inside the twin is spelled out letter by letter -- 'PERCENTRANK dot I N C', not 'dot INC', which is read as the word \"ink\". Space every alphabetic tail of two or more letters (.INC .EXC .SNGL .MULT .DIST .INV); a one-letter tail (.S .P) needs nothing. say_dotted() emits the un-spaced form, so this is bank-wide",
+  "statement": "A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens. EXTENDED 2026-09-23 (Elite, 3.3.TB8): the TAIL inside the twin is spelled out letter by letter -- 'PERCENTRANK dot I N C', not 'dot INC', which is read as the word \"ink\". NOT A SWEEP: Elite asked for the OPPOSITE on POISSON.DIST and PDF.POISSON in 5.3 (2026-08-17) -- 'Poisson dot Dist'. Spelled: .INC/.EXC (3.3). Spoken as a word: .DIST/.POISSON (5.3). The line between them is unsettled -- 'INC' said whole is the different word 'ink', 'Dist' survives being said -- so follow the nearer precedent per name and say which one in the review note. A one-letter tail (.S .P) needs nothing. say_dotted() emits the un-spaced form either way",
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md"
   ]
  },
