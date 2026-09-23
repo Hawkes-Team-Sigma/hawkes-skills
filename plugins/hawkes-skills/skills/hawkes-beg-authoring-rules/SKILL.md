@@ -1200,10 +1200,15 @@ one file's iteration 1 is the weakest possible sample.
 
 | new warning | the ruling that caused it |
 |---|---|
-| `tutor-shape-truncated` ×3 | the data-set links left the tutor headers (§8) |
 | `div-spacing` | the attached panel lost its spacer (§5b) |
 | unlabeled `<code>` formula | the Excel command left the Builder (§2) |
 | residual maths — `102` | …and took its literal argument with it |
+
+A fourth, `tutor-shape-truncated` ×3, is NOT in this class however much it looked
+like it: it came from dropping the data-set links out of the tutors, which was a
+misreading of the review and not a ruling at all (§8). **The check was right, and
+for an afternoon it was the only thing objecting.** Before silencing one, rule
+out that it is telling you the truth.
 
 That is worse than a false positive. The report reads as *work to do* on a
 question that has just been reviewed, so the next author fixes it back and the
@@ -1211,9 +1216,10 @@ review is silently reverted — the 6.4.RD3 mechanism this document already
 records, arriving by a different door.
 
 **So when a ruling makes a check fire, the check moves in the same commit as
-the rule.** Done on 2026-09-23: `_strip_apparatus()` in `tutor_shape_check.py`
-now drops a list whose every item is a bare link, and the `<code>` check now
-accepts a command carrying an sr-only twin.
+the rule.** Done on 2026-09-23: the `<code>` check now accepts a command
+carrying an sr-only twin, and `residual_maths_audit.strip()` skips the same
+shape. `_strip_apparatus()` was taught to drop a bare-link list on the same day
+and that change was **reverted** — see the paragraph above.
 
 **One is still open, and is recorded as a gap rather than left to be
 rediscovered:** `div-spacing` cannot tell an attached panel from a floating one
@@ -1237,8 +1243,8 @@ The ruling reached its siblings the same day, one question at a time:
 
 | question | what it needed |
 |---|---|
-| 3.3.TB8 | all eight findings |
-| 3.3.TB6 | links, card letters, the split command, spelled tails, the locator chain |
+| 3.3.TB8 | seven of the eight findings — the data-set links stay (§8) |
+| 3.3.TB6 | card letters, the split command, spelled tails, the locator chain |
 | 3.3.TB5,7,9 | the same in BOTH steps, plus both closers naming their quantity |
 | 5.3.TB7-10 / TB11-12 / TB13-14 / TB15-16 | the repeated `P(X = k)` only |
 
@@ -3049,18 +3055,25 @@ chapter files — the only changes were TB7's three false warnings disappearing.
   `<br />` is left behind. On a GEE, check the header still ends with
   `<br />&nbsp;` afterwards (§1).
 
-  > **A real-data question's DATA-SET LINKS are source apparatus too** (Elite,
-  > 3.3.TB8, 2026-09-23): *"For questions based on real-time data, the source
-  > only needs to be included in the question header or question statement. It
-  > is not necessary to repeat it in the tutor sections."* The rule had only
-  > ever been written about the italic `Source:` line, so real-data questions
-  > across the bank repeat their `<ul>` of data-set links in all three tutor
-  > fields. Drop the list; keep the scenario sentence and the data table, which
-  > are the content the student works from.
+  > **A real-data question's DATA-SET LINKS are NOT this, and they STAY in the
+  > tutors** (author to Elite, 2026-09-22). They are the link to the data FILE,
+  > which is the material the student computes from — not a citation. The tutor
+  > screen hides the question, so a student who opens the hint or the solution
+  > has no other way back to the file. A source *citation* line still appears
+  > once, in the stem.
   >
-  > The break rule above applies here as well. After the list goes, a hint or
-  > solution header must still end `…@Variable.VAR[E]<br />\n<br />\n` and a GEE
-  > `…@Variable.VAR[E]<br />&nbsp;<br />\n<br />\n` (§1).
+  > **This was written the opposite way on 2026-09-23 and reverted the same
+  > afternoon.** Elite's 3.3.TB8 note said *"for questions based on real-time
+  > data, the source only needs to be included in the question header or
+  > question statement"*, that was read as covering the links, and three
+  > questions shipped without them — **a day after the author had answered
+  > exactly that point in writing, on the review thread of two of those very
+  > questions.** The answer was sitting in the question's own notes.
+  >
+  > **So read the whole thread before acting on the top note.** A review note is
+  > a position, not a ruling, and the reply under it may already have settled the
+  > matter. This is `proofed-question-outranks-doc` one step earlier — the
+  > decision reaches the thread before it reaches the file.
 - **Balanced answer lengths & non-obvious correct answer** — the correct
   answer (CA) and all distractors must be **about the same length** (within a
   few words); the CA must **never be the longest** or the most detailed. Do

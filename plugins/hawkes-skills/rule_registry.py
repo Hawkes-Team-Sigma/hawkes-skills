@@ -565,12 +565,14 @@ TOPICS = [
      "the widget container, where the question does not arise. NOT ENFORCED: the checker cannot tell "
      "an attached panel from a floating one without reading its border-top",
      ["attached panel", "border-top"]),
-    ("realdata-links-once",
-     "A real-data question's <ul> of DATA-SET LINKS is source apparatus like the Source: line -- it "
-     "belongs in the stem and is not repeated in the hint, Solution or GEE. Keep the scenario sentence "
-     "and the data table, which are what the student works from. tutor_shape_check._strip_apparatus() "
-     "learned it 2026-09-23, so a tutor that correctly drops the list no longer reports as truncated",
-     ["data-set links", "link list is apparatus"]),
+    ("realdata-links-in-tutors",
+     "A real-data question's <ul> of DATA-SET LINKS is NOT source apparatus and STAYS in the hint, "
+     "Solution and GEE. They are the data file the student works from, and the tutor screen hides the "
+     "question, so a tutor without them strands the student. Only a source CITATION follows the "
+     "appears-once rule. Reversed 2026-09-23 the same day it was written the other way: Elite's 'the "
+     "source only needs to be in the question statement' was read as covering the links, and the "
+     "author had already answered that point in writing the day before",
+     ["data-set links stay in the tutors"]),
 ]
 
 

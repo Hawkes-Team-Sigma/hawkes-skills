@@ -68,12 +68,6 @@ SEP_PARA = re.compile(r"<br\s*/?>\s*<br\s*/?>")
 TUTOR_FIELDS = ("hint", "solution", "explainError")
 
 
-# Every <li> is nothing but a link -> the list is apparatus, not content.
-LINK_LIST = re.compile(
-    r"(?is)(?:<br\s*/?>|&nbsp;|\s)*<ul>\s*(?:<li>\s*<a\b[^>]*>.*?</a>\s*</li>\s*)+</ul>"
-    r"(?:\s*<br\s*/?>)?")
-
-
 def _strip_apparatus(t):
     """Remove what the stem carries and a tutor field must NOT repeat."""
     t = t or ""
@@ -85,11 +79,12 @@ def _strip_apparatus(t):
     # the tutor copy of a data-table keeps data-clipboard-source; the stem's
     # copy may carry extra clipboard wiring. Neither is content.
     t = re.sub(r'\sdata-clipboard-\w+="[^"]*"', "", t)
-    # A real-data question's DATA-SET LINK LIST is source apparatus as much as
-    # the `Source:` line is -- the stem carries it, the tutor must not (8,
-    # extended 2026-09-23 by Elite on 3.3.TB8). Scoped to a list whose every
-    # item is a bare anchor: an ordinary content list has prose in it.
-    t = LINK_LIST.sub(" ", t)
+    # NOT stripped: a real-data question's data-set LINK LIST. It was, for one
+    # afternoon on 2026-09-23, on a reading of Elite's "the source only needs to
+    # be in the question statement" -- and that reading was wrong. The links are
+    # the DATA FILE, not a citation, and the tutor screen hides the question, so
+    # a student in the hint or the solution has no other way back to the file.
+    # They belong in the tutors and the comparison must see them on both sides.
     return t
 
 

@@ -8,7 +8,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | **not enforced at all** (manual review only) | **24** |
 | enforced as a WARNING only (never blocks) | 41 |
 | ADVISORY only — a NOTE, deliberately not enforced | 3 |
-| not in any authoring doc | 6 |
+| not in any authoring doc | 7 |
 | not on the reviewer checklist | 49 |
 | validator checks total | 73 ERROR / 123 WARN |
 | reviewer checklist items | 110 |
@@ -84,8 +84,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **attached-panel-no-spacer** — Carve-out to div-spacing: a panel drawn with a border-top AGAINST the widget above it takes no <br />&nbsp; -- the spacer detaches the border from what it belongs to. Elite read it as 'two extra spaces after the Technology Instructions table' (3.3.TB8). New builds put the note INSIDE the widget container, where the question does not arise. NOT ENFORCED: the checker cannot tell an attached panel from a floating one without reading its border-top  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **realdata-links-once** — A real-data question's <ul> of DATA-SET LINKS is source apparatus like the Source: line -- it belongs in the stem and is not repeated in the hint, Solution or GEE. Keep the scenario sentence and the data table, which are what the student works from. tutor_shape_check._strip_apparatus() learned it 2026-09-23, so a tutor that correctly drops the list no longer reports as truncated  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
+- **realdata-links-in-tutors** — A real-data question's <ul> of DATA-SET LINKS is NOT source apparatus and STAYS in the hint, Solution and GEE. They are the data file the student works from, and the tutor screen hides the question, so a tutor without them strands the student. Only a source CITATION follows the appears-once rule. Reversed 2026-09-23 the same day it was written the other way: Elite's 'the source only needs to be in the question statement' was read as covering the links, and the author had already answered that point in writing the day before  
+  documented in: **nowhere**  
   reviewer: **not checked**
 
 ## WARNING ONLY — ratcheted, but never blocks a save
@@ -150,7 +150,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `hint-question-specific-solution-follows` | NONE | 0/0 | — | 1 |
 | `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
-| `realdata-links-once` | NONE | 0/0 | — | 1 |
+| `realdata-links-in-tutors` | NONE | 0/0 | — | 0 |
 | `review-note-find-by-content` | NONE | 0/0 | — | 1 |
 | `single-letter-variable-column-var` | NONE | 0/0 | — | 1 |
 | `single-value-variable` | NONE | 0/0 | — | 1 |
