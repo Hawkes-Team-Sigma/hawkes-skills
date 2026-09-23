@@ -31,6 +31,10 @@ QUANTITY_RULES = [
                                                                                  dict(dp=0, tol=0, answers=1)),
     ("confidence-interval", r"confidence interval|construct the .{0,24}interval", dict(dp="inherit", answers=1)),
     ("quartile",            r"quartile|percentile|five-?number|interquartile",   dict(dp="data+1", floor=2, answers=3)),
+    ("z-score",             r"z\s*-?\s*score|standardi[sz]ed score",              dict(dp=2,  answers=1)),
+    ("percentage",          r"what percent|by what percent|percent(?:age)? of the total"
+                            r"|percent(?:age)? of (?:the )?(?:students|people|indoor|total|respondents|adults)",
+                                                                                 dict(dp=2,  answers=1)),
     ("probability",         r"probability|areas? under|proportion of",           dict(dp=4,  answers=1)),
     ("relative-frequency",  r"relative frequency",                               dict(dp=4,  answers=1)),
     ("point-estimate",      r"point estimate",                                   dict(dp="data+1", answers=1)),

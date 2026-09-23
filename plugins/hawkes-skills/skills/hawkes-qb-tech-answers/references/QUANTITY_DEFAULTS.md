@@ -1,8 +1,8 @@
 # Precision and tolerance by quantity
 
 Measured from live questions, 23 September 2026. Chapters read off the platform: BEG 3e
-3, 6, 8, 9, 10 and 11, plus BEG 2e chapter 8 (still in use). **368 free-response steps
-that carry an ask**; the classifier names the quantity on **92%** of them, and where a
+3, 6, 8, 9, 10 and 11, plus BEG 2e chapter 8 (still in use). **392 free-response steps
+that carry an ask**; the classifier names the quantity on **93%** of them, and where a
 step also states its own rounding the table agrees with it **215 times out of 222**.
 
 This file answers one question before any computing starts: **what quantity is this step
@@ -45,13 +45,15 @@ is impossible the question changes, not the band.
 | **Point estimate** | **one more decimal place than the data** | 1 | Measured, 38 steps. |
 | **Confidence interval endpoints** | **matches its own margin of error** | 1 per endpoint, both in one step | A relationship, not a number. Stems legitimately vary (whole numbers, 1, 2, 3) with what is being estimated. |
 | **p-value** | **4** | 1, or 2 for a two-sample test with unequal variances | Measured, 7 live steps in chapter 11; every stem states four and every one grades at four. |
+| **z-score** | **2** | 1 | Six live steps. Stems say two most often, and two decimals is what the standard normal table carries. Thin evidence — the stem wins wherever it speaks. |
+| **Percentage** | **2** | 1 | 33 live steps and **no house convention**: the grading runs 0, 1, 2 and 4 decimals, and only 6 of the 11 stems that state a rounding are graded at it. Two is the commonest where it is set. A percentage is not a probability — it does not take the 4-decimal row. |
 | **Probability, area, proportion** | **4** | 1, with a one-unit band where a printed table is a route | Measured, 50 steps. |
 | **Quartile, percentile** | **2, or one more place than the data — whichever is larger** | **up to 3** | Measured. Across 300 quartile values from live questions, none needs more than two places on integer data; interpolation lands on quarters. |
 | **Mean, median, standard deviation, variance, range** | **one more decimal place than the largest number of decimal places in the data** | 1 | The book's own rule, written into 13 live stems. **Data-dependent — see below.** |
 | **Degrees of freedom** | **0**, band `0` | 1 | Measured. The bank only ever asks for ANOVA degrees of freedom, which are whole numbers. **It never asks a student to compute the two-sample value** — see below. |
 | **Class boundary, class midpoint** | **one more place than the data**, minimum 1 | 1 | Measured, 22 steps. Boundaries land on halves. |
 | **Relative frequency** | **4** | 1 | Measured, 6 steps. It is a proportion. |
-| **Cumulative frequency, class width, counts, sample size** | **0**, band `0` | 1 | Measured. Whole numbers, one route. |
+| **Cumulative frequency, class width, counts, sample size** | **0**, band `0` | 1 | Measured. Whole numbers, one route. A combination or permutation ("in how many ways...") is a count: BEG 4e 4.6.CQ1 grades two of these to four decimal places. |
 | **Minimum, maximum, a data value** | **no rounding**, band `0` | 1 | Measured. Values from the data, graded exactly. |
 
 ### The stem always wins
