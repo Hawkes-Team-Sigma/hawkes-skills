@@ -382,8 +382,19 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   >
   > | the command | pipeline |
   > |---|---|
-  > | carries `\variable[…]` — `SUM(C1 ≤ @var)`, `length(x[x ≤ @var])` | stays in the Builder; the cell-range reading is accepted |
-  > | carries no variable at all — `=SUBTOTAL(102,A2:A53)` | leaves the Builder as `<code>` + an sr-only twin |
+  > | no variable at all — `=SUBTOTAL(102,A2:A53)` | the WHOLE command leaves the Builder as `<code>` + an sr-only twin |
+  > | a variable, no hostile glyph beside it — `SUM(C1 ≤ @var)`, `length(x[x ≤ @var])` | stays built; nothing to fix |
+  > | a variable AND a hostile glyph — `=PERCENTILE.EXC(A2:A101,@var)` | **split AT the variable**: the static text on either side becomes an `aria-hidden` + `sr-only` pair, the variable stays built between them |
+  >
+  > **The split row was worked out on 3.3.TB6 and 3.3.TB5,7,9 (2026-09-23)** and
+  > it is what makes the rule total — the first draft had only the two ends and
+  > left every mixed command with no route. The split renders identically and
+  > keeps §5a.3 (no per-iteration value in a twin: the value is the one thing
+  > still built). TB6 had already been HALF-built this way — `expressions[21]`
+  > held the arguments-only `\left(\text{A2:A53},\variable[var][D]\right)` and
+  > was referenced nowhere. **An orphaned arguments-only expression is the
+  > signature of this build stopping halfway**; grep for one before writing a new
+  > command.
   >
   > **A twin wrapped AROUND built maths does not work, which is why the defect
   > survived a fix.** 3.3.TB8 already shipped
@@ -1219,6 +1230,29 @@ run.
 Until div-spacing is wired, a 3.3.TB8-shaped question carries one warning that
 is a correct state. Re-bank the ratchet at the new count with the reason in the
 commit message, rather than reverting the rule to satisfy the gate.
+
+### The sweep, finished 2026-09-23
+
+The ruling reached its siblings the same day, one question at a time:
+
+| question | what it needed |
+|---|---|
+| 3.3.TB8 | all eight findings |
+| 3.3.TB6 | links, card letters, the split command, spelled tails, the locator chain |
+| 3.3.TB5,7,9 | the same in BOTH steps, plus both closers naming their quantity |
+| 5.3.TB7-10 / TB11-12 / TB13-14 / TB15-16 | the repeated `P(X = k)` only |
+
+Warnings after: **TB8 4** (3 pre-existing truncations + the attached panel),
+**TB6 3**, **TB5,7,9 2** (both pre-existing distractor-count notes), Chapter 5
+**1, 0, 0, 0**. Zero repeated left-hand sides remain in the bank. Chapters 3 and
+5 both pass the ratchet.
+
+**The Chapter 5 four are the case for editing MathML in place rather than
+rebuilding it.** Their `mathml` is MathJax output carrying `data-latex`
+attributes that mirror the LaTeX, and §2's "get the shape by retyping" cannot
+run without opening each in the Builder. Emptying the second row's first
+`<mtd>` and applying the same textual cut inside each `data-latex` is a local,
+checkable edit — and the `data-latex` half is the one a reconstruction forgets.
 
 ### 4c-ter. The Elite review checklist — what they ask for every single time
 ### (from the 6.2.CQ3–CQ10 reviews, 2026-08-18)

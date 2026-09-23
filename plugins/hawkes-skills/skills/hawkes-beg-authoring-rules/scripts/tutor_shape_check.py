@@ -70,7 +70,7 @@ TUTOR_FIELDS = ("hint", "solution", "explainError")
 
 # Every <li> is nothing but a link -> the list is apparatus, not content.
 LINK_LIST = re.compile(
-    r"(?is)(?:<br\s*/?>\s*)*<ul>\s*(?:<li>\s*<a\b[^>]*>.*?</a>\s*</li>\s*)+</ul>"
+    r"(?is)(?:<br\s*/?>|&nbsp;|\s)*<ul>\s*(?:<li>\s*<a\b[^>]*>.*?</a>\s*</li>\s*)+</ul>"
     r"(?:\s*<br\s*/?>)?")
 
 
