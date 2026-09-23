@@ -42,7 +42,10 @@ is impossible the question changes, not the band.
 | **Margin of error, recovered from a given interval** | **matches the interval** | 1, band **0** | Measured. `(upper - lower) / 2` on numbers printed in the stem — exact, one route. BEG 3e 8.1 Serial #17 is the only such question in chapter 8. |
 | **Margin of error, computed from a formula** | **4** | 1, or 2 when the critical value has a table route and a technology route | Five live steps, all in chapter 9; every stem says six places and every one grades at two or three. Four is the smallest precision tested that survives 9.2.SN10's distractors. **A house decision, not a measurement.** |
 | **Standard error** | **one more decimal place than the data** | 1 | Measured. It inherits the units of the data: live stems ask for it to the nearest whole number and to two places. Not a constant. |
-| **Point estimate** | **one more decimal place than the data** | 1 | Measured, 38 steps. |
+| **Sample mean or proportion, recovered from a given interval** | **matches the interval** | 1, band **0** | Measured. The midpoint of two numbers printed in the stem -- exact, one route, the twin of the margin-of-error row above. BEG 3e 8.2 ESTPRO/16, 50 seeds. |
+| **Minimum sample size** | **0**, band `0` | 1 | Measured. Seven live 8.1 cases; every stem says *round up to the next integer* and every answer is a whole number. Never rounds down -- the ceiling is the answer. |
+| **Point estimate, computed from a data set** | **one more decimal place than the data** | 1 | Measured, 16 steps. |
+| **Point estimate, stated in the stem** | **matches the data**, band `0` | 1 | Measured, 14 steps. *"The mean GPA for 127 residents is 1.6. What is the best point estimate for the mean GPA of all residents?"* The answer is 1.6. Adding a decimal place here invents precision the student was never given. |
 | **Confidence interval endpoints** | **matches its own margin of error** | 1 per endpoint, both in one step | A relationship, not a number. Stems legitimately vary (whole numbers, 1, 2, 3) with what is being estimated. |
 | **p-value** | **4** | 1, or 2 for a two-sample test with unequal variances | Measured, 7 live steps in chapter 11; every stem states four and every one grades at four. |
 | **z-score** | **2** | 1 | Six live steps. Stems say two most often, and two decimals is what the standard normal table carries. Thin evidence — the stem wins wherever it speaks. |
@@ -88,6 +91,44 @@ apart by precision.
 *"Find the value of t for a t-distribution with 12 degrees of freedom"* is a **critical
 value** question. Twelve live steps in chapter 8 read this way. Match the degrees-of-freedom
 row only when a step actually asks for it.
+
+### A trailing zero is part of the precision
+
+Count the decimal places the data is **printed** with, from the strings in the
+iteration table. `float("1.90")` is `1.9`, so any code that parses the number
+before counting loses the trailing zero and grades one place short.
+
+BEG 3e 8.2 ESTPRO/3 is the live case. The stem hands the student a margin of
+error and asks for the interval:
+
+| Seed | Margin of error, as printed | Graded endpoints |
+|---|---|---|
+| 1 | `1.90` | 32.10 and 35.90 |
+| 2 | `1.4` | 23.6 and 26.4 |
+| 3 | `2.30` | 28.70 and 33.30 |
+
+The precision moves between one and two places **within the same question**,
+and it moves with the printed form, not the value. A single `DecimalAccuracy`
+on that step is wrong for one half of its seeds whichever number is chosen.
+
+### The ask is not always the last sentence, and the scenario is not the ask
+
+Two failures that look like classifier bugs and are really reading-order bugs:
+
+1. **The last clause is usually the rounding instruction**, not the ask.
+   *"...What is the minimum sample size required? Round your answer up to the
+   next integer."* Reading the final sentence names no quantity at all.
+2. **The scenario names quantities the step is not asking for.** A sample-size
+   stem says *"they want to construct a 90% confidence interval"* before it asks
+   for *n*; an interval stem says *"the margin of error is 1.90"* before it asks
+   for the interval. Matching the first phrase that appears picks the input, not
+   the output.
+
+So a quantity named as an **input** -- something the stem *gives* the student --
+never outranks one named in an **ask verb**. `construct the ... interval` beats a
+margin of error mentioned earlier in the same sentence; `minimum sample size
+required` beats a confidence interval mentioned earlier. The rules table is
+ordered accordingly, most specific ask first.
 
 ### The quantity is often hidden inside an expression
 

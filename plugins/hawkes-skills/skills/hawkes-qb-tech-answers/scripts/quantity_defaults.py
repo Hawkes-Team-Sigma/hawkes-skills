@@ -16,11 +16,21 @@ WORD = {"zero":0,"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"
 # Order matters. A margin-of-error step says "...to be used in constructing the
 # confidence interval", so the more specific quantity has to match first.
 QUANTITY_RULES = [
+    ("sample-size",         r"(?:minimum )?sample size (?:required|needed)|how large (?:a|of a) sample"
+                            r"|what is the minimum sample size",                 dict(dp=0, tol=0, answers=1)),
     ("critical-value",      r"critical value|value of .{0,8}for a .{0,24}distribution", dict(dp=3, answers=1)),
     ("test-statistic",      r"test statistic|chi-?square statistic|value of (?:the )?[zt]\b", dict(dp=3, answers=1)),
+    ("confidence-interval-constructed",
+                            r"construct (?:a|the)[^.?]{0,40}(?:confidence )?interval"
+                            r"|construct (?:a|the)[^.?]{0,30}\d{2}%[^.?]{0,30}interval",
+                                                                                 dict(dp="inherit", answers=1)),
     ("margin-of-error-from-interval",
                             r"(?:given|from)[^.?]{0,60}confidence interval[^.?]{0,60}margin of error"
                             r"|margin of error[^.?]{0,40}given[^.?]{0,30}confidence interval",
+                                                                                 dict(dp="data", tol=0, answers=1)),
+    ("centre-from-interval",
+                            r"(?:given|from)[^.?]{0,60}confidence interval[^.?]{0,80}(?:sample mean|sample proportion|point estimate)"
+                            r"|compute the sample (?:mean|proportion)",
                                                                                  dict(dp="data", tol=0, answers=1)),
     ("margin-of-error",     r"margin of error",                                  dict(dp=4,  answers=1)),
     ("standard-error",      r"standard error",                                   dict(dp="data+1", answers=1)),
@@ -37,6 +47,8 @@ QUANTITY_RULES = [
                                                                                  dict(dp=2,  answers=1)),
     ("probability",         r"probability|areas? under|proportion of",           dict(dp=4,  answers=1)),
     ("relative-frequency",  r"relative frequency",                               dict(dp=4,  answers=1)),
+    ("point-estimate-stated",
+                            r"best point estimate",                              dict(dp="data", tol=0, answers=1)),
     ("point-estimate",      r"point estimate",                                   dict(dp="data+1", answers=1)),
     ("class-boundary",      r"class boundar|midpoint for the|class midpoint",    dict(dp="data+1", floor=1, answers=1)),
     ("cumulative-frequency",r"cumulative frequency|number of scores",            dict(dp=0, tol=0, answers=1)),
@@ -55,6 +67,11 @@ def stated_rounding(statement: str) -> Optional[int]:
     if m and m.group(1).lower() in WORD:
         return WORD[m.group(1).lower()]
     if re.search(r"nearest (whole|integer)", t, re.I):
+        return 0
+    # Sample-size stems say "Round your answer up to the next integer" -- a stated
+    # rounding of 0, and it outranks the table like any other. Seven of the twenty
+    # cases in the live 8.1/8.2 lesson scrape word it exactly this way.
+    if re.search(r"round(?:ed)?[^.?!]{0,30}\b(?:up|down)\b[^.?!]{0,40}next (?:integer|whole number)", t, re.I):
         return 0
     if re.search(r"one more decimal place than", t, re.I):
         return "data+1"
@@ -103,7 +120,15 @@ def classify(statement: str, expressions=None) -> Optional[str]:
     return None
 
 
-def _data_decimals(data: Sequence[float]) -> int:
+def _data_decimals(data: Sequence) -> int:
+    """Count the decimal places the data is PRINTED with.
+
+    Pass the raw strings from the iteration table, never floats. float("1.90")
+    is 1.9, so a caller that parses first loses the trailing zero and this
+    returns 1 where the house grades at 2 -- the student types 32.10, the key
+    says 32.1, and a correct answer is marked wrong. Live 8.2 case: a margin of
+    error printed as 1.90 gives endpoints 32.10 and 35.90.
+    """
     best = 0
     for v in data or ():
         s = str(v).strip()
@@ -145,7 +170,16 @@ def precision_for(statement: str,
         return dp, q, "table"
 
     if dp == "inherit":
-        return (inherited if inherited is not None else 4), q, "table"
+        # An interval's endpoints carry the precision of the margin of error that
+        # built them. When no earlier step supplied one -- a single-step question
+        # that hands the student the margin of error outright -- the data's own
+        # precision is the right fallback, not a blanket 4. Live 8.2 case: "the
+        # margin of error ... is 1.90, construct a 98% confidence interval" is
+        # graded at two places, matching the 1.90 it was given.
+        if inherited is not None:
+            return inherited, q, "table"
+        d = _data_decimals(data)
+        return (d if d else 4), q, "table"
 
     return dp, q, "table"
 
