@@ -2516,6 +2516,13 @@ find).
   x        = a little past the end of the axis, inside the canvas
   ```
 
+  **Checker (fixed 2026-09-25).** Until this date `validate_format_b.py` still
+  carried the 2026-08-05 warning *"bell curve still carries the retired axis
+  label — remove it"*, the opposite of this rule. It only stayed quiet because
+  the labels put `class` before `x`. It is gone; the checker now NOTES a bell
+  curve that names nothing (no `qbx-axislabel`, no italic x, no worded title
+  below the tick row), which is exactly what Elite caught on 3.2.CQ8.
+
   Tag it `class="qbx-axislabel"`. That is not decoration: an audit that looks
   for "a bare `z` or `x` text" cannot tell the axis label from the **unknown
   cut-off marker** (below), and will report both a false positive and a false

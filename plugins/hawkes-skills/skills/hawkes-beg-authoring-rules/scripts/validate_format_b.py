@@ -240,6 +240,27 @@ def has_axis_label(svg):
         return False
     right = max(ends)
     return any(abs(float(x) - right) <= 20 for x in ITALIC_X.findall(svg))
+_SVG_TEXT = re.compile(r'<text\b([^>]*)>([^<]*)</text>')
+
+
+def bell_curve_unlabelled(svg):
+    """A bell curve whose axis names nothing: no qbx-axislabel, no italic x
+    (the cut-off-tick carve-out, §7), and no worded text below the tick row."""
+    if not re.search(r"bell|normal (?:curve|distribution)", svg, re.I):
+        return False
+    if "qbx-axislabel" in svg or 'font-style="italic"' in svg:
+        return False
+    items = []
+    for attrs, t in _SVG_TEXT.findall(svg):
+        y = re.search(r'\by="([\d.]+)"', attrs)
+        items.append((float(y.group(1)) if y else 0.0, t.strip()))
+    ticks = [y for y, t in items if re.fullmatch(r"[\u2212\-]?[\d.,]+", t)]
+    if not ticks:
+        return False
+    return not any(re.search(r"[A-Za-z]{2,}", t) and y > max(ticks)
+                   for y, t in items)
+
+
 # §7: an unknown cutoff must be an italic x, never a question mark.
 QMARK_TICK = re.compile(r'<text\b[^>]*>\s*\?\s*</text>')
 # The italic citation at the bottom of a stem. Belongs there and nowhere else.
@@ -2881,11 +2902,18 @@ def check_house_conventions(data, errors, warnings):
                 f"re-scrape once the Collector supports graphing.")
 
         # -- §7 bell-curve conventions --------------------------------------
-        if any(has_axis_label(m.group(0))
-               for m in re.finditer(r"<svg\b.*?</svg>", text, re.S)):
-            warnings.append(f"{label}: bell curve still carries the retired "
-                            f"axis label (italic x at the end of the axis) — "
-                            f"remove it; the only italic x is a cutoff tick (§7)")
+        # The 2026-08-05 check here told authors to REMOVE the italic x at the
+        # axis end. SME reversed that on 2026-08-17 (SKILL §7: every bell curve
+        # names its axis), so the old warning contradicted the rule and is gone.
+        # Its replacement reports the opposite defect -- a curve naming nothing
+        # (Elite, 3.2.CQ8, 2026-09-25: "No horizontal label for the SVG").
+        for m in re.finditer(r"<svg\b.*?</svg>", text, re.S):
+            if bell_curve_unlabelled(m.group(0)):
+                NOTES.append(f"{label}: bell curve with no axis label — name the "
+                             f"axis: italic x or z at the right end of the axis "
+                             f"(class qbx-axislabel), or a worded title below the "
+                             f"tick row (§7; Elite, 3.2.CQ8, 2026-09-25)")
+                break
         if QMARK_TICK.search(text):
             warnings.append(f"{label}: an unknown cutoff is marked with '?' — "
                             f"use an italic x instead (§7)")
