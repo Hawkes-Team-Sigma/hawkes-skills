@@ -159,9 +159,15 @@ them, so the check reported and the author chose.
 >
 > - **A question Elite passed WITHOUT flagging the closer is passing on purpose.**
 >   Do not propagate the phrase into it for consistency with a sibling question
->   that was flagged. In the 2.1 review, RD1, RD2 and TB25 kept
->   *"Therefore, the answer is…"* while five siblings were changed — that is
->   correct, not an inconsistency to sweep.
+>   that was flagged.
+> - **The generic closer is worded `Therefore, the correct answer is "…"` —
+>   never `Therefore, the answer is "…"`** (Elite, 2026-09-24, on 2.1.RD1,
+>   2.1.RD2, 2.1.TB25 and all three parts of 2.4.TB21, free response included:
+>   *"In conclusion to follow the consistency write as 'Therefore the correct
+>   answer is "[Answer]".'"*). The 2026-09-10 round had passed RD1, RD2 and
+>   TB25 with the short wording; the 09-24 round sent the same three back for
+>   it, so the short wording is not an accepted variant. A closer that NAMES
+>   the quantity (below) is a different sentence and stays as it is.
 > - **When the question asks for a named quantity, name the quantity** rather than
 >   using the phrase: *"Therefore, the class width is 3.7."*, *"Therefore, the
 >   number of countries that fall in the first class is 3."* Naming the quantity
@@ -319,7 +325,8 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   off the step's `answerType` (and per sub-step for SBS).
 
 - **The Solution ends with the answer, stated plainly** (SME, 2026-08-05). The
-  last sentence is **`Therefore, the answer is "..."`** — the answer quoted
+  last sentence is **`Therefore, the correct answer is "..."`** (Elite, 2026-09-24:
+  the word *correct* is required; `Therefore, the answer is` was sent back) — the answer quoted
   exactly as the student would give it (for MC, the correct choice's text; for
   FR, the value with its units). A Solution that trails off after the working,
   or that buries the result mid-paragraph, gets sent back.
@@ -2085,7 +2092,10 @@ the same shape as the 2.1 entry above, and it is why the registry exists.
 | General error explanation | **On an MC step where EVERY incorrect option carries its own EE, the general error explanation is the short fallback** — it redirects, it does not explain. **Two sentences are approved and a check may not demand one:** §1's MC filler *"The answer you submitted is incorrect. Review your work and try again."* (SME 2026-08-05, scoped EXEMPT in the review rubric 2026-08-24) and Elite's *"You may want to check your work and try again."* (3.2.TB40). The defect is a body that explains. |
 | Abbreviations | **A short form goes through `\minorm{}`** — `SD`, `CV`, `IQR`, `MAD` — the way `\miitalic{df}` carries degrees of freedom, so it is set as the maths it is rather than two capital letters in a sentence. |
 | Subscripts | **A word subscript renders at full size** when it carries a variable placeholder in `<mtext>`: MathJax applies scriptlevel to `<mi>` and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML `<sub>` beside it shrank. Write `<mi mathvariant="normal">`. **Not `\text{SAT}` from the Builder**, which sizes correctly — matching that flagged seven correct expressions in 3.3.RD1. |
-| Thousands | **A display number over 9,999 carries a comma separator**, house form `10{,}000`. |
+| Thousands | **A display number over 9,999 carries a comma separator**, house form `10{,}000`. **A number under 10,000 carries none** — `1640`, not `1,640` — in a table cell, in prose, in an SVG label and in the figure's text description alike (Elite, 2.2.RD2, 2026-09-25: *"Values less than 10,000 should not include a comma separator"*). A builder that formats counts with `f"{n:,}"` gets this wrong for every four-digit value; format as `f"{n:,}" if n > 9999 else str(n)`. |
+| Static text | **Text that is the same in every iteration is never a variable.** The EE closer *"You may want to check your work and try again."* sat at the end of three variable columns in 2.2.TB1-2; Elite: *"static information should not be written in a variable"* (2026-09-25). The column holds only what changes (the misconception sentence); the fixed closer is written into the option's `explainError` after the reference: `@Variable.VAR[I]<br /><br />You may want to check your work and try again.` |
+| Lead-in to a list | **Text never runs straight into `<ol>`/`<ul>`.** One `<br />` and one `&nbsp;` go between the lead-in and the list: `…check the table for two things:<br />&nbsp;<ol>` (Elite, 2.2.TB5 hint and solution, 2026-09-25). The two-break form (`<br /><br /><ol>`) was already caught; the no-break form was not, and 72 BEG4 files carry it. |
+| GEE list | **The points in a general error explanation are numbered, `<ol>`, never `<ul>` bullets** (Elite, 2.1.RD2, 2026-09-24: *"present the content point-wise, not in bullet-point format"*). 23 BEG4 files still carry a `<ul>` GEE. |
 | Negatives | **A sign inside the number token** is read *"minus 1 period 71"*. The expression side has said this since 2026-08-26; the gap was hand-written MathML in a **variable cell** — 3.2.RD1's squared-deviation tables carried `<mn>-1.71</mn>` in every row. Lift the sign into its own `<mo>` inside a braced ORD row. |
 | Ordinals | **An ordinal takes a spoken form.** It stays plain HTML per the Builder exception *and* still takes §0's twin — two rules that look like one, which is why the second went unwritten. A numeric ordinal reads as the word (*"fourth"*); a **variable** one reads *"i superscript t h"*. |
 | Run-together names | `stdev` / `stdevp` take the twin, spoken **"S T dev"** / "S T dev p". The split that repairs `poissoncdf` does not apply — the pieces are not separate morphemes — so the run-together debt the dotted-name rule parks is discharged with a twin here. |

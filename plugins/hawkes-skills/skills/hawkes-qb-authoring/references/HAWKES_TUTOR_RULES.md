@@ -370,7 +370,7 @@ Before calling a writer JSON done, verify:
 
 ## A Solution must end with a full stop (reviewer, 2.1.RD2, 2026-09-09)
 
-The last thing a Solution renders is punctuated: `Therefore, the answer is
+The last thing a Solution renders is punctuated: `Therefore, the correct answer is
 "@Expression[3]".` A Solution that ends on a bare value, a trailing `<br />`, a
 blank line or an unpunctuated closing quote is a finding.
 
