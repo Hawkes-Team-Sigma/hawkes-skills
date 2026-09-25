@@ -100,6 +100,7 @@ def strip(t):
 EXEMPT=re.compile(r"""
    \b\d+(?:st|nd|rd|th)\b            # ordinals: the documented Builder exception
  | \bTI-\d+\b | \bTI-\d+\s*Plus\b
+ | \b[A-Z]{3,}-\d+\b                # a named designation, "COVID-19" (4.4.RD3)
  | \b\d:\d-Var\s+Stats\b | \b\d-Var\s+Stats\b | \bL\d\b   # TI menu item and list names
  | \b(?:Step|Row|Column|Chapter|Lesson|Part|Table|Figure)\s+\d+\b
  | \bValue\s+\d+\b(?=\s+EXPR)   # a dialog's own NUMBERED FIELD LABEL, and only

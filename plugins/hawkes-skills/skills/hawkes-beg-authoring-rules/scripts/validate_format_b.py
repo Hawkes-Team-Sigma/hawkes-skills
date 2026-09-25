@@ -4586,6 +4586,10 @@ def check_letter_pair_spoken(q, warnings):
             tail = text[m.end():m.end() + 160]
             if "sr-only" in tail:
                 continue
+            # "Issue 7, CD013705" is a catalogue ID inside the source
+            # citation, not a place code (4.4.RD3, 2026-09-25).
+            if text[m.end():m.end() + 1].isdigit():
+                continue
             warnings.append(
                 f"{label}: '{m.group(1)}' — a letter pair is spoken as a word "
                 f"unless it carries the twin: <span aria-hidden=\"true\">"
