@@ -384,6 +384,12 @@ def check_tutor_shape(data, errors, warnings):
             qh = min(variants, key=lambda v: abs(len(v) - len(setup)))
             if qh and qh in setup:
                 extra = setup.replace(qh, "").strip(" |")
+                # Hala, 2026-09-25: the opener only ASKS; a later part's details
+                # (a decision threshold, the earlier part's result) stay in the
+                # restated setup, word for word. So an extra is a defect only
+                # when it repeats the ask or the rounding line.
+                if not _ASKS.search(re.sub(r"<[^>]+>", " ", extra)):
+                    continue
                 warnings.append(
                     f"{label}: the setup carries questionHeader plus "
                     f"{len(extra)} more characters — §1a says copy the setup "
@@ -422,6 +428,8 @@ def check_tutor_shape(data, errors, warnings):
                     f"{_first_difference(qh, setup)} [tutor-shape-reworded]")
 
 
+_ASKS = re.compile(r"\?|\b(?:Find|Determine|Calculate|Compute|Round|Which|What|"
+                   r"Identify|Decide|Choose|Select|Explain|Interpret)\b")
 _REF = re.compile(r"@(?:Variable\.\w+\[\w+\]|Expression\[\d+\])")
 
 

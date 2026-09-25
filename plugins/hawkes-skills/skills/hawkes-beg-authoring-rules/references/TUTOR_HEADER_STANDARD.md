@@ -360,6 +360,24 @@ This is the same principle as "the ask appears ONCE". `tutor_shape_check.py`
 accepts the shortened setup when every reference in the dropped tail is carried
 by the opener; anything else that goes missing is still `tutor-shape-truncated`.
 
+### The opener only asks; a later part's details stay in the setup (Hala, 2026-09-25)
+
+The "You were asked to …" opener carries the ASK and nothing else: *"You were
+asked to decide whether @Variable.var[A] should enable automatic deletion, for
+the following situation."* A later part's own details (a decision threshold,
+*"… only if the probability … is at least @Expression[8]; otherwise …"*, or the
+earlier part's result, *"In Part 1, you found @Expression[10], …"*) stay in the
+restated setup, word for word, after the scenario. Only the question sentence and
+the rounding line are dropped. Packing the threshold into the opener made it too
+long to read (4.3.CQ4/CQ5/CQ6 and 4.1.RD1, reverted the same day).
+
+**Which rule overrules.** This does not replace the CQ-claim exception above: when
+the part ASKS whether a claim is correct, the claim IS the ask, so Elite's 3.2.CQ7
+ruling still puts it in the opener. A threshold or an earlier result is a detail,
+not the ask, so it stays in the setup. `tutor_shape_check.py` reports
+`tutor-shape-extra` only when the extra text repeats an ask (a `?`, or a
+Find/Determine/Round/Which… sentence).
+
 ### Two things that make or break this check
 
 **The comparison must keep the paragraph structure.** The first version
