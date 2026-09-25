@@ -390,6 +390,13 @@ def check_tutor_shape(data, errors, warnings):
                     f"only; the ask belongs in the opening paraphrase and "
                     f"appears ONCE. Extra begins: {extra[:70]!r} "
                     f"[tutor-shape-extra]")
+            elif setup and setup in qh and _claim_moved_to_opener(
+                    qh, setup, _canon(opener or "")):
+                # Elite, 3.2.CQ7, 2026-09-25: a CQ's claim is stated ONCE, in
+                # the "You were asked to" opener, and dropped from the restated
+                # setup. Nothing is lost when every reference in the dropped
+                # tail is carried by the opener.
+                continue
             elif setup and setup in qh:
                 lost = len(qh) - len(setup)
                 warnings.append(
@@ -405,6 +412,20 @@ def check_tutor_shape(data, errors, warnings):
                     f"§1a is a copy, not a re-typing — the usual cause is a "
                     f"'<br /><br />' splitting one paragraph into two. "
                     f"{_first_difference(qh, setup)} [tutor-shape-reworded]")
+
+
+_REF = re.compile(r"@(?:Variable\.\w+\[\w+\]|Expression\[\d+\])")
+
+
+def _claim_moved_to_opener(qh, setup, opener):
+    """True when the setup drops only a trailing claim whose every reference
+    the opener already carries (the claim-stated-once shape, 3.2.CQ7)."""
+    if not qh.startswith(setup):
+        return False
+    tail = qh[len(setup):]
+    refs = set(_REF.findall(tail))
+    return bool(refs) and refs <= set(_REF.findall(opener)) \
+        and not re.search(r"<(?:table|ul|ol|svg)\b", tail)
 
 
 def _first_difference(a, b):

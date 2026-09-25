@@ -346,6 +346,20 @@ All **WARN**. 71 BEG4 files break §1a today; shipping this as an ERROR would
 fail the gate on all of them, and a gate that fails everything gets switched
 off. `ratchet.py` is what stops the count growing meanwhile.
 
+### Exception: a CQ's claim is stated ONCE, in the opener (Elite, 3.2.CQ7, 2026-09-25)
+
+A critique question quotes someone's claim in the stem (*"Quinn concludes:
+'Factory 1 has the smaller range, so it must have the smaller standard
+deviation.'"*). Copying the stem verbatim put that claim in the setup AND in
+the "You were asked to determine whether Quinn is correct that …" opener, and
+Elite flagged the repetition, plus the opener's vague *"the factory with the
+smaller range"*. The fix: the opener states the claim with its specifics
+(*"… that Factory @Expression[4] must have the smaller standard deviation
+because it has the smaller range"*), and the setup drops the claim sentence.
+This is the same principle as "the ask appears ONCE". `tutor_shape_check.py`
+accepts the shortened setup when every reference in the dropped tail is carried
+by the opener; anything else that goes missing is still `tutor-shape-truncated`.
+
 ### Two things that make or break this check
 
 **The comparison must keep the paragraph structure.** The first version
