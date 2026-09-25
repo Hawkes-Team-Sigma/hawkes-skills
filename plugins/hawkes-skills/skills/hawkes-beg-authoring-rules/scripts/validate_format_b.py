@@ -571,6 +571,17 @@ def check_tutor_standard(data, errors, warnings):
                 if _reaches(_head, w):
                     return True
                 _m = re.fullmatch(r"@Expression\[(\d+)\]", w)
+                # A built statement that STARTS with the asked-about expression
+                # carries it: "P(E) = 0.5" in the opener supplies "P(E)" (4.1.RD1
+                # Part 2, 2026-09-25, where the Part 1 result moved into the opener).
+                if _m:
+                    _xv = {str(_e.get("index")): (_e.get("value") or "").replace(" ", "")
+                           for _e in data.get("expressions") or []}
+                    _want_v = _xv.get(_m.group(1), "")
+                    if _want_v and any(
+                            _xv.get(_i, "").startswith(_want_v + "=")
+                            for _i in re.findall(r"@Expression\[(\d+)\]", _head)):
+                        return True
                 if _m and _shown:
                     _uses = _expr_vars.get(int(_m.group(1)))
                     if _uses and _uses <= _shown:
