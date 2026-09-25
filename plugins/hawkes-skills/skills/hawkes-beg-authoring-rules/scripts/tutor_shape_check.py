@@ -404,6 +404,14 @@ def check_tutor_shape(data, errors, warnings):
                     f"{lost} characters of the scenario are missing. The tutor "
                     f"screen hides the question, so anything dropped here the "
                     f"student cannot recover [tutor-shape-truncated]")
+            elif len(steps) == 1 and _ask_cut_mid_statement(
+                    normalise(_canon(str(steps[0].get("questionStatement") or ""))),
+                    setup, _canon(opener or "")):
+                # 4.2.CQ3, 2026-09-25: the ask and the rounding line sit in the
+                # MIDDLE of the stem, ahead of a figure and a notation line. The
+                # tutor drops exactly those sentences (ask once, rounding never
+                # repeated) and keeps everything else verbatim -- that obeys §1a.
+                continue
             else:
                 src = ("questionHeader" if len(steps) >= 2
                        else "the question statement's setup")
@@ -426,6 +434,27 @@ def _claim_moved_to_opener(qh, setup, opener):
     refs = set(_REF.findall(tail))
     return bool(refs) and refs <= set(_REF.findall(opener)) \
         and not re.search(r"<(?:table|ul|ol|svg)\b", tail)
+
+
+def _ask_cut_mid_statement(full, setup, opener):
+    """True when `setup` is the whole statement minus ONE run of sentences
+    (the ask, and a rounding line) whose references the opener carries."""
+    if not full or not setup or len(setup) >= len(full):
+        return False
+    i = 0
+    while i < len(setup) and setup[i] == full[i]:
+        i += 1
+    j = 0
+    while j < len(setup) - i and setup[-1 - j] == full[-1 - j]:
+        j += 1
+    added = setup[i:len(setup) - j]
+    cut = full[i:len(full) - j]
+    if added.strip(" |") or not cut.strip():
+        return False
+    if re.search(r"<(?:table|ul|ol|svg|img|div)\b", cut) or len(cut) > 400:
+        return False
+    refs = set(_REF.findall(cut))
+    return refs <= set(_REF.findall(opener))
 
 
 def _first_difference(a, b):
