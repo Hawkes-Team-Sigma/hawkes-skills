@@ -122,8 +122,21 @@ they go through the Builder whether the question iterates or not. The same holds
 for a class named in prose ("the 60–64 class") and in an answer choice — the
 bounds are two expression references there too, not a plain-text label.
 
-## A cell serves BOTH the LaTeX and the MathML — so never `{,}` in a column
-## (measured on 3.2.TB40, 2026-09-03)
+## A cell serves BOTH the LaTeX and the MathML — so `{,}` never reaches an `<mn>`
+## (measured on 3.2.TB40, 2026-09-03; REVISED 2026-09-25)
+
+> **REVISED 2026-09-25 — this section's fix is superseded for display numbers.**
+> Elite sent 3.2.TB40 back again: *"We usually use a comma separator for values
+> greater than 9,999, such as 10{,}000, so that the values are displayed
+> correctly when used through the Expression Builder."* The plain-comma cell
+> below renders with LaTeX comma spacing, and Elite reads that as wrong. The
+> fix that satisfies both sides is the second dialect: the cell holds
+> `62{,}500` and the expression's `mathml` wraps it in **`<mtext>`**, not
+> `<mn>` — the form the live, SME-edited 1.4.CQ2 and 1.4.CQ3 already carry.
+> The braces-on-screen defect below came from `{,}` inside `<mn>`; it does not
+> apply to `<mtext>`. TB40 was changed to that form. Keep `<mn>` plus a plain
+> comma only for a column a grader compares against.
+
 
 `62{,}500` in a variable cell rendered to the student as **`62{,}500 psi²`**,
 braces and all.
