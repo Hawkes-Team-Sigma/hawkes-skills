@@ -2540,9 +2540,14 @@ def check_house_conventions(data, errors, warnings):
         # -- §3a a Greek symbol loose in prose ------------------------------
         # Strip what legitimately contains entities: MathML, attribute values,
         # <style>, and anything already wrapped in <var>.
+        # a symbol in an aria-hidden half WITH its spoken twin is already
+        # handled for the reader ("&sigma;x" / "sigma x" in a tool card)
+        bare_sym = re.sub(r'<span aria-hidden="true"[^>]*>(?:(?!</span>).)*</span>'
+                          r'\s*(?=<span[^>]*class="[^"]*\bsr-only\b)', ' ',
+                          text, flags=re.S)
         bare_sym = re.sub(
             r'<math.*?</math>|<style.*?</style>|<var>.*?</var>|="[^"]*"',
-            ' ', text, flags=re.S)
+            ' ', bare_sym, flags=re.S)
         m = GREEK_ENTITY.search(bare_sym)
         if m:
             # A variable's set[] is the SAME cell repeated once per iteration --
