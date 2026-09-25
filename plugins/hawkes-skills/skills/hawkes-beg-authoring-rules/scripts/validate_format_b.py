@@ -576,7 +576,27 @@ def check_tutor_standard(data, errors, warnings):
                     if _uses and _uses <= _shown:
                         return True
                 return False
-            missing = sorted(w for w in want if not _supplied(w))
+            # A pronoun column (him / her / they) is grammar, not a given: the
+            # opener names the person instead (3.2.TB39/TB42, 2026-09-25).
+            _PRON = {"he", "she", "him", "her", "his", "hers", "they", "them",
+                     "their", "theirs"}
+            def _is_pronoun_ref(w, _data=data):
+                _pm = re.fullmatch(r"@Variable\.(\w+)\[([A-Z]+)\]", w)
+                if not _pm:
+                    return False
+                for _v in _data.get("variables") or []:
+                    if _v.get("name") != _pm.group(1):
+                        continue
+                    _ci = 0
+                    for _ch in _pm.group(2):
+                        _ci = _ci * 26 + ord(_ch) - 64
+                    _ci -= 1
+                    _cells = [r[_ci] for r in (_v.get("set") or []) if _ci < len(r)]
+                    return bool(_cells) and all(
+                        str(c).strip().lower() in _PRON for c in _cells)
+                return False
+            missing = sorted(w for w in want
+                             if not _supplied(w) and not _is_pronoun_ref(w))
             if missing:
                 warnings.append(
                     f"{label}: Header is missing {len(missing)} given(s) the "
