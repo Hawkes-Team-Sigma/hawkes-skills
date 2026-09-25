@@ -2390,6 +2390,13 @@ def check_house_conventions(data, errors, warnings):
         # Ordinals are exempt: "35<sup>th</sup>" is the standing house form.
         sub_src = re.sub(r'<math.*?</math>|<style.*?</style>|<svg.*?</svg>',
                          ' ', text, flags=re.S)
+        # A sub/sup inside an aria-hidden half WITH its sr-only twin is the
+        # prescribed prose form (check_prose_mathml, 2026-09-04: "a sub/sup or
+        # x-bar is an aria-hidden/sr-only twin"). That later rule wins over the
+        # blanket 2026-08-13 wording; only an UNtwinned sub/sup is reported.
+        sub_src = re.sub(r'<span[^>]*aria-hidden="true"[^>]*>(?:(?!</span>).)*</span>'
+                         r'\s*(?=<span[^>]*class="[^"]*\bsr-only\b)', ' ',
+                         sub_src, flags=re.S)
         # 2026-09-08: skip past an ordinal whose suffix comes from a
         # variable column (see ordinal_suffix_cols) and keep looking, so a
         # real HTML superscript later in the same field is still reported.

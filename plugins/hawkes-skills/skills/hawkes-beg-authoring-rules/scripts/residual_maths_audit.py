@@ -111,6 +111,7 @@ EXEMPT=re.compile(r"""
                                   # label, not two bounds to build). This sits
                                   # BEFORE the plain year so the year half does
                                   # not get eaten first, leaving "-25" as residue.
+ | \b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+\d{1,2}\b   # a calendar date, "May 27"
  | \b(?:1[6-9]|20)\d{2}\b            # years, incl. historic records (1851, the
                                   # start of the NOAA hurricane database, 5.3.RD2)
  | (?:\b\w+|μ|σ|&mu;|&sigma;)\s*=\s*(?=EXPR)   # a FORM-FIELD LABEL before a ref
