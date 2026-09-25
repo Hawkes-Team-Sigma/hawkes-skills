@@ -218,7 +218,10 @@ RUNON_FUNC = re.compile(
 # A rounding instruction, reused from ROUND_INSTR's vocabulary but matched loosely
 # so "rounded to the nearest hundredth" counts as a repeat too.
 ROUND_ANY = re.compile(
-    r'round(?:ed|ing)?\b[^.<]{0,60}?(?:decimal place|nearest\s+\w+)', re.I)
+    r'round(?:ed|ing)?\b[^.<]{0,60}?(?:(?:\d+|one|two|three|four|five|six)\s+decimal place|nearest\s+\w+)', re.I)
+# 2026-09-25: a precision is required. "Rounding to the wrong number of decimal
+# places" is a GEE misconception, not a repeated instruction (3.1.CQ7), and it
+# does not go stale when the accuracy changes.
 # Both placements of the sentence: PLAIN in the Solution, LINKED in the Hint.
 TECH_SENTENCE = re.compile(r'<p>You may also use (?:technology|<a\b)')
 # §7: the retired axis label -- an italic x sitting at the RIGHT END of the axis
@@ -3441,6 +3444,10 @@ def check_cross_field(data, errors, warnings):
                     # so the glyph is decoration. Added 2026-09-08 after the
                     # 3.3 RD fixes silenced them and this fired on all three.
                     "&#9654;", "▶", "&#9660;", "▼", "&#9658;", "&#9660", "&blacktriangleright;",
+                    # the info icon on the approved Hawkes-availability note
+                    # (hawkes-tool-availability-note): the sentence after it
+                    # is the content, the icon is decoration (2026-09-25).
+                    "&#9432;", "ⓘ",
             ):
                 continue                     # decorative separator: silence is right
             warnings.append(f"{label}: {inner[:40]!r} is aria-hidden with no "
