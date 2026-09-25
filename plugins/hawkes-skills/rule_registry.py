@@ -511,14 +511,18 @@ TOPICS = [
     # four-decimal step passed the validator, the ratchet and the pre-commit
     # hook. DecimalAccuracy was checked; the number that actually decides
     # whether a correct answer scores was not.
-    ("tolerance-missing",     "An FR step that grades to N decimals sets a Tolerance — "
-                              "the writer default \"0\" rejects every correctly rounded answer",
+    # 2026-09-25: Elite's live test (3.3.RD1-3) showed QB reads the entry at
+    # DecimalAccuracy places before comparing, so the half-ULP rung added nothing
+    # and "0" is the default. tolerance-too-tight (ERROR: never below half a ULP)
+    # said the opposite and is RETIRED, replaced by tolerance-redundant (NOTE).
+    ("tolerance-missing",     "An FR step that grades to N decimals sets its Tolerance explicitly — "
+                              "\"0\" when every route agrees, one unit when a table route differs",
      ["tolerance-missing"]),
-    ("tolerance-too-tight",   "Tolerance is never below half the last decimal place — "
-                              "below that, a student who rounds as instructed is marked wrong",
-     ["tolerance-too-tight"]),
-    ("tolerance-ladder",      "Tolerance is half a ULP (table and technology agree) or one ULP "
-                              "(they differ in the last place) — nothing else",
+    ("tolerance-redundant",   "A Tolerance between 0 and one unit (the retired half-ULP rung) adds "
+                              "nothing, because QB reads the entry at DecimalAccuracy places",
+     ["tolerance-redundant"]),
+    ("tolerance-ladder",      "Tolerance is 0 (every route rounds to the same value) or one ULP "
+                              "(a table route differs in the last place) — nothing wider",
      ["tolerance-ladder"]),
     ("tolerance-collision",   "The accepted band never reaches a distractor, in ANY iteration",
      ["tolerance-collision"]),

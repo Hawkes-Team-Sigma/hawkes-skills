@@ -338,10 +338,10 @@
  {
   "id": "ee-static-footer-not-in-variable",
   "statement": "The 'You may want to check your work and try again.' footer is static text in the answer's Error Explanation; a variable cell holds only the 'Remember that' sentence",
-  "enforced": "NONE",
+  "enforced": "NOTE",
   "error_checks": 0,
   "warn_checks": 0,
-  "note_checks": 0,
+  "note_checks": 1,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
@@ -403,10 +403,10 @@
  {
   "id": "gee-list-numbered-capitalized",
   "statement": "A General Error Explanation list is numbered (<ol>), each point capitalized, under the house opener 'You may have made a mistake in one of the following:'. CORRECTED 2026-09-18: this entry used to quote 'It appears you made a mistake in one or more of the following areas:' -- the exact phrase ee-gee-wording bans at ERROR level and the review rubric has listed as out of standard since 2026-08-12. One rule prescribed what another blocked, which is failure mode (1) in this file's header, inside this file",
-  "enforced": "NONE",
+  "enforced": "NOTE",
   "error_checks": 0,
   "warn_checks": 0,
-  "note_checks": 0,
+  "note_checks": 1,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
@@ -1277,10 +1277,12 @@
   "id": "decimal-accuracy",
   "statement": "Stated rounding matches metadata.DecimalAccuracy",
   "enforced": "ERROR",
-  "error_checks": 4,
-  "warn_checks": 2,
-  "note_checks": 0,
-  "reviewer_items": [],
+  "error_checks": 3,
+  "warn_checks": 1,
+  "note_checks": 1,
+  "reviewer_items": [
+   "16a"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
@@ -1294,11 +1296,11 @@
  },
  {
   "id": "tolerance-missing",
-  "statement": "An FR step that grades to N decimals sets a Tolerance — the writer default \"0\" rejects every correctly rounded answer",
+  "statement": "An FR step that grades to N decimals sets its Tolerance explicitly — \"0\" when every route agrees, one unit when a table route differs",
   "enforced": "ERROR",
-  "error_checks": 2,
-  "warn_checks": 1,
-  "note_checks": 0,
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 1,
   "reviewer_items": [
    "16a"
   ],
@@ -1307,12 +1309,12 @@
   ]
  },
  {
-  "id": "tolerance-too-tight",
-  "statement": "Tolerance is never below half the last decimal place — below that, a student who rounds as instructed is marked wrong",
-  "enforced": "ERROR",
-  "error_checks": 1,
+  "id": "tolerance-redundant",
+  "statement": "A Tolerance between 0 and one unit (the retired half-ULP rung) adds nothing, because QB reads the entry at DecimalAccuracy places",
+  "enforced": "NOTE",
+  "error_checks": 0,
   "warn_checks": 0,
-  "note_checks": 0,
+  "note_checks": 1,
   "reviewer_items": [
    "16a"
   ],
@@ -1322,10 +1324,10 @@
  },
  {
   "id": "tolerance-ladder",
-  "statement": "Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else",
+  "statement": "Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 2,
+  "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [
    "16a"

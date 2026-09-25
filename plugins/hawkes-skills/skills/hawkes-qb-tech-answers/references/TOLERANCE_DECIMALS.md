@@ -31,8 +31,8 @@ student, not a suggestion, and it outranks the table above and `recommend_dp()`.
 
 Grading at a different precision than the stem asked for is the worst kind of defect:
 the student follows the instruction exactly and is still marked wrong. Set the
-`Tolerance` to half a ULP **at the stated precision** (`0.005` at 2 dp, `0.00005` at
-4 dp), then re-run the distractor-collision check — dropping precision widens the
+`Tolerance` to `0` when every route agrees at the stated precision (one full unit
+only when a table read-off and technology can differ in the last place), then re-run the distractor-collision check — dropping precision widens the
 band, so a separation that held at 4 dp may fail at 2.
 
 If the stated precision genuinely cannot separate the correct answer from a
@@ -59,9 +59,9 @@ every distractor. In order of how wide you need to go:
 
 | Situation | Tolerance | Why |
 |---|---|---|
-| All nine tools + hand agree exactly (rounds to one value) | **half a ULP** = `0.5 * 10^-dp` (e.g. `0.00005` at 4 dp) | only boundary rounding to absorb; this is the 6.2.28 setting |
+| All nine tools + hand agree exactly (rounds to one value) | **`0`** — the decimal accuracy already absorbs rounding (half a ULP retired 2026-09-25, SKILL.md) | only boundary rounding to absorb; this is the 6.2.28 setting |
 | Table read-off is a legitimate route (binomial/Poisson/normal) | **`0.0001`** at 4 dp | table vs full-precision technology differ by up to 1 ULP |
-| Technologies agree but you display fewer dp than their spread | half a ULP at the chosen dp | rounding only |
+| Technologies agree but you display fewer dp than their spread | `0` at the chosen dp | rounding only |
 | Hand / table lands on a DIFFERENT displayed value | do NOT widen -- use **dual-CA** (below) | a tolerance wide enough to bridge would swallow distractors |
 
 Rule of thumb the engine encodes: if every reachable value rounds to within ~1 ULP,
@@ -94,12 +94,12 @@ correct answers, both `credit: 100`, so either route earns full marks:
   { "value": "23.68", "isCorrect": true, "credit": 100 },
   { "value": "11",    "isCorrect": true, "credit": 100 }
 ],
-"metadata": { "DecimalAccuracy": "2", "Tolerance": "0.005" }
+"metadata": { "DecimalAccuracy": "2", "Tolerance": "0" }
 ```
 
 - Use `frPattern: "multipleAnswers"` (N answers, each its own credit) -- NOT
   `multipleTextBoxes` (that is one answer with several boxes, for a lower/upper pair).
-- The step-level Tolerance still applies to BOTH answers; keep it at half-ULP unless a
+- The step-level Tolerance still applies to BOTH answers; keep it at `0` unless a
   route itself needs the table band. Re-run the collision check with both answers
   present.
 - Add a one-line Solution note: e.g. "Using technology (Welch), df ~= 23.68; by the
@@ -149,9 +149,9 @@ from the file alone:
 
 | Rule id | Level | What it catches |
 |---|---|---|
-| `tolerance-missing` | WARN | `Tolerance` absent, or `"0"` — an exact match with no room for the table-vs-technology last place |
-| `tolerance-too-tight` | ERROR | below half a ULP — a student who rounds as instructed can be marked wrong |
-| `tolerance-ladder` | WARN | neither half a ULP nor one ULP. `0.0005` at 4 dp accepts an answer rounded to 3 |
+| `tolerance-missing` | NOTE | `Tolerance` absent — set it explicitly (`"0"` is the default rung) |
+| `tolerance-redundant` | NOTE | above 0 but below one unit (the retired half-unit rung) — adds nothing; set `"0"` or, if a table route differs, one unit |
+| `tolerance-ladder` | WARN | wider than one unit. `0.0005` at 4 dp accepts an answer rounded to 3 |
 | `tolerance-collision` | ERROR | a distractor sits inside the accepted band, in any iteration |
 | `tolerance-answer-drift` | WARN | a correct answer's own `tolerance` disagrees with the step's |
 | `answer-not-technology` | ERROR | the stored answer is the table value where round-half-up of the full-precision column says otherwise |
@@ -175,7 +175,7 @@ Whether the table read-off and the technology value actually diverge. That needs
 to know what the question computes, and it stays the job of `tech_answers.py`
 and Step 0 of this skill. The consequence is that a tolerance can be *on the
 ladder* and still be the wrong rung — 6.3.TB5 Step 3 needs `0.0001` rather than
-`0.00005` because subtracting two rounded table areas drifts one unit in the
+`0` because subtracting two rounded table areas drifts one unit in the
 fourth decimal in 3 of its 10 iterations, and nothing in the file says so.
 **Compute it; do not infer it from the tolerance that is already there.**
 

@@ -464,9 +464,11 @@ def plan_answer(values: Sequence[float],
         # Store the technology (primary) value if it belongs to this cluster,
         # else the cluster's own representative (its mid displayed value).
         stored = prim_disp if prim_disp in c else c[len(c) // 2]
-        # Tolerance must reach every displayed value in the cluster from `stored`,
-        # and never be below half a ULP (so a boundary rounding is still accepted).
-        need = max(ulp, max(abs(x - stored) for x in c))
+        # Tolerance must reach every displayed value in the cluster from `stored`.
+        # No half-ULP floor (retired 2026-09-25): QB reads the entry at
+        # DecimalAccuracy places, so boundary rounding is already accepted and a
+        # cluster that is one displayed value needs Tolerance 0.
+        need = max(abs(x - stored) for x in c)
         answers.append({"value": stored, "credit": 100,
                         "covers": c, "_need": need})
 
@@ -487,7 +489,7 @@ def plan_answer(values: Sequence[float],
             tol = max(tol, need)
         a["tolerance"] = _fmt(tol)
 
-    step_tol = max((float(a["tolerance"]) for a in answers), default=ulp)
+    step_tol = max((float(a["tolerance"]) for a in answers), default=0.0)
     # Re-verify collisions against the single step-level tolerance Hawkes applies.
     collisions = []
     for a in answers:

@@ -28,9 +28,18 @@ WHAT IT CANNOT DO
     itself prints that grading would reject.
 
 RULE IDS (for RULES.json / the reviewer checklist)
-    tolerance-missing        ERROR  FR step grades with no Tolerance at all
-    tolerance-too-tight      ERROR  below half a ULP -- rejects a correct rounding
-    tolerance-ladder         WARN   neither half-a-ULP nor the 1-ULP table band
+    tolerance-missing        NOTE   FR step grades with no Tolerance at all
+    tolerance-redundant      NOTE   above 0 but below one unit (the retired
+                                    half-ULP rung) -- adds nothing (2026-09-25)
+    tolerance-ladder         WARN   wider than the 1-ULP table band
+
+    THE RULE (2026-09-25, Elite live test on 3.3.RD1-3, author confirmed):
+    Tolerance is "0" when every route rounds to the same displayed value and one
+    full unit when a table read-off and technology can differ in the last place.
+    QB reads the entry at DecimalAccuracy places before comparing, so the old
+    half-ULP rung added nothing. The old too-tight ERROR said the opposite and is
+    retired. The two relaxed findings are NOTES so the hundreds of half-ULP
+    steps already in the bank do not trip the ratchet; fix them when opened.
     tolerance-collision      ERROR  a distractor sits inside the accepted band
     tolerance-answer-drift   WARN   correct answer's own tolerance != the step's
     answer-not-technology    ERROR  stored answer != round-half-up(full precision)
@@ -146,7 +155,7 @@ def _steps_dp_tol(step):
 
 
 # --------------------------------------------------------------------------- check
-def check_tolerance(data, errors, warnings):
+def check_tolerance(data, errors, warnings, notes=None):
     varsets = _var_columns(data)
 
     for si, step in enumerate(data.get("steps", []) or []):
@@ -192,12 +201,13 @@ def check_tolerance(data, errors, warnings):
         tol = _num(tol_raw)
 
         # ---------------------------------------------------- the tolerance value
+        NOTES = notes if notes is not None else warnings
         if tol_raw is None:
-            errors.append(
+            NOTES.append(
                 f"steps[{si}]: FR step grades to {dp} decimal places but no "
-                f"Tolerance is set — the writer default is \"0\", which rejects "
-                f"every answer that is not bit-identical. Set "
-                f'metadata.Tolerance to "{_fmt(half, dp + 1)}" '
+                f"Tolerance is set — set it explicitly: \"0\" when every route "
+                f"rounds to the same value, \"{_fmt(one, dp)}\" when a table "
+                f"read-off and technology can differ in the last place "
                 f"[tolerance-missing]")
             tol = None
         elif tol is None:
@@ -205,27 +215,14 @@ def check_tolerance(data, errors, warnings):
                 f"steps[{si}]: metadata.Tolerance is {tol_raw!r}, which is not a "
                 f"number [tolerance-missing]")
         elif tol == 0:
-            # WARNING, not an error -- and the reason is written down.
-            # TOLERANCE_DECIMALS.md: the comparison is |a - stored| <= Tolerance
-            # "after both are read at DecimalAccuracy places". So Tolerance "0"
-            # with a CORRECT DecimalAccuracy is an exact match at the precision
-            # the student was told to use, which is defensible. What it has no
-            # room for is the table-vs-technology last-place difference: when a
-            # table read-off lands one unit off the technology value, "0"
-            # rejects half the class. 67 steps carry it, 56 of them in BEG3.
-            warnings.append(
-                f"steps[{si}]: metadata.Tolerance is \"0\" at {dp} decimal "
-                f"places — an exact match with no room for the table-vs-"
-                f"technology last-place difference. Fine if only one route "
-                f"reaches this answer; if a student can get here from the "
-                f'table AND from a calculator, set "{_fmt(one, dp)}" '
-                f"[tolerance-missing]")
-        elif tol < half * 0.999999:
-            errors.append(
-                f"steps[{si}]: Tolerance {tol_raw!r} is tighter than half the "
-                f"last decimal place ({_fmt(half, dp + 1)}) — a student who "
-                f"rounds to {dp} decimals exactly as instructed can be marked "
-                f"wrong [tolerance-too-tight]")
+            pass          # the default rung (2026-09-25)
+        elif tol < one * 0.999999:
+            NOTES.append(
+                f"steps[{si}]: Tolerance {tol_raw!r} is between 0 and one decimal "
+                f"place at {dp} dp — the retired half-unit rung. QB already reads "
+                f"the entry at {dp} decimals, so it adds nothing: set \"0\", or "
+                f"\"{_fmt(one, dp)}\" if a table route differs in the last place "
+                f"(Elite, 3.3.RD1, 2026-09-25) [tolerance-redundant]")
         elif tol > one * 1.000001:
             # a tolerance of t accepts anything inside a band 2t wide, which is
             # the rounding interval of round(-log10(2t)) decimal places
@@ -234,15 +231,9 @@ def check_tolerance(data, errors, warnings):
                 f"steps[{si}]: Tolerance {tol_raw!r} is looser than one decimal "
                 f"place at {dp} dp ({_fmt(one, dp)}) — it accepts an answer "
                 f"rounded to about {max(asked, 1)} decimals on a question that "
-                f"asks for {dp}. The ladder is \"{_fmt(half, dp + 1)}\" "
-                f"(table and technology agree) or \"{_fmt(one, dp)}\" (they "
-                f"differ by one unit in the last place) [tolerance-ladder]")
-        elif abs(tol - half) > half * 1e-6 and abs(tol - one) > one * 1e-6:
-            warnings.append(
-                f"steps[{si}]: Tolerance {tol_raw!r} is neither half a decimal "
-                f"place (\"{_fmt(half, dp + 1)}\") nor the one-place "
-                f"table-vs-technology band (\"{_fmt(one, dp)}\") "
-                f"[tolerance-ladder]")
+                f"asks for {dp}. The rule is \"0\" (every route agrees) or "
+                f"\"{_fmt(one, dp)}\" (a table route differs by one unit in the "
+                f"last place) [tolerance-ladder]")
 
         # ------------------------------------------- per-answer drift on a CA
         for a in answers:
@@ -256,8 +247,12 @@ def check_tolerance(data, errors, warnings):
                     f"{tol_raw!r} — QB grades on one of them and a round trip "
                     f"can swap which [tolerance-answer-drift]")
 
-        if tol is None or tol <= 0:
+        if tol is None:
             continue
+        # QB reads the entry at DecimalAccuracy places before comparing, so what
+        # a student can type and have accepted reaches half a unit either side
+        # even at Tolerance 0 (Elite's live test, 2026-09-25).
+        accepted = max(tol, half)
 
         # -------------------------------------------------------- resolve values
         resolved = []
@@ -281,13 +276,13 @@ def check_tolerance(data, errors, warnings):
                         worst, worst_it = gap, r + 1
                 if worst is None:
                     continue
-                if worst <= tol:
+                if worst <= tol + 1e-12:
                     errors.append(
                         f"steps[{si}]: distractor {dlab} is INSIDE the accepted "
                         f"band of the correct answer {clab} in iteration "
                         f"{worst_it} (gap {worst:.6g} <= Tolerance {tol:g}) — a "
                         f"wrong answer scores 100 [tolerance-collision]")
-                elif worst < 2 * tol:
+                elif tol > 0 and worst < 2 * tol:
                     warnings.append(
                         f"steps[{si}]: Tolerance {tol:g} is more than half the "
                         f"distance to distractor {dlab} (gap {worst:.6g} in "
@@ -313,14 +308,14 @@ def check_tolerance(data, errors, warnings):
                         f"[answer-not-technology]")
                     break
             worst = max(abs(f - s) for f, s in zip(tvals, cvals))
-            if worst > tol * 1.000001:
+            if worst > accepted * 1.000001:
                 bad = max(range(len(tvals)),
                           key=lambda i: abs(tvals[i] - cvals[i])) + 1
                 errors.append(
                     f"steps[{si}]: the full-precision value the technology card "
                     f"prints ({tlab} = {tvals[bad - 1]}) is {worst:.3g} from the "
-                    f"stored answer in iteration {bad}, outside Tolerance "
-                    f"{tol:g} — a student who types what the tool showed them is "
+                    f"stored answer in iteration {bad}, outside what QB accepts "
+                    f"({accepted:g}) — a student who types what the tool showed them is "
                     f"marked wrong [full-precision-rejected]")
 
 

@@ -5,12 +5,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 | | count |
 |---|---|
 | tracked rules | 100 |
-| **not enforced at all** (manual review only) | **24** |
+| **not enforced at all** (manual review only) | **22** |
 | enforced as a WARNING only (never blocks) | 41 |
-| ADVISORY only — a NOTE, deliberately not enforced | 3 |
+| ADVISORY only — a NOTE, deliberately not enforced | 6 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 49 |
-| validator checks total | 73 ERROR / 123 WARN |
+| not on the reviewer checklist | 48 |
+| validator checks total | 71 ERROR / 120 WARN |
 | reviewer checklist items | 110 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -39,9 +39,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **review-note-find-by-content** — A review note's lesson number can be wrong -- three notes filed under 2.2 belonged to 2.4. Find the question by a phrase the note quotes before editing anything  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **ee-static-footer-not-in-variable** — The 'You may want to check your work and try again.' footer is static text in the answer's Error Explanation; a variable cell holds only the 'Remember that' sentence  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
-  reviewer: **not checked**
 - **ee-no-pointing-at-other-option** — An Error Explanation says why the chosen option falls short without naming or comparing it to another answer choice  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -49,9 +46,6 @@ A rule is only real if something fails when it is broken. This table is the answ
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **solution-references-previous-part** — A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
-  reviewer: **not checked**
-- **gee-list-numbered-capitalized** — A General Error Explanation list is numbered (<ol>), each point capitalized, under the house opener 'You may have made a mistake in one of the following:'. CORRECTED 2026-09-18: this entry used to quote 'It appears you made a mistake in one or more of the following areas:' -- the exact phrase ee-gee-wording bans at ERROR level and the review rubric has listed as out of standard since 2026-08-12. One rule prescribed what another blocked, which is failure mode (1) in this file's header, inside this file  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **single-value-variable** — A variable holding a single value is typed into the Expression Builder instead; the variable is deleted. SCOPED 2026-09-18: NOT a column whose cells hold a whole baked TABLE. 3.3.TB6's two constant columns carry the data table itself, and typing them in moved 52 hand-written <math> cells out of the variable channel into six authored fields, where table-cell-expression fails them  
@@ -127,7 +121,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **negative-braces** — A negative number is one braced token, {-1.45}  (5 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (4 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
-- **tolerance-ladder** — Tolerance is half a ULP (table and technology agree) or one ULP (they differ in the last place) — nothing else  (2 warn checks)
+- **tolerance-ladder** — Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider  (1 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
 - **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (2 warn checks)
 - **eqalign-variable-once** — Inside an \eqalign the left-hand side is written on the FIRST line only; later lines start at the relation. Repeating 'P=' reads as two assertions rather than one derivation. The chain ends ON the result, with \approx whenever ANY iteration does not divide evenly -- and the sentence that used to restate the result then goes  (1 warn checks)
@@ -142,10 +136,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
 | `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
-| `ee-static-footer-not-in-variable` | NONE | 0/0 | — | 1 |
 | `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
-| `gee-list-numbered-capitalized` | NONE | 0/0 | — | 1 |
 | `hawkes-availability-note` | NONE | 0/0 | — | 1 |
 | `hint-question-specific-solution-follows` | NONE | 0/0 | — | 1 |
 | `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
@@ -193,7 +185,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `source-small` | WARN | 0/2 | — | 3 |
 | `subscript-label-size` | WARN | 0/1 | 19f | 1 |
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
-| `tolerance-ladder` | WARN | 0/2 | 16a | 1 |
+| `tolerance-ladder` | WARN | 0/1 | 16a | 1 |
 | `tutor-header-comma` | WARN | 0/1 | 19a | 1 |
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
@@ -205,12 +197,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
-| `decimal-accuracy` | ERROR | 4/2 | — | 8 |
+| `decimal-accuracy` | ERROR | 3/1 | 16a | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
+| `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `expr-refs-variable-only` | ERROR | 5/5 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expression-builder` | ERROR | 6/13 | 18a, 18, 12c, 14, 14a | 7 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
+| `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
 | `html-in-expression` | ERROR | 1/0 | — | 1 |
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
@@ -230,8 +224,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `textbox-size` | ERROR | 3/0 | 12 | 4 |
 | `thousands-separator` | NOTE | 0/0 | 19g | 1 |
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
-| `tolerance-missing` | ERROR | 2/1 | 16a | 1 |
-| `tolerance-too-tight` | ERROR | 1/0 | 16a | 1 |
+| `tolerance-missing` | ERROR | 1/0 | 16a | 1 |
+| `tolerance-redundant` | NOTE | 0/0 | 16a | 1 |
 | `tutor-header-divider` | ERROR | 3/2 | 9, 19b | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |

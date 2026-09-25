@@ -83,7 +83,6 @@
  "tolerance-collision": "ERROR",
  "tolerance-ladder": "WARN",
  "tolerance-missing": "ERROR",
- "tolerance-too-tight": "ERROR",
  "tutor-header-comma": "WARN",
  "tutor-header-complete": "WARN",
  "tutor-header-divider": "ERROR",
@@ -94,5 +93,6 @@
  "units-form": "WARN",
  "var-in-answer-text": "WARN",
  "var-tag": "ERROR",
- "ztable-caption-structure": "WARN"
+ "ztable-caption-structure": "WARN",
+ "tolerance-redundant": "NOTE"
 }

@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from tolerance_check import check_tolerance
 except ImportError:                                    # pragma: no cover
-    def check_tolerance(data, errors, warnings):       # noqa: ARG001
+    def check_tolerance(data, errors, warnings, notes=None):       # noqa: ARG001
         warnings.append("tolerance_check.py not found — tolerance, distractor "
                         "collision and full-precision checks were SKIPPED")
 
@@ -4420,56 +4420,47 @@ def check_thousands_separator(q, notes):
 
 
 def check_lesson22_review(q, notes):
-    """Four findings from the 2.1/2.2 Elite rounds of 2026-09-24/25.
+    """Findings from the 2.1/2.2 Elite rounds of 2026-09-24/25.
 
     All NOTES, not warnings: each is live in dozens of shipped BEG4 files
     (closer 73, list lead-in 72, comma under 10,000 31, GEE bullets 23), and a
     warning would trip the ratchet on every one of them the next time it is
-    touched. Fix them when the file is open for its own review.
-
-      * "Therefore, the answer is" -> "Therefore, the correct answer is"
-        (2.1.RD1/RD2/TB25, 2.4.TB21);
-      * a count under 10,000 carries no comma: 1640, not 1,640 (2.2.RD2);
-      * text never runs straight into <ol>/<ul>: <br />&nbsp; between (2.2.TB5);
-      * a GEE's points are <ol>, never <ul> (2.1.RD2);
-      * the static EE closer is never inside a variable column (2.2.TB1-2).
+    touched. Fix them when the file is open for its own review. Each message is
+    a literal NOTES.append so rule_registry.py can bind it to its rule.
     """
     CLOSER = "You may want to check your work and try again."
-    seen = set()
-    def note(key, msg):
-        if key not in seen:
-            seen.add(key)
-            notes.append(msg)
+    done = set()
     for label, text in _iter_text_fields(q):
         if not isinstance(text, str):
             continue
-        if "Therefore, the answer is" in text:
-            note(("closer", label),
-                 f"{label}: 'Therefore, the answer is' — the house closer is "
-                 f"'Therefore, the correct answer is \"…\"' (Elite, 2026-09-24)")
+        if "Therefore, the answer is" in text and "closer" not in done:
+            done.add("closer")
+            NOTES.append(f"{label}: 'Therefore, the answer is' — the house closer "
+                         f"is 'Therefore, the correct answer is' (Elite, 2026-09-24)")
         plain = re.sub(r"<[^>]+>", " ", text)
         m = re.search(r"(?<![\d,.])\d,\d{3}(?![\d,])", plain)
-        if m:
-            note(("comma", label),
-                 f"{label}: '{m.group(0)}' — a number under 10,000 takes no comma "
-                 f"separator (Elite, 2.2.RD2, 2026-09-25)")
+        if m and "comma" not in done:
+            done.add("comma")
+            NOTES.append(f"{label}: '{m.group(0)}' — a number under 10,000 takes no "
+                         f"comma separator (Elite, 2.2.RD2, 2026-09-25)")
         # A list inside a screen-reader-only description has no visual gap.
         visible = re.sub(r'<(div|span)[^>]*class="sr-only"[^>]*>.*?</\1>', "",
                          text, flags=re.S)
         for lm in re.finditer(r"(.{0,30})<(?:ol|ul)\b", visible, re.S):
             pre = lm.group(1).rstrip()
-            if pre and not pre.endswith("&nbsp;") and not pre.endswith(">"):
-                note(("lead", label),
-                     f"{label}: text runs straight into a list ('…{pre[-25:]}') — "
-                     f"put <br />&nbsp; between the lead-in and the list "
-                     f"(Elite, 2.2.TB5, 2026-09-25)")
+            if pre and not pre.endswith("&nbsp;") and not pre.endswith(">") \
+                    and ("lead", label) not in done:
+                done.add(("lead", label))
+                NOTES.append(f"{label}: text runs straight into a list — put "
+                             f"<br />&nbsp; between the lead-in and the list "
+                             f"(Elite, 2.2.TB5, 2026-09-25)")
                 break
     for si, st in enumerate(q.get("steps", []) or []):
         gee = (st or {}).get("explainError") or ""
         if isinstance(gee, str) and re.search(r"<ul\b", gee):
-            note(("gee", si), f"steps[{si}].explainError: the general error "
-                 f"explanation lists its points with <ul> bullets — number them "
-                 f"with <ol> (Elite, 2.1.RD2, 2026-09-24)")
+            NOTES.append(f"steps[{si}].explainError: a general error explanation "
+                         f"lists its points as numbered points (`<ol>`), never "
+                         f"<ul> bullets (Elite, 2.1.RD2, 2026-09-24)")
     for vi, v in enumerate(q.get("variables", []) or []):
         rows = (v or {}).get("set") or []
         if not rows:
@@ -4478,12 +4469,10 @@ def check_lesson22_review(q, notes):
             if isinstance(cell, str) and cell.rstrip().endswith(CLOSER) and all(
                     ci < len(r) and isinstance(r[ci], str)
                     and r[ci].rstrip().endswith(CLOSER) for r in rows):
-                note(("static", vi, ci),
-                     f"variables[{vi}] column {chr(65 + ci) if ci < 26 else ci}: "
-                     f"every row ends with the static closer '{CLOSER}' — static "
-                     f"text is never a variable; write it into the option's "
-                     f"explainError after the reference (Elite, 2.2.TB1-2, "
-                     f"2026-09-25)")
+                NOTES.append(f"variables[{vi}] column {ci}: every row ends with the "
+                             f"static closer — it belongs in the option's "
+                             f"explainError, never inside a variable cell "
+                             f"(Elite, 2.2.TB1-2, 2026-09-25)")
 
 
 # Pairs a reader says as a word rather than as letters.  Deliberately tiny:
@@ -4609,7 +4598,7 @@ def main():
     check_textbox_size(data, errors)
     check_answer_order_lock(data, errors, warnings, NOTES)
     check_decimal_accuracy(data, errors)
-    check_tolerance(data, errors, warnings)
+    check_tolerance(data, errors, warnings, NOTES)
     check_written_but_unenforced(data, warnings)
     check_prose_mathml(data, warnings)
     check_table_cell_expressions(data, errors)

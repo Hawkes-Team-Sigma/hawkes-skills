@@ -23,10 +23,10 @@ Order of operations for a calculation step:
 
 | The routes to this answer | Tolerance |
 |---|---|
-| All routes agree at `dp` | **half a unit** — `0.5 x 10^-dp` |
+| All routes agree at `dp` | **`0`** — the decimal accuracy does the rounding (half a unit retired 2026-09-25, see SKILL.md) |
 | A printed-table read-off is one of the routes | **one full unit** — `10^-dp` |
 | Arithmetic only on values given in the stem | **`0`** — the precision does the work |
-| Routes land on genuinely different numbers | **half a unit**, and **one accepted answer per route**, each at credit 100 |
+| Routes land on genuinely different numbers | **`0`**, and **one accepted answer per route**, each at credit 100 |
 
 Never widen past half the distance to the nearest distractor, in any iteration. When that
 is impossible the question changes, not the band.

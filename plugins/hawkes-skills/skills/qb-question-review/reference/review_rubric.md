@@ -1329,13 +1329,14 @@ Group D — Delivery
      somewhere in the Header. Also flags a setup that appends the ask (it
      belongs in the opening paraphrase, once) and one that truncates the
      scenario, which the student cannot recover on the tutor screen.
-- 16a **Tolerance is on the ladder: half a decimal place when the table and the
-     technology agree, one decimal place when they differ in the last place —
-     nothing else.** *(auto: `tolerance_check.py`, ids `tolerance-ladder`,
-     `tolerance-too-tight`, `tolerance-missing`)* At 4 dp that is `0.00005` or
-     `0.0001`; `0.0005` accepts an answer rounded to 3 decimals on a question
-     that asked for 4, which is how BEG 4e 6.3.TB5 reached review. Tighter than
-     half a place marks a student wrong for rounding as instructed.
+- 16a **Tolerance is `0` when every route rounds to the same value, and one full
+     decimal place when a table read-off and technology can differ in the last
+     place — nothing else.** *(auto: `tolerance_check.py`, ids `tolerance-ladder`,
+     `tolerance-redundant`, `tolerance-missing`)* At 4 dp that is `0` or `0.0001`.
+     The half-place rung (`0.00005`) is retired (Elite live test, 2026-09-25): QB
+     already reads the entry at the stated decimal places, so it adds nothing.
+     `0.0005` at 4 dp accepts an answer rounded to 3 decimals, which is how
+     BEG 4e 6.3.TB5 reached review.
      **Which rung is not derivable from the file** — compute the table and the
      technology values (`hawkes-qb-tech-answers`) rather than trusting the
      tolerance already there.

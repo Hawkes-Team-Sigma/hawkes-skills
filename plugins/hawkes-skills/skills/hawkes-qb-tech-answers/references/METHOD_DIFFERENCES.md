@@ -4,8 +4,8 @@ Most of the 55 functions agree to full float precision across all nine tools -- 
 only "difference" is notation. This file lists the operations where the tools use
 genuinely different **methods / definitions**, so the same inputs give different
 answers. These are the ones that need a widened tolerance or a dual correct answer.
-Everything not listed here can use a single technology answer with the half-ULP
-tolerance (see `TOLERANCE_DECIMALS.md`).
+Everything not listed here can use a single technology answer with Tolerance
+`0` (see `TOLERANCE_DECIMALS.md`).
 
 Always confirm with `scripts/tech_answers.py` on the actual inputs -- the split can be
 zero on some data and large on others.
@@ -93,5 +93,5 @@ an item mixes simple and multiple regression.
 Counting (14-16), hypergeometric (23), inverse-normal (25), inverse-t (26),
 chi-square cdf/critical (39-41), and the normal/t/chi-square lookups all agree across
 TI/Excel/Desmos/R to full precision -- notation only. Use one technology answer with
-the half-ULP tolerance; the only widening needed is the table band (#3) when a table
+Tolerance `0`; the only widening needed is the table band (#3) when a table
 read-off is a legitimate route.

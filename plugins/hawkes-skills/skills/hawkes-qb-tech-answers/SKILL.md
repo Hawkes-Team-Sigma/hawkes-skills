@@ -78,8 +78,10 @@ For EVERY question whose answer is produced by one of the 55 functions:
 
 Reference question for the value-filled 9-tool layout: **BEG 4e 6.2.28**
 (`BEG_4e_6.2.28_RD_table_tech_tabs.json`) -- it stores the technology answer with
-`DecimalAccuracy: "4"`, `Tolerance: "0.00005"`. This skill produces those numbers
-from the actual computation instead of by hand.
+`DecimalAccuracy: "4"`, `Tolerance: "0.00005"`. That half-unit tolerance is now
+retired (see "The tolerance rule" below); the question is due a `"0"` when it is
+next opened. This skill produces those numbers from the actual computation
+instead of by hand.
 
 ## Step 0 -- name the quantity and take its precision
 
@@ -174,7 +176,8 @@ It rounds every value to `dp`, then groups the displayed values:
   answer (store the technology value), Tolerance widened to reach the table value
   (typically `0.0001`). This is the documented table-vs-technology band.
 - **Exactly equal after rounding** (e.g. a pure normal area) -> **one** answer,
-  Tolerance = half a ULP (`0.00005` at 4 dp -- the 6.2.28 setting).
+  Tolerance **`0`**. The decimal accuracy already absorbs the student's rounding
+  (see "The tolerance rule" below).
 - **Farther apart** (Q1 = 15 vs 16; Welch df 23.68 vs conservative 11) -> **one
   100% answer per cluster** = dual (or triple) CA.
 
@@ -199,7 +202,7 @@ iterations at once.
     { "value": "23.68", "isCorrect": true,  "credit": 100 },
     { "value": "11",    "isCorrect": true,  "credit": 100 }
   ],
-  "metadata": { "DecimalAccuracy": "2", "Tolerance": "0.005" }
+  "metadata": { "DecimalAccuracy": "2", "Tolerance": "0" }
   ```
   Add a one-line Solution note that both the technology (Welch) and by-hand
   (conservative) values are accepted.
@@ -207,7 +210,34 @@ iterations at once.
   iterations' values into `plan`), and use ONE step-level Tolerance that clears the
   collision check for every row. If one iteration collides, fix or drop that row.
 
-## Tolerance ZERO is legitimate on a single-route answer (Elite, 2026-09-10)
+## The tolerance rule (Elite, 3.3.RD1/RD2/RD3, 2026-09-25; author confirmed)
+
+**Two settings only:**
+
+| every route to the answer | Tolerance |
+|---|---|
+| rounds to the SAME displayed value (one route, or several that agree) | **`0`** |
+| can land one unit apart in the last place (table read-off vs technology) | **one full unit**, `10^-dp` (`0.0001` at 4 dp) |
+| lands on genuinely different values | one 100% answer per route (dual-CA), Tolerance `0` |
+
+**Why the half unit is gone.** Elite tested it live in QB: with `DecimalAccuracy`
+`2` and no tolerance, an answer of 2.69 already accepts entries from about 2.685
+to 2.694, because QB reads the entry at the stated decimal places before
+comparing. A half-unit tolerance (`0.005` at 2 dp, `0.00005` at 4 dp) therefore
+adds nothing. The legacy BEG3 bank agrees: of about 350 scraped free-response
+answers carrying settings, the SME authors used the half unit on exactly one;
+they used `0` on about 80 single-route answers and one full unit or wider on the
+rest. **This supersedes** the half-unit rung of the old ladder everywhere in this
+skill, `references/TOLERANCE_DECIMALS.md`, `references/QUANTITY_DEFAULTS.md`,
+`references/METHOD_DIFFERENCES.md`, the review rubric and the checker, and the
+author's earlier ruling that "half a unit stays."
+
+Still true: never widen past half the distance to the nearest distractor, in any
+iteration. The live test did NOT show whether a tolerance on top of the decimal
+accuracy widens the accepted range (for example whether `0.005` would let 2.70
+through for 2.69). That is one more reason to leave it at `0`.
+
+### Earlier history: Tolerance ZERO on a single-route answer (Elite, 2026-09-10)
 
 `tolerance_check.py` treats a missing tolerance as `tolerance-missing` and the
 half-a-ULP value as the floor — at 1 dp that floor is exactly **0.05**. That ladder
@@ -228,7 +258,7 @@ So the shape of the rule:
 
 | the answer can be reached by | tolerance |
 |---|---|
-| a table read-off AND technology | the ladder — half a ULP, or the 1-ULP table band |
+| a table read-off AND technology | one full unit — the 1-ULP table band (the half-ULP rung is retired, see above) |
 | **arithmetic only, one route** | **`0` is correct**; `decimalAccuracy` is doing the work |
 
 `validate_format_b.py` still emits `tolerance-missing` as a WARN on the zero case,
