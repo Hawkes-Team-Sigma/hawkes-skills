@@ -6,11 +6,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|
 | tracked rules | 100 |
 | **not enforced at all** (manual review only) | **22** |
-| enforced as a WARNING only (never blocks) | 41 |
-| ADVISORY only — a NOTE, deliberately not enforced | 6 |
+| enforced as a WARNING only (never blocks) | 40 |
+| ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 48 |
-| validator checks total | 71 ERROR / 120 WARN |
+| validator checks total | 71 ERROR / 118 WARN |
 | reviewer checklist items | 110 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -109,7 +109,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **list-break-spacing** — A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\n<br />\n', with newlines) legitimately follows a list and is not this defect  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (16 warn checks)
 - **no-math-in-table-cell** — NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way  (3 warn checks)
-- **answer-choice-count** — One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration  (2 warn checks)
 - **dotted-function-name-twin** — A DOTTED function name (POISSON.DIST, CDF.POISSON, .cdf) is spoken 'period' by SRE in every MathML form — the Builder cannot fix it. The NAME leaves the Builder as plain text with an aria-hidden + sr-only twin ('POISSON dot DIST'); the ARGUMENTS stay in the Builder so no per-iteration value lands in the twin. Reference: Chapter 6 BEG_4e_6_3_TB5.json. Distinct from a RUN-TOGETHER name (poissoncdf), which IS fixed in the Builder by splitting into adjacent <mi> tokens. EXTENDED 2026-09-23 (Elite, 3.3.TB8): the TAIL inside the twin is spelled out letter by letter -- 'PERCENTRANK dot I N C', not 'dot INC', which is read as the word "ink". NOT A SWEEP: Elite asked for the OPPOSITE on POISSON.DIST and PDF.POISSON in 5.3 (2026-08-17) -- 'Poisson dot Dist'. Spelled: .INC/.EXC (3.3). Spoken as a word: .DIST/.POISSON (5.3). The line between them is unsettled -- 'INC' said whole is the different word 'ink', 'Dist' survives being said -- so follow the nearer precedent per name and say which one in the review note. A one-letter tail (.S .P) needs nothing. say_dotted() emits the un-spaced form either way  (1 warn checks)
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **shading-clause-once** — A figure description states what is shaded exactly ONCE -- never an opening clause plus a closing repeat  (1 warn checks)
@@ -155,7 +154,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `abbrev-minorm` | WARN | 0/1 | 19e | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
-| `answer-choice-count` | WARN | 0/2 | — | 1 |
 | `ask-repeated` | WARN | 0/2 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
@@ -193,6 +191,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `units-form` | WARN | 0/4 | 7, 14c | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
+| `answer-choice-count` | NOTE | 0/0 | — | 1 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |

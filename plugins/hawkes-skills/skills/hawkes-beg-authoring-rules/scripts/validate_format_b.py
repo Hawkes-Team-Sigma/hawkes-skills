@@ -2165,15 +2165,20 @@ def check_answer_choice_count(q, warnings):
         kind = (step.get("answerType") or "").lower()
         is_mc = "multiple" in kind or "choice" in kind
         is_fr = not is_mc and ("free" in kind or "response" in kind)
+        # NOTE, not WARN (2026-09-25): the author ruled on 2026-09-21 that a
+        # distractor must carry a real misconception and that, when none is
+        # available, the option is DROPPED rather than invented, "even though
+        # house practice is three". That later ruling overrules the blanket
+        # three-distractor warning of 2026-09-03; the count is now advice.
         if is_mc and wrong < 3:
-            warnings.append(
+            NOTES.append(
                 "steps[%d]: %d incorrect answer choice(s) — house practice is one "
                 "correct and THREE incorrect (571 of 639 MC steps in the bank). "
-                "Add distractors for real misconceptions, and re-check that none "
+                "Add one only for a REAL misconception, never invent one (author, 2026-09-21), and re-check that none "
                 "lands inside the correct answer's accepted band."
                 % (si, wrong))
         elif is_fr and 0 < wrong < 3:
-            warnings.append(
+            NOTES.append(
                 "steps[%d]: %d anticipated wrong answer(s) on a free-response step "
                 "— house practice is THREE. A free-response step may carry none at "
                 "all (34 in the bank do), but one that catches some misconceptions "
@@ -2495,6 +2500,13 @@ def check_house_conventions(data, errors, warnings):
                     continue
                 if not text[:dm.start()].strip():
                     continue            # opens the field; nothing to space from
+                # attached-panel-no-spacer (Elite, 3.3.TB8): a panel drawn with
+                # a border-top AGAINST the widget above it (only a <style> block
+                # or whitespace between) takes no spacer.
+                if re.search(r'border-top\s*:', tag, re.I) and re.search(
+                        r'</div\s*>\s*(?:<style\b.*?</style>\s*)?\Z',
+                        text[:dm.start()], re.S | re.I):
+                    continue
                 divs += 1
             lead = len(DIV_LEAD_OK.findall(text))
             if lead < divs:

@@ -2,7 +2,7 @@
  "abbrev-minorm": "WARN",
  "abbrev-unit-built": "WARN",
  "acronym-spoken-letters": "WARN",
- "answer-choice-count": "WARN",
+ "answer-choice-count": "NOTE",
  "answer-not-technology": "ERROR",
  "answer-order-lock": "ERROR",
  "aria-label-retired": "ERROR",

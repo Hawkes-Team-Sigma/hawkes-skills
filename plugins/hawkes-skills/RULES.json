@@ -907,10 +907,10 @@
  {
   "id": "answer-choice-count",
   "statement": "One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration",
-  "enforced": "WARN",
+  "enforced": "NOTE",
   "error_checks": 0,
-  "warn_checks": 2,
-  "note_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 2,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"

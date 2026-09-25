@@ -1623,9 +1623,10 @@ random variable? Why or why not?"). Mirrors hawkes-beg-authoring-rules §
   distribution" on a question whose objective was to critique a binomial
   approximation. The *condition* that determines the model is a given and stays;
   the model's name goes.
-- **Distractor count (flag).** House practice is one correct and three incorrect.
-  Flag an MC step with fewer than three, and an FR step that carries some
-  anticipated wrong answers but fewer than three (none at all is fine). Each
+- **Distractor count (advice, not a flag).** House practice is one correct and
+  three incorrect, but a distractor must carry a REAL misconception: when none is
+  available the option is dropped, never invented (author, 2026-09-21, which
+  overrules the flag this item used to be). Note a short count; do not fail it. Each
   needs its own EE, and each value must clear the FR Tolerance against the
   correct answer and the other distractors in every iteration.
 
