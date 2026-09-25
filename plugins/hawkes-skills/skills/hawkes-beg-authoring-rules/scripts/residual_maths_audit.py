@@ -68,6 +68,16 @@ def strip(t):
     #   * the div must carry an id (that is what aria-describedby binds to);
     #   * it must FOLLOW an <svg> or <img>, so a bare sr-only div is unaffected.
     # Runs BEFORE the <svg> strip below, which would eat the anchor.
+    # A technology card's command spelled glyph by glyph: an aria-hidden
+    # operator or bracket with its spoken sr-only twin right after it
+    # ("=" / "equals", "/" / "divided by"). The spoken half carries it; the
+    # glyph is the calculator's own keystroke, not unbuilt maths (3.1.CQ7,
+    # 2026-09-25, rebuilt to the 3.1.CQ6 card shape).
+    # Widened to any digit-free visible half ("X = [ … ]" / "X equals the list
+    # of scores"): with no digit in it, the only thing it can carry is an
+    # operator the twin already speaks.
+    t=re.sub(r'<span[^>]*aria-hidden="true"[^>]*>[^<\d]*</span>\s*'
+             r'(?=<span[^>]*class="[^"]*\bsr-only\b)',' ',t,flags=re.I)
     t=_drop_figure_descriptions(t)
     t=re.sub(r'<svg\b.*?</svg>',' ',t,flags=re.S|re.I)          # §7: tick labels exempt
     t=re.sub(r'<math\b.*?</math>',' ',t,flags=re.S|re.I)
@@ -83,6 +93,7 @@ def strip(t):
 EXEMPT=re.compile(r"""
    \b\d+(?:st|nd|rd|th)\b            # ordinals: the documented Builder exception
  | \bTI-\d+\b | \bTI-\d+\s*Plus\b
+ | \b\d:\d-Var\s+Stats\b | \b\d-Var\s+Stats\b | \bL\d\b   # TI menu item and list names
  | \b(?:Step|Row|Column|Chapter|Lesson|Part|Table|Figure)\s+\d+\b
  | \bValue\s+\d+\b(?=\s+EXPR)   # a dialog's own NUMBERED FIELD LABEL, and only
                                   # when the field's contents follow it as a built
