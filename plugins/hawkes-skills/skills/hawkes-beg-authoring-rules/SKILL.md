@@ -2539,6 +2539,9 @@ find).
     meaning two different things, which is worse than the finding it fixes.
     Leave those alone; the description already names the cut-off. 40 figures.
   - **An axis that already names its quantity** — 6.1.RD2's *"SAT score"*,
+    3.2.CQ8's *"Birth weight (grams)"* (added 2026-09-25 after Elite flagged
+    *"No horizontal label for the SVG"*: that curve had tick values and nothing
+    naming the axis; a worded title below the tick row answered it),
     6.5.CQ2's *"x = number of defective items"*. A named quantity beats a bare
     `x`. Judge by **position**, not by text: a title sits BELOW the tick row.
     Testing on content alone wrongly caught 6.4.CQ6's *"current"*, which labels
@@ -3017,6 +3020,16 @@ Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
   steps in the same order, so the student sees the Hint lead to the answer. A
   per-iteration detail the Hint needs (a column name, a course) goes in its own
   variable column.
+  **The Solution DERIVES what the Hint asks for; it never starts from the answer
+  and checks it** (Elite, 3.2.CQ8, 2026-09-25). The Hint said *"find how many
+  standard deviations the interval covers on each side of the mean"*; the
+  Solution assumed *2 standard deviations* and verified 3400 − 2(500) = 2400.
+  Rewritten in the book's worked-example form: for each endpoint,
+  *Distance from Mean = x − μ*, then *Deviations from Mean = Distance ÷ Standard
+  Deviation*, then the empirical-rule percentage. The book abbreviates the
+  second label *"Dev. from Mean"*; the QB spells it out so a screen reader does
+  not read "Dev." as a word. This sharpens the bullet above; nothing it
+  replaces.
 - **A Solution that uses a value from an earlier part says so** —
   *"From Part 1, we know that today's sales total $2847."* (2.4.TB21). This
   is the multi-step twin of "Solution must mirror the Step-By-Step".
