@@ -3626,6 +3626,21 @@ def check_cross_field(data, errors, warnings):
                                 f"'You may also use technology' sentence with "
                                 f'target="_blank" rel="noopener".')
 
+    # A variable whose every cell is a plain word ("increases" / "decreases")
+    # is prose, not Expression Builder content: bolding the key word of a
+    # conclusion is ordinary emphasis (4.3.CQ2, 2026-09-25).
+    def _word_only_var(ref, _vs={v.get("name"): v for v in (data.get("variables") or [])}):
+        _pm = re.fullmatch(r"@Variable\.(\w+)\[([A-Z]+)\]", ref.strip())
+        if not _pm or _pm.group(1) not in _vs:
+            return False
+        _ci = 0
+        for _ch in _pm.group(2):
+            _ci = _ci * 26 + ord(_ch) - 64
+        _ci -= 1
+        _cells = [r[_ci] for r in (_vs[_pm.group(1)].get("set") or []) if _ci < len(r)]
+        return bool(_cells) and all(isinstance(c, str) and re.fullmatch(r"[A-Za-z][A-Za-z '\-]*", c.strip())
+                                    for c in _cells)
+
     # -- bold on mathematical content ---------------------------------------
     # Review rubric §11f: strip bold from Expression Builder content, which is
     # already visually emphasised; KEEP it on control names and keystrokes
@@ -3636,6 +3651,8 @@ def check_cross_field(data, errors, warnings):
     # checking for it: the rule lived in the rubric only.
     for label, text in _iter_text_fields(data):
         m = BOLD_MATH.search(text)
+        if m and _word_only_var(_strip_tags(m.group(2))):
+            m = None
         if m:
             inner = re.sub(r'\s+', ' ', _strip_tags(m.group(2)))[:44]
             warnings.append(f"{label}: bold wraps Expression Builder content "
@@ -3785,6 +3802,8 @@ def check_cross_field(data, errors, warnings):
     # -- bold on maths / 'Step N' / Source in <small> ------------------------
     for label, text in _iter_text_fields(data):
         for m in re.finditer(r'<(b|strong)>\s*(@Expression\[\d+\]|@Variable\.\w+\[\w+\])\s*</\1>', text):
+            if _word_only_var(m.group(2)):
+                continue
             warnings.append(f"{label}: bold on Expression Builder content "
                             f"({m.group(2)}) — it is already emphasised. Keep bold "
                             f"for keystrokes and control names only.")
