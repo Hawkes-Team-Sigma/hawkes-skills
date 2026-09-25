@@ -194,13 +194,13 @@ iterations at once.
 - Store the **technology full-precision value, rounded HALF-UP** to DecimalAccuracy,
   as the correct answer's `value`. Not the table value. (`round_half_up` in the
   engine; Python's default banker's rounding is wrong for the displayed answer.)
-- **Dual-CA:** two `answers` entries, both `isCorrect: true`, `credit: 100`, under
+- **Dual-CA:** two `answers` entries, both `credit: 100`, but **only the first `isCorrect: true`** (Elite, 3.3.TB5,7,9, 2026-09-25: *"we mark only one answer as 'Show as Correct Answer'. For alternate answers, we select 'Credit as 100'"* — `isCorrect` drives Show as Correct Answer; the alternate is still accepted at full credit and is not displayed). Supersedes the earlier "both `isCorrect: true`". Under
   `frPattern: "multipleAnswers"`. Example shape (matches 6.2.28):
   ```json
   "frPattern": "multipleAnswers",
   "answers": [
     { "value": "23.68", "isCorrect": true,  "credit": 100 },
-    { "value": "11",    "isCorrect": true,  "credit": 100 }
+    { "value": "11",    "isCorrect": false, "credit": 100 }
   ],
   "metadata": { "DecimalAccuracy": "2", "Tolerance": "0" }
   ```

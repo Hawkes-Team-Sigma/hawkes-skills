@@ -3042,6 +3042,20 @@ Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
   (Elite, 3.2.CQ5): once both values are computed, write `33.33% > 3.75%` as one
   expression, larger value first, before the sentence that names the winner.
   Per-iteration order needs its own larger/smaller columns.
+- **One answer shows as correct; alternates take credit 100 without it**
+  (Elite, 3.3.TB5,7,9, 2026-09-25). On a step that accepts several values
+  (locator, PERCENTILE.EXC, PERCENTILE.INC), only the book-method answer has
+  `isCorrect: true`; every alternate is `isCorrect: false, credit: 100`. See
+  `hawkes-qb-tech-answers` Dual-CA, which said "both true" until this ruling.
+- **A technology command that carries a per-iteration value is ONE built
+  expression, never HTML with only the value built** (Elite, 3.3.TB5,7,9 and
+  TB6, 2026-09-25: *"only 0.40 is formatted as math, which does not look
+  visually consistent"*). Build `=\text{PERCENTILE}\text{.}\minorm{INC}\left(\text{A2:A101},\variable[var][N]\right)`;
+  the `\minorm{INC}` half is read *"upper I upper N upper C"*, not *"ink"*
+  (measured, MathSpeak). This is `tech-command-twin-when-static`'s other half: a
+  command with no variable stays `<code>` plus a twin.
+- **After a Technology Instructions panel, one `<br />` before the next text**
+  (Elite, 3.3.TB8, 2026-09-25) — not none (`</div></div>Therefore`), not two.
 - **The Hint is specific to the question, and the Solution follows the Hint.**
   A Hint that restates the general concept (the GEE's job) was flagged on
   2.2.TB5, TB7 and 2.4.TB19. Turn the concept into steps for THIS question —

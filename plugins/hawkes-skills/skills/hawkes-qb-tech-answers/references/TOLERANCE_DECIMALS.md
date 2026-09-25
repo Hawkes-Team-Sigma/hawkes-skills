@@ -92,7 +92,7 @@ correct answers, both `credit: 100`, so either route earns full marks:
 "frPattern": "multipleAnswers",
 "answers": [
   { "value": "23.68", "isCorrect": true, "credit": 100 },
-  { "value": "11",    "isCorrect": true, "credit": 100 }
+  { "value": "11",    "isCorrect": false, "credit": 100 }
 ],
 "metadata": { "DecimalAccuracy": "2", "Tolerance": "0" }
 ```
