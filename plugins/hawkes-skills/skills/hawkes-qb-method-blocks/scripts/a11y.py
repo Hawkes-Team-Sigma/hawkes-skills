@@ -80,6 +80,11 @@ ENTITIES = [
 # Longest first: the replace is ordered, so NORM.S.DIST is consumed before any
 # shorter key could bite into it.
 DOTTED_FN = [
+    # Elite, 3.2.RD1, 2026-09-25: "stdev is not being read properly. It should
+    # be read as either 'standard deviation' or 'S T dev'." Same spoken form as
+    # Desmos stdev / stdevp (SKILL.md, run-together names).
+    ("STDEV.S",     "S T dev dot S"),
+    ("STDEV.P",     "S T dev dot P"),
     ("NORM.S.DIST", "NORM dot S dot DIST"),
     ("NORM.S.INV",  "NORM dot S dot INV"),
     ("CDF.POISSON", "CDF dot POISSON"),
