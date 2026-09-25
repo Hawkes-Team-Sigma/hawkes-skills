@@ -3027,6 +3027,21 @@ Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
   option and hands over the answer. Say why the chosen option falls short —
   *"the side-by-side bar graph shows the freshmen and sophomores as separate bars
   and does not print a course's total"* — without comparing it to anything.
+- **A labelled value is ONE expression, label included** (Elite, 3.2.CQ5,
+  2026-09-25): *"mean = $4.50"* written as plain `mean =` beside a built `$4.50`
+  splits the relation. Build `\text{mean}=\unit{$}\invistimes\variable[var][B]`
+  (`<mtext>mean</mtext><mo>=</mo>…`) — the equals sign is an operator and lives
+  inside the math. This is the `P(X<4)=0.5 as a single expression` rule applied
+  to a word label; a word label uses `\text{}`, an abbreviation uses `\minorm{}`.
+- **A formula the Solution uses appears in general form in the Hint, and again
+  in the Solution before any substitution** (Elite, 3.2.CQ5 and 3.2.RD1,
+  2026-09-25). The Hint names the method without revealing the answer —
+  `CV = σ/μ · 100%`, not which category is larger — and the Solution shows the
+  same general formula, then the substituted values.
+- **A comparison the Solution concludes from is shown as an inequality**
+  (Elite, 3.2.CQ5): once both values are computed, write `33.33% > 3.75%` as one
+  expression, larger value first, before the sentence that names the winner.
+  Per-iteration order needs its own larger/smaller columns.
 - **The Hint is specific to the question, and the Solution follows the Hint.**
   A Hint that restates the general concept (the GEE's job) was flagged on
   2.2.TB5, TB7 and 2.4.TB19. Turn the concept into steps for THIS question —

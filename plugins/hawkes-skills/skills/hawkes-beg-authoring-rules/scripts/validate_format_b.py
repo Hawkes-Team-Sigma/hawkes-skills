@@ -4457,7 +4457,10 @@ def check_lesson22_review(q, notes):
                 break
     for si, st in enumerate(q.get("steps", []) or []):
         gee = (st or {}).get("explainError") or ""
-        if isinstance(gee, str) and re.search(r"<ul\b", gee):
+        # Only the error-points list: a <ul> of givens in the restated header
+        # (3.2.CQ5's two product categories) is data, not the GEE's points.
+        if isinstance(gee, str) and re.search(
+                r"following(?: areas)?:\s*(?:<br\s*/?>|&nbsp;|\s)*<ul\b", gee):
             NOTES.append(f"steps[{si}].explainError: a general error explanation "
                          f"lists its points as numbered points (`<ol>`), never "
                          f"<ul> bullets (Elite, 2.1.RD2, 2026-09-24)")
