@@ -78,6 +78,13 @@ def strip(t):
     # operator the twin already speaks.
     t=re.sub(r'<span[^>]*aria-hidden="true"[^>]*>[^<\d]*</span>\s*'
              r'(?=<span[^>]*class="[^"]*\bsr-only\b)',' ',t,flags=re.I)
+    # A twinned sub/superscript: <span aria-hidden><var>s</var><sup>2</sup></span>
+    # <span class="sr-only">s squared</span>. The authoring rule (validate §2/§3)
+    # names this twin as THE form for a sub/sup in prose, so its digit is not
+    # unbuilt maths; flagging it would contradict the rule (3.2.RD1, 2026-09-25).
+    t=re.sub(r'<span[^>]*aria-hidden="true"[^>]*>\s*(?:<var>[^<]*</var>|[A-Za-z]+)\s*'
+             r'<su[bp]>[^<]{1,6}</su[bp]>\s*</span>\s*'
+             r'<span[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>[^<]*</span>',' ',t,flags=re.I)
     t=_drop_figure_descriptions(t)
     t=re.sub(r'<svg\b.*?</svg>',' ',t,flags=re.S|re.I)          # §7: tick labels exempt
     t=re.sub(r'<math\b.*?</math>',' ',t,flags=re.S|re.I)
