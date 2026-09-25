@@ -343,7 +343,7 @@ Notice:
 **Length:** 2–4 short sentences. NOT a paragraph of theory.
 
 ✅ Good: "Recall that the standard divisor is total population ÷ items to apportion."  
-❌ Bad: "First, add up populations: 5,000 + 7,000 + 3,000 = 15,000. Then divide..."  (gives away the work)  
+❌ Bad: "First, add up populations: 5000 + 7000 + 3000 = 15,000. Then divide..."  (gives away the work)  
 ❌ Bad: "" (empty hint — for some questions hint is intentionally empty if SBS sub-steps already provide guidance)
 
 **Important:** Many shipped questions have **empty hint fields** (`""`) when the SBS sub-step instructions are sufficient. Empty is fine.

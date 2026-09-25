@@ -75,9 +75,8 @@ they chose.
   Use Elite's list form:
 
 ```
-You were asked to …<full statement><br />&nbsp;<SEP>The answer you submitted is
-incorrect.<br /><br />It appears you made a mistake in one or more of the
-following areas:<br />
+You were asked to …<full statement><br />&nbsp;<SEP>It appears you made a mistake
+in one or more of the following areas:<br />
 &nbsp;
 <ol>
 	<li>Selecting a metric that is interesting but does not drive the decision;</li>
@@ -87,6 +86,11 @@ following areas:<br />
 <br />
 You may want to check your work and try again.
 ```
+
+> **No "The answer you submitted is incorrect." here** (author, 2026-09-22,
+> supersedes the Elite 2.4.TB27 example this block first showed). That sentence
+> belongs only to a GEE that redirects on an ordinary MC step; on a select-all
+> step the GEE is what the student reads.
 
 - **The Solution takes each choice in turn**, the way the Hint does: a list of
   every answer choice, each quoted and paired with why it is or is not relevant,
@@ -549,8 +553,9 @@ input) is NOT one phrase. Structure:
    "a numeric answer for the question shown"), ending with `<br />&nbsp;`, then
    the `<br />\n<br />\n` divider;
 2. `You may have made a mistake in one of the following:` followed by a
-   `<ul>` of the step's common errors (numbers via `@Expression[N]`) — a real
-   `<ul>`, never `&bull;` lines;
+   numbered `<ol>` of the step's common errors (numbers via `@Expression[N]`),
+   never `<ul>` bullets and never `&bull;` lines (Elite, 2.4.TB21 and 2.1.RD2,
+   2026-09-24; supersedes the `<ul>` this line used to prescribe);
 3. `You may want to check your work and try again.`
 
 The trailing `<br />&nbsp;` on the GEE header is house formatting: it renders an

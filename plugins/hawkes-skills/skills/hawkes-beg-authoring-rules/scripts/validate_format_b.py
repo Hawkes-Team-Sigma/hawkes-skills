@@ -4210,7 +4210,7 @@ def check_mc_closer_shape(q, notes):
             continue
         NOTES.append(
             f"steps[{si}].solution: the closing statement quotes the option — "
-            f"Therefore, the correct answer is: &ldquo;<option, verbatim>&rdquo; "
+            f"Therefore, the correct answer is &ldquo;<option, verbatim>&rdquo; (no colon) "
             f"(Elite, lesson 3.2, 2026-09-18). Advisory, not enforced: whether "
             f"to carry a closer at all remains the author's call "
             f"(solution-closer)")

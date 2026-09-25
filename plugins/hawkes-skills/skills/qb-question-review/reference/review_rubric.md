@@ -115,7 +115,7 @@ the app's CL definition and by `ROLE_ITEM_COUNTS` in `scripts/build_report.py`.
 ### 1. Real list markup → `copy_all` item 16
 
 Numbered/sequenced lists use `<ol><li>…</li></ol>`; bullet lists use
-`<ul><li>…</li></ul>`. **FAIL** any field — stem, header, hint, solution, GEE, EE,
+`<ul><li>…</li></ul>`. A GEE's points are always `<ol>` (Elite, 2026-09-24). **FAIL** any field — stem, header, hint, solution, GEE, EE,
 or a variable column feeding one — that fakes a list with:
 
 - `&bull;`, `&#8226;`, `&#x2022;` or a literal `•` as a line marker
@@ -1391,7 +1391,7 @@ Group D — Delivery
      Header/Body divider legitimately precedes a list that opens a body — that
      is not this finding.
 - 19c **The closing statement quotes the option, verbatim.** *(auto, NOTE:
-     `mc-closer-quoted`)* `Therefore, the correct answer is: &ldquo;<option>&rdquo;`.
+     `mc-closer-quoted`)* `Therefore, the correct answer is &ldquo;<option>&rdquo;` (no colon, Elite 2026-09-24).
      A paraphrase is worse than no closer — the student is matching it against
      the choice on screen. Whether to carry a closer at all stays the author's
      call.

@@ -363,7 +363,7 @@ a `<div>` is neither a divider nor a paragraph break, it is a two-line gap.
   `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §3.
 - **The dollar sign is `\unit{$}\invistimes`, not `\$`** (QB editors,
   2026-08-04). In an expression `value`, a currency amount is
-  `\unit{$}\invistimes 1{,}250` — `\unit{}` marks `$` as a unit rather than math
+  `\unit{$}\invistimes 12{,}500` (under 10,000 no comma: `\unit{$}\invistimes 1250`) — `\unit{}` marks `$` as a unit rather than math
   and `\invistimes` binds it to the number with no rendered space and nothing
   spoken. Applies to FR `prefix`/`suffix` money boxes as well.
 - **Summation is `\displaystyle \sum`, never a bare `\sum`** (QB editors,

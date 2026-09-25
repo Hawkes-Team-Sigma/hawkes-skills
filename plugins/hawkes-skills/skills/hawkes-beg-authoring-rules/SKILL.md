@@ -139,6 +139,30 @@ decides whether it can block a commit:
 | `WARN`  | no, but the ratchet blocks *new* ones | yes | a defect with back-catalogue debt |
 | `NOTE`  | never | never | a **judgment call** the author decides |
 
+### Rule precedence — read this before adding or applying a rule
+
+**One rule per behaviour.** When an Elite (or author) ruling arrives:
+
+1. **Search every skill for the behaviour first** — this SKILL, `hawkes-qb-authoring`
+   (SKILL + `references/`), `qb-question-review/reference/review_rubric.md`, and
+   the validator's messages. Search for the phrase, the markup and any worked
+   example that shows the old form (an example teaches as strongly as a rule).
+2. **Edit the older text in place** so it states the new rule, or mark it
+   `SUPERSEDED (date, by …)` with a pointer to the new one. Never leave two
+   texts that give different instructions for the same thing.
+3. **When two rulings genuinely conflict, the NEWER dated ruling wins**, and the
+   winning text says which one it overrules. An author ruling (Hala) and an
+   Elite ruling carry the same weight; date decides.
+4. **A reconciliation is not a conflict.** If both rulings can hold (they cover
+   different step types, or one is a special case), write the scope into both
+   so neither reads as universal — e.g. the GEE opener: free response vs
+   select-all.
+
+Reconciled 2026-09-25 (lesson 2.1/2.2 round): the closer wording (*correct*
+required, no colon), the GEE opener's scope, GEE bullets in the authoring
+reference, the select-all GEE's "The answer you submitted is incorrect." line,
+and every worked example that showed a comma in a number under 10,000.
+
 `NOTE` exists because a rule two reviewers disagree about is not a rule. The
 closing-statement rule is the case that created it: Elite cut *"Therefore, the
 correct answer is…"* from 6.2.CQ2 (2026-08-13); the 6.4.RD5 reviewer asked for it
@@ -446,7 +470,7 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   `\unit{$}\invistimes` followed by the number — the `\unit{}` wrapper marks `$`
   as a unit rather than math, and `\invistimes` supplies an invisible-times so the
   symbol binds to the number without a rendered space or a spoken "times".
-  `\$1{,}250` is wrong; `\unit{$}\invistimes 1{,}250` is right. Applies everywhere
+  `\$12{,}500` is wrong; `\unit{$}\invistimes 12{,}500` is right (an amount under 10,000 takes no comma: `\unit{$}\invistimes 1250`). Applies everywhere
   an amount appears — stem, answers, tutor, table cells — and to the FR
   `prefix`/`suffix` when the box is money.
 - **A single-iteration question is NOT exempt** (QB editors, 2026-08-04). "There is
@@ -2088,14 +2112,14 @@ the same shape as the 2.1 entry above, and it is why the registry exists.
 | Spacing after the question | **No trailing spacing after the question ends.** A trailing break RUN, or a trailing `&nbsp;`, on `questionStatement` / `questionHeader` / `questionTemplate`. A *single* `<br />` is the house form after the Copy Data div and is not this defect. The `<br />&nbsp;` belongs to the GEE header alone (§1). |
 | Tutor header | **The connector takes a comma** — *"You were asked to determine the median home price**,** for the following data."* The comma before `for the following` separates the ask from the information given to answer it. |
 | Lists | **`<br />&nbsp;` is the spacer before a list**, exactly as before a panel `<div>`. §5b said it for `<div>`; `list-break-spacing` covered only what *follows* a list. The lead-in was the uncovered half. |
-| Closing statement | **The closing statement quotes the option, verbatim:** `Therefore, the correct answer is: &ldquo;<option>&rdquo;` — the student is matching it against the choice on screen, so a paraphrase is worse than no closer. Whether to carry one at all is still `solution-closer`'s editorial call; this is its shape once it exists. Where the option ends in a period that period closes the sentence inside the quotes (§8, the 2.2 ruling); where it is a short noun phrase the period sits outside. |
+| Closing statement | **The closing statement quotes the option, verbatim:** `Therefore, the correct answer is &ldquo;<option>&rdquo;` (no colon: Elite's 2026-09-24 template is *Therefore the correct answer is "[Answer]".*, which supersedes the colon form this row first carried) — the student is matching it against the choice on screen, so a paraphrase is worse than no closer. Whether to carry one at all is still `solution-closer`'s editorial call; this is its shape once it exists. Where the option ends in a period that period closes the sentence inside the quotes (§8, the 2.2 ruling); where it is a short noun phrase the period sits outside. |
 | General error explanation | **On an MC step where EVERY incorrect option carries its own EE, the general error explanation is the short fallback** — it redirects, it does not explain. **Two sentences are approved and a check may not demand one:** §1's MC filler *"The answer you submitted is incorrect. Review your work and try again."* (SME 2026-08-05, scoped EXEMPT in the review rubric 2026-08-24) and Elite's *"You may want to check your work and try again."* (3.2.TB40). The defect is a body that explains. |
 | Abbreviations | **A short form goes through `\minorm{}`** — `SD`, `CV`, `IQR`, `MAD` — the way `\miitalic{df}` carries degrees of freedom, so it is set as the maths it is rather than two capital letters in a sentence. |
 | Subscripts | **A word subscript renders at full size** when it carries a variable placeholder in `<mtext>`: MathJax applies scriptlevel to `<mi>` and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML `<sub>` beside it shrank. Write `<mi mathvariant="normal">`. **Not `\text{SAT}` from the Builder**, which sizes correctly — matching that flagged seven correct expressions in 3.3.RD1. |
 | Thousands | **A display number over 9,999 carries a comma separator**, house form `10{,}000`. **A number under 10,000 carries none** — `1640`, not `1,640` — in a table cell, in prose, in an SVG label and in the figure's text description alike (Elite, 2.2.RD2, 2026-09-25: *"Values less than 10,000 should not include a comma separator"*). A builder that formats counts with `f"{n:,}"` gets this wrong for every four-digit value; format as `f"{n:,}" if n > 9999 else str(n)`. |
 | Static text | **Text that is the same in every iteration is never a variable.** The EE closer *"You may want to check your work and try again."* sat at the end of three variable columns in 2.2.TB1-2; Elite: *"static information should not be written in a variable"* (2026-09-25). The column holds only what changes (the misconception sentence); the fixed closer is written into the option's `explainError` after the reference: `@Variable.VAR[I]<br /><br />You may want to check your work and try again.` |
 | Lead-in to a list | **Text never runs straight into `<ol>`/`<ul>`.** One `<br />` and one `&nbsp;` go between the lead-in and the list: `…check the table for two things:<br />&nbsp;<ol>` (Elite, 2.2.TB5 hint and solution, 2026-09-25). The two-break form (`<br /><br /><ol>`) was already caught; the no-break form was not, and 72 BEG4 files carry it. |
-| GEE list | **The points in a general error explanation are numbered, `<ol>`, never `<ul>` bullets** (Elite, 2.1.RD2, 2026-09-24: *"present the content point-wise, not in bullet-point format"*). 23 BEG4 files still carry a `<ul>` GEE. |
+| GEE list | **The points in a general error explanation are numbered, `<ol>`, never `<ul>` bullets** — restating the 2.4.TB21 rule in §lesson-2.4 findings (Elite, 2.1.RD2, 2026-09-24: *"present the content point-wise, not in bullet-point format"*). 23 BEG4 files still carry a `<ul>` GEE. |
 | Later-part questions | **A later part never points back with "this".** Each part is read as its own question, so it names the quantity it is about: 2.2.TB7 Part 2 asked *"Which graph most directly gives you what you need to answer this?"* and Elite ruled "this" unclear (2026-09-25). It now reads *"Which graph most directly shows @Variable.VAR[N]?"*, where the column holds Part 1's quantity as a noun phrase (*the total enrollment in Statistics*). Chat wording such as *gives you what you need* goes too. |
 | Negatives | **A sign inside the number token** is read *"minus 1 period 71"*. The expression side has said this since 2026-08-26; the gap was hand-written MathML in a **variable cell** — 3.2.RD1's squared-deviation tables carried `<mn>-1.71</mn>` in every row. Lift the sign into its own `<mo>` inside a braced ORD row. |
 | Ordinals | **An ordinal takes a spoken form.** It stays plain HTML per the Builder exception *and* still takes §0's twin — two rules that look like one, which is why the second went unwritten. A numeric ordinal reads as the word (*"fourth"*); a **variable** one reads *"i superscript t h"*. |
@@ -2994,11 +3018,15 @@ Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
   per-iteration detail the Hint needs (a column name, a course) goes in its own
   variable column.
 - **A Solution that uses a value from an earlier part says so** —
-  *"From Part 1, we know that today's sales total $2,847."* (2.4.TB21). This
+  *"From Part 1, we know that today's sales total $2847."* (2.4.TB21). This
   is the multi-step twin of "Solution must mirror the Step-By-Step".
 - **General Error Explanation lists are NUMBERED points (`<ol>`), each point
-  capitalized, under Elite's opener** *"It appears you made a mistake in one or
-  more of the following areas:"* — not `<ul>` bullets (2.4.TB21) and not
+  capitalized** — not `<ul>` bullets (2.4.TB21, restated 2.1.RD2). **Which
+  opener:** a free-response GEE opens *"You may have made a mistake in one of the
+  following:"*; Elite's *"It appears you made a mistake in one or more of the
+  following areas:"* belongs to the select-all step only (2.4.TB27). This line
+  used to attach Elite's opener to every GEE list, which contradicted the
+  free-response rule; the free-response rule wins (author, 2026-09-22) and not
   lower-case items (2.2.TB7, 2.2.TB9-10). Semicolons and the final period (§5a.4)
   are unchanged. Read each point as an *area*: TB21 had two points describing the
   correct step as the mistake ("multiplying by today's sales rather than by
