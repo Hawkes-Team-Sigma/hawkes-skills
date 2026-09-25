@@ -232,10 +232,35 @@ skill, `references/TOLERANCE_DECIMALS.md`, `references/QUANTITY_DEFAULTS.md`,
 `references/METHOD_DIFFERENCES.md`, the review rubric and the checker, and the
 author's earlier ruling that "half a unit stays."
 
-Still true: never widen past half the distance to the nearest distractor, in any
-iteration. The live test did NOT show whether a tolerance on top of the decimal
-accuracy widens the accepted range (for example whether `0.005` would let 2.70
-through for 2.69). That is one more reason to leave it at `0`.
+**What a band actually buys, tested live 2026-09-25 (Hala).** The open question
+above is now answered, in both directions.
+
+Rounding happens first. On `BEG 4e 3.3.RD1` step 1 (`DecimalAccuracy 2`,
+`Tolerance 0`), an entry of `0.78899` was accepted against a correct answer of
+`0.79`, and `0.574` was rejected against `0.58`. So QB rounds the entry to the
+stated places and then applies the band.
+
+Which means the band is counted in WHOLE STEPS of the last place, never in
+fractions of one. Rounded entries are multiples of `10^-dp`, so any tolerance
+below one full unit accepts exactly the set that `0` accepts: `0.005` at 2 dp is a
+no-op, and so is every other half-unit value. That is the arithmetic reason the
+half unit never did anything.
+
+And a band of one full unit or more DOES widen, by that many steps on each side.
+On the live `BEG 3e 6.4.32` (`DecimalAccuracy 1`, `Tolerance 0.1`, correct `74.3`
+from the table, technology `74.2`), an entry of `74.4` was accepted. No route
+reaches `74.4`. In four of that question's fifty iterations the value one step up
+is a listed distractor, so the band is scoring a wrong answer 100 today.
+
+**A band is symmetric; route divergence usually is not.** That is the trap in
+6.4.32. The table rounds up and technology rounds down, so the band is needed on
+the low side only, but it opens the high side by the same step and the distractor
+walks in. When the two routes sit one step apart, do NOT reach for a band. Store
+both as accepted answers at credit 100 and leave the tolerance at `0`.
+
+Still true, restated in the units that matter: the band must be smaller than the
+distance from the correct rounded value to the nearest distractor's rounded value,
+in every iteration.
 
 ### Earlier history: Tolerance ZERO on a single-route answer (Elite, 2026-09-10)
 
@@ -269,14 +294,28 @@ to reverse it.
 
 ## Guardrails learned the hard way
 
-- **Never widen tolerance past half the distance to the nearest distractor.** A fat
+- **Compare the ROUNDED values, not the raw ones.** QB rounds the entry to
+  `DecimalAccuracy` before it applies the band, so the only comparison that means
+  anything is between values already rounded to that many places. A distractor
+  `0.004` from the correct answer at 2 dp looks safe on the raw numbers and is the
+  very same number on screen; no tolerance setting separates those.
+- **Never widen tolerance so far that it reaches a distractor.** Measured in whole
+  steps of the last place: the band must be smaller than the gap between the correct
+  rounded value and the nearest distractor's rounded value, in every iteration. A fat
   tolerance that accepts every technology is worthless if it also accepts a wrong
   answer. If you cannot fit both, the decimal accuracy is too low or the distractor
   is too close -- fix one of those, don't ship the collision.
+- **A one-sided divergence needs two answers, not a band.** A band opens both sides
+  equally. If the table rounds up and technology rounds down, a band wide enough for
+  technology also accepts the step above the correct answer, which is where
+  distractors live. Store both routes at credit 100 with the band at `0`.
 - **The displayed answer is the technology value, not the table value.** Classic bug:
   binomial `P(X>2)`, n=6, p=0.5 = `0.65625`; table -> `0.6562`, technology ->
-  `0.6563`. Store `0.6563`, Tolerance `0.0001` (accepts the table 0.6562 too). Storing
-  `0.6562` marks technology users wrong.
+  `0.6563`. Store `0.6563`. Then check the step above and below: if neither is a
+  distractor in any iteration, `Tolerance 0.0001` accepts the table `0.6562` too and
+  is fine. If one of them IS a distractor, the band cannot be used -- store `0.6562`
+  as a second answer at credit 100 and set the band to `0`. Storing only `0.6562`
+  marks technology users wrong either way.
 - **Pooled df is a different procedure, not a co-valid answer.** For an unequal-
   variance two-sample t, the two accepted answers are Welch (all tech) and the
   conservative `min(n1-1,n2-1)` hand rule. `n1+n2-2` (pooled) belongs only to an
