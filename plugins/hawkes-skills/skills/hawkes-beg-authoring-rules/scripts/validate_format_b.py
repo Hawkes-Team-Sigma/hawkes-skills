@@ -2510,8 +2510,15 @@ def check_house_conventions(data, errors, warnings):
         if any(t in label for t in TUTOR_LABELS):
             parts = DIVIDER.split(text, 1)
             scan = parts[1] if len(parts) > 1 else ''
-        m = SINGLE_BR_PARA.search(re.sub(r'<(?:table|svg|style).*?</(?:table|svg|style)>',
-                                         ' ', scan, flags=re.S))
+        # A reference standing on its own line is a DISPLAY (a table or a
+        # calculation injected by variable/expression), not prose: one <br />
+        # follows it (Elite, 3.2.RD1, 2026-09-25: "after the table and after the
+        # calculation ... only one space is required").
+        _scan = re.sub(r'<(?:table|svg|style).*?</(?:table|svg|style)>', ' ',
+                       scan, flags=re.S)
+        _scan = re.sub(r'(?:<br\s*/?>|&nbsp;|\A)\s*@(?:Variable\.\w+\[\w+\]|'
+                       r'Expression\[\d+\])\s*<br\s*/?>', '<br /><br />', _scan)
+        m = SINGLE_BR_PARA.search(_scan)
         if m:
             key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
             if ("singlebr", key) not in _SEEN:
