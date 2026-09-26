@@ -405,6 +405,73 @@ gap, its slate tint, and the rule that Hawkes stays **last** in the chip row and
 never opens by default live in **`hawkes-tool-availability-note`**. Read it before
 building or refreshing a Hawkes panel; do not reword the sentence locally.
 
+**One exception, set by the instructor tool filter below:** when a course allows
+ONLY the Hawkes Tool, the Hawkes panel opens directly. The filter overrules
+"never opens by default" in that one case, because there is nothing else to open.
+
+## Instructor tool filter (BINDING, 2026-09-25)
+
+Every OT widget can show only the tools a course's instructor chose. Unchosen
+tools are hidden completely: not greyed out, not locked. Requested by sales; the
+platform side (the course setting, and passing it to the widget) is a separate
+engineering request. Working example of the whole flow:
+https://claude.ai/artifact/4SgHAQ4pTdhPbYqeUCm5j3
+
+**With no setting, nothing changes.** All eight tools, the dimmed start, the same
+order. A course that never touches the setting sees today's widget exactly.
+
+**Where it lives: the BUILD PATH, never hand-edited into output.**
+`_build/ot_toolfilter.py` holds the script. `ot_a11y.tablist()` calls
+`tool_filter()` last, after `dim_start()`, so every chapter builder carries it and
+a rebuild cannot drop it. `_build/apply_tool_filter.py` applies the same function
+to widgets already built (and replaces an older copy with the current one).
+Before delivering any OT widget: `python apply_tool_filter.py --check` must report
+**0 would change**. The skill's standalone reference generator
+(`scripts/other_technologies_widget_generator.py`) does NOT carry the filter; a
+widget built with it must go through `ot_toolfilter.tool_filter()` before it ships.
+
+**The contract** (same names in the Function Finder):
+
+- By address: `?tools=excel,desmos` (or `#tools=...` for hosts that drop the query).
+- By message from the parent frame:
+  `{type:'hw-otech-tools', tools:['excel','desmos']}`. The widget announces
+  itself with `{type:'hw-otech-ready'}` when framed, and only accepts the
+  message from its direct parent.
+- Names: `excel, desmos, minitab, r, rguroo, spss, jmp, hawkes`. `all` or empty
+  = every tool. `none` = no tools. **No recognised name = every tool** (a typo
+  must never leave a student with an empty panel).
+- After every change the widget posts
+  `{type:'hw-otech-tools-shown', tools:[...], count:n}` and re-posts `hw-resize`.
+
+**What hiding does:**
+
+- The chip and its panel leave the view and the keyboard order; arrow keys move
+  only between the tools still shown.
+- The dimmed-start cue counts only the tools shown ("Three technologies, each
+  with its own steps.").
+- **Exactly one tool left: it opens directly, and the chip row is hidden.** This
+  overrules the dimmed start for that case: a "Select your tool" card, or a lone
+  button, with one choice is noise. The panel's own header still names the tool.
+- No tools left: the widget hides itself and reports `count:0` so the platform
+  can drop the tab.
+- If a message hides the tool a student has open, the widget returns to the
+  dimmed start.
+
+**TI-83/84 Plus and Tables are never hidden.** Both are printed in the book.
+TI-84 is not in this widget anyway (it has its own GT tab); in the Function
+Finder, where TI-84 IS a tool, the filter always keeps it.
+
+**Function Finder.** Same contract, address only (it opens in a new tab, so no
+message route). Filtered to one tool, its "Show:" row is hidden. `?tool=`
+(singular) still only picks which tool opens; `?tools=` decides which exist.
+
+**It is a preset, not a lock.** The printed QR codes and the section pages they
+open carry no course, so students arriving that way see every tool. That is
+intended: the book's route stays the full reference. Only pages the platform
+renders for a course (Learn, QB links it rewrites) can carry the setting.
+
+**QB technology cards are not filtered** (not in scope as of 2026-09-25).
+
 ## One method per tool per chapter
 
 A student meets these panels example after example. If Rguroo's steps say

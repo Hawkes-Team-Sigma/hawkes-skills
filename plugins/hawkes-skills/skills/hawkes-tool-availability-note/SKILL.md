@@ -129,6 +129,11 @@ that depends on it.
    this — `solm_widget.py`'s tool order ends `…jmp/hk`, and the OT chip row ends
    `… JMP, Hawkes`. Keep it. If the panel a student lands on is one that half the
    audience cannot reach, no sentence rescues it.
+   **Exception (instructor tool filter, 2026-09-25):** when a course allows ONLY
+   the Hawkes Tool, the OT widget and the Function Finder open it directly. The
+   instructor chose it, so everyone in that course can reach it. The filter
+   rule in `hawkes-other-technologies-widget` overrules "never opens by default"
+   in that one case.
 3. **The QB stem is untouched**, and so is the house sentence **"You may also use
    technology."** (linked in the Hint, plain text in the Solution — that rule
    lives in `hawkes-qb-method-blocks`). The caveat lives inside the panel, seen
