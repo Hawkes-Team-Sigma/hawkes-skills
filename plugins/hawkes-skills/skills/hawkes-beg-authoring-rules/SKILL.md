@@ -1382,6 +1382,13 @@ label, the worded axis title, and the duplicated shading clause in the
 description were all already correct in `QB-source` and stale everywhere else.
 The right reply is a re-upload and an audit table, not 10 re-cut figures.
 
+**When the live record already has the fix, the reply tells the reviewer how to
+see it — a re-upload does not help** (Hala, 2026-09-28). The reviewer is looking
+at a cached copy: *"If you still see the old version, you may be looking at a
+stale copy. In QB, refresh the page. In the Learn screen, exit practice mode and
+start the question again."* Promise a re-upload only when the repo fix has
+genuinely not reached QB yet.
+
 `beg-evaluation/qb-writer/` is a **mirror, not a source**. It was last written
 before the 2026-08-17 chapter-wide pass, so it matches the stale live record —
 if you diff against that copy you will "confirm" the finding and redo the work.
