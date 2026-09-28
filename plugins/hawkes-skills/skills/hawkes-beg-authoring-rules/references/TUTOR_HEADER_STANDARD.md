@@ -272,6 +272,9 @@ In a 2+ step question the shared scenario and graph/table live in the top-level
 `questionHeader` (rendered above every step). That does NOT exempt the steps:
 **each step's GEE/Hint/Solution header must still open with `You were asked to …`
 and carry the full statement + graph/table**, exactly like a single-step item.
+(Exception, 2026-09-28: a later part that asks about a chart of the same numbers
+as the shared table carries the chart only; see "Exception: a later part that
+asks about a chart of the table" below.)
 The graph therefore appears in both `questionHeader` (question display) and in
 every step's tutor header (tutor panel).
 
@@ -359,6 +362,26 @@ because it has the smaller range"*), and the setup drops the claim sentence.
 This is the same principle as "the ask appears ONCE". `tutor_shape_check.py`
 accepts the shortened setup when every reference in the dropped tail is carried
 by the opener; anything else that goes missing is still `tutor-shape-truncated`.
+
+### Exception: a later part that asks about a chart of the table (Elite, 2.2.RD2, 2026-09-28)
+
+2.2.RD2 carries a table of flight-delay causes in `questionHeader`. Part 1 asks
+which chart to build; Part 2's own statement shows the Pareto chart of the same
+counts and asks which cause to act on first. Copying `questionHeader` put both
+the table and the chart in Part 2's tutor headers, and Elite asked for the chart
+only: *"Since the image represents the information already provided in the table
+in the Question Header, showing both is redundant."*
+
+**The rule: a later part's tutor header repeats what that part itself shows.**
+The table goes when, and only when, the chart in the part carries every value
+the part needs (here each bar prints its count, and the solution reads the answer
+off the chart). If the part needs a value only the table has, the table stays.
+
+**Which rule overrules.** This narrows §1a's "copy `questionHeader`" and the
+multi-step addendum's "carry the full statement + graph/table" for this one case.
+It does not touch the CQ-claim exception or the opener rule below.
+`tutor_shape_check.py` still reports `tutor-shape-reworded` on such a header;
+there that warning is expected and is not a defect to fix.
 
 ### The opener only asks; a later part's details stay in the setup (Hala, 2026-09-25)
 

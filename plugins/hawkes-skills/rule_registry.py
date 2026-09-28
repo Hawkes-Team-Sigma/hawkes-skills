@@ -430,7 +430,10 @@ TOPICS = [
                               "'Therefore, the correct answer is …' is an editorial judgment "
                               "call: Elite cut it from 6.2.CQ2 (2026-08-13), the 6.4.RD5 "
                               "reviewer asked for it (2026-09-01). Both readings are "
-                              "defensible and no regex settles it — the author decides",
+                              "defensible and no regex settles it — the author decides. "
+                              "Its FORM is settled (Elite, 2.1.RD2, 2026-09-28): multiple "
+                              "choice 'Therefore, the correct answer is \"<option>\".'; free "
+                              "response names the quantity, no 'correct answer', no quotes",
      ["closer may read as a repeat", "author's call"]),
     ("list-markup",           "Lists use <ol>/<ul>, never &bull; or <br />-separated lines",
      ["hand-built bullet", "&bull;", "list markup"]),

@@ -1301,7 +1301,7 @@ Group C — Tables and highlighted values
 
 Group D — Delivery
 - 14d **The Solution must end with a full stop.** Not a blank, not a bare value, not
-     an unpunctuated closing quote — `Therefore, the correct answer is "@Expression[3]".` (never "the answer is" — Elite, 2026-09-24)
+     an unpunctuated closing quote — `Therefore, the correct answer is "<option>".` on multiple choice (never "the answer is" — Elite, 2026-09-24), `Therefore, the class width is @Expression[4].` on free response, which names the quantity and never says "the correct answer" (Elite, 2.1.RD2, 2026-09-28)
      Whether to write a "Therefore …" closer at all stays an editorial call
      (`solution-closer`); this is only the punctuation on whatever it does end
      with. *(2026-09-09; WARNING)*

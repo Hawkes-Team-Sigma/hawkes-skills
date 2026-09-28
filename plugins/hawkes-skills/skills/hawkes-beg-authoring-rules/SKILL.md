@@ -184,22 +184,30 @@ them, so the check reported and the author chose.
 > - **A question Elite passed WITHOUT flagging the closer is passing on purpose.**
 >   Do not propagate the phrase into it for consistency with a sibling question
 >   that was flagged.
-> - **The generic closer is worded `Therefore, the correct answer is "…"` —
->   never `Therefore, the answer is "…"`** (Elite, 2026-09-24, on 2.1.RD1,
->   2.1.RD2, 2.1.TB25 and all three parts of 2.4.TB21, free response included:
->   *"In conclusion to follow the consistency write as 'Therefore the correct
->   answer is "[Answer]".'"*). The 2026-09-10 round had passed RD1, RD2 and
->   TB25 with the short wording; the 09-24 round sent the same three back for
->   it, so the short wording is not an accepted variant. A closer that NAMES
->   the quantity (below) is a different sentence and stays as it is.
->   **Which one on a free-response step (reconciled 2026-09-25):** name the
->   quantity. Elite ruled it on 3.3.TB8 (09-23) and again on 3.3.RD1, RD2 and
->   RD3 (09-25: *"the conclusion should directly state the calculated values,
->   e.g. 'Therefore, the z-score for the SAT is [value], and the z-score for
->   the ACT is [value].'"*). That is two rulings, the newer ones, against the
->   single 2.4.TB21 case where the FR part took the generic wording on 09-24;
->   the generic `Therefore, the correct answer is` belongs to a choice or a
->   description. 2.4.TB21 is left as Elite asked for it; do not copy it.
+> - **SETTLED 2026-09-28 — the closer depends on the answer type** (Elite,
+>   2.1.RD2, 2026-09-28: *"For MCQ questions: Use 'Therefore, the correct
+>   answer is "[Answer]."' … For free-response questions: Do not use 'the
+>   correct answer.' Instead, directly mention what was asked in the
+>   question."*). This OVERRULES every earlier closer note below and above it:
+>
+>   | step type | closer |
+>   |---|---|
+>   | multiple choice | `Therefore, the correct answer is &ldquo;<option>&rdquo;.` — never `Therefore, the answer is`, no colon |
+>   | free response | name the quantity asked: `Therefore, the relative frequency of the lowest magnitude class is approximately 72.2%.` — no "correct answer", no quotation marks around the value |
+>
+>   **Why this needed settling.** Elite's 2026-09-24 notes on 2.1.RD1, 2.1.RD2,
+>   2.1.TB25 and 2.4.TB21 asked for `Therefore, the correct answer is` on every
+>   part, free response included, and it was applied. Their 2026-09-28 note on
+>   2.1.RD2 then sent the free-response part back for carrying it. The 09-24
+>   note is superseded for free response; the multiple-choice half of it
+>   stands. 2.1.RD2 Part 1 and 2.4.TB21 Part 2 were changed to name the
+>   quantity on 2026-09-28; 2.1.RD1 and 2.1.TB25 are multiple choice and keep
+>   the generic closer. Quotation marks: Elite's 09-28 example quotes the
+>   value, their 3.3 examples (09-23, 09-25) do not; the author ruled **no
+>   quotes on a free-response value** (Hala, 2026-09-28). The quotes stay on
+>   multiple choice because the student matches the option on screen.
+>   If a reviewer asks for the generic closer on a free-response part again,
+>   do not apply it: reply with this ruling.
 > - **When the question asks for a named quantity, name the quantity** rather than
 >   using the phrase: *"Therefore, the class width is 3.7."*, *"Therefore, the
 >   number of countries that fall in the first class is 3."* Naming the quantity
@@ -357,10 +365,13 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   off the step's `answerType` (and per sub-step for SBS).
 
 - **The Solution ends with the answer, stated plainly** (SME, 2026-08-05). The
-  last sentence is **`Therefore, the correct answer is "..."`** (Elite, 2026-09-24:
-  the word *correct* is required; `Therefore, the answer is` was sent back) — the answer quoted
-  exactly as the student would give it (for MC, the correct choice's text; for
-  FR, the value with its units). A Solution that trails off after the working,
+  last sentence states the answer, and its form follows the step type
+  (SETTLED 2026-09-28, see the `solution-closer` note above): **multiple choice**
+  ends `Therefore, the correct answer is "..."` with the correct choice's text
+  quoted exactly (the word *correct* is required; `Therefore, the answer is` was
+  sent back, Elite 2026-09-24); **free response** names the quantity asked,
+  `Therefore, the class width is 3.7.`, with its units and no quotation marks,
+  never "the correct answer". A Solution that trails off after the working,
   or that buries the result mid-paragraph, gets sent back.
   **Do NOT bold it** — plain text inside the quotes. No rule calls for bolding
   the answer, and §8's no-unrequested-emphasis rule applies here like anywhere
@@ -2130,6 +2141,7 @@ the same shape as the 2.1 entry above, and it is why the registry exists.
 | Lead-in to a list | **Text never runs straight into `<ol>`/`<ul>`.** One `<br />` and one `&nbsp;` go between the lead-in and the list: `…check the table for two things:<br />&nbsp;<ol>` (Elite, 2.2.TB5 hint and solution, 2026-09-25). The two-break form (`<br /><br /><ol>`) was already caught; the no-break form was not, and 72 BEG4 files carry it. |
 | GEE list | **The points in a general error explanation are numbered, `<ol>`, never `<ul>` bullets** — restating the 2.4.TB21 rule in §lesson-2.4 findings (Elite, 2.1.RD2, 2026-09-24: *"present the content point-wise, not in bullet-point format"*). 23 BEG4 files still carry a `<ul>` GEE. |
 | Later-part questions | **A later part never points back with "this".** Each part is read as its own question, so it names the quantity it is about: 2.2.TB7 Part 2 asked *"Which graph most directly gives you what you need to answer this?"* and Elite ruled "this" unclear (2026-09-25). It now reads *"Which graph most directly shows @Variable.VAR[N]?"*, where the column holds Part 1's quantity as a noun phrase (*the total enrollment in Statistics*). Chat wording such as *gives you what you need* goes too. |
+| Later-part tutor header | **A later part's tutor header shows what THAT part shows.** When the shared setup carries a table and a later part asks about a chart of the same numbers, the part's tutor header carries the chart only: repeating the table is redundant, and the chart holds every value the part needs (Elite, 2.2.RD2 Part 2, 2026-09-28: *"Since the image represents the information already provided in the table in the Question Header, showing both is redundant."*). This narrows §1a's "copy `questionHeader`" for that case; it does NOT license dropping anything the part needs to answer. `tutor-shape-reworded` still warns on such a header; that warning is expected there and is not a defect. Full note: `references/TUTOR_HEADER_STANDARD.md`, "Exception: a later part that asks about a chart of the table". |
 | Negatives | **A sign inside the number token** is read *"minus 1 period 71"*. The expression side has said this since 2026-08-26; the gap was hand-written MathML in a **variable cell** — 3.2.RD1's squared-deviation tables carried `<mn>-1.71</mn>` in every row. Lift the sign into its own `<mo>` inside a braced ORD row. |
 | Ordinals | **An ordinal takes a spoken form.** It stays plain HTML per the Builder exception *and* still takes §0's twin — two rules that look like one, which is why the second went unwritten. A numeric ordinal reads as the word (*"fourth"*); a **variable** one reads *"i superscript t h"*. |
 | Run-together names | `stdev` / `stdevp` take the twin, spoken **"S T dev"** / "S T dev p". The split that repairs `poissoncdf` does not apply — the pieces are not separate morphemes — so the run-together debt the dotted-name rule parks is discharged with a twin here. |

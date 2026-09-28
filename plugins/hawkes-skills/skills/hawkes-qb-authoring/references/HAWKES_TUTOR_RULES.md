@@ -370,8 +370,12 @@ Before calling a writer JSON done, verify:
 
 ## A Solution must end with a full stop (reviewer, 2.1.RD2, 2026-09-09)
 
-The last thing a Solution renders is punctuated: `Therefore, the correct answer is
-"@Expression[3]".` A Solution that ends on a bare value, a trailing `<br />`, a
+The last thing a Solution renders is punctuated: `Therefore, the class width is
+@Expression[4].` on a free-response step, `Therefore, the correct answer is
+&ldquo;<option>&rdquo;.` on a multiple-choice one. (Which closer goes with which
+step type was SETTLED 2026-09-28, Elite on 2.1.RD2: free response names the
+quantity and never says "the correct answer"; see `solution-closer` in
+hawkes-beg-authoring-rules.) A Solution that ends on a bare value, a trailing `<br />`, a
 blank line or an unpunctuated closing quote is a finding.
 
 Note what this is NOT. Whether a Solution carries a "Therefore, the correct
