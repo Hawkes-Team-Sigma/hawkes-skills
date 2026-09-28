@@ -176,6 +176,16 @@ plus a number — e.g. `BEG_4e_5_3_CQ1.json`, `BEG_4e_5_3_RD2.json`,
 `"name": "BEG 4e 5.3.CQ1"`. `sync_toc` only adds a TOC row when the name matches
 `BEG 4e <ch>.<les>.(CQ|RD|TB)<n>` — any other naming is invisible to the TOC.
 
+**Every file in `BEG4/json writer` follows this one name form, whoever wrote it**
+(author, 2026-09-28). A Team Elite question is `BEG_4e_<ch>_<les>_CQ<n>_elite.json`
+(underscores, lowercase `_elite`), never the name it arrives with
+(`BEG 4e 8.3.CQ1_Elite.json`). Before committing any file with spaces, dots or a
+capital `_Elite`, run `python3 rename_canonical.py --apply` in QB-source; it renames the
+file and its iteration table and writes `migrate_statuses.js`, which is pasted once on
+the library page (signed in) so saved statuses follow the new name. The publish
+workflow warns about any file that breaks the rule. Why: 84 Elite files added after the
+July 1 rename drifted because nothing renamed new files.
+
 **4. Save location — the STANDALONE repo.** Save to
 `C:\dev\QB-source\BEG4\json writer\Chapter <chapter>` (the standalone QB-source
 checkout, NOT the beg-evaluation submodule) — the publish pipeline runs there.
