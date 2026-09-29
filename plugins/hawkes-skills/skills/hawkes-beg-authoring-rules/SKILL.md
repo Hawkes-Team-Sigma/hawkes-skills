@@ -772,6 +772,18 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   `/` becomes "slash", parentheses vanish. Pair the whole string:
   `<span aria-hidden="true"><code>=AVERAGE(A1:A4)</code></span><span class="sr-only">equals AVERAGE, open parenthesis, A1 to A4, close parenthesis</span>`.
   In prose, just write the words ("divided by", "times", "x bar").
+  - **The spoken half says EVERY symbol the visible half shows, empty
+    parentheses included** (Elite, 3.2.RD1, 2026-09-29). `stdev()` twinned as
+    "S T dev" was reported: *"the parentheses in these expressions are not being
+    read."* It is "S T dev, open parenthesis, close parenthesis". A hand-typed
+    twin is where this goes wrong; `validate_format_b.py` warns
+    (`drops the parentheses`).
+  - **No one-letter list names in technology steps** (Elite, 3.2.RD1,
+    2026-09-29). `a <- c( … )` and `sd(a)` were reported: *"the letters 'a' and
+    'b' are not being heard clearly."* Name the list for what it holds:
+    `denver <- c( … )`, `sd(denver)`. `x` and `y` pass (Elite's own 3.2.CQ1 uses
+    `x`), and no other letter has been ruled on, so the check fires on `a` and
+    `b` only and existing cards are not swept. Use a descriptive name in new work.
 - **Roman numerals are spoken as number words, paired with what they qualify** —
   `<span aria-hidden="true">Type I Error</span><span class="sr-only">Type one Error</span>`.
   Not "Roman numeral one". `<ol type="I">` is not a substitute.
@@ -784,6 +796,16 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   volume — if the platform CSS lacks the class the spoken text shows on screen.
 - **Lists are `<ol><li>` / `<ul><li>`.** Never `&bull;`, a bullet glyph, or
   `<br />`-separated pseudo-bullets.
+  - **Which one is decided by ORDER (Elite, 2.2.RD2 hint, 2026-09-29).** Items
+    with no sequence (definitions, a set of options, a list of causes) are
+    `<ul>`; items that are a sequence (technology steps, the steps of a method)
+    are `<ol>`. Elite: *"The content consists of definitions and does not follow
+    a specific sequence or order. Therefore, use an unordered list (`<ul>`)."*
+  - **Overruled for one field: the GEE list stays `<ol>`** (§5f, Elite 2.1.RD2,
+    2026-09-24). Its points have no order either, but Elite's own standard numbers
+    them, and that ruling wins inside a General Error Explanation. Everywhere else
+    the order test decides.
+  - The punctuation rule (§5a.4: semicolons, final period) applies to both kinds.
 - **Single-character variables go in `<var>`** — `<var>n</var>`, `<var>x</var>`.
   **Never `<em>`**, and there is no table exception. Multi-character function
   names are `<code>`, not `<var>`; numbers still go through the Expression
@@ -2055,6 +2077,24 @@ The test is whether prose sits between the lines. If the lines run back-to-back
 with nothing between them — or with only an operator between them — they are one
 expression.
 
+**Two calculations with the SAME steps go side by side, not stacked** (Elite,
+3.2.CQ8, 2026-09-29). The lower and upper endpoint of an interval, each worked
+the same way, were two centred expressions under two lead-ins. Elite: *"use a
+basic table with two columns, placing the lower-endpoint calculation in one
+column and the upper-endpoint calculation in the other, similar to the textbook
+format. This will reduce unnecessary scrolling."* **This overrules the paragraph
+above for that case:** separate expressions with their own lead-in are right for
+two results discussed one at a time, but when the two follow the same steps, one
+lead-in names both and a `data-table` holds them:
+
+```html
+For the lower endpoint, @Expression[6] …, and the upper endpoint, @Expression[7] …:<br />&nbsp;<table class="data-table"><caption>Number of Standard Deviations from the Mean at Each Endpoint</caption><thead><tr><th scope="col">Lower Endpoint</th><th scope="col">Upper Endpoint</th></tr></thead><tbody><tr><td>@Expression[17]</td><td>@Expression[18]</td></tr></tbody></table><br />
+```
+
+Each calculation stays ONE `\eqalign` expression per cell (the rule above still
+holds inside the cell). `validate_format_b.py` warns
+(`side by side in a two-column table`) on the lower/upper shape.
+
 Note in JSON the `\\` line break is written `\\\\` — `\eqalign` is one backslash
 escaped, the line break is two.
 
@@ -2151,7 +2191,7 @@ the same shape as the 2.1 entry above, and it is why the registry exists.
 | Later-part tutor header | **A later part's tutor header shows what THAT part shows.** When the shared setup carries a table and a later part asks about a chart of the same numbers, the part's tutor header carries the chart only: repeating the table is redundant, and the chart holds every value the part needs (Elite, 2.2.RD2 Part 2, 2026-09-28: *"Since the image represents the information already provided in the table in the Question Header, showing both is redundant."*). This narrows §1a's "copy `questionHeader`" for that case; it does NOT license dropping anything the part needs to answer. `tutor-shape-reworded` still warns on such a header; that warning is expected there and is not a defect. Full note: `references/TUTOR_HEADER_STANDARD.md`, "Exception: a later part that asks about a chart of the table". |
 | Negatives | **A sign inside the number token** is read *"minus 1 period 71"*. The expression side has said this since 2026-08-26; the gap was hand-written MathML in a **variable cell** — 3.2.RD1's squared-deviation tables carried `<mn>-1.71</mn>` in every row. Lift the sign into its own `<mo>` inside a braced ORD row. |
 | Ordinals | **An ordinal takes a spoken form.** It stays plain HTML per the Builder exception *and* still takes §0's twin — two rules that look like one, which is why the second went unwritten. A numeric ordinal reads as the word (*"fourth"*); a **variable** one reads *"i superscript t h"*. |
-| Run-together names | `stdev` / `stdevp` take the twin, spoken **"S T dev"** / "S T dev p". The split that repairs `poissoncdf` does not apply — the pieces are not separate morphemes — so the run-together debt the dotted-name rule parks is discharged with a twin here. |
+| Run-together names | `stdev` / `stdevp` take the twin, spoken **"S T dev"** / "S T dev p". The split that repairs `poissoncdf` does not apply — the pieces are not separate morphemes — so the run-together debt the dotted-name rule parks is discharged with a twin here. **Extended 2026-09-29 (Elite, 3.2.RD1):** when the name is written with its parentheses, `stdev()`, the twin speaks them too: "S T dev, open parenthesis, close parenthesis" (§4c). |
 
 **The CO/MA finding is not in that table on purpose.** `acronym-spoken-letters`
 already owned it; it was widened to name the `<place>, XX` shape rather than
@@ -2777,6 +2817,17 @@ find).
   the student view. Check TB7, TB19 or TB21 there before sweeping. The other
   attribute-only figures (2.2.RD2, 2.2.TB9-10, 2.4.TB27 and far more across the
   bank) are fixed per question when next touched, not in a batch.
+
+- **PROVISIONAL (2026-09-29) — centring a figure may need the SVG itself set to
+  centre, not only its wrapper.** Elite reported 2.2.TB1-2's word cloud still
+  not centred after it was wrapped in `<div style="text-align:center">`. The
+  repo copy was correct, so this may be a stale copy; but `text-align` only
+  centres an INLINE svg, and if the portal's stylesheet makes `svg` a block (the
+  same kind of override as the font-size case above) the wrapper does nothing.
+  The repair applied there: `style="display:block;margin:0 auto;"` on the `<svg>`
+  as well, which centres it either way. **Not confirmed on the portal, so do not
+  sweep it** and do not register it as a rule. If Elite confirms TB1-2 is centred
+  now, promote this; if not, the cause is elsewhere and this note goes.
 
 - **Size type in RENDERED pixels, not in `font-size` units.** A `font-size` is
   in viewBox units, so an SVG scaled up by its `width` renders type larger than

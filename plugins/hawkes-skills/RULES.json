@@ -141,13 +141,55 @@
  },
  {
   "id": "runtogether-spoken",
-  "statement": "stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here",
+  "statement": "stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here. Extended 2026-09-29 (Elite, 3.2.RD1): a twin speaks every symbol the visible half shows, so stdev() is 'S T dev, open parenthesis, close parenthesis'",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 2,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19j"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "list-order-type",
+  "statement": "A list whose items have no sequence (definitions, options, causes) is an unordered list, <ul>; a sequence (technology steps, the steps of a method) is <ol>. OVERRULED inside a General Error Explanation, whose points stay <ol> by Elite's own standard (2.1.RD2, 2026-09-24). Elite, 2.2.RD2 hint, 2026-09-29",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19l"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "parallel-calc-table",
+  "statement": "Two calculations with the same steps (the lower and upper endpoint of an interval) go side by side in a two-column data-table under one lead-in, the way the book prints them, not as two stacked centred expressions under two lead-ins. Overrules 'separate expressions each get their own sentence' for that case. Elite, 3.2.CQ8, 2026-09-29",
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [
-   "19j"
+   "19m"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "tech-list-name",
+  "statement": "No one-letter list name in a technology step: sd(a) / a <- c(...) was reported as not heard clearly. Name the list for what it holds (denver, boston). x and y pass (Elite's own 3.2.CQ1); other letters are unruled, so the check fires on a and b only. Elite, 3.2.RD1, 2026-09-29",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19n"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
@@ -1153,7 +1195,7 @@
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
   "error_checks": 5,
-  "warn_checks": 9,
+  "warn_checks": 10,
   "note_checks": 0,
   "reviewer_items": [
    "1",

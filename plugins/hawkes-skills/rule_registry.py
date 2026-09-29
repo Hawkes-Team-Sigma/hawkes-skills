@@ -191,8 +191,32 @@ TOPICS = [
     ("runtogether-spoken",
      "stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that "
      "repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the "
-     "run-together debt the dotted-name rule parks is discharged with a twin here",
-     ["S T dev"]),
+     "run-together debt the dotted-name rule parks is discharged with a twin here. Extended "
+     "2026-09-29 (Elite, 3.2.RD1): a twin speaks every symbol the visible half shows, so "
+     "stdev() is 'S T dev, open parenthesis, close parenthesis'",
+     ["S T dev", "drops the parentheses"]),
+    # --- Added 2026-09-29 from the Elite notes on 2.2.RD2, 3.2.CQ8 and 3.2.RD1.
+    # list-order-type has no check: whether a list's items form a sequence is
+    # read from their meaning, not their markup. Accepted as NONE in
+    # RULE_BASELINE.json explicitly, with the reviewer item (19l) carrying it.
+    ("list-order-type",
+     "A list whose items have no sequence (definitions, options, causes) is an unordered "
+     "list, <ul>; a sequence (technology steps, the steps of a method) is <ol>. OVERRULED "
+     "inside a General Error Explanation, whose points stay <ol> by Elite's own standard "
+     "(2.1.RD2, 2026-09-24). Elite, 2.2.RD2 hint, 2026-09-29",
+     ["unordered list"]),
+    ("parallel-calc-table",
+     "Two calculations with the same steps (the lower and upper endpoint of an interval) go "
+     "side by side in a two-column data-table under one lead-in, the way the book prints "
+     "them, not as two stacked centred expressions under two lead-ins. Overrules 'separate "
+     "expressions each get their own sentence' for that case. Elite, 3.2.CQ8, 2026-09-29",
+     ["side by side in a two-column table"]),
+    ("tech-list-name",
+     "No one-letter list name in a technology step: sd(a) / a <- c(...) was reported as not "
+     "heard clearly. Name the list for what it holds (denver, boston). x and y pass (Elite's "
+     "own 3.2.CQ1); other letters are unruled, so the check fires on a and b only. Elite, "
+     "3.2.RD1, 2026-09-29",
+     ["one-letter list name"]),
     # --- Added 2026-09-09 from the 2.1.RD1 / 2.1.RD2 review. Every one of these
     # defects shipped through a gate that reported "0 errors, ready to load":
     # the raw <math> was a WARNING nobody reads, and the interval, the suffix and

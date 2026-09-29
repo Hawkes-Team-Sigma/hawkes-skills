@@ -1416,9 +1416,21 @@ Group D — Delivery
 - 19i **An ordinal takes a spoken form.** *(auto: `ordinal-spoken`)* Numeric
      reads as the word ("fourth"); a variable one reads "i superscript t h".
 - 19j **`stdev` / `stdevp` take the twin, spoken "S T dev".** *(auto:
-     `runtogether-spoken`)* The `poissoncdf` split does not apply here.
+     `runtogether-spoken`)* The `poissoncdf` split does not apply here. Written
+     with parentheses, `stdev()`, the twin speaks them too: "S T dev, open
+     parenthesis, close parenthesis" (Elite, 3.2.RD1, 2026-09-29).
 - 19k **A letter pair is spoken as a word** in the `<place>, XX` shape — "Denver,
      CO", "Boston, MA". *(auto: `acronym-spoken-letters`)*
+- 19l **A list with no sequence is an unordered list** (`<ul>`): definitions,
+     options, causes. A sequence (steps) is `<ol>`. The GEE list stays `<ol>` by
+     Elite's own standard. *(manual: `list-order-type`)* (Elite, 2.2.RD2, 2026-09-29)
+- 19m **Two calculations with the same steps sit side by side in a two-column
+     table**, not stacked under two lead-ins: lower and upper endpoint, the way
+     the book prints them. *(auto: `parallel-calc-table`)* (Elite, 3.2.CQ8,
+     2026-09-29)
+- 19n **No one-letter list name in a technology step** — `sd(a)`, `a <- c(…)`:
+     the reader cannot say "a" or "b" clearly. Name the list for what it holds.
+     *(auto: `tech-list-name`)* (Elite, 3.2.RD1, 2026-09-29)
 
 
 ## Chapter-specific statistics rules (apply by folder name)

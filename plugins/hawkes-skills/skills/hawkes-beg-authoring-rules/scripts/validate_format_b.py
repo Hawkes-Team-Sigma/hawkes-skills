@@ -2719,6 +2719,16 @@ def check_house_conventions(data, errors, warnings):
             # command with no variable in it. See CODE_TWIN above.
             if any(a <= m.start() and m.end() <= b for a, b in _twins):
                 continue
+            # ...or the twin sits INSIDE the monospace span, as its first child:
+            # <span style="font-family:Consolas,monospace"><span aria-hidden="true">
+            # sd(denver)</span><span class="sr-only">...</span></span>. The lazy
+            # CODE_BLOCK match stops at the aria-hidden span's own </span>, so the
+            # visible half was tested as an unlabeled formula and the approved
+            # twin came back as a warning (3.2.RD1, 2026-09-29).
+            _in = m.start(1) if m.group(1) is not None else m.start(2)
+            _lead = len(text[_in:]) - len(text[_in:].lstrip())
+            if any(a == _in + _lead for a, b in _twins):
+                continue
             inner = m.group(1) or m.group(2) or ""
             # Test the PLAIN text: per-symbol wrappers (a11y.py's pattern, which
             # is APPROVED for generated cards -- 3.2.CQ1_elite) split
@@ -4674,6 +4684,73 @@ def check_runtogether_spoken(q, warnings):
             break
 
 
+
+# A spoken twin must say every symbol the visible half shows. "stdev()" twinned
+# as "S T dev" drops the call: the student hears a word, not a function they can
+# type. Same rule as runtogether-spoken, one step further.
+_TWIN_PAIR = re.compile(
+    r'<span[^>]*aria-hidden="true"[^>]*>((?:(?!</span>).)*?)</span>\s*'
+    r'<span[^>]*class="sr-only"[^>]*>((?:(?!</span>).)*?)</span>', re.S | re.I)
+
+
+def check_twin_parentheses(q, warnings):
+    """Elite, 3.2.RD1 (2026-09-29): in "stdev(), R's sd(), stdevp()" the
+    parentheses were not read. The twins said "S T dev" / "S T dev p", which the
+    runtogether-spoken rule had written down as the whole spoken form."""
+    for label, text in _iter_text_fields(q):
+        for m in _TWIN_PAIR.finditer(text):
+            vis = re.sub(r"<[^>]+>", "", m.group(1))
+            if "()" in vis and "parenthes" not in m.group(2).lower():
+                warnings.append(
+                    f"{label}: {vis[:30]!r} — the spoken twin drops the "
+                    f"parentheses; a twin speaks the parentheses too: "
+                    f"'S T dev, open parenthesis, close parenthesis' "
+                    f"(Elite, 3.2.RD1, 2026-09-29)")
+                break
+
+
+# Two calculations with the same steps, stacked one under the other with a
+# lead-in each. Elite wants them side by side, the way the book prints them.
+_STACKED_PAIR = re.compile(
+    r"\blower\b(?:(?!<div).){0,300}?<div[^>]*text-align:\s*center[^>]*>\s*"
+    r"@Expression\[\d+\]\s*</div>\s*(?:<br\s*/?>\s*)*"
+    r"(?:(?!<div).){0,300}?\bupper\b(?:(?!<div).){0,300}?"
+    r"<div[^>]*text-align:\s*center[^>]*>\s*@Expression\[\d+\]\s*</div>",
+    re.S | re.I)
+
+
+def check_parallel_calc_table(q, warnings):
+    """Elite, 3.2.CQ8 (2026-09-29): "the lower-endpoint and upper-endpoint
+    calculations follow the same structure and contain the same number of steps.
+    Instead of displaying them as two separate vertical math expressions, use a
+    basic table with two columns ... similar to the textbook format." """
+    for label, text in _iter_text_fields(q):
+        if _STACKED_PAIR.search(text):
+            warnings.append(
+                f"{label}: the lower and upper calculations are stacked — two "
+                f"calculations with the same steps go side by side in a "
+                f"two-column table (Elite, 3.2.CQ8, 2026-09-29)")
+
+
+# A one-letter list name in a technology card. Elite could not hear "a" and "b"
+# in "sd(a)" / "sd(b)". x and y pass (Elite's own 3.2.CQ1 uses x); other
+# letters have no ruling, so the check fires only on the two that were reported.
+_ONE_LETTER_LIST = re.compile(
+    r"(?<![\w.])([ab])\s*(?:&lt;-|<-)\s*c\(|\bsd\((?:<[^>]+>)*([ab])(?:<[^>]+>)*\)|"
+    r"\bsd<span[^>]*>\(</span><span[^>]*>[^<]*</span>([ab])<", re.S)
+
+
+def check_tech_list_name(q, warnings):
+    """Elite, 3.2.RD1 (2026-09-29): "the letters 'a' and 'b' are not being heard
+    clearly by the screen reader." Fixed by naming the lists denver and boston."""
+    for label, text in _iter_text_fields(q):
+        m = _ONE_LETTER_LIST.search(text)
+        if m:
+            warnings.append(
+                f"{label}: a one-letter list name in a technology step — name "
+                f"the list for what it holds (denver, boston), since a reader "
+                f"cannot say 'a' or 'b' clearly (Elite, 3.2.RD1, 2026-09-29)")
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("usage: validate_format_b.py question.json")
@@ -4724,6 +4801,9 @@ def main():
     check_signed_number_token(data, warnings)
     check_ordinal_spoken(data, warnings)
     check_runtogether_spoken(data, warnings)
+    check_twin_parentheses(data, warnings)
+    check_parallel_calc_table(data, warnings)
+    check_tech_list_name(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

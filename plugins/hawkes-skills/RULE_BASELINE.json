@@ -38,6 +38,7 @@
  "list-break-spacing": "WARN",
  "list-lead-spacer": "WARN",
  "list-markup": "ERROR",
+ "list-order-type": "NONE",
  "list-punctuation": "WARN",
  "math-in-svg-wrapped": "ERROR",
  "mc-closer-quoted": "NOTE",
@@ -46,6 +47,7 @@
  "no-math-in-table-cell": "WARN",
  "option-terminal-punctuation": "NONE",
  "ordinal-spoken": "WARN",
+ "parallel-calc-table": "WARN",
  "proofed-question-outranks-doc": "NONE",
  "prose-mathml": "ERROR",
  "question-trailing-spacing": "WARN",
@@ -75,6 +77,7 @@
  "table-highlight-single-lookup": "NONE",
  "table-width": "ERROR",
  "tech-card-steps-shape": "ERROR",
+ "tech-list-name": "WARN",
  "tech-sentence-hint-only": "NONE",
  "technology-link": "ERROR",
  "textbox-size": "ERROR",
@@ -83,6 +86,7 @@
  "tolerance-collision": "ERROR",
  "tolerance-ladder": "WARN",
  "tolerance-missing": "ERROR",
+ "tolerance-redundant": "NOTE",
  "tutor-header-comma": "WARN",
  "tutor-header-complete": "WARN",
  "tutor-header-divider": "ERROR",
@@ -93,6 +97,5 @@
  "units-form": "WARN",
  "var-in-answer-text": "WARN",
  "var-tag": "ERROR",
- "ztable-caption-structure": "WARN",
- "tolerance-redundant": "NOTE"
+ "ztable-caption-structure": "WARN"
 }

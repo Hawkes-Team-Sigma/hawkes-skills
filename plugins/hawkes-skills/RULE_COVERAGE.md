@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 100 |
-| **not enforced at all** (manual review only) | **22** |
-| enforced as a WARNING only (never blocks) | 40 |
+| tracked rules | 103 |
+| **not enforced at all** (manual review only) | **23** |
+| enforced as a WARNING only (never blocks) | 42 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 48 |
-| validator checks total | 71 ERROR / 118 WARN |
-| reviewer checklist items | 110 |
+| validator checks total | 71 ERROR / 121 WARN |
+| reviewer checklist items | 113 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **list-order-type** — A list whose items have no sequence (definitions, options, causes) is an unordered list, <ul>; a sequence (technology steps, the steps of a method) is <ol>. OVERRULED inside a General Error Explanation, whose points stay <ol> by Elite's own standard (2.1.RD2, 2026-09-24). Elite, 2.2.RD2 hint, 2026-09-29  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: 19l
 - **static-question-variables** — A static question has an EMPTY Variable Manager -- a question is not dynamic because leftovers are listed there. DOCUMENTED-ONLY on purpose: the leftovers live in QB and the JSON cannot see them, so this is a post-save check, not a validator rule  
   documented in: hawkes-qb-authoring/references/ANATOMY.md  
   reviewer: 14e
@@ -92,7 +95,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **subscript-label-size** — A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant="normal">. NOT \text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1  (1 warn checks)
 - **signed-number-token** — A sign INSIDE the number token is read 'minus 1 period 71'. The expression-side rules have said this since 2026-08-26; what had no check was hand-written MathML in a VARIABLE CELL, where 3.2.RD1's squared-deviation tables carried <mn>-1.71</mn> in every row. The sign is its own <mo> inside a braced ORD row  (2 warn checks)
 - **ordinal-spoken** — An ordinal stays plain HTML per the Expression Builder exception AND still takes §0's spoken twin. Two rules that look like one, which is why the second went unwritten: a numeric ordinal reads as the word ('fourth'), a VARIABLE one as 'i superscript t h'  (1 warn checks)
-- **runtogether-spoken** — stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here  (1 warn checks)
+- **runtogether-spoken** — stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here. Extended 2026-09-29 (Elite, 3.2.RD1): a twin speaks every symbol the visible half shows, so stdev() is 'S T dev, open parenthesis, close parenthesis'  (2 warn checks)
+- **parallel-calc-table** — Two calculations with the same steps (the lower and upper endpoint of an interval) go side by side in a two-column data-table under one lead-in, the way the book prints them, not as two stacked centred expressions under two lead-ins. Overrules 'separate expressions each get their own sentence' for that case. Elite, 3.2.CQ8, 2026-09-29  (1 warn checks)
+- **tech-list-name** — No one-letter list name in a technology step: sd(a) / a <- c(...) was reported as not heard clearly. Name the list for what it holds (denver, boston). x and y pass (Elite's own 3.2.CQ1); other letters are unruled, so the check fires on a and b only. Elite, 3.2.RD1, 2026-09-29  (1 warn checks)
 - **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
 - **dash-spacing-closed-up** — An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label is exempt. Note the prose variable columns: _iter_text_fields yields only the cells carrying a table, an SVG or a highlight style, so a check that relies on it is blind to exactly the columns most of the debt lives in  (1 warn checks)
 - **select-all-one-gee** — A select-all (Checkbox) MC step has NO per-answer EEs; one General Error Explanation with a full body addresses the common mistakes across the incorrect choices, and the Solution takes each choice in turn before concluding  (2 warn checks)
@@ -139,6 +144,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `figure-label-consistency` | NONE | 0/0 | — | 1 |
 | `hawkes-availability-note` | NONE | 0/0 | — | 1 |
 | `hint-question-specific-solution-follows` | NONE | 0/0 | — | 1 |
+| `list-order-type` | NONE | 0/0 | 19l | 1 |
 | `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
 | `realdata-links-in-tutors` | NONE | 0/0 | — | 0 |
@@ -171,10 +177,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `negative-braces` | WARN | 0/5 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
+| `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/2 | 12b, 19j | 5 |
-| `runtogether-spoken` | WARN | 0/1 | 19j | 1 |
+| `runtogether-spoken` | WARN | 0/2 | 19j | 1 |
 | `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
@@ -182,6 +189,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-full-stop` | WARN | 0/1 | 14d | 1 |
 | `source-small` | WARN | 0/2 | — | 3 |
 | `subscript-label-size` | WARN | 0/1 | 19f | 1 |
+| `tech-list-name` | WARN | 0/1 | 19n | 1 |
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
 | `tolerance-ladder` | WARN | 0/1 | 16a | 1 |
 | `tutor-header-comma` | WARN | 0/1 | 19a | 1 |
@@ -214,7 +222,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 5/9 | 1, 7, 8, 12, 12c, 14b, 15 | 8 |
+| `sronly-twin` | ERROR | 5/10 | 1, 7, 8, 12, 12c, 14b, 15 | 8 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 1/0 | — | 5 |
