@@ -1529,6 +1529,36 @@ a build. It carries the rules above plus the WCAG criteria they assume. Chapters
   screen-reader heading with an inline `clip` style and defined no class, so the
   next plain `sr-only` span added to them would have rendered visibly.
 
+## Keyboard order in the tool picker (BINDING, 2026-09-29)
+
+From the accessibility review of Example 6.2.10a (NVDA, keyboard only). The
+required order is: **selected tool chip, then Tab, then that tool's panel**,
+then any controls inside the panel (Minitab's Dialog / Output), then Sources.
+
+- **Chips are a roving tab stop.** The selected chip has `tabindex="0"`, every
+  other chip `tabindex="-1"`; Left/Right/Up/Down/Home/End move between chips.
+- **Every panel is a Tab stop: `role="tabpanel"` with `tabindex="0"`**, never
+  `-1`. Excel, R and Hawkes panels hold only text and a picture, so with `-1`
+  Tab had nowhere to land and jumped straight to Sources, skipping the steps.
+  This is the ARIA APG rule for a panel that may hold nothing focusable.
+- **The focused panel shows a ring** matching the chips:
+  `#hw-otech .pan:focus-visible{outline:2px solid #1F4A3C;outline-offset:2px}`.
+- Hidden panels are `display:none`, so they drop out of the Tab order on
+  their own; the idle start keeps `.panels` `inert` until a tool is chosen.
+
+**Where it lives: the BUILD PATH.** `_build/ot_a11y.py` (`panel_stop()`, called
+by `tablist()`, which every chapter builder runs), so a rebuild cannot drop it.
+`_build/apply_panel_stop.py` applies the same function to widgets already built
+(`--check` must report **0 would change**), and `check_ot_drift.py` fails any
+widget missing it (`panelstop` column). Never hand-edit the tabindex into a
+widget. The skill's standalone reference generator does not emit the tablist
+markup at all; a widget built with it must go through `ot_a11y.tablist()`
+before it ships.
+
+**Test it with the keyboard, not by reading the markup:** click the first chip,
+arrow to a tool with no controls (Excel) and one with controls (Minitab), press
+Tab from each, and confirm focus lands on the panel before anything else.
+
 ## Colour contrast (BINDING, 2026-08-13)
 
 Caption text under every screenshot uses `#6d7681`. The old `#8a96a3` was
@@ -1598,7 +1628,9 @@ is delivered HTML on the same frame, so it is a gate here too, not a spot check.
   nothing.
 - Scope all CSS under the unique id `#hw-otech`.
 - Tabs via JS (`aria-selected` / `aria-hidden` swap) — fine for a hosted page (this is NOT
-  the strict QB renderer). `node --check` the inline script before delivery.
+  the strict QB renderer). `node --check` the inline script before delivery. The
+  keyboard order (roving chip, panel `tabindex="0"`) is set by `ot_a11y.tablist()`;
+  see "Keyboard order in the tool picker".
 - Start each widget with a visually-hidden `<h2 class="sr-only">` one-line summary.
 - Web-safe fonts only: Georgia for prose/steps, system-ui for chips/badges.
 
