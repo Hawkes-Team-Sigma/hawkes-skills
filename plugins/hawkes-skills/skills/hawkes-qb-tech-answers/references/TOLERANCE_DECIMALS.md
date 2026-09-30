@@ -102,11 +102,11 @@ correct answers, both `credit: 100`, so either route earns full marks:
 - The step-level Tolerance still applies to BOTH answers; keep it at `0` unless a
   route itself needs the table band. Re-run the collision check with both answers
   present.
-- Add the method-difference note, LAST in the Solution, as the one generic sentence
-  (SKILL.md, "The method-difference note", author 2026-09-30): "Note: Answers found with
-  the table or with technology may differ slightly. All of these answers are accepted."
-  It names no tool and gives no value; the Welch and conservative values are shown where
-  each is worked.
+- Add the method-difference note, LAST in the Solution (SKILL.md, "The method-difference
+  note", author 2026-09-30): "Note: The table and technology may give slightly different
+  answers because technology finds the degrees of freedom with a different formula than
+  the textbook. Both answers are accepted." It names no tool; the Welch and conservative
+  values are shown where each is worked.
 - Only add the second answer when both routes are legitimate for THIS item. A pooled-df
   value is a different procedure, not a co-valid answer to an unequal-variances item.
 

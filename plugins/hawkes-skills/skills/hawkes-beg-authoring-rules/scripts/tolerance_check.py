@@ -290,7 +290,12 @@ def check_tolerance(data, errors, warnings, notes=None):
                         f"widen past half that distance [tolerance-collision]")
 
         # ------------------------------- the full-precision twin the tool cards show
-        for ca, clab, cvals in corrects:
+        # Only the answer shown as correct (isCorrect) must be the technology value. A second
+        # 100% answer that is NOT shown as correct is the table / by-hand route accepted beside
+        # it (dual-CA, hawkes-qb-tech-answers; author 2026-09-30), and differs from technology
+        # by design, so holding it to the technology twin is a false error.
+        shown = [c for c in corrects if c[0].get("isCorrect") is True] or corrects
+        for ca, clab, cvals in shown:
             twin = _find_full_precision_twin(varsets, clab, cvals, dp, one)
             if not twin:
                 continue

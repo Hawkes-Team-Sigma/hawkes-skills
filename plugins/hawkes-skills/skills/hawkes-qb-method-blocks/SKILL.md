@@ -236,15 +236,13 @@ unless an editor asks.
 
 ## The method-difference note, last in the Solution (author, 2026-09-30)
 
-When the table route and technology, or two tools, can land on different displayed
-answers in any iteration, a one-paragraph "Note:" goes LAST in the Solution, after the
-final answer sentence; every route must be accepted. The note is one generic sentence
-("Note: Answers found with the table or with technology may differ slightly. All of these
-answers are accepted.") and never names a tool; anything specific to one tool goes in
-that tool's card. When every route agrees in every iteration there is no note. The full rule
-(when, what to accept, the wording templates) lives in `hawkes-qb-tech-answers`,
-"The method-difference note" — it owns the computation that decides whether the
-routes differ.
+Every free-response part with a table (or hand) route and a technology block ends with ONE
+note after the final answer: *"Note: Technology gives more decimal places than the table,
+but both give the same answer when rounded."* when every route rounds the same; otherwise
+the other route is a second 100% answer (Tolerance "0") and the note says the answers may
+differ, why, and that both are accepted. The note never names a tool. The full rule, the
+reasons and the one exception live in `hawkes-qb-tech-answers`, "The method-difference
+note".
 
 ## Technology instruction links ALWAYS open in a new tab (QB editors, 2026-08-04)
 
@@ -975,15 +973,18 @@ full-precision result. So for EVERY binomial cumulative FR answer you MUST:
    v = binom_table_tech(n, p, "upper", seats)
    # v["ans_tech"], v["ans_table"], v["cdf_table"], v["cdf_arg"], v["tolerance"]
    ```
-2. Store `ans_tech` as the FR answer value, and attach `v["tolerance"]`
+2. (**Overruled 2026-09-30:** when `ans_table` differs from `ans_tech` in any iteration, add
+   `ans_table` as a second 100% answer and keep Tolerance "0"; the tolerance below is the old
+   route.) Store `ans_tech` as the FR answer value, and attach `v["tolerance"]`
    (== `TABLE_TECH_TOLERANCE` = `{"Tolerance":"0.0001","DecimalAccuracy":"4"}`) to
    the FR **step**'s `metadata`, so a student who used the table (`ans_table`) and
    one who used technology (`ans_tech`) BOTH get full credit.
 3. In the Solution, show each method's own rounded result — the table-derived
    answer (`1 − cdf_table = ans_table`) inside the Table tab read-off, and the
-   technology value (`ans_tech`) in the tool cards — plus the generic method-difference
-   note, LAST, after the final answer ("The method-difference note, last in the
-   Solution"): it says only that the answers may differ slightly and all are accepted.
+   technology value (`ans_tech`) in the tool cards — plus the method-difference note, LAST,
+   after the final answer ("The method-difference note, last in the Solution"): the "same
+   answer when rounded" note when every iteration agrees, otherwise the "may give slightly
+   different answers because the probabilities in the table are already rounded" note.
 4. Guard: reject any iteration where a distractor lands within the tolerance of the
    correct answer (this also catches degenerate setups, e.g. an "all show up"
    distractor that equals P(X > n−1)).

@@ -211,54 +211,70 @@ iterations at once.
 
 ## The method-difference note (author, 2026-09-30)
 
-When the routes a student can take to an answer do not all land on the same displayed
-value, the Solution says so in one note and the question accepts every route. When they
-all agree, there is **no note at all** (the chapter 6 standard, author 2026-09-21).
+**Every** free-response part whose answer can be found both by a table (or the textbook's
+hand method) and by technology carries ONE note, LAST in the Solution, after the final
+answer sentence ("Therefore, ..."). Which note depends on one question, computed for EVERY
+iteration with this skill's engine: do all routes round to the same answer?
 
-**When it is needed.** Compute every route for EVERY iteration first (this skill's
-engine); never add the note "just in case". A route differs when, at the step's
-`DecimalAccuracy`, its displayed answer is not the correct answer:
+**1. Same rounded answer — one answer box, Tolerance "0".** Technology shows more digits
+than the table, so what the student sees looks different although the rounded answer is
+the same. The note says exactly that:
 
-| Difference | Example |
+> *"Note: Technology gives more decimal places than the table, but both give the same
+> answer when rounded."*
+
+**2. Different rounded answers — a second 100% answer, Tolerance "0".** In at least one
+iteration a route rounds to a different answer. That route's value becomes a second answer
+at credit 100 (dual-CA above: only the first is shown as correct), and the note says the
+answers may differ, WHY, and that both are accepted:
+
+> *"Note: The table and technology may give slightly different answers because [reason].
+> Both answers are accepted."*
+
+| Reason (the words that fill [reason]) | Where |
 |---|---|
-| table vs technology | the table's critical values are rounded (three decimals for chi-square, four for z), so the table answer can be one unit off in the last place |
-| one tool's display | Minitab's 1 Variance prints the interval to the decimals of its StDev column, s to three significant figures: s = 410 gives (327, 551) where the answer is 326.53 to 551.17 (captured 2026-09-30) |
-| two methods | Welch vs conservative degrees of freedom (11.2); the quartile methods (3.3) |
+| the table uses <var>z</var>-scores rounded to two decimal places | a normal area read at a z-score that is not exact (7.3) |
+| the areas in the table are already rounded before they are subtracted | an area between two exact z-scores (6.2.CQ2, 6.3.TB5, 7.2.CQ3) |
+| the probabilities in the table are already rounded before they are added | a Poisson or binomial sum of table values (5.3.TB11-14) |
+| the table does not list every number of degrees of freedom | a t or chi-square value whose df is not a table row |
 
-One iteration that differs is enough: the note is a fixed sentence, so it then appears in
-every iteration, and "may differ" stays true.
+Two variants of the same sentence: when the routes are METHODS (3.3 percentiles), *"Note:
+The textbook's method and technology may give different answers because technologies use
+different methods to find percentiles. All of these answers are accepted."*; when the only
+difference is between technologies (8.5.CQ5), *"Note: Answers found with different
+technologies may differ slightly because some technologies round the endpoints to a
+different number of decimal places. All of these answers are accepted."*
 
-**Every route must actually be accepted** — one full unit of Tolerance
-when the difference is one unit in the last place, otherwise a second 100% answer
-(dual-CA above) — and each accepted value is checked against every distractor. A note
-that promises credit the grader does not give is worse than no note.
+**Wording rules.** The note never names a tool and never gives a tool's value; anything
+about one technology belongs in that tool's card. Word the reason so it does not read as a
+rounding instruction: the validator flags "rounded to four decimal places" in a Solution as
+a repeated rounding instruction, which is why the area and probability reasons say "already
+rounded". For the Welch vs conservative degrees of freedom (11.2) the reason is "technology
+finds the degrees of freedom with a different formula than the textbook".
 
-**Where it goes.** LAST: its own paragraph at the very end of the Solution, after the
-final answer sentence ("Therefore, ..."). The final answer then sits in the same place in
-every question, and the note, when there is one, always follows it (author, 2026-09-30).
-This OVERRULES the earlier order (2026-09-21) that put the comparison line between the
-technology block and the final answer; chapter 7.3's notes still sit before "Therefore"
-and are the old form.
+**The one exception** (author, 2026-09-30): a part that teaches a counting method and tells
+the student NOT to use a built-in function (3.3 percentile of a value, TB5,7,9 Part 2 and
+TB8) keeps only the technology block's own warning and has no note; the function's answer
+is not accepted.
 
-**Wording — ONE generic sentence, never tool-specific** (author, 2026-09-30). The note
-only says that the answers may differ slightly and that all of them are accepted:
+**Every accepted route must actually be accepted and checked against every distractor** at
+Tolerance 0 (`tolerance_check.py` holds only the answer shown as correct to the technology
+twin; the second answer is the other route by design).
 
-> *"Note: Answers found with the table or with technology may differ slightly. All of
-> these answers are accepted."*
-
-It never names a tool, never explains why a tool differs, and never gives a tool's value.
-Anything specific to one technology (how Minitab rounds, a tool's own method) belongs in
-THAT tool's card in the technology block, where its own result is already shown. The
-older forms that name the reason or the values ("The table gives X and technology gives
-Y; either is accepted.", chapter 7.3) are retired.
-
-The binomial table/technology case (`hawkes-qb-method-blocks`, "The table answer can
-differ from technology by 0.0001") and the Welch vs conservative case (dual-CA above) use
-this same generic sentence, last. The closing notes inside a descriptive tech block
-(`hawkes-qb-method-blocks/references/METHOD_NOTES.md`) are part of the block itself, not
-this Solution note, and are unchanged.
+This OVERRULES, for any question with a table or hand route: the "one full unit of
+Tolerance when a table read-off and technology can differ" rung below (the second answer
+replaces it); the earlier "no note when every route agrees" (2026-09-21); and the retired
+note forms ("The table gives X and technology gives Y; either is accepted.", "Each
+method-consistent value is accepted as correct.", "Answers found with the table or with
+technology may differ slightly..."). The binomial and Welch cases follow the same two
+notes.
 
 ## The tolerance rule (Elite, 3.3.RD1/RD2/RD3, 2026-09-25; author confirmed)
+
+> **Overruled in part (author, 2026-09-30):** where a table or hand route rounds to a
+> different answer, that route is a second 100% answer and the Tolerance stays "0" (see
+> "The method-difference note" above). The one-unit rung below is kept only for a question
+> with no second route to add.
 
 **Two settings only:**
 
