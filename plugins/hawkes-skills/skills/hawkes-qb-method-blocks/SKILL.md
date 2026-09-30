@@ -234,12 +234,11 @@ Solution that does not already have it. The three questions that carry it
 (6.2.RD1, 6.3.TB5, 6.5.CQ2_compare) are unreviewed drift — leave them alone
 unless an editor asks.
 
-## The method-difference note under the block (author, 2026-09-30)
+## The method-difference note, last in the Solution (author, 2026-09-30)
 
 When the table route and technology, or two tools, can land on different displayed
-answers in any iteration, a one-paragraph "Note:" goes after the block and immediately
-before the final answer sentence, which stays last; every route it names must be
-accepted. When every route agrees in every iteration there is no note. The full rule
+answers in any iteration, a one-paragraph "Note:" goes LAST in the Solution, after the
+final answer sentence; every route it names must be accepted. When every route agrees in every iteration there is no note. The full rule
 (when, what to accept, the wording templates) lives in `hawkes-qb-tech-answers`,
 "The method-difference note" — it owns the computation that decides whether the
 routes differ.
@@ -980,8 +979,8 @@ full-precision result. So for EVERY binomial cumulative FR answer you MUST:
 3. In the Solution, show each method's own rounded result — the table-derived
    answer (`1 − cdf_table = ans_table`) inside the Table tab read-off, and the
    technology value (`ans_tech`) in the tool cards — plus a one-line note that the
-   two can differ by 0.0001 and either is accepted (placed after the block, before
-   the final answer: "The method-difference note under the block").
+   two can differ by 0.0001 and either is accepted (placed LAST, after the final
+   answer: "The method-difference note, last in the Solution").
 4. Guard: reject any iteration where a distractor lands within the tolerance of the
    correct answer (this also catches degenerate setups, e.g. an "all show up"
    distractor that equals P(X > n−1)).

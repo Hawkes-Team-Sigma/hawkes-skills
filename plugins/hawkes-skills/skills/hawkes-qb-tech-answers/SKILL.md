@@ -235,8 +235,12 @@ when the difference is one unit in the last place, otherwise a second 100% answe
 (dual-CA above) — and each accepted value is checked against every distractor. A note
 that promises credit the grader does not give is worse than no note.
 
-**Where it goes.** Its own paragraph after the technology block, immediately before
-the final answer sentence ("Therefore, ..."), which stays LAST.
+**Where it goes.** LAST: its own paragraph at the very end of the Solution, after the
+final answer sentence ("Therefore, ..."). The final answer then sits in the same place in
+every question, and the note, when there is one, always follows it (author, 2026-09-30).
+This OVERRULES the earlier order (2026-09-21) that put the comparison line between the
+technology block and the final answer; chapter 7.3's notes still sit before "Therefore"
+and are the old form.
 
 **Wording.** It opens "Note:" (the two-values form below excepted), gives the reason in plain words, says the answers may
 differ slightly, and says they are all accepted. Use the matching template:
