@@ -205,10 +205,55 @@ iterations at once.
   "metadata": { "DecimalAccuracy": "2", "Tolerance": "0" }
   ```
   Add a one-line Solution note that both the technology (Welch) and by-hand
-  (conservative) values are accepted.
+  (conservative) values are accepted (see "The method-difference note" below for when,
+  where and how).
 - **Iterated question:** run the engine on each iteration's inputs (or feed all
   iterations' values into `plan`), and use ONE step-level Tolerance that clears the
   collision check for every row. If one iteration collides, fix or drop that row.
+
+## The method-difference note (author, 2026-09-30)
+
+When the routes a student can take to an answer do not all land on the same displayed
+value, the Solution says so in one note and the question accepts every route. When they
+all agree, there is **no note at all** (the chapter 6 standard, author 2026-09-21).
+
+**When it is needed.** Compute every route for EVERY iteration first (this skill's
+engine); never add the note "just in case". A route differs when, at the step's
+`DecimalAccuracy`, its displayed answer is not the correct answer:
+
+| Difference | Example |
+|---|---|
+| table vs technology | the table's critical values are rounded (three decimals for chi-square, four for z), so the table answer can be one unit off in the last place |
+| one tool's display | Minitab's 1 Variance prints the interval to the decimals of its StDev column, s to three significant figures: s = 410 gives (327, 551) where the answer is 326.53 to 551.17 (captured 2026-09-30) |
+| two methods | Welch vs conservative degrees of freedom (11.2); the quartile methods (3.3) |
+
+One iteration that differs is enough: the note is a fixed sentence, so it then appears in
+every iteration, and "may differ" stays true.
+
+**Every route the note names must actually be accepted** — one full unit of Tolerance
+when the difference is one unit in the last place, otherwise a second 100% answer
+(dual-CA above) — and each accepted value is checked against every distractor. A note
+that promises credit the grader does not give is worse than no note.
+
+**Where it goes.** Its own paragraph after the technology block, immediately before
+the final answer sentence ("Therefore, ..."), which stays LAST.
+
+**Wording.** It opens "Note:" (the two-values form below excepted), gives the reason in plain words, says the answers may
+differ slightly, and says they are all accepted. Use the matching template:
+
+- table vs technology: *"Note: The table gives the critical values rounded to three
+  decimal places, so an answer found with the table may differ slightly from one found
+  with technology. Both answers are accepted."*
+- one tool's display: *"Note: Minitab rounds the endpoints to a different number of
+  decimal places, so its answer may differ slightly from the one above. Answers found with the table or
+  with any of the technologies are accepted."*
+- two methods, both values shown: *"The table gives X and technology gives Y; either is
+  accepted."* (the existing house form, e.g. 11.2)
+
+This does not change the notes that sit INSIDE a descriptive tech block
+(`hawkes-qb-method-blocks/references/METHOD_NOTES.md`) or the binomial table/technology
+note (`hawkes-qb-method-blocks`, "The table answer can differ from technology by
+0.0001"); those are this note for their topics, and they follow the same placement.
 
 ## The tolerance rule (Elite, 3.3.RD1/RD2/RD3, 2026-09-25; author confirmed)
 
