@@ -102,8 +102,11 @@ correct answers, both `credit: 100`, so either route earns full marks:
 - The step-level Tolerance still applies to BOTH answers; keep it at `0` unless a
   route itself needs the table band. Re-run the collision check with both answers
   present.
-- Add a one-line Solution note: e.g. "Using technology (Welch), df ~= 23.68; by the
-  conservative rule, df = 11. Either is accepted."
+- Add the method-difference note, LAST in the Solution, as the one generic sentence
+  (SKILL.md, "The method-difference note", author 2026-09-30): "Note: Answers found with
+  the table or with technology may differ slightly. All of these answers are accepted."
+  It names no tool and gives no value; the Welch and conservative values are shown where
+  each is worked.
 - Only add the second answer when both routes are legitimate for THIS item. A pooled-df
   value is a different procedure, not a co-valid answer to an unequal-variances item.
 
