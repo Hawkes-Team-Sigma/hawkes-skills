@@ -1052,6 +1052,9 @@ that renaming ch7's `script='''` marker silently breaks three chapters.
   the frame and just fills it. If a browser blocks the pop-up, it falls back to an in-frame
   overlay (closable via x / Esc / clicking the backdrop). The handler lives in the widget's inline
   script inside `build_ch<NN>_otech.py` (attached to `.shot img` after the Dialog/Output toggle).
+  A click handler alone fails a keyboard student: `ot_zoom.py` (in the build path) wraps each
+  picture in `<button class="zoom">` so Tab reaches it and Enter/Space opens it, and moves focus
+  to the overlay's Close and back -- see the 6.2.10a review section.
 - **The Desmos VIDEO is ALSO click-to-enlarge, but via the in-frame overlay ONLY (never a new
   tab).** A multi-MB `data:video/mp4` URI inside `window.open`+`document.write` is unreliable
   and pop-ups are often blocked inside the CMS iframe, so `.shot video` gets its own overlay:
@@ -1072,7 +1075,9 @@ that renaming ch7's `script='''` marker silently breaks three chapters.
   (`.mttoggle/.mttab/.mtview`), so ch5/ch6/ch7 all pick it up — and Rguroo reuses the exact same
   classes/markup as Minitab, so the one toggle script drives both panels independently
   (each `.mttab` scopes to its own `.mtwrap` via `closest`). Two tall images in one frame got
-  cut — the toggle is why (one image visible at a time).
+  cut — the toggle is why (one image visible at a time). The toggle must ALSO be a real tab set
+  (`role="tab"` + `aria-controls`, each view `role="tabpanel"`); `ot_zoom.py` adds this at build
+  time. `aria-selected` on a plain button announces nothing -- see the 6.2.10a review section.
 - Screenshot display: `img{max-width:500px; width:100%; margin:0 auto}` — "big but not
   extreme."
 - Keep the `postMessage` `hw-resize` (helps a Custom-HTML/iframe embed that listens) but
@@ -1465,6 +1470,9 @@ treatment (a text description adjacent to the video, since `alt` does not apply)
   `<span class="kbd">` as before. `twin_chips()` wraps every one at render
   time as `<span aria-hidden="true">…</span><span class="sr-only">…</span>`.
   Do not hand-write twins in the panel data — they would be double-wrapped.
+  In the content repo the BUILD PATH does this instead (`ot_spoken.py`, run by
+  `ot_a11y.tablist()`), and there a typed chip is `<kbd class="kbd">` with the twin
+  INSIDE it, so it is still announced as keyboard input -- see the 6.2.10a review section.
 - **Screenshot `alt`.** `shot_alt()` builds it from the mock screenshot's own
   title, lines and result, so it states what the shot shows and the value the
   tool displays, and it stays correct when `ANSWER_EXACT` changes:
@@ -1498,8 +1506,9 @@ Same rule for any numeric range in prose. It does NOT apply to a hyphen inside a
 command a student types — `=COUNTIF(A1:A135,"<=21.1")`, `names.arg = c("1.0-2.9", ...)`,
 the tab-separated Raw data block. Those must stay literal ASCII: a typographic
 minus there breaks the paste or the formula. Keep command text inside
-`<span class="kbd">` / `<span class="mono">` so the distinction is visible in the
-markup, and so a checker can tell them apart.
+`<kbd class="kbd">` / `<span class="mono">` so the distinction is visible in the
+markup, and so a checker can tell them apart. (Since 2026-09-30 a typed chip is the
+`<kbd>` element, never `<span class="kbd">` -- see the 6.2.10a review section.)
 
 ### 2. Name the Desmos video with the caption it already has
 
@@ -1536,7 +1545,9 @@ required order is: **selected tool chip, then Tab, then that tool's panel**,
 then any controls inside the panel (Minitab's Dialog / Output), then Sources.
 
 - **Chips are a roving tab stop.** The selected chip has `tabindex="0"`, every
-  other chip `tabindex="-1"`; Left/Right/Up/Down/Home/End move between chips.
+  other chip `tabindex="-1"`; Left/Right/Up/Down/Home/End move FOCUS between chips,
+  and Enter or Space selects the focused chip (manual activation, 2026-09-30 -- see
+  the 6.2.10a review section below).
 - **Every panel is a Tab stop: `role="tabpanel"` with `tabindex="0"`**, never
   `-1`. Excel, R and Hawkes panels hold only text and a picture, so with `-1`
   Tab had nowhere to land and jumped straight to Sources, skipping the steps.
@@ -1558,6 +1569,70 @@ before it ships.
 **Test it with the keyboard, not by reading the markup:** click the first chip,
 arrow to a tool with no controls (Excel) and one with controls (Minitab), press
 Tab from each, and confirm focus lands on the panel before anything else.
+
+## The 6.2.10a accessibility review -- what every widget must do (BINDING, 2026-09-30)
+
+The accessibility reviewers tested Example 6.2.10a with JAWS, NVDA and VoiceOver and
+filed 25 issues. All 25 are fixed in all 141 widgets (chapters 2-9). This section is
+the rule set they left behind. Where it and an older line in this skill disagree, THIS
+section wins.
+
+### The build path carries every rule -- never the output
+
+Each `build_ch<NN>_otech.py` writes `ot_a11y.tablist(build(e, inline=True))`. That one
+call runs, in order: `ot_dimstart` -> `ot_toolfilter` -> `ot_methods` -> `panel_stop` ->
+`manual_activation` (= `panel_headings`, `straight_apostrophes`, `kbd_markup`,
+`ot_spoken.spoken`) -> `ot_zoom.zoom_buttons`. All are idempotent. A rule added by
+hand-editing built HTML is lost on the next rebuild (eca5dabf was, six days later).
+So:
+
+- A NEW rule goes into one of those modules, never into a widget.
+- A chapter patched IN PLACE (2, 3, 5.1, 8, and anything not rebuilt) gets the build
+  path by running `_build/apply_manual_activation.py` after the patch.
+- A new chapter's builder MUST end with `ot_a11y.tablist(...)`.
+
+### The rules (issue numbers from the review)
+
+| # | Rule | Where it lives |
+|---|---|---|
+| 1, 24 | Tool tabs: the keyboard order in "Keyboard order in the tool picker" above, with MANUAL activation -- arrow keys/Home/End move FOCUS only and the tab announces "not selected"; Enter or Space selects it and shows its panel. | `ot_a11y` |
+| 2 | Every screenshot's `alt` says what the screen holds and the values on it, as that tool prints them. Never "Excel screenshot" / "SPSS output". Text lives in `_build/ot_alt<N>.py`, keyed by capture file, and an in-place chapter applies it by the picture's bytes (`apply_ch08_alt.py`, `apply_ch09_alt.py`). A value on no picture never goes in the text. | `ot_alt<N>.py` |
+| 3 | A caption names the tool ("Excel", "R"), never a file name. | builder |
+| 4, 23, 25 | Every `.shot img` sits in `<button class="zoom">` with a hidden " Opens a larger view." -- Tab reaches it before Sources, Enter/Space opens it, clicking it reads only the picture. The in-page view moves focus to Close and back to the picture on close. | `ot_zoom` |
+| 5 | Each panel's title bar is `<h3 class="badge">` (looks the same). | `panel_headings` |
+| 6, 14 | Result lines are MathML + spoken twin (section above). Every math glyph in VISIBLE PROSE gets a twin: `<` less than, `>` greater than, `≤ ≥`, `≈` approximately equal to, `√` the square root of, `÷` divided by, `−` minus (negative before a leading number), `·` between non-spaces times, `²` squared, `x̄` x bar, `p̂` p hat, `₁` sub 1. | `ot_spoken` |
+| 7 | Excel layout step names each cell: "In A1 type z and in B1 type 1.45. In A2 type P(z < 1.45)." SPSS: "Replace the three question marks in order: ...", never "Change the ?s". | `ot_wording` |
+| 8, 10, 11 | Dialog/Output (and JMP Calculator/Column Info/Result) are a real tab set: `role="tab"`, `aria-controls`, `aria-selected`, views `role="tabpanel"`. After a view is chosen, one Tab press reaches that view's picture. | `ot_zoom` |
+| 9 | OK, keys, and the text a student types are `<kbd class="kbd">` -- never `<span class="kbd">`, never `<b>OK</b>`. | `kbd_markup` |
+| 12 | Method-title dashes (`——METHOD 1: ...——`) are `aria-hidden`; nothing is said for them. | `ot_spoken` |
+| 13 | A menu arrow `›` (and `→`) is read "then"; Rguroo's `Values ⇒ Probability` reads "Values to Probability". The glyph stays on screen. | `ot_spoken` |
+| 15 | Every TYPED FORMULA (`<kbd>`, `<code>`, `.mono` holding brackets, operators, `=`, `;`, `$`, `|`, `!`, `?`, `_` or a minus) gets the spelled-out twin a student can retype from: "pnorm, open parenthesis, 1.45, close parenthesis"; `CDF.NORMAL(?,?,?)` reads every question mark. Inside a `<kbd>` the twin goes INSIDE the kbd. Plain words, keys and bare number lists ("Enter", "t-test", "84, 80, 82") stay as they are. | `ot_spoken` (speller: `ot_alt6.say`) |
+| 16 | The ellipsis in `P( … ) =` is NOT read (reviewer agreed); the next step names each part. | -- |
+| 17, 18 | The Desmos copy button is named "Copy expression"; a copy announces "Copied to clipboard." through a polite live region. | widget script + `ot_zoom` |
+| 19 | The Desmos video has Pause/Play and Enlarge buttons, takes its name from its caption, and is described "The video is silent and carries out the steps above in Desmos." With reduced motion it waits paused on its LAST frame (the answer). | `ot_zoom` |
+| 20 | `μ` `σ` are `<var class="sym">` with a twin; "Mean (μ)" reads "Mean, mu", "SD (σ)" reads "SD, the standard deviation, sigma". `var.sym` keeps the upright look. | `ot_spoken` |
+| 21 | One apostrophe: the straight one, everywhere. | `straight_apostrophes` + `ot_spoken` |
+| 22 | No space inside parentheses in step text ("( 1.47 )"). | builder |
+| -- | A numeric range in prose or a table reads "to" (`1.0–2.9`, `§23.1–23.3` reads "section 23.1 to 23.3"). | `ot_spoken` |
+| -- | A data table students copy has an sr-only `<caption>` naming its columns ("Data to copy: Class, Midpoint and Frequency"). | builder (`fix_ch02_table_captions.py` for ch02) |
+| -- | Every widget defines the scoped `.sr-only` rule (9.5.1a shipped without it). | `ot_spoken` |
+
+**What a student SEES never changes.** Every twin is `<span aria-hidden="true">GLYPH</span>
+<span class="sr-only">WORDS</span>`; the source stays pure ASCII (`ot_spoken` writes
+entities). Prove it after any pass: no line or panel changes height (`pixcmp_layout.js`),
+and no `<script>` or picture byte changes.
+
+### The gate -- run after every build or patch
+
+1. `python tools/a11y/audit_a11y.py <chapter dir>` -> **0 ERR**. (Remaining `s0-dyn` WARNs
+   are the overlay's Close button, a control, and are correct.)
+2. The rendered-page checks in `tools/a11y/ot_runtime/` (see its README):
+   `sigma_check.js` (issue-by-issue; only JMP one-value alts may remain),
+   `kbd_test.js`, `zoom_test.js`, `mtview_test.js`, `copy_test.js`, `video_struct.js`
+   -> all pass. `spoken_text.js` shows what a reader now hears in changed lines; read it.
+3. `python _build/check_ot_drift.py` -> no drift. Its `a11y` column fails any widget
+   that `ot_a11y.manual_activation()` would still change (a rebuild that skipped the
+   build path), `alt` fails a generic screenshot description, `ascii` a raw symbol.
 
 ## Colour contrast (BINDING, 2026-08-13)
 
@@ -1627,8 +1702,8 @@ is delivered HTML on the same frame, so it is a gate here too, not a spot check.
 - Pure ASCII source (entities / `\uXXXX`); verify `grep -nP '[^\x00-\x7F]'` returns
   nothing.
 - Scope all CSS under the unique id `#hw-otech`.
-- Tabs via JS (`aria-selected` / `aria-hidden` swap) — fine for a hosted page (this is NOT
-  the strict QB renderer). `node --check` the inline script before delivery. The
+- Tabs via JS — fine for a hosted page (this is NOT the strict QB renderer), but REAL tabs
+  with manual activation, never a bare `aria-selected` / `aria-hidden` swap. `node --check` the inline script before delivery. The
   keyboard order (roving chip, panel `tabindex="0"`) is set by `ot_a11y.tablist()`;
   see "Keyboard order in the tool picker".
 - Start each widget with a visually-hidden `<h2 class="sr-only">` one-line summary.
