@@ -1573,8 +1573,9 @@ Tab from each, and confirm focus lands on the panel before anything else.
 ## The 6.2.10a accessibility review -- what every widget must do (BINDING, 2026-09-30)
 
 The accessibility reviewers tested Example 6.2.10a with JAWS, NVDA and VoiceOver and
-filed 25 issues. All 25 are fixed in all 141 widgets (chapters 2-9). This section is
-the rule set they left behind. Where it and an older line in this skill disagree, THIS
+filed 25 issues. All 25 are fixed in all 141 widgets (chapters 2-9). A second round on
+the same widget (2026-10-01) filed issues 26-29, also fixed in all 141 and in the front
+matter page. This section is the rule set they left behind. Where it and an older line in this skill disagree, THIS
 section wins.
 
 ### The build path carries every rule -- never the output
@@ -1608,7 +1609,7 @@ So:
 | 13 | A menu arrow `›` (and `→`) is read "then"; Rguroo's `Values ⇒ Probability` reads "Values to Probability". The glyph stays on screen. | `ot_spoken` |
 | 15 | Every TYPED FORMULA (`<kbd>`, `<code>`, `.mono` holding brackets, operators, `=`, `;`, `$`, `|`, `!`, `?`, `_` or a minus) gets the spelled-out twin a student can retype from: "pnorm, open parenthesis, 1.45, close parenthesis"; `CDF.NORMAL(?,?,?)` reads every question mark. Inside a `<kbd>` the twin goes INSIDE the kbd. Plain words, keys and bare number lists ("Enter", "t-test", "84, 80, 82") stay as they are. | `ot_spoken` (speller: `ot_alt6.say`) |
 | 16 | The ellipsis in `P( … ) =` is NOT read (reviewer agreed); the next step names each part. | -- |
-| 17, 18 | The Desmos copy button is named "Copy expression"; a copy announces "Copied to clipboard." through a polite live region. | widget script + `ot_zoom` |
+| 17, 18, 28 | The Desmos copy button is named "Copy expression"; a copy announces "Copied to clipboard." through a polite live region, and the message is CLEARED 3 seconds later. Left in place it sits at the end of the page, and a reader arrowing down hears it after Sources as if it were content (28). | widget script + `ot_zoom` |
 | 19 | The Desmos video has Pause/Play and Enlarge buttons, takes its name from its caption, and is described "The video is silent and carries out the steps above in Desmos." With reduced motion it waits paused on its LAST frame (the answer). | `ot_zoom` |
 | 20 | `μ` `σ` are `<var class="sym">` with a twin; "Mean (μ)" reads "Mean, mu", "SD (σ)" reads "SD, the standard deviation, sigma". `var.sym` keeps the upright look. | `ot_spoken` |
 | 21 | One apostrophe: the straight one, everywhere. | `straight_apostrophes` + `ot_spoken` |
@@ -1616,8 +1617,12 @@ So:
 | -- | A numeric range in prose or a table reads "to" (`1.0–2.9`, `§23.1–23.3` reads "section 23.1 to 23.3"). | `ot_spoken` |
 | -- | A data table students copy has an sr-only `<caption>` naming its columns ("Data to copy: Class, Midpoint and Frequency"). | builder (`fix_ch02_table_captions.py` for ch02) |
 | -- | Every widget defines the scoped `.sr-only` rule (9.5.1a shipped without it). | `ot_spoken` |
+| 26 | A short form that is OUR wording, not a label the tool prints, is written out on screen: the R lead says "mean 0 and standard deviation 1 are the defaults", never "SD 1" (R has no "SD" label to match). Author's decision, 2026-10-01. | builder (`build_ch6_otech.py`) |
+| 27 | A tool's own abbreviated label stays as the tool prints it, so the student can find it, and gets a twin that says it and then the full form: Desmos `stdev` reads "stdev, the standard deviation"; also `pop stdev`, JMP `Std. Dev.` / `Std Dev`, SPSS `Std. Deviation`, Rguroo `Population Std. Dev.`. Any bare "SD" left in prose reads "SD, the standard deviation". Typed text (`.mono`, `<kbd>`) is not touched. | `ot_spoken` (`SD_LABELS`) |
+| 29 | The show/hide triangle on every `<summary>` (Sources, Raw data, the mode note) is drawn on an empty `<span class="mk" aria-hidden="true">` inside the summary, never as `summary::before` generated content, which a reader speaks as "filled right-pointing triangle". The reader says "Sources, button, collapsed". | `ot_spoken` |
 
-**What a student SEES never changes.** Every twin is `<span aria-hidden="true">GLYPH</span>
+**What a student SEES never changes** -- except where the author approves a wording change,
+as for 26. Every twin is `<span aria-hidden="true">GLYPH</span>
 <span class="sr-only">WORDS</span>`; the source stays pure ASCII (`ot_spoken` writes
 entities). Prove it after any pass: no line or panel changes height (`pixcmp_layout.js`),
 and no `<script>` or picture byte changes.
