@@ -61,10 +61,13 @@ design-check ──▶ author JSONs ──▶ build review ──▶ [JSON APPRO
 3. **Build review (gate, rule 10).** Read the finished scaffolding as BOTH a
    student and an instructor; hunt for inconsistencies and contradictions.
    Resolve them before approval.
+   Once the guides exist, run the **instructor read** and **student read** in
+   `references/GUIDE_RULES.md` §7 (separate readers, findings resolved, re-run clean).
 4. **JSON approval.** Author signs off on the questions.
 5. **Objectives (rule 12).** Match each question's objective; mint a new one
    only if none fits — via `hawkes-qb-objectives` (never hand-pick a code).
-6. **Guides + Excel (rule 13).** Build the Student Guide, Instructor Guide, and
+6. **Guides + Excel (rule 13).** Build the Student Guide and Instructor Guide to
+   **`references/GUIDE_RULES.md`**, and
    the dataset Excel — values verified and cited from the source. **Also save all
    three into the SharePoint synced folder** (see *SharePoint doc publishing*) so
    they auto-upload and the tracker links resolve.
@@ -78,7 +81,7 @@ design-check ──▶ author JSONs ──▶ build review ──▶ [JSON APPRO
 
 ## Authoring rules (the content contract)
 
-Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–14). In brief:
+Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–22). In brief:
 
 - **Scenario & purpose.** A shared main scenario opens EVERY question, then
   question-specific context that continues it ("*As part of this
@@ -97,6 +100,12 @@ Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–14). In brief:
   text, in the JSON (`realData: "Yes"`, `dataSource`), and in the Excel. No
   invented or unverified values; if a figure can't be traced to the source, it
   doesn't ship.
+
+- **TH7 additions (rules 15–22, 2026-10-02).** One measure per calculation step,
+  each with a line-by-line worked solution; an identical shared opening with exact
+  definitions; the decision is a concrete action; a step that needs two earlier
+  results restates them; GAISE is the question's place in the thread; figures are
+  accessible, centered SVGs; guides follow `GUIDE_RULES.md`.
 
 For per-question mechanics (Format B schema, tutor headers, EE/GEE wording,
 data-table HTML, separators) defer to **`hawkes-qb-authoring`** and its
@@ -117,7 +126,8 @@ Full conventions: **`references/THREADS_WORKFLOW.md`**. Essentials:
 
 `BEG_4e_THn_Dataset.xlsx`: a **Summary** tab (thread name, source, lesson→dataset
 map, key stats as live formulas) plus **one tab per distinct dataset**. Blue
-cells = source values, black = formulas; use `AVERAGE`/`STDEV` (LibreOffice-safe,
+cells = source values, black = formulas; use `AVERAGE`, `STDEV` for a sample and
+`STDEVP` for a population (legacy names, LibreOffice-safe,
 per the `xlsx` skill); cite the source on each tab; every displayed value must be
 traceable to the source with an access date. Build with
 `scripts/build_dataset_xlsx.py`.
@@ -157,11 +167,10 @@ update `SHAREPOINT_DOCS_BASE` at the top of `build_library.py`.)
   <name>"`, `LessonID=""` (blank for now), `CaseSort`=1..k in GAISE order,
   `BaseCase="BEG 4e <section>.THn"`; also fill `ObjectiveID/ObjectiveName/GAISE/
   Scenario Field/Real data=Yes/Data Source` from the JSON.
-- ⚠️ **`sync_toc.py` currently recognizes only `CQ|RD|TB` names, NOT `TH`.** To
-  make push truly auto-populate thread rows, extend the sync (see
-  `scripts/sync_toc_threads.py`) to emit the `TH`/CaseSort convention above.
-  Until then, thread rows are appended by the skill; sync never removes CaseSort
-  rows, so they are safe.
+- **Thread rows sync automatically.** The repo's `sync_toc_threads.py` runs in the
+  publish pipeline after `sync_toc.py`: it adds or reconciles each thread row,
+  orders CaseSort by GAISE stage, and takes GAISE from the question's own `gaise`
+  field (THREAD_AUTHORING_RULES rule 20). It never removes rows.
 
 ## Main guide update (placeholder → built)
 
@@ -185,7 +194,11 @@ the .docx; it is regenerated.
 
 ## Bundled references
 
-- `references/THREAD_AUTHORING_RULES.md` — the 15 rules (0–14): GAISE coverage,
+- `references/GUIDE_RULES.md` — Instructor and Student Thread Guide rules: layout,
+  what each guide carries, "Watch for" only for a real misconception, no status in
+  the instructor guide, and agreement between guides, questions, workbook and
+  interactive (TH7 review, 2026-10-02).
+- `references/THREAD_AUTHORING_RULES.md` — rules 0–22: GAISE coverage,
   scenario/purpose, answer craft, integrity gates, and the build pipeline.
 - `references/THREADS_WORKFLOW.md` — folder layout, naming, Excel & TOC specs,
   per-thread build pipeline, objective/push handoff.
@@ -221,10 +234,10 @@ All present and tested against golden TH1 (see `references/known_good_thread/`):
 - `scripts/build_dataset_xlsx.py` — spec-driven dataset workbook (Summary +
   per-dataset tabs, blue source cells, live AVERAGE/STDEV). Reproduces the TH1
   workbook (green recalc). Recalc with the `xlsx` skill's `recalc.py` after.
-- `scripts/sync_toc_threads.py` — emits `Chapter="TH"` rows with CaseSort in
-  GAISE order and merges into `beg4_toc.json` idempotently (never edits/removes
-  existing rows). Reproduces TH1's 7 rows. Pairs with the repo's `sync_toc.py`
-  (which only sees `CQ|RD|TB`).
+- `scripts/sync_toc_threads.py` — copy of the repo tool the publish pipeline runs:
+  adds or reconciles one `Chapter="TH"` row per thread question, CaseSort in GAISE
+  order, objective columns from the seed, GAISE from the question's `gaise` field.
+  Dry run by default; `--write` saves (a `.bak` first). Never removes rows.
 - `scripts/engine/` — the working build engine from `TH1/_build`: `exprlib.py`,
   `widgets.py`, `rules.py`, `ttable.py` (generic helpers), `build_guides.js`
   (parametrized: reads `thread`/`threadName`/`folder` from `content.json`),

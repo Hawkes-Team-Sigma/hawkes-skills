@@ -4,6 +4,10 @@ Run after the JSONs build, before approval. Produce a findings list; resolve
 everything before the JSON-approval gate. A subagent can run this against the
 built THn folder and return the findings.
 
+Once the guides are built, run the full **instructor read** and **student read**
+in `GUIDE_RULES.md` §7 over the guides and the questions together, each by a
+separate reader that did not build the thread.
+
 ## Student lens (can a student actually do this?)
 - Each question is **self-contained** — understandable without seeing the other
   thread questions; no cross-references ("as in the previous question").
@@ -24,8 +28,19 @@ built THn folder and return the findings.
 - **Objective** matches the task; **GAISE** tag is right; CaseSort is in arc order.
 - **Thread consistency:** scenario wording identical across questions; later
   steps refer to earlier results generically ("your Part (a) result"), never
-  restating the computed value; naming exact.
+  restating the computed value; naming exact. **Exception (2026-10-02):** a step
+  that needs results from two or more earlier steps restates them, because "show
+  previous step answer" displays only the step immediately before (rule 19).
 - **Data:** every figure verified against the cited source; access date recorded.
 
 ## Output
 A list of concrete findings (file, step, issue). Empty list = ready for approval.
+
+## Guide and question agreement (GUIDE_RULES.md §5)
+- Every number, step, decision and term in the Instructor and Student guides
+  matches the QB questions, the dataset workbook and any linked interactive.
+- Resource titles match the resource; lesson numbers match everywhere after any
+  restructuring.
+- "Watch for" boxes appear only for a real misconception; the Instructor Guide
+  carries no status or production notes; the Student Guide has no map and no
+  answers.
