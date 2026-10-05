@@ -742,6 +742,12 @@ NVDA read every explanation twice. The status region carries only what nothing
 else says aloud: "Part b is now unlocked.", "All five parts answered."
 CYU 6.2b is the reference. (Restates "Do not also announce the focused text"
 under **Focus must land on what was just revealed**; no change to that rule.)
+The same holds for Next part, Next scenario, New values and Start over: when
+focus moves to the prompt or the part heading, the status message carries only
+what focus does not read ("New values.", "Part b of 3.", the scenario line),
+never the prompt again. Rule 5 still stands: when focus goes to an answer box,
+the prompt is not focused, so the status message does read it. The 2026-10-05
+sweep found this repeat in 36 CYUs and 2 Interactives.
 
 **10. Decorative symbols never go into a button's name.** NVDA reads the wrench
 as "wrench", the play arrow as "play button", the circle arrow on Start over, the
@@ -819,6 +825,8 @@ than the line introducing it. Headings and labels a student reads stay at the
 **19. A scrolling container leaves room for the focus outline.** A list with
 `overflow-y:auto` clips anything past its edge, which cut off the left side of
 the focus ring on "Got it". Give it at least `padding:4px 10px 4px 5px`.
+A segmented button group (`overflow:hidden` with rounded ends) clips the ring
+the same way; draw its ring inside the button: `.seg button:focus-visible{outline-offset:-4px;}`.
 
 **20. A dot plot turns into bars before the dots merge, and it always has a count
 axis.** After 500+ experiments the stacks became thin solid lines with no scale.
