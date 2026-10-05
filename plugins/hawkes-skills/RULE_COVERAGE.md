@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 103 |
-| **not enforced at all** (manual review only) | **23** |
-| enforced as a WARNING only (never blocks) | 42 |
+| tracked rules | 107 |
+| **not enforced at all** (manual review only) | **24** |
+| enforced as a WARNING only (never blocks) | 44 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 48 |
-| validator checks total | 71 ERROR / 121 WARN |
+| not on the reviewer checklist | 52 |
+| validator checks total | 72 ERROR / 123 WARN |
 | reviewer checklist items | 113 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **rule-first-tutor** — When the question turns on a definition or rule (sample space, classical probability), the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
 - **list-order-type** — A list whose items have no sequence (definitions, options, causes) is an unordered list, <ul>; a sequence (technology steps, the steps of a method) is <ol>. OVERRULED inside a General Error Explanation, whose points stay <ol> by Elite's own standard (2.1.RD2, 2026-09-24). Elite, 2.2.RD2 hint, 2026-09-29  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: 19l
@@ -90,6 +93,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
 - **tutor-header-comma** — The tutor header connector takes a comma: 'You were asked to <ask>, for the following information/data/graph.' It separates what the learner was asked to determine from the information given to answer it. The connector itself was already house ('for the following', never 'given the following'); the comma was in no document  (1 warn checks)
 - **list-lead-spacer** — <br />&nbsp; before a list, exactly as before a panel div. div-spacing has said this for <div> since 2026-08-11 and list-break-spacing covers only what FOLLOWS a list, so the lead-in was the uncovered half. SEP (with newlines) legitimately precedes a list that opens a body and is not this defect  (1 warn checks)
+- **rounding-instruction** — The answer-precision instruction is 'Round your answer to N decimal places.', never 'Express your answer as a decimal.' (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The 2.1 'Round up' wording still applies where the Solution rounds up  (1 warn checks)
+- **outcome-sequence-spoken** — An outcome made of several results (HHH, HHT) is read letter by letter in screen-reader text, 'H H T', to match the figure -- never 'heads, heads, tails' (Elite, 4.1.CQ6, 2026-10-05)  (1 warn checks)
 - **mc-gee-short-fallback** — On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used  (1 warn checks)
 - **abbrev-minorm** — Short forms set as maths go through \minorm{} -- SD, CV, IQR, MAD -- the same way \miitalic{df} carries degrees of freedom, so they are formatted and highlighted as the maths they are rather than typed as two capital letters in a sentence  (1 warn checks)
 - **subscript-label-size** — A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant="normal">. NOT \text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1  (1 warn checks)
@@ -149,6 +154,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
 | `realdata-links-in-tutors` | NONE | 0/0 | — | 0 |
 | `review-note-find-by-content` | NONE | 0/0 | — | 1 |
+| `rule-first-tutor` | NONE | 0/0 | — | 1 |
 | `single-letter-variable-column-var` | NONE | 0/0 | — | 1 |
 | `single-value-variable` | NONE | 0/0 | — | 1 |
 | `solution-references-previous-part` | NONE | 0/0 | — | 1 |
@@ -177,8 +183,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `negative-braces` | WARN | 0/5 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
+| `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
 | `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
+| `rounding-instruction` | WARN | 0/1 | — | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/2 | 12b, 19j | 5 |
 | `runtogether-spoken` | WARN | 0/2 | 19j | 1 |
@@ -204,11 +212,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
-| `decimal-accuracy` | ERROR | 3/1 | 16a | 8 |
+| `decimal-accuracy` | ERROR | 3/2 | 16a | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `expr-refs-variable-only` | ERROR | 5/5 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 6/13 | 18a, 18, 12c, 14, 14a | 7 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |

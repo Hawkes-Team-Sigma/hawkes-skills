@@ -208,6 +208,11 @@ them, so the check reported and the author chose.
 >   multiple choice because the student matches the option on screen.
 >   If a reviewer asks for the generic closer on a free-response part again,
 >   do not apply it: reply with this ruling.
+>   **The colon came back on 2026-10-05** (Elite, 4.1.CQ4, CQ5, CQ6, RD1:
+>   *"Therefore, the correct answer is: "[answer]."" The colon (:) is used
+>   because the learner is selecting the correct answer"*). The no-colon ruling
+>   STANDS (Hala 2026-09-16, Elite's own 09-24 template, the 09-28 settlement
+>   above). Apply the quotes, not the colon.
 > - **When the question asks for a named quantity, name the quantity** rather than
 >   using the phrase: *"Therefore, the class width is 3.7."*, *"Therefore, the
 >   number of countries that fall in the first class is 3."* Naming the quantity
@@ -2588,8 +2593,10 @@ find).
   carried the 2026-08-05 warning *"bell curve still carries the retired axis
   label — remove it"*, the opposite of this rule. It only stayed quiet because
   the labels put `class` before `x`. It is gone; the checker now NOTES a bell
-  curve that names nothing (no `qbx-axislabel`, no italic x, no worded title
-  below the tick row), which is exactly what Elite caught on 3.2.CQ8.
+  curve with no `qbx-axislabel` and no italic x. Since 2026-10-01 a worded
+  title below the tick row no longer silences that note (see the reversal
+  below), and the figure test matches the word "bell" only as a whole word, so
+  `aria-labelledby` no longer makes every bar chart look like a bell curve.
 
   Tag it `class="qbx-axislabel"`. That is not decoration: an audit that looks
   for "a bare `z` or `x` text" cannot tell the axis label from the **unknown
@@ -2613,14 +2620,21 @@ find).
     CQ3 / RD1 / RD2. Adding an axis `x` puts the same glyph on the same line
     meaning two different things, which is worse than the finding it fixes.
     Leave those alone; the description already names the cut-off. 40 figures.
-  - **An axis that already names its quantity** — 6.1.RD2's *"SAT score"*,
-    3.2.CQ8's *"Birth weight (grams)"* (added 2026-09-25 after Elite flagged
-    *"No horizontal label for the SVG"*: that curve had tick values and nothing
-    naming the axis; a worded title below the tick row answered it),
-    6.5.CQ2's *"x = number of defective items"*. A named quantity beats a bare
-    `x`. Judge by **position**, not by text: a title sits BELOW the tick row.
-    Testing on content alone wrongly caught 6.4.CQ6's *"current"*, which labels
-    a curve half way up the figure. 48 figures.
+  - **A worded title below the tick row does NOT replace the axis-end `x`**
+    (Hala, 2026-10-01; this REVERSES the earlier carve-out that said "a named
+    quantity beats a bare `x`"). Keep the worded title (*"SAT score"*,
+    *"Lifetime (hours)"*) where it is, below the tick row, AND put the italic
+    `x` at the far right end of the axis line. The earlier carve-out let
+    3.2.CQ8 ship with the axis end empty after Elite's *"No horizontal label for
+    the SVG"* (2026-09-25); Hala flagged that empty spot on 2026-10-01. Fixed
+    that day: 3.2.CQ8 (10 figures), 6.1.CQ2 (20), 6.1.CQ3 (20), 6.1.RD1 (8),
+    6.1.RD2 (8).
+    Only exception: a title that already reads *"x = ..."* with an italic `x`
+    (6.5.CQ2's *"x = number of defective items"*). A second `x` at the axis end
+    would say the same thing twice, so leave it.
+    Judge the title by **position**, not by text: a title sits BELOW the tick
+    row. Testing on content alone wrongly caught 6.4.CQ6's *"current"*, which
+    labels a curve half way up the figure.
 
   **A worded axis title is not a substitute on a standard-normal panel.**
   6.2.CQ3–CQ10 carried *"standard deviations from the mean (z)"* under the axis
@@ -3019,6 +3033,49 @@ clears 10 at n = 121." Not "the sample looks small".
 Sibling rule: `hawkes-other-technologies-widget` carries the same table for learn-screen
 examples. If one moves, move both.
 
+
+#### Findings from the 4.1 Elite review (2026-10-05)
+
+Elite's notes on 4.1.CQ4–CQ7, RD1 and RD2. Checked against every rule above;
+none contradicts an existing rule except the closer's colon, which is ruled on
+in the SETTLED closer block (no colon).
+
+- **Expression values link variables through the Variable Manager.** In an
+  expression's LaTeX `value`, a variable is the chip `\variable[var][F]`, never
+  the hand-typed text `@Variable.var[F]`. Typed text is not linked, and the
+  Variable Manager does not open on it (CQ7, RD1, RD2). The `mathml` keeps
+  `<mn>@Variable.var[F]</mn>` (EXPRESSION_BUILDER_RULE.md); only the `value`
+  changes. `validate_format_b.py` now ERRORS on it
+  (`check_expression_variable_chip`); the older value-vs-mathml check skipped
+  these because it only compares when the value already has a chip.
+- **The precision instruction is "Round your answer to N decimal places."**,
+  never "Express your answer as a decimal." N is the step's `DecimalAccuracy`.
+  The 2.1 "Round up" wording below still applies where the Solution rounds up.
+  WARN (`check_rounding_instruction`).
+- **Rule first: Concept/Rule → Apply → Calculate/Reason → Conclude.** When the
+  question turns on a definition or rule (the sample space, classical
+  probability), the Hint OPENS with it and the Solution states it before
+  applying it. Classical probability is written as the rule plus a centred
+  `P(E) = n(E)/n(S)` and a line naming `n(E)` and `n(S)`. Two limits: the Hint
+  still gives nothing away (4.1.CQ6's hint leaves out the count of 8, because
+  only one option has eight outcomes), and a Solution that SHOWS a figure does
+  not narrate how to build it: say what it shows and use it (CQ6, CQ7, RD1).
+  Not enforced: it needs a reader.
+- **Outcome sequences are read letter by letter.** Screen-reader text for an
+  outcome such as HHT reads "H H T", matching the SVG, never "heads, heads,
+  tails": spelled-out words run three tosses together and the listener cannot
+  tell where one outcome ends (CQ6). WARN (`check_outcome_sequence_spoken`).
+- **Lists: `</ol>` takes ONE `<br />` after it, including across a newline.**
+  `list-break-spacing` matched `</ol><br /><br />` only, so `</ol>\n<br /><br />`
+  in the 4.1 error explanations went through. The check now allows whitespace
+  between the tag and the breaks.
+- **Already-house rules Elite repeated:** the tutor header connector
+  ("…, for the following information."), a centred figure or calculation in
+  `<div style="text-align:center">` with `<br />&nbsp;` in front and one
+  `<br />` behind, single letters in `<var>`, and the free-response closer that
+  names the quantity. The generic header "You were asked to provide a numeric
+  answer for the question shown" they quoted on CQ4, CQ5 and RD2 was already
+  gone from the repo copies: a stale QB copy.
 
 #### Four findings from the 2.1 Elite review (2026-09-10)
 

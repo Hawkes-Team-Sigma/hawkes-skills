@@ -247,21 +247,18 @@ _SVG_TEXT = re.compile(r'<text\b([^>]*)>([^<]*)</text>')
 
 
 def bell_curve_unlabelled(svg):
-    """A bell curve whose axis names nothing: no qbx-axislabel, no italic x
-    (the cut-off-tick carve-out, §7), and no worded text below the tick row."""
-    if not re.search(r"bell|normal (?:curve|distribution)", svg, re.I):
+    """A bell curve with nothing at the axis end: no qbx-axislabel and no italic
+    x (the cut-off-tick and "x = ..." title carve-outs, §7). A worded title
+    below the tick row does NOT count (Hala, 2026-10-01: the axis end of
+    3.2.CQ8 was still empty). "bell" must be a whole word: the old pattern
+    matched aria-labelledby and flagged every figure."""
+    if not re.search(r"\bbell|\bnormal (?:curve|distribution)", svg, re.I):
         return False
     if "qbx-axislabel" in svg or 'font-style="italic"' in svg:
         return False
-    items = []
-    for attrs, t in _SVG_TEXT.findall(svg):
-        y = re.search(r'\by="([\d.]+)"', attrs)
-        items.append((float(y.group(1)) if y else 0.0, t.strip()))
-    ticks = [y for y, t in items if re.fullmatch(r"[\u2212\-]?[\d.,]+", t)]
-    if not ticks:
-        return False
-    return not any(re.search(r"[A-Za-z]{2,}", t) and y > max(ticks)
-                   for y, t in items)
+    ticks = [t for _a, t in _SVG_TEXT.findall(svg)
+             if re.fullmatch(r"[\u2212\-]?[\d.,]+", t.strip())]
+    return bool(ticks)
 
 
 # §7: an unknown cutoff must be an italic x, never a question mark.
@@ -2055,7 +2052,10 @@ def check_list_break_spacing(q, warnings):
         # SEP (the Header/Body divider) is '<br />\n<br />\n' and legitimately
         # follows a list; SEP_PARA is '<br /><br />' with no newline. Match only
         # the latter, or this fires on every header whose givens end in a list.
-        n = len(re.findall(r'</(?:ul|ol)>(?:<br\s*/?>){2,}', text))
+        n = len(re.findall(r'</(?:ul|ol)>\s*(?:<br\s*/?>){2,}', text))
+        # \s* added 2026-10-05: 4.1.CQ7/RD1/RD2 wrote '</ol>\n<br /><br />' and
+        # the newline let it past. Elite flagged all three. The divider SEP
+        # still never matches: its two breaks are separated by a newline.
         for _ in range(n):
             warnings.append(
                 f"{label}: '</ul><br /><br />' — the list's own bottom margin is "
@@ -2088,6 +2088,63 @@ def check_operator_in_prose(q, warnings):
             for cell in row:
                 if isinstance(cell, str):
                     scan(cell, "variables[%s].set" % var.get("name"))
+
+
+def check_expression_variable_chip(q, errors):
+    """An expression's LaTeX references a variable as \\variable[NAME][COL].
+
+    Added 2026-10-05 (Elite, 4.1.CQ7, 4.1.RD1, 4.1.RD2): a hand-typed
+    '@Variable.var[F]' in an expression's `value` is not a Variable Manager
+    chip, so the Expression Builder shows the words and the Variable Manager
+    does not open on it. check_value_mathml_refs_agree() skipped it because it
+    only compares when the value HAS a \\variable reference. The mathml side
+    keeps <mn>@Variable.NAME[COL]</mn> (EXPRESSION_BUILDER_RULE.md); only the
+    LaTeX value is wrong.
+    """
+    for e in q.get("expressions") or []:
+        val = e.get("value") or ""
+        hits = re.findall(r'@Variable\.\w+\[\w+\]', val)
+        if hits:
+            errors.append(
+                "expressions[%s]: value types the variable as text (%s), not "
+                "the Variable Manager chip \\variable[NAME][COL] -- select it "
+                "through the Variable Manager (Elite, 4.1.CQ7, 2026-10-05)"
+                % (e.get("index"), ", ".join(sorted(set(hits)))))
+
+
+def check_rounding_instruction(q, warnings):
+    """'Round your answer to N decimal places.' -- never 'Express your answer
+    as a decimal.' (Elite, 4.1.CQ7, 4.1.RD1, 4.1.RD2, 2026-10-05). The house
+    wording states the precision the DecimalAccuracy setting enforces.
+    The 2.1 'Round up' rule still applies where the Solution rounds up."""
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        if re.search(r'Express your answer as a decimal', text, re.I):
+            warnings.append(
+                f"{label}: 'Express your answer as a decimal' -- use the rounding "
+                f"instruction 'Round your answer to N decimal places.' "
+                f"(Elite, 4.1.CQ7, 2026-10-05)")
+
+
+def check_outcome_sequence_spoken(q, warnings):
+    """An outcome made of several results (HHH, HHT) is read letter by letter,
+    'H H H', to match the figure -- not 'heads, heads, heads', which runs the
+    outcomes together so the listener cannot tell where one ends
+    (Elite, 4.1.CQ6, 2026-10-05)."""
+    seen = set()
+    for label, text in _iter_text_fields(q):
+        for m in re.finditer(r'<span class="sr-only">([^<]*)</span>', text):
+            if re.search(r'\b(?:heads|tails),\s*(?:heads|tails),\s*(?:heads|tails)\b',
+                         m.group(1), re.I):
+                key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
+                if key in seen:
+                    continue
+                seen.add(key)
+                warnings.append(
+                    f"{label}: screen-reader text spells an outcome sequence as "
+                    f"words ('heads, heads, tails') -- read each outcome letter "
+                    f"by letter, 'H H T' (Elite, 4.1.CQ6, 2026-10-05)")
 
 
 def check_value_mathml_refs_agree(q, errors):
@@ -2986,8 +3043,9 @@ def check_house_conventions(data, errors, warnings):
             if bell_curve_unlabelled(m.group(0)):
                 NOTES.append(f"{label}: bell curve with no axis label — name the "
                              f"axis: italic x or z at the right end of the axis "
-                             f"(class qbx-axislabel), or a worded title below the "
-                             f"tick row (§7; Elite, 3.2.CQ8, 2026-09-25)")
+                             f"(class qbx-axislabel); a worded title below the "
+                             f"tick row stays but does not replace it (§7; "
+                             f"Hala, 2026-10-01)")
                 break
         if QMARK_TICK.search(text):
             warnings.append(f"{label}: an unknown cutoff is marked with '?' — "
@@ -4783,6 +4841,9 @@ def main():
     check_list_break_spacing(data, warnings)
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
+    check_expression_variable_chip(data, errors)
+    check_rounding_instruction(data, warnings)
+    check_outcome_sequence_spoken(data, warnings)
     check_negative_columns_lifted(data, warnings)
     check_dotted_function_names(data, warnings)
     check_answer_choice_count(data, warnings)

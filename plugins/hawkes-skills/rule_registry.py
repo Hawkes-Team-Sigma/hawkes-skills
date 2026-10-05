@@ -146,10 +146,34 @@ TOPICS = [
      ["spacer before a list"]),
     ("mc-closer-quoted",
      "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the "
-     "student can match it against the choice on screen: Therefore, the correct answer is: "
-     "&ldquo;<option>&rdquo;. ADVISORY (NOTE) like its parent solution-closer -- that one is "
+     "student can match it against the choice on screen: Therefore, the correct answer is "
+     "&ldquo;<option>&rdquo; -- NO colon (Elite's 2026-09-24 template; the author ruled no colon "
+     "2026-09-16 and 2026-09-28; Elite's 4.1 notes of 2026-10-05 wrote the colon again and the "
+     "ruling stands). ADVISORY (NOTE) like its parent solution-closer -- that one is "
      "about WHETHER to carry a closer, this is about its shape once there is one",
      ["closing statement quotes the option"]),
+    ("expr-variable-chip",
+     "An expression's LaTeX value references a variable as the Variable Manager chip "
+     "\\variable[NAME][COL], never a hand-typed @Variable.NAME[COL]: typed text is not linked, "
+     "and the Variable Manager does not open on it (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The "
+     "mathml side keeps <mn>@Variable.NAME[COL]</mn>",
+     ["value types the variable as text", "link variables through the variable manager"]),
+    ("rounding-instruction",
+     "The answer-precision instruction is 'Round your answer to N decimal places.', never "
+     "'Express your answer as a decimal.' (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The 2.1 'Round "
+     "up' wording still applies where the Solution rounds up",
+     ["express your answer as a decimal"]),
+    ("outcome-sequence-spoken",
+     "An outcome made of several results (HHH, HHT) is read letter by letter in screen-reader "
+     "text, 'H H T', to match the figure -- never 'heads, heads, tails' (Elite, 4.1.CQ6, "
+     "2026-10-05)",
+     ["outcome sequence"]),
+    ("rule-first-tutor",
+     "When the question turns on a definition or rule (sample space, classical probability), "
+     "the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> "
+     "Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate "
+     "how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader",
+     ["concept/rule"]),
     ("mc-gee-short-fallback",
      "On an MC step where EVERY incorrect option carries its own Error Explanation, the "
      "General Error Explanation body redirects and does not explain. TWO sentences are "

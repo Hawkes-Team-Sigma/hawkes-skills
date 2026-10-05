@@ -43,7 +43,7 @@
  },
  {
   "id": "mc-closer-quoted",
-  "statement": "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the student can match it against the choice on screen: Therefore, the correct answer is: &ldquo;<option>&rdquo;. ADVISORY (NOTE) like its parent solution-closer -- that one is about WHETHER to carry a closer, this is about its shape once there is one",
+  "statement": "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the student can match it against the choice on screen: Therefore, the correct answer is &ldquo;<option>&rdquo; -- NO colon (Elite's 2026-09-24 template; the author ruled no colon 2026-09-16 and 2026-09-28; Elite's 4.1 notes of 2026-10-05 wrote the colon again and the ruling stands). ADVISORY (NOTE) like its parent solution-closer -- that one is about WHETHER to carry a closer, this is about its shape once there is one",
   "enforced": "NOTE",
   "error_checks": 0,
   "warn_checks": 0,
@@ -51,6 +51,54 @@
   "reviewer_items": [
    "19c"
   ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "expr-variable-chip",
+  "statement": "An expression's LaTeX value references a variable as the Variable Manager chip \\variable[NAME][COL], never a hand-typed @Variable.NAME[COL]: typed text is not linked, and the Variable Manager does not open on it (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The mathml side keeps <mn>@Variable.NAME[COL]</mn>",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "rounding-instruction",
+  "statement": "The answer-precision instruction is 'Round your answer to N decimal places.', never 'Express your answer as a decimal.' (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The 2.1 'Round up' wording still applies where the Solution rounds up",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "outcome-sequence-spoken",
+  "statement": "An outcome made of several results (HHH, HHT) is read letter by letter in screen-reader text, 'H H T', to match the figure -- never 'heads, heads, tails' (Elite, 4.1.CQ6, 2026-10-05)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "rule-first-tutor",
+  "statement": "When the question turns on a definition or rule (sample space, classical probability), the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
   ]
@@ -1320,7 +1368,7 @@
   "statement": "Stated rounding matches metadata.DecimalAccuracy",
   "enforced": "ERROR",
   "error_checks": 3,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "note_checks": 1,
   "reviewer_items": [
    "16a"
