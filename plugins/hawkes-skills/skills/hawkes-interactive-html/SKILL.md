@@ -290,6 +290,7 @@ So, for any widget that reveals content in response to an answer or a step:
 | An answer is selected | the **feedback panel** (`tabindex="-1"`), never the advance button — jumping past the feedback IS systematic 17 |
 | An advance button reveals a new question | the **new question**, so Tab from there enters the answers |
 | An advance button reveals a summary | the **top of the revealed block**, so it reads in order |
+| A new part or screen opens (tabs, Next, Back, Start) | the part's **heading** (`tabindex="-1"`), never the whole panel; see rule 11 |
 | The student changes a `<select>` | **nowhere** — they are working in that control; announce in the live region instead |
 
 Two consequences worth writing down:
@@ -725,6 +726,133 @@ function close(){ ov.hidden = true;
 
 Put the overlay on the widget root, not inside `.card`, or `inert` hides the
 dialog along with everything else.
+
+## ACCESSIBILITY — the chapter 6 review (2026-10-05, BINDING)
+
+The accessibility reviewers tested CYU 6.5a, the Technology Instructions window
+it opens, and `Interactive_6.5_Simulating_a_Binomial` (sheet:
+`BEG4_Ch6_Interactives_Accessibility_Test_1.xlsx`). Every finding below was a
+real defect, fixed in those files (beg-evaluation 028a34d2). Build new widgets
+this way from the start. Where a rule here touches an older rule in this skill,
+the note says which one stands.
+
+**9. Feedback is read ONCE.** Focus moves to the feedback panel (systematic 17)
+and the status region does NOT also get the feedback text. CYU 6.5a did both, so
+NVDA read every explanation twice. The status region carries only what nothing
+else says aloud: "Part b is now unlocked.", "All five parts answered."
+CYU 6.2b is the reference. (Restates "Do not also announce the focused text"
+under **Focus must land on what was just revealed**; no change to that rule.)
+
+**10. Decorative symbols never go into a button's name.** NVDA reads the wrench
+as "wrench", the play arrow as "play button", the circle arrow on Start over, the
+bar chart icon, and the Back/Next arrows. Wrap every one:
+
+```html
+<button class="ti-btn"><span class="ti-ic" aria-hidden="true">&#128295;</span>Technology Instructions</button>
+<button class="next">Next part <span aria-hidden="true">&#9654;</span></button>
+<button class="next"><span aria-hidden="true">&#8635; </span>Start over</button>
+```
+
+This includes labels set from script (`elNext.innerHTML = "Next part <span aria-hidden=\"true\">&#9654;</span>"`).
+`assets/tech_instructions_button.html` ships the hidden wrench.
+
+**11. When a part or screen opens, focus goes to its HEADING, never to a whole
+panel, and the text is not ALSO sent to the status region.** Focusing the left
+column made NVDA read the whole column as plain text ("Got it" was not announced
+as a button) inside a large red focus box, and the same text was also written to
+the hidden status message, so it was read twice. Give the heading
+`tabindex="-1"`, call `heading.focus()`, and put the part letter in a spoken twin
+so the heading names the part: `<span class="sr-only">Part a: </span>p = 0.5`. The
+heading takes a visible `:focus` ring (the rule under **Focus must land** stands;
+only the panel loses its ring, because the panel is no longer focused). Back to a
+cover page focuses the cover's heading the same way.
+
+**12. A locked tab says why.** "Part b, Move p, tab, unavailable" tells a student
+nothing. Name the reason in the tab's label and remove it the moment the part
+unlocks:
+
+```js
+tab.setAttribute('aria-label', baseName + (unlocked ? '' : ', locked until Part ' + prevLetter + ' is complete'));
+```
+
+**13. A control with nothing to do is disabled, and focus never falls to the page.**
+- "Reset part" is disabled when a part opens and enabled after the student's
+  first action (Got it), the same as "Next".
+- A Run button whose step is finished is disabled and leaves the Tab order;
+  Reset part enables it again. Exception: a free-exploration step whose text
+  invites repeating ("repeat as often as you'd like") keeps its Run buttons live.
+- If the control that has focus becomes disabled, move focus to the newest
+  step's first live control in the same render, or focus drops to the page.
+- If disabling leaves a plot-clearing button with no way to refill the plot
+  while questions about the plot are on screen, hide that button too.
+- Style it: `button.hx-btn[disabled]{opacity:.42; cursor:not-allowed;}`.
+
+**14. Going back to a part restores it.** The steps stayed checked while the plot
+reset to "Experiments run: 0", so a student was asked about an empty plot. Save a
+part's run state (counts, total, last experiment, n, p, per-n progress) when
+leaving it, flush any batch still animating first, and restore it on return,
+the same as Back/Next keep every answer. Only "Reset part" clears it.
+
+**15. Notation.** Probability is a capital P, written in MathML from the
+builder: `M.eq(M.mi('P'), M.par(M.txt('heads')), M.op('='), M.num(0.5))`, and a
+fraction is `M.frac(M.num(1), M.num(6))`, never the text "1/6" (read "1 slash 6").
+Never put `text-transform:uppercase` on any label that can hold a variable or a
+symbol: it turned "p = 0.5" into "P = 0.5", which means probability. (Extends the
+uppercase note under **14px, not 12px**: that one drops caps for size, this one
+for meaning.)
+
+**16. Straight apostrophes only.** `'` in HTML and `\'` in JavaScript strings.
+Never `&#8217;`, `&rsquo;` or `\u2019`. Same decision as the Other Technologies
+widgets.
+
+**17. Numbers in a figure description match the page.** "probability of success
+0.50" next to a page that says 0.5 reads as a different value. Format the
+description the way the visible text writes it (0.5, 0.167; a slider's own
+two-place reading, 0.30, where the slider shows that).
+
+**18. Cover and intro text: one body size, one ink colour, the full card width.**
+The objective sentence, the intro line and the question list share one size
+(15px) and the dark ink `#1F2A37`; a list in the grey helper colour looks fainter
+than the line introducing it. Headings and labels a student reads stay at the
+14px floor. No `max-width` narrower than the card on a cover block.
+
+**19. A scrolling container leaves room for the focus outline.** A list with
+`overflow-y:auto` clips anything past its edge, which cut off the left side of
+the focus ring on "Got it". Give it at least `padding:4px 10px 4px 5px`.
+
+**20. A dot plot turns into bars before the dots merge, and it always has a count
+axis.** After 500+ experiments the stacks became thin solid lines with no scale.
+Draw dots while each one shows (a dot step of 4px or more); past that, draw each
+column as one bar at the height its dots would have had, so the normal curve and
+any exact-probability bars stay on the same scale. Always draw a count axis on
+the left ("Number of experiments"; shrink to fit, then "Experiments" on a phone)
+and keep its top label clear of the caption. Say "adds 1 at x = k" in the caption
+and "bar graph" in the canvas description once the bars show, and never write
+"dots" in text a student reads at a stage where the plot shows bars.
+
+### The Technology Instructions window (Function Finder) the CYU opens
+
+The reviewers tested it inside the CYU, so its rules are recorded here. They are
+built into `stat-tools/BEG_Function_Finder.html`; keep them when editing it.
+
+- **No `role="tab"` without the whole tab pattern.** The technology buttons are
+  toggle buttons (`aria-pressed`) in `<div role="group" aria-label="Technology">`:
+  the reader stays in browse mode, so Down Arrow reads the instructions. Only
+  the selected one is a Tab stop; Left/Right and Home/End move; Enter or Space
+  selects.
+- **Every dialog makes the page behind it inert and keeps Tab inside.** That
+  covers the "Which textbook are you using?" pop-up (focus goes to the first
+  textbook; Up/Down also move; after a choice focus goes to the title) and the
+  Steps viewer (Esc or Close returns focus to the Steps button). A Tab trap's
+  list of stops must include `summary`, or Tab escapes from a "Be aware!"
+  heading. Never make the video dialogs inert: they open from inside Steps.
+- **A step with no picture has no `<figure>`** (`fig.hidden = !step.img`), or
+  NVDA reads an empty figure.
+- **A button a tool does not have is not shown** (`visibility:hidden`, which keeps
+  the column alignment), never a grey "unavailable" button with no reason.
+- **Every step screenshot gets alt text that says what is on it**, checked
+  against the picture itself, not the step text.
+- **Decorative dashes around method titles** are wrapped in `aria-hidden`.
 
 ## QR code
 

@@ -71,7 +71,7 @@
   root.appendChild(ov); // keep overlay inside #hw-cyu so its scoped styles apply
   var btn = document.createElement('button');
   btn.type='button'; btn.className='ti-btn';
-  btn.innerHTML='<span class="ti-ic">&#128295;</span>Technology Instructions';
+  btn.innerHTML='<span class="ti-ic" aria-hidden="true">&#128295;</span>Technology Instructions';
   if(hdr){ hdr.classList.add('ti-flex'); hdr.appendChild(btn); }
   // A dialog that opens without taking focus leaves a screen-reader student
   // reading the question behind it, with no way to reach the Close button;
