@@ -598,8 +598,25 @@ white text on it is about 3.8:1 and fails AA at the title size. Keep `#0E7C90`.
 the bar colour; to its right, the label at 17px bold over the title at 14px
 semibold, both white, system sans. Bar padding `8px 16px 8px 10px` (CYU
 `8px 18px 8px 10px`). Right-side items stay on the right: the CYU table and
-Technology Instructions buttons, an Interactive's counter or score pill. When
-the title is long they wrap to a second row; that is expected.
+Technology Instructions buttons, an Interactive's counter or score pill. The
+bar never wraps on a computer: a long title wraps on the left, beside the
+badge, and two buttons STACK in one column on the right, the same width
+(decided Oct 2026; buttons that wrapped under a long title looked broken).
+Only on a phone (560px and under) do the buttons drop below the title. The
+reference-popup partial sets `.hdr.ti-flex{flex-wrap:wrap}`, which outranks a
+plain `.hdr` rule, so the no-wrap rule must name `.hdr.ti-flex` too:
+
+```css
+#hw-cyu .hdr, #hw-cyu .hdr.ti-flex{ flex-wrap:nowrap; }
+#hw-cyu .hdr-main{ flex:1 1 auto; min-width:0; }
+#hw-cyu .hdr .ti-actions, #hw-cyu .hdr .ti-tools{ flex:0 0 auto; margin-left:auto; flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:6px; }
+#hw-cyu .hdr .ti-actions .ti-btn, #hw-cyu .hdr .ti-tools .ti-btn{ justify-content:center; }
+#hw-cyu .hdr > .ti-btn{ flex:0 0 auto; }
+@media (max-width:560px){
+  #hw-cyu .hdr, #hw-cyu .hdr.ti-flex{ flex-wrap:wrap; }
+  #hw-cyu .hdr .ti-actions, #hw-cyu .hdr .ti-tools{ flex:1 1 100%; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; margin-left:0; }
+}
+```
 
 **CYU markup** (the bar keeps class `hdr`, so the reference-popup partial still
 finds it and appends its buttons):
