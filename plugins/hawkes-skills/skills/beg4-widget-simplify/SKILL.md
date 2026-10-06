@@ -31,7 +31,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 
 ### A. Layout, top to bottom (Interactives and multi-step examples; for CYUs see A-CYU)
 
-1. **Title bar.** Keep the existing header.
+1. **Title bar.** Keep the style C title bar (badge, family label, title under it); see "Title bar (style C)" in hawkes-interactive-html.
 2. **Instructions box.** Use one only for Interactives and examples with several steps and toggles, never for CYUs. It sits on the same page, and there is never a separate start or intro screen.
    - Label it exactly `Instructions` and write it as a short bulleted list.
    - Each bullet says what to do, with no reasons or background.

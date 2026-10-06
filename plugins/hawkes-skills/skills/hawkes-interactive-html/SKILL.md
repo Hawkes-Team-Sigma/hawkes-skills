@@ -47,23 +47,23 @@ Examples:
 
 Filename pattern per type is in the **Output location & naming** table above. General rules:
 - Keep the filename **stable** — the hosted URL and the QR are derived from it. Renaming breaks the QR.
-- The `<title>` and the on-page `<h3>` use the full example title (see HTML rules), not the filename.
+- The `<title>` and the on-page title (the second line of the title bar) use the full title, not the filename.
 - **Worked-example interactive:** `Example_<chapter>.<section>.<example>_<short-descriptor>.html`, e.g. `Example_6.1.1_explorer.html`.
 - **Section-level interactive** (former lessons/tools, not tied to one example): `Interactive_<section>_<Name>.html`, e.g. `Interactive_6.2_Normal_Area.html`.
-- **Check Your Understanding widgets:** section-level, named `CYU_<section><letter>_<Topic>.html`, e.g. `CYU_6.4a_z_from_Area.html`. `<letter>` is `a/b/c` for the 1st/2nd/3rd CYU in that section — always include it (start at `a`) so adding a second never forces a rename. The on-page header is literally `Check Your Understanding` (not the example number/title).
+- **Check Your Understanding widgets:** section-level, named `CYU_<section><letter>_<Topic>.html`, e.g. `CYU_6.4a_z_from_Area.html`. `<letter>` is `a/b/c` for the 1st/2nd/3rd CYU in that section — always include it (start at `a`) so adding a second never forces a rename. The title bar reads `Check Your Understanding` with the CYU's own title under it, never an example number (see **Title bar (style C)**).
 
 ## Check Your Understanding (MC) widgets — ALWAYS ITERATED
 
 A "Check Your Understanding" (CYU) is the multiple-choice practice widget that follows a worked Example. Reference build: `Example_6.3.3_check_understanding.html`. Required format:
 
-- **Card / header:** royal-blue card (`#125A9B` border + header bar) — the Check Your Understanding family colour; the header text is literally `Check Your Understanding` (NOT the example title, NOT the example number). Completed-segment bars use the light tint `#8FB4D4`.
+- **Card / header:** royal-blue card (`#125A9B` border + header bar) — the Check Your Understanding family colour; the header is the style C title bar: check badge, the label `Check Your Understanding`, and the CYU's title under it, never the example number. See **Title bar (style C)**. Completed-segment bars use the light tint `#8FB4D4`.
 - **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
 - **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
 - **No bell curve / figure.** A CYU is text + choices only — do NOT include a bell-curve SVG or any figure. (Dropping it keeps the widget inside the frame and focuses the question on the computation.)
 - **Size:** `max-width:740px` — the standard width every learn-screen widget targets — and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. Never a fixed `height`, and nothing a student reads below **14px** (see the Type row under **Embed frame**).
 - **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
-- **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the teal header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
+- **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
 
 **ITERATION IS MANDATORY — never hardcode the numbers.** A CYU must regenerate fresh values (mean, standard deviation, x-values, etc.) on every page load, and expose a **"New values"** control that rebuilds them on demand. The prompts, all four choices, the per-distractor error explanations, the worked solution, and the figure must ALL be derived from the generated values — nothing static. Generate so answers stay clean (e.g. pick σ and integer deviations that yield a ≤ 2-decimal z), keep the four displayed choices distinct, and shuffle their order. Verify with a many-iteration loop that the displayed answer always equals the recomputed value and every part always has four distinct options. For values sampled from N(μ,σ) for a **non-negative** quantity, also keep **σ ≤ μ/3** so the curve never crosses 0 — after choosing μ and σ, resample when `sigma * 3 > mu` (e.g. `if (sigma * 3 > mu) return genVals();`). This is exempt for pure standard-normal (z) drills and quantities that can legitimately be negative (returns, temperature changes, z-scores).
 
@@ -109,7 +109,7 @@ made it look more wrong, not less. Both are back on the house rule.*
 ## Technology Instructions button (Function Finder popup)
 
 CYU and worked-example widgets whose answer comes from a **calculator function** carry a
-`Technology Instructions` button in the teal header. Clicking it pops up the hosted **Function
+`Technology Instructions` button in the header. Clicking it pops up the hosted **Function
 Finder** (the "Technology Instructions" tool) filtered to the exact function the widget practices,
 so a student who forgets the TI-84 / Excel / Desmos / R / Minitab / … syntax can get it without
 leaving the question.
@@ -575,13 +575,83 @@ Reference builds: `CYU_3.2a_Choosing_a_Dispersion_Formula.html` and
 its card floor was always `min-height: 460px` rather than a fixed height — which is
 exactly why `min-height` is the rule above. All 21 CYU files sit at a 12px floor.
 
+## Title bar (style C) -- CYU and Interactives (decided Oct 2026)
+
+Both families open with the same title bar so they read as one feature, and
+the PRINT margin note beside the example uses the same icon, label and title.
+This replaces the old bars (a bare `Check Your Understanding` line on CYUs, and
+the widget title alone, sometimes with an emoji or an `Interactive:` prefix,
+on Interactives). Any older rule in this file that says the CYU header is
+"literally Check Your Understanding" is superseded by this section.
+
+| | CYU | Interactive |
+|---|---|---|
+| Bar colour | `#125A9B` (CYU family) | `#0E7C90` (Interactives family) |
+| Badge icon | check mark | pointer with click rays |
+| Line 1 (label) | `Check Your Understanding` | `Explore the Concept` |
+| Line 2 (title) | the `<title>` text after `Check Your Understanding: ` | the widget's own title |
+
+The print side menu shows a lighter teal (`#0F8EA6`). Do NOT use it on a bar:
+white text on it is about 3.8:1 and fails AA at the title size. Keep `#0E7C90`.
+
+**Layout.** A 40px white rounded-square badge (radius 9px) holds the icon in
+the bar colour; to its right, the label at 17px bold over the title at 14px
+semibold, both white, system sans. Bar padding `8px 16px 8px 10px` (CYU
+`8px 18px 8px 10px`). Right-side items stay on the right: the CYU table and
+Technology Instructions buttons, an Interactive's counter or score pill. When
+the title is long they wrap to a second row; that is expected.
+
+**CYU markup** (the bar keeps class `hdr`, so the reference-popup partial still
+finds it and appends its buttons):
+
+```html
+<div class="hdr"><div class="hdr-main" aria-hidden="true"><span class="hdr-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"></path></svg></span><span class="hdr-text"><span class="hdr-label">Check Your Understanding</span><span class="hdr-title">Finding a z-Value from a Given Area</span></span></div></div>
+```
+```css
+#hw-cyu .hdr{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 18px 8px 10px; }
+#hw-cyu .hdr-main{ display:flex; align-items:center; gap:12px; min-width:0; }
+#hw-cyu .hdr-badge{ flex:0 0 auto; width:40px; height:40px; border-radius:9px; background:#fff; color:#125A9B; display:flex; align-items:center; justify-content:center; }
+#hw-cyu .hdr-text{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+#hw-cyu .hdr-label{ font-size:17px; font-weight:700; line-height:1.25; }
+#hw-cyu .hdr-title{ font-size:14px; font-weight:600; line-height:1.3; }
+```
+
+**Interactive markup** (the title stays a real heading; only the label and badge
+are hidden):
+
+```html
+<div class="hx-title"><span class="hx-badge" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9l10.5 4.2-4.6 1.6-1.6 4.6z"></path><path d="M5.5 5.5L3.8 3.8"></path><path d="M9.5 4.2V2"></path><path d="M4.2 9.5H2"></path><path d="M13.4 5.2l1.4-1.4"></path><path d="M5.2 13.4l-1.4 1.4"></path></svg></span><div class="hx-text"><span class="hx-label" aria-hidden="true">Explore the Concept</span><h3 class="hx-name">Inverse Normal Explorer</h3></div></div>
+```
+```css
+#hw-x .hx-title{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:8px 16px 8px 10px; background:#0E7C90; color:#fff; font-family:var(--sans); margin:0; }
+#hw-x .hx-badge{ flex:0 0 auto; width:40px; height:40px; border-radius:9px; background:#fff; color:#0E7C90; display:flex; align-items:center; justify-content:center; }
+#hw-x .hx-badge svg{ width:24px; height:24px; max-width:none; flex:0 0 auto; }
+#hw-x .hx-text{ display:flex; flex-direction:column; gap:1px; min-width:0; flex:1 1 0; }
+#hw-x .hx-label{ font-size:17px; font-weight:700; line-height:1.25; }
+#hw-x .hx-name{ margin:0; font:inherit; font-size:14px; font-weight:600; line-height:1.3; color:inherit; }
+```
+
+Three things the Oct 2026 rollout learned:
+
+- **Lock the badge icon size.** Several widgets carry a broad `svg{width:100%}`
+  rule for their figures, which blew the 24px icon up to fill the badge. The
+  `.hx-badge svg` rule above prevents it; keep it in the CYU too if the widget
+  has such a rule.
+- **`flex:1 1 0` on the text block, not `auto`.** With `auto`, a long title at
+  phone width pushes the text onto its own row under the badge. With `0` the
+  text wraps beside the badge.
+- **Screen readers.** Every widget opens with an sr-only `<h2>` that already
+  says what it is, so the visible label (and, on CYUs, the whole visible block)
+  is `aria-hidden` to avoid reading it twice. A CYU without that `<h2>` keeps the
+  block visible to readers. Never hide an Interactive's title heading.
+
 ## Hawkes learn-screen visual style (confirmed against live lessons)
 
 Both BEG chapters checked (6.2 Standard Normal, 5.1 Discrete Random Variables) use the SAME learn-screen styling — match it.
 
 **Chrome carries the family colour; figures do not.** This split is the whole rule. The header bar, active buttons and slider accents identify which of the three tool families a widget belongs to. The curve and its shading are *data*, and follow the textbook figure regardless of family.
 
-- **Header bar / active controls / slider accent:** the family colour — Interactives `#0E7C90`, white text, sans-serif bold, `Example X.Y.Z:` headline-caps title. White on `#0E7C90` is 4.88:1 (passes AA for normal text). Do NOT lighten this teal further — `#0f8ea6` and anything above it drops below 4.5:1 and fails.
+- **Header bar / active controls / slider accent:** the family colour — Interactives `#0E7C90`, white text, sans-serif bold, laid out as the style C title bar (see **Title bar (style C)**), never an example number. White on `#0E7C90` is 4.88:1 (passes AA for normal text). Do NOT lighten this teal further — `#0f8ea6` and anything above it drops below 4.5:1 and fails.
 - **Body / prompt / figure labels:** Georgia serif.
 - **Controls / buttons / title:** system sans.
 - **Curve & data figures — do NOT retheme:** blue stroke `#2c5f9e`; the main area shaded light blue `rgba(31,92,158,0.15)`; the **target/answer region shaded red/salmon** `rgba(192,57,43,0.30)` with a **red marker line** `#c0392b` at the boundary z-value(s). (This mirrors the textbook figure: blue complement + red target. It stays blue-and-red regardless of the Interactives chrome — a student comparing widget to textbook must see the same figure. The teal chrome is a deliberate non-match: red now appears only in the figure, where it means *target region*, instead of competing with a red header.)
