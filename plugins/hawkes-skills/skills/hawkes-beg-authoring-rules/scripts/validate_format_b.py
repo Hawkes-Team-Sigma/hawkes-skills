@@ -2147,6 +2147,41 @@ def check_outcome_sequence_spoken(q, warnings):
                     f"by letter, 'H H T' (Elite, 4.1.CQ6, 2026-10-05)")
 
 
+def check_prefix_equals(q, warnings):
+    """A free-response answer box whose prefix names the quantity reads
+    "P(E or F) =", with the equal sign (Elite, 4.2.CQ3/CQ4, 2026-10-06).
+    Without it the box reads as a label, not as the quantity equal to the
+    value typed after it."""
+    ex = {str(e.get("index")): (e.get("value") or "") for e in (q.get("expressions") or [])}
+    for si, st in enumerate(q.get("steps") or []):
+        if st.get("answerType") != "freeResponse":
+            continue
+        for a in (st.get("answers") or [])[:1]:
+            pre = (a.get("prefix") or "").strip()
+            m = re.fullmatch(r'@Expression\[(\d+)\]', pre)
+            if not m:
+                continue
+            v = ex.get(m.group(1), "").strip()
+            if v and not v.endswith("="):
+                warnings.append(f"steps[{si}].answers: answer-box prefix '{v}' has no equal sign "
+                                f"-- write it as '{v}=' (Elite, 4.2.CQ4, 2026-10-06)")
+
+
+def check_block_to_block_gap(q, NOTES):
+    """`</div><br />&nbsp;<div>` renders TWO blank lines between two blocks
+    (measured by rendering); one `<br />` is the house gap there (Elite,
+    4.2.CQ3, 2026-10-06: "2 spaces after the calculation"). Advisory NOTE so
+    the back catalogue does not trip the ratchet; fix it when the question is
+    next touched."""
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        n = len(re.findall(r'</div>\s*<br\s*/?>\s*&nbsp;\s*<div\b', text))
+        if n:
+            NOTES.append(f"{label}: {n} block-to-block gap(s) written '</div><br />&nbsp;<div' "
+                         f"render as two blank lines -- use '</div><br /><div' (Elite, 4.2.CQ3, 2026-10-06)")
+
+
 def check_value_mathml_refs_agree(q, errors):
     """An expression's LaTeX and its MathML must reference the SAME columns.
 
@@ -2574,6 +2609,14 @@ def check_house_conventions(data, errors, warnings):
                 if re.search(r'border-top\s*:', tag, re.I) and re.search(
                         r'</div\s*>\s*(?:<style\b.*?</style>\s*)?\Z',
                         text[:dm.start()], re.S | re.I):
+                    continue
+                # div-after-div (Elite, 4.2.CQ3, 2026-10-06): when the content
+                # before this panel is ANOTHER panel, the lead is one <br />
+                # after its </div>, not <br />&nbsp;. A break after a block
+                # already makes a blank line; adding the &nbsp; line makes two,
+                # which Elite read as "2 spaces after the calculation".
+                # Measured by rendering both forms.
+                if re.search(r'</div\s*>\s*<br\s*/?>\s*\Z', text[:dm.start()], re.I):
                     continue
                 divs += 1
             lead = len(DIV_LEAD_OK.findall(text))
@@ -4844,6 +4887,8 @@ def main():
     check_expression_variable_chip(data, errors)
     check_rounding_instruction(data, warnings)
     check_outcome_sequence_spoken(data, warnings)
+    check_prefix_equals(data, warnings)
+    check_block_to_block_gap(data, NOTES)
     check_negative_columns_lifted(data, warnings)
     check_dotted_function_names(data, warnings)
     check_answer_choice_count(data, warnings)

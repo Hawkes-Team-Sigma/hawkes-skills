@@ -104,6 +104,42 @@
   ]
  },
  {
+  "id": "prefix-equals",
+  "statement": "A free-response answer box whose prefix names the quantity ends in an equal sign: 'P(E or F) =', not 'P(E or F)' (Elite, 4.2.CQ3/CQ4, 2026-10-06)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "block-to-block-gap",
+  "statement": "Between two blocks (a centred calculation, a panel, a figure), the gap is ONE <br /> after the </div>; '</div><br />&nbsp;<div' renders two blank lines (Elite, 4.2.CQ3, 2026-10-06). NOTE, advisory, so the back catalogue does not trip the ratchet",
+  "enforced": "NOTE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "choices-distinguishable",
+  "statement": "Misconception distractors that land within two units of the last decimal place of the correct value (two events sharing one card: 0.31 / 0.33 / 0.35) read as near-duplicates. Pick versions whose misconception values differ by at least 0.04 instead of inventing new distractors (Elite, 4.2.CQ3, 2026-10-06). NOT ENFORCED",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "mc-gee-short-fallback",
   "statement": "On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used",
   "enforced": "WARN",

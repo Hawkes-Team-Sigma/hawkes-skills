@@ -4,18 +4,21 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 107 |
-| **not enforced at all** (manual review only) | **24** |
-| enforced as a WARNING only (never blocks) | 44 |
-| ADVISORY only — a NOTE, deliberately not enforced | 7 |
+| tracked rules | 110 |
+| **not enforced at all** (manual review only) | **25** |
+| enforced as a WARNING only (never blocks) | 45 |
+| ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 52 |
-| validator checks total | 72 ERROR / 123 WARN |
+| not on the reviewer checklist | 55 |
+| validator checks total | 72 ERROR / 124 WARN |
 | reviewer checklist items | 113 |
 
 ## NOT ENFORCED — nothing fails when these break
 
 - **rule-first-tutor** — When the question turns on a definition or rule (sample space, classical probability), the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
+- **choices-distinguishable** — Misconception distractors that land within two units of the last decimal place of the correct value (two events sharing one card: 0.31 / 0.33 / 0.35) read as near-duplicates. Pick versions whose misconception values differ by at least 0.04 instead of inventing new distractors (Elite, 4.2.CQ3, 2026-10-06). NOT ENFORCED  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **list-order-type** — A list whose items have no sequence (definitions, options, causes) is an unordered list, <ul>; a sequence (technology steps, the steps of a method) is <ol>. OVERRULED inside a General Error Explanation, whose points stay <ol> by Elite's own standard (2.1.RD2, 2026-09-24). Elite, 2.2.RD2 hint, 2026-09-29  
@@ -95,6 +98,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **list-lead-spacer** — <br />&nbsp; before a list, exactly as before a panel div. div-spacing has said this for <div> since 2026-08-11 and list-break-spacing covers only what FOLLOWS a list, so the lead-in was the uncovered half. SEP (with newlines) legitimately precedes a list that opens a body and is not this defect  (1 warn checks)
 - **rounding-instruction** — The answer-precision instruction is 'Round your answer to N decimal places.', never 'Express your answer as a decimal.' (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The 2.1 'Round up' wording still applies where the Solution rounds up  (1 warn checks)
 - **outcome-sequence-spoken** — An outcome made of several results (HHH, HHT) is read letter by letter in screen-reader text, 'H H T', to match the figure -- never 'heads, heads, tails' (Elite, 4.1.CQ6, 2026-10-05)  (1 warn checks)
+- **prefix-equals** — A free-response answer box whose prefix names the quantity ends in an equal sign: 'P(E or F) =', not 'P(E or F)' (Elite, 4.2.CQ3/CQ4, 2026-10-06)  (1 warn checks)
 - **mc-gee-short-fallback** — On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used  (1 warn checks)
 - **abbrev-minorm** — Short forms set as maths go through \minorm{} -- SD, CV, IQR, MAD -- the same way \miitalic{df} carries degrees of freedom, so they are formatted and highlighted as the maths they are rather than typed as two capital letters in a sentence  (1 warn checks)
 - **subscript-label-size** — A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant="normal">. NOT \text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1  (1 warn checks)
@@ -141,6 +145,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|---|---|---|
 | `attached-panel-no-spacer` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
+| `choices-distinguishable` | NONE | 0/0 | — | 1 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
 | `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |
@@ -185,6 +190,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
 | `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
 | `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
+| `prefix-equals` | WARN | 0/1 | — | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `rounding-instruction` | WARN | 0/1 | — | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
@@ -211,6 +217,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
+| `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
 | `decimal-accuracy` | ERROR | 3/2 | 16a | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |

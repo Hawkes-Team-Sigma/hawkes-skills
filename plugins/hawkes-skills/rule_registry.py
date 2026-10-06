@@ -174,6 +174,21 @@ TOPICS = [
      "Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate "
      "how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader",
      ["concept/rule"]),
+    ("prefix-equals",
+     "A free-response answer box whose prefix names the quantity ends in an equal sign: "
+     "'P(E or F) =', not 'P(E or F)' (Elite, 4.2.CQ3/CQ4, 2026-10-06)",
+     ["answer-box prefix"]),
+    ("block-to-block-gap",
+     "Between two blocks (a centred calculation, a panel, a figure), the gap is ONE <br /> after the "
+     "</div>; '</div><br />&nbsp;<div' renders two blank lines (Elite, 4.2.CQ3, 2026-10-06). NOTE, "
+     "advisory, so the back catalogue does not trip the ratchet",
+     ["block-to-block gap", "between two blocks"]),
+    ("choices-distinguishable",
+     "Misconception distractors that land within two units of the last decimal place of the correct value (two events sharing one "
+     "card: 0.31 / 0.33 / 0.35) read as near-duplicates. Pick versions whose misconception values "
+     "differ by at least 0.04 instead of inventing new distractors (Elite, 4.2.CQ3, 2026-10-06). "
+     "NOT ENFORCED",
+     ["answer choices must be distinguishable"]),
     ("mc-gee-short-fallback",
      "On an MC step where EVERY incorrect option carries its own Error Explanation, the "
      "General Error Explanation body redirects and does not explain. TWO sentences are "

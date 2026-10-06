@@ -3034,6 +3034,51 @@ Sibling rule: `hawkes-other-technologies-widget` carries the same table for lear
 examples. If one moves, move both.
 
 
+#### Findings from the 4.2 Elite review (2026-10-06)
+
+Elite's notes on 4.2.CQ3, CQ4 and CQ5 (CQ2: no issues). Checked against the
+rules above; none contradicts an existing rule. The same template was carried to
+4.2.CQ6-CQ10 before review.
+
+- **Answer-box prefix ends in "=".** "P(E or F) =", not "P(E or F)". WARN
+  (`check_prefix_equals`).
+- **Between two blocks, ONE `<br />`.** `<br />&nbsp;` is the lead before a
+  panel when TEXT precedes it. When the thing before the panel is another
+  block (`</div>` or a `display:block` span), use a single `<br />`:
+  `</div><br />&nbsp;<div>` renders TWO blank lines (measured by rendering
+  both), which Elite read as "2 spaces after the calculation". The div-lead
+  check now accepts `</div><br /><div>`. A NOTE (`check_block_to_block_gap`) now points
+  out the old form; it is advisory so the back catalogue does not trip the
+  ratchet. Chapter 4 was cleared 2026-10-06 (12 gaps in 4.4.DIS1, DIS2,
+  RD1-RD3).
+- **Alt text names the figure's labels.** A Venn diagram's description says
+  which circle carries which label ("the left circle is labeled Club, the
+  right circle is labeled King, and the overlapping region is labeled both"),
+  using the same variable cells the SVG text uses.
+- **Visible text must not look like alt text.** Small grey text under an image
+  reads as a leaked description; information students use (card counts) is
+  ordinary question text.
+- **Answer choices must be distinguishable.** Misconception values that land
+  within two units of the last decimal place of the correct value (0.31 vs
+  0.33 at two decimal places; two events sharing one card) read as duplicates;
+  swap those versions for ones whose misconception values differ by 0.04 or
+  more. Keep the misconceptions; change the version.
+- **Do not repeat the shared setup in a part's question.** "Write E for … and
+  F for …" in the header is not repeated in Part 1's statement.
+- **The tutor opener names the task, not the scenario's details** ("the
+  probability that the project faces at least one of the two risks", without
+  the two risk names) — the existing opener rule, applied.
+- **Solution: rule, then the given values in a sentence, then the
+  substitution, then the conclusion** (Elite's model for 4.2.CQ4); no separate
+  list of "the individual probabilities".
+- **A comparison is shown as an inequality** ("0.71 > 0.50", centred), not
+  only in words, and not repeated after the figure. A version-dependent
+  operator takes two variable columns, `>`/`<` for the LaTeX value and
+  `&gt;`/`&lt;` for the MathML.
+- **The general error explanation walks the reasoning**, not only the
+  arithmetic slips: identify the probability asked for, choose the rule, read
+  the values, substitute.
+
 #### Findings from the 4.1 Elite review (2026-10-05)
 
 Elite's notes on 4.1.CQ4–CQ7, RD1 and RD2. Checked against every rule above;
