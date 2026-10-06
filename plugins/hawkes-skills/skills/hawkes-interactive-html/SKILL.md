@@ -1045,11 +1045,18 @@ preference: controls appear one at a time, only on the step that needs them.)
 **24. A wrong or empty answer box stays marked until it is right.** On Check,
 set `aria-invalid="true"` and `aria-describedby="hx-fb"` on each box that is
 wrong or empty; remove both when it is right. Going back to the box then reads
-the problem again, not just the name and value.
+the problem again, not just the name and value. Keep the box's own description
+first (`aria-describedby="<step text id> hx-fb"`), point at the message that
+explains THIS fault (the "Enter a number" line for an empty box, the feedback
+for a wrong one), and re-apply the mark whenever the step re-renders: a box
+built in script (`createElement('input')`) needs it as much as one in the markup.
 
 **25. A number box accepts only digits and one decimal point**, in every
 browser: filter on `beforeinput` and on paste (`inputmode="decimal"` alone does
-not stop letters on a computer), and keep the caret where it was.
+not stop letters on a computer), and keep the caret where it was. A box whose
+parser takes a fraction or a percent (`1/3`, `75%`) must still take those
+characters: mark it `data-frac` and keep one slash. Check the parser before
+filtering, or the filter blocks an answer the hint itself suggests.
 
 **26. Count words agree with the count.** 1 head, 2 heads; 1 one, 2 ones;
 1 success. Build the word from the number (`k === 1 ? 'head' : 'heads'`) in the
