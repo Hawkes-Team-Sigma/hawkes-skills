@@ -662,6 +662,11 @@ The print icons are the same two badges as filled tiles: white check on
 in the content repo). The icon legend, the print mockups and the section side
 block picture use them; the retired versions were a teal check, a blue sliders
 icon, a question bubble and a lightbulb.
+In print, all three families (Check Your Understanding, Other Technologies,
+Explore the Concept) appear as a full margin note: the badge, the name in the
+family colour, and the title (or "Example x.y.z online" for Other
+Technologies) underneath. Never a bare icon in the text, the gutter or on an
+example tab.
 
 ## Hawkes learn-screen visual style (confirmed against live lessons)
 
