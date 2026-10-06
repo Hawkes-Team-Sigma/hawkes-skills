@@ -288,7 +288,7 @@ So, for any widget that reveals content in response to an answer or a step:
 | Event | Focus goes to |
 |---|---|
 | An answer is selected | the **feedback panel** (`tabindex="-1"`), never the advance button — jumping past the feedback IS systematic 17 |
-| An advance button reveals a new question | the **new question**, so Tab from there enters the answers |
+| An advance button reveals a new question | the **new question**, so Tab from there enters the answers (an Interactive's question step: its first answer choice, with the group named by the question; see rule 9) |
 | An advance button reveals a summary | the **top of the revealed block**, so it reads in order |
 | A new part or screen opens (tabs, Next, Back, Start) | the part's **heading** (`tabindex="-1"`), never the whole panel; see rule 11 |
 | The student changes a `<select>` | **nowhere** — they are working in that control; announce in the live region instead |
@@ -748,13 +748,24 @@ graphic: `role="img"` + `aria-labelledby` pointing at real text.
 
 ```html
 <canvas id="plot" role="img" aria-labelledby="plot-desc"></canvas>
-<div class="sr-only" id="plot-desc" aria-live="polite">Starting description.</div>
+<div class="sr-only" id="plot-desc" hidden>Starting description.</div>
 ```
 
 Then call `hwDesc(canvas, '...')` from the draw function (the helper is in the
 skeleton). This is the part that gets missed: **an explorer's description goes
 stale the moment a slider moves.** A fixed name is only half a fix. `hwDesc`
-debounces 250 ms so a drag announces the settled value, not every pixel.
+debounces 250 ms so a redraw writes the settled value, not every pixel.
+
+**The description is NEVER a live region and never page text** (round 2,
+2026-10-06, issues 18, 22 and 42; replaces the `aria-live="polite"` this rule
+used to ship). It is `hidden`: `aria-labelledby` still reads hidden text, so
+the graph keeps its current name, but nothing announces it. As a live region
+it was read over the part heading, after every answer choice, and before
+"checked" on every press of Show normal curve; as visible sr-only text it was
+read a second time after the graph when reading down the page. What a run or a
+slider changes is said in ONE short line through the status message
+("Run complete. Experiments run: 551."); the full description is heard when the
+student reaches the graph.
 
 Never write `canvas.setAttribute('aria-label', ...)`. If the canvas has been
 converted to `aria-labelledby`, that call updates an attribute nothing reads,
@@ -859,6 +870,28 @@ never the prompt again. Rule 5 still stands: when focus goes to an answer box,
 the prompt is not focused, so the status message does read it. The 2026-10-05
 sweep found this repeat in 36 CYUs and 2 Interactives.
 
+Round 2 (2026-10-06) settled the remaining cases:
+- **Nothing is announced when the cover page or a part opens.** Focus goes to
+  the heading (rule 11) and the status message is empty. Never leave a resting
+  message such as "Experiments run: 0." on a page with nothing run: a reader
+  arrowing down hears it as content.
+- **A new question step in an Interactive:** the status message says only
+  "New step."; focus goes to the first answer choice, and the choice group is
+  `aria-labelledby` the step's question, so the question is read once, from
+  there.
+- **A part's summary** is read once, from focus. The status message says only
+  "Part a complete." (the last part: "Part d complete. Great job!").
+- **The unlock message also says how many parts are left**, the count the
+  caption beside the mascot shows: "Part c is now unlocked. 3 to go."
+- **In a CYU the answer group is named "Answer choices"**
+  (`aria-label="Answer choices"` on the `role="radiogroup"`), never
+  `aria-labelledby` the prompt: focus already went to the prompt, so naming the
+  group after it read the whole question a third time. `aria-describedby="instr"`
+  stays (rule 6). The group is named after the question only where focus skips
+  the question, as in the Interactive step above.
+- On a part TAB switch the tab keeps focus, so there the status message reads
+  the new question once.
+
 **10. Decorative symbols never go into a button's name.** NVDA reads the wrench
 as "wrench", the play arrow as "play button", the circle arrow on Start over, the
 bar chart icon, and the Back/Next arrows. Wrap every one:
@@ -882,6 +915,12 @@ so the heading names the part: `<span class="sr-only">Part a: </span>p = 0.5`. T
 heading takes a visible `:focus` ring (the rule under **Focus must land** stands;
 only the panel loses its ring, because the panel is no longer focused). Back to a
 cover page focuses the cover's heading the same way.
+
+The heading ADDS to its tab; it never repeats it (round 2, issue 41). A tab
+"a. p = 0.5" over a heading "p = 0.5" was read twice. Write the heading as the
+part's setting: a. Flipping a fair coin, p = 0.5; b. Rolling a die: p moves away
+from 0.5. The part panel (`role="tabpanel"`) carries NO `aria-labelledby` /
+`aria-label` naming it after its tab, or the tab name is read again on entry.
 
 **12. A locked tab says why.** "Part b, Move p, tab, unavailable" tells a student
 nothing. Name the reason in the tab's label and remove it the moment the part
@@ -917,6 +956,16 @@ symbol: it turned "p = 0.5" into "P = 0.5", which means probability. (Extends th
 uppercase note under **14px, not 12px**: that one drops caps for size, this one
 for meaning.)
 
+Round 2 (issues 24, 28, 30 to 32), everywhere maths appears, feedback included:
+- A minus is the MathML minus from the builder (`M.op('-')`, spoken "minus"),
+  never a typed hyphen: "n(1 - p)" in feedback was shorter than the label above
+  it and could be read "dash".
+- Every fraction is set at display size:
+  `<mstyle displaystyle="true"><mfrac>...</mfrac></mstyle>`, or the 1 and the 6
+  shrink below the text around them.
+- An expression never breaks across two lines: wrap the visible `<math>` in
+  `<span class="hx-nw">` with `white-space:nowrap; display:inline-block;`.
+
 **16. Straight apostrophes only.** `'` in HTML and `\'` in JavaScript strings.
 Never `&#8217;`, `&rsquo;` or `\u2019`. Same decision as the Other Technologies
 widgets.
@@ -925,6 +974,12 @@ widgets.
 0.50" next to a page that says 0.5 reads as a different value. Format the
 description the way the visible text writes it (0.5, 0.167; a slider's own
 two-place reading, 0.30, where the slider shows that).
+
+The same goes for WORDING (round 2, issues 37 and 39). The result line above the
+graph uses the description's phrase: "Experiment 551 (the last of the 500 just
+run)", never "Experiment #551 (last of 500 run)". The hidden page heading
+(`<h2 class="sr-only">`) names the widget by its VISIBLE title, never a draft
+title or a claim the first part contradicts.
 
 **18. Cover and intro text: one body size, one ink colour, the full card width.**
 The objective sentence, the intro line and the question list share one size
@@ -948,16 +1003,87 @@ and keep its top label clear of the caption. Say "adds 1 at x = k" in the captio
 and "bar graph" in the canvas description once the bars show, and never write
 "dots" in text a student reads at a stage where the plot shows bars.
 
+Round 2 (issues 17, 33 and 36):
+- The count axis always ends on a LABELLED number above the tallest bar AND the
+  top of the normal curve (and any exact-probability bar); the dashed mean line
+  stops at that number. An axis ending at 200 under a 220 bar has no scale for it.
+- Leave room under an axis title for descenders: the p in "flips" was cut off.
+- A normal curve is drawn smoothly (a point every 2 pixels) and only from 0 to
+  n, with room on the right: past n it shows impossible values.
+
+## ACCESSIBILITY — the chapter 6 review, round 2 (2026-10-06, BINDING)
+
+The reviewers re-tested the same three screens after rules 9 to 20 went in
+(sheet: `BEG4_Ch6_Interactives_Accessibility_Test_2.xlsx`). Rules 3, 9, 11, 15,
+17 and 20 above were extended from it; these are new. Build every widget this
+way.
+
+**21. The status message carries spoken WORDS only, and anything shown to praise
+is also said.** Never send `innerHTML` to it: NVDA read raw
+`<span aria-hidden="true"><math ...` and doubled "approximately". Send the
+spoken form (`spoken(...)`, the sr-only twin), never the visual markup. A
+visible "Great job!" beside the mascot goes into the last part's message.
+
+**22. A step list says which steps are finished.** A tick and grey text tell
+only a sighted student. A finished step starts with hidden text, and the
+current step is marked:
+
+```html
+<li><span class="sr-only">Completed: </span>Watch 5 flips become one dot.</li>
+<li aria-current="step">Run 50 experiments.</li>
+```
+
+**23. A control appears only when it first does something, and its arrival is
+announced.** "Show normal curve" and the plot's Reset sat under an empty graph,
+doing nothing. Show them after the first run of the part (from the start only
+where the graph already has something to act on, such as part d's exact bars),
+and add one line to the run's announcement: "You can now turn on Show normal
+curve under the graph." A control that appears away from the current step is
+otherwise never found by a screen-reader student. (Same rule as the house
+preference: controls appear one at a time, only on the step that needs them.)
+
+**24. A wrong or empty answer box stays marked until it is right.** On Check,
+set `aria-invalid="true"` and `aria-describedby="hx-fb"` on each box that is
+wrong or empty; remove both when it is right. Going back to the box then reads
+the problem again, not just the name and value.
+
+**25. A number box accepts only digits and one decimal point**, in every
+browser: filter on `beforeinput` and on paste (`inputmode="decimal"` alone does
+not stop letters on a computer), and keep the caret where it was.
+
+**26. Count words agree with the count.** 1 head, 2 heads; 1 one, 2 ones;
+1 success. Build the word from the number (`k === 1 ? 'head' : 'heads'`) in the
+result line, the caption and the status message alike, and write digits that
+are outcomes as words where the sentence needs it ("count ones", "Number of ones
+in 5 rolls").
+
+**27. A graph description says what the graph SHOWS, not only what is drawn.**
+After listing the parts, it ends with where most results fall and the tallest
+bar: "Most experiments fall between 1 and 4. The tallest bar is at 2." (name two
+bars when they are within 10 percent of each other). In free exploration it
+also gives the shape: "The bars follow the normal curve closely." Without it a
+screen-reader student hears the same text for every graph and cannot answer the
+questions about it. It updates after every run and slider change (rule 3).
+
+**28. Control labels look like the page.** Slider and checkbox labels use the
+page font and ink (`font-family:var(--serif); color:var(--ink)`) and stay on one
+line (`white-space:nowrap`); a light grey sans-serif label breaking into
+"Probability of / success p" reads as a different, fainter kind of text.
+
 ### The Technology Instructions window (Function Finder) the CYU opens
 
 The reviewers tested it inside the CYU, so its rules are recorded here. They are
 built into `stat-tools/BEG_Function_Finder.html`; keep them when editing it.
 
-- **No `role="tab"` without the whole tab pattern.** The technology buttons are
-  toggle buttons (`aria-pressed`) in `<div role="group" aria-label="Technology">`:
-  the reader stays in browse mode, so Down Arrow reads the instructions. Only
-  the selected one is a Tab stop; Left/Right and Home/End move; Enter or Space
-  selects.
+- **The technology buttons are a full tab set** (round 2, issues 3, 16 and 42;
+  replaces the toggle-button pattern of round 1, which NVDA and JAWS did not
+  switch into focus mode for, so the arrow keys never reached it, and which read
+  "not pressed" then "pressed" on every click): `role="tablist"` named
+  "Technology", each button `role="tab"` with `aria-selected` and
+  `aria-controls`, the instructions list `role="tabpanel"` labelled by the
+  selected tab. Only the selected tab is a Tab stop; Left/Right and Home/End
+  move; one Tab press from the selected tab goes into its instructions. Never
+  `aria-pressed` on a tab.
 - **Every dialog makes the page behind it inert and keeps Tab inside.** That
   covers the "Which textbook are you using?" pop-up (focus goes to the first
   textbook; Up/Down also move; after a choice focus goes to the title) and the
@@ -971,6 +1097,42 @@ built into `stat-tools/BEG_Function_Finder.html`; keep them when editing it.
 - **Every step screenshot gets alt text that says what is on it**, checked
   against the picture itself, not the step text.
 - **Decorative dashes around method titles** are wrapped in `aria-hidden`.
+
+Round 2 (2026-10-06; issue numbers from the CYU sheet):
+- **The Steps viewer:** the hidden step message is cleared once it has been
+  announced, or Down Arrow finds a second copy of the step (17). A card with one
+  step hides the "Step 1 of 1" counter and the Back and Next buttons (36). The
+  video's Pause/Play button has no `aria-pressed`; its label alone says Pause or
+  Play (37).
+- **A badge never stands alone in a name.** Minitab's "2" is `aria-hidden` and
+  the button is named "Steps, 2 versions: Desktop and Web app" (28); a tooltip
+  is not read.
+- **The title is not repeated** in the compact window: the dark-mode button
+  moves into the toolbar (12).
+- **Search** has a visible label, "Search operations"; the result count is
+  announced once typing stops ("Showing 3 of 120 operations."), and an empty
+  result says why and how to widen the search (13).
+- **Dark mode** sets `color-scheme: dark`, and the open dropdown lists use the
+  dark colours, with a blue highlight and white text on the selected option (10).
+- **Captions and pictures:** a caption starts with a short title of what the
+  picture shows, then the credit ("TI-84 DISTR menu. Screenshot: Hawkes
+  Learning"); a Desmos recording is credited as a screen recording (11). A
+  picture sits on the step whose result it shows, never on the step before (18,
+  19, 30).
+- **How the steps are marked up:** a single letter is one `<var>`, with no
+  MathML and no second spoken copy (23, 32, 39). OK and other on-screen buttons
+  are `<kbd class="kbd">` (31). An inequality's letters are italic with real
+  subscripts, spoken "q sub 1" (21).
+- **How the steps sound:** a menu arrow `›` is hidden and spoken "then" (33). A
+  tool's short label keeps its form and is spoken with the full one: "stdev, the
+  standard deviation", "Std. Dev., the standard deviation", "SD, the standard
+  deviation" (20, 24, 34). A closing bracket right before a colon is hidden, or
+  ")" and ":" are read as "sad face" (22). TI-84 command names are spoken letter
+  by letter where the letters are an abbreviation: "normal C D F", "binom P D F",
+  "inverse norm" (40).
+- **Line breaks:** an option stays on one line with its expression ("Left for
+  P(X<x)"), and a command such as `normaldist(mean, SD).cdf(lower, upper)` never
+  breaks (35).
 
 ## QR code
 

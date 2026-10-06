@@ -86,11 +86,13 @@
 
          A canvas is a real graphic, so it is named the way an SVG is: role="img"
          plus aria-labelledby pointing at REAL text. Never aria-label (sec 0).
-         The description element is aria-live so an explorer announces its new
-         state as the student changes it. Pattern:
+         The description element is HIDDEN and never a live region (round 2,
+         2026-10-06): aria-labelledby still reads it, so the graph keeps its
+         current name, but a redraw is never announced over what the student
+         is doing. Say what a run changed in one short status line. Pattern:
 
     <canvas id="plot" role="img" aria-labelledby="plot-desc"></canvas>
-    <div class="sr-only" id="plot-desc" aria-live="polite">Starting description.</div>
+    <div class="sr-only" id="plot-desc" hidden>Starting description.</div>
 
          Then call hwDesc(canvas, 'new description') from your draw function. -->
   </div>
@@ -102,7 +104,7 @@
     /* ---- accessible description for canvas figures ----
        Updates the REAL text a canvas is labelled by, rather than an aria-label
        string. Debounced, because a slider drag fires continuously and only the
-       settled value is worth announcing. Resolves the target via
+       settled value is worth writing. Resolves the target via
        aria-labelledby, data-desc, or a following .sr-only sibling. */
     var descTimers = new WeakMap();
     function hwDesc(el, text){
