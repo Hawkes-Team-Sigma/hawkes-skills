@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 55 |
-| validator checks total | 72 ERROR / 124 WARN |
+| validator checks total | 72 ERROR / 125 WARN |
 | reviewer checklist items | 113 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -118,7 +118,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (3 warn checks)
 - **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
 - **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
-- **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (1 warn checks)
+- **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (2 warn checks)
 - **ask-repeated** — §1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all  (2 warn checks)
 - **list-break-spacing** — A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\n<br />\n', with newlines) legitimately follows a list and is not this defect  (1 warn checks)
 - **highlight-announce** — Highlighted lookup cell announced in real text INSIDE the <caption>, after the structure sentence (Elite 2026-08-30)  (16 warn checks)
@@ -183,7 +183,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
-| `list-punctuation` | WARN | 0/1 | 12a | 4 |
+| `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
 | `negative-braces` | WARN | 0/5 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |

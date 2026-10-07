@@ -863,7 +863,7 @@
   "statement": "List items end ';', the last ends '.' (SME 2026-08-14)",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
    "12a"
@@ -872,6 +872,7 @@
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-qb-authoring/SKILL.md",
+   "hawkes-qb-authoring/references/ANATOMY.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
