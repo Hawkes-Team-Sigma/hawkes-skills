@@ -6,11 +6,16 @@ THE RATCHET FOR THE REGISTRY ITSELF.
 failure mode #4 from its own docstring ("the gate not actually running") applied
 to the gate. This script is the gate.
 
-It fails a build on two things, and only two:
+It checks two things:
 
   1. STALE  — RULES.json / RULE_COVERAGE.md do not match what rule_registry.py
      produces right now. Someone changed a rule, a check, or a checklist item and
-     did not regenerate. The committed coverage report has to be true.
+     did not regenerate. This is a WARNING, not a failure (2026-10-07): the
+     skills themselves are fine, only the summary lags, and the regression check
+     below runs on the freshly regenerated registry either way. Skill edits made
+     in the GitHub web editor cannot regenerate at all, so failing on this made
+     main go red on every such edit without anything being wrong. Pass
+     `--strict` to fail on it again.
 
   2. REGRESSION — a rule got WEAKER than the committed baseline: enforcement
      dropped (ERROR -> WARN -> NONE), or a brand-new rule arrived unenforced.
@@ -22,7 +27,8 @@ enforce it and run `--update` to lower the baseline — which can never be raise
 again without an explicit, reviewable commit to RULE_BASELINE.json.
 
 Usage:
-    python rule_coverage_gate.py            # check; exit 1 on stale or regression
+    python rule_coverage_gate.py            # check; exit 1 on regression, warn on stale
+    python rule_coverage_gate.py --strict   # exit 1 on stale as well
     python rule_coverage_gate.py --update   # accept current state as the baseline
 """
 import json
@@ -60,6 +66,7 @@ def read(path):
 
 def main():
     update = "--update" in sys.argv
+    strict = "--strict" in sys.argv
 
     before = {p: read(p) for p in (RULES, COVERAGE) if os.path.exists(p)}
 
@@ -71,16 +78,22 @@ def main():
     print(result.stdout.strip())
 
     failures = []
+    stale = []
 
-    # ---- 1. staleness -------------------------------------------------------
+    # ---- 1. staleness (a warning unless --strict) ----------------------------
     for path in (RULES, COVERAGE):
         name = os.path.basename(path)
         if path not in before:
             failures.append("%s was missing from the repo" % name)
         elif before[path] != read(path):
-            failures.append(
-                "%s is STALE — regenerate with `python rule_registry.py` and "
-                "commit the result" % name)
+            stale.append(
+                "%s is out of date — regenerate with `python rule_registry.py` "
+                "and commit the result" % name)
+    for s in stale:
+        # a GitHub annotation: shows on the run as a warning, does not fail it
+        print("::warning title=Rule summary out of date::" + s)
+    if strict:
+        failures.extend(stale)
 
     current = {r["id"]: r["enforced"] for r in json.load(open(RULES, encoding="utf-8"))}
 
