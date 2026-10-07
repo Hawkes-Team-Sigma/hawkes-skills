@@ -1142,12 +1142,25 @@ def check_answer_order_lock(data, errors, warnings, notes=None):
             for bi, box in enumerate(boxes[:-1]):
                 if not isinstance(box, dict):
                     continue
-                if "&nbsp;&nbsp;" not in (box.get("suffix") or ""):
+                # One &nbsp; after a comma or semicolon (";&nbsp;"), the way the
+                # answer would be typed in a sentence; two when nothing else
+                # separates the boxes ("&nbsp;&nbsp;", also after a unit such as
+                # %). A comma or semicolon followed by two is older work and fine.
+                suf = box.get("suffix") or ""
+                if "&nbsp;" not in suf:
                     warnings.append(
                         f"{label}.answers[{ai}].textBoxes[{bi}]: locked multi-box "
-                        f"answer whose non-final box has no '&nbsp;&nbsp;' suffix "
-                        f"— the boxes render flush against each other "
-                        f"(ANATOMY #11)")
+                        f"answer whose non-final box has no '&nbsp;' suffix "
+                        f"— the boxes render flush against each other. Use "
+                        f"';&nbsp;' or ',&nbsp;' after punctuation, "
+                        f"'&nbsp;&nbsp;' otherwise (ANATOMY #11)")
+                elif ("&nbsp;&nbsp;" not in suf
+                      and not re.search(r"[,;]\s*&nbsp;", suf)):
+                    warnings.append(
+                        f"{label}.answers[{ai}].textBoxes[{bi}]: suffix "
+                        f"{suf!r} has one '&nbsp;' and no comma or semicolon "
+                        f"— boxes with nothing between them need two, "
+                        f"'&nbsp;&nbsp;' (ANATOMY #11)")
 
 
 # "Round your answer to two decimal places, if necessary." -> 2
@@ -3702,7 +3715,7 @@ def check_cross_field(data, errors, warnings):
                 warnings.append(
                     f"steps[{si}].answers[{ai}].textBoxes[{bi}]: no suffix and the "
                     f"next box has no prefix — side-by-side boxes render flush. "
-                    f"Put &nbsp;&nbsp; in the suffix of every box except the last "
+                    f"Put ;&nbsp; (after punctuation) or &nbsp;&nbsp; in the suffix of every box except the last "
                     f"(§12); a box separated by punctuation or prose needs none.")
         # (b) a step that reuses an earlier answer must show it
         md = step.get("metadata") or {}

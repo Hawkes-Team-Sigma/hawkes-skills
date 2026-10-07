@@ -159,8 +159,17 @@ FreeResponseAnswers x M TextBoxes and sets `AllAnswersAreLocked = true`, with
 `OrderLocked = true` on each answer. Do NOT use separate top-level answers for the
 two values; those are independently swappable.
 
-**Space the boxes.** Put `&nbsp;&nbsp;` (two) in the `suffix` of every box EXCEPT
-the last — otherwise the boxes render flush against each other:
+**Space the boxes.** Every box EXCEPT the last gets a spacer in its `suffix`, or
+the boxes render flush against each other:
+
+- **After a comma or semicolon, ONE space:** `";&nbsp;"` or `",&nbsp;"`, the way
+  the answer would be typed in a sentence (Elite's 3.3 CQ1).
+- **Nothing between the boxes, or only a unit such as `%`, TWO spaces:**
+  `"&nbsp;&nbsp;"` or `"%&nbsp;&nbsp;"`, so two bare boxes do not read as one
+  (Elite's 3.1 RD1 and 5.4 CQ2).
+
+Spaces never move a box to a new line; that takes a `<br />`. Older questions
+with a comma followed by two spaces are fine and need no edit:
 
 ```json
 "textBoxes": [

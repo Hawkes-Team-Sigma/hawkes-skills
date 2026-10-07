@@ -24,7 +24,8 @@ THE RULES, and where each is written down:
           1275 places already do this)
   LIST    a sentence ending in ":" that introduces a list is followed by a
           BLANK line, <br />&nbsp;, before the <ol>/<ul>.       (bank: 62 of 68)
-  BOXES   a multi-box answer carries "&nbsp;&nbsp;" in the suffix of every box
+  BOXES   a multi-box answer carries ";&nbsp;" (after a comma or semicolon)
+          or "&nbsp;&nbsp;" (nothing between) in the suffix of every box
           but the last, so the boxes do not sit flush.          (SKILL.md 1484)
   DIV0    a centred <div> that follows prose has <br />&nbsp; in front of it.
   DIV2    ONE <br /> after </div>, never two -- a block-level <div> already
@@ -179,7 +180,7 @@ def check(path):
                 if not all(b.get('suffix') for b in tb[:-1]):
                     out.append((f'{where}.answers[{ai}]', 'BOXES',
                                 'the boxes sit flush -- every box but the last '
-                                'needs "&nbsp;&nbsp;" in its suffix'))
+                                'needs ";&nbsp;" or "&nbsp;&nbsp;" in its suffix'))
     return out
 
 

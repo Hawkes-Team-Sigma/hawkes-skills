@@ -526,8 +526,8 @@ in MathML:         <mrow><mtext style="font-size: 0;">(blank)</mtext><mspace rol
   `AllAnswersAreLocked` when one FR answer carries more than one `TextBox`, so
   author the shape (`frPattern: "multipleTextBoxes"` + `textBoxes[]`) rather than
   writing an `AnswerOrder` value by hand, then **confirm the lock in QB after the
-  save**. Space the boxes with `"suffix": "&nbsp;&nbsp;"` on every box but the
-  last.
+  save**. Space the boxes in the `suffix` of every box but the
+  last: `";&nbsp;"` after a comma or semicolon, `"&nbsp;&nbsp;"` otherwise.
 - **A reported "it reverted back" is a tooling version problem until proven
   otherwise.** Text box size, SBS rounding/tolerance and the answer-order lock
   were all silently undone by collector→writer round trips below **Writer
@@ -537,13 +537,14 @@ in MathML:         <mrow><mtext style="font-size: 0;">(blank)</mtext><mspace rol
 
 ### Not yet adopted — awaiting SME
 
-Three items from the 2026-08-12 SME review are **not** in force, because they are
+Two items from the 2026-08-12 SME review are **not** in force, because they are
 not on any wiki page or they conflict with an existing rule. Do not enforce them:
 
 - negative-value display ("plus sign and the absolute value")
 - suppressing an exponent or coefficient of 1 in display
-- the suffix spacer: our `&nbsp;&nbsp;` rule vs the wiki's single space with `%`
-  and `$` as exceptions
+
+A third, the suffix spacer, was settled on 2026-10-06: one `&nbsp;` after a
+comma or semicolon, two when nothing or only a unit separates the boxes.
 
 ---
 

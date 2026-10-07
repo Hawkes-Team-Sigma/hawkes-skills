@@ -800,7 +800,7 @@ item 11 — the only item in the Platform Settings group that is not the QB Trac
 > | Rule | Where it lives in the JSON |
 > |---|---|
 > | Text Box Size ≠ `Auto` | `steps[i].metadata.TextBoxSize` — validator enforces this |
-> | `&nbsp;&nbsp;` in the suffix | `steps[i].answers[j].textBoxes[k].suffix` |
+> | `;&nbsp;` or `&nbsp;&nbsp;` in the suffix | `steps[i].answers[j].textBoxes[k].suffix` |
 > | `ShowPreviousStepAnswer` | `steps[i].metadata.ShowPreviousStepAnswer` |
 > | Answer order locked | **still needs the editor** — `AllAnswersAreLocked` / `OrderLocked` are QB-side |
 >
@@ -826,8 +826,9 @@ item 11 — the only item in the Platform Settings group that is not the QB Trac
 - **Answer order locked** whenever several boxes together form one answer — the
   student must not get credit for swapping them. In the JSON this is a per-answer
   `textBoxes[]` array; in QB it is `AllAnswersAreLocked` + `OrderLocked`.
-- **`&nbsp;&nbsp;`** in the `suffix` of every box except the last, so the boxes are
-  not flush.
+- **A spacer** in the `suffix` of every box except the last, so the boxes are not
+  flush: `;&nbsp;` or `,&nbsp;` after a comma or semicolon, `&nbsp;&nbsp;` when
+  nothing or only a unit separates them.
 - **`ShowPreviousStepAnswer: true`** on any part whose question or solution uses the
   answer from an earlier part.
 
@@ -981,13 +982,14 @@ in MathML:         <mrow><mtext style="font-size: 0;">(blank)</mtext><mspace rol
 
 ### Not yet adopted — awaiting SME
 
-Three items from the 2026-08-12 SME review are **not** in force, because they are
+Two items from the 2026-08-12 SME review are **not** in force, because they are
 not on any wiki page or they conflict with an existing rule. Do not enforce them:
 
 - negative-value display ("plus sign and the absolute value")
 - suppressing an exponent or coefficient of 1 in display
-- the suffix spacer: our `&nbsp;&nbsp;` rule vs the wiki's single space with `%`
-  and `$` as exceptions
+
+A third, the suffix spacer, was settled on 2026-10-06: one `&nbsp;` after a
+comma or semicolon, two when nothing or only a unit separates the boxes.
 
 ---
 

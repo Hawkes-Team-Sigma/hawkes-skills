@@ -720,13 +720,19 @@ QB shape: `Steps[0].AllAnswersAreLocked = true`, and `OrderLocked = true` on eac
 writer (v2.11.38+) turns into N FRAnswers x M TextBoxes with the lock set. Both
 RD1s already had that shape.
 
-#### 2. `&nbsp;&nbsp;` in the suffix, on every box but the last
+#### 2. A spacer in the suffix, on every box but the last
 
 > *"an empty space (&nbsp;) should be added in the suffix field to provide proper
 > spacing between the answer boxes."*
 
 The dump shows **two** `&nbsp;` and only on the FIRST of two boxes; the last box has
 no suffix.
+
+**Corrected 2026-10-06:** Elite's note says one `&nbsp;`, their 3.3 CQ1 uses
+`;&nbsp;`, and their 3.1 RD1 and 5.4 CQ2 use `&nbsp;&nbsp;` between bare boxes.
+All three agree under this rule: ONE `&nbsp;` after a comma or semicolon, TWO when
+nothing (or only a unit) separates the boxes. Older questions with a comma
+followed by two are fine and need no edit.
 
 #### 3. `ShowPreviousStepAnswer` where a part uses an earlier answer
 

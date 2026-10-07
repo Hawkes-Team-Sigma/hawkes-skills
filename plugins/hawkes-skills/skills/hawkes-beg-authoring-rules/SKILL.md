@@ -1686,8 +1686,9 @@ nine usually missing: `AnswersPerLine`, `FRAnswersPerLine`, `MCAnswersPerLine`,
 **Free Response Answers** panel after a **hard refresh** — reviewer item 13
 stands, and the writer/collector version floor in 4d still applies.
 - **Multiple answer boxes are spaced by the SUFFIX of the box before them** —
-  `"suffix": "&nbsp;&nbsp;"` on every box except the last, so they do not sit
-  flush. It is a per-`textBox` field, not step metadata.
+  on every box except the last, so they do not sit flush: `";&nbsp;"` or
+  `",&nbsp;"` (one space) after a comma or semicolon, `"&nbsp;&nbsp;"` (two)
+  when nothing or only a unit separates the boxes. It is a per-`textBox` field, not step metadata.
 - **`TextBoxSize` is sized to the expected answer on the SBS sub-step too**, not
   just the main step (`sbs.textBoxSize`, a sibling of `metadata`). Never `Auto`.
 - **A step's rounding is the step's own.** SBS sub-step `DecimalAccuracy` /
@@ -3709,13 +3710,14 @@ in MathML:         <mrow><mtext style="font-size: 0;">(blank)</mtext><mspace rol
 
 ### Not yet adopted — awaiting SME
 
-Three items from the 2026-08-12 SME review are **not** in force, because they are
+Two items from the 2026-08-12 SME review are **not** in force, because they are
 not on any wiki page or they conflict with an existing rule. Do not enforce them:
 
 - negative-value display ("plus sign and the absolute value")
 - suppressing an exponent or coefficient of 1 in display
-- the suffix spacer: our `&nbsp;&nbsp;` rule vs the wiki's single space with `%`
-  and `$` as exceptions
+
+A third, the suffix spacer, was settled on 2026-10-06: one `&nbsp;` after a
+comma or semicolon, two when nothing or only a unit separates the boxes.
 
 *(The fourth item — "maths in the SVG title/caption" — was **answered on
 2026-08-18** and is no longer open. See §7 and ACCESSIBILITY §0.)*
