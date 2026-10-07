@@ -7,7 +7,7 @@ description: "Trim a BEG4 learn-screen CYU or Interactive: remove extras, one to
 
 Students told us the CYUs and Interactives were confusing: instructions everywhere, several ways to move around, questions buried under scenarios, and wording that over-explained. This skill is the revision standard Hala set while fixing chapters 1 and 2. Apply it to every remaining widget in `BEG/BEG4/learn-screen/{Check_Your_Understanding,Interactives}/chNN/`.
 
-Use it with `hawkes-interactive-html`, which owns the file conventions: pure ASCII, scoped CSS, iframe resize, contrast, and the choice block.
+Use it with `hawkes-interactive-html`, which owns the design and file conventions (pure ASCII, scoped CSS, iframe resize, the choice block), and with `hawkes-widget-accessibility`, which owns every accessibility rule and check. Accessibility rules are never overruled by a design ruling.
 
 ## The first rule: trim, don't add
 
@@ -25,7 +25,8 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 2. **Open the widget first.** Take a screenshot and list every item below that it breaks, then fix those items. Don't ask Hala to choose from a menu of fixes before the audit.
 3. **Ask before rebuilding.** If the widget has to be redesigned rather than trimmed, say so in one line first.
    - **Interactives:** audit a whole chapter's Interactives first. List what you recommend for each one, and commit only after Hala approves ("all" means apply every recommendation).
-4. **Report in plain language.** Say what students will now see, in one or two short bullets per widget. Leave out file names, function names and internal terms.
+4. **Flag conflicts; don't guess.** If a draft or directive seems to break a rule here or in `hawkes-interactive-html`, name the rule and ask before changing it. Teammates sometimes break a rule on purpose (for example, parts that build on each other's numbers). The exception is a wrong method graded as correct: fix that, then report it.
+5. **Report in plain language.** Say what students will now see, in one or two short bullets per widget. Leave out file names, function names and internal terms.
 
 ## The standard (checklist)
 
@@ -55,11 +56,11 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 1. **Definitions box.** If the CYU states definitions or conditions, put them in a small labelled box, for example `Binomial Conditions` or `Discrete Distributions`. This is usually the only box a CYU needs.
 2. **No Instructions box and no added menu.** An instruction line under the question, such as "Round to two decimal places.", can stay.
 3. **Question first,** then the scenario.
-4. **Progress bar.** Display only, above the question. There are no arrows and no clickable segments.
-5. **One way forward.** `Next part`, `Next question` or `Next scenario` appears only after a correct answer, and `Start over` (new values) shows on the last part. Remove `New values`, `New question`, `Reset / try again` and the arrows.
+4. **Tabs.** Every multi-part CYU uses locked tabs (`Part a`, `Part b`, ...), with `Next part` kept alongside them. A single-part CYU has no tabs. Full rules, including linked parts, the completion note and the puppet for three or more tabs: **Multi-part CYUs** in hawkes-interactive-html.
+5. **Controls.** `Next part` appears only after a correct answer; `Reset` (new values for every part) shows on the last part. Drill-style CYUs keep `New values for Part x`; linked CYUs have no New values. Remove `Try this part again`, arrows and score counters.
 6. **Lock a part** once it is answered correctly.
 7. **Wrong answers** name the mistake or give the formula without the final value.
-   - **Typed answers get a `Show answer` button.** It appears after a wrong Check.
+   - **Typed answers get a `Show answer` button.** It appears after any wrong Check, not after a set number of tries (CYU 6.2a waited for three and was labelled "Show me the answer"; both are superseded).
    - Choosing it fills the boxes with the correct values, shows the worked solution under `<b>Answer.</b>`, locks the part, and reveals Next.
    - Never reveal the worked values automatically, for example on a second wrong try. The reference is CYU 5.1a, 5.2b and 5.4b.
    - Multiple-choice parts don't need the button, since students keep selecting until they find the answer.
@@ -82,9 +83,9 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 - **Correct answer.** Show feedback for the correct answer only.
   - Don't list what each wrong option would have meant.
   - Start with `<b>Correct.</b>` and follow with a one- or two-sentence reason.
-- **Wrong answer.** Start with `<b>Not quite.</b>` (or name the problem, for example "2 to 3 classes is too few.").
+- **Wrong answer.** Open with how close the student was: `<b>Almost there.</b>` (every step right, stopped short of the final answer), `<b>Close.</b>` (right method, one slip, such as reversing the subtraction in a z-score), or `<b>Not quite.</b>` (wrong approach, badly misapplied formula, or several errors). Naming the problem also works, for example "2 to 3 classes is too few." Full rule: **Question integrity**, rule 3, in hawkes-interactive-html.
   - Give the specific reason that choice fails.
-  - Don't reveal the answer. Let students try again.
+  - Don't reveal the answer. Let students try again. This includes the correct value and the step that is the task (for example, the correct table row).
 - **Exception: Hala asks for "why the others are wrong."** For close-option items, the correct feedback may end with a short `Why not the others:` list, one line per option. The reference is 2.1 Step 3, number of classes.
 - **Exception: a second answer that also works.** Don't mark it wrong.
   - Frame the question as which option is more direct or easier.
@@ -96,11 +97,11 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 
 - **Yes/No judgments.** Items like "Is the claim supported?" use two choices, Yes and No, with the explanation in the feedback.
   - Mix the answers. At least a third should be Yes.
-  - Word Cloud now has 6 claims, and 2 are supported.
+  - Mix the answers in every Yes/No set (Word Cloud Cautions, which used this, is being redesigned; see the note under Reference builds).
 - **Matching and drag-to-sort.** Replace them with a drop-down menu under the scenario, or a `Sample size` menu under each graph when graphs are matched. The graph reference is CYU 7.1b part d.
   - Show one question per page.
   - The chosen graph appears when it is selected.
-  - Flow: `Check`, then `Next question`, then `Start over`. The reference is Choosing a Qualitative Graph / Choosing a Quantitative Graph.
+  - Flow: `Check`, then `Next question`, then `Start over`. (Choosing a Qualitative / Quantitative Graph, which used this flow, is being redesigned; see the note under Reference builds.)
 - **Close options.** Keep options close enough that students must think.
   - Where the answer is a judgment rather than one exact number, use ranges, for example `2 to 3`, `5 to 7`, `10 to 12`, `20 to 25` classes, in ascending order.
   - Then tell students the exact value to carry forward.
@@ -138,6 +139,8 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 - **Axis labels never clip.** Measure the widest label with `ctx.measureText` and set the margin from it. On narrow plots, label every other tick so labels don't overlap. Check at phone width, about 380 px.
 
 ## Accessibility (keep while simplifying)
+
+These are reminders of the rules simplifying most often touches. The full, current rules are in `hawkes-widget-accessibility`; where the two differ, that skill wins.
 
 - **Focus after answering.** After an answer, focus moves to the feedback box (`tabindex="-1"`, then `.focus()`). Don't also write the feedback into a live region, or it is read twice.
 - **Radiogroups.** Use `role="radiogroup"` labelled by the prompt.
@@ -207,8 +210,6 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 | Start screen removed, scenario menu | Interactive 1.3 Anatomy of an Experiment |
 | Claim menu, rewritten balanced choices | Interactive 1.4 What Are They Measuring |
 | Sentence fill-ins, student computes width, range choices | Interactive 2.1 Building a Frequency Distribution |
-| Drag replaced by graph menu, one question per page | Interactive 2.2 / 2.3 Choosing a Graph |
-| Yes/No claims, feedback explains | Interactive 2.2 Word Cloud Cautions |
 | Observe-steps Instructions | Interactive 2.3 Doubling Scale (Wealth and Health) |
 | Item menu instead of stepping, "select" wording, score removed | Interactive 2.4 Spot the Misleading Graph |
 | CYU trimmed: Next part only, question first, formula-first wrong feedback | CYU 5.1a, 5.2b, 5.4b |
@@ -216,12 +217,16 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 | CYU conditions box, Next scenario over a fixed mixed order, no Instructions | CYU 5.2a, 5.3a, 5.4a, 5.4d |
 | Show answer button for typed answers | CYU 5.1a, 5.2b, 5.4b |
 | Graph matching with a menu under each graph | CYU 7.1b |
+| Tabs, New values for one part, puppet goal with a two-state picture (see Multi-part CYUs in hawkes-interactive-html for where the rules now differ) | CYU 6.5a |
+| Balanced answer position, no part giving away another, wrong methods never graded right, MathML builder, lining digits, figure descriptions (copy these patterns only; see Question integrity in hawkes-interactive-html) | CYU 6.2b |
 | Few buttons, counters in words, book E(X) formula, measured axis margin | Interactive 5.1 Three Coin Game |
 | Stepped explorer: one-line steps, Next step at bottom, Start over on last step | Interactive 5.2 Binomial / 5.3 Poisson Explorer |
 | Guided steps with Back and Clear removed, reveals trimmed to book rule | Interactive 7.1 Sampling Distribution of Means / Central Limit Theorem |
 | One scale only, jargon replaced, renamed (Finder updated) | Interactive 7.3 Sampling Distribution of Proportions |
 
 Open one of these before rebuilding a similar widget, and match it.
+
+**Not references (being redesigned, Oct 2026):** Interactive 2.2 / 2.3 Choosing a Graph and Interactive 2.2 Word Cloud Cautions. They ask checked questions with nothing to explore, which makes them CYUs in an Interactive's place (see **Widget types and figures** in hawkes-interactive-html). They will be rebuilt as Interactives in a more exploratory direction; do not copy them until then.
 
 ## Edit, test, commit
 

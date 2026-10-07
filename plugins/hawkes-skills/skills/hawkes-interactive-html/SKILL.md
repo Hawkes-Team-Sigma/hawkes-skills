@@ -1,11 +1,19 @@
 ---
 name: hawkes-interactive-html
-description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent. Also covers the choice-block CSS every CYU shares (2-column grid, no flex growth, never centred) and the frame and sizing rules for Interactives and Check Your Understanding widgets — trigger on "how wide is the widget", "max-width", "744", "712", "frame size", "widget height", "min-height vs height", "it looks squished", "the font is too small", "taller images", "bigger font", "GT Dimensions control", "the embed crops it", "renders on a phone", "iPhone Pro Max", "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar", "collapse breakpoint". Also owns the title bar every CYU and Interactive opens with (style C: a white badge with the family icon, the label Check Your Understanding or Explore the Concept, and the widget title under it, matching the print margin note); trigger on "title bar", "header bar", "the bar at the top", "badge", "check mark icon", "pointer icon", "Explore the Concept", "margin note icon".
+description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent. Always use it together with hawkes-widget-accessibility, which holds the accessibility rules every build must follow. Also covers the choice-block CSS every CYU shares (2-column grid, no flex growth, never centred) and the frame and sizing rules for Interactives and Check Your Understanding widgets — trigger on "how wide is the widget", "max-width", "744", "712", "frame size", "widget height", "min-height vs height", "it looks squished", "the font is too small", "taller images", "bigger font", "GT Dimensions control", "the embed crops it", "renders on a phone", "iPhone Pro Max", "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar", "collapse breakpoint". Also owns the title bar every CYU and Interactive opens with (style C: a white badge with the family icon, the label Check Your Understanding or Explore the Concept, and the widget title under it, matching the print margin note); trigger on "title bar", "header bar", "the bar at the top", "badge", "check mark icon", "pointer icon", "Explore the Concept", "margin note icon".
 ---
 
 # Hawkes Interactive HTML + QR
 
 Produce a Hawkes Stats "Learn Screen" interactive as a **single self-contained HTML file**, named to convention, plus a **print-ready QR code** pointing to where it will be hosted, plus the **embed snippet** for the GT CMS. These conventions were hard-won; follow them exactly to avoid the failure modes called out below.
+
+## When a draft or directive conflicts with a rule
+
+The rules in this skill (and in `beg4-widget-simplify`) are defaults. Hala or a teammate may break one on purpose, and that will usually be stated in the directive or clear from the teammate's first draft. So when a draft or directive appears to break a rule and the intent is not clear, point to the specific rule and ask before changing anything. Do not silently "fix" it, and do not silently let it through. Rules marked **no exceptions** are the one case to fix first and then report.
+
+**Every build also applies `hawkes-widget-accessibility`.** That skill holds the numbered accessibility rules; "Accessibility rule N" in this skill means rule N there; "**Question integrity**, rule N" means a rule in this skill. Design and build rules live here; how a widget is announced, focused and navigated lives there.
+
+**Accessibility rules are never overruled.** They come from real testing with screen-reader users. When a design ruling meets an accessibility rule, the accessibility rule stands and the design ruling is adjusted to fit it.
 
 ## Deliverables (per interactive)
 
@@ -58,14 +66,15 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 
 - **Card / header:** royal-blue card (`#125A9B` border + header bar) — the Check Your Understanding family colour; the header is the style C title bar: check badge, the label `Check Your Understanding`, and the CYU's title under it, never the example number. See **Title bar (style C)**. Completed-segment bars use the light tint `#8FB4D4`.
 - **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
-- **Structure:** a short `.context` line stating the distribution, a multi-part navigator (`Question 1 / 2 / 3` with prev/next arrows + segment bars), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
-- **No bell curve / figure.** A CYU is text + choices only — do NOT include a bell-curve SVG or any figure. (Dropping it keeps the widget inside the frame and focuses the question on the computation.)
+- **Structure:** a short `.context` line stating the distribution, locked tabs for a multi-part CYU (see **Multi-part CYUs** below), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
+- **Figures:** only when the figure does one of the three jobs in **Figures by widget type** below; otherwise a CYU is text and choices.
 - **Size:** `max-width:740px` — the standard width every learn-screen widget targets — and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. Never a fixed `height`, and nothing a student reads below **14px** (see the Type row under **Embed frame**).
-- **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.) and shows the correct step.
+- **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.). It names the mistake and stops: it never states the correct value (see **Question integrity**, rule 3).
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
+- **Standard Normal Table and Technology Instructions buttons:** which one a CYU carries follows the method the book section teaches; see **Technology Instructions button** below.
 - **Technology Instructions button (whenever the CYU uses a calculator function):** add the Function Finder popup — a `Technology Instructions` button in the header that opens the hosted Function Finder filtered to the exact function the CYU practices. Include it for any CYU whose answer comes from a tool function (normal area, inverse normal, binomial / Poisson / hypergeometric probability, 1-Var stats, etc.); OMIT it for concept-only CYUs with no computation ("normal / Poisson / hypergeometric or not?", identify-the-distribution, pure z-score conversion). See **Technology Instructions button (Function Finder popup)** below.
 
-**ITERATION IS MANDATORY — never hardcode the numbers.** A CYU must regenerate fresh values (mean, standard deviation, x-values, etc.) on every page load, and expose a **"New values"** control that rebuilds them on demand. The prompts, all four choices, the per-distractor error explanations, the worked solution, and the figure must ALL be derived from the generated values — nothing static. Generate so answers stay clean (e.g. pick σ and integer deviations that yield a ≤ 2-decimal z), keep the four displayed choices distinct, and shuffle their order. Verify with a many-iteration loop that the displayed answer always equals the recomputed value and every part always has four distinct options. For values sampled from N(μ,σ) for a **non-negative** quantity, also keep **σ ≤ μ/3** so the curve never crosses 0 — after choosing μ and σ, resample when `sigma * 3 > mu` (e.g. `if (sigma * 3 > mu) return genVals();`). This is exempt for pure standard-normal (z) drills and quantities that can legitimately be negative (returns, temperature changes, z-scores).
+**ITERATION IS MANDATORY — never hardcode the numbers.** A CYU must regenerate fresh values (mean, standard deviation, x-values, etc.) on every page load, and, in a drill-style CYU, expose a **"New values"** control that rebuilds the current part on demand (a linked CYU has none; Reset rebuilds everything -- see **Multi-part CYUs**). The prompts, all four choices, the per-distractor error explanations, the worked solution, and the figure must ALL be derived from the generated values — nothing static. Generate so answers stay clean (e.g. pick σ and integer deviations that yield a ≤ 2-decimal z), keep the four displayed choices distinct, and balance where the correct answer falls among them (see **Question integrity**, rules 1 and 2). Verify with a many-iteration loop that the displayed answer always equals the recomputed value and every part always has four distinct options. For values sampled from N(μ,σ) for a **non-negative** quantity, also keep **σ ≤ μ/3** so the curve never crosses 0 — after choosing μ and σ, resample when `sigma * 3 > mu` (e.g. `if (sigma * 3 > mu) return genVals();`). This is exempt for pure standard-normal (z) drills and quantities that can legitimately be negative (returns, temperature changes, z-scores).
 
 ### Choice block — the house CSS, copied verbatim (BINDING)
 
@@ -106,6 +115,252 @@ reads as a different component.
 growth, and every attempt to fix the resulting tall tiles by centring or capping the block
 made it look more wrong, not less. Both are back on the house rule.*
 
+## Question integrity in generated CYUs (BINDING, Oct 2026)
+
+Reference build: `CYU_6.2b_Standard_Normal_Area.html` (ch06). A CYU that draws random values can quietly become guessable, or grade a wrong method as right, and nothing on screen shows it. These seven rules prevent that. The reference build's own comments explain each decision; open it before building or rebuilding a similar widget.
+
+The goal behind all seven: a poorly designed question, or an unlucky random draw, must never let a student build a misconception or be told a wrong method is correct.
+
+### 1. The correct answer's position is balanced
+
+Sort the four choices from smallest to largest. The correct answer must be about equally likely to be 1st, 2nd, 3rd or 4th. Shuffling the display order is not enough: a student who compares the values still sees the pattern.
+
+*What this prevents:* an earlier 6.2b drew distractors blindly. Over 6000 builds the answer was never the smallest or the largest value (positions 0/42/58/0 %), so a student could discard the two outer choices and guess between the middle two without reading the question.
+
+How:
+- Choose the position first, at random among the positions the distractor pool can actually fill, then take (position - 1) distractors from below the answer and (4 - position) from above. Copy `pack()` from the reference build.
+- Every distractor is still a real misconception. The pool needs enough of them to fill either side: aim for five or six candidates per part, not three. If a pool cannot reach a position, add another real misconception (one already used in a sibling part is fine). Never invent a value to fill a gap.
+- A "slip" distractor (the neighbouring table row, an off-by-one count) slips in a random direction, never always away from zero, or it sits on the same side of the answer every time.
+
+Verify: the team's audit checks the split across thousands of builds (contract check S4) and expects it to be even. **Never invent a distractor that isn't a real misconception just to even the split.** When a part's real misconceptions genuinely cannot fill every position evenly, record a waiver in the widget's test file saying why. A position at or near 0 % is a defect, not a waiver.
+
+### 2. One part never gives away another, and a wrong method is never graded right
+
+**(a) Related values across parts -- default on, exceptions allowed.** Random values must not make one part's answer follow from another's: the same z in a "left of" part and a "right of" part, or the same pair in a "between" part and a "two tails" part, turns the second answer into 1 minus the first. Guard with a redraw loop that takes the sibling part's values as input, so the guard also holds when one part is regenerated on its own.
+- *Exception:* parts that are meant to build on each other ("use your answer from part a"). This will be stated in the directive or clear from the teammate's draft.
+- If a draft looks like it breaks this rule and the intent is not clear, flag it and ask before changing it.
+
+**(b) A wrong method is never graded correct -- no exceptions.** Each distractor stands for a mistake. If a mistake happens to produce the correct value, a student who made it is told "Correct" and the misconception is reinforced.
+- Compare values **as displayed** (rounded to the shown decimals, as strings), and drop any distractor that matches the answer (contract checks S10 and P3).
+- When a misconception only exists in some cases, generate it only in those cases, and check its feedback is true in every case where it appears. In 6.2b, "you doubled the right tail" is the right method when the two bounds are symmetric, so that distractor is offered only when they are not.
+- If you find this defect in an existing widget, fix it and tell Hala; it does not need a ruling first.
+
+### 3. Wrong-answer feedback names the mistake and stops
+
+- **Correct:** `<b>Correct.</b>`, a one-sentence reason, then the worked solution in MathML (Question integrity rule 4).
+- **Wrong:** an opening word that says how close the student was, then what that number actually is ("That is the area to the right of z."). Giving the formula without its final value is also allowed (beg4-widget-simplify, A-CYU 7).
+  - `<b>Almost there.</b>` The student took every step correctly but stopped short of the final answer (no mistake, just not finished).
+  - `<b>Close.</b>` The student was on the right track and made one slip in the right method, for example reversing the subtraction in the z-score numerator and getting the opposite sign.
+  - `<b>Not quite.</b>` Everything else: a wrong approach, a badly misapplied formula, or an answer that comes from several errors or a misconception.
+  - All three are still marked wrong (red feedback, accessibility rules unchanged); only the opening word differs. None of them may reveal the correct value. The purpose is that wrong-answer feedback tells the student how near they were, rather than every message opening the same way.
+- **Never** state the correct value, and never give away the step that IS the task (for a table lookup, the correct row).
+- This covers every feedback string, including fallback text for filler distractors (contract check S8).
+
+*What this prevents:* old 6.2b feedback ended "... = 0.0082". A student guessed, read the answer in the feedback, and picked it on the next click without doing any work.
+
+### 4. Math is built once, with the MathML builder
+
+Math generated at runtime is built with the `M` builder (source `stat-tools/automation/assets/mml_builder.js`, pasted between the `@mml-builder` markers; refresh it with `cyu_interactive_mathml.py`, never hand-edit it). Each expression is written once as a list of tokens, and the builder produces both the visible MathML (`aria-hidden`) and the sr-only spoken twin from that list, so what a sighted student sees and what a screen reader says can never drift apart.
+
+```js
+// P(z < 0.75) = 0.7734
+M.eq(M.mi("P"), M.par(M.mi("z"), M.op("<"), M.num("0.75")), M.op("="), M.num("0.7734"))
+```
+
+- Spoken wording comes from the house symbol table: "divided by" (never "slash"), "times", parentheses voiced, "x bar".
+- **Use only the book's notation.** A normal probability is `P(z < a)`. Never `Φ` -- the book never defines it, so a student would meet an unexplained symbol.
+
+### 5. Digits that read as digits (Georgia)
+
+Georgia draws "old-style" numbers: its 0 is a small oval that reads as a lowercase "o" ("a mean of o"). Georgia has no other digit style to switch to, so every widget whose text uses Georgia borrows the digits only from a Times-family face. Letters stay in Georgia, and no markup changes are needed: every digit picks it up, including numbers generated at runtime. MathML is unaffected (it uses its own math font).
+
+```css
+@font-face {
+  font-family: "HwLiningDigits";
+  src: local("Times New Roman"), local("Times"), local("Liberation Serif"), local("Tinos");
+  unicode-range: U+0030-0039;
+  size-adjust: 106%;
+}
+#hw-cyu { font-family: "HwLiningDigits", Georgia, "Times New Roman", serif; }
+```
+
+SVG text in a figure uses `font-family="HwLiningDigits, Georgia, serif"`.
+
+### 6. A figure's description states the question, never the answer
+
+- The SVG is `aria-hidden="true"`, with an sr-only text description right after it (canvas figures follow accessibility rule 3 instead).
+- The description says what is drawn -- the curve, its mean and standard deviation, the shaded region and its bounds -- using the same number format as the page.
+- It never includes the value the student is asked to find.
+- Build it with a function from the same data that draws the figure (`figDesc(fig)` in the reference), so the description cannot drift from the picture.
+
+### 7. Where generated values come from
+
+Follow the book where the section's exercises give guidance on ranges. Otherwise use judgment, within limits that keep every build sensible:
+- values stay within the table;
+- answers are never trivially 0 or 1;
+- paired values are far enough apart to read as different;
+- a standard deviation is at most a third of the mean, for quantities that can't go negative (see **ITERATION IS MANDATORY** above);
+- the words of the question always hold (accessibility rule 35).
+
+When a range or an edge case isn't clear, ask.
+
+*Example (6.2b):* z-values between 0.30 and 2.50 from 0, and paired cutoffs at least 0.40 apart.
+
+## Test hook and audit (BINDING, Oct 2026)
+
+Source: the team's widget invariant contract (`CONTRACT.md`). The test tools themselves are build tools and live outside the published widgets; what follows is what the WIDGET must include and satisfy.
+
+The principle behind it: **a widget is not correct because its code looks correct. It is correct because it was measured** across thousands of builds. Bugs that are wrong in a third of builds are invisible to anyone who tries the widget a few times.
+
+### The hook: every widget that generates values
+
+Every CYU or Interactive that generates values ends its script with a test hook named `__hwTest` (older CYUs use `__cyuTest`; both are accepted). A widget with fixed content and no generator has none.
+
+```js
+window.__hwTest = {
+  build: build,                 // regenerate one fresh iteration
+  get:   function () {          // the model AFTER build(), never the DOM
+    return { S: S, D: D, parts: parts, N: N };
+  },
+  meta:  { id: "CYU_2.1a", kind: "cyu", retries: lastRetryCount }
+};
+```
+
+- `get()` returns the data the grader uses, never text scraped from the page.
+- Each choice set is an array of objects with a boolean `correct`; add `caption` wherever a choice shows explanatory text.
+- Typed-answer parts carry `answer` and `tol`.
+- The hook adds nothing visible and changes no behaviour. It is the last statement in the script, after `build()` and `render()`.
+- `meta.retries` reports how many times the generator's rejection loop ran.
+- Optional: `probe(v)`, which types a value into the real grader and returns the feedback, so the audit can confirm every distractor's own explanation is reachable.
+
+### What must hold in every build
+
+The team's audit checks these across thousands of builds (contract check numbers in brackets):
+
+- Exactly one correct option per choice set [S1]; every displayed option distinct [S2]; no distractor within the grading tolerance of the answer [S3].
+- The answer's position is even across builds [S4] (**Question integrity**, rule 1).
+- No student-facing text contains `NaN`, `undefined`, `null`, `Infinity`, `-0`, an empty value or a doubled space [S5]; plural words agree with their counts [S6] (accessibility rule 26).
+- Generator retry loops always end within budget, and `build()` never fails [S7].
+- Filtering distractors always leaves enough real ones, each still carrying its own explanation [S8]; typing a distractor's value shows that distractor's explanation [S9].
+- The correct answer never equals a named misconception [S10], and every distractor is wrong for the reason its feedback gives, in every build [P3] (**Question integrity**, rule 2b).
+- A caption that explains why an option might be chosen is either always right or always wrong, never sometimes [P1]; a caption that names an operation ("rounded up", "the complement") is literally true in every build [P2].
+- Every step offers at least one option that is graded correct [P4]; an option the widget's own text endorses is never graded wrong [P5]; the content drawn at the answer's position comes from the same source as its correctness flag [P6].
+
+**The gate:** no widget ships until the team's audit reports zero failures. A deliberate exception gets a written waiver in the widget's test file saying why; nothing passes silently.
+
+### The copy review (a person, not a tool)
+
+No automated check can tell whether feedback teaches the right thing. Whenever a widget's wording changes, list its distinct messages (the generated numbers stripped out; usually a page of text, not thousands of builds) and read them for:
+
+1. **Does the feedback use the method the item is teaching?** A correct explanation that solves the problem another valid way undercuts the item (CYU 2.2b once explained a stacked-bar total by adding, in a question about reading the bar height).
+2. Does the correct answer's feedback explain why, not only restate what?
+3. Does each distractor's message name the specific error that produces that value?
+4. Is anything asserted about the scenario that isn't true of every scenario it appears in?
+5. Read the prompt and the feedback together: some defects are invisible in either alone.
+
+
+## Multi-part CYUs: tabs, controls, completion and the puppet (BINDING, Oct 2026)
+
+Reference builds: `CYU_6.5a_Continuity_Correction.html` (drill style, two-state puppet) and `CYU_6.2b_Standard_Normal_Area.html` (drill style, puppet that shows progress part by part). Copy their structure, but follow this section where they differ from it: both were built before these rulings.
+
+There are two kinds of multi-part CYU:
+
+- **Drill style (unlinked).** Each part asks the same skill in a different form, and no part needs another part's answer. Examples: area to the left, right, between and in the tails (6.2b); fewer than, at most, exactly and at least for binomial or Poisson probabilities.
+- **Linked.** A later part needs an earlier part's answer on purpose. Example: CYU 6.2a, where part a converts x to z and part b asks what that z means. This will be stated in the directive or clear from the draft; if it is not, ask.
+
+### Tabs: every multi-part CYU
+
+- Every CYU with two or more parts uses tabs labelled `Part a`, `Part b`, and so on. A single-part CYU has no tabs.
+- A tab is locked until the student reaches it: the part before it was answered correctly, or (for a typed answer) opened with Show answer. Once open it stays open, and every tab is open once the student reaches the last part. A tab's name is what it shows plus its state: "Part c", "Part c, answered correctly", "Part c, locked" (accessibility rule 30). Arrow keys follow accessibility rule 29.
+- An answered tab shows a check. A part opened with Show answer unlocks the next tab but gets no check, because the student did not solve it.
+- Going back to a part shows it as answered, with its feedback.
+- `Next part` stays alongside the tabs. Tabs plus Next is a deliberate exception to "one toggle per function": the tabs are for going back to practise, Next is the path forward.
+
+*Why tabs everywhere:* students meet the same structure in every CYU. Linked CYUs used to skip tabs so part a's answer stayed on screen for part b; the carry-forward line below does that job inside a tab.
+
+### Setup line
+
+What every part uses (the distribution, its values, and a short scenario if the Example has one) goes once, in a `.context` line above the tabs. Within each part, the question comes first, then anything specific to that part.
+- Setup only: no question, and no hint about how to answer.
+- It may state facts the CYU isn't practising (6.5a states that the normal-approximation conditions are met, because it practises the continuity correction, not checking conditions). It never states something a part asks for.
+- One to three sentences.
+- A single-part CYU keeps question first, then scenario (beg4-widget-simplify, A-CYU 3).
+- A real-world scenario appears only when the Example itself uses one.
+- When New values or Reset changes its numbers, the change is announced (accessibility rule 5).
+
+### Order of parts
+
+Put the general method before any shortcut. When one part has a shortcut that only works in a special case (doubling a tail when the bounds are symmetric, a complement, a known value), place the general case first and the special case after it, so the shortcut is something students discover rather than a habit they apply where it fails. In 6.2b, part d (two tails, unequal cutoffs: find each tail and add) comes before part e (equal cutoffs: one tail, doubled). The same applies to binomial and Poisson parts where a complement is the shortcut.
+
+### Linked parts
+
+- The later part shows the earlier answer in one line above its question, for example `From part a: z = −1.50` (built with the `M` builder; a true minus sign, accessibility rule 37). Because a part stays locked until the one before it is answered, the value shown is always correct.
+- No `New values` button: new numbers in one part would no longer match the value carried into the next. `Reset` rebuilds the whole chain.
+
+### Controls
+
+| Control | Drill style | Linked |
+|---|---|---|
+| `New values for Part x` | Yes. Changes only the part on screen, so a student can keep practising one skill. | None |
+| `Try this part again` (multiple choice) | Removed: students keep selecting until they are right, so it only cleared the red mark. | Removed |
+| `Next part` | After a correct answer, on every part but the last | Same |
+| `Reset` (formerly `Start over`) | On the last part, in place of Next part. New values for every part, back to part a, later tabs locked again. | Same |
+
+### Completion note
+
+The first time every part is answered, a plain line appears directly below the last part's feedback (outside the feedback box) and stays on the last tab:
+
+- Drill style: **"Select any tab to practice that part again, or select Reset to start over with new values."**
+- Linked: **"Select any tab to review a part, or select Reset to start over with new values."**
+
+Screen readers: focus lands on the feedback as usual, and the status message then says, once: "All N parts answered." + the puppet's finishing caption (if there is a puppet) + the completion note. If a solved part is cleared (New values), the announcement can fire again when everything is answered again.
+
+### The puppet goal (three or more tabs)
+
+Every CYU with three or more tabs, drill style or linked, has the puppet. CYUs with fewer tabs do not.
+
+- **Always the same slate-grey puppet** (body `#6b7d8c`, dark `#44525e`). It is grey on purpose: coloured versions of the puppet appear in Interactives where each colour stands for something (mean, median, ...). In a CYU it is only there to motivate, so it is never coloured. Copy `mascot()` from 6.5a.
+- **The puppet needs something, and finishing the CYU gives it.** Each CYU picks its own need: a drink, a treat, a snack, freedom from a cage.
+- **Placement:** the right end of the tab row, a drawing about 90 x 62, the caption to its left. On narrow frames both drop onto their own line under the tabs; set that breakpoint by measuring with every tab showing its check.
+- **Picture:** either two states (waiting, then has it, as in 6.5a) or progress part by part (one padlock per part, as in 6.2b), whichever suits the scenario. No animation.
+- **Caption:** real text, 14px, and it names the puppet and what it gets, so a screen-reader student gets the same story a sighted student sees:
+  - Start: "Answer all five parts to give the puppet an ice cream cone."
+  - Partway: "4 to go!", "3 to go!", ...
+  - End: "Delicious! The puppet has its ice cream." with **"Great job." always on its own line underneath**. Build the end caption as two block-level spans rather than one string, so "Great job." never wraps onto the line above it. The end caption is bold, `#15622f`.
+  - The number word comes from the part count, never typed in (6.2b shipped "All four parts" on a five-part CYU).
+  - If the 14px caption runs taller than the picture beside the tabs, widen the caption box; never shrink the text. Check at 740px and about 380px.
+- **Screen readers:** the picture is `aria-hidden`: the tabs already say which parts are answered and the caption says how many are left, so a description would repeat them and interrupt feedback each time it changed. The caption changing is not announced on its own. The count is spoken once per part, inside the unlock message ("Part c is now unlocked. 3 to go.", accessibility rule 33), and finishing is announced once, with the completion note.
+
+## Widget types and figures (BINDING, Oct 2026)
+
+### Which kind of widget is it?
+
+Explore the Concept widgets (Interactives) come in two kinds. Sort any widget, new or existing, with this test:
+
+| The widget has... | It is... |
+|---|---|
+| No checked questions: the student changes values and watches what happens | an **explorer** (6.1 Comparing Means and Standard Deviations, 6.2 Normal Area, 6.4 Inverse Normal) |
+| Checked questions on the way to an open-ended finish, which hands the controls over for free exploration | a **guided discovery** (6.5 Normal Approximation to the Binomial, 6.5 Simulating a Binomial) |
+| Checked questions and nothing to explore | not an Interactive: it should be a **CYU** |
+
+- **Explorer.** One screen: a one-line prompt, the controls (boxes, sliders, region buttons), the figure and a result line. Nothing to get right or wrong, no steps, no Instructions box.
+- **Guided discovery.** Numbered steps ask questions that are checked, beside a shared dashboard (the figure and its numbers) that every step refers to. Finished steps stay on screen, so the pattern builds up. A closing line states what was found, and the controls are handed over, so a guided discovery ends as an explorer.
+
+If a draft fits neither kind, say so and ask before building.
+
+### Figures by widget type
+
+- **CYU.** A figure may do one of three jobs: (1) show the question, never the answer; (2) be the answer choices; (3) appear with the feedback, to explain the answer.
+  - Leave it out when the question doesn't need it.
+  - Leave it out when picturing the question is part of the skill being practised (for example, working out that "greater than 1.2" means the area to the right).
+  - When it isn't clear whether a figure belongs, or which job it would do, ask before building it.
+- **Explorer.** The figure is the subject. It is always on screen and redraws as the controls change. Its description states the current state, including the result (nothing is being assessed, so there is no answer to give away).
+- **Guided discovery.** One figure is the dashboard for every step.
+  - When a step asks for a value students must work out themselves, nothing on screen shows that value until they answer.
+  - When a step asks them to read a value off the dashboard, the dashboard may show it: the point is the comparison (6.5 Normal Approximation asks for the error at three settings so students see it shrink).
+
+Every figure, in every type, follows `hawkes-widget-accessibility`: a description that matches the picture, hidden and rebuilt whenever the figure changes (accessibility rule 3), and, in an explorer, one short line announced after each change (accessibility rule 47). In a CYU it also follows **Question integrity**, rule 6.
+
 ## Technology Instructions button (Function Finder popup)
 
 CYU and worked-example widgets whose answer comes from a **calculator function** carry a
@@ -117,6 +372,14 @@ leaving the question.
 **Include it** whenever the answer is produced by a tool function. **Omit it** for concept-only
 checks with no computation (e.g. "is this normal / Poisson / hypergeometric or not?",
 identify-the-distribution, or a pure z-score formula conversion) — there is no function to show.
+
+**Table, Technology Instructions, or both (decided Oct 2026).** Follow the method the book section teaches:
+- The section teaches a table lookup → the table button only (`Standard Normal Table`; CYU 6.2b is the reference).
+- It teaches a calculator or software function → `Technology Instructions` only (CYU 6.5a).
+- It teaches both → both buttons, stacked on the right of the title bar with the table on top (see **Title bar (style C)**).
+- No computation → neither (CYU 6.2a).
+
+The table pop-up's name and keyboard behaviour are accessibility rules 34 and 36. Either button may pulse to draw the eye, but the pulse runs twice and stops (accessibility rule 48).
 
 **How to add:** paste `assets/tech_instructions_button.html` just before `</body>` and set the one
 `QUERY` variable near the top of its script. Everything else — button, modal, scoped styles,
@@ -131,6 +394,8 @@ constraint above.
 - One function → `QUERY = "op=<slug>"` (the finder hides its search bar and shows just that card).
 - A whole distribution → `QUERY = "topic=<Topic>"` (shows every tool in that family — use when the
   widget mixes P(X = x), P(X &le; x), tables, etc.).
+- A whole section → `QUERY = "section=<x.y>"` (shows every tool for that book section — use when the
+  widget covers several different functions from one section; CYU 6.5a uses `section=6.5`).
 
 Common mappings (BEG ch. 5–6):
 
@@ -145,7 +410,7 @@ Common mappings (BEG ch. 5–6):
 
 Slugs are `slugOf(function name)` (lowercase, non-alphanumeric → `-`); when two functions share a
 slug the finder appends `-2` (e.g. binomial P(X &le; x) = `binomial-probability-p-x-x-2`). Prefer a
-single-function `op=` unless the widget genuinely spans a whole family. The finder's host is the same
+single-function `op=` unless the widget genuinely spans a whole family (`topic=`) or several functions from one section (`section=`). The finder's host is the same
 canonical Azure host as the **Hosting** section — the partial keeps it in ONE constant, and the popup
 URL appends `&compact=1` (compact embed mode). Change the host in one place on migration, exactly like
 the QR base.
@@ -171,17 +436,17 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 
 **Math**
 - Symbols in PROSE → native MathML, no MathJax dependency: `<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>&#956;</mi></math>`. Renders in all current browsers; degrades to showing the glyph as text otherwise.
+- Math generated at RUNTIME (anything built from random values) → the `M` builder; see **Question integrity**, rule 4.
 - Symbols painted on a `<canvas>` (axis labels, μ−σ markers) → **cannot** be MathML; draw them as `\uXXXX` glyph strings. They are part of the figure, like labels baked into an image.
 
 **Fonts** — web-safe / system only, no external font downloads:
-- Serif (body, prompt, figure labels): `Georgia, "Times New Roman", serif`.
+- Serif (body, prompt, figure labels): `"HwLiningDigits", Georgia, "Times New Roman", serif`, with the digits-only `@font-face` in **Question integrity**, rule 5.
 - Sans (UI, controls, title): `system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`.
 - If the platform standardizes on a specific face, set the widget text to match it or to `font-family: inherit` for embedded use (but keep an explicit stack for the standalone QR page).
 
 **Styling & responsiveness**
 - These self-contained files are exempt from the "no inline styles" Best-Practices rule (the Word doc governs them), so a scoped internal `<style>` is fine. Scope ALL CSS under a unique wrapper id (e.g. `#hw-explore`) so it can't collide with the host page.
-- **Colour contrast is a build rule, not a review note.** Text (including captions, hints, instruction lines and `::placeholder`) needs **4.5:1** against the surface it actually sits on; icons, chart axes, meaningful strokes and control borders need **3:1**. Disabled controls and `aria-hidden` decoration are exempt — do not darken them. Full rule + the retired-grey table: `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` §7.
-- **Never use these greys** — they are retired and each one shipped a real failure: `#8a96a3` (3.01:1), `#7a7f84` (4.04), `#9aa0a6` (2.64), `#b0a898` (2.36), `#6a6f76` (4.43), `#777` (4.48). Approved replacements in order: `#6d7681`, `#70757a`, `#71757a`, `#7a7469`, `#676c73`, `#757575`.
+- **Colour contrast** (4.5:1 for text, 3:1 for icons, axes and control borders, and the retired greys): see **Contrast** in `hawkes-widget-accessibility`.
 - Fluid widths (max-width container, `margin:0 auto`), a mobile breakpoint, and any `<canvas>` must redraw to its container width (read `clientWidth`, handle `resize`, scale by `devicePixelRatio` for crispness). Keep a fixed y-scale on data plots so heights stay comparable as sliders move.
 
 **iframe auto-resize** (already in the skeleton): the widget posts its content height to the parent so an embedding iframe can size itself. Guard with `if (window.parent === window) return;` so it's a no-op when opened standalone.
@@ -189,24 +454,7 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 **Verify before delivering**
 - `grep -nP '[^\x00-\x7F]' file.html` → clean (no output).
 - Extract the inline script and `node --check` it → no syntax errors.
-- `python scripts/check_contrast.py file.html` → `all clear`.
-- `grep -n "aria-label" file.html` → only interactive controls. Any hit on a `<math>`, `<span>`, `<code>`, `<canvas>` or `<svg>` is a sec 0 violation.
-- `grep -n "sr-only" file.html` → the CSS rule is present, not just the spans.
-- **Gate on the audit.** `python tools/a11y/audit_a11y.py <file-or-dir>` exits 1
-  on any ERR, so it can fail a build. It is the ONE audit in the repo -- do not
-  add a second one beside it. Chapters 2-6 are at 0 ERR as of 2026-08-27; keep
-  them there.
-- **Then the four jsdom suites** in `tools/a11y/`: `ti_keyboard_test.js` (dialog
-  focus and containment), `cyu_keyboard_test.js` (arrows move, Enter commits),
-  `newvals_announce_test.js` (the regenerate control announces),
-  `canvas_runtime_test.js` (figures named in the rendered DOM). Each was written
-  against a real defect and fails on the pre-fix files, so a pass means
-  something. Run one against a known-bad file before trusting a green result.
-- **Check the RENDERED DOM, not the source, for anything a script sets up.** Two
-  findings in Aug 2026 were phantom: canvases that look unnamed in the HTML are
-  converted on `DOMContentLoaded`, and a figure's `<title>` is built in JS. Both
-  were "fixed" before anyone loaded the page.
-- Extract the script and `node --check` it after any a11y edit — the canvas rewiring is the step most likely to break syntax. It flags any pair under its floor, any retired grey, and warns when a colour passes on white but would fail on the page bg `#eef0ea`. It cannot judge text sitting on a screenshot or tell decorative from meaningful, so eyeball the built widget too.
+- Then run every check under **Verify before delivering** in `hawkes-widget-accessibility`: contrast, the audit, and the behaviour suites.
 
 ## Embed frame — NOT a hard constraint any more (corrected Aug 2026)
 
@@ -267,42 +515,6 @@ Two things learned doing it:
   ratios changes, but a colour that was only ever used at 12px in a corner is
   suddenly body text, and it is worth confirming which surface it lands on.
 
-### Focus must land on what was just revealed (BEG4 testing, systematic 17)
-
-Three findings in the BEG4 accessibility spreadsheet are the same defect wearing
-different clothes, and all three are about a widget revealing content without
-sending focus to it:
-
-- **Systematic 17.** "After selecting the first radio-button option, feedback is
-  displayed, but focus does not move directly to the feedback. Users have to
-  navigate through the remaining radio-button options before reaching the
-  feedback."
-- **3.1 Learn 14 / 3.3 Learn 9.** A revealed "Next Step" button that cannot be
-  reached directly with Tab; selecting a step "jumps straight to the math
-  instead of reading content in order".
-- **"Another Example" does not behave as expected.** A button named for an
-  action has to perform it.
-
-So, for any widget that reveals content in response to an answer or a step:
-
-| Event | Focus goes to |
-|---|---|
-| An answer is selected | the **feedback panel** (`tabindex="-1"`), never the advance button — jumping past the feedback IS systematic 17 |
-| An advance button reveals a new question | the **new question**, so Tab from there enters the answers (an Interactive's question step: its first answer choice, with the group named by the question; see rule 9) |
-| An advance button reveals a summary | the **top of the revealed block**, so it reads in order |
-| A new part or screen opens (tabs, Next, Back, Start) | the part's **heading** (`tabindex="-1"`), never the whole panel; see rule 11 |
-| The student changes a `<select>` | **nowhere** — they are working in that control; announce in the live region instead |
-
-Two consequences worth writing down:
-
-- **Do not also announce the focused text in the live region.** Focusing it is
-  what reads it; doing both makes a screen reader say it twice.
-- **Give every script-focused block a visible ring.** `el.focus()` is a `:focus`
-  without `:focus-visible` in most browsers, so a `:focus-visible`-only rule
-  leaves a sighted keyboard user with no idea where they were sent.
-
-Reference build: `Interactive_1.2_What_Does_Zero_Mean` (ch01).
-
 ### Writing the choices (what the 1.2 review cost)
 
 Four defects, all found by a reviewer rather than by a tool, all cheap to avoid:
@@ -331,46 +543,6 @@ them where they started; telling them that measured from the Earth's centre the
 same two overlooks differ by 0.0001 shows what the real ratio is and why the 2
 was never about the mountains. Kelvin for temperature, questions-correct for a
 scaled score, years-elapsed for a calendar year, elapsed time for a clock.
-
-### Verifying behaviour: the source will lie to you
-
-**Static source cannot answer any of this.** Across the BEG4 corpus, 37 widgets
-declare `role="radiogroup"` and only 4 contain `role="radio"` &mdash; the rest build
-their options at runtime. A grep-based check reports them clean.
-
-The repo's suites have a matching blind spot: `cyu_keyboard_test.js` skipped
-**35 of 36 Interactives**, because it recognises one choice structure, and jsdom
-has no canvas so a canvas widget throws before the code under test runs. A green
-run over a directory can mean "nothing was tested".
-
-So, when checking a behavioural rule across widgets:
-
-- **Count what was tested, not what passed.** `28 passed, 15 skipped` is not a
-  clean sweep.
-- **Drive it in a real browser** (Playwright) when jsdom skips or the widget
-  draws to canvas.
-- **Wait a tick before asserting.** A widget that moves focus from a
-  `MutationObserver` or a `setTimeout(0)` reports a false FAIL if you read
-  `document.activeElement` synchronously.
-- **Target the answer group.** Some widgets mark their FIGURES `role="radio"`
-  too (`CYU_2.2b`), and a disabled figure button is not the thing under test.
-- **Read the file before reporting a defect.** Two of the findings in the 2026-09
-  pass were already fixed &mdash; `CYU_2.1a` and `CYU_2.3b` both guard a blank answer
-  with "Fill in every cell first" &mdash; and were reported as open because the grep
-  looked for wording they do not use.
-
-`tools/a11y/sys17_focus_test.js` is the fifth behavioural suite, alongside the
-four in `tools/a11y/README.md`. It drives each widget, clicks an answer and
-asserts focus lands in the feedback:
-
-```
-node tools/a11y/sys17_focus_test.js <files>
-```
-
-Prove a suite can fail before you trust it. Copy a widget, reintroduce the
-defect &mdash; for A2, add `commit(j)` to the arrow branch &mdash; and confirm the suite
-catches it. Three times in the August pass a suite passed only because it was
-reading the wrong path.
 
 ### Design rules now
 
@@ -722,633 +894,6 @@ Use these for secondary text. Every one clears 4.5:1 on `#fff`; `#676c73` is the
 | Generic hint | `#757575` | 4.61 |
 
 Two colours are never repainted to a family colour: **CYU correct/incorrect feedback** (green/red — they mean right and wrong) and **technology vendor swatches** on Other Technologies cards (Excel green, Hawkes red, Desmos blue — they identify the tool).
-
-## ACCESSIBILITY — the eight things a widget must ship (BINDING)
-
-Full rules: `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`.
-These six are the ones a self-contained interactive gets wrong most often.
-
-**1. `.sr-only` must be DEFINED in the widget.** These files carry their own CSS,
-so an undefined `.sr-only` does not hide anything — every spoken twin becomes
-VISIBLE on the page. The skeleton ships the rule; do not delete it.
-
-**2. Spoken twins, never `aria-label`.** `aria-label` is retired for content
-(sec 0, 2026-08-13). Use:
-
-```html
-<span aria-hidden="true">VISUAL</span><span class="sr-only">SPOKEN</span>
-```
-
-Interactive controls (`<button>`, `<select>`, `role="tablist"`, `role="radio"`)
-are OUT of scope and keep their `aria-label` — that is their accessible name,
-not a visual/spoken pair.
-
-**3. Canvas figures are named like SVGs, and they update.** A canvas is a real
-graphic: `role="img"` + `aria-labelledby` pointing at real text.
-
-```html
-<canvas id="plot" role="img" aria-labelledby="plot-desc"></canvas>
-<div class="sr-only" id="plot-desc" hidden>Starting description.</div>
-```
-
-Then call `hwDesc(canvas, '...')` from the draw function (the helper is in the
-skeleton). This is the part that gets missed: **an explorer's description goes
-stale the moment a slider moves.** A fixed name is only half a fix. `hwDesc`
-debounces 250 ms so a redraw writes the settled value, not every pixel.
-
-**The description is NEVER a live region and never page text** (round 2,
-2026-10-06, issues 18, 22 and 42; replaces the `aria-live="polite"` this rule
-used to ship). It is `hidden`: `aria-labelledby` still reads hidden text, so
-the graph keeps its current name, but nothing announces it. As a live region
-it was read over the part heading, after every answer choice, and before
-"checked" on every press of Show normal curve; as visible sr-only text it was
-read a second time after the graph when reading down the page. What a run or a
-slider changes is said in ONE short line through the status message
-("Run complete. Experiments run: 551."); the full description is heard when the
-student reaches the graph.
-
-Never write `canvas.setAttribute('aria-label', ...)`. If the canvas has been
-converted to `aria-labelledby`, that call updates an attribute nothing reads,
-and the description silently freezes at its initial value.
-
-**4. Visible keyboard focus.** WCAG 2.4.7. The skeleton ships a scoped
-`:focus-visible` rule. Widgets built before 2026-08 mostly lacked one.
-
-**5. "New values" must be ANNOUNCED.** The control silently replaces the whole
-question. A sighted student sees the swap; a screen-reader student hears nothing
-and goes on answering a question that is no longer on the page — the same defect
-class as the stale canvas description in 3. Re-announce in the live region, set
-LAST so it queues after `clearFb()` and after focus has moved:
-
-```js
-elNewVals.addEventListener('click', function(){
-  build(); elAns.value = ''; clearFb(); render(); elAns.focus();
-  elFbLive.textContent = 'New values. ' + spoken(q.ctx) + ' ' + spoken(q.prompt) + ' ' + q.round;
-});
-```
-
-MC widgets do the same with the scenario and the current part's prompt
-(`'New question. ' + spoken(elPrompt.innerHTML)`).
-
-**6. The rounding / selection instruction must be REFERENCED, not just printed.**
-*(For a choice group this is replaced by rule 31, round 3: no hidden instruction; the group is named by its question.)*
-`.instr` sits above the answer control, so a student who tabs straight to it hears
-"Your answer" and nothing about how to round. Point at that real text — a
-description living in the document, not an ARIA attribute carrying content:
-`aria-describedby="instr"` on the `<input>`, or on the `role="radiogroup"` in an MC
-widget.
-
-**7. Arrow keys MOVE; Enter or Space COMMITS.** In a CYU the choice list is a
-radiogroup, and the plain ARIA radio pattern selects on arrow. Do NOT use it
-here: selecting reveals the answer, so a student arrowing through the options to
-read them gets graded on whichever one they passed over. Use the APG variant for
-a radiogroup whose selection carries a consequence — focus moves, the roving tab
-stop follows, and Space/Enter selects.
-
-```js
-d.addEventListener("keydown", function (e) {
-  var k = e.key, n = choices.length, j;
-  if (k === " " || k === "Enter") { e.preventDefault(); pick(i); return; }   // commit
-  if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % n;
-  else if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + n) % n;
-  else return;
-  e.preventDefault();
-  for (var q = 0; q < elChoices.children.length; q++) {                      // move only
-    elChoices.children[q].setAttribute("tabindex", q === j ? "0" : "-1");
-  }
-  elChoices.children[j].focus();
-});
-```
-
-*History (Aug 2026): 31 widgets across chapters 2–6 shipped the selecting form.
-It is the defect the reviewer logged as systematic issue 19.*
-
-**8. A dialog takes focus, gives it back, and marks the rest INERT.** The
-Technology Instructions partial does all three — if you paste it unmodified you
-inherit them. Opening without moving focus leaves a reader on the question
-behind the overlay with no way to reach Close; closing without restoring drops
-them at the top of the widget.
-
-`aria-modal="true"` only *promises* the background is unreachable; nothing
-enforces it. **`inert` on the card is what enforces it** — it removes the
-background from the tab order and the accessibility tree, and unlike a Tab trap
-it also stops the mouse and the screen-reader virtual cursor and keeps holding
-once focus is inside the Function Finder iframe (whose keydown events fire in
-another document, where a trap cannot see them).
-
-```js
-function open(){ lastFocus = document.activeElement;
-  ov.hidden = false;
-  if (card) { card.inert = true; }
-  document.getElementById('ti-close').focus(); }
-function close(){ ov.hidden = true;
-  if (card) { card.inert = false; }
-  if (lastFocus) { lastFocus.focus(); } }
-```
-
-Put the overlay on the widget root, not inside `.card`, or `inert` hides the
-dialog along with everything else.
-
-## ACCESSIBILITY — the chapter 6 review (2026-10-05, BINDING)
-
-The accessibility reviewers tested CYU 6.5a, the Technology Instructions window
-it opens, and `Interactive_6.5_Simulating_a_Binomial` (sheet:
-`BEG4_Ch6_Interactives_Accessibility_Test_1.xlsx`). Every finding below was a
-real defect, fixed in those files (beg-evaluation 028a34d2). Build new widgets
-this way from the start. Where a rule here touches an older rule in this skill,
-the note says which one stands.
-
-**9. Feedback is read ONCE.** Focus moves to the feedback panel (systematic 17)
-and the status region does NOT also get the feedback text. CYU 6.5a did both, so
-NVDA read every explanation twice. The status region carries only what nothing
-else says aloud: "Part b is now unlocked.", "All five parts answered."
-CYU 6.2b is the reference. (Restates "Do not also announce the focused text"
-under **Focus must land on what was just revealed**; no change to that rule.)
-The same holds for Next part, Next scenario, New values and Start over: when
-focus moves to the prompt or the part heading, the status message carries only
-what focus does not read ("New values.", "Part b of 3.", the scenario line),
-never the prompt again. Rule 5 still stands: when focus goes to an answer box,
-the prompt is not focused, so the status message does read it. The 2026-10-05
-sweep found this repeat in 36 CYUs and 2 Interactives.
-
-Round 2 (2026-10-06) settled the remaining cases:
-- **Nothing is announced when the cover page or a part opens.** Focus goes to
-  the heading (rule 11) and the status message is empty. Never leave a resting
-  message such as "Experiments run: 0." on a page with nothing run: a reader
-  arrowing down hears it as content.
-- **A new question step in an Interactive:** the status message says only
-  "New step."; focus goes to the first answer choice, and the choice group is
-  `aria-labelledby` the step's question, so the question is read once, from
-  there.
-- **A part's summary** is read once, from focus. The status message says only
-  "Part a complete." (the last part: "Part d complete. Great job!").
-- **The unlock message also says how many parts are left**, the count the
-  caption beside the mascot shows: "Part c is now unlocked. 3 to go."
-- *(Replaced by rule 31, round 3: the group is named by its question, and nothing is announced on a tab switch.)*
-- **In a CYU the answer group is named "Answer choices"**
-  (`aria-label="Answer choices"` on the `role="radiogroup"`), never
-  `aria-labelledby` the prompt: focus already went to the prompt, so naming the
-  group after it read the whole question a third time. `aria-describedby="instr"`
-  stays (rule 6). The group is named after the question only where focus skips
-  the question, as in the Interactive step above.
-- On a part TAB switch the tab keeps focus, so there the status message reads
-  the new question once.
-
-**10. Decorative symbols never go into a button's name.** NVDA reads the wrench
-as "wrench", the play arrow as "play button", the circle arrow on Start over, the
-bar chart icon, and the Back/Next arrows. Wrap every one:
-
-```html
-<button class="ti-btn"><span class="ti-ic" aria-hidden="true">&#128295;</span>Technology Instructions</button>
-<button class="next">Next part <span aria-hidden="true">&#9654;</span></button>
-<button class="next"><span aria-hidden="true">&#8635; </span>Start over</button>
-```
-
-This includes labels set from script (`elNext.innerHTML = "Next part <span aria-hidden=\"true\">&#9654;</span>"`).
-`assets/tech_instructions_button.html` ships the hidden wrench.
-
-**11. When a part or screen opens, focus goes to its HEADING, never to a whole
-panel, and the text is not ALSO sent to the status region.** Focusing the left
-column made NVDA read the whole column as plain text ("Got it" was not announced
-as a button) inside a large red focus box, and the same text was also written to
-the hidden status message, so it was read twice. Give the heading
-`tabindex="-1"`, call `heading.focus()`, and put the part letter in a spoken twin
-so the heading names the part: `<span class="sr-only">Part a: </span>p = 0.5`. The
-heading takes a visible `:focus` ring (the rule under **Focus must land** stands;
-only the panel loses its ring, because the panel is no longer focused). Back to a
-cover page focuses the cover's heading the same way.
-
-The heading ADDS to its tab; it never repeats it (round 2, issue 41). A tab
-"a. p = 0.5" over a heading "p = 0.5" was read twice. Write the heading as the
-part's setting: a. Flipping a fair coin, p = 0.5; b. Rolling a die: p moves away
-from 0.5. The part panel (`role="tabpanel"`) carries NO `aria-labelledby` /
-`aria-label` naming it after its tab, or the tab name is read again on entry.
-*(Replaced by rule 30, round 3: with short tab names, the part panel is
-`aria-labelledby` its tab.)*
-
-**12. A locked tab says why.** *(Replaced by rule 30, round 3: "Part c, locked".)* "Part b, Move p, tab, unavailable" tells a student
-nothing. Name the reason in the tab's label and remove it the moment the part
-unlocks:
-
-```js
-tab.setAttribute('aria-label', baseName + (unlocked ? '' : ', locked until Part ' + prevLetter + ' is complete'));
-```
-
-**13. A control with nothing to do is disabled, and focus never falls to the page.**
-- "Reset part" is disabled when a part opens and enabled after the student's
-  first action (Got it), the same as "Next".
-- A Run button whose step is finished is disabled and leaves the Tab order;
-  Reset part enables it again. Exception: a free-exploration step whose text
-  invites repeating ("repeat as often as you'd like") keeps its Run buttons live.
-- If the control that has focus becomes disabled, move focus to the newest
-  step's first live control in the same render, or focus drops to the page.
-- If disabling leaves a plot-clearing button with no way to refill the plot
-  while questions about the plot are on screen, hide that button too.
-- Style it: `button.hx-btn[disabled]{opacity:.42; cursor:not-allowed;}`.
-
-**14. Going back to a part restores it.** The steps stayed checked while the plot
-reset to "Experiments run: 0", so a student was asked about an empty plot. Save a
-part's run state (counts, total, last experiment, n, p, per-n progress) when
-leaving it, flush any batch still animating first, and restore it on return,
-the same as Back/Next keep every answer. Only "Reset part" clears it.
-
-**15. Notation.** Probability is a capital P, written in MathML from the
-builder: `M.eq(M.mi('P'), M.par(M.txt('heads')), M.op('='), M.num(0.5))`, and a
-fraction is `M.frac(M.num(1), M.num(6))`, never the text "1/6" (read "1 slash 6").
-Never put `text-transform:uppercase` on any label that can hold a variable or a
-symbol: it turned "p = 0.5" into "P = 0.5", which means probability. (Extends the
-uppercase note under **14px, not 12px**: that one drops caps for size, this one
-for meaning.)
-
-Round 2 (issues 24, 28, 30 to 32), everywhere maths appears, feedback included:
-- A minus is the MathML minus from the builder (`M.op('-')`, spoken "minus"),
-  never a typed hyphen: "n(1 - p)" in feedback was shorter than the label above
-  it and could be read "dash".
-- Every fraction is set at display size:
-  `<mstyle displaystyle="true"><mfrac>...</mfrac></mstyle>`, or the 1 and the 6
-  shrink below the text around them.
-- An expression never breaks across two lines: wrap the visible `<math>` in
-  `<span class="hx-nw">` with `white-space:nowrap; display:inline-block;`.
-
-**16. Straight apostrophes only.** `'` in HTML and `\'` in JavaScript strings.
-Never `&#8217;`, `&rsquo;` or `\u2019`. Same decision as the Other Technologies
-widgets.
-
-**17. Numbers in a figure description match the page.** "probability of success
-0.50" next to a page that says 0.5 reads as a different value. Format the
-description the way the visible text writes it (0.5, 0.167; a slider's own
-two-place reading, 0.30, where the slider shows that).
-
-The same goes for WORDING (round 2, issues 37 and 39). The result line above the
-graph uses the description's phrase: "Experiment 551 (the last of the 500 just
-run)", never "Experiment #551 (last of 500 run)". The hidden page heading
-(`<h2 class="sr-only">`) names the widget by its VISIBLE title, never a draft
-title or a claim the first part contradicts.
-
-**18. Cover and intro text: one body size, one ink colour, the full card width.**
-The objective sentence, the intro line and the question list share one size
-(15px) and the dark ink `#1F2A37`; a list in the grey helper colour looks fainter
-than the line introducing it. Headings and labels a student reads stay at the
-14px floor. No `max-width` narrower than the card on a cover block.
-
-**19. A scrolling container leaves room for the focus outline.** A list with
-`overflow-y:auto` clips anything past its edge, which cut off the left side of
-the focus ring on "Got it". Give it at least `padding:4px 10px 4px 5px`.
-A segmented button group (`overflow:hidden` with rounded ends) clips the ring
-the same way; draw its ring inside the button: `.seg button:focus-visible{outline-offset:-4px;}`.
-
-**20. A dot plot turns into bars before the dots merge, and it always has a count
-axis.** After 500+ experiments the stacks became thin solid lines with no scale.
-Draw dots while each one shows (a dot step of 4px or more); past that, draw each
-column as one bar at the height its dots would have had, so the normal curve and
-any exact-probability bars stay on the same scale. Always draw a count axis on
-the left ("Number of experiments"; shrink to fit, then "Experiments" on a phone)
-and keep its top label clear of the caption. Say "adds 1 at x = k" in the caption
-and "bar graph" in the canvas description once the bars show, and never write
-"dots" in text a student reads at a stage where the plot shows bars.
-
-Round 2 (issues 17, 33 and 36):
-- The count axis always ends on a LABELLED number above the tallest bar AND the
-  top of the normal curve (and any exact-probability bar); the dashed mean line
-  stops at that number. An axis ending at 200 under a 220 bar has no scale for it.
-- Leave room under an axis title for descenders: the p in "flips" was cut off.
-- A normal curve is drawn smoothly (a point every 2 pixels) and only from 0 to
-  n, with room on the right: past n it shows impossible values.
-
-## ACCESSIBILITY — the chapter 6 review, round 2 (2026-10-06, BINDING)
-
-The reviewers re-tested the same three screens after rules 9 to 20 went in
-(sheet: `BEG4_Ch6_Interactives_Accessibility_Test_2.xlsx`). Rules 3, 9, 11, 15,
-17 and 20 above were extended from it; these are new. Build every widget this
-way.
-
-**21. The status message carries spoken WORDS only, and anything shown to praise
-is also said.** Never send `innerHTML` to it: NVDA read raw
-`<span aria-hidden="true"><math ...` and doubled "approximately". Send the
-spoken form (`spoken(...)`, the sr-only twin), never the visual markup. A
-visible "Great job!" beside the mascot goes into the last part's message.
-
-**22. A step list says which steps are finished.** A tick and grey text tell
-only a sighted student. A finished step starts with hidden text, and the
-current step is marked:
-
-```html
-<li><span class="sr-only">Completed: </span>Watch 5 flips become one dot.</li>
-<li aria-current="step">Run 50 experiments.</li>
-```
-
-**23. A control appears only when it first does something, and its arrival is
-announced.** "Show normal curve" and the plot's Reset sat under an empty graph,
-doing nothing. Show them after the first run of the part (from the start only
-where the graph already has something to act on, such as part d's exact bars),
-and add one line to the run's announcement: "You can now turn on Show normal
-curve under the graph." A control that appears away from the current step is
-otherwise never found by a screen-reader student. (Same rule as the house
-preference: controls appear one at a time, only on the step that needs them.)
-
-**24. A wrong or empty answer box stays marked until it is right.** On Check,
-set `aria-invalid="true"` and `aria-describedby="hx-fb"` on each box that is
-wrong or empty; remove both when it is right. Going back to the box then reads
-the problem again, not just the name and value. Keep the box's own description
-first (`aria-describedby="<step text id> hx-fb"`), point at the message that
-explains THIS fault (the "Enter a number" line for an empty box, the feedback
-for a wrong one), and re-apply the mark whenever the step re-renders: a box
-built in script (`createElement('input')`) needs it as much as one in the markup.
-
-**25. A number box accepts only digits and one decimal point**, in every
-browser: filter on `beforeinput` and on paste (`inputmode="decimal"` alone does
-not stop letters on a computer), and keep the caret where it was. A box whose
-parser takes a fraction or a percent (`1/3`, `75%`) must still take those
-characters: mark it `data-frac` and keep one slash. Check the parser before
-filtering, or the filter blocks an answer the hint itself suggests.
-
-**26. Count words agree with the count.** 1 head, 2 heads; 1 one, 2 ones;
-1 success. Build the word from the number (`k === 1 ? 'head' : 'heads'`) in the
-result line, the caption and the status message alike, and write digits that
-are outcomes as words where the sentence needs it ("count ones", "Number of ones
-in 5 rolls").
-
-**27. A graph description says what the graph SHOWS, not only what is drawn.**
-After listing the parts, it ends with where most results fall and the tallest
-bar: "Most experiments fall between 1 and 4. The tallest bar is at 2." (name two
-bars when they are within 10 percent of each other). In free exploration it
-also gives the shape: "The bars follow the normal curve closely." Without it a
-screen-reader student hears the same text for every graph and cannot answer the
-questions about it. It updates after every run and slider change (rule 3).
-
-**28. Control labels look like the page.** Slider and checkbox labels use the
-page font and ink (`font-family:var(--serif); color:var(--ink)`) and stay on one
-line (`white-space:nowrap`); a light grey sans-serif label breaking into
-"Probability of / success p" reads as a different, fainter kind of text.
-
-## ACCESSIBILITY — the chapter 6 review, round 3 (2026-10-07, BINDING)
-
-The reviewers tested CYU 6.2b, CYU 6.5a again, the Technology Instructions
-window, and `Interactive_6.4_Inverse_Normal` (sheet:
-`BEG4_Ch6_Interactives_Accessibility_Test_3.xlsx`). The fixes are in
-beg-evaluation e2a7b51b, e7d04d57, dbd3697e, 450afa15 and 88e644e4; the visible
-ones were decided by Hala on 2026-10-07. Where a rule here replaces part of an
-older rule, both say so. Build every widget this way.
-
-**29. Part tabs move with Left/Right only.** A Part tab strip is horizontal, so
-Left/Right Arrow and Home/End move between tabs and Up/Down are NOT handled:
-they belong to the screen reader, so Down Arrow reads on into the part. The
-choice list (rule 7) keeps all four arrows; only the tab strip changes.
-
-```js
-if (k === "ArrowRight") { j = (i + 1) % n; }
-else if (k === "ArrowLeft") { j = (i - 1 + n) % n; }
-else if (k === "Home") { j = 0; }
-else if (k === "End") { j = n - 1; }
-else { return; }
-```
-
-**30. A tab's name is what the tab shows plus its state, and the part is named by
-its tab.** `"Part c"`, `"Part c, answered correctly"`, `"Part c, locked"`. No
-topic words that are not on the tab ("Part a, area to the left" was heard but
-never shown), and no "locked until Part b is answered correctly" (every pass
-over the strip was slow). The topic goes in the visible part heading under the
-tabs (an `<h3>` with `tabindex="-1"`, so H jumps to it). The part area
-(`role="tabpanel"`) is `aria-labelledby` the current tab, set on every render.
-*Replaces rule 12's "a locked tab says why" and rule 11's "the part panel
-carries NO aria-labelledby": with the short tab names the panel name is one
-word, not a repeat.*
-
-**31. A choice group has no hidden instruction, and it is named by its
-question.** Never ship a visually hidden "Select the best answer from the
-choices provided below." (or "Select the graph..."): the question already says
-what to do, the options are announced as a group of choices, and sighted and
-screen-reader students must get the same text. (The reviewers asked once to show
-it and once to remove it; removed, decided 2026-10-07.) Name the
-`role="radiogroup"` by the question (`aria-labelledby="prompt"`, or the part
-heading and the prompt: `aria-labelledby="ph pq"`), so tabbing into the options
-reads what is asked. On a tab switch nothing is sent to the status message.
-*Replaces rule 6 for choice groups (a rounding instruction above an answer BOX
-is visible text and stays referenced) and, in rule 9 round 2, the "Answer
-choices" name and "on a part TAB switch the status message reads the new
-question".*
-
-**32. The feedback says which answer was chosen.** The options are rebuilt on a
-pick, so "checked" is never announced. Start the feedback with hidden text, read
-once with the result:
-
-```js
-elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span><b>Correct.</b> ' + reason;
-```
-
-**33. The next part unlocks on the correct answer, and the part then locks.**
-- A correct answer unlocks the next part at once (not when Next part is
-  pressed), and the status message says once: "Part c is now unlocked. 3 to go."
-  (the count is the parts not yet answered correctly).
-- Once a part is answered correctly its choices lock: each option gets
-  `aria-disabled="true"` (still read, cannot be changed) and `pick()` returns at
-  once when the part is solved. "Try this part again" clears the part and
-  unlocks them. Wrong answers never lock: a student can try every option and
-  read why each one is wrong until the right one is picked. (Before this, a
-  wrong pick after the right one showed "Not quite" beside a tab that said
-  "answered correctly".)
-
-```css
-#hw-cyu .choice[aria-disabled="true"] { cursor: default; }
-#hw-cyu .choice[aria-disabled="true"]:not(.sel) { opacity: .6; }
-```
-
-- **Every CYU with answer choices has the reset link, the same way** (decided
-  2026-10-07, so all CYUs match): a `class="link"` button `id="reset"`, first in
-  the bottom `.actions` row (left; Next part / Start over stay right), `hidden`
-  until an answer is chosen. The label is **"Reset / try again"** for a single
-  question and **"Try this part again"** for a part ("Try this step again" only
-  where the widget's own parts are called steps). It clears the current answer
-  (and the part's solved state), unlocks the choices, and moves focus to the
-  first answer choice; it sends no status message, because the choices are named
-  by the question (rule 31) and read it again.
-
-```js
-elReset.addEventListener("click", function () {
-  state[cur].sel = -1; state[cur].solved = false;   // single question: sel = -1
-  render();                                          // render() shows the link only when st.sel >= 0
-  var first = elChoices.querySelector('[role="radio"][tabindex="0"]') || elChoices.querySelector('[role="radio"]');
-  if (first) { first.focus(); }
-});
-```
-
-**34. Counts and names are built from the data, never typed.** "All five parts
-answered" was "All four" after a fifth part was added. Build the number word
-from `parts.length`. The same holds for the table's name: one name everywhere.
-The question says "Use the Standard Normal Table to find ...", the button says
-"Standard Normal Table", and the pop-up title is "Standard Normal Table" with the
-subtitle "Cumulative area to the left of z".
-
-**35. Generated values must fit the words of the question.** A "two tails" part
-drew two negative z-values, so its "right tail" held most of the curve. When a
-part's wording carries a meaning (tails, below the mean, at least), the
-generator enforces it: two tails take one bound below the mean and one above it
-(each 0.50 to 2.50 from 0, never the same distance unless the part is about
-equal tails). Test the generator over 500 builds before shipping.
-
-**36. The Standard Normal Table pop-up** (and any table pop-up like it):
-- one Tab stop: the first value cell is `tabindex="0"`, the rest `-1`; the arrow
-  keys move cell to cell, Page Up/Down ten rows, Home/End the row's ends; the
-  current value is highlighted (`td:focus{outline:3px solid #1f5fa6;
-  outline-offset:-3px; background:#fff3c4}`) and its z row and column headers
-  get a `.hl` tint;
-- the table is `role="grid"` and `aria-labelledby` the pop-up title and the
-  subtitle; the scrolling area is `role="region"` with
-  `aria-label="Standard normal table, scrollable"`;
-- it fits without a sideways scrollbar: pop-up `max-width:720px`, cell padding
-  `3px 5px` (the 10-column table is 657 px in a 678 px area); vertical scrolling
-  stays.
-
-**37. Minus signs.** Every negative number a student reads, in a graph label
-too, uses the minus sign (U+2212), never a hyphen
-(`zs(z).replace('-', '−')`). In MathML the minus is held to its number:
-`<mo form="prefix" lspace="0" rspace="0">&#8722;</mo><mn>1.60</mn>`, or
-"x = − 1.60" shows a gap. (Extends rule 15.)
-
-**38. A single letter in prose is `<var>`, never MathML.** z, x, μ, σ in
-instructions, titles and box labels are `<var>z</var>`, `<var>&#956;</var>`: it
-looks the same and is read inside the sentence. MathML is for expressions.
-
-**39. Number boxes: `step="any"`, their own arrow steps, and no silent fixes.**
-- `step="0.1"` with `min="0.0001"` made the browser call σ = 1 and an area of
-  0.7357 "invalid entry". Use `step="any"` and handle Up/Down Arrow in script with
-  a useful step (0.01 for an area, 0.1 for a mean or standard deviation).
-- A value that cannot be used is never changed or replaced in silence (an area
-  of 95 became 0.9999; an empty mean was used as 0; σ = 0 was used as 1). Mark
-  the box `aria-invalid="true"`, show a message linked to it with
-  `aria-describedby` ("Enter an area between 0 and 1, for example 0.95.",
-  "Enter a mean.", "Standard deviation must be greater than 0."), keep the
-  previous result, and show no value that depends on the bad box.
-- Labels match one another: "μ =", "σ =", "Area =".
-- An optional box says what it is for, in one line beside it ("Optional: enter
-  μ and σ to change z into an x-value (x = μ + zσ).").
-
-**40. A result is read once.** When a status line mirrors the visible result in
-words and stays on the page, the visible result line is `aria-hidden="true"`;
-otherwise NVDA reads both. A second result that is part of the answer (x beside
-z) has the same size, weight and colour as the first: smaller grey text reads as
-a side note.
-
-**41. A draggable line is also a keyboard slider.** The plot gets
-`role="slider"`, `tabindex="0"`, a visible `:focus-visible` outline,
-`aria-label` ("Red line position, z"), `aria-valuemin/max/now`, and an
-`aria-valuetext` with what the student needs ("z = 0.63, area 0.7357"); the
-figure description moves to `aria-describedby`. Left/Right Arrow move 0.01,
-Shift + arrow or Page Up/Down 0.1, Home/End to the ends. Without it the line
-moved only with a mouse, and Enter on the "clickable" graphic made it jump.
-
-**42. Labels on a plot stay inside it and never collide.** Clamp each label's x
-so the whole label fits (leave the axis letter its corner); give the axis room
-for the largest value (±3.8 for z up to 3.72); write labels in one format on both
-sides ("z = −3.60", "z = 3.60"); when two lines are too close for two labels,
-show one ("z = ±0.06"); hide a tick label a value label covers.
-
-**43. Descriptions say what is shown, in plain words.** "...and it is the area
-0.9000 that was entered" was wrong when the line was dragged. End with the fact:
-"The shaded area is 0.9000." (Extends rule 17.)
-
-**44. The title is read once.** A widget has ONE accessible title: either the
-visible `<h3 class="hx-name">` (the skeleton's form, with the label
-"Explore the Concept" `aria-hidden`), or a hidden `<h2 class="sr-only">` with
-the whole visible title block `aria-hidden`. Never both readable.
-
-**45. Esc closes the Technology Instructions window from anywhere in it.** Esc
-pressed inside the Finder (an iframe) never reached the dialog. The Finder posts
-`{hwFinder:'close'}` to its parent when Esc is pressed with none of its own
-pop-ups open; every widget with the dialog listens and closes it, returning
-focus. `assets/tech_instructions_button.html` ships the listener:
-
-```js
-window.addEventListener('message', function(e){
-  if (!ov.hidden && e.source === frame.contentWindow && e.data && e.data.hwFinder === 'close') close();
-});
-```
-
-### The Technology Instructions window (Function Finder) the CYU opens
-
-The reviewers tested it inside the CYU, so its rules are recorded here. They are
-built into `stat-tools/BEG_Function_Finder.html`; keep them when editing it.
-
-- **The technology buttons are a full tab set** (round 2, issues 3, 16 and 42;
-  replaces the toggle-button pattern of round 1, which NVDA and JAWS did not
-  switch into focus mode for, so the arrow keys never reached it, and which read
-  "not pressed" then "pressed" on every click): `role="tablist"` named
-  "Technology", each button `role="tab"` with `aria-selected` and
-  `aria-controls`, the instructions list `role="tabpanel"` labelled by the
-  selected tab. Only the selected tab is a Tab stop; Left/Right and Home/End
-  move; one Tab press from the selected tab goes into its instructions. Never
-  `aria-pressed` on a tab.
-- **Every dialog makes the page behind it inert and keeps Tab inside.** That
-  covers the "Which textbook are you using?" pop-up (focus goes to the first
-  textbook; Up/Down also move; after a choice focus goes to the title) and the
-  Steps viewer (Esc or Close returns focus to the Steps button). A Tab trap's
-  list of stops must include `summary`, or Tab escapes from a "Be aware!"
-  heading. Never make the video dialogs inert: they open from inside Steps.
-- **A step with no picture has no `<figure>`** (`fig.hidden = !step.img`), or
-  NVDA reads an empty figure.
-- **A button a tool does not have is not shown** (`visibility:hidden`, which keeps
-  the column alignment), never a grey "unavailable" button with no reason.
-- **Every step screenshot gets alt text that says what is on it**, checked
-  against the picture itself, not the step text.
-- **Decorative dashes around method titles** are wrapped in `aria-hidden`.
-
-Round 2 (2026-10-06; issue numbers from the CYU sheet):
-- **The Steps viewer:** the hidden step message is cleared once it has been
-  announced, or Down Arrow finds a second copy of the step (17). A card with one
-  step hides the "Step 1 of 1" counter and the Back and Next buttons (36). The
-  video's Pause/Play button has no `aria-pressed`; its label alone says Pause or
-  Play (37).
-- **A badge never stands alone in a name.** Minitab's "2" is `aria-hidden` and
-  the button is named "Steps, 2 versions: Desktop and Web app" (28); a tooltip
-  is not read.
-- **The title is not repeated** in the compact window: the dark-mode button
-  moves into the toolbar (12).
-- **Search** has a visible label, "Search operations"; the result count is
-  announced once typing stops ("Showing 3 of 120 operations."), and an empty
-  result says why and how to widen the search (13).
-- **Dark mode** sets `color-scheme: dark`, and the open dropdown lists use the
-  dark colours, with a blue highlight and white text on the selected option (10).
-- **Captions and pictures:** a caption starts with a short title of what the
-  picture shows, then the credit ("TI-84 DISTR menu. Screenshot: Hawkes
-  Learning"); a Desmos recording is credited as a screen recording (11). A
-  picture sits on the step whose result it shows, never on the step before (18,
-  19, 30).
-- **How the steps are marked up:** a single letter is one `<var>`, with no
-  MathML and no second spoken copy (23, 32, 39). OK and other on-screen buttons
-  are `<kbd class="kbd">` (31). An inequality's letters are italic with real
-  subscripts, spoken "q sub 1" (21).
-- **How the steps sound:** a menu arrow `›` is hidden and spoken "then" (33). A
-  tool's short label keeps its form and is spoken with the full one: "stdev, the
-  standard deviation", "Std. Dev., the standard deviation", "SD, the standard
-  deviation" (20, 24, 34). A closing bracket right before a colon is hidden, or
-  ")" and ":" are read as "sad face" (22). TI-84 command names are spoken letter
-  by letter where the letters are an abbreviation: "normal C D F", "binom P D F",
-  "inverse norm" (40).
-- **Line breaks:** an option stays on one line with its expression ("Left for
-  P(X<x)"), and a command such as `normaldist(mean, SD).cdf(lower, upper)` never
-  breaks (35).
-
-Round 3 (2026-10-07; issue numbers from the 6.5a CYU sheet):
-- **After choosing a technology, Tab lands on the instructions:** the tab panel
-  (`#list`) is focusable (`tabindex="0"`, with a focus outline), so the screen
-  reader switches to reading the cards (51).
-- **Each card title is a heading** (`<h4 class="cname">`, under the page's h3),
-  so H jumps card to card; Copy and Steps are `aria-describedby` the card title
-  and the row's syntax or menu path, so a bare "Steps" says which operation it
-  is for (51).
-- **Focus moves before a button is disabled.** On the last step focus goes to
-  Back BEFORE Next is disabled (and to Next before Back on the first step), or
-  NVDA says "Next, button, unavailable" in the middle of the step (46).
-- **Dark mode:** a brand colour too close to the dark chips is replaced there
-  (TI-84's grey becomes `#c8ccd2` with dark text on the selected chip and the
-  row label) (47); every button sets its own text colour (Pause and Enlarge were
-  white on white) (52).
-- **Nothing looks focused when it is not.** The Textbook dropdown has a thin
-  border like the other dropdowns; its focus ring is a separate 3 px outline (50).
-- **Esc** with none of the Finder's own pop-ups open asks the host to close its
-  dialog (rule 45).
-- **A choice set on a merged card is named by what it chooses** (`reglab`:
-  "Which tail for Chi-Square Probability").
 
 ## QR code
 

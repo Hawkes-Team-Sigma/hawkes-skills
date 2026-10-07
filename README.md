@@ -20,6 +20,7 @@ sigme-hawkes-skills/
 │           ├── hawkes-interactive-html/
 │           ├── hawkes-qb-authoring/
 │           ├── hawkes-qb-method-blocks/
+│           ├── hawkes-widget-accessibility/
 │           ├── qb-dashboard-builder/
 │           ├── qb-question-review/
 │           └── question-evaluation/
