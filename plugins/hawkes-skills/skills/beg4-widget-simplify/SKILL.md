@@ -146,7 +146,7 @@ These are reminders of the rules simplifying most often touches. The full, curre
 - **Radiogroups.** Use `role="radiogroup"` labelled by the prompt.
   - Arrow keys move a roving tabindex, and Enter or Space commits.
   - Arrows never grade a choice.
-- **Next and Start over.** After Next, focus goes to the new step heading or prompt (`tabindex="-1"`). A polite status line announces "Step n of N" and the prompt.
+- **Next and Start over.** After Next, focus goes to the new step heading or prompt (`tabindex="-1"`). The status message says only "Step n of N"; the prompt is read once, from focus (accessibility rule 9).
 - **Focus rings.** Keep visible rings. Feedback focus uses a red outline, and green (`#186c3d`) when correct.
 - **Headings.** Levels must not skip. The Instructions label is `h3` under an `h2`, or `h4` under an `h3` title. Never jump from h2 to h4.
 - **Menus and hidden text.** The drop-down has a visible `<label for>`. The `.sr-only` rule must exist wherever sr-only spans are used.
