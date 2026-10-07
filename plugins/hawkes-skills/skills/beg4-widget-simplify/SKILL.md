@@ -49,7 +49,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 7. **One way forward.** A single bottom button (`Next step`, `Next question`, `Next claim`, and so on).
    - It stays hidden until the current part is answered correctly.
    - On the last part the button reads `Start over`. It is the only control there.
-   - Remove every duplicate: prev/next arrows, clickable segments, top toggles, `New values`, `Reset`, `Try another`, and score counters.
+   - Remove every duplicate: prev/next arrows, clickable segments, top toggles, `New values`, `Reset`, `Try another`, and score counters. (This is for Interactives; a CYU pool keeps `Try another`, see A-CYU 8.)
 
 ### A-CYU. Check Your Understanding layout
 
@@ -64,7 +64,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
    - Choosing it fills the boxes with the correct values, shows the worked solution under `<b>Answer.</b>`, locks the part, and reveals Next.
    - Never reveal the worked values automatically, for example on a second wrong try. The reference is CYU 5.1a, 5.2b and 5.4b.
    - Multiple-choice parts don't need the button, since students keep selecting until they find the answer.
-8. **Fixed-order pools.** Yes/No and which-distribution pools use a fixed order that mixes the answers. Next scenario steps through that order, and Start over appears at the end.
+8. **Fixed-order pools.** Yes/No and which-distribution pools use a fixed order that mixes the answers. `Try another` steps through that order, and `Start over` appears at the end. The label is `Try another`, never `Next scenario`: some pools change only the numbers, with no new scenario (decided 2026-10-07).
 
 ### B. Remove clutter
 
@@ -214,7 +214,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 | Item menu instead of stepping, "select" wording, score removed | Interactive 2.4 Spot the Misleading Graph |
 | CYU trimmed: Next part only, question first, formula-first wrong feedback | CYU 5.1a, 5.2b, 5.4b |
 | CYU trimmed: multi-part multiple choice, wrong answers without the value | CYU 5.2c, 5.3b, 5.4c |
-| CYU conditions box, Next scenario over a fixed mixed order, no Instructions | CYU 5.2a, 5.3a, 5.4a, 5.4d |
+| CYU conditions box, Try another over a fixed mixed order, no Instructions | CYU 5.2a, 5.3a, 5.4a, 5.4d |
 | Show answer button for typed answers | CYU 5.1a, 5.2b, 5.4b |
 | Graph matching with a menu under each graph | CYU 7.1b |
 | Tabs, New values for one part, puppet goal with a two-state picture (see Multi-part CYUs in hawkes-interactive-html for where the rules now differ) | CYU 6.5a |

@@ -255,7 +255,7 @@ NVDA read every explanation twice. The status region carries only what nothing
 else says aloud: "Part b is now unlocked.", "All five parts answered."
 CYU 6.2b is the reference. (Restates "Do not also announce the focused text"
 under **Focus must land on what was just revealed**; no change to that rule.)
-The same holds for Next part, Next scenario, New values and Start over: when
+The same holds for Next part, Next scenario, Try another, New values and Start over: when
 focus moves to the prompt or the part heading, the status message carries only
 what focus does not read ("New values.", "Part b of 3.", the scenario line),
 never the prompt again. Rule 5 still stands: when focus goes to an answer box,
