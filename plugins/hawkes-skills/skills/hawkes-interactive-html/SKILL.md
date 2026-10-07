@@ -791,6 +791,7 @@ MC widgets do the same with the scenario and the current part's prompt
 (`'New question. ' + spoken(elPrompt.innerHTML)`).
 
 **6. The rounding / selection instruction must be REFERENCED, not just printed.**
+*(For a choice group this is replaced by rule 31, round 3: no hidden instruction; the group is named by its question.)*
 `.instr` sits above the answer control, so a student who tabs straight to it hears
 "Your answer" and nothing about how to round. Point at that real text — a
 description living in the document, not an ARIA attribute carrying content:
@@ -883,6 +884,7 @@ Round 2 (2026-10-06) settled the remaining cases:
   "Part a complete." (the last part: "Part d complete. Great job!").
 - **The unlock message also says how many parts are left**, the count the
   caption beside the mascot shows: "Part c is now unlocked. 3 to go."
+- *(Replaced by rule 31, round 3: the group is named by its question, and nothing is announced on a tab switch.)*
 - **In a CYU the answer group is named "Answer choices"**
   (`aria-label="Answer choices"` on the `role="radiogroup"`), never
   `aria-labelledby` the prompt: focus already went to the prompt, so naming the
@@ -921,8 +923,10 @@ The heading ADDS to its tab; it never repeats it (round 2, issue 41). A tab
 part's setting: a. Flipping a fair coin, p = 0.5; b. Rolling a die: p moves away
 from 0.5. The part panel (`role="tabpanel"`) carries NO `aria-labelledby` /
 `aria-label` naming it after its tab, or the tab name is read again on entry.
+*(Replaced by rule 30, round 3: with short tab names, the part panel is
+`aria-labelledby` its tab.)*
 
-**12. A locked tab says why.** "Part b, Move p, tab, unavailable" tells a student
+**12. A locked tab says why.** *(Replaced by rule 30, round 3: "Part c, locked".)* "Part b, Move p, tab, unavailable" tells a student
 nothing. Name the reason in the tab's label and remove it the moment the part
 unlocks:
 
@@ -1077,6 +1081,170 @@ page font and ink (`font-family:var(--serif); color:var(--ink)`) and stay on one
 line (`white-space:nowrap`); a light grey sans-serif label breaking into
 "Probability of / success p" reads as a different, fainter kind of text.
 
+## ACCESSIBILITY — the chapter 6 review, round 3 (2026-10-07, BINDING)
+
+The reviewers tested CYU 6.2b, CYU 6.5a again, the Technology Instructions
+window, and `Interactive_6.4_Inverse_Normal` (sheet:
+`BEG4_Ch6_Interactives_Accessibility_Test_3.xlsx`). The fixes are in
+beg-evaluation e2a7b51b, e7d04d57, dbd3697e, 450afa15 and 88e644e4; the visible
+ones were decided by Hala on 2026-10-07. Where a rule here replaces part of an
+older rule, both say so. Build every widget this way.
+
+**29. Part tabs move with Left/Right only.** A Part tab strip is horizontal, so
+Left/Right Arrow and Home/End move between tabs and Up/Down are NOT handled:
+they belong to the screen reader, so Down Arrow reads on into the part. The
+choice list (rule 7) keeps all four arrows; only the tab strip changes.
+
+```js
+if (k === "ArrowRight") { j = (i + 1) % n; }
+else if (k === "ArrowLeft") { j = (i - 1 + n) % n; }
+else if (k === "Home") { j = 0; }
+else if (k === "End") { j = n - 1; }
+else { return; }
+```
+
+**30. A tab's name is what the tab shows plus its state, and the part is named by
+its tab.** `"Part c"`, `"Part c, answered correctly"`, `"Part c, locked"`. No
+topic words that are not on the tab ("Part a, area to the left" was heard but
+never shown), and no "locked until Part b is answered correctly" (every pass
+over the strip was slow). The topic goes in the visible part heading under the
+tabs (an `<h3>` with `tabindex="-1"`, so H jumps to it). The part area
+(`role="tabpanel"`) is `aria-labelledby` the current tab, set on every render.
+*Replaces rule 12's "a locked tab says why" and rule 11's "the part panel
+carries NO aria-labelledby": with the short tab names the panel name is one
+word, not a repeat.*
+
+**31. A choice group has no hidden instruction, and it is named by its
+question.** Never ship a visually hidden "Select the best answer from the
+choices provided below." (or "Select the graph..."): the question already says
+what to do, the options are announced as a group of choices, and sighted and
+screen-reader students must get the same text. (The reviewers asked once to show
+it and once to remove it; removed, decided 2026-10-07.) Name the
+`role="radiogroup"` by the question (`aria-labelledby="prompt"`, or the part
+heading and the prompt: `aria-labelledby="ph pq"`), so tabbing into the options
+reads what is asked. On a tab switch nothing is sent to the status message.
+*Replaces rule 6 for choice groups (a rounding instruction above an answer BOX
+is visible text and stays referenced) and, in rule 9 round 2, the "Answer
+choices" name and "on a part TAB switch the status message reads the new
+question".*
+
+**32. The feedback says which answer was chosen.** The options are rebuilt on a
+pick, so "checked" is never announced. Start the feedback with hidden text, read
+once with the result:
+
+```js
+elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span><b>Correct.</b> ' + reason;
+```
+
+**33. The next part unlocks on the correct answer, and the part then locks.**
+- A correct answer unlocks the next part at once (not when Next part is
+  pressed), and the status message says once: "Part c is now unlocked. 3 to go."
+  (the count is the parts not yet answered correctly).
+- Once a part is answered correctly its choices lock: each option gets
+  `aria-disabled="true"` (still read, cannot be changed) and `pick()` returns at
+  once when the part is solved. "Try this part again" clears the part and
+  unlocks them. Wrong answers never lock: a student can try every option and
+  read why each one is wrong until the right one is picked. (Before this, a
+  wrong pick after the right one showed "Not quite" beside a tab that said
+  "answered correctly".)
+
+```css
+#hw-cyu .choice[aria-disabled="true"] { cursor: default; }
+#hw-cyu .choice[aria-disabled="true"]:not(.sel) { opacity: .6; }
+```
+
+**34. Counts and names are built from the data, never typed.** "All five parts
+answered" was "All four" after a fifth part was added. Build the number word
+from `parts.length`. The same holds for the table's name: one name everywhere.
+The question says "Use the Standard Normal Table to find ...", the button says
+"Standard Normal Table", and the pop-up title is "Standard Normal Table" with the
+subtitle "Cumulative area to the left of z".
+
+**35. Generated values must fit the words of the question.** A "two tails" part
+drew two negative z-values, so its "right tail" held most of the curve. When a
+part's wording carries a meaning (tails, below the mean, at least), the
+generator enforces it: two tails take one bound below the mean and one above it
+(each 0.50 to 2.50 from 0, never the same distance unless the part is about
+equal tails). Test the generator over 500 builds before shipping.
+
+**36. The Standard Normal Table pop-up** (and any table pop-up like it):
+- one Tab stop: the first value cell is `tabindex="0"`, the rest `-1`; the arrow
+  keys move cell to cell, Page Up/Down ten rows, Home/End the row's ends; the
+  current value is highlighted (`td:focus{outline:3px solid #1f5fa6;
+  outline-offset:-3px; background:#fff3c4}`) and its z row and column headers
+  get a `.hl` tint;
+- the table is `role="grid"` and `aria-labelledby` the pop-up title and the
+  subtitle; the scrolling area is `role="region"` with
+  `aria-label="Standard normal table, scrollable"`;
+- it fits without a sideways scrollbar: pop-up `max-width:720px`, cell padding
+  `3px 5px` (the 10-column table is 657 px in a 678 px area); vertical scrolling
+  stays.
+
+**37. Minus signs.** Every negative number a student reads, in a graph label
+too, uses the minus sign (U+2212), never a hyphen
+(`zs(z).replace('-', '−')`). In MathML the minus is held to its number:
+`<mo form="prefix" lspace="0" rspace="0">&#8722;</mo><mn>1.60</mn>`, or
+"x = − 1.60" shows a gap. (Extends rule 15.)
+
+**38. A single letter in prose is `<var>`, never MathML.** z, x, μ, σ in
+instructions, titles and box labels are `<var>z</var>`, `<var>&#956;</var>`: it
+looks the same and is read inside the sentence. MathML is for expressions.
+
+**39. Number boxes: `step="any"`, their own arrow steps, and no silent fixes.**
+- `step="0.1"` with `min="0.0001"` made the browser call σ = 1 and an area of
+  0.7357 "invalid entry". Use `step="any"` and handle Up/Down Arrow in script with
+  a useful step (0.01 for an area, 0.1 for a mean or standard deviation).
+- A value that cannot be used is never changed or replaced in silence (an area
+  of 95 became 0.9999; an empty mean was used as 0; σ = 0 was used as 1). Mark
+  the box `aria-invalid="true"`, show a message linked to it with
+  `aria-describedby` ("Enter an area between 0 and 1, for example 0.95.",
+  "Enter a mean.", "Standard deviation must be greater than 0."), keep the
+  previous result, and show no value that depends on the bad box.
+- Labels match one another: "μ =", "σ =", "Area =".
+- An optional box says what it is for, in one line beside it ("Optional: enter
+  μ and σ to change z into an x-value (x = μ + zσ).").
+
+**40. A result is read once.** When a status line mirrors the visible result in
+words and stays on the page, the visible result line is `aria-hidden="true"`;
+otherwise NVDA reads both. A second result that is part of the answer (x beside
+z) has the same size, weight and colour as the first: smaller grey text reads as
+a side note.
+
+**41. A draggable line is also a keyboard slider.** The plot gets
+`role="slider"`, `tabindex="0"`, a visible `:focus-visible` outline,
+`aria-label` ("Red line position, z"), `aria-valuemin/max/now`, and an
+`aria-valuetext` with what the student needs ("z = 0.63, area 0.7357"); the
+figure description moves to `aria-describedby`. Left/Right Arrow move 0.01,
+Shift + arrow or Page Up/Down 0.1, Home/End to the ends. Without it the line
+moved only with a mouse, and Enter on the "clickable" graphic made it jump.
+
+**42. Labels on a plot stay inside it and never collide.** Clamp each label's x
+so the whole label fits (leave the axis letter its corner); give the axis room
+for the largest value (±3.8 for z up to 3.72); write labels in one format on both
+sides ("z = −3.60", "z = 3.60"); when two lines are too close for two labels,
+show one ("z = ±0.06"); hide a tick label a value label covers.
+
+**43. Descriptions say what is shown, in plain words.** "...and it is the area
+0.9000 that was entered" was wrong when the line was dragged. End with the fact:
+"The shaded area is 0.9000." (Extends rule 17.)
+
+**44. The title is read once.** A widget has ONE accessible title: either the
+visible `<h3 class="hx-name">` (the skeleton's form, with the label
+"Explore the Concept" `aria-hidden`), or a hidden `<h2 class="sr-only">` with
+the whole visible title block `aria-hidden`. Never both readable.
+
+**45. Esc closes the Technology Instructions window from anywhere in it.** Esc
+pressed inside the Finder (an iframe) never reached the dialog. The Finder posts
+`{hwFinder:'close'}` to its parent when Esc is pressed with none of its own
+pop-ups open; every widget with the dialog listens and closes it, returning
+focus. `assets/tech_instructions_button.html` ships the listener:
+
+```js
+window.addEventListener('message', function(e){
+  if (!ov.hidden && e.source === frame.contentWindow && e.data && e.data.hwFinder === 'close') close();
+});
+```
+
 ### The Technology Instructions window (Function Finder) the CYU opens
 
 The reviewers tested it inside the CYU, so its rules are recorded here. They are
@@ -1140,6 +1308,28 @@ Round 2 (2026-10-06; issue numbers from the CYU sheet):
 - **Line breaks:** an option stays on one line with its expression ("Left for
   P(X<x)"), and a command such as `normaldist(mean, SD).cdf(lower, upper)` never
   breaks (35).
+
+Round 3 (2026-10-07; issue numbers from the 6.5a CYU sheet):
+- **After choosing a technology, Tab lands on the instructions:** the tab panel
+  (`#list`) is focusable (`tabindex="0"`, with a focus outline), so the screen
+  reader switches to reading the cards (51).
+- **Each card title is a heading** (`<h4 class="cname">`, under the page's h3),
+  so H jumps card to card; Copy and Steps are `aria-describedby` the card title
+  and the row's syntax or menu path, so a bare "Steps" says which operation it
+  is for (51).
+- **Focus moves before a button is disabled.** On the last step focus goes to
+  Back BEFORE Next is disabled (and to Next before Back on the first step), or
+  NVDA says "Next, button, unavailable" in the middle of the step (46).
+- **Dark mode:** a brand colour too close to the dark chips is replaced there
+  (TI-84's grey becomes `#c8ccd2` with dark text on the selected chip and the
+  row label) (47); every button sets its own text colour (Pause and Enlarge were
+  white on white) (52).
+- **Nothing looks focused when it is not.** The Textbook dropdown has a thin
+  border like the other dropdowns; its focus ring is a separate 3 px outline (50).
+- **Esc** with none of the Finder's own pop-ups open asks the host to close its
+  dialog (rule 45).
+- **A choice set on a merged card is named by what it chooses** (`reglab`:
+  "Which tail for Chi-Square Probability").
 
 ## QR code
 

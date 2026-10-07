@@ -97,5 +97,8 @@
   btn.addEventListener('click', open);
   document.getElementById('ti-close').addEventListener('click', close);
   ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+  /* Esc pressed inside the Finder (an iframe) arrives as a message: close the
+     dialog and return focus (accessibility round 3, rule 45). */
+  window.addEventListener('message', function(e){ if(!ov.hidden && e.source===frame.contentWindow && e.data && e.data.hwFinder==='close') close(); });
 })();
 </script>
