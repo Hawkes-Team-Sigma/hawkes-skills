@@ -1153,6 +1153,25 @@ elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span>
 #hw-cyu .choice[aria-disabled="true"]:not(.sel) { opacity: .6; }
 ```
 
+- **Every CYU with answer choices has the reset link, the same way** (decided
+  2026-10-07, so all CYUs match): a `class="link"` button `id="reset"`, first in
+  the bottom `.actions` row (left; Next part / Start over stay right), `hidden`
+  until an answer is chosen. The label is **"Reset / try again"** for a single
+  question and **"Try this part again"** for a part ("Try this step again" only
+  where the widget's own parts are called steps). It clears the current answer
+  (and the part's solved state), unlocks the choices, and moves focus to the
+  first answer choice; it sends no status message, because the choices are named
+  by the question (rule 31) and read it again.
+
+```js
+elReset.addEventListener("click", function () {
+  state[cur].sel = -1; state[cur].solved = false;   // single question: sel = -1
+  render();                                          // render() shows the link only when st.sel >= 0
+  var first = elChoices.querySelector('[role="radio"][tabindex="0"]') || elChoices.querySelector('[role="radio"]');
+  if (first) { first.focus(); }
+});
+```
+
 **34. Counts and names are built from the data, never typed.** "All five parts
 answered" was "All four" after a fifth part was added. Build the number word
 from `parts.length`. The same holds for the table's name: one name everywhere.
