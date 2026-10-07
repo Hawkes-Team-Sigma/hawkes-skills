@@ -189,6 +189,30 @@ TOPICS = [
      "differ by at least 0.04 instead of inventing new distractors (Elite, 4.2.CQ3, 2026-10-06). "
      "NOT ENFORCED",
      ["answer choices must be distinguishable"]),
+    # --- Added 2026-10-07 from Elite's 4.2.CQ11 notes (pasted onto CQ4-CQ10).
+    # The 'state the earlier value' finding is NOT a new entry: it is
+    # solution-references-previous-part, widened below and now WARN-enforced
+    # (a second entry for one rule is failure mode 1). It was BROKEN by applying
+    # the 2026-10-06 inequality note, which SKILL.md now amends.
+    ("part-capitalized",
+     "A back-reference to another part is capitalized Part N ('Part 1'), never 'part 1', in "
+     "every field a student reads (Elite, 4.2.CQ11, 2026-10-07)",
+     ["capitalized Part N"]),
+    ("no-repeat-restated-sentence",
+     "The Solution body does not repeat a sentence from the restated scenario (a decision rule "
+     "already in the setup); it opens with what is new (4.2.CQ4-CQ10, 2026-10-07). NOT "
+     "ENFORCED: needs a reader",
+     ["a sentence from the restated scenario"]),
+    ("hint-solution-same-words",
+     "The Hint and Solution use the same words for the same quantity ('the total number of "
+     "patients' in both), and a scenario verb is not swapped in a later part (Elite, 4.2.CQ11, "
+     "2026-10-07). NOT ENFORCED: needs a reader",
+     ["same words for the same quantity"]),
+    ("hidden-description-preview",
+     "A reviewer report that a figure's hidden description shows on screen is checked in the "
+     "student preview first: QB's editor prints each version's raw cell, so it shows there and "
+     "nowhere a student looks (4.2.CQ11, 2026-10-07). Review procedure, not a markup rule",
+     ["student preview first"]),
     ("mc-gee-short-fallback",
      "On an MC step where EVERY incorrect option carries its own Error Explanation, the "
      "General Error Explanation body redirects and does not explain. TWO sentences are "
@@ -377,8 +401,10 @@ TOPICS = [
      ["the solution follows the hint"]),
     ("solution-references-previous-part",
      "A Solution that uses a value from an earlier part says so: 'From Part 1, we know "
-     "that ...'",
-     ["from part 1, we know"]),
+     "that ...'. It states the earlier part's value BEFORE using it -- 'From Part 1, "
+     "P(E or F) = 0.65.' then the inequality; the number never first appears inside a "
+     "comparison (widened 2026-10-07, Elite, 4.2.CQ11)",
+     ["from part 1, we know", "states the earlier part's value"]),
     # Added 2026-09-17 from the 2.4.TB27 review (Elite).
     ("select-all-one-gee",
      "A select-all (Checkbox) MC step has NO per-answer EEs; one General Error Explanation "
@@ -542,8 +568,8 @@ TOPICS = [
      ["is typed after the expression", "ABBREV_UNIT", "unitapplication"]),
     ("rstyle-fn-split", "R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header",
      ["is unsplit", "RSTYLE", "qnorm", "leading letter"]),
-    ("figure-label-consistency", "A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description",
-     ["V1 and V2", "subscript in the solution text", "formatted the same way", "figure label", "plain text without subscripts"]),
+    ("figure-label-consistency", "A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description. A value marked on a figure is labelled in the question's own notation, P(E or F) = 0.45, never a worded label (Elite, 4.2.CQ11, 2026-10-07)",
+     ["the question's own notation", "V1 and V2", "subscript in the solution text", "formatted the same way", "figure label", "plain text without subscripts"]),
     ("tech-card-steps-shape",  "Technology Instruction cards are <ol>/<li> steps matching the lesson's reviewed sibling — never prose; values as @Expression refs; result in green on the last step",
      ["technology instructions", "tech card", "steps format", "not consistent with previous cases"]),
     ("expression-builder",    "Every mathematical string goes through the Expression Builder",

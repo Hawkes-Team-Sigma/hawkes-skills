@@ -3076,9 +3076,67 @@ rules above; none contradicts an existing rule. The same template was carried to
   only in words, and not repeated after the figure. A version-dependent
   operator takes two variable columns, `>`/`<` for the LaTeX value and
   `&gt;`/`&lt;` for the MathML.
+  **Amended 2026-10-07:** the inequality replaces the worded comparison, NOT
+  the sentence that states the earlier part's value. Applying this note to
+  4.2.CQ4-CQ12 dropped that sentence, and Elite flagged it the next day: the
+  Solution "never states the value of that probability before using it".
+  Write "From Part 1, P(E or F) = 0.45. Comparing this probability with
+  0.50:" and then the inequality (see the 2026-10-07 findings).
 - **The general error explanation walks the reasoning**, not only the
   arithmetic slips: identify the probability asked for, choose the rule, read
   the values, substitute.
+
+#### Findings from the 4.2 Elite review (2026-10-07)
+
+Elite wrote one set of notes for 4.2.CQ11 and pasted them onto CQ4-CQ10; each
+point was checked against each question before fixing (CQ12, CQ11's twin, got
+the same fixes unflagged). Checked against every rule above: none contradicts
+an existing rule. The 2026-10-06 inequality bullet is AMENDED (not overruled)
+so the two read as one rule. Elite's table request is NOT adopted as a rule;
+see the last bullet.
+
+- **Refer back to an earlier part as capitalized Part N.** "Based on the
+  probability you found in Part 1", never "part 1", in the question, Hint,
+  Solution and Explain Errors alike. Every example in these rules already
+  capitalized it, but nothing said so and a template shipped "part 1" in the
+  Part 2 question and Hint beside "Part 1" in the Solution. WARN
+  (`check_part_capitalized`).
+- **A figure label uses the question's own notation.** When the question
+  defines events (Write E for ... and F for ...), a value marked on a figure is
+  labelled with that notation, "P(*E* or *F*) = 0.45" with E and F in italic
+  `<tspan>`s, not a worded label such as "P(at least one)" or "P(referred to a
+  specialist unit)". This is figure-label-consistency applied to probabilities:
+  the figure names the quantity the way Part 1 named it. Not enforced: needs a
+  reader.
+- **A Solution states the earlier part's value before it uses it.** "From
+  Part 1, P(E or F) = 0.65." comes before the inequality "0.65 > 0.50"; the
+  number may not appear for the first time inside the comparison. This is the
+  existing "A Solution that uses a value from an earlier part says so" rule,
+  restated because the 2026-10-06 inequality fix broke it. WARN
+  (`check_earlier_value_stated`): a later part's Solution that holds a
+  comparison expression must state the earlier part's value first.
+- **The Solution body does not repeat a sentence from the restated scenario.**
+  When the scenario already carries the decision rule ("The project manager
+  adds a schedule buffer ... only when the project is more likely than not to
+  face at least one of the two risks."), the body opens with what is new:
+  "More likely than not means the probability is greater than 0.50." Not
+  enforced: needs a reader.
+- **The Hint and Solution use the same words for the same quantity.** The
+  Hint said "the total number of patients" and the Solution "the number of
+  patients", which can be read as the number referred, the quantity asked for.
+  The same applies to a verb: a scenario that says calls are "referred" does
+  not switch to "transferred" in a later part. Not enforced: needs a reader.
+- **A hidden description that "shows on screen":
+  check the student preview first.** Elite reported the scale's description as red text cut off
+  under the figure; the student preview showed it hidden, as it should be. It
+  shows only in the editor's version table, where QB prints each cell's raw
+  content. Nothing to fix; say so in the reply note.
+- **NOT A RULE: building a per-version table once.** Elite asked for 4.2.CQ11's
+  table to be written into the fields with only the probabilities as variables.
+  Done for 4.2.CQ11 and CQ12 (cells are `@Expression[N]`, one per cell, per
+  EXPRESSION_BUILDER_RULE.md's field-table case). The table baked into a
+  variable column stays an accepted shape (EXPRESSION_BUILDER_RULE.md, about 40
+  files); adopt Elite's form as a rule only when the author says so.
 
 #### Findings from the 4.1 Elite review (2026-10-05)
 

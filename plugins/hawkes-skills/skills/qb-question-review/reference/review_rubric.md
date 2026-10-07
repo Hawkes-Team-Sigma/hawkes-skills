@@ -1070,6 +1070,18 @@ Group B — Tutor Headers & Consistency
      a single-step question carries no `questionHeader` — fail one that does.
 - 9  GEE header ends with `<br />&nbsp;` before the divider (§3, §8).
 - 10 Solution/Hint body uses "we" not "you" (EEs correctly use "you").
+- 10a A back-reference to another part is capitalized Part N ("Part 1"), never
+     "part 1", in every field (Elite, 4.2.CQ11, 2026-10-07; WARN).
+- 10b A later part's Solution states the earlier part's value before it uses it
+     ("From Part 1, P(E or F) = 0.65.", then "0.65 > 0.50"); the number does not
+     first appear inside the comparison (Elite, 4.2.CQ11, 2026-10-07; WARN).
+- 10c The Solution body does not repeat a sentence from the restated scenario
+     (a decision rule already in the setup); it opens with what is new
+     (4.2.CQ4-CQ10, 2026-10-07).
+- 10d The Hint and Solution use the same words for the same quantity ("the total
+     number of patients" in both), and a verb from the scenario ("referred") is
+     not swapped for another ("transferred") in a later part (Elite, 4.2.CQ11,
+     2026-10-07).
 
 Group C — Explain Errors (Language & Structure)
 - 11 A General Explain Error exists and is non-blank.
@@ -1094,6 +1106,9 @@ split five ways on the SME's recommendation, 2026-08-12)*
 - 19 LaTeX macro conventions — the Hawkes wiki page.
 - 20 Semantics, spacing and screen-reader (§11c-ii, §11e, §11e-i, §11e-ii, §11f, §11g,
      §9, §10, the "(blank)" marker, and ARIA as a note).
+- 20a A value marked on a figure is labelled in the question's own notation:
+     "P(E or F) = 0.45" once Part 1 defined E and F, never a worded label such
+     as "P(at least one)" (Elite, 4.2.CQ11, 2026-10-07).
 
 Group E — Hint vs Step-by-Step
 - 21 Only one of Hint OR Step-by-Step is present.
@@ -1318,6 +1333,12 @@ Group D — Delivery
      against the question as delivered even when the markup is correct, and it
      cannot be auto-detected — it has to be looked at. Self-contained widgets
      must ship their own rule.
+- 15b **A reported "visible" hidden description: check the student preview first.**
+     QB's editor prints each version's raw cell, so a figure's sr-only
+     description shows there as text under the figure. That is not the
+     delivered question. Fail item 15 only if the student preview shows it
+     (4.2.CQ11, 2026-10-07: reported as red text under the scale; the preview
+     showed it hidden).
 - 16 Answer text boxes are sized to the expected answer, never `Auto` — the
      visible width is the strongest cue a student has about the expected form of
      the answer. — cf. `qb_all` 12

@@ -140,6 +140,62 @@
   ]
  },
  {
+  "id": "part-capitalized",
+  "statement": "A back-reference to another part is capitalized Part N ('Part 1'), never 'part 1', in every field a student reads (Elite, 4.2.CQ11, 2026-10-07)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "10a"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "no-repeat-restated-sentence",
+  "statement": "The Solution body does not repeat a sentence from the restated scenario (a decision rule already in the setup); it opens with what is new (4.2.CQ4-CQ10, 2026-10-07). NOT ENFORCED: needs a reader",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "10c"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "hint-solution-same-words",
+  "statement": "The Hint and Solution use the same words for the same quantity ('the total number of patients' in both), and a scenario verb is not swapped in a later part (Elite, 4.2.CQ11, 2026-10-07). NOT ENFORCED: needs a reader",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "10d"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "hidden-description-preview",
+  "statement": "A reviewer report that a figure's hidden description shows on screen is checked in the student preview first: QB's editor prints each version's raw cell, so it shows there and nowhere a student looks (4.2.CQ11, 2026-10-07). Review procedure, not a markup rule",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "15b"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "mc-gee-short-fallback",
   "statement": "On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used",
   "enforced": "WARN",
@@ -499,12 +555,14 @@
  },
  {
   "id": "solution-references-previous-part",
-  "statement": "A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'",
-  "enforced": "NONE",
+  "statement": "A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'. It states the earlier part's value BEFORE using it -- 'From Part 1, P(E or F) = 0.65.' then the inequality; the number never first appears inside a comparison (widened 2026-10-07, Elite, 4.2.CQ11)",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "10b"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
   ]
@@ -1141,12 +1199,14 @@
  },
  {
   "id": "figure-label-consistency",
-  "statement": "A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description",
+  "statement": "A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description. A value marked on a figure is labelled in the question's own notation, P(E or F) = 0.45, never a worded label (Elite, 4.2.CQ11, 2026-10-07)",
   "enforced": "NONE",
   "error_checks": 0,
   "warn_checks": 0,
   "note_checks": 0,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "20a"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
   ]
@@ -1289,7 +1349,8 @@
    "12",
    "12c",
    "14b",
-   "15"
+   "15",
+   "15b"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",

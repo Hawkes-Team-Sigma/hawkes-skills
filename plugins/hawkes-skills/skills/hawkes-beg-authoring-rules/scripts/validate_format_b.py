@@ -2195,6 +2195,64 @@ def check_block_to_block_gap(q, NOTES):
                          f"render as two blank lines -- use '</div><br /><div' (Elite, 4.2.CQ3, 2026-10-06)")
 
 
+def check_part_capitalized(q, warnings):
+    """A back-reference to another part is "Part N", capitalized, in every
+    field a student reads. Every example in the rules wrote "Part 1" but no
+    rule said so, and the 4.2.CQ4-CQ12 template shipped "part 1" in the Part 2
+    question and Hint beside "Part 1" in the Solution (Elite, 4.2.CQ11,
+    2026-10-07). Multi-step questions only: a single-step question has no
+    parts to point at."""
+    if len(q.get("steps") or []) < 2:
+        return
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        m = re.search(r'\bpart (\d+)\b', _strip_tags(text))
+        if m:
+            warnings.append(f"{label}: \"{m.group(0)}\" -- write the back-reference as "
+                            f"capitalized Part N (\"Part {m.group(1)}\") (Elite, 4.2.CQ11, 2026-10-07)")
+
+
+_CMP_VALUE = re.compile(r'(?:[<>]|\\[gl]eq?\b|\\[gl]t\b|\\ne\b|'
+                        r'\\variable\[\w+\]\[\w+\]\s*\\variable\[\w+\]\[\w+\]\s*-?[\d.]+\s*$)')
+
+
+def check_earlier_value_stated(q, warnings):
+    """A later part's Solution that compares an earlier part's result states
+    that value first: "From Part 1, P(E or F) = 0.65. Comparing this
+    probability with 0.50:" then the inequality. The number may not appear for
+    the first time inside the comparison (Elite, 4.2.CQ11, 2026-10-07). The
+    2026-10-06 note "show the comparison as an inequality" was applied by
+    deleting the stating sentence, which is how this shipped.
+
+    Fires when steps[i>0].solution refers to an earlier part AND holds a
+    comparison expression (an inequality symbol in the LaTeX value, or the
+    house shape value + operator-column + constant) with no "From Part N,"
+    or "In Part N," carrying an expression before it."""
+    steps = q.get("steps") or []
+    if len(steps) < 2:
+        return
+    ex = {str(e.get("index")): (e.get("value") or "") for e in (q.get("expressions") or [])}
+    for si, st in enumerate(steps):
+        if si == 0:
+            continue
+        sol = st.get("solution") or ""
+        if not re.search(r'\bPart \d+\b', sol, re.I):
+            continue
+        cmp_pos = None
+        for m in re.finditer(r'@Expression\[(\d+)\]', sol):
+            if _CMP_VALUE.search(ex.get(m.group(1), "")):
+                cmp_pos = m.start()
+                break
+        if cmp_pos is None:
+            continue
+        before = sol[:cmp_pos]
+        if not re.search(r'\b(?:From|In) Part \d+,[^.<]{0,80}@Expression\[\d+\]', before):
+            warnings.append(f"steps[{si}].solution: compares an earlier part's result but never "
+                            f"states the earlier part's value first -- write \"From Part N, "
+                            f"<quantity> = <value>.\" before the comparison (Elite, 4.2.CQ11, 2026-10-07)")
+
+
 def check_value_mathml_refs_agree(q, errors):
     """An expression's LaTeX and its MathML must reference the SAME columns.
 
@@ -3941,7 +3999,7 @@ def check_cross_field(data, errors, warnings):
         # fired on 6.4.CQ4 and CQ5 for labelling their own working.
         # (Author ruling, 2026-08-27.)
         if len(data.get("steps") or []) > 1 and re.search(r'\bStep \d', text):
-            warnings.append(f"{label}: refer back with \"part N\", not \"Step N\" "
+            warnings.append(f"{label}: refer back with \"Part N\", not \"Step N\" "
                             f"— QB shows the student parts, not steps")
     # Per-CITATION, and across step statements too. The old check concatenated
     # only the two TOP-LEVEL fields and asked whether "<small" appeared anywhere
@@ -4902,6 +4960,8 @@ def main():
     check_outcome_sequence_spoken(data, warnings)
     check_prefix_equals(data, warnings)
     check_block_to_block_gap(data, NOTES)
+    check_part_capitalized(data, warnings)
+    check_earlier_value_stated(data, warnings)
     check_negative_columns_lifted(data, warnings)
     check_dotted_function_names(data, warnings)
     check_answer_choice_count(data, warnings)

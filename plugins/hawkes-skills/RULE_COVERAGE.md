@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 110 |
-| **not enforced at all** (manual review only) | **25** |
-| enforced as a WARNING only (never blocks) | 45 |
+| tracked rules | 114 |
+| **not enforced at all** (manual review only) | **27** |
+| enforced as a WARNING only (never blocks) | 47 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 55 |
-| validator checks total | 72 ERROR / 125 WARN |
-| reviewer checklist items | 113 |
+| not on the reviewer checklist | 53 |
+| validator checks total | 72 ERROR / 127 WARN |
+| reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -21,6 +21,15 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **choices-distinguishable** — Misconception distractors that land within two units of the last decimal place of the correct value (two events sharing one card: 0.31 / 0.33 / 0.35) read as near-duplicates. Pick versions whose misconception values differ by at least 0.04 instead of inventing new distractors (Elite, 4.2.CQ3, 2026-10-06). NOT ENFORCED  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
+- **no-repeat-restated-sentence** — The Solution body does not repeat a sentence from the restated scenario (a decision rule already in the setup); it opens with what is new (4.2.CQ4-CQ10, 2026-10-07). NOT ENFORCED: needs a reader  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: 10c
+- **hint-solution-same-words** — The Hint and Solution use the same words for the same quantity ('the total number of patients' in both), and a scenario verb is not swapped in a later part (Elite, 4.2.CQ11, 2026-10-07). NOT ENFORCED: needs a reader  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: 10d
+- **hidden-description-preview** — A reviewer report that a figure's hidden description shows on screen is checked in the student preview first: QB's editor prints each version's raw cell, so it shows there and nowhere a student looks (4.2.CQ11, 2026-10-07). Review procedure, not a markup rule  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: 15b
 - **list-order-type** — A list whose items have no sequence (definitions, options, causes) is an unordered list, <ul>; a sequence (technology steps, the steps of a method) is <ol>. OVERRULED inside a General Error Explanation, whose points stay <ol> by Elite's own standard (2.1.RD2, 2026-09-24). Elite, 2.2.RD2 hint, 2026-09-29  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: 19l
@@ -54,9 +63,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **hint-question-specific-solution-follows** — The Hint turns the concept into steps for THIS question (actual names, columns, graphs) and the Solution walks the same steps in the same order  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **solution-references-previous-part** — A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
-  reviewer: **not checked**
 - **single-value-variable** — A variable holding a single value is typed into the Expression Builder instead; the variable is deleted. SCOPED 2026-09-18: NOT a column whose cells hold a whole baked TABLE. 3.3.TB6's two constant columns carry the data table itself, and typing them in moved 52 hand-written <math> cells out of the variable channel into six authored fields, where table-cell-expression fails them  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -78,9 +84,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **bare-value-not-explorable** — A bare value expression stores QB's braced ORD shape so it is not announced as "clickable math"; longer formulas stay explorable  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
   reviewer: **not checked**
-- **figure-label-consistency** — A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description  
+- **figure-label-consistency** — A label drawn on a figure is formatted the same way wherever it is referenced: subscripts on the figure, Expression Builder in the prose, words in the sr-only description. A value marked on a figure is labelled in the question's own notation, P(E or F) = 0.45, never a worded label (Elite, 4.2.CQ11, 2026-10-07)  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
-  reviewer: **not checked**
+  reviewer: 20a
 - **tech-command-twin-when-static** — A Technology Instructions command with NO variable column in it leaves the Expression Builder and ships as <code> plus an sr-only twin, so a cell range is spoken 'A2 to A53'. One that carries a variable stays built and accepts the 'colon' reading (html-in-expression). NARROWS the 2026-09-04 note that named 3.3.TB6/TB8/TB5,7,9 as accepted. Mechanism: aria-hidden on an ancestor does NOT silence rendered MathML -- MathJax's own speech string is what the reader says -- so wrapping a built range in a twin is not a fix, the range has to leave the MathML  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md, hawkes-qb-authoring/SKILL.md, hawkes-qb-authoring/references/ANATOMY.md, hawkes-qb-method-blocks/SKILL.md  
   reviewer: 6
@@ -99,6 +105,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **rounding-instruction** — The answer-precision instruction is 'Round your answer to N decimal places.', never 'Express your answer as a decimal.' (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The 2.1 'Round up' wording still applies where the Solution rounds up  (1 warn checks)
 - **outcome-sequence-spoken** — An outcome made of several results (HHH, HHT) is read letter by letter in screen-reader text, 'H H T', to match the figure -- never 'heads, heads, tails' (Elite, 4.1.CQ6, 2026-10-05)  (1 warn checks)
 - **prefix-equals** — A free-response answer box whose prefix names the quantity ends in an equal sign: 'P(E or F) =', not 'P(E or F)' (Elite, 4.2.CQ3/CQ4, 2026-10-06)  (1 warn checks)
+- **part-capitalized** — A back-reference to another part is capitalized Part N ('Part 1'), never 'part 1', in every field a student reads (Elite, 4.2.CQ11, 2026-10-07)  (1 warn checks)
 - **mc-gee-short-fallback** — On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used  (1 warn checks)
 - **abbrev-minorm** — Short forms set as maths go through \minorm{} -- SD, CV, IQR, MAD -- the same way \miitalic{df} carries degrees of freedom, so they are formatted and highlighted as the maths they are rather than typed as two capital letters in a sentence  (1 warn checks)
 - **subscript-label-size** — A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant="normal">. NOT \text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1  (1 warn checks)
@@ -109,6 +116,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tech-list-name** — No one-letter list name in a technology step: sd(a) / a <- c(...) was reported as not heard clearly. Name the list for what it holds (denver, boston). x and y pass (Elite's own 3.2.CQ1); other letters are unruled, so the check fires on a and b only. Elite, 3.2.RD1, 2026-09-29  (1 warn checks)
 - **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
 - **dash-spacing-closed-up** — An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label is exempt. Note the prose variable columns: _iter_text_fields yields only the cells carrying a table, an SVG or a highlight style, so a check that relies on it is blind to exactly the columns most of the debt lives in  (1 warn checks)
+- **solution-references-previous-part** — A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'. It states the earlier part's value BEFORE using it -- 'From Part 1, P(E or F) = 0.65.' then the inequality; the number never first appears inside a comparison (widened 2026-10-07, Elite, 4.2.CQ11)  (1 warn checks)
 - **select-all-one-gee** — A select-all (Checkbox) MC step has NO per-answer EEs; one General Error Explanation with a full body addresses the common mistakes across the incorrect choices, and the Solution takes each choice in turn before concluding  (2 warn checks)
 - **acronym-spoken-letters** — Letters read one at a time (SQL, CO2) get a spoken twin with spaces -- 'S Q L', 'C O 2' -- including an sr-only half that is itself run together. EXTENDED 2026-09-18 (3.2.RD1): the '<place>, XX' state abbreviation is the same defect and is where it actually bites -- 'Denver, CO' and 'Boston, MA' were read as words. The check is scoped to that shape on purpose; a general two-capital rule fires on CSS hex, MathML entities and every variable-column letter in the file  (1 warn checks)
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
@@ -151,10 +159,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
-| `figure-label-consistency` | NONE | 0/0 | — | 1 |
+| `figure-label-consistency` | NONE | 0/0 | 20a | 1 |
 | `hawkes-availability-note` | NONE | 0/0 | — | 1 |
+| `hidden-description-preview` | NONE | 0/0 | 15b | 1 |
 | `hint-question-specific-solution-follows` | NONE | 0/0 | — | 1 |
+| `hint-solution-same-words` | NONE | 0/0 | 10d | 1 |
 | `list-order-type` | NONE | 0/0 | 19l | 1 |
+| `no-repeat-restated-sentence` | NONE | 0/0 | 10c | 1 |
 | `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
 | `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
 | `realdata-links-in-tutors` | NONE | 0/0 | — | 0 |
@@ -162,7 +173,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `rule-first-tutor` | NONE | 0/0 | — | 1 |
 | `single-letter-variable-column-var` | NONE | 0/0 | — | 1 |
 | `single-value-variable` | NONE | 0/0 | — | 1 |
-| `solution-references-previous-part` | NONE | 0/0 | — | 1 |
 | `static-question-variables` | NONE | 0/0 | 14e | 1 |
 | `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
@@ -190,6 +200,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
 | `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
 | `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
+| `part-capitalized` | WARN | 0/1 | 10a | 1 |
 | `prefix-equals` | WARN | 0/1 | — | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `rounding-instruction` | WARN | 0/1 | — | 1 |
@@ -201,6 +212,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
 | `signed-number-token` | WARN | 0/2 | 19h | 1 |
 | `solution-full-stop` | WARN | 0/1 | 14d | 1 |
+| `solution-references-previous-part` | WARN | 0/1 | 10b | 1 |
 | `source-small` | WARN | 0/2 | — | 3 |
 | `subscript-label-size` | WARN | 0/1 | 19f | 1 |
 | `tech-list-name` | WARN | 0/1 | 19n | 1 |
@@ -238,7 +250,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 5/10 | 1, 7, 8, 12, 12c, 14b, 15 | 8 |
+| `sronly-twin` | ERROR | 5/10 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 1/0 | — | 5 |
