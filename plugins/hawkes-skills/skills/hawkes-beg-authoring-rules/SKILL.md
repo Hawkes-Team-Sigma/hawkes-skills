@@ -3099,7 +3099,10 @@ see the last bullet.
   probability you found in Part 1", never "part 1", in the question, Hint,
   Solution and Explain Errors alike. Every example in these rules already
   capitalized it, but nothing said so and a template shipped "part 1" in the
-  Part 2 question and Hint beside "Part 1" in the Solution. WARN
+  Part 2 question and Hint beside "Part 1" in the Solution. "The previous
+  step" / "the earlier step" in a multi-part question is the same defect in
+  QB's wrong word: write "From Part 1, ..." (4.4.RD1-RD3, 4.5.RD3). Inside a
+  Step-By-Step, "the previous step" is correct and is not flagged. WARN
   (`check_part_capitalized`).
 - **A figure label uses the question's own notation.** When the question
   defines events (Write E for ... and F for ...), a value marked on a figure is

@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 53 |
-| validator checks total | 72 ERROR / 127 WARN |
+| validator checks total | 72 ERROR / 128 WARN |
 | reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -105,7 +105,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **rounding-instruction** — The answer-precision instruction is 'Round your answer to N decimal places.', never 'Express your answer as a decimal.' (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The 2.1 'Round up' wording still applies where the Solution rounds up  (1 warn checks)
 - **outcome-sequence-spoken** — An outcome made of several results (HHH, HHT) is read letter by letter in screen-reader text, 'H H T', to match the figure -- never 'heads, heads, tails' (Elite, 4.1.CQ6, 2026-10-05)  (1 warn checks)
 - **prefix-equals** — A free-response answer box whose prefix names the quantity ends in an equal sign: 'P(E or F) =', not 'P(E or F)' (Elite, 4.2.CQ3/CQ4, 2026-10-06)  (1 warn checks)
-- **part-capitalized** — A back-reference to another part is capitalized Part N ('Part 1'), never 'part 1', in every field a student reads (Elite, 4.2.CQ11, 2026-10-07)  (1 warn checks)
+- **part-capitalized** — A back-reference to another part is capitalized Part N ('Part 1'), never 'part 1', in every field a student reads (Elite, 4.2.CQ11, 2026-10-07)  (2 warn checks)
 - **mc-gee-short-fallback** — On an MC step where EVERY incorrect option carries its own Error Explanation, the General Error Explanation body redirects and does not explain. TWO sentences are approved and a check may not demand one: §1's MC filler (SME 2026-08-05, scoped EXEMPT in the rubric 2026-08-24) and Elite's 'You may want to check your work and try again.' (3.2.TB40). The defect is a body that explains, not whichever of the two is used  (1 warn checks)
 - **abbrev-minorm** — Short forms set as maths go through \minorm{} -- SD, CV, IQR, MAD -- the same way \miitalic{df} carries degrees of freedom, so they are formatted and highlighted as the maths they are rather than typed as two capital letters in a sentence  (1 warn checks)
 - **subscript-label-size** — A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant="normal">. NOT \text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1  (1 warn checks)
@@ -200,7 +200,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
 | `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
 | `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
-| `part-capitalized` | WARN | 0/1 | 10a | 1 |
+| `part-capitalized` | WARN | 0/2 | 10a | 1 |
 | `prefix-equals` | WARN | 0/1 | — | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `rounding-instruction` | WARN | 0/1 | — | 1 |

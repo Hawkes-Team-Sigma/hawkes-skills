@@ -144,7 +144,7 @@
   "statement": "A back-reference to another part is capitalized Part N ('Part 1'), never 'part 1', in every field a student reads (Elite, 4.2.CQ11, 2026-10-07)",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
    "10a"

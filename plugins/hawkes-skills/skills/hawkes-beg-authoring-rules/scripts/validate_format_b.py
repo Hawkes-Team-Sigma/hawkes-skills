@@ -2211,6 +2211,14 @@ def check_part_capitalized(q, warnings):
         if m:
             warnings.append(f"{label}: \"{m.group(0)}\" -- write the back-reference as "
                             f"capitalized Part N (\"Part {m.group(1)}\") (Elite, 4.2.CQ11, 2026-10-07)")
+        # "the previous step" is the same back-reference in QB's wrong word:
+        # the student sees parts. Step-by-Step fields are exempt -- there the
+        # previous SBS step IS a step (4.4.RD1-RD3, 4.5.RD3, 2026-10-07).
+        if ".stepByStep[" not in label:
+            m2 = re.search(r'\b(?:the )?(?:previous|earlier) step\b', _strip_tags(text), re.I)
+            if m2:
+                warnings.append(f"{label}: \"{m2.group(0)}\" -- name the part as capitalized Part N "
+                                f"(\"From Part 1, ...\"); QB shows the student parts, not steps")
 
 
 _CMP_VALUE = re.compile(r'(?:[<>]|\\[gl]eq?\b|\\[gl]t\b|\\ne\b|'
