@@ -3141,6 +3141,37 @@ see the last bullet.
   variable column stays an accepted shape (EXPRESSION_BUILDER_RULE.md, about 40
   files); adopt Elite's form as a rule only when the author says so.
 
+#### Findings from the 4.2 Elite review (2026-10-08)
+
+Elite's notes on 4.2.CQ12 and 4.2.RD1. Checked against every rule above; none
+contradicts an existing rule.
+
+- **A word referred to as a word goes in double quotes.** Feedback that talks
+  about the word "or" itself writes `&ldquo;or&rdquo;`, never italic `<em>or</em>`
+  and never plain text, and the same form in every message of the question.
+  Italic and plain text both read as part of the sentence. Not enforced: needs
+  a reader.
+- **A decision hint defines both sides of the threshold.** A hint that names
+  the cut-off for a yes/no decision ("more likely than not" means greater than
+  0.50) also states the other side (less than 0.50 is less likely than not).
+  Giving one side only reads as steering toward that answer. Keep it short:
+  one sentence for both sides, then "Compare ... with 0.50." When the stem
+  already states the decision rule ("predominantly low-carbon if more than
+  half"), the hint does NOT restate it with both sides, which hands over the
+  decision; it only ties the stem's word to the number, neutrally: "Half of the
+  electricity corresponds to a probability of 0.50, marked on the scale below.
+  Compare the probability you found in Part 2 with 0.50." (4.2.RD1). Never a
+  circular line such as "greater than 0.50 is more than half". Not enforced:
+  needs a reader.
+- **No hyphen inside math text.** In the Expression Builder a hyphen in a
+  word, `\text{low-carbon}`, is read as "minus" ("low minus carbon"). Drop the
+  hyphen inside the math only: P(low carbon). Plain text keeps "low-carbon",
+  which is read correctly. A marker label on a figure uses the same form as the
+  math (figure-label-consistency). Not enforced: needs a reader.
+- **The scale's description showing as red text under the figure** is the
+  editor-only display already covered in the 2026-10-07 block. Nothing to fix;
+  say so in the reply note.
+
 #### Findings from the 4.1 Elite review (2026-10-05)
 
 Elite's notes on 4.1.CQ4–CQ7, RD1 and RD2. Checked against every rule above;
