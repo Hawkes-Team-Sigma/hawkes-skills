@@ -152,7 +152,7 @@ Verify: the team's audit checks the split across thousands of builds (contract c
   - `<b>Almost there.</b>` The student took every step correctly but stopped short of the final answer (no mistake, just not finished).
   - `<b>Close.</b>` The student was on the right track and made one slip in the right method, for example reversing the subtraction in the z-score numerator and getting the opposite sign.
   - `<b>Not quite.</b>` Everything else: a wrong approach, a badly misapplied formula, or an answer that comes from several errors or a misconception.
-  - All three are still marked wrong (red feedback, accessibility rules unchanged); only the opening word differs. None of them may reveal the correct value. The purpose is that wrong-answer feedback tells the student how near they were, rather than every message opening the same way.
+  - All three are still marked wrong (red feedback, accessibility rules unchanged); only the opening word differs. None of them may reveal the correct value. The purpose is that wrong-answer feedback tells the student how near they were, so not every message opens the same way.
 - **Never** state the correct value, and never give away the step that IS the task (for a table lookup, the correct row).
 - This covers every feedback string, including fallback text for filler distractors (contract check S8).
 
