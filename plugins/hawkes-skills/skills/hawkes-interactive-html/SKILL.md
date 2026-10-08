@@ -87,9 +87,11 @@ percentages, decimals, or stacked MathML fractions. Reference build:
 @media (max-width: 430px) { #hw-cyu .choices { grid-template-columns: 1fr; } }
 #hw-cyu .choice {
   display: flex; align-items: center; gap: 11px; border: 1px solid #125A9B; border-radius: 8px;
-  padding: 8px 14px; font-size: 13.5px; background: #fff; cursor: pointer; transition: background .12s, border-color .12s;
+  padding: 8px 14px; font-size: 14px; background: #fff; cursor: pointer; transition: background .12s, border-color .12s;
 }
 ```
+
+Choice text is **14px**, the floor for anything a student reads (see the Type row under **Embed frame**). This block said 13.5px until Oct 2026, while the reference build and the chapter 6 CYUs already used 14px.
 
 Two sanctioned variants, nothing else:
 
