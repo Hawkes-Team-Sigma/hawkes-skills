@@ -1,6 +1,6 @@
 ---
 name: beg4-widget-simplify
-description: "Trim a BEG4 learn-screen CYU or Interactive: remove extras, one toggle per function, question first, definitions in a box, Instructions only for multi-step Interactives."
+description: "Trim a BEG4 learn-screen CYU or Interactive: remove extras, one toggle per function, question and scenario in the order the question needs, definitions in a box, Instructions only for multi-step Interactives."
 ---
 
 # BEG4 Learn-Screen Widget Simplify
@@ -44,7 +44,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 4. **Progress.** Step chips or a bar may show where students are.
    - They are display only: `aria-hidden="true"` and never clickable.
    - Put progress above the work, not at the bottom.
-5. **Question first, then the scenario, graph or data.** Never place the scenario above the question.
+5. **Question and scenario.** No fixed order: order them by what the question needs: the question first when it reads on its own, the scenario, graph or data first when the question cannot be understood without it (decided 2026-10-07).
 6. **Choices, then feedback.** Feedback goes directly under the choices.
 7. **One way forward.** A single bottom button (`Next step`, `Next question`, `Next claim`, and so on).
    - It stays hidden until the current part is answered correctly.
@@ -55,7 +55,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 
 1. **Definitions box.** If the CYU states definitions or conditions, put them in a small labelled box, for example `Binomial Conditions` or `Discrete Distributions`. This is usually the only box a CYU needs.
 2. **No Instructions box and no added menu.** An instruction line under the question, such as "Round to two decimal places.", can stay.
-3. **Question first,** then the scenario.
+3. **Question and scenario.** No fixed order: order them by what the question needs: the question first when it reads on its own, the scenario, graph or data first when the question cannot be understood without it (decided 2026-10-07). In a multi-part CYU the scenario sits at the top, above the part tabs.
 4. **Tabs.** Every multi-part CYU uses locked tabs (`Part a`, `Part b`, ...), with `Next part` kept alongside them. A single-part CYU has no tabs. Full rules, including linked parts, the completion note and the puppet for three or more tabs: **Multi-part CYUs** in hawkes-interactive-html.
 5. **Controls.** `Next part` appears only after a correct answer; `Reset` (new values for every part) shows on the last part. Drill-style CYUs keep `New values for Part x`; linked CYUs have no New values. Remove `Try this part again`, arrows and score counters.
 6. **Lock a part** once it is answered correctly.

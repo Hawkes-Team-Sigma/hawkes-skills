@@ -284,7 +284,7 @@ What every part uses (the distribution, its values, and a short scenario if the 
 - Setup only: no question, and no hint about how to answer.
 - It may state facts the CYU isn't practising (6.5a states that the normal-approximation conditions are met, because it practises the continuity correction, not checking conditions). It never states something a part asks for.
 - One to three sentences.
-- A single-part CYU keeps question first, then scenario (beg4-widget-simplify, A-CYU 3).
+- A single-part CYU orders the question and scenario by what the question needs (beg4-widget-simplify, A-CYU 3).
 - A real-world scenario appears only when the Example itself uses one.
 - When New values or Reset changes its numbers, the change is announced (accessibility rule 5).
 
