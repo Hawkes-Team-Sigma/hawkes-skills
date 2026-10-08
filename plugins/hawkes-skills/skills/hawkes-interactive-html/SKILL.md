@@ -335,18 +335,23 @@ Every CYU with three or more tabs, drill style or linked, has the puppet. CYUs w
 
 ### Which kind of widget is it?
 
-Explore the Concept widgets (Interactives) come in two kinds. Sort any widget, new or existing, with this test:
+Explore the Concept widgets (Interactives) come in five kinds. Sort any widget, new or existing, with this test. **An Explore the Concept widget is never turned into a CYU** (decided Oct 2026): a widget with checked questions and nothing to explore is a step-by-step problem, a one-question or matching activity, or a game, and follows the rules for its kind.
 
 | The widget has... | It is... |
 |---|---|
 | No checked questions: the student changes values and watches what happens | an **explorer** (6.1 Comparing Means and Standard Deviations, 6.2 Normal Area, 6.4 Inverse Normal) |
 | Checked questions on the way to an open-ended finish, which hands the controls over for free exploration | a **guided discovery** (6.5 Normal Approximation to the Binomial, 6.5 Simulating a Binomial) |
-| Checked questions and nothing to explore | not an Interactive: it should be a **CYU** |
+| Checked steps that walk through one problem, with no free exploration at the end | a **step-by-step problem** (1.3 Anatomy of an Experiment, 4.5 Distinguishable Permutations) |
+| One checked question, or items to match or sort, often with a scenario menu | a **one-question or matching activity** (1.4 What Are They Actually Measuring, 4.4 Setting Up Bayes' Theorem) |
+| Rounds of quick decisions with a score, a streak or characters | a **game** (3.1 Mean vs. Median Showdown, 3.3 Outlier Showdown, 4.2 Addition Rule Arena) |
 
 - **Explorer.** One screen: a one-line prompt, the controls (boxes, sliders, region buttons), the figure and a result line. Nothing to get right or wrong, no steps, no Instructions box.
 - **Guided discovery.** Numbered steps ask questions that are checked, beside a shared dashboard (the figure and its numbers) that every step refers to. Finished steps stay on screen, so the pattern builds up. A closing line states what was found, and the controls are handed over, so a guided discovery ends as an explorer.
+- **Step-by-step problem.** Follows the 5.2 layout: numbered steps on the left that turn into checks as they are answered, the visual on the right, and the objective or scenario on top. The steps scaffold every decision and calculation (for example: choose P or C, find n and r, compute) and never hand over the method or the answer. A control appears only on the step that needs it, a wrong answer offers Show answer, and Back and Next keep every step's state. It ends on the finished problem, not on free exploration.
+- **One-question or matching activity.** Keeps its layout: one question, or items matched by menus or by dragging. The page reads scenario, then the problem to solve, then the Instructions box; a scenario menu is step 1 and never sits above the scenario. There is one way to drag. The choices stay clickable until the correct one is chosen, and feedback for the correct answer appears only when it is chosen. Choices follow **Writing the choices** (complete statements, parallel pairs).
+- **Game.** Keeps its fun: emoji, characters or mascots, score, streak, cheers and rounds. That is the point of the game. It shows the scenario itself, not abstract clicks: the real setting with its people, a screen showing the live quantity, and counters for the numbers that decide the question. The answer is readable at a glance (a share read against the required threshold), never by counting items on a graph. A reward track ends at a trophy in every scenario. Emoji are decoration and hidden from screen readers (accessibility rule 10), and a cheer shown on screen is also said (accessibility rule 21).
 
-If a draft fits neither kind, say so and ask before building.
+If a draft fits none of the five kinds, say so and ask before building.
 
 ### Figures by widget type
 
@@ -358,6 +363,9 @@ If a draft fits neither kind, say so and ask before building.
 - **Guided discovery.** One figure is the dashboard for every step.
   - When a step asks for a value students must work out themselves, nothing on screen shows that value until they answer.
   - When a step asks them to read a value off the dashboard, the dashboard may show it: the point is the comparison (6.5 Normal Approximation asks for the error at three settings so students see it shrink).
+- **Step-by-step problem.** One figure for the problem, updated as steps are answered. It never shows a value a step asks for until that step is answered.
+- **One-question or matching activity.** The figure shows the question or the items to match, never the answer (the CYU's first job above).
+- **Game.** The figure is the scenario: the setting, the live quantity and the counters. It never shows the answer before the student decides.
 
 Every figure, in every type, follows `hawkes-widget-accessibility`: a description that matches the picture, hidden and rebuilt whenever the figure changes (accessibility rule 3), and, in an explorer, one short line announced after each change (accessibility rule 47). In a CYU it also follows **Question integrity**, rule 6.
 

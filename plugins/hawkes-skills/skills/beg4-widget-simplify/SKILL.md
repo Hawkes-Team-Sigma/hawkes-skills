@@ -49,7 +49,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 7. **One way forward.** A single bottom button (`Next step`, `Next question`, `Next claim`, and so on).
    - It stays hidden until the current part is answered correctly.
    - On the last part the button reads `Start over`. It is the only control there.
-   - Remove every duplicate: prev/next arrows, clickable segments, top toggles, `New values`, `Reset`, `Try another`, and score counters. (This is for Interactives; a CYU pool keeps `Try another`, see A-CYU 8.)
+   - Remove every duplicate: prev/next arrows, clickable segments, top toggles, `New values`, `Reset`, `Try another`, and score counters. (This is for Interactives; a CYU pool keeps `Try another`, see A-CYU 8. A game keeps its score, streak and rounds; see **Widget types and figures** in hawkes-interactive-html.)
 
 ### A-CYU. Check Your Understanding layout
 
@@ -226,7 +226,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 
 Open one of these before rebuilding a similar widget, and match it.
 
-**Not references (being redesigned, Oct 2026):** Interactive 2.2 / 2.3 Choosing a Graph and Interactive 2.2 Word Cloud Cautions. They ask checked questions with nothing to explore, which makes them CYUs in an Interactive's place (see **Widget types and figures** in hawkes-interactive-html). They will be rebuilt as Interactives in a more exploratory direction; do not copy them until then.
+**Not references (being redesigned, Oct 2026):** Interactive 2.2 / 2.3 Choosing a Graph and Interactive 2.2 Word Cloud Cautions. They ask checked questions with nothing to explore. They stay Explore the Concept widgets (one-question or matching activities; see **Widget types and figures** in hawkes-interactive-html), and the redesign does not turn them into CYUs. They will be rebuilt in a more exploratory direction; do not copy them until then.
 
 ## Edit, test, commit
 
