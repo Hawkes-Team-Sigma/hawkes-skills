@@ -1,6 +1,6 @@
 ---
 name: hawkes-interactive-html
-description: Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats "Learn Screen" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, "Example X.Y.Z" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on "build the explorer/interactive", "make a widget + QR", "recreate the HTML to the style guide", "interactive for lesson 6.x", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent. Always use it together with hawkes-widget-accessibility, which holds the accessibility rules every build must follow. Also covers the choice-block CSS every CYU shares (2-column grid, no flex growth, never centred) and the frame and sizing rules for Interactives and Check Your Understanding widgets — trigger on "how wide is the widget", "max-width", "744", "712", "frame size", "widget height", "min-height vs height", "it looks squished", "the font is too small", "taller images", "bigger font", "GT Dimensions control", "the embed crops it", "renders on a phone", "iPhone Pro Max", "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar", "collapse breakpoint". Also owns the title bar every CYU and Interactive opens with (style C: a white badge with the family icon, the label Check Your Understanding or Explore the Concept, and the widget title under it, matching the print margin note); trigger on "title bar", "header bar", "the bar at the top", "badge", "check mark icon", "pointer icon", "Explore the Concept", "margin note icon".
+description: "Build a self-contained, Hawkes-conformant interactive HTML widget for a Stats \"Learn Screen\" example, name it by the house convention, and generate a print-ready QR code pointing to its hosted URL. Use this WHENEVER building or creating an interactive HTML for a Hawkes BEG/DBS/CLC/stats lesson example — normal-curve explorers, slider/canvas widgets, \"Example X.Y.Z\" interactives, learn-screen widgets for the GT CMS / Gutenberg, anything that gets embedded via iframe or hosted for a QR code. Also trigger on \"build the explorer/interactive\", \"make a widget + QR\", \"recreate the HTML to the style guide\", \"interactive for lesson 6.x\", or any request to produce a QR for a hosted interactive. Even if the user only asks for the HTML (no QR) or only the QR (no HTML), use this skill so the conventions and naming stay consistent. Always use it together with hawkes-widget-accessibility, which holds the accessibility rules every build must follow. Also covers the choice-block CSS every CYU shares (2-column grid, no flex growth, never centred) and the frame and sizing rules for Interactives and Check Your Understanding widgets — trigger on \"how wide is the widget\", \"max-width\", \"744\", \"712\", \"frame size\", \"widget height\", \"min-height vs height\", \"it looks squished\", \"the font is too small\", \"taller images\", \"bigger font\", \"GT Dimensions control\", \"the embed crops it\", \"renders on a phone\", \"iPhone Pro Max\", \"QR code scan\", \"standalone widget\", \"white space at the bottom\", \"inner scrollbar\", \"collapse breakpoint\". Also owns the title bar every CYU and Interactive opens with (style C: a white badge with the family icon, the label Check Your Understanding or Explore the Concept, and the widget title under it, matching the print margin note); trigger on \"title bar\", \"header bar\", \"the bar at the top\", \"badge\", \"check mark icon\", \"pointer icon\", \"Explore the Concept\", \"margin note icon\"."
 ---
 
 # Hawkes Interactive HTML + QR
@@ -438,6 +438,26 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 - Symbols in PROSE → native MathML, no MathJax dependency: `<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>&#956;</mi></math>`. Renders in all current browsers; degrades to showing the glyph as text otherwise.
 - Math generated at RUNTIME (anything built from random values) → the `M` builder; see **Question integrity**, rule 4.
 - Symbols painted on a `<canvas>` (axis labels, μ−σ markers) → **cannot** be MathML; draw them as `\uXXXX` glyph strings. They are part of the figure, like labels baked into an image.
+
+**Displayed math (decided Oct 2026).** Math goes on its own line when it is hard to read inside a sentence; a short expression stays in the sentence.
+
+- **Stays inline:** a single expression with no fraction, such as P(z < 0.75) = 0.7734 or x = 54.
+- **On its own line:** any expression containing a fraction, and every worked solution with more than one step.
+- **One step per line.** A chain with several equals signs is split at each equals sign. The first line holds the starting formula; each later line begins with "=":
+
+      z = (x − μ)/σ
+      = (54 − 60)/4
+      = −1.5
+
+  Every line has the same indent, so the equals signs do not line up under one another. Do not line them up: that would need a math table, which accessibility rule 49 allows only inside the hidden visual math.
+
+  Each fraction is stacked with `M.frac` at display size; the slashes here are shorthand only (accessibility rule 15).
+- **Left-aligned with an indent**, never centred: `#hw-cyu .hx-disp{ display:block; margin:6px 0 6px 1.5em; text-align:left; }`. An Explore the Concept widget uses the same rule under its own wrapper id (`#hw-x .hx-disp{ ... }`, or whatever id the widget is scoped to). Each line is its own `.hx-disp` block built with its own `M` call (the builder is not hand-edited).
+- **Answer choices stay inline.** Display lines are for prompts, feedback and worked solutions. Inside a choice tile, a fraction is stacked at display size but stays in the line.
+- **Wrong-answer feedback stops before the final line.** A chain in wrong feedback ends at the formula or a middle step, never the value (**Question integrity**, rule 3).
+- **Check the height.** Stacked steps make feedback taller. Open the tallest part with its feedback showing, and raise `min-height` and the GT Dimensions height if needed; never shrink type below 14px.
+
+Accessibility for displayed math: accessibility rule 49.
 
 **Fonts** — web-safe / system only, no external font downloads:
 - Serif (body, prompt, figure labels): `"HwLiningDigits", Georgia, "Times New Roman", serif`, with the digits-only `@font-face` in **Question integrity**, rule 5.

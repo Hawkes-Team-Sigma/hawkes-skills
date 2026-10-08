@@ -360,6 +360,8 @@ Round 2 (issues 24, 28, 30 to 32), everywhere maths appears, feedback included:
   shrink below the text around them.
 - An expression never breaks across two lines: wrap the visible `<math>` in
   `<span class="hx-nw">` with `white-space:nowrap; display:inline-block;`.
+  *(Rule 49: a multi-step chain is split between steps, one per line; each step
+  stays unbroken.)*
 
 **16. Straight apostrophes only.** `'` in HTML and `\'` in JavaScript strings.
 Never `&#8217;`, `&rsquo;` or `\u2019`. Same decision as the Other Technologies
@@ -760,3 +762,34 @@ students with attention difficulties.
 @media (prefers-reduced-motion: reduce){ #hw-cyu .ti-btn{ animation:none; } }
 ```
 *(CYU 6.2b and 6.5a pulsed forever; decided 2026-10-07.)*
+
+**49. Displayed math is read in order, fits a phone, and is easy to find when
+magnified.** (Decided Oct 2026; layout in **Displayed math** in
+`hawkes-interactive-html`.)
+- **Each line has its own spoken twin**, next to it, so a worked solution is read
+  step by step in the order it is shown.
+- **A line that begins with "=" is spoken "equals ...".** Confirm this in the
+  spoken twin. If the `M` builder does not voice a leading equals sign, report it;
+  never patch the builder's output by hand.
+- **Never align steps with a table a screen reader can reach.** If alignment uses
+  `<mtable>`, it lives only inside the `aria-hidden` visual MathML; otherwise a
+  screen reader announces "table, 3 rows".
+- **Check names and descriptions built from displayed math.** A prompt that names
+  a choice group (rule 31) and feedback that describes a wrong box (rule 24) are
+  read as one string, with the spoken twins joined together. Put a space in the
+  page markup between one line and the next (never by editing the builder's
+  output), and check the name or description in the rendered accessibility tree,
+  never the source, so that no two words run together ("sigmaequals").
+- **No sideways scrolling at 320 px (WCAG 1.4.10).** Breaking at each equals sign
+  is how a long chain fits. Never wrap displayed math in a scrolling box: a
+  scrollable area has to be a Tab stop, which adds a stop to every feedback panel.
+  If one step alone is too wide at 320 px, rewrite or split it, and flag it.
+- **Left-aligned, never centred.** A screen-magnifier user follows the left edge;
+  centred lines are lost off-screen at high zoom.
+- **Check at 320 px wide and at 200% zoom** before delivering. 320 px is the
+  width WCAG measures reflow at; a step that fits at 380 px can still overflow
+  at 320 px.
+
+*Changes rule 15, round 2: "an expression never breaks across two lines" now
+means a single step never breaks. A multi-step chain is split between steps, one
+step per line, as above.*
