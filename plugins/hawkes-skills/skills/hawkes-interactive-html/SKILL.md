@@ -93,12 +93,28 @@ percentages, decimals, or stacked MathML fractions. Reference build:
 
 Choice text is **14px**, the floor for anything a student reads (see the Type row under **Embed frame**). This block said 13.5px until Oct 2026, while the reference build and the chapter 6 CYUs already used 14px.
 
-Two sanctioned variants, nothing else:
+Three sanctioned variants, nothing else:
 
 - **Sentence-length answers, or three of them** — one column:
   `#hw-cyu .choices { display: flex; flex-direction: column; gap: 8px; }` (reference: `CYU_5.4d`).
 - **Three short answers side by side** — `grid-template-columns: repeat(3, 1fr)` with the
   one-column media query moved to `max-width: 560px` (reference: `CYU_3.3b`).
+- **Two-word Yes/No answers** -- two tiles side by side, each taking half the row, the
+  label bold and centred in its tile (reference: `CYU_6.1a`, finalized by the SME; used
+  by 8.3a, 8.4a, 8.5a). Approved Oct 2026. Copy it as it stands:
+
+  ```css
+  #hw-cyu .choices { display: flex; gap: 10px; }
+  #hw-cyu .choice {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #125A9B; border-radius: 8px;
+    padding: 9px 14px; font-size: 14px; font-weight: 700; background: #fff; cursor: pointer; transition: background .12s, border-color .12s;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0c5d6c;
+  }
+  ```
+
+  This is the one exception to the two rules below: `flex: 1` here only splits the row's
+  WIDTH between the two tiles (the row is horizontal, so it cannot take the card's
+  height), and the centred label is allowed only for this two-word Yes/No layout.
 
 **Never add flex growth to the choice block.** `flex: 1 0 auto` on `.choices` (or
 `flex: 1 1 auto` on `.choice`) makes the block absorb the card's leftover height, so a
@@ -107,7 +123,7 @@ supposed to fall BETWEEN the choices and the action row — `.actions { margin-t
 in the skeleton already does that, which is why the reference builds look right without
 touching `.choices`.
 
-**Never centre or cap the choice block, and never centre inside a tile.** No
+**Never centre or cap the choice block, and never centre inside a tile** (except the Yes/No variant above). No
 `max-width` / `margin: 0 auto` on `.choices`, no `justify-content: center` on `.choice`.
 The tiles run the full card width, flush left under the prompt, radio dot on the left
 edge. A centred, narrowed block floats away from the left-aligned prompt above it and
