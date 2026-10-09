@@ -274,7 +274,7 @@ Round 2 (2026-10-06) settled the remaining cases:
 - **A part's summary** is read once, from focus. The status message says only
   "Part a complete." (the last part: "Part d complete. Great job!").
 - **The unlock message also says how many parts are left**, the count the
-  caption beside the mascot shows: "Part c is now unlocked. 3 to go."
+  caption beside Datum shows: "Part c is now unlocked. 3 to go."
 - *(Replaced by rule 31, round 3: the group is named by its question, and nothing is announced on a tab switch.)*
 - **In a CYU the answer group is named "Answer choices"**
   (`aria-label="Answer choices"` on the `role="radiogroup"`), never
@@ -419,7 +419,7 @@ way.
 is also said.** Never send `innerHTML` to it: NVDA read raw
 `<span aria-hidden="true"><math ...` and doubled "approximately". Send the
 spoken form (`spoken(...)`, the sr-only twin), never the visual markup. A
-visible "Great job!" beside the mascot goes into the last part's message.
+visible "Great job!" beside Datum goes into the last part's message.
 
 **22. A step list says which steps are finished.** A tick and grey text tell
 only a sighted student. A finished step starts with hidden text, and the

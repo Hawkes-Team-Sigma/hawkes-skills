@@ -56,7 +56,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 1. **Definitions box.** If the CYU states definitions or conditions, put them in a small labelled box, for example `Binomial Conditions` or `Discrete Distributions`. This is usually the only box a CYU needs.
 2. **No Instructions box and no added menu.** An instruction line under the question, such as "Round to two decimal places.", can stay.
 3. **Question and scenario.** No fixed order: order them by what the question needs: the question first when it reads on its own, the scenario, graph or data first when the question cannot be understood without it (decided 2026-10-07). In a multi-part CYU the scenario sits at the top, above the part tabs.
-4. **Tabs.** Every multi-part CYU uses locked tabs (`Part a`, `Part b`, ...), with `Next part` kept alongside them. A single-part CYU has no tabs. Full rules, including linked parts, the completion note and the puppet for three or more tabs: **Multi-part CYUs** in hawkes-interactive-html.
+4. **Tabs.** Every multi-part CYU uses locked tabs (`Part a`, `Part b`, ...), with `Next part` kept alongside them. A single-part CYU has no tabs. Full rules, including linked parts, the completion note and Datum for three or more tabs: **Multi-part CYUs** in hawkes-interactive-html.
 5. **Controls.** `Next part` appears only after a correct answer; `Reset` (new values for every part) shows on the last part. Drill-style CYUs keep `New values for Part x`; linked CYUs have no New values. Remove `Try this part again`, arrows and score counters.
 6. **Lock a part** once it is answered correctly.
 7. **Wrong answers** name the mistake or give the formula without the final value.
@@ -217,7 +217,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 | CYU conditions box, Try another over a fixed mixed order, no Instructions | CYU 5.2a, 5.3a, 5.4a, 5.4d |
 | Show answer button for typed answers | CYU 5.1a, 5.2b, 5.4b |
 | Graph matching with a menu under each graph | CYU 7.1b |
-| Tabs, New values for one part, puppet goal with a two-state picture (see Multi-part CYUs in hawkes-interactive-html for where the rules now differ) | CYU 6.5a |
+| Tabs, New values for one part, Datum's goal with a two-state picture (see Multi-part CYUs in hawkes-interactive-html for where the rules now differ) | CYU 6.5a |
 | Balanced answer position, no part giving away another, wrong methods never graded right, MathML builder, lining digits, figure descriptions (copy these patterns only; see Question integrity in hawkes-interactive-html) | CYU 6.2b |
 | Few buttons, counters in words, book E(X) formula, measured axis margin | Interactive 5.1 Three Coin Game |
 | Stepped explorer: one-line steps, Next step at bottom, Start over on last step | Interactive 5.2 Binomial / 5.3 Poisson Explorer |

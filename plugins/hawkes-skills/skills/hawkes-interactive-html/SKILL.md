@@ -284,9 +284,9 @@ No automated check can tell whether feedback teaches the right thing. Whenever a
 5. Read the prompt and the feedback together: some defects are invisible in either alone.
 
 
-## Multi-part CYUs: tabs, controls, completion and the puppet (BINDING, Oct 2026)
+## Multi-part CYUs: tabs, controls, completion and Datum (BINDING, Oct 2026)
 
-Reference builds: `CYU_6.5a_Continuity_Correction.html` (drill style, two-state puppet) and `CYU_6.2b_Standard_Normal_Area.html` (drill style, puppet that shows progress part by part). Copy their structure, but follow this section where they differ from it: both were built before these rulings.
+Reference builds: `CYU_6.5a_Continuity_Correction.html` (drill style, two-state Datum) and `CYU_6.2b_Standard_Normal_Area.html` (drill style, Datum showing progress part by part). Copy their structure, but follow this section where they differ from it: both were built before these rulings.
 
 There are two kinds of multi-part CYU:
 
@@ -338,17 +338,17 @@ The first time every part is answered, a plain line appears directly below the l
 - Drill style: **"Select any tab to practice that part again, or select Reset to start over with new values."**
 - Linked: **"Select any tab to review a part, or select Reset to start over with new values."**
 
-Screen readers: focus lands on the feedback as usual, and the status message then says, once: "All N parts answered." + the puppet's finishing caption (if there is a puppet) + the completion note. If a solved part is cleared (New values), the announcement can fire again when everything is answered again.
+Screen readers: focus lands on the feedback as usual, and the status message then says, once: "All N parts answered." + Datum's finishing caption (if Datum is there) + the completion note. If a solved part is cleared (New values), the announcement can fire again when everything is answered again.
 
-### The puppet goal (three or more tabs)
+### Datum's goal (three or more tabs)
 
-Every CYU with three or more tabs, drill style or linked, has the puppet, Datum. CYUs with fewer tabs do not.
+Every CYU with three or more tabs, drill style or linked, has Datum, the puppet character. Always call him Datum, never "the puppet" or "the mascot", in anything a student reads or hears and in these skills. CYUs with fewer tabs do not have him.
 
-- **Always Datum, in light royal blue** (body `#4A8BD0`, dark `#2A64A6`, mouth and brows `#0A2A47`; decided 2026-10-09, replacing slate grey). The same character and the same color in every CYU. Copy `mascot()` from 6.5a. The puppet takes another color only when the color means something, such as a parameter or a statistic in a game (3.1 Mean vs. Median Showdown); in a CYU it is only there to motivate, so it is always this blue.
+- **Always Datum, in light royal blue** (body `#4A8BD0`, dark `#2A64A6`, mouth and brows `#0A2A47`; decided 2026-10-09, replacing slate grey). The same character and the same color in every CYU. Copy `mascot()` from 6.5a. Datum takes another color only when the color means something, such as a parameter or a statistic in a game (3.1 Mean vs. Median Showdown); in a CYU it is only there to motivate, so it is always this blue.
 - **One fixed reward per CYU, from this list only:** an apple, a pretzel, an ice cream cone, a cup of coffee, a walk in the park, or being freed from the cage. The cage is for five-part CYUs only (one lock per part); once freed, Datum steps out at full size. Rewards rotate in book order so neighboring CYUs differ. No other rewards (no lemonade, balloon, or unnamed drink, snack or treat).
 - **Placement:** the right end of the tab row, a drawing about 90 x 62, the caption to its left. On narrow frames both drop onto their own line under the tabs; set that breakpoint by measuring with every tab showing its check.
 - **Picture:** either two states (waiting, then has it, as in 6.5a) or progress part by part (one padlock per part, as in 6.2b), whichever suits the scenario. No animation.
-- **Caption:** real text, 14px, and it names the puppet and what it gets, so a screen-reader student gets the same story a sighted student sees:
+- **Caption:** real text, 14px, and it names Datum and what he gets, so a screen-reader student gets the same story a sighted student sees:
   - Start: "Answer all four parts to give Datum a pretzel." (or "...to take Datum for a walk in the park.", "...to free Datum from the cage.")
   - Partway: "4 to go!", "3 to go!", ...
   - End: "Datum has his pretzel." (or "Datum is out in the park.", "Datum is free.") with **"Great job!" always on its own line underneath**. Build the end caption as two block-level spans rather than one string, so "Great job!" never wraps onto the line above it. The end caption is bold, `#15622f`. The status message says the same words once.
@@ -376,7 +376,7 @@ Explore the Concept widgets (Interactives) come in five kinds. Sort any widget, 
 - **One-question or matching activity.** Keeps its layout: one question, or items matched by menus or by dragging. The page reads scenario, then the problem to solve, then the Instructions box; a scenario menu is step 1 and never sits above the scenario. There is one way to drag. The choices stay clickable until the correct one is chosen, and feedback for the correct answer appears only when it is chosen. Choices follow **Writing the choices** (complete statements, parallel pairs).
 - **Game.** Keeps its fun: emoji, characters or mascots, score, streak, cheers and rounds. That is the point of the game. It shows the scenario itself, not abstract clicks: the real setting with its people, a screen showing the live quantity, and counters for the numbers that decide the question. The answer is readable at a glance (a share read against the required threshold), never by counting items on a graph. A reward track ends at a trophy in every scenario. Emoji are decoration and hidden from screen readers (accessibility rule 10), and a cheer shown on screen is also said (accessibility rule 21).
 
-**Send-off (decided 2026-10-09).** At the very end of a long Explore widget, a little confetti and a small teal puppet with a party face appear with "Great job!" (body `#0E7C90`, feet and arms `#0A5C6C`). It is not part of the steps and is not named to students. The picture is hidden from screen readers; "Great job!" is also said (accessibility rule 21). Reference: Explore 5.3 Poisson. This is not Datum's CYU reward and never replaces it.
+**Send-off (decided 2026-10-09).** At the very end of a long Explore widget, a little confetti and Datum appears in teal with a party face and "Great job!" (body `#0E7C90`, feet and arms `#0A5C6C`). He is not part of the steps and is not mentioned in them. The picture is hidden from screen readers; "Great job!" is also said (accessibility rule 21). Reference: Explore 5.3 Poisson. This is the Explore send-off only; it never replaces Datum's reward in a CYU.
 
 If a draft fits none of the five kinds, say so and ask before building.
 
