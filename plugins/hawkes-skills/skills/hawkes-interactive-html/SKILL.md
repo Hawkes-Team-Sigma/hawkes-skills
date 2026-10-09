@@ -353,7 +353,7 @@ Every CYU with three or more tabs, drill style or linked, has the puppet. CYUs w
 
 ### Which kind of widget is it?
 
-Explore the Concept widgets (Interactives) come in five kinds. Sort any widget, new or existing, with this test. **An Explore the Concept widget is never turned into a CYU** (decided Oct 2026): a widget with checked questions and nothing to explore is a step-by-step problem, a one-question or matching activity, or a game, and follows the rules for its kind.
+Explore the Concept widgets (Interactives) come in five kinds. Sort any widget, new or existing, with this test. **An Explore the Concept widget is never turned into a CYU** (decided Oct 2026): a widget with checked questions and nothing to explore is a step-by-step problem, a one-question or matching activity, or a game, and follows the rules for its kind. Two named exceptions, decided by the author on 2026-10-08: Interactive 1.2 *What Does Zero Mean?* became CYU 1.2b, and Interactive 1.4 *What Are They Actually Measuring?* becomes CYU 1.5a. Do not turn either back into an Explore widget, and do not treat them as a precedent for converting any other widget.
 
 | The widget has... | It is... |
 |---|---|
