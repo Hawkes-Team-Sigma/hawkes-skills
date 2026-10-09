@@ -342,16 +342,16 @@ Screen readers: focus lands on the feedback as usual, and the status message the
 
 ### The puppet goal (three or more tabs)
 
-Every CYU with three or more tabs, drill style or linked, has the puppet. CYUs with fewer tabs do not.
+Every CYU with three or more tabs, drill style or linked, has the puppet, Datum. CYUs with fewer tabs do not.
 
-- **Always the same slate-grey puppet** (body `#6b7d8c`, dark `#44525e`). It is grey on purpose: coloured versions of the puppet appear in Interactives where each colour stands for something (mean, median, ...). In a CYU it is only there to motivate, so it is never coloured. Copy `mascot()` from 6.5a.
-- **The puppet needs something, and finishing the CYU gives it.** Each CYU picks its own need: a drink, a treat, a snack, freedom from a cage.
+- **Always Datum, in light royal blue** (body `#4A8BD0`, dark `#2A64A6`, mouth and brows `#0A2A47`; decided 2026-10-09, replacing slate grey). The same character and the same color in every CYU. Copy `mascot()` from 6.5a. The puppet takes another color only when the color means something, such as a parameter or a statistic in a game (3.1 Mean vs. Median Showdown); in a CYU it is only there to motivate, so it is always this blue.
+- **One fixed reward per CYU, from this list only:** an apple, a pretzel, an ice cream cone, a cup of coffee, a walk in the park, or being freed from the cage. The cage is for five-part CYUs only (one lock per part); once freed, Datum steps out at full size. Rewards rotate in book order so neighboring CYUs differ. No other rewards (no lemonade, balloon, or unnamed drink, snack or treat).
 - **Placement:** the right end of the tab row, a drawing about 90 x 62, the caption to its left. On narrow frames both drop onto their own line under the tabs; set that breakpoint by measuring with every tab showing its check.
 - **Picture:** either two states (waiting, then has it, as in 6.5a) or progress part by part (one padlock per part, as in 6.2b), whichever suits the scenario. No animation.
 - **Caption:** real text, 14px, and it names the puppet and what it gets, so a screen-reader student gets the same story a sighted student sees:
-  - Start: "Answer all five parts to give the puppet an ice cream cone."
+  - Start: "Answer all four parts to give Datum a pretzel." (or "...to take Datum for a walk in the park.", "...to free Datum from the cage.")
   - Partway: "4 to go!", "3 to go!", ...
-  - End: "Delicious! The puppet has its ice cream." with **"Great job." always on its own line underneath**. Build the end caption as two block-level spans rather than one string, so "Great job." never wraps onto the line above it. The end caption is bold, `#15622f`.
+  - End: "Datum has his pretzel." (or "Datum is out in the park.", "Datum is free.") with **"Great job!" always on its own line underneath**. Build the end caption as two block-level spans rather than one string, so "Great job!" never wraps onto the line above it. The end caption is bold, `#15622f`. The status message says the same words once.
   - The number word comes from the part count, never typed in (6.2b shipped "All four parts" on a five-part CYU).
   - If the 14px caption runs taller than the picture beside the tabs, widen the caption box; never shrink the text. Check at 740px and about 380px.
 - **Screen readers:** the picture is `aria-hidden`: the tabs already say which parts are answered and the caption says how many are left, so a description would repeat them and interrupt feedback each time it changed. The caption changing is not announced on its own. The count is spoken once per part, inside the unlock message ("Part c is now unlocked. 3 to go.", accessibility rule 33), and finishing is announced once, with the completion note.
@@ -375,6 +375,8 @@ Explore the Concept widgets (Interactives) come in five kinds. Sort any widget, 
 - **Step-by-step problem.** Follows the 5.2 layout: numbered steps on the left that turn into checks as they are answered, the visual on the right, and the objective or scenario on top. The steps scaffold every decision and calculation (for example: choose P or C, find n and r, compute) and never hand over the method or the answer. A control appears only on the step that needs it, a wrong answer offers Show answer, and Back and Next keep every step's state. It ends on the finished problem, not on free exploration.
 - **One-question or matching activity.** Keeps its layout: one question, or items matched by menus or by dragging. The page reads scenario, then the problem to solve, then the Instructions box; a scenario menu is step 1 and never sits above the scenario. There is one way to drag. The choices stay clickable until the correct one is chosen, and feedback for the correct answer appears only when it is chosen. Choices follow **Writing the choices** (complete statements, parallel pairs).
 - **Game.** Keeps its fun: emoji, characters or mascots, score, streak, cheers and rounds. That is the point of the game. It shows the scenario itself, not abstract clicks: the real setting with its people, a screen showing the live quantity, and counters for the numbers that decide the question. The answer is readable at a glance (a share read against the required threshold), never by counting items on a graph. A reward track ends at a trophy in every scenario. Emoji are decoration and hidden from screen readers (accessibility rule 10), and a cheer shown on screen is also said (accessibility rule 21).
+
+**Send-off (decided 2026-10-09).** At the very end of a long Explore widget, a little confetti and a small teal puppet with a party face appear with "Great job!" (body `#0E7C90`, feet and arms `#0A5C6C`). It is not part of the steps and is not named to students. The picture is hidden from screen readers; "Great job!" is also said (accessibility rule 21). Reference: Explore 5.3 Poisson. This is not Datum's CYU reward and never replaces it.
 
 If a draft fits none of the five kinds, say so and ask before building.
 
