@@ -358,27 +358,53 @@ Every CYU with three or more tabs, drill style or linked, has Datum, the puppet 
 
 ## Widget types and figures (BINDING, Oct 2026)
 
-### Which kind of widget is it?
+### The four types: why each Explore widget exists (BINDING, decided 2026-10-09)
 
-Explore the Concept widgets (Interactives) come in five kinds. Sort any widget, new or existing, with this test. **An Explore the Concept widget is never turned into a CYU** (decided Oct 2026): a widget with checked questions and nothing to explore is a step-by-step problem, a one-question or matching activity, or a game, and follows the rules for its kind. Three named exceptions, decided by the author on 2026-10-08: Interactive 1.2 *What Does Zero Mean?* became CYU 1.2b, Interactive 1.4 *What Are They Actually Measuring?* became CYU 1.5a, and Interactive 2.2 *What a Word Cloud Cannot Tell You* became CYU 2.2c. Do not turn any of them back into an Explore widget, and do not treat them as a precedent for converting any other widget.
+Every Explore the Concept widget has exactly one type, chosen by its **goal**, never at random. Each type answers one GAISE 2016 College Report recommendation; how every widget is built (accessibility, scaffolds that fade, feedback that never locks, Datum's touch of play) answers UDL Guidelines 3.0. The front matter explains this to instructors.
 
-| The widget has... | It is... |
-|---|---|
-| No checked questions: the student changes values and watches what happens | an **explorer** (6.1 Comparing Means and Standard Deviations, 6.2 Normal Area, 6.4 Inverse Normal) |
-| Checked questions on the way to an open-ended finish, which hands the controls over for free exploration | a **guided discovery** (6.5 Normal Approximation to the Binomial, 6.5 Simulating a Binomial) |
-| Checked steps that walk through one problem, with no free exploration at the end | a **step-by-step problem** (1.3 Anatomy of an Experiment, 4.5 Distinguishable Permutations) |
-| One checked question, or items to match or sort, often with a scenario menu | a **one-question or matching activity** (1.4 What Are They Actually Measuring, 4.4 Setting Up Bayes' Theorem) |
-| Rounds of quick decisions with a score, a streak or characters | a **game** (3.1 Mean vs. Median Showdown, 3.3 Outlier Showdown, 4.2 Addition Rule Arena) |
+| Type | GAISE recommendation | Goal for the student | Layouts it uses | Model |
+|---|---|---|---|---|
+| **Play** | 4. Foster active learning | Build quick intuition and motivation through a game | game | 3.1 Mean vs. Median Showdown, 3.3 Outlier Showdown, 4.2 Addition Rule Arena |
+| **Discover** | 5. Use technology to explore concepts and analyze data | Change a value, sample or setting and see how a concept behaves and why | explorer, guided discovery | 5.3 Poisson Explorer |
+| **Practice** | 2. Focus on conceptual understanding | Work a problem by making every decision yourself | step-by-step problem | 4.6 From Counting to Probability |
+| **Think Statistically** | 1. Teach statistical thinking | Apply a concept to a real situation: choose, match, identify or spot a problem | one-question or matching activity; a study labeled step by step (1.3 Anatomy) | 2.4 Spot the Misleading Graph |
 
-- **Explorer.** One screen: a one-line prompt, the controls (boxes, sliders, region buttons), the figure and a result line. Nothing to get right or wrong, no steps, no Instructions box.
-- **Guided discovery.** Numbered steps ask questions that are checked, beside a shared dashboard (the figure and its numbers) that every step refers to. Finished steps stay on screen, so the pattern builds up. A closing line states what was found, and the controls are handed over, so a guided discovery ends as an explorer.
-- **Step-by-step problem.** Follows the 5.2 layout: numbered steps on the left that turn into checks as they are answered, the visual on the right, and the objective or scenario on top. The steps scaffold every decision and calculation (for example: choose P or C, find n and r, compute) and never hand over the method or the answer. A control appears only on the step that needs it, a wrong answer offers Show answer, and Back and Next keep every step's state. It ends on the finished problem, not on free exploration.
-- **One-question or matching activity.** Keeps its layout: one question, or items matched by menus or by dragging. The page reads scenario, then the problem to solve, then the Instructions box; a scenario menu is step 1 and never sits above the scenario. There is one way to drag. The choices stay clickable until the correct one is chosen, and feedback for the correct answer appears only when it is chosen. Choices follow **Writing the choices** (complete statements, parallel pairs).
-- **Game.** Keeps its fun: emoji, characters or mascots, score, streak, cheers and rounds. That is the point of the game. It shows the scenario itself, not abstract clicks: the real setting with its people, a screen showing the live quantity, and counters for the numbers that decide the question. The answer is readable at a glance (a share read against the required threshold), never by counting items on a graph. A reward track ends at a trophy in every scenario. Emoji are decoration and hidden from screen readers (accessibility rule 10), and a cheer shown on screen is also said (accessibility rule 21).
+- GAISE 3 (real data with a context and purpose) is in **every** widget: each opens with a real scenario that stands on its own. GAISE 6 (assessments that improve learning) is the **CYUs** in each section. Do not claim GAISE 1's "multivariable thinking" emphasis; no widget is built around it.
+- **Type tag.** The banner is unchanged ("Explore the Concept" and the title). The type sits on the right as a white pill: `background:#fff; color:#0A5C6C; border-radius:999px; padding:4px 12px; font:700 14px`. The visible tag is `aria-hidden`; the screen-reader heading ends with it ("Explore the Concept: Spot the Misleading Graph, Think Statistically"). A tagline that used to sit there moves into the goal box.
+- **One frame for every type, top to bottom:** banner with tag, the real scenario, the goal box, the middle (which changes with the type), the ending, then teal Datum's send-off, then Start over (or New scenario) and the data sources.
+  - Goal box: **How to Play** for Play; **Instructions** for Think Statistically; a one-sentence **Objective** for Discover and Practice, where the numbered steps are the instructions.
+  - Ending: the final score and trophy (Play), "What you found" (Discover, Think Statistically), or the finished problem (Practice).
+
+- **An Explore the Concept widget is never turned into a CYU** (decided Oct 2026): a widget with checked questions and nothing to explore is a Practice, Think Statistically or Play widget and follows the rules for its type. Three named exceptions, decided by the author on 2026-10-08: Interactive 1.2 *What Does Zero Mean?* became CYU 1.2b, Interactive 1.4 *What Are They Actually Measuring?* became CYU 1.5a, and Interactive 2.2 *What a Word Cloud Cannot Tell You* became CYU 2.2c. Do not turn any of them back into an Explore widget, and do not treat them as a precedent for converting any other widget.
+
+**It does what its type claims only if** (check every widget of the type against its list; a widget that fails is fixed or re-sorted, never just relabeled):
+
+| Play | Discover | Practice | Think Statistically |
+|---|---|---|---|
+| A decision every round | Every part needs a change before its question | The student makes every decision | The context decides the answer |
+| The result shows why, on screen | The answer comes only from what was observed | The method is never handed over | Feedback names the reason in this context |
+| Score, rounds and cheers | "What you found" names the big idea | One decision per step | More than one scenario |
+| Answer readable at a glance | Nothing to calculate by hand | Show answer after a wrong try; New scenario gives fresh numbers | Correct-answer feedback only when it is chosen |
+
+**Play rules (decided 2026-10-09; model 4.2 Addition Rule Arena):**
+- The goal box is headed **How to Play** and opens with the goal of the game and what it takes to win: "**Goal:** Sort 8 pairs of events correctly. Get 6 or more right to win the trophy." Then two to four short steps.
+- 8 rounds; 5 when one round has two steps. A round bar shows "Round k of N", the score and the streak.
+- A round scores only when it is right on the first try, without Show answer. A wrong answer never locks (the other choice stays open); it ends the streak.
+- A correct answer gets a cheer that counts the streak ("Three in a row!"), and the result shows why on screen (the mean slides into place, the fence is drawn, two circles overlap or sit apart).
+- Each round has a real setting. Pick settings that do not give the answer away (a variable that can come out skewed either way, not "household income").
+- The ending replaces the play area: the trophy at 6 of 8 (4 of 5) with "You won the trophy!", or "So close! Get 6 or more right to win the trophy."; the final score; the best streak; a one-line takeaway only when the trophy is won; then teal Datum and **Play again**. The status message says all of it, ending with "Great job!".
+
+**Layouts within the types.** The five layouts below describe how a widget is built; the type above says why it exists.
+
+- **Explorer** (Discover). One screen: a one-line prompt (this is its Objective), the controls (boxes, sliders, region buttons), the figure and a result line. Nothing to get right or wrong, no steps, no Instructions box.
+- **Guided discovery** (Discover). Numbered steps ask questions that are checked, beside a shared dashboard (the figure and its numbers) that every step refers to. Finished steps stay on screen, so the pattern builds up. A closing line states what was found, and the controls are handed over, so a guided discovery ends as an explorer.
+- **Step-by-step problem** (Practice; also a Think Statistically study such as 1.3 Anatomy). Follows the 5.2 layout: numbered steps on the left that turn into checks as they are answered, the visual on the right, and above them the scenario, then the one-sentence Objective (the frame above). The steps scaffold every decision and calculation (for example: choose P or C, find n and r, compute) and never hand over the method or the answer. A control appears only on the step that needs it, a wrong answer offers Show answer, and Back and Next keep every step's state. It ends on the finished problem, not on free exploration.
+- **One-question or matching activity** (Think Statistically). Keeps its layout: one question, or items matched by menus or by dragging. The page reads scenario, then the problem to solve, then the Instructions box; a scenario menu is step 1 and never sits above the scenario. There is one way to drag. The choices stay clickable until the correct one is chosen, and feedback for the correct answer appears only when it is chosen. Choices follow **Writing the choices** (complete statements, parallel pairs).
+- **Game** (the Play layout). Keeps its fun: emoji, characters or mascots, score, streak, cheers and rounds. That is the point of the game. It shows the scenario itself, not abstract clicks: the real setting with its people, a screen showing the live quantity, and counters for the numbers that decide the question. The answer is readable at a glance (a share read against the required threshold), never by counting items on a graph. A reward track ends at a trophy in every scenario. Emoji are decoration and hidden from screen readers (accessibility rule 10), and a cheer shown on screen is also said (accessibility rule 21).
 
 **Send-off (decided 2026-10-09).** At the very end of a long Explore widget, a little confetti and Datum appears in teal with a party face and "Great job!" (body `#0E7C90`, feet and arms `#0A5C6C`). Datum is not part of the steps and is not mentioned in them. The picture is hidden from screen readers; "Great job!" is also said (accessibility rule 21). Reference: Explore 5.3 Poisson. This is the Explore send-off only; it never replaces Datum's reward in a CYU.
 
-If a draft fits none of the five kinds, say so and ask before building.
+If a draft fits none of the four types, or its goal does not match its layout, say so and ask before building.
 
 ### Figures by widget type
 
