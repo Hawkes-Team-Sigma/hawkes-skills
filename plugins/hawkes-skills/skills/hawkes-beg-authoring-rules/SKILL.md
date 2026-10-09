@@ -3141,6 +3141,45 @@ see the last bullet.
   variable column stays an accepted shape (EXPRESSION_BUILDER_RULE.md, about 40
   files); adopt Elite's form as a rule only when the author says so.
 
+#### Findings from the 4.3 Elite review (2026-10-09)
+
+Elite's notes on 4.3.CQ3, CQ4 and CQ6. Checked against every rule above; none
+contradicts an existing rule. The fold-open (checkbox) pattern stays the house
+form for table and technology method blocks (hawkes-qb-method-blocks); the rule
+below is about a probability rule or definition in a CQ tutor only.
+
+- **The 4.2.CQ9-CQ11 tutor structure is the standard for a probability CQ.**
+  Hint: what the wording means in this scenario, the rule named ("rule
+  below"), then the rule stated in a sentence with its formula centered.
+  Solution: why the rule applies, "The rule is given by:" with the formula,
+  the given values named in the question's notation (P(E), P(F), P(E and F)),
+  "Substituting the known values:" with the work as ONE aligned expression
+  (\eqalign), then "Therefore, ..." naming the quantity. Free-response GEE:
+  "You may have made a mistake in one of the following:" then numbered items
+  (identifying the probability asked for, in notation; choosing the rule and
+  why; reading or naming the values; substituting). Not enforced: needs a
+  reader.
+- **A rule or definition a CQ tutor relies on is stated in the text, not in a
+  fold-open box.** 4.2.CQ11 states its rule inline; the 4.3 boxes were removed
+  for that reason. When the question's events use letters, the setup defines
+  them ("Write E for ... and F for ...") in the stem and every tutor header,
+  and the answer box uses the same notation (P(F | E) =, not P(spam | flagged) =).
+- **Nothing follows the last block of a tutor field.** A fold-open box, table
+  or centered expression that ends a hint or solution is not followed by a
+  `<br />`; the trailing break shows as an extra blank line (4.3.CQ3). Inside a
+  field the single `<br />` after a closed block stays.
+- **A tutor or stem table carries no inline style.** The form is
+  `<table class="data-table" data-clipboard-source="...">`; the house CSS does
+  the layout. `style="border-collapse: ...; margin: ..."` on the table is a
+  defect (4.3.CQ6).
+- **"At least" is compared with >=, never >.** The comparison symbol matches
+  the condition: "at least 0.80" gives 0.8740 >= 0.80 (TeX column \geq, XML
+  column &#x2265;); a version below the threshold shows <. The hint defines the
+  term neutrally ("At least 0.80 means greater than or equal to 0.80. Compare
+  the probability you found in Part 1 with 0.80."), per the decision-hint rule
+  of 2026-10-08. `check_value_mathml_refs_agree` now reads \geq / \leq / \neq
+  in a TeX column as the same symbol as the entity in its XML twin.
+
 #### Findings from the 4.2 Elite review (2026-10-08)
 
 Elite's notes on 4.2.CQ12 and 4.2.RD1. Checked against every rule above; none

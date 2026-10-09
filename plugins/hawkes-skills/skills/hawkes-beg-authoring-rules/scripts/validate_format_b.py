@@ -2289,9 +2289,19 @@ def check_value_mathml_refs_agree(q, errors):
             cells[(var.get("name"), col)] = tuple(
                 _html.unescape(str(r[i])).strip() for r in rows if i < len(r))
 
+    # The LaTeX column may also carry a relation as its TeX command while the
+    # XML column carries the character: "\\geq" beside "&#x2265;" (4.3.CQ4,
+    # 2026-10-09, where "at least" needs >= and the TeX column cannot hold the
+    # entity). Read both as the same symbol.
+    _TEX_REL = {"\\geq": "\u2265", "\\ge": "\u2265", "\\leq": "\u2264",
+                "\\le": "\u2264", "\\neq": "\u2260", "\\ne": "\u2260"}
+
+    def _norm(col):
+        return tuple(_TEX_REL.get(c, c) for c in col)
+
     def _same(a, b):
         va, vb = cells.get(a), cells.get(b)
-        return va is not None and va == vb
+        return va is not None and vb is not None and _norm(va) == _norm(vb)
 
     for e in q.get("expressions") or []:
         val = e.get("value") or ""
