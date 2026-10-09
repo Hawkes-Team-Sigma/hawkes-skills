@@ -93,6 +93,13 @@ percentages, decimals, or stacked MathML fractions. Reference build:
 
 Choice text is **14px**, the floor for anything a student reads (see the Type row under **Embed frame**). This block said 13.5px until Oct 2026, while the reference build and the chapter 6 CYUs already used 14px.
 
+**CYU type (decided 2026-10-08; reference CYU 6.3a).** Every CYU sets its text the same way:
+
+- Scenario, question and choices: the serif font at 14px, regular weight. Bold only the part label ("Part a.") and a key term or value inside the question. Never bold a whole scenario or question. Choices are never bold or coloured, except the Yes/No tiles below.
+- Definitions or requirements box: 14px serif text under a bold heading.
+- Feedback: the plain (sans) font at 14px, with "Correct." or "Not quite." in bold.
+- Part tabs, buttons, links and the caption next to the character: the plain font at 14px.
+
 Three sanctioned variants, nothing else:
 
 - **Sentence-length answers, or three of them** — one column:
