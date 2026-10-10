@@ -358,7 +358,7 @@ Every CYU with three or more tabs, drill style or linked, has Datum, the puppet 
 
 ## Widget types and figures (BINDING, Oct 2026)
 
-### The four types: why each Explore widget exists (BINDING, decided 2026-10-09)
+### The five types: why each Explore widget exists (BINDING, decided 2026-10-09; Calculate added 2026-10-10)
 
 Every Explore the Concept widget has exactly one type, chosen by its **goal**, never at random. Each type answers one GAISE 2016 College Report recommendation; how every widget is built (accessibility, scaffolds that fade, feedback that never locks, Datum's touch of play) answers UDL Guidelines 3.0. The front matter explains this to instructors.
 
@@ -368,13 +368,16 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 | **Discover** | 5. Use technology to explore concepts and analyze data | Change a value, sample or setting and see how a concept behaves and why | explorer, guided discovery | 5.3 Poisson Explorer |
 | **Practice** | 2. Focus on conceptual understanding | Work a problem by making every decision yourself | step-by-step problem | 4.6 From Counting to Probability |
 | **Think Statistically** | 1. Teach statistical thinking | Apply a concept to a real situation: choose, match, identify or spot a problem, and say why | Think Statistically layout (one judgment at a time) | 2.2 Matching Graphs to Questions |
+| **Calculate** | 2026 report: 3 (technology does the computation) and 6 (software and apps to work with data) | Use the widget as a calculator to find or calculate answers; there are no checked questions | calculator | 3.2 Coefficient of Variation |
+
+**Calculate (decided 2026-10-10).** A widget whose students only enter or change values and read the results is a calculator, not one of the other four types. Every type tag is a verb, so its tag is **Calculate**. It has **no goal sentence**: the box at the top is headed **How to Use This Tool** and holds only the short steps (as **How to Play** does for a game). It has no checked questions, no "What you found", no Datum send-off and no end button. A Scenario menu, when it has one, lists real situations named by the situation ("Clinic wait times"), never by the result ("Same SD, different CV"), each with a one-sentence description and question shown above the data, and the readout ends with that situation's answer. A calculator may open on its first situation, because it needs values to show. The five calculators: 3.2 Coefficient of Variation, 4.3 Conditional Probability, 5.4 Drawing Kings, 6.2 Normal Area, 6.4 Inverse Normal.
 
 - GAISE 3 (real data with a context and purpose) is in **every** widget: each opens with a real scenario that stands on its own. GAISE 6 (assessments that improve learning) is the **CYUs** in each section. Do not claim GAISE 1's "multivariable thinking" emphasis; no widget is built around it.
 - **An added step changes the goal too (decided 2026-10-10).** When a question or step is added to a widget (for example a GAISE scope or data-collection question), the Objective or goal sentence, and the Objective's question list in a Discover widget, are updated in the same edit so they name what the new step asks. A step the goal does not mention is a step students were not told about.
-- **No GAISE numbers on the widget (decided 2026-10-10).** Students see only the type tag (Discover, Play, Practice, Think Statistically). GAISE recommendation numbers mean nothing to students, add clutter and would be read aloud by screen readers; the GAISE alignment is shown to instructors only, in the front matter and the instructor GAISE map.
+- **No GAISE numbers on the widget (decided 2026-10-10).** Students see only the type tag (Discover, Play, Practice, Think Statistically, Calculate). GAISE recommendation numbers mean nothing to students, add clutter and would be read aloud by screen readers; the GAISE alignment is shown to instructors only, in the front matter and the instructor GAISE map.
 - **Type tag.** The banner is unchanged ("Explore the Concept" and the title). The type sits on the right as a white pill: `background:#fff; color:#0A5C6C; border-radius:999px; padding:4px 12px; font:700 14px`. The visible tag is `aria-hidden`; the screen-reader heading ends with it ("Explore the Concept: Spot the Misleading Graph, Think Statistically"). A tagline that used to sit there moves into the goal box.
 - **One frame for every type, top to bottom:** banner with tag, the real scenario (a scenario picked from a menu is step 1 and shows there as its summary), the goal box, the middle (which changes with the type), the ending, then teal Datum's send-off, then the end button for the type (see **Scenarios and the end button**) and the data sources. Think Statistically is the one exception to this order: its Instructions box comes first, above the scenario (see **Think Statistically layout**; decided 2026-10-10).
-  - Goal box: **How to Play** for Play; **Instructions** for Think Statistically; a one-sentence **Objective** for Discover and Practice, where the numbered steps are the instructions.
+  - Goal box: **How to Play** for Play; **Instructions** for Think Statistically; a one-sentence **Objective** for Discover and Practice, where the numbered steps are the instructions; **How to Use This Tool** for Calculate, with steps only and no goal.
   - Ending: the final score and trophy (Play), "What you found" (Discover, Think Statistically), or the finished problem (Practice).
   - The Objective always sits directly above the steps. An opening scenario paragraph, when there is one, comes first (it catches the student's attention), then the Objective, then the steps, in the order of Gagne's events of instruction. When the scenario is picked from a menu in step 1, the Objective is first (decided 2026-10-09).
   - Focus rings on what the widget focuses for the student (feedback, a new step, the ending) are teal `#0A5C6C`, and green `#186c3d` on correct-answer feedback, including a shown answer, as in the CYUs. Never red: a red ring around a right answer reads as wrong. Red stays only for the keyboard ring on controls (decided 2026-10-09).
@@ -407,6 +410,7 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 | Think Statistically | Picked from the Scenario menu | **Try another scenario**: the next scenario not yet finished, in menu order (after all are finished, simply the next one). The menu stays. | The judgment depends on context, and choice engages (UDL). The lesson is that the reasoning carries over to a new setting. |
 | Discover | Picked from the menu; switching is part of the exploration | None when there is no fixed end; **Try another scenario** when the steps end | Once a pattern is found, the next question is whether it holds somewhere else. |
 | Play | Each round has its own setting | **Play again** | The game keeps its own words. |
+| Calculate | Optional menu of real situations, named by the situation; opens on the first | None | A calculator has no end; students change values as long as they like. |
 
 **Think Statistically layout (decided 2026-10-10; model Interactive 2.2 Matching Graphs to Questions).** Every Think Statistically widget looks and works alike. The design follows the goal: a student reads a real situation, makes one judgment at a time, and says why.
 1. Banner with the Think Statistically tag.
@@ -439,7 +443,7 @@ When each menu item is its own scenario (2.4 Spot the Misleading Graph: each gra
 
 **Send-off (decided 2026-10-09).** At the very end of a long Explore widget, a little confetti and Datum appears in teal with a party face and "Great job!" (body `#0E7C90`, feet and arms `#0A5C6C`). Datum is not part of the steps and is not mentioned in them. The picture is hidden from screen readers; "Great job!" is also said (accessibility rule 21). Reference: Explore 5.3 Poisson. This is the Explore send-off only; it never replaces Datum's reward in a CYU.
 
-If a draft fits none of the four types, or its goal does not match its layout, say so and ask before building.
+If a draft fits none of the five types, or its goal does not match its layout, say so and ask before building.
 
 ### Figures by widget type
 
