@@ -41,7 +41,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
    - The menu sits right under the Instructions box, with a visible `<label for>`. Think Statistically widgets differ: the Scenario menu sits under the scenario and question (see **Think Statistically layout** in hawkes-interactive-html).
    - It replaces arrows, tabs, and "Next scenario" screens. Don't also keep a Next scenario button: that is one toggle per function.
    - Students do not have to go through every item.
-4. **Progress.** Step chips or a bar may show where students are. Think Statistically widgets use no bar: the question opens "Question k of N." (decided 2026-10-10).
+4. **Progress.** Step chips or a bar may show where students are. Think Statistically widgets use no bar: a row of numbered circles turns each finished question into a green check mark, and the question opens "Question k of N." (decided 2026-10-10).
    - They are display only: `aria-hidden="true"` and never clickable.
    - Put progress above the work, not at the bottom.
 5. **Question and scenario.** No fixed order: order them by what the question needs: the question first when it reads on its own, the scenario, graph or data first when the question cannot be understood without it (decided 2026-10-07).
@@ -212,7 +212,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 | Sentence fill-ins, student computes width, range choices | Interactive 2.1 Building a Frequency Distribution |
 | Observe-steps Instructions | Interactive 2.3 Doubling Scale (Wealth and Health) |
 | Item menu instead of stepping, "select" wording, score removed | Interactive 2.4 Spot the Misleading Graph |
-| Think Statistically layout: Instructions first, "Question k of N.", chosen graph left and choices right, What you found, Try another scenario | Interactive 2.2 Matching Graphs to Questions |
+| Think Statistically layout: Instructions first, check-mark circles and "Question k of N.", chosen graph left and choices right, What you found, Try another scenario | Interactive 2.2 Matching Graphs to Questions |
 | CYU trimmed: Next part only, question first, formula-first wrong feedback | CYU 5.1a, 5.2b, 5.4b |
 | CYU trimmed: multi-part multiple choice, wrong answers without the value | CYU 5.2c, 5.3b, 5.4c |
 | CYU conditions box, Try another over a fixed mixed order, no Instructions | CYU 5.2a, 5.3a, 5.4a, 5.4d |
