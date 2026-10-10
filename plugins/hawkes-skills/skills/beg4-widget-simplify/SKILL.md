@@ -38,7 +38,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
    - Each bullet says what to do, with no reasons or background.
    - Exploratory activities, where students follow steps and observe (for example Wealth and Health), may use a numbered list. Each step says what to do and what to observe.
 3. **Drop-down menu.** Use one only where the widget already offers several scenarios, data sets or graphs to switch between. Don't add one to a widget that lacks it. When there is a menu, Instructions bullet 1 is "Choose a ... from the drop-down menu."
-   - The menu sits right under the Instructions box, with a visible `<label for>`. Think Statistically widgets differ: the Scenario menu sits under the scenario and question (see **Think Statistically layout** in hawkes-interactive-html).
+   - The menu sits right under the Instructions box, with a visible `<label for>`. Think Statistically widgets: the menu also sits right under the Instructions, reads "Choose a scenario" on opening, and nothing else shows until a scenario is chosen (see **Think Statistically layout** in hawkes-interactive-html).
    - It replaces arrows, tabs, and "Next scenario" screens. Don't also keep a Next scenario button: that is one toggle per function.
    - Students do not have to go through every item.
 4. **Progress.** Step chips or a bar may show where students are. Think Statistically widgets use no bar: a row of numbered circles, one per question in the current scenario, turns each finished question into a green check mark, and the question opens "Question k of N."; a finished scenario gets "✓" in the Scenario menu, never a circle (decided 2026-10-10).
@@ -227,7 +227,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 
 Open one of these before rebuilding a similar widget, and match it.
 
-**Not references (being redesigned, Oct 2026):** Interactive 2.3 Choosing a Quantitative Graph (until it is rebuilt on the 2.2 model) and Interactive 2.2 Word Cloud Cautions. They ask checked questions with nothing to explore. They stay Explore the Concept widgets (Think Statistically; see **Think Statistically layout** in hawkes-interactive-html), and the redesign does not turn them into CYUs. Do not copy them until they are rebuilt.
+**Not a reference:** Interactive 2.2 Word Cloud Cautions (moved out; it became CYU 2.2c). Interactive 2.3 Choosing a Quantitative Graph is now built on the 2.2 model (Think Statistically layout).
 
 ## Edit, test, commit
 
