@@ -411,7 +411,7 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 2. **Instructions** box first: the Goal line (see **Goal wording by type**), then two or three short steps. Step 1 sends the student to the Scenario menu.
 3. The scenario, in full.
 4. A row of numbered circles, one per question (display only, `aria-hidden`): a finished question turns into a green check mark, the current one is filled teal, the rest are outlined. Then the question, opening "**Question k of N.**". No progress bar and no step list: the questions are separate judgments, not a sequence.
-5. The Scenario menu, below the scenario (a control never sits above the scenario).
+5. The Scenario menu, below the scenario (a control never sits above the scenario). It locks at the first Check (aria-disabled, a change snaps back) and unlocks after the last question, so a slip on the wrong menu cannot reset a scenario partway through; while locked, a note beside it reads "Answer all N questions to change the scenario." (decided 2026-10-10).
 6. The work area: the visual on the left shows what the student's current choice looks like (the chosen graph), so the judgment is made from what they see; the choice (menu or buttons, never a typed box), Check and the feedback on the right. On a phone they stack, and an empty visual is hidden until something is chosen.
 7. A wrong choice shows its reason in this scenario and Show answer, and stays open; the right choice locks (accessibility rule 33) and Next question appears.
 8. After the last question: **What you found** (the general rule the separate judgments add up to), teal Datum, then **Try another scenario**.
