@@ -541,6 +541,12 @@ elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span>
   read why each one is wrong until the right one is picked. (Before this, a
   wrong pick after the right one showed "Not quite" beside a tab that said
   "answered correctly".)
+- **Explore widgets follow the same rule** (decided 2026-10-09). Every checked
+  question or step locks on its correct answer (or Show answer): choices get
+  `aria-disabled="true"` and the handler returns once the step is solved; a typed
+  answer box turns `readOnly` with `aria-readonly="true"` and its Check button goes.
+  Lock with `aria-disabled`, never the native `disabled` attribute, which drops the
+  option out of the reading order. Start over, New game, Play again or a new round unlocks.
 
 ```css
 #hw-cyu .choice[aria-disabled="true"] { cursor: default; }
