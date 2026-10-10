@@ -41,7 +41,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
    - The menu sits right under the Instructions box, with a visible `<label for>`. Think Statistically widgets differ: the Scenario menu sits under the scenario and question (see **Think Statistically layout** in hawkes-interactive-html).
    - It replaces arrows, tabs, and "Next scenario" screens. Don't also keep a Next scenario button: that is one toggle per function.
    - Students do not have to go through every item.
-4. **Progress.** Step chips or a bar may show where students are. Think Statistically widgets use no bar: a row of numbered circles turns each finished question into a green check mark, and the question opens "Question k of N." (decided 2026-10-10).
+4. **Progress.** Step chips or a bar may show where students are. Think Statistically widgets use no bar: a row of numbered circles, one per question in the current scenario, turns each finished question into a green check mark, and the question opens "Question k of N."; a finished scenario gets "✓" in the Scenario menu, never a circle (decided 2026-10-10).
    - They are display only: `aria-hidden="true"` and never clickable.
    - Put progress above the work, not at the bottom.
 5. **Question and scenario.** No fixed order: order them by what the question needs: the question first when it reads on its own, the scenario, graph or data first when the question cannot be understood without it (decided 2026-10-07).
