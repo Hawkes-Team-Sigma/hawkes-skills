@@ -547,6 +547,8 @@ elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span>
   answer box turns `readOnly` with `aria-readonly="true"` and its Check button goes.
   Lock with `aria-disabled`, never the native `disabled` attribute, which drops the
   option out of the reading order. Start over, New game, Play again or a new round unlocks.
+  A phrase picked inside a passage (Explore 1.1, 1.3) that turns into labelled text once
+  it is right also counts as locked: it is no longer a control, and it is still read.
 
 ```css
 #hw-cyu .choice[aria-disabled="true"] { cursor: default; }
