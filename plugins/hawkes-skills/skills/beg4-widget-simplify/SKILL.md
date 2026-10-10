@@ -38,18 +38,18 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
    - Each bullet says what to do, with no reasons or background.
    - Exploratory activities, where students follow steps and observe (for example Wealth and Health), may use a numbered list. Each step says what to do and what to observe.
 3. **Drop-down menu.** Use one only where the widget already offers several scenarios, data sets or graphs to switch between. Don't add one to a widget that lacks it. When there is a menu, Instructions bullet 1 is "Choose a ... from the drop-down menu."
-   - The menu sits right under the Instructions box, with a visible `<label for>`.
+   - The menu sits right under the Instructions box, with a visible `<label for>`. Think Statistically widgets differ: the Scenario menu sits under the scenario and question (see **Think Statistically layout** in hawkes-interactive-html).
    - It replaces arrows, tabs, and "Next scenario" screens. Don't also keep a Next scenario button: that is one toggle per function.
    - Students do not have to go through every item.
-4. **Progress.** Step chips or a bar may show where students are.
+4. **Progress.** Step chips or a bar may show where students are. Think Statistically widgets use no bar: the question opens "Question k of N." (decided 2026-10-10).
    - They are display only: `aria-hidden="true"` and never clickable.
    - Put progress above the work, not at the bottom.
 5. **Question and scenario.** No fixed order: order them by what the question needs: the question first when it reads on its own, the scenario, graph or data first when the question cannot be understood without it (decided 2026-10-07).
 6. **Choices, then feedback.** Feedback goes directly under the choices.
 7. **One way forward.** A single bottom button (`Next step`, `Next question`, `Next claim`, and so on).
    - It stays hidden until the current part is answered correctly.
-   - On the last part the button reads `Start over`. It is the only control there.
-   - Remove every duplicate: prev/next arrows, clickable segments, top toggles, `New values`, `Reset`, `Try another`, and score counters. (This is for Interactives; a CYU pool keeps `Try another`, see A-CYU 8. A game keeps its score, streak and rounds; see **Widget types and figures** in hawkes-interactive-html.)
+   - At the end the button follows the widget's type (see **Scenarios and the end button** in hawkes-interactive-html): `Try another` (Practice: new scenario, new numbers), `Try another scenario` (Think Statistically, and Discover when its steps end), `Play again` (Play). `Start over` is retired on Explore widgets (decided 2026-10-10). It is the only control there.
+   - Remove every duplicate: prev/next arrows, clickable segments, top toggles, `New values`, `Reset`, and score counters. (This is for Interactives; a CYU pool keeps `Try another`, see A-CYU 8. A game keeps its score, streak and rounds; see **Widget types and figures** in hawkes-interactive-html.)
 
 ### A-CYU. Check Your Understanding layout
 
@@ -101,7 +101,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 - **Matching and drag-to-sort.** Replace them with a drop-down menu under the scenario, or a `Sample size` menu under each graph when graphs are matched. The graph reference is CYU 7.1b part d.
   - Show one question per page.
   - The chosen graph appears when it is selected.
-  - Flow: `Check`, then `Next question`, then `Start over`. (Choosing a Qualitative / Quantitative Graph, which used this flow, is being redesigned; see the note under Reference builds.)
+  - Flow: `Check`, then `Next question`; after the last question, What you found and `Try another scenario` (model: Interactive 2.2 Matching Graphs to Questions).
 - **Close options.** Keep options close enough that students must think.
   - Where the answer is a judgment rather than one exact number, use ranges, for example `2 to 3`, `5 to 7`, `10 to 12`, `20 to 25` classes, in ascending order.
   - Then tell students the exact value to carry forward.
@@ -212,6 +212,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 | Sentence fill-ins, student computes width, range choices | Interactive 2.1 Building a Frequency Distribution |
 | Observe-steps Instructions | Interactive 2.3 Doubling Scale (Wealth and Health) |
 | Item menu instead of stepping, "select" wording, score removed | Interactive 2.4 Spot the Misleading Graph |
+| Think Statistically layout: Instructions first, "Question k of N.", chosen graph left and choices right, What you found, Try another scenario | Interactive 2.2 Matching Graphs to Questions |
 | CYU trimmed: Next part only, question first, formula-first wrong feedback | CYU 5.1a, 5.2b, 5.4b |
 | CYU trimmed: multi-part multiple choice, wrong answers without the value | CYU 5.2c, 5.3b, 5.4c |
 | CYU conditions box, Try another over a fixed mixed order, no Instructions | CYU 5.2a, 5.3a, 5.4a, 5.4d |
@@ -226,7 +227,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 
 Open one of these before rebuilding a similar widget, and match it.
 
-**Not references (being redesigned, Oct 2026):** Interactive 2.2 / 2.3 Choosing a Graph and Interactive 2.2 Word Cloud Cautions. They ask checked questions with nothing to explore. They stay Explore the Concept widgets (one-question or matching activities; see **Widget types and figures** in hawkes-interactive-html), and the redesign does not turn them into CYUs. They will be rebuilt in a more exploratory direction; do not copy them until then.
+**Not references (being redesigned, Oct 2026):** Interactive 2.3 Choosing a Quantitative Graph (until it is rebuilt on the 2.2 model) and Interactive 2.2 Word Cloud Cautions. They ask checked questions with nothing to explore. They stay Explore the Concept widgets (Think Statistically; see **Think Statistically layout** in hawkes-interactive-html), and the redesign does not turn them into CYUs. Do not copy them until they are rebuilt.
 
 ## Edit, test, commit
 

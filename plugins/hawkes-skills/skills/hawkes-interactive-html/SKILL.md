@@ -367,11 +367,11 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 | **Play** | 4. Foster active learning | Build quick intuition and motivation through a game | game | 3.1 Mean vs. Median Showdown, 3.3 Outlier Showdown, 4.2 Addition Rule Arena |
 | **Discover** | 5. Use technology to explore concepts and analyze data | Change a value, sample or setting and see how a concept behaves and why | explorer, guided discovery | 5.3 Poisson Explorer |
 | **Practice** | 2. Focus on conceptual understanding | Work a problem by making every decision yourself | step-by-step problem | 4.6 From Counting to Probability |
-| **Think Statistically** | 1. Teach statistical thinking | Apply a concept to a real situation: choose, match, identify or spot a problem | one-question or matching activity; a study labeled step by step (1.3 Anatomy) | 2.4 Spot the Misleading Graph |
+| **Think Statistically** | 1. Teach statistical thinking | Apply a concept to a real situation: choose, match, identify or spot a problem, and say why | Think Statistically layout (one judgment at a time) | 2.2 Matching Graphs to Questions |
 
 - GAISE 3 (real data with a context and purpose) is in **every** widget: each opens with a real scenario that stands on its own. GAISE 6 (assessments that improve learning) is the **CYUs** in each section. Do not claim GAISE 1's "multivariable thinking" emphasis; no widget is built around it.
 - **Type tag.** The banner is unchanged ("Explore the Concept" and the title). The type sits on the right as a white pill: `background:#fff; color:#0A5C6C; border-radius:999px; padding:4px 12px; font:700 14px`. The visible tag is `aria-hidden`; the screen-reader heading ends with it ("Explore the Concept: Spot the Misleading Graph, Think Statistically"). A tagline that used to sit there moves into the goal box.
-- **One frame for every type, top to bottom:** banner with tag, the real scenario (a scenario picked from a menu is step 1 and shows there as its summary), the goal box, the middle (which changes with the type), the ending, then teal Datum's send-off, then Start over (or New scenario) and the data sources.
+- **One frame for every type, top to bottom:** banner with tag, the real scenario (a scenario picked from a menu is step 1 and shows there as its summary), the goal box, the middle (which changes with the type), the ending, then teal Datum's send-off, then the end button for the type (see **Scenarios and the end button**) and the data sources. Think Statistically is the one exception to this order: its Instructions box comes first, above the scenario (see **Think Statistically layout**; decided 2026-10-10).
   - Goal box: **How to Play** for Play; **Instructions** for Think Statistically; a one-sentence **Objective** for Discover and Practice, where the numbered steps are the instructions.
   - Ending: the final score and trophy (Play), "What you found" (Discover, Think Statistically), or the finished problem (Practice).
   - The Objective always sits directly above the steps. An opening scenario paragraph, when there is one, comes first (it catches the student's attention), then the Objective, then the steps, in the order of Gagne's events of instruction. When the scenario is picked from a menu in step 1, the Objective is first (decided 2026-10-09).
@@ -386,7 +386,36 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 | A decision every round | Every part needs a change before its question | The student makes every decision | The context decides the answer |
 | The result shows why, on screen | The answer comes only from what was observed | The method is never handed over | Feedback names the reason in this context |
 | Score, rounds and cheers | "What you found" names the big idea | One decision per step | More than one scenario |
-| Answer readable at a glance | Nothing to calculate by hand | Show answer after a wrong try; New scenario gives fresh numbers | Correct-answer feedback only when it is chosen |
+| Answer readable at a glance | Nothing to calculate by hand | Show answer after a wrong try; Try another gives a new scenario with fresh numbers | Correct-answer feedback only when it is chosen |
+
+**Goal wording by type (decided 2026-10-10).** The goal sentence's first verb tells the student what kind of work the widget asks for, so each type has its own verbs and pattern. A goal that opens with another type's verb means the goal is written wrong or the widget has the wrong type: fix one or the other, never just reword it.
+
+| Type | Where the goal sits | Verbs | Pattern | Example |
+|---|---|---|---|---|
+| Play | How to Play box, "**Goal:**" line | game actions: sort, pick, call, place | "Goal: [game action] in each round. Get [N] or more right to win the trophy." | 4.2: "Goal: Sort 8 pairs of events correctly. Get 6 or more right to win the trophy." |
+| Discover | one-sentence Objective | investigating: Find out how, Find out whether, See what happens to | "Find out how [what the student changes] affects [the concept]." | "Find out how the sample size affects the shape of the sampling distribution." |
+| Practice | one-sentence Objective | the procedure, from the book's objective: organize, construct, find, calculate, write | "[Procedure verb] [the result] from [the starting point]." | 2.1: "Organize a data set into a frequency distribution." |
+| Think Statistically | Instructions box, "**Goal:**" line | judging: decide, judge, determine | "Goal: Decide [the judgment], based on [what a statistician weighs]." The "based on" part is required: the reason is the skill. | 2.2 and 2.3: "Goal: Decide which graph best answers each question, based on the type of data and what the question needs to show." |
+
+**Scenarios and the end button by type (decided 2026-10-10).** Whether students pick the scenario follows from what the type teaches. "Start over" is retired on Explore widgets, because it reads as redoing the same questions.
+
+| Type | Scenario | End button | Why |
+|---|---|---|---|
+| Practice | Given (dealt at random); no scenario menu | **Try another**: a new scenario with new numbers | The skill is the procedure; fluency comes from repeating it with new data. Same label as the CYUs. |
+| Think Statistically | Picked from the Scenario menu | **Try another scenario**: the next scenario not yet finished, in menu order (after all are finished, simply the next one). The menu stays. | The judgment depends on context, and choice engages (UDL). The lesson is that the reasoning carries over to a new setting. |
+| Discover | Picked from the menu; switching is part of the exploration | None when there is no fixed end; **Try another scenario** when the steps end | Once a pattern is found, the next question is whether it holds somewhere else. |
+| Play | Each round has its own setting | **Play again** | The game keeps its own words. |
+
+**Think Statistically layout (decided 2026-10-10; model Interactive 2.2 Matching Graphs to Questions).** Every Think Statistically widget looks and works alike. The design follows the goal: a student reads a real situation, makes one judgment at a time, and says why.
+1. Banner with the Think Statistically tag.
+2. **Instructions** box first: the Goal line (see **Goal wording by type**), then two or three short steps. Step 1 sends the student to the Scenario menu.
+3. The scenario, in full.
+4. The question, opening "**Question k of N.**". No progress bar: the questions are separate judgments, not a sequence.
+5. The Scenario menu, below the scenario (a control never sits above the scenario).
+6. The work area: the visual on the left shows what the student's current choice looks like (the chosen graph), so the judgment is made from what they see; the choice (menu or buttons, never a typed box), Check and the feedback on the right. On a phone they stack, and an empty visual is hidden until something is chosen.
+7. A wrong choice shows its reason in this scenario and Show answer, and stays open; the right choice locks (accessibility rule 33) and Next question appears.
+8. After the last question: **What you found** (the general rule the separate judgments add up to), teal Datum, then **Try another scenario**.
+Not a step list: the questions do not depend on each other, so steps that turn into checks (Practice) would suggest an order that is not being taught. 1.1, 1.3 Five Ways and 1.3 Anatomy are being brought to this layout.
 
 **Play rules (decided 2026-10-09; model 4.2 Addition Rule Arena):**
 - The goal box is headed **How to Play** and opens with the goal of the game and what it takes to win: "**Goal:** Sort 8 pairs of events correctly. Get 6 or more right to win the trophy." Then two to four short steps.
@@ -401,8 +430,8 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 
 - **Explorer** (Discover). One screen: a one-line prompt (this is its Objective), the controls (boxes, sliders, region buttons), the figure and a result line. Nothing to get right or wrong, no steps, no Instructions box.
 - **Guided discovery** (Discover). Numbered steps ask questions that are checked, beside a shared dashboard (the figure and its numbers) that every step refers to. Finished steps stay on screen, so the pattern builds up. A closing line states what was found, and the controls are handed over, so a guided discovery ends as an explorer.
-- **Step-by-step problem** (Practice; also a Think Statistically study such as 1.3 Anatomy). Follows the 5.2 layout: numbered steps on the left that turn into checks as they are answered, the visual on the right, and above them the scenario, then the one-sentence Objective (the frame above). A scenario picked from a menu is step 1 and shows there as its summary; that counts as the scenario. The steps scaffold every decision and calculation (for example: choose P or C, find n and r, compute) and never hand over the method or the answer. A control appears only on the step that needs it, a wrong answer offers Show answer, and Back and Next keep every step's state. It ends on the finished problem, not on free exploration.
-- **One-question or matching activity** (Think Statistically). Keeps its layout: one question, or items matched by menus or by dragging. The page reads scenario, then the problem to solve, then the Instructions box; a scenario menu is step 1 and never sits above the scenario. There is one way to drag. The choices stay clickable until the correct one is chosen, and feedback for the correct answer appears only when it is chosen. Choices follow **Writing the choices** (complete statements, parallel pairs).
+- **Step-by-step problem** (Practice). Follows the 5.2 layout: numbered steps on the left that turn into checks as they are answered, the visual on the right, and above them the scenario, then the one-sentence Objective (the frame above). The scenario is given, dealt at random, and shows as step 1's summary; Try another deals a new one (see **Scenarios and the end button**). The steps scaffold every decision and calculation (for example: choose P or C, find n and r, compute) and never hand over the method or the answer. A control appears only on the step that needs it, a wrong answer offers Show answer, and Back and Next keep every step's state. It ends on the finished problem, not on free exploration.
+- **Think Statistically layout.** See **Think Statistically layout** above (Instructions first, then scenario, question, Scenario menu, and the work area). There is one way to drag. The choices stay clickable until the correct one is chosen, and feedback for the correct answer appears only when it is chosen. Choices follow **Writing the choices** (complete statements, parallel pairs).
 - **Game** (the Play layout). Keeps its fun: emoji, characters or mascots, score, streak, cheers and rounds. That is the point of the game. It shows the scenario itself, not abstract clicks: the real setting with its people, a screen showing the live quantity, and counters for the numbers that decide the question. The answer is readable at a glance (a share read against the required threshold), never by counting items on a graph. A reward track ends at a trophy in every scenario. Emoji are decoration and hidden from screen readers (accessibility rule 10), and a cheer shown on screen is also said (accessibility rule 21).
 
 **Send-off (decided 2026-10-09).** At the very end of a long Explore widget, a little confetti and Datum appears in teal with a party face and "Great job!" (body `#0E7C90`, feet and arms `#0A5C6C`). Datum is not part of the steps and is not mentioned in them. The picture is hidden from screen readers; "Great job!" is also said (accessibility rule 21). Reference: Explore 5.3 Poisson. This is the Explore send-off only; it never replaces Datum's reward in a CYU.
@@ -420,7 +449,7 @@ If a draft fits none of the four types, or its goal does not match its layout, s
   - When a step asks for a value students must work out themselves, nothing on screen shows that value until they answer.
   - When a step asks them to read a value off the dashboard, the dashboard may show it: the point is the comparison (6.5 Normal Approximation asks for the error at three settings so students see it shrink).
 - **Step-by-step problem.** One figure for the problem, updated as steps are answered. It never shows a value a step asks for until that step is answered.
-- **One-question or matching activity.** The figure shows the question or the items to match, never the answer (the CYU's first job above).
+- **Think Statistically.** The figure shows what the student's current choice looks like (the chosen graph), or the question itself; it never shows which choice is right.
 - **Game.** The figure is the scenario: the setting, the live quantity and the counters. It never shows the answer before the student decides.
 
 Every figure, in every type, follows `hawkes-widget-accessibility`: a description that matches the picture, hidden and rebuilt whenever the figure changes (accessibility rule 3), and, in an explorer, one short line announced after each change (accessibility rule 47). In a CYU it also follows **Question integrity**, rule 6.
