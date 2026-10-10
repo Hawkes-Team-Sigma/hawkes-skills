@@ -390,7 +390,8 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 - The goal box is headed **How to Play** and opens with the goal of the game and what it takes to win: "**Goal:** Sort 8 pairs of events correctly. Get 6 or more right to win the trophy." Then two to four short steps.
 - 8 rounds; 5 when one round has two steps. A round bar shows "Round k of N", the score and the streak.
 - A round scores only when it is right on the first try, without Show answer. A wrong answer never locks (the other choice stays open); it ends the streak.
-- A correct answer gets a cheer that counts the streak ("Three in a row!"), and the result shows why on screen (the mean slides into place, the fence is drawn, two circles overlap or sit apart).
+- A correct answer gets a cheer that counts the streak ("Three in a row!"), and the result shows why on screen (the mean slides into place, the threshold is drawn, two circles overlap or sit apart).
+- Use the book's own terms in everything a student reads. For outliers that is the **upper threshold** and **lower threshold** (Q3 + 1.5 IQR and Q1 - 1.5 IQR), never "fence" (decided 2026-10-09).
 - Each round has a real setting. Pick settings that do not give the answer away (a variable that can come out skewed either way, not "household income").
 - The ending replaces the play area: the trophy at 6 of 8 (4 of 5) with "You won the trophy!", or "So close! Get 6 or more right to win the trophy."; the final score; the best streak; a one-line takeaway only when the trophy is won; then teal Datum and **Play again**. The status message says all of it, ending with "Great job!".
 
