@@ -641,7 +641,9 @@ Two things learned doing it:
 
 ### Writing the choices (what the 1.2 review cost)
 
-Four defects, all found by a reviewer rather than by a tool, all cheap to avoid:
+Five defects, all found by a reviewer rather than by a tool, all cheap to avoid:
+
+- **Never put the right answer in the same place every time.** Word choices are dealt in a random order once per round (kept while the student moves between parts, dealt again for a new scenario). Yes and No keep their order, and number choices are listed from smallest to largest (see rule 1 above for keeping the right number's position balanced). Found 2026-10-10 in Explore 4.3 and 5.1, where the right answer was always the first choice.
 
 - **Every option must be a complete statement.** "Nothing &mdash; the scale stops
   at 400" is meaningless read on its own, and read on its own is exactly how a
