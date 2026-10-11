@@ -34,6 +34,44 @@ fix the section list before doing anything else. Tag every question with its
 stage. Validate with `scripts/validate_thread.py`.
 _TH1: Formulate ×1 (§1.1), Collect ×1 (§1.2), Analyze ×4 (§2.3, 8.2, 9.2, 9.3), Interpret ×1 (§11.3)._
 
+## Planned: an ethics checkpoint in every thread (NOT built yet; noted 2026-10-11)
+
+Status: agreed as an idea to add later. It is not a rule yet. Do not add these
+questions to a thread until Hala says to start.
+
+- **Why.** The 2026 GAISE College Report, recommendation 7: emphasize
+  responsible and ethical conduct in the collection and use of data. Threads
+  already carry recommendations 1 and 4; this adds 7.
+- **Where.** Section 1.4, "Data Science: The Art of Data Storytelling", which now
+  holds the authors' Research Ethics subsection: Institutional Review Board
+  (IRB), informed consent, confidentiality vs. anonymity (removing names does not
+  make data anonymous; ZIP code, birth date and sex identify about 87% of
+  Americans), consent in big data (the 2014 Facebook news-feed study), research
+  misconduct (fabrication, falsification, p-hacking) and reproducibility. Use the
+  book's terms and definitions from that subsection, word for word.
+- **Shape.** One `1.4.TH<n>` question per thread, placed after the thread's
+  Collect question, in the thread's own scenario with its own data (no new data).
+  Stage tag: Collect (it is about how the data are gathered and protected).
+  Rule 0 is unchanged; this question adds to the arc, it does not replace a stage.
+- **Worked example (TH3, Flagged by AI).** "The committee pulls archived essays
+  from past courses to test the detector. Before running it, the committee
+  replaces each student's name with a code number, and the chair keeps a list
+  matching codes to names in a password-protected file that only the chair can
+  open. How is the essay data protected?" Correct: Confidential: the data is
+  protected, but a link to each student still exists. Distractors: Anonymous
+  (the code numbers mean no essay can be traced back to a student); Not protected
+  (since the names are removed, no protection is needed). Wrong-answer feedback
+  states the mistake only, e.g. "The chair's list links each code to a student,
+  so the data is not anonymous."
+- **Second option, for threads with a hypothesis test** (TH3 at 10.4, TH5 at
+  10.7): one question near the test on p-hacking, i.e. what it would mean if the
+  analyst kept testing subgroups until one came out significant and reported only
+  that one. Stage tag: Interpret.
+- **Before building.** Read the authors' final 1.4 text (wording may still
+  change); match the 1.4 ethics objective with `hawkes-qb-objectives` (the TOC
+  already lists "Identify the correct ethical review board required for
+  conducting legal experiments"); then follow the normal pipeline and its gates.
+
 ## The pipeline (staged and GATED — do not skip the gates)
 
 ```
