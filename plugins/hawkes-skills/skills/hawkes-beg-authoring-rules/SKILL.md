@@ -3141,6 +3141,21 @@ see the last bullet.
   variable column stays an accepted shape (EXPRESSION_BUILDER_RULE.md, about 40
   files); adopt Elite's form as a rule only when the author says so.
 
+#### Findings from the 4.3.RD1 Elite review (2026-10-12)
+
+Checked against every rule above; both extend existing rules, none contradicts.
+
+- **The block-to-block rule (2026-10-06) also covers a display expression and a
+  `<style>` in between.** A `<math display="block">` expression is a block, so
+  the panel after it takes one `<br />`, not `<br />&nbsp;`; the same holds when
+  a fold-open box's `<style>` sits between two panels. Elite read both as
+  "double spaces after the calculation and the Definitions link". The div-lead
+  check now accepts both forms.
+- **A calculation ends in its value.** The substitution display carries the
+  result as its last line ("= 18/20 . 17/19" then "~ 0.8053", \approx when
+  rounded), and the closing sentence repeats it. A display that stops at the
+  unevaluated product is a defect (same as 4.3.CQ4's Calculate step).
+
 #### Findings from the 4.3 Elite review (2026-10-09)
 
 Elite's notes on 4.3.CQ3, CQ4 and CQ6. Checked against every rule above; none

@@ -2493,6 +2493,9 @@ def ordinal_suffix_cols(data):
 
 
 def check_house_conventions(data, errors, warnings):
+    _BLOCK_EXPR = {str(e.get("index")) for e in (data.get("expressions") or [])
+                   if isinstance(e, dict)
+                   and re.search(r'<math\b[^>]*display="block"', e.get("mathml") or "")}
     """Hard-enforce the SME-locked conventions that kept getting missed:
     data-table format (NO fixed width, caption, summary distinct from the
     caption, right-aligned Copy Data button directly after </table> and never in
@@ -2706,6 +2709,16 @@ def check_house_conventions(data, errors, warnings):
                 # which Elite read as "2 spaces after the calculation".
                 # Measured by rendering both forms.
                 if re.search(r'</div\s*>\s*<br\s*/?>\s*\Z', text[:dm.start()], re.I):
+                    continue
+                # Same rule when a <style> block sits between the two panels,
+                # or when the block before is a display-mode expression
+                # (<math display="block">), which MathJax already sets on its
+                # own line (Elite, 4.3.RD1, 2026-10-12: "double spaces after
+                # the calculation and the Definitions link").
+                _bb = re.search(r'(?:</div\s*>|@Expression\[(\d+)\])\s*'
+                                r'(?:<style\b.*?</style>\s*)?<br\s*/?>\s*\Z',
+                                text[:dm.start()], re.S | re.I)
+                if _bb and (_bb.group(1) is None or _bb.group(1) in _BLOCK_EXPR):
                     continue
                 divs += 1
             lead = len(DIV_LEAD_OK.findall(text))
