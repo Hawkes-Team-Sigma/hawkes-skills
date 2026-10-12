@@ -146,9 +146,9 @@ made it look more wrong, not less. Both are back on the house rule.*
 
 ## Question integrity in generated CYUs (BINDING, Oct 2026)
 
-Reference build: `CYU_6.2b_Standard_Normal_Area.html` (ch06). A CYU that draws random values can quietly become guessable, or grade a wrong method as right, and nothing on screen shows it. These seven rules prevent that. The reference build's own comments explain each decision; open it before building or rebuilding a similar widget.
+Reference build: `CYU_6.2b_Standard_Normal_Area.html` (ch06). A CYU that draws random values can quietly become guessable, or grade a wrong method as right, and nothing on screen shows it. These eight rules prevent that. The reference build's own comments explain each decision; open it before building or rebuilding a similar widget.
 
-The goal behind all seven: a poorly designed question, or an unlucky random draw, must never let a student build a misconception or be told a wrong method is correct.
+The goal behind all eight: a poorly designed question, or an unlucky random draw, must never let a student build a misconception or be told a wrong method is correct.
 
 ### 1. The correct answer's position is balanced
 
@@ -234,6 +234,15 @@ Follow the book where the section's exercises give guidance on ranges. Otherwise
 When a range or an edge case isn't clear, ask.
 
 *Example (6.2b):* z-values between 0.30 and 2.50 from 0, and paired cutoffs at least 0.40 apart.
+
+### 8. A retake cannot be answered from memory (decided 2026-10-12, CYU 7.2a)
+
+A student who retakes a CYU must still have to read each question. Two patterns break this even when the values change:
+
+- **Mirrored parts in a fixed order.** When two parts ask the same kind of question about two cases (one individual value and a sample mean; a left tail and a right tail), deal them in a random order on every build, and give the part letters to the order dealt. In 7.2a the individual part was always Part a, so a student could pick the sigma formula from the letter alone. Each mirrored part still offers both methods among its choices.
+- **A concept question whose right answer never changes.** Ask it in more than one way, chosen at random, with the right answer worded differently each way (7.2a Part c asks either why the sample mean is *less likely* or why the individual value is *more likely*). Wording follows the book's own section text; check it against the book before building.
+
+This does not override "Order of parts" below: a general method still comes before its shortcut. Random order applies only to parts that mirror each other with no shortcut between them.
 
 ## Test hook and audit (BINDING, Oct 2026)
 
