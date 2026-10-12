@@ -123,6 +123,8 @@ Three sanctioned variants, nothing else:
   WIDTH between the two tiles (the row is horizontal, so it cannot take the card's
   height), and the centred label is allowed only for this two-word Yes/No layout.
 
+**Checklist feedback in condition CYUs (decided 2026-10-12).** In a yes-or-no requirement check (is the condition met), the checklist with its marks and the reason on each row shows with BOTH answers, and a wrong answer names the correct one ("Not quite. The answer is No: at least one requirement is not met, ..."), as in 6.1a, 7.3a and the chapter 8 requirement CYUs. In a which-type check with three or more choices (4.1a types of probability, 5.4d which distribution), the correct answer shows its full checklist of ticks; a wrong choice keeps its explanation and then lists, with crosses, only the conditions of the CHOSEN type that the scenario does not meet ("This scenario does not meet these conditions for a binomial distribution:"). It never names the right type, and it never marks a condition whose answer depends on reading the scenario a certain way.
+
 **Never add flex growth to the choice block.** `flex: 1 0 auto` on `.choices` (or
 `flex: 1 1 auto` on `.choice`) makes the block absorb the card's leftover height, so a
 button holding one fraction stretches to the height of a paragraph. The slack is
