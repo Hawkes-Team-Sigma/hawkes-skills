@@ -242,6 +242,8 @@ A student who retakes a CYU must still have to read each question. Two patterns 
 - **Mirrored parts in a fixed order.** When two parts ask the same kind of question about two cases (one individual value and a sample mean; a left tail and a right tail), deal them in a random order on every build, and give the part letters to the order dealt. In 7.2a the individual part was always Part a, so a student could pick the sigma formula from the letter alone. Each mirrored part still offers both methods among its choices.
 - **A concept question whose right answer never changes.** Ask it in more than one way, chosen at random, with the right answer worded differently each way (7.2a Part c asks either why the sample mean is *less likely* or why the individual value is *more likely*). Wording follows the book's own section text; check it against the book before building.
 
+- **An Explore part with one fixed setting and a fixed answer** (no Try another) takes its setting from a small pool in a fixed order that alternates the answers, the next one remembered in the browser (localStorage in try/catch; a random pick without it), and the choices shuffle. Explore 6.5 Normal Approximation, part c: four clinics alternating conditions not met and met (decided 2026-10-12).
+
 This does not override "Order of parts" below: a general method still comes before its shortcut. Random order applies only to parts that mirror each other with no shortcut between them.
 
 ## Test hook and audit (BINDING, Oct 2026)
