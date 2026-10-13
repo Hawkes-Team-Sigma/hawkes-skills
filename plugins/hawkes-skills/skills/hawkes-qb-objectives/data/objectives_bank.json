@@ -1,5 +1,5 @@
 {
- "count": 709,
+ "count": 734,
  "objectives": [
   {
    "objective": "Apply the Law of Large Numbers to describe how experimental probability approaches theoretical probability",
@@ -3247,6 +3247,28 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the critical t-value for a confidence interval in context, and decide how the sample size affects it",
+   "objectiveId": "EP-40-R-11",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the critical t-value for a confidence interval in context, and decide whether an interval built with the critical z-value can be trusted",
+   "objectiveId": "EP-40-R-10",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the critical values used to construct a confidence interval for a population standard deviation given n and c",
    "objectiveId": "EP-20-A-12",
    "unit": "EP",
@@ -3324,6 +3346,28 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the margin of error of a confidence interval for a population mean when sigma is known",
+   "objectiveId": "EP-40-A-08",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Application",
+   "gaise": "Interpret results",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the minimum sample size for estimating a population proportion when no prior estimate is available, and explain why 0.5 is used",
+   "objectiveId": "EP-50-R-03",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Sample Size Determination for Means, Proportions, and Variability",
+   "cognitiveType": "Reasoning",
+   "gaise": "Collect data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the minimum sample size required to achieve a specified margin of error for a confidence interval for a population mean",
    "objectiveId": "EP-50-A-01",
    "unit": "EP",
@@ -3387,6 +3431,72 @@
    "cognitiveType": "Application",
    "gaise": "Interpret results",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare a critical t-value with the corresponding critical z-value and justify the difference",
+   "objectiveId": "EP-40-R-09",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare confidence intervals for a population mean built from different sample sizes and levels of confidence, and judge their precision and reliability",
+   "objectiveId": "EP-40-R-13",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare confidence intervals for a population mean from different sample sizes, distinguish the mean from individual values, and use the interval to plan in context",
+   "objectiveId": "EP-40-R-16",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare confidence intervals for a population proportion from different sample sizes, and decide which one answers a question in context",
+   "objectiveId": "EP-30-R-04",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare critical t-values across descriptions and degrees of freedom, and relate them to critical z-values",
+   "objectiveId": "EP-40-R-07",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare overlapping confidence intervals for population proportions, and use the intervals to make a decision in context",
+   "objectiveId": "EP-30-R-05",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -3522,6 +3632,17 @@
    "source": "seed"
   },
   {
+   "objective": "Construct a t-interval for a population mean from real data after checking the conditions, and use it to make a decision in context",
+   "objectiveId": "EP-40-R-15",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Construct and interpret a confidence interval for a population mean using sample statistics",
    "objectiveId": "EP-40-U-03",
    "unit": "EP",
@@ -3566,6 +3687,50 @@
    "source": "seed"
   },
   {
+   "objective": "Decide whether a confidence interval supports a claim about a population mean",
+   "objectiveId": "EP-40-R-06",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Derive the minimum sample size formula for a population proportion from the margin of error formula, and explain how the sample size affects the margin of error",
+   "objectiveId": "EP-30-R-03",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine how the critical t-value changes as the degrees of freedom increase, and justify the change",
+   "objectiveId": "EP-40-R-08",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine how the population standard deviation affects the width of a confidence interval for a population mean",
+   "objectiveId": "EP-40-R-04",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine the appropriate distribution to use for calculating the margin of error for a population mean based on sample size and known parameters",
    "objectiveId": "EP-40-R-01",
    "unit": "EP",
@@ -3599,6 +3764,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine whether the conditions for a confidence interval for a population proportion are met, and decide what to do when they are not",
+   "objectiveId": "EP-30-R-02",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Differentiate between the characteristics of confidence intervals for variance and for the mean and proportion",
    "objectiveId": "EP-20-R-01",
    "unit": "EP",
@@ -3610,8 +3786,41 @@
    "source": "seed"
   },
   {
+   "objective": "Evaluate interpretations of the level of confidence and of a reported confidence interval for a population mean",
+   "objectiveId": "EP-40-R-05",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate whether the conditions for a t-interval for a population mean are met in context, and justify the conclusion",
+   "objectiveId": "EP-40-R-12",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Explain how estimating the population standard deviation from a sample affects the shape and critical values of the t-distribution",
    "objectiveId": "EP-40-U-05",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Understanding",
+   "gaise": "Interpret results",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain how the Central Limit Theorem gives the formula for the margin of error of a confidence interval for a population mean",
+   "objectiveId": "EP-40-U-08",
    "unit": "EP",
    "topic": "Estimation of Population Parameters",
    "subtopic": "Confidence Intervals for Population Means",
@@ -3794,6 +4003,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Interpret results",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Work backward from a confidence interval for a population mean to its point estimate, margin of error, and a plausible sample size",
+   "objectiveId": "EP-40-R-14",
+   "unit": "EP",
+   "topic": "Estimation of Population Parameters",
+   "subtopic": "Confidence Intervals for Population Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Interpret results",
+   "questionType": "Application",
    "source": "seed"
   },
   {
@@ -4177,6 +4397,17 @@
    "topic": "Graphical Data Representation",
    "subtopic": "Graphical Displays – Categorical",
    "cognitiveType": "Understanding",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine which questions a bar graph can answer directly and which need extra work",
+   "objectiveId": "GD-10-R-06",
+   "unit": "GD",
+   "topic": "Graphical Data Representation",
+   "subtopic": "Graphical Displays – Categorical",
+   "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
    "source": "seed"
@@ -6811,6 +7042,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the probability of a sample proportion and decide on an appropriate course of action based on the result",
+   "objectiveId": "SD-40-R-02",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Sampling Distribution of Sample Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the sample proportion",
    "objectiveId": "SD-40-A-03",
    "unit": "SD",
@@ -6871,6 +7113,17 @@
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Probability Calculations for Sample Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare the probability that a sample proportion falls within a given distance of the population proportion with the probability that it falls outside that distance",
+   "objectiveId": "SD-40-R-05",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Sampling Distribution of Sample Proportions",
    "cognitiveType": "Reasoning",
    "gaise": "Analyze data",
    "questionType": "Reasoning",
@@ -7075,6 +7328,17 @@
    "source": "seed"
   },
   {
+   "objective": "Explain how increasing the sample size changes the probability that a sample proportion exceeds a given value",
+   "objectiveId": "SD-40-R-03",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Sampling Distribution of Sample Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Identify how many different sample means can occur when repeatedly sampling from a population",
    "objectiveId": "SD-30-U-01",
    "unit": "SD",
@@ -7127,6 +7391,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Verify the conditions for a normal approximation to the sampling distribution of the sample proportion and determine the distribution to use when they fail",
+   "objectiveId": "SD-40-R-04",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Sampling Distribution of Sample Proportions",
+   "cognitiveType": "Reasoning",
+   "gaise": "Analyze data",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {

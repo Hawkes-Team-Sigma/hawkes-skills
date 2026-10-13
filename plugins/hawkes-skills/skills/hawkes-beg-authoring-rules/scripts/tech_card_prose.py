@@ -112,8 +112,19 @@ def visible(field: str) -> str:
     return re.sub(r'\s+', ' ', t)
 
 
+class NotAQuestion(Exception):
+    pass
+
+
 def check(path):
     data = json.load(open(path, encoding='utf-8'))
+    if not isinstance(data, dict):
+        # A raw SCRAPE (a one-element array with a url field) saved into the
+        # questions folder. It is not a writer question and has no fields to
+        # check -- but it used to raise here, and a crash in the middle of a
+        # run means every file after it is never looked at. Chapter 4 read
+        # "clean" that way while 55 findings sat behind the crash.
+        raise NotAQuestion(path)
     found = []
     for si, step in enumerate(data.get('steps') or []):
         for key, val in step.items():
@@ -129,8 +140,14 @@ def check(path):
 
 def main(paths):
     bad = 0
+    skipped = 0
     for p in paths:
-        rows = check(p)
+        try:
+            rows = check(p)
+        except NotAQuestion:
+            print(f'SKIP  {p.rsplit(chr(47), 1)[-1]} -- a raw scrape, not a writer question')
+            skipped += 1
+            continue
         name = p.rsplit('/', 1)[-1]
         if not rows:
             print(f'OK    {name}')
@@ -140,6 +157,8 @@ def main(paths):
         for label, what, hit, ctx in rows:
             print(f'   {label}: {what} left as text -- {hit!r}')
             print(f'      ...{ctx}...')
+    if skipped:
+        print(f'({skipped} file(s) skipped -- see above; they are NOT checked)')
     return 1 if bad else 0
 
 
