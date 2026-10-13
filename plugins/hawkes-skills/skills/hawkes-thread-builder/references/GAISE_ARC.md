@@ -13,8 +13,8 @@ the TH7 way, one thread at a time, only when the author says to start it.
 
 - **Understand Research Context**: turn the real-world concern into a research
   question the data can answer, and later raise new questions from the results.
-  The first lesson's first step asks which question the records can answer
-  directly (TH7 1.1 Step 1). The closing step asks what new question the result
+  The first lesson's first step is about the question the records can answer
+  directly (TH7 1.1 Step 1); in the guide, students state it themselves (rule 33). The closing step asks what new question the result
   raises (TH7 4.3 Step 8).
 - **Data Gathering**: where the data came from and what it records: population or
   sample, variables and levels of measurement, the codebook, who collected it and

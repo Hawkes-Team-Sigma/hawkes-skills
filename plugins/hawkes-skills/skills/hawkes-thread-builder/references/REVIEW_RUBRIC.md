@@ -44,6 +44,10 @@ A list of concrete findings (file, step, issue). Empty list = ready for approval
   matches the QB questions, the dataset workbook and any linked interactive.
 - Resource titles match the resource; lesson numbers match everywhere after any
   restructuring.
+- Guide steps are open prompts (rule 33): no lettered option list unless the author
+  approved multiple choice for that step, and no prompt that hands the student the
+  choices in its sentence (multiple choice in essay form: "A, B, or C", or naming
+  the wrong answers to rule out). Answer boxes do not mention options the student never saw.
 - "Watch for" boxes appear only for a real misconception; the Instructor Guide
   carries no status or production notes; the Student Guide has no map and no
   answers.

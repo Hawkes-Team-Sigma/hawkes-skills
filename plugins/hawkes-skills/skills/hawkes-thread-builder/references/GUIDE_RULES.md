@@ -62,7 +62,10 @@ linked interactive. Before calling a thread done, check that they agree on:
 
 - **Numbers.** Every value in the guide matches the QB question and the workbook.
 - **Step order and wording.** A guide step and its QB step ask the same thing in the
-  same order. When a QB question is rebuilt, update the guide in the same pass, and
+  same order. The guide words it as an open prompt with no option list, even when
+  the QB step is multiple choice, and never folds the options into the sentence
+  ("A, B, or C"), which is multiple choice in essay form (THREAD_AUTHORING_RULES
+  rule 33). When a QB question is rebuilt, update the guide in the same pass, and
   the reverse.
 - **Terms.** One name per variable everywhere (TH7: *delay minutes*, never "arrival
   delay minutes"; *published arrival time*, never "scheduled").

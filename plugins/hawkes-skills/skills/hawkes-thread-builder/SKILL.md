@@ -175,7 +175,8 @@ Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–33). In brief:
   each with a line-by-line worked solution; an identical shared opening with exact
   definitions; the decision is a concrete action; a step that needs two earlier
   results restates them; GAISE is the question's place in the thread; figures are
-  accessible, centered SVGs; guides follow `GUIDE_RULES.md`.
+  accessible, centered SVGs; guides follow `GUIDE_RULES.md`. Guide steps are open,
+  essay-style prompts even where the QB step is multiple choice (rule 33).
 - **TH7 GAISE remap (rules 23–31, 2026-10-13).** A GAISE map for every thread; open
   with the research question; Data Gathering in the book's 1.4 and 1.5 words; a
   census thread has no inference and reaches Data Analysis through hypotheses and
