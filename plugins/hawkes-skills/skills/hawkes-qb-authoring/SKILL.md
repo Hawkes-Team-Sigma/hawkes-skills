@@ -677,6 +677,19 @@ Each needs the Checkbox flip by hand on first save. An FR step with several
 100-credit answers is unaffected — Radio/Checkbox is a multiple-choice concept
 only, which is why 3.2.TH6 step 3 saves while step 5 does not.
 
+### Known 400: "Metadata key 'TextBoxSize' is not recognised"
+
+```json
+{"message": "The request is invalid.",
+ "modelState": {"question.Steps[0].StepByStep.Steps[1].TextBoxSize":
+   ["Metadata key 'TextBoxSize' is not recognised."]}}
+```
+
+**Cause:** a Step-By-Step sub-step carries `TextBoxSize` inside its
+`metadata`. Main steps take `metadata.TextBoxSize`; a sub-step does not. Keep
+only the sub-step's own `textBoxSize` field. Found on 4.5.TB38 (2026-10-13);
+`validate_format_b.py` now ERRORS on it (`check_sbs_metadata_textboxsize`).
+
 ### Ruled-out red herrings (don't re-investigate these)
 
 These were chased down already and are NOT causes of save failure:

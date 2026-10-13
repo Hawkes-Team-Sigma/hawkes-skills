@@ -2261,6 +2261,26 @@ def check_earlier_value_stated(q, warnings):
                             f"<quantity> = <value>.\" before the comparison (Elite, 4.2.CQ11, 2026-10-07)")
 
 
+def check_sbs_metadata_textboxsize(q, errors):
+    """A Step-By-Step sub-step may not carry TextBoxSize inside its metadata.
+
+    The server rejects the whole save with 400 "Metadata key 'TextBoxSize' is
+    not recognised" (question.Steps[0].StepByStep.Steps[1].TextBoxSize,
+    4.5.TB38, 2026-10-13). Main steps take metadata.TextBoxSize (the writer
+    mirrors it to the step-level field); a sub-step keeps only its lowercase
+    sibling `textBoxSize`.
+    """
+    for si, st in enumerate(q.get("steps") or []):
+        for bi, sb in enumerate(st.get("stepByStep") or []):
+            md = sb.get("metadata") if isinstance(sb, dict) else None
+            if isinstance(md, dict) and "TextBoxSize" in md:
+                errors.append(
+                    f"steps[{si}].stepByStep[{bi}].metadata: TextBoxSize is not "
+                    f"accepted in a Step-By-Step sub-step -- the save fails with "
+                    f"400 'Metadata key TextBoxSize is not recognised'. Keep only "
+                    f"the sub-step's own textBoxSize field (4.5.TB38, 2026-10-13).")
+
+
 def check_value_mathml_refs_agree(q, errors):
     """An expression's LaTeX and its MathML must reference the SAME columns.
 
@@ -4987,6 +5007,7 @@ def main():
     check_list_break_spacing(data, warnings)
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
+    check_sbs_metadata_textboxsize(data, errors)
     check_expression_variable_chip(data, errors)
     check_rounding_instruction(data, warnings)
     check_outcome_sequence_spoken(data, warnings)
