@@ -3141,6 +3141,30 @@ see the last bullet.
   variable column stays an accepted shape (EXPRESSION_BUILDER_RULE.md, about 40
   files); adopt Elite's form as a rule only when the author says so.
 
+#### Findings from the 4.3.CQ5 and 4.4.RD1 Elite review (2026-10-13)
+
+Checked against every rule above. One request was declined because the author's
+own rule overrules it (first bullet); the rest extend existing rules.
+
+- **DECLINED, author's rule stands: the threshold stays in the restated
+  scenario, not the opener.** Elite asked (4.3.CQ5 Part 2) to move "greater than
+  0.03" into "You were asked to decide ..., based on whether ... is greater
+  than 0.03, for the following information." and drop the threshold sentence
+  from the scenario. The author's rule (2026-09-25) overrules: the opener only
+  asks the question and stays short; details such as a threshold stay in the
+  restated stem word for word. Explain this in the reply note; do not apply.
+- **Intermediate values in a calculation carry at most six decimal places, never
+  an ellipsis.** `0.008096\horellipsis` is a defect; write `0.008096`, and use
+  \approx on any line whose values are rounded. A value shown in one display is
+  shown with the same digits wherever it is used again (P(B) = 0.045867 in both
+  the sum and the Bayes division).
+- **Bayes' Theorem questions follow the book's Example 4.4.3.** Define the
+  events first ("Let A be ... and B be ..."), then state what is wanted, then
+  Bayes' Theorem in the book's order, P(A | B) = P(B | A) . P(A) / P(B). Find
+  P(B) as the sum P(A and B) + P(Not A and B), each by the Multiplication Rule.
+  The BEG4 book uses neither the name "Law of Total Probability" nor the
+  notation A^c; use "Not A" and do not name the law.
+
 #### Findings from the 4.3.RD1 Elite review (2026-10-12)
 
 Checked against every rule above; both extend existing rules, none contradicts.
