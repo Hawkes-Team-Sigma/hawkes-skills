@@ -17,7 +17,7 @@ report: "the 2026 GAISE College Report", never just "GAISE"._
   question no longer has as a warning.
 - **What the page shows (2026-10-13):** the five stages drawn as a wide cycle with
   arrows (laid out like the report's Recommendation 1 diagram, flattened to save
-  height), each box showing "k of n points"; then one card per stage whose bar is
+  height), each box listing the lessons built around that stage (the thread's path; there is no separate path list) and "k of n points"; then one card per stage whose bar is
   the points reached out of that stage's points (TH7: 2/2, 2/3, 3/4, 3/4, 3/3), not
   questions out of all questions, since no one lesson is meant to cover a stage.
   The BEG4 Showcase draws the same cycle, without counts, from the same code
