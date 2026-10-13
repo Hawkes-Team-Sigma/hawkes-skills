@@ -15,6 +15,13 @@ report: "the 2026 GAISE College Report", never just "GAISE"._
   the question file on each build, so a reworded step shows up on its own. It lists
   any question with no map entry as "Not mapped yet" and any mapped step number the
   question no longer has as a warning.
+- **What the page shows (2026-10-13):** the five stages drawn as a wide cycle with
+  arrows (laid out like the report's Recommendation 1 diagram, flattened to save
+  height), each box showing "k of n points"; then one card per stage whose bar is
+  the points reached out of that stage's points (TH7: 2/2, 2/3, 3/4, 3/4, 3/3), not
+  questions out of all questions, since no one lesson is meant to cover a stage.
+  The BEG4 Showcase draws the same cycle, without counts, from the same code
+  (`cycle_svg()` in `build_thread_gaise_maps.py`).
 - **Where it shows:** the QB tracker's Threads folder ("GAISE Map" badge on the
   thread), rebuilt by `build_library.py` and by the site deploy. Run
   `python build_thread_gaise_maps.py` locally only to check the page.
