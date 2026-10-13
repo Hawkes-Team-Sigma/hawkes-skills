@@ -7,13 +7,20 @@ row with Chapter="TH", Lesson Prefix="TH.n", CaseSort in GAISE order, BaseCase =
 the question name, and fills EVERY objective-derived column from objectives_seed
 (topic/subtopic/qtype/ktype/bloom/gaise + objective id/name) plus Scenario Field,
 Real data, and Data Source from the JSON — exactly like sync_toc does for CQ/RD.
+GAISE is then overridden by the question's own `gaise` field when it has one (a
+thread question's stage is its place in the thread; the 2026 stage names).
 
 Idempotent, never removes rows. Run in the publish pipeline right after
 sync_toc.py.  Dry run by default; --write saves (a .bak is written first).
 """
 import os, re, sys, json, glob, argparse, shutil
 
-STAGE_ORDER = {"formulate": 0, "collect": 1, "analyze": 2, "interpret": 3}
+# Old four-stage labels (GAISE II) and the 2026 GAISE College Report's five stages,
+# so threads sort correctly before and after they are remapped.
+STAGE_ORDER = {"formulate": 0, "understand research context": 0,
+               "collect": 1, "data gathering": 1, "data investigation": 2,
+               "analyze": 3, "data analysis": 3,
+               "interpret": 4, "communicating results": 4}
 def stage_key(g):
     g = (g or "").strip().lower()
     for k in STAGE_ORDER:

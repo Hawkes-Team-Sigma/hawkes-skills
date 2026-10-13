@@ -10,7 +10,7 @@ Reference build: `Threads/TH7/` (`BEG_4e_TH7_Instructor_Guide.docx`,
 |---|---|---|
 | Reader | the instructor, deciding how to run the thread | the student, working the thread |
 | Answers | yes, every step | never |
-| Thread map | yes | **no** |
+| Lesson map | yes | **no** |
 | Discussion prompts | yes, at the end | no |
 | Questions table | yes (Question \| Link) | no |
 | QR code | no | yes, a dashed **placeholder** box beside Resources until the real QR exists |
@@ -24,7 +24,8 @@ The author rejected the first layout as too crowded. Keep it easy to scan:
 1. **Front matter:** the investigation (the scenario and the driving question), the
    measures table (what each variable records, where zero sits, level of measurement,
    the question it answers), the **verdict** (the thread's conclusion, stated once),
-   the data, the thread map (lesson | GAISE stage | data | key result).
+   the data, the lesson map (Lesson | Stage | Data | What students find; stage
+   names from the 2026 GAISE College Report, §8).
 2. **One lesson per page.** Each lesson heading starts a new page (page break before
    the heading, never an empty page-break paragraph, which leaves blank pages).
 3. **Each lesson:** objective, difficulty, data, then each step with its **Answer** box
@@ -34,7 +35,7 @@ The author rejected the first layout as too crowded. Keep it easy to scan:
    bring to that step. If there is none, leave the box out. A box that restates the
    answer, or invents a mistake, confuses the instructor.
 5. **Questions table on its own page:** two columns, **Question | Link**. The Link
-   column stays empty until the hosting location is settled. No GAISE column (the map
+   column stays empty until the hosting location is settled. No GAISE column (the lesson map
    already carries the stage) and no status column.
 6. **Resources** after the questions table, then the **closing task** and the
    **discussion prompts** at the end.
@@ -68,12 +69,20 @@ linked interactive. Before calling a thread done, check that they agree on:
 - **Resource titles.** A resource is listed under its actual title (TH7: the
   interactive is "What a True Zero Buys", not a longer working title), and its
   one-line description says what it really does.
-- **Lesson numbers.** When lessons are added, removed or renumbered, update the guide
+- **Lesson numbers.** When lessons are added, removed or renumbered, update the lesson
   map, the questions table, the workbook's lesson map and tab titles, and the TOC.
 
 ## 6. Building and checking
 
-- Edit the source document, then rebuild; never hand-edit a generated `.docx`.
+- Thread guides: edit the source document, then rebuild; never hand-edit a generated `.docx`. (The general Threads Instructor Guide is always edited in place; SKILL.md *General guide update*.)
+  **Exception (2026-10-13):** when a thread's `_build` content model is older than
+  its guides (TH7: its model has 8 lessons, the guides 12), the `.docx` in the repo
+  is the source. Edit it in place by cloning an existing block (a step paragraph,
+  its Answer box, its Watch for box, a lesson-map row) and changing the text; never
+  regenerate from the stale model, which would undo the later edits. Keep a copy of
+  the file before each edit.
+- A wording change to a guide is shown to the author first (THREAD_AUTHORING_RULES
+  rule 28), and the matching QB step changes in the same pass (§5).
 - After every rebuild: validate the `.docx`, render it to PDF and look at the pages
   (blank pages, split boxes, overflow), and compare its text with the previous build
   so only the intended lines changed.
@@ -117,3 +126,21 @@ beginning statistics student, answering every step from the information given:
 TH7 (2026-10-02): the instructor read found contradictions between lessons and the
 verdict; the student read found eight fixes, including a misleading "times as late"
 phrasing and a missing total-lateness step. Both were applied before publishing.
+
+## 8. GAISE stage labels in the guides (2026 GAISE College Report; TH7, 2026-10-13)
+
+- **Lesson headings:** "Lesson x.y" followed by the lesson's main stage in capitals,
+  from the thread's GAISE map: UNDERSTAND RESEARCH CONTEXT, DATA GATHERING, DATA
+  INVESTIGATION, DATA ANALYSIS, COMMUNICATING RESULTS. Both guides.
+- **Instructor Guide lesson map:** the Stage column holds the same stage names and
+  is wide enough that no name breaks inside a word (TH7: Stage 1750 dxa, "What
+  students find" 5910 dxa). In the "What students find" cells only variable names
+  are italic.
+- **Student Thread Guide overview:** the sentence on how the thread runs names the
+  five stages without naming GAISE (students need the stages, not the report; anywhere
+  GAISE is named, it is "the 2026 GAISE College Report") ("following the five stages of a statistical investigation
+  (Understand Research Context, Data Gathering, Data Investigation, Data Analysis,
+  Communicating Results)").
+- After any step is inserted or removed, check every "Step n" reference in answers,
+  Watch for boxes and discussion prompts (THREAD_AUTHORING_RULES rule 31), and the
+  lesson's step count against the QB question.

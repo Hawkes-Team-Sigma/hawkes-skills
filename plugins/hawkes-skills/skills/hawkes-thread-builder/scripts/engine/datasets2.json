@@ -2,7 +2,7 @@
  {
   "n": 1,
   "emoji": "🌡️",
-  "name": "Climate / Paired Temperatures — “Warming or Weather?”",
+  "name": "Warming or Weather?",
   "field": "Climate Science / Environmental Science",
   "src": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
   "why": "A single station is too noisy to reveal warming—the year-to-year swing (SD ≈ 1–2°F) is about as large as the ≈ 1°F change between the decades—so one thermometer cannot settle the question.",
@@ -26,111 +26,211 @@
   ],
   "built": true,
   "count": 7,
-  "chrange": "Ch 1–11"
+  "chrange": "Ch 1–11",
+  "teaser": "Twelve cities got warmer. Or did they just have one warm decade?",
+  "status": "built"
  },
  {
   "n": 2,
-  "emoji": "🏠",
-  "name": "Texas Household Income",
-  "field": "Economics / Demographics",
-  "src": "https://data.census.gov/",
-  "why": "Income's skew makes it the ideal population for a dramatic CLT demonstration: the sampling distribution becomes visibly normal even though the population is obviously not.",
+  "emoji": "💵",
+  "name": "Wealth and Health: Confidently Wrong",
+  "field": "Economics / Global Health",
+  "src": "https://data.worldbank.org",
+  "why": "A dozen countries look like two separate worlds; the full country set is one unimodal, right-skewed distribution with no defensible cut point — so the gap is an artifact of measure, scale, and which countries you plot.",
   "secs": [
+   "1.1",
+   "1.2",
+   "2.1",
+   "2.3",
+   "2.4",
    "3.1",
-   "7.1",
-   "7.2",
-   "7.3",
-   "8.3"
+   "3.2",
+   "3.3"
   ],
-  "gaise": null,
-  "built": false,
-  "count": 5,
-  "chrange": "Ch 3–8"
+  "gaise": [
+   "1.1 Formulate",
+   "1.2 Collect",
+   "2.1 Organize",
+   "2.3 Display",
+   "2.4 Present",
+   "3.1 Center",
+   "3.2 Spread",
+   "3.3 Decide"
+  ],
+  "built": true,
+  "count": 8,
+  "chrange": "Ch 1–3",
+  "teaser": "A dollar in Lagos is not a dollar in Tokyo. Does the rich-poor gap survive the correction?",
+  "status": "built"
  },
  {
   "n": 3,
-  "emoji": "📈",
-  "name": "Stock Market Volatility (S&P 500)",
-  "field": "Finance",
-  "src": "https://fred.stlouisfed.org/series/SP500",
-  "why": "In finance, 'risk' literally means standard deviation of returns.",
+  "emoji": "🤖",
+  "name": "Flagged by AI: Proof or False Alarm?",
+  "field": "Education / Academic Integrity",
+  "src": "https://www.turnitin.com",
+  "why": "A detector flag looks like proof, but base rates and a false-positive test show most flags are honest students—so a flag is weak evidence, not a verdict.",
   "secs": [
-   "3.2",
-   "8.5",
-   "10.5"
+   "1.2",
+   "1.3",
+   "2.1",
+   "4.3",
+   "10.1",
+   "10.4"
   ],
-  "gaise": null,
-  "built": false,
-  "count": 3,
-  "chrange": "Ch 3–10"
+  "gaise": [
+   "1.2 Formulate",
+   "1.3 Collect",
+   "2.1 Display",
+   "4.3 Probability",
+   "10.1 Errors",
+   "10.4 Decide"
+  ],
+  "built": true,
+  "count": 6,
+  "chrange": "Ch 1–10",
+  "teaser": "An AI says this student cheated. Does the flag prove it, or does the math say otherwise?",
+  "status": "built"
  },
  {
   "n": 4,
-  "emoji": "🏥",
-  "name": "NHANES Body Measurements",
-  "field": "Public Health",
-  "src": "https://www.cdc.gov/nchs/nhanes/",
-  "why": "Real human measurements that students can relate their own values to.",
+  "emoji": "🦤",
+  "name": "Counting on the Shoebill",
+  "field": "Biology / Ecology",
+  "src": "https://www.tandfonline.com/doi/abs/10.2989/00306525.2014.977364",
+  "why": "Shoebills almost always lay two eggs but fledge one; the daily fish count is a right-skewed Poisson, and only the season total (CLT) shows the food supply essentially never crosses the two-chick line — the arithmetic behind the 'insurance chick' and siblicide.",
   "secs": [
-   "3.3",
-   "6.1",
-   "6.3",
-   "6.4",
-   "10.1"
+   "1.1",
+   "1.2",
+   "2.2",
+   "4.3",
+   "5.1",
+   "5.3",
+   "7.1"
   ],
-  "gaise": null,
-  "built": false,
-  "count": 5,
-  "chrange": "Ch 3–10"
+  "gaise": [
+   "1.1 Formulate",
+   "1.2 Collect",
+   "2.2 Display",
+   "4.3 Combine",
+   "5.1 Model",
+   "5.3 Compute",
+   "7.1 Interpret"
+  ],
+  "built": true,
+  "count": 7,
+  "chrange": "Ch 1–7",
+  "teaser": "A shoebill lays two eggs and raises one chick. Can the parents feed both — or is the second egg only ever the insurance chick?",
+  "status": "built"
  },
  {
   "n": 5,
-  "emoji": "💉",
-  "name": "Vaccination Coverage",
-  "field": "Public Health",
-  "src": "https://data.cdc.gov/",
-  "why": "A small two-lesson thread that links probability rules directly to a policy-relevant hypothesis test.",
+  "emoji": "📰",
+  "name": "Figures Don’t Lie, but Liars Figure",
+  "field": "Communications / Journalism",
+  "src": "https://osf.io/r7phc/",
+  "why": "The generation means span only ~1.2 points while within-generation SD is 3.3–3.8, so no single respondent comparison or casual glance at a graph settles who is more susceptible—only the pooled inference does.",
   "secs": [
-   "4.3",
-   "10.4"
+   "1.1",
+   "1.2",
+   "2.4",
+   "3.2",
+   "5.2",
+   "8.2",
+   "10.7",
+   "11.2"
   ],
-  "gaise": null,
-  "built": false,
-  "count": 2,
-  "chrange": "Ch 4–10"
+  "gaise": [
+   "1.1 Formulate",
+   "1.2 Collect",
+   "2.4 Display",
+   "3.2 Summarize",
+   "5.2 Probability",
+   "8.2 Estimate",
+   "10.7 Compare",
+   "11.2 Decide"
+  ],
+  "built": true,
+  "count": 8,
+  "chrange": "Ch 1–11",
+  "teaser": "Who falls for fake news, you or your parents? Five generations took the same test — the gap may be smaller than the headlines.",
+  "status": "built"
  },
  {
   "n": 6,
-  "emoji": "🎰",
-  "name": "Lottery / Counting (Powerball)",
-  "field": "Games / Combinatorics",
-  "src": "https://www.powerball.com/",
-  "why": "Students compute the published odds themselves and then compute expected value.",
+  "emoji": "⚖️",
+  "name": "The Outlier: Guilty Until Proven Influential",
+  "field": "Music / Entertainment Business",
+  "src": "https://en.wikipedia.org/wiki/List_of_highest-grossing_concert_tours",
+  "why": "Two record-setting tours bend every routine tool in the kit—the mean misleads, the empirical rule breaks, and the correlation hides—until chapter 12 classifies the unusual points and earns the verdict: keep the outliers and report the analysis with and without them.",
   "secs": [
-   "4.5",
-   "4.6"
+   "1.1",
+   "1.2",
+   "1.3",
+   "2.2",
+   "3.1",
+   "3.2",
+   "3.3",
+   "12.1",
+   "12.2"
   ],
-  "gaise": null,
-  "built": false,
-  "count": 2,
-  "chrange": "Ch 4"
+  "gaise": [
+   "1.1 Formulate",
+   "1.2 Formulate",
+   "1.3 Collect",
+   "2.2 Display",
+   "3.1 Summarize",
+   "3.2 Summarize",
+   "3.3 Summarize",
+   "12.1 Analyze",
+   "12.2 Decide"
+  ],
+  "built": true,
+  "count": 9,
+  "chrange": "Ch 1–3, 12",
+  "teaser": "Two record-shattering tours break every tool in the chapter. Do you throw them out, or do they change the story?",
+  "status": "built"
  },
  {
   "n": 7,
-  "emoji": "🗳️",
-  "name": "Pew Policy-Support Polling",
-  "field": "Public Opinion / Politics",
-  "src": "https://www.pewresearch.org/",
-  "why": "Pew's published methodology makes the same poll legitimate source material for three different techniques—exact binomial, normal approximation, and CI—so students see how the same numbers support multiple approaches.",
+  "emoji": "✈️",
+  "name": "Absolute Zero, Relative Delay",
+  "field": "Transportation",
+  "src": "https://www.transtats.bts.gov/",
+  "why": "The same flights are recorded two ways—arrival delay is signed from the time the airline published (interval), delay minutes clips every early arrival to zero (ratio)—so the tools of Chapters 1 through 4 return two answers that are both correct and disagree, on 60.7% of the 6,879,484 completed arrivals. Where zero sits decides which answer the report may use, so the payoff is a rule for choosing between the measures, not a single number. A census, so the investigation is descriptive throughout.",
   "secs": [
-   "5.2",
-   "6.5",
-   "8.4"
+   "1.1",
+   "1.2",
+   "1.4",
+   "1.5",
+   "2.2",
+   "2.3",
+   "2.4",
+   "3.1",
+   "3.2",
+   "3.3",
+   "4.2",
+   "4.3"
   ],
-  "gaise": null,
-  "built": false,
-  "count": 3,
-  "chrange": "Ch 5–8"
+  "gaise": [
+   "1.1 Formulate",
+   "1.2 Collect",
+   "1.4 Prepare",
+   "1.5 Source",
+   "2.2 Display",
+   "2.3 Compare",
+   "2.4 Present",
+   "3.1 Summarize",
+   "3.2 Measure",
+   "3.3 Detect",
+   "4.2 Combine",
+   "4.3 Decide"
+  ],
+  "built": true,
+  "count": 12,
+  "chrange": "Ch 1–4",
+  "teaser": "Two ways to record the very same flight. Both are correct, and they disagree on six flights in every ten.",
+  "status": "built"
  },
  {
   "n": 8,
@@ -151,7 +251,9 @@
   "gaise": null,
   "built": false,
   "count": 7,
-  "chrange": "Ch 6–11"
+  "chrange": "Ch 6–11",
+  "teaser": "Everyone knows SAT scores are normal. Can you prove how rare a 1400 really is?",
+  "status": "planned"
  },
  {
   "n": 9,
@@ -169,7 +271,9 @@
   "gaise": null,
   "built": false,
   "count": 4,
-  "chrange": "Ch 9–11"
+  "chrange": "Ch 9–11",
+  "teaser": "Accountants or financial analysts — who really earns more, and is the gap big enough to believe?",
+  "status": "planned"
  },
  {
   "n": 10,
@@ -185,7 +289,9 @@
   "gaise": null,
   "built": false,
   "count": 2,
-  "chrange": "Ch 9–11"
+  "chrange": "Ch 9–11",
+  "teaser": "Women now earn most bachelor’s degrees. Is that a real shift, or sampling noise?",
+  "status": "planned"
  },
  {
   "n": 11,
@@ -204,7 +310,9 @@
   "gaise": null,
   "built": false,
   "count": 5,
-  "chrange": "Ch 10–12"
+  "chrange": "Ch 10–12",
+  "teaser": "Why do people in some countries live decades longer? Can you find what actually predicts it?",
+  "status": "planned"
  },
  {
   "n": 12,
@@ -219,6 +327,8 @@
   "gaise": null,
   "built": false,
   "count": 1,
-  "chrange": "Ch 12"
+  "chrange": "Ch 12",
+  "teaser": "What really sets a home’s price — and how much of it can one regression line explain?",
+  "status": "planned"
  }
 ]

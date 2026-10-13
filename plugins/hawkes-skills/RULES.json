@@ -1367,7 +1367,7 @@
   "id": "textbox-size",
   "statement": "FR steps set metadata.TextBoxSize, never Auto",
   "enforced": "ERROR",
-  "error_checks": 3,
+  "error_checks": 4,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [

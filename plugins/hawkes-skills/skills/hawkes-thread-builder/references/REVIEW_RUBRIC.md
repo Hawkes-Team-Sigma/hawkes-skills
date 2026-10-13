@@ -15,7 +15,8 @@ separate reader that did not build the thread.
   context flows from it ("As part of this investigation…").
 - Every stem number a student needs is present and matches what they'd compute
   from the displayed (rounded) data.
-- The **final step is clearly the point** (the decision), not another drill.
+- The **final step is clearly the point**: the decision, or, in the thread's last
+  question, the whole-picture check right after it (rule 27). Not another drill.
 - No answer is guessable from length, grammar, or format (see `lint_answers.py`).
 
 ## Instructor lens (is it correct and teachable?)
@@ -25,9 +26,11 @@ separate reader that did not build the thread.
   and give nothing away (Rule 5).
 - **Distractors map to real misconceptions**; each per-distractor EE names the
   misconception and corrects it in ≤ 1 sentence.
-- **Objective** matches the task; **GAISE** tag is right; CaseSort is in arc order.
+- **Objective** matches the task; **GAISE** tag is the question's main stage in the
+  thread's GAISE map; each map "why" matches what the cited steps really ask (a bullet
+  is claimed only when the step asks students to do that work); CaseSort is in arc order.
 - **Thread consistency:** scenario wording identical across questions; later
-  steps refer to earlier results generically ("your Part (a) result"), never
+  steps refer to earlier results generically ("Using your answer to the previous part", rule 19), never
   restating the computed value; naming exact. **Exception (2026-10-02):** a step
   that needs results from two or more earlier steps restates them, because "show
   previous step answer" displays only the step immediately before (rule 19).

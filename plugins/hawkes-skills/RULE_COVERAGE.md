@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 53 |
-| validator checks total | 72 ERROR / 128 WARN |
+| validator checks total | 73 ERROR / 128 WARN |
 | reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -256,7 +256,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `table-width` | ERROR | 1/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
-| `textbox-size` | ERROR | 3/0 | 12 | 4 |
+| `textbox-size` | ERROR | 4/0 | 12 | 4 |
 | `thousands-separator` | NOTE | 0/0 | 19g | 1 |
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
 | `tolerance-missing` | ERROR | 1/0 | 16a | 1 |

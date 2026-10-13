@@ -1,0 +1,131 @@
+{
+ "_about": "The process of working with data from the 2026 GAISE College Report, Recommendation 1. Stage names and bullets are copied word for word from the report's diagram. Every thread GAISE map is built from this file, so a change here reaches every thread on the next build.",
+ "report": "Guidelines for Assessment and Instruction in Statistics and Data Science Education (GAISE) College Report, 2026",
+ "rec1_url": "https://asacollegegaise.org/recommendations/recommendation-01",
+ "rec1_title": "Teach statistics and data science as iterative processes of gleaning insights from data to inform evidence-based decisions.",
+ "rec1_quote": "Working with data involves studying the context in which data occur, interrogating and summarizing data, formulating research questions that can be answered with data, using appropriate methodology to analyze data, and effectively communicating results involving data. These steps need not proceed in this order, and analyses or summaries may suggest new questions; statistics and data science, like science itself, are often iterative.",
+ "rec1_quote_url": "https://asacollegegaise.org/recommendations",
+ "diagram_url": "https://asacollegegaise.org/recommendations/rec-01/rec-01-diagram.png",
+ "stages": [
+  {
+   "id": "context",
+   "short": "Context",
+   "name": "Understand Research Context",
+   "color": "#4f8f2e",
+   "ink": "#3b6e22",
+   "soft": "#e9f3e2",
+   "bullets": [
+    "Formulate research question(s) to be answered with data",
+    "Consider new questions based on results"
+   ]
+  },
+  {
+   "id": "gathering",
+   "short": "Gathering",
+   "name": "Data Gathering",
+   "color": "#d9692a",
+   "ink": "#a8481a",
+   "soft": "#fbeadf",
+   "bullets": [
+    "Collect an appropriate dataset to address the research question",
+    "Prepare, wrangle, clean the dataset",
+    "Define variable and data provenance and understand the codebook (metadata)"
+   ]
+  },
+  {
+   "id": "investigation",
+   "short": "Investigation",
+   "name": "Data Investigation",
+   "color": "#6b7178",
+   "ink": "#4e545b",
+   "soft": "#eceef0",
+   "bullets": [
+    "Initially explore the data",
+    "Define and transform the data to answer the research question(s), e.g. create new variables, convert classes",
+    "Create visualizations and statistical summaries",
+    "Build models and classifications"
+   ]
+  },
+  {
+   "id": "analysis",
+   "short": "Analysis",
+   "name": "Data Analysis",
+   "color": "#c99500",
+   "ink": "#7f5f00",
+   "soft": "#fbf3d9",
+   "bullets": [
+    "Develop any hypotheses appropriate based on the research question(s)",
+    "Determine basic assumptions",
+    "Perform statistical test, estimate parameters, and/or build models to address research question(s)",
+    "Make predictions"
+   ]
+  },
+  {
+   "id": "communicating",
+   "short": "Communicating",
+   "name": "Communicating Results",
+   "color": "#3f7fc2",
+   "ink": "#2a619c",
+   "soft": "#e3eef9",
+   "bullets": [
+    "Synthesize results from data investigation and data analysis to answer the research question",
+    "Communicate results to the necessary audience(s)",
+    "Consider if results have fully answered the research question(s)"
+   ]
+  }
+ ],
+ "source_note": "The report's Recommendation 1 reading list gives these sources as links under these three headings, with no summaries. Each link opens the part of the source that describes the process; the line under each title says what that part describes.",
+ "sources_url": "https://asacollegegaise.org/recommendations/rec-01/rec-01-bibliography",
+ "sources": [
+  {
+   "group": "Iterative Data Cycles",
+   "items": [
+    {
+     "title": "Wild and Pfannkuch, the investigative cycle (PPDAC)",
+     "url": "https://www.stat.auckland.ac.nz/~wild/StatThink/images/99.Investigative.png",
+     "note": "Problem, Plan, Data, Analysis, Conclusions, drawn as a cycle; Conclusions includes new ideas and communication."
+    },
+    {
+     "title": "Pre-K–12 Guidelines for Assessment and Instruction in Statistics Education II (GAISE II), 2020",
+     "url": "https://www.amstat.org/asa/files/pdfs/GAISE/GAISEIIPreK-12_Full.pdf",
+     "note": "Four components: formulate a statistical investigative question, collect or consider data, analyze data, interpret results."
+    },
+    {
+     "title": "The Data Investigation Process (Lee, Mojica, Thrasher and Vaskalis, InSTEP, NC State University, 2020)",
+     "url": "https://cdn.instepwithdata.org/DataInvestigationProcess.pdf",
+     "note": "Six phases that are often nonlinear: Frame the Problem, Consider and Gather Data, Process Data, Explore and Visualize Data, Consider Models, Communicate and Propose Action. It also cites the International Data Science in Schools Project cycle: problem elicitation and formulation, getting the data, exploring data, analyzing data, and communicating results."
+    }
+   ]
+  },
+  {
+   "group": "Other Resources",
+   "items": [
+    {
+     "title": "“Playing the Whole Game”: A Data Collection and Analysis Exercise With Google Calendar",
+     "url": "https://www.tandfonline.com/doi/full/10.1080/10691898.2020.1799728#d1e133",
+     "note": "Uses the Wickham and Grolemund workflow (Import, Tidy, Transform, Visualise, Model, Communicate, with the middle loop labeled Understand) and argues for teaching the whole process."
+    },
+    {
+     "title": "Increasing Interest in Data Literacy: The Quantitative Public Health Data Literacy Training Program",
+     "url": "https://www.tandfonline.com/doi/full/10.1080/26939169.2024.2351559#d1e401",
+     "note": "A training program that teaches students to read and present public health data to lay audiences, including data ethics."
+    }
+   ]
+  },
+  {
+   "group": "Data Science Resources",
+   "items": [
+    {
+     "title": "A Fresh Look at Introductory Data Science (Çetinkaya-Rundel and Ellison)",
+     "url": "https://www.tandfonline.com/doi/full/10.1080/10691898.2020.1804497#d1e149",
+     "note": "Formulate good questions, check whether the data fit the problem, run a reproducible analysis, assess the methods, draw conclusions, and communicate results."
+    },
+    {
+     "title": "Data Science in 2020: Computing, Curricula, and Challenges for the Next 10 Years (Schwab-McCoy, Baker and Gasper)",
+     "url": "https://www.tandfonline.com/doi/full/10.1080/10691898.2020.1851159#d1e158",
+     "note": "A survey of data science courses; their common sequence is data wrangling, data visualization, and some basic statistical modeling."
+    }
+   ]
+  }
+ ]
+}

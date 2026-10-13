@@ -1,3 +1,6 @@
+// RETIRED 2026-10-13. Do not run. This builds the old four-stage (GAISE II) general
+// guide from scratch and would wipe the hand-edited guide kept on SharePoint. Update a
+// thread's entry with scripts/update_general_guide.py instead (SKILL.md, General guide update).
 // Clean, boxed, GAISE-emphasized general instructor guide for the threaded datasets.
 const fs = require('fs');
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType,
