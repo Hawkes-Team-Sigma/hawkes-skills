@@ -148,7 +148,7 @@ design-check ──▶ author JSONs ──▶ GAISE map ──▶ build review �
 
 ## Authoring rules (the content contract)
 
-Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–31). In brief:
+Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–33). In brief:
 
 - **Scenario & purpose.** A shared main scenario opens EVERY question, then
   question-specific context that continues it ("*As part of this
@@ -324,7 +324,7 @@ SharePoint, sending back any new file link.
   what each guide carries, "Watch for" only for a real misconception, no status in
   the instructor guide, and agreement between guides, questions, workbook and
   interactive (TH7 review, 2026-10-02).
-- `references/THREAD_AUTHORING_RULES.md` — rules 0–31: GAISE coverage,
+- `references/THREAD_AUTHORING_RULES.md` — rules 0–33: GAISE coverage,
   scenario/purpose, answer craft, integrity gates, and the build pipeline.
 - `references/THREADS_WORKFLOW.md` — folder layout, naming, Excel & TOC specs,
   per-thread build pipeline, objective/push handoff.
