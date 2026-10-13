@@ -3161,9 +3161,11 @@ own rule overrules it (first bullet); the rest extend existing rules.
 - **Bayes' Theorem questions follow the book's Example 4.4.3.** Define the
   events first ("Let A be ... and B be ..."), then state what is wanted, then
   Bayes' Theorem in the book's order, P(A | B) = P(B | A) . P(A) / P(B). Find
-  P(B) as the sum P(A and B) + P(Not A and B), each by the Multiplication Rule.
-  The BEG4 book uses neither the name "Law of Total Probability" nor the
-  notation A^c; use "Not A" and do not name the law.
+  P(B) as the sum P(A and B) + P(A^c and B), each by the Multiplication Rule.
+  Section 4.4 never names the "Law of Total Probability"; do not name it. The
+  complement is written A^c: Section 4.2 defines the complement of E as E^c
+  (it also lists E' and E-bar). Example 4.4.3 writes "Not Spam" only because
+  its events are named in words; with letter events, A^c is the book's form.
 
 #### Findings from the 4.3.RD1 Elite review (2026-10-12)
 
