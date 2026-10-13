@@ -2294,7 +2294,8 @@ def check_value_mathml_refs_agree(q, errors):
     # 2026-10-09, where "at least" needs >= and the TeX column cannot hold the
     # entity). Read both as the same symbol.
     _TEX_REL = {"\\geq": "\u2265", "\\ge": "\u2265", "\\leq": "\u2264",
-                "\\le": "\u2264", "\\neq": "\u2260", "\\ne": "\u2260"}
+                "\\le": "\u2264", "\\neq": "\u2260", "\\ne": "\u2260",
+                "\\approx": "\u2248"}
 
     def _norm(col):
         return tuple(_TEX_REL.get(c, c) for c in col)
