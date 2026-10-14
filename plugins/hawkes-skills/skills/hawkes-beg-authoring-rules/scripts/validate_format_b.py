@@ -2247,14 +2247,21 @@ def check_earlier_value_stated(q, warnings):
         sol = st.get("solution") or ""
         if not re.search(r'\bPart \d+\b', sol, re.I):
             continue
+        # Only the BODY is checked. The Header restates the question, and the
+        # Header rule (§1a) requires it to carry every given -- including a
+        # comparison-shaped value such as P(X >= 8) = 0.21 -- so a Header
+        # given is not "the comparison" (6.5.CQ2, 2026-10-14: the two rules
+        # contradicted each other on the same expression).
+        sep = sol.find("<br />\n<br />\n")
+        start = sep + len("<br />\n<br />\n") if sep >= 0 else 0
         cmp_pos = None
-        for m in re.finditer(r'@Expression\[(\d+)\]', sol):
+        for m in re.finditer(r'@Expression\[(\d+)\]', sol[start:]):
             if _CMP_VALUE.search(ex.get(m.group(1), "")):
-                cmp_pos = m.start()
+                cmp_pos = start + m.start()
                 break
         if cmp_pos is None:
             continue
-        before = sol[:cmp_pos]
+        before = sol[start:cmp_pos]
         if not re.search(r'\b(?:From|In) Part \d+,[^.<]{0,80}@Expression\[\d+\]', before):
             warnings.append(f"steps[{si}].solution: compares an earlier part's result but never "
                             f"states the earlier part's value first -- write \"From Part N, "

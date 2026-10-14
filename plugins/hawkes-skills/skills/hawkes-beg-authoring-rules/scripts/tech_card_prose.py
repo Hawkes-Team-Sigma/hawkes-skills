@@ -53,6 +53,11 @@ MASK = [
     (re.compile(r'@Expression\[\d+\]'), ' \x01 '),
     (re.compile(r'@Variable\.[A-Za-z0-9_]+\[[A-Z]+\]'), ' \x01 '),
     (re.compile(r'<span class="sr-only">.*?</span>', re.S), ' '),
+    # The standard-normal / binomial LOOKUP table in a Table tab is a reference
+    # grid of baked numerals -- the same exception residual_maths_audit.py
+    # makes. Its last cell sits against the @Variable after </table>, which
+    # read as "a number against maths" (6.3.CQ3-CQ7, RD1, RD2, 2026-10-14).
+    (re.compile(r'<table class="(?:qbx-)?zt".*?</table>', re.S), ' '),
     (re.compile(r'<style.*?</style>', re.S), ' '),
     (re.compile(r'<[^>]+>'), ' '),
 ]
