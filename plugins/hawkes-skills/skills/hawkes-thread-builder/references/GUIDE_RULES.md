@@ -147,3 +147,27 @@ phrasing and a missing total-lateness step. Both were applied before publishing.
 - After any step is inserted or removed, check every "Step n" reference in answers,
   Watch for boxes and discussion prompts (THREAD_AUTHORING_RULES rule 31), and the
   lesson's step count against the QB question.
+
+## 9. A book interactive that shows the thread's answers (decided 2026-10-14, TH1)
+
+Some book interactives use the thread's own data in a scenario (TH1: Explore 9.3
+*Why Pair the Data?*, whose City temperatures scenario shows the paired differences,
+their mean and standard deviation, and the paired interval that 9.3.TH1 asks for).
+Such an interactive gives away answers, so it is the instructor's to time:
+
+- **Instructor Guide only.** After the lesson's last step, add an amber box labelled
+  **USING THE INTERACTIVE** (`ig_note` in the thread's guide content): what the
+  interactive compares, which scenario uses the thread's data and which steps it
+  answers, **when to use it**, and **how to use it**.
+- **When to use it, the standard wording in every thread:** with all students after
+  they submit the lesson's thread question, or in the class discussion that follows;
+  with struggling learners while they work on the lesson, so they see the idea before
+  they calculate. (Support for struggling learners is part of the inclusion work for
+  GAISE recommendation 10.)
+- **How to use it:** name the scenario students choose from the menu, what they will
+  see, and that the other scenarios show the idea holds beyond the thread.
+- **Not in the Student Thread Guide.** The student guide does not send students to an
+  interactive that shows its answers; that would hand them the answers before they
+  submit. An interactive that shows no thread answers may still be listed under
+  Resources (section 5, Resource titles).
+

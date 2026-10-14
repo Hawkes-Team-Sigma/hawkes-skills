@@ -183,6 +183,10 @@ Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–33). In brief:
   predictions; close with the whole-picture check; every added step belongs to the
   thread and is approved as wording first; the opening states the data's scope;
   no length tell; renumber step references after an insert.
+- **Interactives that show thread answers (2026-10-14).** The Instructor Guide
+  carries a USING THE INTERACTIVE box (what, when, how): with all students after
+  they submit or in the discussion after; with struggling learners while they work.
+  The Student Thread Guide never points to it (GUIDE_RULES §9).
 
 For per-question mechanics (Format B schema, tutor headers, EE/GEE wording,
 data-table HTML, separators) defer to **`hawkes-qb-authoring`** and its
