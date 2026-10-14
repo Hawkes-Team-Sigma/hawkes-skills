@@ -63,9 +63,9 @@ def finalize(q):
         if at=="multipleChoice":
             corr=[a["text"] for a in ans if a.get("isCorrect")]
             if len(corr)==1:
-                tail=f'Therefore, the correct answer is &ldquo;{corr[0]}&rdquo;.'
+                tail=f'Therefore, the correct answer is: &ldquo;{corr[0]}&rdquo;.'
             else:
-                tail='Therefore, the correct answers are '+", ".join(f'&ldquo;{c}&rdquo;' for c in corr[:-1])+f' and &ldquo;{corr[-1]}&rdquo;.'
+                tail='Therefore, the correct answers are: '+", ".join(f'&ldquo;{c}&rdquo;' for c in corr[:-1])+f' and &ldquo;{corr[-1]}&rdquo;.'
         else:  # freeResponse
             parts=[((a.get("prefix","").strip()+" ") if a.get("prefix","").strip() else "")+str(a.get("value","")) for a in ans]
             if len(parts)==1:

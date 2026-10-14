@@ -2985,9 +2985,18 @@ def check_house_conventions(data, errors, warnings):
                           f"card goes through the Builder, they all do.")
         # -- accessibility: SVG figures need a name -----------------------
         for m in SVG_TAG.finditer(text):
+            # No-title form (author, 2026-10-14, SKILL.md §7): when the title
+            # would only repeat the description, the title is dropped and
+            # aria-labelledby names the figure by its sr-only description.
+            _lb = re.search(r'aria-labelledby="([^"]+)"', m.group(0))
+            if _lb and len(_lb.group(1).split()) == 1:
+                _d = re.search(r'<div[^>]*\bid="%s"[^>]*>'
+                               % re.escape(_lb.group(1).strip()), text)
+                if _d and "sr-only" in _d.group(0):
+                    continue
             # aria-label does NOT count: QB strips it on save (§1a), so a figure
             # named that way is unnamed for the student. Only <title> survives.
-            if "aria-label" in m.group(0) and "<title" not in text[m.end():m.end() + 400]:
+            if re.search(r'aria-label=', m.group(0)) and "<title" not in text[m.end():m.end() + 400]:
                 warnings.append(f"{label}: <svg> named with aria-label but no "
                                 f"<title>. QB stores the aria-label (corrected "
                                 f"2026-08-12 — it is not discarded), so the figure "
@@ -3257,6 +3266,14 @@ def check_house_conventions(data, errors, warnings):
                                   f"follows the </svg> (§4b)")
                 break
             did, tid = (ids + ids)[:2]
+            if len(ids) == 1 and not db and re.search(
+                    r'<div[^>]*\bid="%s"[^>]*>' % re.escape(did), text) and \
+                    'sr-only' in re.search(r'<div[^>]*\bid="%s"[^>]*>'
+                                           % re.escape(did), text).group(0):
+                # No-title form (author, 2026-10-14, SKILL.md §7): the title
+                # repeated the description, so it was dropped and
+                # aria-labelledby names the figure by its description.
+                break
             if f'<title id="{tid}"' not in text:
                 # DEMOTED to a warning 2026-08-19 (author): a figure whose
                 # aria-labelledby lists two ids but ships only the description
@@ -4556,12 +4573,15 @@ def check_mc_closer_shape(q, notes):
         if not m:
             continue
         after = m.group(1)
-        if "&ldquo;" in after or "&quot;" in after or '"' in after:
+        quoted = "&ldquo;" in after or "&quot;" in after or '"' in after
+        colon = bool(re.search(r"correct\s+answer\s+is:", m.group(0)))
+        if quoted and colon:
             continue
         NOTES.append(
             f"steps[{si}].solution: the closing statement quotes the option — "
-            f"Therefore, the correct answer is &ldquo;<option, verbatim>&rdquo; (no colon) "
-            f"(Elite, lesson 3.2, 2026-09-18). Advisory, not enforced: whether "
+            f"Therefore, the correct answer is: &ldquo;<option, verbatim>&rdquo; "
+            f"(colon after 'is', settled 2026-10-14; quotes, Elite lesson 3.2, "
+            f"2026-09-18). Advisory, not enforced: whether "
             f"to carry a closer at all remains the author's call "
             f"(solution-closer)")
 

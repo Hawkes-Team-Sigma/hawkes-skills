@@ -1318,7 +1318,7 @@ Group C — Tables and highlighted values
 
 Group D — Delivery
 - 14d **The Solution must end with a full stop.** Not a blank, not a bare value, not
-     an unpunctuated closing quote — `Therefore, the correct answer is "<option>".` on multiple choice (never "the answer is" — Elite, 2026-09-24), `Therefore, the class width is @Expression[4].` on free response, which names the quantity and never says "the correct answer" (Elite, 2.1.RD2, 2026-09-28)
+     an unpunctuated closing quote — `Therefore, the correct answer is: "<option>".` on multiple choice (colon after *is*, 2026-10-14; never "the answer is" — Elite, 2026-09-24), `Therefore, the class width is @Expression[4].` on free response, which names the quantity and never says "the correct answer" (Elite, 2.1.RD2, 2026-09-28)
      Whether to write a "Therefore …" closer at all stays an editorial call
      (`solution-closer`); this is only the punctuation on whatever it does end
      with. *(2026-09-09; WARNING)*
@@ -1415,7 +1415,7 @@ Group D — Delivery
      Header/Body divider legitimately precedes a list that opens a body — that
      is not this finding.
 - 19c **The closing statement quotes the option, verbatim.** *(auto, NOTE:
-     `mc-closer-quoted`)* `Therefore, the correct answer is &ldquo;<option>&rdquo;` (no colon, Elite 2026-09-24).
+     `mc-closer-quoted`)* `Therefore, the correct answer is: &ldquo;<option>&rdquo;` (colon after *is*, settled 2026-10-14).
      A paraphrase is worse than no closer — the student is matching it against
      the choice on screen. Whether to carry a closer at all stays the author's
      call.

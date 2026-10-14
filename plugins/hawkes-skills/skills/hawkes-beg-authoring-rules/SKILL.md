@@ -159,7 +159,7 @@ decides whether it can block a commit:
    select-all.
 
 Reconciled 2026-09-25 (lesson 2.1/2.2 round): the closer wording (*correct*
-required, no colon), the GEE opener's scope, GEE bullets in the authoring
+required; the colon was added 2026-10-14), the GEE opener's scope, GEE bullets in the authoring
 reference, the select-all GEE's "The answer you submitted is incorrect." line,
 and every worked example that showed a comma in a number under 10,000.
 
@@ -192,7 +192,7 @@ them, so the check reported and the author chose.
 >
 >   | step type | closer |
 >   |---|---|
->   | multiple choice | `Therefore, the correct answer is &ldquo;<option>&rdquo;.` — never `Therefore, the answer is`, no colon |
+>   | multiple choice | `Therefore, the correct answer is: &ldquo;<option>&rdquo;.` — never `Therefore, the answer is`; colon after *is* (2026-10-14) |
 >   | free response | name the quantity asked: `Therefore, the relative frequency of the lowest magnitude class is approximately 72.2%.` — no "correct answer", no quotation marks around the value |
 >
 >   **Why this needed settling.** Elite's 2026-09-24 notes on 2.1.RD1, 2.1.RD2,
@@ -208,11 +208,16 @@ them, so the check reported and the author chose.
 >   multiple choice because the student matches the option on screen.
 >   If a reviewer asks for the generic closer on a free-response part again,
 >   do not apply it: reply with this ruling.
->   **The colon came back on 2026-10-05** (Elite, 4.1.CQ4, CQ5, CQ6, RD1:
->   *"Therefore, the correct answer is: "[answer]."" The colon (:) is used
->   because the learner is selecting the correct answer"*). The no-colon ruling
->   STANDS (Hala 2026-09-16, Elite's own 09-24 template, the 09-28 settlement
->   above). Apply the quotes, not the colon.
+>   **SETTLED 2026-10-14 — the multiple-choice closer TAKES the colon**
+>   (Hala, after the Elite review meeting, matching Elite's 3.2.CQ8 note of
+>   2026-09-30 and their 4.1 notes of 2026-10-05: *"The colon (:) is used
+>   because the learner is selecting the correct answer"*). Multiple choice:
+>   `Therefore, the correct answer is: &ldquo;<option>&rdquo;.` Free response
+>   is unchanged: name the quantity, no colon, no "correct answer", no
+>   quotation marks (`Therefore, the z-score for the SAT is 1.20.`). This
+>   OVERRULES the no-colon rulings of 2026-09-16 and 2026-09-28 and every
+>   "no colon" line elsewhere in this skill. Questions already closed without
+>   the colon are fixed one at a time as they come up, not swept.
 > - **When the question asks for a named quantity, name the quantity** rather than
 >   using the phrase: *"Therefore, the class width is 3.7."*, *"Therefore, the
 >   number of countries that fall in the first class is 3."* Naming the quantity
@@ -372,7 +377,7 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
 - **The Solution ends with the answer, stated plainly** (SME, 2026-08-05). The
   last sentence states the answer, and its form follows the step type
   (SETTLED 2026-09-28, see the `solution-closer` note above): **multiple choice**
-  ends `Therefore, the correct answer is "..."` with the correct choice's text
+  ends `Therefore, the correct answer is: "..."` (colon after *is*, 2026-10-14) with the correct choice's text
   quoted exactly (the word *correct* is required; `Therefore, the answer is` was
   sent back, Elite 2026-09-24); **free response** names the quantity asked,
   `Therefore, the class width is 3.7.`, with its units and no quotation marks,
@@ -547,7 +552,10 @@ visual — it appears in the tutor Header like a graph.
 - **`summary` only when it adds information beyond the `<caption>`.** A summary
   that repeats the caption is announced twice and tells the student nothing —
   **omit the attribute entirely** in that case. When kept, it carries what the
-  caption does not: structure, units, how to read the table.
+  caption does not: structure, units, how to read the table. **Confirmed
+  2026-10-14 (author, after the Elite meeting): when the two repeat, the
+  caption stays and the summary goes** — Elite's rule from 3.1.CQ6, CQ7 and
+  TB26. Never drop the caption instead.
 - **`<br />&nbsp;<br />` goes IN FRONT of a VARIABLE-INJECTED table** — the same
   spacer the `<div>` rule uses (§5b), for the same reason: `@Variable.VAR[K]` sits
   in the text flow, so a bare `<br /><br />` collapses and the statement runs into
@@ -826,6 +834,13 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
 - **Plain-text symbols are single characters too** — `<var>&lambda;</var>`,
   `<var>&mu;</var>`, `<var>&sigma;</var>` when the symbol is narrative prose.
   A symbol carrying a value still goes through the Expression Builder. §3a.
+  **Which symbols may be text** (author, 2026-10-14, after the Elite
+  meeting): a Greek letter or symbol that has a keyboard code (an HTML
+  entity such as `&mu;`, `&sigma;`, `&lambda;`, `&rho;`) is written as text in
+  `<var>`; one with no code, such as x&#772; (x-bar) or p&#770; (p-hat), goes
+  in the Expression Builder. This OVERRULES Elite's broader 6.3.TB5 note
+  that every symbol goes through the Builder. Inside an equation the symbol
+  goes with the equation, as one expression.
 - **Run-together function names must be spoken in full** — a screen reader
   announces `poissoncdf` as "Poisson" and drops the `cdf`. Route the command
   through the Expression Builder, whose speech string is generated rather than
@@ -2184,7 +2199,7 @@ the same shape as the 2.1 entry above, and it is why the registry exists.
 | Spacing after the question | **No trailing spacing after the question ends.** A trailing break RUN, or a trailing `&nbsp;`, on `questionStatement` / `questionHeader` / `questionTemplate`. A *single* `<br />` is the house form after the Copy Data div and is not this defect. The `<br />&nbsp;` belongs to the GEE header alone (§1). |
 | Tutor header | **The connector takes a comma** — *"You were asked to determine the median home price**,** for the following data."* The comma before `for the following` separates the ask from the information given to answer it. |
 | Lists | **`<br />&nbsp;` is the spacer before a list**, exactly as before a panel `<div>`. §5b said it for `<div>`; `list-break-spacing` covered only what *follows* a list. The lead-in was the uncovered half. |
-| Closing statement | **The closing statement quotes the option, verbatim:** `Therefore, the correct answer is &ldquo;<option>&rdquo;` (no colon: Elite's 2026-09-24 template is *Therefore the correct answer is "[Answer]".*, which supersedes the colon form this row first carried) — the student is matching it against the choice on screen, so a paraphrase is worse than no closer. Whether to carry one at all is still `solution-closer`'s editorial call; this is its shape once it exists. Where the option ends in a period that period closes the sentence inside the quotes (§8, the 2.2 ruling); where it is a short noun phrase the period sits outside. |
+| Closing statement | **The closing statement quotes the option, verbatim:** `Therefore, the correct answer is: &ldquo;<option>&rdquo;` (colon after *is*: SETTLED 2026-10-14, see the closer block; the no-colon form this row carried from 2026-09-24 is retired) — the student is matching it against the choice on screen, so a paraphrase is worse than no closer. Whether to carry one at all is still `solution-closer`'s editorial call; this is its shape once it exists. Where the option ends in a period that period closes the sentence inside the quotes (§8, the 2.2 ruling); where it is a short noun phrase the period sits outside. |
 | General error explanation | **On an MC step where EVERY incorrect option carries its own EE, the general error explanation is the short fallback** — it redirects, it does not explain. **Two sentences are approved and a check may not demand one:** §1's MC filler *"The answer you submitted is incorrect. Review your work and try again."* (SME 2026-08-05, scoped EXEMPT in the review rubric 2026-08-24) and Elite's *"You may want to check your work and try again."* (3.2.TB40). The defect is a body that explains. |
 | Abbreviations | **A short form goes through `\minorm{}`** — `SD`, `CV`, `IQR`, `MAD` — the way `\miitalic{df}` carries degrees of freedom, so it is set as the maths it is rather than two capital letters in a sentence. |
 | Subscripts | **A word subscript renders at full size** when it carries a variable placeholder in `<mtext>`: MathJax applies scriptlevel to `<mi>` and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML `<sub>` beside it shrank. Write `<mi mathvariant="normal">`. |
@@ -2778,6 +2793,36 @@ find).
   description's job; 6.2.CQ4/5/6 have it right with a bare `Standard normal
   curve`. (SME, 2026-08-14.)
 
+- **When the `<title>` and the description say the same thing, DROP THE
+  TITLE** (author, 2026-10-14, after the Elite meeting). The student hears
+  each fact once. The description then names the figure: point
+  `aria-labelledby` at the sr-only description div and leave out
+  `aria-describedby`, so it is not read twice:
+
+  ```html
+  <svg role="img" aria-labelledby="[…]-desc"> <g aria-hidden="true">…</g> </svg>
+  <div id="[…]-desc" class="sr-only">…</div>
+  ```
+
+  This OVERRULES the "a `<title>` is the house form" warnings for this case
+  only: a short naming title that adds something (`Standard normal curve`
+  above a description of the cut-offs) stays. Elite flagged an EMPTY
+  `<title>` on 3.3.CQ3 and a figure with no title on 2.2.TB7; a figure whose
+  description carries the name is the intended shape now, so reply with this
+  rule if it is flagged again.
+
+- **The description gives only what the student needs to solve the question,
+  and says each detail once** (author, 2026-10-14). Name the values, labels
+  and shaded region the question uses; leave out what it does not (the
+  colours of a Venn diagram's circles, an axis scale the student never
+  reads). Never repeat a fact: Elite's model, 6.3.CQ3 — *"Normal curve with
+  a mean of 123 labeled at the top of a dashed line and boundaries at 120
+  and 129 labeled on the axis; the area between them is shaded. The
+  horizontal axis is labeled x."* — not a sentence that names the shading
+  and the cut-offs a second time (6.2.CQ2, CQ9; 6.4.CQ2, CQ3, RD1). A figure
+  the student sees before answering still describes nothing that gives the
+  answer away.
+
 > **Before acting on an "SVG description / accessibility" finding, AUDIT first.**
 > The four-part shape above is the whole of the official spec (*Question Builder
 > Accessibility Support*, plus the `Reply_to_Hala_ScreenReader_Format_1.md`
@@ -3256,7 +3301,7 @@ contradicts an existing rule.
 
 Elite's notes on 4.1.CQ4–CQ7, RD1 and RD2. Checked against every rule above;
 none contradicts an existing rule except the closer's colon, which is ruled on
-in the SETTLED closer block (no colon).
+in the SETTLED closer block (colon, settled 2026-10-14).
 
 - **Expression values link variables through the Variable Manager.** In an
   expression's LaTeX `value`, a variable is the chip `\variable[var][F]`, never
@@ -3345,9 +3390,9 @@ in the SETTLED closer block (no colon).
   goes in the variable cells**, not in `answers[].text`, which holds only the
   `@Variable` reference.
 - **Then the Solution's closer quotes the option verbatim.** Once the option
-  carries its own period, `Therefore, the correct answer is &ldquo;…&rdquo;.`
+  carries its own period, `Therefore, the correct answer is: &ldquo;…&rdquo;.`
   stacks a second full stop outside the quotes. Write `Therefore, the correct
-  answer is &ldquo;No, because these categories have a natural order to
+  answer is: &ldquo;No, because these categories have a natural order to
   them.&rdquo;` — the answer's own period closes the sentence, which still
   satisfies the ends-with-a-full-stop rule.
 
@@ -3451,10 +3496,9 @@ Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
   for Tolerance 0 once DecimalAccuracy was set, and TB19 got it — but the house
   rule in `hawkes-qb-tech-answers` and the `tolerance_check` warning are NOT
   changed. Apply such a request to the question it was made on; do not sweep it.
-- **The MC closer keeps NO colon** (author, 2026-09-16): `Therefore, the correct
-  answer is &ldquo;…&rdquo;`. Reviewer notes write *"Therefore, the correct
-  answer is:"*; the bank and Elite's own questions have no colon, and the
-  author chose to leave it that way.
+- **The MC closer takes the colon** (author, 2026-10-14, reversing her
+  2026-09-16 no-colon ruling): `Therefore, the correct answer is:
+  &ldquo;…&rdquo;`. See the SETTLED closer block.
 
 **Two validator gaps closed the same day (2.2.TB7).** A multi-step step whose
 whole `questionStatement` is one `@Variable` reference carries its ask in the

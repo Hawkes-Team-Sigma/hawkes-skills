@@ -123,7 +123,7 @@ questions.
    and solution: does the user want to supply the text, or should it be
    AI-generated? Default to AI-generated if the user doesn't say.
 5. **Iteration** — is this a fixed (single-scenario) question or iterated? If
-   iterated: how many iterations, and what's the data source or value
+   iterated: how many iterations (aim for 50, see Iteration below), and what's the data source or value
    ranges/notes for the columns? (Fixed → empty `variables`, literal numbers.
    Iterated → values live in `variables[].set`; see Iteration below.)
 
@@ -399,6 +399,8 @@ a `<div>` is neither a divider nor a paragraph break, it is a two-line gap.
   rather than through the Expression Builder, wrap it — `<var>&lambda;</var>`,
   `<var>&mu;</var>`, `<var>&sigma;</var>`. Inside MathML it is `<mi>`, and a
   symbol carrying a numeric value still belongs in the Expression Builder.
+  Only a symbol with a keyboard code (an HTML entity) may be text; one with
+  none, such as x-bar or p-hat, goes in the Expression Builder (2026-10-14).
 - `f(x)`, `f(c)`, and any non-trivial math get their own expression entries.
 
 For deeper authoring conventions (tutor field headers, per-distractor
@@ -616,6 +618,15 @@ different version:
   inside a variable column and injected via the ref; `@Variable` resolves in
   SVG text content but not SVG attributes, and form controls (checkboxes, Copy
   Data buttons) get stripped from variable cells — keep those in the stem body.
+- **Aim for 50 iterations, as long as every one stays realistic** (Elite
+  review meeting, 2026-10-14). Go as close to 50 as the scenario honestly
+  allows; never force it. Stop short of 50 when more rows would need
+  unrealistic numbers, repeated rows, or rows that only change a name. A
+  conceptual question (CQ) usually has far fewer real variations, and a real
+  data question (RD) has only as many rows as the real data gives; both
+  stop where the real options end. Every row still passes the model's
+  conditions, the no-collision tolerance check and the other per-iteration
+  checks, so more rows means more to check, not less.
 - Pull iteration data from authoritative sources (OWID, Ember, World Bank, Pew,
   NCES, CDC, etc.) and validate the exact figures before building.
 - **Deliver the paired iteration XLSX** alongside the JSON so the values are

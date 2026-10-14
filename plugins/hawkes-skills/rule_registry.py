@@ -147,9 +147,8 @@ TOPICS = [
     ("mc-closer-quoted",
      "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the "
      "student can match it against the choice on screen: Therefore, the correct answer is "
-     "&ldquo;<option>&rdquo; -- NO colon (Elite's 2026-09-24 template; the author ruled no colon "
-     "2026-09-16 and 2026-09-28; Elite's 4.1 notes of 2026-10-05 wrote the colon again and the "
-     "ruling stands). ADVISORY (NOTE) like its parent solution-closer -- that one is "
+     "&ldquo;<option>&rdquo; -- WITH the colon after 'is' (settled 2026-10-14, matching Elite's "
+     "3.2.CQ8 and 4.1 notes; this retires the no-colon rulings of 2026-09-16 and 2026-09-28). ADVISORY (NOTE) like its parent solution-closer -- that one is "
      "about WHETHER to carry a closer, this is about its shape once there is one",
      ["closing statement quotes the option"]),
     ("expr-variable-chip",
@@ -521,7 +520,7 @@ TOPICS = [
                               "reviewer asked for it (2026-09-01). Both readings are "
                               "defensible and no regex settles it — the author decides. "
                               "Its FORM is settled (Elite, 2.1.RD2, 2026-09-28): multiple "
-                              "choice 'Therefore, the correct answer is \"<option>\".'; free "
+                              "choice 'Therefore, the correct answer is: \"<option>\".' (colon, 2026-10-14); free "
                               "response names the quantity, no 'correct answer', no quotes",
      ["closer may read as a repeat", "author's call"]),
     ("list-markup",           "Lists use <ol>/<ul>, never &bull; or <br />-separated lines",
