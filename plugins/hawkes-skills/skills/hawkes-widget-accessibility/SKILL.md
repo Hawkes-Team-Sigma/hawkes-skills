@@ -62,7 +62,8 @@ So, for any widget that reveals content in response to an answer or a step:
 | An answer is selected | the **feedback panel** (`tabindex="-1"`), never the advance button — jumping past the feedback IS systematic 17 |
 | An advance button reveals a new question | the **new question**, so Tab from there enters the answers (an Interactive's question step: its first answer choice, with the group named by the question; see rule 9) |
 | An advance button reveals a summary | the **top of the revealed block**, so it reads in order |
-| A new part or screen opens (tabs, Next, Back, Start) | the part's **heading** (`tabindex="-1"`), never the whole panel; see rule 11 |
+| A part opens in an Explore widget (Next part, Back to the part before, a tab) | the newly selected **tab** (rule 50, round 4) |
+| A part opens in a CYU by Next part; a screen opens (Start, Back to the cover, Reset part) | its **heading** (`tabindex="-1"`), never the whole panel; see rule 11. A CYU tab chosen by click or Enter keeps focus (rule 31) |
 | The student changes a `<select>` | **nowhere** — they are working in that control; announce in the live region instead |
 
 Two consequences worth writing down:
@@ -155,7 +156,8 @@ it was read over the part heading, after every answer choice, and before
 "checked" on every press of Show normal curve; as visible sr-only text it was
 read a second time after the graph when reading down the page. What a run or a
 slider changes is said in ONE short line through the status message
-("Run complete. Experiments run: 551."); the full description is heard when the
+("Run complete. Experiments run: 551."; round 4 adds one short line about the
+graph, rule 55); the full description is heard when the
 student reaches the graph.
 
 Never write `canvas.setAttribute('aria-label', ...)`. If the canvas has been
@@ -253,7 +255,8 @@ the note says which one stands.
 and the status region does NOT also get the feedback text. CYU 6.5a did both, so
 NVDA read every explanation twice. The status region carries only what nothing
 else says aloud: "Part b is now unlocked.", "All five parts answered."
-CYU 6.2b is the reference. (Restates "Do not also announce the focused text"
+*(Round 4: in a CYU these lines are read at the end of the feedback, not in the
+status region; see rule 52.)* CYU 6.2b is the reference. (Restates "Do not also announce the focused text"
 under **Focus must land on what was just revealed**; no change to that rule.)
 The same holds for Next part, Next scenario, Try another, New values and Start over: when
 focus moves to the prompt or the part heading, the status message carries only
@@ -264,7 +267,8 @@ sweep found this repeat in 36 CYUs and 2 Interactives.
 
 Round 2 (2026-10-06) settled the remaining cases:
 - **Nothing is announced when the cover page or a part opens.** Focus goes to
-  the heading (rule 11) and the status message is empty. Never leave a resting
+  the heading (rule 11; for a part change in an Explore widget, the tab, rule 50) and the status
+  message is empty. Never leave a resting
   message such as "Experiments run: 0." on a page with nothing run: a reader
   arrowing down hears it as content.
 - **A new question step in an Interactive:** the status message says only
@@ -308,6 +312,9 @@ so the heading names the part: `<span class="sr-only">Part a: </span>p = 0.5`. T
 heading takes a visible `:focus` ring (the rule under **Focus must land** stands;
 only the panel loses its ring, because the panel is no longer focused). Back to a
 cover page focuses the cover's heading the same way.
+*(Round 4: in an Explore widget, when the PART changes, by Next part, Back to
+the part before or a tab, focus goes to the newly selected tab instead; see rule
+50. The cover, Start, Reset part and a CYU's Next part still focus a heading.)*
 
 The heading ADDS to its tab; it never repeats it (round 2, issue 41). A tab
 "a. p = 0.5" over a heading "p = 0.5" was read twice. Write the heading as the
@@ -531,8 +538,9 @@ elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span>
 
 **33. The next part unlocks on the correct answer, and the part then locks.**
 - A correct answer unlocks the next part at once (not when Next part is
-  pressed), and the status message says once: "Part c is now unlocked. 3 to go."
-  (the count is the parts not yet answered correctly).
+  pressed), and the student hears once: "Part c is now unlocked. 3 to go."
+  (the count is the parts not yet answered correctly). *(Round 4: read at the
+  end of the feedback, not from the status message; rule 52.)*
 - Once a part is answered correctly its choices lock: each option gets
   `aria-disabled="true"` (still read, cannot be changed) and `pick()` returns at
   once when the part is solved. In a drill-style CYU, New values for Part x clears the
@@ -559,8 +567,9 @@ elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span>
 answered" was "All four" after a fifth part was added. Build the number word
 from `parts.length`. The same holds for the table's name: one name everywhere.
 The question says "Use the Standard Normal Table to find ...", the button says
-"Standard Normal Table", and the pop-up title is "Standard Normal Table" with the
-subtitle "Cumulative area to the left of z".
+"Standard Normal Table", and the table's caption is "Standard Normal Table" with
+"Cumulative area to the left of z" under it. *(Round 4: the name is in the
+table's caption, not the pop-up's title bar; rule 51.)*
 
 **35. Generated values must fit the words of the question.** A "two tails" part
 drew two negative z-values, so its "right tail" held most of the curve. When a
@@ -575,12 +584,13 @@ equal tails). Test the generator over 500 builds before shipping.
   current value is highlighted (`td:focus{outline:3px solid #1f5fa6;
   outline-offset:-3px; background:#fff3c4}`) and its z row and column headers
   get a `.hl` tint;
-- the table is `role="grid"` and `aria-labelledby` the pop-up title and the
-  subtitle; the scrolling area is `role="region"` with
-  `aria-label="Standard normal table, scrollable"`;
-- it fits without a sideways scrollbar: pop-up `max-width:720px`, cell padding
-  `3px 5px` (the 10-column table is 657 px in a 678 px area); vertical scrolling
-  stays.
+- the table is `role="grid"`; the scrolling area is `role="region"` with
+  `aria-label="Standard normal table, scrollable"`; *(Round 4: the grid is named
+  by its own visible `<caption>`, not `aria-labelledby` the pop-up title and
+  subtitle; rule 51.)*
+- pop-up `max-width:720px`, cell padding `3px 5px`; vertical scrolling stays.
+  *(Round 4: the table fills its area and scrolls sideways only when the screen
+  is too narrow; rule 51.)*
 
 **37. Minus signs.** Every negative number a student reads, in a graph label
 too, uses the minus sign (U+2212), never a hyphen
@@ -693,7 +703,9 @@ Round 2 (2026-10-06; issue numbers from the CYU sheet):
   dark colours, with a blue highlight and white text on the selected option (10).
 - **Captions and pictures:** a caption starts with a short title of what the
   picture shows, then the credit ("TI-84 DISTR menu. Screenshot: Hawkes
-  Learning"); a Desmos recording is credited as a screen recording (11). A
+  Learning"); a Desmos recording is credited as a screen recording (11).
+  *(Round 4: the Hawkes credit is removed; a caption names only what the
+  picture shows. See rule 60.)* A
   picture sits on the step whose result it shows, never on the step before (18,
   19, 30).
 - **How the steps are marked up:** a single letter is one `<var>`, with no
@@ -801,3 +813,170 @@ magnified.** (Decided Oct 2026; layout in **Displayed math** in
 *Changes rule 15, round 2: "an expression never breaks across two lines" now
 means a single step never breaks. A multi-step chain is split between steps, one
 step per line, as above.*
+
+## ACCESSIBILITY — the chapter 6 review, round 4 (2026-10-13, BINDING)
+
+The reviewers re-tested CYU 6.2b, CYU 6.5a, the Technology Instructions window,
+`Interactive_6.5_Simulating_a_Binomial` and `Interactive_6.4_Inverse_Normal`
+(sheet: `BEG4_Ch6_Interactives_Accessibility_Test_4.xlsx`). The fixes are in
+beg-evaluation 054e1076, b3b40eae, e720c3c5 and 6b17ca17 to e3ff1f64; the
+visible ones were decided by Hala on 2026-10-13. Where a rule here replaces part
+of an older rule, both say so. Build every widget this way.
+
+**50. In an Explore widget, when the PART changes, focus goes to the newly
+selected tab.** Next part, Back to the part before, and choosing a tab (click or
+Enter) all move focus to the new tab, so NVDA says "Part b, Move p, tab, selected, 2 of 4" and the
+student knows the part changed. Down Arrow then reads the heading, the set-up and
+the first control; Tab goes to the first control.
+- The status message stays empty on a part change: the tab already says the
+  part's name, and a message with it was read twice. (Rule 9's "Part b of 3."
+  on Next part does not apply here.)
+- **Rebuilt tabs drop focus.** A render that rebuilds the tab buttons
+  (`innerHTML = ''`) removes the tab that was clicked, and focus falls to the
+  page. Focus the selected tab again after the rebuild, and keep focus on a tab
+  that had it whenever the tabs are rebuilt later:
+  ```js
+  var had = document.activeElement && /^hx-tab\d+$/.test(document.activeElement.id || '')
+            ? document.activeElement.id : null;
+  elTabs.innerHTML = '';
+  /* ... build the tab buttons ... */
+  if (had && document.getElementById(had)) document.getElementById(had).focus();
+  ```
+- Back on Part a still goes to the Objective cover and focuses its heading
+  (`tabindex="-1"` on the heading, never the whole cover). Reset part stays on
+  the same tab and focuses the part's heading.
+*Replaces rule 11 for part changes in Explore widgets. A CYU's Next part still
+focuses the part heading (rule 11); a CYU tab chosen by click or Enter already
+keeps focus on the tab. Applied to every multi-part
+Explore widget on 2026-10-13 (e720c3c5).*
+
+**51. A table pop-up: the table names itself once and fills its area.** The
+standard for every reference table (Standard Normal, t, chi-square, critical
+z-values, minimum sample size):
+- A real, visible `<caption>` inside the table: the name in bold, then one line
+  on how to read it. No heading above the table and no hidden caption repeating
+  the name.
+  ```html
+  <caption class="ztcap"><span class="zt-name">Standard Normal Table</span><span class="sr-only">. </span>Cumulative area to the left of <var>z</var></caption>
+  ```
+- The title bar shows no text for the table panel; the dialog is named with
+  `aria-label`, set for each panel when it opens (`title.textContent =
+  isTable ? '' : p.title; modal.setAttribute('aria-label', p.title);`). A
+  pop-up with two tables keeps the pair's name in the bar ("Minimum Sample Size
+  Tables"), and each table captions itself.
+- The grid is named by its caption; no `aria-labelledby` pointing at the bar.
+- The table fills its area: `table.zt{width:100%}`, `.ztwrap{min-width:0;
+  overflow:auto}`, so there is no blank strip after the last column, and a
+  screen too narrow for the table scrolls sideways, never cuts a digit off. A
+  table of about three columns also takes `table-layout:fixed`, so one long
+  heading does not take half the width.
+- Two header rows (the t table's one-tail and two-tail rows): pin the whole
+  `thead` (`thead{position:sticky; top:0; z-index:2}`), never each `th` at
+  `top:0`, or the second row slides over the first once the table scrolls. Add
+  `scroll-padding-top` (56px for two rows) on the scroll area, so a cell
+  reached with the arrow keys stops below the headers.
+*Replaces, in rule 36, "aria-labelledby the pop-up title and the subtitle" and
+"fits without a sideways scrollbar", and in rule 34, "the pop-up title is
+Standard Normal Table". Rule 36's keyboard and highlight rules stand.*
+
+**52. In a CYU, the progress line is read at the end of the feedback.** Nothing
+is sent to the status message when an answer is picked, so nothing can be read
+before the result. The progress line ("Part c is now unlocked. 3 to go.", and on
+the last part "All five parts answered. Datum is free. Great job!") goes at the
+end of the feedback as hidden text, added before the feedback takes focus:
+```js
+elFb.insertAdjacentHTML('beforeend', '<span class="sr-only"> ' + progress + '</span>');
+elLive.textContent = '';
+elFb.focus();
+```
+The visible completion note under the feedback is read once, from the page.
+*Replaces, for CYUs, "the status region carries ... Part b is now unlocked" in
+rule 9 and "the status message says once" in rule 33.*
+
+**53. A wrong answer says what to do next; a near miss opens with "Almost."**
+- Every wrong-answer feedback in a choice question ends with a visible line,
+  read with the feedback: "Choose another answer." ("Choose another graph." when
+  the choices are graphs or pictures). Leave it off when the feedback already
+  says to try again. The choices stay active until the correct one is picked
+  (rule 33).
+- The near-miss opener is **"Almost."**, never "Close.": "Close." read like the
+  pop-up's Close button. (The opener list is in `hawkes-interactive-html`,
+  **Question integrity** rule 3.)
+*Applied to 51 choice CYUs and 24 openers on 2026-10-13 (b3b40eae).*
+
+**54. Focus moves first; the message follows.** When one action both moves
+focus and sends a status message (a run that opens answer boxes, Reset, a new
+step), move focus first and set the message about 150 ms later. Set the other
+way round, the focus move cut the message off.
+```js
+target.focus();
+setTimeout(function(){ elLive.textContent = msg; }, 150);
+```
+*(Extends rule 5, which already sets the message last.)*
+
+**55. A run's message ends with one short line about the graph.** "Run
+complete. 551 experiments. Most fall between 1 and 4; the tallest bars are at 2
+and 3." Build it from the same counts as the bars (rule 27's wording, short),
+never the full description, and never the shape when a part asks about the
+shape. *(Extends rule 3's one-line message.)*
+
+**56. A control that changes the figure lets its own state be read first, and
+the figure follows its control.**
+- A checkbox such as Show normal curve redraws the graph just after the change
+  (about 120 ms), so the screen reader says "checked" before anything else.
+- The curve is drawn only while its checkbox is on screen; Reset part also
+  unchecks it.
+- The graph's Reset is disabled whenever the graph is empty (the start of a part,
+  just after Reset) and enabled after the next run. After Reset, focus moves to
+  the first Run button and the status message says "Graph cleared." *(Extends
+  rule 13.)*
+- A Run button whose step is finished stays on screen, greyed and disabled, in
+  every part (rule 13).
+
+**57. A wrong typed answer is stated like a right one, with the student's
+values.** "Not yet: np = 2.5 is correct, but n(1 − p) = 3 is not." then the
+hint. The wrong box stays marked invalid and linked to this message (rule 24).
+
+**58. Number boxes have limits where the figure still reads.** Choose limits
+from the figure: outside them, axis labels run together or all read the same
+(Interactive 6.4: a mean from −100,000 to 100,000, a standard deviation from
+0.01 to 100,000). Put the limits on the box (`min`, `max`), and when a value is
+outside them do not use it: mark the box invalid with a message that names the
+allowed range ("Enter a mean between −100,000 and 100,000.", "Enter a standard
+deviation of at least 0.01.", "Enter a standard deviation no greater than
+100,000."), and keep the last result (rule 39).
+
+**59. The type tag is a label, and it is read as its own sentence.** The
+Explore type (Discover, Play, Practice, Think Statistically, Calculate) is a
+small square-cornered label in white capitals on a darker band, never a white
+rounded pill, which looked like a button. The visible tag is `aria-hidden`; the
+hidden page heading ends with it as a sentence: "Explore the Concept: How n and
+p Shape a Binomial Distribution. Activity type: Discover." (Look in
+`hawkes-interactive-html`, **Type tag**. Extends rule 44.)
+
+**60. The Technology Instructions window, round 4** (built into
+`stat-tools/BEG_Function_Finder.html`):
+- **The Steps button is outlined** like Copy (blue border, blue text), never
+  filled, so it does not look like the selected technology; the same in dark
+  mode.
+- **The step text and its screenshot are one Tab stop**: a group
+  (`role="group"`, `tabindex="0"`, a focus outline) labelled by the step counter
+  and described by the step text, so NVDA reads "Step 2 of 6, grouping" and the
+  step, and the arrow keys and Page Down scroll a tall screenshot.
+- **TI-84 screenshot descriptions follow the screen line by line**, top to
+  bottom, and name the highlighted item: "TI-84 normal C D F entry screen, line
+  by line: normal C D F, highlighted. lower: negative 1 E 99. upper: 0.84. mu: 0.
+  sigma: 1. Paste." Write each one from its own screenshot.
+- **Every TI-84 formula on a card has a spoken version** ("normal C D F, open
+  parenthesis, lower, comma, upper, ..."); the card looks the same and Copy
+  copies the formula as shown.
+- **With reduced motion on, a recording has no native player controls** (they
+  took every Tab press); Play starts it and "Enlarge, with controls" opens it
+  with full controls.
+- **A caption names only what the picture shows** ("Rguroo Continuous
+  Distributions Calculator", "Desmos screen recording"); no Hawkes credit.
+  Pictures from a vendor's site (Minitab Web app) keep their source and date.
+  *Replaces the credit in round 2's **Captions and pictures**.*
+- **Every screenshot is served with the Finder** (`img/www2/...`), never from
+  www2.hawkeslearning.com, so nothing depends on the external site and Chrome
+  asks for no local network access.
