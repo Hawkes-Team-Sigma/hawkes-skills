@@ -4,7 +4,8 @@ description: >
   Produce NEW TI-84 Plus CE screenshots for Hawkes stats lessons from TI-SmartView CE. Takes
   a chapter's examples (book PDF for screen count/type, BEG4 Other Technologies files for the
   numbers) and emits a ready-to-run ti_ch<NN>_examples.csv plus the double-click .bat; the
-  driver presses every calculator key, reads the answer back and keeps only right frames.
+  driver presses every calculator key, reads the answer back and takes each right screen with
+  SmartView's own Screen Capture (exact 320x240 pixels).
   Use for "make the TI screenshots for chapter 9", "TI-84 shots for 8.3.4", "the TI capture
   failed", "grey TI copies", "which keys for invT on SmartView". Tool #7 of the nine-tool
   capture family; the widget it feeds is built by hawkes-other-technologies-widget.
@@ -55,13 +56,37 @@ Two screens in the book (input, then output) → two rows, `<slug>_s1` and `<slu
         |   python ti_example_shots.py ti_ch<NN>_examples.csv --selftest   (plan only)
         v
   Capture TI-84 Ch<NN> Examples (double-click me).bat   (user runs, SmartView open)
-        |
+        |   each right screen: Ctrl+T (SmartView Screen Capture, 100%) x2 on blink-off
+        |   order -> ti_shots/_work/capture_order.txt   (<slug>__a, <slug>__b)
         v
-  ti_shots/ch<NN>/<slug>_ti.png  (+ _contact.png, _capture.log, _failed/)
+  user: Screen Capture window > Select All > Save into ti_shots/_work/saved > close window
+        |   python ti_import_captures.py   (Claude runs it from the device shell)
+        v
+  ti_shots/ch<NN>/<slug>_ti.png   1280x960 (320x240 x4 nearest), less-black capture kept
         |   Make TI-84 grey copies (double-click me).bat
         v
   ti_shots/ch<NN>_grey/<slug>_ti.png   white -> book grey (233,233,233)
 ```
+
+Logs, contact sheet, `_failed/`, `_checks/` go to `ti_shots/_work/ch<NN>/` (gitignored). The
+chapter folders hold only book pictures, so they go to design as they are.
+
+## Screen Capture rules (the picture method; do not go back to copying the window)
+
+- Copying the SmartView window gives soft grey fringes (SmartView smooths its scaled screen),
+  even maximized. That shipped once and was rejected. Only Screen Capture at **100%** is exact.
+- Ctrl+T = Actions > Capture Screen. The window holds **44** (TI's limit). Each picture is
+  captured twice, so **one chapter per run, 22 pictures max**. The user does one chapter at a
+  time and saves once with the Save button at the bottom; do not try to save, rename, copy or
+  delete captures from the script (all tried, all failed).
+- Slider value 2 = 100%. A saved capture at 100% is 320x240.
+- `pywinauto` flips the process DPI-aware on import: create `SmartViewCapture` **before**
+  locating the screen.
+- `find_window` must skip titles containing "screen capture", or keys go into that window.
+- The capture window must sit beside SmartView, never over the calculator.
+- Blink: learn the on/off ink levels for 1.3 s, fire Ctrl+T by SendInput right after the
+  off edge. pywinauto's send_keys is too slow.
+- Order file resets only on the first capture of a run when the window is empty.
 
 ## The spec
 
@@ -78,7 +103,7 @@ Two screens in the book (input, then output) → two rows, `<slug>_s1` and `<slu
 Tokens: `~` = (-); `E` = EE; `√(`; `{ }`; `normalcdf(` `invNorm(` `invT(` (DISTR 2/3/4);
 `binompdf(` `binomcdf(` `poissonpdf(` `poissoncdf(` (DISTR, found by reading); `nPr` `nCr` `!`
 (MATH > PROB); `[L1]`–`[L6]`; `[sto]` `[sq]` `[enter]` `[clear]` arrows; `[x*N]` repeats;
-`[edit]`; `[1-VarStats]`; `[ZInterval]` `[TInterval]` `[1-PropZInt]`; `[ClrAllLists]`.
+`[edit]`; `[L1head]` (cursor to the L1 heading); `[1-VarStats]`; `[ZInterval]` `[TInterval]` `[1-PropZInt]`; `[ClrAllLists]`.
 An unknown token stops the run before any key is pressed — always `--selftest` a new spec.
 
 Which `expect` form:
@@ -95,7 +120,7 @@ ex_7_3_3,"normalcdf(0.073,0.093,0.083,√(0.083(1-0.083)/174))",0.367446171,yes,
 ex_4_5_10,9!/(1!4!2!2!),3780,yes,yes,,TENNESSEE
 ex_8_1_6_s1,"[ZInterval][right][enter][down][clear].36[down][clear]24.3[down][clear]431[down][clear].95[down]",has:431&24.3,no,yes,,input
 ex_8_1_6_s2,,has:24.266&24.334,yes,no,,Calculate
-ex_8_3_4_s1,"{4.85,4.28,...}[sto][L1][enter][edit][left*6][right][left][up]",bottom:4.85,no,yes,,cursor on L1 heading
+ex_8_3_4_s1,"[ClrAllLists]{4.85,4.28,...}[sto][L1][enter][edit][L1head]",bottom:4.85,no,yes,,cursor on L1 heading
 ```
 
 ## SmartView rules that cost a day each
@@ -110,8 +135,9 @@ ex_8_3_4_s1,"{4.85,4.28,...}[sto][L1][enter][edit][left*6][right][left][up]",bot
 4. **binom/poisson menu letters vary by OS:** UP once (wraps to last page), read names, count
    lines. Order: binompdf, binomcdf, invBinom, poissonpdf, poissoncdf, geometpdf, geometcdf.
 5. **MATH > PROB is right × 3** (tabs MATH NUM CMPLX PROB FRAC). Reading "nPr" failed.
-6. **List editor remembers its cursor row, and only the first UP registers.** To land on the
-   L1 heading after long data: `[edit][left*6][right][left][up]`.
+6. **List editor remembers its cursor row, and only the first UP registers.** Use
+   `[edit][L1head]`. **Lists survive between runs:** every list row starts with
+   `[ClrAllLists]`, or another chapter's L2/L3 show up.
 7. **The text reader misreads TI digits** (3/8, 4/9, 1/7, 5/6, 0/8 …). Look-alikes are
    tolerated; still, frames failed on misreads in every chapter. A failed frame that matches
    the OT **digit for digit by eye** is promoted: `_failed/<slug>.png` → `ch<NN>/<slug>_ti.png`,
@@ -119,21 +145,26 @@ ex_8_3_4_s1,"{4.85,4.28,...}[sto][L1][enter][edit][left*6][right][left][up]",bot
 
 ## After the run
 
-- Look at `_contact.png`, every tile: screen type and count as in the book, numbers match the
+- Zoom into every picture: only pure TI colours, no grey fringe. Then every tile of
+  `_work/ch<NN>/_contact.png`: screen type and count as in the book, numbers match the
   OT, nothing cut off, cursor where the book has it.
 - Rerun = only missing/failed frames. `--only <slug>` for one; `--force` for all.
 - Make grey copies. Design picks white or grey; the older TI-84 Plus look was rejected.
-- The user commits to main and pushes in GitHub Desktop. Give her a COMMIT batch file, never
-  run git from a sandbox against her repo.
+- When she says "commit", Claude commits to main from the device shell (rebase onto
+  origin/main if behind); she pushes in GitHub Desktop. `_capture.log` and `_work/` are
+  gitignored: never `git add` them.
 
 ## Working with the user
 
 - She runs the batch file. Do **not** take control of her computer to run or fix a capture.
+- **Test any capture change on a few pictures first** (`--only`), before a chapter run.
+- Look up a tool's menus on the vendor's site; never guess them.
 - Short messages, one thing at a time, get to the point. When she says a run worked, believe it.
 
 ## Status (October 2026)
 
-BEG4 ch3 12, ch4 20, ch5 13, ch6 21, ch7 9, ch8 13 — all captured, all checked, grey copies made.
+BEG4 ch3 12, ch4 20, ch5 13, ch6 21, ch7 9, ch8 13 (88) — all retaken with Screen Capture,
+1280x960 exact pixels, checked by eye against the OT, grey copies made.
 
 ## Family
 
