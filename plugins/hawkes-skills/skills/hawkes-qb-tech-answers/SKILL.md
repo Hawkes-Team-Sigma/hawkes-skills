@@ -269,6 +269,55 @@ method-consistent value is accepted as correct.", "Answers found with the table 
 technology may differ slightly..."). The binomial and Welch cases follow the same two
 notes.
 
+## Confidence-interval questions (author, 2026-10-16)
+
+A multi-part interval question (critical value, standard error or margin of error, then
+the interval) follows five rules. They come from the BEG 3e 9.2 code-based questions,
+whose margin-of-error steps asked for six decimal places, a leftover from intermediate
+working, while the book already rounds the standard error like the interval.
+
+1. **Report every computed earlier quantity like the interval.** The standard error and
+   the margin of error (E) take the interval's decimal places. The interval is rounded:
+   - **from summary statistics:** to the same decimal places as the given statistics;
+   - **from raw data:** to one more decimal place than the data (whole-number data gives
+     endpoints, E and the standard error to one decimal place). In code, pass
+     `raw_data=True` to `precision_for()` / `precision_for_step()`.
+
+   **The critical value is the exception:** it stays at three decimal places, as the t and z tables print it (t = 2.473 rounded like a whole-number
+   interval would be 2, which is useless).
+2. **The interval part tells the student to keep full precision.** Its statement reads,
+   for example: *"Construct the 98% confidence interval. Use full precision, or at least
+   six decimal places, in your calculations, not the rounded answers from the previous
+   parts. Round your answers to the nearest integer."*
+3. **The interval Solution uses the full-precision values from the earlier parts**, not
+   their rounded answers and not the whole formula again. It opens with one sentence that
+   repeats the ask, then lists the values as bullets:
+
+   > *Use the full-precision values from the previous parts, not the rounded answers:*
+   > - *Point estimate: -17*
+   > - *Margin of error: E = 24.3843768 (approximately)*
+   >
+   > *Subtract the margin of error from the point estimate for the lower endpoint, and add
+   > it for the upper endpoint.*
+
+   The earlier part's Solution must therefore show that full-precision value before its
+   rounded answer, so the interval part has something to point back to.
+4. **The final answer sentence ("Therefore, ...") gives the hand answer, and the
+   technology answer too when it differs** in that iteration. Each route is its own 100%
+   answer (dual-CA, Tolerance 0).
+5. **The last note** in the interval Solution is always:
+
+   > *"Note: The hand calculation and technology may give slightly different answers
+   > because technology keeps all of its decimal places. The more decimal places you keep
+   > in the intermediate steps, the closer your hand answer will be to the technology
+   > answer. Both answers are accepted."*
+
+**What this overrules.** The former house default of four decimal places for a margin of
+error computed from a formula, and "one more decimal place than the data" for the standard
+error (both rows now read "matches the interval" in `references/QUANTITY_DEFAULTS.md` and
+`scripts/quantity_defaults.py`). For the **interval part only**, rule 5's note replaces
+notes 1 and 2 of "The method-difference note" above. The earlier parts keep those notes.
+
 ## The tolerance rule (Elite, 3.3.RD1/RD2/RD3, 2026-09-25; author confirmed)
 
 > **Overruled in part (author, 2026-09-30):** where a table or hand route rounds to a

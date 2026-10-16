@@ -14,7 +14,8 @@ less student-typing friction, but must still separate the answer from every dist
 | Answer kind | DecimalAccuracy |
 |---|---|
 | Probability / area / proportion / r / r^2 (magnitude <= ~1.5) | **4** |
-| Test statistic, critical value, margin of error, CI endpoint (single/double digit) | **3** (2 if that still separates distractors) |
+| Test statistic, critical value (single/double digit) | **3** (2 if that still separates distractors) |
+| Margin of error, standard error, CI endpoint | **the decimal places of the given statistics** -- see "Confidence-interval questions" in SKILL.md (author, 2026-10-16; overrules the former 3 here) |
 | Degrees of freedom, large counts, sums of squares (>= 100) | **2** |
 
 The engine's `recommend_dp()` applies exactly this. Override only to break a collision

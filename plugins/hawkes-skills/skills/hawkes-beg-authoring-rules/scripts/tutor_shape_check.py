@@ -410,6 +410,19 @@ def check_tutor_shape(data, errors, warnings):
                     f"{lost} characters of the scenario are missing. The tutor "
                     f"screen hides the question, so anything dropped here the "
                     f"student cannot recover [tutor-shape-truncated]")
+            elif len(steps) >= 2 and _ask_cut_mid_statement(
+                    qh, setup, _canon((opener or "") + " " + " ".join(
+                        str(st.get("questionStatement") or "")
+                        for st in steps if isinstance(st, dict)))):
+                # 9.2.1/9.2.5/9.2.6, 2026-10-16 (Hala): the same rule for a
+                # multi-step question whose questionHeader carries the overall
+                # ask ("Use this data to find the 98% confidence interval ...")
+                # in the middle, ahead of the assumptions. The tutor paraphrases
+                # the step's ask and drops that sentence, so the ask appears ONCE,
+                # as the original BEG3 tutor headers do. Nothing is lost when the
+                # dropped sentence's values are carried by this opener or by one
+                # of the parts' own statements (Part 3: "Construct the 98% ...").
+                continue
             elif len(steps) == 1 and _ask_cut_mid_statement(
                     normalise(_canon(str(steps[0].get("questionStatement") or ""))),
                     setup, _canon(opener or "")):

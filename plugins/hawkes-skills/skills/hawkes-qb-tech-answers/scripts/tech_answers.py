@@ -362,7 +362,7 @@ def _cluster(methods: List[MethodResult], gap: float) -> List[List[MethodResult]
 
 
 def precision_for_step(statement: str, data=None, inherited=None, expressions=None,
-                      values: Optional[Sequence[float]] = None):
+                      values: Optional[Sequence[float]] = None, raw_data: bool = False):
     """THE precision for a calculation step. Ask this FIRST, before computing.
 
     Order: the stem's own rounding instruction, then the quantity's row in
@@ -383,7 +383,8 @@ def precision_for_step(statement: str, data=None, inherited=None, expressions=No
     except ImportError:
         from .quantity_defaults import precision_for  # type: ignore
     dp, quantity, source = precision_for(statement, data=data,
-                                         inherited=inherited, expressions=expressions)
+                                         inherited=inherited, expressions=expressions,
+                                         raw_data=raw_data)
     if source == "fallback" and values:
         return recommend_dp(values), None, "fallback"
     return dp, quantity, source

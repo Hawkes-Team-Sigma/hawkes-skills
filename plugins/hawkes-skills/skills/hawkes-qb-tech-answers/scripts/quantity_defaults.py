@@ -32,8 +32,12 @@ QUANTITY_RULES = [
                             r"(?:given|from)[^.?]{0,60}confidence interval[^.?]{0,80}(?:sample mean|sample proportion|point estimate)"
                             r"|compute the sample (?:mean|proportion)",
                                                                                  dict(dp="data", tol=0, answers=1)),
-    ("margin-of-error",     r"margin of error",                                  dict(dp=4,  answers=1)),
-    ("standard-error",      r"standard error",                                   dict(dp="data+1", answers=1)),
+    # A margin of error or standard error asked for on its own is reported like the
+    # interval it builds: the decimal places of the given statistics (author,
+    # 2026-10-16, "Confidence-interval questions" in SKILL.md). The interval part
+    # tells the student to carry full precision, so nothing is lost downstream.
+    ("margin-of-error",     r"margin of error",                                  dict(dp="data", answers=1)),
+    ("standard-error",      r"standard error",                                   dict(dp="data", answers=1)),
     ("p-value",             r"p\s*-?\s*value",                                   dict(dp=4,  answers=1)),
     # df is usually an INPUT ("for a t-distribution with 12 degrees of freedom"),
     # not the thing being asked for. Only match when a step actually asks for it.
@@ -137,13 +141,22 @@ def _data_decimals(data: Sequence) -> int:
     return best
 
 
+# Quantities that are reported like the interval they build (SKILL.md,
+# "Confidence-interval questions").
+INTERVAL_FAMILY = {"margin-of-error", "standard-error"}
+
+
 def precision_for(statement: str,
                   data: Optional[Sequence] = None,
                   inherited: Optional[int] = None,
-                  expressions=None):
+                  expressions=None,
+                  raw_data: bool = False):
     """Return (dp, quantity, source). `source` is 'stem', 'table' or 'fallback'.
 
     dp is None for a data value (graded exactly, no rounding).
+    raw_data: the interval is computed from a raw data set, not from summary
+    statistics. Its endpoints, margin of error and standard error then take ONE
+    MORE decimal place than the data (author, 2026-10-16).
     Raises nothing -- an unmatched quantity returns (None, None, 'fallback') and
     the caller falls back to tech_answers.recommend_dp().
     """
@@ -160,7 +173,10 @@ def precision_for(statement: str,
     dp = rule.get("dp")
 
     if dp == "data":
-        return _data_decimals(data), q, "table"
+        d = _data_decimals(data)
+        if raw_data and q in INTERVAL_FAMILY:
+            d += 1
+        return d, q, "table"
 
     if dp == "data+1" or stem == "data+1":
         dp = _data_decimals(data) + 1
@@ -179,6 +195,8 @@ def precision_for(statement: str,
         if inherited is not None:
             return inherited, q, "table"
         d = _data_decimals(data)
+        if raw_data:
+            return d + 1, q, "table"
         return (d if d else 4), q, "table"
 
     return dp, q, "table"
