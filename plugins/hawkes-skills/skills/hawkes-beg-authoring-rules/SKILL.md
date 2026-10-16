@@ -626,6 +626,16 @@ visual — it appears in the tutor Header like a graph.
   `<div style="text-align:right">` placed directly after `</table>`, followed by a
   `<br />`. (This replaces the old `</table><button …>&nbsp;` pattern; the `&nbsp;`
   is gone.)
+- **Copy Data is only for DATA** (author, 2026-10-15). A stem table holding raw
+  data that a student would paste into a tool for analysis carries
+  `data-clipboard-source` and the Copy Data button. A table of **summary
+  statistics** (for example n, x&#772; and s for each sample, as in the BEG3 9.2
+  code-based clones), or a table laying out **solution steps**, is a **basic
+  table**: `<table class="basic">` (the QB editor's basic table, not the Data
+  Table), with a `<caption>` and `scope` as below, **no** `data-clipboard-source`
+  and **no** button; a single `<br />` follows `</table>`.
+  `validate_format_b.py` requires the button only on a stem table that carries
+  `data-clipboard-source`.
 - **"Copy Data" NEVER appears in a tutor.** It belongs to the question statement /
   shared `questionHeader` only, where it already sits in the header the student
   sees. The tutor Header still repeats the `<table>` (§1) — repeat the table,

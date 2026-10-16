@@ -2577,11 +2577,18 @@ def check_house_conventions(data, errors, warnings):
                           f"it must sit directly after </table> "
                           f'(</table><div style="text-align:right">'
                           f"<button ...>Copy Data</button></div><br />)")
+        # Copy Data is only for DATA (author, 2026-10-15): a stem table that
+        # carries data-clipboard-source holds raw data a student pastes into a
+        # tool, and needs the button. A summary-statistics or solution-steps
+        # table is a BASIC table -- no clipboard source, no button.
         if (label in ("questionStatement", "questionHeader")
-                and DT_BLOCK.search(text) and "Copy Data" not in text):
-            errors.append(f"{label}: data-table has no Copy Data button — the "
-                          f"button is REQUIRED (right-aligned <div> directly "
-                          f"after </table>, then <br />)")
+                and DT_BLOCK.search(text) and "data-clipboard-source" in text
+                and "Copy Data" not in text):
+            errors.append(f"{label}: data-table has data-clipboard-source but no "
+                          f"Copy Data button -- a DATA table needs the button "
+                          f"(right-aligned <div> directly after </table>, then "
+                          f"<br />). A summary-statistics table is a basic table: "
+                          f'<table class="basic">, no clipboard source, no button.')
         # superseded 2026-09-09 by check_copy_data_right (per button, ERROR)
         # -- the source line belongs to the stem only ------------------------
         # It is already on screen in the statement / questionHeader. Same
