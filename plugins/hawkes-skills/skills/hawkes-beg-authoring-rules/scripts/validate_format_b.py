@@ -53,6 +53,12 @@ except ImportError:                                    # pragma: no cover
         warnings.append("tutor_shape_check.py not found — the §1a Header shape "
                         "check was SKIPPED")
 
+# Arithmetic on the values a tutor calculation shows (2026-10-19, DIS 4e 16.1.12).
+try:
+    from solution_arith_check import check_question as _arith_lines
+except ImportError:                                    # pragma: no cover
+    _arith_lines = None
+
 UUID_RE = re.compile(
     r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I
 )
@@ -1187,9 +1193,13 @@ def check_decimal_accuracy(data, errors):
         if str(atype).lower() not in ("freeresponse", "fr"):
             continue
         # look in the step's own statement, then the shared question statement
-        blob = " ".join(str(step.get(k) or "") for k in
-                        ("questionStatement", "questionTemplate")) + " " + \
-               str(data.get("questionStatement") or "")
+        # The shared questionStatement is Part 1's text on a multi-part question,
+        # so it only speaks for a step that has no statement of its own; reading
+        # it for every step flagged a Part 3 with no rounding instruction as
+        # "says round to 3 decimal places" (DIS 4e 16.1.12, 2026-10-19).
+        own = " ".join(str(step.get(k) or "") for k in
+                       ("questionStatement", "questionTemplate"))
+        blob = own if own.strip() else str(data.get("questionStatement") or "")
         m = ROUND_INSTR.search(_strip_tags(blob))
         if not m:
             continue
@@ -2286,6 +2296,146 @@ def check_sbs_metadata_textboxsize(q, errors):
                     f"accepted in a Step-By-Step sub-step -- the save fails with "
                     f"400 'Metadata key TextBoxSize is not recognised'. Keep only "
                     f"the sub-step's own textBoxSize field (4.5.TB38, 2026-10-13).")
+
+
+def check_expression_mathml(q, errors):
+    """Every expression the question carries needs its MathML.
+
+    The server rejects the whole save with 400 "question.Expressions[N].MathML:
+    Expression MathML is required." for each one that is empty (DIS 4e 16.1.12,
+    2026-10-19: 25 new or edited expressions were written with mathml ""). The
+    index in that message is the expression's POSITION in the payload array,
+    not its `index` field. Generate it from the LaTeX (MathJax tex2mml), with
+    each \\variable[NAME][COL] as <mn>@Variable.NAME[COL]</mn>.
+    """
+    for pos, e in enumerate(q.get("expressions") or []):
+        if not isinstance(e, dict):
+            continue
+        if str(e.get("value") or "").strip() and not str(e.get("mathml") or "").strip():
+            errors.append(
+                f"expressions[{pos}] (@Expression[{e.get('index')}]): mathml is empty -- "
+                f"Expression MathML is required; the save fails with 400 for every "
+                f"empty one. Generate it from the LaTeX (DIS 4e 16.1.12, 2026-10-19).")
+
+
+def check_graph_metadata_strings(q, errors):
+    """StartingGraph / StartingDesmosGraph in any metadata must be a string.
+
+    QB keeps both as OBJECTS in memory and the server parses them as STRINGS, so
+    a writer file carrying the object fails with 400 "Unexpected character
+    encountered while parsing value: {. Path 'Steps[0].StepByStep.Steps[0].
+    Metadata.StartingDesmosGraph'" (StartingGraph: 2026-08, writer v2.11.47;
+    StartingDesmosGraph: DIS 4e 16.1.12, 2026-10-19, writer v2.11.53 and
+    collector v4.35). Neither is authored in a sub-step; delete the key.
+    """
+    def look(md, where):
+        if not isinstance(md, dict):
+            return
+        for k in ("StartingGraph", "StartingDesmosGraph"):
+            if k in md and md[k] is not None and not isinstance(md[k], str):
+                errors.append(
+                    f"{where}.metadata.{k} is an object, not a string -- the save fails "
+                    f"with 400 'Unexpected character encountered while parsing value'. "
+                    f"Delete the key (it is QB's default graph, not authored).")
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict):
+            continue
+        look(st.get("metadata"), f"steps[{si}]")
+        for bi, sb in enumerate(st.get("stepByStep") or []):
+            if isinstance(sb, dict):
+                look(sb.get("metadata"), f"steps[{si}].stepByStep[{bi}]")
+
+
+def check_solution_arithmetic(q, errors, warnings):
+    """Each line of a tutor calculation must evaluate to the next one.
+
+    DIS 4e 16.1.12 showed "s^2 = 77.221429 / 13 = 2.590" in all 50 iterations of
+    its Solution: the formula pointed at the MEAN column, not the sum of squared
+    deviations (77.221429 / 13 is 5.940). The key had its own column, so the
+    grader, the answer-key scans and this validator all passed it. Every
+    neighbouring pair of fully numeric segments is recomputed per iteration;
+    a gap beyond the rounding of the shown values is a WARNING, and a gap over
+    5 percent (a wrong value or a wrong column, not rounding) is an ERROR.
+    """
+    if _arith_lines is None:
+        warnings.append("solution_arith_check.py not found -- the calculation-line "
+                        "arithmetic check was SKIPPED")
+        return
+    try:
+        found = _arith_lines(q)
+    except Exception as exc:                           # pragma: no cover
+        warnings.append(f"calculation-line arithmetic check could not run: {exc}")
+        return
+    for idx, k, of, it, (a, rel, b, x, y) in found:
+        if abs(x - y) > 0.05 * max(abs(x), abs(y), 1e-12):
+            errors.append(f"@Expression[{idx}]: a tutor calculation line does not evaluate to the next "
+                          f"in {k} of {of} iterations -- '{a}' {rel} '{b}' is {x:.6g}, not {y:.6g} "
+                          f"(first: iteration {it}). A gap this size is a wrong value or a wrong column.")
+        else:
+            warnings.append(f"@Expression[{idx}]: a tutor calculation line does not evaluate to the next "
+                            f"in {k} of {of} iterations -- '{a}' {rel} '{b}' is {x:.6g}, not {y:.6g} "
+                            f"(first: iteration {it}), beyond the rounding of the values shown.")
+
+
+def check_full_precision_note(q, warnings):
+    """A part that computes with an earlier part's ROUNDED answer column.
+
+    When Part k's Solution or Step-By-Step uses the column that is Part j's
+    correct answer (j < k) and that answer has decimals, Part k is computing
+    with the rounded value -- the DIS 4e 16.1.12 defect, where Part 2's
+    chi-square used Part 1's variance rounded to three places (2026-10-19). The
+    later part should use a separate full-precision column and its question
+    should say "Use full precision, or at least six decimal places, in your
+    calculations, not the rounded answer from the previous part."
+    """
+    steps = [s for s in (q.get("steps") or []) if isinstance(s, dict)]
+    if len(steps) < 2:
+        return
+    ex = {e.get("index"): str(e.get("value") or "") for e in q.get("expressions") or []
+          if isinstance(e, dict)}
+    ref = re.compile(r"\\variable\[[^\]]+\]\[([A-Z]+)\]|@Variable\.\w+\[([A-Z]+)\]")
+
+    def cols(text, seen=None):
+        seen = set() if seen is None else seen
+        out = {a or b for a, b in ref.findall(text)}
+        for m in re.findall(r"@Expression\[(\d+)\]", text):
+            i = int(m)
+            if i in ex and i not in seen:
+                seen.add(i)
+                out |= cols(ex[i], seen)
+        return out
+
+    rows = next((v.get("set") for v in q.get("variables") or []
+                 if isinstance(v, dict) and v.get("set")), []) or []
+
+    def has_decimals(c):
+        n = 0
+        for ch in c:
+            n = n * 26 + ord(ch) - 64
+        k = n - 1
+        vals = [str(r[k]) for r in rows if k < len(r)]
+        return any(re.fullmatch(r"-?[\d,{}]*\.\d+", v.strip()) for v in vals)
+
+    earlier = {}
+    for si, st in enumerate(steps):
+        stmt = " ".join(str(st.get(k) or "") for k in ("questionStatement", "questionTemplate"))
+        if si:
+            used = cols(str(st.get("solution") or "") + " " + " ".join(
+                str(sb.get("instruction") or "") for sb in st.get("stepByStep") or []
+                if isinstance(sb, dict)))
+            hit = sorted(c for c in used if c in earlier and has_decimals(c))
+            if hit and "full precision" not in stmt.lower():
+                warnings.append(
+                    f"steps[{si}]: the Solution/Step-By-Step computes with Part "
+                    f"{earlier[hit[0]] + 1}'s rounded answer column [{hit[0]}] -- store a "
+                    f"full-precision column, compute the key from it, and add to the question: "
+                    f"'Use full precision, or at least six decimal places, in your calculations, "
+                    f"not the rounded answer from the previous part.' (DIS 4e 16.1.12, 2026-10-19)")
+        if str(st.get("answerType") or "").lower() in ("freeresponse", "fr"):
+            for a in st.get("answers") or []:
+                if isinstance(a, dict) and str(a.get("credit")) == "100":
+                    for c in cols(str(a.get("value") or a.get("text") or "") + json.dumps(a.get("textBoxes") or [])):
+                        earlier.setdefault(c, si)
 
 
 def check_value_mathml_refs_agree(q, errors):
@@ -5042,6 +5192,10 @@ def main():
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
     check_sbs_metadata_textboxsize(data, errors)
+    check_expression_mathml(data, errors)
+    check_graph_metadata_strings(data, errors)
+    check_solution_arithmetic(data, errors, warnings)
+    check_full_precision_note(data, warnings)
     check_expression_variable_chip(data, errors)
     check_rounding_instruction(data, warnings)
     check_outcome_sequence_spoken(data, warnings)

@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 114 |
+| tracked rules | 118 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 47 |
+| enforced as a WARNING only (never blocks) | 48 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 53 |
-| validator checks total | 73 ERROR / 128 WARN |
+| not on the reviewer checklist | 57 |
+| validator checks total | 76 ERROR / 132 WARN |
 | reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -99,6 +99,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **full-precision-later-part** — A part that computes with an earlier part's answer uses a full-precision column for it, its key comes from that value, and its question says 'Use full precision, or at least six decimal places, in your calculations, not the rounded answer from the previous part.'; the earlier part keeps its own rounding  (1 warn checks)
 - **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
 - **tutor-header-comma** — The tutor header connector takes a comma: 'You were asked to <ask>, for the following information/data/graph.' It separates what the learner was asked to determine from the information given to answer it. The connector itself was already house ('for the following', never 'given the following'); the comma was in no document  (1 warn checks)
 - **list-lead-spacer** — <br />&nbsp; before a list, exactly as before a panel div. div-spacing has said this for <div> since 2026-08-11 and list-break-spacing covers only what FOLLOWS a list, so the lead-in was the uncovered half. SEP (with newlines) legitimately precedes a list that opens a body and is not this defect  (1 warn checks)
@@ -189,6 +190,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
+| `full-precision-later-part` | WARN | 0/1 | — | 1 |
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
@@ -231,15 +233,17 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
-| `decimal-accuracy` | ERROR | 3/2 | 16a | 8 |
+| `decimal-accuracy` | ERROR | 3/3 | 16a | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
-| `expr-refs-variable-only` | ERROR | 5/5 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 7/6 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 6/13 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
+| `graph-metadata-string` | ERROR | 1/0 | — | 1 |
 | `html-in-expression` | ERROR | 1/0 | — | 1 |
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
@@ -248,6 +252,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
+| `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 5/10 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |

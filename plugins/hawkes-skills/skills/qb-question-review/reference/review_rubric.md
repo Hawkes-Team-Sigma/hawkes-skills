@@ -1040,6 +1040,16 @@ concatenated lowercase words with no spaces containing graph keywords ("norole",
 field with note "Broken graph XML detected in [field] — re-insert graph via QB graph
 builder."
 
+**Calculation lines and intermediate values** (author, DIS 4e 16.1.12, 2026-10-19)
+- Recompute every line of a tutor calculation from the values it shows: each line must
+  equal (or round to) the next. Flag a line whose values come from the wrong column; the
+  deployed 16.1.12 Solution read "s² = 77.221429/13 = 2.590" (77.221429 is the mean, so the
+  line is 5.940) in all 50 iterations, while the key, from its own column, was right.
+- A part that uses an earlier part's answer must say "Use full precision, or at least six
+  decimal places, in your calculations, not the rounded answer from the previous part.",
+  and its Solution and Step-By-Step must use the full-precision value. The key of that
+  part is computed from the full-precision value.
+
 **Things to mark `na` (cannot verify from text):** QB Tracker status, iteration-table
 exact match to source, whitespace/blank-line checks, graph rendering (unless XML is
 visibly corrupted or a referenced graph is entirely missing), cross-iteration hardcoding.

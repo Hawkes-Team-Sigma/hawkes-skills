@@ -83,6 +83,7 @@ VALIDATOR = os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/validate_fo
 VALIDATOR_MODULES = [
     os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/tolerance_check.py"),
     os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/tutor_shape_check.py"),
+    os.path.join(SKILLS, "hawkes-beg-authoring-rules/scripts/solution_arith_check.py"),
 ]
 RUBRIC = os.path.join(SKILLS, "qb-question-review/reference/review_rubric.md")
 AUTHOR_DOCS = [
@@ -116,6 +117,30 @@ AUTHOR_DOCS = [
 # Topics we care about tracking end to end. Each is matched against all three
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
+
+    # --- Added 2026-10-19 from DIS 4e 16.1.12 (BEG3 10.5 case 46): two save
+    # blockers that recurred daily, a Solution formula with the wrong column in
+    # all 50 iterations, and a later part computing with a rounded answer.
+    ("expression-mathml-required",
+     "Every expression carries its MathML; an empty mathml fails the save with 400 'Expression "
+     "MathML is required' (one per empty expression, numbered by array position)",
+     ["Expression MathML is required"]),
+    ("graph-metadata-string",
+     "StartingGraph and StartingDesmosGraph in any step or Step-By-Step metadata are strings or "
+     "absent, never QB's in-memory object (400 'Unexpected character encountered while parsing "
+     "value'); writer v2.11.53 and collector v4.35 drop them",
+     ["is an object, not a string"]),
+    ("solution-arithmetic",
+     "Each line of a tutor calculation evaluates to the next with the values it shows, in every "
+     "iteration; a line fed from the wrong column (16.1.12: mean / 13 shown equal to the variance) "
+     "is an error even when the key is right",
+     ["does not evaluate to the next"]),
+    ("full-precision-later-part",
+     "A part that computes with an earlier part's answer uses a full-precision column for it, its "
+     "key comes from that value, and its question says 'Use full precision, or at least six decimal "
+     "places, in your calculations, not the rounded answer from the previous part.'; the earlier "
+     "part keeps its own rounding",
+     ["not the rounded answer from the previous part"]),
 
     # --- Added 2026-09-18 from the lesson 3.2 review (CQ2-CQ8, RD1, TB39,
     # TB40). Ten review notes; three already had a rule behind them. The rest

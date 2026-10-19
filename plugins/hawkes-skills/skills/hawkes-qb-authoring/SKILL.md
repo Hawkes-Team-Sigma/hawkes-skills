@@ -701,6 +701,55 @@ only, which is why 3.2.TH6 step 3 saves while step 5 does not.
 only the sub-step's own `textBoxSize` field. Found on 4.5.TB38 (2026-10-13);
 `validate_format_b.py` now ERRORS on it (`check_sbs_metadata_textboxsize`).
 
+### Known 400: "Expression MathML is required"
+
+```json
+{"message": "The request is invalid.",
+ "modelState": {"question.Expressions[16].MathML": ["Expression MathML is required."]}}
+```
+
+**Cause:** an expression in the JSON has an empty `mathml`. The writer does not generate
+it; every expression you ADD or EDIT needs its own. The number is the expression's
+**position** in the array, not its `index` field. Generate the MathML from the LaTeX with
+MathJax (`tex2mml`), writing each `\variable[NAME][COL]` as `<mn>@Variable.NAME[COL]</mn>`.
+Found on DIS 4e 16.1.12 (2026-10-19, 25 expressions); `validate_format_b.py` now ERRORS
+on it (`check_expression_mathml`).
+
+### Known 400: "Unexpected character ... Metadata.StartingDesmosGraph"
+
+```json
+{"message": "The request is invalid.",
+ "modelState": {"question.Steps[0].StepByStep.Steps[0].Metadata.StartingDesmosGraph":
+   ["Unexpected character encountered while parsing value: {. Path ..."]}}
+```
+
+**Cause:** QB keeps a default Desmos graph as an OBJECT on every Step-By-Step sub-step,
+the server only accepts it as a STRING, and writer files exported by collectors before
+v4.35 carry the object in each sub-step's `metadata` (the twin of the StartingGraph 400,
+fixed in writer v2.11.47 and collector v4.26). Fixed for good in **writer v2.11.53**
+(drops a non-string StartingGraph / StartingDesmosGraph on every save, armed or not) and
+**collector v4.35** (no longer scrapes it). For a file already carrying it, delete the
+key. `validate_format_b.py` now ERRORS when either key is an object, not a string (`check_graph_metadata_strings`). Found on
+DIS 4e 16.1.12 (2026-10-19).
+
+**Building a new userscript version:** start from the newest copy the author has
+INSTALLED, not the newest in the repo (they can differ: collector v4.34 was installed and
+not in the repo, 2026-10-19), and bump `@name`, `@version`, the description and the
+`_collector` / panel stamps together.
+
+### Check the arithmetic of every tutor calculation (2026-10-19)
+
+A tutor calculation line can show values from the WRONG COLUMN while the key, stored in its
+own column, is right, so nothing that checks keys catches it. DIS 4e 16.1.12's Part 1
+Solution read "s² = 77.221429/13 = 2.590" in all 50 iterations: 77.221429 is the mean,
+not the sum of squared deviations, and 77.221429/13 is 5.940. `validate_format_b.py` now
+recomputes every numeric line per iteration and reports a line that does not evaluate to the next (`check_solution_arithmetic`, module
+`solution_arith_check.py`): a gap beyond the rounding of the shown values is a WARNING, a
+gap over 5 percent is an ERROR. When a later part uses an earlier part's answer, follow
+the full-precision rule in `hawkes-qb-tech-answers` ("A later part that uses an earlier
+part's answer"): the later part's question says *"Use full precision, or at least six
+decimal places, in your calculations, not the rounded answer from the previous part."*
+
 ### Ruled-out red herrings (don't re-investigate these)
 
 These were chased down already and are NOT causes of save failure:

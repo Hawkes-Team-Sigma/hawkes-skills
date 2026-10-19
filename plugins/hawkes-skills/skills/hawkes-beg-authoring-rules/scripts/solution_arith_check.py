@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Recompute every numeric line of a tutor calculation, per iteration.
+
+Added 2026-10-19 after DIS 4e 16.1.12 (BEG3 10.5 case 46) shipped a Part 1
+Solution reading "s^2 = 77.221429 / 13 = 2.590" in all 50 iterations: the
+formula pointed at the MEAN column instead of the sum of squared deviations,
+and 77.221429 / 13 is 5.940. The key came from its own column, so no grader,
+validator or answer-key scan noticed. Only arithmetic on the shown values
+catches a wrong column reference.
+
+For each expression used in a solution / Step-By-Step / hint / error
+explanation that holds a chain ("a = b \\approx c", or an \\eqalign), the
+variable references are filled in from each iteration row and every pair of
+neighbouring fully-numeric segments is evaluated. A pair that disagrees by
+more than the rounding of the numbers shown (half a unit in the last place of
+each side, or 0.1 percent when both sides are expressions) is reported.
+Segments with symbols left in them (s^2, \\bar{x}, n) are skipped.
+
+    python solution_arith_check.py question.json [more.json ...]
+"""
+import json, math, re, sys
+
+VAR = re.compile(r'\\variable\[([^\]]+)\]\[([A-Z]+)\]')
+
+
+def _col(c):
+    n = 0
+    for ch in c:
+        n = n * 26 + ord(ch) - 64
+    return n - 1
+
+
+def _brace(s, i):
+    d = 0
+    for j in range(i, len(s)):
+        if s[j] == '{':
+            d += 1
+        elif s[j] == '}':
+            d -= 1
+            if d == 0:
+                return s[i + 1:j], j + 1
+    raise ValueError("unbalanced")
+
+
+def _tex2py(t):
+    for a in ('\\left', '\\right', '\\displaystyle', '\\,', '\\;', '\\:'):
+        t = t.replace(a, '')
+    t = re.sub(r'(\d)\{,\}(\d)', r'\1\2', t)
+    out, i = '', 0
+    while i < len(t):
+        if t.startswith('\\dfrac', i) or t.startswith('\\frac', i):
+            i = t.index('{', i); a, i = _brace(t, i); b, i = _brace(t, i)
+            out += '((' + _tex2py(a) + ')/(' + _tex2py(b) + '))'; continue
+        if t.startswith('\\sqrt', i):
+            i = t.index('{', i); a, i = _brace(t, i)
+            out += 'sqrt(' + _tex2py(a) + ')'; continue
+        if t[i] == '^':
+            i += 1
+            if t[i] == '{':
+                a, i = _brace(t, i)
+            else:
+                a, i = t[i], i + 1
+            out += '**(' + _tex2py(a) + ')'; continue
+        if t.startswith('\\cdot', i):
+            out += '*'; i += 5; continue
+        if t.startswith('\\times', i):
+            out += '*'; i += 6; continue
+        if t[i] == '{':
+            a, i = _brace(t, i); out += '(' + _tex2py(a) + ')'; continue
+        out += t[i]; i += 1
+    return out
+
+
+def _evaluate(seg):
+    s = seg.strip().rstrip('.').strip()
+    if not s or s.count('{') != s.count('}'):
+        return None
+    if re.search(r'\\(?!dfrac|frac|sqrt|cdot|times|left|right|displaystyle)[a-zA-Z]+', s):
+        return None
+    p = _tex2py(s).replace('−', '-')
+    p = re.sub(r'\)\s*(?=[\d(])', ')*', p)
+    p = re.sub(r'(?<=\d)\s*\(', '*(', p)
+    if re.search(r'[A-Za-z_]', p.replace('sqrt', '')):
+        return None
+    if not re.search(r'[-+*/]', p.lstrip('-( ')) and 'sqrt' not in p:
+        return ('num', float(p.replace('(', '').replace(')', '').replace(' ', '')), s)
+    return ('expr', eval(p, {'__builtins__': {}, 'sqrt': math.sqrt}), s)
+
+
+def _value(seg):
+    try:
+        return _evaluate(seg)
+    except Exception:
+        return None
+
+
+def _places(s):
+    m = re.fullmatch(r'\s*-?\(?\s*-?\d+(?:\.(\d+))?\s*\)?\s*', re.sub(r'[{}]', '', s.replace('{,}', '')))
+    return len(m.group(1) or '') if m else None
+
+
+def _split0(line):
+    out, cur, d, i = [], '', 0, 0
+    while i < len(line):
+        c = line[i]
+        if c in '({[':
+            d += 1
+        elif c in ')}]':
+            d -= 1
+        if d == 0 and c == '=':
+            out += [cur, '=']; cur = ''; i += 1; continue
+        if d == 0 and line.startswith('\\approx', i):
+            out += [cur, '\\approx']; cur = ''; i += 7; continue
+        cur += c; i += 1
+    out.append(cur)
+    return out
+
+
+def chain_problems(latex, row):
+    """[(left, relation, right, left value, right value)] that do not agree."""
+    v = VAR.sub(lambda m: '{' + (str(row[_col(m.group(2))]).strip() if _col(m.group(2)) < len(row) else '?') + '}', latex)
+    v = re.sub(r'<br\s*/?>', '', v).replace('&amp;', '').replace('&', '').strip()
+    k = v.find('\\eqalign')
+    if k >= 0:
+        try:
+            v, _ = _brace(v, v.index('{', k))
+        except Exception:
+            return []
+    segs, rels = [], []
+    for line in re.split(r'\\\\(?:\[[^\]]*\])?', v):
+        for p in _split0(line):
+            if p in ('=', '\\approx'):
+                rels.append(p)
+            elif p.strip():
+                segs.append(p)
+    vals = [_value(s) for s in segs]
+    bad = []
+    for i in range(len(vals) - 1):
+        a, b = vals[i], vals[i + 1]
+        if not a or not b:
+            continue
+        x, y = a[1], b[1]
+        da, db = _places(a[2]), _places(b[2])
+        tol = 1e-9 + (0.5 * 10 ** -db if db is not None else 0) + (0.5 * 10 ** -da if da is not None else 0)
+        if a[0] == 'expr' and (b[0] == 'expr' or db is None):
+            tol = max(tol, 1e-3 * abs(x))
+        if abs(x - y) > tol * 1.0001 + 1e-12:
+            bad.append((a[2].strip()[:70], rels[i] if i < len(rels) else '=', b[2].strip()[:70], x, y))
+    return bad
+
+
+def check_question(q):
+    """[(expression index, iterations off, iterations, first iteration, problem)]."""
+    ex = {e.get('index'): str(e.get('value', '')) for e in q.get('expressions') or [] if isinstance(e, dict)}
+    rows = []
+    for var in q.get('variables') or []:
+        if isinstance(var, dict) and var.get('set'):
+            rows = var['set']; break
+    if not rows:
+        rows = [[]]
+    used = set()
+    for s in q.get('steps') or []:
+        blob = json.dumps({k: s.get(k) for k in ('solution', 'stepByStep', 'hint', 'explainError')})
+        used |= {int(m) for m in re.findall(r'@Expression\[(\d+)\]', blob)}
+    out = []
+    for i in sorted(used):
+        v = ex.get(i, '')
+        if '=' not in v and 'approx' not in v:
+            continue
+        hits = []
+        for it, row in enumerate(rows, 1):
+            p = chain_problems(v, row)
+            if p:
+                hits.append((it, p[0]))
+        if hits:
+            out.append((i, len(hits), len(rows), hits[0][0], hits[0][1]))
+    return out
+
+
+def main(paths):
+    n = 0
+    for path in paths:
+        q = json.load(open(path, encoding='utf-8-sig'))
+        q = q[0] if isinstance(q, list) else q
+        for i, k, of, it, (a, rel, b, x, y) in check_question(q):
+            n += 1
+            print(f"{path}: @Expression[{i}] -- {k} of {of} iterations: '{a}' {rel} '{b}' "
+                  f"evaluates to {x:.6g}, not {y:.6g} (first: iteration {it})")
+    return 1 if n else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

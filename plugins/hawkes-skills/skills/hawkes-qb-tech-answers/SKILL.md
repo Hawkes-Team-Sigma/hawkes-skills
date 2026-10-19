@@ -318,6 +318,34 @@ error (both rows now read "matches the interval" in `references/QUANTITY_DEFAULT
 `scripts/quantity_defaults.py`). For the **interval part only**, rule 5's note replaces
 notes 1 and 2 of "The method-difference note" above. The earlier parts keep those notes.
 
+## A later part that uses an earlier part's answer (author, 2026-10-19)
+
+The confidence-interval rules above are one case of a general rule: **whenever a part
+computes with an earlier part's answer, the earlier answer is an intermediate value for
+that part, and the book's rule applies: keep at least six decimal places.** Any question
+type, not only intervals. Source: DIS 4e 16.1.12 (BEG3 10.5 case 46), whose Part 2
+chi-square multiplied Part 1's variance rounded to three places (2.590 for 2.589505), so
+the key was off by up to 0.003 in 36 of 50 iterations, and its Step-By-Step told students
+to keep six places for the mean but rounded the variance to three and then used it.
+
+1. **The earlier part keeps its own rounding.** Part 1 asks for the variance to three
+   places, so its answer, its Solution's closing line and its own Step-By-Step part stay at
+   three places. In that part the intermediate value is what it computes FROM (the mean,
+   the sum of squares), which is the one shown to six places.
+2. **The later part's question carries the note:** *"Use full precision, or at least six
+   decimal places, in your calculations, not the rounded answer from the previous part."*
+   (plural, "answers from the previous parts", when it uses several).
+3. **Its Solution and its Step-By-Step say what to use:** *"Use the full-precision value of
+   the sample variance from the previous part, not the rounded answer: s² ≈ 2.589505."*
+   (Step-By-Step: *"Use the full-precision value of the sample variance, s² ≈ 2.589505, not
+   the rounded answer from the previous part."*), and the formula line shows that value.
+4. **Store the full-precision value in its own column** (six places), and compute the later
+   part's key from it, never from the rounded answer column.
+5. **Tolerance 0** when every route then rounds the same; check the distractors at 0.
+
+The interval-specific pieces (bullets of values, the closing note) stay in the section
+above; this section is what every other multi-part calculation follows.
+
 ## The tolerance rule (Elite, 3.3.RD1/RD2/RD3, 2026-09-25; author confirmed)
 
 > **Overruled in part (author, 2026-09-30):** where a table or hand route rounds to a

@@ -1,5 +1,53 @@
 [
  {
+  "id": "expression-mathml-required",
+  "statement": "Every expression carries its MathML; an empty mathml fails the save with 400 'Expression MathML is required' (one per empty expression, numbered by array position)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "graph-metadata-string",
+  "statement": "StartingGraph and StartingDesmosGraph in any step or Step-By-Step metadata are strings or absent, never QB's in-memory object (400 'Unexpected character encountered while parsing value'); writer v2.11.53 and collector v4.35 drop them",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "solution-arithmetic",
+  "statement": "Each line of a tutor calculation evaluates to the next with the values it shows, in every iteration; a line fed from the wrong column (16.1.12: mean / 13 shown equal to the variance) is an error even when the key is right",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "full-precision-later-part",
+  "statement": "A part that computes with an earlier part's answer uses a full-precision column for it, its key comes from that value, and its question says 'Use full precision, or at least six decimal places, in your calculations, not the rounded answer from the previous part.'; the earlier part keeps its own rounding",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
   "id": "question-trailing-spacing",
   "statement": "Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs",
   "enforced": "WARN",
@@ -762,8 +810,8 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 5,
-  "warn_checks": 5,
+  "error_checks": 7,
+  "warn_checks": 6,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1466,7 +1514,7 @@
   "statement": "Stated rounding matches metadata.DecimalAccuracy",
   "enforced": "ERROR",
   "error_checks": 3,
-  "warn_checks": 2,
+  "warn_checks": 3,
   "note_checks": 1,
   "reviewer_items": [
    "16a"
