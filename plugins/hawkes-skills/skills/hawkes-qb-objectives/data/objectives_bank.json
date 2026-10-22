@@ -1,5 +1,5 @@
 {
- "count": 862,
+ "count": 861,
  "objectives": [
   {
    "objective": "Calculate critical F-values",
@@ -1026,13 +1026,13 @@
   },
   {
    "objective": "Perform a test for normality to check the normality assumption for ANOVA",
-   "objectiveId": "CM-70-R-06",
+   "objectiveId": "CM-70-A-02",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "ANOVA Assumptions",
-   "cognitiveType": "Reasoning",
+   "cognitiveType": "Application",
    "gaise": "Analyze data",
-   "questionType": "Reasoning",
+   "questionType": "Application",
    "source": "seed"
   },
   {
@@ -2455,7 +2455,7 @@
    "source": "seed"
   },
   {
-   "objective": "Determine whether R squared or adjusted R squared is appropriate for assessing a regression model",
+   "objective": "Determine whether R² or adjusted R² is appropriate for assessing a regression model",
    "objectiveId": "CR-50-R-08",
    "unit": "CR",
    "topic": "Correlation and Regression",
@@ -2562,17 +2562,6 @@
    "cognitiveType": "Understanding",
    "gaise": "Interpret results",
    "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Estimate a multiple regression model and test the significance of the overall model and of individual predictors",
-   "objectiveId": "CR-50-A-09",
-   "unit": "CR",
-   "topic": "Correlation and Regression",
-   "subtopic": "Multiple Regression",
-   "cognitiveType": "Application",
-   "gaise": "Interpret results",
-   "questionType": "Application",
    "source": "seed"
   },
   {
@@ -9177,10 +9166,10 @@
   },
   {
    "objective": "Identify true statements about measurement scales and the types of data they produce",
-   "objectiveId": "DS-10-U-20",
+   "objectiveId": "DS-50-U-09",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "subtopic": "Data Types and Levels of Measurement",
    "cognitiveType": "Understanding",
    "gaise": "Formulate statistical questions",
    "questionType": "Understanding",
@@ -9297,6 +9286,50 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate a simple exponential smoothing forecast for the next period of a time series",
+   "objectiveId": "TS-30-A-01",
+   "unit": "TS",
+   "topic": "Time Series and Forecasting",
+   "subtopic": "Exponential Smoothing",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate a simple moving average forecast for the next period of a time series",
+   "objectiveId": "TS-20-A-02",
+   "unit": "TS",
+   "topic": "Time Series and Forecasting",
+   "subtopic": "Moving Averages",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate a weighted moving average forecast for the next period of a time series",
+   "objectiveId": "TS-20-A-03",
+   "unit": "TS",
+   "topic": "Time Series and Forecasting",
+   "subtopic": "Moving Averages",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate an adjusted exponential smoothing forecast for the next period of a time series with trend",
+   "objectiveId": "TS-30-A-02",
+   "unit": "TS",
+   "topic": "Time Series and Forecasting",
+   "subtopic": "Exponential Smoothing",
+   "cognitiveType": "Application",
+   "gaise": "Analyze data",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the mean absolute percentage deviation (MAPD) to measure the accuracy of a forecast",
    "objectiveId": "TS-40-A-01",
    "unit": "TS",
@@ -9338,50 +9371,6 @@
    "cognitiveType": "Understanding",
    "gaise": "Analyze data",
    "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Compute a simple exponential smoothing forecast for the next period of a time series",
-   "objectiveId": "TS-30-A-01",
-   "unit": "TS",
-   "topic": "Time Series and Forecasting",
-   "subtopic": "Exponential Smoothing",
-   "cognitiveType": "Application",
-   "gaise": "Analyze data",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Compute a simple moving average forecast for the next period of a time series",
-   "objectiveId": "TS-20-A-02",
-   "unit": "TS",
-   "topic": "Time Series and Forecasting",
-   "subtopic": "Moving Averages",
-   "cognitiveType": "Application",
-   "gaise": "Analyze data",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Compute a weighted moving average forecast for the next period of a time series",
-   "objectiveId": "TS-20-A-03",
-   "unit": "TS",
-   "topic": "Time Series and Forecasting",
-   "subtopic": "Moving Averages",
-   "cognitiveType": "Application",
-   "gaise": "Analyze data",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Compute an adjusted exponential smoothing forecast for the next period of a time series with trend",
-   "objectiveId": "TS-30-A-02",
-   "unit": "TS",
-   "topic": "Time Series and Forecasting",
-   "subtopic": "Exponential Smoothing",
-   "cognitiveType": "Application",
-   "gaise": "Analyze data",
-   "questionType": "Application",
    "source": "seed"
   },
   {
