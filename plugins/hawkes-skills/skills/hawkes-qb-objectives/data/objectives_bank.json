@@ -1,5 +1,5 @@
 {
- "count": 861,
+ "count": 860,
  "objectives": [
   {
    "objective": "Calculate critical F-values",
@@ -4743,6 +4743,17 @@
    "source": "seed"
   },
   {
+   "objective": "Construct a pie chart and bar graph for qualitative data",
+   "objectiveId": "GD-10-A-05",
+   "unit": "GD",
+   "topic": "Graphical Displays of Data",
+   "subtopic": "Graphs for Categorical Data",
+   "cognitiveType": "Application",
+   "gaise": "Data Investigation",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Construct an ogive from a grouped frequency distribution",
    "objectiveId": "GD-30-A-06",
    "unit": "GD",
@@ -4953,7 +4964,7 @@
   },
   {
    "objective": "Determine which of a side-by-side and a stacked bar graph answers a given question about two groups",
-   "objectiveId": "GD-10-U-04",
+   "objectiveId": "GD-10-U-07",
    "unit": "GD",
    "topic": "Graphical Displays of Data",
    "subtopic": "Graphs for Categorical Data",
@@ -5920,17 +5931,6 @@
    "source": "seed"
   },
   {
-   "objective": "Perform a one-sample z-test for a population proportion and interpret the conclusion in context",
-   "objectiveId": "HT-50-A-01",
-   "unit": "HT",
-   "topic": "Hypothesis Testing: One Population and Chi-Square",
-   "subtopic": "Test for a Proportion",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
    "objective": "Perform and interpret a chi-square test for association (Rejection Region method)",
    "objectiveId": "HT-80-U-01",
    "unit": "HT",
@@ -6636,7 +6636,7 @@
   },
   {
    "objective": "Determine the percentile of a given data value",
-   "objectiveId": "ND-30-A-02",
+   "objectiveId": "ND-30-A-06",
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
    "subtopic": "Percentiles, Quartiles, and z-Scores",
@@ -6680,7 +6680,7 @@
   },
   {
    "objective": "Determine which data value represents a given percentile",
-   "objectiveId": "ND-30-A-02",
+   "objectiveId": "ND-30-A-07",
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
    "subtopic": "Percentiles, Quartiles, and z-Scores",
@@ -7472,7 +7472,7 @@
   },
   {
    "objective": "Compare the numbers of distinguishable arrangements of words whose letters repeat",
-   "objectiveId": "PR-50-R-03",
+   "objectiveId": "PR-50-R-06",
    "unit": "PR",
    "topic": "Probability",
    "subtopic": "Counting Techniques",
@@ -8518,17 +8518,6 @@
   {
    "objective": "Classify a variable by its level of measurement (nominal, ordinal, interval, or ratio) and explain how that classification determines which mathematical operations and statistical analyses are appropriate",
    "objectiveId": "DS-50-U-05",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Data Types and Levels of Measurement",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Gathering",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Classify a variable by its qualitative/quantitative type, discrete/continuous nature, and level of measurement, and explain why that classification matters for choosing appropriate statistical methods and displays",
-   "objectiveId": "DS-50-U-08",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Data Types and Levels of Measurement",
