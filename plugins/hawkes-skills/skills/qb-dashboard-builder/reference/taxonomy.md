@@ -10,8 +10,10 @@ understanding | application | reasoning  -> C = 0 | 1 | 2
 Remember 1 | Understand 2 | Apply 3 | Analyze 4 | Evaluate 5 | Create 6
 
 ## GAISE (audit text -> label)
-"Analyze data" -> Analyze ; "Collect data" -> Collect ;
-"Formulate statistical questions" -> Formulate ; "Interpret results" -> Interpret
+The five stages of the 2026 GAISE College Report (Recommendation 1), used as written:
+Understand Research Context ; Data Gathering ; Data Investigation ; Data Analysis ; Communicating Results.
+An older audit with the four 2016 stages maps to the nearest stage: "Formulate statistical questions" -> Understand Research Context ;
+"Collect data" -> Data Gathering ; "Analyze data" -> Data Analysis ; "Interpret results" -> Communicating Results.
 
 ## Field / Major (audit "Scenario Field")
 Used verbatim when present (Business, Education, Public Health, Medicine / Pre-Med,

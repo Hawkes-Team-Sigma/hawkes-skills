@@ -45,7 +45,11 @@ def field_text(t):
     return best or "General"
 
 BLOOM={"remember":1,"understand":2,"apply":3,"analyze":4,"evaluate":5,"create":6}
-GAISE={"interpret results":"Interpret","analyze data":"Analyze","collect data":"Collect","formulate statistical questions":"Formulate"}
+# 2026 GAISE College Report, Recommendation 1: five stages. Audits tagged before 2026-10-21 carry the four 2016 stages; map them
+# to the nearest stage ("analyze data" -> Data Analysis; an audit with the new column gives the exact stage).
+STAGES=["Understand Research Context","Data Gathering","Data Investigation","Data Analysis","Communicating Results"]
+GAISE={**{s.lower():s for s in STAGES},"formulate statistical questions":"Understand Research Context","collect data":"Data Gathering",
+       "analyze data":"Data Analysis","interpret results":"Communicating Results"}
 def map_qt_know(v):
     v=L(v); return "procedural" if "procedural" in v else ("conceptual" if "conceptual" in v else ("mixed" if "mixed" in v else None))
 def map_cog(v):
@@ -125,7 +129,7 @@ def normalize(q,idx):
     if M and ch>=8: M=2
     # K
     verb=L(first(q,"FinalVerb","FirstVerb",default="")); g_raw=L(first(q,"GAISE",default=""))
-    K=1 if (("interpret" in g_raw and C==2) or has(KW,low) or any(v in verb for v in["conclude","interpret","evaluate","justify"])) else 0
+    K=1 if ((("interpret" in g_raw or "communicating" in g_raw) and C==2) or has(KW,low) or any(v in verb for v in["conclude","interpret","evaluate","justify"])) else 0
     base=round(0.25*C+0.30*S+0.20*M+(0.30 if K else 0),2); slod=0 if base<=0.45 else (1 if base<=1.0 else 2)
     # bloom
     bl=first(q,"Bloom's level","bloom","Bloom Level")
@@ -134,10 +138,10 @@ def normalize(q,idx):
     # gaise
     gz=GAISE.get(g_raw)
     if not gz:
-        if K: gz="Interpret"
-        elif cats(low): gz="Analyze"
-        elif re.search(r"sampl|populat|bias|survey",low) and ch==1: gz="Collect"
-        else: gz="Analyze"
+        if K: gz="Communicating Results"
+        elif cats(low): gz="Data Analysis"
+        elif re.search(r"sampl|populat|bias|survey",low) and ch==1: gz="Data Gathering"
+        else: gz="Data Analysis"
     # field
     fld=first(q,"Scenario Field","field_major","field")
     fld=str(fld) if fld else field_text(low)
