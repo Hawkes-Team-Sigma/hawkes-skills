@@ -12,7 +12,7 @@
    "topic": "Statistical Thinking, Data, and Study Design",
    "subNum": 10,
    "subtopic": "Populations, Samples, and Statistical Concepts",
-   "gaise": "Formulate statistical questions",
+   "gaise": "Understand Research Context",
    "recommendedVerb": "Identify",
    "questionType": "Understanding",
    "bloom": "Understand"
@@ -22,7 +22,7 @@
    "topic": "Statistical Thinking, Data, and Study Design",
    "subNum": 50,
    "subtopic": "Data Types and Levels of Measurement",
-   "gaise": "Formulate statistical questions",
+   "gaise": "Data Gathering",
    "recommendedVerb": "Identify",
    "questionType": "Understanding",
    "bloom": "Understand"
@@ -32,7 +32,7 @@
    "topic": "Statistical Thinking, Data, and Study Design",
    "subNum": 40,
    "subtopic": "Data Science and Big Data",
-   "gaise": "Formulate statistical questions",
+   "gaise": "Data Gathering",
    "recommendedVerb": "Apply",
    "questionType": "Understanding",
    "bloom": "Understand"
@@ -42,7 +42,7 @@
    "topic": "Statistical Thinking, Data, and Study Design",
    "subNum": 60,
    "subtopic": "Time Series and Cross-Sectional Data",
-   "gaise": "Collect data",
+   "gaise": "Data Gathering",
    "recommendedVerb": "Determine",
    "questionType": "Application",
    "bloom": "Apply"
@@ -52,7 +52,7 @@
    "topic": "Statistical Thinking, Data, and Study Design",
    "subNum": 20,
    "subtopic": "Study Designs and Experimental Components",
-   "gaise": "Collect data",
+   "gaise": "Data Gathering",
    "recommendedVerb": "Explain",
    "questionType": "Understanding",
    "bloom": "Understand"
@@ -62,7 +62,7 @@
    "topic": "Statistical Thinking, Data, and Study Design",
    "subNum": 30,
    "subtopic": "Sampling Methods and Sources of Bias",
-   "gaise": "Collect data",
+   "gaise": "Data Gathering",
    "recommendedVerb": "Evaluate",
    "questionType": "Understanding",
    "bloom": "Understand"
@@ -72,7 +72,7 @@
    "topic": "Graphical Displays of Data",
    "subNum": 20,
    "subtopic": "Frequency Distributions",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": "Determine",
    "questionType": "Application",
    "bloom": "Apply"
@@ -82,7 +82,7 @@
    "topic": "Graphical Displays of Data",
    "subNum": 10,
    "subtopic": "Graphs for Categorical Data",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": "Identify",
    "questionType": "Application",
    "bloom": "Apply"
@@ -92,7 +92,7 @@
    "topic": "Graphical Displays of Data",
    "subNum": 30,
    "subtopic": "Graphs for Quantitative Data",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": "Explain",
    "questionType": "Application",
    "bloom": "Apply"
@@ -102,7 +102,7 @@
    "topic": "Graphical Displays of Data",
    "subNum": 50,
    "subtopic": "Distribution Shape",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": "Determine",
    "questionType": "Application",
    "bloom": "Apply"
@@ -112,7 +112,7 @@
    "topic": "Graphical Displays of Data",
    "subNum": 60,
    "subtopic": "Misleading Graphs",
-   "gaise": "Interpret results",
+   "gaise": "Communicating Results",
    "recommendedVerb": "Calculate",
    "questionType": "Reasoning",
    "bloom": "Create"
@@ -122,7 +122,7 @@
    "topic": "Graphical Displays of Data",
    "subNum": 70,
    "subtopic": "Choosing, Analyzing, and Presenting Graphs",
-   "gaise": "Interpret results",
+   "gaise": "Communicating Results",
    "recommendedVerb": "Construct",
    "questionType": "Reasoning",
    "bloom": "Analyze"
@@ -132,7 +132,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 10,
    "subtopic": "Measures of Center",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Analyze"
@@ -142,7 +142,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 20,
    "subtopic": "Measures of Variability",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Analyze"
@@ -152,7 +152,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 30,
    "subtopic": "Percentiles, Quartiles, and z-Scores",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Analyze"
@@ -162,7 +162,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 40,
    "subtopic": "Empirical Rule and Chebyshev's Theorem",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Evaluate"
@@ -172,7 +172,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 70,
    "subtopic": "Box Plots and Outliers",
-   "gaise": "Interpret results",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Evaluate"
@@ -182,7 +182,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 60,
    "subtopic": "Effects of Transformations",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Evaluate"
@@ -192,7 +192,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 80,
    "subtopic": "Data Subsetting",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -202,7 +202,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 90,
    "subtopic": "Grouped Data",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Analyze"
@@ -212,7 +212,7 @@
    "topic": "Numerical Descriptions of Data",
    "subNum": 95,
    "subtopic": "Proportions and Percentages",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -222,7 +222,7 @@
    "topic": "Probability",
    "subNum": 10,
    "subtopic": "Foundations of Probability",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Evaluate"
@@ -232,7 +232,7 @@
    "topic": "Probability",
    "subNum": 20,
    "subtopic": "Probability Rules",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Evaluate"
@@ -242,7 +242,7 @@
    "topic": "Probability",
    "subNum": 30,
    "subtopic": "Conditional Probability",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -252,7 +252,7 @@
    "topic": "Probability",
    "subNum": 40,
    "subtopic": "Independent Events",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -262,7 +262,7 @@
    "topic": "Probability",
    "subNum": 35,
    "subtopic": "Bayes' Theorem",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -272,7 +272,7 @@
    "topic": "Probability",
    "subNum": 50,
    "subtopic": "Counting Techniques",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Evaluate"
@@ -282,7 +282,7 @@
    "topic": "Probability",
    "subNum": 55,
    "subtopic": "Combining Probability and Counting",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -292,7 +292,7 @@
    "topic": "Discrete Probability Distributions",
    "subNum": 10,
    "subtopic": "Discrete Random Variables",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -302,7 +302,7 @@
    "topic": "Discrete Probability Distributions",
    "subNum": 20,
    "subtopic": "Valid Probability Distributions",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -312,7 +312,7 @@
    "topic": "Discrete Probability Distributions",
    "subNum": 30,
    "subtopic": "Expected Value and Variance",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -322,7 +322,7 @@
    "topic": "Discrete Probability Distributions",
    "subNum": 70,
    "subtopic": "Discrete Uniform Distribution",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -332,7 +332,7 @@
    "topic": "Discrete Probability Distributions",
    "subNum": 40,
    "subtopic": "Binomial Distribution",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -342,7 +342,7 @@
    "topic": "Discrete Probability Distributions",
    "subNum": 50,
    "subtopic": "Poisson Distribution",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -352,7 +352,7 @@
    "topic": "Discrete Probability Distributions",
    "subNum": 60,
    "subtopic": "Hypergeometric Distribution",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -362,7 +362,7 @@
    "topic": "Continuous Probability Distributions",
    "subNum": 60,
    "subtopic": "Continuous Uniform Distribution",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -372,7 +372,7 @@
    "topic": "Continuous Probability Distributions",
    "subNum": 10,
    "subtopic": "Normal Distribution Properties",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -382,7 +382,7 @@
    "topic": "Continuous Probability Distributions",
    "subNum": 20,
    "subtopic": "Standard Normal and Standardizing",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -392,7 +392,7 @@
    "topic": "Continuous Probability Distributions",
    "subNum": 30,
    "subtopic": "Normal Probabilities and Percentiles",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -402,7 +402,7 @@
    "topic": "Continuous Probability Distributions",
    "subNum": 40,
    "subtopic": "Assessing Normality",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -412,7 +412,7 @@
    "topic": "Continuous Probability Distributions",
    "subNum": 50,
    "subtopic": "Normal Approximations",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -422,7 +422,7 @@
    "topic": "Sampling Distributions",
    "subNum": 10,
    "subtopic": "Sampling Distribution of the Mean",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -432,7 +432,7 @@
    "topic": "Sampling Distributions",
    "subNum": 20,
    "subtopic": "Central Limit Theorem and Its Conditions",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -442,7 +442,7 @@
    "topic": "Sampling Distributions",
    "subNum": 30,
    "subtopic": "Probabilities for Sample Means",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -452,7 +452,7 @@
    "topic": "Sampling Distributions",
    "subNum": 40,
    "subtopic": "Sampling Distribution of the Proportion",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -462,7 +462,7 @@
    "topic": "Estimation: One Population",
    "subNum": 10,
    "subtopic": "Point Estimation",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -472,7 +472,7 @@
    "topic": "Estimation: One Population",
    "subNum": 40,
    "subtopic": "Interval for a Mean",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -482,7 +482,7 @@
    "topic": "Estimation: One Population",
    "subNum": 30,
    "subtopic": "Interval for a Proportion",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -492,7 +492,7 @@
    "topic": "Estimation: One Population",
    "subNum": 20,
    "subtopic": "Interval for a Variance or Standard Deviation",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -502,7 +502,7 @@
    "topic": "Estimation: One Population",
    "subNum": 50,
    "subtopic": "Sample Size",
-   "gaise": "Collect data",
+   "gaise": "Data Gathering",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -512,7 +512,7 @@
    "topic": "Hypothesis Testing: One Population and Chi-Square",
    "subNum": 10,
    "subtopic": "Hypothesis Testing Foundations",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -522,7 +522,7 @@
    "topic": "Hypothesis Testing: One Population and Chi-Square",
    "subNum": 20,
    "subtopic": "Test for a Mean",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -532,7 +532,7 @@
    "topic": "Hypothesis Testing: One Population and Chi-Square",
    "subNum": 50,
    "subtopic": "Test for a Proportion",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -542,7 +542,7 @@
    "topic": "Hypothesis Testing: One Population and Chi-Square",
    "subNum": 60,
    "subtopic": "Test for a Variance or Standard Deviation",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -552,7 +552,7 @@
    "topic": "Hypothesis Testing: One Population and Chi-Square",
    "subNum": 90,
    "subtopic": "Chi-Square Distribution",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -562,7 +562,7 @@
    "topic": "Hypothesis Testing: One Population and Chi-Square",
    "subNum": 70,
    "subtopic": "Chi-Square Goodness of Fit",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -572,7 +572,7 @@
    "topic": "Hypothesis Testing: One Population and Chi-Square",
    "subNum": 80,
    "subtopic": "Chi-Square Test for Association",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -582,7 +582,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 10,
    "subtopic": "Two-Sample Point Estimates and Standard Errors",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -592,7 +592,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 20,
    "subtopic": "Two Independent Means",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -602,7 +602,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 30,
    "subtopic": "Paired Data",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -612,7 +612,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 40,
    "subtopic": "Two Proportions",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -622,7 +622,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 50,
    "subtopic": "Two Variances",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -632,7 +632,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 60,
    "subtopic": "ANOVA Table and F-Test",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -642,7 +642,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 70,
    "subtopic": "ANOVA Assumptions",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -652,7 +652,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 80,
    "subtopic": "Multiple Comparisons",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -662,7 +662,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 90,
    "subtopic": "Two-Way ANOVA: Randomized Block",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -672,7 +672,7 @@
    "topic": "Comparing Two or More Populations",
    "subNum": 95,
    "subtopic": "Two-Way ANOVA: Factorial",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -682,7 +682,7 @@
    "topic": "Correlation and Regression",
    "subNum": 10,
    "subtopic": "Scatterplots",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -692,7 +692,7 @@
    "topic": "Correlation and Regression",
    "subNum": 20,
    "subtopic": "Correlation",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -702,7 +702,7 @@
    "topic": "Correlation and Regression",
    "subNum": 30,
    "subtopic": "Simple Linear Regression",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -712,7 +712,7 @@
    "topic": "Correlation and Regression",
    "subNum": 60,
    "subtopic": "Residuals and Model Assumptions",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -722,7 +722,7 @@
    "topic": "Correlation and Regression",
    "subNum": 40,
    "subtopic": "Regression Inference",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -732,7 +732,7 @@
    "topic": "Correlation and Regression",
    "subNum": 50,
    "subtopic": "Multiple Regression",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -742,7 +742,7 @@
    "topic": "Correlation and Regression",
    "subNum": 70,
    "subtopic": "Qualitative (Dummy) Variables",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -752,7 +752,7 @@
    "topic": "Correlation and Regression",
    "subNum": 80,
    "subtopic": "Linear Time Trend",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -762,7 +762,7 @@
    "topic": "Time Series and Forecasting",
    "subNum": 10,
    "subtopic": "Time Series Components",
-   "gaise": "Analyze data",
+   "gaise": "Data Investigation",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -772,7 +772,7 @@
    "topic": "Time Series and Forecasting",
    "subNum": 20,
    "subtopic": "Moving Averages",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -782,7 +782,7 @@
    "topic": "Time Series and Forecasting",
    "subNum": 30,
    "subtopic": "Exponential Smoothing",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -792,7 +792,7 @@
    "topic": "Time Series and Forecasting",
    "subNum": 40,
    "subtopic": "Forecast Accuracy",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -802,7 +802,7 @@
    "topic": "Time Series and Forecasting",
    "subNum": 50,
    "subtopic": "Seasonality",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -812,7 +812,7 @@
    "topic": "Nonparametric Methods",
    "subNum": 10,
    "subtopic": "Sign Test",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -822,7 +822,7 @@
    "topic": "Nonparametric Methods",
    "subNum": 20,
    "subtopic": "Wilcoxon Signed-Rank Test",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -832,7 +832,7 @@
    "topic": "Nonparametric Methods",
    "subNum": 30,
    "subtopic": "Wilcoxon Rank-Sum Test",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -842,7 +842,7 @@
    "topic": "Nonparametric Methods",
    "subNum": 40,
    "subtopic": "Rank Correlation Test",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -852,7 +852,7 @@
    "topic": "Nonparametric Methods",
    "subNum": 50,
    "subtopic": "Runs Test",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -862,7 +862,7 @@
    "topic": "Nonparametric Methods",
    "subNum": 60,
    "subtopic": "Kruskal-Wallis Test",
-   "gaise": "Interpret results",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -872,7 +872,7 @@
    "topic": "Statistical Process Control",
    "subNum": 10,
    "subtopic": "Quality and Process Concepts",
-   "gaise": "Formulate statistical questions",
+   "gaise": "Understand Research Context",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -882,7 +882,7 @@
    "topic": "Statistical Process Control",
    "subNum": 20,
    "subtopic": "Control Chart Foundations",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": null,
    "bloom": null
@@ -892,7 +892,7 @@
    "topic": "Statistical Process Control",
    "subNum": 30,
    "subtopic": "x-bar and R Charts",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Analyze"
@@ -902,7 +902,7 @@
    "topic": "Statistical Process Control",
    "subNum": 40,
    "subtopic": "p Charts",
-   "gaise": "Analyze data",
+   "gaise": "Data Analysis",
    "recommendedVerb": null,
    "questionType": "Reasoning",
    "bloom": "Analyze"

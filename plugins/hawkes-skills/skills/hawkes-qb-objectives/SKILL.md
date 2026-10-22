@@ -125,6 +125,14 @@ explain a concept = `U`; apply a procedure/compute = `A`; analyze/decide/justify
 `gaise`, plus the id scheme and cognitive-type codes. This is what you build
 *new* objectives from.
 
+**GAISE** (GAISE College Report 2025, Recommendation 1) is one of five stages of the
+investigative process: Understand Research Context, Data Gathering, Data Investigation,
+Data Analysis, Communicating Results. A new objective takes its subtopic's stage from
+`framework.json`, except an objective whose main skill is interpreting a result in context
+or judging whether a conclusion holds, which is Communicating Results. An objective that
+performs the analysis and then interprets it keeps the subtopic's stage. The four 2016
+stages (Formulate, Collect, Analyze, Interpret) are retired.
+
 ## Matching notes
 
 The matcher normalizes case, punctuation, HTML entities, and dashes; singularizes
