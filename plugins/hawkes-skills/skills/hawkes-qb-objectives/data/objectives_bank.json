@@ -1,5 +1,5 @@
 {
- "count": 860,
+ "count": 822,
  "objectives": [
   {
    "objective": "Calculate critical F-values",
@@ -62,17 +62,6 @@
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Proportions",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the critical value used to construct a confidence interval for two population standard deviations",
-   "objectiveId": "CM-10-A-06",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Two-Sample Point Estimates and Standard Errors",
    "cognitiveType": "Application",
    "gaise": "Data Analysis",
    "questionType": "Application",
@@ -277,66 +266,11 @@
    "source": "seed"
   },
   {
-   "objective": "Construct a confidence interval for two means when sigma is known",
-   "objectiveId": "CM-20-A-07",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Two Independent Means",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Construct a confidence interval for two means when the samples are dependent",
-   "objectiveId": "CM-30-A-05",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Paired Data",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Construct a confidence interval for two means when the variances are equal",
-   "objectiveId": "CM-20-A-08",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Two Independent Means",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Construct a confidence interval for two means when the variances are not equal",
-   "objectiveId": "CM-20-A-09",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Two Independent Means",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
    "objective": "Construct a confidence interval for two population proportions",
    "objectiveId": "CM-40-A-05",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Proportions",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Construct a confidence interval for two population standard deviations",
-   "objectiveId": "CM-50-A-02",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Two Variances",
    "cognitiveType": "Application",
    "gaise": "Data Analysis",
    "questionType": "Application",
@@ -414,17 +348,6 @@
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Proportions",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Construct and interpret a confidence interval for two population standard deviations",
-   "objectiveId": "CM-50-U-03",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Two Variances",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
@@ -656,17 +579,6 @@
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Paired Data",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate when comparing two population standard deviations",
-   "objectiveId": "CM-10-U-03",
-   "unit": "CM",
-   "topic": "Comparing Two or More Populations",
-   "subtopic": "Two-Sample Point Estimates and Standard Errors",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
@@ -1399,17 +1311,6 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate the area of a region under the normal curve using technology",
-   "objectiveId": "CP-10-A-01",
-   "unit": "CP",
-   "topic": "Continuous Probability Distributions",
-   "subtopic": "Normal Distribution Properties",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
    "objective": "Calculate the mean and standard deviation of a continuous uniform random variable",
    "objectiveId": "CP-60-A-02",
    "unit": "CP",
@@ -1646,17 +1547,6 @@
    "unit": "CP",
    "topic": "Continuous Probability Distributions",
    "subtopic": "Normal Probabilities and Percentiles",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
-   "objective": "Evaluate the effect of changing the mean and standard deviation on the shape of a normal distribution using properties of normal curves",
-   "objectiveId": "CP-10-R-04",
-   "unit": "CP",
-   "topic": "Continuous Probability Distributions",
-   "subtopic": "Normal Distribution Properties",
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
@@ -2466,17 +2356,6 @@
    "source": "seed"
   },
   {
-   "objective": "Determine whether a linear regression model is appropriate for modeling by evaluating the statistical significance of the correlation coefficient",
-   "objectiveId": "CR-30-R-11",
-   "unit": "CR",
-   "topic": "Correlation and Regression",
-   "subtopic": "Simple Linear Regression",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Determine whether a multiple linear regression model is statistically significant and identify the corresponding regression equation",
    "objectiveId": "CR-50-R-01",
    "unit": "CR",
@@ -3060,17 +2939,6 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate and interpret the expected value of a discrete random variable, including the effect of linear transformations",
-   "objectiveId": "DP-30-U-05",
-   "unit": "DP",
-   "topic": "Discrete Probability Distributions",
-   "subtopic": "Expected Value and Variance",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
    "objective": "Calculate key numerical measures (expected value, variance, and standard deviation) and probability statements for a discrete random variable",
    "objectiveId": "DP-30-A-01",
    "unit": "DP",
@@ -3577,17 +3445,6 @@
    "source": "seed"
   },
   {
-   "objective": "Identify the appropriate discrete probability model given real‑world scenario",
-   "objectiveId": "DP-20-U-02",
-   "unit": "DP",
-   "topic": "Discrete Probability Distributions",
-   "subtopic": "Valid Probability Distributions",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
    "objective": "Identify the population size, sample size, and number of successes for a hypergeometric setting.",
    "objectiveId": "DP-60-U-02",
    "unit": "DP",
@@ -3720,50 +3577,6 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate the critical values used to construct a confidence interval for a population standard deviation given n and c",
-   "objectiveId": "EP-20-A-12",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the critical values used to construct a confidence interval for a population standard deviation given n and α",
-   "objectiveId": "EP-20-A-10",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the critical values used to construct a confidence interval for a population variance given n and c",
-   "objectiveId": "EP-20-A-11",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the critical values used to construct a confidence interval for a population variance given n and α",
-   "objectiveId": "EP-20-A-09",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
    "objective": "Calculate the critical values used to construct a confidence interval for a population variance or standard deviation given n and c",
    "objectiveId": "EP-20-A-02",
    "unit": "EP",
@@ -3830,30 +3643,8 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate the minimum sample size required to estimate a population standard deviation",
-   "objectiveId": "EP-50-A-03",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Sample Size",
-   "cognitiveType": "Application",
-   "gaise": "Data Gathering",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
    "objective": "Calculate the minimum sample size required to estimate a population standard deviation or variance",
    "objectiveId": "EP-20-A-05",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the minimum sample size required to estimate a population variance",
-   "objectiveId": "EP-20-A-13",
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Variance or Standard Deviation",
@@ -4030,17 +3821,6 @@
   {
    "objective": "Construct a confidence interval for a population standard deviation",
    "objectiveId": "EP-20-A-04",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Construct a confidence interval for a population standard deviation given a data set",
-   "objectiveId": "EP-20-A-14",
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Variance or Standard Deviation",
@@ -4341,72 +4121,6 @@
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population standard deviation given a data set",
-   "objectiveId": "EP-10-U-09",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Point Estimation",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population standard deviation given a sample standard deviation",
-   "objectiveId": "EP-10-U-05",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Point Estimation",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population standard deviation given a sample variance",
-   "objectiveId": "EP-10-U-07",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Point Estimation",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population variance given a data set",
-   "objectiveId": "EP-10-U-08",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Point Estimation",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population variance given a sample standard deviation",
-   "objectiveId": "EP-10-U-06",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Point Estimation",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population variance given a sample variance",
-   "objectiveId": "EP-10-U-04",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Point Estimation",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
@@ -5656,17 +5370,6 @@
    "source": "seed"
   },
   {
-   "objective": "Identify when a hypothesis test for a population variance or standard deviation is appropriate to use",
-   "objectiveId": "HT-60-U-06",
-   "unit": "HT",
-   "topic": "Hypothesis Testing: One Population and Chi-Square",
-   "subtopic": "Test for a Variance or Standard Deviation",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
    "objective": "Identify when a z‑test for a population proportion is appropriate to use",
    "objectiveId": "HT-50-U-10",
    "unit": "HT",
@@ -6536,17 +6239,6 @@
    "source": "seed"
   },
   {
-   "objective": "Compare the mean and median to describe the skewness of a distribution",
-   "objectiveId": "ND-10-R-03",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Measures of Center",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Investigation",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Compare the spread of two distributions by interpreting their variability",
    "objectiveId": "ND-20-R-07",
    "unit": "ND",
@@ -6577,17 +6269,6 @@
    "cognitiveType": "Reasoning",
    "gaise": "Data Investigation",
    "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
-   "objective": "Compute the mean of a data set and interpret its value in context",
-   "objectiveId": "ND-10-U-05",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Measures of Center",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Investigation",
-   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -6917,17 +6598,6 @@
    "subtopic": "Percentiles, Quartiles, and z-Scores",
    "cognitiveType": "Understanding",
    "gaise": "Data Investigation",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Interpret the meaning of the mean of a data set in context",
-   "objectiveId": "ND-10-U-04",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Measures of Center",
-   "cognitiveType": "Understanding",
-   "gaise": "Communicating Results",
    "questionType": "Understanding",
    "source": "seed"
   },
@@ -7790,17 +7460,6 @@
    "source": "seed"
   },
   {
-   "objective": "Assess whether conditions for using the normal approximation to the binomial distribution are satisfied (CLT)",
-   "objectiveId": "SD-20-R-07",
-   "unit": "SD",
-   "topic": "Sampling Distributions",
-   "subtopic": "Central Limit Theorem and Its Conditions",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Calculate and interpret the probability of a sample mean in context",
    "objectiveId": "SD-30-A-03",
    "unit": "SD",
@@ -8026,17 +7685,6 @@
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Sampling Distribution of the Mean",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Describe the conditions under which the sampling distribution of the sample proportion is approximately normal",
-   "objectiveId": "SD-40-U-01",
-   "unit": "SD",
-   "topic": "Sampling Distributions",
-   "subtopic": "Sampling Distribution of the Proportion",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
@@ -8659,17 +8307,6 @@
    "source": "seed"
   },
   {
-   "objective": "Critique a graphical representation of data by evaluating whether the chart's axis choices faithfully convey the underlying data",
-   "objectiveId": "DS-30-R-09",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Sampling Methods and Sources of Bias",
-   "cognitiveType": "Reasoning",
-   "gaise": "Communicating Results",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Determine the appropriate sampling technique for a study and explain the distinguishing feature",
    "objectiveId": "DS-30-R-03",
    "unit": "DS",
@@ -9187,63 +8824,8 @@
    "source": "seed"
   },
   {
-   "objective": "Interpret a bar graph to answer a question about a data set",
-   "objectiveId": "DS-40-U-05",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Data Science and Big Data",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Investigation",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
    "objective": "Interpret a data dashboard to answer a question about a data set",
    "objectiveId": "DS-40-U-07",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Data Science and Big Data",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Investigation",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Interpret a data visualization to identify the largest or smallest value",
-   "objectiveId": "DS-40-U-03",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Data Science and Big Data",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Investigation",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Interpret a data visualization to identify the variables it displays",
-   "objectiveId": "DS-40-U-02",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Data Science and Big Data",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Investigation",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Interpret a pie chart to answer a question about a data set",
-   "objectiveId": "DS-40-U-06",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Data Science and Big Data",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Investigation",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Interpret a word cloud to identify the dominant theme in a data set",
-   "objectiveId": "DS-40-U-01",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Data Science and Big Data",
