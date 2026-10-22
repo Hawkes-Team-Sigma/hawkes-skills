@@ -95,7 +95,7 @@ Use `--json` for machine-readable output when chaining into the authoring step.
 
 `{UnitCode}-{SubNum}-{CognitiveType}-{seq}` — e.g. `ND-10-U-04`.
 
-- **UnitCode** — the topic unit (DS, GD, ND, CP, DP, SD, EP, HT, CH, SM, PR, CE …).
+- **UnitCode** — the topic code. One standard framework covers BEG3, DBS2 and DIS4 (agreed 2026-10-21; QB-source/standard_framework.json): DS Statistical Thinking, Data, and Study Design · GD Graphical Displays of Data · ND Numerical Descriptions of Data · PR Probability · DP Discrete Probability Distributions · CP Continuous Probability Distributions · SD Sampling Distributions · EP Estimation: One Population · HT Hypothesis Testing: One Population and Chi-Square · CM Comparing Two or More Populations (two-population intervals and tests, ANOVA) · CR Correlation and Regression · TS Time Series and Forecasting · NP Nonparametric Methods · SP Statistical Process Control. The old CE, CH and SM codes are retired.
 - **SubNum** — the subtopic number within the unit (10, 20, 30 …).
 - **CognitiveType** — `R` Reasoning · `U` Understanding · `A` Application.
 - **seq** — two-digit sequence within that unit-sub-cognitive series. The
