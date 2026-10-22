@@ -30,7 +30,19 @@ because the topic is calculus, not statistics.
 ## Output
 - A standalone `report.html` that opens the QB Proof Lab app with the question(s)
   loaded and your review pre-filled across the three role checklists, verdicts set,
-  and (optionally) the iteration quality check. The API banner is hidden.
+  and the iteration quality check filled by the calculator. The API banner is hidden.
+
+## The calculator does the math (added 2026-10-22)
+
+The reviewer used to be told the answer column is right "by construction" and to look
+only for a wrong answer typed the same as the key. It missed real errors that way.
+`scripts/calc_iter_check.py` now recomputes every iteration with SymPy: the stem's
+integral against the key, every line of the solution's working against the next, u and
+du, roots, the final line, wrong answers equal to the key or inside its tolerance, two
+equal wrong answers, undefined answers and ±1 display. `build_report.py` runs it and
+writes its results into the math rows (SME 1, 5, 6, 8, 9, 14 and QB 8) and the
+Iteration Quality Check. Claude reports its results; Claude does not re-derive them by
+eye. Needs `pip install sympy antlr4-python3-runtime==4.11` (exactly 4.11).
 
 ## Workflow
 
@@ -38,13 +50,27 @@ because the topic is calculus, not statistics.
    `outputs/scraped.json`. If uploaded, use the uploaded file directly. Do not
    reformat or "fix" it — the report app parses the raw text itself.
 
-2. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
+2. **Run the calculator first.**
+   ```bash
+   pip install sympy antlr4-python3-runtime==4.11   # once per session
+   python3 scripts/calc_iter_check.py outputs/scraped.json
+   ```
+   Every finding is a fail in the row the rubric's table names; quote it in the note
+   with its iterations. **A clean run is a floor, not a pass.** It prints how many
+   solution lines it could read ("solution sides read 196 of 364"); check the unread
+   lines, and every graph or text answer (NA, labeled points, intervals off a graph,
+   multiple-choice statements), yourself by computing them in code for every
+   iteration, never by eye on iteration 1. If it says tolerance is "not in this
+   scrape", say so in QB row 8's note and ask for a re-scrape with the current
+   collector.
+
+3. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
    platform rules, and the **calculus-specific rules** — solution step-by-step math
    consistency, u/du and chain-rule consistency, broken-graph detection, variablized-
    content rule, and the iteration math-verification rules) and `reference/data_schema.md`
    (input + output shapes and the exact per-role item counts).
 
-3. **Review each question.** For every question (0-based index), resolve iteration-1
+4. **Review each question.** For every question (0-based index), resolve iteration-1
    values and evaluate all three checklists:
    - `copy_all` — 20 items (idx 0–19) — Copy / Tutor / Pedagogy
    - `qb_all`  — 17 items (idx 0–16) — QB / Platform / Technical
@@ -53,26 +79,29 @@ because the topic is calculus, not statistics.
    add a `severity` (`urgent|critical|moderate|minor`) and prefix the note with that
    tier in brackets — see the Severity Tagging section of the rubric. Quote exact text
    for every `fail`. Mark items that genuinely need QB platform access as `na` (and SME
-   idx 14, which the app computes automatically). Do not hedge — cite a specific
+   idx 14, which the calculator fills). Do not hedge — cite a specific
    value/field/step or pass. Set each role's `verdict` and the question's top-level
-   `verdict` (worst of the three). Optionally add `iterCheckResult` for the per-iteration
-   math + difficulty check.
+   `verdict` (worst of the three). Optionally add `iterCheckResult` with a difficulty
+   rating per iteration; the build writes the status and notes.
 
-4. **Write `reviews.json`** to `outputs/reviews.json`, keyed by question index,
+5. **Write `reviews.json`** to `outputs/reviews.json`, keyed by question index,
    following `reference/data_schema.md` exactly (item counts and idx order must match
    the checklists, or the report will misalign rows).
 
-5. **Build the report:**
+6. **Build the report:**
    ```bash
    python3 scripts/build_report.py \
      --questions outputs/scraped.json \
      --reviews   outputs/reviews.json \
      --out       outputs/report.html
    ```
-   The script validates structure and warns about mismatched item counts. Fix any
-   warnings, then rebuild.
+   The script runs the calculator again and merges it (a calculator finding always
+   wins; a clean calculator row never overwrites a fail you wrote), then validates
+   structure and warns about mismatched item counts. Fix any warnings, then rebuild.
+   It stops if SymPy is missing; `--no-calculator` builds without it, and the report
+   then has no math check across iterations, so say that to the user.
 
-6. **Present** `outputs/report.html` to the user with `present_files`. Keep the
+7. **Present** `outputs/report.html` to the user with `present_files`. Keep the
    summary short — the report speaks for itself.
 
 ## Notes

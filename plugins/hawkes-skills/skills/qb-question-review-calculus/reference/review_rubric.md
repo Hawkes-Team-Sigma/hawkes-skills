@@ -6,8 +6,10 @@ techniques of integration, sequences and series, and applications. Review each s
 question against the three role checklists below and produce a `reviews.json` (schema in
 `data_schema.md`).
 
-Evaluate the question using **iteration-1 resolved values** for the checklist review.
-Cross-iteration math is handled separately by the optional Iteration Quality Check.
+Evaluate wording and platform items using **iteration-1 resolved values**. The math is
+checked in **every** iteration by the calculator (`scripts/calc_iter_check.py`), which
+`build_report.py` runs before baking. See "Iteration math verification" below for which
+rows it decides and what is still yours.
 
 ---
 
@@ -265,7 +267,9 @@ Group B — Evaluation & Answer Boxes
 
 Group C — Iteration Table (Technical Match)
 - 7  QB iteration table matches the source exactly — no blank rows — **`na`** (needs QB).
-- 8  No overlap between correct answers and Explain Error triggers.
+- 8  No overlap between correct answers and Explain Error triggers. **Filled by the
+     calculator:** a wrong answer equal to the key, a wrong answer inside the key's
+     tolerance band, or two wrong answers equal to each other, in any iteration.
 - 9  Text variables use correct tagging — **`na`** unless visibly broken.
 
 Group D — Platform Settings
@@ -312,24 +316,64 @@ Group D — Explain Errors (Conceptual Validity)
 - 13 Each EE feedback diagnosis is specific to THAT wrong answer's mistake — not a generic
      misconception that could apply equally to any wrong answer or that contradicts the
      solution text.
-- 14 No wrong answer value matches the correct answer in any iteration — **this item is
-     computed automatically by the app's Iteration Quality Check; mark it `na`** in the
-     checklist review (do not score it manually).
+- 14 No wrong answer value matches the correct answer in any iteration — **filled by the
+     calculator** (equal value, equal function, or inside the tolerance band). Mark it `na`
+     in your own items; `build_report.py` writes the result.
 
 ---
 
 ## Iteration math verification (SME role only)
 
-CRITICAL — HOW HAWKES VARIABLES WORK: the variable table is pre-computed by the author.
-Each column holds pre-calculated values. The correct-answer template (e.g.
-`\variable[var][F]`) simply points to the answer column — `var[F]` IS the correct answer
-by construction. You do NOT re-derive it. Your only jobs for the four iteration checklist
-items (idx 4–7):
+**The answer column is NOT right by construction (corrected 2026-10-22).** This section
+used to say "`var[F]` IS the correct answer by construction. You do NOT re-derive it."
+That is how the reviewer missed, on the CLC 2e scrapes: two wrong answers that are graded
+correct in some iterations (2.6.3 Bonus 1, 3.8 Bonus 3), a solution that restates the rate
+as the side length in all 50 iterations (3.8 Bonus 2), and a blank variable that breaks a
+solution line (5.5.64 Bonus 2). An author's column can be wrong, and a column can be right
+while the working shown beside it is wrong.
 
-- **Correct answer valid for ALL iterations (idx 5, and overlap for idx 12/14):** for every
-  iteration row, do any WRONG answer values equal the CA value? If yes → fail (Urgent) and
-  name the specific iteration and values. If no wrong answer equals the CA in any row →
-  pass.
+**The calculator does the math, in every iteration.** `scripts/calc_iter_check.py` resolves
+each iteration's values, reads the LaTeX with SymPy and checks:
+
+| check | what it catches | row it writes | tier |
+|---|---|---|---|
+| RECOMPUTE | the stem's integral, evaluated (definite) or the key differentiated back to the integrand (indefinite), disagrees with the key; an indefinite key with no + C | SME 1 | Urgent |
+| KEYMATCH | the key the template resolves to differs from the one QB printed | SME 1 | Urgent |
+| UNDEFINED | an answer that is division by zero, infinite, or not real | SME 5 | Urgent |
+| DISPLAY | 1x, −1x, + −, − −, ^{1}, 0x, a denominator of 1, in the stem, the key or the solution | SME 6 | Moderate |
+| CHAIN | a line of the solution's working that does not equal the line before it (bars evaluated, integrals computed) | SME 8 | Critical |
+| USUB | `u = g(x)` with a `du` that is not `g'(x) dx` | SME 8 | Critical |
+| ROOTS | `x = a or x = b` that does not solve the equation above it (unless the solution discards it as extraneous) | SME 8 | Critical |
+| RESTATE | a given quantity restated with another value or unit | SME 8 | Critical |
+| FINAL | the solution's last value is not the key (at the key's own rounding) | SME 9 | Urgent |
+| COLLIDE | a wrong answer equal to the key (as a value or as a function, + C matched) | SME 14, QB 8 | Urgent |
+| TOLERANCE | a wrong answer inside the key's tolerance band (QB tests the band before the EE answers, so it is graded correct with no feedback) | SME 14, QB 8 | Urgent |
+| DUPLICATE | two wrong answers equal to each other (the student gets one of two diagnoses) | QB 8 | Moderate |
+
+These tiers overrule the default mapping above for these rows: a wrong intermediate line is
+Critical (it misleads but the key may still be right); a wrong key, a wrong final line and
+an answer that cannot be graded are Urgent.
+
+**How the merge works.** `build_report.py` runs the calculator before baking. A calculator
+finding always overwrites your row with a fail. A clean calculator row fills your row with a
+pass, but never overwrites a fail you wrote. So run it first (step 2 of SKILL.md), read the
+findings, and write your other rows consistently with them.
+
+**What is still yours.** A clean run is a floor, not a pass:
+- **Lines it could not read.** The run prints "solution sides read 196 of 364". Check the
+  unread lines yourself, by computing them in code for every iteration, never by eye on
+  iteration 1.
+- **Graph and text answers.** Points of discontinuity, intervals read off a graph, labeled
+  points (B, D), NA, and multiple-choice statements. Check these against the graph's own
+  values (the visuals XML and the variable columns), in every iteration.
+- **Whether each EE matches its number (SME 11, 13).** The calculator does not rebuild a
+  wrong answer from the mistake its EE names. Spot-check by computing the named mistake.
+- **Tolerance on an older scrape.** A scrape without the step's Tolerance setting cannot be
+  checked for it; the report says so. Re-scrape with the current collector.
+- **Rows 4 and 7** (range of values, sign errors from negatives), as below.
+
+Rules for the rows you still judge by reading:
+
 - **No undefined expression (idx 5):** only check the VARIABLE VALUES for undefined math —
   not the question's symbolic expressions. A variable value causes an undefined expression
   ONLY IF it is literally substituted into a denominator making it 0, or a log/sqrt making
@@ -349,20 +393,21 @@ that causes the problem, you MUST mark the item pass. No hedging.
 
 ---
 
-## Optional Iteration Quality Check (`iterCheckResult`)
+## Iteration Quality Check (`iterCheckResult`)
 
-If you run the per-iteration check, for EACH iteration return a `status` (pass/fail/flag),
-a `difficulty` (Low/Medium/High), and a one-sentence `difficultyReason`:
+`build_report.py` writes this card from the calculator: one row per iteration, `fail` for
+any math finding, `flag` for a display issue or two equal wrong answers, with the summary
+saying how much of the working it could read and what it could not check.
 
-- **Status:** pass unless a SPECIFIC provable math error (cite column + value). A wrong-
-  answer/CA collision or a math error here is an **Urgent** finding.
+Your part is optional: **difficulty**. If you add an `iterCheckResult` with a `difficulty`
+(Low/Medium/High) and a one-sentence `difficultyReason` per iteration, and a
+`difficultySummary`, the build keeps them and replaces only the status and notes.
+
 - **Difficulty (calculus scale):** **Low** = whole numbers, clean arithmetic; **Medium** =
   fractions in intermediate steps; **High** = complex fractions throughout, multi-technique.
   Same structure ⇒ same rating.
-- **Math accuracy:** verify the CA values are correct given the variable values.
 
-See `data_schema.md` for the exact `iterCheckResult` shape. Omit it entirely if you skip
-the check — the app handles its absence.
+See `data_schema.md` for the exact `iterCheckResult` shape.
 
 ---
 

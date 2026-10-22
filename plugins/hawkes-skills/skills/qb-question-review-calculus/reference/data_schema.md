@@ -83,14 +83,22 @@ question you reviewed.
   `severity`.
 - `note`: required for `fail` (tier prefix + quote exact text + the fix), brief/empty for
   pass/na.
-- **SME idx 14** ("No wrong answer matches the correct answer in any iteration") is
-  computed automatically by the app — always mark it `na` in `items`.
+- **Calculator rows.** SME idx 1, 5, 6, 8, 9, 14 and QB idx 8 are written by the
+  calculator when `build_report.py` runs (see "Iteration math verification" in
+  `review_rubric.md`). Write your own judgement in them as usual: a calculator finding
+  replaces your row with a fail; a clean calculator row replaces a pass or `na` with a
+  pass, and never replaces your fail. Always mark **SME idx 14** `na`; the build fills it.
 - Optional `flagged_iterations`: array of 1-based iteration numbers, only for
   iteration-specific fails. Omit otherwise.
 - `verdict` per role: fail if any item fails; flag if uncertain; else pass.
 - The top-level question `verdict` = worst of the three role verdicts.
 
-### iterCheckResult (optional — include only if you do the iteration quality check)
+### iterCheckResult (written by the build; you may add difficulty)
+
+`build_report.py` writes `overallVerdict`, `summary`, each row's `status` and `note`,
+`issues` and `mathPlausibilityIssues` from the calculator. If you include an
+`iterCheckResult`, only `difficulty`, `difficultyReason`, `difficultySummary` and
+`plausibilityIssues` are kept. The shape:
 ```json
 {
   "overallVerdict": "pass",
@@ -111,5 +119,4 @@ Same structure across iterations ⇒ same rating.
 
 Provide exactly one `iterResults` entry per iteration. `status` ∈ `pass|fail|flag`;
 pass notes must be `""`; fail notes are one sentence citing the specific column+value.
-If you skip the iteration check, omit `iterCheckResult` entirely — the app handles its
-absence.
+If you are not rating difficulty, omit `iterCheckResult`; the build creates it.
