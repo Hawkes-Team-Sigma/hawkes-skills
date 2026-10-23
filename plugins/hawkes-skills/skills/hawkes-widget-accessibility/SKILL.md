@@ -318,9 +318,8 @@ so the heading names the part: `<span class="sr-only">Part a: </span>p = 0.5`. T
 heading takes a visible `:focus` ring (the rule under **Focus must land** stands;
 only the panel loses its ring, because the panel is no longer focused). Back to a
 cover page focuses the cover's heading the same way.
-*(Round 4: in an Explore widget, when the PART changes, by Next part, Back to
-the part before or a tab, focus goes to the newly selected tab instead; see rule
-50. The cover, Start, Reset part and a CYU's Next part still focus a heading.)*
+*(Round 4 sent focus to the newly selected tab on a part change; round 5,
+rule 62, sends it back into the part's content. The cover, Start, Reset part and a CYU's Next part still focus a heading.)*
 
 The heading ADDS to its tab; it never repeats it (round 2, issue 41). A tab
 "a. p = 0.5" over a heading "p = 0.5" was read twice. Write the heading as the
@@ -830,7 +829,8 @@ visible ones were decided by Hala on 2026-10-13. Where a rule here replaces part
 of an older rule, both say so. Build every widget this way.
 
 **50. In an Explore widget, when the PART changes, focus goes to the newly
-selected tab.** Next part, Back to the part before, and choosing a tab (click or
+selected tab.** *(Replaced by rule 62, round 5: focus now goes into the part's
+content. The notes below on rebuilt tabs still apply.)* Next part, Back to the part before, and choosing a tab (click or
 Enter) all move focus to the new tab, so NVDA says "Part b, Move p, tab, selected, 2 of 4" and the
 student knows the part changed. Down Arrow then reads the heading, the set-up and
 the first control; Tab goes to the first control.
@@ -1001,3 +1001,16 @@ p Shape a Binomial Distribution. Activity type: Discover." (Look in
   carries `autocomplete="off"`, or the screen reader adds "has auto complete".
   "Spin button" and "editable" are how a number box is announced and stay
   (rule 39 keeps `type="number"` for its arrow steps).
+
+**62. When the PART changes, focus goes into the part's content** (replaces
+rule 50). The round 5 sheet: "the active panel content is not read after
+selecting a part". Next part, Back to the part before, and choosing a tab
+(click or Enter) all move focus into the part:
+- to its heading when the part has one that names it (Explore 1.3, 6.5
+  Simulating a Binomial; rule 11), and nothing is announced;
+- otherwise to the What you found box when the part is finished, or else to the
+  current step, and the status message then says only the part's name, once:
+  "Part b, Change σ." The shared `hwEnterPart(tab)` helper at the end of the
+  widget does this (Explore 2.3 to 8.5).
+- Never focus the whole panel (rule 11). Arrow keys on the tab row still only
+  move between tabs.
