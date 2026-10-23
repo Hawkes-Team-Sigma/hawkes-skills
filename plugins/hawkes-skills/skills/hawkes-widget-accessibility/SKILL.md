@@ -1014,6 +1014,10 @@ selecting a part". Next part, Back to the part before, and choosing a tab
   widget does this (Explore 2.3 to 8.5).
 - Never focus the whole panel (rule 11). Arrow keys on the tab row still only
   move between tabs.
+- **CYUs too:** choosing a part's tab (click, Enter or Space) moves focus to
+  the part's question, or its heading where it has one, exactly where Next
+  part sends it (the shared `cyuEnterPart()` helper). Nothing is announced
+  (rule 31 stands). Replaces "the tab keeps focus" in rules 9 and 31.
 
 **63. An earlier part's answer is read with the next part's question.** A
 "From Part a: ..." line goes INSIDE the question element, as
