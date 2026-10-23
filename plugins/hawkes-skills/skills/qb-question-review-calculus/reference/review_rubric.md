@@ -257,7 +257,8 @@ Group A — Expression Builder & Formatting
      into prose. `note`, not a hard fail; technology-block content exempt.
 - 1  Fractions use proper EB fraction formatting (not horizontal fractions or manual
      formatting).
-- 2  Exponents are properly grouped and never empty.
+- 2  Exponents are properly grouped and never empty. **The calculator also fails a
+     function whose braces take in the next term** (MARKUP).
 - 3  Numbers with 5+ digits include commas entered as {,}.
 
 Group B — Evaluation & Answer Boxes
@@ -348,7 +349,8 @@ each iteration's values, reads the LaTeX with SymPy and checks:
 | FINAL | the solution's last value is not the key (at the key's own rounding) | SME 9 | Urgent |
 | COLLIDE | a wrong answer equal to the key (as a value or as a function, + C matched) | SME 14, QB 8 | Urgent |
 | TOLERANCE | a wrong answer inside the key's tolerance band (QB tests the band before the EE answers, so it is graded correct with no feedback) | SME 14, QB 8 | Urgent |
-| DUPLICATE | two wrong answers equal to each other (the student gets one of two diagnoses) | QB 8 | Moderate |
+| DUPLICATE | two wrong answers equal to each other with DIFFERENT explain errors (the student gets one of two diagnoses). The same mistake written two ways with the same EE is a deliberate form variant and is not flagged | QB 8 | Moderate |
+| MARKUP | a function's braces that also take in the next term, `\cos{(2x)+\cos^{2}(2x)}`: it renders right, but the MathML (and a screen reader) reads one argument | QB 2 | Minor |
 
 These tiers overrule the default mapping above for these rows: a wrong intermediate line is
 Critical (it misleads but the key may still be right); a wrong key, a wrong final line and
@@ -368,6 +370,9 @@ findings, and write your other rows consistently with them.
   values (the visuals XML and the variable columns), in every iteration.
 - **Whether each EE matches its number (SME 11, 13).** The calculator does not rebuild a
   wrong answer from the mistake its EE names. Spot-check by computing the named mistake.
+- **Blank cells.** A blank variable cell shows nothing, as in QB: it is how an author hides
+  a coefficient of 1. The calculator and the report both read it that way; do not flag a
+  blank cell on its own.
 - **Tolerance on an older scrape.** A scrape without the step's Tolerance setting cannot be
   checked for it; the report says so. Re-scrape with the current collector.
 - **Rows 4 and 7** (range of values, sign errors from negatives), as below.

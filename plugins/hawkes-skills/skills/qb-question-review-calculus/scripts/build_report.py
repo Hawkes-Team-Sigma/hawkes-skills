@@ -49,12 +49,13 @@ CALC_ROWS = {
     ("sme_all", 9):  (("FINAL",), ("final",), {"FINAL": "urgent"}),
     ("sme_all", 14): (("COLLIDE", "TOLERANCE"), ("collide",),
                       {"COLLIDE": "urgent", "TOLERANCE": "urgent"}),
+    ("qb_all", 2):   (("MARKUP",), ("markup",), {"MARKUP": "minor"}),
     ("qb_all", 8):   (("COLLIDE", "TOLERANCE", "DUPLICATE"), ("collide",),
                       {"COLLIDE": "urgent", "TOLERANCE": "urgent", "DUPLICATE": "moderate"}),
 }
 SEV_RANK = {"urgent": 0, "critical": 1, "moderate": 2, "minor": 3}
 # Iteration status per finding type: these two do not make an iteration wrong.
-SOFT = {"DISPLAY", "DUPLICATE"}
+SOFT = {"DISPLAY", "DUPLICATE", "MARKUP"}
 
 
 def warn(msg):
@@ -96,7 +97,7 @@ def apply_calculator(questions, reviews):
     for qi, q in enumerate(questions):
         rv = reviews.setdefault(str(qi), {"verdict": "pass", "aiResults": {}})
         findings, cov = cic.check_question(q)
-        n_it = len(q.get("iterations") or [])
+        n_it = len(cic.build_iterations(q))
         ran = set()
         for k, v in cov.items():
             if isinstance(v, list):

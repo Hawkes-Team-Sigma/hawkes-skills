@@ -7,15 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#f5f4f0;--surface:#fff;--surface2:#f0efe9;--border:#e2e0d8;--border2:#cccab8;
-  --text:#1a1917;--text2:#6b6960;--text3:#9c9a8e;
-  --accent:#2d5be3;--accent-bg:#eef1fd;
-  --pass:#1a6b3c;--pass-bg:#e8f5ee;--pass-border:#a7d4b8;
+  /* Quiet palette (2026-10-22): neutral surfaces, one blue accent, status colour only
+     on icons, left rules and verdict chips. Math renders as the student sees it. */
+  --bg:#f6f7f9;--surface:#fff;--surface2:#f8f9fb;--border:#e5e7eb;--border2:#d1d5db;
+  --text:#111827;--text2:#4b5563;--text3:#9ca3af;
+  --accent:#1d4ed8;--accent-bg:#eff4ff;
+  --pass:#15803d;--pass-bg:#f0fdf4;--pass-border:#bbf7d0;
   --fail:#b91c1c;--fail-bg:#fef2f2;
-  --flag:#92400e;--flag-bg:#fffbeb;
-  --expr:#7c3aed;--expr-bg:#f5f3ff;
-  --graph:#0369a1;--graph-bg:#e0f2fe;
-  --varcolor:#065f46;--var-bg:#d1fae5;
+  --flag:#a16207;--flag-bg:#fefce8;
+  --expr:#4b5563;--expr-bg:#f3f4f6;
+  --graph:#4b5563;--graph-bg:#f3f4f6;
+  --varcolor:#111827;--var-bg:transparent;
   --mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -29,17 +31,16 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
 
 /* ── TOOLBAR ── */
 .toolbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;height:52px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
-.toolbar-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);}
+.toolbar-title{font-size:14px;font-weight:600;letter-spacing:0;color:var(--text);}
 .tdiv{width:1px;height:20px;background:var(--border);}
-.btn{padding:6px 14px;font-size:12px;font-weight:500;border:1px solid var(--border2);border-radius:4px;background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--sans);white-space:nowrap;transition:background .1s;}
+.btn{padding:6px 14px;font-size:12px;font-weight:500;border:1px solid var(--border2);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--sans);white-space:nowrap;transition:background .1s;}
 .btn:hover{background:var(--surface2);}
 .btn:disabled{opacity:.4;cursor:default;}
 .btn-primary{background:var(--text);color:var(--surface);border-color:var(--text);}
 .btn-primary:hover{background:#333;}
 .btn-ai{background:var(--accent-bg);color:var(--accent);border-color:#b8c5f8;}
 .btn-ai:hover{background:#dde4fb;}
-.btn-green{background:#f0fdf4;color:#14532d;border-color:#a7d4b8;}
-.btn-green:hover{background:#dcfce7;}
+.btn-green{}
 select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var(--border2);border-radius:4px;background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--sans);}
 .tsp{flex:1;}
 .tprog{font-size:11px;color:var(--text2);font-family:var(--mono);}
@@ -58,11 +59,11 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .qlist{flex:1;overflow-y:auto;padding:6px;}
 .qi{padding:8px 10px;border-radius:4px;cursor:pointer;display:flex;align-items:flex-start;gap:8px;margin-bottom:2px;border:1px solid transparent;}
 .qi:hover{background:var(--surface2);}
-.qi.active{background:var(--accent-bg);border-color:#b8c5f8;}
+.qi.active{background:var(--accent-bg);border-color:#c7d7fe;}
 .qib{flex:1;min-width:0;}
 .qin{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .qis{font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px;}
-.badge{font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;white-space:nowrap;font-family:var(--mono);flex-shrink:0;margin-top:1px;}
+.badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;font-family:var(--sans);flex-shrink:0;margin-top:1px;}
 .bnew{background:var(--surface2);color:var(--text3);border:1px solid var(--border);}
 .bpass{background:var(--pass-bg);color:var(--pass);}
 .bfail{background:var(--fail-bg);color:var(--fail);}
@@ -71,10 +72,10 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 
 /* ── CONTENT ── */
 .content{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px;}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 16px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;box-shadow:0 1px 2px rgba(17,24,39,.04);}
 .ch{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .chr{margin-left:auto;display:flex;align-items:center;gap:6px;}
-.chip{font-size:11px;padding:2px 8px;border-radius:3px;background:var(--surface2);border:1px solid var(--border);color:var(--text2);font-family:var(--mono);}
+.chip{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--text2);font-family:var(--sans);font-weight:500;letter-spacing:0;text-transform:none;}
 
 /* ── META ROW ── */
 .mrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
@@ -86,19 +87,19 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .nc{font-size:11px;color:var(--text2);font-family:var(--mono);padding:0 4px;}
 
 /* ── ITERATION SWITCHER ── */
-.iter-switcher{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--var-bg);border:1px solid var(--pass-border);border-radius:5px;margin-bottom:10px;}
-.iter-switcher label{font-size:11px;font-weight:600;color:var(--varcolor);white-space:nowrap;}
-.iter-switcher select{padding:4px 8px;font-size:12px;font-family:var(--mono);border:1px solid var(--pass-border);border-radius:4px;background:#fff;color:var(--text);cursor:pointer;}
-.iter-val-pills{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;}
-.iter-val-pill{font-size:10px;font-family:var(--mono);padding:2px 7px;background:#fff;border:1px solid var(--pass-border);border-radius:3px;color:var(--varcolor);}
+.iter-switcher{display:flex;align-items:center;gap:10px;padding:8px 0 12px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.iter-switcher label{font-size:12px;font-weight:500;color:var(--text2);white-space:nowrap;}
+.iter-switcher select{padding:4px 8px;font-size:12px;font-family:var(--sans);border:1px solid var(--border2);border-radius:6px;background:#fff;color:var(--text);cursor:pointer;}
+.iter-val-pills{display:flex;flex-wrap:wrap;gap:4px 12px;margin-left:auto;}
+.iter-val-pill{font-size:11px;font-family:var(--mono);color:var(--text3);}
 
 /* ── PLACEHOLDER BADGES ── */
-.expr-badge{display:inline-block;font-size:10px;font-weight:700;font-family:var(--mono);padding:1px 6px;border-radius:3px;background:var(--expr-bg);color:var(--expr);border:1px solid #c4b5fd;letter-spacing:.04em;vertical-align:middle;margin:0 1px;}
-.graph-badge{display:inline-block;font-size:10px;font-weight:700;font-family:var(--mono);padding:1px 6px;border-radius:3px;background:var(--graph-bg);color:var(--graph);border:1px solid #7dd3fc;letter-spacing:.04em;vertical-align:middle;margin:0 1px;}
-.var-resolved{display:inline-block;font-family:var(--mono);color:var(--varcolor);background:var(--var-bg);padding:1px 4px;border-radius:3px;border:1px solid var(--pass-border);vertical-align:middle;}
+.expr-badge{display:inline-block;font-size:10px;font-weight:600;font-family:var(--mono);padding:0 5px;border-radius:4px;background:var(--expr-bg);color:var(--expr);border:1px dashed var(--border2);vertical-align:middle;margin:0 1px;}
+.graph-badge{display:inline-block;font-size:10px;font-weight:600;font-family:var(--mono);padding:0 5px;border-radius:4px;background:var(--graph-bg);color:var(--graph);border:1px dashed var(--border2);vertical-align:middle;margin:0 1px;}
+.var-resolved{display:inline;font-family:inherit;color:inherit;background:none;padding:0;border:0;}
 
 /* ── QUESTION CONTENT ── */
-.qstmt{font-size:14px;line-height:1.9;color:var(--text);}
+.qstmt{font-size:15px;line-height:1.85;color:var(--text);}
 .qstmt var,.qstmt i{font-style:italic;}
 .qstmt ol,.qstmt ul{margin:8px 0 8px 24px;}
 .qstmt li{margin:4px 0;}
@@ -106,18 +107,35 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .qstmt div[style*="text-align:center"]{text-align:center;margin:8px 0;}
 
 /* ── ANSWERS ── */
-.alist{display:flex;flex-direction:column;gap:5px;margin-top:10px;}
-.aitem{padding:7px 11px;border-radius:4px;font-size:13px;border:1px solid var(--border);color:var(--text2);display:flex;align-items:flex-start;gap:8px;}
-.acorrect{background:var(--pass-bg);border-color:var(--pass-border);color:var(--pass);}
-.awrong-ee{background:#fff7f7;border-color:#f5caca;}
-.amark{font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;font-family:var(--mono);}
+.alist{display:flex;flex-direction:column;gap:6px;margin-top:14px;}
+.aitem{padding:9px 12px;border-radius:8px;font-size:14px;border:1px solid var(--border);color:var(--text);display:flex;align-items:flex-start;gap:10px;background:var(--surface);}
+.acorrect{border-color:var(--pass-border);box-shadow:inset 3px 0 0 var(--pass);}
+.awrong-ee{}
+.amark{font-size:13px;font-weight:700;flex-shrink:0;margin-top:1px;color:var(--text3);width:14px;text-align:center;}
+.acorrect .amark{color:var(--pass);}
+.alabel{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-right:8px;}
+.acorrect .alabel{color:var(--pass);}
+.ee-tag{font-size:11px;color:var(--text3);margin-left:8px;}
+.ee-tag-missing{font-size:11px;color:var(--flag);margin-left:8px;font-weight:500;}
+.ee-toggle{font-size:12px;color:var(--accent);cursor:pointer;margin-top:4px;display:inline-block;}
+.ee-toggle:hover{text-decoration:underline;}
+.ee-panel{font-size:13px;margin-top:6px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text2);}
+.scoring-note{font-size:12px;color:var(--text3);margin:14px 0 0;}
+.scoring-note strong{color:var(--text2);font-weight:600;}
+.scoring-warn{color:var(--flag);font-weight:600;}
+.soft-note{font-size:12px;color:var(--text2);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-bottom:10px;line-height:1.6;}
+.tlabel{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.tstatus-ok{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--pass);}
+.tstatus-bad{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fail);}
+.tblock{padding:2px 0 2px 14px;border-left:2px solid var(--border);margin-bottom:14px;}
+.tblock.thead{border-left-color:var(--border2);}
 
 /* ── TABS ── */
-.tabs{display:flex;gap:2px;margin-bottom:10px;border-bottom:1px solid var(--border);}
-.tab{padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);border-radius:4px 4px 0 0;border:1px solid transparent;border-bottom:none;margin-bottom:-1px;}
-.tab:hover{color:var(--text);background:var(--surface2);}
-.tab.active{color:var(--text);background:var(--surface);border-color:var(--border);font-weight:600;}
-.sbody{font-size:13px;line-height:1.75;color:var(--text2);max-height:300px;overflow-y:auto;}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border);}
+.tab{padding:8px 12px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
+.sbody{font-size:14px;line-height:1.8;color:var(--text);}
 .sbody var,.sbody i{font-style:italic;}
 .sbody ol,.sbody ul{margin:8px 0 8px 24px;}
 .sbody li{margin:4px 0;}
@@ -129,23 +147,26 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .ee-missing{font-size:12px;color:var(--fail);padding:5px 8px;background:var(--fail-bg);border-radius:3px;border-left:3px solid var(--fail);margin-bottom:6px;}
 
 /* ── SBS ── */
-.sbs-step{padding:10px 12px;border-radius:5px;border-left:3px solid var(--pass-border);background:var(--surface2);margin-bottom:10px;}
-.sbs-step-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pass);margin-bottom:5px;font-family:var(--mono);}
-.sbs-instr{font-size:13px;line-height:1.8;color:var(--text2);}
+.sbs-step{padding:14px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);margin-bottom:10px;}
+.sbs-step-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.sbs-instr{font-size:14px;line-height:1.8;color:var(--text);}
+.sbs-sub{margin-top:10px;padding:2px 0 2px 12px;border-left:2px solid var(--border);font-size:13px;color:var(--text2);}
+.sbs-sub-label{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:2px;}
 .sbs-instr var,.sbs-instr i{font-style:italic;}
 .sbs-instr ol,.sbs-instr ul{margin:8px 0 8px 24px;}
-.sbs-answer{margin-top:8px;padding:7px 10px;background:var(--pass-bg);border-radius:4px;border-left:3px solid var(--pass-border);}
-.sbs-answer-label{font-size:9px;font-weight:700;text-transform:uppercase;color:var(--pass);margin-bottom:3px;font-family:var(--mono);}
-.sbs-answer-val{font-size:13px;font-family:var(--mono);line-height:1.7;}
+.sbs-answer{margin-top:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--pass-border);border-radius:6px;box-shadow:inset 3px 0 0 var(--pass);}
+.sbs-answer-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pass);margin-bottom:2px;}
+.sbs-answer-val{font-size:14px;line-height:1.7;}
 
 /* ── ITERATION TABLE ── */
 .iter-table-wrap{overflow-x:auto;margin-top:6px;}
 .iter-table{width:100%;border-collapse:collapse;font-size:11px;font-family:var(--mono);}
-.iter-table th{background:var(--surface2);padding:5px 8px;border:1px solid var(--border);text-align:left;font-weight:600;color:var(--text2);letter-spacing:.05em;white-space:nowrap;}
-.iter-table td{padding:5px 8px;border:1px solid var(--border);color:var(--text);vertical-align:top;}
-.iter-table tr:hover td{background:var(--accent-bg);}
-.iter-table tr.current-iter td{background:var(--var-bg);}
-.iter-ca{font-weight:600;color:var(--pass);}
+.iter-table th{background:var(--surface);position:sticky;top:0;padding:6px 10px;border-bottom:1px solid var(--border2);text-align:left;font-weight:600;color:var(--text3);white-space:nowrap;font-family:var(--sans);font-size:11px;}
+.iter-table td{padding:6px 10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle;}
+.iter-table tr:hover td{background:var(--surface2);}
+.iter-table tr.current-iter td{background:var(--accent-bg);}
+.iter-ca{font-weight:500;color:var(--text);}
+.iter-table-wrap{max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:8px;}
 
 /* ── VERDICT ── */
 .vrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
@@ -169,7 +190,7 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .ipass{color:var(--pass);} .ifail{color:var(--fail);} .ina,.ipend{color:var(--text3);}
 .cbody{flex:1;}
 .ctext{font-size:13px;line-height:1.5;}
-.cnote{font-size:11px;margin-top:3px;padding:4px 8px;border-radius:3px;line-height:1.5;font-family:var(--mono);}
+.cnote{font-size:12px;margin-top:4px;padding:6px 10px;border-radius:6px;line-height:1.55;font-family:var(--sans);}
 .cnfail{background:var(--fail-bg);color:var(--fail);border-left:3px solid var(--fail);}
 .cnna{color:var(--text3);}
 
@@ -203,7 +224,7 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .notes-area:focus,.edit-area:focus{outline:none;border-color:var(--accent);}
 
 /* ── VISUALS / GRAPH ── */
-.visual-card{padding:10px 12px;background:#f0f9ff;border:1px solid #7dd3fc;border-radius:5px;margin-top:8px;}
+.visual-card{padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-top:10px;}
 .visual-label{font-size:9px;font-weight:700;text-transform:uppercase;color:var(--graph);margin-bottom:5px;font-family:var(--mono);}
 .visual-aria{font-size:12px;color:var(--text2);margin-bottom:4px;}
 .visual-xml{font-size:10px;font-family:var(--mono);color:var(--text3);background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:5px 8px;max-height:80px;overflow:auto;white-space:pre-wrap;}
@@ -215,7 +236,7 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 
 
 /* ── EXPRESSIONS EDITOR ── */
-.expr-editor{background:#faf5ff;border:1px solid #c4b5fd;border-radius:6px;padding:12px 14px;margin-bottom:10px;}
+.expr-editor{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;}
 .expr-editor-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--expr);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
 .expr-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
 .expr-row-label{font-size:11px;font-weight:600;font-family:var(--mono);color:var(--expr);background:var(--expr-bg);border:1px solid #c4b5fd;border-radius:3px;padding:2px 7px;white-space:nowrap;flex-shrink:0;min-width:70px;text-align:center;}
@@ -225,10 +246,8 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .expr-hint{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5;}
 
 /* ── FINDINGS ── */
-.btn-log{background:#fdf4ff;color:#7c3aed;border-color:#d8b4fe;font-size:11px;padding:3px 9px;}
-.btn-log:hover{background:#f5e8ff;}
-.btn-findings{background:#f0fdf4;color:#14532d;border-color:#a7d4b8;font-size:12px;padding:6px 12px;}
-.btn-findings:hover{background:#dcfce7;}
+.btn-log{font-size:11px;padding:3px 9px;}
+.btn-findings{font-size:12px;padding:6px 12px;}
 .reviewer-input{padding:5px 9px;font-size:12px;font-family:var(--sans);border:1px solid var(--border2);border-radius:4px;background:var(--surface);color:var(--text);width:160px;}
 .reviewer-input:focus{outline:none;border-color:var(--accent);}
 /* Modal overlay */
@@ -282,9 +301,9 @@ select.tsel{padding:6px 10px;font-size:12px;font-weight:500;border:1px solid var
 .batch-row-remove:hover{background:#fee2e2;}
 .batch-modal-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
 .batch-count{font-size:12px;color:var(--text2);}
-.btn-log-confirmed{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd;font-size:11px;padding:3px 9px;}
-.btn-log-confirmed:hover{background:#ddd6fe;}
+.btn-log-confirmed{background:var(--accent-bg);color:var(--accent);border-color:#c7d7fe;font-size:11px;padding:3px 9px;}
 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 /* MathJax inline display fix */
 mjx-container{display:inline !important;vertical-align:middle;} mjx-container svg{vertical-align:middle;display:inline-block;}
 </style>
@@ -643,7 +662,7 @@ function resolveText(rawHtml, iterValues, exprMap) {
       return `<span class="expr-badge">${esc(m)}</span>`;
     }
     if (val === '') {
-      return `<span style="display:inline-block;font-size:10px;font-family:monospace;color:var(--text3);background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:1px 5px;vertical-align:middle">—</span>`;
+      return '';
     }
     // Strip HTML/entities before rendering
     const valClean = stripMathML(val);
@@ -680,7 +699,7 @@ function resolveText(rawHtml, iterValues, exprMap) {
         }
         if (val === undefined || val === null) val = iterValues && iterValues[`var[${letter}]`];
         // Empty string = intentionally unused column; use 0 as neutral LaTeX value
-        if (val === '') return '0';
+        if (val === '') return '';
         return (val !== undefined && val !== null) ? val : m2;
       });
       // Convert legacy \eqalign{...} to aligned environment for MathJax 3
@@ -734,7 +753,7 @@ function resolveText(rawHtml, iterValues, exprMap) {
     }
     if (val === undefined || val === null) val = iterValues && iterValues[`var[${letter}]`];
     if (val === undefined || val === null) return `<span class="expr-badge">${esc(m)}</span>`;
-    if (val === '') return `<span style="display:inline-block;font-size:10px;font-family:monospace;color:var(--text3);background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:1px 5px;vertical-align:middle">—</span>`;
+    if (val === '') return '';
     // If value is SVG, render it directly
     if (val && /<svg[\s>]/i.test(val)) {
       const svgMatch = val.match(/<svg[\s\S]*?<\/svg>/i);
@@ -1033,7 +1052,7 @@ function resolveTextPlain(raw, iterValues, exprMap) {
             }
           }
           if (val === undefined || val === null) val = iterValues && iterValues[`var[${letter}]`];
-          if (val === '') return '0';
+          if (val === '') return '';
           return (val !== undefined && val !== null) ? val : m2;
         });
       }
@@ -1264,10 +1283,10 @@ function renderContent(){
     // Show key variable values for current iteration
     const iv = iters[Math.min(curIter, nIters-1)].iterationValues || {};
     const pills = Object.entries(iv).slice(0,6).map(([k,v]) =>
-      `<span class="iter-val-pill">${esc(k)}=\\(${v}\\)</span>`
+      `<span class="iter-val-pill">${esc(k)} = \\(${v}\\)</span>`
     ).join('');
     const emptyVars = Object.entries(iv).filter(([k,v]) => v === '' || v === null).map(([k]) => k);
-    const emptyNote = emptyVars.length ? `<span style="font-size:10px;color:var(--flag);margin-left:6px">⚠ ${emptyVars.join(', ')} unused this iteration</span>` : '';
+    const emptyNote = emptyVars.length ? `<span style="font-size:11px;color:var(--flag);margin-left:6px">${emptyVars.join(', ')} blank in this iteration</span>` : '';
     return `<div class="iter-switcher">
       <label>Iteration:</label>
       <select onchange="setIter(Number(this.value))">${iterOpts}</select>
@@ -1283,11 +1302,7 @@ function renderContent(){
   const exprEditor = exprIndices.length > 0 ? (() => {
     if (hasJsonExprs) {
       // Expressions already in JSON — just show info
-      return `<div class="expr-editor">
-        <div class="expr-editor-title">✓ Expressions (${exprIndices.length} used — loaded from JSON)
-          <span style="font-weight:400;color:var(--text3);font-size:10px">These were captured by the scraper and are rendered inline.</span>
-        </div>
-      </div>`;
+      return '';
     }
     // Manual entry mode
     const rows = exprIndices.map(idx => {
@@ -1331,32 +1346,26 @@ function renderContent(){
     answers.every(a => /^@Expression\[\d+\]\s*[,;]?\s*$/.test((a.text || a._template || '').trim()));
 
   const frBanner = isFR && correctCount > 0 ? (isMultiBoxLabelOnly
-    ? `<div style="margin-bottom:10px;padding:9px 12px;background:#f0f7ff;border:1px solid #bcd4f8;border-radius:5px;font-size:12px;line-height:1.7;color:#1a3a6b">
-        <strong>Multi-field Free Response:</strong> This question has <strong>multiple answer boxes per row</strong>.
-        Each answer row below shows all fields reconstructed from the expression map.
-        <span style="color:var(--flag);font-weight:600">⚠ Scraper captured label templates only — verify field values against iteration variables.</span>
-      </div>`
-    : `<div style="margin-bottom:10px;padding:9px 12px;background:#f0f7ff;border:1px solid #bcd4f8;border-radius:5px;font-size:12px;line-height:1.7;color:#1a3a6b">
-        <strong>Free Response scoring:</strong> Matching any <strong style="color:var(--pass)">${correctCount} accepted answer${correctCount!==1?'s':''}</strong> → 100%.
-        ${wrongWithEE ? ` Matching <strong style="color:var(--fail)">${wrongWithEE} known error${wrongWithEE!==1?'s':''}</strong> → 0% + specific EE.` : ''}
-        ${wrongWithoutEE ? ` <strong style="color:var(--flag)">${wrongWithoutEE} wrong answer${wrongWithoutEE!==1?'s':''} missing EE!</strong>` : ''}
-        Other → general EE below.
-      </div>`) : '';
+    ? `<div class="scoring-note"><strong>Several answer boxes per row.</strong> The fields are rebuilt from the expressions; <span class="scoring-warn">check their values against the iteration.</span></div>`
+    : `<div class="scoring-note"><strong>${correctCount} accepted answer${correctCount!==1?'s':''}</strong> · ${wrongWithEE} wrong answer${wrongWithEE!==1?'s':''} with an explain error${wrongWithoutEE ? ` · <span class="scoring-warn">${wrongWithoutEE} without one</span>` : ''} · anything else gets the general explain error</div>`) : '';
 
   const checkboxBanner = isCheckboxMC
-    ? `<div style="margin-bottom:10px;padding:9px 12px;background:#fffbeb;border:1px solid #fcd34d;border-radius:5px;font-size:12px;line-height:1.7;color:#78350f">
-        <strong>Checkbox MC:</strong> This question has <strong>${correctCount} correct answers</strong> — students select all that apply.
-        Per-answer EEs are <strong>not required</strong> for checkbox MC: specific EEs only fire on single-choice submissions, so the General EE covers all multi-selection cases.
-      </div>`
+    ? `<div class="scoring-note"><strong>Select all that apply · ${correctCount} correct.</strong> Per-answer explain errors are not required; the general explain error covers every selection.</div>`
     : '';
 
-  const ahtml = (frBanner || checkboxBanner) + answers.map((a, i) => {
+  const scoringLine = frBanner || checkboxBanner;
+  const ahtml = answers.map((a, i) => {
     const eeId = `ee_${curIdx}_${curStep}_${i}`;
     // Build raw answer text: if a.text is just a bare suffix expression (@Expression[N])
     // but a._template has real content (e.g. \variable[VAR][G]), combine them: value + suffix
     const rawAnswerText = (() => {
       const txt = a.text || '';
       const tpl = a._template || '';
+      // Writer-format scrape ("Copy as Writer"): the free-response value sits in a.value,
+      // with the literals QB prints either side of the box in a.prefix / a.suffix.
+      if (!txt.trim() && !tpl.trim() && (a.value || '').trim()) {
+        return [a.prefix, a.value, a.suffix].filter(x => x && String(x).trim()).join(' ');
+      }
       if (/^@Expression\[\d+\]$/.test(txt.trim()) && tpl.trim()) {
         // txt is a prefix label reference (e.g. 'c='), not a suffix — just use the template value
         return tpl;
@@ -1483,18 +1492,18 @@ function renderContent(){
 
                     const hasEE = a.explainError && a.explainError.trim();
           const frTag = !a.isCorrect && !isCheckboxMC ? (hasEE
-            ? '<span style="font-size:10px;background:var(--fail-bg);color:var(--fail);padding:1px 6px;border-radius:3px;margin-left:6px">specific EE \u2193</span>'
-            : '<span style="font-size:10px;background:var(--flag-bg);color:var(--flag);padding:1px 6px;border-radius:3px;margin-left:6px">\u26a0 missing EE</span>') : '';
+            ? '<span class="ee-tag">has explain error</span>'
+            : '<span class="ee-tag-missing">no explain error</span>') : '';
           const eeHtml = hasEE ? `
-            <div style="font-size:10px;color:var(--accent);cursor:pointer;margin-top:3px" onclick="toggleEE('${eeId}')">\u25b6 Explain Error</div>
-            <div style="display:none;font-size:12px;margin-top:5px;padding:8px 10px;background:var(--fail-bg);border:1px solid #f5caca;border-radius:4px" id="${eeId}">
+            <div class="ee-toggle" onclick="toggleEE('${eeId}')">Show explain error</div>
+            <div class="ee-panel" style="display:none" id="${eeId}">
               <div class="sbody">${renderField(a.explainError, iterValues, exprMap)}</div>
             </div>` : '';
           return `<div class="aitem ${a.isCorrect?'acorrect':hasEE?'awrong-ee':''}">
-            <span class="amark">${a.isCorrect ? '\u2713' : '\u25cb'}</span>
+            <span class="amark" aria-hidden="true">${a.isCorrect ? '\u2713' : '\u2715'}</span><span class="sr-only">${a.isCorrect ? 'Correct answer' : 'Wrong answer'}</span>
             <div style="flex:1">
               <div class="math-render">${resolvedText}${frTag}</div>
-              ${!a.isCorrect && a.credit != null ? `<div style="font-size:10px;color:var(--text3);font-family:monospace;margin-top:2px">credit: ${a.credit}%</div>` : ''}
+              ${!a.isCorrect && a.credit != null && Number(a.credit) !== 0 ? `<div style="font-size:11px;color:var(--flag);margin-top:2px">credit: ${a.credit}%</div>` : ''}
               ${eeHtml}
             </div>
           </div>`;
@@ -1503,9 +1512,7 @@ function renderContent(){
     }
 
     // Standard rendering: single / textBoxes / pipe-separated / plain
-    if (hasEmptyVar) {
-      resolvedText = '<span style="color:var(--text3);font-style:italic;font-size:12px">N/A for iteration ' + (curIter+1) + ' (variable unused in this row)</span>';
-    } else if (a.textBoxes && a.textBoxes.length > 1) {
+    if (a.textBoxes && a.textBoxes.length > 1) {
       resolvedText = '<div style="display:flex;flex-direction:column;gap:4px">' +
         a.textBoxes.map(tb => {
           const prefHtml = tb.prefix ? renderAnswerMath(tb.prefix, iterValues, exprMap) : '';
@@ -1528,18 +1535,18 @@ function renderContent(){
     }
     const hasEE = a.explainError && a.explainError.trim();
     const frTag = !a.isCorrect && !isCheckboxMC ? (hasEE
-      ? '<span style="font-size:10px;background:var(--fail-bg);color:var(--fail);padding:1px 6px;border-radius:3px;margin-left:6px">specific EE \u2193</span>'
-      : '<span style="font-size:10px;background:var(--flag-bg);color:var(--flag);padding:1px 6px;border-radius:3px;margin-left:6px">\u26a0 missing EE</span>') : '';
+      ? '<span class="ee-tag">has explain error</span>'
+      : '<span class="ee-tag-missing">no explain error</span>') : '';
     const eeHtml = hasEE ? `
-      <div style="font-size:10px;color:var(--accent);cursor:pointer;margin-top:3px" onclick="toggleEE('${eeId}')">\u25b6 Explain Error</div>
-      <div style="display:none;font-size:12px;margin-top:5px;padding:8px 10px;background:var(--fail-bg);border:1px solid #f5caca;border-radius:4px" id="${eeId}">
+      <div class="ee-toggle" onclick="toggleEE('${eeId}')">Show explain error</div>
+      <div class="ee-panel" style="display:none" id="${eeId}">
         <div class="sbody">${renderField(a.explainError, iterValues, exprMap)}</div>
       </div>` : '';
     return `<div class="aitem ${a.isCorrect?'acorrect':hasEE?'awrong-ee':''}">
-      <span class="amark">${a.isCorrect ? '\u2713' : '\u25cb'}</span>
+      <span class="amark" aria-hidden="true">${a.isCorrect ? '\u2713' : '\u2715'}</span><span class="sr-only">${a.isCorrect ? 'Correct answer' : 'Wrong answer'}</span>
       <div style="flex:1">
         <div class="math-render">${resolvedText}${frTag}</div>
-        ${!a.isCorrect && a.credit != null ? `<div style="font-size:10px;color:var(--text3);font-family:monospace;margin-top:2px">credit: ${a.credit}%</div>` : ''}
+        ${!a.isCorrect && a.credit != null && Number(a.credit) !== 0 ? `<div style="font-size:11px;color:var(--flag);margin-top:2px">credit: ${a.credit}%</div>` : ''}
         ${eeHtml}
       </div>
     </div>`;
@@ -1562,9 +1569,7 @@ function renderContent(){
   const emptyVarWarning = (() => {
     const empty = Object.entries(iterValues).filter(([k,v]) => v === '' || v === null).map(([k]) => k);
     if (!empty.length) return '';
-    return `<div style="font-size:11px;color:var(--flag);background:var(--flag-bg);border:1px solid #f0c060;border-radius:4px;padding:5px 10px;margin-bottom:8px">
-      ⚠ Iteration ${curIter+1} has unused variable${empty.length>1?'s':''}: <strong>${empty.join(', ')}</strong> — some terms show as 0. Switch to another iteration to see fully populated content.
-    </div>`;
+    return `<div class="soft-note">Iteration ${curIter+1} leaves ${empty.length>1?'these cells':'this cell'} blank: <strong>${empty.join(', ')}</strong>. A blank shows as nothing, as it does in QB (a hidden coefficient of 1).</div>`;
   })();
 
   let secBody = '';
@@ -1710,7 +1715,7 @@ function renderContent(){
         ${q.difficulty ? `<span class="chip">${esc(q.difficulty)}</span>` : ''}
         ${q.folder ? `<span class="chip">${esc(q.folder)}</span>` : ''}
         ${q._collector ? `<span class="chip" style="color:var(--text3)">${esc(q._collector)}</span>` : ''}
-        ${q.url ? `<a class="qlink" href="${esc(q.url)}" target="_blank">↗ Open in QB</a>` : ''}
+        ${(q.url || q._editUrl) ? `<a class="qlink" href="${esc(q.url || q._editUrl)}" target="_blank" rel="noopener">Open in QB ↗</a>` : ''}
       </div>
       <div class="nbtns">
         <button class="btn" onclick="selectQ(${curIdx-1})" ${curIdx===0?'disabled':''}>← Prev</button>
@@ -1722,8 +1727,8 @@ function renderContent(){
     <div class="card">
       <div class="ch">
         Question Statement
-        ${step.answerType ? `<span class="chip">${esc(step.answerType)}</span>` : ''}
-        ${hasSBS ? '<span class="chip" style="background:#f0fdf4;color:#14532d;border-color:#a7d4b8">Has SBS</span>' : ''}
+        ${step.answerType ? `<span class="chip">${step.answerType === 'freeResponse' ? 'Free response' : step.answerType === 'multipleChoice' ? 'Multiple choice' : esc(step.answerType)}</span>` : ''}
+        ${hasSBS ? '<span class="chip">Step-by-Step</span>' : ''}
         ${q.steps.length > 1 ? `<span class="chip">Step ${curStep+1} of ${q.steps.length}</span>` : ''}
       </div>
       ${exprEditor}
@@ -1731,20 +1736,21 @@ function renderContent(){
       ${stabs}
       <div class="qstmt">${qsHtml}</div>
       <div class="alist">${ahtml}</div>
+      ${scoringLine}
       ${visualsHtml}
     </div>
 
     ${brokenGraphHtml}
 
     ${secs.length ? `<div class="card">
-      <div class="ch">Tutor Content${hasSBS ? '<span class="chip" style="background:#f0fdf4;color:#14532d;border-color:#a7d4b8">Has SBS</span>' : ''}</div>
+      <div class="ch">Tutor Content${hasSBS ? '<span class="chip">Step-by-Step</span>' : ''}</div>
       ${sectabs}
       ${secBody}
     </div>` : ''}
 
     <div class="card">
       <div class="ch">Iterations
-        <span class="chip" style="background:var(--pass-bg);color:var(--pass);border-color:var(--pass-border)">${iters.length} iterations</span>
+        <span class="chip">${iters.length} iterations</span>
       </div>
       ${iterTableHtml}
     </div>
@@ -1784,10 +1790,11 @@ function switchRole(r){ document.getElementById('role-select').value = r; render
 function renderTutorBlock(raw, type, iterValues, exprMap) {
   if (!raw || !raw.trim()) return '<div style="font-size:13px;color:var(--text3);padding:4px 0">(empty)</div>';
 
-  // Split header from body at the first blank line
-  const parts = raw.split(/\n\s*\n/);
-  const headerPart = parts[0] || '';
-  const bodyPart   = parts.slice(1).join('\n\n').trim();
+  // Split header from body at the first divider: a blank line, or the house
+  // <br /> <br /> divider (QB stores the two as separate fields and the scrape joins them).
+  const _div = raw.match(/\n\s*\n|<br\s*\/?>\s*(?:&nbsp;\s*)?(?:\r?\n\s*)*<br\s*\/?>/i);
+  const headerPart = _div ? raw.slice(0, _div.index) : raw;
+  const bodyPart   = _div ? raw.slice(_div.index + _div[0].length).replace(/^(\s|<br\s*\/?>)+/i, '').trim() : '';
 
   const hasHeader = /You were asked to/i.test(headerPart);
   const hasFooter = type === 'gee' ? /You may want to check your work/i.test(raw) : false;
@@ -1795,7 +1802,7 @@ function renderTutorBlock(raw, type, iterValues, exprMap) {
   let footerPart = '';
   let bodyContent = bodyPart;
   if (type === 'gee' && hasFooter) {
-    const bodyParas = bodyPart.split(/\n\s*\n/);
+    const bodyParas = bodyPart.split(/\n\s*\n|<br\s*\/?>\s*(?:\r?\n\s*)*<br\s*\/?>/i);
     let fi = -1;
     for (let i = bodyParas.length - 1; i >= 0; i--) {
       if (/You may want to check your work/i.test(bodyParas[i])) { fi = i; break; }
@@ -1806,25 +1813,25 @@ function renderTutorBlock(raw, type, iterValues, exprMap) {
     }
   }
 
-  const headerColor = hasHeader ? 'var(--accent)' : 'var(--fail)';
+  const headerColor = hasHeader ? 'var(--text3)' : 'var(--fail)';
   const headerLabel = type === 'gee' ? 'GEE Header' : type === 'hint' ? 'Hint Header' : 'Solution Header';
   const bodyLabel   = type === 'gee' ? 'GEE Body'   : type === 'hint' ? 'Hint Body'   : 'Solution Body';
   const headerStatus = hasHeader
-    ? `<span style="font-size:10px;color:var(--pass);margin-left:8px">✓ starts with "You were asked to…"</span>`
-    : `<span style="font-size:10px;color:var(--fail);margin-left:8px">✗ header missing</span>`;
+    ? `<span class="tstatus-ok">✓ starts with "You were asked to"</span>`
+    : `<span class="tstatus-bad">✗ header missing</span>`;
 
-  const headerBlock = `<div style="margin-bottom:8px">
-    <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${headerColor};margin-bottom:4px;font-family:monospace">${headerLabel}${headerStatus}</div>
-    <div class="sbody" style="padding:7px 10px;background:var(--accent-bg);border-left:3px solid ${headerColor};border-radius:0 4px 4px 0">${renderField(headerPart, iterValues, exprMap)}</div>
+  const headerBlock = `<div class="tblock thead">
+    <div class="tlabel" style="color:${headerColor}">${headerLabel}${headerStatus}</div>
+    <div class="sbody">${renderField(headerPart, iterValues, exprMap)}</div>
   </div>`;
-  const bodyBlock = bodyContent.trim() ? `<div style="margin-bottom:${footerPart ? '8px' : '0'}">
-    <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;font-family:monospace">${bodyLabel}</div>
-    <div class="sbody" style="padding:7px 10px;background:var(--surface2);border-left:3px solid var(--border2);border-radius:0 4px 4px 0">${renderField(bodyContent, iterValues, exprMap)}</div>
-  </div>` : `<div style="font-size:12px;color:var(--text3);font-style:italic;margin-bottom:8px">(no body content)</div>`;
-  const footerBlock = footerPart ? `<div>
-    <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pass);margin-bottom:4px;font-family:monospace">GEE Footer ✓</div>
-    <div class="sbody" style="padding:7px 10px;background:var(--pass-bg);border-left:3px solid var(--pass-border);border-radius:0 4px 4px 0">${renderField(footerPart, iterValues, exprMap)}</div>
-  </div>` : (type === 'gee' ? `<div style="font-size:11px;color:var(--fail);margin-top:4px">✗ Footer missing — must end with "You may want to check your work and try again."</div>` : '');
+  const bodyBlock = bodyContent.trim() ? `<div class="tblock">
+    <div class="tlabel">${bodyLabel}</div>
+    <div class="sbody">${renderField(bodyContent, iterValues, exprMap)}</div>
+  </div>` : `<div class="tblock"><div class="tlabel">${bodyLabel}</div><div style="font-size:13px;color:var(--fail)">No body found after the header.</div></div>`;
+  const footerBlock = footerPart ? `<div class="tblock">
+    <div class="tlabel">GEE Footer <span class="tstatus-ok">✓</span></div>
+    <div class="sbody">${renderField(footerPart, iterValues, exprMap)}</div>
+  </div>` : (type === 'gee' ? `<div class="tstatus-bad" style="margin-top:4px">✗ Footer missing: must end with "You may want to check your work and try again."</div>` : '');
 
   return headerBlock + bodyBlock + footerBlock;
 }
@@ -1851,7 +1858,7 @@ function renderAnswerMath(tpl, iterValues, exprMap) {
         for (const n of _allVarNames) { const v2 = iterValues[n+'['+letter+']']; if (v2 !== undefined && v2 !== null) { val = v2; break; } }
       }
       if (val === undefined || val === null) val = iterValues && iterValues['var[' + letter + ']'];
-      if (val === '') return '0';
+      if (val === '') return '';
       return (val !== undefined && val !== null) ? val : m;
     });
     // Resolve @Variable.ANYNAME[X] tokens (handles VAR, Table, var etc.)
@@ -1875,7 +1882,7 @@ function renderAnswerMath(tpl, iterValues, exprMap) {
         for (const n2 of _allVarNames) { const v3 = iterValues[n2+'['+letter2+']']; if (v3 !== undefined && v3 !== null) { val2 = v3; break; } }
       }
       if (val2 === undefined || val2 === null) val2 = iterValues && iterValues['var[' + letter2 + ']'];
-      if (val2 === '') return '0';
+      if (val2 === '') return '';
       return (val2 !== undefined && val2 !== null) ? val2 : m2;
     });
     // Convert MathML to LaTeX BEFORE stripping HTML tags
@@ -1943,11 +1950,23 @@ function renderSBSSteps(sbsSteps, iterValues, exprMap) {
     return '<div style="padding:8px 0;font-size:13px;color:var(--text3)">No Step-By-Step content captured.</div>';
 
   return sbsSteps.map(sb => {
-    const ansHtml = (sb.answers || []).filter(a => a.value && a.value.trim()).map((a, ai) => {
+    const isMC = (sb.answerType === 'multipleChoice') ||
+      ((sb.answers || []).length && (sb.answers || []).every(a => !(a.value || '').trim() && (a.text || '').trim()));
+    const mcHtml = isMC ? `<div class="alist" style="margin-top:10px">` + (sb.answers || []).map((a, ai) => {
+      const eeId = `sbsee_${curIdx}_${sb.sbsStep}_${ai}`;
+      const hasEE = a.explainError && a.explainError.trim();
+      return `<div class="aitem ${a.isCorrect ? 'acorrect' : ''}">
+        <span class="amark" aria-hidden="true">${a.isCorrect ? '\u2713' : '\u2715'}</span><span class="sr-only">${a.isCorrect ? 'Correct choice' : 'Wrong choice'}</span>
+        <div style="flex:1"><div class="math-render">${renderField(a.text || a.value || '', iterValues, exprMap)}</div>
+        ${hasEE ? `<div class="ee-toggle" onclick="toggleEE('${eeId}')">Show explain error</div><div class="ee-panel" style="display:none" id="${eeId}"><div class="sbody">${renderField(a.explainError, iterValues, exprMap)}</div></div>` : ''}</div>
+      </div>`;
+    }).join('') + `</div>` : '';
+    const ansHtml = isMC ? mcHtml : (sb.answers || []).filter(a => a.value && a.value.trim()).map((a, ai) => {
       // Use renderAnswerMath to keep the whole expression in one math unit
       // Prevents the LaTeX wrapper from splitting matched delimiter pairs
-      const resolvedVal = renderAnswerMath(a.value, iterValues, exprMap);
-      const label = sb.answers.filter(x=>x.value?.trim()).length > 1 ? `Answer ${ai+1}` : 'Expected Answer';
+      // prefix / suffix are the literals QB prints either side of the answer box (e.g. "du =" ... "dx")
+      const resolvedVal = renderAnswerMath([a.prefix, a.value, a.suffix].filter(x => x && String(x).trim()).join(' '), iterValues, exprMap);
+      const label = sb.answers.filter(x=>x.value?.trim()).length > 1 ? `Accepted answer ${ai+1}` : 'Accepted answer';
       return `<div class="sbs-answer">
         <div class="sbs-answer-label">${label}</div>
         <div class="sbs-answer-val">${resolvedVal}</div>
@@ -1959,12 +1978,12 @@ function renderSBSSteps(sbsSteps, iterValues, exprMap) {
     const hasHint = sb.hint && sb.hint.trim();
 
     return `<div class="sbs-step">
-      <div class="sbs-step-label">Sub-step ${sb.sbsStep}</div>
+      <div class="sbs-step-label">Step ${sb.sbsStep} of ${sbsSteps.length}</div>
       <div class="sbs-instr">${renderField(sb.instruction || sb.text || '', iterValues, exprMap)}</div>
       ${ansHtml}
-      ${hasEE ? `<div style="margin-top:8px;padding:7px 10px;background:var(--fail-bg);border-radius:4px;font-size:12px"><strong style="color:var(--fail)">EE:</strong> <span class="sbody">${renderField(sb.explainError, iterValues, exprMap)}</span></div>` : ''}
-      ${hasSol ? `<div style="margin-top:8px;padding:7px 10px;background:#f5f3ff;border-radius:4px;font-size:12px;border-left:3px solid #c4b5fd"><strong style="color:#5b21b6">Solution:</strong> <span class="sbody">${renderField(sb.solution, iterValues, exprMap)}</span></div>` : ''}
-      ${hasHint ? `<div style="margin-top:8px;padding:7px 10px;background:var(--flag-bg);border-radius:4px;font-size:12px;border-left:3px solid #f0c060"><strong style="color:var(--flag)">Hint:</strong> <span class="sbody">${renderField(sb.hint, iterValues, exprMap)}</span></div>` : ''}
+      ${hasHint ? `<div class="sbs-sub"><span class="sbs-sub-label">Hint</span><span class="sbody">${renderField(sb.hint, iterValues, exprMap)}</span></div>` : ''}
+      ${hasSol ? `<div class="sbs-sub"><span class="sbs-sub-label">Solution</span><span class="sbody">${renderField(sb.solution, iterValues, exprMap)}</span></div>` : ''}
+      ${hasEE ? `<div class="sbs-sub"><span class="sbs-sub-label">Explain error</span><span class="sbody">${renderField(sb.explainError, iterValues, exprMap)}</span></div>` : ''}
     </div>`;
   }).join('');
 }
@@ -2086,12 +2105,17 @@ function renderIterTable(q, iters) {
           let val = iv[`${vn}[${letter}]`];
           if (val === undefined || val === null) { for (const n2 of _qvn) { const v2 = iv[`${n2}[${letter}]`]; if (v2 !== undefined && v2 !== null) { val = v2; break; } } }
           if (val === undefined || val === null) val = iv[`var[${letter}]`];
-          return (val !== undefined && val !== null && val !== '') ? val : m2;
+          if (val === '') return '';            // blank cell: QB shows nothing
+          return (val !== undefined && val !== null) ? val : m2;
         });
       });
       return s;
     };
-    const ca = (it.correctAnswers || []).map(a => {
+    const _printed = (it.correctAnswers || []).filter(a => a.text && a.text.trim());
+    const _caSrc = _printed.length ? _printed
+      : ((q.steps[0] && q.steps[0].answers) || []).filter(a => a.isCorrect)
+          .map(a => ({ text: a._template || a.text || a.value || '' }));
+    const ca = _caSrc.map(a => {
       const rawText = a.text || '';
       const fields = rawText.includes(' | ') ? rawText.split(' | ') : [rawText];
       return fields.map(field => {

@@ -40,8 +40,11 @@ only for a wrong answer typed the same as the key. It missed real errors that wa
 integral against the key, every line of the solution's working against the next, u and
 du, roots, the final line, wrong answers equal to the key or inside its tolerance, two
 equal wrong answers, undefined answers and ±1 display. `build_report.py` runs it and
-writes its results into the math rows (SME 1, 5, 6, 8, 9, 14 and QB 8) and the
-Iteration Quality Check. Claude reports its results; Claude does not re-derive them by
+writes its results into the math rows (SME 1, 5, 6, 8, 9, 14 and QB 2, 8) and the
+Iteration Quality Check. It reads both scrape formats: the Collector's (iteration rows
+included) and the writer format from "Copy as Writer" / the batch zip
+(`hawkes_writer_*.json`, `*_writer.json`), whose iterations it rebuilds from the
+variable table. Writer-format scrapes carry the Tolerance, so tolerance is checked. Claude reports its results; Claude does not re-derive them by
 eye. Needs `pip install sympy antlr4-python3-runtime==4.11` (exactly 4.11).
 
 ## Workflow
@@ -103,6 +106,16 @@ eye. Needs `pip install sympy antlr4-python3-runtime==4.11` (exactly 4.11).
 
 7. **Present** `outputs/report.html` to the user with `present_files`. Keep the
    summary short — the report speaks for itself.
+
+## The report's look (2026-10-22)
+
+Quiet and close to what the student sees: neutral page, one blue accent, math without
+boxes, the correct answer marked by a green edge and ✓, wrong answers by a grey ✕ with
+"Show explain error". A blank variable cell renders as nothing, as in QB (it is how a
+coefficient of 1 is hidden), never as 0 or a dash. Writer-format answers (value, prefix,
+suffix) render; a multiple-choice Step-by-Step step lists its choices; the Solution and
+GEE split header from body at the house `<br /> <br />` divider; the iteration table
+fills its Correct Answer column from the key template when the scrape has no printed key.
 
 ## Notes
 - The report keeps full interactivity: role dropdown, verdict buttons, iteration

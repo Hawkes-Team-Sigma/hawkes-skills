@@ -83,7 +83,7 @@ question you reviewed.
   `severity`.
 - `note`: required for `fail` (tier prefix + quote exact text + the fix), brief/empty for
   pass/na.
-- **Calculator rows.** SME idx 1, 5, 6, 8, 9, 14 and QB idx 8 are written by the
+- **Calculator rows.** SME idx 1, 5, 6, 8, 9, 14 and QB idx 2 and 8 are written by the
   calculator when `build_report.py` runs (see "Iteration math verification" in
   `review_rubric.md`). Write your own judgement in them as usual: a calculator finding
   replaces your row with a fail; a clean calculator row replaces a pass or `na` with a

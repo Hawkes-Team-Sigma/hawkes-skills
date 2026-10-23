@@ -15,7 +15,9 @@ Checks, per iteration:
   FINAL       the last value in the solution must equal the correct answer.
   USUB        "u = g(x)" with "du = h(x) dx": h must be g'.
   COLLIDE     a wrong answer that equals the correct answer (numerically / as a function).
-  DUPLICATE   two wrong answers that are equal (the student gets whichever EE QB finds first).
+  DUPLICATE   two wrong answers that are equal but carry DIFFERENT explain errors (the student
+              gets whichever QB finds first). Same value with the same EE is a deliberate
+              form variant and is not flagged.
   UNDEFINED   a resolved answer or solution value that is division by zero, complex, etc.
   DISPLAY     resolved student-facing text with 1x, +-, --, ^{1}, 0x, \\frac{..}{1} ...
   KEYMATCH    the correct answer we resolve from the template equals the one QB printed.
@@ -24,6 +26,8 @@ Checks, per iteration:
               Needs a scrape that carries the step's Tolerance (Collector v4.18 or later).
   RESTATE     a given quantity restated in the solution with a different value or unit.
   ROOTS       "x = a or x = b" that does not solve the equation above it.
+  MARKUP      \\cos{(2x)+\\cos^2(2x)}: a function's braces that also take in the next term. It
+              renders the same, but the MathML (and a screen reader) reads one argument.
 
 Usage:  python3 calc_iter_check.py question.json [more.json ...] [--json out.json]
 
@@ -99,6 +103,25 @@ def _unwrap_cmd(s, cmd, left, right):
         s = s[:i] + left + s[i + len(cmd) + 1:j] + right + s[j + 1:]
 
 
+FUNCS = r"sin|cos|tan|sec|csc|cot|ln|log|arcsin|arccos|arctan"
+
+
+def _func_args(s):
+    """\\sec^{5}{(2x)} and \\tan{(2x)}: the braces are the function's argument. The LaTeX
+    reader does not know that and reads tan{(2x)} [..]^2 as tan of the whole product."""
+    out, i = "", 0
+    for m in re.finditer(r"\\(" + FUNCS + r")\b(\^\{[^{}]*\}|\^\d)?\s*\{", s):
+        if m.start() < i:
+            continue
+        j = _match_brace(s, m.end() - 1)
+        if j < 0:
+            continue
+        out += s[i:m.end() - 1] + "(" + s[m.end():j] + ")"
+        i = j + 1
+    out += s[i:]
+    return out if out != s else s
+
+
 def norm(s):
     s = re.sub(r"<[^>]+>", " ", s)
     s = (s.replace("&nbsp;", " ").replace("&pi;", r"\pi ").replace("&minus;", "-")
@@ -122,6 +145,7 @@ def norm(s):
     s = re.sub(r"_\{\s*[a-z]\s*=", "_{", s)            # \int_{u=3}  -> \int_{3}
     s = re.sub(r"\^\{\s*[a-z]\s*=", "^{", s)
     s = re.sub(r"(?<![}c])\{\s*d([a-z])\s*\}", r" d\1 ", s)       # {dx} -> dx
+    s = _func_args(s)                                     # \tan{(2x)} -> \tan((2x))
     s = re.sub(r"\{\^\{\d\}\}", "", s)                 # \unit{mm}{^{2}} leftovers
     s = re.sub(r"\\pi\s*(?=[(\[])", r"\\pi\\cdot ", s)       # \pi( ... )  is a product
     s = re.sub(r"(?<=[\d)\]])\s*(?=\()", r"\\cdot ", s)      # 2(3)(2) is a product
@@ -207,15 +231,39 @@ def _compiled(e):
         with time_limit(20):
             ee = e
             if ee.has(sp.Integral):
-                ee = ee.doit()
-            if not ee.has(sp.Integral):
-                f = sp.lambdify([X, C], ee, "mpmath")
-            else:
+                # definite integrals are evaluated numerically (quadrature), never
+                # solved symbolically: sin^7 cos^8 took minutes per line that way
                 f = ("quad", ee)
+            else:
+                f = sp.lambdify([X, C], ee, "mpmath")
     except Exception:
         f = None
     _FCACHE[k] = f
     return f
+
+
+_ICACHE = {}
+
+
+def _int_value(I):
+    """A definite integral's value by mpmath quadrature on a compiled integrand
+    (SymPy's own evalf walks the expression tree at every node: 100x slower)."""
+    k = sp.srepr(I)
+    if k in _ICACHE:
+        return _ICACHE[k]
+    import mpmath
+    val = None
+    try:
+        if len(I.limits) == 1 and len(I.limits[0]) == 3:
+            v, a, b = I.limits[0]
+            fa = sp.lambdify(v, I.function, "mpmath")
+            val = sp.Float(mpmath.quad(fa, [float(a), float(b)]).real, 15)
+    except Exception:
+        val = None
+    if val is None:
+        val = I.evalf(15)
+    _ICACHE[k] = val
+    return val
 
 
 def num(e, xval=None):
@@ -225,7 +273,11 @@ def num(e, xval=None):
     try:
         with time_limit(10):
             if isinstance(f, tuple):
-                v = complex(sp.N(f[1].subs({X: xval if xval is not None else 0, C: 0}), 20))
+                ee = f[1].subs({X: xval if xval is not None else 0, C: 0})
+                if any(len(l) != 3 for i in ee.atoms(sp.Integral) for l in i.limits):
+                    return None          # an indefinite integral has no single value
+                ee = ee.xreplace({i: _int_value(i) for i in ee.atoms(sp.Integral)})
+                v = complex(ee.evalf(15))
             else:
                 v = complex(f(xval if xval is not None else 0, 0))
     except ZeroDivisionError:
@@ -235,10 +287,24 @@ def num(e, xval=None):
     return v
 
 
+def _indefinite(e):
+    return any(len(l) != 3 for i in e.atoms(sp.Integral) for l in i.limits)
+
+
 def same(a, b, as_function=False, up_to_constant=False):
     """True / False / None (could not decide)."""
     if a is None or b is None:
         return None
+    if (_indefinite(a) or _indefinite(b)) and (up_to_constant or as_function):
+        # an antiderivative line: compare derivatives (d/dx of the integral is its integrand)
+        try:
+            with time_limit(5):
+                da, db = sp.diff(a, X), sp.diff(b, X)
+        except Exception:
+            return None
+        if _indefinite(da) or _indefinite(db):
+            return None
+        return same(da, db, as_function=True)
     hasx = a.has(X) or b.has(X)
     pts = PTS if (hasx or as_function) else [None]
     diffs = []
@@ -399,13 +465,34 @@ def is_label(side):
     return False
 
 
-def check_equation(sides, var_guess="x"):
+U = sp.Symbol("u")
+
+
+def _align_u(ea, eb, udef):
+    """Two lines on either side of a substitution: x on one, u on the other. If the u-line
+    has no integral left and we know u = g(x), put g(x) back so they can be compared.
+    Returns (ea, eb) or None when they cannot be compared."""
+    ua, ub = ea.has(U), eb.has(U)
+    if ua == ub:
+        return ea, eb
+    uside = ea if ua else eb
+    if udef is None or uside.has(sp.Integral):
+        return None
+    if ua:
+        return ea.subs(U, udef), eb
+    return ea, eb.subs(U, udef)
+
+
+def check_equation(sides, var_guess="x", udef=None):
     """Each side must equal the one before it. Returns (mismatches, final, n_parsed, n_sides)."""
     vals = []
     for sd in sides:
         txt = eval_bars(sd, var_guess) if "[" in sd else sd
         e = parse(txt) if txt is not None else None
         vals.append((sd, e, txt is not None and e is not None and not is_label(txt)))
+    # a bare letter leading the line ("u = cos 0 = 1", "V = ...") names the quantity
+    if len(vals) >= 2 and re.fullmatch(r"\s*d?[a-zA-Z]\s*", vals[0][0]):
+        vals = vals[1:]
     usable = [(sd, e) for sd, e, ok in vals if ok]
     bad = []
     hasx = any(e.has(X) for _, e in usable)
@@ -419,7 +506,10 @@ def check_equation(sides, var_guess="x"):
             if va is not None and vb is not None and rhu(va.real, dp) != rhu(vb.real, dp):
                 bad.append((a, b))
             continue
-        if same(ea, eb, up_to_constant=True) is False:
+        al = _align_u(ea, eb, udef)
+        if al is None:
+            continue
+        if same(al[0], al[1], up_to_constant=True) is False:
             bad.append((a, b))
     final = usable[-1][1] if usable else None
     return bad, final, len(usable), len(sides)
@@ -460,6 +550,7 @@ def round_like(key_txt):
     return len(m.group(1)) if m else None
 
 
+MISBRACE = re.compile(r"\\(" + FUNCS + r")\b(?:\^\{[^{}]*\}|\^\d)?\s*\{\s*(?:\\left)?\s*\([^()]*(?:\\right)?\s*\)\s*[+\-]")
 UNIT_ASSIGN = re.compile(r"^\s*([a-zA-Z])\s*=\s*(-?[\d.]+)\s*\\unitapplication\\unit\{([^}]*)\}(.*)$")
 
 
@@ -480,9 +571,41 @@ def step_answers(step):
     return out
 
 
+def col_letter(j):
+    s = ""
+    j += 1
+    while j:
+        j, r = divmod(j - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def build_iterations(q):
+    """The writer-format scrape ("Copy as Writer", hawkes_writer_*.json) carries no
+    iteration rows, only the variable table. Rebuild one row per table row, keyed the way
+    the collector keys them (var[A], var[B], ...), so the same checks run."""
+    iters = q.get("iterations") or []
+    if iters and any(it.get("iterationValues") for it in iters):
+        return iters
+    vars_ = [v for v in (q.get("variables") or []) if v.get("set")]
+    if not vars_:
+        return iters
+    n = max(len(v["set"]) for v in vars_)
+    out = []
+    for i in range(n):
+        vals = {}
+        for v in vars_:
+            row = v["set"][i] if i < len(v["set"]) else []
+            for j, cell in enumerate(row):
+                vals[f"{v.get('name', 'var')}[{col_letter(j)}]"] = cell if cell is not None else ""
+                vals.setdefault(f"var[{col_letter(j)}]", cell if cell is not None else "")
+        out.append({"iteration": i + 1, "iterationValues": vals, "correctAnswers": []})
+    return out
+
+
 def check_question(q):
     E = expr_map(q)
-    iters = q.get("iterations") or []
+    iters = build_iterations(q)
     findings = []          # dicts: check, step, iters, detail
     coverage = {}
     stats = {"sides": 0, "checked": 0}
@@ -506,6 +629,8 @@ def check_question(q):
         ca = [t for c, t, _ in answers if c]
         # numbered among the WRONG answers only, as the report app numbers them
         wrong = list(enumerate([t for c, t, _ in answers if not c], 1))
+        wrong_ee = {k: re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;", " ", a.get("explainError") or "")).strip()
+                    for k, (c, t, a) in enumerate([x for x in answers if not x[0]], 1)}
         sol_texts = [step.get("solution", "")] + [s.get("solution", "") for s in step.get("stepByStep") or []]
         sol_refs = []
         for t in sol_texts:
@@ -559,6 +684,9 @@ def check_question(q):
                         if vc is not None and vw is not None and 0 < abs(vc - vw) <= tol + 1e-12:
                             add("TOLERANCE", si, n, f"wrong answer {k} ({t}) is inside the tolerance {tol:g} of the correct answer")
             for (k1, t1), (k2, t2) in [(a, b) for i, a in enumerate(wrong) for b in wrong[i + 1:]]:
+                # the same mistake written two ways, with the same EE, is a deliberate form variant
+                if wrong_ee.get(k1) == wrong_ee.get(k2):
+                    continue
                 if equal_answers(R(t1), R(t2)):
                     add("DUPLICATE", si, n, f"wrong answers {k1} and {k2} are equal ({t1} / {t2})")
             for k, (c, t, _) in enumerate(answers, 1):
@@ -567,7 +695,7 @@ def check_question(q):
                     if b:
                         add("UNDEFINED", si, n, f"answer {k} ({t}) is {b}")
             for k, (c, t, _) in enumerate(answers, 1):
-                if c:
+                if c and t == (ca[0] if ca else None):     # the form students are shown
                     for h in display_issues(R(t)):
                         add("DISPLAY", si, n, f"correct answer: {h}")
             for r in refs(stem):
@@ -608,6 +736,12 @@ def check_question(q):
             udef = None
             for r in sol_refs:
                 raw = R(E.get(r, ""))
+                mb = MISBRACE.search(raw)
+                if mb:
+                    cov.add("markup")
+                    add("MARKUP", si, n, f"@Expression[{r}]: the braces after \\{mb.group(1)} also take in the next term "
+                        f"(\"{mb.group(0)[:40]}...\"); it looks right but the math underneath groups it as one argument")
+                    continue
                 for h in display_issues(raw, solution=True):
                     add("DISPLAY", si, n, f"solution @Expression[{r}]: {h}")
                 eqs = equations(raw)
@@ -622,13 +756,16 @@ def check_question(q):
                                 add("USUB", si, n, f"@Expression[{r}]: du = {sides[1]} but u = {sp.latex(udef)} gives du = ({sp.latex(sp.diff(udef, X))}) dx")
                     if len(sides) < 2:
                         continue
-                    bad, final, used, total = check_equation(sides)
+                    bad, final, used, total = check_equation(sides, udef=udef)
                     stats["sides"] += total
                     stats["checked"] += used
                     if used >= 2:
                         cov.add("chain")
                     for a, b in bad:
                         add("CHAIN", si, n, f"@Expression[{r}]: \"{a[:70]}\" is not equal to \"{b[:70]}\"")
+                    # "x = pi/10" restates a limit or a point; it is not the answer
+                    if re.fullmatch(r"\s*[xytu]\s*", sides[0]) and len(sides) == 2:
+                        continue
                     if final is not None and not (final.free_symbols - {C}):
                         last_val = (r, final)
                 rb = check_roots(eqs)
@@ -687,7 +824,7 @@ def main(argv):
         qs = d if isinstance(d, list) else [d]
         for q in qs:
             f, cov = check_question(q)
-            n_it = len(q.get("iterations") or [])
+            n_it = len(build_iterations(q))
             allres[q.get("name")] = {"iterations": n_it, "findings": f, "coverage": cov}
             print(f"\n=== {q.get('name')}  ({n_it} iterations)  checked: {cov}")
             if not f:
