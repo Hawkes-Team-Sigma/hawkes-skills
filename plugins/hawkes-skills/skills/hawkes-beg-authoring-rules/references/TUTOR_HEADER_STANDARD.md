@@ -208,6 +208,12 @@ graph instead of a single break).
    a step genuinely rounds to something *different* from the stem, say so once,
    at that step — that is a real instruction, not a repeat.
 
+   A Step-By-Step step's own question is directions, not a tutor field. When
+   the other steps say "Write the exact answer. Do not round." and the last
+   step asks for the rounded result, that step ends "Round your answer to four
+   decimal places." (Elite, 4.4.TB6 and TB7, 2026-10-23). This does not
+   contradict the rule above; it is the "step that genuinely rounds" case.
+
 **Per-distractor EE** (a wrong MC answer's `explainError`) — the opposite:
 
 1. **No** `"You were asked to"` header.

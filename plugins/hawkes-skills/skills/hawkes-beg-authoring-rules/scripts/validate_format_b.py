@@ -3033,7 +3033,11 @@ def check_house_conventions(data, errors, warnings):
         # The stem already states the decimal places; a second copy in the hint
         # and a third in the solution is noise, and the copies drift apart when
         # metadata.DecimalAccuracy changes. TUTOR_HEADER_STANDARD rule 6.
-        if any(t in label for t in TUTOR_LABELS):
+        # A Step-By-Step step's own question (stepByStep[i].instruction) is
+        # directions, not a tutor field: when its neighbours say "do not round"
+        # and it rounds, it MUST say so (Elite, 4.4.TB6/TB7 SBS 7, 2026-10-23).
+        if any(t in label for t in TUTOR_LABELS) and not re.search(
+                r"stepByStep\[\d+\]\.instruction$", label):
             stem = " ".join(
                 _strip_tags(str(data.get(k) or ""))
                 for k in ("questionStatement", "questionHeader"))
