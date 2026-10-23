@@ -1025,3 +1025,13 @@ selecting a part". Next part, Back to the part before, and choosing a tab
 as a separate paragraph above it: focus goes to the question when the part
 opens, so a line above it was skipped (CYU 6.2a, round 5). CYU 2.2b and 8.1b
 are the references.
+
+**64. The solution and the closing message are one group.** In a multi-part
+CYU, once every part is answered, the closing line ("Select any tab to ...,
+or select Reset to start over with new values.") goes INSIDE the last part's
+feedback box, under the solution and after the hidden progress line, never as
+a separate paragraph below it (round 5, 6.2b). The shared `hwNoteInFb(show)`
+helper does this; it is defined BEFORE the widget's own script, because
+render() calls it on load. Do not give the feedback box a group role or a
+name: NVDA would then read only the name on focus and skip the solution
+(rule 9).
