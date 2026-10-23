@@ -350,7 +350,7 @@ each iteration's values, reads the LaTeX with SymPy and checks:
 | COLLIDE | a wrong answer equal to the key (as a value or as a function, + C matched) | SME 14, QB 8 | Urgent |
 | TOLERANCE | a wrong answer inside the key's tolerance band (QB tests the band before the EE answers, so it is graded correct with no feedback) | SME 14, QB 8 | Urgent |
 | DUPLICATE | two wrong answers equal to each other with DIFFERENT explain errors (the student gets one of two diagnoses). The same mistake written two ways with the same EE is a deliberate form variant and is not flagged | QB 8 | Moderate |
-| MARKUP | a function's braces that also take in the next term, `\cos{(2x)+\cos^{2}(2x)}`: it renders right, but the MathML (and a screen reader) reads one argument | QB 2 | Minor |
+| MARKUP | in any expression the question uses (stem, answers, tutor, Step-by-Step text and choices), a function's braces that also take in the next term, `\cos{(2x)+\cos^{2}(2x)}`: it renders right, but the MathML (and a screen reader) reads one argument | QB 2 | Minor |
 
 These tiers overrule the default mapping above for these rows: a wrong intermediate line is
 Critical (it misleads but the key may still be right); a wrong key, a wrong final line and

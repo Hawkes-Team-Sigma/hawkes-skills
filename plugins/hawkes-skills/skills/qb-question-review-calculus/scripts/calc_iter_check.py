@@ -614,6 +614,16 @@ def check_question(q):
     def add(check, step, it, detail):
         key = re.sub(r'"\.\.\..*?\.\.\."', "", detail)      # group by label, not by example
         key = re.sub(r"(evaluates to|resolves to|QB shows|ends at) .*", r"\1", key)
+        if check == "MARKUP":
+            key = "MARKUP"
+            for f in findings:
+                if f["check"] == "MARKUP" and f["step"] == step:
+                    if it not in f["iters"]:
+                        f["iters"].append(it)
+                    e = re.match(r"@Expression\[(\d+)\]", detail).group(1)
+                    if f"@Expression[{e}]" not in f["detail"]:
+                        f["detail"] = f"@Expression[{e}], " + f["detail"]
+                    return
         if check in ("RESTATE", "ROOTS", "CHAIN", "USUB"):
             key = re.sub(r"\d+(\.\d+)?", "#", key)
         for f in findings:
@@ -731,17 +741,22 @@ def check_question(q):
                     if not key.has(C):
                         add("RECOMPUTE", si, n, "indefinite-integral key has no + C")
 
+            # MARKUP: every expression the step uses anywhere (stem, answers, hint, solution,
+            # Step-by-Step text and choices, explain errors), not only the solution
+            cov.add("markup")
+            for r in sorted(set(refs(json.dumps(step)))):
+                mb = MISBRACE.search(R(E.get(r, "")))
+                if mb:
+                    add("MARKUP", si, n, f"@Expression[{r}]: the braces after \\{mb.group(1)} also take in the next term "
+                        f"(\"{mb.group(0)[:40]}...\"); it looks right but the math underneath groups it as one argument")
+
             # CHAIN + ROOTS + FINAL + USUB in the solution
             last_val = None
             udef = None
             for r in sol_refs:
                 raw = R(E.get(r, ""))
-                mb = MISBRACE.search(raw)
-                if mb:
-                    cov.add("markup")
-                    add("MARKUP", si, n, f"@Expression[{r}]: the braces after \\{mb.group(1)} also take in the next term "
-                        f"(\"{mb.group(0)[:40]}...\"); it looks right but the math underneath groups it as one argument")
-                    continue
+                if MISBRACE.search(raw):
+                    continue          # reported once per question below; its lines cannot be compared
                 for h in display_issues(raw, solution=True):
                     add("DISPLAY", si, n, f"solution @Expression[{r}]: {h}")
                 eqs = equations(raw)
