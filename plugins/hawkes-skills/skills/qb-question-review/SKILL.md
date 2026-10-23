@@ -156,11 +156,13 @@ only one of those four places is how this list got long.
    - `copy_all` — 25 items (idx 0–24)
    - `qb_all` — 19 items (idx 0–18)
    - `sme_all` — 19 items (idx 0–18) — also apply the **Chapter Content-Validity Layer**
-   - `a11y_all` — 19 items (idx 0–18) — **Accessibility.** Eight rows are
-     auto-filled from the markup by `build_report.py` (aria-label, lone
-     aria-hidden, sup/sub pairing, en-dash ranges, and the four SVG checks),
-     so write the other ten and leave the auto rows to the scanner — it
-     overwrites them. If you omit the lane entirely the scanner creates it,
+   - `a11y_all` — 19 items (idx 0–18) — **Accessibility.** Nine rows are
+     auto-filled from the markup by `build_report.py` (rows 0, 1, 2, 4: aria-label,
+     lone aria-hidden, sup/sub pairing, en-dash ranges; rows 7, 8, 9, 11: the SVG
+     shape, ids and entities, plus image alt text on row 7; row 12: shaded regions
+     and label contrast), so write the other ten and leave the auto rows to the
+     scanner — it overwrites them. (Before 2026-10-22 three of these checks wrote to
+     rows 17 and 18, under the wrong checklist text.) If you omit the lane entirely the scanner creates it,
      which is deliberate: a question cannot silently skip accessibility.
      here; a variable-type / model mismatch for the chapter is an SME `fail`
    For each item produce `{idx, status (pass|fail|na), note}`. Quote exact text for

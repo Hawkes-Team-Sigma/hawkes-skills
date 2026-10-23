@@ -34,8 +34,13 @@ ROLE_ITEM_COUNTS = {"copy_all": 25, "qb_all": 19, "sme_all": 19, "a11y_all": 19}
 A11Y_AUTO_IDX = {
     0: "ariaLabel", 1: "loneHidden", 2: "supSub", 4: "endash",
     7: "svgShape", 8: "svgDangling", 9: "svgDupeIds", 11: "svgEntity",
-    18: "svgRegionStroke",
+    12: "svgRegionStroke",
 }
+# Fixed 2026-10-22: svgRegionStroke was mapped to row 18 (the screen-reader
+# read-through), imgAlt to row 17 (answer-box size) and svgTextContrast to row 18,
+# so their results showed under the wrong checklist text. Each now writes the row
+# that names it, in the CL.a11y order the app draws: 7 figure shape (images too),
+# 12 shaded regions and contrast.
 
 # Added 2026-08-18. These are scannable and were not being scanned; each one
 # shipped a real defect through a review that reported the lane clean.
@@ -46,9 +51,8 @@ A11Y_AUTO_IDX = {
 # They share rows with the checks above because the checklist is fixed at 19
 # items; the scanner writes whichever finding is worse.
 A11Y_AUTO_EXTRA = {
-    7: ("svgFocusable", "svgTitleText"),
-    17: ("imgAlt",),
-    18: ("svgTextContrast",),
+    7: ("svgFocusable", "svgTitleText", "imgAlt"),
+    12: ("svgTextContrast",),
 }
 
 # A hidden glyph holding only one of these is *meant* to be silent.
