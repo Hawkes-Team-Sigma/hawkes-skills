@@ -1037,7 +1037,7 @@ that renaming ch7's `script='''` marker silently breaks three chapters.
 - **No visible top line at all.** The prompt/answer/question line is removed entirely -- the
   question is already shown above the widget in the GT lesson, and the answer sits on each panel's
   `Result:` line, so a top line just wastes the short frame. The widget starts directly at the
-  chip row. (The full description still lives in the sr-only `<h2>` for screen readers; drop the
+  chip row. (The full description still lives in the sr-only `<h4>` for screen readers; drop the
   `.prompt` `<p>` from the template AND `prompt` from the format tuple.)
 - **Chip row: no "Show:" label, all tools on one line, no box.** Just the tool chips (Excel,
   Desmos, Minitab, R, Rguroo, SPSS, JMP, Hawkes) with compact `.chip` padding so all eight fit one
@@ -1362,7 +1362,7 @@ the SAME words every time. Read
 
 ## The answer value — rounding rule (non-negotiable)
 
-The answer shown in the prompt headline, the sr-only `<h2>`, and every panel's
+The answer shown in the prompt headline, the sr-only `<h4>`, and every panel's
 `Result:` line is the **technology** answer: the tool's **full-precision** value
 rounded **HALF-UP** to the example's display precision. It is **NOT** the table
 value. (The Table GT tab keeps the table rounding; this widget must not.)
@@ -1600,7 +1600,7 @@ So:
 | 2 | Every screenshot's `alt` says what the screen holds and the values on it, as that tool prints them. Never "Excel screenshot" / "SPSS output". Text lives in `_build/ot_alt<N>.py`, keyed by capture file, and an in-place chapter applies it by the picture's bytes (`apply_ch08_alt.py`, `apply_ch09_alt.py`). A value on no picture never goes in the text. | `ot_alt<N>.py` |
 | 3 | A caption names the tool ("Excel", "R"), never a file name. | builder |
 | 4, 23, 25 | Every `.shot img` sits in `<button class="zoom">` with a hidden " Opens a larger view." -- Tab reaches it before Sources, Enter/Space opens it, clicking it reads only the picture. The in-page view moves focus to Close and back to the picture on close. | `ot_zoom` |
-| 5 | Each panel's title bar is `<h3 class="badge">` (looks the same). | `panel_headings` |
+| 5 | Each panel's title bar is `<h5 class="badge">` (looks the same), under the sr-only `<h4>` (round 5, 2026-10-23: the panel sits inside the example's tab box under the page's Solution `<h3>`; it was `<h3>` under an `<h2>`). | `panel_headings` |
 | 6, 14 | Result lines are MathML + spoken twin (section above). Every math glyph in VISIBLE PROSE gets a twin: `<` less than, `>` greater than, `≤ ≥`, `≈` approximately equal to, `√` the square root of, `÷` divided by, `−` minus (negative before a leading number), `·` between non-spaces times, `²` squared, `x̄` x bar, `p̂` p hat, `₁` sub 1. | `ot_spoken` |
 | 7 | Excel layout step names each cell: "In A1 type z and in B1 type 1.45. In A2 type P(z < 1.45)." SPSS: "Replace the three question marks in order: ...", never "Change the ?s". | `ot_wording` |
 | 8, 10, 11 | Dialog/Output (and JMP Calculator/Column Info/Result) are a real tab set: `role="tab"`, `aria-controls`, `aria-selected`, views `role="tabpanel"`. After a view is chosen, one Tab press reaches that view's picture. | `ot_zoom` |
@@ -1711,7 +1711,7 @@ is delivered HTML on the same frame, so it is a gate here too, not a spot check.
   with manual activation, never a bare `aria-selected` / `aria-hidden` swap. `node --check` the inline script before delivery. The
   keyboard order (roving chip, panel `tabindex="0"`) is set by `ot_a11y.tablist()`;
   see "Keyboard order in the tool picker".
-- Start each widget with a visually-hidden `<h2 class="sr-only">` one-line summary.
+- Start each widget with a visually-hidden `<h4 class="sr-only">` one-line summary (level 4: the panel sits under the page's Solution `<h3>`; round 5, 2026-10-23).
 - Web-safe fonts only: Georgia for prose/steps, system-ui for chips/badges.
 
 ## Deliverables & output location

@@ -279,7 +279,7 @@ HTML='''<!DOCTYPE html>
 </head>
 <body>
 <div id="hw-otech">
-  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">%s</h2>
+  <h4 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">%s</h4>
   <p class="prompt">%s</p>
   <div class="bar" role="tablist" aria-label="Other technologies">
     <span class="lbl">Show:</span>%s
