@@ -5,6 +5,8 @@ description: "Trim a BEG4 learn-screen CYU or Interactive: remove extras, one to
 
 # BEG4 Learn-Screen Widget Simplify
 
+> **Accessibility gate (binding).** Any change to a widget, by this skill or any other, ends with `python tools/a11y/audit_a11y.py <changed files>`. Any ERR blocks delivery: fix it, or tell the user in plain words which rule it breaks. The rules and codes are in `hawkes-widget-accessibility`, **Verify before delivering**.
+
 Students told us the CYUs and Interactives were confusing: instructions everywhere, several ways to move around, questions buried under scenarios, and wording that over-explained. This skill is the revision standard Hala set while fixing chapters 1 and 2. Apply it to every remaining widget in `BEG/BEG4/learn-screen/{Check_Your_Understanding,Interactives}/chNN/`.
 
 Use it with `hawkes-interactive-html`, which owns the design and file conventions (pure ASCII, scoped CSS, iframe resize, the choice block), and with `hawkes-widget-accessibility`, which owns every accessibility rule and check. Accessibility rules are never overruled by a design ruling.

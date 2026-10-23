@@ -18,6 +18,26 @@ These rules apply to Check Your Understanding and Explore the Concept widgets, a
 
 ## Verify before delivering
 
+**Every change to a widget ends with the audit, however small, even a one-word edit
+or a change made by another skill.** Run `python tools/a11y/audit_a11y.py <changed files>`
+from the beg-evaluation repo. **Any ERR blocks delivery:** fix it, or stop and tell the
+user in plain words which accessibility rule the change would break and why. Never
+deliver, commit or publish a widget with an ERR. The round 5 checks (2026-10-23) stop
+the retest fixes from drifting back:
+
+| Code | Rule | What it catches |
+|---|---|---|
+| `r9-once` | 9 | feedback sent to the status message AND focused, so it is read twice |
+| `r61-label` | 61 | a box inside its label with other text, or a box with a visible label and an aria-label |
+| `r61-ac` | 61 | a typed box (HTML or built in script) without `autocomplete="off"` |
+| `r62-part` | 62 | a part change (Next part, Back, a tab) that focuses the tab, not the part |
+| `r63-carry` | 63 | a "From Part a" line as its own paragraph outside the question |
+| `r64-note` | 64 | the closing line outside the feedback box, or `hwNoteInFb` defined after the script that calls it |
+| `ot-headings` | OT | an Other Technologies panel with an h2 title or h3 tool names (must be h4 and h5) |
+
+The helpers these rules use are in `assets/round5_helpers.js`; copy them, do not
+rewrite them.
+
 Run these on every finished widget, after the build checks in `hawkes-interactive-html` (pure ASCII, `node --check`).
 
 - `python scripts/check_contrast.py file.html` → `all clear` (the script ships with `hawkes-interactive-html`).

@@ -34,6 +34,8 @@ description: >
 
 # Hawkes "Other Technologies" Learn-Screen widget
 
+> **Accessibility gate (binding).** Any change to a widget, by this skill or any other, ends with `python tools/a11y/audit_a11y.py <changed files>`. Any ERR blocks delivery: fix it, or tell the user in plain words which rule it breaks. The rules and codes are in `hawkes-widget-accessibility`, **Verify before delivering**.
+
 ## STOP — before ANY capture or automation work, read the established process
 
 Chapters 2, 3, 5, 6, 7 and 8 are built and nine tools are automated. **The workflow

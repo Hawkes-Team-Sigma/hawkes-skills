@@ -5,6 +5,8 @@ description: "Build a self-contained, Hawkes-conformant interactive HTML widget 
 
 # Hawkes Interactive HTML + QR
 
+> **Accessibility gate (binding).** Any change to a widget, by this skill or any other, ends with `python tools/a11y/audit_a11y.py <changed files>`. Any ERR blocks delivery: fix it, or tell the user in plain words which rule it breaks. The rules and codes are in `hawkes-widget-accessibility`, **Verify before delivering**.
+
 Produce a Hawkes Stats "Learn Screen" interactive as a **single self-contained HTML file**, named to convention, plus a **print-ready QR code** pointing to where it will be hosted, plus the **embed snippet** for the GT CMS. These conventions were hard-won; follow them exactly to avoid the failure modes called out below.
 
 ## When a draft or directive conflicts with a rule
