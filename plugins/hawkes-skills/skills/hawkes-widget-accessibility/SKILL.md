@@ -1014,3 +1014,10 @@ selecting a part". Next part, Back to the part before, and choosing a tab
   widget does this (Explore 2.3 to 8.5).
 - Never focus the whole panel (rule 11). Arrow keys on the tab row still only
   move between tabs.
+
+**63. An earlier part's answer is read with the next part's question.** A
+"From Part a: ..." line goes INSIDE the question element, as
+`<span class="carry">` on its own line (`.prompt .carry{display:block}`), never
+as a separate paragraph above it: focus goes to the question when the part
+opens, so a line above it was skipped (CYU 6.2a, round 5). CYU 2.2b and 8.1b
+are the references.
