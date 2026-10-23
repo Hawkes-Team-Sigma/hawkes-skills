@@ -264,6 +264,12 @@ what focus does not read ("New values.", "Part b of 3.", the scenario line),
 never the prompt again. Rule 5 still stands: when focus goes to an answer box,
 the prompt is not focused, so the status message does read it. The 2026-10-05
 sweep found this repeat in 36 CYUs and 2 Interactives.
+*(Round 5, 2026-10-23: the Discover and Practice rebuilds brought the repeat
+back in 8 Explore widgets (3.3, 4.3, 4.5, 4.6, 5.1, 5.4, 6.1, 6.5): each wrote
+the feedback to the status message AND focused it. A rebuilt widget is checked
+for this before it ships. The same holds for a send-off or Try another: when
+focus lands on the box that holds the new text, the status message says only
+"New scenario.")*
 
 Round 2 (2026-10-06) settled the remaining cases:
 - **Nothing is announced when the cover page or a part opens.** Focus goes to
@@ -980,3 +986,18 @@ p Shape a Binomial Distribution. Activity type: Discover." (Look in
 - **Every screenshot is served with the Finder** (`img/www2/...`), never from
   www2.hawkeslearning.com, so nothing depends on the external site and Chrome
   asks for no local network access.
+
+## ACCESSIBILITY — round 5, systematic issues (2026-10-23, BINDING)
+
+**61. A typed box has ONE name, from ONE label, and no autocomplete.**
+- Tie the label to the box with `for`/`id`: `<label for="c2mu"><span
+  class="sr-only">Curve 2 mean </span><var>&#956;</var></label><input id="c2mu"
+  ...>`. Never wrap the box inside its label together with hidden text: NVDA
+  read "Curve 2 mean μ Curve 2 mean μ" in Explore 6.1.
+- Never a visible label AND an `aria-label` on the same box. When the box needs
+  a spoken name that differs from what is shown, the visible label gets
+  `aria-hidden="true"` (Explore 4.4).
+- Every typed box (`type="text"` or `"number"`, in the HTML or built in script)
+  carries `autocomplete="off"`, or the screen reader adds "has auto complete".
+  "Spin button" and "editable" are how a number box is announced and stay
+  (rule 39 keeps `type="number"` for its arrow steps).
