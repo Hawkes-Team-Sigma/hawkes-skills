@@ -29,7 +29,7 @@ because the topic is calculus, not statistics.
 
 ## Output
 - A standalone `report.html` that opens the QB Proof Lab app with the question(s)
-  loaded and your review pre-filled across the three role checklists, verdicts set,
+  loaded and your review pre-filled across the four role checklists, verdicts set,
   and the iteration quality check filled by the calculator. The API banner is hidden.
 
 ## The calculator does the math (added 2026-10-22)
@@ -67,24 +67,28 @@ eye. Needs `pip install sympy antlr4-python3-runtime==4.11` (exactly 4.11).
    scrape", say so in QB row 8's note and ask for a re-scrape with the current
    collector.
 
-3. **Read the rubric.** Read `reference/review_rubric.md` (the three role checklists,
+3. **Read the rubric.** Read `reference/review_rubric.md` (the four role checklists,
    platform rules, and the **calculus-specific rules** — solution step-by-step math
    consistency, u/du and chain-rule consistency, broken-graph detection, variablized-
    content rule, and the iteration math-verification rules) and `reference/data_schema.md`
    (input + output shapes and the exact per-role item counts).
 
 4. **Review each question.** For every question (0-based index), resolve iteration-1
-   values and evaluate all three checklists:
+   values and evaluate all four checklists:
    - `copy_all` — 20 items (idx 0–19) — Copy / Tutor / Pedagogy
    - `qb_all`  — 17 items (idx 0–16) — QB / Platform / Technical
    - `sme_all` — 15 items (idx 0–14) — SME / Math Integrity
+   - `a11y_all` — 19 items (idx 0–18) — **Accessibility** (added 2026-10-22, the same
+     lane as the statistics reviewer). Nine rows are filled by the build's scan of the
+     markup; write the other ten. A lane you skip is created with `pending` rows and
+     cannot pass, so a question cannot silently skip accessibility.
    For each item produce `{idx, status (pass|fail|na), note}`, and for every `fail`
    add a `severity` (`urgent|critical|moderate|minor`) and prefix the note with that
    tier in brackets — see the Severity Tagging section of the rubric. Quote exact text
    for every `fail`. Mark items that genuinely need QB platform access as `na` (and SME
    idx 14, which the calculator fills). Do not hedge — cite a specific
    value/field/step or pass. Set each role's `verdict` and the question's top-level
-   `verdict` (worst of the three). Optionally add `iterCheckResult` with a difficulty
+   `verdict` (worst of the four). Optionally add `iterCheckResult` with a difficulty
    rating per iteration; the build writes the status and notes.
 
 5. **Write `reviews.json`** to `outputs/reviews.json`, keyed by question index,

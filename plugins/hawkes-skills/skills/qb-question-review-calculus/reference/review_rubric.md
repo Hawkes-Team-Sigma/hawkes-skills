@@ -3,7 +3,7 @@
 You are a strict professional proofreader for Hawkes Learning, an online math
 education platform, with expertise in **calculus** — limits, derivatives, integrals,
 techniques of integration, sequences and series, and applications. Review each scraped
-question against the three role checklists below and produce a `reviews.json` (schema in
+question against the four role checklists below and produce a `reviews.json` (schema in
 `data_schema.md`).
 
 Evaluate wording and platform items using **iteration-1 resolved values**. The math is
@@ -323,6 +323,64 @@ Group D — Explain Errors (Conceptual Validity)
 
 ---
 
+## ROLE 4 — `a11y_all` · Accessibility  (19 items, idx 0–18)  — added 2026-10-22
+
+Ported from the statistics reviewer so both subjects sweep the same four lanes: a
+question is not reviewed until Copy, QB, SME **and Accessibility** have a verdict.
+Governed by the official **"Question Builder Accessibility Support"** document and
+`hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md`. Rows marked
+*(auto)* are written by `build_report.py`'s scan of the markup; write the other rows.
+A clean scan is a floor, not a ceiling: it means no mechanical defect, not that the
+question is accessible. Rows you leave out stay `pending` and the lane cannot pass.
+
+Group A — The spoken-twin pattern
+- 0  No `aria-label` anywhere in question or tutor content. *(auto)*
+- 1  Every hidden glyph has its spoken twin, `<span aria-hidden="true">…</span><span
+     class="sr-only">…</span>`; decorative separators are the exception. *(auto)*
+- 2  Superscripts and subscripts read as words. *(auto flags the markup; judge the wording)*
+- 3  Roman numerals read as number words in place.
+- 4  En-dash ranges say "to", never "minus". *(auto)*
+- 5  Abbreviations expand (Mon → Monday).
+- 6  Spoken text is complete enough to retype from where the student must retype it.
+
+Group B — Figures (QB graphs, images, SVG)
+- 7  Every `<svg>` uses the four-part shape, carries `focusable="false"` and a non-empty
+     `<title>`; every `<img>` has alt text under 125 characters **or** QB's own long
+     description (`aria-describedby` to an sr-only div that exists, which the house
+     standard exempts from the alt rule). *(auto)* — cf. `qb_all` 13
+- 8  Every `aria-labelledby` resolves. *(auto)*
+- 9  Ids are unique per occurrence. *(auto)*
+- 10 The description says what the figure shows, derived from the figure, giving away
+     nothing it withholds. **A QB graph placed in the question (`@Graph[n]`) with no alt
+     text, no `<gridsummary>` and no `<gridcaption>` is failed here automatically**; when
+     it has one, read it against the graph in a few iterations (the graph changes with
+     the variables, so a fixed description can be wrong in some of them).
+- 11 No HTML entities inside a figure description. *(auto)*
+- 12 A shaded region (area between curves, a solid's cross-section) is bounded by a
+     stroke or clears 3:1 against the canvas, and SVG label text clears 4.5:1. *(auto
+     for SVG; read a QB graph's colours by eye)*
+
+Group C — Tables
+- 13 A highlighted cell is announced in real text; colour has no accessible name.
+- 14 `<caption>` holds the table name only; the longer description is a `<p>` above.
+- 15 Table furniture with an operator or a variable goes through MathML.
+     Rows 13–15 are `na` for a question with no table.
+
+Group D — Delivery
+- 16 `.sr-only` renders hidden in the student preview. Needs the preview: `na` here
+     unless you looked.
+- 17 Answer text boxes are sized to the expected answer, never Auto — read
+     `TextBoxSize` on every free-response step and Step-by-Step step.
+- 18 One iteration read end to end with a screen reader before sign-off: `na` when
+     none is available, never silently skipped.
+
+Calculus notes. A mis-braced function (`\cos{(2x)+\cos^2(2x)}`) is found by the
+calculator under QB 2; it is an accessibility defect too, because the MathML a screen
+reader speaks takes the wrong argument, so fail row 6 as well (Minor), citing QB 2.
+Interval notation and `\infty` go through the Expression Builder like any other math.
+
+---
+
 ## Iteration math verification (SME role only)
 
 **The answer column is NOT right by construction (corrected 2026-10-22).** This section
@@ -420,7 +478,7 @@ See `data_schema.md` for the exact `iterCheckResult` shape.
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but
 nothing is a hard fail; `verdict = pass` only if all items are `pass`/`na`.
-The question's top-level `verdict` = the worst of the three role verdicts
+The question's top-level `verdict` = the worst of the four role verdicts
 (fail > flag > pass). A passing verdict with an underlying failed item is forbidden.
 
 ## Note-writing rules (for any `fail`)

@@ -29,12 +29,41 @@ solution line. A calculator finding always wins over a hand-written pass. A clea
 calculator row never overwrites a hand-written fail: the calculator only reads
 part of the working, and the reviewer may have seen what it could not.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 
-VALID_STATUS = {"pass", "fail", "na", "flag"}
+# "pending" = a row nobody has read yet (the accessibility lane is created up front so a
+# question cannot skip it; its reading rows stay pending until a reviewer fills them).
+VALID_STATUS = {"pass", "fail", "na", "flag", "pending"}
 VALID_VERDICT = {"pass", "fail", "flag"}
 # Number of checklist items per role — must match the CL definition in the app.
-ROLE_ITEM_COUNTS = {"copy_all": 20, "qb_all": 17, "sme_all": 15}
+ROLE_ITEM_COUNTS = {"copy_all": 20, "qb_all": 17, "sme_all": 15, "a11y_all": 19}
+
+# ---------------------------------------------------------------- accessibility
+# The Accessibility lane, ported from the statistics reviewer (2026-10-22): same 19
+# rows, same scan. Rows decided by scanning the markup: index -> scanner key, matching
+# the `auto:` fields on CL.a11y in the template. The rest of the lane is read.
+#
+# Row numbers follow the checklist as the app draws it. (The statistics builder at
+# the time wrote svgRegionStroke to row 18, the screen-reader row, imgAlt to row 17,
+# the text-box row, and svgTextContrast to row 18; here each lands on its own row.)
+A11Y_AUTO_IDX = {
+    0: "ariaLabel", 1: "loneHidden", 2: "supSub", 4: "endash",
+    7: "svgShape", 8: "svgDangling", 9: "svgDupeIds", 11: "svgEntity",
+    12: "svgRegionStroke",
+}
+# Extra scans folded into a row; a fail always wins over a pass.
+#   svgFocusable / svgTitleText  keyboard users tabbing in; an empty <title> names it ""
+#   imgAlt                       raster image alt present and under 125 characters
+#   svgTextContrast              SVG label text under 4.5:1
+#   graphAlt                     a QB graph (visuals) with no alt text: fail-only, so
+#                                row 10 (does the description say what the graph shows)
+#                                stays the reviewer's to read when alt text is there
+A11Y_AUTO_EXTRA = {
+    7: ("svgFocusable", "svgTitleText", "imgAlt"),
+    10: ("graphAlt",),
+    12: ("svgTextContrast",),
+}
+FAIL_ONLY = {"graphAlt"}
 
 # Checklist rows the calculator decides: (role, idx) -> (finding types, coverage
 # tags that mean the row was actually checked, severity per finding type).
@@ -56,6 +85,340 @@ CALC_ROWS = {
 SEV_RANK = {"urgent": 0, "critical": 1, "moderate": 2, "minor": 3}
 # Iteration status per finding type: these two do not make an iteration wrong.
 SOFT = {"DISPLAY", "DUPLICATE", "MARKUP"}
+
+
+# A hidden glyph holding only one of these is *meant* to be silent.
+_DECOR = re.compile(r'^(?:&rsaquo;|›|&middot;|·|&bull;|•|&nbsp;|\s)*$')
+
+
+
+# ---------------------------------------------------------------- contrast
+# Added 2026-08-18. Nothing measured contrast before, which is how a 3.70:1
+# white in-bar label and a 149-character alt shipped through a clean review.
+def _lum(hexc):
+    h = hexc.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    try:
+        ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    except ValueError:
+        return None
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = [f(c) for c in ch]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b="#ffffff"):
+    la, lb = _lum(a), _lum(b)
+    if la is None or lb is None:
+        return None
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _all_strings(o, out):
+    if isinstance(o, str):
+        out.append(o)
+    elif isinstance(o, list):
+        for v in o:
+            _all_strings(v, out)
+    elif isinstance(o, dict):
+        for v in o.values():
+            _all_strings(v, out)
+    return out
+
+
+def scan_a11y(question):
+    """Mechanical accessibility defects in one scraped question.
+
+    Returns {scanner_key: (status, note)}. A clean scan is a FLOOR, not a
+    ceiling: it means nothing detectable is broken, not that the question is
+    accessible. Items 3, 5, 6, 10, 12-17 are deliberately not scanned — they
+    need a person.
+    """
+    s = "\n".join(_all_strings(question, []))
+    r = {}
+
+    # NOTE: do NOT subtract the aria-labelledby count. `aria-label=` cannot
+    # match inside `aria-labelledby=` (the next character is 'l', not '='), so
+    # subtracting double-discounts and lets a reintroduced aria-label score as
+    # clean. Caught in testing, 2026-08-13.
+    n_lab = len(re.findall(r'aria-label\s*=', s))
+    if n_lab > 0:
+        eg = (re.search(r'aria-label="([^"]{0,60})', s) or [None, ""])[1]
+        r["ariaLabel"] = ("fail", f'{n_lab} aria-label attribute(s) in content — retired. e.g. "{eg}…"')
+    else:
+        r["ariaLabel"] = ("pass", "no aria-label in content")
+
+    lone = []
+    for m in re.finditer(r'<span[^>]*aria-hidden="true"[^>]*>((?:(?!</span>).)*)</span>'
+                         r'(\s*<span[^>]*class="sr-only"[^>]*>)?', s, re.S):
+        if m.group(2):
+            continue
+        inner = re.sub(r'<[^>]+>', '', m.group(1))
+        if _DECOR.match(inner):
+            continue
+        lone.append(inner.strip()[:40])
+    r["loneHidden"] = (("fail", f'{len(lone)} hidden element(s) with no sr-only twin, e.g. "{lone[0]}"')
+                       if lone else ("pass", "every hidden glyph has its twin"))
+
+    subs = list(re.finditer(r'<su[pb]\b[^>]*>.*?</su[pb]>', s, re.S))
+    unpaired = [m for m in subs if 'aria-hidden="true"' not in s[max(0, m.start() - 120):m.start()]]
+    if subs and unpaired:
+        r["supSub"] = ("fail", f"{len(unpaired)} of {len(subs)} sup/sub not inside an aria-hidden twin — check the spoken wording")
+    elif subs:
+        r["supSub"] = ("pass", f"{len(subs)} sup/sub, all paired")
+    else:
+        r["supSub"] = ("na", "no sup/sub in this question")
+
+    dashes = list(re.finditer(r'\d\s*(?:&ndash;|–)\s*\d', s))
+    bad = [m for m in dashes if 'aria-hidden' not in s[max(0, m.start() - 90):m.start()]]
+    if bad:
+        r["endash"] = ("fail", f'{len(bad)} numeric en-dash range(s) with no "to" twin — reads as "minus"')
+    elif dashes:
+        r["endash"] = ("pass", f"{len(dashes)} range(s), all paired")
+    else:
+        r["endash"] = ("na", "no numeric en-dash ranges")
+
+    # -- raster images: alt present, non-empty, under 125 chars.
+    # Runs BEFORE the no-figure early return: a question can have images and no
+    # SVG (4.2.CQ3 is exactly that), and qb item 17 was being judged by hand.
+    _imgs = re.findall(r'<img\b[^>]*>', s, re.I)
+    if _imgs:
+        _bad = []
+        for t in _imgs:
+            a = re.search(r'\balt="([^"]*)"', t, re.I)
+            # QB's own long-description feature: alt=" " plus aria-describedby pointing
+            # at an sr-only description. The house standard exempts it
+            # (ACCESSIBILITY_MARKUP_STANDARDS.md); it counts as described when the
+            # id it points at exists and holds text.
+            d = re.search(r'aria-describedby="([^"]+)"', t, re.I)
+            described = bool(d) and re.search(
+                r'id="' + re.escape(d.group(1)) + r'"[^>]*>\s*[^<\s]', s) is not None
+            if not a or not a.group(1).strip():
+                if not described:
+                    _bad.append("no alt text and no linked description")
+            elif len(a.group(1)) > 125:
+                _bad.append(f"alt {len(a.group(1))} chars (limit 125)")
+        r["imgAlt"] = (("fail", f"{len(_bad)} of {len(_imgs)} <img>: " + "; ".join(_bad[:3]))
+                       if _bad else
+                       ("pass", f"{len(_imgs)} image(s), each with alt text under 125 characters "
+                                f"or a linked description"))
+
+    svgs = list(re.finditer(r'<svg\b([^>]*)>', s))
+    if not svgs:
+        for k in ("svgShape", "svgDangling", "svgDupeIds", "svgEntity",
+                  "svgRegionStroke"):
+            r[k] = ("na", "no SVG figures in this question")
+        return r
+
+    # Judge EACH figure, not the document. A single surviving wrapper anywhere
+    # would otherwise vouch for every broken figure in the question.
+    blocks = re.findall(r'<svg\b([^>]*)>(.*?)</svg>', s, re.S)
+    unnamed = [a for a, _ in blocks if "aria-labelledby=" not in a]
+    nogroup = [a for a, b in blocks if "aria-labelledby=" in a
+               and '<g aria-hidden="true">' not in b]
+    notitle = [a for a, b in blocks if "aria-labelledby=" in a
+               and not re.search(r'<title\b[^>]*id=', b)]
+    if unnamed:
+        r["svgShape"] = ("fail", f"{len(unnamed)} of {len(blocks)} <svg> missing aria-labelledby — unnamed graphic")
+    elif nogroup:
+        r["svgShape"] = ("fail", f'{len(nogroup)} of {len(blocks)} <svg> named but missing the <g aria-hidden="true"> wrapper')
+    elif notitle:
+        r["svgShape"] = ("fail", f"{len(notitle)} of {len(blocks)} <svg> named but carrying no <title id>")
+    else:
+        r["svgShape"] = ("pass", f"{len(blocks)} figure(s) in the four-part shape")
+
+    ids, dangling = [], []
+    for m in svgs:
+        lb = re.search(r'aria-labelledby="([^"]+)"', m.group(1))
+        if not lb:
+            continue
+        parts = lb.group(1).split()
+        did, tid = (parts + parts)[:2]
+        ids += [did, tid]
+        for i in (did, tid):
+            if f'id="{i}"' not in s:
+                dangling.append(i)
+    if dangling:
+        r["svgDangling"] = ("fail", f'{len(dangling)} dangling id reference(s), e.g. "{dangling[0]}" — the figure is silently unnamed')
+    elif ids:
+        r["svgDangling"] = ("pass", "every aria-labelledby resolves")
+    else:
+        # Nothing carried aria-labelledby, so there is nothing to resolve. Say
+        # so rather than "all resolved" — a vacuous pass next to svgShape's
+        # fail is how a reviewer talks themselves out of the real finding.
+        r["svgDangling"] = ("na", "no named figures to check — see the shape row")
+
+    # Duplicates are counted over the ids ACTUALLY DECLARED in the markup, not
+    # just the ones referenced. Two <div class="sr-only"> sharing an id is the
+    # same defect as two figures pointing at one, and only this catches it.
+    declared = re.findall(r'\bid="(a11y[A-Za-z]*\d+|[A-Za-z_][\w:-]*)"', s)
+    declared = [d for d in declared if d in set(ids)] or ids
+    dupes = sorted({i for i in declared if declared.count(i) > 1})
+    if dupes:
+        r["svgDupeIds"] = ("fail", f'{len(dupes)} id(s) declared more than once, e.g. "{dupes[0]}" — associations break after the first')
+    else:
+        r["svgDupeIds"] = ("pass", f"{len(ids)//2} figure(s), all ids unique")
+
+    descs = re.findall(r'<div class="sr-only"[^>]*>(.*?)</div>', s, re.S)
+    ent = [d for d in descs if re.search(r'&\w+;|&#\d+;', d)]
+    # A region distinguished only by its fill conveys meaning with colour
+    # alone. Measured on the Chapter 6 palette the two fills are 1.53:1, under
+    # the 3:1 WCAG 1.4.11 requires of a graphical object you must read. No
+    # scanner reports this: WAVE cannot measure inside an SVG.
+    #
+    # Judge PER FIGURE, and only where there is something to distinguish: a
+    # curve carries a background band AND a region of interest. The band needs
+    # no outline -- the stroked curve is its edge -- so the test is that at
+    # least one filled path in the figure carries a boundary. Counting every
+    # filled path instead reported 80 of 112 on figures that are correct.
+    _bad_fig = 0
+    _fig = 0
+    for _svg in re.findall(r'<svg\b.*?</svg>', s, re.S | re.I):
+        _fills = re.findall(r'<(?:path|rect|polygon|circle)\b[^>]*fill="#(?!fff|ffffff)[0-9a-fA-F]{3,6}"[^>]*>',
+                            _svg, re.I)
+        if len(_fills) < 2:
+            continue                      # nothing to tell apart
+        _fig += 1
+        # A stroke is ONE way to bound a region; >=3:1 against the canvas is the
+        # other, and WCAG 1.4.11 asks for the contrast, not the stroke. Testing
+        # for a stroke alone reported 126 false failures on 4.2 (2026-08-18),
+        # where every marker is 5.1-8.7:1 on white.
+        _unbounded = []
+        for t in _fills:
+            if re.search(r'stroke=', t, re.I):
+                continue
+            _c = re.search(r'fill="(#[0-9a-fA-F]{3,6})"', t, re.I)
+            _r = _contrast(_c.group(1)) if _c else None
+            if _r is not None and _r < 3.0:
+                _unbounded.append(t)
+        if _unbounded:
+            _bad_fig += 1
+    if _bad_fig:
+        r["svgRegionStroke"] = ("fail", f"{_bad_fig} of {_fig} figure(s) distinguish "
+                                        f"the shaded region by fill alone - no "
+                                        f"boundary stroke, so colour is the only cue")
+    elif _fig:
+        r["svgRegionStroke"] = ("pass", f"{_fig} figure(s), shaded region bounded by "
+                                        f"a stroke as well as a fill")
+    r["svgEntity"] = (("fail", f"{len(ent)} description(s) contain an HTML entity — reads unpredictably")
+                      if ent else ("pass", "descriptions are entity-free"))
+
+    # -- focusable="false" on every <svg> (keyboard users must not tab into it)
+    _svgs = re.findall(r'<svg\b[^>]*>', s, re.I)
+    _nofocus = [t for t in _svgs if 'focusable=' not in t.lower()]
+    if _svgs:
+        r["svgFocusable"] = (("fail", f"{len(_nofocus)} of {len(_svgs)} <svg> missing "
+                                      f'focusable="false" — keyboard users tab into the graphic')
+                             if _nofocus else
+                             ("pass", f'all {len(_svgs)} <svg> carry focusable="false"'))
+
+    # -- <title> must not be empty (an empty title names the figure "")
+    _empty_title = re.findall(r'<title\b[^>]*>\s*</title>', s, re.I)
+    if re.search(r'<title\b', s, re.I):
+        r["svgTitleText"] = (("fail", f"{len(_empty_title)} <title> element(s) are empty")
+                             if _empty_title else ("pass", "every <title> carries text"))
+
+    # -- text inside an SVG must clear 4.5:1 against the canvas
+    _lowtext = []
+    for _svg in re.findall(r'<svg\b.*?</svg>', s, re.S | re.I):
+        _bg = "#ffffff"
+        for _t in re.finditer(r'<text\b[^>]*fill="(#[0-9a-fA-F]{3,6})"[^>]*>([^<]+)</text>', _svg, re.I):
+            c = _contrast(_t.group(1), _bg)
+            # a label sitting ON a filled band is judged by the reviewer, not here
+            _y = re.search(r'\by="([\d.]+)"', _t.group(0))
+            _onband = False
+            if _y:
+                for _rect in re.finditer(r'<rect\b[^>]*y="([\d.]+)"[^>]*height="([\d.]+)"', _svg, re.I):
+                    _y0 = float(_rect.group(1)); _y1 = _y0 + float(_rect.group(2))
+                    if _y0 <= float(_y.group(1)) <= _y1:
+                        _onband = True
+            if _onband or c is None:
+                continue
+            if c < 4.5:
+                _lowtext.append(f'"{_t.group(2)[:18]}" {_t.group(1)} = {c:.2f}:1')
+    if re.search(r'<svg\b', s, re.I):
+        r["svgTextContrast"] = (("fail", f"{len(_lowtext)} SVG label(s) under 4.5:1 — "
+                                         + "; ".join(_lowtext[:3]))
+                                if _lowtext else
+                                ("pass", "every SVG label off the bands clears 4.5:1"))
+    return r
+
+
+
+def autofill_a11y(questions, reviews):
+    """Pre-mark the scannable accessibility rows from the markup.
+
+    The reviewer confirms or overrides in the app, so this writes the finding
+    rather than deciding it. Rows the scanner does not cover are left exactly
+    as the reviewer wrote them; if the lane is absent entirely it is created so
+    a question can never silently skip accessibility.
+    """
+    filled = 0
+    for qi, q in enumerate(questions):
+        # reviews may be keyed by int or str depending on who wrote the file.
+        key = qi if qi in reviews else str(qi)
+        rv = reviews.setdefault(key, {})
+        rv.setdefault("aiResults", {})
+        lane = rv["aiResults"].setdefault("a11y_all", {})
+        items = {it.get("idx"): it for it in lane.get("items", [])}
+        scan = scan_a11y(q)
+        scan.update(_graph_alt(q))
+        for idx in range(ROLE_ITEM_COUNTS["a11y_all"]):
+            items.setdefault(idx, {"idx": idx, "status": "pending", "note": ""})
+        for idx, scan_key in A11Y_AUTO_IDX.items():
+            if scan_key not in scan:
+                continue
+            status, note = scan[scan_key]
+            items[idx]["status"] = status
+            items[idx]["note"] = f"[auto] {note}"
+            filled += 1
+        # extra scans fold into their row; a fail always wins over a pass
+        for idx, keys in A11Y_AUTO_EXTRA.items():
+            for scan_key in keys:
+                if scan_key not in scan:
+                    continue
+                status, note = scan[scan_key]
+                if scan_key in FAIL_ONLY and status != "fail":
+                    continue
+                cur = items.get(idx, {"idx": idx, "status": "pending", "note": ""})
+                if cur.get("status") == "fail" and status != "fail":
+                    continue
+                cur["status"] = status
+                prev = cur.get("note", "")
+                add = f"[auto] {note}"
+                cur["note"] = (prev + " | " + add) if prev.startswith("[auto]") else add
+                items[idx] = cur
+                filled += 1
+        lane["items"] = [items[i] for i in sorted(items)]
+        lane.setdefault("loading", False)
+        st = {it["status"] for it in lane["items"]}
+        lane["verdict"] = "fail" if "fail" in st else ("flag" if "flag" in st else
+                          ("pass" if st <= {"pass", "na"} else lane.get("verdict", "flag")))
+    return filled
+
+
+def _graph_alt(q):
+    """A QB graph-builder graph placed in the question (@Graph[n]) needs alt text: the
+    visual's own alt field, or the graph's <gridsummary> / <gridcaption>. Graphs that
+    are stored but never placed are not shown to anyone and are skipped."""
+    vis = [v for v in (q.get("visuals") or []) if isinstance(v, dict)]
+    placed = set(re.findall(r"@Graph\[(\d+)\]", json.dumps(q)))
+    vis = [v for v in vis if str(v.get("index")) in placed]
+    if not vis:
+        return {}
+
+    def has_alt(v):
+        x = v.get("xml") or ""
+        inner = " ".join(re.findall(r"<grid(?:summary|caption)>(.*?)</grid(?:summary|caption)>", x, re.S))
+        return bool((v.get("ariaLabel") or v.get("alt") or v.get("content") or "").strip()
+                    or re.sub(r"<[^>]+>", "", inner).strip())
+    missing = [str(v.get("index")) for v in vis if not has_alt(v)]
+    if missing:
+        return {"graphAlt": ("fail", f"{len(missing)} of {len(vis)} graph(s) placed in the question "
+                                     f"have no alt text, summary or caption (graph {', '.join(missing)})")}
+    return {"graphAlt": ("pass", f"{len(vis)} graph(s) carry alt text")}
 
 
 def warn(msg):
@@ -217,7 +580,7 @@ def validate_reviews(reviews):
         for role_key, res in air.items():
             if role_key not in ROLE_ITEM_COUNTS:
                 warn(f"q{qkey}: unexpected aiResults key '{role_key}' "
-                     f"(expected copy_all/qb_all/sme_all).")
+                     f"(expected copy_all/qb_all/sme_all/a11y_all).")
             items = res.get("items", [])
             expected = ROLE_ITEM_COUNTS.get(role_key)
             if expected is not None and len(items) != expected:
@@ -262,6 +625,14 @@ def main():
         warn("--no-calculator: NO iteration math check in this report.")
     else:
         reviews = apply_calculator(kept_questions(parsed_q), reviews)
+    n_a11y = autofill_a11y(kept_questions(parsed_q), reviews)
+    print(f"  [a11y] auto-filled {n_a11y} accessibility row(s)")
+    # the lane counts toward the question verdict like every other lane
+    _rank = {"pass": 0, "flag": 1, "fail": 2}
+    for rv in reviews.values():
+        lane = (rv.get("aiResults") or {}).get("a11y_all") or {}
+        if lane.get("verdict") in _rank:
+            rv["verdict"] = max(rv.get("verdict") or "pass", lane["verdict"], key=_rank.get)
     reviews = validate_reviews(reviews)
 
     with open(args.template, encoding="utf-8") as f:

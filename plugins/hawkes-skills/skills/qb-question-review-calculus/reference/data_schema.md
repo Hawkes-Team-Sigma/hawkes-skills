@@ -72,11 +72,13 @@ question you reviewed.
 ```
 
 ### aiResults rules
-- Keys are exactly `copy_all`, `qb_all`, `sme_all`.
-- `items` length must match the checklist: **copy = 20, qb = 17, sme = 15**, with
+- Keys are exactly `copy_all`, `qb_all`, `sme_all`, `a11y_all`.
+- `items` length must match the checklist: **copy = 20, qb = 17, sme = 15, a11y = 19**, with
   `idx` running 0..N-1 in the order listed in `review_rubric.md`. The app maps each
   `idx` to that flat position, so order and count must be exact.
-- `status` ∈ `pass | fail | na`. (`flag` is used at the verdict level, not per item.)
+- `status` ∈ `pass | fail | na` (`pending` = not yet read; the build creates the
+  accessibility lane with `pending` rows when you leave it out, and a pending row
+  keeps the lane from passing). (`flag` is used at the verdict level, not per item.)
 - `severity` (fail items only) ∈ `urgent | critical | moderate | minor` — see the
   Severity Tagging section of `review_rubric.md`. Also prefix the `note` with the tier
   in brackets (e.g. `[Urgent] …`) so it shows in the baked report. Pass/`na` items omit
@@ -91,7 +93,7 @@ question you reviewed.
 - Optional `flagged_iterations`: array of 1-based iteration numbers, only for
   iteration-specific fails. Omit otherwise.
 - `verdict` per role: fail if any item fails; flag if uncertain; else pass.
-- The top-level question `verdict` = worst of the three role verdicts.
+- The top-level question `verdict` = worst of the four role verdicts.
 
 ### iterCheckResult (written by the build; you may add difficulty)
 

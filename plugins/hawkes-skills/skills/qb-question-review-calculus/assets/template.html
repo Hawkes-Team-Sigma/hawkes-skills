@@ -360,6 +360,7 @@ window.MathJax = {
     <option value="copy">Copy / Tutor / Pedagogy</option>
     <option value="qb">QB / Platform / Technical</option>
     <option value="sme">SME / Math Integrity</option>
+    <option value="a11y">Accessibility</option>
   </select>
   <button class="btn btn-ai" id="ai-all-btn" onclick="runAIAll()" style="display:none">AI Review All</button>
   <button class="btn btn-green" id="full-analysis-btn" onclick="runFullAnalysis()" style="display:none" title="Runs all 3 checklists + iteration checker for every question">⚡ Full Analysis</button>
@@ -484,6 +485,37 @@ const CL = {
       {text:'No wrong answer value matches the correct answer in any iteration — checked automatically in Iteration Quality Check below', field:'answers,explainError', aiSkip:true},
     ]},
   ]},
+  // Accessibility lane, ported from the statistics reviewer 2026-10-22. Rows marked
+  // auto: are pre-filled by build_report.py's scan of the markup; the rest are read.
+  a11y: {label:'Accessibility', groups:[
+    {title:'The spoken-twin pattern', items:[
+      {text:'No aria-label anywhere in question or tutor content — retired 2026-08-13, and a hard ERROR in validate_format_b.py (cf. Copy 20)', field:'solution', auto:'ariaLabel'},
+      {text:'Every hidden glyph has its spoken twin: <span aria-hidden="true">…</span><span class="sr-only">…</span>. An aria-hidden with no sr-only sibling is content the student never hears — decorative separators are the intended exception', field:'solution', auto:'loneHidden'},
+      {text:'Superscripts and subscripts read as words — 4<sup>th</sup> → "fourth", n₁ → "n subscript 1"', field:'questionStatement', auto:'supSub'},
+      {text:'Roman numerals read as number words in place — "Type one Error", not "Roman numeral one" and not "Type eye Error"', field:'questionStatement'},
+      {text:'En-dash ranges say "to" — 18–30 reads "18 to 30", never "18 minus 30"', field:'questionStatement', auto:'endash'},
+      {text:'Abbreviations expand — Mon → Monday, Jan → January', field:'questionStatement'},
+      {text:'Spoken text is complete enough to retype from where the student must retype it (formula, command, cell range) — every character and its punctuation, not a paraphrase', field:'solution'},
+    ]},
+    {title:'Figures', items:[
+      {text:'Every <svg> uses the four-part shape: role="img" + aria-labelledby, a short <title id>, <g aria-hidden="true"> around the graphics, and the description in a trailing sr-only div (cf. QB 17)', field:'visuals', auto:'svgShape'},
+      {text:'Every aria-labelledby resolves — the <title id> and the sr-only div id both exist. A dangling reference is an unnamed figure and it fails silently', field:'visuals', auto:'svgDangling'},
+      {text:'Ids are unique per occurrence — a figure per iteration generates many, and a reused id breaks every association after the first', field:'visuals', auto:'svgDupeIds'},
+      {text:'The description states what the figure shows — the mean, the marked boundaries, which side is shaded, any cutoff markers — derived from the geometry, not the scenario. Says nothing the figure does not show, gives away nothing it withholds', field:'visuals'},
+      {text:'No HTML entities inside a figure description; they read unpredictably', field:'visuals', auto:'svgEntity'},
+      {text:'Every shaded region carries a stroked BOUNDARY, not just a different fill \u2014 fill-vs-fill measured 1.53:1 on the Ch6 palette, under the 3:1 WCAG 1.4.11 wants of a graphic you must read. WAVE cannot see inside an SVG and will always report zero contrast errors here (WCAG 1.4.11, 1.4.1)', field:'visuals', auto:'svgRegionStroke'},
+    ]},
+    {title:'Tables and highlighted values', items:[
+      {text:'A highlighted lookup cell is announced in real text naming the row, the column and the value — colour has no accessible name (§4a, cf. Copy 17)', field:'solution'},
+      {text:'<caption> holds the table name only; the longer description is a <p> above the table, and summary carries nothing the caption already has', field:'questionStatement'},
+      {text:'Table furniture (caption, header axes) with an operator or a variable in it goes through MathML; bare numeric cells stay plain', field:'questionStatement'},
+    ]},
+    {title:'Delivery', items:[
+      {text:'.sr-only renders HIDDEN in the student preview. If the platform CSS lacks the class, every spoken twin renders visibly — a FAIL against the question as delivered even when the markup is correct. Cannot be auto-detected; it has to be looked at', field:'visuals'},
+      {text:'Answer text boxes are sized to the expected answer, never Auto — the visible width is the strongest cue about the expected form of the answer (cf. QB 12)', field:'answerType'},
+      {text:'One iteration read end-to-end with NVDA (or VoiceOver) before sign-off — na when no reader is available, but never silently skipped. The markup rules are necessary, not sufficient', field:'solution'},
+    ]},
+  ]}
 };
 
 
@@ -1760,7 +1792,7 @@ function renderContent(){
 
     <div class="card">
       <div class="ch">Manual Checklist
-        <div class="chr">${['copy','qb','sme'].map(k=>`<button class="btn${role===k?' btn-ai':''}" style="font-size:11px;padding:3px 9px" onclick="switchRole('${k}')">${CL[k].label.split('/')[0].trim()}</button>`).join('')}</div>
+        <div class="chr">${['copy','qb','sme','a11y'].map(k=>`<button class="btn${role===k?' btn-ai':''}" style="font-size:11px;padding:3px 9px" onclick="switchRole('${k}')">${CL[k].label.split('/')[0].trim()}</button>`).join('')}</div>
       </div>
       ${mrows}
     </div>
@@ -3604,7 +3636,7 @@ function getConfirmedIssues(qIdx) {
   const r = reviews[qIdx] || {};
   const issues = [];
 
-  ['copy', 'qb', 'sme'].forEach(role => {
+  ['copy', 'qb', 'sme', 'a11y'].forEach(role => {
     const aik = role + '_all';
     const air = r.aiResults && r.aiResults[aik];
     if (!air || !air.items) return;
@@ -3654,9 +3686,9 @@ function exportCSV() {
 
   const headers = [
     'Question Name', 'Folder', 'Difficulty', 'Iterations',
-    'Copy/Tutor Verdict', 'QB/Platform Verdict', 'SME/Math Verdict', 'Iteration Check Verdict',
+    'Copy/Tutor Verdict', 'QB/Platform Verdict', 'SME/Math Verdict', 'Accessibility Verdict', 'Iteration Check Verdict',
     'Total Confirmed Issues',
-    'Copy Issues', 'QB Issues', 'SME Issues', 'Iteration Issues',
+    'Copy Issues', 'QB Issues', 'SME Issues', 'Accessibility Issues', 'Iteration Issues',
     'Reviewer Notes', 'Edit URL'
   ];
 
@@ -3710,13 +3742,14 @@ function exportCSV() {
     const copyIssues = getRoleIssues('copy');
     const qbIssues   = getRoleIssues('qb');
     const smeIssues  = getRoleIssues('sme');
-    const totalIssues = [copyIssues, qbIssues, smeIssues, iterIssues].filter(Boolean).length;
+    const a11yIssues = getRoleIssues('a11y');
+    const totalIssues = [copyIssues, qbIssues, smeIssues, a11yIssues, iterIssues].filter(Boolean).length;
 
     rows.push([
       q.name, q.folder||'', q.difficulty||'', nIters,
-      getVerdict('copy'), getVerdict('qb'), getVerdict('sme'), iterVerdict,
+      getVerdict('copy'), getVerdict('qb'), getVerdict('sme'), getVerdict('a11y'), iterVerdict,
       totalIssues,
-      copyIssues, qbIssues, smeIssues, iterIssues,
+      copyIssues, qbIssues, smeIssues, a11yIssues, iterIssues,
       r.notes || '', q.url || ''
     ].map(csvCell).join(','));
   });
@@ -3817,14 +3850,15 @@ function exportReport() {
     const ic = r.iterCheckResult;
     const nIters = (q.iterations||[]).length;
 
-    const copyV = getVerdict(qi,'copy'), qbV = getVerdict(qi,'qb'), smeV = getVerdict(qi,'sme');
+    const copyV = getVerdict(qi,'copy'), qbV = getVerdict(qi,'qb'), smeV = getVerdict(qi,'sme'), a11yV = getVerdict(qi,'a11y');
     const iterV = ic && !ic.loading ? (ic.overallVerdict||'not run') : 'not run';
-    const verdicts = [copyV,qbV,smeV,iterV].filter(v=>v!=='not run');
+    const verdicts = [copyV,qbV,smeV,a11yV,iterV].filter(v=>v!=='not run');
     const overallV = verdicts.includes('fail')?'fail':verdicts.includes('flag')?'flag':verdicts.every(v=>v==='pass')?'pass':'not run';
 
     const copyData = getAllItems(qi,'copy');
     const qbData   = getAllItems(qi,'qb');
     const smeData  = getAllItems(qi,'sme');
+    const a11yData = getAllItems(qi,'a11y');
 
     const renderChecklist = (data, label, verdict) => {
       if (!data) return `<div class="checklist-section"><div class="checklist-header"><span class="checklist-title">${label}</span><span class="badge" style="background:${vBg('not run')};color:${vColor('not run')}">NOT RUN</span></div><div class="not-run">AI review not run for this checklist.</div></div>`;
@@ -3889,7 +3923,7 @@ function exportReport() {
         <span class="qmeta">${q.folder||''} &nbsp;·&nbsp; ${nIters} iters &nbsp;·&nbsp; ${q.difficulty||'?'}</span>
         <span class="overall-badge" style="background:${vBg(overallV)};color:${vColor(overallV)}">${overallV.toUpperCase()}</span>
         <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
-          ${[['copy','Copy'],['qb','QB'],['sme','SME'],['iter',iterV]].map(([role,label])=>{
+          ${[['copy','Copy'],['qb','QB'],['sme','SME'],['a11y','A11y'],['iter',iterV]].map(([role,label])=>{
             const v = role==='iter' ? iterV : getVerdict(qi,role);
             const l = role==='iter' ? 'Iter Check' : label;
             return `<span class="badge" style="background:${vBg(v)};color:${vColor(v)}">${l}: ${v}</span>`;
@@ -3900,6 +3934,7 @@ function exportReport() {
       ${renderChecklist(copyData,'Copy / Tutor / Pedagogy',copyV)}
       ${renderChecklist(qbData,'QB / Platform / Technical',qbV)}
       ${renderChecklist(smeData,'SME / Math Integrity',smeV)}
+      ${renderChecklist(a11yData,'Accessibility',a11yV)}
       ${iterSection}
       ${tolHtml}
       ${notesHtml}
@@ -4255,7 +4290,7 @@ function saveBatchFindings(total) {
 function seedBakedFindings() {
   if (typeof questions === 'undefined' || !Array.isArray(questions) || !questions.length) return;
   if (typeof reviews === 'undefined' || !reviews) return;
-  const roleKeys = { copy: 'copy_all', qb: 'qb_all', sme: 'sme_all' };
+  const roleKeys = { copy: 'copy_all', qb: 'qb_all', sme: 'sme_all', a11y: 'a11y_all' };
   const kept = getFindings().filter(f => f.source !== 'baked');
   const seeded = [];
   questions.forEach((q, qi) => {
