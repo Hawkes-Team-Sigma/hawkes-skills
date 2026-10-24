@@ -1,0 +1,159 @@
+---
+name: hawkes-qb-rebuild
+description: >
+  Rebuild and modernize a deployed Hawkes stat question (BEG3, DBS2, DIS4) for the
+  Question Bank Enhancement: a code-based case rebuilt as a QB question, or a QB
+  question fixed and updated. Use whenever someone says "rebuild lesson 1.2",
+  "rebuild case 7", "fix the logged issues in 9.2", "modernize these questions",
+  "start from the scrape", "check the three books", "log it on Question Changes",
+  "update the tracker", or "make the bulk upload for this lesson". It is the
+  step-by-step driver for the rebuild; it composes hawkes-qb-authoring,
+  hawkes-beg-authoring-rules, hawkes-qb-objectives, hawkes-qb-method-blocks,
+  hawkes-qb-tech-answers and hawkes-qb-bulk-upload, and keeps the tracker and the
+  Question Changes page current so every helper works the same way.
+---
+
+# Hawkes QB Rebuild (Question Bank Enhancement)
+
+The driver for rebuilding deployed BEG3 / DBS2 / DIS4 questions. It does not repeat
+the house rules; it says **which skill owns each rule and in what order to work**.
+Load these alongside it: `hawkes-qb-authoring`, `hawkes-beg-authoring-rules`
+(rules + validator), `hawkes-qb-objectives`, and, when a step has a lookup or a
+computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
+
+## Working with Hala (and any reviewer)
+
+- **One question at a time.** Never sweep the same edit across a lesson in one go.
+- **Propose, then wait.** Before changing anything a student reads (wording,
+  versions, answers, feedback, solution, Step-By-Step), show the proposed change
+  in a short table or list with the reason, and wait. "ok" means go ahead: apply
+  it, do not ask again.
+- **One message does one thing**, in plain language: no file names, function
+  names or internal terms in what you tell her.
+- Never use the word "rather", in student text or in your own messages.
+- Say what is fixed and what is still open at the end of each question.
+
+## The source of truth
+
+1. **The scrape of the deployed question** decides stems, choices, keys and the
+   live feedback. A draft in the repo, an iteration table or any other file never
+   overrides it. Scrapes are `hawkes_unified_<lessonCMSID>_PCN<range>_<date>.json`
+   in Hala's *Question data / Code-based scrapes / <title>* folder; if you cannot
+   reach it, ask her to attach it. Read every seed: each seed's question, choices
+   and key (`correctCaption`). The solution is captured for the first seed only;
+   feedback for every wrong answer only when the scrape ran with "probe all wrong".
+2. **The audit** (`beg3_audit.json`, `dbs2_audit.json`, `dis4_audit.json` in
+   QB-source) decides the objective (ObjectiveID, ObjectiveName) and the level of
+   difficulty (LOD 0 = Low, 1 = Medium, 2 = High). Both can be changed later at
+   deployment. The objectives shown in the live course are the old ones; the
+   audit wins.
+3. **The books.** Check which titles use the question (look up its problem case
+   ID in all three audits). When it is shared, read each book's definition of the
+   terms involved and use wording all the books agree on, not BEG's alone (for
+   example, discrete = "restricted to a set of distinct values with gaps between
+   them", the DBS and DIS definition, which BEG's "countable" fits). Ask Hala for
+   the book pages if they are not in the Project files.
+
+## Per-question workflow
+
+1. **Read the scrape and the current repo file side by side.** List every version
+   (the data set or scenario), its key, the choices, the live solution and the
+   live feedback.
+2. **Check, then propose** (one message):
+   - **Keys.** Every version's key is correct.
+   - **Versions.** Realistic and modern today (dated items such as CD players,
+     taped TV shows, telephone calls; old money amounts). Replace sensitive
+     topics (gender, religion, weight gain, crime) with neutral ones. A value that
+     only works because it is rounded or ambiguous (IQ "reported in whole
+     numbers" as discrete) is replaced. Real names, titles and facts are checked
+     against a source and cited (for example, a film's rating, runtime, director).
+   - **Wording.** Grammar, spelling, units ("kelvins", not "degrees Kelvin"), the
+     books' terms.
+   - **Wrong answers.** Each one must carry a real student misconception. A choice
+     with no misconception (terms that are not even the same kind of thing, such
+     as "Extreme" or "Statistic" next to "Qualitative") is dropped, even if that
+     leaves fewer than three. A wrong answer that a student could fairly defend is
+     replaced.
+   - **Feedback.** One "Remember that ..." explanation per wrong answer aimed at
+     that misconception, ending `<br /><br />You may want to check your work and try again.`
+   - **Solution.** House tutor shape (below); keep the deployed explanation where
+     it is right; drop "rather than".
+   - **Step-By-Step.** Read it as a student: each step asks something, its key is
+     right for every version, its choices fit its question.
+   - **Structure.** A multi-skill question is split into one skill per step.
+   - **Settings.** Objective and difficulty from the audit.
+3. **Apply after "ok"**, then:
+   - Run the validator from `hawkes-beg-authoring-rules`
+     (`scripts/validate_format_b.py <file>`). The target is **0 errors**. The known
+     accepted warnings are the tutor-shape ones caused by Elite's div rule and the
+     plain `<br /><br />` paragraph break before "You may want to check ...".
+   - Regenerate the iteration table:
+     `python3 tools/json_to_iteration.py "<writer json>" "<iterations xlsx>" --force`.
+   - Log the change (below), rebuild the page, commit and push.
+4. **Report** in two or three lines: what changed, validator result, what is next.
+
+## House tutor shape (multiple choice)
+
+- Opener: `You were asked to <task>.` stated once. For a single-step question with
+  no centered data line, the opener is plain text, not wrapped in `<p>`.
+- With a centered data line: opener + `<br />&nbsp;<div style="text-align:center">...</div>`
+  then the divider `<br />\n<br />\n`, then the body.
+- Body ends: `Therefore, the correct answer is: &ldquo;X&rdquo;.`
+- General feedback (GEE) when every wrong choice has its own explanation: the same
+  opener, then "The answer you submitted is incorrect. You may want to check your
+  work and try again."
+- Single-step questions: `questionHeader` is empty; the stem is in `<p>` in the step.
+- Small whole numbers in prose (such as 0, 1, and 2) are plain text, not
+  hand-written `<math>`; equations go in the Expression Builder.
+
+## Logging: the tracker and the Question Changes page
+
+All files are in QB-source.
+
+- **Question Changes** (`tools/question_changes.json` → `python3 tools/build_question_changes.py`):
+  one row per rebuilt question (`pcid`, `name`, `type`, `file`, `iter`, `what`,
+  `status`, `changes`). Each change is `[area, what changed, why]`, with area one
+  of Whole question, Stem, Data, Answers, Solution, Step-By-Step, Hint, Feedback,
+  Settings. Quote the old and new wording. Shared questions say which other titles
+  use them.
+- **Status** has two values only:
+  - `In progress: first draft, house rules still to apply` (an older draft, not in QB)
+  - `In QB as a copy, waiting for approval and accessibility check` (set when the
+    rebuild is committed; Hala uploads right after).
+- **Tracker** (`tools/beg3_findings.json` → `python3 tools/build_tracker.py`): log
+  a NEW issue found in a deployed question (fields: found, book, lesson, question,
+  where, case, pcid, step, problem, severity, detail, fix, status, source). First
+  check that it is not already logged. The tracker covers only questions live in
+  the course; QB copies built to replace them are never part of it.
+- **Audits** (`python3 tools/build_title_audit.py` after editing `beg3_audit.json`)
+  when an objective changes; the DBS2 and DIS4 audits are rebuilt from BEG3's.
+
+## Commit and push
+
+- Work in a cloud copy of `Hawkes-Team-Sigma/QB-source` attached with push access.
+  Commit to **main** (never a branch) with a short message naming the question,
+  for example `BEG 3e 1.2.PCN7: rebuild from the scrape, modernize versions`.
+- Before pushing, `git fetch origin main` and `git rebase origin/main`: GitHub
+  adds a "Rebuild library + sync objectives + TOC [skip ci]" commit after each
+  push, and another helper may have pushed.
+- **One lesson per person at a time.** Everyone logs into the same Question
+  Changes file; separate lessons keep the merges clean.
+- Anyone who also works in a local folder clicks Fetch origin and Pull origin in
+  GitHub Desktop before working there.
+
+## File layout
+
+- Questions: `<TITLE>/json writer/Chapter N/Section N.M/<NAME>_writer.json`
+  (for example `BEG3/json writer/Chapter 1/Section 1.2/BEG_3e_1_2_PCN7_writer.json`).
+  A question from another book deployed in the lesson keeps its own name
+  (`DIS_4e_2_2_21_writer.json`) in the same folder.
+- Iteration tables: `<TITLE>/iteration tables/Chapter N/Section N.M/<NAME>_iterations.xlsx`.
+- Each file carries the deployed problem case ID in `_problemCaseId`.
+
+## Finishing a lesson
+
+When every question in the lesson is done, build one bulk upload file with
+`hawkes-qb-bulk-upload` and tell Hala the question count, the difficulties, and
+that the objectives must be set in QB after uploading (the upload file has no
+place for them). Bulk upload always creates new questions: upload once, and later
+changes go through the Writer.
