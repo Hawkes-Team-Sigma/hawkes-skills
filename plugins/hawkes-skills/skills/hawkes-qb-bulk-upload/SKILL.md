@@ -18,6 +18,8 @@ An **extra option** next to the HQ Writer (Tampermonkey). It does not replace th
 - **It always creates new questions.** It ignores every ID in the file, so uploading the same file twice makes duplicates. Upload once; make all later changes with the Writer.
 - **It does not read the writer (Format B) JSON.** It wants a JSON **array** of the server format (Format C, PascalCase fields), with each step's answers also copied into `Steps[].Answers`, and **no Folder field** (the folder is chosen in the upload dialog).
 - **Difficulty** is read as `Low`, `Medium` or `High`.
+- **A file may be at most 5 MB.** The converter writes compact JSON and, when a batch is still too big, splits it into `_part1`, `_part2`, ... each under 4.8 MB (BEG 3e 9.2: 18 questions came to 7 MB pretty-printed). Upload every part once, into the same folder.
+- **The objective is not carried.** Bulk upload has no field for it; set each question's objective in QB after uploading (it is in the question's file).
 
 The converter below handles all of that, using the same engine the Writer uses, so a bulk-uploaded question matches what the Writer would save.
 
