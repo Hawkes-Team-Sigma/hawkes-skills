@@ -46,7 +46,16 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    QB-source) decides the objective (ObjectiveID, ObjectiveName) and the level of
    difficulty (LOD 0 = Low, 1 = Medium, 2 = High). Both can be changed later at
    deployment. The objectives shown in the live course are the old ones; the
-   audit wins.
+   audit wins over the live course.
+   **Then check that the audit's objective is accurate for this question**
+   (author, 2026-10-24): read what every part actually asks students to do and
+   compare it with the objective's wording, verb and scope. If it does not match
+   (for example, BEG 3e 1.2.PCN5 asks qualitative or quantitative, but the audit
+   gave "Classify data as discrete or continuous"), **do not change it on your
+   own: flag it to Hala** with what the question asks, why the objective does not
+   fit, and a proposed objective from `hawkes-qb-objectives` (an existing one, or
+   a new one with its framework slot). Change the audit and the file only after
+   she approves.
 3. **The books.** Check which titles use the question (look up its problem case
    ID in all three audits). When it is shared, read each book's definition of the
    terms involved and use wording all the books agree on, not BEG's alone (for
@@ -81,7 +90,8 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    - **Step-By-Step.** Read it as a student: each step asks something, its key is
      right for every version, its choices fit its question.
    - **Structure.** A multi-skill question is split into one skill per step.
-   - **Settings.** Objective and difficulty from the audit.
+   - **Settings.** Objective and difficulty from the audit, with the objective
+     checked against what the question asks; any mismatch is flagged, not fixed.
 3. **Apply after "ok"**, then:
    - Run the validator from `hawkes-beg-authoring-rules`
      (`scripts/validate_format_b.py <file>`). The target is **0 errors**. The known
