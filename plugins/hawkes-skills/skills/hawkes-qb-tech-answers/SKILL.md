@@ -269,6 +269,27 @@ method-consistent value is accepted as correct.", "Answers found with the table 
 technology may differ slightly..."). The binomial and Welch cases follow the same two
 notes.
 
+## When the hand and technology answers differ: which one shows, and the closing line
+## (author, 2026-10-15 and 2026-10-17)
+
+- **The technology answer is the one shown as correct** (first in `answers`,
+  `isCorrect: true`); it is the more accurate one. The hand (table/book) answer is
+  the extra accepted answer at credit 100.
+- **The closing line gives both** when they differ in that iteration and says which
+  is more accurate; when they match it gives the one answer.
+
+## Two Solution views when the methods use different formulas (author, 2026-10-15/16)
+
+When the book's hand method and technology use different formulas (conservative df
+against Welch's df in the two-sample t), the Solution gets two views, with the hand
+view open by default. For the two-sample t the view tabs are named **"Conservative
+Degrees of Freedom"** and **"Welch's Degrees of Freedom"**, not "By Hand" and
+"Technology". When they agree (pooled n1 + n2 - 2), the book solution comes first,
+then the technology lead-in and the tech block. When tools differ only in dropping,
+rounding or keeping decimals (Welch df truncated or kept), choose iterations so
+every tool gives the same rounded answer; each card shows its own full-precision
+value and says why it differs.
+
 ## Confidence-interval questions (author, 2026-10-16)
 
 A multi-part interval question (critical value, standard error or margin of error, then

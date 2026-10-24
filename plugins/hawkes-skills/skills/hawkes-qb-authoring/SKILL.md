@@ -596,6 +596,29 @@ Rules:
 This applies to `multiStepMixed` questions and to any single-step question whose
 `stepByStep` stages the work.
 
+## After every build: the eight checks (author, standing instruction)
+
+Before a question is called done, check all eight, on every iteration:
+
+1. The scenario and numbers are realistic (and modern).
+2. Every correct answer is actually correct.
+3. Every distractor carries a common student misconception, with an accurate
+   error explanation. No misconception, no distractor.
+4. Every iteration, not a sample: iterations drift.
+5. Language: accurate and unambiguous by common instructional-design standards.
+6. The book's voice, verbatim where possible (stems, solution wording, terms).
+7. Every authoring rule in these skills (run the validator in
+   `hawkes-beg-authoring-rules`).
+8. A detailed solution that follows the book's method.
+
+## Code-based clones (author, 2026-10-15)
+
+A code-based BEG3 lesson question rebuilt in QB goes in the BEG3 folder under its
+chapter and section, named by the case's sort order in the lesson ("BEG 3e 9.2.1"
+for the first case in 9.2). It recreates the deployed original exactly, except that
+errors are fixed; it accepts both the table answer and the technology answer and
+carries a tech block. The rebuild workflow itself is `hawkes-qb-rebuild`.
+
 ## Iteration
 
 A fixed question has empty `variables` and literal numbers in the stem. An
