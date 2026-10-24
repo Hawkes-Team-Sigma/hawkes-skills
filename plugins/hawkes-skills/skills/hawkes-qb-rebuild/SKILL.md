@@ -120,7 +120,28 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    - Log the change (below), rebuild the page, commit and push.
 4. **Report** in two or three lines: what changed, validator result, what is next.
 
-## House tutor shape (multiple choice)
+## Technology answers and tech blocks (author, 2026-10-24)
+
+Whenever a step's answer comes from a function (a table read-off, a probability,
+a critical value, a test statistic, an interval) or needs a tech block, use what
+the team already settled before building anything:
+
+1. **Look the function up on the Technology Answers page** in QB-source
+   (`tools/tech_answer_guide.json`, published as `tech_answer_guide.html`). Follow
+   its row: how the answer can vary by route (table, hand, each of the nine
+   tools), how many answers the step accepts, the decimal places, the tolerance,
+   and the note the Solution needs. The stem's rounding instruction still sets the
+   decimal places. Compute every iteration with `hawkes-qb-tech-answers`.
+2. **Start the block from the matching template** in
+   `tools/tech_block_templates/` (listed in `tools/tech_block_templates.json`:
+   the source question, the step, and what every slot means). The templates are
+   blocks that shipped and passed review, with the question's own values swapped
+   for labeled slots. Fill the slots for this question; keep the cards' wording.
+3. **No row or no template that fits:** build it with `hawkes-qb-method-blocks`
+   and `hawkes-qb-tech-answers`, and **flag it to Hala** ("no template for
+   <function>"), so a new row and template can be added to the set.
+
+
 
 - Opener: `You were asked to <task>.` stated once. For a single-step question with
   no centered data line, the opener is plain text, not wrapped in `<p>`.
