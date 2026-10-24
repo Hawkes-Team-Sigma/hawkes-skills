@@ -311,6 +311,12 @@ and technology values actually agree. Full spec + how to extend to more operatio
 `references/METHOD_STEPS.md`. The single-line value-filled tabs below are the prior
 pattern, kept for reference.
 
+## The Hawkes tab is labeled "Hawkes" (author, 2026-10-15)
+
+The ninth tab and its card are labeled **"Hawkes"**, never "Hawkes Tool". (The
+availability note's sentence, owned by `hawkes-tool-availability-note`, is a
+separate thing and keeps its own approved wording.)
+
 ## Value-filled 9-tool tabs (the BEG 4e 6.2.28 house pattern)
 
 When the question wants **per-tool, value-filled instructions** (not the generic

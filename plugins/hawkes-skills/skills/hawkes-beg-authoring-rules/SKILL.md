@@ -2253,6 +2253,40 @@ pattern that allows `<` after the close fires on every technology panel in the
 bank — thirty-odd times in Chapter 3 alone, every one false. Require a letter or
 an `@` after the closing tag, not any character.
 
+### 5g. The author's standing rules for what students read
+### (consolidated from her standing instructions, 2026-10-24)
+
+These held in practice but were never written into the skill, so a helper's Claude
+could not know them. Each one is the author's own ruling, dated.
+
+1. **No table, figure or example numbers** in anything a student reads ("Table
+   8.1.1", "Example 6.2.3"). Describe the resource: "the table of critical
+   z-values". Those numbers change by edition; the bank is shared across editions
+   and products (2026-09-24).
+2. **Never use the word "rather"** in student text (or in messages to the
+   author); say "not" or restructure ("qualitative, not quantitative").
+3. **No "sit" / "sits"** for where something lies ("the mean sits", "the bubbles
+   sit"). Use the book's terms: position, move, cluster, placed, lies (2026-10-15).
+4. **Years are plain text** ("2025", a report titled "... 2026"), never an
+   Expression Builder expression (2026-10-08).
+5. **No "Thus, ..." sentence** (or "; thus, ...") that repeats the conclusion the
+   closing "Therefore, ..." line already gives (2026-10-14).
+6. **A free-response GEE lists mistakes, not steps.** It opens "You may have made a
+   mistake in one of the following:", so each item names a common mistake a
+   student might have made, never the correct procedure (2026-10-16).
+7. **Tables are read caption first**, then the column and row headings, then the
+   highlighted value. When the caption and the summary say the same thing, keep
+   the caption and remove the summary (2026-10-14).
+8. **SVGs:** when the title and the description say the same thing, drop the
+   title (2026-10-14).
+9. **The section is not a judgment call.** A question belongs to the lesson whose
+   objectives and exercise pages it matches (2026-10-08).
+10. **Normal models: each standard deviation is at most 1/3 of its mean**, so the
+   normal model is appropriate (2026-10-17).
+11. **Critical value 2.576 in BEG, 2.575 in DBS and DIS.** The BEG authors are
+   changing the book's table value to 2.576; the DBS and DIS books stay on 2.575
+   (2026-10-20).
+
 ### 6. UUIDs
 RFC 4122 v4 (`uuid.uuid4()`) on `questionId`, every `variables[].id`,
 `expressions[].id`, `visuals[].graphId`. Non-UUID -> 400.
