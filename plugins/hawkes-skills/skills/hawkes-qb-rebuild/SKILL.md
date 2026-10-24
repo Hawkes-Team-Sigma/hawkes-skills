@@ -68,7 +68,25 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
 1. **Read the scrape and the current repo file side by side.** List every version
    (the data set or scenario), its key, the choices, the live solution and the
    live feedback.
-2. **Check, then propose** (one message):
+2. **Check, then propose** (one message). **Every proposal OPENS with this check
+   table, every row filled in with a result**, even when the result is "fine,
+   nothing to change" (author, 2026-10-24: a test run skipped the realistic-
+   scenario check because nothing made it show the check). A missing row means
+   the check was skipped; do not send the proposal until every row has a result.
+
+   | Check | Result |
+   |---|---|
+   | 1. Scenario and numbers realistic and modern | every version named that changes, or "all N fine" |
+   | 2. Every correct answer actually correct | checked in every version |
+   | 3. Each wrong answer is a real misconception, with accurate feedback | |
+   | 4. Every iteration checked, not a sample | how many checked |
+   | 5. Language clear and unambiguous | |
+   | 6. The book's wording (every book that shares the question) | which books checked |
+   | 7. House rules (validator: 0 errors) | run after applying; say "to run" in the proposal |
+   | 8. Detailed solution following the book's method | |
+   | Objective fits what every part asks | audit code, fits or flagged |
+
+   Then the proposed changes, using these checks:
    - **Keys.** Every version's key is correct.
    - **Versions.** Realistic and modern today (dated items such as CD players,
      taped TV shows, telephone calls; old money amounts). Replace sensitive
