@@ -149,7 +149,8 @@ All files are in QB-source.
   that was updated keeps its QB name ("BEG 3e 9.2.15"). The PCN is how the two are
   told apart in the same section folder, and it matters at deployment: a code-based
   rebuild is deployed as a NEW question, while an updated QB question is updated in
-  place, keeping its ID (author, 2026-10-24).
+  place, keeping its ID. Until they are reviewed and accepted, both kinds are
+  stored together in the same section folder in QB (author, 2026-10-24).
   A question from another book deployed in the lesson keeps its own name
   (`DIS_4e_2_2_21_writer.json`) in the same folder.
 - Iteration tables: `<TITLE>/iteration tables/Chapter N/Section N.M/<NAME>_iterations.xlsx`.
