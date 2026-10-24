@@ -611,11 +611,14 @@ Before a question is called done, check all eight, on every iteration:
    `hawkes-beg-authoring-rules`).
 8. A detailed solution that follows the book's method.
 
-## Code-based clones (author, 2026-10-15)
+## Code-based clones (author, 2026-10-15; naming corrected 2026-10-24)
 
 A code-based BEG3 lesson question rebuilt in QB goes in the BEG3 folder under its
-chapter and section, named by the case's sort order in the lesson ("BEG 3e 9.2.1"
-for the first case in 9.2). It recreates the deployed original exactly, except that
+chapter and section, **named by its PCN in the lesson**: "BEG 3e 9.2.PCN1", file
+`BEG_3e_9_2_PCN1_writer.json` (PCN1 is the first code-based case in the lesson's
+scrape). The PCN marks it as a code-based rebuild, so it can be told apart from a
+QB question that was updated in the same section folder ("BEG 3e 9.2.15"). The
+older case-order names ("BEG 3e 9.2.1") are retired; 9.2's ten were renamed. It recreates the deployed original exactly, except that
 errors are fixed; it accepts both the table answer and the technology answer and
 carries a tech block. The rebuild workflow itself is `hawkes-qb-rebuild`.
 
