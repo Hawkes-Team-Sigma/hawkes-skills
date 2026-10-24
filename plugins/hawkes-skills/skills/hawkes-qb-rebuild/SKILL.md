@@ -145,6 +145,9 @@ All files are in QB-source.
 
 - Questions: `<TITLE>/json writer/Chapter N/Section N.M/<NAME>_writer.json`
   (for example `BEG3/json writer/Chapter 1/Section 1.2/BEG_3e_1_2_PCN7_writer.json`).
+  **A code-based rebuild is named by its PCN** ("BEG 3e 1.2.PCN7"); a QB question
+  that was updated keeps its QB name ("BEG 3e 9.2.15"). The PCN is how the two are
+  told apart in the same section folder (author, 2026-10-24).
   A question from another book deployed in the lesson keeps its own name
   (`DIS_4e_2_2_21_writer.json`) in the same folder.
 - Iteration tables: `<TITLE>/iteration tables/Chapter N/Section N.M/<NAME>_iterations.xlsx`.
