@@ -361,8 +361,8 @@ TOPICS = [
     # ERROR-enforced when nothing enforces it -- the false reassurance this file
     # exists to prevent. (2026-09-02.)
     ("tech-sentence-hint-only",
-     "The 'You may also use technology' sentence goes in BOTH the hint (linked) and the "
-     "Solution (plain, before the block) of every question with a tech block (author, 2026-10-24)",
+     "The 'You may also use technology' sentence goes linked in the hint (when the step has a "
+     "hint; a Step-By-Step step has none) and plain in the Solution before the block (author, 2026-10-24)",
      ["in BOTH"]),
     # Added 2026-09-03 with the SME decision (W1 + T1). DOCUMENTED-ONLY on
     # purpose: the string ships from three generators — the Function Finder, the

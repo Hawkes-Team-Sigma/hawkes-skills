@@ -2271,9 +2271,10 @@ could not know them. Each one is the author's own ruling, dated.
    Expression Builder expression (2026-10-08).
 5. **No "Thus, ..." sentence** (or "; thus, ...") that repeats the conclusion the
    closing "Therefore, ..." line already gives (2026-10-14).
-6. **A question with a Step-By-Step has no hint** (2026-09-25), except the linked
-   "You may also use technology." sentence when it carries a tech block
-   (2026-10-24; see `hawkes-qb-method-blocks`).
+6. **A step has either a hint or a Step-By-Step, never both** (2026-09-25,
+   restated 2026-10-24). Never add a hint to a Step-By-Step step, not even to
+   carry the technology link; the linked sentence goes in the hint only when the
+   step has one (see `hawkes-qb-method-blocks`).
 7. **A free-response GEE lists mistakes, not steps.** It opens "You may have made a
    mistake in one of the following:", so each item names a common mistake a
    student might have made, never the correct procedure (2026-10-16).

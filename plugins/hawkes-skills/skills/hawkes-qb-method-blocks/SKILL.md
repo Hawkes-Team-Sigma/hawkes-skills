@@ -181,19 +181,22 @@ Do not assume. The objective wording follows the answer ("using a table",
 ## The "You may also use technology" sentence — in the hint AND the Solution (author, 2026-10-24)
 
 > **DECIDED 2026-10-24 by the author; this replaces the 2026-09-02 "hint only"
-> ruling.** Every question that carries a tech block has the sentence in BOTH
-> places: **linked in the hint, plain (no link) in the Solution**. The 9.2
+> ruling.** A step that carries a tech block has the sentence in BOTH places
+> it has: **linked in the hint, plain (no link) in the Solution**. The 9.2
 > rebuilds and later builds already put the plain sentence in the Solution; the
-> hint-only rule is retired. This also settles the Step-By-Step question: a
-> question with a Step-By-Step has no hint (beg-authoring-rules 5g), **except**
-> the linked technology sentence when it carries a tech block.
+> hint-only rule is retired.
+>
+> **A step has either a hint or a Step-By-Step, never both** (author,
+> 2026-10-24). So the linked sentence goes in the hint only when the step HAS a
+> hint. A step with a Step-By-Step gets no hint, and no hint is added to carry
+> the link (BEG 3e 9.2.6 was given one by mistake and it was removed).
 
 **Sentence:** "You may also use technology" (**not** "You can also use…", **not**
 "You can also solve this using…" — that older phrasing is retired).
 
 | Field | Markup | Why |
 |---|---|---|
-| **Hint** | "You may also use technology." with the link on the word `technology`, opening in a new tab | the hint is where the student is sent to go learn the tool |
+| **Hint** (only when the step has a hint, i.e. no Step-By-Step) | "You may also use technology." with the link on the word `technology`, opening in a new tab | the hint is where the student is sent to go learn the tool |
 | **Solution** | "You may also use technology to calculate <the quantity>." as plain text, no link, after the worked result and a blank line, right before the block | the student is told technology is an option before the widget; the instructions are right there, so no link |
 
 The Solution order is: worked result, the plain sentence, the block, the final
@@ -202,7 +205,7 @@ answer ("Therefore, ..."), then the method-difference note last (below).
 **Carve-out (unchanged):** when the block's first tab is **Table**, the Solution's
 lead-in names both routes ("Read the <var>z</var>-score with a table or
 technology.") and there is no separate sentence there; the hint still carries the
-linked one. See `references/METHOD_STEPS.md`.
+linked one when the step has a hint. See `references/METHOD_STEPS.md`.
 
 > **A topic still in production keeps the nearest one as a PLACEHOLDER — never
 > remove the link** (author, 2026-09-23, settling Elite's 3.3.TB8 note). Elite

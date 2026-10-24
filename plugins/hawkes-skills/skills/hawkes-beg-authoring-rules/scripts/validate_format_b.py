@@ -3488,7 +3488,12 @@ def check_cross_field(data, errors, warnings):
         return
 
     # -- technology link present in SOME hint ------------------------------
-    if any(TECH_WIDGET.search(t) for _, t in fields):
+    # Only when the question has some hint at all: a step has either a hint
+    # or a Step-By-Step (author, 2026-10-24), so a question whose tech-block
+    # steps all use a Step-By-Step correctly has no hint to carry the link.
+    _has_hint = any(label.endswith("hint") and _strip_tags(t).strip()
+                    for label, t in fields)
+    if _has_hint and any(TECH_WIDGET.search(t) for _, t in fields):
         if not any(label.endswith("hint") and "technology-table.html" in t
                    for label, t in fields):
             warnings.append(
@@ -4037,10 +4042,10 @@ def check_cross_field(data, errors, warnings):
     for si, step in enumerate(data.get("steps") or []):
         if isinstance(step, dict) and ".mp-" in str(step.get("solution") or ""):
             hint = str(step.get("hint") or "")
-            # An EMPTY hint is flagged too (author, 2026-10-24): every question
-            # with a tech block carries the linked sentence in the hint, even
-            # when it has a Step-By-Step and so no other hint.
-            if "technology-table.html" not in hint:
+            # Only a step that HAS a hint is checked: a step has either a hint
+            # or a Step-By-Step, never both (author, 2026-10-24), so an empty
+            # hint on a Step-By-Step step is correct, not a missing link.
+            if hint.strip() and "technology-table.html" not in hint:
                 warnings.append(f"steps[{si}].hint: the solution carries the "
                                 f"9-tool technology widget but the hint has no "
                                 f"technology link — the hint is where the student "
