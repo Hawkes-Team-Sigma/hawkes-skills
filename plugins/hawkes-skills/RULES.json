@@ -495,13 +495,19 @@
  },
  {
   "id": "tech-sentence-hint-only",
-  "statement": "The 'You may also use technology' sentence goes in the HINT only, never added to a Solution that does not already carry it (the bank does hint-only, 17 questions to 3)",
-  "enforced": "NONE",
+  "statement": "The 'You may also use technology' sentence goes in BOTH the hint (linked) and the Solution (plain, before the block) of every question with a tech block (author, 2026-10-24)",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "10d"
+  ],
   "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md",
+   "hawkes-qb-authoring/references/HAWKES_TUTOR_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
@@ -691,8 +697,7 @@
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
-   "hawkes-beg-authoring-rules/SKILL.md",
-   "hawkes-qb-method-blocks/SKILL.md"
+   "hawkes-beg-authoring-rules/SKILL.md"
   ]
  },
  {

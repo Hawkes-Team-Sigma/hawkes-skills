@@ -361,9 +361,9 @@ TOPICS = [
     # ERROR-enforced when nothing enforces it -- the false reassurance this file
     # exists to prevent. (2026-09-02.)
     ("tech-sentence-hint-only",
-     "The 'You may also use technology' sentence goes in the HINT only, never added to a "
-     "Solution that does not already carry it (the bank does hint-only, 17 questions to 3)",
-     ["17 have no such"]),
+     "The 'You may also use technology' sentence goes in BOTH the hint (linked) and the "
+     "Solution (plain, before the block) of every question with a tech block (author, 2026-10-24)",
+     ["in BOTH"]),
     # Added 2026-09-03 with the SME decision (W1 + T1). DOCUMENTED-ONLY on
     # purpose: the string ships from three generators — the Function Finder, the
     # OT learn-screen widget and the QB tech block — and the validator sees only

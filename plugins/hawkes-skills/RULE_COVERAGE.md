@@ -5,11 +5,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | | count |
 |---|---|
 | tracked rules | 118 |
-| **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 48 |
+| **not enforced at all** (manual review only) | **26** |
+| enforced as a WARNING only (never blocks) | 49 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 57 |
+| not on the reviewer checklist | 56 |
 | validator checks total | 76 ERROR / 132 WARN |
 | reviewer checklist items | 119 |
 
@@ -42,9 +42,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **table-highlight-single-lookup** — When Step 2 names ONE area, exactly one table row is highlighted -- table_highlight() defaults to both_tails=True and lights the mirror, whose cell holds 1-area  
   documented in: hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md, hawkes-qb-method-blocks/SKILL.md  
   reviewer: **not checked**
-- **tech-sentence-hint-only** — The 'You may also use technology' sentence goes in the HINT only, never added to a Solution that does not already carry it (the bank does hint-only, 17 questions to 3)  
-  documented in: hawkes-qb-method-blocks/SKILL.md  
-  reviewer: **not checked**
 - **hawkes-availability-note** — The Hawkes card carries the availability note -- Hawkes ships with BEG4 only and a BEG4 instructor can hide it, while the 9-tool widget runs in BEG4, DBS and CLC. Approved string, slate tint, QB-only border, Hawkes last and never default-open  
   documented in: hawkes-tool-availability-note/SKILL.md  
   reviewer: **not checked**
@@ -70,7 +67,7 @@ A rule is only real if something fails when it is broken. This table is the answ
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **proofed-question-outranks-doc** — On a question that has already been reviewed the FILE is the standard and these docs are commentary: flag a discrepancy, do not act on it. Absence in a proofed file is evidence of intent, not a gap to fill  
-  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-qb-method-blocks/SKILL.md  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **citation-label-plain** — Citation coordinates (journal year/volume/issue/page, 'Table 226.40') stay PLAIN TEXT; a quoted statistic in the same source line is data and goes through the Expression Builder  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md  
@@ -116,6 +113,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **parallel-calc-table** — Two calculations with the same steps (the lower and upper endpoint of an interval) go side by side in a two-column data-table under one lead-in, the way the book prints them, not as two stacked centred expressions under two lead-ins. Overrules 'separate expressions each get their own sentence' for that case. Elite, 3.2.CQ8, 2026-09-29  (1 warn checks)
 - **tech-list-name** — No one-letter list name in a technology step: sd(a) / a <- c(...) was reported as not heard clearly. Name the list for what it holds (denver, boston). x and y pass (Elite's own 3.2.CQ1); other letters are unruled, so the check fires on a and b only. Elite, 3.2.RD1, 2026-09-29  (1 warn checks)
 - **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
+- **tech-sentence-hint-only** — The 'You may also use technology' sentence goes in BOTH the hint (linked) and the Solution (plain, before the block) of every question with a tech block (author, 2026-10-24)  (1 warn checks)
 - **dash-spacing-closed-up** — An en or em dash is set CLOSED UP -- no space either side, in a Solution body, a tutor header, an EE or a per-iteration variable cell. Text baked into an SVG label is exempt. Note the prose variable columns: _iter_text_fields yields only the cells carrying a table, an SVG or a highlight style, so a check that relies on it is blind to exactly the columns most of the debt lives in  (1 warn checks)
 - **solution-references-previous-part** — A Solution that uses a value from an earlier part says so: 'From Part 1, we know that ...'. It states the earlier part's value BEFORE using it -- 'From Part 1, P(E or F) = 0.65.' then the inequality; the number never first appears inside a comparison (widened 2026-10-07, Elite, 4.2.CQ11)  (1 warn checks)
 - **select-all-one-gee** — A select-all (Checkbox) MC step has NO per-answer EEs; one General Error Explanation with a full body addresses the common mistakes across the incorrect choices, and the Solution takes each choice in turn before concluding  (2 warn checks)
@@ -168,7 +166,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-order-type` | NONE | 0/0 | 19l | 1 |
 | `no-repeat-restated-sentence` | NONE | 0/0 | 10c | 1 |
 | `option-terminal-punctuation` | NONE | 0/0 | — | 1 |
-| `proofed-question-outranks-doc` | NONE | 0/0 | — | 2 |
+| `proofed-question-outranks-doc` | NONE | 0/0 | — | 1 |
 | `realdata-links-in-tutors` | NONE | 0/0 | — | 0 |
 | `review-note-find-by-content` | NONE | 0/0 | — | 1 |
 | `rule-first-tutor` | NONE | 0/0 | — | 1 |
@@ -178,7 +176,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-command-twin-when-static` | NONE | 0/0 | 6 | 5 |
-| `tech-sentence-hint-only` | NONE | 0/0 | — | 1 |
 | `abbrev-minorm` | WARN | 0/1 | 19e | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
@@ -218,6 +215,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `source-small` | WARN | 0/2 | — | 3 |
 | `subscript-label-size` | WARN | 0/1 | 19f | 1 |
 | `tech-list-name` | WARN | 0/1 | 19n | 1 |
+| `tech-sentence-hint-only` | WARN | 0/1 | 10d | 5 |
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
 | `tolerance-ladder` | WARN | 0/1 | 16a | 1 |
 | `tutor-header-comma` | WARN | 0/1 | 19a | 1 |
