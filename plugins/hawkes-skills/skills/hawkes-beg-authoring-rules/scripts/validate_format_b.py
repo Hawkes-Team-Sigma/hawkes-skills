@@ -4037,7 +4037,10 @@ def check_cross_field(data, errors, warnings):
     for si, step in enumerate(data.get("steps") or []):
         if isinstance(step, dict) and ".mp-" in str(step.get("solution") or ""):
             hint = str(step.get("hint") or "")
-            if hint and "technology-table.html" not in hint:
+            # An EMPTY hint is flagged too (author, 2026-10-24): every question
+            # with a tech block carries the linked sentence in the hint, even
+            # when it has a Step-By-Step and so no other hint.
+            if "technology-table.html" not in hint:
                 warnings.append(f"steps[{si}].hint: the solution carries the "
                                 f"9-tool technology widget but the hint has no "
                                 f"technology link — the hint is where the student "

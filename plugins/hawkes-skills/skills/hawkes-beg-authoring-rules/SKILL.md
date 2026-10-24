@@ -2271,19 +2271,22 @@ could not know them. Each one is the author's own ruling, dated.
    Expression Builder expression (2026-10-08).
 5. **No "Thus, ..." sentence** (or "; thus, ...") that repeats the conclusion the
    closing "Therefore, ..." line already gives (2026-10-14).
-6. **A free-response GEE lists mistakes, not steps.** It opens "You may have made a
+6. **A question with a Step-By-Step has no hint** (2026-09-25), except the linked
+   "You may also use technology." sentence when it carries a tech block
+   (2026-10-24; see `hawkes-qb-method-blocks`).
+7. **A free-response GEE lists mistakes, not steps.** It opens "You may have made a
    mistake in one of the following:", so each item names a common mistake a
    student might have made, never the correct procedure (2026-10-16).
-7. **Tables are read caption first**, then the column and row headings, then the
+8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).
-8. **SVGs:** when the title and the description say the same thing, drop the
+9. **SVGs:** when the title and the description say the same thing, drop the
    title (2026-10-14).
-9. **The section is not a judgment call.** A question belongs to the lesson whose
+10. **The section is not a judgment call.** A question belongs to the lesson whose
    objectives and exercise pages it matches (2026-10-08).
-10. **Normal models: each standard deviation is at most 1/3 of its mean**, so the
+11. **Normal models: each standard deviation is at most 1/3 of its mean**, so the
    normal model is appropriate (2026-10-17).
-11. **Critical value 2.576 in BEG, 2.575 in DBS and DIS.** The BEG authors are
+12. **Critical value 2.576 in BEG, 2.575 in DBS and DIS.** The BEG authors are
    changing the book's table value to 2.576; the DBS and DIS books stay on 2.575
    (2026-10-20).
 

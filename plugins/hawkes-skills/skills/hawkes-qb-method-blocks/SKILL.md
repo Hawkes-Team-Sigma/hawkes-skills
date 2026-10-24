@@ -178,30 +178,31 @@ Before writing any method block, ask the author with tappable options:
 Do not assume. The objective wording follows the answer ("using a table",
 "using technology", or "using a table or technology").
 
-## The "You may also use technology" sentence — hint vs. solution (QB editors, 2026-08-04)
+## The "You may also use technology" sentence — in the hint AND the Solution (author, 2026-10-24)
 
-> **CORRECTED 2026-09-02 — the sentence goes in the HINT ONLY.** This section
-> used to require it in the Solution as well. The bank disagrees, and the bank
-> wins: of the 20 Chapter 6 questions carrying a tech block, **17 have no such
-> sentence in the Solution** and 3 do. The three are the outliers.
->
-> This was not a harmless doc error. A proofed question (6.4.RD3) had the
-> sentence deliberately REMOVED from its Solution — kept in the hint, taken out
-> of the solution — and the rule as written was used to justify putting it back,
-> reverting a reviewed editorial decision. **Absence in a proofed file is
-> evidence of intent, not a gap to fill from documentation.** When a proofed
-> question and this skill disagree, flag it; do not "fix" the question.
-
-Any question that carries a tech block gets the sentence **in the hint**. Do not
-vary the wording.
+> **DECIDED 2026-10-24 by the author; this replaces the 2026-09-02 "hint only"
+> ruling.** Every question that carries a tech block has the sentence in BOTH
+> places: **linked in the hint, plain (no link) in the Solution**. The 9.2
+> rebuilds and later builds already put the plain sentence in the Solution; the
+> hint-only rule is retired. This also settles the Step-By-Step question: a
+> question with a Step-By-Step has no hint (beg-authoring-rules 5g), **except**
+> the linked technology sentence when it carries a tech block.
 
 **Sentence:** "You may also use technology" (**not** "You can also use…", **not**
 "You can also solve this using…" — that older phrasing is retired).
 
 | Field | Markup | Why |
 |---|---|---|
-| **Hint** | the sentence **with the link** on the word `technology`, opening in a new tab | the hint is where the student is sent to go learn the tool |
-| **Solution** | **nothing** — the 9-tool widget sits there and speaks for itself | the instructions are already right there; a sentence announcing them adds nothing, which is what the bank settled on |
+| **Hint** | "You may also use technology." with the link on the word `technology`, opening in a new tab | the hint is where the student is sent to go learn the tool |
+| **Solution** | "You may also use technology to calculate <the quantity>." as plain text, no link, after the worked result and a blank line, right before the block | the student is told technology is an option before the widget; the instructions are right there, so no link |
+
+The Solution order is: worked result, the plain sentence, the block, the final
+answer ("Therefore, ..."), then the method-difference note last (below).
+
+**Carve-out (unchanged):** when the block's first tab is **Table**, the Solution's
+lead-in names both routes ("Read the <var>z</var>-score with a table or
+technology.") and there is no separate sentence there; the hint still carries the
+linked one. See `references/METHOD_STEPS.md`.
 
 > **A topic still in production keeps the nearest one as a PLACEHOLDER — never
 > remove the link** (author, 2026-09-23, settling Elite's 3.3.TB8 note). Elite
@@ -229,10 +230,13 @@ vary the wording.
 <p>You may also use <a href="https://www2.hawkeslearning.com/Statistics/technology-table.html?view=topic&amp;topic=Chi-Square%20Distribution%20%3E%20Critical%20Value" target="_blank" rel="noopener">technology</a>.</p>
 ```
 
-Never put the linked form in the Solution, and never add the bare form to a
-Solution that does not already have it. The three questions that carry it
-(6.2.RD1, 6.3.TB5, 6.5.CQ2_compare) are unreviewed drift — leave them alone
-unless an editor asks.
+**Solution (plain):**
+
+```html
+<br /><br />You may also use technology to calculate the critical <var>t</var>-value.<style>…</style><div class="mp-…">…</div>
+```
+
+Never put the linked form in the Solution.
 
 ## The method-difference note, last in the Solution (author, 2026-09-30)
 
