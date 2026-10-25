@@ -118,6 +118,16 @@ AUTHOR_DOCS = [
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
 
+    # --- Added 2026-10-25 by the author, while rebuilding BEG 3e 3.2 case 23: the
+    # live question asked for the CV of two unnamed data sets, some shaped like test
+    # and IQ scores, and nothing said an interval variable was not allowed.
+    ("cv-ratio-data",
+     "The coefficient of variation needs ratio data: every data set in a question that computes "
+     "a CV is a named ratio variable (prices, counts, weights, times) in every version; never "
+     "temperatures in degrees F or C, calendar years, IQ or other standardized scores, z-scores, "
+     "pH, ratings, or data with a negative value",
+     ["needs ratio data"]),
+
     # --- Added 2026-10-19 from DIS 4e 16.1.12 (BEG3 10.5 case 46): two save
     # blockers that recurred daily, a Solution formula with the wrong column in
     # all 50 iterations, and a later part computing with a rounded answer.

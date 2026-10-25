@@ -1173,7 +1173,9 @@ Group E — Images & Graphs
 
 Group A — Question & Scenario Logic
 - 0  Statistical scenario is realistic and clearly described.
-- 1  Question tests the intended concept at the right level.
+- 1  Question tests the intended concept at the right level, and the measure suits the
+     variable's level of measurement: the coefficient of variation needs ratio data
+     (Ch.3 stub above; author, 2026-10-25).
 - 2  Population vs sample distinction is clear and correctly used.
 
 Group B — Answer & Distractor Quality
@@ -1557,6 +1559,12 @@ red flags that FAIL -> numeric cross-checks.**
 - **Ch.3 Numerical:** measures suit data type (no mean for nominal); CV in percent form;
   z=(x-mu)/sigma; outliers via 1.5*IQR. FAIL: mean for categorical; CV decimal<1 when formula
   has x100; IQR as max-min.
+  - **The coefficient of variation needs ratio data** (author, 2026-10-25;
+    hawkes-beg-authoring-rules §8.0a). Every data set in a CV question is a named ratio
+    variable (prices, counts, weights, times) in every version. FAIL, quoting the text:
+    a CV of temperatures in °F/°C, calendar years, IQ or other standardized scores,
+    z-scores, pH, ratings, or any data with a negative value; or a CV question whose stem
+    never says what the numbers are.
 - **Ch.4 Probability:** every P in [0,1]; complement 1-P(A); addition subtracts P(A and B);
   multiplication needs independence; mutually exclusive != independent. FAIL: P>1 or <0;
   "mutually exclusive therefore independent."

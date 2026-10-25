@@ -1,5 +1,19 @@
 [
  {
+  "id": "cv-ratio-data",
+  "statement": "The coefficient of variation needs ratio data: every data set in a question that computes a CV is a named ratio variable (prices, counts, weights, times) in every version; never temperatures in degrees F or C, calendar years, IQ or other standardized scores, z-scores, pH, ratings, or data with a negative value",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "1"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "expression-mathml-required",
   "statement": "Every expression carries its MathML; an empty mathml fails the save with 400 'Expression MathML is required' (one per empty expression, numbered by array position)",
   "enforced": "ERROR",
@@ -1450,8 +1464,8 @@
  {
   "id": "negative-braces",
   "statement": "A negative number is one braced token, {-1.45}",
-  "enforced": "WARN",
-  "error_checks": 0,
+  "enforced": "ERROR",
+  "error_checks": 1,
   "warn_checks": 5,
   "note_checks": 0,
   "reviewer_items": [
@@ -1467,8 +1481,8 @@
  {
   "id": "units-form",
   "statement": "Full-form units plain text; abbreviated units via \\unit{}",
-  "enforced": "WARN",
-  "error_checks": 0,
+  "enforced": "ERROR",
+  "error_checks": 1,
   "warn_checks": 4,
   "note_checks": 0,
   "reviewer_items": [

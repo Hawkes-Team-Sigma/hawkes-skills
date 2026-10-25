@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 118 |
+| tracked rules | 119 |
 | **not enforced at all** (manual review only) | **26** |
-| enforced as a WARNING only (never blocks) | 49 |
+| enforced as a WARNING only (never blocks) | 47 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 56 |
-| validator checks total | 79 ERROR / 133 WARN |
+| validator checks total | 81 ERROR / 133 WARN |
 | reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -138,8 +138,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (3 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (2 warn checks)
-- **negative-braces** — A negative number is one braced token, {-1.45}  (5 warn checks)
-- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (4 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider  (1 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
@@ -194,7 +192,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
-| `negative-braces` | WARN | 0/5 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
 | `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
@@ -222,7 +219,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 2 |
-| `units-form` | WARN | 0/4 | 7, 14c | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-choice-count` | NOTE | 0/0 | — | 1 |
@@ -231,6 +227,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
+| `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
@@ -247,6 +244,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
 | `mc-closer-quoted` | NOTE | 0/0 | 19c | 1 |
+| `negative-braces` | ERROR | 1/5 | 12e | 4 |
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
@@ -267,4 +265,5 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-divider` | ERROR | 3/2 | 9, 19b | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
+| `units-form` | ERROR | 1/4 | 7, 14c | 5 |
 | `var-tag` | ERROR | 2/5 | — | 8 |

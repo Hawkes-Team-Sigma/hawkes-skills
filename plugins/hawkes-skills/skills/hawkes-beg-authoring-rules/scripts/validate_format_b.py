@@ -2373,6 +2373,63 @@ def check_writer_mode_steps(q, errors):
                       f"\"multiStepMixed\".")
 
 
+_CV_ASK = re.compile(r"coefficients? of variation", re.I)
+_CV_INTERVAL = re.compile(
+    r"°\s*[FC]\b|&#x0*B0;|&deg;|\bdegrees? (?:Fahrenheit|Celsius)\b|\btemperatures?\b|\bIQ\b"
+    r"|\bSAT\b|\bACT\b|\bz-scores?\b|\bpH\b|\bratings?\b|\bLikert\b|\bbirth years?\b"
+    r"|\byears? of birth\b|\byears? built\b|\bcalendar years?\b", re.I)
+
+
+def check_cv_ratio_level(q, errors):
+    """The coefficient of variation needs ratio data (hawkes-beg-authoring-rules §8.0a,
+    author 2026-10-25). On an interval scale the zero is a convention, so the CV changes
+    with the units while the data do not. Reads the question text and the data columns it
+    shows: an interval cue in either, or a negative shown value, is an ERROR."""
+    fields = list(_question_fields(q))
+    text = " ".join(t for _, t in fields)
+    # a step that COMPUTES a CV: free response, and the CV named in its question, answer
+    # labels or solution. A multiple-choice item about why the CV does not fit
+    # temperatures is teaching this rule, so it is not checked.
+    asks = False
+    for s in q.get("steps") or []:
+        if not isinstance(s, dict) or s.get("answerType") not in (None, "freeResponse"):
+            continue
+        blob = " ".join(str(s.get(k) or "") for k in ("questionStatement", "questionTemplate", "solution"))
+        blob += " " + " ".join(str(a.get("prefix") or "") for a in (s.get("answers") or []) if isinstance(a, dict))
+        if _CV_ASK.search(_html.unescape(re.sub(r"<[^>]+>", " ", blob))):
+            asks = True
+    if not asks:
+        return
+    shown = {}
+    for _, t in fields:
+        for name, col in re.findall(r"@Variable\.(\w+)\[([A-Z]+)\]", t):
+            shown.setdefault(name, set()).add(col)
+    words = [_html.unescape(re.sub(r"<[^>]+>", " ", t)) for _, t in fields]
+    negative = []
+    for v in q.get("variables") or []:
+        if not isinstance(v, dict) or v.get("name") not in shown:
+            continue
+        for col in sorted(shown[v["name"]]):
+            i = _col_index(col)
+            vals = [str(r[i]).strip() for r in (v.get("set") or []) if isinstance(r, list) and i < len(r)]
+            words.extend(x for x in vals if not _NUMERIC.fullmatch(x.replace(",", "")))
+            neg = next((x for x in vals if _NUMERIC.fullmatch(x.replace(",", "")) and x.startswith(("-", "−"))), None)
+            if neg is not None:
+                negative.append(f"{v['name']}[{col}] = {neg}")
+    lifted = re.search(r"(?:&#x2212;|−|-)\s*(?:</mo>\s*<mn>)?\s*@Variable\.\w+\[[A-Z]+\]", text)
+    hit = next((m.group(0) for w in words for m in [_CV_INTERVAL.search(w)] if m), None)
+    if hit:
+        errors.append(
+            f"coefficient of variation: the coefficient of variation needs ratio data, but the question "
+            f"names an interval-scale variable ({hit!r}); its zero is a convention, so the CV changes with "
+            f"the units. Use a ratio variable such as prices, counts, weights or times (author, 2026-10-25).")
+    if negative or lifted:
+        where = ", ".join(negative[:3]) if negative else lifted.group(0)[:40]
+        errors.append(
+            f"coefficient of variation: the coefficient of variation needs ratio data, but a shown value "
+            f"is negative ({where}); ratio data are zero or more. Use a ratio variable (author, 2026-10-25).")
+
+
 def check_graph_metadata_strings(q, errors):
     """StartingGraph / StartingDesmosGraph in any metadata must be a string.
 
@@ -5261,6 +5318,7 @@ def main():
     check_sbs_metadata_textboxsize(data, errors)
     check_expression_mathml(data, errors, warnings)
     check_writer_mode_steps(data, errors)
+    check_cv_ratio_level(data, errors)
     check_graph_metadata_strings(data, errors)
     check_solution_arithmetic(data, errors, warnings)
     check_full_precision_note(data, warnings)

@@ -3136,6 +3136,42 @@ clears 10 at n = 121." Not "the sample looks small".
 Sibling rule: `hawkes-other-technologies-widget` carries the same table for learn-screen
 examples. If one moves, move both.
 
+#### 8.0a The coefficient of variation needs ratio data (BINDING, author, 2026-10-25)
+
+The coefficient of variation, CV = s / x̄ · 100%, says how large the spread is next to
+the mean. That only means something when zero means "none of it": a ratio variable.
+Prices, salaries, counts, attendance, points scored, weights, lengths and times all
+qualify. On an interval scale the zero is set by convention, so the mean, and with it the
+CV, changes when the units change while the data do not: the same temperatures give one CV
+in °F and another in °C.
+
+**Every data set in a CV question is a ratio variable, in every version.** Never use:
+
+- temperatures in °F or °C (kelvin is ratio, but it is not a context students meet);
+- calendar years or dates (a year built, a birth year);
+- IQ scores or other standardized scores (SAT and ACT scaled scores, z-scores);
+- pH, ratings and Likert-type scales;
+- any data that can be negative: gains and losses, differences, changes, elevations.
+
+The context names the variable, so the stem says what the numbers are ("the prices, in
+dollars, of 14 used cars"), never only "the following sets of sample data". Every value is
+zero or more and every mean is above zero, across the whole iteration table.
+
+**Why this is written down.** The live BEG 3e 3.2 case 23 asked for the CV of two
+unnamed data sets, and its versions included values shaped like test scores and IQ scores
+(70 to 145). Nothing stopped an interval variable from being used, because no rule said
+it could not be. The rebuild gives every data set a named ratio context.
+
+**An existing question that breaks this is flagged, not quietly changed**, as in 8.0:
+name the question, the version and the variable, and wait for the author.
+
+Enforced by `check_cv_ratio_level` in `validate_format_b.py`: a question that mentions
+the coefficient of variation is an ERROR when its question text or its shown data name
+an interval cue (°F, °C, temperature, IQ, SAT, ACT, z-score, pH, rating, Likert, birth
+year, year built), or when a data column it shows holds a negative value. The check reads
+the words in the question, so it cannot tell an unnamed interval variable from a ratio
+one: name the variable in the stem, and the check and the reviewer can both see it.
+
 
 #### Findings from the 4.2 Elite review (2026-10-06)
 
