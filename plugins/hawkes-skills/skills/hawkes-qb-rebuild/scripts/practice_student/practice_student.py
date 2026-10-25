@@ -481,7 +481,13 @@ def check_grading(q, rep, topic, spec):
             key = primary(unit)
             kv = [q.value(b, row) for b in boxes(key)] if key else []
             if places is None:
+                # the question says nothing about rounding: the student types the value as worked out, and Learn
+                # rounds it to the step's DecimalAccuracy; so round to that, never to fewer places
+                # than it (a key of 95 at one decimal place still accepts 99.7 as the 99.7 answer)
                 places = key_places(kv)
+                md_da = str((unit.get('metadata') or {}).get('DecimalAccuracy') or '')
+                if md_da.isdigit() and not re.search(r'\bround', text, re.I):
+                    places = max(places, int(md_da))
             for qn, item in Q.items():
                 if item['family'] != fam:
                     continue
