@@ -230,3 +230,28 @@ def key_places(vals):
     return out
 
 
+# --- the data a version shows -----------------------------------------------------
+
+DATA_TABLE = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>(.*?)</table>', re.S)
+TABLE_CELL = re.compile(r'<td[^>]*>(.*?)</td>', re.S)
+
+
+def given_fields(q):
+    """The question the student reads before answering: the stem and each part's question."""
+    out = []
+    for f in [q.d.get('questionStatement')] + [st.get('questionStatement') for st in q.steps]:
+        if f and f not in out:
+            out.append(f)
+    return out
+
+
+def shown_data(q, row):
+    """The values in the question's data tables, as one version shows them."""
+    vals = []
+    for f in given_fields(q):
+        for t in DATA_TABLE.findall(f):
+            for c in TABLE_CELL.findall(t):
+                v = q.render(c, row).replace('\u2588', '').strip()
+                if v:
+                    vals.append(v)
+    return vals

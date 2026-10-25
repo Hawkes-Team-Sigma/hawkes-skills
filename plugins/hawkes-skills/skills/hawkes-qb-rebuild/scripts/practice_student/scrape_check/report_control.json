@@ -1,0 +1,248 @@
+[
+ {
+  "book": "BEG3",
+  "exe": "MEANS",
+  "pcn": 13,
+  "pcid": "20336",
+  "tally": {
+   "match": 299,
+   "table-only": 44
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "MEANS",
+  "pcn": 14,
+  "pcid": "20337",
+  "tally": {
+   "match": 306,
+   "table-only": 44
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "MEANS",
+  "pcn": 15,
+  "pcid": "20338",
+  "tally": {
+   "match": 229,
+   "table-only": 30
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "MEANR",
+  "pcn": 1,
+  "pcid": "20342",
+  "tally": {
+   "match": 320,
+   "table-only": 30
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "MEANR",
+  "pcn": 2,
+  "pcid": "20343",
+  "tally": {
+   "match": 310,
+   "table-only": 40
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "MEANR",
+  "pcn": 3,
+  "pcid": "20344",
+  "tally": {
+   "match": 311,
+   "table-only": 39
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "RCHARTS",
+  "pcn": 4,
+  "pcid": "20330",
+  "tally": {
+   "match": 317,
+   "table-only": 33
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "RCHARTS",
+  "pcn": 5,
+  "pcid": "20331",
+  "tally": {
+   "match": 318,
+   "table-only": 32
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CCHARTS",
+  "pcn": 11,
+  "pcid": "20305",
+  "tally": {
+   "match": 326,
+   "table-only": 92,
+   "mismatch": 2
+  },
+  "mismatches": [
+   [
+    748997452,
+    2,
+    "ucl key 15.026; technology gives 15.02430, z 1.7507"
+   ],
+   [
+    748997452,
+    3,
+    "lcl key 4.174; technology gives 4.17570, z 1.7507"
+   ]
+  ],
+  "issues": [
+   [
+    748997452,
+    2,
+    "ucl key 15.026; technology gives 15.02430, z 1.7507",
+    "mismatch"
+   ],
+   [
+    748997452,
+    3,
+    "lcl key 4.174; technology gives 4.17570, z 1.7507",
+    "mismatch"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "CCHARTS",
+  "pcn": 12,
+  "pcid": "20306",
+  "tally": {
+   "match": 333,
+   "table-only": 85,
+   "mismatch": 2
+  },
+  "mismatches": [
+   [
+    50100,
+    2,
+    "ucl key 13.327; technology gives 13.32505, z 1.7507"
+   ],
+   [
+    723555470,
+    2,
+    "ucl key 15.254; technology gives 15.25207, z 1.7507"
+   ]
+  ],
+  "issues": [
+   [
+    50100,
+    2,
+    "ucl key 13.327; technology gives 13.32505, z 1.7507",
+    "mismatch"
+   ],
+   [
+    723555470,
+    2,
+    "ucl key 15.254; technology gives 15.25207, z 1.7507",
+    "mismatch"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "RCHARTS",
+  "pcn": 6,
+  "pcid": "20332",
+  "tally": {
+   "match": 310,
+   "table-only": 40
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "PCHARTS",
+  "pcn": 7,
+  "pcid": "20323",
+  "tally": {
+   "match": 364,
+   "table-only": 28
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "PCHARTS",
+  "pcn": 8,
+  "pcid": "20324",
+  "tally": {
+   "match": 375,
+   "table-only": 24,
+   "off-by-one": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    42873,
+    3,
+    "ucl key 0.117; technology gives 0.11603",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "PCHARTS",
+  "pcn": 9,
+  "pcid": "20325",
+  "tally": {
+   "match": 370,
+   "table-only": 29,
+   "off-by-one": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    45205,
+    3,
+    "ucl key 0.071; technology gives 0.07185",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "CCHARTS",
+  "pcn": 10,
+  "pcid": "20304",
+  "tally": {
+   "match": 411,
+   "table-only": 9
+  },
+  "mismatches": [],
+  "issues": []
+ }
+]

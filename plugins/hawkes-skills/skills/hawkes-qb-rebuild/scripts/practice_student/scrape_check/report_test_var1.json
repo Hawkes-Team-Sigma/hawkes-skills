@@ -1,0 +1,366 @@
+[
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 1,
+  "pcid": "29249",
+  "tally": {
+   "match": 249,
+   "off-by-one": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    408296443,
+    3,
+    "key χ2=43.199; technology gives 43.198485",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 2,
+  "pcid": "29250",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 3,
+  "pcid": "29251",
+  "tally": {
+   "match": 249,
+   "off-by-one": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    55597,
+    3,
+    "key χ2=4.563; technology gives 4.562496",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 4,
+  "pcid": "29252",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 5,
+  "pcid": "29253",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 11,
+  "pcid": "29259",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 12,
+  "pcid": "29260",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 13,
+  "pcid": "29261",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 14,
+  "pcid": "29262",
+  "tally": {
+   "match": 249,
+   "table-only": 1
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 15,
+  "pcid": "29263",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 16,
+  "pcid": "29264",
+  "tally": {
+   "match": 249,
+   "off-by-one": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    408296443,
+    3,
+    "key χ2=43.199; technology gives 43.198485",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 17,
+  "pcid": "29265",
+  "tally": {
+   "match": 244,
+   "off-by-one": 1,
+   "unparsed": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    36200,
+    3,
+    "key χ2=8.023; technology gives 8.022476",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 6,
+  "pcid": "29254",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 7,
+  "pcid": "29255",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 8,
+  "pcid": "29256",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 9,
+  "pcid": "29257",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 10,
+  "pcid": "29258",
+  "tally": {
+   "match": 250
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 18,
+  "pcid": "29266",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 19,
+  "pcid": "29267",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 20,
+  "pcid": "29268",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 21,
+  "pcid": "29269",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 22,
+  "pcid": "29270",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 23,
+  "pcid": "29271",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 24,
+  "pcid": "29272",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 25,
+  "pcid": "29273",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 26,
+  "pcid": "29274",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 27,
+  "pcid": "29275",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 28,
+  "pcid": "29276",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 29,
+  "pcid": "29277",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "HYPVAR",
+  "pcn": 30,
+  "pcid": "29278",
+  "tally": {
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ }
+]

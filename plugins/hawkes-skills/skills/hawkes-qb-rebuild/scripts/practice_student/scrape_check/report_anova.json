@@ -1,0 +1,134 @@
+[
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 11,
+  "pcid": "19211",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 12,
+  "pcid": "19212",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 13,
+  "pcid": "19213",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 6,
+  "pcid": "19206",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 7,
+  "pcid": "19207",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 8,
+  "pcid": "19208",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 9,
+  "pcid": "19209",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "ANOVA",
+  "pcn": 10,
+  "pcid": "19210",
+  "tally": {
+   "match": 400
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "ANOVAREG",
+  "pcn": 12,
+  "pcid": "18486",
+  "tally": {
+   "match": 450
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "ANOVAREG",
+  "pcn": 13,
+  "pcid": "18487",
+  "tally": {
+   "match": 450
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "ANOVAREG",
+  "pcn": 14,
+  "pcid": "18488",
+  "tally": {
+   "match": 450
+  },
+  "mismatches": [],
+  "notes": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "ANOVAREG",
+  "pcn": 15,
+  "pcid": "18489",
+  "tally": {
+   "match": 450
+  },
+  "mismatches": [],
+  "notes": []
+ }
+]

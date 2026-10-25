@@ -1,0 +1,3537 @@
+[
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 1,
+  "pcid": "18698",
+  "tally": {
+   "match": 357,
+   "table-only": 43
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    59180,
+    4,
+    "statistic: key 0.475 is the by-hand (E to 1, terms to 6) value; technology gives 0.48203"
+   ],
+   [
+    59181,
+    4,
+    "statistic: key 15.783 is the by-hand (E to 1, terms to 6) value; technology gives 15.83697"
+   ],
+   [
+    59182,
+    4,
+    "statistic: key 0.235 is the by-hand (E to 1, terms to 6) value; technology gives 0.22987"
+   ],
+   [
+    59183,
+    4,
+    "statistic: key 0.175 is the by-hand (E to 1, terms to 6) value; technology gives 0.17382"
+   ],
+   [
+    59184,
+    4,
+    "statistic: key 0.260 is the by-hand (E to 1, terms to 6) value; technology gives 0.25927"
+   ],
+   [
+    59186,
+    4,
+    "statistic: key 12.534 is the by-hand (E to 1, terms to 6) value; technology gives 12.44077"
+   ],
+   [
+    59188,
+    4,
+    "statistic: key 0.078 is the by-hand (E to 1, terms to 6) value; technology gives 0.07854"
+   ],
+   [
+    59189,
+    4,
+    "statistic: key 22.695 is the by-hand (E to 1, terms to 6) value; technology gives 22.67471"
+   ],
+   [
+    59190,
+    4,
+    "statistic: key 0.053 is the by-hand (E to 1, terms to 6) value; technology gives 0.05059"
+   ],
+   [
+    59191,
+    4,
+    "statistic: key 32.096 is the by-hand (E to 1, terms to 6) value; technology gives 32.15719"
+   ],
+   [
+    59192,
+    4,
+    "statistic: key 0.319 is the by-hand (E to 1, terms to 6) value; technology gives 0.32495"
+   ],
+   [
+    59193,
+    4,
+    "statistic: key 30.799 is the by-hand (E to 1, terms to 6) value; technology gives 30.74751"
+   ],
+   [
+    59194,
+    4,
+    "statistic: key 13.211 is the by-hand (E to 1, terms to 6) value; technology gives 13.23906"
+   ],
+   [
+    59195,
+    4,
+    "statistic: key 0.398 is the by-hand (E to 1, terms to 6) value; technology gives 0.39936"
+   ],
+   [
+    59197,
+    4,
+    "statistic: key 0.597 is the by-hand (E to 1, terms to 6) value; technology gives 0.60812"
+   ],
+   [
+    59198,
+    4,
+    "statistic: key 0.246 is the by-hand (E to 1, terms to 6) value; technology gives 0.23921"
+   ],
+   [
+    59199,
+    4,
+    "statistic: key 20.854 is the by-hand (E to 1, terms to 6) value; technology gives 20.84629"
+   ],
+   [
+    59200,
+    4,
+    "statistic: key 0.010 is the by-hand (E to 1, terms to 6) value; technology gives 0.01069"
+   ],
+   [
+    59201,
+    4,
+    "statistic: key 0.759 is the by-hand (E to 1, terms to 6) value; technology gives 0.75354"
+   ],
+   [
+    59203,
+    4,
+    "statistic: key 0.422 is the by-hand (E to 1, terms to 6) value; technology gives 0.41258"
+   ],
+   [
+    59204,
+    4,
+    "statistic: key 34.163 is the by-hand (E to 1, terms to 6) value; technology gives 34.27115"
+   ],
+   [
+    59205,
+    4,
+    "statistic: key 0.127 is the by-hand (E to 1, terms to 6) value; technology gives 0.11800"
+   ],
+   [
+    59206,
+    4,
+    "statistic: key 18.356 is the by-hand (E to 1, terms to 6) value; technology gives 18.31024"
+   ],
+   [
+    59207,
+    4,
+    "statistic: key 16.800 is the by-hand (E to 1, terms to 6) value; technology gives 16.81085"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 18.286 is the by-hand (E to 1, terms to 6) value; technology gives 18.25399"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 0.283 is the by-hand (E to 1, terms to 6) value; technology gives 0.26809"
+   ],
+   [
+    111890333,
+    4,
+    "statistic: key 0.473 is the by-hand (E to 1, terms to 6) value; technology gives 0.46544"
+   ],
+   [
+    123676072,
+    4,
+    "statistic: key 0.485 is the by-hand (E to 1, terms to 6) value; technology gives 0.48035"
+   ],
+   [
+    162828921,
+    4,
+    "statistic: key 26.060 is the by-hand (E to 1, terms to 6) value; technology gives 26.11234"
+   ],
+   [
+    212757850,
+    4,
+    "statistic: key 28.025 is the by-hand (E to 1, terms to 6) value; technology gives 28.04831"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 2,
+  "pcid": "18699",
+  "tally": {
+   "match": 359,
+   "table-only": 41
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    60435,
+    4,
+    "statistic: key 0.186 is the by-hand (E to 1, terms to 6) value; technology gives 0.17670"
+   ],
+   [
+    60437,
+    4,
+    "statistic: key 0.040 is the by-hand (E to 1, terms to 6) value; technology gives 0.03771"
+   ],
+   [
+    60438,
+    4,
+    "statistic: key 23.233 is the by-hand (E to 1, terms to 6) value; technology gives 23.05774"
+   ],
+   [
+    60439,
+    4,
+    "statistic: key 0.164 is the by-hand (E to 1, terms to 6) value; technology gives 0.16706"
+   ],
+   [
+    60440,
+    4,
+    "statistic: key 0.013 is the by-hand (E to 1, terms to 6) value; technology gives 0.01186"
+   ],
+   [
+    60443,
+    4,
+    "statistic: key 10.224 is the by-hand (E to 1, terms to 6) value; technology gives 10.29024"
+   ],
+   [
+    60445,
+    4,
+    "statistic: key 14.300 is the by-hand (E to 1, terms to 6) value; technology gives 14.38394"
+   ],
+   [
+    60447,
+    4,
+    "statistic: key 0.233 is the by-hand (E to 1, terms to 6) value; technology gives 0.22281"
+   ],
+   [
+    60448,
+    4,
+    "statistic: key 8.523 is the by-hand (E to 1, terms to 6) value; technology gives 8.41794"
+   ],
+   [
+    60449,
+    4,
+    "statistic: key 0.457 is the by-hand (E to 1, terms to 6) value; technology gives 0.42881"
+   ],
+   [
+    60451,
+    4,
+    "statistic: key 13.190 is the by-hand (E to 1, terms to 6) value; technology gives 13.19814"
+   ],
+   [
+    60452,
+    4,
+    "statistic: key 0.633 is the by-hand (E to 1, terms to 6) value; technology gives 0.66056"
+   ],
+   [
+    60453,
+    4,
+    "statistic: key 8.801 is the by-hand (E to 1, terms to 6) value; technology gives 8.95515"
+   ],
+   [
+    60454,
+    4,
+    "statistic: key 0.452 is the by-hand (E to 1, terms to 6) value; technology gives 0.43782"
+   ],
+   [
+    60455,
+    4,
+    "statistic: key 0.296 is the by-hand (E to 1, terms to 6) value; technology gives 0.30030"
+   ],
+   [
+    60456,
+    4,
+    "statistic: key 0.059 is the by-hand (E to 1, terms to 6) value; technology gives 0.05331"
+   ],
+   [
+    60458,
+    4,
+    "statistic: key 0.139 is the by-hand (E to 1, terms to 6) value; technology gives 0.14705"
+   ],
+   [
+    60459,
+    4,
+    "statistic: key 0.119 is the by-hand (E to 1, terms to 6) value; technology gives 0.12650"
+   ],
+   [
+    60461,
+    4,
+    "statistic: key 28.166 is the by-hand (E to 1, terms to 6) value; technology gives 27.96476"
+   ],
+   [
+    60462,
+    4,
+    "statistic: key 0.224 is the by-hand (E to 1, terms to 6) value; technology gives 0.21098"
+   ],
+   [
+    60463,
+    4,
+    "statistic: key 19.495 is the by-hand (E to 1, terms to 6) value; technology gives 19.46102"
+   ],
+   [
+    60464,
+    4,
+    "statistic: key 0.212 is the by-hand (E to 1, terms to 6) value; technology gives 0.20401"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.530 is the by-hand (E to 1, terms to 6) value; technology gives 0.54314"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 0.115 is the by-hand (E to 1, terms to 6) value; technology gives 0.12113"
+   ],
+   [
+    111890333,
+    4,
+    "statistic: key 0.354 is the by-hand (E to 1, terms to 6) value; technology gives 0.35893"
+   ],
+   [
+    123676072,
+    4,
+    "statistic: key 0.013 is the by-hand (E to 1, terms to 6) value; technology gives 0.01540"
+   ],
+   [
+    162828921,
+    4,
+    "statistic: key 28.351 is the by-hand (E to 1, terms to 6) value; technology gives 28.16127"
+   ],
+   [
+    211667483,
+    4,
+    "statistic: key 0.304 is the by-hand (E to 1, terms to 6) value; technology gives 0.28116"
+   ],
+   [
+    212757850,
+    4,
+    "statistic: key 12.253 is the by-hand (E to 1, terms to 6) value; technology gives 12.20939"
+   ],
+   [
+    215485662,
+    4,
+    "statistic: key 0.130 is the by-hand (E to 1, terms to 6) value; technology gives 0.13108"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 3,
+  "pcid": "18700",
+  "tally": {
+   "match": 368,
+   "table-only": 48
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    61625,
+    4,
+    "statistic: key 0.019 is the by-hand (E to 1, terms to 6) value; technology gives 0.01589"
+   ],
+   [
+    61626,
+    4,
+    "statistic: key 0.023 is the by-hand (E to 1, terms to 6) value; technology gives 0.02511"
+   ],
+   [
+    61627,
+    4,
+    "statistic: key 0.354 is the by-hand (E to 1, terms to 6) value; technology gives 0.34078"
+   ],
+   [
+    61630,
+    4,
+    "statistic: key 16.595 is the by-hand (E to 1, terms to 6) value; technology gives 16.50004"
+   ],
+   [
+    61631,
+    4,
+    "statistic: key 38.663 is the by-hand (E to 1, terms to 6) value; technology gives 38.79081"
+   ],
+   [
+    61632,
+    4,
+    "statistic: key 22.701 is the by-hand (E to 1, terms to 6) value; technology gives 22.62873"
+   ],
+   [
+    61633,
+    4,
+    "statistic: key 34.915 is the by-hand (E to 1, terms to 6) value; technology gives 34.72152"
+   ],
+   [
+    61634,
+    4,
+    "statistic: key 0.001 is the by-hand (E to 1, terms to 6) value; technology gives 0.00029"
+   ],
+   [
+    61635,
+    4,
+    "statistic: key 0.797 is the by-hand (E to 1, terms to 6) value; technology gives 0.78842"
+   ],
+   [
+    61637,
+    4,
+    "statistic: key 0.013 is the by-hand (E to 1, terms to 6) value; technology gives 0.01540"
+   ],
+   [
+    61639,
+    4,
+    "statistic: key 0.020 is the by-hand (E to 1, terms to 6) value; technology gives 0.01643"
+   ],
+   [
+    61640,
+    4,
+    "statistic: key 30.463 is the by-hand (E to 1, terms to 6) value; technology gives 30.42414"
+   ],
+   [
+    61641,
+    4,
+    "statistic: key 19.939 is the by-hand (E to 1, terms to 6) value; technology gives 20.04335"
+   ],
+   [
+    61642,
+    4,
+    "statistic: key 46.956 is the by-hand (E to 1, terms to 6) value; technology gives 46.85715"
+   ],
+   [
+    61643,
+    4,
+    "statistic: key 18.326 is the by-hand (E to 1, terms to 6) value; technology gives 18.35313"
+   ],
+   [
+    61644,
+    4,
+    "statistic: key 38.272 is the by-hand (E to 1, terms to 6) value; technology gives 38.27434"
+   ],
+   [
+    61645,
+    4,
+    "statistic: key 30.430 is the by-hand (E to 1, terms to 6) value; technology gives 30.51602"
+   ],
+   [
+    61646,
+    4,
+    "statistic: key 15.196 is the by-hand (E to 1, terms to 6) value; technology gives 15.24012"
+   ],
+   [
+    61647,
+    4,
+    "statistic: key 15.659 is the by-hand (E to 1, terms to 6) value; technology gives 15.62263"
+   ],
+   [
+    61648,
+    4,
+    "statistic: key 0.465 is the by-hand (E to 1, terms to 6) value; technology gives 0.45608"
+   ],
+   [
+    61649,
+    4,
+    "statistic: key 0.573 is the by-hand (E to 1, terms to 6) value; technology gives 0.58896"
+   ],
+   [
+    61650,
+    4,
+    "statistic: key 0.189 is the by-hand (E to 1, terms to 6) value; technology gives 0.18449"
+   ],
+   [
+    61651,
+    4,
+    "statistic: key 0.661 is the by-hand (E to 1, terms to 6) value; technology gives 0.67686"
+   ],
+   [
+    61652,
+    4,
+    "statistic: key 0.181 is the by-hand (E to 1, terms to 6) value; technology gives 0.17800"
+   ],
+   [
+    61653,
+    4,
+    "statistic: key 48.466 is the by-hand (E to 1, terms to 6) value; technology gives 48.33581"
+   ],
+   [
+    7847472,
+    4,
+    "statistic: key 13.609 is the by-hand (E to 1, terms to 6) value; technology gives 13.65622"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.954 is the by-hand (E to 1, terms to 6) value; technology gives 0.96630"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 44.868 is the by-hand (E to 1, terms to 6) value; technology gives 44.93393"
+   ],
+   [
+    111890333,
+    4,
+    "statistic: key 0.111 is the by-hand (E to 1, terms to 6) value; technology gives 0.11437"
+   ],
+   [
+    123676072,
+    4,
+    "statistic: key 45.663 is the by-hand (E to 1, terms to 6) value; technology gives 45.55516"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 4,
+  "pcid": "18701",
+  "tally": {
+   "match": 366,
+   "table-only": 50
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    63464,
+    4,
+    "statistic: key 36.848 is the by-hand (E to 1, terms to 6) value; technology gives 36.90346"
+   ],
+   [
+    63465,
+    4,
+    "statistic: key 0.416 is the by-hand (E to 1, terms to 6) value; technology gives 0.42028"
+   ],
+   [
+    63466,
+    4,
+    "statistic: key 0.294 is the by-hand (E to 1, terms to 6) value; technology gives 0.30208"
+   ],
+   [
+    63467,
+    4,
+    "statistic: key 0.398 is the by-hand (E to 1, terms to 6) value; technology gives 0.39686"
+   ],
+   [
+    63468,
+    4,
+    "statistic: key 0.252 is the by-hand (E to 1, terms to 6) value; technology gives 0.25878"
+   ],
+   [
+    63469,
+    4,
+    "statistic: key 0.326 is the by-hand (E to 1, terms to 6) value; technology gives 0.32415"
+   ],
+   [
+    63470,
+    4,
+    "statistic: key 0.356 is the by-hand (E to 1, terms to 6) value; technology gives 0.35892"
+   ],
+   [
+    63471,
+    4,
+    "statistic: key 0.212 is the by-hand (E to 1, terms to 6) value; technology gives 0.20284"
+   ],
+   [
+    63472,
+    4,
+    "statistic: key 38.729 is the by-hand (E to 1, terms to 6) value; technology gives 38.87389"
+   ],
+   [
+    63473,
+    4,
+    "statistic: key 22.754 is the by-hand (E to 1, terms to 6) value; technology gives 22.84437"
+   ],
+   [
+    63474,
+    4,
+    "statistic: key 35.592 is the by-hand (E to 1, terms to 6) value; technology gives 35.47654"
+   ],
+   [
+    63475,
+    4,
+    "statistic: key 36.938 is the by-hand (E to 1, terms to 6) value; technology gives 36.80919"
+   ],
+   [
+    63476,
+    4,
+    "statistic: key 10.081 is the by-hand (E to 1, terms to 6) value; technology gives 10.03781"
+   ],
+   [
+    63477,
+    4,
+    "statistic: key 19.178 is the by-hand (E to 1, terms to 6) value; technology gives 19.10666"
+   ],
+   [
+    63478,
+    4,
+    "statistic: key 17.909 is the by-hand (E to 1, terms to 6) value; technology gives 17.98128"
+   ],
+   [
+    63479,
+    4,
+    "statistic: key 33.226 is the by-hand (E to 1, terms to 6) value; technology gives 33.27061"
+   ],
+   [
+    63481,
+    4,
+    "statistic: key 0.040 is the by-hand (E to 1, terms to 6) value; technology gives 0.03599"
+   ],
+   [
+    63483,
+    4,
+    "statistic: key 0.039 is the by-hand (E to 1, terms to 6) value; technology gives 0.03769"
+   ],
+   [
+    63484,
+    4,
+    "statistic: key 10.544 is the by-hand (E to 1, terms to 6) value; technology gives 10.62151"
+   ],
+   [
+    63485,
+    4,
+    "statistic: key 41.765 is the by-hand (E to 1, terms to 6) value; technology gives 41.82196"
+   ],
+   [
+    63486,
+    4,
+    "statistic: key 24.848 is the by-hand (E to 1, terms to 6) value; technology gives 24.87115"
+   ],
+   [
+    63487,
+    4,
+    "statistic: key 11.053 is the by-hand (E to 1, terms to 6) value; technology gives 11.07422"
+   ],
+   [
+    63488,
+    4,
+    "statistic: key 0.003 is the by-hand (E to 1, terms to 6) value; technology gives 0.00244"
+   ],
+   [
+    63489,
+    4,
+    "statistic: key 0.003 is the by-hand (E to 1, terms to 6) value; technology gives 0.00165"
+   ],
+   [
+    63490,
+    4,
+    "statistic: key 0.001 is the by-hand (E to 1, terms to 6) value; technology gives 0.00157"
+   ],
+   [
+    63491,
+    4,
+    "statistic: key 0.016 is the by-hand (E to 1, terms to 6) value; technology gives 0.01686"
+   ],
+   [
+    16643704,
+    4,
+    "statistic: key 22.754 is the by-hand (E to 1, terms to 6) value; technology gives 22.84437"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.789 is the by-hand (E to 1, terms to 6) value; technology gives 0.79243"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 49.783 is the by-hand (E to 1, terms to 6) value; technology gives 49.65130"
+   ],
+   [
+    110190470,
+    4,
+    "statistic: key 28.215 is the by-hand (E to 1, terms to 6) value; technology gives 28.23441"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 5,
+  "pcid": "18702",
+  "tally": {
+   "match": 352,
+   "table-only": 48
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    34980,
+    4,
+    "statistic: key 22.794 is the by-hand (E to 1, terms to 6) value; technology gives 22.79508"
+   ],
+   [
+    34981,
+    4,
+    "statistic: key 0.521 is the by-hand (E to 1, terms to 6) value; technology gives 0.52481"
+   ],
+   [
+    34982,
+    4,
+    "statistic: key 18.339 is the by-hand (E to 1, terms to 6) value; technology gives 18.41045"
+   ],
+   [
+    34983,
+    4,
+    "statistic: key 0.566 is the by-hand (E to 1, terms to 6) value; technology gives 0.56826"
+   ],
+   [
+    34984,
+    4,
+    "statistic: key 0.043 is the by-hand (E to 1, terms to 6) value; technology gives 0.03979"
+   ],
+   [
+    34985,
+    4,
+    "statistic: key 22.657 is the by-hand (E to 1, terms to 6) value; technology gives 22.72768"
+   ],
+   [
+    34986,
+    4,
+    "statistic: key 0.094 is the by-hand (E to 1, terms to 6) value; technology gives 0.10343"
+   ],
+   [
+    34987,
+    4,
+    "statistic: key 0.803 is the by-hand (E to 1, terms to 6) value; technology gives 0.79175"
+   ],
+   [
+    34988,
+    4,
+    "statistic: key 40.823 is the by-hand (E to 1, terms to 6) value; technology gives 40.82686"
+   ],
+   [
+    34989,
+    4,
+    "statistic: key 0.281 is the by-hand (E to 1, terms to 6) value; technology gives 0.28582"
+   ],
+   [
+    34991,
+    4,
+    "statistic: key 45.317 is the by-hand (E to 1, terms to 6) value; technology gives 45.08323"
+   ],
+   [
+    34992,
+    4,
+    "statistic: key 1.058 is the by-hand (E to 1, terms to 6) value; technology gives 1.06018"
+   ],
+   [
+    34993,
+    4,
+    "statistic: key 42.785 is the by-hand (E to 1, terms to 6) value; technology gives 42.71776"
+   ],
+   [
+    34994,
+    4,
+    "statistic: key 0.678 is the by-hand (E to 1, terms to 6) value; technology gives 0.67666"
+   ],
+   [
+    34995,
+    4,
+    "statistic: key 0.752 is the by-hand (E to 1, terms to 6) value; technology gives 0.74348"
+   ],
+   [
+    34996,
+    4,
+    "statistic: key 34.523 is the by-hand (E to 1, terms to 6) value; technology gives 34.49149"
+   ],
+   [
+    34997,
+    4,
+    "statistic: key 0.861 is the by-hand (E to 1, terms to 6) value; technology gives 0.86187"
+   ],
+   [
+    34998,
+    4,
+    "statistic: key 48.329 is the by-hand (E to 1, terms to 6) value; technology gives 48.30097"
+   ],
+   [
+    34999,
+    4,
+    "statistic: key 46.472 is the by-hand (E to 1, terms to 6) value; technology gives 46.53385"
+   ],
+   [
+    35000,
+    4,
+    "statistic: key 0.310 is the by-hand (E to 1, terms to 6) value; technology gives 0.30047"
+   ],
+   [
+    35001,
+    4,
+    "statistic: key 46.261 is the by-hand (E to 1, terms to 6) value; technology gives 46.32921"
+   ],
+   [
+    35002,
+    4,
+    "statistic: key 15.287 is the by-hand (E to 1, terms to 6) value; technology gives 15.38132"
+   ],
+   [
+    35003,
+    4,
+    "statistic: key 1.166 is the by-hand (E to 1, terms to 6) value; technology gives 1.14890"
+   ],
+   [
+    35004,
+    4,
+    "statistic: key 22.062 is the by-hand (E to 1, terms to 6) value; technology gives 22.03251"
+   ],
+   [
+    35005,
+    4,
+    "statistic: key 0.402 is the by-hand (E to 1, terms to 6) value; technology gives 0.41411"
+   ],
+   [
+    35006,
+    4,
+    "statistic: key 0.111 is the by-hand (E to 1, terms to 6) value; technology gives 0.11694"
+   ],
+   [
+    35007,
+    4,
+    "statistic: key 27.097 is the by-hand (E to 1, terms to 6) value; technology gives 27.17097"
+   ],
+   [
+    35008,
+    4,
+    "statistic: key 0.663 is the by-hand (E to 1, terms to 6) value; technology gives 0.67310"
+   ],
+   [
+    7750720,
+    4,
+    "statistic: key 0.149 is the by-hand (E to 1, terms to 6) value; technology gives 0.15641"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.273 is the by-hand (E to 1, terms to 6) value; technology gives 0.27544"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 6,
+  "pcid": "18703",
+  "tally": {
+   "match": 351,
+   "table-only": 49
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    36338,
+    4,
+    "statistic: key 15.530 is the by-hand (E to 1, terms to 6) value; technology gives 15.55770"
+   ],
+   [
+    36339,
+    4,
+    "statistic: key 20.876 is the by-hand (E to 1, terms to 6) value; technology gives 20.86378"
+   ],
+   [
+    36340,
+    4,
+    "statistic: key 44.886 is the by-hand (E to 1, terms to 6) value; technology gives 44.78694"
+   ],
+   [
+    36341,
+    4,
+    "statistic: key 15.199 is the by-hand (E to 1, terms to 6) value; technology gives 15.22111"
+   ],
+   [
+    36342,
+    4,
+    "statistic: key 16.095 is the by-hand (E to 1, terms to 6) value; technology gives 16.05850"
+   ],
+   [
+    36343,
+    4,
+    "statistic: key 23.151 is the by-hand (E to 1, terms to 6) value; technology gives 23.17930"
+   ],
+   [
+    36344,
+    4,
+    "statistic: key 0.018 is the by-hand (E to 1, terms to 6) value; technology gives 0.02162"
+   ],
+   [
+    36345,
+    4,
+    "statistic: key 0.695 is the by-hand (E to 1, terms to 6) value; technology gives 0.69091"
+   ],
+   [
+    36346,
+    4,
+    "statistic: key 0.014 is the by-hand (E to 1, terms to 6) value; technology gives 0.01589"
+   ],
+   [
+    36348,
+    4,
+    "statistic: key 0.133 is the by-hand (E to 1, terms to 6) value; technology gives 0.12933"
+   ],
+   [
+    36349,
+    4,
+    "statistic: key 0.064 is the by-hand (E to 1, terms to 6) value; technology gives 0.06205"
+   ],
+   [
+    36350,
+    4,
+    "statistic: key 0.479 is the by-hand (E to 1, terms to 6) value; technology gives 0.49622"
+   ],
+   [
+    36351,
+    4,
+    "statistic: key 0.172 is the by-hand (E to 1, terms to 6) value; technology gives 0.16896"
+   ],
+   [
+    36352,
+    4,
+    "statistic: key 0.185 is the by-hand (E to 1, terms to 6) value; technology gives 0.19209"
+   ],
+   [
+    36353,
+    4,
+    "statistic: key 0.040 is the by-hand (E to 1, terms to 6) value; technology gives 0.04358"
+   ],
+   [
+    36354,
+    4,
+    "statistic: key 0.056 is the by-hand (E to 1, terms to 6) value; technology gives 0.05290"
+   ],
+   [
+    36355,
+    4,
+    "statistic: key 0.054 is the by-hand (E to 1, terms to 6) value; technology gives 0.05518"
+   ],
+   [
+    36356,
+    4,
+    "statistic: key 39.817 is the by-hand (E to 1, terms to 6) value; technology gives 39.69993"
+   ],
+   [
+    36357,
+    4,
+    "statistic: key 45.814 is the by-hand (E to 1, terms to 6) value; technology gives 45.82982"
+   ],
+   [
+    36358,
+    4,
+    "statistic: key 29.105 is the by-hand (E to 1, terms to 6) value; technology gives 29.09688"
+   ],
+   [
+    36359,
+    4,
+    "statistic: key 21.824 is the by-hand (E to 1, terms to 6) value; technology gives 21.78403"
+   ],
+   [
+    36360,
+    4,
+    "statistic: key 0.208 is the by-hand (E to 1, terms to 6) value; technology gives 0.21454"
+   ],
+   [
+    36361,
+    4,
+    "statistic: key 0.354 is the by-hand (E to 1, terms to 6) value; technology gives 0.33904"
+   ],
+   [
+    36362,
+    4,
+    "statistic: key 0.602 is the by-hand (E to 1, terms to 6) value; technology gives 0.60626"
+   ],
+   [
+    36363,
+    4,
+    "statistic: key 0.058 is the by-hand (E to 1, terms to 6) value; technology gives 0.05473"
+   ],
+   [
+    36364,
+    4,
+    "statistic: key 0.368 is the by-hand (E to 1, terms to 6) value; technology gives 0.35699"
+   ],
+   [
+    36365,
+    4,
+    "statistic: key 0.684 is the by-hand (E to 1, terms to 6) value; technology gives 0.67271"
+   ],
+   [
+    36366,
+    4,
+    "statistic: key 0.523 is the by-hand (E to 1, terms to 6) value; technology gives 0.53132"
+   ],
+   [
+    12321934,
+    4,
+    "statistic: key 0.175 is the by-hand (E to 1, terms to 6) value; technology gives 0.17752"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.820 is the by-hand (E to 1, terms to 6) value; technology gives 0.82913"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 7,
+  "pcid": "18704",
+  "tally": {
+   "match": 352,
+   "table-only": 48
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    37344,
+    4,
+    "statistic: key 0.594 is the by-hand (E to 1, terms to 6) value; technology gives 0.59208"
+   ],
+   [
+    37345,
+    4,
+    "statistic: key 0.187 is the by-hand (E to 1, terms to 6) value; technology gives 0.19747"
+   ],
+   [
+    37346,
+    4,
+    "statistic: key 0.206 is the by-hand (E to 1, terms to 6) value; technology gives 0.20096"
+   ],
+   [
+    37347,
+    4,
+    "statistic: key 0.357 is the by-hand (E to 1, terms to 6) value; technology gives 0.36315"
+   ],
+   [
+    37348,
+    4,
+    "statistic: key 0.492 is the by-hand (E to 1, terms to 6) value; technology gives 0.48463"
+   ],
+   [
+    37349,
+    4,
+    "statistic: key 37.637 is the by-hand (E to 1, terms to 6) value; technology gives 37.55184"
+   ],
+   [
+    37350,
+    4,
+    "statistic: key 43.994 is the by-hand (E to 1, terms to 6) value; technology gives 44.13053"
+   ],
+   [
+    37351,
+    4,
+    "statistic: key 32.795 is the by-hand (E to 1, terms to 6) value; technology gives 32.78005"
+   ],
+   [
+    37352,
+    4,
+    "statistic: key 0.170 is the by-hand (E to 1, terms to 6) value; technology gives 0.18149"
+   ],
+   [
+    37353,
+    4,
+    "statistic: key 0.147 is the by-hand (E to 1, terms to 6) value; technology gives 0.15375"
+   ],
+   [
+    37354,
+    4,
+    "statistic: key 0.210 is the by-hand (E to 1, terms to 6) value; technology gives 0.20513"
+   ],
+   [
+    37355,
+    4,
+    "statistic: key 0.100 is the by-hand (E to 1, terms to 6) value; technology gives 0.10142"
+   ],
+   [
+    37356,
+    4,
+    "statistic: key 0.019 is the by-hand (E to 1, terms to 6) value; technology gives 0.01617"
+   ],
+   [
+    37357,
+    4,
+    "statistic: key 0.095 is the by-hand (E to 1, terms to 6) value; technology gives 0.08789"
+   ],
+   [
+    37358,
+    4,
+    "statistic: key 1.363 is the by-hand (E to 1, terms to 6) value; technology gives 1.37496"
+   ],
+   [
+    37359,
+    4,
+    "statistic: key 0.187 is the by-hand (E to 1, terms to 6) value; technology gives 0.19386"
+   ],
+   [
+    37360,
+    4,
+    "statistic: key 23.717 is the by-hand (E to 1, terms to 6) value; technology gives 23.70896"
+   ],
+   [
+    37361,
+    4,
+    "statistic: key 8.668 is the by-hand (E to 1, terms to 6) value; technology gives 8.70427"
+   ],
+   [
+    37362,
+    4,
+    "statistic: key 13.886 is the by-hand (E to 1, terms to 6) value; technology gives 13.86050"
+   ],
+   [
+    37363,
+    4,
+    "statistic: key 15.565 is the by-hand (E to 1, terms to 6) value; technology gives 15.51927"
+   ],
+   [
+    37364,
+    4,
+    "statistic: key 40.639 is the by-hand (E to 1, terms to 6) value; technology gives 40.48433"
+   ],
+   [
+    37365,
+    4,
+    "statistic: key 24.191 is the by-hand (E to 1, terms to 6) value; technology gives 24.23135"
+   ],
+   [
+    37366,
+    4,
+    "statistic: key 12.956 is the by-hand (E to 1, terms to 6) value; technology gives 12.97975"
+   ],
+   [
+    37367,
+    4,
+    "statistic: key 42.366 is the by-hand (E to 1, terms to 6) value; technology gives 42.27997"
+   ],
+   [
+    37368,
+    4,
+    "statistic: key 0.033 is the by-hand (E to 1, terms to 6) value; technology gives 0.03473"
+   ],
+   [
+    37369,
+    4,
+    "statistic: key 0.902 is the by-hand (E to 1, terms to 6) value; technology gives 0.90565"
+   ],
+   [
+    37370,
+    4,
+    "statistic: key 0.240 is the by-hand (E to 1, terms to 6) value; technology gives 0.23017"
+   ],
+   [
+    37371,
+    4,
+    "statistic: key 0.616 is the by-hand (E to 1, terms to 6) value; technology gives 0.60065"
+   ],
+   [
+    37373,
+    4,
+    "statistic: key 31.280 is the by-hand (E to 1, terms to 6) value; technology gives 31.25957"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 38.594 is the by-hand (E to 1, terms to 6) value; technology gives 38.59453"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "CHIAS",
+  "pcn": 8,
+  "pcid": "18705",
+  "tally": {
+   "match": 354,
+   "table-only": 46
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    38207,
+    4,
+    "statistic: key 17.483 is the by-hand (E to 1, terms to 6) value; technology gives 17.46564"
+   ],
+   [
+    38210,
+    4,
+    "statistic: key 1.094 is the by-hand (E to 1, terms to 6) value; technology gives 1.08070"
+   ],
+   [
+    38211,
+    4,
+    "statistic: key 0.941 is the by-hand (E to 1, terms to 6) value; technology gives 0.92455"
+   ],
+   [
+    38212,
+    4,
+    "statistic: key 20.510 is the by-hand (E to 1, terms to 6) value; technology gives 20.54032"
+   ],
+   [
+    38213,
+    4,
+    "statistic: key 0.953 is the by-hand (E to 1, terms to 6) value; technology gives 0.95980"
+   ],
+   [
+    38214,
+    4,
+    "statistic: key 42.491 is the by-hand (E to 1, terms to 6) value; technology gives 42.53413"
+   ],
+   [
+    38215,
+    4,
+    "statistic: key 0.712 is the by-hand (E to 1, terms to 6) value; technology gives 0.71325"
+   ],
+   [
+    38216,
+    4,
+    "statistic: key 1.156 is the by-hand (E to 1, terms to 6) value; technology gives 1.18215"
+   ],
+   [
+    38217,
+    4,
+    "statistic: key 12.139 is the by-hand (E to 1, terms to 6) value; technology gives 12.13072"
+   ],
+   [
+    38218,
+    4,
+    "statistic: key 23.136 is the by-hand (E to 1, terms to 6) value; technology gives 23.11543"
+   ],
+   [
+    38219,
+    4,
+    "statistic: key 0.191 is the by-hand (E to 1, terms to 6) value; technology gives 0.19171"
+   ],
+   [
+    38220,
+    4,
+    "statistic: key 20.607 is the by-hand (E to 1, terms to 6) value; technology gives 20.58423"
+   ],
+   [
+    38221,
+    4,
+    "statistic: key 0.554 is the by-hand (E to 1, terms to 6) value; technology gives 0.55613"
+   ],
+   [
+    38222,
+    4,
+    "statistic: key 28.620 is the by-hand (E to 1, terms to 6) value; technology gives 28.58430"
+   ],
+   [
+    38223,
+    4,
+    "statistic: key 45.200 is the by-hand (E to 1, terms to 6) value; technology gives 45.18367"
+   ],
+   [
+    38224,
+    4,
+    "statistic: key 1.024 is the by-hand (E to 1, terms to 6) value; technology gives 1.01703"
+   ],
+   [
+    38225,
+    4,
+    "statistic: key 47.656 is the by-hand (E to 1, terms to 6) value; technology gives 47.60414"
+   ],
+   [
+    38226,
+    4,
+    "statistic: key 17.371 is the by-hand (E to 1, terms to 6) value; technology gives 17.38774"
+   ],
+   [
+    38227,
+    4,
+    "statistic: key 0.073 is the by-hand (E to 1, terms to 6) value; technology gives 0.07410"
+   ],
+   [
+    38228,
+    4,
+    "statistic: key 24.368 is the by-hand (E to 1, terms to 6) value; technology gives 24.35987"
+   ],
+   [
+    38229,
+    4,
+    "statistic: key 0.686 is the by-hand (E to 1, terms to 6) value; technology gives 0.67390"
+   ],
+   [
+    38230,
+    4,
+    "statistic: key 0.430 is the by-hand (E to 1, terms to 6) value; technology gives 0.42238"
+   ],
+   [
+    38231,
+    4,
+    "statistic: key 25.993 is the by-hand (E to 1, terms to 6) value; technology gives 26.02536"
+   ],
+   [
+    38232,
+    4,
+    "statistic: key 0.418 is the by-hand (E to 1, terms to 6) value; technology gives 0.41618"
+   ],
+   [
+    38233,
+    4,
+    "statistic: key 0.823 is the by-hand (E to 1, terms to 6) value; technology gives 0.81809"
+   ],
+   [
+    38234,
+    4,
+    "statistic: key 43.569 is the by-hand (E to 1, terms to 6) value; technology gives 43.48770"
+   ],
+   [
+    38235,
+    4,
+    "statistic: key 0.692 is the by-hand (E to 1, terms to 6) value; technology gives 0.69273"
+   ],
+   [
+    38236,
+    4,
+    "statistic: key 19.787 is the by-hand (E to 1, terms to 6) value; technology gives 19.81443"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.330 is the by-hand (E to 1, terms to 6) value; technology gives 0.32761"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 0.098 is the by-hand (E to 1, terms to 6) value; technology gives 0.09934"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 1,
+  "pcid": "18688",
+  "tally": {
+   "match": 358,
+   "table-only": 42
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    60077,
+    4,
+    "statistic: key 0.545 is the by-hand (E to 1, terms to 6) value; technology gives 0.55926"
+   ],
+   [
+    60078,
+    4,
+    "statistic: key 0.150 is the by-hand (E to 1, terms to 6) value; technology gives 0.14634"
+   ],
+   [
+    60079,
+    4,
+    "statistic: key 25.937 is the by-hand (E to 1, terms to 6) value; technology gives 25.91864"
+   ],
+   [
+    60081,
+    4,
+    "statistic: key 28.825 is the by-hand (E to 1, terms to 6) value; technology gives 28.72495"
+   ],
+   [
+    60082,
+    4,
+    "statistic: key 0.476 is the by-hand (E to 1, terms to 6) value; technology gives 0.48854"
+   ],
+   [
+    60083,
+    4,
+    "statistic: key 0.174 is the by-hand (E to 1, terms to 6) value; technology gives 0.16665"
+   ],
+   [
+    60084,
+    4,
+    "statistic: key 20.869 is the by-hand (E to 1, terms to 6) value; technology gives 20.97993"
+   ],
+   [
+    60085,
+    4,
+    "statistic: key 0.422 is the by-hand (E to 1, terms to 6) value; technology gives 0.43191"
+   ],
+   [
+    60086,
+    4,
+    "statistic: key 22.567 is the by-hand (E to 1, terms to 6) value; technology gives 22.55327"
+   ],
+   [
+    60087,
+    4,
+    "statistic: key 13.003 is the by-hand (E to 1, terms to 6) value; technology gives 13.02283"
+   ],
+   [
+    60088,
+    4,
+    "statistic: key 22.253 is the by-hand (E to 1, terms to 6) value; technology gives 22.13755"
+   ],
+   [
+    60089,
+    4,
+    "statistic: key 15.625 is the by-hand (E to 1, terms to 6) value; technology gives 15.64784"
+   ],
+   [
+    60090,
+    4,
+    "statistic: key 0.076 is the by-hand (E to 1, terms to 6) value; technology gives 0.08190"
+   ],
+   [
+    60091,
+    4,
+    "statistic: key 30.948 is the by-hand (E to 1, terms to 6) value; technology gives 30.92739"
+   ],
+   [
+    60092,
+    4,
+    "statistic: key 28.586 is the by-hand (E to 1, terms to 6) value; technology gives 28.44163"
+   ],
+   [
+    60093,
+    4,
+    "statistic: key 0.306 is the by-hand (E to 1, terms to 6) value; technology gives 0.29936"
+   ],
+   [
+    60094,
+    4,
+    "statistic: key 18.732 is the by-hand (E to 1, terms to 6) value; technology gives 18.75790"
+   ],
+   [
+    60097,
+    4,
+    "statistic: key 0.232 is the by-hand (E to 1, terms to 6) value; technology gives 0.23838"
+   ],
+   [
+    60098,
+    4,
+    "statistic: key 0.465 is the by-hand (E to 1, terms to 6) value; technology gives 0.47111"
+   ],
+   [
+    60099,
+    4,
+    "statistic: key 43.443 is the by-hand (E to 1, terms to 6) value; technology gives 43.66859"
+   ],
+   [
+    60100,
+    4,
+    "statistic: key 0.061 is the by-hand (E to 1, terms to 6) value; technology gives 0.05921"
+   ],
+   [
+    60101,
+    4,
+    "statistic: key 0.573 is the by-hand (E to 1, terms to 6) value; technology gives 0.59312"
+   ],
+   [
+    60102,
+    4,
+    "statistic: key 15.034 is the by-hand (E to 1, terms to 6) value; technology gives 15.04739"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 18.286 is the by-hand (E to 1, terms to 6) value; technology gives 18.25399"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 0.283 is the by-hand (E to 1, terms to 6) value; technology gives 0.26809"
+   ],
+   [
+    111890333,
+    4,
+    "statistic: key 0.473 is the by-hand (E to 1, terms to 6) value; technology gives 0.46544"
+   ],
+   [
+    123676072,
+    4,
+    "statistic: key 0.485 is the by-hand (E to 1, terms to 6) value; technology gives 0.48035"
+   ],
+   [
+    162828921,
+    4,
+    "statistic: key 26.060 is the by-hand (E to 1, terms to 6) value; technology gives 26.11234"
+   ],
+   [
+    212757850,
+    4,
+    "statistic: key 28.025 is the by-hand (E to 1, terms to 6) value; technology gives 28.04831"
+   ],
+   [
+    215485662,
+    4,
+    "statistic: key 0.107 is the by-hand (E to 1, terms to 6) value; technology gives 0.10436"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 2,
+  "pcid": "18689",
+  "tally": {
+   "match": 353,
+   "table-only": 47
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    61325,
+    4,
+    "statistic: key 16.906 is the by-hand (E to 1, terms to 6) value; technology gives 17.12381"
+   ],
+   [
+    61327,
+    4,
+    "statistic: key 0.290 is the by-hand (E to 1, terms to 6) value; technology gives 0.30114"
+   ],
+   [
+    61328,
+    4,
+    "statistic: key 0.168 is the by-hand (E to 1, terms to 6) value; technology gives 0.17476"
+   ],
+   [
+    61329,
+    4,
+    "statistic: key 19.822 is the by-hand (E to 1, terms to 6) value; technology gives 19.79140"
+   ],
+   [
+    61330,
+    4,
+    "statistic: key 20.793 is the by-hand (E to 1, terms to 6) value; technology gives 20.89004"
+   ],
+   [
+    61332,
+    4,
+    "statistic: key 16.336 is the by-hand (E to 1, terms to 6) value; technology gives 16.28612"
+   ],
+   [
+    61333,
+    4,
+    "statistic: key 17.105 is the by-hand (E to 1, terms to 6) value; technology gives 17.04545"
+   ],
+   [
+    61334,
+    4,
+    "statistic: key 0.101 is the by-hand (E to 1, terms to 6) value; technology gives 0.09138"
+   ],
+   [
+    61335,
+    4,
+    "statistic: key 9.485 is the by-hand (E to 1, terms to 6) value; technology gives 9.42858"
+   ],
+   [
+    61336,
+    4,
+    "statistic: key 9.007 is the by-hand (E to 1, terms to 6) value; technology gives 8.98400"
+   ],
+   [
+    61337,
+    4,
+    "statistic: key 21.255 is the by-hand (E to 1, terms to 6) value; technology gives 21.28392"
+   ],
+   [
+    61338,
+    4,
+    "statistic: key 0.126 is the by-hand (E to 1, terms to 6) value; technology gives 0.12325"
+   ],
+   [
+    61339,
+    4,
+    "statistic: key 0.235 is the by-hand (E to 1, terms to 6) value; technology gives 0.24843"
+   ],
+   [
+    61340,
+    4,
+    "statistic: key 0.317 is the by-hand (E to 1, terms to 6) value; technology gives 0.31472"
+   ],
+   [
+    61341,
+    4,
+    "statistic: key 0.211 is the by-hand (E to 1, terms to 6) value; technology gives 0.21924"
+   ],
+   [
+    61342,
+    4,
+    "statistic: key 14.457 is the by-hand (E to 1, terms to 6) value; technology gives 14.55400"
+   ],
+   [
+    61343,
+    4,
+    "statistic: key 25.337 is the by-hand (E to 1, terms to 6) value; technology gives 25.40213"
+   ],
+   [
+    61344,
+    4,
+    "statistic: key 0.473 is the by-hand (E to 1, terms to 6) value; technology gives 0.45252"
+   ],
+   [
+    61345,
+    4,
+    "statistic: key 26.441 is the by-hand (E to 1, terms to 6) value; technology gives 26.28976"
+   ],
+   [
+    61346,
+    4,
+    "statistic: key 0.132 is the by-hand (E to 1, terms to 6) value; technology gives 0.12760"
+   ],
+   [
+    61347,
+    4,
+    "statistic: key 18.230 is the by-hand (E to 1, terms to 6) value; technology gives 18.27315"
+   ],
+   [
+    61348,
+    4,
+    "statistic: key 0.193 is the by-hand (E to 1, terms to 6) value; technology gives 0.18574"
+   ],
+   [
+    61349,
+    4,
+    "statistic: key 0.239 is the by-hand (E to 1, terms to 6) value; technology gives 0.21727"
+   ],
+   [
+    61350,
+    4,
+    "statistic: key 0.245 is the by-hand (E to 1, terms to 6) value; technology gives 0.25866"
+   ],
+   [
+    61351,
+    4,
+    "statistic: key 12.582 is the by-hand (E to 1, terms to 6) value; technology gives 12.44255"
+   ],
+   [
+    61352,
+    4,
+    "statistic: key 28.088 is the by-hand (E to 1, terms to 6) value; technology gives 28.14544"
+   ],
+   [
+    61353,
+    4,
+    "statistic: key 13.697 is the by-hand (E to 1, terms to 6) value; technology gives 13.64183"
+   ],
+   [
+    61354,
+    4,
+    "statistic: key 0.339 is the by-hand (E to 1, terms to 6) value; technology gives 0.33326"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.530 is the by-hand (E to 1, terms to 6) value; technology gives 0.54314"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 0.115 is the by-hand (E to 1, terms to 6) value; technology gives 0.12113"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 3,
+  "pcid": "18690",
+  "tally": {
+   "match": 374,
+   "table-only": 50
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    52138,
+    4,
+    "statistic: key 24.802 is the by-hand (E to 1, terms to 6) value; technology gives 24.87879"
+   ],
+   [
+    62570,
+    4,
+    "statistic: key 0.061 is the by-hand (E to 1, terms to 6) value; technology gives 0.05859"
+   ],
+   [
+    62571,
+    4,
+    "statistic: key 0.078 is the by-hand (E to 1, terms to 6) value; technology gives 0.07380"
+   ],
+   [
+    62572,
+    4,
+    "statistic: key 0.571 is the by-hand (E to 1, terms to 6) value; technology gives 0.56376"
+   ],
+   [
+    62574,
+    4,
+    "statistic: key 0.474 is the by-hand (E to 1, terms to 6) value; technology gives 0.48887"
+   ],
+   [
+    62575,
+    4,
+    "statistic: key 0.196 is the by-hand (E to 1, terms to 6) value; technology gives 0.20356"
+   ],
+   [
+    62576,
+    4,
+    "statistic: key 20.113 is the by-hand (E to 1, terms to 6) value; technology gives 20.15043"
+   ],
+   [
+    62577,
+    4,
+    "statistic: key 46.137 is the by-hand (E to 1, terms to 6) value; technology gives 46.09726"
+   ],
+   [
+    62578,
+    4,
+    "statistic: key 47.326 is the by-hand (E to 1, terms to 6) value; technology gives 47.32982"
+   ],
+   [
+    62579,
+    4,
+    "statistic: key 17.331 is the by-hand (E to 1, terms to 6) value; technology gives 17.29983"
+   ],
+   [
+    62580,
+    4,
+    "statistic: key 15.182 is the by-hand (E to 1, terms to 6) value; technology gives 15.12333"
+   ],
+   [
+    62581,
+    4,
+    "statistic: key 44.938 is the by-hand (E to 1, terms to 6) value; technology gives 44.93557"
+   ],
+   [
+    62582,
+    4,
+    "statistic: key 9.252 is the by-hand (E to 1, terms to 6) value; technology gives 9.29702"
+   ],
+   [
+    62583,
+    4,
+    "statistic: key 44.938 is the by-hand (E to 1, terms to 6) value; technology gives 44.93557"
+   ],
+   [
+    62584,
+    4,
+    "statistic: key 0.065 is the by-hand (E to 1, terms to 6) value; technology gives 0.05915"
+   ],
+   [
+    62585,
+    4,
+    "statistic: key 0.029 is the by-hand (E to 1, terms to 6) value; technology gives 0.03133"
+   ],
+   [
+    62587,
+    4,
+    "statistic: key 0.042 is the by-hand (E to 1, terms to 6) value; technology gives 0.03909"
+   ],
+   [
+    62588,
+    4,
+    "statistic: key 0.027 is the by-hand (E to 1, terms to 6) value; technology gives 0.03091"
+   ],
+   [
+    62589,
+    4,
+    "statistic: key 0.010 is the by-hand (E to 1, terms to 6) value; technology gives 0.01160"
+   ],
+   [
+    62590,
+    4,
+    "statistic: key 10.602 is the by-hand (E to 1, terms to 6) value; technology gives 10.65834"
+   ],
+   [
+    62591,
+    4,
+    "statistic: key 17.349 is the by-hand (E to 1, terms to 6) value; technology gives 17.37859"
+   ],
+   [
+    62592,
+    4,
+    "statistic: key 33.547 is the by-hand (E to 1, terms to 6) value; technology gives 33.52323"
+   ],
+   [
+    62593,
+    4,
+    "statistic: key 0.653 is the by-hand (E to 1, terms to 6) value; technology gives 0.63927"
+   ],
+   [
+    62594,
+    4,
+    "statistic: key 0.173 is the by-hand (E to 1, terms to 6) value; technology gives 0.16893"
+   ],
+   [
+    62595,
+    4,
+    "statistic: key 0.587 is the by-hand (E to 1, terms to 6) value; technology gives 0.59248"
+   ],
+   [
+    62596,
+    4,
+    "statistic: key 0.090 is the by-hand (E to 1, terms to 6) value; technology gives 0.08497"
+   ],
+   [
+    62597,
+    4,
+    "statistic: key 0.124 is the by-hand (E to 1, terms to 6) value; technology gives 0.13107"
+   ],
+   [
+    7847472,
+    4,
+    "statistic: key 13.609 is the by-hand (E to 1, terms to 6) value; technology gives 13.65622"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.954 is the by-hand (E to 1, terms to 6) value; technology gives 0.96630"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 44.868 is the by-hand (E to 1, terms to 6) value; technology gives 44.93393"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 4,
+  "pcid": "18692",
+  "tally": {
+   "match": 350,
+   "table-only": 50
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    52737,
+    4,
+    "statistic: key 11.894 is the by-hand (E to 1, terms to 6) value; technology gives 11.82948"
+   ],
+   [
+    52738,
+    4,
+    "statistic: key 41.177 is the by-hand (E to 1, terms to 6) value; technology gives 41.12974"
+   ],
+   [
+    52739,
+    4,
+    "statistic: key 27.496 is the by-hand (E to 1, terms to 6) value; technology gives 27.42807"
+   ],
+   [
+    52740,
+    4,
+    "statistic: key 0.936 is the by-hand (E to 1, terms to 6) value; technology gives 0.92898"
+   ],
+   [
+    52741,
+    4,
+    "statistic: key 0.027 is the by-hand (E to 1, terms to 6) value; technology gives 0.02562"
+   ],
+   [
+    52742,
+    4,
+    "statistic: key 0.052 is the by-hand (E to 1, terms to 6) value; technology gives 0.05490"
+   ],
+   [
+    52743,
+    4,
+    "statistic: key 0.693 is the by-hand (E to 1, terms to 6) value; technology gives 0.70556"
+   ],
+   [
+    52744,
+    4,
+    "statistic: key 47.858 is the by-hand (E to 1, terms to 6) value; technology gives 48.00240"
+   ],
+   [
+    52745,
+    4,
+    "statistic: key 13.299 is the by-hand (E to 1, terms to 6) value; technology gives 13.30913"
+   ],
+   [
+    52747,
+    4,
+    "statistic: key 30.007 is the by-hand (E to 1, terms to 6) value; technology gives 29.95461"
+   ],
+   [
+    52748,
+    4,
+    "statistic: key 10.839 is the by-hand (E to 1, terms to 6) value; technology gives 10.82975"
+   ],
+   [
+    52749,
+    4,
+    "statistic: key 38.617 is the by-hand (E to 1, terms to 6) value; technology gives 38.57474"
+   ],
+   [
+    52750,
+    4,
+    "statistic: key 21.682 is the by-hand (E to 1, terms to 6) value; technology gives 21.60221"
+   ],
+   [
+    52751,
+    4,
+    "statistic: key 35.057 is the by-hand (E to 1, terms to 6) value; technology gives 35.12127"
+   ],
+   [
+    52752,
+    4,
+    "statistic: key 0.141 is the by-hand (E to 1, terms to 6) value; technology gives 0.14451"
+   ],
+   [
+    52753,
+    4,
+    "statistic: key 0.549 is the by-hand (E to 1, terms to 6) value; technology gives 0.54450"
+   ],
+   [
+    52754,
+    4,
+    "statistic: key 0.135 is the by-hand (E to 1, terms to 6) value; technology gives 0.13037"
+   ],
+   [
+    52755,
+    4,
+    "statistic: key 0.064 is the by-hand (E to 1, terms to 6) value; technology gives 0.06659"
+   ],
+   [
+    52756,
+    4,
+    "statistic: key 0.957 is the by-hand (E to 1, terms to 6) value; technology gives 0.97889"
+   ],
+   [
+    52757,
+    4,
+    "statistic: key 0.061 is the by-hand (E to 1, terms to 6) value; technology gives 0.06041"
+   ],
+   [
+    52758,
+    4,
+    "statistic: key 0.024 is the by-hand (E to 1, terms to 6) value; technology gives 0.02543"
+   ],
+   [
+    52759,
+    4,
+    "statistic: key 8.175 is the by-hand (E to 1, terms to 6) value; technology gives 8.20223"
+   ],
+   [
+    52760,
+    4,
+    "statistic: key 16.507 is the by-hand (E to 1, terms to 6) value; technology gives 16.41270"
+   ],
+   [
+    52761,
+    4,
+    "statistic: key 18.703 is the by-hand (E to 1, terms to 6) value; technology gives 18.60698"
+   ],
+   [
+    52762,
+    4,
+    "statistic: key 44.863 is the by-hand (E to 1, terms to 6) value; technology gives 44.95784"
+   ],
+   [
+    52763,
+    4,
+    "statistic: key 0.386 is the by-hand (E to 1, terms to 6) value; technology gives 0.37530"
+   ],
+   [
+    52764,
+    4,
+    "statistic: key 0.364 is the by-hand (E to 1, terms to 6) value; technology gives 0.37512"
+   ],
+   [
+    53509,
+    4,
+    "statistic: key 29.938 is the by-hand (E to 1, terms to 6) value; technology gives 29.93146"
+   ],
+   [
+    16643704,
+    4,
+    "statistic: key 22.754 is the by-hand (E to 1, terms to 6) value; technology gives 22.84437"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.789 is the by-hand (E to 1, terms to 6) value; technology gives 0.79243"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 5,
+  "pcid": "18693",
+  "tally": {
+   "match": 354,
+   "table-only": 46
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    54118,
+    4,
+    "statistic: key 30.152 is the by-hand (E to 1, terms to 6) value; technology gives 30.14656"
+   ],
+   [
+    54119,
+    4,
+    "statistic: key 38.571 is the by-hand (E to 1, terms to 6) value; technology gives 38.54166"
+   ],
+   [
+    54120,
+    4,
+    "statistic: key 0.761 is the by-hand (E to 1, terms to 6) value; technology gives 0.76692"
+   ],
+   [
+    54121,
+    4,
+    "statistic: key 0.251 is the by-hand (E to 1, terms to 6) value; technology gives 0.24501"
+   ],
+   [
+    54122,
+    4,
+    "statistic: key 23.113 is the by-hand (E to 1, terms to 6) value; technology gives 23.03271"
+   ],
+   [
+    54123,
+    4,
+    "statistic: key 1.285 is the by-hand (E to 1, terms to 6) value; technology gives 1.28620"
+   ],
+   [
+    54124,
+    4,
+    "statistic: key 42.956 is the by-hand (E to 1, terms to 6) value; technology gives 42.88357"
+   ],
+   [
+    54125,
+    4,
+    "statistic: key 1.026 is the by-hand (E to 1, terms to 6) value; technology gives 1.02933"
+   ],
+   [
+    54126,
+    4,
+    "statistic: key 0.824 is the by-hand (E to 1, terms to 6) value; technology gives 0.82826"
+   ],
+   [
+    54127,
+    4,
+    "statistic: key 26.385 is the by-hand (E to 1, terms to 6) value; technology gives 26.37247"
+   ],
+   [
+    54128,
+    4,
+    "statistic: key 0.660 is the by-hand (E to 1, terms to 6) value; technology gives 0.66299"
+   ],
+   [
+    54129,
+    4,
+    "statistic: key 30.725 is the by-hand (E to 1, terms to 6) value; technology gives 30.61253"
+   ],
+   [
+    54130,
+    4,
+    "statistic: key 17.564 is the by-hand (E to 1, terms to 6) value; technology gives 17.57387"
+   ],
+   [
+    54132,
+    4,
+    "statistic: key 25.628 is the by-hand (E to 1, terms to 6) value; technology gives 25.71709"
+   ],
+   [
+    54133,
+    4,
+    "statistic: key 0.699 is the by-hand (E to 1, terms to 6) value; technology gives 0.71891"
+   ],
+   [
+    54134,
+    4,
+    "statistic: key 1.028 is the by-hand (E to 1, terms to 6) value; technology gives 1.02534"
+   ],
+   [
+    54135,
+    4,
+    "statistic: key 22.092 is the by-hand (E to 1, terms to 6) value; technology gives 22.07607"
+   ],
+   [
+    54136,
+    4,
+    "statistic: key 0.446 is the by-hand (E to 1, terms to 6) value; technology gives 0.44096"
+   ],
+   [
+    54137,
+    4,
+    "statistic: key 0.260 is the by-hand (E to 1, terms to 6) value; technology gives 0.25308"
+   ],
+   [
+    54138,
+    4,
+    "statistic: key 16.040 is the by-hand (E to 1, terms to 6) value; technology gives 16.03771"
+   ],
+   [
+    54139,
+    4,
+    "statistic: key 1.047 is the by-hand (E to 1, terms to 6) value; technology gives 1.04600"
+   ],
+   [
+    54140,
+    4,
+    "statistic: key 17.350 is the by-hand (E to 1, terms to 6) value; technology gives 17.29283"
+   ],
+   [
+    54141,
+    4,
+    "statistic: key 40.316 is the by-hand (E to 1, terms to 6) value; technology gives 40.39710"
+   ],
+   [
+    54143,
+    4,
+    "statistic: key 31.860 is the by-hand (E to 1, terms to 6) value; technology gives 31.88913"
+   ],
+   [
+    54144,
+    4,
+    "statistic: key 0.225 is the by-hand (E to 1, terms to 6) value; technology gives 0.21617"
+   ],
+   [
+    54145,
+    4,
+    "statistic: key 0.218 is the by-hand (E to 1, terms to 6) value; technology gives 0.22307"
+   ],
+   [
+    7750720,
+    4,
+    "statistic: key 0.149 is the by-hand (E to 1, terms to 6) value; technology gives 0.15641"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.273 is the by-hand (E to 1, terms to 6) value; technology gives 0.27544"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 0.036 is the by-hand (E to 1, terms to 6) value; technology gives 0.03762"
+   ],
+   [
+    111890333,
+    4,
+    "statistic: key 36.305 is the by-hand (E to 1, terms to 6) value; technology gives 36.14957"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 6,
+  "pcid": "18694",
+  "tally": {
+   "match": 350,
+   "table-only": 50
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    55389,
+    4,
+    "statistic: key 0.212 is the by-hand (E to 1, terms to 6) value; technology gives 0.21081"
+   ],
+   [
+    55390,
+    4,
+    "statistic: key 0.903 is the by-hand (E to 1, terms to 6) value; technology gives 0.89930"
+   ],
+   [
+    55391,
+    4,
+    "statistic: key 0.126 is the by-hand (E to 1, terms to 6) value; technology gives 0.13209"
+   ],
+   [
+    55392,
+    4,
+    "statistic: key 25.493 is the by-hand (E to 1, terms to 6) value; technology gives 25.54422"
+   ],
+   [
+    55393,
+    4,
+    "statistic: key 22.844 is the by-hand (E to 1, terms to 6) value; technology gives 22.77433"
+   ],
+   [
+    55394,
+    4,
+    "statistic: key 28.701 is the by-hand (E to 1, terms to 6) value; technology gives 28.71962"
+   ],
+   [
+    55395,
+    4,
+    "statistic: key 36.521 is the by-hand (E to 1, terms to 6) value; technology gives 36.39371"
+   ],
+   [
+    55396,
+    4,
+    "statistic: key 15.516 is the by-hand (E to 1, terms to 6) value; technology gives 15.55365"
+   ],
+   [
+    55397,
+    4,
+    "statistic: key 13.879 is the by-hand (E to 1, terms to 6) value; technology gives 13.91525"
+   ],
+   [
+    55398,
+    4,
+    "statistic: key 35.814 is the by-hand (E to 1, terms to 6) value; technology gives 35.82679"
+   ],
+   [
+    55399,
+    4,
+    "statistic: key 29.168 is the by-hand (E to 1, terms to 6) value; technology gives 29.14446"
+   ],
+   [
+    55400,
+    4,
+    "statistic: key 0.336 is the by-hand (E to 1, terms to 6) value; technology gives 0.33945"
+   ],
+   [
+    55401,
+    4,
+    "statistic: key 0.181 is the by-hand (E to 1, terms to 6) value; technology gives 0.17599"
+   ],
+   [
+    55402,
+    4,
+    "statistic: key 0.214 is the by-hand (E to 1, terms to 6) value; technology gives 0.20676"
+   ],
+   [
+    55403,
+    4,
+    "statistic: key 0.323 is the by-hand (E to 1, terms to 6) value; technology gives 0.32872"
+   ],
+   [
+    55404,
+    4,
+    "statistic: key 22.401 is the by-hand (E to 1, terms to 6) value; technology gives 22.35845"
+   ],
+   [
+    55405,
+    4,
+    "statistic: key 9.911 is the by-hand (E to 1, terms to 6) value; technology gives 9.84568"
+   ],
+   [
+    55406,
+    4,
+    "statistic: key 34.661 is the by-hand (E to 1, terms to 6) value; technology gives 34.67492"
+   ],
+   [
+    55407,
+    4,
+    "statistic: key 34.838 is the by-hand (E to 1, terms to 6) value; technology gives 35.05417"
+   ],
+   [
+    55408,
+    4,
+    "statistic: key 1.114 is the by-hand (E to 1, terms to 6) value; technology gives 1.13217"
+   ],
+   [
+    55409,
+    4,
+    "statistic: key 0.551 is the by-hand (E to 1, terms to 6) value; technology gives 0.54365"
+   ],
+   [
+    55410,
+    4,
+    "statistic: key 0.043 is the by-hand (E to 1, terms to 6) value; technology gives 0.04198"
+   ],
+   [
+    55411,
+    4,
+    "statistic: key 0.043 is the by-hand (E to 1, terms to 6) value; technology gives 0.03832"
+   ],
+   [
+    55412,
+    4,
+    "statistic: key 0.203 is the by-hand (E to 1, terms to 6) value; technology gives 0.20820"
+   ],
+   [
+    55413,
+    4,
+    "statistic: key 0.611 is the by-hand (E to 1, terms to 6) value; technology gives 0.58598"
+   ],
+   [
+    55414,
+    4,
+    "statistic: key 0.744 is the by-hand (E to 1, terms to 6) value; technology gives 0.74492"
+   ],
+   [
+    55415,
+    4,
+    "statistic: key 0.476 is the by-hand (E to 1, terms to 6) value; technology gives 0.46691"
+   ],
+   [
+    55416,
+    4,
+    "statistic: key 21.009 is the by-hand (E to 1, terms to 6) value; technology gives 20.99075"
+   ],
+   [
+    55417,
+    4,
+    "statistic: key 31.970 is the by-hand (E to 1, terms to 6) value; technology gives 32.05886"
+   ],
+   [
+    12321934,
+    4,
+    "statistic: key 0.175 is the by-hand (E to 1, terms to 6) value; technology gives 0.17752"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 7,
+  "pcid": "18695",
+  "tally": {
+   "match": 353,
+   "table-only": 47
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    56607,
+    4,
+    "statistic: key 1.069 is the by-hand (E to 1, terms to 6) value; technology gives 1.08475"
+   ],
+   [
+    56608,
+    4,
+    "statistic: key 34.300 is the by-hand (E to 1, terms to 6) value; technology gives 34.38331"
+   ],
+   [
+    56609,
+    4,
+    "statistic: key 32.456 is the by-hand (E to 1, terms to 6) value; technology gives 32.45813"
+   ],
+   [
+    56610,
+    4,
+    "statistic: key 9.666 is the by-hand (E to 1, terms to 6) value; technology gives 9.62734"
+   ],
+   [
+    56611,
+    4,
+    "statistic: key 35.741 is the by-hand (E to 1, terms to 6) value; technology gives 35.65052"
+   ],
+   [
+    56612,
+    4,
+    "statistic: key 15.554 is the by-hand (E to 1, terms to 6) value; technology gives 15.50173"
+   ],
+   [
+    56613,
+    4,
+    "statistic: key 21.906 is the by-hand (E to 1, terms to 6) value; technology gives 21.86560"
+   ],
+   [
+    56614,
+    4,
+    "statistic: key 19.740 is the by-hand (E to 1, terms to 6) value; technology gives 19.78244"
+   ],
+   [
+    56615,
+    4,
+    "statistic: key 12.376 is the by-hand (E to 1, terms to 6) value; technology gives 12.37392"
+   ],
+   [
+    56616,
+    4,
+    "statistic: key 0.048 is the by-hand (E to 1, terms to 6) value; technology gives 0.04339"
+   ],
+   [
+    56617,
+    4,
+    "statistic: key 0.158 is the by-hand (E to 1, terms to 6) value; technology gives 0.15639"
+   ],
+   [
+    56618,
+    4,
+    "statistic: key 0.973 is the by-hand (E to 1, terms to 6) value; technology gives 0.96297"
+   ],
+   [
+    56620,
+    4,
+    "statistic: key 0.126 is the by-hand (E to 1, terms to 6) value; technology gives 0.13598"
+   ],
+   [
+    56621,
+    4,
+    "statistic: key 0.242 is the by-hand (E to 1, terms to 6) value; technology gives 0.25589"
+   ],
+   [
+    56622,
+    4,
+    "statistic: key 38.910 is the by-hand (E to 1, terms to 6) value; technology gives 38.93170"
+   ],
+   [
+    56623,
+    4,
+    "statistic: key 15.043 is the by-hand (E to 1, terms to 6) value; technology gives 15.03329"
+   ],
+   [
+    56624,
+    4,
+    "statistic: key 12.545 is the by-hand (E to 1, terms to 6) value; technology gives 12.64659"
+   ],
+   [
+    56625,
+    4,
+    "statistic: key 0.359 is the by-hand (E to 1, terms to 6) value; technology gives 0.35400"
+   ],
+   [
+    56626,
+    4,
+    "statistic: key 0.203 is the by-hand (E to 1, terms to 6) value; technology gives 0.21268"
+   ],
+   [
+    56627,
+    4,
+    "statistic: key 0.295 is the by-hand (E to 1, terms to 6) value; technology gives 0.29193"
+   ],
+   [
+    56628,
+    4,
+    "statistic: key 0.647 is the by-hand (E to 1, terms to 6) value; technology gives 0.66606"
+   ],
+   [
+    56629,
+    4,
+    "statistic: key 0.528 is the by-hand (E to 1, terms to 6) value; technology gives 0.54395"
+   ],
+   [
+    56630,
+    4,
+    "statistic: key 0.161 is the by-hand (E to 1, terms to 6) value; technology gives 0.15962"
+   ],
+   [
+    56631,
+    4,
+    "statistic: key 0.259 is the by-hand (E to 1, terms to 6) value; technology gives 0.25245"
+   ],
+   [
+    56633,
+    4,
+    "statistic: key 29.936 is the by-hand (E to 1, terms to 6) value; technology gives 29.83574"
+   ],
+   [
+    56634,
+    4,
+    "statistic: key 7.290 is the by-hand (E to 1, terms to 6) value; technology gives 7.19749"
+   ],
+   [
+    56635,
+    4,
+    "statistic: key 27.464 is the by-hand (E to 1, terms to 6) value; technology gives 27.54802"
+   ],
+   [
+    56636,
+    4,
+    "statistic: key 18.148 is the by-hand (E to 1, terms to 6) value; technology gives 18.07979"
+   ],
+   [
+    42160999,
+    4,
+    "statistic: key 38.594 is the by-hand (E to 1, terms to 6) value; technology gives 38.59453"
+   ],
+   [
+    111890333,
+    4,
+    "statistic: key 0.135 is the by-hand (E to 1, terms to 6) value; technology gives 0.13604"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIAS",
+  "pcn": 8,
+  "pcid": "18696",
+  "tally": {
+   "match": 353,
+   "table-only": 47
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    57848,
+    4,
+    "statistic: key 48.733 is the by-hand (E to 1, terms to 6) value; technology gives 48.66531"
+   ],
+   [
+    57849,
+    4,
+    "statistic: key 0.322 is the by-hand (E to 1, terms to 6) value; technology gives 0.31546"
+   ],
+   [
+    57850,
+    4,
+    "statistic: key 16.518 is the by-hand (E to 1, terms to 6) value; technology gives 16.51181"
+   ],
+   [
+    57851,
+    4,
+    "statistic: key 0.510 is the by-hand (E to 1, terms to 6) value; technology gives 0.52845"
+   ],
+   [
+    57852,
+    4,
+    "statistic: key 2.072 is the by-hand (E to 1, terms to 6) value; technology gives 2.06173"
+   ],
+   [
+    57853,
+    4,
+    "statistic: key 37.270 is the by-hand (E to 1, terms to 6) value; technology gives 37.25890"
+   ],
+   [
+    57854,
+    4,
+    "statistic: key 0.843 is the by-hand (E to 1, terms to 6) value; technology gives 0.83261"
+   ],
+   [
+    57855,
+    4,
+    "statistic: key 25.880 is the by-hand (E to 1, terms to 6) value; technology gives 25.82761"
+   ],
+   [
+    57856,
+    4,
+    "statistic: key 0.609 is the by-hand (E to 1, terms to 6) value; technology gives 0.60058"
+   ],
+   [
+    57857,
+    4,
+    "statistic: key 29.885 is the by-hand (E to 1, terms to 6) value; technology gives 29.86993"
+   ],
+   [
+    57858,
+    4,
+    "statistic: key 0.526 is the by-hand (E to 1, terms to 6) value; technology gives 0.51959"
+   ],
+   [
+    57859,
+    4,
+    "statistic: key 0.408 is the by-hand (E to 1, terms to 6) value; technology gives 0.40222"
+   ],
+   [
+    57860,
+    4,
+    "statistic: key 48.491 is the by-hand (E to 1, terms to 6) value; technology gives 48.45194"
+   ],
+   [
+    57861,
+    4,
+    "statistic: key 0.804 is the by-hand (E to 1, terms to 6) value; technology gives 0.80960"
+   ],
+   [
+    57862,
+    4,
+    "statistic: key 16.823 is the by-hand (E to 1, terms to 6) value; technology gives 16.71664"
+   ],
+   [
+    57863,
+    4,
+    "statistic: key 31.845 is the by-hand (E to 1, terms to 6) value; technology gives 31.79737"
+   ],
+   [
+    57865,
+    4,
+    "statistic: key 48.974 is the by-hand (E to 1, terms to 6) value; technology gives 49.04817"
+   ],
+   [
+    57866,
+    4,
+    "statistic: key 0.278 is the by-hand (E to 1, terms to 6) value; technology gives 0.29115"
+   ],
+   [
+    57867,
+    4,
+    "statistic: key 0.730 is the by-hand (E to 1, terms to 6) value; technology gives 0.73755"
+   ],
+   [
+    57868,
+    4,
+    "statistic: key 39.405 is the by-hand (E to 1, terms to 6) value; technology gives 39.33033"
+   ],
+   [
+    57869,
+    4,
+    "statistic: key 0.531 is the by-hand (E to 1, terms to 6) value; technology gives 0.54883"
+   ],
+   [
+    57870,
+    4,
+    "statistic: key 19.744 is the by-hand (E to 1, terms to 6) value; technology gives 19.79067"
+   ],
+   [
+    57871,
+    4,
+    "statistic: key 12.894 is the by-hand (E to 1, terms to 6) value; technology gives 12.96769"
+   ],
+   [
+    57872,
+    4,
+    "statistic: key 1.925 is the by-hand (E to 1, terms to 6) value; technology gives 1.92299"
+   ],
+   [
+    57873,
+    4,
+    "statistic: key 47.685 is the by-hand (E to 1, terms to 6) value; technology gives 47.64320"
+   ],
+   [
+    57874,
+    4,
+    "statistic: key 30.558 is the by-hand (E to 1, terms to 6) value; technology gives 30.55373"
+   ],
+   [
+    57875,
+    4,
+    "statistic: key 0.380 is the by-hand (E to 1, terms to 6) value; technology gives 0.37334"
+   ],
+   [
+    57876,
+    4,
+    "statistic: key 30.758 is the by-hand (E to 1, terms to 6) value; technology gives 30.72714"
+   ],
+   [
+    57877,
+    4,
+    "statistic: key 0.550 is the by-hand (E to 1, terms to 6) value; technology gives 0.55237"
+   ],
+   [
+    28946367,
+    4,
+    "statistic: key 0.330 is the by-hand (E to 1, terms to 6) value; technology gives 0.32761"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 1,
+  "pcid": "18824",
+  "tally": {
+   "match": 468,
+   "table-only": 32
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    41312,
+    6,
+    "statistic: key 3.447 is the by-hand (E to 2, terms to 3) value; technology gives 3.44643"
+   ],
+   [
+    41314,
+    6,
+    "statistic: key 3.891 is the by-hand (E to 2, terms to 3) value; technology gives 3.88991"
+   ],
+   [
+    41316,
+    6,
+    "statistic: key 2.454 is the by-hand (E to 2, terms to 3) value; technology gives 2.45455"
+   ],
+   [
+    41317,
+    6,
+    "statistic: key 2.376 is the by-hand (E to 2, terms to 3) value; technology gives 2.37500"
+   ],
+   [
+    41318,
+    6,
+    "statistic: key 2.272 is the by-hand (E to 2, terms to 3) value; technology gives 2.27273"
+   ],
+   [
+    41319,
+    6,
+    "statistic: key 13.002 is the by-hand (E to 2, terms to 3) value; technology gives 13.00000"
+   ],
+   [
+    41322,
+    6,
+    "statistic: key 8.090 is the by-hand (E to 2, terms to 3) value; technology gives 8.09091"
+   ],
+   [
+    41323,
+    6,
+    "statistic: key 0.626 is the by-hand (E to 2, terms to 3) value; technology gives 0.62500"
+   ],
+   [
+    41324,
+    6,
+    "statistic: key 6.363 is the by-hand (E to 2, terms to 3) value; technology gives 6.36364"
+   ],
+   [
+    41327,
+    6,
+    "statistic: key 2.328 is the by-hand (E to 2, terms to 3) value; technology gives 2.32911"
+   ],
+   [
+    41330,
+    6,
+    "statistic: key 4.074 is the by-hand (E to 2, terms to 3) value; technology gives 4.07339"
+   ],
+   [
+    41332,
+    6,
+    "statistic: key 1.454 is the by-hand (E to 2, terms to 3) value; technology gives 1.45455"
+   ],
+   [
+    41334,
+    6,
+    "statistic: key 1.817 is the by-hand (E to 2, terms to 3) value; technology gives 1.81818"
+   ],
+   [
+    41335,
+    6,
+    "statistic: key 6.223 is the by-hand (E to 2, terms to 3) value; technology gives 6.22222"
+   ],
+   [
+    41337,
+    6,
+    "statistic: key 1.161 is the by-hand (E to 2, terms to 4) value; technology gives 1.16049"
+   ],
+   [
+    41339,
+    6,
+    "statistic: key 2.752 is the by-hand (E to 2, terms to 3) value; technology gives 2.75000"
+   ],
+   [
+    41340,
+    6,
+    "statistic: key 7.090 is the by-hand (E to 2, terms to 3) value; technology gives 7.09091"
+   ],
+   [
+    41341,
+    6,
+    "statistic: key 5.113 is the by-hand (E to 2, terms to 3) value; technology gives 5.11392"
+   ],
+   [
+    28946367,
+    6,
+    "statistic: key 11.585 is the by-hand (E to 2, terms to 3) value; technology gives 11.58333"
+   ],
+   [
+    111890333,
+    6,
+    "statistic: key 13.752 is the by-hand (E to 2, terms to 3) value; technology gives 13.75000"
+   ],
+   [
+    123676072,
+    6,
+    "statistic: key 4.428 is the by-hand (E to 2, terms to 3) value; technology gives 4.42857"
+   ],
+   [
+    162828921,
+    6,
+    "statistic: key 1.418 is the by-hand (E to 2, terms to 3) value; technology gives 1.41667"
+   ],
+   [
+    211667483,
+    6,
+    "statistic: key 0.876 is the by-hand (E to 2, terms to 3) value; technology gives 0.87500"
+   ],
+   [
+    215485662,
+    6,
+    "statistic: key 2.461 is the by-hand (E to 2, terms to 3) value; technology gives 2.46154"
+   ],
+   [
+    252799899,
+    6,
+    "statistic: key 8.394 is the by-hand (E to 2, terms to 3) value; technology gives 8.39560"
+   ],
+   [
+    384766548,
+    6,
+    "statistic: key 7.770 is the by-hand (E to 2, terms to 3) value; technology gives 7.76923"
+   ],
+   [
+    408296443,
+    6,
+    "statistic: key 5.557 is the by-hand (E to 2, terms to 3) value; technology gives 5.55556"
+   ],
+   [
+    472679322,
+    6,
+    "statistic: key 7.768 is the by-hand (E to 2, terms to 3) value; technology gives 7.76923"
+   ],
+   [
+    670436929,
+    6,
+    "statistic: key 1.626 is the by-hand (E to 2, terms to 3) value; technology gives 1.62500"
+   ],
+   [
+    703774756,
+    6,
+    "statistic: key 9.085 is the by-hand (E to 2, terms to 3) value; technology gives 9.08333"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 2,
+  "pcid": "18825",
+  "tally": {
+   "match": 454,
+   "table-only": 46
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    42320,
+    6,
+    "statistic: key 20.010 is the by-hand (E to 2, terms to 3) value; technology gives 20.00000"
+   ],
+   [
+    42321,
+    6,
+    "statistic: key 10.884 is the by-hand (E to 2, terms to 3) value; technology gives 10.88679"
+   ],
+   [
+    42322,
+    6,
+    "statistic: key 10.579 is the by-hand (E to 2, terms to 3) value; technology gives 10.57143"
+   ],
+   [
+    42323,
+    6,
+    "statistic: key 16.168 is the by-hand (E to 2, terms to 3) value; technology gives 16.16981"
+   ],
+   [
+    42324,
+    6,
+    "statistic: key 15.295 is the by-hand (E to 2, terms to 3) value; technology gives 15.28571"
+   ],
+   [
+    42325,
+    6,
+    "statistic: key 15.785 is the by-hand (E to 2, terms to 6) value; technology gives 15.78824"
+   ],
+   [
+    42326,
+    6,
+    "statistic: key 25.697 is the by-hand (E to 2, terms to 6) value; technology gives 25.70588"
+   ],
+   [
+    42327,
+    6,
+    "statistic: key 35.544 is the by-hand (E to 2, terms to 3) value; technology gives 35.55294"
+   ],
+   [
+    42328,
+    6,
+    "statistic: key 4.665 is the by-hand (E to 2, terms to 3) value; technology gives 4.66667"
+   ],
+   [
+    42329,
+    6,
+    "statistic: key 33.529 is the by-hand (E to 2, terms to 3) value; technology gives 33.52830"
+   ],
+   [
+    42331,
+    6,
+    "statistic: key 7.966 is the by-hand (E to 2, terms to 3) value; technology gives 7.96894"
+   ],
+   [
+    42332,
+    6,
+    "statistic: key 8.220 is the by-hand (E to 2, terms to 3) value; technology gives 8.21429"
+   ],
+   [
+    42333,
+    6,
+    "statistic: key 14.226 is the by-hand (E to 2, terms to 6) value; technology gives 14.22981"
+   ],
+   [
+    42334,
+    6,
+    "statistic: key 15.298 is the by-hand (E to 2, terms to 3) value; technology gives 15.29358"
+   ],
+   [
+    42335,
+    6,
+    "statistic: key 12.309 is the by-hand (E to 2, terms to 3) value; technology gives 12.30769"
+   ],
+   [
+    42336,
+    6,
+    "statistic: key 20.030 is the by-hand (E to 2, terms to 3) value; technology gives 20.03636"
+   ],
+   [
+    42337,
+    6,
+    "statistic: key 6.625 is the by-hand (E to 2, terms to 3) value; technology gives 6.62733"
+   ],
+   [
+    42339,
+    6,
+    "statistic: key 10.401 is the by-hand (E to 2, terms to 3) value; technology gives 10.40000"
+   ],
+   [
+    42340,
+    6,
+    "statistic: key 13.704 is the by-hand (E to 2, terms to 6) value; technology gives 13.70909"
+   ],
+   [
+    42341,
+    6,
+    "statistic: key 40.903 is the by-hand (E to 2, terms to 6) value; technology gives 40.91304"
+   ],
+   [
+    42342,
+    6,
+    "statistic: key 9.505 is the by-hand (E to 2, terms to 3) value; technology gives 9.50000"
+   ],
+   [
+    42343,
+    6,
+    "statistic: key 16.668 is the by-hand (E to 2, terms to 3) value; technology gives 16.66667"
+   ],
+   [
+    42344,
+    6,
+    "statistic: key 22.127 is the by-hand (E to 2, terms to 6) value; technology gives 22.11927"
+   ],
+   [
+    42345,
+    6,
+    "statistic: key 23.007 is the by-hand (E to 2, terms to 3) value; technology gives 23.00000"
+   ],
+   [
+    42346,
+    6,
+    "statistic: key 11.222 is the by-hand (E to 2, terms to 3) value; technology gives 11.21429"
+   ],
+   [
+    42347,
+    6,
+    "statistic: key 23.019 is the by-hand (E to 2, terms to 6) value; technology gives 23.02484"
+   ],
+   [
+    42348,
+    6,
+    "statistic: key 16.443 is the by-hand (E to 2, terms to 3) value; technology gives 16.44444"
+   ],
+   [
+    43081,
+    6,
+    "statistic: key 11.189 is the by-hand (E to 2, terms to 3) value; technology gives 11.18994"
+   ],
+   [
+    28946367,
+    6,
+    "statistic: key 16.670 is the by-hand (E to 2, terms to 3) value; technology gives 16.66667"
+   ],
+   [
+    42160999,
+    6,
+    "statistic: key 13.946 is the by-hand (E to 2, terms to 3) value; technology gives 13.94737"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 3,
+  "pcid": "18826",
+  "tally": {
+   "match": 472,
+   "table-only": 28
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    43427,
+    6,
+    "statistic: key 29.356 is the by-hand (E to 2, terms to 3) value; technology gives 29.35549"
+   ],
+   [
+    43432,
+    6,
+    "statistic: key 88.529 is the by-hand (E to 2, terms to 4) value; technology gives 88.52838"
+   ],
+   [
+    43433,
+    6,
+    "statistic: key 55.916 is the by-hand (E to 2, terms to 3) value; technology gives 55.91667"
+   ],
+   [
+    43434,
+    6,
+    "statistic: key 67.112 is the by-hand (E to 2, terms to 3) value; technology gives 67.11111"
+   ],
+   [
+    43437,
+    6,
+    "statistic: key 176.467 is the by-hand (E to 2, terms to 3) value; technology gives 176.46759"
+   ],
+   [
+    43439,
+    6,
+    "statistic: key 64.417 is the by-hand (E to 2, terms to 3) value; technology gives 64.41805"
+   ],
+   [
+    43441,
+    6,
+    "statistic: key 59.086 is the by-hand (E to 2, terms to 4) value; technology gives 59.08547"
+   ],
+   [
+    43442,
+    6,
+    "statistic: key 161.694 is the by-hand (E to 2, terms to 3) value; technology gives 161.69469"
+   ],
+   [
+    43443,
+    6,
+    "statistic: key 114.706 is the by-hand (E to 2, terms to 3) value; technology gives 114.70538"
+   ],
+   [
+    43444,
+    6,
+    "statistic: key 66.983 is the by-hand (E to 2, terms to 3) value; technology gives 66.98230"
+   ],
+   [
+    43445,
+    6,
+    "statistic: key 60.106 is the by-hand (E to 2, terms to 3) value; technology gives 60.10697"
+   ],
+   [
+    43448,
+    6,
+    "statistic: key 119.529 is the by-hand (E to 2, terms to 3) value; technology gives 119.52963"
+   ],
+   [
+    43450,
+    6,
+    "statistic: key 137.901 is the by-hand (E to 2, terms to 3) value; technology gives 137.90000"
+   ],
+   [
+    2923883,
+    6,
+    "statistic: key 41.385 is the by-hand (E to 2, terms to 3) value; technology gives 41.38636"
+   ],
+   [
+    28946367,
+    6,
+    "statistic: key 127.158 is the by-hand (E to 2, terms to 3) value; technology gives 127.15929"
+   ],
+   [
+    42160999,
+    6,
+    "statistic: key 144.785 is the by-hand (E to 2, terms to 3) value; technology gives 144.78554"
+   ],
+   [
+    111890333,
+    6,
+    "statistic: key 62.626 is the by-hand (E to 2, terms to 3) value; technology gives 62.62409"
+   ],
+   [
+    162828921,
+    6,
+    "statistic: key 190.337 is the by-hand (E to 2, terms to 3) value; technology gives 190.33786"
+   ],
+   [
+    211667483,
+    6,
+    "statistic: key 134.454 is the by-hand (E to 2, terms to 3) value; technology gives 134.45283"
+   ],
+   [
+    215485662,
+    6,
+    "statistic: key 122.613 is the by-hand (E to 2, terms to 3) value; technology gives 122.61429"
+   ],
+   [
+    384766548,
+    6,
+    "statistic: key 408.097 is the by-hand (E to 2, terms to 3) value; technology gives 408.09574"
+   ],
+   [
+    408296443,
+    6,
+    "statistic: key 234.803 is the by-hand (E to 2, terms to 3) value; technology gives 234.80413"
+   ],
+   [
+    670436929,
+    6,
+    "statistic: key 77.166 is the by-hand (E to 2, terms to 3) value; technology gives 77.16716"
+   ],
+   [
+    703774756,
+    6,
+    "statistic: key 344.676 is the by-hand (E to 2, terms to 3) value; technology gives 344.67483"
+   ],
+   [
+    723555470,
+    6,
+    "statistic: key 104.998 is the by-hand (E to 2, terms to 3) value; technology gives 104.99859"
+   ],
+   [
+    755902022,
+    6,
+    "statistic: key 186.582 is the by-hand (E to 2, terms to 3) value; technology gives 186.58134"
+   ],
+   [
+    893891364,
+    6,
+    "statistic: key 72.492 is the by-hand (E to 2, terms to 3) value; technology gives 72.49115"
+   ],
+   [
+    942877120,
+    6,
+    "statistic: key 423.582 is the by-hand (E to 2, terms to 3) value; technology gives 423.58140"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 4,
+  "pcid": "18827",
+  "tally": {
+   "match": 500,
+   "table-only": 10
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    43220,
+    6,
+    "statistic: key 9.804 is the by-hand (E to 2, terms to 3) value; technology gives 9.80303"
+   ],
+   [
+    43236,
+    6,
+    "statistic: key 3.666 is the by-hand (E to 2, terms to 3) value; technology gives 3.66667"
+   ],
+   [
+    43256,
+    6,
+    "statistic: key 4.556 is the by-hand (E to 2, terms to 3) value; technology gives 4.55660"
+   ],
+   [
+    43264,
+    6,
+    "statistic: key 6.180 is the by-hand (E to 2, terms to 4) value; technology gives 6.17943"
+   ],
+   [
+    43270,
+    6,
+    "statistic: key 3.703 is the by-hand (E to 2, terms to 3) value; technology gives 3.70379"
+   ],
+   [
+    28946367,
+    6,
+    "statistic: key 774.589 is the by-hand (E to 2, terms to 3) value; technology gives 774.58974"
+   ],
+   [
+    211667483,
+    6,
+    "statistic: key 33.681 is the by-hand (E to 2, terms to 3) value; technology gives 33.68182"
+   ],
+   [
+    408296443,
+    6,
+    "statistic: key 216.831 is the by-hand (E to 2, terms to 3) value; technology gives 216.83026"
+   ],
+   [
+    703774756,
+    6,
+    "statistic: key 26.353 is the by-hand (E to 2, terms to 3) value; technology gives 26.35238"
+   ],
+   [
+    787262955,
+    6,
+    "statistic: key 26.194 is the by-hand (E to 2, terms to 4) value; technology gives 26.19345"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 5,
+  "pcid": "18828",
+  "tally": {
+   "match": 485,
+   "table-only": 15
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    43353,
+    6,
+    "statistic: key 2.346 is the by-hand (E to 2, terms to 3) value; technology gives 2.34528"
+   ],
+   [
+    43400,
+    6,
+    "statistic: key 8.217 is the by-hand (E to 2, terms to 3) value; technology gives 8.21622"
+   ],
+   [
+    43456,
+    6,
+    "statistic: key 4.334 is the by-hand (E to 2, terms to 3) value; technology gives 4.33333"
+   ],
+   [
+    43478,
+    6,
+    "statistic: key 5.818 is the by-hand (E to 2, terms to 3) value; technology gives 5.81861"
+   ],
+   [
+    43531,
+    6,
+    "statistic: key 5.486 is the by-hand (E to 2, terms to 3) value; technology gives 5.48540"
+   ],
+   [
+    44851,
+    6,
+    "statistic: key 245.295 is the by-hand (E to 2, terms to 3) value; technology gives 245.29412"
+   ],
+   [
+    44854,
+    6,
+    "statistic: key 38.353 is the by-hand (E to 2, terms to 3) value; technology gives 38.35417"
+   ],
+   [
+    44856,
+    6,
+    "statistic: key 33.438 is the by-hand (E to 2, terms to 3) value; technology gives 33.43889"
+   ],
+   [
+    44857,
+    6,
+    "statistic: key 39.295 is the by-hand (E to 2, terms to 3) value; technology gives 39.29412"
+   ],
+   [
+    44858,
+    6,
+    "statistic: key 17.952 is the by-hand (E to 2, terms to 3) value; technology gives 17.95119"
+   ],
+   [
+    28946367,
+    6,
+    "statistic: key 774.589 is the by-hand (E to 2, terms to 3) value; technology gives 774.58974"
+   ],
+   [
+    211667483,
+    6,
+    "statistic: key 33.681 is the by-hand (E to 2, terms to 3) value; technology gives 33.68182"
+   ],
+   [
+    408296443,
+    6,
+    "statistic: key 216.831 is the by-hand (E to 2, terms to 3) value; technology gives 216.83026"
+   ],
+   [
+    703774756,
+    6,
+    "statistic: key 26.353 is the by-hand (E to 2, terms to 3) value; technology gives 26.35238"
+   ],
+   [
+    787262955,
+    6,
+    "statistic: key 26.194 is the by-hand (E to 2, terms to 4) value; technology gives 26.19345"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 6,
+  "pcid": "18829",
+  "tally": {
+   "match": 493,
+   "table-only": 17
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    45363,
+    6,
+    "statistic: key 39.739 is the by-hand (E to 2, terms to 3) value; technology gives 39.73958"
+   ],
+   [
+    45366,
+    6,
+    "statistic: key 30.115 is the by-hand (E to 2, terms to 3) value; technology gives 30.11340"
+   ],
+   [
+    45369,
+    6,
+    "statistic: key 83.423 is the by-hand (E to 2, terms to 4) value; technology gives 83.42241"
+   ],
+   [
+    45370,
+    6,
+    "statistic: key 41.374 is the by-hand (E to 2, terms to 3) value; technology gives 41.37451"
+   ],
+   [
+    45376,
+    6,
+    "statistic: key 29.800 is the by-hand (E to 2, terms to 3) value; technology gives 29.79928"
+   ],
+   [
+    45378,
+    6,
+    "statistic: key 13.263 is the by-hand (E to 2, terms to 3) value; technology gives 13.26377"
+   ],
+   [
+    45382,
+    6,
+    "statistic: key 172.083 is the by-hand (E to 2, terms to 3) value; technology gives 172.08363"
+   ],
+   [
+    45384,
+    6,
+    "statistic: key 3.432 is the by-hand (E to 2, terms to 3) value; technology gives 3.43272"
+   ],
+   [
+    162828921,
+    6,
+    "statistic: key 40.308 is the by-hand (E to 2, terms to 3) value; technology gives 40.30729"
+   ],
+   [
+    211667483,
+    6,
+    "statistic: key 34.902 is the by-hand (E to 2, terms to 3) value; technology gives 34.90272"
+   ],
+   [
+    215485662,
+    6,
+    "statistic: key 133.282 is the by-hand (E to 2, terms to 3) value; technology gives 133.28120"
+   ],
+   [
+    408296443,
+    6,
+    "statistic: key 6.951 is the by-hand (E to 2, terms to 3) value; technology gives 6.95251"
+   ],
+   [
+    670436929,
+    6,
+    "statistic: key 45.607 is the by-hand (E to 2, terms to 3) value; technology gives 45.60635"
+   ],
+   [
+    703774756,
+    6,
+    "statistic: key 9.304 is the by-hand (E to 2, terms to 3) value; technology gives 9.30464"
+   ],
+   [
+    755902022,
+    6,
+    "statistic: key 39.291 is the by-hand (E to 2, terms to 3) value; technology gives 39.29171"
+   ],
+   [
+    893891364,
+    6,
+    "statistic: key 28.567 is the by-hand (E to 2, terms to 3) value; technology gives 28.56632"
+   ],
+   [
+    942877120,
+    6,
+    "statistic: key 139.751 is the by-hand (E to 2, terms to 3) value; technology gives 139.74952"
+   ]
+  ],
+  "issues": []
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 7,
+  "pcid": "18830",
+  "tally": {
+   "match": 485,
+   "table-only": 13,
+   "off-by-one": 2
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    46233,
+    6,
+    "statistic: key 13.630 is the by-hand (E to 2, terms to 3) value; technology gives 13.62924"
+   ],
+   [
+    46236,
+    6,
+    "statistic: key 14.563 is the by-hand (E to 2, terms to 3) value; technology gives 14.56232"
+   ],
+   [
+    46238,
+    6,
+    "statistic: key 29.013 is the by-hand (E to 2, terms to 3) value; technology gives 29.01238"
+   ],
+   [
+    46239,
+    6,
+    "statistic: key 11.209 is the by-hand (E to 2, terms to 3) value; technology gives 11.20978"
+   ],
+   [
+    46241,
+    6,
+    "statistic: key 11.561; by-hand (E to 2, terms to 4) gives 11.56160"
+   ],
+   [
+    46243,
+    6,
+    "statistic: key 12.109 is the by-hand (E to 2, terms to 3) value; technology gives 12.10995"
+   ],
+   [
+    46245,
+    6,
+    "statistic: key 19.720 is the by-hand (E to 2, terms to 3) value; technology gives 19.72059"
+   ],
+   [
+    46246,
+    6,
+    "statistic: key 33.664; by-hand (E to 2, terms to 3) gives 33.66300"
+   ],
+   [
+    46248,
+    6,
+    "statistic: key 18.298 is the by-hand (E to 2, terms to 3) value; technology gives 18.29748"
+   ],
+   [
+    46252,
+    6,
+    "statistic: key 6.463 is the by-hand (E to 2, terms to 3) value; technology gives 6.46242"
+   ],
+   [
+    46255,
+    6,
+    "statistic: key 2.747 is the by-hand (E to 2, terms to 3) value; technology gives 2.74791"
+   ],
+   [
+    46259,
+    6,
+    "statistic: key 25.029 is the by-hand (E to 2, terms to 3) value; technology gives 25.02778"
+   ],
+   [
+    111890333,
+    6,
+    "statistic: key 6.826 is the by-hand (E to 2, terms to 3) value; technology gives 6.82495"
+   ],
+   [
+    384766548,
+    6,
+    "statistic: key 18.332 is the by-hand (E to 2, terms to 4) value; technology gives 18.33143"
+   ],
+   [
+    472679322,
+    6,
+    "statistic: key 2.372 is the by-hand (E to 2, terms to 3) value; technology gives 2.37067"
+   ]
+  ],
+  "issues": [
+   [
+    46241,
+    6,
+    "statistic: key 11.561; by-hand (E to 2, terms to 4) gives 11.56160",
+    "off-by-one"
+   ],
+   [
+    46246,
+    6,
+    "statistic: key 33.664; by-hand (E to 2, terms to 3) gives 33.66300",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "DBS2",
+  "exe": "CHIGO",
+  "pcn": 8,
+  "pcid": "18831",
+  "tally": {
+   "match": 488,
+   "table-only": 12
+  },
+  "mismatches": [],
+  "notes": [
+   [
+    47452,
+    6,
+    "statistic: key 5.710 is the by-hand (E to 2, terms to 3) value; technology gives 5.70901"
+   ],
+   [
+    47453,
+    6,
+    "statistic: key 15.615 is the by-hand (E to 2, terms to 3) value; technology gives 15.61568"
+   ],
+   [
+    47455,
+    6,
+    "statistic: key 30.425 is the by-hand (E to 2, terms to 3) value; technology gives 30.42561"
+   ],
+   [
+    47462,
+    6,
+    "statistic: key 0.515 is the by-hand (E to 2, terms to 3) value; technology gives 0.51429"
+   ],
+   [
+    47464,
+    6,
+    "statistic: key 37.156 is the by-hand (E to 2, terms to 3) value; technology gives 37.15530"
+   ],
+   [
+    47472,
+    6,
+    "statistic: key 7.889 is the by-hand (E to 2, terms to 3) value; technology gives 7.88826"
+   ],
+   [
+    47476,
+    6,
+    "statistic: key 17.027 is the by-hand (E to 2, terms to 3) value; technology gives 17.02760"
+   ],
+   [
+    47477,
+    6,
+    "statistic: key 10.805 is the by-hand (E to 2, terms to 3) value; technology gives 10.80583"
+   ],
+   [
+    47479,
+    6,
+    "statistic: key 18.497 is the by-hand (E to 2, terms to 3) value; technology gives 18.49770"
+   ],
+   [
+    111890333,
+    6,
+    "statistic: key 6.826 is the by-hand (E to 2, terms to 3) value; technology gives 6.82495"
+   ],
+   [
+    384766548,
+    6,
+    "statistic: key 18.332 is the by-hand (E to 2, terms to 4) value; technology gives 18.33143"
+   ],
+   [
+    472679322,
+    6,
+    "statistic: key 2.372 is the by-hand (E to 2, terms to 3) value; technology gives 2.37067"
+   ]
+  ],
+  "issues": []
+ }
+]

@@ -1,0 +1,786 @@
+[
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 1,
+  "pcid": "19149",
+  "tally": {
+   "table-only": 46,
+   "match": 6
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 2,
+  "pcid": "19150",
+  "tally": {
+   "table-only": 45,
+   "match": 4,
+   "mismatch": 1
+  },
+  "mismatches": [
+   [
+    41300,
+    1,
+    "key 0.8849; probability 0.88395, table 0.883"
+   ]
+  ],
+  "issues": [
+   [
+    41300,
+    1,
+    "key 0.8849; probability 0.88395, table 0.883",
+    "mismatch"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 3,
+  "pcid": "19151",
+  "tally": {
+   "table-only": 49,
+   "match": 3
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 4,
+  "pcid": "19152",
+  "tally": {
+   "table-only": 47,
+   "match": 3
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 5,
+  "pcid": "19153",
+  "tally": {
+   "table-only": 39,
+   "match": 13
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 11,
+  "pcid": "19159",
+  "tally": {
+   "table-only": 45,
+   "match": 3
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 12,
+  "pcid": "19160",
+  "tally": {
+   "table-only": 44,
+   "match": 4
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 13,
+  "pcid": "19161",
+  "tally": {
+   "match": 12,
+   "table-only": 40,
+   "live-rounding": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    215485662,
+    1,
+    "key 0.0116 rounds a z that ends in 5 down; half up gives 0.0113, technology 0.0115",
+    "live-rounding"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 14,
+  "pcid": "19162",
+  "tally": {
+   "match": 11,
+   "table-only": 37,
+   "off-by-one": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    39708,
+    1,
+    "key 0.9973; technology gives 0.99724",
+    "off-by-one"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 15,
+  "pcid": "19163",
+  "tally": {
+   "match": 9,
+   "table-only": 42,
+   "live-rounding": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    215485662,
+    1,
+    "key 0.9768 rounds a z that ends in 5 down; half up gives 0.9774, technology 0.9771",
+    "live-rounding"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 16,
+  "pcid": "19164",
+  "tally": {
+   "match": 10,
+   "table-only": 41,
+   "live-rounding": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    215485662,
+    1,
+    "key 0.0232 rounds a z that ends in 5 down; half up gives 0.0226, technology 0.0229",
+    "live-rounding"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 17,
+  "pcid": "19165",
+  "tally": {
+   "table-only": 32,
+   "match": 15
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 18,
+  "pcid": "19166",
+  "tally": {
+   "table-only": 33,
+   "match": 15,
+   "mismatch": 1
+  },
+  "mismatches": [
+   [
+    39715,
+    1,
+    "key 0.8413; probability 0.84013, table 0.8389"
+   ]
+  ],
+  "issues": [
+   [
+    39715,
+    1,
+    "key 0.8413; probability 0.84013, table 0.8389",
+    "mismatch"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 19,
+  "pcid": "19167",
+  "tally": {
+   "table-only": 40,
+   "match": 7
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 20,
+  "pcid": "19168",
+  "tally": {
+   "table-only": 42,
+   "match": 7
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 21,
+  "pcid": "19169",
+  "tally": {
+   "table-only": 31,
+   "match": 12,
+   "live-rounding": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    408296443,
+    1,
+    "key 0.8888 rounds a z that ends in 5 down; half up gives 0.8907, technology 0.8897",
+    "live-rounding"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 22,
+  "pcid": "19170",
+  "tally": {
+   "table-only": 34,
+   "match": 12
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 23,
+  "pcid": "19171",
+  "tally": {
+   "table-only": 36,
+   "match": 4,
+   "live-rounding": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    408296443,
+    1,
+    "key 0.8836 rounds a z that ends in 5 down; half up gives 0.8858, technology 0.8847",
+    "live-rounding"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 24,
+  "pcid": "19172",
+  "tally": {
+   "table-only": 39,
+   "match": 5,
+   "live-rounding": 1
+  },
+  "mismatches": [],
+  "issues": [
+   [
+    408296443,
+    1,
+    "key 0.1164 rounds a z that ends in 5 down; half up gives 0.1142, technology 0.1153",
+    "live-rounding"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 25,
+  "pcid": "19173",
+  "tally": {
+   "match": 8,
+   "table-only": 44
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 26,
+  "pcid": "19174",
+  "tally": {
+   "match": 8,
+   "table-only": 39
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 27,
+  "pcid": "19175",
+  "tally": {
+   "table-only": 46,
+   "match": 4
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 28,
+  "pcid": "19176",
+  "tally": {
+   "table-only": 45,
+   "match": 4
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 6,
+  "pcid": "19154",
+  "tally": {
+   "table-only": 39,
+   "match": 12
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 7,
+  "pcid": "19155",
+  "tally": {
+   "table-only": 47,
+   "match": 6
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 8,
+  "pcid": "19156",
+  "tally": {
+   "table-only": 44,
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 9,
+  "pcid": "19157",
+  "tally": {
+   "table-only": 38,
+   "match": 10
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPMEAN",
+  "pcn": 10,
+  "pcid": "19158",
+  "tally": {
+   "table-only": 41,
+   "match": 11
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 1,
+  "pcid": "18933",
+  "tally": {
+   "table-only": 36,
+   "match": 10
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 2,
+  "pcid": "18934",
+  "tally": {
+   "table-only": 38,
+   "match": 13
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 3,
+  "pcid": "18935",
+  "tally": {
+   "table-only": 34,
+   "match": 16
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 4,
+  "pcid": "18936",
+  "tally": {
+   "table-only": 35,
+   "match": 15
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 5,
+  "pcid": "18937",
+  "tally": {
+   "match": 14,
+   "table-only": 37
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 11,
+  "pcid": "18943",
+  "tally": {
+   "table-only": 44,
+   "match": 6
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 12,
+  "pcid": "18944",
+  "tally": {
+   "table-only": 43,
+   "match": 7
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 13,
+  "pcid": "18945",
+  "tally": {
+   "match": 11,
+   "table-only": 39
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 14,
+  "pcid": "18946",
+  "tally": {
+   "match": 12,
+   "table-only": 38
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 15,
+  "pcid": "18947",
+  "tally": {
+   "table-only": 44,
+   "match": 7
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 16,
+  "pcid": "18948",
+  "tally": {
+   "table-only": 46,
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 17,
+  "pcid": "18949",
+  "tally": {
+   "table-only": 37,
+   "match": 13
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 18,
+  "pcid": "18950",
+  "tally": {
+   "table-only": 38,
+   "match": 12
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 19,
+  "pcid": "18951",
+  "tally": {
+   "match": 24,
+   "table-only": 26
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 20,
+  "pcid": "18952",
+  "tally": {
+   "match": 24,
+   "table-only": 26
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 21,
+  "pcid": "18953",
+  "tally": {
+   "table-only": 40,
+   "match": 10
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 22,
+  "pcid": "18954",
+  "tally": {
+   "table-only": 40,
+   "match": 10
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 23,
+  "pcid": "18955",
+  "tally": {
+   "table-only": 35,
+   "match": 15
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 24,
+  "pcid": "18956",
+  "tally": {
+   "table-only": 37,
+   "match": 14
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 25,
+  "pcid": "18957",
+  "tally": {
+   "table-only": 36,
+   "match": 13,
+   "mismatch": 1
+  },
+  "mismatches": [
+   [
+    123676072,
+    1,
+    "key 0.2643; probability 0.26611, table 0.2676"
+   ]
+  ],
+  "issues": [
+   [
+    123676072,
+    1,
+    "key 0.2643; probability 0.26611, table 0.2676",
+    "mismatch"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 26,
+  "pcid": "18958",
+  "tally": {
+   "table-only": 37,
+   "match": 12,
+   "mismatch": 1
+  },
+  "mismatches": [
+   [
+    123676072,
+    1,
+    "key 0.7357; probability 0.73389, table 0.7324"
+   ]
+  ],
+  "issues": [
+   [
+    123676072,
+    1,
+    "key 0.7357; probability 0.73389, table 0.7324",
+    "mismatch"
+   ]
+  ]
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 27,
+  "pcid": "18959",
+  "tally": {
+   "match": 9,
+   "table-only": 41
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 28,
+  "pcid": "18960",
+  "tally": {
+   "match": 11,
+   "table-only": 39
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 6,
+  "pcid": "18938",
+  "tally": {
+   "match": 9,
+   "table-only": 41
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 7,
+  "pcid": "18939",
+  "tally": {
+   "table-only": 45,
+   "match": 5
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 8,
+  "pcid": "18940",
+  "tally": {
+   "table-only": 47,
+   "match": 3
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 9,
+  "pcid": "18941",
+  "tally": {
+   "match": 11,
+   "table-only": 39
+  },
+  "mismatches": [],
+  "issues": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "SAMPPROP",
+  "pcn": 10,
+  "pcid": "18942",
+  "tally": {
+   "match": 13,
+   "table-only": 38
+  },
+  "mismatches": [],
+  "issues": []
+ }
+]

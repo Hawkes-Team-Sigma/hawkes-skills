@@ -1,0 +1,492 @@
+[
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 1,
+  "pcid": "27283",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 2,
+  "pcid": "27284",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 3,
+  "pcid": "27285",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 4,
+  "pcid": "27286",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 5,
+  "pcid": "27287",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 6,
+  "pcid": "27288",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 7,
+  "pcid": "27289",
+  "tally": {
+   "match": 53
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 8,
+  "pcid": "27290",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 9,
+  "pcid": "27291",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 10,
+  "pcid": "27292",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 11,
+  "pcid": "27293",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 12,
+  "pcid": "27294",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 13,
+  "pcid": "27295",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 14,
+  "pcid": "27296",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 15,
+  "pcid": "27297",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 16,
+  "pcid": "27298",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 17,
+  "pcid": "27299",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 18,
+  "pcid": "27300",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 19,
+  "pcid": "27301",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 20,
+  "pcid": "27302",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 21,
+  "pcid": "27303",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 22,
+  "pcid": "27304",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 23,
+  "pcid": "27305",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 24,
+  "pcid": "27306",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 25,
+  "pcid": "27307",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 26,
+  "pcid": "27308",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 27,
+  "pcid": "27309",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 28,
+  "pcid": "27310",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 29,
+  "pcid": "27311",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 30,
+  "pcid": "27312",
+  "tally": {
+   "match": 41
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 31,
+  "pcid": "27313",
+  "tally": {
+   "match": 41
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 32,
+  "pcid": "27314",
+  "tally": {
+   "match": 40
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 33,
+  "pcid": "27315",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 34,
+  "pcid": "27316",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 35,
+  "pcid": "27317",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 36,
+  "pcid": "19249",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 37,
+  "pcid": "19250",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 38,
+  "pcid": "19251",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 39,
+  "pcid": "19252",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 40,
+  "pcid": "19253",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 41,
+  "pcid": "19254",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 42,
+  "pcid": "19255",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 43,
+  "pcid": "19256",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 44,
+  "pcid": "19257",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 45,
+  "pcid": "19258",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 46,
+  "pcid": "19259",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 47,
+  "pcid": "19260",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 48,
+  "pcid": "19261",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ },
+ {
+  "book": "BEG3",
+  "exe": "FUNDHYP",
+  "pcn": 49,
+  "pcid": "19262",
+  "tally": {
+   "match": 50
+  },
+  "mismatches": []
+ }
+]

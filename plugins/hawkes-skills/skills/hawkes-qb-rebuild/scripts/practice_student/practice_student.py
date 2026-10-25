@@ -13,6 +13,8 @@ each part, Step-By-Step, hints, feedback, solution) and
     choices, missing feedback.
   * ENDINGS: the solution ends on the answer the key accepts; the last Step-By-Step
     step lands on the same answer as the part.
+  * SAME WORK: every version asks for the same amount of work (the same number of data
+    values, the same kind of numbers), so every student is graded on the same task.
 
 Usage:
   practice_student.py QUESTION.json [...] [--spec SPECS.json] [--json OUT.json] [--quiet]
@@ -31,7 +33,7 @@ from collections import Counter
 from decimal import Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from qrender import Question, settings, accepts, boxes, round_half_up, asked_places, key_places  # noqa: E402
+from qrender import Question, settings, accepts, boxes, round_half_up, asked_places, key_places, DATA_TABLE, given_fields, shown_data  # noqa: E402
 import topics  # noqa: E402
 
 LEVELS = ('ERROR', 'WARN', 'NOTE')
@@ -256,6 +258,54 @@ def check_versions(q, rep):
                 f'({len(groups)} different scenarios in {len(rows)} versions): {shown}.')
 
 
+# --- the same work in every version ------------------------------------------------------
+# Every version of one question must ask for the same amount of work and the same kind of
+# thinking, so every student who gets the question is graded on the same task (author,
+# 2026-10-25). A student given 6 data values does less work than one given 8. Versions
+# that differ are regrouped into their own question, or their numbers are changed.
+#   ERROR  a different number of data values shown (more steps)
+#   WARN   negatives or decimals given in some versions only; anything the topic's load()
+#          reports differently across versions (for example, a mean that is a whole number
+#          in some versions and has decimals in others)
+
+def number_shape(q, row):
+    nums = []
+    for f in given_fields(q):
+        nums += numbers_in(q.render(f, row))
+    places = max((max(0, -n.as_tuple().exponent) for n in nums), default=0)
+    return {'negative numbers': any(n < 0 for n in nums), 'decimal places in the numbers given': places}
+
+
+def report_spread(rep, level, code, what, values, explain):
+    groups = {}
+    for i, v in enumerate(values):
+        groups.setdefault(v, []).append(i)
+    if len(groups) < 2:
+        return
+    def say(v):
+        return {True: 'yes', False: 'no'}.get(v, str(v)) if isinstance(v, bool) else str(v)
+    shown = '; '.join(f'{say(v)} in {vlist(vs)}' for v, vs in sorted(groups.items(), key=lambda g: -len(g[1])))
+    rep.add(level, code, 'versions', f'not every version asks for the same work. {what}: {shown}. {explain}')
+
+
+def check_load(q, rep, topic, spec):
+    rows = range(q.nver)
+    has_load = topic is not None and hasattr(topic, 'load')
+    if not has_load and any(DATA_TABLE.search(f) for f in given_fields(q)):
+        report_spread(rep, 'ERROR', 'load-data-size', 'Number of data values shown', [len(shown_data(q, r)) for r in rows],
+                      'A version with more values takes more steps; regroup the versions by size.')
+    shapes = [number_shape(q, r) for r in rows]
+    for k in shapes[0] if shapes else []:
+        report_spread(rep, 'WARN', 'load-numbers', k.capitalize(), [s[k] for s in shapes],
+                      'Check that every version asks for the same kind of work; change the numbers or regroup if not.')
+    if has_load:
+        loads = [topic.load(q, r, spec) for r in rows]
+        for k in loads[0] if loads else []:
+            lv = 'ERROR' if k.startswith('number of') else 'WARN'
+            report_spread(rep, lv, 'load-topic', k[0].upper() + k[1:], [l[k] for l in loads],
+                          'Check that every version asks for the same kind of work; change the numbers or regroup if not.')
+
+
 def check_choices(q, rep):
     for lab, unit, sbs in q.parts():
         if unit.get('answerType') != 'multipleChoice':
@@ -469,6 +519,7 @@ def run(path, specs):
     topic = topics.get(spec.get('topic')) if spec else None
     check_text(q, rep)
     check_versions(q, rep)
+    check_load(q, rep, topic, spec)
     check_choices(q, rep)
     check_endings(q, rep)
     check_grading(q, rep, topic, spec)
