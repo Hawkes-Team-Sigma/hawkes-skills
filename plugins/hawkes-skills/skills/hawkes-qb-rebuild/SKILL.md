@@ -64,6 +64,40 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    them", the DBS and DIS definition, which BEG's "countable" fits). Ask Hala for
    the book pages if they are not in the Project files.
 
+## The lesson workflow (author, 2026-10-25)
+
+Every helper works a lesson in this order; one lesson per person at a time.
+
+**Before the first question**
+
+1. **Get the lesson's scrape** (the team folder holds the scrapes each helper is
+   assigned) and its drafts in QB-source, if any. A draft marked "In progress:
+   first draft, house rules still to apply" is NOT checked work: it gets the full
+   per-question workflow below, starting from the scrape.
+2. **Make sure the lesson's topic has a calculator.** The practice student grades
+   with a topic module in `scripts/practice_student/topics/`. If the topic has none,
+   build it first from the matching scrape-check module in
+   `scripts/practice_student/scrape_check/` (its README maps every program code to
+   a module and lists the rounding routes live keys use), then test it by planting
+   mistakes (a wrong key in one version, a tolerance too wide, a missing technology
+   answer) and confirming each is caught. Name the question's topic and input
+   columns in `tools/practice_student_specs.json`.
+3. **Run the scrape check on the lesson's live questions**
+   (`scrape_check/build_extract.py`, then `harness.py <module> <program codes>`).
+   A live key the calculator cannot reproduce by any route is NOT yet a wrong key:
+   the code-based grader may accept a band. Test it in Learn with the tolerance
+   tool's Check the wrong keys (one correct answer, plus a clearly wrong control
+   per lesson that must be refused), with screenshot evidence. Only a correct
+   answer proved marked wrong goes on the tracker as "Wrong answer key"; a key that
+   is shown wrong but grades fairly is "Solution shows a wrong value".
+
+**Each question** follows the per-question workflow below: scrape and draft side by
+side, the check table and the proposal, "ok", apply, the validator and the practice
+student both at 0 errors, log, iteration table, commit, upload.
+
+**When every question is done:** the separate read-through (below), then the bulk
+upload file (`hawkes-qb-bulk-upload`).
+
 ## Per-question workflow
 
 1. **Read the scrape and the current repo file side by side.** List every version
