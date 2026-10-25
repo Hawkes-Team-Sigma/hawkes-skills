@@ -127,6 +127,15 @@ TOPICS = [
      "temperatures in degrees F or C, calendar years, IQ or other standardized scores, z-scores, "
      "pH, ratings, or data with a negative value",
      ["needs ratio data"]),
+    ("empirical-rule-conditions",
+     "The empirical rule needs a bell-shaped distribution: the stem says so in every version, the values "
+     "asked about are 1, 2 or 3 standard deviations from the mean, the solution says 'approximately', and "
+     "the values 3 standard deviations out are possible values of the variable",
+     ["empirical rule needs a bell-shaped", "gives approximate percentages"]),
+    ("chebyshev-minimum",
+     "Chebyshev's Theorem gives a minimum for any shape: k is greater than 1 and the question asks for a "
+     "minimum ('at least'), never an exact or approximate percentage",
+     ["Chebyshev's Theorem gives a minimum"]),
 
     # --- Added 2026-10-19 from DIS 4e 16.1.12 (BEG3 10.5 case 46): two save
     # blockers that recurred daily, a Solution formula with the wrong column in

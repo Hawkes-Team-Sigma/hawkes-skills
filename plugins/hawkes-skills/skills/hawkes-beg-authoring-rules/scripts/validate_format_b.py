@@ -2430,6 +2430,44 @@ def check_cv_ratio_level(q, errors):
             f"is below zero ({where}); ratio data are zero or more. Use a ratio variable (author, 2026-10-25).")
 
 
+_ER_ASK = re.compile(r"empirical rule", re.I)
+_ER_SHAPE = re.compile(r"bell[- ]shaped|approximately normal|normally distributed|normal distribution|mound[- ]shaped", re.I)
+_CH_ASK = re.compile(r"Chebyshev", re.I)
+_CH_MIN = re.compile(r"\bat least\b|\bminimum\b", re.I)
+
+
+def check_empirical_chebyshev(q, errors, warnings):
+    """The empirical rule needs a bell-shaped distribution; Chebyshev's Theorem gives a
+    minimum (hawkes-beg-authoring-rules 8.0b, author 2026-10-25). Reads the question text
+    and the variable values it shows."""
+    fields = list(_question_fields(q))
+    words = [_html.unescape(re.sub(r"<[^>]+>", " ", t)) for _, t in fields]
+    refs = {}
+    for _, t in fields:
+        for name, col in re.findall(r"@Variable\.(\w+)\[([A-Z]+)\]", t):
+            refs.setdefault(name, set()).add(col)
+    for v in q.get("variables") or []:
+        if isinstance(v, dict) and v.get("name") in refs:
+            for col in refs[v["name"]]:
+                i = _col_index(col)
+                words.extend(str(r[i]) for r in (v.get("set") or []) if isinstance(r, list) and i < len(r))
+    text = " ".join(words)
+    if _ER_ASK.search(text):
+        if not _ER_SHAPE.search(text):
+            errors.append(
+                "empirical rule: the empirical rule needs a bell-shaped distribution, but the question never says "
+                "the data are bell-shaped (or approximately normal). State the shape in the stem (author, 2026-10-25).")
+        sols = " ".join(str(s.get("solution") or "") for s in q.get("steps") or [] if isinstance(s, dict))
+        if sols and not re.search(r"approximately", sols, re.I):
+            warnings.append(
+                "empirical rule: the empirical rule gives approximate percentages, but the solution never says "
+                "'approximately' (author, 2026-10-25).")
+    if _CH_ASK.search(text) and not _CH_MIN.search(text):
+        errors.append(
+            "Chebyshev: Chebyshev's Theorem gives a minimum, but the question does not ask for one ('at least', "
+            "'the minimum percentage'); the true share can be larger (author, 2026-10-25).")
+
+
 def check_graph_metadata_strings(q, errors):
     """StartingGraph / StartingDesmosGraph in any metadata must be a string.
 
@@ -5319,6 +5357,7 @@ def main():
     check_expression_mathml(data, errors, warnings)
     check_writer_mode_steps(data, errors)
     check_cv_ratio_level(data, errors)
+    check_empirical_chebyshev(data, errors, warnings)
     check_graph_metadata_strings(data, errors)
     check_solution_arithmetic(data, errors, warnings)
     check_full_precision_note(data, warnings)

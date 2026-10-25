@@ -14,6 +14,34 @@
   ]
  },
  {
+  "id": "empirical-rule-conditions",
+  "statement": "The empirical rule needs a bell-shaped distribution: the stem says so in every version, the values asked about are 1, 2 or 3 standard deviations from the mean, the solution says 'approximately', and the values 3 standard deviations out are possible values of the variable",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "1"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "chebyshev-minimum",
+  "statement": "Chebyshev's Theorem gives a minimum for any shape: k is greater than 1 and the question asks for a minimum ('at least'), never an exact or approximate percentage",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "1"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "expression-mathml-required",
   "statement": "Every expression carries its MathML; an empty mathml fails the save with 400 'Expression MathML is required' (one per empty expression, numbered by array position)",
   "enforced": "ERROR",

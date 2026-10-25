@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 119 |
+| tracked rules | 121 |
 | **not enforced at all** (manual review only) | **26** |
 | enforced as a WARNING only (never blocks) | 49 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 56 |
-| validator checks total | 81 ERROR / 133 WARN |
+| validator checks total | 83 ERROR / 134 WARN |
 | reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -230,12 +230,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
+| `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 8 |
 | `div-spacing` | ERROR | 1/7 | — | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
+| `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
 | `expr-refs-variable-only` | ERROR | 8/6 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 6/14 | 18a, 18, 12c, 14, 14a | 7 |

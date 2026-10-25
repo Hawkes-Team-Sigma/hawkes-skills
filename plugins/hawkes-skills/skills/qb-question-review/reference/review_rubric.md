@@ -1175,7 +1175,8 @@ Group A — Question & Scenario Logic
 - 0  Statistical scenario is realistic and clearly described.
 - 1  Question tests the intended concept at the right level, and the measure suits the
      variable's level of measurement: the coefficient of variation needs ratio data
-     (Ch.3 stub above; author, 2026-10-25).
+     (Ch.3 stub above; author, 2026-10-25). The empirical rule needs a bell-shaped
+     distribution, and Chebyshev's Theorem gives a minimum (same stub).
 - 2  Population vs sample distinction is clear and correctly used.
 
 Group B — Answer & Distractor Quality
@@ -1565,6 +1566,13 @@ red flags that FAIL -> numeric cross-checks.**
     a CV of temperatures in °F/°C, calendar years, IQ or other standardized scores,
     z-scores, pH, ratings, or any data with a negative value; or a CV question whose stem
     never says what the numbers are.
+  - **The empirical rule needs a bell-shaped distribution** and **Chebyshev's Theorem gives a
+    minimum** (author, 2026-10-25; hawkes-beg-authoring-rules §8.0b). FAIL, quoting the text:
+    an empirical rule question whose stem never says the data are bell-shaped, a value that
+    is not 1, 2 or 3 standard deviations from the mean, a percentage not called approximate,
+    or a 3-standard-deviation value the variable cannot take (a GPA above 4.0); a Chebyshev
+    question with k of 1 or less, or one that asks for an exact percentage in place of a
+    minimum ("at least").
 - **Ch.4 Probability:** every P in [0,1]; complement 1-P(A); addition subtracts P(A and B);
   multiplication needs independence; mutually exclusive != independent. FAIL: P>1 or <0;
   "mutually exclusive therefore independent."

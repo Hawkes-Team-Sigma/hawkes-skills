@@ -3172,6 +3172,41 @@ year, year built), or when a data column it shows holds a negative value. The ch
 the words in the question, so it cannot tell an unnamed interval variable from a ratio
 one: name the variable in the stem, and the check and the reviewer can both see it.
 
+#### 8.0b The empirical rule and Chebyshev's Theorem have conditions (BINDING, author, 2026-10-25)
+
+The author asked for the conditions to be looked up and written down before the 3.2
+empirical rule and Chebyshev questions were rebuilt. They are the standard ones
+(Saylor Introductory Statistics 2.5; OER Commons WP.2.4); check them against the book's
+3.2 wording before quoting it.
+
+**The empirical rule needs a bell-shaped distribution.** In every version:
+
+- The stem says the data are bell-shaped (or approximately normal). Without it the rule
+  does not apply, so a question that leaves the shape out cannot be answered with it.
+- The values asked about are a WHOLE number of standard deviations from the mean: 1, 2
+  or 3. The rule says nothing about 1.5 standard deviations.
+- The percentages are approximate, so the solution says "approximately".
+- Splitting the outside percentage into two equal tails (2.5% above 2 standard
+  deviations) uses the symmetry of the bell shape; that is why the shape must be stated.
+- The values 3 standard deviations from the mean are possible values of the variable. A
+  hard limit inside that range (a GPA above 4.0, a negative time) cuts the bell shape off.
+  For a quantity that cannot be negative, keep the standard deviation at most one third
+  of the mean (8.0's normal-model rule).
+
+**Chebyshev's Theorem gives a minimum, for any shape.** In every version:
+
+- k is greater than 1 (the bound is 1 - 1/k², which is zero or less for k <= 1).
+- The question asks for a minimum ("at least", "the minimum percentage"), never an exact
+  or approximate percentage; the true share can be larger.
+- No shape is needed, and none is assumed. A question that states the data are
+  bell-shaped is an empirical rule question.
+
+Enforced by `check_empirical_chebyshev` in `validate_format_b.py`: an ERROR when a
+question uses the empirical rule and never says the data are bell-shaped (or normal), or
+uses Chebyshev's Theorem and never asks for a minimum; a WARN when an empirical rule
+solution never says "approximately". The whole-number k and the key are checked version
+by version by the practice student's empirical rule calculator.
+
 
 #### Findings from the 4.2 Elite review (2026-10-06)
 
