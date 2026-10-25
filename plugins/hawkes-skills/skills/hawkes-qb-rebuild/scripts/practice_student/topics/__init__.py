@@ -17,6 +17,10 @@ formula in the question cannot confirm itself. A topic module provides:
   restrict(Q, text)      optional: a Step-By-Step step that names its method or shows
                          the value it uses accepts only the matching routes
   extra(q, row, spec, unit) optional: quantities only one screen asks for
+  load(q, row, spec)     optional: {what: value} for what makes one version more work
+                         than another ("number of data values", "mean is a whole
+                         number"); every version must give the same values. A name
+                         starting "number of" is an ERROR when versions differ, the rest WARN
 
 A finding is (level, code, [where,] message[, example]); level is ERROR, WARN or NOTE.
 Add a topic here and in TOPICS, then name it in the lesson's spec file.

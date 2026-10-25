@@ -93,7 +93,10 @@ Every helper works a lesson in this order; one lesson per person at a time.
 
 **Each question** follows the per-question workflow below: scrape and draft side by
 side, the check table and the proposal, "ok", apply, the validator and the practice
-student both at 0 errors, log, iteration table, commit, upload.
+student both at 0 errors, log, iteration table, commit, upload. The check table
+includes the same work in every version (check 11): before proposing, compare the
+versions' data sizes and kinds of numbers, and when they differ, propose regrouping
+the versions by size across the questions that share the objective, or new numbers.
 
 **When every question is done:** the separate read-through (below), then the bulk
 upload file (`hawkes-qb-bulk-upload`).
@@ -121,6 +124,7 @@ upload file (`hawkes-qb-bulk-upload`).
    | 8. Detailed solution following the book's method | |
    | 9. Every condition the stem tells students to assume is true of the data, in every version | test used, versions that fail |
    | 10. Practice student: every correct route graded right, every misconception graded wrong, in every version | run after applying; say "to run" in the proposal |
+   | 11. Same work in every version: the same number of data values and the same kind of numbers (negatives, decimals, a whole or decimal mean), so every student is graded on the same task | which versions differ; regroup them or change their numbers (practice student) |
    | Objective fits what every part asks | audit code, fits or flagged |
 
    Then the proposed changes, using these checks:
@@ -187,7 +191,17 @@ solution) and, part by part,
   and the text: unfilled values, negative zero, repeated words, gendered wording
   ("his wife", a "he" or "she" with no named person), number agreement around a
   filled-in word ("the SAT scores is"), wording that fits the method ("mean
-  difference" is paired-data wording), repeated or nearly repeated versions.
+  difference" is paired-data wording), repeated or nearly repeated versions;
+- checks every version asks for the **same work** (author, 2026-10-25): a student
+  given 6 data values does less work than one given 8, so every version of one
+  question must show the same number of data values (ERROR), and negatives,
+  decimals and anything the topic measures (a mean that is a whole number in some
+  versions only) must be the same in every version or explained (WARN). Versions
+  that differ are regrouped into their own question by size, as the 3.2 drafts
+  regrouped live cases 9 to 17 into 6-, 7- and 8-value questions, or their numbers
+  are changed. A topic reports what makes a version more work in `load()`; the
+  one-variable spread topic also checks the data table shows every value the
+  answers are worked out from.
 
 The grading comes from a **topic calculator** that works every answer out from
 the version's raw inputs on its own, so a wrong formula in the question cannot

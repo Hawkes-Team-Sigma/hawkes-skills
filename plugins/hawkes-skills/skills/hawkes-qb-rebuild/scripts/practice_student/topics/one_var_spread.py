@@ -17,7 +17,7 @@ import math
 import re
 from decimal import Decimal
 
-from qrender import col_index, col_letter  # noqa: F401
+from qrender import col_index, col_letter, shown_data  # noqa: F401
 
 FAMILY = {'var': 'sample variance', 'sd': 'sample standard deviation', 'range': 'range',
           'pvar': 'population variance', 'psd': 'population standard deviation', 'mean': 'mean'}
@@ -45,7 +45,7 @@ def D(x):
 
 
 def _num(v):
-    return float(str(v).replace('{,}', '').replace(',', '').replace('−', '-').strip())
+    return float(str(v).replace('{,}', '').replace(',', '').replace('−', '-').replace('{', '').replace('}', '').strip())
 
 
 def data(q, row, spec):
@@ -95,10 +95,20 @@ def check_choice(q, row, unit, spec, lab):
     return None
 
 
+def _shown(q, row):
+    return shown_data(q, row)
+
+
 def check_version(q, row, spec):
     """A version whose sample variance and standard deviation round to the same value lets
     a student who forgets the square root be graded right."""
     out = []
+    shown = [_num(t) for t in _shown(q, row)]
+    x = data(q, row, spec)
+    if shown and sorted(shown) != sorted(x):
+        out.append(('ERROR', 'data-not-shown', 'stem',
+                    'the data table does not show the data the answers are worked out from.',
+                    f'it shows {len(shown)} values, the answers use {len(x)}'))
     Q = quantities(q, row, spec)
     v, s = Q['var']['value'], Q['sd']['value']
     for p in (0, 1, 2):
@@ -109,3 +119,12 @@ def check_version(q, row, spec):
                         'missing square root cannot be told apart.' % p, f'{v.quantize(qv)} and {s.quantize(qv)}'))
             break
     return out
+
+
+def load(q, row, spec):
+    """What makes one version more work than another (see check_load in the practice student)."""
+    x = data(q, row, spec)
+    n = len(x)
+    m = sum(x) / n
+    return {'number of data values': n,
+            'mean is a whole number': abs(m - round(m)) < 1e-9}
