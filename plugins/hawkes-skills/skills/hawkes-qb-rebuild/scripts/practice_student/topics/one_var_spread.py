@@ -162,7 +162,11 @@ def check_version(q, row, spec):
                     f'it shows {len(shown)} values, the answers use {len(x)}'))
     Q = quantities(q, row, spec)
     v, s = Q['var']['value'], Q['sd']['value']
-    for p in (0, 1, 2):
+    # compare at the decimal places the question grades to (BEG asks for one): at fewer places the
+    # two can match without any harm, since the student's answer is rounded to the asked places
+    places = sorted({int(str((st.get('metadata') or {}).get('DecimalAccuracy') or 1)) for st in q.steps
+                     if str((st.get('metadata') or {}).get('DecimalAccuracy') or '').isdigit()} - {0}) or [1]
+    for p in places[:1]:
         qv = Decimal(1).scaleb(-p)
         if round(v, p) == round(s, p) and v != 0:
             out.append(('WARN', 'var-equals-sd', 'data',
