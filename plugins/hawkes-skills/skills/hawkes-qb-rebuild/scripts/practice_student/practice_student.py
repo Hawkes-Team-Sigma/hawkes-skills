@@ -294,7 +294,10 @@ def check_load(q, rep, topic, spec):
     if not has_load and any(DATA_TABLE.search(f) for f in given_fields(q)):
         report_spread(rep, 'ERROR', 'load-data-size', 'Number of data values shown', [len(shown_data(q, r)) for r in rows],
                       'A version with more values takes more steps; regroup the versions by size.')
-    shapes = [number_shape(q, r) for r in rows]
+    # negatives and decimals change the work only where the student calculates; in an all-choice question
+    # (true or false, which statement) the number is part of what is judged, not arithmetic
+    calculates = any(u.get('answerType') == 'freeResponse' for _, u, _ in q.parts())
+    shapes = [number_shape(q, r) for r in rows] if calculates else []
     for k in shapes[0] if shapes else []:
         report_spread(rep, 'WARN', 'load-numbers', k.capitalize(), [s[k] for s in shapes],
                       'Check that every version asks for the same kind of work; change the numbers or regroup if not.')
