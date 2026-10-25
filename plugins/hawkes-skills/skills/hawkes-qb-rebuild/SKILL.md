@@ -84,6 +84,7 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    | 6. The book's wording (every book that shares the question) | which books checked |
    | 7. House rules (validator: 0 errors) | run after applying; say "to run" in the proposal |
    | 8. Detailed solution following the book's method | |
+   | 9. Every condition the stem tells students to assume is true of the data, in every version | test used, versions that fail |
    | Objective fits what every part asks | audit code, fits or flagged |
 
    Then the proposed changes, using these checks:
@@ -107,6 +108,16 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
      it is right; drop "rather than".
    - **Step-By-Step.** Read it as a student: each step asks something, its key is
      right for every version, its choices fit its question.
+   - **Conditions the stem states.** When the stem tells students to assume
+     something about the populations, the data must actually support it in every
+     version (author, 2026-10-24). Equal or unequal variances: run the F test for
+     two variances (BEG3 9.5, two-tailed, 0.05 level) on each version's sample
+     standard deviations. "Assume the variances are equal" needs p of at least
+     0.05; "assume they are not equal" needs p below 0.05 (with samples of 10 to 20,
+     the larger standard deviation is then about twice the smaller one). A version
+     that fails gets new data, and every key, accepted technology route and wrong
+     answer is rechecked. A failure in the deployed question is also logged on the
+     tracker (problem "Condition not met").
    - **Structure.** A multi-skill question is split into one skill per step.
    - **Settings.** Objective and difficulty from the audit, with the objective
      checked against what the question asks; any mismatch is flagged, not fixed.
