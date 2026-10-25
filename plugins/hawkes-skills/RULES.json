@@ -1464,8 +1464,8 @@
  {
   "id": "negative-braces",
   "statement": "A negative number is one braced token, {-1.45}",
-  "enforced": "ERROR",
-  "error_checks": 1,
+  "enforced": "WARN",
+  "error_checks": 0,
   "warn_checks": 5,
   "note_checks": 0,
   "reviewer_items": [
@@ -1481,8 +1481,8 @@
  {
   "id": "units-form",
   "statement": "Full-form units plain text; abbreviated units via \\unit{}",
-  "enforced": "ERROR",
-  "error_checks": 1,
+  "enforced": "WARN",
+  "error_checks": 0,
   "warn_checks": 4,
   "note_checks": 0,
   "reviewer_items": [

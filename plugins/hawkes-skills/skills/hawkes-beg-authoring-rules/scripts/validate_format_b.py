@@ -2421,13 +2421,13 @@ def check_cv_ratio_level(q, errors):
     if hit:
         errors.append(
             f"coefficient of variation: the coefficient of variation needs ratio data, but the question "
-            f"names an interval-scale variable ({hit!r}); its zero is a convention, so the CV changes with "
-            f"the units. Use a ratio variable such as prices, counts, weights or times (author, 2026-10-25).")
+            f"names an interval-scale variable ({hit!r}); its zero is a convention, so the CV changes when "
+            f"the scale changes. Use a ratio variable such as prices, counts, weights or times (author, 2026-10-25).")
     if negative or lifted:
         where = ", ".join(negative[:3]) if negative else lifted.group(0)[:40]
         errors.append(
             f"coefficient of variation: the coefficient of variation needs ratio data, but a shown value "
-            f"is negative ({where}); ratio data are zero or more. Use a ratio variable (author, 2026-10-25).")
+            f"is below zero ({where}); ratio data are zero or more. Use a ratio variable (author, 2026-10-25).")
 
 
 def check_graph_metadata_strings(q, errors):
