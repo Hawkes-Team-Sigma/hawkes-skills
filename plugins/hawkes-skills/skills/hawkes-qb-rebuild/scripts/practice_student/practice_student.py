@@ -22,7 +22,7 @@ inputs are (see topics/). Without one, only the text and ending checks run, and 
 report says the grading was not checked.
 """
 import argparse
-import difflib
+
 import json
 import os
 import re
@@ -83,6 +83,7 @@ NEGZERO = re.compile(r'(?<![\w.])[-−]\s?0(?:\.0+)?(?![\d.]*[1-9])(?!\d)')
 NUMWORD = re.compile(r'(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|'
                      r'thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|'
                      r'sixty|seventy|eighty|ninety|hundred|thousand|[a-z]+-(one|two|three|four|five|six|seven|eight|nine))')
+DOUBLESIGN = re.compile(r'(?<![<>\-])(--|\+\s?-|-\s-|\u2212\s?\u2212)\s?\d')
 SINGULAR_VERB = re.compile(r'\s+(is|was|has|does)\b')
 
 
@@ -183,6 +184,10 @@ def check_text(q, rep):
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
             if NEGZERO.search(t):
                 rep.add('ERROR', 'negative-zero', place, 'shows a negative zero.', row)
+            m2 = DOUBLESIGN.search(t)
+            if m2:
+                rep.add('ERROR', 'double-sign', place, 'shows two signs in a row (a minus in front of a negative value).',
+                        row, t[max(0, m2.start() - 30):m2.end() + 8].replace('\n', ' '))
             for m in DOUBLED.finditer(re.sub(r'[\d.,]+', '#', t)):
                 if m.group(1) not in ('#', 'that', 'had'):
                     rep.add('WARN', 'doubled-word', place, f'repeats the word "{m.group(1)}".', row)
@@ -210,42 +215,34 @@ def check_versions(q, rep):
         if n > 1:
             idx = [i for i, x in enumerate(rows) if json.dumps(x, ensure_ascii=False) == r]
             rep.add('ERROR', 'repeat-version', 'versions', f'versions {", ".join(str(i + 1) for i in idx)} are identical.')
-    # nearly the same version: every number the same, and the words differ by one or two
-    pairs = []
+    # nearly the same version: every cell the same once the numbers are masked, so only
+    # the counts or measurements change ("4 out of 27 students" vs "4 out of 24")
+    def mask(c):
+        t = re.sub(r'<[^>]+>', ' ', str(c))
+        t = re.sub(r'[-\u2212]?\d[\d,{}.]*', '#', t)
+        return ' '.join(NUMWORD.sub('#', w) if NUMWORD.fullmatch(w.lower().strip('.,;:')) else w for w in t.split())
+    masked = [tuple(mask(c) for c in r) for r in rows]
+    pairs, groups = [], {}
+    for i, m in enumerate(masked):
+        groups.setdefault(m, []).append(i)
+    for idx in groups.values():
+        for j in range(1, len(idx)):
+            if rows[idx[0]] != rows[idx[j]]:
+                pairs.append((idx[0], idx[j]))
 
-    def isnum(c):
-        return re.fullmatch(r'\s*[-\u2212]?[\d.,{}]+\s*%?\s*', str(c)) is not None
-    for i in range(len(rows)):
-        for j in range(i + 1, len(rows)):
-            a, b = rows[i], rows[j]
-            if a == b or len(a) != len(b):
-                continue
-            if any(x != y for x, y in zip(a, b) if isnum(x) or isnum(y)):
-                continue
-            changed, only_numbers = 0, True
-            for x, y in zip(a, b):
-                if x != y:
-                    wx, wy = re.sub(r'<[^>]+>', ' ', str(x)).split(), re.sub(r'<[^>]+>', ' ', str(y)).split()
-                    sm = difflib.SequenceMatcher(a=wx, b=wy, autojunk=False)
-                    for op, i1, i2, j1, j2 in sm.get_opcodes():
-                        if op == 'equal':
-                            continue
-                        changed += max(i2 - i1, j2 - j1)
-                        if not all(NUMWORD.fullmatch(w.lower().strip('.,;:')) for w in wx[i1:i2] + wy[j1:j2]):
-                            only_numbers = False
-            # the same scenario with only a count changed ("ten weeks" vs "five weeks")
-            if changed <= 2 and only_numbers:
-                pairs.append((i, j))
-    # one stray pair in a question of distinct scenarios is a repeat; many pairs are the design
-    if pairs and len(pairs) <= max(1, len(rows) // 10):
-        for i, j in pairs:
-            rep.add('WARN', 'near-repeat', 'versions',
-                    f'versions {i + 1} and {j + 1} are the same scenario with only a number changed; '
-                    'a student can see the same question twice.')
-    elif pairs:
-        rep.add('NOTE', 'number-only-versions', 'versions',
-                f'{len(pairs)} pairs of versions are the same scenario with only numbers changed; '
-                'fine when the numbers matter to the answer.')
+    # In a question whose parts are all multiple choice, the numbers rarely change the
+    # answer, so a version that differs only in its numbers is the same question again.
+    # Where a part asks for a number, the numbers are the question and nothing is reported.
+    numbers_matter = any(u.get('answerType') == 'freeResponse' for _, u, _ in q.parts())
+    # A question built by changing the numbers of a few scenarios is kept as built (author,
+    # 2026-10-25), so that is a NOTE. One stray repeat among distinct scenarios (1.3.PCN6,
+    # "ten weeks" vs "five weeks") is a slip, so that is a WARN.
+    if pairs and not numbers_matter:
+        shown = '; '.join(f'{i + 1} and {j + 1}' for i, j in pairs[:12]) + (' ...' if len(pairs) > 12 else '')
+        stray = len(pairs) <= max(1, len(rows) // 10)
+        rep.add('WARN' if stray else 'NOTE', 'near-repeat' if stray else 'number-only-versions', 'versions',
+                f'{len(pairs)} version(s) repeat another version\'s scenario with only a number changed '
+                f'({len(groups)} different scenarios in {len(rows)} versions): {shown}.')
 
 
 def check_choices(q, rep):

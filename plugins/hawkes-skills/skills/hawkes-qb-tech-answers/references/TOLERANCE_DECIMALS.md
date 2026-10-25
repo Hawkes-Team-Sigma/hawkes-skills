@@ -167,6 +167,11 @@ Run it on its own over a chapter or the whole book:
 python3 tolerance_check.py --quiet "QB-source/BEG4/json writer"
 ```
 
+**Correction (tested in Learn, 2026-10-25):** on a step with `DecimalAccuracy "0"`
+and `Tolerance "0"`, Learn accepted -31.4 for a key of -31 and 30.66 for 31, so "0"
+does round to whole numbers there (BEG 3e 9.2.PCN6). The paragraph below predates
+that test; the checker still skips these steps.
+
 **`DecimalAccuracy "0"` is a SENTINEL, not "round to whole numbers."** 27 steps
 carry it alongside tolerances of `0`, `0.0001` and `0.5` — three settings that
 cannot all mean zero decimals. The checker skips `dp <= 0` for exactly that
