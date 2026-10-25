@@ -241,16 +241,17 @@ SIZE_TABLE = {
 
 
 def size_exact(d, conf, sd):
-    """Smallest n with P(|s/sigma - 1| <= d) >= conf (sd) or P(|s^2/sigma^2 - 1| <= d) >= conf,
-    from (n - 1) s^2 / sigma^2 ~ chi-square(n - 1): the technology route."""
-    def P(n):
-        k = n - 1
-        lo, hi = (((1 - d) ** 2) * k, ((1 + d) ** 2) * k) if sd else ((1 - d) * k, (1 + d) * k)
-        return stats.chi2.cdf(hi, k) - stats.chi2.cdf(lo, k)
+    """The technology route (the Hawkes Tool's Minimum Sample Size page, and the formula
+    route in the other tools): the smallest n for which P(chi-square > (n - 1)(1 + d)^2),
+    with n - 1 degrees of freedom, is at most (1 - c)/2 ((1 + d) for a variance). It gives
+    every value in BEG3 Tables 8.5.1 and 8.5.2 except s within 1% at 99%: 33,219, table
+    33,220."""
+    f = (1 + d) ** 2 if sd else 1 + d
+    a = (1 - conf) / 2
     lo, hi = 2, 10 ** 6
     while lo < hi:
         m = (lo + hi) // 2
-        if P(m) >= conf:
+        if stats.chi2.sf((m - 1) * f, m - 1) <= a:
             hi = m
         else:
             lo = m + 1

@@ -16,7 +16,7 @@ Every live version of every numeric topic, graded by the topic calculators.
 | test_var2 | 1,988 | 19 | 0 | 0 | 0 | 0 | 0 |
 | test_fund | 2,425 | 0 | 0 | 0 | 0 | 0 | 0 |
 | crit | 878 | 68 | 0 | 0 | 0 | 400 | 0 |
-| ci_one | 4,177 | 1,131 | 7 | 19 | 0 | 1,964 | 0 |
+| ci_one | 4,199 | 1,109 | 7 | 19 | 0 | 1,964 | 0 |
 | ci_two | 8,908 | 3,631 | 4 | 17 | 3 | 0 | 0 |
 | chisq | 9,549 | 925 | 0 | 2 | 0 | 0 | 0 |
 | anova | 5,000 | 0 | 0 | 0 | 0 | 0 | 0 |

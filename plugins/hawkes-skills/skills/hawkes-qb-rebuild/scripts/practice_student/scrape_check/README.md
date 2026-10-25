@@ -127,7 +127,7 @@ concept programs (START, STSTUDY, LEVMENT, RTSTUDY, CONSAMP, AQB_COL).
   number of data values less than or equal to the value, over n, times 100 (BEG3 rounds to a
   whole number). The live keys (DBS2 MEASREL 30, BEG3 MEASREL 28) follow it.
 - **Sample size for s or s² within a percent of σ or σ² (ESTVAR 9):** the key is the value in
-  BEG3 Tables 8.5.1 and 8.5.2; technology is accepted too. No tool has a function for this; the
-  technology value is the smallest n for which the chi-square distribution gives the stated
-  confidence, and it differs from the table in 23 of the 28 versions (variance within 5% at 95%:
-  table 3150, chi-square 3074).
+  BEG3 Tables 8.5.1 and 8.5.2. Technology is the Hawkes Tool's Minimum Sample Size page (and
+  the formula route in the other tools): the smallest n for which P(χ² > (n − 1)(1 + d)²),
+  with n − 1 degrees of freedom, is at most (1 − c)/2. It gives every table value except s
+  within 1% at 99%, where it gives 33,219 and the table 33,220 (P = 0.0049999 at 33,219).
