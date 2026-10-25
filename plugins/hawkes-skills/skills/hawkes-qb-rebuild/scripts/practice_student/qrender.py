@@ -173,11 +173,17 @@ def settings(unit, ans=None):
 
 
 def accepts(student, key, da, tol):
-    """QB model: both read at DecimalAccuracy places (half-up), then |a - b| <= Tolerance.
-    DecimalAccuracy 0 is treated as no rounding (exact compare within the tolerance)."""
+    """How Learn grades a free-response box: the student's answer and the key are both
+    rounded to DecimalAccuracy places, half up (away from zero), and then must agree
+    within the Tolerance. DecimalAccuracy 0 rounds to a whole number.
+
+    Confirmed in Learn on 2026-10-25 (BEG 3e 9.2.PCN9 and PCN6, practice mode):
+      7.394 for 7.39 at 2 places: right      -21.405 for -21.41: right
+      -21.415 for -21.41: wrong (so half up, away from zero; not half even, not cut off)
+      -31.4 for -31 at 0 places: right       30.66 for 31: right
+      -0.34 for 0 at 0 places: right"""
     s, k = Decimal(str(student)), Decimal(str(key))
-    if da > 0:
-        s, k = round_half_up(s, da), round_half_up(k, da)
+    s, k = round_half_up(s, max(da, 0)), round_half_up(k, max(da, 0))
     return abs(s - k) <= tol
 
 

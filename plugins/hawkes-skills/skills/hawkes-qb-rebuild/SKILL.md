@@ -179,9 +179,12 @@ The report says, per question, how many answer screens the calculator checked;
 any screen it did not check is listed and needs a person's check. Install
 `english-words` (pip) for the name check; without it the check is rougher.
 
-The grading model (both values read at the step's decimal accuracy, half up, then
-compared within the tolerance) is the house model; confirm it against the real
-QB grader on a few questions when a new kind of answer is added.
+The grading model was confirmed in Learn on 2026-10-25 (9.2.PCN9 and PCN6 in
+practice mode): the student's answer and the key are both rounded to the step's
+decimal accuracy, half up and away from zero (-21.405 counts as -21.41, -21.415
+does not), then compared within the tolerance. A decimal accuracy of 0 rounds to a
+whole number (-31.4 is accepted for -31). QB's own preview cannot grade; to check a
+new kind of answer, assign the question in Learn and answer it there.
 
 **Then a separate read-through.** A computer cannot judge wording, the book's
 voice or whether a scenario makes sense. Before a lesson is called done, a
