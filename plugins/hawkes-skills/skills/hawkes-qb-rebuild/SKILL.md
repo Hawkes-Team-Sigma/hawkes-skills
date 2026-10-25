@@ -212,7 +212,10 @@ sets: the keyed set for "larger" or "smaller" spread, and ratio data, no value
 below zero; for the empirical rule: the stated bell shape and whole numbers of
 standard deviations, with the normal-table area as a wrong answer; for Chebyshev's
 Theorem: k greater than 1, a symmetric interval and a question that asks for a minimum,
-with the empirical rule, 1/k² and 1 - 1/k as wrong answers). A Set cell is never left
+with the empirical rule, 1/k² and 1 - 1/k as wrong answers; for grouped data: the
+midpoint route for the mean, variance and standard deviation, with the population
+versions, a class limit for the midpoint and the root of a rounded variance as wrong
+answers). A Set cell is never left
 empty: the practice student reports an empty one as a gap the student sees. The data-shown check reads data tables and data lists (basic
 tables) alike. A lesson whose topic has no calculator yet gets
 one before its questions are called done: add a module under
