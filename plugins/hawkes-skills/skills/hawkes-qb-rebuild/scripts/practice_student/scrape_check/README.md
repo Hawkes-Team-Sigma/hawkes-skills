@@ -95,6 +95,14 @@ concept programs (START, STSTUDY, LEVMENT, RTSTUDY, CONSAMP, AQB_COL).
 
 ## Live keys found wrong
 
+A key the calculator cannot reproduce is not yet a wrong grade: the code-based grader
+may accept a band that includes the correct answer. The BEG3 keys below were tested
+live on 2026-10-25 (one correct answer each, plus a clearly wrong control per lesson,
+all refused). The correct answer was accepted everywhere except BEG3 11.4 (HYPTPROP)
+case 7, seed 942877120, where 0.0000 is marked wrong. Everywhere else the problem is the
+Correct Answer and solution the page shows, not the grading. The DBS2 rows are not
+tested yet.
+
 | Book, program, case | Versions | What is wrong |
 |---|---|---|
 | DBS2 HYPMEANP 55, 57 | 8 | decision or conclusion says reject / sufficient evidence; the two-tailed test is not significant |
