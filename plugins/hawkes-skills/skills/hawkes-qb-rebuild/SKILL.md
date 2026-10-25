@@ -71,8 +71,8 @@ Every helper works a lesson in this order; one lesson per person at a time.
 **Before the first question**
 
 1. **Get the lesson's scrape** (the team folder holds the scrapes each helper is
-   assigned) and its drafts in QB-source, if any. A draft marked "In progress:
-   first draft, house rules still to apply" is NOT checked work: it gets the full
+   assigned) and its drafts in QB-source, if any. A draft marked "Draft" is NOT
+   checked work: it gets the full
    per-question workflow below, starting from the scrape.
 2. **Make sure the lesson's topic has a calculator.** The practice student grades
    with a topic module in `scripts/practice_student/topics/`. If the topic has none,
@@ -298,10 +298,15 @@ All files are in QB-source.
   of Whole question, Stem, Data, Answers, Solution, Step-By-Step, Hint, Feedback,
   Settings. Quote the old and new wording. Shared questions say which other titles
   use them.
-- **Status** has two values only:
-  - `In progress: first draft, house rules still to apply` (an older draft, not in QB)
-  - `In QB as a copy, waiting for approval and accessibility check` (set when the
-    rebuild is committed; Hala uploads right after).
+- **Changes are a summary, from the live question to the final QB question, with
+  the reason** (author, 2026-10-25): at most one entry per area, describing the net
+  difference between the scrape and the final JSON. Never log what a draft had, an
+  interim fix, or a decision step by step; when the question changes again,
+  REWRITE its entries so they still describe live versus final. A Draft row lists
+  no changes.
+- **Status** has two values only (author, 2026-10-25), never new wording:
+  - `Draft` (not built yet)
+  - `Built` (the rebuild is committed; Hala uploads it right after).
 - **Tracker** (`tools/beg3_findings.json` → `python3 tools/build_tracker.py`): log
   a NEW issue found in a deployed question (fields: found, book, lesson, question,
   where, case, pcid, step, problem, severity, detail, fix, status, source). First
