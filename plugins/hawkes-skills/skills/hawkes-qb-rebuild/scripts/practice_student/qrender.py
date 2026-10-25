@@ -232,7 +232,9 @@ def key_places(vals):
 
 # --- the data a version shows -----------------------------------------------------
 
-DATA_TABLE = re.compile(r'<table[^>]*class="[^"]*data-table[^"]*"[^>]*>(.*?)</table>', re.S)
+# a data table, or a data list (a basic table: the house form for a short list, 2026-10-25). Matching only
+# "data-table" made the data-not-shown check pass silently on every question with a list.
+DATA_TABLE = re.compile(r'<table[^>]*class="[^"]*\b(?:data-table|basic)\b[^"]*"[^>]*>(.*?)</table>', re.S)
 TABLE_CELL = re.compile(r'<td[^>]*>(.*?)</td>', re.S)
 
 

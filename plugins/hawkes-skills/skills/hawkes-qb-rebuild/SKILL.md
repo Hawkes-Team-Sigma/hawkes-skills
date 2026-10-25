@@ -207,7 +207,10 @@ The grading comes from a **topic calculator** that works every answer out from
 the version's raw inputs on its own, so a wrong formula in the question cannot
 confirm itself. Each topic has its own calculator and its own checks (for the
 two-sample interval: the F test for the stated variance assumption, the routes
-for equal and unequal variances). A lesson whose topic has no calculator yet gets
+for equal and unequal variances; for the coefficient of variation of two data
+sets: the keyed set for "larger" or "smaller" spread, and ratio data, no value
+below zero). The data-shown check reads data tables and data lists (basic
+tables) alike. A lesson whose topic has no calculator yet gets
 one before its questions are called done: add a module under
 `scripts/practice_student/topics/` (the interface is in `topics/__init__.py`)
 and test it by planting mistakes (a wrong key in one version, a tolerance too
