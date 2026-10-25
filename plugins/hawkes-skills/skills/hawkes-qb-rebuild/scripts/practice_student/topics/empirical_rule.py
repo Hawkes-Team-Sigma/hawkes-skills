@@ -4,8 +4,14 @@
 Spec (one entry per question in the spec file):
   {"topic": "empirical_rule",
    "mu": "C", "sd": "D",   # the columns that hold the mean and the standard deviation
-   "lo": "E", "hi": "F",   # the two values the question asks between
+   "lo": "E", "hi": "F",   # the two values the question asks between, OR
+   "x": "E", "side": "right",   # one value and the side asked for: right (greater than,
+                                # at least) or left (less than, no more than)
    "set": "var"}           # optional; the first Set otherwise
+
+For one tail, the RIGHT answer is half the rule's percentage added to or taken from 50%;
+the WRONG answers are the rule's percentage itself, both tails together (100% minus it),
+and the other side of the value.
 
 The rule gives approximately 68%, 95% and 99.7% within 1, 2 and 3 standard deviations of
 the mean. The RIGHT answer is the rule's percentage. The misconceptions are WRONG
@@ -42,7 +48,19 @@ def _get(q, row, spec, key):
 
 def _k(q, row, spec):
     mu, sd = _get(q, row, spec, 'mu'), _get(q, row, spec, 'sd')
+    if 'x' in spec:
+        z = (_get(q, row, spec, 'x') - mu) / sd
+        return abs(z), abs(z)
     return (mu - _get(q, row, spec, 'lo')) / sd, (_get(q, row, spec, 'hi') - mu) / sd
+
+
+def _tail(q, row, spec):
+    """(right answer, z) for a one-tail question."""
+    z = (_get(q, row, spec, 'x') - _get(q, row, spec, 'mu')) / _get(q, row, spec, 'sd')
+    k = round(abs(z))
+    half = RULE.get(k, 0) / 2
+    small = (spec['side'] == 'right') == (z > 0)
+    return (50 - half if small else 50 + half), z
 
 
 def _phi(z):
@@ -58,6 +76,15 @@ def quantities(q, row, spec):
         Q[name] = {'family': 'er', 'kind': kind, 'value': Decimal(repr(float(value))), 'label': label, 'tags': set(),
                    'feedback_expected': fb}
 
+    if 'x' in spec and k in RULE:
+        right, z = _tail(q, row, spec)
+        add('tail', 'right', right, 'the empirical rule percentage on one side')
+        add('tail_within', 'wrong', RULE[k], 'the percentage within that many standard deviations', fb=True)
+        add('tail_both', 'wrong', 100 - RULE[k], 'both tails together', fb=True)
+        add('tail_other', 'wrong', 100 - right, 'the other side of the value', fb=True)
+        add('table', 'wrong', 100 * (1 - _phi(z)) if spec['side'] == 'right' else 100 * _phi(z),
+            'the normal-table area in place of the empirical rule')
+        return Q
     if k in RULE:
         add('rule', 'right', RULE[k], 'the empirical rule percentage')
         for j, p in RULE.items():
@@ -75,7 +102,7 @@ def check_choice(q, row, unit, spec, lab):
 def check_version(q, row, spec):
     out = []
     k1, k2 = _k(q, row, spec)
-    for name, k in (('the lower value', k1), ('the upper value', k2)):
+    for name, k in ((('the value', k1),) if 'x' in spec else (('the lower value', k1), ('the upper value', k2))):
         if abs(k - round(k)) > 1e-9 or round(k) not in RULE:
             out.append(('ERROR', 'er-not-whole-k', 'data',
                         'the empirical rule needs whole numbers of standard deviations, but %s is %.4f standard '
@@ -89,5 +116,7 @@ def check_version(q, row, spec):
 
 def load(q, row, spec):
     """Every version asks for one percentage from whole-number standard deviations."""
+    if 'x' in spec:
+        return {}
     k1, k2 = _k(q, row, spec)
     return {'symmetric interval': abs(k1 - k2) < 1e-9}
