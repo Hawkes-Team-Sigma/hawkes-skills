@@ -3198,8 +3198,10 @@ empirical rule and Chebyshev questions were rebuilt. They are the standard ones
 - k is greater than 1 (the bound is 1 - 1/k², which is zero or less for k <= 1).
 - The question asks for a minimum ("at least", "the minimum percentage"), never an exact
   or approximate percentage; the true share can be larger.
-- No shape is needed, and none is assumed. A question that states the data are
-  bell-shaped is an empirical rule question.
+- It works for ANY distribution, bell-shaped or not. A question may state a bell shape
+  and still ask for Chebyshev's bound; the bound is then weaker than the empirical rule's
+  percentage, but it is still true. Nothing in a Chebyshev question checks or needs a
+  shape (author, 2026-10-25).
 
 Enforced by `check_empirical_chebyshev` in `validate_format_b.py`: an ERROR when a
 question uses the empirical rule and never says the data are bell-shaped (or normal), or
