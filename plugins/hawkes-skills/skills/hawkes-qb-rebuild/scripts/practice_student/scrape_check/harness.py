@@ -185,8 +185,8 @@ def summarize(rec, res):
             continue
         for i, (status, note) in enumerate(r['parts']):
             tally[status] += 1
-            if status == 'mismatch':
-                bad.append((r['seed'], i + 1, note))
+            if status in ('mismatch', 'live-rounding', 'off-by-one'):
+                bad.append((r['seed'], i + 1, note, status))
     return tally, bad
 
 
@@ -204,10 +204,11 @@ def main(argv):
             continue
         tally, bad = summarize(rec, res)
         total.update(tally)
-        flag = '' if not bad else f"  <-- {len(bad)} mismatches"
+        flag = '' if not tally.get('mismatch') else f"  <-- {tally['mismatch']} mismatches"
         print(f"{rec['book']} {rec['exe']} PCN{rec['pcn']} ({rec['pcid']}): {dict(tally)}{flag}")
         report.append({'book': rec['book'], 'exe': rec['exe'], 'pcn': rec['pcn'], 'pcid': rec['pcid'],
-                       'tally': dict(tally), 'mismatches': bad[:20]})
+                       'tally': dict(tally), 'mismatches': [b[:3] for b in bad if b[3] == 'mismatch'][:20],
+                       'issues': [list(b) for b in bad][:60]})
     print('TOTAL', dict(total))
     json.dump(report, open(f'report_{topic.__name__}.json', 'w'), indent=1, ensure_ascii=False)
 

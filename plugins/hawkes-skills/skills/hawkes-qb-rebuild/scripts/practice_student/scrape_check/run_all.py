@@ -3,8 +3,9 @@
 Usage (from this folder):
     HAWKES_SCRAPES=/path/to/compact_scrapes.jsonl python3 run_all.py [module ...]
 
-Each module writes report_<module>.json beside it; RESULTS.md gets one row per module
-with its status totals."""
+Each module writes report_<module>.json beside it (status counts per problem case and,
+under "issues", every version that is live-rounding, off-by-one or mismatch). A run of
+every module also rewrites RESULTS.md, one row per module."""
 import ast
 import os
 import subprocess
@@ -47,6 +48,8 @@ def main(names):
         t = total(p.stdout)
         print(m, dict(t) if t else 'FAILED\n' + p.stderr[-800:], flush=True)
         rows.append((m, t))
+    if names:                                   # a partial run leaves RESULTS.md alone
+        return
     keys = ORDER + sorted({k for _, t in rows if t for k in t} - set(ORDER))
     out = ['# Scrape check results', '',
            'Every live version of every numeric topic, graded by the topic calculators.', '',

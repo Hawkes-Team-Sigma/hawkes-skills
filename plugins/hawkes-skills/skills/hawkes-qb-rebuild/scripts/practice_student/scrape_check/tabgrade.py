@@ -130,7 +130,9 @@ def run(modname, exes=None):
         others = [(seed, i + 1, n) for seed, ps in results for i, (st, n) in enumerate(ps)
                   if st in ('table-only', 'live-rounding', 'off-by-one', 'unparsed')]
         report.append({'book': rec['book'], 'exe': rec['exe'], 'pcn': rec['pcn'], 'pcid': rec['pcid'],
-                       'tally': dict(tally), 'mismatches': bad[:30], 'notes': others[:30]})
+                       'tally': dict(tally), 'mismatches': bad[:30], 'notes': others[:30],
+                       'issues': [[seed, i + 1, n, st] for seed, ps in results for i, (st, n) in enumerate(ps)
+                                  if st in ('mismatch', 'live-rounding', 'off-by-one')][:60]})
     for e, t in sorted(per_exe.items()):
         print('EXE', e, dict(t))
     print('TOTAL', dict(total))

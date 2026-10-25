@@ -286,13 +286,14 @@ def main():
                 continue
             for i, (status, note) in enumerate(res):
                 tally[status] += 1
-                if status == 'mismatch':
-                    bad.append((s['seed'], i + 1, note))
+                if status in ('mismatch', 'live-rounding', 'off-by-one'):
+                    bad.append((s['seed'], i + 1, note, status))
         total.update(tally)
-        flag = '' if not bad else f'  <-- {len(bad)} mismatches'
+        flag = '' if not tally.get('mismatch') else f"  <-- {tally['mismatch']} mismatches"
         print(f"{rec['book']} {rec['exe']} PCN{rec['pcn']} ({rec['pcid']}): {dict(tally)}{flag}")
         report.append({'book': rec['book'], 'exe': rec['exe'], 'pcn': rec['pcn'], 'pcid': rec['pcid'],
-                       'tally': dict(tally), 'mismatches': bad[:20]})
+                       'tally': dict(tally), 'mismatches': [b[:3] for b in bad if b[3] == 'mismatch'][:20],
+                       'issues': [list(b) for b in bad][:60]})
     print('TOTAL', dict(total))
     json.dump(report, open('report_control.json', 'w'), indent=1, ensure_ascii=False)
 
