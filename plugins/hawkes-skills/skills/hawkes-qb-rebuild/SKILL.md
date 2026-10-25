@@ -71,8 +71,8 @@ Every helper works a lesson in this order; one lesson per person at a time.
 **Before the first question**
 
 1. **Get the lesson's scrape** (the team folder holds the scrapes each helper is
-   assigned) and its drafts in QB-source, if any. A draft marked "In progress:
-   first draft, house rules still to apply" is NOT checked work: it gets the full
+   assigned) and its drafts in QB-source, if any. A draft marked "Draft" is NOT
+   checked work: it gets the full
    per-question workflow below, starting from the scrape.
 2. **Make sure the lesson's topic has a calculator.** The practice student grades
    with a topic module in `scripts/practice_student/topics/`. If the topic has none,
@@ -93,7 +93,10 @@ Every helper works a lesson in this order; one lesson per person at a time.
 
 **Each question** follows the per-question workflow below: scrape and draft side by
 side, the check table and the proposal, "ok", apply, the validator and the practice
-student both at 0 errors, log, iteration table, commit, upload.
+student both at 0 errors, log, iteration table, commit, upload. The check table
+includes the same work in every version (check 11): before proposing, compare the
+versions' data sizes and kinds of numbers, and when they differ, propose regrouping
+the versions by size across the questions that share the objective, or new numbers.
 
 **When every question is done:** the separate read-through (below), then the bulk
 upload file (`hawkes-qb-bulk-upload`).
@@ -121,6 +124,7 @@ upload file (`hawkes-qb-bulk-upload`).
    | 8. Detailed solution following the book's method | |
    | 9. Every condition the stem tells students to assume is true of the data, in every version | test used, versions that fail |
    | 10. Practice student: every correct route graded right, every misconception graded wrong, in every version | run after applying; say "to run" in the proposal |
+   | 11. Same work in every version: the same number of data values and the same kind of numbers (negatives, decimals, a whole or decimal mean), so every student is graded on the same task | which versions differ; regroup them or change their numbers (practice student) |
    | Objective fits what every part asks | audit code, fits or flagged |
 
    Then the proposed changes, using these checks:
@@ -187,13 +191,33 @@ solution) and, part by part,
   and the text: unfilled values, negative zero, repeated words, gendered wording
   ("his wife", a "he" or "she" with no named person), number agreement around a
   filled-in word ("the SAT scores is"), wording that fits the method ("mean
-  difference" is paired-data wording), repeated or nearly repeated versions.
+  difference" is paired-data wording), repeated or nearly repeated versions;
+- checks every version asks for the **same work** (author, 2026-10-25): a student
+  given 6 data values does less work than one given 8, so every version of one
+  question must show the same number of data values (ERROR), and negatives,
+  decimals and anything the topic measures (a mean that is a whole number in some
+  versions only) must be the same in every version or explained (WARN). Versions
+  that differ are regrouped into their own question by size, as the 3.2 drafts
+  regrouped live cases 9 to 17 into 6-, 7- and 8-value questions, or their numbers
+  are changed. A topic reports what makes a version more work in `load()`; the
+  one-variable spread topic also checks the data table shows every value the
+  answers are worked out from.
 
 The grading comes from a **topic calculator** that works every answer out from
 the version's raw inputs on its own, so a wrong formula in the question cannot
 confirm itself. Each topic has its own calculator and its own checks (for the
 two-sample interval: the F test for the stated variance assumption, the routes
-for equal and unequal variances). A lesson whose topic has no calculator yet gets
+for equal and unequal variances; for the coefficient of variation of two data
+sets: the keyed set for "larger" or "smaller" spread, and ratio data, no value
+below zero; for the empirical rule: the stated bell shape and whole numbers of
+standard deviations, with the normal-table area as a wrong answer; for Chebyshev's
+Theorem: k greater than 1, a symmetric interval and a question that asks for a minimum,
+with the empirical rule, 1/k² and 1 - 1/k as wrong answers; for grouped data: the
+midpoint route for the mean, variance and standard deviation, with the population
+versions, a class limit for the midpoint and the root of a rounded variance as wrong
+answers). A Set cell is never left
+empty: the practice student reports an empty one as a gap the student sees. The data-shown check reads data tables and data lists (basic
+tables) alike. A lesson whose topic has no calculator yet gets
 one before its questions are called done: add a module under
 `scripts/practice_student/topics/` (the interface is in `topics/__init__.py`)
 and test it by planting mistakes (a wrong key in one version, a tolerance too
@@ -284,10 +308,15 @@ All files are in QB-source.
   of Whole question, Stem, Data, Answers, Solution, Step-By-Step, Hint, Feedback,
   Settings. Quote the old and new wording. Shared questions say which other titles
   use them.
-- **Status** has two values only:
-  - `In progress: first draft, house rules still to apply` (an older draft, not in QB)
-  - `In QB as a copy, waiting for approval and accessibility check` (set when the
-    rebuild is committed; Hala uploads right after).
+- **Changes are a summary, from the live question to the final QB question, with
+  the reason** (author, 2026-10-25): at most one entry per area, describing the net
+  difference between the scrape and the final JSON. Never log what a draft had, an
+  interim fix, or a decision step by step; when the question changes again,
+  REWRITE its entries so they still describe live versus final. A Draft row lists
+  no changes.
+- **Status** has two values only (author, 2026-10-25), never new wording:
+  - `Draft` (not built yet)
+  - `Built` (the rebuild is committed; Hala uploads it right after).
 - **Tracker** (`tools/beg3_findings.json` → `python3 tools/build_tracker.py`): log
   a NEW issue found in a deployed question (fields: found, book, lesson, question,
   where, case, pcid, step, problem, severity, detail, fix, status, source). First

@@ -220,8 +220,9 @@ iteration with this skill's engine: do all routes round to the same answer?
 than the table, so what the student sees looks different although the rounded answer is
 the same. The note says exactly that:
 
-> *"Note: Technology gives more decimal places than the table, but both give the same
-> answer when rounded."*
+> *"Note: Technology may show more decimal places than the table, but both give the same
+> answer when rounded."* ("may show", not "gives": a tool can show the exact value, as
+> Excel shows 8 for a variance of 8; author, 2026-10-25.)
 
 **2. Different rounded answers — a second 100% answer, Tolerance "0".** In at least one
 iteration a route rounds to a different answer. That route's value becomes a second answer

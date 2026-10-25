@@ -741,6 +741,16 @@ MathJax (`tex2mml`), writing each `\variable[NAME][COL]` as `<mn>@Variable.NAME[
 Found on DIS 4e 16.1.12 (2026-10-19, 25 expressions); `validate_format_b.py` now ERRORS
 on it (`check_expression_mathml`).
 
+### "Math input error" in the QB preview
+
+**Cause:** an expression's `mathml` holds LaTeX text, for example `<math>x_i</math>` or
+`<math>{<mtext>@Variable.var[A]</mtext>}</math>`. QB renders the MathML, so every such
+expression shows "Math input error" (BEG 3e 3.2.PCN1, 2026-10-25: the whole solution).
+Always generate the MathML with MathJax `tex2mml`, never by wrapping the LaTeX in
+`<math>`. A Set column that goes into MathML holds plain values (`-8`, `(−9)`, `≈`), never
+LaTeX (`\left({-9}\right)`, `\approx`): QB puts the column's value into the MathML as text.
+`validate_format_b.py` ERRORS on LaTeX inside MathML and WARNS on LaTeX in such a column.
+
 ### Known 400: "Unexpected character ... Metadata.StartingDesmosGraph"
 
 ```json

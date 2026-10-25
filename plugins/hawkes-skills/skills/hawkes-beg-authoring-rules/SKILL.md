@@ -636,6 +636,15 @@ visual — it appears in the tutor Header like a graph.
   and **no** button; a single `<br />` follows `</table>`.
   `validate_format_b.py` requires the button only on a stem table that carries
   `data-clipboard-source`.
+- **A data LIST is a basic table with no headers** (author, 2026-10-25; overrules the
+  data-table form above for this case). When the data is a short list of values (the
+  BEG3 3.2 code-based stems show "Consider the following data:" and one comma list),
+  show it the way QB's own questions do (BEG 3e 2.R.1-2, DIS 3e 4.2.Bonus1): a
+  `<table class="basic" data-clipboard-source="questionStatementTable1">` with one row
+  of `<td>` values, no `<caption>`, no `<th>`, then the right-aligned Copy Data `<div>`
+  in the statement. QB's own copies add `role="presentation"`; leave it off (ARIA
+  warning below). Tutors repeat the table without the button. A data set with
+  variables or several columns stays a data table.
 - **"Copy Data" NEVER appears in a tutor.** It belongs to the question statement /
   shared `questionHeader` only, where it already sits in the header the student
   sees. The tutor Header still repeats the `<table>` (§1) — repeat the table,
@@ -3126,6 +3135,79 @@ clears 10 at n = 121." Not "the sample looks small".
 
 Sibling rule: `hawkes-other-technologies-widget` carries the same table for learn-screen
 examples. If one moves, move both.
+
+#### 8.0a The coefficient of variation needs ratio data (BINDING, author, 2026-10-25)
+
+The coefficient of variation, CV = s / x̄ · 100%, says how large the spread is next to
+the mean. That only means something when zero means "none of it": a ratio variable.
+Prices, salaries, counts, attendance, points scored, weights, lengths and times all
+qualify. On an interval scale the zero is set by convention, so the mean, and with it the
+CV, changes when the units change while the data do not: the same temperatures give one CV
+in °F and another in °C.
+
+**Every data set in a CV question is a ratio variable, in every version.** Never use:
+
+- temperatures in °F or °C (kelvin is ratio, but it is not a context students meet);
+- calendar years or dates (a year built, a birth year);
+- IQ scores or other standardized scores (SAT and ACT scaled scores, z-scores);
+- pH, ratings and Likert-type scales;
+- any data that can be negative: gains and losses, differences, changes, elevations.
+
+The context names the variable, so the stem says what the numbers are ("the prices, in
+dollars, of 14 used cars"), never only "the following sets of sample data". Every value is
+zero or more and every mean is above zero, across the whole iteration table.
+
+**Why this is written down.** The live BEG 3e 3.2 case 23 asked for the CV of two
+unnamed data sets, and its versions included values shaped like test scores and IQ scores
+(70 to 145). Nothing stopped an interval variable from being used, because no rule said
+it could not be. The rebuild gives every data set a named ratio context.
+
+**An existing question that breaks this is flagged, not quietly changed**, as in 8.0:
+name the question, the version and the variable, and wait for the author.
+
+Enforced by `check_cv_ratio_level` in `validate_format_b.py`: a question that mentions
+the coefficient of variation is an ERROR when its question text or its shown data name
+an interval cue (°F, °C, temperature, IQ, SAT, ACT, z-score, pH, rating, Likert, birth
+year, year built), or when a data column it shows holds a negative value. The check reads
+the words in the question, so it cannot tell an unnamed interval variable from a ratio
+one: name the variable in the stem, and the check and the reviewer can both see it.
+
+#### 8.0b The empirical rule and Chebyshev's Theorem have conditions (BINDING, author, 2026-10-25)
+
+The author asked for the conditions to be looked up and written down before the 3.2
+empirical rule and Chebyshev questions were rebuilt. They are the standard ones
+(Saylor Introductory Statistics 2.5; OER Commons WP.2.4); check them against the book's
+3.2 wording before quoting it.
+
+**The empirical rule needs a bell-shaped distribution.** In every version:
+
+- The stem says the data are bell-shaped (or approximately normal). Without it the rule
+  does not apply, so a question that leaves the shape out cannot be answered with it.
+- The values asked about are a WHOLE number of standard deviations from the mean: 1, 2
+  or 3. The rule says nothing about 1.5 standard deviations.
+- The percentages are approximate, so the solution says "approximately".
+- Splitting the outside percentage into two equal tails (2.5% above 2 standard
+  deviations) uses the symmetry of the bell shape; that is why the shape must be stated.
+- The values 3 standard deviations from the mean are possible values of the variable. A
+  hard limit inside that range (a GPA above 4.0, a negative time) cuts the bell shape off.
+  For a quantity that cannot be negative, keep the standard deviation at most one third
+  of the mean (8.0's normal-model rule).
+
+**Chebyshev's Theorem gives a minimum, for any shape.** In every version:
+
+- k is greater than 1 (the bound is 1 - 1/k², which is zero or less for k <= 1).
+- The question asks for a minimum ("at least", "the minimum percentage"), never an exact
+  or approximate percentage; the true share can be larger.
+- It works for ANY distribution, bell-shaped or not. A question may state a bell shape
+  and still ask for Chebyshev's bound; the bound is then weaker than the empirical rule's
+  percentage, but it is still true. Nothing in a Chebyshev question checks or needs a
+  shape (author, 2026-10-25).
+
+Enforced by `check_empirical_chebyshev` in `validate_format_b.py`: an ERROR when a
+question uses the empirical rule and never says the data are bell-shaped (or normal), or
+uses Chebyshev's Theorem and never asks for a minimum; a WARN when an empirical rule
+solution never says "approximately". The whole-number k and the key are checked version
+by version by the practice student's empirical rule calculator.
 
 
 #### Findings from the 4.2 Elite review (2026-10-06)

@@ -17,15 +17,23 @@ formula in the question cannot confirm itself. A topic module provides:
   restrict(Q, text)      optional: a Step-By-Step step that names its method or shows
                          the value it uses accepts only the matching routes
   extra(q, row, spec, unit) optional: quantities only one screen asks for
+  load(q, row, spec)     optional: {what: value} for what makes one version more work
+                         than another ("number of data values", "mean is a whole
+                         number"); every version must give the same values. A name
+                         starting "number of" is an ERROR when versions differ, the rest WARN
 
 A finding is (level, code, [where,] message[, example]); level is ERROR, WARN or NOTE.
 Add a topic here and in TOPICS, then name it in the lesson's spec file.
 """
-from . import one_var_spread, two_sample_t
+from . import one_var_spread, two_sample_t, two_set_cv, empirical_rule, chebyshev, grouped_spread
 
 TOPICS = {
     'two_sample_t_ci': two_sample_t,
     'one_var_spread': one_var_spread,
+    'two_set_cv': two_set_cv,
+    'empirical_rule': empirical_rule,
+    'chebyshev': chebyshev,
+    'grouped_spread': grouped_spread,
 }
 
 

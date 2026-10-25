@@ -13,6 +13,8 @@ each part, Step-By-Step, hints, feedback, solution) and
     choices, missing feedback.
   * ENDINGS: the solution ends on the answer the key accepts; the last Step-By-Step
     step lands on the same answer as the part.
+  * SAME WORK: every version asks for the same amount of work (the same number of data
+    values, the same kind of numbers), so every student is graded on the same task.
 
 Usage:
   practice_student.py QUESTION.json [...] [--spec SPECS.json] [--json OUT.json] [--quiet]
@@ -31,7 +33,7 @@ from collections import Counter
 from decimal import Decimal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from qrender import Question, settings, accepts, boxes, round_half_up, asked_places, key_places  # noqa: E402
+from qrender import Question, settings, accepts, boxes, round_half_up, asked_places, key_places, DATA_TABLE, given_fields, shown_data  # noqa: E402
 import topics  # noqa: E402
 
 LEVELS = ('ERROR', 'WARN', 'NOTE')
@@ -256,6 +258,57 @@ def check_versions(q, rep):
                 f'({len(groups)} different scenarios in {len(rows)} versions): {shown}.')
 
 
+# --- the same work in every version ------------------------------------------------------
+# Every version of one question must ask for the same amount of work and the same kind of
+# thinking, so every student who gets the question is graded on the same task (author,
+# 2026-10-25). A student given 6 data values does less work than one given 8. Versions
+# that differ are regrouped into their own question, or their numbers are changed.
+#   ERROR  a different number of data values shown (more steps)
+#   WARN   negatives or decimals given in some versions only; anything the topic's load()
+#          reports differently across versions (for example, a mean that is a whole number
+#          in some versions and has decimals in others)
+
+def number_shape(q, row):
+    nums = []
+    for f in given_fields(q):
+        nums += numbers_in(q.render(f, row))
+    places = max((max(0, -n.as_tuple().exponent) for n in nums), default=0)
+    return {'negative numbers': any(n < 0 for n in nums), 'decimal places in the numbers given': places}
+
+
+def report_spread(rep, level, code, what, values, explain):
+    groups = {}
+    for i, v in enumerate(values):
+        groups.setdefault(v, []).append(i)
+    if len(groups) < 2:
+        return
+    def say(v):
+        return {True: 'yes', False: 'no'}.get(v, str(v)) if isinstance(v, bool) else str(v)
+    shown = '; '.join(f'{say(v)} in {vlist(vs)}' for v, vs in sorted(groups.items(), key=lambda g: -len(g[1])))
+    rep.add(level, code, 'versions', f'not every version asks for the same work. {what}: {shown}. {explain}')
+
+
+def check_load(q, rep, topic, spec):
+    rows = range(q.nver)
+    has_load = topic is not None and hasattr(topic, 'load')
+    if not has_load and any(DATA_TABLE.search(f) for f in given_fields(q)):
+        report_spread(rep, 'ERROR', 'load-data-size', 'Number of data values shown', [len(shown_data(q, r)) for r in rows],
+                      'A version with more values takes more steps; regroup the versions by size.')
+    # negatives and decimals change the work only where the student calculates; in an all-choice question
+    # (true or false, which statement) the number is part of what is judged, not arithmetic
+    calculates = any(u.get('answerType') == 'freeResponse' for _, u, _ in q.parts())
+    shapes = [number_shape(q, r) for r in rows] if calculates else []
+    for k in shapes[0] if shapes else []:
+        report_spread(rep, 'WARN', 'load-numbers', k.capitalize(), [s[k] for s in shapes],
+                      'Check that every version asks for the same kind of work; change the numbers or regroup if not.')
+    if has_load:
+        loads = [topic.load(q, r, spec) for r in rows]
+        for k in loads[0] if loads else []:
+            lv = 'ERROR' if k.startswith('number of') else 'WARN'
+            report_spread(rep, lv, 'load-topic', k[0].upper() + k[1:], [l[k] for l in loads],
+                          'Check that every version asks for the same kind of work; change the numbers or regroup if not.')
+
+
 def check_choices(q, rep):
     for lab, unit, sbs in q.parts():
         if unit.get('answerType') != 'multipleChoice':
@@ -403,8 +456,12 @@ def check_grading(q, rep, topic, spec):
             rep.add('NOTE', 'unchecked', lab,
                     f'the calculator has no quantity that matches this key ({texts[1] or texts[0][-60:]}); its grading was not checked.')
             continue
-        name, hits = match.most_common(1)[0]
         Q0 = allq(0)
+        # several quantities can share the key's value (the population variance is also "the sample
+        # variance divided by n"): prefer the one the screen asks for, then a correct route
+        top = max(match.values())
+        name = sorted([k for k, v in match.items() if v == top],
+                      key=lambda k: (Q0[k]['family'] != fam_text, Q0[k]['kind'] != 'right'))[0]
         fam = Q0[name]['family']
         rep.coverage.append((lab, True, Q0[name]['label']))
         if Q0[name]['kind'] == 'wrong':
@@ -424,7 +481,13 @@ def check_grading(q, rep, topic, spec):
             key = primary(unit)
             kv = [q.value(b, row) for b in boxes(key)] if key else []
             if places is None:
+                # the question says nothing about rounding: the student types the value as worked out, and Learn
+                # rounds it to the step's DecimalAccuracy; so round to that, never to fewer places
+                # than it (a key of 95 at one decimal place still accepts 99.7 as the 99.7 answer)
                 places = key_places(kv)
+                md_da = str((unit.get('metadata') or {}).get('DecimalAccuracy') or '')
+                if md_da.isdigit() and not re.search(r'\bround', text, re.I):
+                    places = max(places, int(md_da))
             for qn, item in Q.items():
                 if item['family'] != fam:
                     continue
@@ -469,6 +532,7 @@ def run(path, specs):
     topic = topics.get(spec.get('topic')) if spec else None
     check_text(q, rep)
     check_versions(q, rep)
+    check_load(q, rep, topic, spec)
     check_choices(q, rep)
     check_endings(q, rep)
     check_grading(q, rep, topic, spec)

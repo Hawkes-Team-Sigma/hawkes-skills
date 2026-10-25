@@ -1,5 +1,47 @@
 [
  {
+  "id": "cv-ratio-data",
+  "statement": "The coefficient of variation needs ratio data: every data set in a question that computes a CV is a named ratio variable (prices, counts, weights, times) in every version; never temperatures in degrees F or C, calendar years, IQ or other standardized scores, z-scores, pH, ratings, or data with a negative value",
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "1"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "empirical-rule-conditions",
+  "statement": "The empirical rule needs a bell-shaped distribution: the stem says so in every version, the values asked about are 1, 2 or 3 standard deviations from the mean, the solution says 'approximately', and the values 3 standard deviations out are possible values of the variable",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "1"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "chebyshev-minimum",
+  "statement": "Chebyshev's Theorem gives a minimum for any shape: k is greater than 1 and the question asks for a minimum ('at least'), never an exact or approximate percentage",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "1"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "expression-mathml-required",
   "statement": "Every expression carries its MathML; an empty mathml fails the save with 400 'Expression MathML is required' (one per empty expression, numbered by array position)",
   "enforced": "ERROR",
@@ -815,7 +857,7 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 7,
+  "error_checks": 8,
   "warn_checks": 6,
   "note_checks": 0,
   "reviewer_items": [
@@ -1048,12 +1090,13 @@
   "id": "html-in-expression",
   "statement": "NEVER HTML inside an expression's value or mathml. The aria-hidden/sr-only twin is a PROSE pattern; in LaTeX the angle brackets and quotes break the parse ('Math input error') and the sr-only half prints on top of the visible text. 6 expressions on 3.3.TB6/TB8/TB5,7,9 — every Excel cell range in the chapter",
   "enforced": "ERROR",
-  "error_checks": 1,
+  "error_checks": 2,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
-   "hawkes-beg-authoring-rules/SKILL.md"
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-authoring/SKILL.md"
   ]
  },
  {
@@ -1288,7 +1331,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 6,
-  "warn_checks": 13,
+  "warn_checks": 14,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
