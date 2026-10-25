@@ -6,7 +6,8 @@ description: >
   question fixed and updated. Use whenever someone says "rebuild lesson 1.2",
   "rebuild case 7", "fix the logged issues in 9.2", "modernize these questions",
   "start from the scrape", "check the three books", "log it on Question Changes",
-  "update the tracker", or "make the bulk upload for this lesson". It is the
+  "update the tracker", "run the practice student", "check every version is graded
+  right", or "make the bulk upload for this lesson". It is the
   step-by-step driver for the rebuild; it composes hawkes-qb-authoring,
   hawkes-beg-authoring-rules, hawkes-qb-objectives, hawkes-qb-method-blocks,
   hawkes-qb-tech-answers and hawkes-qb-bulk-upload, and keeps the tracker and the
@@ -85,6 +86,7 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    | 7. House rules (validator: 0 errors) | run after applying; say "to run" in the proposal |
    | 8. Detailed solution following the book's method | |
    | 9. Every condition the stem tells students to assume is true of the data, in every version | test used, versions that fail |
+   | 10. Practice student: every correct route graded right, every misconception graded wrong, in every version | run after applying; say "to run" in the proposal |
    | Objective fits what every part asks | audit code, fits or flagged |
 
    Then the proposed changes, using these checks:
@@ -126,10 +128,67 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
      (`scripts/validate_format_b.py <file>`). The target is **0 errors**. The known
      accepted warnings are the tutor-shape ones caused by Elite's div rule and the
      plain `<br /><br />` paragraph break before "You may want to check ...".
+   - Run the practice student (below). The target is **0 errors**; every
+     warning is fixed or explained to Hala.
    - Regenerate the iteration table:
      `python3 tools/json_to_iteration.py "<writer json>" "<iterations xlsx>" --force`.
    - Log the change (below), rebuild the page, commit and push.
 4. **Report** in two or three lines: what changed, validator result, what is next.
+
+## The practice student (author, 2026-10-25)
+
+The validator checks format and house rules; it does not take the question. The
+practice student does: for every version it reads every screen with that
+version's words and numbers (stem, parts, Step-By-Step, hints, feedback,
+solution) and, part by part,
+
+- enters each **correct** answer the way each legitimate route produces it (the
+  book's table method, TI-84 and the other tools, Excel's own rounding of the
+  degrees of freedom, ...). Each one must be graded correct: fair grading comes
+  first;
+- enters each **known wrong** answer (a real misconception: z in place of t, the
+  pooled formula where unequal variances are asked, means subtracted in reverse,
+  ...). Each one must be graded wrong, ideally with its own feedback;
+- checks the solution and the last Step-By-Step step land on an accepted answer,
+  and the text: unfilled values, negative zero, repeated words, gendered wording
+  ("his wife", a "he" or "she" with no named person), number agreement around a
+  filled-in word ("the SAT scores is"), wording that fits the method ("mean
+  difference" is paired-data wording), repeated or nearly repeated versions.
+
+The grading comes from a **topic calculator** that works every answer out from
+the version's raw inputs on its own, so a wrong formula in the question cannot
+confirm itself. Each topic has its own calculator and its own checks (for the
+two-sample interval: the F test for the stated variance assumption, the routes
+for equal and unequal variances). A lesson whose topic has no calculator yet gets
+one before its questions are called done: add a module under
+`scripts/practice_student/topics/` (the interface is in `topics/__init__.py`)
+and test it by planting mistakes (a wrong key in one version, a tolerance too
+wide, a missing technology answer, a flipped assumption) and confirming each is
+caught.
+
+Run it from QB-source, naming each question's topic and input columns in
+`tools/practice_student_specs.json`:
+
+```
+python3 <skill>/scripts/practice_student/practice_student.py \
+    "BEG3/json writer/Chapter 9/Section 9.2/"*_writer.json \
+    --spec tools/practice_student_specs.json
+```
+
+The report says, per question, how many answer screens the calculator checked;
+any screen it did not check is listed and needs a person's check. Install
+`english-words` (pip) for the name check; without it the check is rougher.
+
+The grading model (both values read at the step's decimal accuracy, half up, then
+compared within the tolerance) is the house model; confirm it against the real
+QB grader on a few questions when a new kind of answer is added.
+
+**Then a separate read-through.** A computer cannot judge wording, the book's
+voice or whether a scenario makes sense. Before a lesson is called done, a
+reviewer who did not build the questions (a fresh agent given only the files and
+this list) reads every version's text: wording and grammar, inclusive language,
+wording that fits the method, assumptions the data support, repeated versions,
+and the book's voice. Its findings are checked before anything is changed.
 
 ## Technology answers and tech blocks (author, 2026-10-24)
 

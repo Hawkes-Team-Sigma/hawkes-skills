@@ -1,0 +1,512 @@
+#!/usr/bin/env python3
+"""Practice student: take every version of a Format B question, part by part, and check it.
+
+For every version it reads every screen with that version's words and numbers (stem,
+each part, Step-By-Step, hints, feedback, solution) and
+
+  * GRADING (topic calculator): enters each correct answer the way each legitimate route
+    produces it (table, TI-84, Excel, ...) and each known wrong answer (a real
+    misconception). Every correct one must be graded correct; every wrong one must be
+    graded wrong, ideally with its own feedback.
+  * TEXT: unfilled values, negative zero, repeated words, gendered wording, number
+    agreement around filled-in words, repeated or nearly repeated versions, duplicate
+    choices, missing feedback.
+  * ENDINGS: the solution ends on the answer the key accepts; the last Step-By-Step
+    step lands on the same answer as the part.
+
+Usage:
+  practice_student.py QUESTION.json [...] [--spec SPECS.json] [--json OUT.json] [--quiet]
+
+A topic calculator runs when the spec file names the question's topic and where its
+inputs are (see topics/). Without one, only the text and ending checks run, and the
+report says the grading was not checked.
+"""
+import argparse
+import difflib
+import json
+import os
+import re
+import sys
+from collections import Counter
+from decimal import Decimal
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qrender import Question, settings, accepts, boxes, round_half_up, asked_places, key_places  # noqa: E402
+import topics  # noqa: E402
+
+LEVELS = ('ERROR', 'WARN', 'NOTE')
+
+
+class Report:
+    def __init__(self, q):
+        self.q = q
+        self.items = []          # (level, code, where, message, versions)
+        self._agg = {}
+        self.coverage = []       # (unit label, checked by calculator?, quantity)
+
+    def add(self, level, code, where, msg, version=None, example=None):
+        """Same finding in many versions is reported once, with the versions listed and
+        the first version's numbers as the example."""
+        key = (level, code, where, msg)
+        if key in self._agg:
+            if version is not None:
+                self._agg[key][4].append(version)
+            return
+        if example:
+            msg_shown = f'{msg} For example, version {version + 1 if version is not None else ""}: {example}.'
+        else:
+            msg_shown = msg
+        item = [level, code, where, msg_shown, [] if version is None else [version]]
+        self._agg[key] = item
+        self.items.append(item)
+
+    def counts(self):
+        c = Counter(i[0] for i in self.items)
+        return {lv: c.get(lv, 0) for lv in LEVELS}
+
+
+def vlist(vs):
+    vs = sorted(set(v + 1 for v in vs))
+    if not vs:
+        return ''
+    if len(vs) > 8:
+        return f'versions {", ".join(map(str, vs[:8]))}, ... ({len(vs)} in all)'
+    return ('version ' if len(vs) == 1 else 'versions ') + ', '.join(map(str, vs))
+
+
+# --- generic text checks -------------------------------------------------------------
+
+SPOUSE = re.compile(r"\b(wife|wife's|husband|husband's|boyfriend|girlfriend|fianc[eé]e?)\b", re.I)
+PRONOUN = re.compile(r'\b(he|she|him|her|his|hers|himself|herself)\b', re.I)
+DOUBLED = re.compile(r'\b(\w+)\s+\1\b', re.I)
+NEGZERO = re.compile(r'(?<![\w.])[-−]\s?0(?:\.0+)?(?![\d.]*[1-9])(?!\d)')
+NUMWORD = re.compile(r'(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|'
+                     r'thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|'
+                     r'sixty|seventy|eighty|ninety|hundred|thousand|[a-z]+-(one|two|three|four|five|six|seven|eight|nine))')
+SINGULAR_VERB = re.compile(r'\s+(is|was|has|does)\b')
+
+
+def looks_plural(phrase):
+    w = re.sub(r'<[^>]+>', '', phrase).strip().split()
+    if not w:
+        return False
+    last = w[-1].lower().strip('.,;:')
+    if len(last) < 4 or not last.endswith('s'):
+        return False
+    return not last.endswith(('ss', 'us', 'is', 'ics', "'s", '’s', 'ous', 'ys'))
+
+
+NOT_NAMES = {'The', 'A', 'An', 'In', 'On', 'At', 'If', 'For', 'To', 'Since', 'Then', 'Use', 'Let', 'Population',
+             'Sample', 'Remember', 'Note', 'Therefore', 'We', 'You', 'It', 'This', 'That', 'Find', 'Construct',
+             'Round', 'Assume', 'Using', 'Given', 'Determine', 'Calculate', 'Interpret', 'After', 'When', 'Group',
+             'SAT', 'Excel', 'Step', 'Part', 'Enter', 'First', 'Next', 'Read', 'Table', 'Internet'}
+
+
+try:                                   # pip install english-words
+    from english_words import get_english_words_set
+    _WORDS = get_english_words_set(['web2', 'gcide'], lower=False)
+except Exception:                      # without it, fall back to "capitalized mid-sentence"
+    _WORDS = None
+
+
+IRREGULAR = {'feet', 'men', 'women', 'children', 'people', 'teeth', 'mice', 'geese', 'data'}
+
+
+def is_name(word, prev):
+    if prev in ('Mr', 'Mrs', 'Ms', 'Dr'):
+        return True
+    if word in NOT_NAMES or word.isupper() or not word[0].isupper():
+        return False
+    if _WORDS is not None:
+        w = word.lower()
+        if w in IRREGULAR:
+            return False
+        roots = [w] + [w[:-len(e)] for e in ('s', 'es', 'ed', 'd', 'ing', 'ly') if w.endswith(e)]
+        roots += [r + 'e' for r in roots[1:]]
+        return not any(r in _WORDS for r in roots)
+    return bool(prev) and prev[0].islower()
+
+
+def named_before(text, pos, q):
+    """Is a person named in the text before this pronoun, or anywhere in the stem?"""
+    stem = q.render((q.d.get('questionHeader') or '') + ' ' + (q.d.get('questionStatement') or ''), 0)
+    for src in (text[:pos], stem):
+        words = [re.sub(r"['\u2019]s$", '', w) for w in re.findall(r"[A-Za-z][A-Za-z'\u2019]*", src)]
+        for i, w in enumerate(words):
+            if is_name(w, words[i - 1] if i else ''):
+                return True
+    return False
+
+
+def text_fields(q, unit, is_sbs):
+    """(label, raw html) of every student-facing field of one gradable unit."""
+    out = [('question', unit.get('questionStatement') or unit.get('instruction') or unit.get('text'))]
+    for k in ('hint', 'solution', 'explainError'):
+        if unit.get(k):
+            out.append((k, unit[k]))
+    if not is_sbs and unit.get('stepByStepHeader'):
+        out.append(('Step-By-Step header', unit['stepByStepHeader']))
+    for i, a in enumerate(unit.get('answers') or []):
+        for k in ('text', 'prefix', 'suffix'):
+            if a.get(k):
+                out.append((f'answer {i + 1} {k}', a[k]))
+        for b in a.get('textBoxes') or []:
+            for k in ('prefix', 'suffix'):
+                if b.get(k):
+                    out.append((f'answer {i + 1} box {k}', b[k]))
+        if a.get('explainError'):
+            out.append((f'answer {i + 1} feedback', a['explainError']))
+    return [(k, v) for k, v in out if v]
+
+
+def check_text(q, rep):
+    top = [('stem', q.d.get('questionStatement')), ('header', q.d.get('questionHeader')),
+           ('scenario', q.d.get('scenario'))]
+    fields = [(w, None, False, k, v) for w, v in [(t[0], t[1]) for t in top] for k in [''] if v]
+    for lab, unit, sbs in q.parts():
+        for k, v in text_fields(q, unit, sbs):
+            fields.append((lab, unit, sbs, k, v))
+    seen_pron = set()
+    for where, unit, sbs, k, raw in fields:
+        place = f'{where} {k}'.strip()
+        # number agreement around a filled-in word: "@X is" where X is plural
+        for m in re.finditer(r'(@Variable\.\w+\[[A-Z]+\]|@Expression\[\d+\])((?:\s*</?\w+[^>]*>)*)' + SINGULAR_VERB.pattern, raw):
+            for row in range(q.nver):
+                filled = q.render(m.group(1), row)
+                if looks_plural(filled):
+                    rep.add('WARN', 'agreement', place,
+                            f'"{filled} {m.group(3)}": a plural word is followed by "{m.group(3)}".', row)
+        for row in range(q.nver):
+            miss = []
+            t = q.render(raw, row, miss)
+            for mm in miss:
+                rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
+            if NEGZERO.search(t):
+                rep.add('ERROR', 'negative-zero', place, 'shows a negative zero.', row)
+            for m in DOUBLED.finditer(re.sub(r'[\d.,]+', '#', t)):
+                if m.group(1) not in ('#', 'that', 'had'):
+                    rep.add('WARN', 'doubled-word', place, f'repeats the word "{m.group(1)}".', row)
+            s = SPOUSE.search(t)
+            if s:
+                rep.add('WARN', 'inclusive', place, f'uses "{s.group(1)}"; use a neutral relationship.', row)
+            if row == 0:
+                for p in PRONOUN.finditer(t):
+                    key = (where, p.group(1).lower())
+                    if key in seen_pron:
+                        continue
+                    seen_pron.add(key)
+                    if named_before(t, p.start(), q):
+                        rep.add('NOTE', 'pronoun', place,
+                                f'uses "{p.group(1)}" for a named person; check it is not a generic he or she.')
+                    else:
+                        rep.add('WARN', 'pronoun', place,
+                                f'uses "{p.group(1)}" with no named person before it; make it neutral.')
+
+
+def check_versions(q, rep):
+    rows = next(iter(q.sets.values()), [])
+    first = Counter(json.dumps(r, ensure_ascii=False) for r in rows)
+    for r, n in first.items():
+        if n > 1:
+            idx = [i for i, x in enumerate(rows) if json.dumps(x, ensure_ascii=False) == r]
+            rep.add('ERROR', 'repeat-version', 'versions', f'versions {", ".join(str(i + 1) for i in idx)} are identical.')
+    # nearly the same version: every number the same, and the words differ by one or two
+    pairs = []
+
+    def isnum(c):
+        return re.fullmatch(r'\s*[-\u2212]?[\d.,{}]+\s*%?\s*', str(c)) is not None
+    for i in range(len(rows)):
+        for j in range(i + 1, len(rows)):
+            a, b = rows[i], rows[j]
+            if a == b or len(a) != len(b):
+                continue
+            if any(x != y for x, y in zip(a, b) if isnum(x) or isnum(y)):
+                continue
+            changed, only_numbers = 0, True
+            for x, y in zip(a, b):
+                if x != y:
+                    wx, wy = re.sub(r'<[^>]+>', ' ', str(x)).split(), re.sub(r'<[^>]+>', ' ', str(y)).split()
+                    sm = difflib.SequenceMatcher(a=wx, b=wy, autojunk=False)
+                    for op, i1, i2, j1, j2 in sm.get_opcodes():
+                        if op == 'equal':
+                            continue
+                        changed += max(i2 - i1, j2 - j1)
+                        if not all(NUMWORD.fullmatch(w.lower().strip('.,;:')) for w in wx[i1:i2] + wy[j1:j2]):
+                            only_numbers = False
+            # the same scenario with only a count changed ("ten weeks" vs "five weeks")
+            if changed <= 2 and only_numbers:
+                pairs.append((i, j))
+    # one stray pair in a question of distinct scenarios is a repeat; many pairs are the design
+    if pairs and len(pairs) <= max(1, len(rows) // 10):
+        for i, j in pairs:
+            rep.add('WARN', 'near-repeat', 'versions',
+                    f'versions {i + 1} and {j + 1} are the same scenario with only a number changed; '
+                    'a student can see the same question twice.')
+    elif pairs:
+        rep.add('NOTE', 'number-only-versions', 'versions',
+                f'{len(pairs)} pairs of versions are the same scenario with only numbers changed; '
+                'fine when the numbers matter to the answer.')
+
+
+def check_choices(q, rep):
+    for lab, unit, sbs in q.parts():
+        if unit.get('answerType') != 'multipleChoice':
+            continue
+        ans = unit.get('answers') or []
+        if not any((a.get('credit') or 0) >= 100 for a in ans):
+            rep.add('ERROR', 'no-key', lab, 'no choice gets full credit.')
+        for row in range(q.nver):
+            texts = [re.sub(r'\s+', ' ', q.render(a.get('text') or '', row)).strip().lower() for a in ans]
+            c = Counter(texts)
+            for t, n in c.items():
+                if n > 1 and t:
+                    rep.add('ERROR', 'duplicate-choice', lab, f'two choices read the same: "{t[:70]}".', row)
+        if not sbs:
+            for i, a in enumerate(ans):
+                if (a.get('credit') or 0) == 0 and not (a.get('explainError') or '').strip() and not (unit.get('explainError') or '').strip():
+                    rep.add('WARN', 'no-feedback', lab, f'wrong choice {i + 1} has no feedback.')
+
+
+# --- endings ---------------------------------------------------------------------------
+
+NUM = re.compile(r'(?<![\w.])[-−]?\d[\d,]*(?:\.\d+)?')
+
+
+def numbers_in(text):
+    out = []
+    for m in NUM.finditer(text.replace('{,}', ',')):
+        try:
+            out.append(Decimal(m.group(0).replace(',', '').replace('−', '-')))
+        except Exception:
+            pass
+    return out
+
+
+def primary(unit):
+    ans = [a for a in unit.get('answers') or [] if (a.get('credit') or 0) >= 100]
+    for a in ans:
+        if a.get('isCorrect'):
+            return a
+    return ans[0] if ans else None
+
+
+def check_endings(q, rep):
+    for st in q.steps:
+        lab = f'Part {st.get("step", q.steps.index(st) + 1)}'
+        key = primary(st)
+        if key is None:
+            continue
+        sb = st.get('stepByStep') or []
+        if isinstance(sb, dict):
+            sb = sb.get('Steps') or []
+        for row in range(q.nver):
+            sol = q.render(st.get('solution'), row)
+            tail = sol[-600:]
+            if st.get('answerType') == 'freeResponse':
+                vals = [q.value(b, row) for b in boxes(key)]
+                got = numbers_in(tail)
+                for v in vals:
+                    if v is not None and not any(abs(g - v) == 0 for g in got) and not any(abs(abs(g) - abs(v)) == 0 for g in got):
+                        rep.add('WARN', 'solution-end', lab, 'the solution does not end on the keyed answer.', row, f'keyed {v}')
+                if sb:
+                    last = sb[-1]
+                    lk = primary(last)
+                    if last.get('answerType') == 'freeResponse' and lk is not None:
+                        lv = [q.value(b, row) for b in boxes(lk)]
+                        answers = st.get('answers') or []
+                        ans_vals = [(a, [q.value(b, row) for b in boxes(a)]) for a in answers]
+                        hit = grade(st, ans_vals, lv, [settings(st, a) for a in answers])
+                        if len(lv) == len(vals) and None not in lv and \
+                                max([(answers[i].get('credit') or 0) for i in hit], default=0) < 100:
+                            rep.add('ERROR', 'sbs-end', lab,
+                                    'the last Step-By-Step step lands on an answer the part grades wrong.', row,
+                                    f'Step-By-Step gives {", ".join(map(str, lv))}, the part is keyed {", ".join(map(str, vals))}')
+            else:
+                kt = re.sub(r'\s+', ' ', q.render(key.get('text') or '', row)).strip()
+                if kt and re.sub(r'\W', '', kt[:60].lower()) not in re.sub(r'\W', '', tail.lower()):
+                    rep.add('WARN', 'solution-end', lab, 'the solution does not end on the keyed choice.', row)
+
+
+# --- grading -----------------------------------------------------------------------------
+
+def unit_text(q, unit, row):
+    t = q.render(unit.get('questionStatement') or unit.get('instruction') or unit.get('text') or '', row)
+    pre = ' '.join(q.render((a.get('prefix') or '') + ' ' + ' '.join((b.get('prefix') or '') for b in a.get('textBoxes') or []), row)
+                   for a in (unit.get('answers') or [])[:1])
+    return t, pre
+
+
+def grade(unit, ans_vals, student, da_tol):
+    """Credits the student would get, and which answers accepted it."""
+    hits = []
+    for i, (a, vals) in enumerate(ans_vals):
+        if vals is None or any(v is None for v in vals) or len(vals) != len(student):
+            continue
+        da, tol = da_tol[i]
+        if all(accepts(s, v, da, tol) for s, v in zip(student, vals)):
+            hits.append(i)
+    return hits
+
+
+def check_grading(q, rep, topic, spec):
+    for lab, unit, sbs in q.parts():
+        if unit.get('answerType') != 'freeResponse':
+            judged = False
+            if topic is not None:
+                for row in range(q.nver):
+                    res = topic.check_choice(q, row, unit, spec, lab)
+                    if res is None:
+                        continue
+                    judged = True
+                    for lv, code, msg, *ex in res:
+                        rep.add(lv, code, lab, msg, row, ex[0] if ex else None)
+            rep.coverage.append((lab, judged, 'multiple choice'))
+            continue
+        answers = unit.get('answers') or []
+        da_tol = [settings(unit, a) for a in answers]
+        if topic is None:
+            rep.coverage.append((lab, False, ''))
+            continue
+        # which quantity does this unit ask for? text first, then the keyed values
+        texts = unit_text(q, unit, 0)
+        fam_text = topic.family_of_text(*texts)
+        nbox = len(boxes(answers[0])) if answers else 1
+        match = Counter()
+        def allq(row):
+            Q = dict(topic.quantities(q, row, spec))
+            if hasattr(topic, 'extra'):
+                Q.update(topic.extra(q, row, spec, unit))
+            return Q
+        for row in range(q.nver):
+            Q = allq(row)
+            key = primary(unit)
+            kv = [q.value(b, row) for b in boxes(key)] if key else None
+            if not kv or any(v is None for v in kv):
+                continue
+            p = key_places(kv)
+            for name, item in Q.items():
+                val = item['value'] if isinstance(item['value'], tuple) else (item['value'],)
+                if len(val) != len(kv):
+                    continue
+                if all(round_half_up(v, p) == k for v, k in zip(val, kv)):
+                    match[name] += 1
+        if not match:
+            rep.coverage.append((lab, False, fam_text or ''))
+            rep.add('NOTE', 'unchecked', lab,
+                    f'the calculator has no quantity that matches this key ({texts[1] or texts[0][-60:]}); its grading was not checked.')
+            continue
+        name, hits = match.most_common(1)[0]
+        Q0 = allq(0)
+        fam = Q0[name]['family']
+        rep.coverage.append((lab, True, Q0[name]['label']))
+        if Q0[name]['kind'] == 'wrong':
+            rep.add('ERROR', 'key-is-misconception', lab,
+                    f'the key matches a wrong answer: {Q0[name]["label"]}.')
+        if fam_text and fam_text != fam:
+            rep.add('ERROR', 'asks-other-quantity', lab,
+                    f'the part asks for the {topic.FAMILY[fam_text]}, but its key is the {topic.FAMILY[fam]}.')
+        # now take the part, version by version, the way a student would
+        for row in range(q.nver):
+            text = ' '.join(unit_text(q, unit, row))
+            Q = allq(row)
+            if hasattr(topic, 'restrict'):
+                Q = topic.restrict(Q, text)
+            places = asked_places(text)
+            ans_vals = [(a, [q.value(b, row) for b in boxes(a)]) for a in answers]
+            key = primary(unit)
+            kv = [q.value(b, row) for b in boxes(key)] if key else []
+            if places is None:
+                places = key_places(kv)
+            for qn, item in Q.items():
+                if item['family'] != fam:
+                    continue
+                val = item['value'] if isinstance(item['value'], tuple) else (item['value'],)
+                if len(val) != nbox:
+                    continue
+                student = [v if places == 'exact' else round_half_up(v, places) for v in val]
+                hit = grade(unit, ans_vals, student, da_tol)
+                credit = max([(answers[i].get('credit') or 0) for i in hit], default=0)
+                shown = ', '.join(map(str, student))
+                if item['kind'] == 'other':
+                    continue
+                if item['kind'] == 'right':
+                    if credit < 100:
+                        rep.add('ERROR', 'right-graded-wrong', lab,
+                                f'{item["label"]} is graded wrong.', row, shown)
+                else:
+                    # a wrong answer that equals ANY legitimate route at this precision cannot be told apart
+                    legit = [n for n, it in Q.items() if it['kind'] in ('right', 'other') and it['family'] == fam]
+                    same_as_right = any(
+                        [round_half_up(v, places) if places != 'exact' else v
+                         for v in (Q[n]['value'] if isinstance(Q[n]['value'], tuple) else (Q[n]['value'],))] == student
+                        for n in legit)
+                    if credit > 0 and not same_as_right:
+                        rep.add('ERROR', 'wrong-graded-right', lab,
+                                f'{item["label"]} gets credit.', row, f'{shown} gets {credit}%')
+                    elif credit == 0 and not hit and not sbs and item.get('feedback_expected'):
+                        rep.add('NOTE', 'general-feedback', lab,
+                                f'{item["label"]} gets only the general feedback.', row)
+    if topic is not None:
+        for row in range(q.nver):
+            for lv, code, where, msg, *ex in topic.check_version(q, row, spec):
+                rep.add(lv, code, where, msg, row, ex[0] if ex else None)
+
+
+# --- driver --------------------------------------------------------------------------------
+
+def run(path, specs):
+    q = Question(path)
+    rep = Report(q)
+    spec = specs.get(os.path.basename(path)) or specs.get(q.name)
+    topic = topics.get(spec.get('topic')) if spec else None
+    check_text(q, rep)
+    check_versions(q, rep)
+    check_choices(q, rep)
+    check_endings(q, rep)
+    check_grading(q, rep, topic, spec)
+    if topic is None:
+        rep.add('NOTE', 'no-calculator', 'grading',
+                'no topic calculator for this question, so correct and wrong answers were not tried.')
+    return rep
+
+
+def print_report(rep, quiet=False):
+    c = rep.counts()
+    checked = sum(1 for _, ok, _ in rep.coverage if ok)
+    print(f'== {rep.q.name}: {c["ERROR"]} errors, {c["WARN"]} warnings, {c["NOTE"]} notes; '
+          f'{rep.q.nver} versions; calculator checked {checked} of {len(rep.coverage)} answer screens')
+    unchecked = [lab for lab, ok, _ in rep.coverage if not ok]
+    if unchecked and not quiet:
+        print('   not checked by the calculator: ' + ', '.join(unchecked))
+    for lv in LEVELS:
+        if quiet and lv == 'NOTE':
+            continue
+        for level, code, where, msg, vs in rep.items:
+            if level == lv:
+                print(f'  {level:5} {where}: {msg} {("(" + vlist(vs) + ")") if vs else ""}')
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('paths', nargs='+')
+    ap.add_argument('--spec', default=None)
+    ap.add_argument('--json', default=None)
+    ap.add_argument('--quiet', action='store_true')
+    a = ap.parse_args(argv)
+    specs = json.load(open(a.spec, encoding='utf-8')) if a.spec else {}
+    out, bad = [], 0
+    for p in a.paths:
+        rep = run(p, specs)
+        print_report(rep, a.quiet)
+        bad += rep.counts()['ERROR']
+        out.append({'name': rep.q.name, 'file': p, 'versions': rep.q.nver,
+                    'coverage': rep.coverage,
+                    'findings': [{'level': l, 'code': c, 'where': w, 'message': m,
+                                  'versions': [v + 1 for v in sorted(set(vs))]} for l, c, w, m, vs in rep.items]})
+    if a.json:
+        json.dump(out, open(a.json, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,32 @@
+"""Topic calculators for the practice student.
+
+Each topic works the answers out from a version's raw inputs, on its own, so a wrong
+formula in the question cannot confirm itself. A topic module provides:
+
+  FAMILY                 {family: plain name}, e.g. {'me': 'margin of error'}
+  family_of_text(question, prefix) -> family or None
+                         what a free-response screen asks for, read from its words
+  quantities(q, row, spec) -> {name: {'family', 'kind', 'value', 'label', 'tags',
+                                      'feedback_expected'}}
+                         kind 'right' = a legitimate route (table, each technology);
+                         kind 'wrong' = a real misconception. value is a Decimal, or
+                         a tuple of Decimals for a screen with several boxes.
+  check_choice(q, row, unit, spec, label) -> list of findings, or None when the
+                         topic does not judge that multiple-choice screen
+  check_version(q, row, spec) -> list of findings: data, conditions, wording
+  restrict(Q, text)      optional: a Step-By-Step step that names its method or shows
+                         the value it uses accepts only the matching routes
+  extra(q, row, spec, unit) optional: quantities only one screen asks for
+
+A finding is (level, code, [where,] message[, example]); level is ERROR, WARN or NOTE.
+Add a topic here and in TOPICS, then name it in the lesson's spec file.
+"""
+from . import two_sample_t
+
+TOPICS = {
+    'two_sample_t_ci': two_sample_t,
+}
+
+
+def get(name):
+    return TOPICS.get(name) if name else None
