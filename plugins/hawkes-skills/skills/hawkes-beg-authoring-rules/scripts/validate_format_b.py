@@ -2359,6 +2359,20 @@ def check_expression_mathml(q, errors, warnings):
                     f"expression (BEG 3e 3.2.PCN1, 2026-10-25).")
 
 
+def check_writer_mode_steps(q, errors):
+    """One step is "nativeSynthesis"; two or more are "multiStepMixed" (hawkes-qb-authoring:
+    number of steps). BEG 3e 3.2.PCN2 (2026-10-25) was a one-step question marked
+    multiStepMixed, so the HQ Writer armed it as multi-step."""
+    steps = q.get("steps") or []
+    mode = q.get("_writerMode")
+    if len(steps) == 1 and mode in ("multiStepMixed", "multiStep"):
+        errors.append(f"_writerMode is {mode!r} but the question has one step -- use \"nativeSynthesis\" "
+                      f"(BEG 3e 3.2.PCN2, 2026-10-25).")
+    elif len(steps) > 1 and mode == "nativeSynthesis":
+        errors.append(f"_writerMode is 'nativeSynthesis' but the question has {len(steps)} steps -- use "
+                      f"\"multiStepMixed\".")
+
+
 def check_graph_metadata_strings(q, errors):
     """StartingGraph / StartingDesmosGraph in any metadata must be a string.
 
@@ -5246,6 +5260,7 @@ def main():
     check_value_mathml_refs_agree(data, errors)
     check_sbs_metadata_textboxsize(data, errors)
     check_expression_mathml(data, errors, warnings)
+    check_writer_mode_steps(data, errors)
     check_graph_metadata_strings(data, errors)
     check_solution_arithmetic(data, errors, warnings)
     check_full_precision_note(data, warnings)
