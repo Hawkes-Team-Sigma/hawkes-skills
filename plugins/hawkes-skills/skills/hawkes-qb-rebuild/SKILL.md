@@ -210,7 +210,10 @@ two-sample interval: the F test for the stated variance assumption, the routes
 for equal and unequal variances; for the coefficient of variation of two data
 sets: the keyed set for "larger" or "smaller" spread, and ratio data, no value
 below zero; for the empirical rule: the stated bell shape and whole numbers of
-standard deviations, with the normal-table area as a wrong answer). The data-shown check reads data tables and data lists (basic
+standard deviations, with the normal-table area as a wrong answer; for Chebyshev's
+Theorem: k greater than 1, a symmetric interval and a question that asks for a minimum,
+with the empirical rule, 1/k² and 1 - 1/k as wrong answers). A Set cell is never left
+empty: the practice student reports an empty one as a gap the student sees. The data-shown check reads data tables and data lists (basic
 tables) alike. A lesson whose topic has no calculator yet gets
 one before its questions are called done: add a module under
 `scripts/practice_student/topics/` (the interface is in `topics/__init__.py`)
