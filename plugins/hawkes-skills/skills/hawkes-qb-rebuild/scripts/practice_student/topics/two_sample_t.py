@@ -284,7 +284,9 @@ def check_choice(q, row, unit, spec, lab):
     zero_in = {lo <= 0 <= hi for lo, hi in ivs}
     out = []
     if len(zero_in) > 1:
-        out.append(('NOTE', 'routes-disagree', 'whether the interval contains zero depends on the route the student takes.'))
+        out.append(('WARN', 'routes-disagree', 'the table route and technology disagree on whether the interval '
+                    'contains zero, so a student who built the interval by hand reaches the other conclusion.',
+                    ', '.join(f'({lo}, {hi})' for lo, hi in sorted(set(ivs)))))
         return out
 
     contains = zero_in.pop()

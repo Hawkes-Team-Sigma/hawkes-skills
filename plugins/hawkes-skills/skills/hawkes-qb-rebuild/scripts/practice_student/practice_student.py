@@ -83,6 +83,7 @@ NEGZERO = re.compile(r'(?<![\w.])[-−]\s?0(?:\.0+)?(?![\d.]*[1-9])(?!\d)')
 NUMWORD = re.compile(r'(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|'
                      r'thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|'
                      r'sixty|seventy|eighty|ninety|hundred|thousand|[a-z]+-(one|two|three|four|five|six|seven|eight|nine))')
+DOUBLESIGN = re.compile(r'(?<![<>\-])(--|\+\s?-|-\s-|\u2212\s?\u2212)\s?\d')
 SINGULAR_VERB = re.compile(r'\s+(is|was|has|does)\b')
 
 
@@ -183,6 +184,10 @@ def check_text(q, rep):
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
             if NEGZERO.search(t):
                 rep.add('ERROR', 'negative-zero', place, 'shows a negative zero.', row)
+            m2 = DOUBLESIGN.search(t)
+            if m2:
+                rep.add('ERROR', 'double-sign', place, 'shows two signs in a row (a minus in front of a negative value).',
+                        row, t[max(0, m2.start() - 30):m2.end() + 8].replace('\n', ' '))
             for m in DOUBLED.finditer(re.sub(r'[\d.,]+', '#', t)):
                 if m.group(1) not in ('#', 'that', 'had'):
                     rep.add('WARN', 'doubled-word', place, f'repeats the word "{m.group(1)}".', row)
