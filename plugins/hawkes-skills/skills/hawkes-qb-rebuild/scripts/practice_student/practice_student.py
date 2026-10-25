@@ -234,9 +234,13 @@ def check_versions(q, rep):
     # answer, so a version that differs only in its numbers is the same question again.
     # Where a part asks for a number, the numbers are the question and nothing is reported.
     numbers_matter = any(u.get('answerType') == 'freeResponse' for _, u, _ in q.parts())
+    # A question built by changing the numbers of a few scenarios is kept as built (author,
+    # 2026-10-25), so that is a NOTE. One stray repeat among distinct scenarios (1.3.PCN6,
+    # "ten weeks" vs "five weeks") is a slip, so that is a WARN.
     if pairs and not numbers_matter:
         shown = '; '.join(f'{i + 1} and {j + 1}' for i, j in pairs[:12]) + (' ...' if len(pairs) > 12 else '')
-        rep.add('WARN', 'near-repeat', 'versions',
+        stray = len(pairs) <= max(1, len(rows) // 10)
+        rep.add('WARN' if stray else 'NOTE', 'near-repeat' if stray else 'number-only-versions', 'versions',
                 f'{len(pairs)} version(s) repeat another version\'s scenario with only a number changed '
                 f'({len(groups)} different scenarios in {len(rows)} versions): {shown}.')
 

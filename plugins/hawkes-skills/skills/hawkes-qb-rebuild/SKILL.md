@@ -175,6 +175,10 @@ python3 <skill>/scripts/practice_student/practice_student.py \
     --spec tools/practice_student_specs.json
 ```
 
+A question built by changing only the numbers of a few scenarios (for example, 1.1.PCN6:
+9 scenarios in 50 versions) is kept as built (author, 2026-10-25); the report notes it.
+One stray repeat among otherwise distinct scenarios is a slip and is replaced.
+
 The report says, per question, how many answer screens the calculator checked;
 any screen it did not check is listed and needs a person's check. Install
 `english-words` (pip) for the name check; without it the check is rougher.
