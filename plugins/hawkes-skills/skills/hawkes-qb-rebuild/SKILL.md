@@ -166,6 +166,14 @@ and test it by planting mistakes (a wrong key in one version, a tolerance too
 wide, a missing technology answer, a flipped assumption) and confirming each is
 caught.
 
+Every numeric topic already has a scrape-tested calculator in
+`scripts/practice_student/scrape_check/` (author, 2026-10-25). Each one was run
+against every live version of BEG3, DBS2 and DIS4 and reproduces the live keys,
+including the table and by-hand routes the keys use. Start a lesson's topic module
+from the matching one there. Its README lists the program codes per module, the
+rounding routes found in the live keys (each one a value the rebuild must also
+accept), and the live keys found wrong.
+
 Run it from QB-source, naming each question's topic and input columns in
 `tools/practice_student_specs.json`:
 

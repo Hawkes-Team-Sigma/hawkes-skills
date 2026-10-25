@@ -1,0 +1,3 @@
+# per-run outputs and the scrape extract (built from the scrapes, about 140 MB)
+report_*.json
+compact_scrapes.jsonl
