@@ -83,6 +83,17 @@ NEGZERO = re.compile(r'(?<![\w.])[-−]\s?0(?:\.0+)?(?![\d.]*[1-9])(?!\d)')
 NUMWORD = re.compile(r'(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|'
                      r'thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|'
                      r'sixty|seventy|eighty|ninety|hundred|thousand|[a-z]+-(one|two|three|four|five|six|seven|eight|nine))')
+def negative_zero(t):
+    """A minus sign in front of a zero, not a subtraction of zero ("5 - 0 = 5" is fine)."""
+    for m in NEGZERO.finditer(t):
+        before = t[:m.start()].rstrip()
+        spaced = m.group(0)[1:2].isspace()
+        if spaced and before and (before[-1].isalnum() or before[-1] in ')]}'):
+            continue                   # a binary minus ("5 - 0"): zero is being subtracted
+        return True
+    return False
+
+
 DOUBLESIGN = re.compile(r'(?<![<>\-])(--|\+\s?-|-\s-|\u2212\s?\u2212)\s?\d')
 SINGULAR_VERB = re.compile(r'\s+(is|was|has|does)\b')
 
@@ -182,7 +193,7 @@ def check_text(q, rep):
             t = q.render(raw, row, miss)
             for mm in miss:
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
-            if NEGZERO.search(t):
+            if negative_zero(t):
                 rep.add('ERROR', 'negative-zero', place, 'shows a negative zero.', row)
             m2 = DOUBLESIGN.search(t)
             if m2:
