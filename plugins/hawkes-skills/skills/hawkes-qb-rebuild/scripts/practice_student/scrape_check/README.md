@@ -119,8 +119,15 @@ concept programs (START, STSTUDY, LEVMENT, RTSTUDY, CONSAMP, AQB_COL).
 | BEG3 CMSMALL 4; CMVAR 5, 7 | 3 | keys match no route |
 | HYPVAR | 4 | statistic one unit off in the 3rd decimal |
 
-## For the author to confirm
+## Decisions (author, 2026-10-25)
 
-- BEG3 APPROX 8: np = 9.72 is keyed "No" for the normal approximation. That is right only under an np ≥ 10 rule.
-- DBS2 MEASREL 30: the percentile-rank keys count the value itself (≤).
-- ESTVAR 9: the sample sizes follow a published lookup table, not a formula. The parts are left ungraded.
+- **Normal approximation to the binomial:** the requirement is np ≥ 10 and n(1 − p) ≥ 10. With
+  that rule every APPROX key is right (BEG3 APPROX 8, np = 9.72, is correctly "No").
+- **Percentile of a data value:** all three books (BEG3 3.3, DBS2 4.3, DIS4 4.3) define it as the
+  number of data values less than or equal to the value, over n, times 100 (BEG3 rounds to a
+  whole number). The live keys (DBS2 MEASREL 30, BEG3 MEASREL 28) follow it.
+- **Sample size for s or s² within a percent of σ or σ² (ESTVAR 9):** the key is the value in
+  BEG3 Tables 8.5.1 and 8.5.2; technology is accepted too. No tool has a function for this; the
+  technology value is the smallest n for which the chi-square distribution gives the stated
+  confidence, and it differs from the table in 23 of the 28 versions (variance within 5% at 95%:
+  table 3150, chi-square 3074).

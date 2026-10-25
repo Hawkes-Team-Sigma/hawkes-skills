@@ -196,7 +196,7 @@ def values(i, seed, p, kind):
         if data:
             n, v, given_var = len(data), cilib.sd(data) ** 2, True
         if kind == 'size':
-            return None                      # a published table, not a formula (see grade)
+            return size_for_spread(txt)
         if kind == 'point':
             if v is None:
                 return None
@@ -229,6 +229,48 @@ def values(i, seed, p, kind):
     return None
 
 
+# BEG3 Tables 8.5.1 and 8.5.2: minimum sample size for s^2 (or s) to be within a percent of
+# sigma^2 (or sigma). The keys are these table values (author, 2026-10-25: grade by the table
+# and accept technology).
+SIZE_TABLE = {
+    'variance': {1: (77209, 133450), 5: (3150, 5459), 10: (807, 1403), 20: (212, 370), 30: (99, 173),
+                 40: (58, 102), 50: (39, 69)},
+    'sd': {1: (19206, 33220), 5: (769, 1337), 10: (193, 337), 20: (49, 86), 30: (22, 39), 40: (13, 23),
+           50: (9, 15)},
+}
+
+
+def size_exact(d, conf, sd):
+    """Smallest n with P(|s/sigma - 1| <= d) >= conf (sd) or P(|s^2/sigma^2 - 1| <= d) >= conf,
+    from (n - 1) s^2 / sigma^2 ~ chi-square(n - 1): the technology route."""
+    def P(n):
+        k = n - 1
+        lo, hi = (((1 - d) ** 2) * k, ((1 + d) ** 2) * k) if sd else ((1 - d) * k, (1 + d) * k)
+        return stats.chi2.cdf(hi, k) - stats.chi2.cdf(lo, k)
+    lo, hi = 2, 10 ** 6
+    while lo < hi:
+        m = (lo + hi) // 2
+        if P(m) >= conf:
+            hi = m
+        else:
+            lo = m + 1
+    return lo
+
+
+def size_for_spread(txt):
+    m = re.search(r'(\d+)\s*%\s*confident', txt)
+    w = re.search(r'within\s*(\d+)\s*%\s*of the population.?s?\s*(standard deviation|variance)', txt)
+    if not (m and w):
+        return None
+    conf, d, what = int(m.group(1)), int(w.group(1)), w.group(2)
+    sd = what == 'standard deviation'
+    row = SIZE_TABLE['sd' if sd else 'variance'].get(d)
+    out = {'tech': size_exact(d / 100, conf / 100, sd)}
+    if row and conf in (95, 99):
+        out['book table (BEG3 Tables 8.5.1 and 8.5.2)'] = row[0 if conf == 95 else 1]
+    return out
+
+
 def score(i, seed):
     s = 0
     for p in seed['parts']:
@@ -251,9 +293,6 @@ def grade(i, seed):
         k = kind_of(p, seed)
         if k == 'concept':
             out.append(('skip', 'choice question'))
-            continue
-        if exe == 'ESTVAR' and k == 'size':
-            out.append(('skip', 'sample size for a standard deviation or variance: the key comes from a published table'))
             continue
         if not cilib.key_values(p['key']):
             out.append(('skip', 'not numeric: ' + p['key'][:40]))

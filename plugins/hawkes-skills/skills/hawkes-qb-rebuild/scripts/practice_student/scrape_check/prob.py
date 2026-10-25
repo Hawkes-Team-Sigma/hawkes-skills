@@ -710,7 +710,7 @@ def h_APPROX(q, ask, full, key):
         return None
     p = float(m2.group(1)) / 100
     if 'Specify whether the normal curve can be used' in ask:
-        ok = n * p >= 5 and n * (1 - p) >= 5
+        ok = n * p >= 10 and n * (1 - p) >= 10            # the team rule (author, 2026-10-25)
         return word_key(key, key.startswith('Yes') == ok)
     mu, sd = n * p, math.sqrt(n * p * (1 - p))
     N = stats.norm(mu, sd)
