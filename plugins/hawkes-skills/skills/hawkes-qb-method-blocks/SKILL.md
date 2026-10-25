@@ -244,8 +244,8 @@ Never put the linked form in the Solution.
 ## The method-difference note, last in the Solution (author, 2026-09-30)
 
 Every free-response part with a table (or hand) route and a technology block ends with ONE
-note after the final answer: *"Note: Technology gives more decimal places than the table,
-but both give the same answer when rounded."* when every route rounds the same; otherwise
+note after the final answer: *"Note: Technology may show more decimal places than the table,
+but both give the same answer when rounded."* ("may show", author 2026-10-25: a tool can show the exact value) when every route rounds the same; otherwise
 the other route is a second 100% answer (Tolerance "0") and the note says the answers may
 differ, why, and that both are accepted. The note never names a tool. The full rule, the
 reasons and the one exception live in `hawkes-qb-tech-answers`, "The method-difference
