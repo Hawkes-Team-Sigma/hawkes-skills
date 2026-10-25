@@ -43,7 +43,7 @@ LABEL_FAMILY = [
     ('hilo', lambda p: 'largest' in p and 'smallest' in p),
     ('rps', lambda p: 'range' in p and 'population variance' in p),
     ('rvs', lambda p: 'range' in p and 'variance' in p),
-    ('meann', lambda p: re.search(r'\\mu\s*=|\u03bc\s*=', p) and re.search(r'\bn\s*=', p)),
+    ('meann', lambda p: re.search(r'\\mu\s*=|\u03bc\s*=|\\bar\{x\}\s*=|x\u0304\s*=|x\u203e\s*=|x\s*\u00af\s*=', p) and re.search(r'\bn\s*=', p)),
     ('sq3', lambda p: len(re.findall(r'\)\^2\s*=|\)\s*2\s*=', p)) >= 3),
     ('dev3', lambda p: len(re.findall(r'-\s*[\d.]+\s*=', p)) >= 3),
     ('ss', lambda p: '\\sum' in p or '\u2211' in p),
