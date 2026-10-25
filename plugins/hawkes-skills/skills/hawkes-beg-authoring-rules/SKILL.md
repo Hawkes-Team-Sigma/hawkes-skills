@@ -636,6 +636,15 @@ visual — it appears in the tutor Header like a graph.
   and **no** button; a single `<br />` follows `</table>`.
   `validate_format_b.py` requires the button only on a stem table that carries
   `data-clipboard-source`.
+- **A data LIST is a basic table with no headers** (author, 2026-10-25; overrules the
+  data-table form above for this case). When the data is a short list of values (the
+  BEG3 3.2 code-based stems show "Consider the following data:" and one comma list),
+  show it the way QB's own questions do (BEG 3e 2.R.1-2, DIS 3e 4.2.Bonus1): a
+  `<table class="basic" data-clipboard-source="questionStatementTable1">` with one row
+  of `<td>` values, no `<caption>`, no `<th>`, then the right-aligned Copy Data `<div>`
+  in the statement. QB's own copies add `role="presentation"`; leave it off (ARIA
+  warning below). Tutors repeat the table without the button. A data set with
+  variables or several columns stays a data table.
 - **"Copy Data" NEVER appears in a tutor.** It belongs to the question statement /
   shared `questionHeader` only, where it already sits in the header the student
   sees. The tutor Header still repeats the `<table>` (§1) — repeat the table,

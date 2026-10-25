@@ -453,8 +453,12 @@ def check_grading(q, rep, topic, spec):
             rep.add('NOTE', 'unchecked', lab,
                     f'the calculator has no quantity that matches this key ({texts[1] or texts[0][-60:]}); its grading was not checked.')
             continue
-        name, hits = match.most_common(1)[0]
         Q0 = allq(0)
+        # several quantities can share the key's value (the population variance is also "the sample
+        # variance divided by n"): prefer the one the screen asks for, then a correct route
+        top = max(match.values())
+        name = sorted([k for k, v in match.items() if v == top],
+                      key=lambda k: (Q0[k]['family'] != fam_text, Q0[k]['kind'] != 'right'))[0]
         fam = Q0[name]['family']
         rep.coverage.append((lab, True, Q0[name]['label']))
         if Q0[name]['kind'] == 'wrong':

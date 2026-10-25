@@ -2298,7 +2298,7 @@ def check_sbs_metadata_textboxsize(q, errors):
                     f"the sub-step's own textBoxSize field (4.5.TB38, 2026-10-13).")
 
 
-def check_expression_mathml(q, errors):
+def check_expression_mathml(q, errors, warnings):
     """Every expression the question carries needs its MathML.
 
     The server rejects the whole save with 400 "question.Expressions[N].MathML:
@@ -2316,6 +2316,47 @@ def check_expression_mathml(q, errors):
                 f"expressions[{pos}] (@Expression[{e.get('index')}]): mathml is empty -- "
                 f"Expression MathML is required; the save fails with 400 for every "
                 f"empty one. Generate it from the LaTeX (DIS 4e 16.1.12, 2026-10-19).")
+            continue
+        # MathML that is really LaTeX text: QB renders the MathML, so the student sees
+        # "Math input error" (BEG 3e 3.2.PCN1, 2026-10-25: "<math>x_i</math>",
+        # "<math>{<mtext>@Variable...</mtext>}</math>")
+        m = str(e.get("mathml") or "")
+        if m.strip():
+            text = _html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"@Variable\.\w+\[[A-Z]+\]", " ", m)))
+            if not re.search(r"<m(i|n|o|text|row|frac|sup|sub|sqrt|over|under|style|space|table)\b", m) and re.sub(r"\s", "", text):
+                bad = text.strip()
+            else:
+                hit = re.search(r"\\[A-Za-z]+|[{}]|(?<![\w\s])[\^_]|[\w)][\^_][\w{(]", text)
+                bad = hit.group(0) if hit else None
+            if bad:
+                errors.append(
+                    f"expressions[{pos}] (@Expression[{e.get('index')}]): the MathML holds LaTeX text "
+                    f"({bad[:30]!r}), so QB shows 'Math input error'. Generate the MathML from the LaTeX "
+                    f"with MathJax tex2mml (BEG 3e 3.2.PCN1, 2026-10-25).")
+    # a Set column whose values are LaTeX goes into the MathML as plain text
+    used = set()
+    for e in q.get("expressions") or []:
+        if isinstance(e, dict):
+            used |= set(re.findall(r"@Variable\.(\w+)\[([A-Z]+)\]", str(e.get("mathml") or "")))
+    for v in q.get("variables") or []:
+        if not isinstance(v, dict) or v.get("type") != "Set":
+            continue
+        rows = v.get("set") or []
+        for name, col in sorted(used):
+            if name != v.get("name"):
+                continue
+            i = 0
+            for ch in col:
+                i = i * 26 + ord(ch) - 64
+            i -= 1
+            vals = [r[i] for r in rows if isinstance(r, list) and i < len(r)]
+            hit = next((x for x in vals if re.search(r"\\[A-Za-z]+|[{}^]", str(x))), None)
+            if hit is not None:
+                warnings.append(
+                    f"variables[{name}][{col}]: the column holds LaTeX ({str(hit)[:30]!r}) and is used inside "
+                    f"MathML, where it may show as plain text (questions Elite passed carry '70{{,}}000' and '15\\\\percent' "
+                    f"this way, so check the QB preview). Prefer plain values with the notation built in the "
+                    f"expression (BEG 3e 3.2.PCN1, 2026-10-25).")
 
 
 def check_graph_metadata_strings(q, errors):
@@ -5204,7 +5245,7 @@ def main():
     check_operator_in_prose(data, warnings)
     check_value_mathml_refs_agree(data, errors)
     check_sbs_metadata_textboxsize(data, errors)
-    check_expression_mathml(data, errors)
+    check_expression_mathml(data, errors, warnings)
     check_graph_metadata_strings(data, errors)
     check_solution_arithmetic(data, errors, warnings)
     check_full_precision_note(data, warnings)

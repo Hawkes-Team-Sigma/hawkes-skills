@@ -815,7 +815,7 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 7,
+  "error_checks": 8,
   "warn_checks": 6,
   "note_checks": 0,
   "reviewer_items": [
@@ -1048,12 +1048,13 @@
   "id": "html-in-expression",
   "statement": "NEVER HTML inside an expression's value or mathml. The aria-hidden/sr-only twin is a PROSE pattern; in LaTeX the angle brackets and quotes break the parse ('Math input error') and the sr-only half prints on top of the visible text. 6 expressions on 3.3.TB6/TB8/TB5,7,9 — every Excel cell range in the chapter",
   "enforced": "ERROR",
-  "error_checks": 1,
+  "error_checks": 2,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
-   "hawkes-beg-authoring-rules/SKILL.md"
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-authoring/SKILL.md"
   ]
  },
  {
@@ -1288,7 +1289,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 6,
-  "warn_checks": 13,
+  "warn_checks": 14,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
