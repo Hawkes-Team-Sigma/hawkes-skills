@@ -2380,7 +2380,7 @@ _CV_INTERVAL = re.compile(
     r"|\byears? of birth\b|\byears? built\b|\bcalendar years?\b", re.I)
 
 
-def check_cv_ratio_level(q, errors):
+def check_cv_ratio_level(q, errors, warnings=None):
     """The coefficient of variation needs ratio data (hawkes-beg-authoring-rules §8.0a,
     author 2026-10-25). On an interval scale the zero is a convention, so the CV changes
     with the units while the data do not. Reads the question text and the data columns it
@@ -2391,6 +2391,7 @@ def check_cv_ratio_level(q, errors):
     # labels or solution. A multiple-choice item about why the CV does not fit
     # temperatures is teaching this rule, so it is not checked.
     asks = False
+    keys = []
     for s in q.get("steps") or []:
         if not isinstance(s, dict) or s.get("answerType") not in (None, "freeResponse"):
             continue
@@ -2398,8 +2399,28 @@ def check_cv_ratio_level(q, errors):
         blob += " " + " ".join(str(a.get("prefix") or "") for a in (s.get("answers") or []) if isinstance(a, dict))
         if _CV_ASK.search(_html.unescape(re.sub(r"<[^>]+>", " ", blob))):
             asks = True
+            keys += [str(a.get("value") or "") for a in (s.get("answers") or [])
+                     if isinstance(a, dict) and (a.get("isCorrect") or (a.get("credit") or 0) >= 100)]
     if not asks:
         return
+    # 8.0a: not when the mean is close to zero. A keyed CV above 100% means the mean is
+    # smaller than the standard deviation: the small mean inflates the CV.
+    big = []
+    vars_ = {v.get("name"): v for v in (q.get("variables") or []) if isinstance(v, dict)}
+    for k in keys:
+        m = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z]+)\]", k.strip())
+        if not m or m.group(1) not in vars_:
+            continue
+        i = _col_index(m.group(2))
+        for r in vars_[m.group(1)].get("set") or []:
+            x = str(r[i]).replace(",", "") if isinstance(r, list) and i < len(r) else ""
+            if _NUMERIC.fullmatch(x) and float(x.replace("−", "-")) > 100:
+                big.append(f"{m.group(1)}[{m.group(2)}] = {r[i]}")
+    if big and warnings is not None:
+        warnings.append(
+            f"coefficient of variation: the mean is close to zero in some versions, so the coefficient of variation "
+            f"is inflated to an uninformative value ({', '.join(big[:3])}, above 100%). Use data whose mean is well "
+            f"above zero (BEG authors, 2026-10-25).")
     shown = {}
     for _, t in fields:
         for name, col in re.findall(r"@Variable\.(\w+)\[([A-Z]+)\]", t):
@@ -5356,7 +5377,7 @@ def main():
     check_sbs_metadata_textboxsize(data, errors)
     check_expression_mathml(data, errors, warnings)
     check_writer_mode_steps(data, errors)
-    check_cv_ratio_level(data, errors)
+    check_cv_ratio_level(data, errors, warnings)
     check_empirical_chebyshev(data, errors, warnings)
     check_graph_metadata_strings(data, errors)
     check_solution_arithmetic(data, errors, warnings)

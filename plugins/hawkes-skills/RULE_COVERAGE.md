@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 121 |
+| tracked rules | 122 |
 | **not enforced at all** (manual review only) | **26** |
-| enforced as a WARNING only (never blocks) | 49 |
+| enforced as a WARNING only (never blocks) | 50 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 56 |
-| validator checks total | 83 ERROR / 134 WARN |
+| not on the reviewer checklist | 57 |
+| validator checks total | 83 ERROR / 135 WARN |
 | reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -96,6 +96,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **cv-mean-near-zero** — The coefficient of variation is not used when the mean is close to zero: a very small mean inflates the CV to an uninformative value; a keyed CV above 100% is the warning sign  (1 warn checks)
 - **full-precision-later-part** — A part that computes with an earlier part's answer uses a full-precision column for it, its key comes from that value, and its question says 'Use full precision, or at least six decimal places, in your calculations, not the rounded answer from the previous part.'; the earlier part keeps its own rounding  (1 warn checks)
 - **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
 - **tutor-header-comma** — The tutor header connector takes a comma: 'You were asked to <ask>, for the following information/data/graph.' It separates what the learner was asked to determine from the information given to answer it. The connector itself was already house ('for the following', never 'given the following'); the comma was in no document  (1 warn checks)
@@ -181,6 +182,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
 | `ask-repeated` | WARN | 0/2 | — | 2 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
+| `cv-mean-near-zero` | WARN | 0/1 | — | 1 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 2 |

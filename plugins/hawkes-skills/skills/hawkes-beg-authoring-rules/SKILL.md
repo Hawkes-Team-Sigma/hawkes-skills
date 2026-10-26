@@ -3162,6 +3162,12 @@ unnamed data sets, and its versions included values shaped like test scores and 
 (70 to 145). Nothing stopped an interval variable from being used, because no rule said
 it could not be. The rebuild gives every data set a named ratio context.
 
+**Not when the mean is close to zero** (BEG authors, added to the BEG text 2026-10-25).
+Dividing by a very small mean inflates the CV to a large and uninformative value, so a CV
+question uses data whose mean is well above zero in every version. The authors' text:
+"CV should not be used when the mean is close to zero: dividing by a very small mean
+inflates the CV to an artificially large and uninformative value."
+
 **An existing question that breaks this is flagged, not quietly changed**, as in 8.0:
 name the question, the version and the variable, and wait for the author.
 
@@ -3170,7 +3176,9 @@ the coefficient of variation is an ERROR when its question text or its shown dat
 an interval cue (°F, °C, temperature, IQ, SAT, ACT, z-score, pH, rating, Likert, birth
 year, year built), or when a data column it shows holds a negative value. The check reads
 the words in the question, so it cannot tell an unnamed interval variable from a ratio
-one: name the variable in the stem, and the check and the reviewer can both see it.
+one: name the variable in the stem, and the check and the reviewer can both see it. The same
+check WARNS when a keyed coefficient of variation is above 100% in any version: the mean is
+then smaller than the standard deviation, the sign of a mean close to zero.
 
 #### 8.0b The empirical rule and Chebyshev's Theorem have conditions (BINDING, author, 2026-10-25)
 

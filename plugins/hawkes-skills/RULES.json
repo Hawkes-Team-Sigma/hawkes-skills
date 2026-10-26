@@ -14,6 +14,18 @@
   ]
  },
  {
+  "id": "cv-mean-near-zero",
+  "statement": "The coefficient of variation is not used when the mean is close to zero: a very small mean inflates the CV to an uninformative value; a keyed CV above 100% is the warning sign",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "empirical-rule-conditions",
   "statement": "The empirical rule needs a bell-shaped distribution: the stem says so in every version, the values asked about are 1, 2 or 3 standard deviations from the mean, the solution says 'approximately', and the values 3 standard deviations out are possible values of the variable",
   "enforced": "ERROR",

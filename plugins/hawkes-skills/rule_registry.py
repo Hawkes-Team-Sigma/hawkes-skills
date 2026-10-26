@@ -127,6 +127,12 @@ TOPICS = [
      "temperatures in degrees F or C, calendar years, IQ or other standardized scores, z-scores, "
      "pH, ratings, or data with a negative value",
      ["needs ratio data"]),
+    # BEG authors added to the BEG text (2026-10-25): CV should not be used when the
+    # mean is close to zero, because a very small mean inflates the CV.
+    ("cv-mean-near-zero",
+     "The coefficient of variation is not used when the mean is close to zero: a very small mean "
+     "inflates the CV to an uninformative value; a keyed CV above 100% is the warning sign",
+     ["the mean is close to zero"]),
     ("empirical-rule-conditions",
      "The empirical rule needs a bell-shaped distribution: the stem says so in every version, the values "
      "asked about are 1, 2 or 3 standard deviations from the mean, the solution says 'approximately', and "
