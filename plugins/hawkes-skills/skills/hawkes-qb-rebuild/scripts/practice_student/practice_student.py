@@ -514,6 +514,18 @@ def check_grading(q, rep, topic, spec):
                     if credit > 0 and not same_as_right:
                         rep.add('ERROR', 'wrong-graded-right', lab,
                                 f'{item["label"]} gets credit.', row, f'{shown} gets {credit}%')
+                    elif credit > 0 and same_as_right:
+                        # the mistake rounds to the correct answer, so a student who made it is graded
+                        # correct. This is what the practice student exists to catch (author,
+                        # 2026-10-25, BEG3 3.2.PCN31): report it, never skip it. Only a mistake that
+                        # equals the correct value exactly, before rounding (all values equal, so
+                        # dividing by n or n - 1 gives 0), is not a grading problem.
+                        exact = any(abs(float(a) - float(b)) < 1e-12
+                                    for n in legit for a, b in zip(val, Q[n]['value'] if isinstance(Q[n]['value'], tuple) else (Q[n]['value'],)))
+                        if not exact and 'precision' not in item.get('tags', ()):  # a rounding slip is not a wrong method
+                            rep.add('ERROR', 'mistake-rounds-to-key', lab,
+                                    f'{item["label"]} rounds to the correct answer, so a student who makes this mistake '
+                                    f'is graded correct. Change this version\'s data.', row, f'{shown} gets {credit}%')
                     elif credit == 0 and not hit and not sbs and item.get('feedback_expected'):
                         rep.add('NOTE', 'general-feedback', lab,
                                 f'{item["label"]} gets only the general feedback.', row)
@@ -524,6 +536,60 @@ def check_grading(q, rep, topic, spec):
 
 
 # --- driver --------------------------------------------------------------------------------
+TOOL_NAMES = {'ti': 'TI-84', 'xl': 'Excel', 'ds': 'Desmos', 'r': 'R', 'mt': 'Minitab', 'rg': 'Rguroo',
+              'sp': 'SPSS', 'jmp': 'JMP', 'hk': 'Hawkes', 'tbl': 'Table', 'table': 'Table'}
+
+
+def check_tech_cards(q, rep):
+    """Every technology card's final value must grade as correct (author, 2026-10-25): the
+    value a card shows, rounded as the stem asks (to the places the key shows) and entered in
+    the answer box, is graded exactly as Learn does. A card whose number does not match the
+    answer key is an ERROR."""
+    E = {int(e['index']): e for e in (q.d.get('expressions') or []) if str(e.get('index', '')).lstrip('-').isdigit()}
+    one = re.compile(r'^\s*[^=]+?\s*(?:=|\\approx)\s*\{?(\\variable\[\w+\]\[[A-Z]+\])\}?\s*$')
+    for lab, unit, sbs in q.parts():
+        sol = unit.get('solution') or ''
+        if 'qbx-p-' not in sol or unit.get('answerType') != 'freeResponse':
+            continue
+        key = primary(unit)
+        if not key or len(boxes(key)) != 1:
+            continue
+        da, tol = settings(unit, key)
+        cards = []
+        for m in re.finditer(r'<div class="qbx-pan-[\w-]+ qbx-p-[\w]+-(\w+)">', sol):
+            # the panel ends at its own closing </div>; text after the widget is not on the card
+            depth, pos = 1, m.end()
+            for t in re.finditer(r'<div\b|</div>', sol[m.end():]):
+                depth += 1 if t.group(0) != '</div>' else -1
+                if depth == 0:
+                    pos = m.end() + t.start()
+                    break
+            refs = [E.get(int(r)) for r in re.findall(r'@Expression\[(\d+)\]', sol[m.end():pos])]
+            vals = [one.match(e['value']).group(1) for e in refs if e and one.match(e['value'])]
+            if vals:
+                cards.append((m.group(1), vals))   # a card may show several values; one must be the answer
+        if not cards:
+            continue
+        bad = {}
+        for row in range(q.nver):
+            kv = q.value(boxes(key)[0], row)
+            if kv is None:
+                continue
+            for tool, refs in cards:
+                vs = [q.value(r, row) for r in refs]
+                vs = [v for v in vs if v is not None]
+                # the student rounds the card's value as the stem asks, to the places the key shows
+                # (one more place than the data, per version, in 3.2: author, 2026-10-25)
+                kp = key_places([kv])
+                if vs and not any(accepts(round_half_up(v, kp), kv, da, tol) for v in vs):
+                    bad.setdefault(tool, []).append((row, vs[-1], kv))
+        for tool, hits in bad.items():
+            row, v, kv = hits[0]
+            rep.add('ERROR', 'tech-card-grades-wrong', lab,
+                    'the %s card shows a value that is graded wrong (the student entering it is marked wrong).'
+                    % TOOL_NAMES.get(tool, tool), row, '%s against the key %s; %d version(s)' % (v, kv, len(hits)))
+        rep.coverage.append((lab + ' technology cards', True, '%d cards' % len(cards)))
+
 
 def run(path, specs):
     q = Question(path)
@@ -536,6 +602,7 @@ def run(path, specs):
     check_choices(q, rep)
     check_endings(q, rep)
     check_grading(q, rep, topic, spec)
+    check_tech_cards(q, rep)
     if topic is None:
         rep.add('NOTE', 'no-calculator', 'grading',
                 'no topic calculator for this question, so correct and wrong answers were not tried.')

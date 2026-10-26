@@ -2380,7 +2380,49 @@ _CV_INTERVAL = re.compile(
     r"|\byears? of birth\b|\byears? built\b|\bcalendar years?\b", re.I)
 
 
-def check_cv_ratio_level(q, errors):
+def check_static_text_in_variables(q, errors):
+    """The iteration table holds only what varies (a word, a phrase or a number). Text that
+    is the same in every version stays in the stem (author, 2026-10-25, BEG3 3.2.PCN20,
+    where whole questions sat in the table). An ERROR when every row of a text column
+    starts, or ends, with the same four or more words."""
+    for v in q.get("variables") or []:
+        if not isinstance(v, dict):
+            continue
+        rows = [r for r in (v.get("set") or []) if isinstance(r, list)]
+        if len(rows) < 2:
+            continue
+        for i in range(max(len(r) for r in rows)):
+            vals = [_html.unescape(re.sub(r"<[^>]+>", " ", str(r[i]))).split() if i < len(r) else [] for r in rows]
+            if any(len(w) < 5 for w in vals):
+                continue
+            for side, pick in (("starts", lambda w, k: w[:k]), ("ends", lambda w, k: w[-k:] if k else [])):
+                k = 0
+                while all(len(w) > k for w in vals) and len({tuple(pick(w, k + 1)) for w in vals}) == 1:
+                    k += 1
+                if k >= 4:
+                    errors.append(
+                        f"variables {v.get('name')}[{_col_letter(i) if '_col_letter' in globals() else i}]: static text in the "
+                        f"iteration table: every version {side} with the same words ({' '.join(pick(vals[0], k))!r}). "
+                        f"The table holds only what varies; text that is the same in every version stays in the stem "
+                        f"(author, 2026-10-25).")
+                    break
+
+
+def check_hint_or_sbs(q, errors):
+    """A step has either a hint or a Step-By-Step, never both (hawkes-beg-authoring-rules
+    5g item 6, author 2026-09-25, restated 2026-10-24). Missed in BEG3 3.2 cases 2-4 because
+    nothing checked it."""
+    for i, s in enumerate(q.get("steps") or []):
+        if not isinstance(s, dict):
+            continue
+        hint = _html.unescape(re.sub(r"<[^>]+>", " ", str(s.get("hint") or ""))).strip()
+        if hint and s.get("stepByStep"):
+            errors.append(f"steps[{i}]: hint and Step-By-Step: a step has a hint or a Step-By-Step, never both; "
+                          f"this step has both ({len(s['stepByStep'])} Step-By-Step steps). Keep the Step-By-Step and "
+                          f"remove the hint (author, 2026-09-25).")
+
+
+def check_cv_ratio_level(q, errors, warnings=None):
     """The coefficient of variation needs ratio data (hawkes-beg-authoring-rules §8.0a,
     author 2026-10-25). On an interval scale the zero is a convention, so the CV changes
     with the units while the data do not. Reads the question text and the data columns it
@@ -2391,6 +2433,7 @@ def check_cv_ratio_level(q, errors):
     # labels or solution. A multiple-choice item about why the CV does not fit
     # temperatures is teaching this rule, so it is not checked.
     asks = False
+    keys = []
     for s in q.get("steps") or []:
         if not isinstance(s, dict) or s.get("answerType") not in (None, "freeResponse"):
             continue
@@ -2398,8 +2441,28 @@ def check_cv_ratio_level(q, errors):
         blob += " " + " ".join(str(a.get("prefix") or "") for a in (s.get("answers") or []) if isinstance(a, dict))
         if _CV_ASK.search(_html.unescape(re.sub(r"<[^>]+>", " ", blob))):
             asks = True
+            keys += [str(a.get("value") or "") for a in (s.get("answers") or [])
+                     if isinstance(a, dict) and (a.get("isCorrect") or (a.get("credit") or 0) >= 100)]
     if not asks:
         return
+    # 8.0a: not when the mean is close to zero. A keyed CV above 100% means the mean is
+    # smaller than the standard deviation: the small mean inflates the CV.
+    big = []
+    vars_ = {v.get("name"): v for v in (q.get("variables") or []) if isinstance(v, dict)}
+    for k in keys:
+        m = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z]+)\]", k.strip())
+        if not m or m.group(1) not in vars_:
+            continue
+        i = _col_index(m.group(2))
+        for r in vars_[m.group(1)].get("set") or []:
+            x = str(r[i]).replace(",", "") if isinstance(r, list) and i < len(r) else ""
+            if _NUMERIC.fullmatch(x) and float(x.replace("−", "-")) > 100:
+                big.append(f"{m.group(1)}[{m.group(2)}] = {r[i]}")
+    if big and warnings is not None:
+        warnings.append(
+            f"coefficient of variation: the mean is close to zero in some versions, so the coefficient of variation "
+            f"is inflated to an uninformative value ({', '.join(big[:3])}, above 100%). Use data whose mean is well "
+            f"above zero (BEG authors, 2026-10-25).")
     shown = {}
     for _, t in fields:
         for name, col in re.findall(r"@Variable\.(\w+)\[([A-Z]+)\]", t):
@@ -3240,9 +3303,12 @@ def check_house_conventions(data, errors, warnings):
         # ONE finding per field. 3.2.CQ1 carries 294 ARIA attributes in a single
         # solution; reporting each one buried the other 26 findings and made the
         # report unreadable. Same dedup as the Greek-symbol check.
-        _aria = ARIA_ATTR.findall(text)
+        # a data list's role="presentation" is the author's ruling (2026-10-25, matching QB's own
+        # DIS 3e 4.2.Bonus1): it tells a reader the one-row table is a list, so it is not this note
+        _text_aria = re.sub(r'<table class="basic"[^>]*role="presentation"', '<table class="basic"', text)
+        _aria = ARIA_ATTR.findall(_text_aria)
         if _aria:
-            m = ARIA_ATTR.search(text)
+            m = ARIA_ATTR.search(_text_aria)
             warnings.append(
                 f"{label}: {m.group(0)[:44]!r} — prefer the Expression Builder. "
                 f"ARIA on a technology block did NOT make the value announce: "
@@ -5356,7 +5422,9 @@ def main():
     check_sbs_metadata_textboxsize(data, errors)
     check_expression_mathml(data, errors, warnings)
     check_writer_mode_steps(data, errors)
-    check_cv_ratio_level(data, errors)
+    check_hint_or_sbs(data, errors)
+    check_static_text_in_variables(data, errors)
+    check_cv_ratio_level(data, errors, warnings)
     check_empirical_chebyshev(data, errors, warnings)
     check_graph_metadata_strings(data, errors)
     check_solution_arithmetic(data, errors, warnings)

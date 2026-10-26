@@ -94,6 +94,46 @@ proves nothing about the house rules.** Deep-dive docs are in `references/`.
 > formula, list, Roman numeral, or Technology Instructions block. Those rules came
 > out of an NVDA pass on 3.1.CQ6 and are binding for every new question.
 
+## WHICH RULE WINS, and the author's rulings on conflicts (author, 2026-10-25)
+
+A full read of every skill file (2026-10-25) found about 95 places where two written
+rules disagree. They are settled in this order, and an older passage elsewhere that
+says otherwise is superseded by this section:
+
+1. **The author's standing instructions win** (her saved rules, quoted in the
+   skills as "author, <date>").
+2. **Otherwise the newest dated ruling wins.**
+3. **Anything still unclear goes to the author.** Never pick one silently.
+
+Rulings on the conflicts no date settled (author, 2026-10-25):
+
+- **Whole numbers less than 10 in sentences are plain text** (0 to 9, "the 3
+  classes"). Numbers 10 and above, decimals, negatives, values with units and
+  every equation go through the Expression Builder.
+- **The multiple-choice general error explanation is never shown to a student**
+  when every incorrect choice has its own explanation: a multiple-choice step does
+  not trigger the GEE. Its body is a placeholder, so any short redirect is correct,
+  including "You may want to check your work and try again." It is not a defect and
+  not a conflict. Do not flag its wording.
+- **A wrong-answer explanation prefers "Remember that ..."**; a close equivalent
+  ("Recall that", "Note that", "Keep in mind that") is fine when the context reads
+  better with it.
+- **A data list is one row of values with a Copy Data button**: `<table class="basic"
+  data-clipboard-source="questionStatementTable1" role="presentation">`, one `<tr>`,
+  no headers, then the Copy Data button, as the live QB questions show it (DIS 3e
+  4.2.Bonus1). The Copy Data button appears ONCE, in the stem; the tutor
+  headers (hint, solution, error explanations, Step-By-Step) repeat the data list
+  without the button and without `data-clipboard-source`.
+- **The iteration table holds only what varies**: a word, a phrase or a number. Text
+  that is the same in every version stays in the question itself, with only the
+  changing part as a variable ("How will the standard deviation be affected if
+  @Variable...?", never the whole sentence in the table). Checked automatically: a
+  text column whose every row starts or ends with the same four or more words is an
+  ERROR (BEG3 3.2.PCN20, 2026-10-25).
+- **No bold for the final answer** (and no decorative bold anywhere).
+- **A label and its value are one expression**: "Mean = 4" is built as one
+  expression, never "Mean =" typed as text beside a built number.
+
 ## The rule registry — check this BEFORE arguing about a rule
 ## (added 2026-08-19)
 
@@ -3162,6 +3202,12 @@ unnamed data sets, and its versions included values shaped like test scores and 
 (70 to 145). Nothing stopped an interval variable from being used, because no rule said
 it could not be. The rebuild gives every data set a named ratio context.
 
+**Not when the mean is close to zero** (BEG authors, added to the BEG text 2026-10-25).
+Dividing by a very small mean inflates the CV to a large and uninformative value, so a CV
+question uses data whose mean is well above zero in every version. The authors' text:
+"CV should not be used when the mean is close to zero: dividing by a very small mean
+inflates the CV to an artificially large and uninformative value."
+
 **An existing question that breaks this is flagged, not quietly changed**, as in 8.0:
 name the question, the version and the variable, and wait for the author.
 
@@ -3170,7 +3216,9 @@ the coefficient of variation is an ERROR when its question text or its shown dat
 an interval cue (°F, °C, temperature, IQ, SAT, ACT, z-score, pH, rating, Likert, birth
 year, year built), or when a data column it shows holds a negative value. The check reads
 the words in the question, so it cannot tell an unnamed interval variable from a ratio
-one: name the variable in the stem, and the check and the reviewer can both see it.
+one: name the variable in the stem, and the check and the reviewer can both see it. The same
+check WARNS when a keyed coefficient of variation is above 100% in any version: the mean is
+then smaller than the standard deviation, the sign of a mean close to zero.
 
 #### 8.0b The empirical rule and Chebyshev's Theorem have conditions (BINDING, author, 2026-10-25)
 

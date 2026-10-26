@@ -246,7 +246,10 @@ A question built by changing only the numbers of a few scenarios (for example, 1
 One stray repeat among otherwise distinct scenarios is a slip and is replaced.
 
 The report says, per question, how many answer screens the calculator checked;
-any screen it did not check is listed and needs a person's check. Install
+any screen it did not check is listed and needs a person's check. It also enters
+the value each technology card shows into that step's answer box, graded as Learn
+grades it, so a card a student follows is never marked wrong (author, 2026-10-25).
+Install
 `english-words` (pip) for the name check; without it the check is rougher.
 
 The grading model was confirmed in Learn on 2026-10-25 (9.2.PCN9 and PCN6 in
@@ -292,11 +295,13 @@ the team already settled before building anything:
   then the divider `<br />\n<br />\n`, then the body.
 - Body ends: `Therefore, the correct answer is: &ldquo;X&rdquo;.`
 - General feedback (GEE) when every wrong choice has its own explanation: the same
-  opener, then "The answer you submitted is incorrect. You may want to check your
-  work and try again."
+  opener, then a short redirect such as "You may want to check your work and try
+  again." Students never see it (a multiple-choice step does not trigger the GEE),
+  so its wording is not a defect (author, 2026-10-25).
 - Single-step questions: `questionHeader` is empty; the stem is in `<p>` in the step.
-- Small whole numbers in prose (such as 0, 1, and 2) are plain text, not
-  hand-written `<math>`; equations go in the Expression Builder.
+- Whole numbers less than 10 in prose (0 to 9) are plain text; 10 and above,
+  decimals, values with units and equations go in the Expression Builder (author,
+  2026-10-25).
 
 ## Logging: the tracker and the Question Changes page
 

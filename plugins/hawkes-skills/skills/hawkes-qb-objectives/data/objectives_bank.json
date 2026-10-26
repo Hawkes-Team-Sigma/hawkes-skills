@@ -1,5 +1,5 @@
 {
- "count": 822,
+ "count": 823,
  "objectives": [
   {
    "objective": "Calculate critical F-values",
@@ -6613,6 +6613,17 @@
    "source": "seed"
   },
   {
+   "objective": "Recognize that a data set with identical values has a range, variance, and standard deviation of zero",
+   "objectiveId": "ND-20-U-12",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Investigation",
+   "questionType": "Understanding",
+   "source": "author 2026-10-25 (BEG 3e 3.2.PCN5)"
+  },
+  {
    "objective": "Subset a data set and calculate summary statistics for the subset",
    "objectiveId": "ND-80-A-01",
    "unit": "ND",
@@ -9042,6 +9053,28 @@
    "gaise": "Communicating Results",
    "questionType": "Reasoning",
    "source": "seed"
+  },
+  {
+   "objective": "Evaluate a statement about variance and standard deviation",
+   "objectiveId": "ND-20-R-12",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "author 2026-10-25 (BEG 3e 3.2 audit)"
+  },
+  {
+   "objective": "Calculate the variance and standard deviation of grouped data",
+   "objectiveId": "ND-90-A-03",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Grouped Data",
+   "cognitiveType": "Application",
+   "gaise": "Data Investigation",
+   "questionType": "Application",
+   "source": "author 2026-10-25 (BEG 3e 3.2 audit)"
   }
  ]
 }

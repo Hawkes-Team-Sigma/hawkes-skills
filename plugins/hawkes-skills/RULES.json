@@ -1,5 +1,28 @@
 [
  {
+  "id": "static-text-in-iteration-table",
+  "statement": "The iteration table holds only what varies (a word, phrase or number); text that is the same in every version stays in the question, with only the changing part as a variable (author, 2026-10-25)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "hint-or-sbs",
+  "statement": "A step has either a hint or a Step-By-Step, never both; never add a hint to a step with a Step-By-Step",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
   "id": "cv-ratio-data",
   "statement": "The coefficient of variation needs ratio data: every data set in a question that computes a CV is a named ratio variable (prices, counts, weights, times) in every version; never temperatures in degrees F or C, calendar years, IQ or other standardized scores, z-scores, pH, ratings, or data with a negative value",
   "enforced": "ERROR",
@@ -9,6 +32,18 @@
   "reviewer_items": [
    "1"
   ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "cv-mean-near-zero",
+  "statement": "The coefficient of variation is not used when the mean is close to zero: a very small mean inflates the CV to an uninformative value; a keyed CV above 100% is the warning sign",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md"
   ]

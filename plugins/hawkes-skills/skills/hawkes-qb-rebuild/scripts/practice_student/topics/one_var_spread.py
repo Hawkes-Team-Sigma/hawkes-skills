@@ -119,6 +119,7 @@ def quantities(q, row, spec):
     add('ss_raw', 'ss', 'wrong', sum(v * v for v in x), 'the sum of the squared data values')
     add('psd_rounded', 'psd', 'wrong', math.sqrt(float(round(D(ss / n), 1))),
         'the square root of the rounded population variance')
+    Q['psd_rounded']['tags'].add('precision')  # a rounding slip, not a wrong method
 
     def addt(name, fam, kind, values, label, fb=False):
         Q[name] = {'family': fam, 'kind': kind, 'value': tuple(D(v) for v in values), 'label': label, 'tags': set(),

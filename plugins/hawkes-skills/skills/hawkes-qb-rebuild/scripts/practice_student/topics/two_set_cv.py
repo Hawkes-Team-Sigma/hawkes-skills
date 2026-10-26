@@ -6,6 +6,10 @@ Spec (one entry per question in the spec file):
    "a": "B:O",             # the columns that hold Data Set A
    "b": "P:Z",             # the columns that hold Data Set B
    "set": "var"}           # optional; the first Set otherwise
+OR, when the question gives each set's mean and standard deviation and asks for each CV in
+its own part:
+  {"topic": "two_set_cv", "given": {"Brand A": ["A", "C"], "Brand B": ["B", "D"]},
+   "pick": "G"}            # optional: the column naming the set with the smaller CV
 
 Every route gives the same CV: the book's formula, CV = s / x-bar * 100%, and every
 technology, which only shows the mean and the standard deviation to more or fewer places.
@@ -25,8 +29,16 @@ from qrender import col_index, col_letter, shown_data  # noqa: F401
 FAMILY = {'cv2': 'coefficient of variation of each data set'}
 
 
+GIVEN_LABELS = []
+
+
 def family_of_text(question, prefix):
     t = (prefix + ' ' + question).lower()
+    m = re.search(r'coefficient of variation for ((?:brand|data set|group) \w+)', prefix + ' ' + question, re.I)
+    if m:
+        lab = m.group(1)[0].upper() + m.group(1)[1:]
+        FAMILY.setdefault('cv:' + lab, 'coefficient of variation for ' + lab)
+        return 'cv:' + lab
     if 'coefficient of variation' in t or re.search(r'\bcv\b', t):
         return 'cv2'
     return None
@@ -56,7 +68,34 @@ def _stats(x):
 _cache = {}
 
 
+def _given(q, row, spec):
+    sn = spec.get('set') or next(iter(q.sets))
+    out = {}
+    for lab, (mc, sc) in spec['given'].items():
+        m, s = _num(q.cell(sn, mc, row)), _num(q.cell(sn, sc, row))
+        out[lab] = (m, s)
+    return out
+
+
 def quantities(q, row, spec):
+    if 'given' in spec:
+        for lab in spec['given']:
+            if lab not in GIVEN_LABELS:
+                GIVEN_LABELS.append(lab)
+                FAMILY['cv:' + lab] = 'coefficient of variation for ' + lab
+        G = _given(q, row, spec)
+        Q = {}
+        for lab, (m, s) in G.items():
+            others = [x for x in G if x != lab]
+            def add(name, kind, value, label, fb=False, lab=lab):
+                Q[name + lab] = {'family': 'cv:' + lab, 'kind': kind, 'value': D(value), 'label': label, 'tags': set(),
+                                 'feedback_expected': fb}
+            add('cv', 'right', 100 * s / m, 'the coefficient of variation for ' + lab)
+            add('rev', 'wrong', 100 * m / s, 'the mean divided by the standard deviation', fb=True)
+            add('frac', 'wrong', s / m, 'the ratio not multiplied by 100', fb=True)
+            for o in others:
+                add('other', 'wrong', 100 * G[o][1] / G[o][0], 'the other set\'s coefficient of variation', fb=True)
+        return Q
     key = (id(q), row)
     if key in _cache:
         return _cache[key]
@@ -73,6 +112,7 @@ def quantities(q, row, spec):
     addt('cv_frac', 'wrong', lambda n, m, s, p: s / m, 'the ratio not multiplied by 100', fb=True)
     addt('cv_rounded', 'wrong', lambda n, m, s, p: 100 * round(s, 1) / round(m, 1),
          'the coefficients of variation from a mean and standard deviation rounded to one decimal place', fb=True)
+    Q['cv_rounded']['tags'].add('precision')  # a rounding slip, not a wrong method
     _cache[key] = Q
     return Q
 
@@ -81,6 +121,18 @@ def check_choice(q, row, unit, spec, lab):
     """Which data set has the larger (or smaller) spread: the keyed choice must be the set
     with the larger (or smaller) coefficient of variation."""
     ans = unit.get('answers') or []
+    if 'given' in spec:
+        G = _given(q, row, spec)
+        cvs = {l: 100 * s / m for l, (m, s) in G.items()}
+        best = min(cvs, key=cvs.get)
+        texts = [q.render(a.get('text') or '', row).strip() for a in ans]
+        keyed = [t for t, a in zip(texts, ans) if (a.get('credit') or 0) >= 100]
+        if len(set(round(v, 2) for v in cvs.values())) < len(cvs):
+            return [('ERROR', 'cv-tie', 'the coefficients of variation are equal at two decimal places.')]
+        if keyed != [best]:
+            return [('ERROR', 'wrong-key', 'the keyed choice is not the set with the smaller coefficient of variation.',
+                     f'key {keyed}, CVs {cvs}')]
+        return []
     texts = [q.render(a.get('text') or '', row).strip() for a in ans]
     if not any(re.fullmatch(r'Data Set [AB]', t) for t in texts):
         return None
@@ -105,6 +157,12 @@ def check_choice(q, row, unit, spec, lab):
 
 def check_version(q, row, spec):
     out = []
+    if 'given' in spec:
+        for lab, (m, sd) in _given(q, row, spec).items():
+            if m <= 0:
+                out.append(('ERROR', 'cv-not-ratio', 'data', 'the coefficient of variation needs ratio data, but the mean of %s '
+                            'is not above zero.' % lab))
+        return out
     a, b = _set(q, row, spec, 'a'), _set(q, row, spec, 'b')
     shown = [_num(t) for t in shown_data(q, row)]
     if shown and sorted(shown) != sorted(a + b):
@@ -121,5 +179,7 @@ def check_version(q, row, spec):
 
 def load(q, row, spec):
     """What makes one version more work than another (see check_load in the practice student)."""
+    if 'given' in spec:
+        return {}
     return {'number of data values in Data Set A': len(_set(q, row, spec, 'a')),
             'number of data values in Data Set B': len(_set(q, row, spec, 'b'))}
