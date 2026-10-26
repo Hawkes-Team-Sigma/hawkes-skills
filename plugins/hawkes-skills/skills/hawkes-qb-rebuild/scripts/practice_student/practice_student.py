@@ -542,8 +542,9 @@ TOOL_NAMES = {'ti': 'TI-84', 'xl': 'Excel', 'ds': 'Desmos', 'r': 'R', 'mt': 'Min
 
 def check_tech_cards(q, rep):
     """Every technology card's final value must grade as correct (author, 2026-10-25): the
-    value a card shows, entered in the answer box, is rounded and compared exactly as Learn
-    does. A card whose number does not match the answer key is an ERROR."""
+    value a card shows, rounded as the stem asks (to the places the key shows) and entered in
+    the answer box, is graded exactly as Learn does. A card whose number does not match the
+    answer key is an ERROR."""
     E = {int(e['index']): e for e in (q.d.get('expressions') or []) if str(e.get('index', '')).lstrip('-').isdigit()}
     one = re.compile(r'^\s*[^=]+?\s*(?:=|\\approx)\s*\{?(\\variable\[\w+\]\[[A-Z]+\])\}?\s*$')
     for lab, unit, sbs in q.parts():
@@ -577,7 +578,10 @@ def check_tech_cards(q, rep):
             for tool, refs in cards:
                 vs = [q.value(r, row) for r in refs]
                 vs = [v for v in vs if v is not None]
-                if vs and not any(accepts(v, kv, da, tol) for v in vs):
+                # the student rounds the card's value as the stem asks, to the places the key shows
+                # (one more place than the data, per version, in 3.2: author, 2026-10-25)
+                kp = key_places([kv])
+                if vs and not any(accepts(round_half_up(v, kp), kv, da, tol) for v in vs):
                     bad.setdefault(tool, []).append((row, vs[-1], kv))
         for tool, hits in bad.items():
             row, v, kv = hits[0]
