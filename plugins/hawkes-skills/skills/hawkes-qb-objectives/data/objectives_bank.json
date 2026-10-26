@@ -1,5 +1,5 @@
 {
- "count": 822,
+ "count": 823,
  "objectives": [
   {
    "objective": "Calculate critical F-values",
@@ -6611,6 +6611,17 @@
    "gaise": "Data Investigation",
    "questionType": "Understanding",
    "source": "seed"
+  },
+  {
+   "objective": "Recognize that a data set with identical values has a range, variance, and standard deviation of zero",
+   "objectiveId": "ND-20-U-12",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Investigation",
+   "questionType": "Understanding",
+   "source": "author 2026-10-25 (BEG 3e 3.2.PCN5)"
   },
   {
    "objective": "Subset a data set and calculate summary statistics for the subset",
