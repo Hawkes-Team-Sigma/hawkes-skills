@@ -3303,9 +3303,12 @@ def check_house_conventions(data, errors, warnings):
         # ONE finding per field. 3.2.CQ1 carries 294 ARIA attributes in a single
         # solution; reporting each one buried the other 26 findings and made the
         # report unreadable. Same dedup as the Greek-symbol check.
-        _aria = ARIA_ATTR.findall(text)
+        # a data list's role="presentation" is the author's ruling (2026-10-25, matching QB's own
+        # DIS 3e 4.2.Bonus1): it tells a reader the one-row table is a list, so it is not this note
+        _text_aria = re.sub(r'<table class="basic"[^>]*role="presentation"', '<table class="basic"', text)
+        _aria = ARIA_ATTR.findall(_text_aria)
         if _aria:
-            m = ARIA_ATTR.search(text)
+            m = ARIA_ATTR.search(_text_aria)
             warnings.append(
                 f"{label}: {m.group(0)[:44]!r} — prefer the Expression Builder. "
                 f"ARIA on a technology block did NOT make the value announce: "
