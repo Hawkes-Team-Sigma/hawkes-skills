@@ -121,7 +121,9 @@ Rulings on the conflicts no date settled (author, 2026-10-25):
 - **A data list is one row of values with a Copy Data button**: `<table class="basic"
   data-clipboard-source="questionStatementTable1" role="presentation">`, one `<tr>`,
   no headers, then the Copy Data button, as the live QB questions show it (DIS 3e
-  4.2.Bonus1).
+  4.2.Bonus1). The Copy Data button appears ONCE, in the stem; the tutor
+  headers (hint, solution, error explanations, Step-By-Step) repeat the data list
+  without the button and without `data-clipboard-source`.
 - **No bold for the final answer** (and no decorative bold anywhere).
 - **A label and its value are one expression**: "Mean = 4" is built as one
   expression, never "Mean =" typed as text beside a built number.
