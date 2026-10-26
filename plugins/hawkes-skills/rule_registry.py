@@ -121,6 +121,11 @@ TOPICS = [
     # --- Added 2026-10-25 by the author, while rebuilding BEG 3e 3.2 case 23: the
     # live question asked for the CV of two unnamed data sets, some shaped like test
     # and IQ scores, and nothing said an interval variable was not allowed.
+    # Author 2026-09-25, restated 2026-10-24; broken in BEG3 3.2 cases 2-4 because no
+    # check read it (found 2026-10-25).
+    ("hint-or-sbs",
+     "A step has either a hint or a Step-By-Step, never both; never add a hint to a step with a Step-By-Step",
+     ["a hint or a Step-By-Step, never both"]),
     ("cv-ratio-data",
      "The coefficient of variation needs ratio data: every data set in a question that computes "
      "a CV is a named ratio variable (prices, counts, weights, times) in every version; never "

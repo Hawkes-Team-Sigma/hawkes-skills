@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 122 |
+| tracked rules | 123 |
 | **not enforced at all** (manual review only) | **26** |
 | enforced as a WARNING only (never blocks) | 50 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 57 |
-| validator checks total | 83 ERROR / 135 WARN |
+| not on the reviewer checklist | 58 |
+| validator checks total | 84 ERROR / 135 WARN |
 | reviewer checklist items | 119 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -247,6 +247,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
 | `graph-metadata-string` | ERROR | 1/0 | — | 1 |
+| `hint-or-sbs` | ERROR | 1/0 | — | 2 |
 | `html-in-expression` | ERROR | 2/0 | — | 2 |
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |

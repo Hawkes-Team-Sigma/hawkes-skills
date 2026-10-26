@@ -2380,6 +2380,20 @@ _CV_INTERVAL = re.compile(
     r"|\byears? of birth\b|\byears? built\b|\bcalendar years?\b", re.I)
 
 
+def check_hint_or_sbs(q, errors):
+    """A step has either a hint or a Step-By-Step, never both (hawkes-beg-authoring-rules
+    5g item 6, author 2026-09-25, restated 2026-10-24). Missed in BEG3 3.2 cases 2-4 because
+    nothing checked it."""
+    for i, s in enumerate(q.get("steps") or []):
+        if not isinstance(s, dict):
+            continue
+        hint = _html.unescape(re.sub(r"<[^>]+>", " ", str(s.get("hint") or ""))).strip()
+        if hint and s.get("stepByStep"):
+            errors.append(f"steps[{i}]: hint and Step-By-Step: a step has a hint or a Step-By-Step, never both; "
+                          f"this step has both ({len(s['stepByStep'])} Step-By-Step steps). Keep the Step-By-Step and "
+                          f"remove the hint (author, 2026-09-25).")
+
+
 def check_cv_ratio_level(q, errors, warnings=None):
     """The coefficient of variation needs ratio data (hawkes-beg-authoring-rules §8.0a,
     author 2026-10-25). On an interval scale the zero is a convention, so the CV changes
@@ -5377,6 +5391,7 @@ def main():
     check_sbs_metadata_textboxsize(data, errors)
     check_expression_mathml(data, errors, warnings)
     check_writer_mode_steps(data, errors)
+    check_hint_or_sbs(data, errors)
     check_cv_ratio_level(data, errors, warnings)
     check_empirical_chebyshev(data, errors, warnings)
     check_graph_metadata_strings(data, errors)

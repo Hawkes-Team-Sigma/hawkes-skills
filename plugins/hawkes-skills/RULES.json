@@ -1,5 +1,18 @@
 [
  {
+  "id": "hint-or-sbs",
+  "statement": "A step has either a hint or a Step-By-Step, never both; never add a hint to a step with a Step-By-Step",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
   "id": "cv-ratio-data",
   "statement": "The coefficient of variation needs ratio data: every data set in a question that computes a CV is a named ratio variable (prices, counts, weights, times) in every version; never temperatures in degrees F or C, calendar years, IQ or other standardized scores, z-scores, pH, ratings, or data with a negative value",
   "enforced": "ERROR",
