@@ -1,5 +1,15 @@
 [
  {
+  "id": "static-text-in-iteration-table",
+  "statement": "The iteration table holds only what varies (a word, phrase or number); text that is the same in every version stays in the question, with only the changing part as a variable (author, 2026-10-25)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
   "id": "hint-or-sbs",
   "statement": "A step has either a hint or a Step-By-Step, never both; never add a hint to a step with a Step-By-Step",
   "enforced": "ERROR",

@@ -123,6 +123,10 @@ TOPICS = [
     # and IQ scores, and nothing said an interval variable was not allowed.
     # Author 2026-09-25, restated 2026-10-24; broken in BEG3 3.2 cases 2-4 because no
     # check read it (found 2026-10-25).
+    ("static-text-in-iteration-table",
+     "The iteration table holds only what varies (a word, phrase or number); text that is the same in every "
+     "version stays in the question, with only the changing part as a variable (author, 2026-10-25)",
+     ["static text in the iteration table"]),
     ("hint-or-sbs",
      "A step has either a hint or a Step-By-Step, never both; never add a hint to a step with a Step-By-Step",
      ["a hint or a Step-By-Step, never both"]),

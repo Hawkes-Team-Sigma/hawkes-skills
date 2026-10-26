@@ -124,6 +124,12 @@ Rulings on the conflicts no date settled (author, 2026-10-25):
   4.2.Bonus1). The Copy Data button appears ONCE, in the stem; the tutor
   headers (hint, solution, error explanations, Step-By-Step) repeat the data list
   without the button and without `data-clipboard-source`.
+- **The iteration table holds only what varies**: a word, a phrase or a number. Text
+  that is the same in every version stays in the question itself, with only the
+  changing part as a variable ("How will the standard deviation be affected if
+  @Variable...?", never the whole sentence in the table). Checked automatically: a
+  text column whose every row starts or ends with the same four or more words is an
+  ERROR (BEG3 3.2.PCN20, 2026-10-25).
 - **No bold for the final answer** (and no decorative bold anywhere).
 - **A label and its value are one expression**: "Mean = 4" is built as one
   expression, never "Mean =" typed as text beside a built number.

@@ -2380,6 +2380,34 @@ _CV_INTERVAL = re.compile(
     r"|\byears? of birth\b|\byears? built\b|\bcalendar years?\b", re.I)
 
 
+def check_static_text_in_variables(q, errors):
+    """The iteration table holds only what varies (a word, a phrase or a number). Text that
+    is the same in every version stays in the stem (author, 2026-10-25, BEG3 3.2.PCN20,
+    where whole questions sat in the table). An ERROR when every row of a text column
+    starts, or ends, with the same four or more words."""
+    for v in q.get("variables") or []:
+        if not isinstance(v, dict):
+            continue
+        rows = [r for r in (v.get("set") or []) if isinstance(r, list)]
+        if len(rows) < 2:
+            continue
+        for i in range(max(len(r) for r in rows)):
+            vals = [_html.unescape(re.sub(r"<[^>]+>", " ", str(r[i]))).split() if i < len(r) else [] for r in rows]
+            if any(len(w) < 5 for w in vals):
+                continue
+            for side, pick in (("starts", lambda w, k: w[:k]), ("ends", lambda w, k: w[-k:] if k else [])):
+                k = 0
+                while all(len(w) > k for w in vals) and len({tuple(pick(w, k + 1)) for w in vals}) == 1:
+                    k += 1
+                if k >= 4:
+                    errors.append(
+                        f"variables {v.get('name')}[{_col_letter(i) if '_col_letter' in globals() else i}]: static text in the "
+                        f"iteration table: every version {side} with the same words ({' '.join(pick(vals[0], k))!r}). "
+                        f"The table holds only what varies; text that is the same in every version stays in the stem "
+                        f"(author, 2026-10-25).")
+                    break
+
+
 def check_hint_or_sbs(q, errors):
     """A step has either a hint or a Step-By-Step, never both (hawkes-beg-authoring-rules
     5g item 6, author 2026-09-25, restated 2026-10-24). Missed in BEG3 3.2 cases 2-4 because
@@ -5392,6 +5420,7 @@ def main():
     check_expression_mathml(data, errors, warnings)
     check_writer_mode_steps(data, errors)
     check_hint_or_sbs(data, errors)
+    check_static_text_in_variables(data, errors)
     check_cv_ratio_level(data, errors, warnings)
     check_empirical_chebyshev(data, errors, warnings)
     check_graph_metadata_strings(data, errors)
