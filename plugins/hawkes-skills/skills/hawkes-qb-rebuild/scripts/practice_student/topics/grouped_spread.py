@@ -72,6 +72,7 @@ def quantities(q, row, spec):
     add('gsd_n', 'gsd', 'wrong', math.sqrt(pvar), 'the population standard deviation')
     rv = float(Decimal(repr(var)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
     add('gsd_rounded', 'gsd', 'wrong', math.sqrt(rv), 'the square root of the rounded variance')
+    Q['gsd_rounded']['tags'].add('precision')  # a rounding slip, not a wrong method
     return Q
 
 

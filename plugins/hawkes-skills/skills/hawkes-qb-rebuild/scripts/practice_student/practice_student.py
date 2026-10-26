@@ -514,6 +514,18 @@ def check_grading(q, rep, topic, spec):
                     if credit > 0 and not same_as_right:
                         rep.add('ERROR', 'wrong-graded-right', lab,
                                 f'{item["label"]} gets credit.', row, f'{shown} gets {credit}%')
+                    elif credit > 0 and same_as_right:
+                        # the mistake rounds to the correct answer, so a student who made it is graded
+                        # correct. This is what the practice student exists to catch (author,
+                        # 2026-10-25, BEG3 3.2.PCN31): report it, never skip it. Only a mistake that
+                        # equals the correct value exactly, before rounding (all values equal, so
+                        # dividing by n or n - 1 gives 0), is not a grading problem.
+                        exact = any(abs(float(a) - float(b)) < 1e-12
+                                    for n in legit for a, b in zip(val, Q[n]['value'] if isinstance(Q[n]['value'], tuple) else (Q[n]['value'],)))
+                        if not exact and 'precision' not in item.get('tags', ()):  # a rounding slip is not a wrong method
+                            rep.add('ERROR', 'mistake-rounds-to-key', lab,
+                                    f'{item["label"]} rounds to the correct answer, so a student who makes this mistake '
+                                    f'is graded correct. Change this version\'s data.', row, f'{shown} gets {credit}%')
                     elif credit == 0 and not hit and not sbs and item.get('feedback_expected'):
                         rep.add('NOTE', 'general-feedback', lab,
                                 f'{item["label"]} gets only the general feedback.', row)

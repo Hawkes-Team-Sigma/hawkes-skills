@@ -112,6 +112,7 @@ def quantities(q, row, spec):
     addt('cv_frac', 'wrong', lambda n, m, s, p: s / m, 'the ratio not multiplied by 100', fb=True)
     addt('cv_rounded', 'wrong', lambda n, m, s, p: 100 * round(s, 1) / round(m, 1),
          'the coefficients of variation from a mean and standard deviation rounded to one decimal place', fb=True)
+    Q['cv_rounded']['tags'].add('precision')  # a rounding slip, not a wrong method
     _cache[key] = Q
     return Q
 

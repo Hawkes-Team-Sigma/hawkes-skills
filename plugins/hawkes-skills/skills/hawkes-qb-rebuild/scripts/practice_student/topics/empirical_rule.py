@@ -92,6 +92,7 @@ def quantities(q, row, spec):
                 add('rule_%d' % j, 'wrong', p, 'the empirical rule percentage for %d standard deviation%s'
                     % (j, '' if j == 1 else 's'), fb=True)
     add('table', 'wrong', 100 * (_phi(k2) - _phi(-k1)), 'the normal-table area in place of the empirical rule')
+    Q['table']['tags'].add('precision')  # a rounding slip, not a wrong method
     return Q
 
 
