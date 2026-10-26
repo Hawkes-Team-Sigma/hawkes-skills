@@ -94,6 +94,38 @@ proves nothing about the house rules.** Deep-dive docs are in `references/`.
 > formula, list, Roman numeral, or Technology Instructions block. Those rules came
 > out of an NVDA pass on 3.1.CQ6 and are binding for every new question.
 
+## WHICH RULE WINS, and the author's rulings on conflicts (author, 2026-10-25)
+
+A full read of every skill file (2026-10-25) found about 95 places where two written
+rules disagree. They are settled in this order, and an older passage elsewhere that
+says otherwise is superseded by this section:
+
+1. **The author's standing instructions win** (her saved rules, quoted in the
+   skills as "author, <date>").
+2. **Otherwise the newest dated ruling wins.**
+3. **Anything still unclear goes to the author.** Never pick one silently.
+
+Rulings on the conflicts no date settled (author, 2026-10-25):
+
+- **Whole numbers less than 10 in sentences are plain text** (0 to 9, "the 3
+  classes"). Numbers 10 and above, decimals, negatives, values with units and
+  every equation go through the Expression Builder.
+- **The multiple-choice general error explanation is never shown to a student**
+  when every incorrect choice has its own explanation: a multiple-choice step does
+  not trigger the GEE. Its body is a placeholder, so any short redirect is correct,
+  including "You may want to check your work and try again." It is not a defect and
+  not a conflict. Do not flag its wording.
+- **A wrong-answer explanation prefers "Remember that ..."**; a close equivalent
+  ("Recall that", "Note that", "Keep in mind that") is fine when the context reads
+  better with it.
+- **A data list is one row of values with a Copy Data button**: `<table class="basic"
+  data-clipboard-source="questionStatementTable1" role="presentation">`, one `<tr>`,
+  no headers, then the Copy Data button, as the live QB questions show it (DIS 3e
+  4.2.Bonus1).
+- **No bold for the final answer** (and no decorative bold anywhere).
+- **A label and its value are one expression**: "Mean = 4" is built as one
+  expression, never "Mean =" typed as text beside a built number.
+
 ## The rule registry — check this BEFORE arguing about a rule
 ## (added 2026-08-19)
 

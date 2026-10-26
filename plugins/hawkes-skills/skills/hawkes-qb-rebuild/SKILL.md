@@ -292,11 +292,13 @@ the team already settled before building anything:
   then the divider `<br />\n<br />\n`, then the body.
 - Body ends: `Therefore, the correct answer is: &ldquo;X&rdquo;.`
 - General feedback (GEE) when every wrong choice has its own explanation: the same
-  opener, then "The answer you submitted is incorrect. You may want to check your
-  work and try again."
+  opener, then a short redirect such as "You may want to check your work and try
+  again." Students never see it (a multiple-choice step does not trigger the GEE),
+  so its wording is not a defect (author, 2026-10-25).
 - Single-step questions: `questionHeader` is empty; the stem is in `<p>` in the step.
-- Small whole numbers in prose (such as 0, 1, and 2) are plain text, not
-  hand-written `<math>`; equations go in the Expression Builder.
+- Whole numbers less than 10 in prose (0 to 9) are plain text; 10 and above,
+  decimals, values with units and equations go in the Expression Builder (author,
+  2026-10-25).
 
 ## Logging: the tracker and the Question Changes page
 

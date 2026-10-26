@@ -29,6 +29,8 @@ Cross-iteration math is handled separately by the optional Iteration Quality Che
 incorrect." and "It appears you made a mistake in one or more of the following
 areas:" / "It appears you…".
 
+> **SETTLED 2026-10-25 (author): the MC-step GEE is never shown to a student, so any short redirect is correct, including "You may want to check your work and try again." Do not flag its wording.** The note below is kept for history.
+>
 > **SCOPED AGAIN 2026-08-24 — the MC-step GEE filler is EXEMPT.** "Banned in
 > every EE and GEE" was written as a blanket rule and is wrong. On a
 > **multiple-choice** step the GEE never triggers — the student always lands on
