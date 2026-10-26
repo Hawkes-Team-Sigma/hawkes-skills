@@ -246,7 +246,10 @@ A question built by changing only the numbers of a few scenarios (for example, 1
 One stray repeat among otherwise distinct scenarios is a slip and is replaced.
 
 The report says, per question, how many answer screens the calculator checked;
-any screen it did not check is listed and needs a person's check. Install
+any screen it did not check is listed and needs a person's check. It also enters
+the value each technology card shows into that step's answer box, graded as Learn
+grades it, so a card a student follows is never marked wrong (author, 2026-10-25).
+Install
 `english-words` (pip) for the name check; without it the check is rougher.
 
 The grading model was confirmed in Learn on 2026-10-25 (9.2.PCN9 and PCN6 in
