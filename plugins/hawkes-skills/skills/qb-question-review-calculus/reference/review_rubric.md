@@ -286,7 +286,10 @@ Group E — Images, Graphs, SVGs
 - 15 SVGs have unique style IDs and include a height attribute — **`na`** unless visibly
      broken.
 - 16 Any graphs or equations accurately reflect the mathematical content — only flag if
-     graph XML is visibly corrupted or missing; otherwise `na`.
+     graph XML is visibly corrupted or missing; otherwise `na`. **A QB Desmos graph
+     (`@DesmosGraph[n]`) is filled by the calculator** (DESMOS_* below): leave it `na`
+     and the build writes it. If the scrape has no `_desmosGraphs`, say so in the note
+     and ask for a re-scrape with Collector v4.36 or later.
 
 ## ROLE 3 — `sme_all` · SME / Math Integrity  (15 items, idx 0–14)
 
@@ -355,6 +358,12 @@ Group B — Figures (QB graphs, images, SVG)
      text, no `<gridsummary>` and no `<gridcaption>` is failed here automatically**; when
      it has one, read it against the graph in a few iterations (the graph changes with
      the variables, so a fixed description can be wrong in some of them).
+     **A QB Desmos graph (`@DesmosGraph[n]`) has no description field in QB**; Desmos
+     announces only "graph paper" and the axes. So the text around the graph must say
+     what it shows (the function, the asymptote, what the student drags), or a screen
+     reader user cannot answer. Fail this row when the question leans on the graph and
+     no text describes it. If the student must drag a point, note that Desmos's own
+     keyboard and audio-trace controls are the only way in, and say so in the note.
 - 11 No HTML entities inside a figure description. *(auto)*
 - 12 A shaded region (area between curves, a solid's cross-section) is bounded by a
      stroke or clears 3:1 against the canvas, and SVG label text clears 4.5:1. *(auto
@@ -408,6 +417,10 @@ each iteration's values, reads the LaTeX with SymPy and checks:
 | COLLIDE | a wrong answer equal to the key (as a value or as a function, + C matched) | SME 14, QB 8 | Urgent |
 | TOLERANCE | a wrong answer inside the key's tolerance band (QB tests the band before the EE answers, so it is graded correct with no feedback) | SME 14, QB 8 | Urgent |
 | DUPLICATE | two wrong answers equal to each other with DIFFERENT explain errors (the student gets one of two diagnoses). The same mistake written two ways with the same EE is a deliberate form variant and is not flagged | QB 8 | Moderate |
+| DESMOS_MISSING | `@DesmosGraph[n]` is placed in the question but the scrape has no graph n | QB 16 | Urgent |
+| DESMOS_VARS | the Desmos graph's OWN copy of the variable table (`v_{varA}=[...][v_{varIndex}]`) differs from QB's table in some iteration, or has a different number of iterations; the student then sees a graph that disagrees with the answers | QB 16 | Urgent |
+| DESMOS_MATH | the graph's function makes a correct limit answer false or a wrong one true; an "increases/decreases without bound … from the left/right" sentence (answer, solution or Step-by-Step) that the graph contradicts; a dashed line drawn as an asymptote where the function has none | SME 1, QB 16 | Urgent |
+| DESMOS_VIEW | a dashed line or a labeled point outside the graph's window in some iteration | QB 16 | Moderate |
 | MARKUP | in any expression the question uses (stem, answers, tutor, Step-by-Step text and choices), a function's braces that also take in the next term, `\cos{(2x)+\cos^{2}(2x)}`: it renders right, but the MathML (and a screen reader) reads one argument | QB 2 | Minor |
 
 These tiers overrule the default mapping above for these rows: a wrong intermediate line is
@@ -426,6 +439,12 @@ findings, and write your other rows consistently with them.
 - **Graph and text answers.** Points of discontinuity, intervals read off a graph, labeled
   points (B, D), NA, and multiple-choice statements. Check these against the graph's own
   values (the visuals XML and the variable columns), in every iteration.
+- **Desmos graphs, beyond what the calculator reads.** It reads function definitions
+  `f(x)=…`, dashed lines `x=…`, labeled points and limit statements, and prints "Desmos graph
+  lines read 44 of 66". A line it could not read (a point that follows a slider, a
+  piecewise or implicit curve) is yours: compute it from the graph's own lists in
+  `_desmosGraphs`, in every iteration. Remember the graph draws from ITS lists, not QB's
+  table, so read the values there.
 - **Whether each EE matches its number (SME 11, 13).** The calculator does not rebuild a
   wrong answer from the mistake its EE names. Spot-check by computing the named mistake.
 - **Blank cells.** A blank variable cell shows nothing, as in QB: it is how an author hides

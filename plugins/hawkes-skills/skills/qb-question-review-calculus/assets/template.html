@@ -320,7 +320,19 @@ window.MathJax = {
     skipHtmlTags: ['script','noscript','style','textarea','pre','code'],
     ignoreHtmlClass: 'tex2jax_ignore'
   },
-  startup: { typeset: false }
+  startup: {
+    typeset: false,
+    // The baked report draws its first question before this script finishes loading,
+    // so that first screen used to stay as raw LaTeX. Typeset it once MathJax is ready
+    // (2026-10-26).
+    ready() {
+      MathJax.startup.defaultReady();
+      MathJax.startup.promise.then(() => {
+        const c = document.getElementById('content');
+        if (c) MathJax.typesetPromise([c]).catch(err => console.warn('MathJax:', err));
+      });
+    }
+  }
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
@@ -647,6 +659,7 @@ function clearApiKey(){
 //   \variable[var][X]  → green pill with rendered LaTeX value
 //   @Expression[N]     → rendered LaTeX if exprMap[N] exists, else purple [expr N] badge
 //   @Graph[N]          → blue [graph N] badge
+//   @DesmosGraph[N]    → blue [Desmos graph N] badge
 function resolveText(rawHtml, iterValues, exprMap) {
   if (!rawHtml) return '';
 
@@ -755,6 +768,11 @@ function resolveText(rawHtml, iterValues, exprMap) {
     }
     return `<span class="expr-badge">[expr ${n}]</span>`;
   });
+
+  // 2b. @DesmosGraph[N] (QB Desmos graph, added 2026-10-26): a badge. The graph itself is
+  // checked by the calculator (desmos_check.py), not drawn here.
+  html = html.replace(/@DesmosGraph\[(\d+)\]/gi, (m, n) =>
+    `<span class="graph-badge">[Desmos graph ${n}]</span>`);
 
   // 3. Replace @Graph[N] → safe placeholder first, restore SVG at the end
   // (Note: _graphStore is declared at step 0 above)
@@ -1102,6 +1120,7 @@ function resolveTextPlain(raw, iterValues, exprMap) {
       if (val === '') return '';
       return (val !== undefined && val !== null) ? val : m;
     })
+    .replace(/@DesmosGraph\[(\d+)\]/gi, '[Desmos graph]')
     .replace(/@Graph\[(\d+)\]/gi, '[graph]')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<math[^>]*>.*?<\/math>/gi, m => {
@@ -1147,7 +1166,14 @@ function renderField(raw, iterValues, exprMap) {
 // ── FILE LOADING ──────────────────────────────────────────────────────────
 function parseJSON(raw){
   let d = JSON.parse(raw);
-  if (!Array.isArray(d)) d = d.questions || d.items || Object.values(d);
+  // A single question (the writer file from "Copy as Writer", or one file of the batch
+  // zip) is ONE object. Object.values() of it is its fields, not a list of questions, so
+  // the report opened empty ("No questions found") for every single-question scrape.
+  // Fixed 2026-10-26; build_report.kept_questions() mirrors this exactly.
+  if (!Array.isArray(d)) {
+    if (d && d.name && Array.isArray(d.steps)) d = [d];
+    else d = d.questions || d.items || Object.values(d);
+  }
   d = d.filter(q => q.name && q.steps && q.steps.length > 0);
   // Rebuild iterations from variable set if they are missing, empty, or broken
   // (broken = only 1 iteration with empty questionStatement/correctAnswers)
@@ -1435,7 +1461,10 @@ function renderContent(){
     let resolvedText; // declared here so both label-only and standard paths can assign to it
 
     // Detect label-only multi-box: "@Expression[N] ," — reconstruct all fields
-    const isLabelOnly = /^@Expression\[\d+\]\s*[,;]?\s*$/.test(effectiveRawText.trim());
+    // Free response only (2026-10-26): a multiple-choice answer that is a single
+    // @Expression[N] is one complete choice, not the first label of a row of boxes. Read
+    // as a label, the next expressions (the OTHER choices) were pulled into this card.
+    const isLabelOnly = isFR && /^@Expression\[\d+\]\s*[,;]?\s*$/.test(effectiveRawText.trim());
     if (isLabelOnly && exprMap && Object.keys(exprMap).length > 0) {
       const baseIdxMatch = effectiveRawText.match(/@Expression\[(\d+)\]/i);
       if (baseIdxMatch) {

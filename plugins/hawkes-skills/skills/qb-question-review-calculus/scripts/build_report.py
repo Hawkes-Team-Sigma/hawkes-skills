@@ -68,8 +68,8 @@ FAIL_ONLY = {"graphAlt"}
 # Checklist rows the calculator decides: (role, idx) -> (finding types, coverage
 # tags that mean the row was actually checked, severity per finding type).
 CALC_ROWS = {
-    ("sme_all", 1):  (("RECOMPUTE", "KEYMATCH"), ("recompute", "keymatch"),
-                      {"RECOMPUTE": "urgent", "KEYMATCH": "urgent"}),
+    ("sme_all", 1):  (("RECOMPUTE", "KEYMATCH", "DESMOS_MATH"), ("recompute", "keymatch", "desmos_math"),
+                      {"RECOMPUTE": "urgent", "KEYMATCH": "urgent", "DESMOS_MATH": "urgent"}),
     ("sme_all", 5):  (("UNDEFINED",), ("collide",), {"UNDEFINED": "urgent"}),
     ("sme_all", 6):  (("DISPLAY",), ("collide",), {"DISPLAY": "moderate"}),
     ("sme_all", 8):  (("CHAIN", "USUB", "ROOTS", "RESTATE"), ("chain", "usub"),
@@ -81,10 +81,14 @@ CALC_ROWS = {
     ("qb_all", 2):   (("MARKUP",), ("markup",), {"MARKUP": "minor"}),
     ("qb_all", 8):   (("COLLIDE", "TOLERANCE", "DUPLICATE"), ("collide",),
                       {"COLLIDE": "urgent", "TOLERANCE": "urgent", "DUPLICATE": "moderate"}),
+    # QB Desmos graphs (added 2026-10-26, desmos_check.py)
+    ("qb_all", 16):  (("DESMOS_MISSING", "DESMOS_VARS", "DESMOS_MATH", "DESMOS_VIEW"), ("desmos",),
+                      {"DESMOS_MISSING": "urgent", "DESMOS_VARS": "urgent", "DESMOS_MATH": "urgent",
+                       "DESMOS_VIEW": "moderate"}),
 }
 SEV_RANK = {"urgent": 0, "critical": 1, "moderate": 2, "minor": 3}
 # Iteration status per finding type: these two do not make an iteration wrong.
-SOFT = {"DISPLAY", "DUPLICATE", "MARKUP"}
+SOFT = {"DISPLAY", "DUPLICATE", "MARKUP", "DESMOS_VIEW"}
 
 
 # A hidden glyph holding only one of these is *meant* to be silent.
@@ -440,7 +444,10 @@ def _iters_text(lst):
 def kept_questions(parsed):
     """Same filter and order as parseJSON() in the app: a name and a non-empty steps array."""
     if isinstance(parsed, dict):
-        qs = parsed.get("questions") or parsed.get("items") or [parsed]
+        if parsed.get("name") and isinstance(parsed.get("steps"), list):
+            qs = [parsed]
+        else:
+            qs = parsed.get("questions") or parsed.get("items") or list(parsed.values())
     else:
         qs = parsed
     return [q for q in qs if isinstance(q, dict) and q.get("name") and q.get("steps")]
@@ -466,7 +473,8 @@ def apply_calculator(questions, reviews):
             if isinstance(v, list):
                 ran.update(v)
         print(f"  calculator q{qi} {q.get('name')}: {len(findings)} finding(s); "
-              f"checked {sorted(ran)}; solution sides read {cov.get('solution_sides_checked')}")
+              f"checked {sorted(ran)}; solution sides read {cov.get('solution_sides_checked')}"
+              + (f"; Desmos graph lines read {cov['desmos_lines_read']}" if cov.get("desmos_lines_read") else ""))
         air = rv.setdefault("aiResults", {})
 
         # ---- checklist rows
@@ -535,7 +543,10 @@ def apply_calculator(questions, reviews):
         if "tolerance: not in this scrape" in ran:
             not_checked.append("tolerance (this scrape has no Tolerance setting; "
                                "re-scrape with the current collector)")
-        if not ran - {"tolerance: not in this scrape"}:
+        if "desmos: not in this scrape" in ran:
+            not_checked.append("the Desmos graph (this scrape has only its placeholder; "
+                               "re-scrape with Collector v4.36 or later)")
+        if not ran - {"tolerance: not in this scrape", "desmos: not in this scrape"}:
             not_checked.append("everything: the answers are read off a graph or are "
                                "text, so check them by reading")
         rv["iterCheckResult"] = {
@@ -543,11 +554,12 @@ def apply_calculator(questions, reviews):
             "summary": (f"Calculator check over all {n_it} iterations: "
                         f"{len(findings)} finding(s). Solution lines read: "
                         f"{cov.get('solution_sides_checked')}."
+                        + (f" Desmos graph lines read: {cov['desmos_lines_read']}." if cov.get("desmos_lines_read") else "")
                         + (" Not checked: " + "; ".join(not_checked) + "." if not_checked else "")),
             "iterResults": rows,
             "difficultySummary": prev.get("difficultySummary"),
             "mathPlausibilityIssues": [f"✓ {t} ran" for t in sorted(ran)
-                                        if not t.startswith("tolerance:")],
+                                        if not t.startswith(("tolerance:", "desmos:"))],
             "plausibilityIssues": prev.get("plausibilityIssues", []),
             "issues": [f"{f['check']} step {f['step']}, iterations {_iters_text(f['iters'])}: "
                        f"{f['detail']}" for f in findings],
@@ -595,6 +607,93 @@ def validate_reviews(reviews):
     return reviews
 
 
+def _open_in_browser(path, names):
+    """Open the finished report the way a person would and confirm each question is
+    listed. Returns None when no headless browser is available, else a list of problems."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    probs = []
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page()
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("dialog", lambda d: (errs.append(d.message), d.dismiss()))
+            pg.goto("file://" + os.path.abspath(path))
+            pg.wait_for_timeout(2000)
+            text = pg.inner_text("body")
+            b.close()
+    except Exception:
+        return None
+    if "No questions found" in text:
+        probs.append("any question (it shows 'No questions found')")
+    for n in names:
+        if n and n not in text:
+            probs.append(f"the question {n}")
+    probs += [f"an error on load: {e[:120]}" for e in errs]
+    return probs
+
+
+def verify(questions, reviews, out_path, calculator_ran):
+    """Final self-check (added 2026-10-26). A report that opens empty, a question with no
+    review, a lane with missing rows, or an iteration check that does not cover every
+    iteration used to ship silently. Now the build says VERIFIED or NOT VERIFIED, and the
+    reviewer quotes that line to the user."""
+    problems = []
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if not questions:
+        problems.append("no question in the file has a name and steps, so the report would open empty "
+                        "(was the scrape changed or cut short?)")
+    try:
+        import calc_iter_check as cic
+    except ImportError:
+        cic = None
+    iters_per_q = []
+    for qi, q in enumerate(questions):
+        rv = reviews.get(str(qi))
+        name = q.get("name") or f"question {qi}"
+        if not rv:
+            problems.append(f"{name}: no review written for it")
+            continue
+        air = rv.get("aiResults") or {}
+        for role, n in ROLE_ITEM_COUNTS.items():
+            items = (air.get(role) or {}).get("items") or []
+            if len(items) != n:
+                problems.append(f"{name}: the {role} checklist has {len(items)} of {n} rows")
+            pend = [it.get("idx") for it in items if it.get("status") in (None, "", "pending")]
+            if pend:
+                problems.append(f"{name}: the {role} checklist has rows not reviewed: {pend}")
+        n_it = len(cic.build_iterations(q)) if cic else None
+        iters_per_q.append(n_it)
+        if calculator_ran:
+            rows = (rv.get("iterCheckResult") or {}).get("iterResults") or []
+            if n_it and len(rows) != n_it:
+                problems.append(f"{name}: the iteration check covers {len(rows)} of {n_it} iterations")
+    if not os.path.exists(out_path) or os.path.getsize(out_path) < 10000:
+        problems.append("the report file was not written")
+    else:
+        opened = _open_in_browser(out_path, [q.get("name") or "" for q in questions])
+        if opened is None:
+            print("  (browser check skipped: no headless browser here; the data checks above still ran)")
+        elif opened:
+            problems.append("the report opens without " + "; ".join(opened))
+    if problems:
+        print("NOT VERIFIED:")
+        for p in problems:
+            print("  - " + p)
+        sys.exit(1)
+    if calculator_ran:
+        its = ", ".join(str(n) for n in iters_per_q)
+        print(f"VERIFIED: {len(questions)} question(s); every checklist complete; "
+              f"math checked in all iterations ({its}).")
+    else:
+        print(f"VERIFIED (NO MATH CHECK): {len(questions)} question(s); every checklist complete; "
+              f"the calculator did NOT run, so no iteration was math-checked. Tell the user.")
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     default_template = os.path.normpath(os.path.join(here, "..", "assets", "template.html"))
@@ -605,8 +704,8 @@ def main():
     ap.add_argument("--out", required=True, help="Output HTML report path.")
     ap.add_argument("--template", default=default_template, help="Report template HTML.")
     ap.add_argument("--no-calculator", action="store_true",
-                    help="Skip the calculator check (the report then has no math check "
-                         "across iterations). Only for a machine where SymPy cannot be installed.")
+                    help="Skip the calculator check. ONLY when the user, told that the report then "
+                         "has no math check across iterations, asks for it. Never on your own.")
     args = ap.parse_args()
 
     # Read the raw scraped JSON as TEXT — parseJSON() in the app expects a string
@@ -675,10 +774,11 @@ def main():
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(out_html)
 
-    n_q = len(parsed_q) if isinstance(parsed_q, list) else 1
+    n_q = len(kept_questions(parsed_q))
     print(f"OK  ->  {args.out}")
-    print(f"      questions embedded: ~{n_q}, reviews for {len(reviews)} question(s), "
+    print(f"      questions embedded: {n_q}, reviews for {len(reviews)} question(s), "
           f"{len(out_html):,} bytes")
+    verify(kept_questions(parsed_q), reviews, args.out, not args.no_calculator)
 
 
 if __name__ == "__main__":

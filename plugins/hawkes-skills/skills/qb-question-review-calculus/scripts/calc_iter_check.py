@@ -28,6 +28,12 @@ Checks, per iteration:
   ROOTS       "x = a or x = b" that does not solve the equation above it.
   MARKUP      \\cos{(2x)+\\cos^2(2x)}: a function's braces that also take in the next term. It
               renders the same, but the MathML (and a screen reader) reads one argument.
+  DESMOS_*    QB Desmos graphs (@DesmosGraph[n]), added 2026-10-26, in desmos_check.py:
+              DESMOS_MISSING a placed graph absent from the scrape; DESMOS_VARS the graph's own
+              copy of the variable table differs from QB's; DESMOS_MATH the graph contradicts a
+              correct answer, makes a wrong one true, contradicts the tutor, or draws a dashed
+              asymptote that is not one; DESMOS_VIEW a dashed line or labeled point off screen.
+              Needs a scrape from Collector v4.36 or later (the `_desmosGraphs` key).
 
 Usage:  python3 calc_iter_check.py question.json [more.json ...] [--json out.json]
 
@@ -39,7 +45,8 @@ wrong. "solution_sides_checked: 196 of 364" says how much of the working it coul
 read; the rest, and every graph-only or text answer (NA, B, D, intervals read off a
 graph), is still the reviewer's to check by reading.
 """
-import json, re, sys, random, warnings, signal
+import json, os, re, sys, random, warnings, signal
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contextlib import contextmanager
 warnings.filterwarnings("ignore")
 
@@ -810,10 +817,17 @@ def check_question(q):
                         wrong_final = same(last_val[1], key) is False
                     if wrong_final:
                         add("FINAL", si, n, f"solution ends at @Expression[{last_val[0]}] = {sp.latex(last_val[1])}, key is {ca_r[0]}")
+    # QB Desmos graphs (added 2026-10-26): the graph's own variable copy, its window, and
+    # the answers and tutor text checked against the graph's function. See desmos_check.py.
+    import desmos_check
+    dz = desmos_check.check(q, iters, add, lambda tag: coverage.setdefault(1, set()).add(tag),
+                            sys.modules[__name__])
     for f in findings:
         f.pop("key", None)
     cov = {k: sorted(v) for k, v in coverage.items()}
     cov["solution_sides_checked"] = f'{stats["checked"]} of {stats["sides"]}'
+    if dz:
+        cov["desmos_lines_read"] = dz
     return findings, cov
 
 

@@ -31,12 +31,20 @@ that has a `name` and a non-empty `steps` array. Relevant fields per question:
   "iterations":  [ { "iteration":1, "correctAnswers":[...],
                      "iterationValues": { "var[A]": "5", ... } } ],
   "expressions": [ { "index": 0, "value": "\\LaTeX" } ],
-  "visuals":     [ { "xml": "...", "ariaLabel": "alt text" } ]        // optional
+  "visuals":     [ { "xml": "...", "ariaLabel": "alt text" } ],       // optional
+  "_desmosGraphs": [ { "index": 0, "graphId": "...", "width": 480, "height": 360,   // Collector v4.36+
+                       "viewport": {"xmin":-11,"xmax":11,"ymin":-8,"ymax":8},
+                       "expressions": [ {"type":"expression","id":"v_{varA}",
+                                         "latex":"v_{varA}=[1,-2,3][v_{varIndex}]"},
+                                        {"type":"expression","id":"1",
+                                         "latex":"f\\left(x\\right)=\\frac{v_{varB}}{x-v_{varA}}"},
+                                        {"type":"expression","latex":"x=v_{varA}","lineStyle":"DASHED"} ] } ]
 }
 ```
 
-You generally review using **iteration 1** resolved values. `iterations[0]` (or the
-`variables[0].set` rows) give the per-iteration values. Treat `[VARIABLIZED]` content as
+Read the WORDING on **iteration 1** resolved values, but check the MATH in every
+iteration: `iterations` (or the `variables[0].set` rows) give the per-iteration values,
+and the calculator covers them all. Never judge the math from iteration 1 alone. Treat `[VARIABLIZED]` content as
 adapting automatically per iteration.
 
 The build script passes the **raw file text** straight into the app's own `parseJSON()`,
