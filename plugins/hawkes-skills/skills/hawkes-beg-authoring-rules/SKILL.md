@@ -129,7 +129,13 @@ Rulings on the conflicts no date settled (author, 2026-10-25):
   changing part as a variable ("How will the standard deviation be affected if
   @Variable...?", never the whole sentence in the table). Checked automatically: a
   text column whose every row starts or ends with the same four or more words is an
-  ERROR (BEG3 3.2.PCN20, 2026-10-25).
+  ERROR ("static text in the iteration table", BEG3 3.2.PCN20, 2026-10-25).
+  **A figure column is exempt** (author, 2026-10-28): when every cell is one whole
+  figure (an `<svg>` with its screen-reader description, or a QB graph), its title,
+  axis labels and description repeat because they belong to the figure, not to the
+  stem. Elite reviews each figure as one object; what they check is that the title
+  and description are plain text, the description states each detail once and names
+  every labelled value, and the numbers drawn on the graph are Math.
 - **No bold for the final answer** (and no decorative bold anywhere).
 - **A label and its value are one expression**: "Mean = 4" is built as one
   expression, never "Mean =" typed as text beside a built number.

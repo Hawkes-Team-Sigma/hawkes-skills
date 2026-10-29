@@ -2380,11 +2380,21 @@ _CV_INTERVAL = re.compile(
     r"|\byears? of birth\b|\byears? built\b|\bcalendar years?\b", re.I)
 
 
+_FIGURE_CELL = re.compile(r'<svg\b|<p class="[^"]*\bqml_graph\b')
+
+
 def check_static_text_in_variables(q, errors):
     """The iteration table holds only what varies (a word, a phrase or a number). Text that
     is the same in every version stays in the stem (author, 2026-10-25, BEG3 3.2.PCN20,
     where whole questions sat in the table). An ERROR when every row of a text column
-    starts, or ends, with the same four or more words."""
+    starts, or ends, with the same four or more words.
+
+    A FIGURE column is exempt (author, 2026-10-28): when every cell is one whole
+    figure -- an <svg> (with its screen-reader description) or a QB graph
+    (<p class="... qml_graph ...">) -- the shared words are the figure's own title,
+    axis labels and description, not prose that belongs in the stem. Elite reviews
+    a figure as one object (BEG 4e Chapter 6 notes, Aug-Sep 2026) and never asked
+    for its text to leave the table."""
     for v in q.get("variables") or []:
         if not isinstance(v, dict):
             continue
@@ -2392,6 +2402,9 @@ def check_static_text_in_variables(q, errors):
         if len(rows) < 2:
             continue
         for i in range(max(len(r) for r in rows)):
+            cells = [str(r[i]).strip() for r in rows if i < len(r) and str(r[i]).strip()]
+            if cells and all(_FIGURE_CELL.match(c) for c in cells):
+                continue
             vals = [_html.unescape(re.sub(r"<[^>]+>", " ", str(r[i]))).split() if i < len(r) else [] for r in rows]
             if any(len(w) < 5 for w in vals):
                 continue

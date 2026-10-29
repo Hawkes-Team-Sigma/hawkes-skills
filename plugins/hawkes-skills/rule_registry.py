@@ -125,7 +125,8 @@ TOPICS = [
     # check read it (found 2026-10-25).
     ("static-text-in-iteration-table",
      "The iteration table holds only what varies (a word, phrase or number); text that is the same in every "
-     "version stays in the question, with only the changing part as a variable (author, 2026-10-25)",
+     "version stays in the question, with only the changing part as a variable (author, 2026-10-25). "
+     "A column whose every cell is one whole figure (an <svg> or a QB graph) is exempt (author, 2026-10-28)",
      ["static text in the iteration table"]),
     ("hint-or-sbs",
      "A step has either a hint or a Step-By-Step, never both; never add a hint to a step with a Step-By-Step",

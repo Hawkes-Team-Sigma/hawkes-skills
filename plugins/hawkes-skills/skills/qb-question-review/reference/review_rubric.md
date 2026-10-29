@@ -1149,7 +1149,10 @@ Group B — Expression Builder & Formatting
 - 7  Units/labels present where required.
 
 Group C — Iteration Table (Technical Match)
-- 8  QB iteration table matches the source exactly — **`na`** (needs QB).
+- 8  QB iteration table matches the source exactly — **`na`** (needs QB). No
+  static text in the iteration table: a column whose every version starts or ends with
+  the same words belongs in the question, except a column whose every cell is one
+  whole figure (an `<svg>` or a QB graph), which is exempt (author, 2026-10-28).
 - 9  Text variables use correct tagging — **`na`** unless visibly broken.
 - 10 No overlap between correct-answer and wrong-answer text in any iteration.
 

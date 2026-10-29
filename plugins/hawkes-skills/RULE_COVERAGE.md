@@ -8,8 +8,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | **not enforced at all** (manual review only) | **26** |
 | enforced as a WARNING only (never blocks) | 50 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
-| not in any authoring doc | 8 |
-| not on the reviewer checklist | 59 |
+| not in any authoring doc | 7 |
+| not on the reviewer checklist | 58 |
 | validator checks total | 85 ERROR / 135 WARN |
 | reviewer checklist items | 119 |
 
@@ -260,7 +260,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 5/10 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |
-| `static-text-in-iteration-table` | ERROR | 1/0 | — | 0 |
+| `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 1/0 | — | 5 |
