@@ -215,10 +215,15 @@ that accepts a `style` attribute for size and colour.
 
 ## 6. Accessibility
 
-The four-part shape from `ACCESSIBILITY_MARKUP_STANDARDS.md` §4b:
-`role="img"` + `aria-labelledby="[descId] [titleId]"`, a short `<title id>`, a
-`<g aria-hidden="true">` around the graphics, and the description in a trailing
-`<div class="sr-only" id>`.
+The four-part shape from `ACCESSIBILITY_MARKUP_STANDARDS.md` §4b, **as revised
+2026-08-18 (Syam)**: `role="img"` + `aria-labelledby="[…]-name"` naming the
+short `<title id="[…]-name">` ONLY, + `aria-describedby="[…]-desc"` pointing at
+the description in a trailing `<div class="sr-only" id="[…]-desc">`, with a
+`<g aria-hidden="true">` around the graphics. Ids follow the SVG Best Practices
+convention `[PRODUCT][SUBTYPE][LESSON][SCREEN]`, lower case, unique per figure,
+e.g. `beg4qb64cq5jit3-name` / `-desc` (BEG 4e Chapter 6, migrated 2026-10-28 by
+QB-source `fix_ch6_figure_aria_2026-10-28.py`). The old
+`aria-labelledby="[descId] [titleId]"` form is retired.
 
 **`.sr-only` is confirmed present in the platform CSS** (2026-08-13). The
 practice page uses the class itself for its own descriptions:
@@ -240,7 +245,7 @@ authoritative just because it ships:
 |---|---|---|
 | learn screen | `role="img"` + `aria-labelledby` | `<title>` + sr-only sibling |
 | practice page | **`role="presentation"`** | per-region `<title>`/`<desc>` + sr-only live region |
-| QB (this standard) | `role="img"` + `aria-labelledby` | `<title id>` + trailing sr-only div |
+| QB (this standard) | `role="img"` + `aria-labelledby` (title) + `aria-describedby` (description) | `<title id>` + trailing sr-only div |
 
 ### Open platform defects (raise with Hawkes engineering, not fixable in content)
 
