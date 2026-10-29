@@ -412,7 +412,8 @@ a `<div>` is neither a divider nor a paragraph break, it is a two-line gap.
   read "n choose r" / "n P r"** (Elite, 4.5.TB35, 2026-10-29). Never `C_r`. The
   Builder's MathML reads "sub n C sub r", so wrap the whole symbol in
   `<mrow aria-label="n choose r">…</mrow>` inside the MathML (`n P r` for a
-  permutation; `n choose n minus 1` for `{}_{n}C_{n-1}`). MathJax's speech
+  permutation; `n choose n minus 1` for `{}_{n}C_{n-1}`; a `@Variable` value
+  and the TI-84 `nCr` command each take their own form, §0b). MathJax's speech
   engine takes the label in ClearSpeak and MathSpeak. This is the one place an
   `aria-label` is right: it sits inside the MathML, where MathJax reads it, not
   on an HTML element (see `ACCESSIBILITY_MARKUP_STANDARDS.md` §0b). Opening the

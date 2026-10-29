@@ -48,6 +48,20 @@ so re-add it after any Builder edit. The validator ERRORS on an unlabelled
 `nCr` / `nPr` (`counting-notation-spoken`). Confirm on the live page with NVDA
 the first time a lesson uses it.
 
+**Three forms (applied across BEG4 Chapters 4-5, 2026-10-29):**
+
+| The symbol holds | Write | ClearSpeak says |
+|---|---|---|
+| letters or numbers (`{}_{n}C_{r}`, `{}_{70}C_{5}`) | `<mrow aria-label="70 choose 5">` around the two `<msub>` | "70 choose 5" |
+| a `@Variable` value (`{}_{\variable[var][A]}C_{\variable[var][B]}`) | `<mmultiscripts><mi aria-label="choose">C</mi>POST<none/><mprescripts/>PRE<none/></mmultiscripts>`; a permutation keeps a plain `<mi>P</mi>` | "8 choose 3" / "8 P 3" |
+| the TI-84 **command** typed between two numbers (`8 nCr 3`, 5.4.CQ7) | `<mrow aria-label="n C r">` around it | "8 n C r 3" |
+
+Why the variable form differs: a `@Variable` is not known to be filled inside an
+attribute (`hawkes-qb-authoring` § Iteration: it resolves in SVG text, not SVG attributes), so
+the value stays a real `<mn>` and only the C carries a label. MathSpeak reads
+it "Subscript 8 Baseline choose Subscript 3"; ClearSpeak, which is what the
+reviewer heard ("sub n C sub r"), reads it right. Check one on the live page.
+
 | Category | Visual | sr-only text |
 |---|---|---|
 | Superscript, variable | `<var>n</var><sup>th</sup>` | `n superscript th` |

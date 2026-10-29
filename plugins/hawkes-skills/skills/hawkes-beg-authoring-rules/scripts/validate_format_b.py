@@ -5461,10 +5461,13 @@ def check_fr_single_variable_plain(q, errors):
 
 
 _PRESCRIPT_UNBRACED = re.compile(r"\{\}_(?:\{[^}]*\}|\w)[CP]_(?!\{)")
+# Any shape the Builder has stored: one line or pretty-printed, MJX classes,
+# data-latex attributes, braced or bare subscripts (4.5.CQ1, 5.4.CQ7).
+_CS_ELEM = r'(?:<mrow[^>]*>(?:(?!</mrow>).)*?</mrow>|<m[ino][^>]*>[^<]*</m[ino]>)'
 _COUNTING_MML = re.compile(
-    r'<msub><mrow class="MJX-TeXAtom-ORD"></mrow><mrow class="MJX-TeXAtom-ORD">.*?</mrow></msub>'
-    r"<msub><mi>[CP]</mi>")
-_LABEL_BEFORE = re.compile(r'<mrow aria-label="[^"]+">$')
+    r'<msub[^>]*>\s*<mrow[^>]*>\s*</mrow>\s*' + _CS_ELEM + r'\s*</msub>\s*'
+    r'<msub[^>]*>\s*<mi[^>]*>[CP]</mi>', re.S)
+_LABEL_BEFORE = re.compile(r'<mrow aria-label="[^"]+">\s*$')
 
 
 def check_counting_notation(q, errors):
@@ -5520,10 +5523,11 @@ def check_formula_then_case(q, warnings):
         sub = r1
         for a, b in zip(s1, s2):
             if a != b and re.fullmatch(r"[A-Za-z]", a):
-                sub = re.sub(r"(?<![A-Za-z\\])%s(?![A-Za-z])" % a,
-                             "(%s)" % b if len(b) > 1 else b, sub)
-        squash = lambda s: re.sub(r"\\left|\\right|[\s()]", "", s)
-        if sub != r1 and squash(sub) == squash(r2):
+                rep = "(%s)" % b if len(b) > 1 else b
+                sub = re.sub(r"(?<![A-Za-z\\])%s(?![A-Za-z])" % a, lambda _m, rep=rep: rep, sub)
+        squash = lambda s: re.sub(r"\\left|\\right|[\s(){}]", "", s)
+        # The case row may carry on simplifying ("= ... = 1001", 4.6.CQ1).
+        if sub != r1 and squash(r2).startswith(squash(sub)):
             warnings.append(
                 f"expressions[{e.get('index')}]: a general formula and the formula "
                 f"for the question's case share one \\eqalign — split them into two "
