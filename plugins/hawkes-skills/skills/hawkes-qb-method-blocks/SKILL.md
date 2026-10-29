@@ -600,7 +600,7 @@ the rule read from the BEG4 Chapter 6 panels
 
 | tool | Normal Probability / Inverse Normal | e.g. 6.4.6 |
 |---|---|---|
-| TI-84 | 10 significant digits (not in the OT panels) | 198.6765205 |
+| TI-84 | 7 significant digits: not in the OT panels, and its normalcdf/invNorm drift from the exact value past about the 7th digit (6.5.3 screen 0.5376405433, exact 0.5376404813) | 198.6765 |
 | Excel | 9 decimal places, at most 10 significant digits | 198.6765205 |
 | Desmos | 12 significant digits (the value opened with the caret) | 198.676520499 |
 | Minitab | 6 significant digits, trailing zeros kept | 198.677 |

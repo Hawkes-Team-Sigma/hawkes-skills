@@ -233,8 +233,12 @@ PRECISION_RULE = {"ti": ("sig", 10), "xl": ("sig", 10), "ds": ("sig", 10),
 #   Rguroo  5 significant digits
 #   SPSS, JMP 5 decimal places
 #   Hawkes  6 decimal places (0.926471, 198.676520, 0.537640)
-# TI-84 is not in the OT panels; it keeps 10 significant digits.
-NORMAL_OT = {"xl": ("xl", 10), "ds": ("sig", 12), "mt": ("sigk", 6), "r": ("sig", 7),
+# TI-84 is not in the OT panels. Its normalcdf / invNorm drift from the exact value
+# past about the seventh digit (6.5.3 screen 0.5376405433, exact 0.5376404813;
+# 6.5.4 screen 4.44429795E-5, exact 4.442470956E-5), so a card cannot match the
+# screen to 10 digits from a computed value: it shows 7 significant digits (author,
+# 2026-10-29).
+NORMAL_OT = {"ti": ("sig", 7), "xl": ("xl", 10), "ds": ("sig", 12), "mt": ("sigk", 6), "r": ("sig", 7),
              "rg": ("sig", 5), "sp": ("dp", 5), "jmp": ("dp", 5), "hk": ("dp", 6)}
 PRECISION_BY_OP = {"Normal Probability": NORMAL_OT, "Inverse Normal": NORMAL_OT}
 
