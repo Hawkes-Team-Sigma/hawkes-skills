@@ -14,25 +14,30 @@ and when it was fixed.
 
 ---
 
-## 1. Function Finder, 6.5 coverage   *(BEG4 Ch6 review, 2026-10-28)*
+## 1. Function Finder, 6.5 coverage   *(BEG4 Ch6 review, 2026-10-28; fixed 2026-10-29)*
 
-The OT 6.5.3–6.5.5 panels have all of these; the FF lacks them:
+The FF lacked the 6.5 normal approximation: the σ step `sqrt(n*p*(1-p))`, JMP and
+SPSS steps, and the right-tail forms.
 
-- the σ step, `sqrt(n*p*(1-p))`;
-- JMP and SPSS steps for 6.5;
-- the right-tail Desmos and R forms (the **Right** region; `1 - pnorm(...)`).
+Fixed: Normal Probability now has the sub-card **A binomial count X** (section 6.5).
+It carries all nine tools' steps and pictures copied from OT 6.5.3–6.5.5. Sources:
+beg-evaluation `ca0664f6` (`stat-tools/automation/sync_ff_normal_ch06_binom.py`) and
+Content.Interactives PR 17539, merged.
 
-## 2. Function Finder, Inverse Normal: the Rguroo shortcut   *(2026-10-28)*
+## 2. Function Finder, Inverse Normal: the Rguroo shortcut   *(2026-10-28; fixed 2026-10-29)*
 
-The FF's Rguroo shortcut does not match the OT route, which cards follow. The OT
-route is Probability-Simulation › Probability › Probability Calculator › Continuous,
-then Probability ⇒ Values and Lower Tail.
+The shortcut read "Probability Calculator > Continuous > Normal (inverse)". It now
+reads "Probability Calculator > Continuous > Normal; Probability ⇒ Values, Lower Tail",
+the OT 6.4 route. Sources: beg-evaluation `1135ca98` and Content.Interactives PR 17542.
 
-## 3. OT 6.3.1 / 6.3.2: the SPSS column name   *(2026-10-28)*
+The Chi-Square (inverse) shortcut has the same pattern. That is chapter 10 and still
+open.
 
-The panel types the raw x value into a column named `z`. It works, but the value is
-not a z-score. The QB 6.3 cards name the column `x`. Raise this with the panel
-authors; until it changes, either name is acceptable.
+## 3. The SPSS column name   *(2026-10-28; settled 2026-10-29)*
+
+The OT panels name the variable that holds the value `z` (`a` for an area), even when
+the value is a raw x. The OT wins, so the QB cards (6.3, 6.5.CQ2, and 6.4's `a`) and
+the steps_cards templates use the OT names.
 
 ## 4. `references/ot_snapshot.json` did not match the live pages   *(fixed 2026-10-29)*
 

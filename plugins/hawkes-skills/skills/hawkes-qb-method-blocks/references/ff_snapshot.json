@@ -1,7 +1,7 @@
 {
  "generated": "2026-10-29",
  "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "dd1d3a30a4a60adde1dab0bd2635e2e4c9cf289a9cf72e854ff35665ccdde43f",
+ "sha256": "8ca18ce1824b2efb800d7035d9fa3d8dee1cf8c8c698da279bbbad2cc4251a49",
  "operation_count": 93,
  "operations": {
   "Random Samples": {
@@ -9699,7 +9699,7 @@
    },
    "sc": {
     "mt": "Calc > Probability Distributions > Inverse Cumulative Distribution Function; Distribution: Normal",
-    "rg": "Probability Calculator > Continuous > Normal (inverse)"
+    "rg": "Probability Calculator > Continuous > Normal; Probability ⇒ Values, Lower Tail"
    },
    "link": {
     "ti": "https://www2.hawkeslearning.com/Statistics/calculator.html#inverse-normal",
