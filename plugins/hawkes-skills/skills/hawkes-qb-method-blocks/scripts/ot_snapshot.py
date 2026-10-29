@@ -458,6 +458,74 @@ def snapshot_builder(mod: types.ModuleType, chapter: str, build_dir: str = "") -
     return out
 
 
+# ------------------------------------------------------------- the published pages
+# The builders' EX lists carry one shared, book-rounded answer ("res": 0.63), and a
+# panel's "result" is built from it. The per-tool Result lines the student reads
+# (Excel 0.630144572, Desmos 0.630144572002, Minitab 0.630145, ..., Hawkes 0.630145)
+# and the Hawkes pictures are added when the page is written, so they exist only in
+# the published HTML (../chNN/Example_<num>_other_technologies_inline.html, the same
+# file Content.Interactives ships). Read them from there: the page is what is live,
+# and it is what a card must match (2026-10-29: the snapshot said "z-value ≈ 0.63"
+# for every tool and "no Hawkes capture" while the live page showed both).
+_PANE = re.compile(r'<div class="pan" id="otpan-(\w+)"')
+
+
+def _page_path(build_dir: str, chapter: str, num: str) -> str:
+    try:
+        ch = "ch%02d" % int(chapter)
+    except ValueError:
+        return ""
+    return os.path.join(os.path.dirname(build_dir.rstrip("/\\")), ch,
+                        "Example_%s_other_technologies_inline.html" % num)
+
+
+def _page_panes(path: str) -> dict:
+    """{tool: {"result", "values", "media"}} read from a published page."""
+    with open(path, encoding="utf-8") as fh:
+        s = fh.read()
+    s = re.sub(r'data:[^"\')]+', "DATA", s)            # drop embedded media payloads
+    starts = [(m.start(), m.group(1)) for m in _PANE.finditer(s)]
+    out = {}
+    for k, (i, tool) in enumerate(starts):
+        j = starts[k + 1][0] if k + 1 < len(starts) else len(s)
+        pane = s[i:j]
+        rm = re.search(r'<span class="result">(.*?)</span><span class="sr-only">', pane, re.S)
+        result = _text(rm.group(1)) if rm else ""
+        media = []
+        if re.search(r"<img\b", pane, re.I):
+            media.append("image")
+        if re.search(r"<video\b", pane, re.I):
+            media.append("video")
+        out[tool] = {"result": result, "values": _result_value(result), "media": media}
+    return out
+
+
+def overlay_pages(examples: dict, build_dir: str) -> tuple[int, int]:
+    """Replace each documented tool's result/values with the published page's, and
+    record the page's pictures. Returns (pages read, panes updated)."""
+    pages = panes = 0
+    for num, rec in examples.items():
+        path = _page_path(build_dir, rec.get("chapter", ""), num)
+        if not path or not os.path.isfile(path):
+            continue
+        pages += 1
+        live = _page_panes(path)
+        rec["page"] = os.path.relpath(path, os.path.dirname(build_dir.rstrip("/\\")))
+        for tool, t in rec.get("tools", {}).items():
+            p = live.get(tool)
+            if not p or not t.get("documented"):
+                continue
+            if p["result"]:
+                t["builder_result"] = t.get("result", "")
+                t["result"], t["values"] = p["result"], p["values"]
+            if p["media"]:
+                t["media"] = sorted(set(t.get("media", [])) | set(p["media"]))
+                if t.get("evidence") == "vendor-doc":
+                    t["evidence"] = "screenshot" if "image" in p["media"] else "recording"
+            panes += 1
+    return pages, panes
+
+
 def main(argv=None):
     for _stream in (sys.stdout, sys.stderr):           # cp1252 consoles (Windows)
         try:
@@ -502,8 +570,11 @@ def main(argv=None):
         print("  ok %-28s ch%-3s %2d example(s), %d tool(s)"
               % (name, ch, len(got), len(discover_tools(mod, probe=None))))
 
+    pages, panes = overlay_pages(examples, bdir)
+    print("  pages: %d published page(s) read, %d tool pane(s) taken from the page" % (pages, panes))
+
     snap = {"generated": datetime.date.today().isoformat(),
-            "build_dir": bdir, "builders": meta,
+            "build_dir": bdir, "builders": meta, "pages_read": pages,
             "example_count": len(examples), "examples": examples}
 
     if args.show:

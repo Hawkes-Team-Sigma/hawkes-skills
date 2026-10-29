@@ -34,10 +34,15 @@ The panel types the raw x value into a column named `z`. It works, but the value
 not a z-score. The QB 6.3 cards name the column `x`. Raise this with the panel
 authors; until it changes, either name is acceptable.
 
-## 4. `references/ot_snapshot.json` is stale   *(2026-10-29)*
+## 4. `references/ot_snapshot.json` did not match the live pages   *(fixed 2026-10-29)*
 
-The snapshot predates the Hawkes captures and the per-tool Result lines. Its "result"
-field holds the example's rounded answer (0.63, 198.7), not each tool's display. Read
-the OT HTML in Content.Interactives (`Source/BEG4/Other_Technologies/`), not the
-snapshot, for display precision. `ff_cards.PRECISION_BY_OP` was built from the HTML.
-Re-run `ot_snapshot.py` to refresh the snapshot.
+The snapshot was built only from the OT builder scripts. Their panels carry the
+example's book-rounded answer (0.63, 198.7) for every tool. The per-tool Result lines
+and the Hawkes pictures are added when each page is written, so the snapshot missed
+them, and Hawkes was recorded as "vendor-doc" while the live page showed its capture.
+
+`ot_snapshot.py` now also reads each published page
+(`../chNN/Example_<num>_other_technologies_inline.html`, the same file
+Content.Interactives ships). It takes every tool's Result line and pictures from the
+page and keeps the builder's line as `builder_result`. Re-run it after any OT rebuild
+so the snapshot keeps matching the live pages.
