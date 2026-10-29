@@ -110,8 +110,16 @@ def ff_tool_blob(ff: dict, op: str, tool: str) -> str:
     parts = [rec.get("syn", {}).get(tool, ""), rec.get("sc", {}).get(tool, "")]
     if tool == "hk":
         parts.append(rec.get("hk", ""))
-    for s in (rec.get("steps", {}).get(tool) or []):
-        parts.append(step_text(s))
+    # The operation's own steps, then its sub-cards' (rv variants such as "A binomial
+    # count X" on Normal Probability, which carry the 6.5 sqrt(np(1-p)) step). A tool's
+    # steps can be one list or routes ({"desktop": [...], "web": [...]}).
+    sets = [rec.get("steps", {}).get(tool)]
+    sets += [v.get(tool) for v in (rec.get("variants") or {}).values()]
+    for got in sets:
+        routes = got.values() if isinstance(got, dict) else [got or []]
+        for steps in routes:
+            for s in steps or []:
+                parts.append(step_text(s))
     return txt(" ".join(p for p in parts if p)).lower()
 
 

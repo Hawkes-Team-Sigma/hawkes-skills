@@ -1,7 +1,7 @@
 {
  "generated": "2026-10-29",
  "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "3fe7de328d595e877f9c6ddb81481ab98d64ffbdd76c02ca520e42eafa0355ec",
+ "sha256": "dd1d3a30a4a60adde1dab0bd2635e2e4c9cf289a9cf72e854ff35665ccdde43f",
  "operation_count": 93,
  "operations": {
   "Random Samples": {
@@ -9436,6 +9436,244 @@
        "t": "<p class=\"sact\">Type the <strong>x value</strong>, or the <strong>Lower x value</strong> and <strong>Upper x value</strong>, click <strong>Calculate</strong>, and read the <strong>Probability</strong> (for example, Right tail and 0.68 give 0.996540).</p>",
        "img": "img/hawkes/ch07_7_3_1.png",
        "alt": "Hawkes Stat Tool, Normal page. Region is Right tail. Mean is 0.79. Standard deviation is sqrt, open parenthesis, 0.79 times, open parenthesis, 1 minus 0.79, close parenthesis, divided by 100, close parenthesis, and the line under that box shows equals 0.040731. x value is 0.68. Probability shows 0.996540. The normal curve has the area to the right of 0.68 shaded, with its value printed beside it.",
+       "cap": "Hawkes Stat Tool, Normal page"
+      }
+     ]
+    },
+    "Normal Probability: Binomial Approximation": {
+     "ti": [
+      {
+       "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>2nd</code></span><span class=\"sr-only\">2nd</span> then <span aria-hidden=\"true\"><code>VARS</code></span><span class=\"sr-only\">VARS</span> (DISTR), scroll to <span aria-hidden=\"true\"><code>normalcdf(</code></span><span class=\"sr-only\">normal C D F, open parenthesis</span> and press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Enter the lower bound and the upper bound, each bound with the continuity correction (for example, &ldquo;more than 100&rdquo; starts at 100.5), then the mean <i>np</i> and the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)):</p><ul class=\"sact-ul\"><li>If prompted, enter each value and the standard deviation as an expression, then highlight <span aria-hidden=\"true\"><code>Paste</code></span><span class=\"sr-only\">Paste</span> and press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</li><li>If not prompted, type the four values separated by commas (for example, <span aria-hidden=\"true\"><code>normalcdf(100.5,1E99,100.8,√(112(0.90)(1-0.90)))</code></span><span class=\"sr-only\">normal C D F, open parenthesis, 100.5, comma, 1 E 99, comma, 100.8, comma, the square root of, open parenthesis, 112, open parenthesis, 0.90, close parenthesis, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis</span>).</li><li>The square root is <span aria-hidden=\"true\"><code>2nd</code></span><span class=\"sr-only\">2nd</span> then <span aria-hidden=\"true\"><code>x²</code></span><span class=\"sr-only\">x squared</span>. Use <span aria-hidden=\"true\"><code>-1E99</code></span><span class=\"sr-only\">negative 1 E 99</span> or <span aria-hidden=\"true\"><code>1E99</code></span><span class=\"sr-only\">1 E 99</span> for an unbounded side.</li></ul>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span> and read the area (for example, 0.5376405433).</p>",
+       "img": "img/ti/ti-ch06-binom-6_5_3.png",
+       "alt": "TI-84 home screen, line by line: normal C D F, open parenthesis, 100.5, comma, 1 E 99, comma, 100.8, comma, the square root of, open parenthesis, 112, open parenthesis, 0.90, close parenthesis, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis. Result: 0.5376405433.",
+       "cap": "TI-84 home screen with the result"
+      },
+      {
+       "t": "<p class=\"sact\">For the area to the left, use <span aria-hidden=\"true\"><code>-1E99</code></span><span class=\"sr-only\">negative 1 E 99</span> as the lower bound (for example, <span aria-hidden=\"true\"><code>normalcdf(-1E99,25.5,37.5,√(50(0.75)(1-0.75)))</code></span><span class=\"sr-only\">normal C D F, open parenthesis, negative 1 E 99, comma, 25.5, comma, 37.5, comma, the square root of, open parenthesis, 50, open parenthesis, 0.75, close parenthesis, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis</span> gives 4.44429795E-5, which is 0.0000444429795).</p>",
+       "img": "img/ti/ti-ch06-binom-6_5_4.png",
+       "alt": "TI-84 home screen, line by line: normal C D F, open parenthesis, negative 1 E 99, comma, 25.5, comma, 37.5, comma, the square root of, open parenthesis, 50, open parenthesis, 0.75, close parenthesis, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis. Result: 4.44429795E-5.",
+       "cap": "TI-84 home screen with the result"
+      },
+      {
+       "t": "<p class=\"sact\">For the area between two values, enter both corrected bounds (for example, <span aria-hidden=\"true\"><code>normalcdf(299.5,300.5,300,√(400(0.75)(1-0.75)))</code></span><span class=\"sr-only\">normal C D F, open parenthesis, 299.5, comma, 300.5, comma, 300, comma, the square root of, open parenthesis, 400, open parenthesis, 0.75, close parenthesis, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis</span> gives 0.0460404479).</p>",
+       "img": "img/ti/ti-ch06-binom-6_5_5.png",
+       "alt": "TI-84 home screen, line by line: normal C D F, open parenthesis, 299.5, comma, 300.5, comma, 300, comma, the square root of, open parenthesis, 400, open parenthesis, 0.75, close parenthesis, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis. Result: 0.0460404479.",
+       "cap": "TI-84 home screen with the result"
+      }
+     ],
+     "xl": [
+      {
+       "t": "<p class=\"sact\">In column A type the labels and in column B the values:</p><ul class=\"sact-ul\"><li><b>B1</b> the bound with the continuity correction (for example, 100.5)</li><li><b>B2</b> the mean <i>np</i> (for example, 100.8)</li><li><b>B3</b> the number of trials <i>n</i> (for example, 112)</li><li><b>B4</b> the probability of success <i>p</i> (for example, 0.90)</li><li><b>A5</b> the label of the probability (for example, P(X &gt; 100.5))</li></ul>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <b>B5</b>, type <span aria-hidden=\"true\"><code>=1-NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE)</code></span><span class=\"sr-only\">equals 1 minus NORM dot DIST, open parenthesis, B1, comma, B2, comma, SQRT, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis</span> and press <b>Enter</b> for the area to the right. <span aria-hidden=\"true\"><code>SQRT(B3*B4*(1-B4))</code></span><span class=\"sr-only\">SQRT, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis</span> is the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)) (for example, 0.537640).</p>",
+       "img": "img/xl/ch06_6_5_3.png",
+       "alt": "Excel worksheet. Cell A1 holds x, continuity corrected and cell B1 holds 100.5. Cell A2 holds mean and cell B2 holds 100.8. Cell A3 holds n and cell B3 holds 112. Cell A4 holds p and cell B4 holds 0.90. Cell A5 holds P of X greater than 100.5. Cell B5 holds the formula equals 1 minus NORM dot DIST, open parenthesis, B1, comma, B2, comma, SQRT, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.537640.",
+       "cap": "Excel worksheet"
+      },
+      {
+       "t": "<p class=\"sact\">For the area to the left, type <span aria-hidden=\"true\"><code>=NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE)</code></span><span class=\"sr-only\">equals NORM dot DIST, open parenthesis, B1, comma, B2, comma, SQRT, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis</span> in <b>B5</b> (for example, 25.5, 37.5, 50 and 0.75 give 0.000044425).</p>",
+       "img": "img/xl/ch06_6_5_4.png",
+       "alt": "Excel worksheet. Cell A1 holds x, continuity corrected and cell B1 holds 25.5. Cell A2 holds mean and cell B2 holds 37.5. Cell A3 holds n and cell B3 holds 50. Cell A4 holds p and cell B4 holds 0.75. Cell A5 holds P of X less than 25.5. Cell B5 holds the formula equals NORM dot DIST, open parenthesis, B1, comma, B2, comma, SQRT, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.000044425.",
+       "cap": "Excel worksheet"
+      },
+      {
+       "t": "<p class=\"sact\">For the area between two values, type the lower corrected bound in <b>B1</b>, the upper in <b>B2</b>, <i>np</i> in <b>B3</b>, <i>n</i> in <b>B4</b> and <i>p</i> in <b>B5</b>. Then in <b>B6</b> type <span aria-hidden=\"true\"><code>=NORM.DIST(B2,B3,SQRT(B4*B5*(1-B5)),TRUE)-NORM.DIST(B1,B3,SQRT(B4*B5*(1-B5)),TRUE)</code></span><span class=\"sr-only\">equals NORM dot DIST, open parenthesis, B2, comma, B3, comma, SQRT, open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, minus NORM dot DIST, open parenthesis, B1, comma, B3, comma, SQRT, open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis</span> (for example, 299.5, 300.5, 300, 400 and 0.75 give 0.046040307).</p>",
+       "img": "img/xl/ch06_6_5_5.png",
+       "alt": "Excel worksheet. Cell A1 holds lower, continuity corrected and cell B1 holds 299.5. Cell A2 holds upper, continuity corrected and cell B2 holds 300.5. Cell A3 holds mean and cell B3 holds 300. Cell A4 holds n and cell B4 holds 400. Cell A5 holds p and cell B5 holds 0.75. Cell A6 holds P of 299.5 less than X less than 300.5. Cell B6 holds the formula equals NORM dot DIST, open parenthesis, B2, comma, B3, comma, SQRT, open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, minus NORM dot DIST, open parenthesis, B1, comma, B3, comma, SQRT, open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.046040.",
+       "cap": "Excel worksheet"
+      },
+      {
+       "t": "<p class=\"sact\">Shortcut: in one cell, type <span aria-hidden=\"true\"><code>=NORM.DIST(x,n*p,SQRT(n*p*(1-p)),TRUE)</code></span><span class=\"sr-only\">equals NORM dot DIST, open parenthesis, x, comma, n times p, comma, SQRT, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, comma, TRUE, close parenthesis</span> with the question's numbers in place of the names (for example, <span aria-hidden=\"true\"><code>=1-NORM.DIST(100.5,100.8,SQRT(112*0.90*(1-0.90)),TRUE)</code></span><span class=\"sr-only\">equals 1 minus NORM dot DIST, open parenthesis, 100.5, comma, 100.8, comma, SQRT, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, comma, TRUE, close parenthesis</span>).</p>",
+       "img": null
+      }
+     ],
+     "ds": [
+      {
+       "t": "<strong>Using the Distribution builder.</strong><ol class=\"dsteps\"><li>Click <strong>+</strong> above the expression list, then <strong>inference</strong>, then <strong>Probability Distribution</strong>.</li><li>Choose <strong>Normal distribution</strong>. Enter the mean <i>np</i> as the <strong>mean</strong> and the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)) as the <strong><span aria-hidden=\"true\">stdev</span><span class=\"sr-only\">stdev, the standard deviation</span></strong>, typed as an expression (for example, 100.8 and <span aria-hidden=\"true\"><code>sqrt(112(0.90)(1-0.90))</code></span><span class=\"sr-only\">sqrt, open parenthesis, 112, open parenthesis, 0.90, close parenthesis, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis</span>). Then click <strong>Create Distribution</strong>.</li><li>Expand <strong>Cumulative Probability</strong> and click the region the question asks for: <strong>Left</strong>, <strong>Right</strong> or <strong>Inner</strong> for between. Then type the corrected bound, or both bounds (for example, Right and 100.5).</li><li>Read the probability beside <span aria-hidden=\"true\"><code>P( … ) =</code></span><span class=\"sr-only\">P open parenthesis … close parenthesis equals</span> and click the caret beside it for full precision (for example, 0.537640481257).</li></ol><p>To type the command instead, use the <strong>Copy</strong> button on this row for <span aria-hidden=\"true\"><code>normaldist(np, sqrt(np(1-p))).cdf(lower, upper)</code></span><span class=\"sr-only\">normaldist, open parenthesis, np, comma, sqrt, open parenthesis, np, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis, dot cdf, open parenthesis, lower, comma, upper, close parenthesis</span>.</p>",
+       "img": "img/desmos/ch06_6_5_3_dist.mp4",
+       "alt": "Desmos screen recording. The Probability Distribution builder creates normaldist with mean 100.8 and standard deviation the square root of 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis. Under Cumulative Probability, with the Right region and Area, P of x greater than or equal to 100.5 shows 0.538, and the opened value reads 0.537640481257. The curve is shaded to the right of 100.5.",
+       "cap": "Desmos screen recording"
+      }
+     ],
+     "r": [
+      {
+       "t": "<p class=\"sact\">At the console, type <span aria-hidden=\"true\"><code>1 - pnorm(x, n*p, sqrt(n*p*(1-p)))</code></span><span class=\"sr-only\">1 minus pnorm, open parenthesis, x, comma, n times p, comma, sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span> and press <b>Enter</b> for the area to the right. <span aria-hidden=\"true\"><code>sqrt(n*p*(1-p))</code></span><span class=\"sr-only\">sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis</span> is the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)). For example, <span aria-hidden=\"true\"><code>1 - pnorm(100.5, 100.8, sqrt(112*0.90*(1-0.90)))</code></span><span class=\"sr-only\">1 minus pnorm, open parenthesis, 100.5, comma, 100.8, comma, sqrt, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis</span> returns 0.5376405.</p>",
+       "img": "img/r/ch06_6_5_3.png",
+       "alt": "RStudio console. The command 1 minus pnorm, open parenthesis, 100.5, comma, 100.8, comma, sqrt, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis returns 0.5376405.",
+       "cap": "RStudio console"
+      },
+      {
+       "t": "<p class=\"sact\">For the area to the left, type <span aria-hidden=\"true\"><code>pnorm(x, n*p, sqrt(n*p*(1-p)))</code></span><span class=\"sr-only\">pnorm, open parenthesis, x, comma, n times p, comma, sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span>. For example, <span aria-hidden=\"true\"><code>pnorm(25.5, 37.5, sqrt(50*0.75*(1-0.75)))</code></span><span class=\"sr-only\">pnorm, open parenthesis, 25.5, comma, 37.5, comma, sqrt, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis</span> returns 4.442471e-05, which is 0.00004442471.</p>",
+       "img": "img/r/ch06_6_5_4.png",
+       "alt": "RStudio console. The command pnorm, open parenthesis, 25.5, comma, 37.5, comma, sqrt, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis returns 4.442471e-05, which is 4.442471 times 10 to the power of negative 5.",
+       "cap": "RStudio console"
+      },
+      {
+       "t": "<p class=\"sact\">For the area between two values, type <span aria-hidden=\"true\"><code>pnorm(upper, n*p, sqrt(n*p*(1-p))) - pnorm(lower, n*p, sqrt(n*p*(1-p)))</code></span><span class=\"sr-only\">pnorm, open parenthesis, upper, comma, n times p, comma, sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis, minus pnorm, open parenthesis, lower, comma, n times p, comma, sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span>. For example, <span aria-hidden=\"true\"><code>pnorm(300.5, 300, sqrt(400*0.75*(1-0.75))) - pnorm(299.5, 300, sqrt(400*0.75*(1-0.75)))</code></span><span class=\"sr-only\">pnorm, open parenthesis, 300.5, comma, 300, comma, sqrt, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis, minus pnorm, open parenthesis, 299.5, comma, 300, comma, sqrt, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis</span> returns 0.04604031.</p>",
+       "img": "img/r/ch06_6_5_5.png",
+       "alt": "RStudio console. The command pnorm, open parenthesis, 300.5, comma, 300, comma, sqrt, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis, minus pnorm, open parenthesis, 299.5, comma, 300, comma, sqrt, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis returns 0.04604031.",
+       "cap": "RStudio console"
+      }
+     ],
+     "mt": {
+      "web": [
+       {
+        "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Calc &rsaquo; Probability Distributions &rsaquo; Cumulative Distribution Function&hellip;</code></span><span class=\"sr-only\">Calc then Probability Distributions then Cumulative Distribution Function</span>. The dialog that opens is titled <strong>Cumulative Probability</strong>.</p>",
+        "img": "img/minitab/normal_cdf_s1_menu.png",
+        "alt": "Minitab web app Calc menu open, with Probability Distributions and its submenu showing Cumulative Distribution Function.",
+        "cap": "Minitab Calc menu"
+       },
+       {
+        "t": "<p class=\"sact\">Set <strong>Form of input</strong> to <strong>A single value</strong> and enter the <strong>Value</strong>, the bound with the continuity correction (for example, 100.5).</p>",
+        "img": null
+       },
+       {
+        "t": "<p class=\"sact\">Set <strong>Distribution</strong> to <strong>Normal</strong>. Enter the mean <i>np</i> as the <strong>Mean</strong>, and the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)) as the <strong>Standard deviation</strong>, typed to six decimal places because this field takes a number only (for example, 100.8 and 3.174902). Click <strong>OK</strong>.</p>",
+        "img": "img/minitab/ch06_6_5_3_dialog.png",
+        "alt": "Minitab Cumulative Probability dialog. Form of input is A single value, Value is 100.5, Distribution is Normal, Mean is 100.8, Standard deviation is 3.174902.",
+        "cap": "Minitab Cumulative Probability dialog"
+       },
+       {
+        "t": "<p class=\"sact\">Read <strong>P(X &le; x)</strong>, the area to the left. For the area to the right, subtract it from 1 (for example, 1 &minus; 0.462360 = 0.537640).</p>",
+        "img": "img/minitab/ch06_6_5_3_output.png",
+        "alt": "Minitab output for Normal with mean 100.8 and standard deviation 3.17490. For x equal to 100.5, P of X less than or equal to x is 0.462360.",
+        "cap": "Minitab output"
+       },
+       {
+        "t": "<p class=\"sact\">For the area between two values:</p><ul class=\"sact-ul\"><li>Enter both corrected bounds in worksheet column <strong>C1</strong> (for example, 299.5 and 300.5).</li><li>Set <strong>Form of input</strong> to <strong>A column of values</strong> and <strong>Values in</strong> to <strong>C1</strong>.</li><li>Set the Distribution, Mean and Standard deviation as in step 3 (for example, 300 and 8.660254), and click <strong>OK</strong>.</li></ul>",
+        "img": "img/minitab/ch06_6_5_5_dialog.png",
+        "alt": "Minitab Cumulative Probability dialog. Form of input is A column of values, Values in is C1, Distribution is Normal, Mean is 300, Standard deviation is 8.660254.",
+        "cap": "Minitab Cumulative Probability dialog"
+       },
+       {
+        "t": "<p class=\"sact\">Subtract: P(upper) &minus; P(lower) (for example, 0.523020 &minus; 0.476980 = 0.046040).</p>",
+        "img": "img/minitab/ch06_6_5_5_output.png",
+        "alt": "Minitab output for Normal with mean 300 and standard deviation 8.66025. For x equal to 299.5, P of X less than or equal to x is 0.476980; for x equal to 300.5, it is 0.523020.",
+        "cap": "Minitab output"
+       }
+      ]
+     },
+     "rg": [
+      {
+       "t": "<p class=\"sact\">Open the <strong>Probability-Simulation</strong> toolbox, then <span aria-hidden=\"true\"><code class=\"mpath\">Probability &rsaquo; Probability Calculator &rsaquo; Continuous</code></span><span class=\"sr-only\">Probability then Probability Calculator then Continuous</span>. The window that opens is titled <strong>Continuous Distributions Probability Calculator</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Select <strong>Values &rArr; Probability</strong> and select <strong>Normal</strong> as the distribution. Enter the mean <i>np</i> as the <strong>Mean (&mu;)</strong> and the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)) as the <strong>SD (&sigma;)</strong>, typed as an expression with <span aria-hidden=\"true\"><code>sqrt</code></span><span class=\"sr-only\">sqrt</span> in lower case (for example, 100.8 and <span aria-hidden=\"true\"><code>sqrt(112*0.90*(1-0.90))</code></span><span class=\"sr-only\">sqrt, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis</span>).</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Select the region (<strong>Below</strong>, <strong>Above</strong> or <strong>Between</strong>) and type the corrected value, or both values (for example, Above and 100.5). The area appears in the read-out above the distribution drop-down (for example, 0.53764).</p>",
+       "img": "img/rguroo/ch06_6_5_3_dialog.png",
+       "alt": "Rguroo Continuous Distributions Probability Calculator set to Values to Probability. Distribution is Normal, Mean is 100.8, SD is sqrt, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis (the box is too narrow to show all of it), region is Above 100.5. The result box shows 0.53764.",
+       "cap": "Rguroo Probability Calculator"
+      },
+      {
+       "t": "<p class=\"sact\">Check <strong>Graph</strong> to shade the region on the normal curve, with its area (for example, 0.5376).</p>",
+       "img": "img/rguroo/ch06_6_5_3_output.png",
+       "alt": "Normal curve with mean 100.8 and standard deviation 3.174902 with the area to the right of 100.5 shaded. P of X greater than or equal to 100.5 equals 0.5376.",
+       "cap": "Rguroo graph"
+      }
+     ],
+     "sp": [
+      {
+       "t": "<p class=\"sact\">In <strong>Variable View</strong>, name a variable <span aria-hidden=\"true\"><code>z</code></span><span class=\"sr-only\">z</span>. In <strong>Data View</strong>, row 1, type the bound with the continuity correction (for example, 100.5).</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Transform &rsaquo; Compute Variable&hellip;</code></span><span class=\"sr-only\">Transform then Compute Variable</span> and enter <span aria-hidden=\"true\"><code>p</code></span><span class=\"sr-only\">p</span> as the <strong>Target Variable</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">In <strong>Function group</strong>, choose <strong>CDF &amp; Noncentral CDF</strong>. In <strong>Functions and Special Variables</strong>, choose <strong>Cdf.Normal</strong>, then click the up arrow so <span aria-hidden=\"true\"><code>CDF.NORMAL(?,?,?)</code></span><span class=\"sr-only\">CDF dot NORMAL, open parenthesis, question mark, comma, question mark, comma, question mark, close parenthesis</span> appears in <strong>Numeric Expression</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the question marks in order with the column <span aria-hidden=\"true\"><code>z</code></span><span class=\"sr-only\">z</span>, the mean <i>np</i> and the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)), typed as an expression. Then click <strong>OK</strong>.</p><ul class=\"sact-ul\"><li>Area to the left: <span aria-hidden=\"true\"><code>CDF.NORMAL(z, n*p, SQRT(n*p*(1-p)))</code></span><span class=\"sr-only\">CDF dot NORMAL, open parenthesis, z, comma, n times p, comma, SQRT, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></li><li>Area to the right: <span aria-hidden=\"true\"><code>1 - CDF.NORMAL(z, n*p, SQRT(n*p*(1-p)))</code></span><span class=\"sr-only\">1 minus CDF dot NORMAL, open parenthesis, z, comma, n times p, comma, SQRT, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span> (for example, <span aria-hidden=\"true\"><code>1 - CDF.NORMAL(z,100.8,SQRT(112*0.90*(1-0.90)))</code></span><span class=\"sr-only\">1 minus CDF dot NORMAL, open parenthesis, z, comma, 100.8, comma, SQRT, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis</span>)</li></ul>",
+       "img": "img/spss/ch06_6_5_3_dialog.png",
+       "alt": "SPSS Compute Variable dialog. Target Variable is p. Numeric Expression is 1 minus CDF dot NORMAL, open parenthesis, z, comma, 100.8, comma, SQRT, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis.",
+       "cap": "SPSS Compute Variable dialog"
+      },
+      {
+       "t": "<p class=\"sact\">Read <span aria-hidden=\"true\"><code>p</code></span><span class=\"sr-only\">p</span> in <strong>Data View</strong> (for example, .53764). To see more places, widen <strong>Decimals</strong> in <strong>Variable View</strong>.</p>",
+       "img": "img/spss/ch06_6_5_3_output.png",
+       "alt": "SPSS Data Editor. Column z holds 100.5000 and column p holds .53764.",
+       "cap": "SPSS Data Editor"
+      },
+      {
+       "t": "<p class=\"sact\">For the area between two values, type both corrected bounds in rows 1 and 2 of <span aria-hidden=\"true\"><code>z</code></span><span class=\"sr-only\">z</span> and compute <span aria-hidden=\"true\"><code>CDF.NORMAL(z, n*p, SQRT(n*p*(1-p)))</code></span><span class=\"sr-only\">CDF dot NORMAL, open parenthesis, z, comma, n times p, comma, SQRT, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span>. Then subtract P(upper) &minus; P(lower) (for example, 0.52302 &minus; 0.47698 = 0.04604).</p>",
+       "img": "img/spss/ch06_6_5_5_output.png",
+       "alt": "SPSS Data Editor. In row 1, column z holds 299.5000 and column p holds .47698. In row 2, column z holds 300.5000 and column p holds .52302.",
+       "cap": "SPSS Data Editor"
+      }
+     ],
+     "jmp": [
+      {
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: DISTRIBUTION CALCULATOR</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>, set Content Type to <strong>Tool</strong> and Tool Type to <strong>Teaching Modules</strong>, then open <strong>DistributionCalculator.jsl</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Leave <strong>Distribution</strong> on <strong>Normal</strong>. Enter the mean <i>np</i> as the <strong>Mean</strong>, and the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)) as the <strong>Std. Dev.</strong>, typed to six decimal places because this field takes a number only (for example, 100.8 and 3.174902).</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Leave <strong>Input values and calculate probability</strong> selected. Under <strong>Probability Options</strong>, choose the region and enter the corrected value, or both values (for example, <strong>X &gt; q</strong> and 100.5):</p><ul class=\"sact-ul\"><li><strong>X &le; q</strong> for the area to the left</li><li><strong>X &gt; q</strong> for the area to the right</li><li><strong>q1 &lt; X &le; q2</strong> for the area between two values</li></ul>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Read <strong>Probability</strong> beneath the options (for example, 0.5376). An area below 0.0001 prints as &lt;.0001.</p>",
+       "img": "img/jmp/ch06_6_5_3_calc.png",
+       "alt": "JMP Distribution Calculator. Normal distribution with Mean 100.8 and Std. Dev. 3.174902, set to Input values and calculate probability. X is greater than q, with Value 100.5. The shaded curve shows Probability equals 0.5376.",
+       "cap": "JMP Distribution Calculator"
+      },
+      {
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: FORMULA COLUMN</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In a new data table, type any value in row 1 of <strong>Column 1</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Cols &rsaquo; New Columns&hellip;</code></span><span class=\"sr-only\">Cols then New Columns</span>, name the column <span aria-hidden=\"true\"><code>p</code></span><span class=\"sr-only\">p</span>, then open <span aria-hidden=\"true\"><code class=\"mpath\">Column Properties &rsaquo; Formula</code></span><span class=\"sr-only\">Column Properties then Formula</span>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Enter the formula for the region and click <strong>OK</strong> (for example, <span aria-hidden=\"true\"><code>1 - Normal Distribution(100.5, 100.8, Sqrt(112*0.9*(1-0.9)))</code></span><span class=\"sr-only\">1 minus Normal Distribution, open parenthesis, 100.5, comma, 100.8, comma, Sqrt, open parenthesis, 112 times 0.9 times, open parenthesis, 1 minus 0.9, close parenthesis, close parenthesis, close parenthesis</span>):</p><ul class=\"sact-ul\"><li>area to the left: <span aria-hidden=\"true\"><code>Normal Distribution(x, n*p, Sqrt(n*p*(1-p)))</code></span><span class=\"sr-only\">Normal Distribution, open parenthesis, x, comma, n times p, comma, Sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></li><li>area to the right: <span aria-hidden=\"true\"><code>1 - Normal Distribution(x, n*p, Sqrt(n*p*(1-p)))</code></span><span class=\"sr-only\">1 minus Normal Distribution, open parenthesis, x, comma, n times p, comma, Sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></li><li>area between: <span aria-hidden=\"true\"><code>Normal Distribution(upper, n*p, Sqrt(n*p*(1-p))) - Normal Distribution(lower, n*p, Sqrt(n*p*(1-p)))</code></span><span class=\"sr-only\">Normal Distribution, open parenthesis, upper, comma, n times p, comma, Sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, lower, comma, n times p, comma, Sqrt, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></li></ul>",
+       "img": "img/jmp/ch06_6_5_3_dialog.png",
+       "alt": "JMP Column Info dialog for column p. The formula is 1 minus Normal Distribution, open parenthesis, 100.5, comma, 100.8, comma, the square root of, open parenthesis, 112 times 0.9 times, open parenthesis, 1 minus 0.9, close parenthesis, close parenthesis, close parenthesis.",
+       "cap": "JMP Column Info dialog"
+      },
+      {
+       "t": "<p class=\"sact\">Read the value in the new column (for example, 0.53764). For a very small area, widen <span aria-hidden=\"true\"><code class=\"mpath\">Format &rsaquo; Fixed Dec</code></span><span class=\"sr-only\">Format then Fixed Dec</span> to see it.</p>",
+       "img": "img/jmp/ch06_6_5_3_formula.png",
+       "alt": "JMP data table. Column p shows 0.53764.",
+       "cap": "JMP data table"
+      }
+     ],
+     "hk": [
+      {
+       "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <span aria-hidden=\"true\"><code class=\"mpath\">Continuous Distributions &rsaquo; Normal</code></span><span class=\"sr-only\">Continuous Distributions then Normal</span>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Choose the <strong>Region</strong>: <strong>Left tail</strong>, <strong>Right tail</strong> or <strong>Between two values</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Type the mean <i>np</i> in <strong>Mean (&mu;)</strong>, and the standard deviation &radic;(<i>np</i>(1&minus;<i>p</i>)) in <strong>Standard deviation (&sigma;)</strong> as an expression. The value the box reads appears under it (for example, 100.8 and <span aria-hidden=\"true\"><code>sqrt(112*0.90*(1-0.90))</code></span><span class=\"sr-only\">sqrt, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis</span>, which reads 3.174902).</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Type the <strong>x value</strong> with the continuity correction, or the <strong>Lower x value</strong> and <strong>Upper x value</strong>, click <strong>Calculate</strong>, and read the <strong>Probability</strong> (for example, Right tail and 100.5 give 0.537640).</p>",
+       "img": "img/hawkes/ch06_6_5_3.png",
+       "alt": "Hawkes Stat Tool, Normal page. Region is Right tail. Mean is 100.8. Standard deviation is sqrt, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, and the line under that box shows equals 3.174902. x value is 100.5. Probability shows 0.537640. The normal curve has the area to the right of 100.5 shaded, with its value printed beside it.",
        "cap": "Hawkes Stat Tool, Normal page"
       }
      ]
