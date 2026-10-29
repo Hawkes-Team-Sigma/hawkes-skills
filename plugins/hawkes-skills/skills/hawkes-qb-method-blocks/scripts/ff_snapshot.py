@@ -157,10 +157,26 @@ def parse(ff_path: str) -> dict:
             "link": entry.get("link", {}) or {},
             "steps": {},
         }
+        # An operation can file its steps under another key: "Normal Probability"
+        # has _steps = "Normal Probability (cdf)", and each variant in "rv" names
+        # its own ("Normal Probability: Sample Mean"). Looking them up by "n" alone
+        # left six operations with no steps, so three_way.py reported the FF as not
+        # teaching NORM.S.DIST while the live FF shows it with screenshots
+        # (2026-10-29).
+        key = entry.get("_steps") or name
         for tool in TOOLS:
-            got = (steps.get(tool) or {}).get(name)
+            got = (steps.get(tool) or {}).get(key)
             if got:
                 rec["steps"][tool] = got
+        variants = {}
+        for label, rv in (entry.get("rv") or {}).items():
+            vkey = (rv or {}).get("steps") or label
+            vs = {t: (steps.get(t) or {}).get(vkey) for t in TOOLS}
+            vs = {t: v for t, v in vs.items() if v}
+            if vs and vkey != key:
+                variants[label] = vs
+        if variants:
+            rec["variants"] = variants
         ops[name] = rec
 
     return {
@@ -237,7 +253,9 @@ def main(argv=None):
 
     if os.path.isfile(args.out):
         old = json.load(open(args.out, encoding="utf-8"))
-        if old.get("sha256") == new["sha256"]:
+        # The same FF can still give a different snapshot when this parser changes
+        # (2026-10-29: steps filed under _steps), so compare the parsed operations too.
+        if old.get("sha256") == new["sha256"] and old.get("operations") == new["operations"]:
             print("ff_snapshot: unchanged (%s, %d operations)" % (ff, new["operation_count"]))
             return 0
         changes = _summarize_diff(old, new)
