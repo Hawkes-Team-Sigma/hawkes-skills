@@ -239,7 +239,10 @@ PRECISION_RULE = {"ti": ("sig", 10), "xl": ("sig", 10), "ds": ("sig", 10),
 # screen to 10 digits from a computed value: it shows 7 significant digits (author,
 # 2026-10-29).
 NORMAL_OT = {"ti": ("sig", 7), "xl": ("xl", 10), "ds": ("sig", 12), "mt": ("sigk", 6), "r": ("sig", 7),
-             "rg": ("sig", 5), "sp": ("dp", 5), "jmp": ("dp", 5), "hk": ("dp", 6)}
+             "rg": ("sig", 5), "sp": ("dp", 5), "jmp": ("dp", 5), "hk": ("dp", 6),
+             # JMP's Distribution Calculator (the OT's first route) prints 4 dp
+             # (0.9938, 198.6765); its formula column, the second route, prints 5.
+             "jmp_calc": ("dp", 4)}
 PRECISION_BY_OP = {"Normal Probability": NORMAL_OT, "Inverse Normal": NORMAL_OT}
 
 

@@ -142,8 +142,16 @@ binomial and Poisson entries in `scripts/method_blocks.py`.
 `scripts/steps_cards.py`:
 
 - `build_tech_steps(suf, tail, table_inner, refs, title="Find the Area")` — the pill-tab
-  widget (Table + the 9 tool tabs) with steps-driven cards. `tail` ∈ `"right"`, `"left"`,
-  `"between"`. `refs` supplies EVERY mathematical string the steps interpolate —
+  widget (Table + the 9 tool tabs) with steps-driven cards. For the normal distribution
+  use the **Other Technologies templates** (2026-10-29, the OT panels are the source of
+  truth):
+  - `left-z`, `right-z`, `between-z`: 6.2, a z-score;
+  - `left-x`, `right-x`, `between-x`: 6.3 on, x with μ and σ;
+  - `invnorm-z`, `invnorm-x`: 6.4;
+  - `left-binom`, `right-binom`, `between-binom`: 6.5;
+  - the `-prop` set: 7.3.
+
+  Pass each tool's own value as `refs["_ans"]`, from `ff_cards.precision(x, op)`; JMP takes `"jmp_calc"`. The Hawkes card gets the availability note automatically, and the widget carries the `<br />&nbsp;` before its panel. The refs contract is in `steps_cards.py`, at the head of the OT section. The older `"right"`, `"left"`, `"between"` and `"invnorm"` keys are superseded; they standardize first and show one value for every tool. `refs` supplies EVERY mathematical string the steps interpolate —
   see the refs-contract table at the top of this file. It is no longer just the
   values: since 2026-08-30 the templates compose no mathematics at all, so the
   argument lists, commands, bounds and the standard normal's mean and SD are

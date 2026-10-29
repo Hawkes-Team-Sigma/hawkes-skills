@@ -312,11 +312,51 @@ the Technology Instructions cards now show each tool's **actual documented steps
 the extra `1 -` / difference step **inside** the card of any tool that has no direct
 region (Excel, Minitab, SPSS, JMP) -- never a blanket "subtract from 1" after the
 widget. Build with `scripts/steps_cards.py` `build_tech_steps(suf, tail, table_inner,
-refs)` (`tail` = right / left / between) and the bell curves with
-`scripts/normal_curve_svg.py`. Always pair with `hawkes-qb-tech-answers` so the table
-and technology values actually agree. Full spec + how to extend to more operations:
-`references/METHOD_STEPS.md`. The single-line value-filled tabs below are the prior
-pattern, kept for reference.
+refs)` and the bell curves with `scripts/normal_curve_svg.py`. Always pair with
+`hawkes-qb-tech-answers` so the table and technology values actually agree. Full spec +
+how to extend to more operations: `references/METHOD_STEPS.md`. The single-line
+value-filled tabs below are the prior pattern, kept for reference.
+
+### Normal distribution: the Other Technologies templates (USE THESE, 2026-10-29)
+
+**The Other Technologies panels are the source of truth** (team rule). The templates
+below copy the OT panels' route for each tool (BEG4 ch06), so a new question teaches
+what the learn screen teaches. Pick the `tail` by what the question gives the tools:
+
+| `tail` | lesson | the tools are given |
+|---|---|---|
+| `left-z` `right-z` `between-z` | 6.2 | a z-score; mean 0, SD 1 (Excel `NORM.S.DIST`) |
+| `left-x` `right-x` `between-x` | 6.3 on | the value x, μ and σ directly (Excel `NORM.DIST`) |
+| `invnorm-z` `invnorm-x` | 6.4 | the area to the left; the tool returns z or x |
+| `left-binom` `right-binom` `between-binom` | 6.5 | the corrected bound, the mean np, and σ = sqrt(np(1−p)) typed as an expression (to 6 decimals in Minitab and JMP, whose fields take a number only) |
+| `left-prop` `right-prop` `between-prop` `twotail-prop` | 7.3 | p and the standard error |
+
+What every card does, as the OT panels do:
+- **Excel:** labels in column A, values in column B, then a formula of cell references. A right tail subtracts from `{one}` in its own step; no formula opens with a literal `1-`.
+- **Desmos:** the Distribution builder with the mean and stdev filled in, and the caret step for full precision.
+- **Minitab:** Calc › Probability Distributions › (Inverse) Cumulative Distribution Function, with a column of values for between.
+- **SPSS:** a variable `z` (`a` for an area).
+- **JMP:** the Distribution Calculator.
+- **Hawkes:** Region, values, Calculate. The availability note is added automatically.
+
+**Each tool shows its own value.** Pass `refs["_ans"] = {tool: ref}`, built from
+`ff_cards.precision(x, "Normal Probability")` (or `"Inverse Normal"`):
+
+| tool | shows |
+|---|---|
+| TI-84 | 7 significant digits |
+| Excel | 9 dp |
+| Desmos | 12 significant digits |
+| Minitab | 6 significant digits |
+| R | 7 significant digits |
+| Rguroo | 5 significant digits |
+| SPSS | 5 dp |
+| JMP | `"jmp_calc"`, 4 dp |
+| Hawkes | 6 dp |
+
+The refs contract is at the top of the OT section of `steps_cards.py`. A missing ref raises `KeyError` instead of shipping a literal `{placeholder}`.
+
+**The old normal keys `right`, `left`, `between` and `invnorm` are superseded.** They standardize first and show one value for every tool. They stay only so that questions already built from them can be regenerated.
 
 ## The Hawkes tab is labeled "Hawkes" (author, 2026-10-15)
 

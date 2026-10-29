@@ -127,16 +127,29 @@ def _li_punctuation(steps):
     return out
 
 
+# The Hawkes card's availability note (hawkes-tool-availability-note, QB markup):
+# first thing in the card body, under the coloured header, on every Hawkes card.
+HK_NOTE = ('<span style="background:#edeff1; border-radius:4px; color:#5b636c; display:block; '
+           'font-size:12.5px; line-height:1.45; padding:7px 12px"><span aria-hidden="true" '
+           'style="color:#5a6572; font-weight:700; margin-right:6px">&#9432;</span>Available in select '
+           "courses. If you don't see it in your course menu, use another technology above.</span>")
+
+
 def _stepcard(key, tail, refs):
+    # Each tool shows the value AS THAT TOOL DISPLAYS IT (ff_cards.precision(x, op)),
+    # so refs may carry "_ans": {tool: ref}; a single "ans" is the fallback. The
+    # 7.3 builders passed dict(refs, ans=refs["_ans"][k]) by hand; this does it here.
+    if isinstance(refs.get("_ans"), dict) and key in refs["_ans"]:
+        refs = dict(refs, ans=refs["_ans"][key])
     # label_prose() catches the menu separators and cell ranges living in the
     # step prose (outside _c); it never nests a label inside an existing one.
     steps = [a11y.label_prose(s).format(**refs) for s in STEP[tail][key]]
     steps = _li_punctuation(steps)
     ol = "".join("<li>%s</li>" % s for s in steps)
     return ('<div style="border:1px solid #e1e4e8;border-radius:8px;margin:6px 0;overflow:hidden">'
-            '<div style="background:%s;color:#fff;font-weight:600;padding:7px 12px">%s</div>'
+            '<div style="background:%s;color:#fff;font-weight:600;padding:7px 12px">%s</div>%s'
             '<ol style="margin:8px 0 8px;padding-left:22px;font-size:13px;line-height:1.55">%s</ol></div>'
-            % (BG[key], _hdr_for(tail, key), ol))
+            % (BG[key], _hdr_for(tail, key), HK_NOTE if key == "hk" else "", ol))
 
 def build_tech_steps(suf, tail, table_inner, refs, title="Find the Area"):
     S = suf
@@ -156,7 +169,9 @@ def build_tech_steps(suf, tail, table_inner, refs, title="Find the Area"):
             S, S, k, S, mb._LABELS[k], _stepcard(k, tail, refs))
     head = ('<div style="background:#1f4e78;color:#fff;font-weight:600;padding:8px 14px;'
             'border-top-left-radius:10px;border-top-right-radius:10px;">%s</div>' % title)
-    return css + '<div class="qbx-w-%s">%s%s%s<div class="qbx-pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
+    # The house spacing before a panel (beg-authoring-rules §11c-ii): <br />&nbsp; right
+    # before the widget's <div>, after its <style>.
+    return css + '<br />&nbsp;\n<div class="qbx-w-%s">%s%s%s<div class="qbx-pans-%s">%s</div></div>' % (S, head, inputs, bar, S, pans)
 
 STEP['between'] = {
  # Same contract as right/left; the between tail adds {z1} {z2} {phi1} {phi2}
@@ -501,3 +516,250 @@ def _hdr_for(op, key):
     # without this the fix would be half-applied, which is exactly what Elite
     # reported on 6.3.CQ4 ("not applied to all the areas"). 2026-08-21.
     return a11y.say_dotted(HDR_BY_OP.get(op, HDR)[key])
+
+
+# ===========================================================================
+# THE OTHER TECHNOLOGIES ROUTE (team rule, 2026-10-29: the OT panels are the
+# source of truth). USE THESE FOR NEW QUESTIONS.
+#
+#   op              lesson   what the tools are given
+#   left-z  right-z  between-z     6.2   a z-score; mean 0, SD 1 (Excel NORM.S.DIST)
+#   left-x  right-x  between-x     6.3+  the value x, mu and sigma directly
+#   invnorm-z  invnorm-x           6.4   the area to the left; returns z or x
+#   left-binom right-binom between-binom
+#                                  6.5   the corrected bound, mean np, and
+#                                        sigma = sqrt(np(1-p)) typed as an expression
+#                                        (6 decimals where the field takes a number)
+#
+# Transcribed from the OT panels (Content.Interactives Source/BEG4/
+# Other_Technologies/ch06: 6.2.10a-f, 6.3.1-6.3.3c, 6.4.1-6.4.7, 6.5.3-6.5.5):
+#   Excel     labels in column A, values in column B, then ONE formula of cell refs
+#   Desmos    the Distribution builder with the mean and stdev filled in; read the
+#             value with the caret (full precision)
+#   Minitab   Calc > Probability Distributions > (Inverse) Cumulative Distribution
+#             Function; a column of values for between
+#   R         one command
+#   Rguroo    Values => Probability (Probability => Values for the inverse)
+#   SPSS      a variable named z (a for an area) holding the value, then
+#             Compute Variable with CDF.NORMAL / IDF.NORMAL
+#   JMP       the Distribution Calculator (the OT's first route); it prints 4 dp,
+#             so pass ff_cards.precision(x, op)["jmp_calc"] as its answer
+#   Hawkes    Continuous Distributions > Normal (or Normal (inverse)), the Region,
+#             the values, Calculate; the availability note leads the card
+#   TI-84     not in the OT panels; normalcdf / invNorm with the same values
+#
+# Every value is an @Expression ref the caller builds; nothing mathematical is
+# composed here. Pass each tool's answer at its own display precision as
+# refs["_ans"] = {tool: ref} (ff_cards.precision(x, "Normal Probability") or
+# "Inverse Normal"; JMP takes "jmp_calc").
+#
+# Refs:
+#   {x} | {x1} {x2}     the value, or the lower and upper values (corrected bounds
+#                       for binom)
+#   {mu} {sd}           the mean and SD (0 and 1, built, for the -z ops)
+#   {area}              the area to the left (invnorm)
+#   {n} {p}             binom: number of trials and probability of success
+#   {seti} {seds} {serg} {sehk} {sesp}   binom: sigma as that tool types it
+#   {sdx}               binom: sigma to 6 decimals (Minitab, JMP)
+#   {ncmd} {invn}       the TI DISTR entry (normalcdf / invNorm)
+#   {ninf} {e99}        the TI bounds -1E99 / 1E99
+#   {one}               the number 1
+#   {rcmd}              the whole R command
+#   {xlargs} | {xlargs1} {xlargs2}   binom only: the Excel argument list(s), built,
+#                       e.g. (B1,B2,SQRT(B3*B4*(1-B4)),TRUE)
+#   {ans} or {_ans}     the result
+# ===========================================================================
+_REG = {"left": ("Left", "X &le; q", "Left tail", "Below", "the area to the left"),
+        "right": ("Right", "X &gt; q", "Right tail", "Above", "the area to the right"),
+        "between": ("Inner", "q1 &lt; X &le; q2", "Between two values", "Between",
+                    "the area between")}
+_ANS = _g("{ans}")
+
+
+def _xl_cells(rows):
+    return "In column A type the labels and in column B the values: %s." % "; ".join(
+        "<b>A%d</b> %s and <b>B%d</b> %s" % (i + 1, lab, i + 1, val) for i, (lab, val) in enumerate(rows))
+
+
+def _normal_ot(tail, kind):
+    """Steps for one tail. kind: 'z' (standard), 'x' (raw) or 'binom'."""
+    dsreg, jmpreg, hkreg, rgreg, what = _REG[tail]
+    one = tail != "between"
+    vals = "{x}" if one else "{x1} and {x2}"
+    if kind == "binom":
+        sd_ti, sd_ds, sd_rg, sd_hk, sd_num = "{seti}", "{seds}", "{serg}", "{sehk}", "{sdx}"
+        sd_word = "the standard deviation"
+    else:
+        sd_ti = sd_ds = sd_rg = sd_hk = sd_num = "{sd}"
+        sd_word = "the standard deviation"
+    # ---- TI-84
+    lo, hi = {"left": ("{ninf}", "{x}"), "right": ("{x}", "{e99}"), "between": ("{x1}", "{x2}")}[tail]
+    ti = ['Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style="%s">{ncmd}</code>.' % C,
+          "Enter lower = %s, upper = %s, mean = {mu} and standard deviation %s%s." % (
+              lo, hi, sd_ti, ", typed as an expression" if kind == "binom" else ""),
+          "Press <b>ENTER</b>: %s is %s." % (what, _ANS)]
+    # ---- Excel (labels in A, values in B, then formulas of cell refs, as the OT
+    # panels lay it out). Two house rules shape it: a formula never opens with a
+    # literal "1-" (author, 2026-08-30: the right tail subtracts in its own step,
+    # from a built {one}), and a digit inside a formula is mathematics, so 6.5's
+    # SQRT(B3*B4*(1-B4)) comes in BUILT as {xlargs} / {xlargs1} {xlargs2}, the
+    # argument lists, the way the 7.3 proportion templates take theirs.
+    if kind == "binom":
+        if one:
+            rows = [("x (continuity corrected)", "{x}"), ("mean", "{mu}"), ("n", "{n}"), ("p", "{p}")]
+            calls = [("{xlargs}", "")]
+        else:
+            rows = [("lower (continuity corrected)", "{x1}"), ("upper (continuity corrected)", "{x2}"),
+                    ("mean", "{mu}"), ("n", "{n}"), ("p", "{p}")]
+            calls = [("{xlargs2}", " for the area below the upper value"),
+                     ("{xlargs1}", " for the area below the lower value")]
+        name = "=NORM.DIST"
+    else:
+        name = "=NORM.S.DIST" if kind == "z" else "=NORM.DIST"
+        if kind == "z":
+            rows = [("z", "{x}")] if one else [("z1 (lower)", "{x1}"), ("z2 (upper)", "{x2}")]
+            args = ("(B1,TRUE)",) if one else ("(B2,TRUE)", "(B1,TRUE)")
+        elif one:
+            rows = [("x", "{x}"), ("mean", "{mu}"), ("standard deviation", "{sd}")]
+            args = ("(B1,B2,B3,TRUE)",)
+        else:
+            rows = [("lower (x1)", "{x1}"), ("upper (x2)", "{x2}"), ("mean", "{mu}"), ("standard deviation", "{sd}")]
+            args = ("(B2,B3,B4,TRUE)", "(B1,B3,B4,TRUE)")
+        calls = [(_c(args[0]), "")] if one else [(_c(args[0]), " for the area below the upper value"),
+                                                  (_c(args[1]), " for the area below the lower value")]
+    n0 = len(rows) + 1
+    xl = [_xl_cells(rows)]
+    for k, (a, why) in enumerate(calls):
+        xl.append("Click <b>B%d</b>, type %s%s and press <b>Enter</b>%s." % (n0 + k, _c(name), a, why))
+    if kind == "binom":
+        xl.append("The standard deviation is computed inside the formula, so it is not rounded first.")
+    if one and tail == "left":
+        xl[-1 if kind != "binom" else -2] = xl[-1 if kind != "binom" else -2].rstrip(".") + ": %s." % _ANS
+    elif one:
+        xl.append("This is the area to the left, so subtract it from {one}: %s." % _ANS)
+    else:
+        xl.append("Subtract the second from the first: %s." % _ANS)
+    # ---- Desmos
+    ds = ["Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.",
+          "Choose <b>Normal distribution</b>, fill in the mean {mu} and the "
+          '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> %s, and click '
+          "<b>Create Distribution</b>." % sd_ds,
+          "Expand <b>Cumulative Probability</b>, click the <b>%s</b> region and enter %s as the %s."
+          % (dsreg, vals, "bound" if one else "bounds"),
+          "Click the caret beside the probability to read it at full precision: %s." % _ANS]
+    # ---- R
+    r = ['At the console, type <code style="%s">{rcmd}</code> and press <b>Enter</b>: %s.' % (C, _ANS)]
+    # ---- Minitab
+    mt_sd = ("<b>Standard deviation</b> %s. This field takes a number only, so type the decimal in full"
+             % sd_num if kind == "binom" else "<b>Standard deviation</b> {sd}")
+    if one:
+        mt = ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.",
+              "Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {x}.",
+              "Set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {mu}, %s." % mt_sd,
+              ("Click <b>OK</b>: the cumulative (left) area is %s." % _ANS) if tail == "left" else
+              ("Click <b>OK</b>, then subtract the cumulative result from {one}: %s." % _ANS)]
+    else:
+        mt = ["In worksheet column <b>C1</b>, enter both values: {x1} and {x2}.",
+              "Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Cumulative Distribution Function</b>.",
+              "Set <b>Form of input</b> to <b>A column of values</b> and <b>Values in</b> to <b>C1</b>.",
+              "Set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {mu}, %s, and click <b>OK</b>." % mt_sd,
+              "Subtract the area below the lower value from the area below the upper value: %s." % _ANS]
+    # ---- Rguroo
+    rg = ["Open the <b>Probability-Simulation</b> toolbox, then <b>Probability</b> then <b>Probability Calculator</b> then <b>Continuous</b>.",
+          "Select <b>Values &rArr; Probability</b>.",
+          "Select <b>Normal</b> as the distribution and enter the mean {mu} and the standard deviation %s%s." % (
+              sd_rg, " (type <code style=\"%s\">sqrt</code> in lower case)" % C if kind == "binom" else ""),
+          "Select <b>%s</b> and type %s; the area appears in the read-out above the distribution drop-down: %s."
+          % (rgreg, vals, _ANS)]
+    # ---- SPSS (variable z holds the value)
+    sp = ['In <b>Variable View</b> name a variable <code style="%s">z</code>; in <b>Data View</b>, %s.'
+          % (C, "row 1, type {x}" if one else "type {x1} in row 1 and {x2} in row 2"),
+          'Choose <b>Transform</b> then <b>Compute Variable&hellip;</b> and enter <code style="%s">p</code> as the <b>Target Variable</b>.' % C,
+          "In <b>Function group</b> choose <b>CDF &amp; Noncentral CDF</b>; in <b>Functions and Special Variables</b> choose <b>Cdf.Normal</b>.",
+          'Replace the three question marks of <code style="%s">%s</code> in order: the column <code style="%s">z</code>, the mean {mu} and %s %s.'
+          % (C, a11y.say_dotted("CDF.NORMAL(?,?,?)"), C, sd_word, "{sesp}" if kind == "binom" else "{sd}")]
+    if tail == "right":
+        sp.append("This is a right tail, so subtract the expression from {one}, then click <b>OK</b>.")
+    else:
+        sp.append("Click <b>OK</b>.")
+    sp.append('Read <code style="%s">p</code> in <b>Data View</b> (widen <b>Decimals</b> in Variable View to see '
+              "the full value)%s: %s." % (C, "; subtract the row 1 area from the row 2 area" if not one else "", _ANS))
+    # ---- JMP (the Distribution Calculator)
+    jmp = ["Choose <b>Help</b> then <b>Sample Index</b>, set <b>Content Type</b> to <b>Tool</b> and <b>Tool Type</b> to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+           "Leave <b>Distribution</b> on <b>Normal</b> and enter <b>Mean</b> {mu} and <b>Std. Dev.</b> %s%s." % (
+               sd_num, ", typed to six decimal places because this field takes a number only" if kind == "binom" else ""),
+           "Leave <b>Input values and calculate probability</b> selected; under <b>Probability Options</b> choose <b>%s</b> and enter %s."
+           % (jmpreg, "<b>Value</b> {x}" if one else "<b>Value 1</b> {x1} and <b>Value 2</b> {x2}"),
+           "Read <b>Probability</b> beneath the options: %s." % _ANS]
+    # ---- Hawkes
+    hk = ["In the Hawkes courseware, open <b>Continuous Distributions</b> then <b>Normal</b>.",
+          "Choose <b>%s</b> from <b>Region</b>." % hkreg,
+          "Type {mu} in <b>Mean</b> and %s in <b>Standard deviation</b>, then %s, and click <b>Calculate</b>."
+          % (sd_hk, "{x} in <b>x value</b>" if one else "{x1} in <b>Lower x value</b> and {x2} in <b>Upper x value</b>"),
+          "Read the <b>Probability</b>: %s." % _ANS]
+    return {"ti": ti, "xl": xl, "ds": ds, "r": r, "mt": mt, "rg": rg, "sp": sp, "jmp": jmp, "hk": hk}
+
+
+def _invnorm_ot(kind):
+    """Inverse normal, OT 6.4.1-6.4.7. kind: 'z' (standard) or 'x' (raw)."""
+    res = "<var>z</var>-score" if kind == "z" else "value"
+    if kind == "z":
+        rows = [("area to the left", "{area}")]
+        f = "=NORM.S.INV(B1)"
+    else:
+        rows = [("area to the left", "{area}"), ("mean", "{mu}"), ("standard deviation", "{sd}")]
+        f = "=NORM.INV(B1,B2,B3)"
+    return {
+        "ti": ["Press <b>2nd</b> then <b>VARS</b> (DISTR) and select <code style=\"%s\">{invn}</code>." % C,
+               "Enter area = {area}, mean = {mu}, standard deviation = {sd} (tail: <b>LEFT</b>).",
+               "Press <b>ENTER</b>: the %s is %s." % (res, _ANS)],
+        "xl": [_xl_cells(rows),
+               "Click <b>B%d</b>, type %s and press <b>Enter</b>: %s." % (len(rows) + 1, _c(f), _ANS)],
+        "ds": ["Click <b>+</b> above the expression list, choose <b>inference</b>, then <b>Probability Distribution</b>.",
+               "Choose <b>Normal distribution</b>, fill in the mean {mu} and the "
+               '<span aria-hidden="true">stdev</span><span class="sr-only">S T dev</span> {sd}, and click <b>Create Distribution</b>.',
+               "Expand <b>Cumulative Probability</b>, click the <b>Left</b> region, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and type the area {area}.",
+               "Click the caret beside the bound to read it at full precision: %s." % _ANS],
+        "r": ['At the console, type <code style="%s">{rcmd}</code> and press <b>Enter</b>: %s.' % (C, _ANS)],
+        "mt": ["Choose <b>Calc</b> then <b>Probability Distributions</b> then <b>Inverse Cumulative Distribution Function</b>.",
+               "Set <b>Form of input</b> to <b>A single value</b> and enter the <b>Value</b> {area} (the area to the left).",
+               "Set <b>Distribution</b> to <b>Normal</b>, <b>Mean</b> {mu}, <b>Standard deviation</b> {sd}.",
+               "Click <b>OK</b>: %s." % _ANS],
+        "rg": ["Open the <b>Probability-Simulation</b> toolbox, then <b>Probability</b> then <b>Probability Calculator</b> then <b>Continuous</b>.",
+               "Select <b>Probability &rArr; Values</b>.",
+               "Select <b>Normal</b> as the distribution and enter the mean {mu} and the standard deviation {sd}.",
+               "Select <b>Lower Tail</b> and type the area {area}; the value appears in the read-out above the distribution drop-down: %s." % _ANS],
+        "sp": ['In <b>Variable View</b> name a variable <code style="%s">a</code>; in <b>Data View</b>, row 1, type the area {area}.' % C,
+               'Choose <b>Transform</b> then <b>Compute Variable&hellip;</b> and enter <code style="%s">x</code> as the <b>Target Variable</b>.' % C,
+               "In <b>Function group</b> choose <b>Inverse DF</b>; in <b>Functions and Special Variables</b> choose <b>Idf.Normal</b>.",
+               'Replace the three question marks of <code style="%s">%s</code> in order: the column <code style="%s">a</code>, the mean {mu} and the standard deviation {sd}, then click <b>OK</b>.'
+               % (C, a11y.say_dotted("IDF.NORMAL(?,?,?)"), C),
+               'Read <code style="%s">x</code> in <b>Data View</b> (widen <b>Decimals</b> in Variable View to see the full value): %s.' % (C, _ANS)],
+        "jmp": ["Choose <b>Help</b> then <b>Sample Index</b>, set <b>Content Type</b> to <b>Tool</b> and <b>Tool Type</b> to <b>Teaching Modules</b>, then open <b>DistributionCalculator.jsl</b>.",
+                "Leave <b>Distribution</b> on <b>Normal</b> and enter <b>Mean</b> {mu} and <b>Std. Dev.</b> {sd}.",
+                "Select <b>Input probability and calculate values</b>; under <b>Percentile Options</b> choose <b>Left tail probability</b> and type {area} in <b>Probability</b>.",
+                "Read <b>Value</b> beneath the options: %s." % _ANS],
+        "hk": ["In the Hawkes courseware, open <b>Continuous Distributions</b> then <b>Normal (inverse)</b>.",
+               "Choose <b>Left tail</b> from <b>Region</b>.",
+               "Type {mu} in <b>Mean</b>, {sd} in <b>Standard deviation</b> and {area} in <b>Area in the left tail</b>, and click <b>Calculate</b>.",
+               "Read the <b>%s</b>: %s." % ("x value", _ANS)],
+    }
+
+
+for _t in ("left", "right", "between"):
+    for _k in ("z", "x", "binom"):
+        STEP["%s-%s" % (_t, _k)] = _normal_ot(_t, _k)
+STEP["invnorm-z"] = _invnorm_ot("z")
+STEP["invnorm-x"] = _invnorm_ot("x")
+
+_JMPCALC = "JMP &middot; Distribution Calculator"
+HDR_Z = dict(HDR, jmp=_JMPCALC)
+HDR_X = dict(HDR, xl="Excel &middot; NORM.DIST", jmp=_JMPCALC)
+HDR_INV_Z = dict(HDR_INV, jmp=_JMPCALC)
+HDR_INV_X = dict(HDR_INV, xl="Excel &middot; NORM.INV", jmp=_JMPCALC)
+for _t in ("left", "right", "between"):
+    HDR_BY_OP["%s-z" % _t] = HDR_Z
+    HDR_BY_OP["%s-x" % _t] = HDR_X
+    HDR_BY_OP["%s-binom" % _t] = HDR_X
+HDR_BY_OP["invnorm-z"] = HDR_INV_Z
+HDR_BY_OP["invnorm-x"] = HDR_INV_X
