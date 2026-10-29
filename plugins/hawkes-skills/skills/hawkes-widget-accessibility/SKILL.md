@@ -1,6 +1,6 @@
 ---
 name: hawkes-widget-accessibility
-description: Accessibility rules for Hawkes learn-screen Check Your Understanding (CYU) and Explore the Concept (Interactive) widgets, and the Technology Instructions window a CYU opens. Use this WHENEVER building, editing, fixing, reviewing or testing any Hawkes widget HTML, together with hawkes-interactive-html (design and build), even when the request never mentions accessibility. Also trigger on screen reader, NVDA, JAWS, VoiceOver, keyboard, focus, Tab order, arrow keys, aria, sr-only, spoken twin, live region, status message, announced twice, contrast, retired grey, accessibility test sheet, reviewer findings, systematic issue, audit_a11y, jsdom suite.
+description: Accessibility rules for Hawkes learn-screen Check Your Understanding (CYU) and Explore the Concept (Interactive) widgets, and the Technology Instructions window a CYU opens. Use this WHENEVER building, editing, fixing, reviewing or testing any Hawkes widget HTML, together with hawkes-interactive-html (design and build), even when the request never mentions accessibility. Also trigger on screen reader, NVDA, JAWS, VoiceOver, keyboard, focus, Tab order, arrow keys, aria, sr-only, spoken twin, live region, status message, announced twice, contrast, retired grey, accessibility test sheet, reviewer findings, systematic issue, audit_a11y, jsdom suite, QA checklist, definition of done, focus map, handoff summary, Run and Reset behaviour, input validation, 200% zoom, 320 px.
 ---
 
 # Hawkes Widget Accessibility
@@ -8,6 +8,8 @@ description: Accessibility rules for Hawkes learn-screen Check Your Understandin
 These rules apply to Check Your Understanding and Explore the Concept widgets, and to the Technology Instructions window a CYU opens. Other Technologies widgets follow their own skill, `hawkes-other-technologies-widget`. Use them together with `hawkes-interactive-html`, which holds the design and build rules: that skill says what a widget shows; this one says how it is announced, focused and navigated, and how it is tested.
 
 **Accessibility rules are never overruled.** They come from real testing with screen-reader users. When a design ruling meets an accessibility rule, the accessibility rule stands and the design ruling is adjusted to fit it. If a directive or draft seems to break a rule here, point to the rule and fix it; tell Hala what changed.
+
+**Never invent an instructional decision.** Input ranges, formulas, rounding, step behaviour, what a Reset clears: when the spec does not say, ask before building (rule 65). Every finished widget ends with the definition of done and the handoff summary (rules 77 and 78).
 
 **How this skill is kept.** It is maintained separately from the design skill so that findings from accessibility testing can be added without touching design rules. Keep the rule numbers stable: other skills refer to rules by number. Add new rules at the end, and when a new rule replaces part of an older one, mark both (as rounds 2 and 3 do).
 
@@ -971,6 +973,9 @@ outside them do not use it: mark the box invalid with a message that names the
 allowed range ("Enter a mean between −100,000 and 100,000.", "Enter a standard
 deviation of at least 0.01.", "Enter a standard deviation no greater than
 100,000."), and keep the last result (rule 39).
+*(QA checklist, 2026-10-29: the 6.4 limits above were approved on 2026-10-13.
+On a new widget, propose limits from the figure and have them confirmed before
+shipping; never pick them yourself. See rule 65.)*
 
 **59. The type tag is a label, and it is read as its own sentence.** The
 Explore type (Discover, Play, Practice, Think Statistically, Calculate) is a
@@ -1055,3 +1060,169 @@ helper does this; it is defined BEFORE the widget's own script, because
 render() calls it on load. Do not give the feedback box a group role or a
 name: NVDA would then read only the name on focus and skip the solution
 (rule 9).
+
+## ACCESSIBILITY — the QA checklist (2026-10-29, BINDING)
+
+QA's *Accessibility and Functional Requirements for Interactive Learning
+Screens* (October 2026, written from the Chapter 6 testing) is the checklist
+QA tests every CYU, Explore and Other Technologies screen against. Most of it is
+already a rule above; this table shows where each section lives. Rules 65 to 78
+are what the checklist adds. Other Technologies widgets follow this section too,
+alongside their own skill.
+
+| Checklist section | Rules |
+|---|---|
+| 1 Keyboard accessibility | 4, 7, 8, 29, 41, 45 |
+| 2 Tab order | 13, 29, 36, 67 |
+| 3 Focus management | **Focus must land**, 11, 54, 62, 66 |
+| 4 Buttons, toggles, control names | 10, 13, 30, 46, 68 |
+| 5 Tabs, options, part navigation | 29, 30, 33, 62, 68; FF tabs under rule 45 |
+| 6 Announcements, dynamic content | 3, 9, 21, 47, 52, 54, 69 |
+| 7 Graphs and sliders | 3, 27, 41, 42, 47, 55, 56, 70 |
+| 8 Images, SVGs, alt text | 3, 60; FF alt text and empty figures under rule 45 |
+| 9 Tables | 36, 51, 71 |
+| 10 MathML and symbols | 15, 37, 38, 49 |
+| 11 Inputs and validation | 24, 25, 39, 57, 58, 72 |
+| 12 Dialogs and enlarged views | 8, 45; FF dialogs under rule 45 |
+| 13 Run, Reset, state | 13, 14, 23, 33, 56, 73 |
+| 14 Layout, zoom, contrast | **Contrast**, 19, 49, 74 |
+| 15 Content and wording | 16, 17, 26, 34, 43, 75 |
+| 16 Decisions needing confirmation | 65 |
+| 17 Reuse and regressions | 76 |
+| Definition of done, required output | 77, 78 |
+
+**65. Never invent an instructional decision: ask first.** These need an
+approved answer before they are built, and are never chosen to make a build
+go through:
+- the purpose and valid range of each input (μ, σ, z, x, area, n, p);
+- whether a calculation uses rounded or unrounded values, and the formula and
+  rounding of each displayed result;
+- when a control appears (Show normal curve), and how sliders and graph
+  controls behave;
+- what each Reset clears (rule 73), whether a finished Run button is greyed or
+  hidden, whether a retry such as "Try this part again" is offered;
+- how state behaves when a student moves between parts;
+- whether choosing an option acts at once or needs a separate button.
+
+When the spec is silent, write down the observed behaviour, why the expected
+behaviour is unclear, and the decision needed and from whom (Hala for design,
+the subject-matter expert for the maths), then ask and wait. Meanwhile fix
+confirmed defects without changing unrelated behaviour. Record the decision in
+this skill or in `hawkes-interactive-html`, dated, so the next screen reuses it.
+An assumption is not an approved requirement.
+
+**66. Write the focus map before building.** A short table, one row per action
+that changes the screen (Start, Next part, Back, choosing a tab, Run, Reset part,
+the graph's Reset, New values, Check, opening and closing each dialog): where
+focus lands and what the status message says. Build from it, test against it,
+and put it in the handoff summary (rule 78). Nothing takes focus and nothing is
+announced when the page first loads (round 2), unless the requirements say so.
+
+**67. Every Tab stop earns its place.**
+- No positive `tabindex` anywhere; the DOM order is the visual order.
+- Hidden, decorative and disabled controls never take focus: nothing focusable
+  inside `hidden`, `display:none` or `aria-hidden="true"`.
+- A grouped control (a tab row, a choice list, a table grid, a slider) is one
+  Tab stop, with arrow keys inside it (rules 7, 29, 36, 41).
+- Content the student must examine, such as a screenshot or a tall step, is
+  reachable (rule 60's step group).
+
+**68. Tabs switch content; toggles change a setting.** Use `role="tablist"` /
+`tab` / `tabpanel` only where the choice switches a panel of content (parts, the
+Finder's technologies; rules 29 and 30). Mutually exclusive settings (Left,
+Between, Right) are buttons with `aria-pressed`, or native radios; an on/off
+setting is a native checkbox (Show normal curve). Never `aria-pressed` on a tab.
+The same kind of control uses the same pattern on every screen. Name a control
+by what it does: "Clear graph", not "Reset", when only the graph clears. Never
+style plain text to look like a button. Native `<button>` and `<input>` come
+before ARIA roles.
+
+**69. One status region, and each message is heard once.** A widget has one
+`role="status"` region for non-urgent messages. A validation error the student
+must fix now may use `role="alert"`; a message goes to one of the two, never
+both. Check with NVDA Speech Viewer after Run, Reset, an input change, a part
+change and a graph update: each message is heard once, complete, not cut off
+(rule 54), and true to the current state (counts, steps, results).
+
+**70. Every graph has a written spec before it is built.** For each graph, write
+down: the controls and parameters that change it; their valid values and step
+sizes; how the graph responds; what a screen reader gets (the name, the
+description, the one-line change message; rules 3, 27, 47, 55); and the keyboard
+interaction (rule 41). A missing value is a rule 65 question. Keep the graph the
+same size across comparable modes and parts. Test each mode at the minimum, the
+maximum and two closely spaced values, by keyboard and with NVDA (rule 42).
+
+**71. A data table is a real table.** `<table>` with `<th scope="col">` and
+`<th scope="row">`, and a visible `<caption>` where the table has a name (rule
+51); never a grid of `<div>`s that looks like a table and loses its headers. Test
+with NVDA's table keys (Ctrl+Alt+arrows): each cell is read with its headers. Use
+one name for a table everywhere (rule 34). Aligned maths (rule 49) is not a data
+table.
+
+**72. Every number box is tested with the same cases:** empty, 0, a negative, a
+decimal, a very small value (0.0001), a very large value, and pasted
+non-numeric text. For each: nothing is changed in silence, a clear message is
+linked to the box, `aria-invalid` is set and then cleared once it is fixed, the
+previous valid result stays, nothing is computed from the bad value, and a valid
+value never shows an "invalid" message. Rules 24, 25, 39 and 58.
+
+**73. Each Reset has a named scope, and state never leaks between parts.**
+Write down what each Reset control clears (the whole part, or only the graph:
+rule 56) and get it confirmed (rule 65); the control's name says it. After any
+reset, the answers, graph, step list, options, checkboxes and counters agree. A
+setting does not carry into another part unless the design says so. A finished
+Run behaves the same way in every comparable part (rule 56). Test this sequence:
+finish every part, Run and Reset in each, go back to earlier parts, change
+settings, and repeat the activity.
+
+**74. Every screen works at 320 px, at 200% zoom, and in dark mode.** Rule 49's
+reflow check covers the whole widget, not only displayed maths: no clipped
+controls, labels, slider values or focus rings, no overlap, and no page jump
+when the mode changes. The contrast floors under **Contrast** hold in dark mode
+too. Colour is never the only signal: a right or wrong mark has a word, and a
+curve's colour has a label.
+
+**75. Words agree everywhere.** The same term for the same thing in visible
+text, accessible names and status messages; percentages with no space ("95%");
+an abbreviation spelled out in spoken text where it would be unclear. Proofread
+instructions, labels, buttons, feedback, captions and descriptions. Do not change
+maths or instructional content without review (rule 65).
+
+**76. Fix once, everywhere, and retest the latest build.**
+- Reuse the shared, tested pieces (the skeleton, `assets/round5_helpers.js`,
+  `assets/tech_instructions_button.html`); never write a second version.
+- A confirmed fix goes into every affected file in the same pass. The audit
+  lists them.
+- Changing shared code: list the screens it reaches and retest them.
+- Test the latest build, never assume an earlier fix is still there. The round 5
+  rebuilds brought rule 9's double reading back into 8 widgets.
+- Keep the change to the fix; nothing unrelated.
+
+**77. Definition of done.** A screen is not done because its code exists or an
+issue is marked fixed. Before handoff, confirm:
+- the approved functional requirements are implemented;
+- every control works by keyboard, and Tab order and focus follow the focus map;
+- announcements are correct, complete and not repeated;
+- inputs and error messages behave as in rule 72;
+- graphs, images, SVGs, tables and maths are accessible;
+- Run, Reset, navigation and part state follow the approved design;
+- the layout works at 320 px and at 200% zoom, with contrast and dark mode checked;
+- the content and terms are consistent;
+- the screen was retested after the latest change;
+- open design questions are written down and assigned.
+
+The audit and the jsdom and browser suites (**Verify before delivering**) do not
+replace keyboard and screen-reader testing: they cannot judge focus behaviour,
+maths speech, live announcements or the learning flow. Claude cannot run NVDA,
+so whatever was not tested by hand is reported as **not verified**, never as
+passed.
+
+**78. The handoff summary.** Every build or fix ends with a short summary:
+- files and components changed;
+- the accessibility and functional checks run;
+- the issues fixed;
+- the tests run and their results (audit, suites, browser checks);
+- the focus map (rule 66);
+- the checklist items that still fail or were not verified;
+- the design or maths questions waiting on a decision (rule 65);
+- the related screens that need a regression test.
