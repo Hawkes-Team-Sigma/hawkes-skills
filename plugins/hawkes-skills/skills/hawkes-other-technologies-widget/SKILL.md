@@ -117,24 +117,24 @@ arithmetic was right -- it was, the whole way through. Nothing asked whether the
 model applied at all. Fixing it cost a full recapture of the chapter and an edit to the
 printed book.
 
-**The conditions, as BEG4 states them.** Use the threshold the book uses for that
-section. Do not carry one section's threshold into another, and do not supply one from
-memory.
+**The conditions are a team rule.** The BEG4 team set these thresholds (2026-10); they
+do not come from the questions, and are not quoted from the book. Use the threshold for
+THAT section. Do not carry one section's threshold into another, and do not supply one
+from memory.
 
-| The example is about | Condition | Stated in |
+| The example is about | Condition | Source |
 |---|---|---|
-| the normal approximation to the binomial (6.5) | np >= 10 and n(1 - p) >= 10 | BEG3 Ch. 6 pp. 331-337 (6.5); BEG4 Interactive 6.5 and CYU 6.5a |
-| a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 | 7.1.CQ3, 10.2.CQ1-CQ3 |
-| a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | 7.3.CQ1 |
-| a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
-| a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | 10.4.CQ1-CQ6 |
-| comparing TWO proportions (9.4) | all four: n1*p1 >= 10, n1(1 - p1) >= 10, n2*p2 >= 10, n2(1 - p2) >= 10 | the book's 9.4 Requirements box |
-| chi-square goodness of fit (10.6) | every expected frequency >= 5, plus two more -- see below | the book's 10.6 Requirements box |
-| chi-square test for association (10.7) | the same three requirements as 10.6 | the book's 10.7 Requirements box |
+| the normal approximation to the binomial (6.5) | np >= 10 and n(1 - p) >= 10 | team rule |
+| a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 | team rule |
+| a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | team rule |
+| a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | team rule |
+| a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | team rule |
+| comparing TWO proportions (9.4) | all four: n1*p1 >= 10, n1(1 - p1) >= 10, n2*p2 >= 10, n2(1 - p2) >= 10 | team rule |
+| chi-square goodness of fit (10.6) | every expected frequency >= 5, plus two more -- see below | team rule |
+| chi-square test for association (10.7) | the same three requirements as 10.6 | team rule |
 
-A section not in this table has its own condition. Find it in that section's CQ items or
-the book before building, and add the row. Still unsourced: the small-sample mean examples
-depend on a normal population stated in the stem, and no CQ item states that threshold.
+A section not in this table has its own condition: ask the team for it before building, and add
+the row.
 
 **9.4 is the one place the book writes the condition with p-hat**, and it names all FOUR
 quantities, one pair per sample -- a two-sample example clears the condition only when the
@@ -146,7 +146,7 @@ it is the sample proportion you actually have.
 **The numeric condition is never the whole Requirements box.** Every section lists more:
 the sample data are randomly selected; for chi-square, calculations use frequency counts
 and not percentages; for 6.5, a fixed number of identical independent trials with only two
-outcomes (BEG3 6.5). Those live in the example's STEM, not in a technology panel, so a
+outcomes (6.5). Those live in the example's STEM, not in a technology panel, so a
 panel's silence about them is not evidence either way -- read the stem. The numeric one is
 simply the only one arithmetic can settle.
 

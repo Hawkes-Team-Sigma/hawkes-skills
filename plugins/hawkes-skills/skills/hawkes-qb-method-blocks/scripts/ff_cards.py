@@ -38,9 +38,10 @@ Rguroo 406.9079, SPSS 406.90794, JMP 406.90794, Hawkes 406.9079. That is:
     rg, hk     :  4 decimal places
     sp, jmp    :  5 decimal places
 
-The rule reproduces all nine captured values exactly. One per-operation override
-(PRECISION_BY_OP): Hawkes' Normal (inverse) prints 6 dp, from the Function Finder's
-own example (198.676520). It is a good default, NOT a
+The rule reproduces all nine captured values exactly. PRECISION_BY_OP replaces it for
+Normal Probability and Inverse Normal with the rule read from the Other Technologies
+panels' Result lines (BEG4 ch06), which are the source of truth. It is a
+good default, NOT a
 substitute for a live capture on a new statistic — a tool that switches to
 scientific notation, or prints a fixed width regardless of magnitude, will break
 it. Re-verify when the magnitude is far from the captured case.
@@ -220,22 +221,45 @@ PRECISION_RULE = {"ti": ("sig", 10), "xl": ("sig", 10), "ds": ("sig", 10),
                   "sp": ("dp", 5), "jmp": ("dp", 5)}
 
 
-# Per-operation overrides. Hawkes' Normal (inverse) page prints the x value to 6
-# decimal places: the Function Finder's own example reads "198.676520" (Left tail,
-# 189.1, 37.8, 0.60), not the 4 dp of the 3.2.TH6 capture. Used for the 6.4 cards
-# (BEG4 Ch6 review, 2026-10-29); confirm with a live capture when one is next taken.
-PRECISION_BY_OP = {"Inverse Normal": {"hk": ("dp", 6)}}
+# The Other Technologies (OT) panels are the source of truth (team rule, 2026-10-29).
+# Their Result lines for the normal distribution (Content.Interactives
+# Source/BEG4/Other_Technologies/ch06, 6.2.10a-6.5.5, e.g. 6.4.1 = 0.630144572 /
+# 0.630144572002 / 0.630145 / 0.6301446 / 0.63014 / 0.63014 / 0.63014 / 0.630145)
+# read, tool by tool:
+#   Excel   9 decimal places, at most 10 significant digits   ("xl" kind)
+#   Desmos  12 significant digits (the value opened at full precision)
+#   Minitab 6 significant digits, trailing zeros kept (0.170730)   ("sigk" kind)
+#   R       7 significant digits
+#   Rguroo  5 significant digits
+#   SPSS, JMP 5 decimal places
+#   Hawkes  6 decimal places (0.926471, 198.676520, 0.537640)
+# TI-84 is not in the OT panels; it keeps 10 significant digits.
+NORMAL_OT = {"xl": ("xl", 10), "ds": ("sig", 12), "mt": ("sigk", 6), "r": ("sig", 7),
+             "rg": ("sig", 5), "sp": ("dp", 5), "jmp": ("dp", 5), "hk": ("dp", 6)}
+PRECISION_BY_OP = {"Normal Probability": NORMAL_OT, "Inverse Normal": NORMAL_OT}
+
+
+def _render(x: float, kind: str, n: int) -> str:
+    if kind == "sig":
+        return _sig(x, n)
+    if kind == "sigk":                       # n significant digits, zeros kept
+        import math
+        places = max(n - 1 - math.floor(math.log10(abs(x))), 0) if x else 0
+        return "%.*f" % (places, x)
+    if kind == "xl":                         # Excel: 9 dp, at most n significant digits
+        import math
+        places = min(9, max(n - 1 - math.floor(math.log10(abs(x))), 0)) if x else 0
+        s = "%.*f" % (places, x)
+        return s.rstrip("0").rstrip(".") if "." in s else s
+    return _dp(x, n)
 
 
 def precision(x: float, op: str | None = None) -> dict[str, str]:
     """{tool: x rendered the way that tool displays it}. See the module docstring
     for provenance — verify against a live capture for unusual magnitudes. Pass the
-    Function Finder operation name as ``op`` to apply its overrides."""
+    Function Finder operation name as ``op`` to apply the OT-derived rule for it."""
     rule = dict(PRECISION_RULE, **PRECISION_BY_OP.get(op or "", {}))
-    out = {}
-    for tool, (kind, n) in rule.items():
-        out[tool] = _sig(x, n) if kind == "sig" else _dp(x, n)
-    return out
+    return {tool: _render(x, kind, n) for tool, (kind, n) in rule.items()}
 
 
 # ------------------------------------------------------------------- card assembly

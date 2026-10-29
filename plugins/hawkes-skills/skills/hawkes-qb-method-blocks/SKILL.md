@@ -592,6 +592,30 @@ regardless of magnitude will break it. Re-verify when the magnitude is far from 
 captured case, and never let a card show the *rounded answer* in place of the tool's
 own display.
 
+**The Other Technologies panels are the source of truth** (team rule, 2026-10-29):
+for an operation they cover, a card shows what the panel's Result line shows. Pass the
+operation, `precision(x, op="Normal Probability")` or `op="Inverse Normal"`, to apply
+the rule read from the BEG4 Chapter 6 panels
+(Content.Interactives `Source/BEG4/Other_Technologies/ch06`):
+
+| tool | Normal Probability / Inverse Normal | e.g. 6.4.6 |
+|---|---|---|
+| TI-84 | 10 significant digits (not in the OT panels) | 198.6765205 |
+| Excel | 9 decimal places, at most 10 significant digits | 198.6765205 |
+| Desmos | 12 significant digits (the value opened with the caret) | 198.676520499 |
+| Minitab | 6 significant digits, trailing zeros kept | 198.677 |
+| R | 7 significant digits | 198.6765 |
+| Rguroo | 5 significant digits | 198.68 |
+| SPSS, JMP | 5 decimal places | 198.67652 |
+| Hawkes | 6 decimal places | 198.676520 |
+
+Read the panel again for any other operation; do not assume these carry over.
+
+**Full precision wherever the tool allows** (team rule). A card types the unrounded
+value the tool can take, for example `sqrt(n*p*(1-p))` for σ in 6.5, not a hand-rounded
+σ, even where the book rounds first. The OT panels do this on purpose. Known gaps in the
+sources are in `references/UPSTREAM_GAPS.md`.
+
 ## Desmos coverage
 
 The embedded Function Finder now fully covers **Desmos** for all 46 operations:

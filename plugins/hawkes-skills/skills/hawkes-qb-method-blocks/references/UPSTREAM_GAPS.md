@@ -1,49 +1,43 @@
-# Upstream gaps: Other Technologies panels and the Function Finder
+# Upstream gaps: the Function Finder and the Other Technologies panels
 
-These are faults in the **sources** that cards are built from: the Other Technologies
-(OT) panels and the Function Finder (FF). They cannot be fixed from this repo. The
-panels are built in the company Content.Interactives repo, and the Function Finder is
-the live technology-table page. Until the source is fixed, a card that follows the
-source carries the fault. So check this list before copying a panel or FF route into a
-card, and say in the card's question which way you went.
+**Team rule (2026-10-29).** When a card's technology route or displayed value differs
+between sources, the **Other Technologies (OT) panel wins**: over the Function Finder
+(FF), and over the book's technology passage. Technology also carries **full
+precision wherever the tool allows**. For example, it types `sqrt(n*p*(1-p))` for σ
+in 6.5, not the 2-dp σ the book rounds and types. The authors were asked to do this,
+so it is not a fault in the panels.
 
-Close an item by recording where and when the source was fixed.
+What follows are the places where the sources fall short of that rule. They cannot be
+fixed from this repo. The OT panels are built in the company Content.Interactives
+repo, and the FF is the live technology-table page. Close an item by recording where
+and when it was fixed.
 
 ---
 
-## 1. 6.5.3–6.5.5: σ for the normal approximation   *(BEG4 Ch6 review, 2026-10-28)*
+## 1. Function Finder, 6.5 coverage   *(BEG4 Ch6 review, 2026-10-28)*
 
-The OT panels type `sqrt(n*p*(1-p))` into the technology. The book (BEG3 6.5.3,
-pp. 331–337) rounds σ to 2 dp (3.17) and types the **rounded** σ:
-`normalcdf(100.5, 1E99, 100.8, 3.17)` gives 0.5377, against the table's 0.5359, and
-the book reports both values.
+The OT 6.5.3–6.5.5 panels have all of these; the FF lacks them:
 
-QB 6.5.CQ2 follows the book: the corrected bound, μ and the 2-dp σ.
+- the σ step, `sqrt(n*p*(1-p))`;
+- JMP and SPSS steps for 6.5;
+- the right-tail Desmos and R forms (the **Right** region; `1 - pnorm(...)`).
 
-**Fix in the source:** use the 2-dp σ in the 6.5 panels, or say why the panel
-differs from the book.
+## 2. Function Finder, Inverse Normal: the Rguroo shortcut   *(2026-10-28)*
 
-## 2. Function Finder, 6.5 coverage   *(2026-10-28)*
+The FF's Rguroo shortcut does not match the OT route, which cards follow. The OT
+route is Probability-Simulation › Probability › Probability Calculator › Continuous,
+then Probability ⇒ Values and Lower Tail.
 
-- The FF has no σ step (`sqrt(np(1-p))` or the rounded σ) for the normal approximation.
-- It has no JMP and no SPSS steps for 6.5.
-- It has no right-tail Desmos or R forms. A right tail is `1 - pnorm(...)` in R, and the **Right** region in Desmos.
+## 3. OT 6.3.1 / 6.3.2: the SPSS column name   *(2026-10-28)*
 
-## 3. Function Finder, Inverse Normal: the Rguroo shortcut   *(2026-10-28)*
+The panel types the raw x value into a column named `z`. It works, but the value is
+not a z-score. The QB 6.3 cards name the column `x`. Raise this with the panel
+authors; until it changes, either name is acceptable.
 
-The FF's Rguroo shortcut for Inverse Normal does not match the OT route. The OT route
-is Probability-Simulation › Probability › Probability Calculator › Continuous, then
-Probability ⇒ Values and Lower Tail.
+## 4. `references/ot_snapshot.json` is stale   *(2026-10-29)*
 
-QB 6.4 cards follow the OT route.
-
-## 4. OT 6.3.1 / 6.3.2: the SPSS column name   *(2026-10-28)*
-
-The SPSS panel types the raw x value into a column named `z`. The value is not a
-z-score, so the column should be named `x`, as the QB 6.3 cards name it.
-
-## 5. Hawkes inverse-normal precision (not live-captured)   *(2026-10-29)*
-
-`ff_cards.PRECISION_BY_OP` gives Hawkes' Normal (inverse) 6 dp. That comes from the
-FF's own example (198.676520), not from a live capture. Confirm it the next time
-Hawkes is captured.
+The snapshot predates the Hawkes captures and the per-tool Result lines. Its "result"
+field holds the example's rounded answer (0.63, 198.7), not each tool's display. Read
+the OT HTML in Content.Interactives (`Source/BEG4/Other_Technologies/`), not the
+snapshot, for display precision. `ff_cards.PRECISION_BY_OP` was built from the HTML.
+Re-run `ot_snapshot.py` to refresh the snapshot.
