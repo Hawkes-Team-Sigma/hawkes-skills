@@ -2380,7 +2380,8 @@ _CV_INTERVAL = re.compile(
     r"|\byears? of birth\b|\byears? built\b|\bcalendar years?\b", re.I)
 
 
-_FIGURE_CELL = re.compile(r'<svg\b|<p class="[^"]*\bqml_graph\b')
+# a figure may sit inside layout <div>s (centering, side-by-side panels: 6.2.CQ2 N)
+_FIGURE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<svg\b|<p class="[^"]*\bqml_graph\b)')
 
 
 def check_static_text_in_variables(q, errors):
