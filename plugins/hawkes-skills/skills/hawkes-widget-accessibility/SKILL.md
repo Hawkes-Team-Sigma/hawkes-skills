@@ -49,12 +49,21 @@ Run these on every finished widget, after the build checks in `hawkes-interactiv
   on any ERR, so it can fail a build. It is the ONE audit in the repo -- do not
   add a second one beside it. Chapters 2-6 are at 0 ERR as of 2026-08-27; keep
   them there.
-- **Then the four jsdom suites** in `tools/a11y/`: `ti_keyboard_test.js` (dialog
-  focus and containment), `cyu_keyboard_test.js` (arrows move, Enter commits),
-  `newvals_announce_test.js` (the regenerate control announces),
-  `canvas_runtime_test.js` (figures named in the rendered DOM). Each was written
-  against a real defect and fails on the pre-fix files, so a pass means
-  something. Run one against a known-bad file before trusting a green result.
+- **Then the five jsdom suites** in `tools/a11y/` (Node.js 18+, `npm install
+  --no-save --no-package-lock jsdom` once): `ti_keyboard_test.js` (every
+  dialog: focus in, contained, Escape, focus back), `cyu_keyboard_test.js`
+  (arrows move, Enter commits, group named; rule 31), `newvals_announce_test.js`
+  (the regenerate control announces), `canvas_runtime_test.js` (figures named;
+  description hidden, never live; rule 3), `sys17_focus_test.js` (an answer
+  sends focus to the feedback). Pass absolute paths. Each was written against
+  a real defect and fails on a planted one, so a pass means something. Run one
+  against a known-bad file before trusting a green result.
+- **Then the browser checks:** `python tools/a11y/qa_browser_check.py <files>`
+  (Playwright and Chromium) for rules 66 to 75: nothing focused on load, Tab
+  stops, keyboard traps, tabs vs toggles, 320 px and 200% zoom in light and
+  dark, percent spacing. **Any ERR blocks delivery**, the same as the audit.
+  Its WARN lines are the judgement items (status text on load, extra live
+  regions, table scope, number-box step, 1 to 4 px overflow): look at each one.
 - **Check the RENDERED DOM, not the source, for anything a script sets up.** Two
   findings in Aug 2026 were phantom: canvases that look unnamed in the HTML are
   converted on `DOMContentLoaded`, and a figure's `<title>` is built in JS. Both
