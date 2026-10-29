@@ -5401,17 +5401,18 @@ def check_tech_list_name(q, warnings):
                 f"the list for what it holds (denver, boston), since a reader "
                 f"cannot say 'a' or 'b' clearly (Elite, 3.2.RD1, 2026-09-29)")
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit("usage: validate_format_b.py question.json")
-    with open(sys.argv[1]) as f:
-        data = json.load(f)
+def run_checks(data):
+    """Every check this validator has, for one question: (errors, warnings, notes).
 
+    The single entry point. check_lesson.py used to call three of the check
+    groups by hand and so never ran the ~60 others main() calls -- the
+    static-text, arithmetic and tolerance rules among them -- and reported
+    "0 errors" on BEG 4e Chapter 6 while this file found 104 (2026-10-28).
+    Anything that runs checks goes through here, so a new check reaches every
+    caller the day it is added.
+    """
+    del NOTES[:]
     errors, warnings = [], []
-
-    if isinstance(data, list):
-        sys.exit("FAIL: top level is an array. Format B is a single object "
-                 "{...}. (This looks like Format A — scraped output.)")
 
     for field in REQUIRED:
         if field not in data:
@@ -5550,18 +5551,40 @@ def main():
     # which is exactly what this check is for. 36 residues across 7 questions in
     # Chapter 6 on the day it was connected, every one of them an RD.
     check_residual_maths(data, warnings)
+    return errors, warnings, list(NOTES)
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit("usage: validate_format_b.py question.json")
+    # UTF-8 both ways: the Windows console default (cp1252) cannot read the
+    # question files or print U+2212 and friends, and a crash looked exactly
+    # like a clean run in a shell loop (BEG 4e 6.2.CQ8-CQ10, 6.4.CQ1, 2026-10-28).
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    with open(sys.argv[1], encoding="utf-8") as f:
+        data = json.load(f)
+
+    if isinstance(data, list):
+        sys.exit("FAIL: top level is an array. Format B is a single object "
+                 "{...}. (This looks like Format A — scraped output.)")
+
+    errors, warnings, notes = run_checks(data)
 
     for w in warnings:
         print(f"WARN  {w}")
     # NOTE is advisory: ratchet.py counts only "WARN" lines, so these never
     # block a commit or enter a baseline. Printed last so they read as the
     # editorial pass after the defects.
-    for n in NOTES:
+    for n in notes:
         print(f"NOTE  {n}")
     for e in errors:
         print(f"ERROR {e}")
 
-    tail = f", {len(NOTES)} note(s)" if NOTES else ""
+    tail = f", {len(notes)} note(s)" if notes else ""
     if errors:
         print(f"\n{len(errors)} error(s), {len(warnings)} warning(s){tail} — NOT ready to save.")
         sys.exit(1)

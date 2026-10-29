@@ -172,6 +172,17 @@ def parse(ff_path: str) -> dict:
     }
 
 
+def step_text(step) -> str:
+    """One Function Finder step's text. The FF stored steps as {"t": ..., "img": ...};
+    the stat-tools rebuild (2026-10) stores plain strings. Every reader goes through
+    here -- three_way.py crashed on the new shape ('str' object has no attribute
+    'get') and, run against the stale snapshot instead, reported 0 findings for
+    Chapter 6 where the current data gives 54 (2026-10-28)."""
+    if isinstance(step, str):
+        return step
+    return (step or {}).get("t", "") if isinstance(step, dict) else ""
+
+
 def load_snapshot(path: str = DEFAULT_OUT) -> dict:
     """Read the committed snapshot. Used by ff_cards.py and ff_drift.py."""
     if not os.path.isfile(path):
@@ -200,8 +211,8 @@ def _summarize_diff(old: dict, new: dict) -> list[str]:
                 else:
                     out.append("CHANGED  %s [%s]\n           was: %s\n           now: %s" % (name, field, a, b))
         for tool in TOOLS:
-            a = [s.get("t") for s in (o[name].get("steps", {}).get(tool) or [])]
-            b = [s.get("t") for s in (n[name].get("steps", {}).get(tool) or [])]
+            a = [step_text(s) for s in (o[name].get("steps", {}).get(tool) or [])]
+            b = [step_text(s) for s in (n[name].get("steps", {}).get(tool) or [])]
             if a != b:
                 out.append("CHANGED  %s [steps.%s]  %d step(s) -> %d step(s)"
                            % (name, tool, len(a), len(b)))
@@ -209,6 +220,11 @@ def _summarize_diff(old: dict, new: dict) -> list[str]:
 
 
 def main(argv=None):
+    for _stream in (sys.stdout, sys.stderr):           # cp1252 consoles (Windows)
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ff", help="path to BEG_Function_Finder.html")
     ap.add_argument("--out", default=DEFAULT_OUT)

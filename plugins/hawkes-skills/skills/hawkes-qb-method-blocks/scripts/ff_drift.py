@@ -346,6 +346,11 @@ def scan_file(path: str, forced_op: str | None) -> list[dict]:
 
 
 def main(argv=None):
+    for _stream in (sys.stdout, sys.stderr):           # cp1252 consoles (Windows)
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("target", help="question .json, or a directory of them")
     ap.add_argument("--op", help="force the Function Finder operation for every file")

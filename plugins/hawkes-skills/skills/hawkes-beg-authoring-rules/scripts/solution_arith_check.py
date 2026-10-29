@@ -95,6 +95,9 @@ def _value(seg):
 
 
 def _places(s):
+    # U+2212 is how the bank writes a negative; without this, "−0.17" had no
+    # decimal places and fell to a 0.1% tolerance (6.2.RD1, 2026-10-28)
+    s = s.replace('−', '-')
     m = re.fullmatch(r'\s*-?\(?\s*-?\d+(?:\.(\d+))?\s*\)?\s*', re.sub(r'[{}]', '', s.replace('{,}', '')))
     return len(m.group(1) or '') if m else None
 

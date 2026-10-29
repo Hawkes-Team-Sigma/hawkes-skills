@@ -459,6 +459,11 @@ def snapshot_builder(mod: types.ModuleType, chapter: str, build_dir: str = "") -
 
 
 def main(argv=None):
+    for _stream in (sys.stdout, sys.stderr):           # cp1252 consoles (Windows)
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--build-dir")
     ap.add_argument("--ch", nargs="*", help="chapter numbers, e.g. --ch 3 6")

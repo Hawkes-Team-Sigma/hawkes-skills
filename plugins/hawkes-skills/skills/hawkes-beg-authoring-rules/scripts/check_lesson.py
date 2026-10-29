@@ -36,16 +36,14 @@ def findings(path):
         data = json.load(fh)
     if isinstance(data, list):                      # legacy scrape shape
         data = data[0] if data else {}
-    errors, warnings = [], []
-    for fn in (V.check_tutor_standard, V.check_house_conventions, V.check_cross_field):
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                fn(data, errors, warnings)
-        except TypeError:                            # signature without warnings
-            with contextlib.redirect_stdout(io.StringIO()):
-                fn(data, errors)
-        except Exception as exc:                     # a broken check must not hide the rest
-            warnings.append(f"[{fn.__name__} raised {exc!r}]")
+    # EVERY check, through the validator's single entry point. This used to call
+    # three check groups by hand, so the ~60 others main() runs never ran here and
+    # Chapter 6 read "0 errors" while the validator found 104 (2026-10-28).
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            errors, warnings, _notes = V.run_checks(data)
+    except Exception as exc:                         # a broken check must not hide the file
+        return [], [f"[run_checks raised {exc!r}]"]
     return errors, warnings
 
 
@@ -59,6 +57,11 @@ def rule_key(msg):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):           # cp1252 consoles (Windows)
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     if len(sys.argv) < 2:
         print(__doc__)
         return 2

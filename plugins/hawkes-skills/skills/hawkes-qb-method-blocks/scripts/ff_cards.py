@@ -51,7 +51,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from ff_snapshot import DEFAULT_OUT, TOOLS, load_snapshot  # noqa: E402
+from ff_snapshot import DEFAULT_OUT, TOOLS, load_snapshot, step_text  # noqa: E402
 from solm_widget import TOOL_COLOR, scard                  # noqa: E402
 
 # Tool label used in a card header, e.g. "Excel &middot; STDEV.S"
@@ -101,7 +101,7 @@ def op_routes(op: str) -> dict[str, str]:
         if not val and tool == "hk":
             val = rec.get("hk") or ""
         if not val:
-            first = (rec["steps"].get(tool) or [{}])[0].get("t", "")
+            first = step_text((rec["steps"].get(tool) or [""])[0])
             val = first
         if val:
             out[tool] = val
@@ -177,7 +177,7 @@ def op_steps(op: str, tool: str) -> list[str]:
 
     Run-on function names are expanded for screen readers on the way out (3b)."""
     rec = snapshot()["operations"].get(op) or snapshot()["operations"][find_op(op)]
-    return [speakable(s.get("t", "")) for s in (rec["steps"].get(tool) or [])]
+    return [speakable(step_text(s)) for s in (rec["steps"].get(tool) or [])]
 
 
 def op_sections(op: str) -> list[str]:

@@ -45,7 +45,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from ff_snapshot import DEFAULT_OUT as FF_OUT, load_snapshot as load_ff  # noqa: E402
+from ff_snapshot import DEFAULT_OUT as FF_OUT, load_snapshot as load_ff, step_text  # noqa: E402
 from ot_snapshot import DEFAULT_OUT as OT_OUT                            # noqa: E402
 from ff_drift import cards_in, iter_fields, txt, TOOL_NAME               # noqa: E402
 
@@ -111,7 +111,7 @@ def ff_tool_blob(ff: dict, op: str, tool: str) -> str:
     if tool == "hk":
         parts.append(rec.get("hk", ""))
     for s in (rec.get("steps", {}).get(tool) or []):
-        parts.append(s.get("t", ""))
+        parts.append(step_text(s))
     return txt(" ".join(p for p in parts if p)).lower()
 
 
@@ -456,6 +456,11 @@ def check_empty_cards(qb: dict, only_tools: set[str] | None) -> list[dict]:
 
 
 def main(argv=None):
+    for _stream in (sys.stdout, sys.stderr):           # cp1252 consoles (Windows)
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--qb", required=True, help="the QB 'json writer' directory")
     ap.add_argument("--ch", nargs="*", help="chapters, e.g. --ch 5 6")
