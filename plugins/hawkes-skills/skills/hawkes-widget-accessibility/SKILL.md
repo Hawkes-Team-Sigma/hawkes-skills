@@ -642,6 +642,14 @@ looks the same and is read inside the sentence. MathML is for expressions.
 - `step="0.1"` with `min="0.0001"` made the browser call σ = 1 and an area of
   0.7357 "invalid entry". Use `step="any"` and handle Up/Down Arrow in script with
   a useful step (0.01 for an area, 0.1 for a mean or standard deviation).
+- Exception (2026-10-29): a box whose value has a fixed precision may use that
+  precision as its step, when `min` (if any) is a whole number of steps, so
+  every value written to that precision is valid and the arrows move by one
+  unit of it: a z-score `step="0.01"` with `min="-4"`, an area
+  `step="0.0001"` with `min="0"`, a t-value `step="0.001"`, degrees of freedom
+  `step="1"`. The browser checks still list these as `r72-step` warnings, to be
+  confirmed against this exception. A mean, a standard deviation or anything
+  the student types freely stays `step="any"`.
 - A value that cannot be used is never changed or replaced in silence (an area
   of 95 became 0.9999; an empty mean was used as 0; σ = 0 was used as 1). Mark
   the box `aria-invalid="true"`, show a message linked to it with
