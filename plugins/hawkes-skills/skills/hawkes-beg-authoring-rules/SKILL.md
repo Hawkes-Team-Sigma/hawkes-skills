@@ -3114,7 +3114,7 @@ memory.
 
 | The question is about | Condition | Stated in |
 |---|---|---|
-| the normal approximation to the binomial (6.5) | np >= 10 and n(1 - p) >= 10 | 6.5.CQ1a, 6.5.CQ1b |
+| the normal approximation to the binomial (6.5) | np >= 10 and n(1 - p) >= 10 | BEG3 Ch. 6 pp. 331-337 (6.5); BEG4 Interactive 6.5 and CYU 6.5a |
 | a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 | 7.1.CQ3, 10.2.CQ1-CQ3 |
 | a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | 7.3.CQ1 |
 | a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | 8.4.CQ2 |
@@ -3137,7 +3137,7 @@ it is the sample proportion you actually have.
 **The numeric condition is never the whole Requirements box.** Every section lists more:
 the sample data are randomly selected; for chi-square, calculations use frequency counts
 and not percentages; for 6.5, a fixed number of identical independent trials with only two
-outcomes (6.5.CQ1a). Those live in the question's STEM, so read it -- the numeric one is
+outcomes (BEG3 6.5). Those live in the question's STEM, so read it -- the numeric one is
 simply the only one arithmetic can settle.
 
 **Chi-square is one rule across both tests**, and it is the condition most often supplied

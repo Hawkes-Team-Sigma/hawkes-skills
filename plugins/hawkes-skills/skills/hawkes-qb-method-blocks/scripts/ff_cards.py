@@ -38,7 +38,9 @@ Rguroo 406.9079, SPSS 406.90794, JMP 406.90794, Hawkes 406.9079. That is:
     rg, hk     :  4 decimal places
     sp, jmp    :  5 decimal places
 
-The rule reproduces all nine captured values exactly. It is a good default, NOT a
+The rule reproduces all nine captured values exactly. One per-operation override
+(PRECISION_BY_OP): Hawkes' Normal (inverse) prints 6 dp, from the Function Finder's
+own example (198.676520). It is a good default, NOT a
 substitute for a live capture on a new statistic — a tool that switches to
 scientific notation, or prints a fixed width regardless of magnitude, will break
 it. Re-verify when the magnitude is far from the captured case.
@@ -218,11 +220,20 @@ PRECISION_RULE = {"ti": ("sig", 10), "xl": ("sig", 10), "ds": ("sig", 10),
                   "sp": ("dp", 5), "jmp": ("dp", 5)}
 
 
-def precision(x: float) -> dict[str, str]:
+# Per-operation overrides. Hawkes' Normal (inverse) page prints the x value to 6
+# decimal places: the Function Finder's own example reads "198.676520" (Left tail,
+# 189.1, 37.8, 0.60), not the 4 dp of the 3.2.TH6 capture. Used for the 6.4 cards
+# (BEG4 Ch6 review, 2026-10-29); confirm with a live capture when one is next taken.
+PRECISION_BY_OP = {"Inverse Normal": {"hk": ("dp", 6)}}
+
+
+def precision(x: float, op: str | None = None) -> dict[str, str]:
     """{tool: x rendered the way that tool displays it}. See the module docstring
-    for provenance — verify against a live capture for unusual magnitudes."""
+    for provenance — verify against a live capture for unusual magnitudes. Pass the
+    Function Finder operation name as ``op`` to apply its overrides."""
+    rule = dict(PRECISION_RULE, **PRECISION_BY_OP.get(op or "", {}))
     out = {}
-    for tool, (kind, n) in PRECISION_RULE.items():
+    for tool, (kind, n) in rule.items():
         out[tool] = _sig(x, n) if kind == "sig" else _dp(x, n)
     return out
 

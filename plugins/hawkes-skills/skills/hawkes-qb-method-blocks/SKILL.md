@@ -568,7 +568,9 @@ about ONE function.** Moving a chapter to a different dialog of the same tool
 re-opens the question and needs a fresh capture — which is exactly why the Rguroo
 placement was re-verified when ch03 moved to Numerical Summaries.
 
-Anything still genuinely unverified is tracked in `references/OPEN_LIVE_CAPTURES.md`.
+Anything still genuinely unverified is tracked in `references/OPEN_LIVE_CAPTURES.md`. Known faults in the Other Technologies panels and the Function Finder (the sources
+the cards are built from) are in `references/UPSTREAM_GAPS.md`; read it before copying a
+panel or FF route into a card.
 
 ### Per-tool display precision
 
