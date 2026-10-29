@@ -21,6 +21,18 @@ must:
    **banned** (3.1.CQ6 accessibility/QA review, Aug 2026); write
    `"You were asked to determine the <quantity> for the following <information>."`
 
+   **The SBS header uses the SAME opening sentence as the Solution** (Elite,
+   4.5.TB35, 2026-10-29: "All the headers should be the same"). A fix to the
+   Solution's opener is a fix to the SBS header too; 4.5.TB35 changed the
+   Solution and GEE on 2026-09-25 and left the SBS header saying "simplify the
+   formula for", which came back in review. The validator WARNS when the two
+   differ (`sbs-header-matches-solution`).
+
+   **A displayed expression in the SBS header sits in a centred `<div>`**, the
+   same shape as in the Solution: `<br />&nbsp;<div style="text-align:center">@Expression[0]</div><br />`,
+   never `<br /><br />@Expression[0]<br />` (Elite, 4.5.TB35, 2026-10-29). The
+   validator WARNS on a lone expression line (`display-expression-in-div`).
+
    **The connector is `for the following`, never `given the following`**
    (QB editors, 2026-08-05). Both read naturally, which is exactly why the wrong
    one slips through review — the house form is fixed.

@@ -147,6 +147,8 @@ another attempt coming; handing over the method spends it.
 |---|---|
 | ✗ | "Remember that this is the cumulative probability … **so use the hypergeometric probability of exactly 1**." |
 | ✗ | "Remember that this is the probability of at least 1, **found as 1 minus the probability of none**." |
+| ✗ | "Remember that **0! = 1**, so the denominator of the combination formula is never zero." (4.5.TB35, option 0: the fact IS the step that gives the answer — Elite, 2026-10-29) |
+| ✓ | "Remember that the second factor in the denominator is the factorial (n − n)!, and a factorial is never zero." |
 | ✓ | "Remember that this value covers every outcome up to and including that number of defective chips, not the single count the question asks about." |
 | ✓ | "Remember that this value treats every draw as having the same chance of a defect, which is not the case when chips are removed from a finite batch and not replaced." |
 
@@ -192,6 +194,10 @@ answer type.
 = the shared scenario rendered above EVERY SBS sub-step view. Equivalent
 to the "Step by Step Header (optional)" field in the QB editor UI. Should
 contain the same content as the question's `questionHeader` / scenario.
+
+Its opening "You were asked to …" sentence is the Solution's, word for word, and a
+displayed expression sits in `<br />&nbsp;<div style="text-align:center">…</div><br />`
+like the Solution's (Elite, 4.5.TB35, 2026-10-29). See TUTOR_HEADER_STANDARD.md §1.
 
 ```json
 {

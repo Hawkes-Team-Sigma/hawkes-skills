@@ -1006,7 +1006,7 @@ comma or semicolon, two when nothing or only a unit separates the boxes.
   flag them as missing. Only a General EE is needed.
 
 **Tutor headers**
-- Hint, Solution, and GEE should share the same header. Header = "You were asked to
+- Hint, Solution, GEE, and the SBS header should share the same header. Header = "You were asked to
   [restate the question exactly]." A header that restates via a `@Variable.NAME[A]`
   reference IS a valid restatement — do not flag it as a placeholder/missing restatement.
 
@@ -1075,7 +1075,10 @@ Group A — Question Wording & Directions
 - 6  Statistical context clearly described (population, sample, variable of interest).
 
 Group B — Tutor Headers & Consistency
-- 7  All tutor components use the same header.
+- 7  All tutor components use the same header, the SBS header included; its
+     displayed expression sits in a centred `<div>` as in the Solution. *(auto:
+     `sbs-header-matches-solution`, `display-expression-in-div`)* (Elite,
+     4.5.TB35, 2026-10-29)
 - 8  Header restates the question in the scenario language, opening "You were asked to…".
      Carries §11d — the v4.18 Header/Body split is authoritative. *(Merged from the old
      items 8 and 9, which checked the same thing — SME, 2026-08-12.)* Also carries §11c-v:
@@ -1472,6 +1475,19 @@ Group D — Delivery
 - 19n **No one-letter list name in a technology step** — `sd(a)`, `a <- c(…)`:
      the reader cannot say "a" or "b" clearly. Name the list for what it holds.
      *(auto: `tech-list-name`)* (Elite, 3.2.RD1, 2026-09-29)
+- 19o **A single variable is never an expression, and no `<var>` inside one.**
+     An option or closer that is one variable is `<var>n</var>`; a Builder value
+     reads `r=n`; a free-response answer that is one variable is plain `n`.
+     *(auto: `var-not-expression`, `fr-single-variable-plain`)* (Elite, 4.5.TB35,
+     2026-10-29)
+- 19p **A general formula and the formula for the question's case are two
+     expressions**, with a sentence between them; `&=` continuation rows stay in
+     one `\eqalign`. *(auto, WARN: `formula-then-case-separate`)* (Elite,
+     4.5.TB35, 2026-10-29)
+- 19q **Counting notation is `{}_{n}C_{r}`, every subscript braced, and is read
+     "n choose r" / "n P r"** through an `aria-label` on the MathML `<mrow>`.
+     *(auto: `counting-notation-braced`, `counting-notation-spoken`)* (Elite,
+     4.5.TB35, 2026-10-29)
 
 
 ## Chapter-specific statistics rules (apply by folder name)

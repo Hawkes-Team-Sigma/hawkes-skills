@@ -394,6 +394,30 @@ a `<div>` is neither a divider nor a paragraph break, it is a two-line gap.
   derivation. Separate expressions are correct only when the results are
   independent and prose sits between them. Full rule:
   `hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md`.
+- **A general formula and the same formula for the question's case are two
+  expressions** (Elite, 4.5.TB35, 2026-10-29). `{}_{n}C_{r}=…` and then
+  `{}_{n}C_{n}=…` are two different formulas: show the general one, a sentence
+  ("Substituting r = n into the formula gives the following."), then the
+  substituted one. Lines that continue one derivation with `&=` stay in one
+  `\eqalign`.
+- **No `<var>` inside an Expression Builder value, and a single variable is
+  never an expression** (Elite, 4.5.TB35, 2026-10-29). Write `r=n`, not
+  `r=<var>n</var>`. A multiple-choice option, closer or sentence that is just
+  one variable is `<var>n</var>` in the HTML, not `@Expression[k]` holding `n`.
+- **A free-response answer that is a single variable is plain `n`** (Elite,
+  4.5.TB35, 2026-10-29), in the main step and in the SBS. The answer box is
+  already in math format, so `<var>n</var>` would mean adding it through the
+  Expression Builder for nothing.
+- **Counting notation: `{}_{n}C_{r}` / `{}_{n}P_{r}`, every subscript braced,
+  read "n choose r" / "n P r"** (Elite, 4.5.TB35, 2026-10-29). Never `C_r`. The
+  Builder's MathML reads "sub n C sub r", so wrap the whole symbol in
+  `<mrow aria-label="n choose r">…</mrow>` inside the MathML (`n P r` for a
+  permutation; `n choose n minus 1` for `{}_{n}C_{n-1}`). MathJax's speech
+  engine takes the label in ClearSpeak and MathSpeak. This is the one place an
+  `aria-label` is right: it sits inside the MathML, where MathJax reads it, not
+  on an HTML element (see `ACCESSIBILITY_MARKUP_STANDARDS.md` §0b). Opening the
+  expression in the Builder regenerates the MathML and drops the label, so
+  re-add it after any Builder edit.
 - **A plain-text symbol goes in `<var>` too** (QB editors, 2026-08-11). Symbols
   are single characters for markup purposes: when a symbol is written as text
   rather than through the Expression Builder, wrap it — `<var>&lambda;</var>`,

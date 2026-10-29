@@ -896,7 +896,7 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 8,
+  "error_checks": 9,
   "warn_checks": 6,
   "note_checks": 0,
   "reviewer_items": [
@@ -1369,7 +1369,7 @@
   "id": "expression-builder",
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
-  "error_checks": 6,
+  "error_checks": 7,
   "warn_checks": 14,
   "note_checks": 0,
   "reviewer_items": [
@@ -1393,10 +1393,12 @@
   "id": "var-tag",
   "statement": "Single-character variables are <var>, never <em>. EXTENDED 2026-09-23 (Elite, 3.3.TB8): a letter naming part of a TOOL's own surface counts -- a spreadsheet column (column <var>A</var>), a dialog's role box (<var>Y</var>, Columns). The tool's NAME does not: the R in \"R returns 79 values\" is a product, and tagging it italicises a product name",
   "enforced": "ERROR",
-  "error_checks": 2,
+  "error_checks": 6,
   "warn_checks": 5,
   "note_checks": 0,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "19o"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
@@ -1452,13 +1454,14 @@
   "id": "aria-label-retired",
   "statement": "No aria-label in content — retired 2026-08-13",
   "enforced": "ERROR",
-  "error_checks": 2,
+  "error_checks": 3,
   "warn_checks": 8,
   "note_checks": 0,
   "reviewer_items": [
    "0",
    "7",
-   "8"
+   "8",
+   "19q"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -1531,12 +1534,13 @@
  {
   "id": "negative-braces",
   "statement": "A negative number is one braced token, {-1.45}",
-  "enforced": "WARN",
-  "error_checks": 0,
+  "enforced": "ERROR",
+  "error_checks": 1,
   "warn_checks": 5,
   "note_checks": 0,
   "reviewer_items": [
-   "12e"
+   "12e",
+   "19q"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -1571,7 +1575,9 @@
   "error_checks": 1,
   "warn_checks": 7,
   "note_checks": 0,
-  "reviewer_items": [],
+  "reviewer_items": [
+   "7"
+  ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
@@ -1795,5 +1801,105 @@
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": []
+ },
+ {
+  "id": "var-not-expression",
+  "statement": "No <var> inside an Expression Builder value (r=n, not r=<var>n</var>), and a single variable is never an expression: an MC option or closer that is one variable is <var>n</var> in the HTML",
+  "enforced": "ERROR",
+  "error_checks": 3,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19o"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "fr-single-variable-plain",
+  "statement": "A free-response answer that is a single variable is plain n, in the main step and the SBS: the answer box is already math, so <var> would mean adding it through the Builder",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19o"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "counting-notation-braced",
+  "statement": "Counting notation is {}_{n}C_{r} / {}_{n}P_{r} with every subscript braced; never C_r",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19q"
+  ],
+  "documented_in": [
+   "hawkes-qb-authoring/SKILL.md"
+  ]
+ },
+ {
+  "id": "counting-notation-spoken",
+  "statement": "nCr / nPr read 'n choose r' / 'n P r', not 'sub n C sub r': aria-label on an <mrow> INSIDE the MathML, which MathJax's speech engine reads (the one carve-out from the retired HTML aria-label). Re-add it after any Builder edit, which regenerates the MathML",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19q"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md"
+  ]
+ },
+ {
+  "id": "formula-then-case-separate",
+  "statement": "A general formula and the same formula for the question's case (nCr, then nCn) are two expressions with a sentence between; &= continuation rows stay in one \\eqalign. Paired statements (H0/Ha, np >= 10 / n(1-p) >= 10) are not covered by this ruling",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19p"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md"
+  ]
+ },
+ {
+  "id": "sbs-header-matches-solution",
+  "statement": "The SBS header opens with the Solution's 'You were asked to ...' sentence, word for word; a fix to one is a fix to both",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "7"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
+ },
+ {
+  "id": "display-expression-in-div",
+  "statement": "A displayed expression in the SBS header sits in <br />&nbsp;<div style=\"text-align:center\">...</div><br />, as in the Solution, never on a bare <br /><br /> line",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [
+   "7"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
  }
 ]

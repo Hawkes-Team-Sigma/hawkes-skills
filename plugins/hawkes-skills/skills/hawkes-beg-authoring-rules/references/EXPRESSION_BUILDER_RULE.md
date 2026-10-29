@@ -294,6 +294,25 @@ derivation. `\eqalign` fixes all three at once.
 a sentence of prose sits between them. The test: if the lines run back-to-back
 with nothing between them, they belong in one `\eqalign`.
 
+**A general formula and the same formula for the question's case are TWO
+expressions** (Elite, 4.5.TB35, 2026-10-29: "When there are two different
+formulas, they should be written as two separate expressions"). The row that
+restates a different left-hand side is a new formula, not a continuation:
+
+```
+❌ \eqalign{{}_{n}C_{r}&=\dfrac{n!}{r!\left ( n-r\right )!}\\{}_{n}C_{n}&=\dfrac{n!}{n!\left ( n-n\right )!}}
+
+✅ @Expression[1]   {}_{n}C_{r}=\dfrac{n!}{r!\left ( n-r\right )!}
+   "Substituting r = n into the formula gives the following."
+   @Expression[14]  {}_{n}C_{n}=\dfrac{n!}{n!\left ( n-n\right )!}
+```
+
+Rows that continue with `&=` (the same left-hand side, simplified) stay in one
+`\eqalign`. The validator WARNS on an `\eqalign` whose second row is its first
+row with the variable substituted (`formula-then-case-separate`). Paired
+statements such as H₀/Hₐ or np ≥ 10 / n(1 − p) ≥ 10 are not covered by this
+ruling and are not flagged.
+
 In JSON the line break is written `\\\\` — the macro's backslash is escaped once,
 and the `\\` line break is two escaped backslashes.
 

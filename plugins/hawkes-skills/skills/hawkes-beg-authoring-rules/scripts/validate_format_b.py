@@ -5401,6 +5401,169 @@ def check_tech_list_name(q, warnings):
                 f"the list for what it holds (denver, boston), since a reader "
                 f"cannot say 'a' or 'b' clearly (Elite, 3.2.RD1, 2026-09-29)")
 
+
+# --- Elite, 4.5.TB35, 2026-10-29 -------------------------------------------
+# Ten notes on one question; the validator had passed it with 0 errors. These
+# are the ones a script can see. Rules: hawkes-qb-authoring SKILL.md
+# (Expression conventions), EXPRESSION_BUILDER_RULE.md, TUTOR_HEADER_STANDARD.md
+# §1, ACCESSIBILITY_MARKUP_STANDARDS.md §0b.
+
+_EXPR_REF = re.compile(r"@Expression\[(\d+)\]")
+_SINGLE_LETTER = re.compile(r"(?:<var>)?\s*([A-Za-z])\s*(?:</var>)?")
+
+
+def _expr_values(q):
+    return {e.get("index"): (e.get("value") or "") for e in q.get("expressions", []) or []
+            if isinstance(e, dict)}
+
+
+def check_var_not_expression(q, errors):
+    """No <var> in a Builder value; a lone variable is <var>n</var>, not an expression."""
+    vals = _expr_values(q)
+    for i, v in vals.items():
+        if "<var>" in v:
+            errors.append(
+                f"expressions[{i}]: <var> inside an Expression Builder value — "
+                f"write r=n, not r=<var>n</var> (Elite, 4.5.TB35, 2026-10-29)")
+    single = {i for i, v in vals.items() if _SINGLE_LETTER.fullmatch(v.strip())}
+    if not single:
+        return
+    for label, step in _iter_steps(q):
+        for ai, a in enumerate(step.get("answers", []) or []):
+            m = _EXPR_REF.fullmatch(str((a or {}).get("text") or "").strip())
+            if m and int(m.group(1)) in single:
+                errors.append(
+                    f"{label}.answers[{ai}]: option is a single variable built as "
+                    f"an expression — write <var>n</var> in the option, not "
+                    f"@Expression[{m.group(1)}] (Elite, 4.5.TB35, 2026-10-29)")
+    for label, text in _iter_text_fields(q):
+        for m in re.finditer(r"&ldquo;@Expression\[(\d+)\]&rdquo;", text):
+            if int(m.group(1)) in single:
+                errors.append(
+                    f"{label}: the closer quotes a single variable built as an "
+                    f"expression — write &ldquo;<var>n</var>&rdquo; "
+                    f"(Elite, 4.5.TB35, 2026-10-29)")
+
+
+def check_fr_single_variable_plain(q, errors):
+    """A free-response answer that is one variable is plain n, never <var>n</var>."""
+    for label, step in _iter_steps(q):
+        for ai, a in enumerate(step.get("answers", []) or []):
+            if not isinstance(a, dict) or "value" not in a:
+                continue
+            boxes = [a.get("value")] + [b.get("value") for b in a.get("textBoxes", []) or []
+                                        if isinstance(b, dict)]
+            if any("<var>" in str(b or "") for b in boxes):
+                errors.append(
+                    f"{label}.answers[{ai}]: a free-response answer that is a single "
+                    f"variable is plain n — the answer box is already math, so no "
+                    f"<var> (Elite, 4.5.TB35, 2026-10-29)")
+
+
+_PRESCRIPT_UNBRACED = re.compile(r"\{\}_(?:\{[^}]*\}|\w)[CP]_(?!\{)")
+_COUNTING_MML = re.compile(
+    r'<msub><mrow class="MJX-TeXAtom-ORD"></mrow><mrow class="MJX-TeXAtom-ORD">.*?</mrow></msub>'
+    r"<msub><mi>[CP]</mi>")
+_LABEL_BEFORE = re.compile(r'<mrow aria-label="[^"]+">$')
+
+
+def check_counting_notation(q, errors):
+    """{}_{n}C_{r} with every subscript braced, spoken "n choose r" / "n P r"."""
+    for e in q.get("expressions", []) or []:
+        if not isinstance(e, dict):
+            continue
+        i, v, mm = e.get("index"), e.get("value") or "", e.get("mathml") or ""
+        if _PRESCRIPT_UNBRACED.search(v):
+            errors.append(
+                f"expressions[{i}]: counting notation subscript unbraced — every "
+                f"subscript takes braces, as in the nCr form used across the "
+                f"question (Elite, 4.5.TB35, 2026-10-29)")
+        for m in _COUNTING_MML.finditer(mm):
+            if not _LABEL_BEFORE.search(mm[:m.start()]):
+                errors.append(
+                    f"expressions[{i}]: counting notation not spoken — it reads "
+                    f"'sub n C sub r'; wrap the symbol in <mrow aria-label=\"n choose r\"> "
+                    f"(\"n P r\" for a permutation) inside the MathML "
+                    f"(ACCESSIBILITY_MARKUP_STANDARDS §0b; Elite, 4.5.TB35, 2026-10-29)")
+                break
+
+
+def _eqalign_rows(v):
+    v = re.sub(r"<br\s*/?>|\n", "", v).strip()
+    if not (v.startswith("\\eqalign{") and v.endswith("}")):
+        return None
+    rows = []
+    for r in v[len("\\eqalign{"):-1].split("\\\\"):
+        if "&" not in r:
+            return None
+        lhs, rhs = r.split("&", 1)
+        rows.append((lhs.strip(), rhs.strip()))
+    return rows
+
+
+def _subscripts(s):
+    return [a or b for a, b in re.findall(r"_\{([^{}]*)\}|_(\w)", s)]
+
+
+def check_formula_then_case(q, warnings):
+    """An \\eqalign whose 2nd row is its 1st with the variable substituted."""
+    for e in q.get("expressions", []) or []:
+        rows = _eqalign_rows((e or {}).get("value") or "")
+        if not rows or len(rows) < 2:
+            continue
+        (l1, r1), (l2, r2) = rows[0], rows[1]
+        if not l2 or l1 == l2:
+            continue
+        s1, s2 = _subscripts(l1), _subscripts(l2)
+        if len(s1) != len(s2) or s1 == s2:
+            continue
+        sub = r1
+        for a, b in zip(s1, s2):
+            if a != b and re.fullmatch(r"[A-Za-z]", a):
+                sub = re.sub(r"(?<![A-Za-z\\])%s(?![A-Za-z])" % a,
+                             "(%s)" % b if len(b) > 1 else b, sub)
+        squash = lambda s: re.sub(r"\\left|\\right|[\s()]", "", s)
+        if sub != r1 and squash(sub) == squash(r2):
+            warnings.append(
+                f"expressions[{e.get('index')}]: a general formula and the formula "
+                f"for the question's case share one \\eqalign — split them into two "
+                f"expressions with a sentence between (Elite, 4.5.TB35, 2026-10-29)")
+
+
+_OPENER = re.compile(r"^\s*(You were asked to [^.<]*\.)")
+
+
+def check_sbs_header_matches_solution(q, warnings):
+    """The SBS header opens with the Solution's sentence, word for word."""
+    for label, step in _iter_steps(q):
+        h, s = step.get("stepByStepHeader"), step.get("solution")
+        if not (isinstance(h, str) and isinstance(s, str)):
+            continue
+        mh, ms = _OPENER.match(h), _OPENER.match(s)
+        if mh and ms and mh.group(1) != ms.group(1):
+            warnings.append(
+                f"{label}.stepByStepHeader: SBS header opener differs from the "
+                f"Solution's — '{mh.group(1)}' vs '{ms.group(1)}'; all the headers "
+                f"should be the same (Elite, 4.5.TB35, 2026-10-29)")
+
+
+_LONE_EXPR = re.compile(r"(?:^|<br\s*/?>)\s*(@Expression\[\d+\])\s*<br\s*/?>")
+
+
+def check_display_expression_in_div(q, warnings):
+    """A displayed expression in the SBS header sits in a centred <div>."""
+    for label, step in _iter_steps(q):
+        h = step.get("stepByStepHeader")
+        if isinstance(h, str):
+            m = _LONE_EXPR.search(h)
+            if m:
+                warnings.append(
+                    f"{label}.stepByStepHeader: displayed expression not in a centred "
+                    f"div — write <br />&nbsp;<div style=\"text-align:center\">"
+                    f"{m.group(1)}</div><br />, as in the Solution "
+                    f"(Elite, 4.5.TB35, 2026-10-29)")
+
+
 def run_checks(data):
     """Every check this validator has, for one question: (errors, warnings, notes).
 
@@ -5472,6 +5635,12 @@ def run_checks(data):
     check_twin_parentheses(data, warnings)
     check_parallel_calc_table(data, warnings)
     check_tech_list_name(data, warnings)
+    check_var_not_expression(data, errors)
+    check_fr_single_variable_plain(data, errors)
+    check_counting_notation(data, errors)
+    check_formula_then_case(data, warnings)
+    check_sbs_header_matches_solution(data, warnings)
+    check_display_expression_in_div(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

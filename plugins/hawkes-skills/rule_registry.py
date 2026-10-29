@@ -728,6 +728,41 @@ TOPICS = [
      "source only needs to be in the question statement' was read as covering the links, and the "
      "author had already answered that point in writing the day before",
      ["data-set links stay in the tutors"]),
+
+    # --- Elite, 4.5.TB35, 2026-10-29: ten notes on a question the validator had
+    # passed with 0 errors. The Sep 22 chapter editing pass had ADDED <var> to
+    # Builder values, and the Sep 25 header fix changed the Solution and GEE but
+    # not the SBS header, because no rule named it.
+    ("var-not-expression",
+     "No <var> inside an Expression Builder value (r=n, not r=<var>n</var>), and a single variable "
+     "is never an expression: an MC option or closer that is one variable is <var>n</var> in the HTML",
+     ["inside an Expression Builder value", "single variable built as an expression",
+      "holding `n`", "var-not-expression"]),
+    ("fr-single-variable-plain",
+     "A free-response answer that is a single variable is plain n, in the main step and the SBS: the "
+     "answer box is already math, so <var> would mean adding it through the Builder",
+     ["free-response answer that is a single", "fr-single-variable-plain"]),
+    ("counting-notation-braced",
+     "Counting notation is {}_{n}C_{r} / {}_{n}P_{r} with every subscript braced; never C_r",
+     ["counting notation subscript unbraced", "every subscript braced", "counting-notation-braced"]),
+    ("counting-notation-spoken",
+     "nCr / nPr read 'n choose r' / 'n P r', not 'sub n C sub r': aria-label on an <mrow> INSIDE the "
+     "MathML, which MathJax's speech engine reads (the one carve-out from the retired HTML aria-label). "
+     "Re-add it after any Builder edit, which regenerates the MathML",
+     ["counting notation not spoken", "counting-notation-spoken"]),
+    ("formula-then-case-separate",
+     "A general formula and the same formula for the question's case (nCr, then nCn) are two "
+     "expressions with a sentence between; &= continuation rows stay in one \\eqalign. Paired "
+     "statements (H0/Ha, np >= 10 / n(1-p) >= 10) are not covered by this ruling",
+     ["the question's case share one", "formula-then-case-separate"]),
+    ("sbs-header-matches-solution",
+     "The SBS header opens with the Solution's 'You were asked to ...' sentence, word for word; "
+     "a fix to one is a fix to both",
+     ["SBS header opener differs", "sbs-header-matches-solution"]),
+    ("display-expression-in-div",
+     "A displayed expression in the SBS header sits in <br />&nbsp;<div style=\"text-align:center\">"
+     "...</div><br />, as in the Solution, never on a bare <br /><br /> line",
+     ["displayed expression not in a centred", "display-expression-in-div"]),
 ]
 
 

@@ -28,6 +28,26 @@ The visible glyphs are hidden from the accessibility tree; the spoken version is
 It applies to superscripts, subscripts, Roman numerals, en-dashes, abbreviated
 words, and math expressions alike.
 
+### 0b. The one carve-out: `aria-label` on an `<mrow>` INSIDE the MathML (Elite, 4.5.TB35, 2026-10-29)
+
+`{}_{n}C_{r}` built in the Expression Builder is read "sub n C sub r"; the reader
+must hear "n choose r". A twin cannot fix it (§0a: the visible half is built and
+MathJax speaks it anyway). What does fix it is a label on the symbol INSIDE the
+MathML, which MathJax's speech engine reads in place of the symbol:
+
+```html
+<math …><mrow aria-label="n choose r"><msub><mrow class="MJX-TeXAtom-ORD"></mrow><mrow class="MJX-TeXAtom-ORD"><mi>n</mi></mrow></msub><msub><mi>C</mi><mrow class="MJX-TeXAtom-ORD"><mi>r</mi></mrow></msub></mrow><mo>=</mo>…</math>
+```
+
+Spoken: "n choose r equals the fraction with numerator n factorial…" (checked with
+speech-rule-engine 4.0.7, ClearSpeak and MathSpeak). A permutation is `n P r`;
+`{}_{n}C_{n-1}` is `n choose n minus 1`. The retirement in §0 still stands for
+`aria-label` on HTML elements; this is MathML, and only for a symbol the Builder
+cannot make speakable. The Builder drops the label when the expression is opened,
+so re-add it after any Builder edit. The validator ERRORS on an unlabelled
+`nCr` / `nPr` (`counting-notation-spoken`). Confirm on the live page with NVDA
+the first time a lesson uses it.
+
 | Category | Visual | sr-only text |
 |---|---|---|
 | Superscript, variable | `<var>n</var><sup>th</sup>` | `n superscript th` |

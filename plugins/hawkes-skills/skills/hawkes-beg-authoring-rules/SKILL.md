@@ -3886,6 +3886,11 @@ Sources, in precedence order. Where they disagree, the newer page wins:
   *(SME-confirmed 2026-08-12. The outdated Standards page says the opposite and
   files ordinals under "Cardinal Numbers" — ignore it.)*
 - A variable **by itself** uses `<var>`, not the Builder: `Solve for <var>x</var>`.
+  That includes a multiple-choice option and a closer: the option is
+  `<var>n</var>`, never `@Expression[k]` holding `n` (Elite, 4.5.TB35, 2026-10-29).
+- Never `<var>` inside a Builder value: `r=n`, not `r=<var>n</var>`.
+- A free-response answer that is a single variable is plain `n` — the answer box
+  is already in math format (Elite, 4.5.TB35, 2026-10-29).
 - Text variables are inserted as variables, not through the Builder.
 - Whole-word units are not built; abbreviated units are.
 - Inline LaTeX in the Variable table but outside the Builder is banned — it breaks

@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 124 |
+| tracked rules | 131 |
 | **not enforced at all** (manual review only) | **26** |
-| enforced as a WARNING only (never blocks) | 50 |
+| enforced as a WARNING only (never blocks) | 52 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 58 |
-| validator checks total | 85 ERROR / 135 WARN |
-| reviewer checklist items | 119 |
+| not on the reviewer checklist | 56 |
+| validator checks total | 91 ERROR / 138 WARN |
+| reviewer checklist items | 122 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -139,13 +139,15 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (3 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (2 warn checks)
-- **negative-braces** — A negative number is one braced token, {-1.45}  (5 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (4 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider  (1 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
 - **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (2 warn checks)
 - **eqalign-variable-once** — Inside an \eqalign the left-hand side is written on the FIRST line only; later lines start at the relation. Repeating 'P=' reads as two assertions rather than one derivation. The chain ends ON the result, with \approx whenever ANY iteration does not divide evenly -- and the sentence that used to restate the result then goes  (1 warn checks)
+- **formula-then-case-separate** — A general formula and the same formula for the question's case (nCr, then nCn) are two expressions with a sentence between; &= continuation rows stay in one \eqalign. Paired statements (H0/Ha, np >= 10 / n(1-p) >= 10) are not covered by this ruling  (1 warn checks)
+- **sbs-header-matches-solution** — The SBS header opens with the Solution's 'You were asked to ...' sentence, word for word; a fix to one is a fix to both  (1 warn checks)
+- **display-expression-in-div** — A displayed expression in the SBS header sits in <br />&nbsp;<div style="text-align:center">...</div><br />, as in the Solution, never on a bare <br /><br /> line  (1 warn checks)
 
 ## Full registry
 
@@ -185,10 +187,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `cv-mean-near-zero` | WARN | 0/1 | — | 1 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
+| `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 2 |
 | `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
+| `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
 | `full-precision-later-part` | WARN | 0/1 | — | 1 |
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
@@ -196,7 +200,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
-| `negative-braces` | WARN | 0/5 | 12e | 4 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
 | `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
@@ -208,6 +211,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/2 | 12b, 19j | 5 |
 | `runtogether-spoken` | WARN | 0/2 | 19j | 1 |
+| `sbs-header-matches-solution` | WARN | 0/1 | 7 | 1 |
 | `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/2 | 15 | 2 |
@@ -230,20 +234,23 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-choice-count` | NOTE | 0/0 | — | 1 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 2/8 | 0, 7, 8 | 7 |
+| `aria-label-retired` | ERROR | 3/8 | 0, 7, 8, 19q | 7 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
+| `counting-notation-braced` | ERROR | 1/0 | 19q | 1 |
+| `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 8 |
-| `div-spacing` | ERROR | 1/7 | — | 7 |
+| `div-spacing` | ERROR | 1/7 | 7 | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 8/6 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 9/6 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 6/14 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 7/14 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
+| `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
 | `graph-metadata-string` | ERROR | 1/0 | — | 1 |
@@ -253,6 +260,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
 | `mc-closer-quoted` | NOTE | 0/0 | 19c | 1 |
+| `negative-braces` | ERROR | 1/5 | 12e, 19q | 4 |
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
@@ -274,4 +282,5 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-divider` | ERROR | 3/2 | 9, 19b | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
-| `var-tag` | ERROR | 2/5 | — | 8 |
+| `var-not-expression` | ERROR | 3/0 | 19o | 2 |
+| `var-tag` | ERROR | 6/5 | 19o | 8 |
