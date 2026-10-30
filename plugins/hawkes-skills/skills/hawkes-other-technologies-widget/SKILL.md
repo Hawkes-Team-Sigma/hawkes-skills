@@ -2014,3 +2014,23 @@ each picture's description read from the built panel, never retyped. Then:
 - Content.Interactives keeps its own copy: the Finder with the Azure instructions host rewritten to
   `Instructions/`, and the pages with `img/` rewritten to `../img/`. Check the rewrite reproduces
   the current company copy before writing over it.
+
+## Chapters 4 and 8 are PATCHED IN PLACE: never run their builder on its own (2026-10-29)
+
+Running `build_ch04_otech.py` by itself rewrote all 20 chapter 4 cards and stripped every
+picture description (back to "Excel screenshot") and every spoken twin on the Result lines.
+Those come from in-place passes that run after the build, not from the builder. To refresh
+one tool's panel, do what the chapter's capture `.bat` does:
+
+```
+python splice_panel.py ch04 hk 4.5.10 4.5.11      # only that tool's panel, only those cards
+python apply_result_overrides.py ch04
+python apply_ch04_math.py                          # spoken Result lines
+python apply_alt_inplace.py 04                     # descriptions from ot_alt4.py
+python check_ot_drift.py ch04
+```
+
+Then diff each card against the last commit with the base64 stripped: only the picture,
+its description and any step that quotes the screen should change. Content.Interactives
+copies of the cards point Hawkes links at `../../../Shared/StatTools/Instructions/` instead
+of the Azure host; check that rewrite reproduces the company copy before writing over it.
