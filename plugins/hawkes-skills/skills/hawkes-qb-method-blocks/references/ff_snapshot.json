@@ -1,7 +1,7 @@
 {
  "generated": "2026-10-29",
- "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "8ca18ce1824b2efb800d7035d9fa3d8dee1cf8c8c698da279bbbad2cc4251a49",
+ "source": "C:/Users/hassaf/GitHub/beg-evaluation/stat-tools/BEG_Function_Finder.html",
+ "sha256": "c4a0d61d6982f8b4992ccadee7fa18ebc92a90fc80cc58caeee2929d09136b5c",
  "operation_count": 93,
  "operations": {
   "Random Samples": {
@@ -14,9 +14,18 @@
    ],
    "section": "Sampling",
    "what": "",
-   "hk": "",
-   "syn": {},
-   "sc": {},
+   "hk": "Data Tools > Random Samples",
+   "syn": {
+    "xl": "=RANDBETWEEN(1, N)  ·  =TAKE(SORTBY(SEQUENCE(N),RANDARRAY(N)),n)",
+    "ds": "P.random(n)  ·  shuffle(P)[1...n]",
+    "r": "sample(1:N, n, replace = TRUE)  ·  sample(1:N, n)",
+    "jmp": "Random Integer(1, N)"
+   },
+   "sc": {
+    "mt": "Calc > Random Data > Integer  ·  Calc > Sample From Columns",
+    "rg": "Probability-Simulation > Probability > Random Selection (Replace: With / Without)",
+    "sp": "Transform > Compute Variable: TRUNC(RV.UNIFORM(1,N+1))  ·  Data > Select Cases > Random sample of cases"
+   },
    "link": {
     "ti": "https://www2.hawkeslearning.com/Statistics/calculator.html#random-samples",
     "xl": "https://www2.hawkeslearning.com/Statistics/excel.html#random-samples",
@@ -73,180 +82,234 @@
     ],
     "xl": [
      {
-      "t": "<p class=\"sact\">In cell <span aria-hidden=\"true\"><code>A1</code></span><span class=\"sr-only\">A1</span> type, for example, <span aria-hidden=\"true\"><code>=RANDBETWEEN(1, 897)</code></span><span class=\"sr-only\">equals RANDBETWEEN open parenthesis 1 comma 897 close parenthesis</span> &mdash; 1 is the smallest possible number to generate and 897 the largest.</p>",
-      "img": "img/www2/Statistics/img/technology/image184.jpg",
-      "alt": "Excel worksheet: A1 holds the formula =RANDBETWEEN(1,897).",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In <strong>A1</strong> type a heading (for example, Store ID). In <strong>A2</strong> type <span aria-hidden=\"true\"><code>=RANDBETWEEN(1,N)</code></span><span class=\"sr-only\">equals RANDBETWEEN, open parenthesis, 1, comma, N, close parenthesis</span>, where 1 is the smallest ID and <i>N</i> the largest (for example, <span aria-hidden=\"true\"><code>=RANDBETWEEN(1,325)</code></span><span class=\"sr-only\">equals RANDBETWEEN, open parenthesis, 1, comma, 325, close parenthesis</span>).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Drag the fill handle of <strong>A2</strong> down <i>n</i> rows, one for each ID.</p>",
+      "img": "img/xl/ch01_1_3_3_m1.png",
+      "alt": "Excel worksheet. Cell A1 holds Store ID. Cell A2 holds the formula equals RANDBETWEEN, open parenthesis, 1, comma, 325, close parenthesis, shown in the formula bar, filled down to A11. Column A lists 222, 196, 98, 4, 185, 103, 254, 121, 237, 303.",
       "cap": "Excel worksheet with RANDBETWEEN"
      },
      {
-      "t": "<p class=\"sact\">Place the cursor on the bottom-right corner of cell <span aria-hidden=\"true\"><code>A1</code></span><span class=\"sr-only\">A1</span>, then click and drag down as many rows as random numbers you want.</p>",
-      "img": "img/www2/Statistics/img/technology/image185.jpg",
-      "alt": "Excel worksheet with 20 random integers filled down column A, beginning 547, 205, 2, 624, 806.",
-      "cap": "Excel worksheet with the random integers"
+      "t": "<p class=\"sact\">RANDBETWEEN can repeat an ID. If one appears twice, drag the fill handle down one more row. Excel then draws new numbers in every cell, so read the list again from <strong>A2</strong>, skipping any repeat, until you have <i>n</i> different IDs.</p>",
+      "img": null
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In <strong>A1</strong> type a heading. In <strong>A2</strong> type <span aria-hidden=\"true\"><code>=TAKE(SORTBY(SEQUENCE(N),RANDARRAY(N)),n)</code></span><span class=\"sr-only\">equals TAKE, open parenthesis, SORTBY, open parenthesis, SEQUENCE, open parenthesis, N, close parenthesis, comma, RANDARRAY, open parenthesis, N, close parenthesis, close parenthesis, comma, n, close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span> (for example, <span aria-hidden=\"true\"><code>=TAKE(SORTBY(SEQUENCE(325),RANDARRAY(325)),10)</code></span><span class=\"sr-only\">equals TAKE, open parenthesis, SORTBY, open parenthesis, SEQUENCE, open parenthesis, 325, close parenthesis, comma, RANDARRAY, open parenthesis, 325, close parenthesis, close parenthesis, comma, 10, close parenthesis</span>).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">SEQUENCE(<i>N</i>) lists the IDs 1 to <i>N</i>, SORTBY with RANDARRAY puts them in random order, and TAKE keeps the first <i>n</i>, so the column fills with <i>n</i> different IDs. Press <span aria-hidden=\"true\"><code>F9</code></span><span class=\"sr-only\">F9</span> for a new sample.</p>",
+      "img": "img/xl/ch01_1_3_3_m2.png",
+      "alt": "Excel worksheet. Cell A1 holds Store ID. Cell A2 holds the formula equals TAKE, open parenthesis, SORTBY, open parenthesis, SEQUENCE, open parenthesis, 325, close parenthesis, comma, RANDARRAY, open parenthesis, 325, close parenthesis, close parenthesis, comma, 10, close parenthesis, shown in the formula bar. It fills A2 to A11 with 220, 14, 219, 280, 10, 15, 25, 197, 93, 314.",
+      "cap": "Excel worksheet with TAKE, SORTBY and RANDARRAY"
      }
     ],
     "ds": [
      {
-      "t": "<p class=\"sact\">Enter <span aria-hidden=\"true\"><code>P=[1...N]</code></span><span class=\"sr-only\">P equals open bracket, 1 through N, close bracket</span>, where <var>N</var> is the population size, to list the numbered members of the population (for example, <span aria-hidden=\"true\"><code>P=[1...897]</code></span><span class=\"sr-only\">P equals open bracket, 1 through 897, close bracket</span>).</p>",
-      "img": "img/desmos/random_s1_population.png",
-      "alt": "Desmos expression list with P = [1...897] in line 1, showing 1, 2, 3 up to 15 and labelled 897 element list.",
-      "cap": "Desmos list P"
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In an expression line, enter <span aria-hidden=\"true\"><code>P=[1...325]</code></span><span class=\"sr-only\">P equals [ 1 325 ]</span> with the population size as the last number, to list the numbered members of the population (for example, 1 to 325).</p>",
+      "img": null
      },
      {
-      "t": "<p class=\"sact\">Enter <span aria-hidden=\"true\"><code>S=shuffle(P)[1...n]</code></span><span class=\"sr-only\">S equals shuffle open parenthesis P close parenthesis, open bracket, 1 through n, close bracket</span>, where <var>n</var> is the sample size (for example, <span aria-hidden=\"true\"><code>S=shuffle(P)[1...20]</code></span><span class=\"sr-only\">S equals shuffle open parenthesis P close parenthesis, open bracket, 1 through 20, close bracket</span>). <b>shuffle</b> puts the numbers in random order and <span aria-hidden=\"true\"><code>[1...n]</code></span><span class=\"sr-only\">open bracket, 1 through n, close bracket</span> keeps the first <var>n</var>: a simple random sample of size <var>n</var> with no number repeated.</p>",
-      "img": "img/desmos/random_s2_sample.png",
-      "alt": "Desmos with S = shuffle(P)[1...20] in line 2, showing a sample that begins 497, 507, 712, 6, 340 and labelled 20 element list.",
-      "cap": "Desmos sample S"
+      "t": "<p class=\"sact\">In the next line, enter <span aria-hidden=\"true\"><code>S=P.random(n)</code></span><span class=\"sr-only\">S equals P dot random, open parenthesis, n, close parenthesis</span> (for example, <span aria-hidden=\"true\"><code>S=P.random(10)</code></span><span class=\"sr-only\">S equals P dot random, open parenthesis, 10, close parenthesis</span>). Desmos draws <i>n</i> IDs from P, and an ID can repeat.</p>",
+      "img": null
      },
      {
-      "t": "<p class=\"sact\">Click the <b>Randomize</b> icon in the expression list header to draw a new sample.</p>",
-      "img": "img/desmos/random_s3_randomize.png",
-      "alt": "The same Desmos lines after the Randomize icon at the top of the expression list is clicked: S now shows a new sample that begins 734, 429, 284, 708, 760.",
-      "cap": "Desmos sample S after Randomize"
+      "t": "<p class=\"sact\">If one appears twice, ignore the repeat and generate another number: in a new line enter <span aria-hidden=\"true\"><code>N=P.random(1)</code></span><span class=\"sr-only\">N equals P dot random, open parenthesis, 1, close parenthesis</span>. The IDs in line 2 stay the same. Repeat until you have <i>n</i> different IDs.</p>",
+      "img": "img/desmos/ch01_1_3_3_m1.mp4",
+      "alt": "Desmos screen recording. Line 1 types P equals open bracket, 1 to 325, close bracket, the list 1 to 325. Line 2 types S equals P dot random, open parenthesis, 10, close parenthesis, and Desmos lists 39, 249, 277, 264, 83, 112, 98, 220, 97, 122. Line 3 types N equals P dot random, open parenthesis, 1, close parenthesis, which draws one more ID, 231, to use if an ID repeats.",
+      "cap": "Desmos screen recording"
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In an expression line, enter <span aria-hidden=\"true\"><code>P=[1...325]</code></span><span class=\"sr-only\">P equals [ 1 325 ]</span> with the population size as the last number, to list the numbered members of the population (for example, 1 to 325).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the next line, enter <span aria-hidden=\"true\"><code>S=shuffle(P)[1...n]</code></span><span class=\"sr-only\">S equals shuffle, open parenthesis, P, close parenthesis, [ 1 n ]</span> (for example, <span aria-hidden=\"true\"><code>S=shuffle(P)[1...10]</code></span><span class=\"sr-only\">S equals shuffle, open parenthesis, P, close parenthesis, [ 1 10 ]</span>). <strong>shuffle</strong> puts the IDs in random order and <span aria-hidden=\"true\"><code>[1...n]</code></span><span class=\"sr-only\">[ 1 n ]</span> keeps the first <i>n</i>, so no ID repeats.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">To draw a new sample, click the <strong>Randomize</strong> icon at the top of the expression list.</p>",
+      "img": "img/desmos/ch01_1_3_3_m2.mp4",
+      "alt": "Desmos screen recording. Line 1 types P equals open bracket, 1 to 325, close bracket, the list 1 to 325. Line 2 types S equals shuffle, open parenthesis, P, close parenthesis, open bracket, 1 to 10, close bracket, and Desmos lists 10 different IDs: 249, 194, 321, 324, 180, 62, 121, 112, 129, 156.",
+      "cap": "Desmos screen recording"
      }
     ],
     "r": [
      {
-      "t": "<p class=\"sact\">Enter the values to sample from in a vector, e.g. <span aria-hidden=\"true\"><code>x &lt;- c(1,2,3,5,6,7)</code></span><span class=\"sr-only\">x gets c open parenthesis 1 comma 2 comma 3 comma 5 comma 6 comma 7 close parenthesis</span>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">At the console, type <span aria-hidden=\"true\"><code>sample(1:N, n, replace = TRUE)</code></span><span class=\"sr-only\">sample, open parenthesis, 1 to N, comma, n, comma, replace equals TRUE, close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span> (for example, <span aria-hidden=\"true\"><code>sample(1:325, 10, replace = TRUE)</code></span><span class=\"sr-only\">sample, open parenthesis, 1 to 325, comma, 10, comma, replace equals TRUE, close parenthesis</span>). R prints <i>n</i> IDs.</p>",
+      "img": "img/r/ch01_1_3_3_m1.png",
+      "alt": "RStudio console. The command sample, open parenthesis, 1 to 325, comma, 10, comma, replace equals TRUE, close parenthesis, and R prints 256, 179, 263, 144, 277, 189, 251, 192, 100, 163.",
+      "cap": "RStudio console"
+     },
+     {
+      "t": "<p class=\"sact\">An ID can repeat. If one appears twice, ignore the repeat and generate another number with <span aria-hidden=\"true\"><code>sample(1:N, 1)</code></span><span class=\"sr-only\">sample, open parenthesis, 1 to N, comma, 1, close parenthesis</span>, until you have <i>n</i> different IDs.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\"><span aria-hidden=\"true\"><code>sample(x)</code></span><span class=\"sr-only\">sample open parenthesis x close parenthesis</span> returns all the values in random order, sampling <strong>without</strong> replacement.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Use <span aria-hidden=\"true\"><code>sample(x, 2)</code></span><span class=\"sr-only\">sample open parenthesis x comma 2 close parenthesis</span> for a sample of size 2, or add <span aria-hidden=\"true\"><code>replace=TRUE</code></span><span class=\"sr-only\">replace equals TRUE</span> (e.g. <span aria-hidden=\"true\"><code>sample(x, replace=TRUE)</code></span><span class=\"sr-only\">sample open parenthesis x comma replace equals TRUE close parenthesis</span>) to sample <strong>with</strong> replacement.</p>",
-      "img": "img/r/random_samples_out.png",
-      "alt": "R console: sample(1:10) returns the shuffled order 10, 3, 6, 7, 4, 9, 8, 2, 5, 1, and sample(1:10, 3) returns the three-value sample 4, 7, 1.",
-      "cap": "R console with sample"
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">At the console, type <span aria-hidden=\"true\"><code>sample(1:N, n)</code></span><span class=\"sr-only\">sample, open parenthesis, 1 to N, comma, n, close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span> (for example, <span aria-hidden=\"true\"><code>sample(1:325, 10)</code></span><span class=\"sr-only\">sample, open parenthesis, 1 to 325, comma, 10, close parenthesis</span>). <strong>sample</strong> draws without replacement unless you add <span aria-hidden=\"true\"><code>replace = TRUE</code></span><span class=\"sr-only\">replace equals TRUE</span>, so R prints <i>n</i> different IDs; run it again for a new sample.</p>",
+      "img": "img/r/ch01_1_3_3_m2.png",
+      "alt": "RStudio console. The command sample, open parenthesis, 1 to 325, comma, 10, close parenthesis, and R prints 34, 267, 131, 256, 123, 301, 13, 125, 37, 212.",
+      "cap": "RStudio console"
      }
     ],
-    "mt": [
-     {
-      "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>Calc</code></span><span class=\"sr-only\">Calc</span>, select <span aria-hidden=\"true\"><code>Random Data</code></span><span class=\"sr-only\">Random Data</span>, then choose <span aria-hidden=\"true\"><code>Integer</code></span><span class=\"sr-only\">Integer</span>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Complete the dialog with the number of rows to generate, the column to store in, the minimum value, and the maximum value.</p>",
-      "img": "img/www2/Statistics/img/technology/image186.jpg",
-      "alt": "Minitab Integer Distribution dialog: Number of rows of data to generate 20, Store in column C1, Minimum value 1, Maximum value 897.",
-      "cap": "Minitab Integer Distribution dialog"
-     },
-     {
-      "t": "<p class=\"sact\">Observe the random numbers in the worksheet.</p>",
-      "img": "img/www2/Statistics/img/technology/image187.jpg",
-      "alt": "Minitab worksheet with 20 random integers in C1, beginning 167, 157, 245, 160, 62.",
-      "cap": "Minitab worksheet with the random integers"
-     }
-    ],
+    "mt": {
+     "web": [
+      {
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Calc &rsaquo; Random Data</code></span><span class=\"sr-only\">Calc then Random Data</span> and set <strong>Distribution</strong> to <strong>Integer</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Enter <strong>Number of rows of data to generate</strong> = <i>n</i>, <strong>Store in column(s)</strong> = a column (for example, C1), <strong>Minimum value</strong> = 1 and <strong>Maximum value</strong> = <i>N</i>, then click <strong>OK</strong>.</p>",
+       "img": "img/minitab/ch01_1_3_3_m1_dialog.png",
+       "alt": "Minitab Random Data dialog: Number of rows of data to generate 10, Store in column(s) C1, Distribution Integer, Minimum value 1, Maximum value 325.",
+       "cap": "Minitab Random Data dialog"
+      },
+      {
+       "t": "<p class=\"sact\">If an ID repeats, ignore it and run <strong>Random Data</strong> again for 1 row in the next empty column (for example, C2, then C3) until you have <i>n</i> different IDs.</p>",
+       "img": "img/minitab/ch01_1_3_3_m1_output.png",
+       "alt": "Minitab worksheet: C1 lists 183, 91, 194, 56, 47, 324, 313, 8, 231, 142.",
+       "cap": "Minitab worksheet"
+      },
+      {
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Calc &rsaquo; Make Patterned Data &rsaquo; Simple Set of Numbers</code></span><span class=\"sr-only\">Calc then Make Patterned Data then Simple Set of Numbers</span>. Enter <strong>Store patterned data in</strong> = a column (for example, C1), <strong>From first value</strong> = 1, <strong>To last value</strong> = <i>N</i> and <strong>In steps of</strong> = 1, and click <strong>OK</strong>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Calc &rsaquo; Sample From Columns</code></span><span class=\"sr-only\">Calc then Sample From Columns</span>. Enter <strong>Number of rows to sample</strong> = <i>n</i>, <strong>From columns</strong> = the column of IDs and <strong>Store samples in</strong> = an empty column (for example, C2).</p>",
+       "img": "img/minitab/ch01_1_3_3_m2_dialog.png",
+       "alt": "Minitab Sample From Columns dialog: Number of rows to sample 10, From columns C1, Store samples in C2, Sample with replacement unchecked.",
+       "cap": "Minitab Sample From Columns dialog"
+      },
+      {
+       "t": "<p class=\"sact\">Leave <strong>Sample with replacement</strong> unchecked and click <strong>OK</strong>. The new column lists <i>n</i> different IDs.</p>",
+       "img": "img/minitab/ch01_1_3_3_m2_output.png",
+       "alt": "Minitab worksheet: C1 lists the store IDs 1, 2, 3 and on; C2 lists the sample 15, 98, 194, 150, 37, 296, 178, 258, 253, 137.",
+       "cap": "Minitab worksheet"
+      }
+     ]
+    },
     "rg": [
      {
-      "t": "<p class=\"sact\">Open the <strong>Probability-Simulation</strong> toolbox, then <span aria-hidden=\"true\"><code>Probability &gt; Random Generator</code></span><span class=\"sr-only\">Probability then Random Generator</span>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>SET UP THE NUMBERED LIST</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Data &rsaquo; Data Import &rsaquo; Create New Dataset</code></span><span class=\"sr-only\">Data then Data Import then Create New Dataset</span>. Enter <strong>No. of Rows</strong> = <i>N</i> and <strong>No. of Columns</strong> = 1, and click <strong>Create Dataset</strong>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Select <strong>Uniform</strong> as the <strong>Distribution</strong> and enter <strong>Min (a)</strong>, <strong>Max (b)</strong>, and <strong>Sample Size</strong>.</p>",
+      "t": "<p class=\"sact\">Paste the numbers 1 to <i>N</i> down the column under <strong>Var1</strong> with <span aria-hidden=\"true\"><code>Ctrl+V</code></span><span class=\"sr-only\">Ctrl+V</span>, then type a name beside <strong>Save As...</strong> and click it (for example, StoreIDs).</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Adjust other options as needed (set a <strong>Seed</strong> for reproducible replications).</p>",
-      "img": "img/www2/Statistics/img/technology/Rguroo/new/RandomSampleExampleGUI-new.png",
-      "alt": "Rguroo Random Number Generator: Distribution Uniform, Min 1, Max 897, Sample Size 5, Replications 3, Seed 100, Split across columns selected.",
-      "cap": "Rguroo Random Number Generator"
+      "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Probability-Simulation &rsaquo; Probability &rsaquo; Random Selection</code></span><span class=\"sr-only\">Probability-Simulation then Probability then Random Selection</span>. Select the <strong>Dataset</strong> and enter <strong>Sample Size</strong> = <i>n</i>.</p>",
+      "img": null
      },
      {
-      "t": "<p class=\"sact\">Click the preview icon to see the result.</p>",
-      "img": "img/www2/Statistics/img/technology/Rguroo/new/RandomSampleExampleOutput-new.png",
-      "alt": "Rguroo dataset of random samples in three columns, Sample_1 to Sample_3, five values each; Sample_1 begins 276.758.",
-      "cap": "Rguroo random samples"
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Select <strong>Replace</strong> = <strong>With</strong> and click <strong>Preview</strong>. Var1 lists <i>n</i> IDs.</p>",
+      "img": "img/rguroo/ch01_1_3_3_m1_dialog.png",
+      "alt": "Rguroo Dataset Random Selection dialog: Dataset StoreIDs, Sample Size 10, Replications 1, Seed 187, Replace With.",
+      "cap": "Rguroo Random Selection dialog"
+     },
+     {
+      "t": "<p class=\"sact\">If an ID repeats, ignore it: set <strong>Sample Size</strong> = 1, change the <strong>Seed</strong> and click <strong>Preview</strong> until you have <i>n</i> different IDs.</p>",
+      "img": "img/rguroo/ch01_1_3_3_m1_output.png",
+      "alt": "Rguroo output: Var1 lists 283, 180, 153, 52, 5, 61, 128, 241, 136, 132.",
+      "cap": "Rguroo output"
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Select <strong>Replace</strong> = <strong>Without</strong> and click <strong>Preview</strong>. Var1 lists <i>n</i> different IDs.</p>",
+      "img": "img/rguroo/ch01_1_3_3_m2_output.png",
+      "alt": "Rguroo output: Var1 lists 214, 313, 27, 136, 48, 314, 85, 270, 273, 254.",
+      "cap": "Rguroo output"
      }
     ],
     "sp": [
      {
-      "t": "<p class=\"sact\">Click the <strong>Variable View</strong> tab.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>SET UP THE NUMBERED LIST</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Paste the numbers 1 to <i>N</i> into the first column in <strong>Data View</strong> with <span aria-hidden=\"true\"><code>Ctrl+V</code></span><span class=\"sr-only\">Ctrl+V</span>. In <strong>Variable View</strong>, rename <strong>VAR00001</strong> (for example, StoreID).</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">In cell 1 under <strong>Name</strong>, enter your variable name.</p>",
-      "img": "img/www2/Statistics/img/technology/SPSS/Sample_1-2.jpg",
-      "alt": "SPSS Variable View with one variable, ACT_Scores, Numeric, Measure Scale.",
-      "cap": "SPSS Variable View"
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Transform &rsaquo; Compute Variable</code></span><span class=\"sr-only\">Transform then Compute Variable</span>. Enter <strong>Target Variable</strong> = a name (for example, Pick) and <strong>Numeric Expression</strong> = <span aria-hidden=\"true\"><code>TRUNC(RV.UNIFORM(1,N+1))</code></span><span class=\"sr-only\">TRUNC, open parenthesis, RV dot UNIFORM, open parenthesis, 1, comma, N plus 1, close parenthesis, close parenthesis</span> (for example, <span aria-hidden=\"true\"><code>TRUNC(RV.UNIFORM(1,326))</code></span><span class=\"sr-only\">TRUNC, open parenthesis, RV dot UNIFORM, open parenthesis, 1, comma, 326, close parenthesis, close parenthesis</span>), then click <strong>OK</strong>. Read the first <i>n</i> rows.</p>",
+      "img": "img/spss/ch01_1_3_3_m1_dialog.png",
+      "alt": "SPSS Compute Variable dialog. Target Variable is Pick, and Numeric Expression is TRUNC, open parenthesis, RV dot UNIFORM, open parenthesis, 1, comma, 326, close parenthesis, close parenthesis. StoreID is in the variable list.",
+      "cap": "SPSS Compute Variable dialog"
      },
      {
-      "t": "<p class=\"sact\">Click the <strong>Data View</strong> tab.</p>",
-      "img": null
+      "t": "<p class=\"sact\">RV.UNIFORM picks a decimal from 1 up to <i>N</i> + 1 and TRUNC drops the decimals, so each row holds a whole number from 1 to <i>N</i>. If an ID repeats, ignore it and read the next row until you have <i>n</i> different IDs.</p>",
+      "img": "img/spss/ch01_1_3_3_m1_output.png",
+      "alt": "SPSS Data Editor: StoreID lists 1 to 10 in the first ten rows, and Pick lists 46, 141, 199, 95, 51, 228, 113, 145, 18, 34.",
+      "cap": "SPSS Data Editor"
      },
      {
-      "t": "<p class=\"sact\">Starting in row 1, enter all values, pressing <strong>Enter</strong> after each.</p>",
-      "img": null
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Data &rsaquo; Select Cases</code></span><span class=\"sr-only\">Data then Select Cases</span>, select <strong>Random sample of cases</strong>, click <strong>Sample...</strong>, select <strong>Exactly</strong> <i>n</i> cases from the first <i>N</i> cases, and click <strong>Continue</strong>.</p>",
+      "img": "img/spss/ch01_1_3_3_m2_sample.png",
+      "alt": "SPSS Select Cases, Random Sample dialog. Exactly is selected: 10 cases from the first 325 cases.",
+      "cap": "SPSS Select Cases: Random Sample dialog"
      },
      {
-      "t": "<p class=\"sact\">Go to <span aria-hidden=\"true\"><code class=\"mpath\">Data &rsaquo; Select Cases</code></span><span class=\"sr-only\">Data then Select Cases</span>.</p>",
-      "img": "img/www2/Statistics/img/technology/SPSS/Sample_3-4.jpg",
-      "alt": "SPSS Data View with ACT_Scores entered and the Data menu open, with Select Cases highlighted.",
-      "cap": "SPSS Data menu"
-     },
-     {
-      "t": "<p class=\"sact\">Select the <strong>Random Sample of cases</strong> bubble.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Click the <strong>Sample</strong> button.</p>",
-      "img": "img/www2/Statistics/img/technology/SPSS/Sample_5-6.jpg",
-      "alt": "SPSS Select Cases dialog with Random sample of cases selected and the pointer on the Sample button.",
+      "t": "<p class=\"sact\">Under <strong>Output</strong>, select <strong>Copy selected cases to a new dataset</strong>, enter a <strong>Dataset name</strong> (for example, StoreSample), and click <strong>OK</strong>.</p>",
+      "img": "img/spss/ch01_1_3_3_m2_dialog.png",
+      "alt": "SPSS Select Cases dialog. Random sample of cases is selected, 10 from the first 325 cases. Under Output, Copy selected cases to a new dataset, with Dataset name StoreSample.",
       "cap": "SPSS Select Cases dialog"
      },
      {
-      "t": "<p class=\"sact\">Choose an approximate percentage of the population, or the exact number of units for your sample.</p>",
-      "img": "img/www2/Statistics/img/technology/SPSS/Sample_7-9.jpg",
-      "alt": "SPSS Select Cases: Random Sample box with Exactly 4 cases from the first 16 cases.",
-      "cap": "SPSS Random Sample box"
-     },
-     {
-      "t": "<p class=\"sact\">Click <strong>Continue</strong>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">SPSS selects the sample; values not chosen still appear but are crossed out.</p>",
-      "img": "img/www2/Statistics/img/technology/SPSS/Sample_10.jpg",
-      "alt": "SPSS Data View after the random sample: four rows have filter_$ equal to 1, and the rows not chosen are crossed out with filter_$ equal to 0.",
-      "cap": "SPSS Data View with the sample selected"
+      "t": "<p class=\"sact\">The new dataset lists <i>n</i> different IDs, smallest to largest.</p>",
+      "img": "img/spss/ch01_1_3_3_m2_output.png",
+      "alt": "SPSS Data Editor for the new dataset StoreSample: StoreID lists 8, 11, 12, 45, 66, 100, 106, 145, 174, 276.",
+      "cap": "SPSS Data Editor"
      }
     ],
     "jmp": [
      {
-      "t": "<p class=\"sact\">Open a new data table.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">File &rsaquo; New &rsaquo; Data Table</code></span><span class=\"sr-only\">File then New then Data Table</span>. Choose <span aria-hidden=\"true\"><code class=\"mpath\">Rows &rsaquo; Add Rows</code></span><span class=\"sr-only\">Rows then Add Rows</span>, enter <i>n</i>, and click <strong>OK</strong>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click <strong>Column 1</strong>.</p>",
+      "t": "<p class=\"sact\">Select <strong>Column 1</strong> and choose <span aria-hidden=\"true\"><code class=\"mpath\">Cols &rsaquo; Column Info</code></span><span class=\"sr-only\">Cols then Column Info</span>. Enter a <strong>Column Name</strong> (for example, Store ID), choose <span aria-hidden=\"true\"><code class=\"mpath\">Column Properties &rsaquo; Formula</code></span><span class=\"sr-only\">Column Properties then Formula</span>, enter <span aria-hidden=\"true\"><code>Random Integer(1, N)</code></span><span class=\"sr-only\">Random Integer, open parenthesis, 1, comma, N, close parenthesis</span> in the formula editor (for example, <span aria-hidden=\"true\"><code>Random Integer(1, 325)</code></span><span class=\"sr-only\">Random Integer, open parenthesis, 1, comma, 325, close parenthesis</span>), and click <strong>OK</strong> twice.</p>",
+      "img": "img/jmp/ch01_1_3_3_m1_colinfo.png",
+      "alt": "JMP Column Info for Store ID in the table Random IDs. Under Column Properties, the Formula is Random Integer, open parenthesis, 1, comma, 325, close parenthesis.",
+      "cap": "JMP Column Info dialog"
+     },
+     {
+      "t": "<p class=\"sact\">If an ID repeats, ignore it: <span aria-hidden=\"true\"><code class=\"mpath\">Rows &rsaquo; Add Rows</code></span><span class=\"sr-only\">Rows then Add Rows</span> 1 adds one new ID and keeps the others. Repeat until you have <i>n</i> different IDs.</p>",
+      "img": "img/jmp/ch01_1_3_3_m1_table.png",
+      "alt": "JMP data table Random IDs, 10 rows: Store ID lists 299, 255, 95, 278, 101, 22, 235, 57, 302, 112.",
+      "cap": "JMP data table"
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In a new data table, paste the numbers 1 to <i>N</i> into <strong>Column 1</strong> with <span aria-hidden=\"true\"><code>Ctrl+V</code></span><span class=\"sr-only\">Ctrl+V</span>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click <span aria-hidden=\"true\"><code class=\"mpath\">Cols &rsaquo; Column Info</code></span><span class=\"sr-only\">Cols then Column Info</span>.</p>",
-      "img": "img/www2/Statistics/img/technology/JMP/Sampling_Random_Samples_Step_2_JMP.jpg",
-      "alt": "JMP Cols menu open with Column Info highlighted.",
-      "cap": "JMP Cols menu"
+      "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Tables &rsaquo; Subset</code></span><span class=\"sr-only\">Tables then Subset</span>. Under <strong>Rows</strong>, select <strong>Random - sample size</strong>, enter <i>n</i>, and click <strong>OK</strong>.</p>",
+      "img": "img/jmp/ch01_1_3_3_m2_dialog.png",
+      "alt": "JMP Subset window. Under Rows, Random, sample size is selected with 10. Output table name is Subset of Stores.",
+      "cap": "JMP Subset window"
      },
      {
-      "t": "<p class=\"sact\">In the dialog, click the dropdown beside <strong>Initialize Data</strong> and click <strong>Random</strong>.</p>",
+      "t": "<p class=\"sact\">Read the <i>n</i> different IDs in the new <strong>Subset</strong> table (the window's Preview is a separate draw).</p>",
+      "img": "img/jmp/ch01_1_3_3_m2_output.png",
+      "alt": "JMP data table Subset of Stores, 10 rows: Store ID lists 64, 83, 122, 134, 179, 235, 242, 253, 286, 293.",
+      "cap": "JMP data table"
+     }
+    ],
+    "hk": [
+     {
+      "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <span aria-hidden=\"true\"><code class=\"mpath\">Data Tools &rsaquo; Random Samples</code></span><span class=\"sr-only\">Data Tools then Random Samples</span>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Enter the number of rows desired, the minimum value, and the maximum value, then click <kbd class=\"kbd\">OK</kbd>.</p>",
-      "img": "img/www2/Statistics/img/technology/JMP/Sampling_Random_Samples_Step_3_Pic_1_JMP.jpg",
-      "alt": "JMP Column Info for Column 1: Initialize Data Random, Number of rows 20, Random Integer selected with Minimum 1 and Maximum 897.",
-      "cap": "JMP Column Info, Initialize Data"
+      "t": "<p class=\"sact\">Enter <strong>Smallest value</strong> = 1, <strong>Largest value</strong> = <i>N</i> and <strong>Sample size</strong> = <i>n</i> (for example, 1, 325 and 10).</p>",
+      "img": null
      },
      {
-      "t": "<p class=\"sact\">The random sample is generated in Column 1.</p>",
-      "img": "img/www2/Statistics/img/technology/JMP/Sampling_Random_Samples_Step_3_Pic_2_JMP.jpg",
-      "alt": "JMP data table with 20 random integers in Column 1, beginning 177, 334, 703.",
-      "cap": "JMP data table with the random sample"
+      "t": "<p class=\"sact\">Leave <strong>Values</strong> at <strong>Whole numbers</strong>, <strong>Sampling</strong> at <strong>Without replacement</strong> and <strong>Order</strong> at <strong>In the order drawn</strong>. Choose <strong>With replacement</strong> for a sample in which a value can repeat; choose <strong>Decimals</strong> for decimal values.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <strong>Generate</strong> and read the <i>n</i> IDs under <strong>Random Sample</strong>. Click <strong>Generate</strong> again for a new sample.</p>",
+      "img": "img/hawkes/ch01_1_3_3.png",
+      "alt": "Hawkes Random Samples screen. Values is Whole numbers, Smallest value 1, Largest value 325, Sample size 10, Sampling Without replacement, Order In the order drawn. The Sample column lists 259, 325, 217, 267, 90, 298, 115, 59, 45, 130.",
+      "cap": "Hawkes Stat Tool, Random Samples"
      }
     ]
    }

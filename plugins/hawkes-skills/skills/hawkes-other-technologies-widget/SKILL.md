@@ -1997,3 +1997,20 @@ the pictures in one card are about the same length.
   numbers too small to read; C1-C6 keeps them readable. Show a few empty columns, not eleven.
 - **Park the mouse before shooting a desktop app**, or a toolbar tooltip lands in the picture
   (SPSS showed "Redo a user action").
+
+## Function Finder sync for a two-method card (author, 2026-10-29, Example 1.3.3)
+
+After an OT card ships, the Finder card for the same operation must teach the same procedure.
+For 1.3.3 that is `stat-tools/automation/sync_ff_random_ch01.py` (the pattern of
+`sync_ff_normal_ch06_binom.py`): steps copied from the panels, written for any N and n with the
+example's numbers as "for example", the panel's pictures copied to `stat-tools/img/<tool>/`, and
+each picture's description read from the built panel, never retyped. Then:
+
+- `python check_ot_ff_sync.py --ch N` must show the example matching on every menu tool. It now
+  reads EVERY `<p class="mhead">` block of a panel (it used to read the first list only), ignores
+  screen-reader-only text, and treats a Finder `SET UP` heading like a METHOD heading.
+- `python ff_a11y_audit.py`: 0 for the card (the dashes around METHOD headings are decoration).
+- `python build_client_instructions.py` so the tool pages (and the Hawkes source anchors) follow.
+- Content.Interactives keeps its own copy: the Finder with the Azure instructions host rewritten to
+  `Instructions/`, and the pages with `img/` rewritten to `../img/`. Check the rewrite reproduces
+  the current company copy before writing over it.
