@@ -37,6 +37,7 @@ if _HERE not in sys.path:
 
 import ot_a11y                    # noqa: E402
 import ot_sources as SRC          # noqa: E402
+from ot_spoken import say_code    # noqa: E402  (formulas spelled out for a screen reader)
 import build_ch04_otech as B4     # noqa: E402  (shots, toggle, video, script)
 from hk_availability import hkavail  # noqa: E402
 
@@ -419,16 +420,18 @@ def _sp_frames(slug):
     m1 = log["m1"]["ids"]
     spec = [
         ("Method 1 dialog", "m1_dialog",
-         "SPSS Compute Variable dialog: Target Variable Pick, Numeric Expression "
-         "TRUNC(RV.UNIFORM(1,326)); StoreID is in the variable list."),
+         "SPSS Compute Variable dialog. Target Variable is Pick, and Numeric Expression is "
+         "%s. StoreID is in the variable list." % say_code("TRUNC(RV.UNIFORM(1,326))")),
         ("Method 1 output", "m1_output",
          "SPSS Data Editor: StoreID lists 1 to 10 in the first ten rows, and Pick lists %s."
          % _list(m1)),
         ("Method 2 sample size", "m2_sample",
-         "SPSS Select Cases: Random Sample box: Exactly 10 cases from the first 325 cases."),
+         "SPSS Select Cases, Random Sample dialog. Exactly is selected: 10 cases from the "
+         "first 325 cases."),
         ("Method 2 dialog", "m2_dialog",
-         "SPSS Select Cases dialog: Random sample of cases, 10 from the first 325 cases; "
-         "Output: Copy selected cases to a new dataset, Dataset name StoreSample."),
+         "SPSS Select Cases dialog. Random sample of cases is selected, 10 from the first 325 "
+         "cases. Under Output, Copy selected cases to a new dataset, with Dataset name "
+         "StoreSample."),
         ("Method 2 output", "m2_output",
          "SPSS Data Editor for the new dataset StoreSample: StoreID lists %s."
          % _list(log["m2"]["ids"])),
@@ -454,13 +457,14 @@ def _jmp_frames(slug):
     dup = sorted(set(x for x in m1 if m1.count(x) > 1))
     spec = [
         ("Method 1 formula", "m1_colinfo",
-         "JMP Column Info for Store ID in table Random IDs: Column Properties, Formula "
-         "Random Integer(1, 325)."),
+         "JMP Column Info for Store ID in the table Random IDs. Under Column Properties, the "
+         "Formula is %s." % say_code("Random Integer(1, 325)")),
         ("Method 1 table", "m1_table",
          "JMP data table Random IDs, 10 rows: Store ID lists %s.%s"
          % (_list(m1), (" %s appears twice." % _list(dup)) if dup else "")),
         ("Method 2 dialog", "m2_dialog",
-         "JMP Subset window: Rows, Random - sample size 10; Output table name Subset of Stores."),
+         "JMP Subset window. Under Rows, Random, sample size is selected with 10. Output table "
+         "name is Subset of Stores."),
         ("Method 2 table", "m2_output",
          "JMP data table Subset of Stores, 10 rows: Store ID lists %s." % _list(log["m2"]["ids"])),
     ]
@@ -477,16 +481,41 @@ def alt_for(k):
     if k == "hk":
         ids = _ids_from_log("hawkes_stattool_ch01_log.json")
         if ids:
-            return ("Hawkes Statistics Calculator, Data Tools Random Samples: Values Whole numbers, Smallest value 1, "
-                    "Largest value 325, Sample size 10, Without replacement, In the order drawn. "
-                    "The Random Sample section lists the Sample column: %s." % _list(ids))
+            return ("Hawkes Random Samples screen. Values is Whole numbers, Smallest value 1, "
+                    "Largest value 325, Sample size 10, Sampling Without replacement, Order In "
+                    "the order drawn. The Sample column lists %s." % _list(ids))
     return None
+
+
+# What each Desmos recording shows, read off its last frame (desmos_live_shots/*.png). The
+# values belong to these two recordings: the build stops if either is re-recorded until
+# the names below are updated and the hashes replaced.
+DS_HASH = {"m1": "b5369b711c6b1be26c22ac52e12b48f4", "m2": "6408eac551372a272ed93a626a9b7935"}
+DS_NAMES = {
+    "m1": ("Desmos session, Method 1. Line 1 types %s, the list 1 to 325. Line 2 types %s, and "
+           "Desmos lists 39, 249, 277, 264, 83, 112, 98, 220, 97, 122. Line 3 types %s, which "
+           "draws one more ID, 231, to use if an ID repeats."
+           % (say_code("P = [1 to 325]"), say_code("S = P.random(10)"), say_code("N = P.random(1)"))),
+    "m2": ("Desmos session, Method 2. Line 1 types %s, the list 1 to 325. Line 2 types %s, and "
+           "Desmos lists 10 different IDs: 249, 194, 321, 324, 180, 62, 121, 112, 129, 156."
+           % (say_code("P = [1 to 325]"), say_code("S = shuffle(P)[1 to 10]"))),
+}
+
+
+def _check_ds_recordings(slug):
+    import hashlib
+    for key, f in (("m1", slug + "_m1.mp4"), ("m2", slug + ".mp4")):
+        p = os.path.join(_HERE, "desmos_live_video", f)
+        if os.path.exists(p) and hashlib.md5(open(p, "rb").read()).hexdigest() != DS_HASH[key]:
+            raise RuntimeError("%s was re-recorded: update DS_NAMES (values read off its last "
+                               "frame) and DS_HASH in build_ch01_otech.py" % f)
 
 
 def shot_html(k, lbl, slug):
     if k == "ds":
         # Two recordings behind the Method 1 / Method 2 toggle; ds_video_html makes each
         # (it also stops the build if an mp4 exists without its base64 sidecar).
+        _check_ds_recordings(slug)
         v1, v2 = B4.ds_video_html(slug + "_m1"), B4.ds_video_html(slug)
         if not (v1 and v2):
             return v2 or v1
@@ -494,9 +523,8 @@ def shot_html(k, lbl, slug):
             html = html.replace('<div class="shot">',
                                 '<div class="shot mtview" data-mtview="%s"%s>'
                                 % (key, "" if shown else ' style="display:none"'), 1)
-            # Each video gets its own name, or a screen reader hears two identical ones.
-            name = "Desmos live session, %s" % ("Method 1, random" if key == "m1"
-                                                else "Method 2, shuffle")
+            # Each video gets its own name, saying what is typed and what Desmos shows.
+            name = DS_NAMES[key]
             html = html.replace('aria-label="Desmos live session"', 'aria-label="%s"' % name)
             return html.replace("Desmos live session &middot; click to enlarge", cap)
         return ('<div class="mtwrap"><div class="mttoggle" role="tablist">'
@@ -528,7 +556,8 @@ def shot_html(k, lbl, slug):
                 break
             printed = " ".join(io.open(txt, encoding="utf-8").read().split("[1]", 1)[-1].split())
             shots.append(src)
-            alts.append("RStudio console: %s, and R prints %s." % (cmd, printed.replace(" ", ", ")))
+            alts.append("RStudio console. The command %s, and R prints %s."
+                        % (say_code(cmd), printed.replace(" ", ", ")))
         if shots:
             return B4.M2_TOGGLE % ("Method 1", "Method 2", shots[0], esc(alts[0]),
                                    "R &middot; Method 1 (replace = TRUE)",
@@ -538,12 +567,12 @@ def shot_html(k, lbl, slug):
         two = B4.b64(os.path.join(B4.SHOTS["xl"], slug + "_m2.png"))
         i1, i2 = _xl_ids(1), _xl_ids(2)
         if one and two and i1 and i2:
-            a1 = ("Excel worksheet: A1 holds Store ID, and A2 holds =RANDBETWEEN(1,325), shown in "
-                  "the formula bar, filled down to A%d. Column A lists %s."
-                  % (1 + len(i1), _list(i1)))
-            a2 = ("Excel worksheet: A1 holds Store ID, and A2 holds "
-                  "=TAKE(SORTBY(SEQUENCE(325),RANDARRAY(325)),10), shown in the formula bar. "
-                  "It fills A2 to A11 with %s." % _list(i2))
+            a1 = ("Excel worksheet. Cell A1 holds Store ID. Cell A2 holds the formula %s, shown "
+                  "in the formula bar, filled down to A%d. Column A lists %s."
+                  % (say_code("=RANDBETWEEN(1,325)"), 1 + len(i1), _list(i1)))
+            a2 = ("Excel worksheet. Cell A1 holds Store ID. Cell A2 holds the formula %s, shown "
+                  "in the formula bar. It fills A2 to A11 with %s."
+                  % (say_code("=TAKE(SORTBY(SEQUENCE(325),RANDARRAY(325)),10)"), _list(i2)))
             return B4.M2_TOGGLE % ("Method 1", "Method 2", one, esc(a1),
                                    "Excel &middot; Method 1 (RANDBETWEEN)",
                                    two, esc(a2),
@@ -627,7 +656,7 @@ clip:rect(0 0 0 0)">%s</h4>
 </script>
 </body>
 </html>
-""" % (title, B4.CSS + FIT_CSS, sr, chips, panels, enlarge_fill(B4.SCRIPT))
+""" % (title, B4.CSS, sr, chips, panels, enlarge_fill(B4.SCRIPT))
 
 
 # PICTURES ARE NEVER STRETCHED (author, 2026-10-29). The shared rule sets every picture to

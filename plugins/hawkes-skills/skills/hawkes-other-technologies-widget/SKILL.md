@@ -1974,11 +1974,7 @@ the author for this example:
 need long scrolling. Measure every panel (and every Method / Dialog / Output view) before
 delivery; 1.3.3 went from up to 1695px to 561-821px.
 
-- **Never stretch a picture.** The shared rule (`#hw-otech .shot img{width:100%;max-width:500px}`)
-  scales a NARROW capture UP: Rguroo's 120x246 list came out 500x1023, blurry and huge. In
-  `build_ch01_otech.py` (FIT_CSS) a picture shows at its own size or smaller
-  (`width:auto;max-width:min(100%,500px)`) and is capped at `max-height:220px`; videos too.
-  Older chapters still carry the shared rule.
+- **Pictures use the shared OT sizing, the same as every other card** (500px wide, centred; the Desmos video full width). A custom size (`max-height:220px`, `width:auto`) made 1.3.3's pictures too small and the Desmos video sit left (author, 2026-10-29). Fix a picture that looks wrong by reframing the CAPTURE (Excel-style, wide and short), never with card CSS.
 - **Click-to-enlarge must FILL the window.** The shared script opened a picture at its own
   size, so a small list sat in a big empty window. `enlarge_fill()` makes the new-tab view
   `width:96vw;height:92vh;object-fit:contain` and the in-frame fallback `width:94%;height:86%`.
