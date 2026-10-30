@@ -1947,7 +1947,11 @@ Three things make it unattended, all documented:
 
 `scripts/build_ch01_otech.py` (run copy: `_build/`) builds the chapter 1 widget on chapter 4's
 renderer, and `scripts/Capture Ch01 1.3.3 Random Sample (double-click me).bat` reruns every
-scripted capture (Hawkes, Desmos, Excel, Minitab, Rguroo, SPSS, JMP, R) then rebuilds. Rules set by
+scripted capture (Hawkes, Desmos, Excel, Minitab, Rguroo, SPSS, JMP, R) then rebuilds;
+`Capture <Tool> Ch01 1.3.3 Random Sample (double-click me).bat` runs one tool. The capture
+guide (stat-tools/automation/Screenshot_Capture_Guide.html) lists launchers by the
+`Capture <Tool>` name, so a launcher that covers several tools needs per-tool ones too,
+and a new example's scripts go into `tools.json` (driver, input_files, caveats). Rules set by
 the author for this example:
 
 - **Two methods per tool where the tool has both**: with replacement plus the book's 1.3.3
