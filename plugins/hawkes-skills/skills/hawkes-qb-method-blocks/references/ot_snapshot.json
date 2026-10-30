@@ -1,6 +1,6 @@
 {
  "generated": "2026-10-30",
- "build_dir": "C:\\Users\\hassaf\\GitHub\\beg-evaluation\\BEG/BEG4/learn-screen/Other_Technologies/_build",
+ "build_dir": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
  "builders": {
   "build_ch01_otech.py": {
    "chapter": "1",
