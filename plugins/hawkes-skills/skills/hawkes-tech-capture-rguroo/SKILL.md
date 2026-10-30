@@ -325,3 +325,29 @@ direct-probability calculation for the verification. All three or none.
 Tool #4 of nine. Shares `spec_ch<NN>.csv` with the Excel, R and Minitab skills — do a chapter
 once and every tool builds from it. Shared contract:
 `Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`.
+
+## Random samples, and a list of IDs as a dataset (BEG4 1.3.3, 2026-10-29)
+
+`scripts/rguroo_auto/rguroo_random_ch01.py` (run copy: `_build/rguroo_auto/`) captures four
+pictures. Everything below was learned by driving the live app; do not re-derive it.
+
+- **Random Generator gives decimals only.** Its Distribution list is Beta through Weibull
+  (continuous); there is no integer option, so it cannot make store IDs.
+- **Random Selection** (Probability-Simulation > Probability) does both methods with its
+  **Replace** choice. Fields: `I1` Dataset, `R170` Sample Size, `R178` Replications, `R171`
+  Seed, `R172` Replace (`NULL` = With, `FALSE` = Without). Output grid field is `V1`
+  (headed Var1). Guide section 27: "with or without replacement".
+- It samples a DATASET, so the IDs must be one first. **Data Import > Create New Dataset**
+  (`RC` rows, `CC` columns, button "Create Dataset") opens an empty grid, but **Save As keeps
+  only rows that hold values**: an empty grid does not save; one value in row 1 saves ONE row.
+  **Transform cannot add rows** (`1:325` on a 7-row dataset gives 1..7).
+- **A pasted column works:** click Var1 row 1, Ctrl+V a newline list, Save As (`Z169`). The
+  card gives the IDs on a Copy button, and the panel tells students to paste.
+- With **With**, the Seed must change for a new draw: the same Seed gives the same sample.
+- The dialog has no element of its own to crop: measure it as its header ToolStrip
+  (`RG.titledRect`) unioned with the forms holding I1 / R170 / R173 / BG4.
+- **Sign-in is a session cookie.** A new browser asks again. `rguroo_keepalive.py` holds ONE
+  window open on port 9333; step scripts attach with `connect_over_cdp`. The capture tries
+  that first, else opens a window and waits up to 5 minutes for sign-in.
+- `try_ids_ch01.py` holds the shared helpers (SET_JS, click_title, open_create, make_325);
+  `probe_random_ch01.py` dumps the Transform and Random Selection fields.

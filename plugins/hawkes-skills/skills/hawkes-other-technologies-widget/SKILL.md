@@ -1942,3 +1942,24 @@ Three things make it unattended, all documented:
   each PNG before rewriting it, so seventeen good shots are put at risk for one.
   Use `--only`, and REGENERATE THE FULL SCRIPT afterwards so it does not keep the
   old block.
+
+## Chapter 1: Example 1.3.3, a random sample (2026-10-29)
+
+`scripts/build_ch01_otech.py` (run copy: `_build/`) builds the chapter 1 widget on chapter 4's
+renderer, and `scripts/Capture Ch01 1.3.3 Random Sample (double-click me).bat` reruns every
+scripted capture (Hawkes, Desmos, Excel, Minitab, Rguroo, SPSS, JMP, R) then rebuilds. Rules set by
+the author for this example:
+
+- **Two methods per tool where the tool has both**: with replacement plus the book's 1.3.3
+  Note rule ("ignore the repeat and generate another number until you have 10 different
+  IDs"), and without replacement. Students learn both.
+- **A copy-ready ID list** (the chapter 2/3 Raw data block, Copy button via `data-copy`) for
+  tools that sample a dataset (Rguroo, SPSS, JMP).
+- There is no answer to round, so the rounding auditor does not apply; each Result line
+  says what the student gets, and each picture's alt text names the IDs from that tool's
+  capture log.
+- **Hawkes:** the Stat Tool gained Data Tools > Random Samples (`src/calcs/random.js`);
+  `scripts/hawkes_stattool_shots_ch01.py` photographs it.
+- **Editing a .bat from a shell heredoc:** a backslash before `r` became a carriage return
+  and broke a path. Edit batch files with a script that writes `chr(92)`, keep CRLF endings,
+  and check for stray CR bytes afterwards.

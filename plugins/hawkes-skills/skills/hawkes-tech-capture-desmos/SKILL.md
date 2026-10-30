@@ -410,3 +410,20 @@ Tool #6 of nine. Shares `spec_ch<NN>.csv` with the Excel, R, Minitab, Rguroo and
 Shared contract: `Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`. Desmos panel step
 text should be pulled from the verified Function Finder content (`syn.ds`, `STEPS.ds`, `DS_LINK`)
 rather than written from scratch.
+
+## Random samples (BEG4 1.3.3, 2026-10-29)
+
+`scripts/desmos_live_ch01.csv` records `P=[1...325]`, `S=shuffle(P)[1...10]`, then Randomize,
+with `checkval` on `count(unique(S))=10` before and after. **`L.random(k)` repeats values**
+(tested live: `[1...5].random(5)` gave 4, 2, 4, 4, 3; 14 of 20 seeded draws repeated) while
+`shuffle` never did. The Desmos Random help page does not say either way, so this is an
+observation, not a vendor statement. Use `shuffle` for a without-replacement sample.
+
+Both methods are recorded (author, 2026-10-29): row `ex_1_3_3_m1` is Method 1, WITH
+replacement, `S=P.random(10)` then `N=P.random(1)`; row `ex_1_3_3` is Method 2, `shuffle`.
+**A new line `P.random(1)` draws one more value and leaves the earlier lines unchanged**
+(tested live), so that is the book's "generate another number" step. Two recordings in one
+panel sit behind a Method 1 / Method 2 toggle, and **each video needs its own aria-label**,
+or a screen reader hears two identical "Desmos live session" names. Convert both with
+`convert_live_videos.py "ex_1_3_3*"`. **Read values from a Desmos tab only while it is in
+front**: a background tab did not evaluate, and every value read back empty.

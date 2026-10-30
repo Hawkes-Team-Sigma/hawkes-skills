@@ -1,0 +1,123 @@
+== Calc menu items visible ==
+Calculator...
+Column Statistics...
+Row Statistics...
+Standardize...
+Make Patterned Data
+Make Mesh Data...
+Make Indicator Variables...
+Set Base...
+Random Data...
+Sample From Columns...
+Resampling
+Probability Distributions
+Matrices
+== Random Data > Integer: could not open (Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_text("Integer").first
+) ==
+== Sample From Columns ==
+INPUT ; search-available-columns ; text ;  ; Filter variables... ; false ; 
+SELECT ; VariableList_1970357038 ; select-one ;  ; Variable Selection List ;  ; 
+BUTTON ; VariableListButton_1970357038 ; button ; Select ;  ;  ; 
+LABEL ; label-number-of-rows-to-sample ;  ; Number of rows to sample: ;  ;  ; 
+INPUT ; number-of-rows-to-sample ; text ;  ;  ; false ; 
+LABEL ;  ;  ; From columns: ;  ;  ; 
+TEXTAREA ; from-columns ; textarea ;  ;  ;  ; 
+LABEL ;  ;  ; Store samples in: ;  ;  ; 
+TEXTAREA ; store-samples-in ; textarea ;  ;  ;  ; 
+LABEL ;  ;  ; Sample with replacement ;  ;  ; 
+INPUT ; sample-with-replacement ; checkbox ;  ;  ; false ; 
+BUTTON ; help-button ; button ; Help ; Help ;  ; 
+BUTTON ; ok-button ; button ; OK ;  ;  ; 
+BUTTON ; cancel-button ; button ; Cancel ;  ;  ; 
+== Simple Set of Numbers ==
+INPUT ; search-available-columns ; text ;  ; Filter variables... ; false ; 
+SELECT ; VariableList_1664687360 ; select-one ;  ; Variable Selection List ;  ; 
+BUTTON ; VariableListButton_1664687360 ; button ; Select ;  ;  ; 
+LABEL ; label-store-in ;  ; Store patterned data in: ;  ;  ; 
+INPUT ; store-in ; text ;  ;  ; false ; 
+LABEL ;  ;  ; From first value: ;  ;  ; 
+INPUT ; from-first ; text ;  ;  ; false ; 
+LABEL ;  ;  ; To last value: ;  ;  ; 
+INPUT ; to-last ; text ;  ;  ; false ; 
+LABEL ;  ;  ; In steps of: ;  ;  ; 
+INPUT ; in-steps ; text ; 1 ;  ; false ; 
+LABEL ;  ;  ; Number of times to list each value: ;  ;  ; 
+INPUT ; list-each ; text ; 1 ;  ; false ; 
+LABEL ;  ;  ; Number of times to list the sequence: ;  ;  ; 
+INPUT ; list-sequence ; text ; 1 ;  ; false ; 
+BUTTON ; help-button ; button ; Help ; Help ;  ; 
+BUTTON ; ok-button ; button ; OK ;  ;  ; 
+BUTTON ; cancel-button ; button ; Cancel ;  ;  ; 
+== Calc menu items visible ==
+Calculator...
+Column Statistics...
+Row Statistics...
+Standardize...
+Make Patterned Data
+Make Mesh Data...
+Make Indicator Variables...
+Set Base...
+Random Data...
+Sample From Columns...
+Resampling
+Probability Distributions
+Matrices
+== Random Data ==
+INPUT ; search-available-columns ; text ;  ; Filter variables... ; false ; 
+SELECT ; VariableList_641600371 ; select-one ;  ; Variable Selection List ;  ; 
+BUTTON ; VariableListButton_641600371 ; button ; Select ;  ;  ; 
+LABEL ; label-number-rows-to-generate ;  ; Number of rows of data to generate: ;  ;  ; 
+INPUT ; number-rows-to-generate ; text ;  ;  ; false ; 
+LABEL ; label-store-in-columns ;  ; Store in column(s): ;  ;  ; 
+TEXTAREA ; store-in-columns ; textarea ;  ;  ;  ; 
+LABEL ;  ;  ; Distribution: ;  ;  ; 
+SELECT ; form-view ; select-one ; Bernoulli
+Beta
+Binomial
+Cauchy
+Chi-Square
+Discrete
+Exponenti ;  ;  ; Bernoulli | Beta | Binomial | Cauchy | Chi-Square | Discrete | Exponential | F | Gamma | Geometric | Hypergeometric | Integer | Laplace | Largest Extreme Value | Logistic | Loglogistic | Lognormal | Multivariate Normal | Negative Binomial | Normal | Poisson | Smallest Extreme Value | t | Triangular | Uniform | Weibull
+LABEL ;  ;  ; Minimum value: ;  ;  ; 
+INPUT ; minimum-value ; text ;  ;  ; false ; 
+LABEL ;  ;  ; Maximum value: ;  ;  ; 
+INPUT ; maximum-value ; text ;  ;  ; false ; 
+BUTTON ; help-button ; button ; Help ; Help ;  ; 
+BUTTON ; ok-button ; button ; OK ;  ;  ; 
+BUTTON ; cancel-button ; button ; Cancel ;  ;  ; 
+== Sample From Columns ==
+INPUT ; search-available-columns ; text ;  ; Filter variables... ; false ; 
+SELECT ; VariableList_979259243 ; select-one ;  ; Variable Selection List ;  ; 
+BUTTON ; VariableListButton_979259243 ; button ; Select ;  ;  ; 
+LABEL ; label-number-of-rows-to-sample ;  ; Number of rows to sample: ;  ;  ; 
+INPUT ; number-of-rows-to-sample ; text ;  ;  ; false ; 
+LABEL ;  ;  ; From columns: ;  ;  ; 
+TEXTAREA ; from-columns ; textarea ;  ;  ;  ; 
+LABEL ;  ;  ; Store samples in: ;  ;  ; 
+TEXTAREA ; store-samples-in ; textarea ;  ;  ;  ; 
+LABEL ;  ;  ; Sample with replacement ;  ;  ; 
+INPUT ; sample-with-replacement ; checkbox ;  ;  ; false ; 
+BUTTON ; help-button ; button ; Help ; Help ;  ; 
+BUTTON ; ok-button ; button ; OK ;  ;  ; 
+BUTTON ; cancel-button ; button ; Cancel ;  ;  ; 
+== Simple Set of Numbers ==
+INPUT ; search-available-columns ; text ;  ; Filter variables... ; false ; 
+SELECT ; VariableList_1157425056 ; select-one ;  ; Variable Selection List ;  ; 
+BUTTON ; VariableListButton_1157425056 ; button ; Select ;  ;  ; 
+LABEL ; label-store-in ;  ; Store patterned data in: ;  ;  ; 
+INPUT ; store-in ; text ;  ;  ; false ; 
+LABEL ;  ;  ; From first value: ;  ;  ; 
+INPUT ; from-first ; text ;  ;  ; false ; 
+LABEL ;  ;  ; To last value: ;  ;  ; 
+INPUT ; to-last ; text ;  ;  ; false ; 
+LABEL ;  ;  ; In steps of: ;  ;  ; 
+INPUT ; in-steps ; text ; 1 ;  ; false ; 
+LABEL ;  ;  ; Number of times to list each value: ;  ;  ; 
+INPUT ; list-each ; text ; 1 ;  ; false ; 
+LABEL ;  ;  ; Number of times to list the sequence: ;  ;  ; 
+INPUT ; list-sequence ; text ; 1 ;  ; false ; 
+BUTTON ; help-button ; button ; Help ; Help ;  ; 
+BUTTON ; ok-button ; button ; OK ;  ;  ; 
+BUTTON ; cancel-button ; button ; Cancel ;  ;  ; 

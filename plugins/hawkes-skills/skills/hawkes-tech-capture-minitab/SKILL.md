@@ -571,3 +571,23 @@ printing it (`_ascii()`).
 after any block rewrite, grep that the CALLS still exist — `_put` was defined
 and never invoked for two whole runs, and every conclusion drawn from those
 runs was drawn from an empty dialog.
+
+## Random samples: two methods (BEG4 1.3.3, 2026-10-29)
+
+`scripts/minitab_random_ch01.py` (run copy: `_build/`) captures four pictures (dialog and
+worksheet per method). Field ids were PROBED, not guessed: `scripts/probe_minitab_random.py`
+writes `minitab_random_map.txt`.
+
+- **Method 1, with replacement:** **Calc > Random Data...** (ONE dialog in the web app, with
+  a Distribution list of 26; pick **Integer**): `#number-rows-to-generate`,
+  `#store-in-columns`, `#form-view`, `#minimum-value`, `#maximum-value`. It repeats (the
+  author's 1-to-5 test gave 4, 5, 1, 5, 4), so the book's keep-going rule applies: one more
+  number into the next empty column.
+- **Method 2, without replacement:** **Calc > Make Patterned Data > Simple Set of Numbers**
+  (`#store-in`, `#from-first`, `#to-last`, `#in-steps`, `#list-each`, `#list-sequence`)
+  makes C1 = 1..325, then **Calc > Sample From Columns** (`#number-of-rows-to-sample`,
+  `#from-columns`, `#store-samples-in`, `#sample-with-replacement` UNCHECKED). Minitab: "If
+  you don't select this option, each row can be in the sample only one time."
+- **WEB IS NOT DESKTOP again:** in the web app **Sample From Columns sits on the Calc menu
+  itself**; the desktop help files it under Random Data. Write the web path.
+- Worksheet pictures use `minitab_desc_capture.worksheet_shot` (used-cells crop).

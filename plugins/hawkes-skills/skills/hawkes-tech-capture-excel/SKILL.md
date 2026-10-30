@@ -371,3 +371,22 @@ Tool #1 of nine, and the template for the rest: **one spec, thin per-tool adapte
 before capture.** The same `spec_ch<NN>.csv` should feed R, Minitab, Rguroo, Desmos and SPSS
 adapters as they are built — that is what stops nine hand-typed CSVs producing nine different
 wrong answers. The widget these feed is built by `hawkes-other-technologies-widget`.
+
+## Random samples: two methods (BEG4 1.3.3, 2026-10-29)
+
+`scripts/excel_random_ch01.py` (run copy: `_build/excel_random_ch01.py`) takes both Excel
+pictures for a simple random sample of 10 IDs from 1 to 325. Author's decision: students
+learn BOTH methods.
+
+- **Method 1, with replacement:** `=RANDBETWEEN(1,325)` in A2, filled to A11. It can repeat,
+  so the book's rule (1.3.3 Note: ignore a repeat, generate another number) applies; the
+  script fills one more row while column A holds fewer than 10 different IDs.
+- **Method 2, without replacement:** `=TAKE(SORTBY(SEQUENCE(325),RANDARRAY(325)),10)`.
+- Both pictures are shot at ONE width (the longer formula's), so the Method 1 / Method 2
+  toggle does not change size. The script sets DPI awareness itself; without it the window
+  came out narrower than asked and the Method 2 formula was cut off in the formula bar.
+- Every RANDBETWEEN cell redraws on any recalculation (Microsoft: "A new random integer
+  number is returned every time the worksheet is calculated"), so the panel tells the
+  student to read the whole list again after filling another row.
+- The IDs on each picture go to `excel_random_ch01_log.json`; the builder writes the alt
+  text from it.

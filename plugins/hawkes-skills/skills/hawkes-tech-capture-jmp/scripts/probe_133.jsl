@@ -1,0 +1,76 @@
+//!
+Names Default To Here( 1 );
+OUT = "C:/Users/hassaf/GitHub/beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/.jmp_probe/";
+LOGF = OUT || "probe_log.txt";
+lg = "";
+SaveShot = Function( {rep, path}, {saved = 0, a = 0},
+	Try( Delete File( path ) );
+	For( a = 1, a <= 6 & saved == 0, a++,
+		Try( rep << Save Picture( path, "png" ) );
+		If( File Exists( path ), saved = 1, Wait( 0.8 ) ) );
+	saved );
+Try( Window( "Store ID" ) << Close Window );
+Try( Window( "Subset" ) << Close Window );
+Try( Close All( Data Tables, No Save ) );
+// ---- Method 1
+dt1 = New Table( "Random IDs", Add Rows( 10 ) );
+dt1 << New Column( "Store ID", Numeric, Continuous, Format( "Fixed Dec", 5, 0 ), Formula( Random Integer( 1, 325 ) ) );
+Try( dt1 << Delete Columns( "Column 1" ) );
+Wait( 1 );
+Try( Window( "Random IDs" ) << Size Window( 420, 420 ) );
+Wait( 1 );
+lg ||= "m1 table saved " || Char( SaveShot( Window( "Random IDs" ), OUT || "m1_table.png" ) ) || "
+";
+lg ||= "m1 values " || Char( Column( dt1, "Store ID" ) << Get Values ) || "
+";
+Try( Column( dt1, "Store ID" ) << Set Selected( 1 ); Main Menu( "Column Info" ); Wait( 1.5 );
+	lg ||= "m1 colinfo saved " || Char( SaveShot( Window( "'Store ID' in table 'Random IDs'" ), OUT || "m1_colinfo.png" ) ) || "
+";
+	lg ||= "windows after colinfo: " || Char( Get Window List() << Get Window Title ) || "
+";
+	Try( Window( "'Store ID' in table 'Random IDs'" ) << Close Window ) );
+// ---- Method 2
+dt2 = New Table( "Stores", Add Rows( 325 ), New Column( "Store ID", Numeric, Continuous, Format( "Fixed Dec", 5, 0 ), Set Values( 1 :: 325 ) ) );
+Try( dt2 << Delete Columns( "Column 1" ) );
+Current Data Table( dt2 );
+dt2 << Bring Window To Front;
+Wait( 1 );
+Main Menu( "Subset" );
+Wait( 2 );
+lg ||= "windows after subset: " || Char( Get Window List() << Get Window Title ) || "
+";
+w = Window( "Subset of Stores" );
+If( Is Empty( w ), w = Window( "Subset" ) );
+lg ||= "subset window: " || Char( w << Get Window Title ) || "
+";
+Try( lg ||= "radio: " || Char( (w << XPath( "//RadioBox" )) << Get Items ) || "
+" );
+Try( lg ||= "radio sel: " || Char( (w << XPath( "//RadioBox" )) << Get ) || "
+" );
+Try( lg ||= "numboxes: " || Char( N Items( w << XPath( "//NumberEditBox" ) ) ) || "
+" );
+Try( lg ||= "checkboxes: " || Char( (w << XPath( "//CheckBoxBox" )) << Get Items ) || "
+" );
+Try( lg ||= "buttons: " || Char( (w << XPath( "//ButtonBox" )) << Get Button Name ) || "
+" );
+wl = Get Window List();
+For( i = 1, i <= N Items( wl ), i++,
+	t = wl[i] << Get Window Title;
+	lg ||= "win " || Char( i ) || " [" || t || "] len " || Char( Length( t ) ) || " class " || Char( wl[i] << Class Name ) || "
+";
+	If( t == "Subset" | t == "Store ID",
+		w = wl[i];
+		Try( lg ||= "  radio: " || Char( (w << XPath( "//RadioBox" )) << Get Items ) || "
+" );
+		Try( lg ||= "  numboxes: " || Char( N Items( w << XPath( "//NumberEditBox" ) ) ) || "
+" );
+		Try( lg ||= "  teb: " || Char( N Items( w << XPath( "//TextEditBox" ) ) ) || "
+" );
+		Try( lg ||= "  buttons: " || Char( (w << XPath( "//ButtonBox" )) << Get Button Name ) || "
+" );
+		lg ||= "  saved " || Char( SaveShot( w, OUT || "win_" || Substitute( t, " ", "_" ) || ".png" ) ) || "
+";
+	);
+);
+Save Text File( LOGF, lg );
+Save Text File( OUT || "DONE.txt", "done" );

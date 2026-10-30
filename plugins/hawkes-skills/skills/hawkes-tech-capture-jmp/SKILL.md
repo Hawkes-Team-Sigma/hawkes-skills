@@ -540,3 +540,34 @@ imports `build_ch<NN>_otech.py` to read the `EX` table directly — JMP has no C
 its own. Shots land in `_build/jmp_shots/<slug>_output.png` and `<slug>_dialog.png`. The
 widget is built by `hawkes-other-technologies-widget`; downstream consistency is checked
 by `hawkes-qb-method-blocks/scripts/three_way.py`.
+
+## Random samples: two methods (BEG4 1.3.3, 2026-10-29)
+
+`scripts/jmp_random_ch01.py` (run copy: `_build/`) writes `jmp_random_ch01.jsl` with `//!` on
+line 1, launches JMP with it, waits for the DONE file and checks the values it logs. It RAN on
+this machine from the script itself (no Ctrl+R). `--no-run` re-checks the last run only.
+`scripts/probe_133.jsl` is the probe that found the window and control facts below.
+
+- **Method 1, with replacement:** a 10-row table, Store ID with the formula
+  `Random Integer(1, 325)` (JMP Help: "If you specify two arguments, the integers are between
+  and include the values of the two arguments"). It repeats (one capture drew 12 twice).
+  **Rows > Add Rows keeps the IDs already drawn and draws one for the new row** (tested), so
+  that is the book's "generate another number" step. Pictures: the table and Column Info.
+- **Method 2, without replacement:** a pasted column of 1..325 (tested: `Main Menu("Paste")`
+  of a newline list gives 325 numeric rows in Column 1), then **Tables > Subset**, Rows
+  **Random - sample size** = 10. JMP Help says a random sample of the whole table "is a
+  random shuffle of the rows", which implies no repeats; the capture checks 10 distinct.
+  The new table keeps file order, so IDs read smallest to largest.
+- **`Window("Subset")` and `Window("Store ID")` resolve to NOTHING** although those are the
+  exact titles in `Get Window List()`. Take the window FROM the list
+  (`wl[i] << Get Window Title == "Subset"`); Save Picture and XPath then work.
+- **The Subset dialog is drivable from JSL:** its 8 radios are separate one-item RadioBoxes
+  (the 5th is "Random - sample size : "), its NumberEditBoxes are [sampling rate, sample size
+  (default half the table), preview size]; `rb[5] << Set(1)`, `nb[2] << Set(10)`, then click
+  the ButtonBox named "OK". Verified by the RESULT (10 rows, all different), not by the call.
+- **Crop the Subset dialog's Preview off**: it is its own random draw and never matches the
+  new table, which would confuse a student comparing the two.
+- **JSL's newline escape is `\!n`**, not `\n`; a `"\n"` in Save Text File is written as a
+  literal backslash-n. The reader accepts both.
+- Force-closing JMP (`taskkill`) was refused by the session's safety check; scripts close
+  their own leftover windows at the start instead.

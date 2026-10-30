@@ -263,3 +263,17 @@ as "R cannot do this chapter".
   cumulative line added to a Pareto is clipped away entirely when `barplot` pins
   the y-axis to the tallest bar -- `cumsum` running to 857 against an axis
   stopping at 200 leaves one speck and no line, and nothing errors.
+
+## Random samples: two methods (BEG4 1.3.3, 2026-10-29)
+
+`scripts/r_ch01.csv` (run copy: `_build/r_ch01.csv`, run with `python r_capture.py r_ch01.csv --headed`)
+shoots `sample(1:325, 10, replace = TRUE)` (Method 1, with replacement) and `sample(1:325, 10)`
+(Method 2; R's help gives `replace = FALSE` as the default). Two changes to `_build/r_capture.py`
+made that day apply to every chapter:
+
+- **The console text is saved beside each picture** as `r_shots/<slug>.console.txt`. A random
+  sample has no `expect` value, so this file is the record of what the picture shows; the
+  builder writes the picture description from it.
+- **With no keyboard** (stdin closed: a batch log, or an agent running it), `get_ready` watches
+  for the RStudio console for up to 5 minutes instead of a fixed 60 seconds, so the operator
+  has time to sign in and open the project.

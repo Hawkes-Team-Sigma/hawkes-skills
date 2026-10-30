@@ -445,3 +445,27 @@ path, the Simple/Stacked chooser, the filled Define dialog, the Chart Editor
 Scale tab before and after, Save Chart Template, and the Chart Builder histogram
 with its Statistic list open. Harvesting syntax and photographing the dialog are
 the same trip -- do both.
+
+## Random samples: two methods (BEG4 1.3.3, 2026-10-29)
+
+`scripts/spss_random_ch01.py` (run copy: `_build/`) captures five pictures; it closes any
+running SPSS first. `spss_random_test_ch01.py` is the syntax-only test that proved both
+methods before any dialog work.
+
+- **SPSS has no random-integer function** (IBM's random-variable list is RV.BERNOULLI to
+  RV.WEIBULL plus UNIFORM). **Method 1, with replacement:** Compute Variable
+  `Pick = TRUNC(RV.UNIFORM(1,326))`, read rows 1-10. Over 325 rows it gave 205 distinct
+  values, so it does repeat: the book's keep-going rule applies (read the next row).
+- **Method 2, without replacement:** **Data > Select Cases > Random sample of cases >
+  Sample... > Exactly 10 cases from the first 325 cases**, Output **Copy selected cases to a
+  new dataset** (named StoreSample). IBM: "Sampling is performed without replacement". The
+  new dataset lists the IDs SMALLEST TO LARGEST (file order is kept); the panel says so.
+- **Accelerators, read at 6x zoom with `probe_spss_selectcases.py`:** Data menu Alt+D, Select
+  Cases `S`; Random sample of cases Alt+D; Sample... Alt+S; Copy selected cases Alt+O;
+  "Dataset name" ALSO underlines an s (clashes with Sample...), so reach it with TAB after
+  Alt+O; OK = Enter. Random Sample box: Exactly Alt+E, then TAB, TAB; Continue Alt+C.
+- **Probe trap:** `find_data_hwnd` re-maximizes the window, which CLOSES an open menu.
+  Measure the window before opening the menu, and grab only the SPSS area, never the screen.
+- A pasted column of 1..325 fills `VAR00001` (verified); the panel renames it StoreID.
+- SPSS starts every session at `SET SEED=2000000` (IBM SET reference), so a fresh session
+  repeats the same draws; that is why two runs gave identical numbers.
