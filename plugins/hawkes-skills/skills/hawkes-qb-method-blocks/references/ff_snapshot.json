@@ -1,7 +1,7 @@
 {
- "generated": "2026-10-29",
- "source": "C:/Users/hassaf/GitHub/beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "c4a0d61d6982f8b4992ccadee7fa18ebc92a90fc80cc58caeee2929d09136b5c",
+ "generated": "2026-10-30",
+ "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
+ "sha256": "c8e6241d6776cb58052cf0d085a3f631feea7fc2d190b9e899fc4521c37b50fd",
  "operation_count": 93,
  "operations": {
   "Random Samples": {
@@ -38,46 +38,58 @@
    "steps": {
     "ti": [
      {
-      "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>MATH</code></span><span class=\"sr-only\">MATH</span>, select <span aria-hidden=\"true\"><code>PROB</code></span><span class=\"sr-only\">PROB</span>, and scroll down to <span aria-hidden=\"true\"><code>randInt(</code></span><span class=\"sr-only\">rand int open parenthesis</span>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</p>",
-      "img": "img/www2/Statistics/img/technology/ticalc/ti-random-int.png",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: WITH REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Press <span aria-hidden=\"true\"><code>MATH</code></span><span class=\"sr-only\">MATH</span>, select <span aria-hidden=\"true\"><code>PROB</code></span><span class=\"sr-only\">PROB</span>, and scroll down to <span aria-hidden=\"true\"><code>randInt(</code></span><span class=\"sr-only\">rand int open parenthesis</span>. Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</p>",
+      "img": "img/ti/ti-ch01-1_3_3-m1-menu.png",
       "alt": "TI-84 MATH PROB menu, line by line: MATH tab; NUM tab; CMPLX tab; PROB tab, selected; FRAC tab. 1: rand. 2: n P r. 3: n C r. 4: factorial. 5: rand Int, highlighted. 6: rand Norm. 7: rand Bin. 8: rand Int No Rep.",
       "cap": "TI-84 MATH PROB menu"
      },
      {
-      "t": "<p class=\"sact\"><strong>If prompted:</strong> input an integer lower bound, an integer upper bound, and the desired sample size.</p>",
+      "t": "<p class=\"sact\"><strong>If prompted:</strong> input the smallest ID, the largest ID, and the sample size, then highlight <span aria-hidden=\"true\"><code>PASTE</code></span><span class=\"sr-only\">PASTE</span> and press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>. <strong>If not prompted:</strong> type them separated by commas (for example, <span aria-hidden=\"true\"><code>randInt(1,325,10)</code></span><span class=\"sr-only\">randInt, open parenthesis, 1, comma, 325, comma, 10, close parenthesis</span>).</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Highlight <span aria-hidden=\"true\"><code>PASTE</code></span><span class=\"sr-only\">PASTE</span> and press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</p>",
-      "img": "img/www2/Statistics/img/technology/ticalc/ti-random-int-samp-step2a.png",
-      "alt": "TI-84 rand Int entry screen, line by line: rand Int, highlighted. lower: 1. upper: 897. n: 20. Paste.",
-      "cap": "TI-84 rand Int wizard"
+      "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>. The random IDs are listed on the screen; arrow right to see the rest.</p>",
+      "img": "img/ti/ti-ch01-1_3_3-m1-result.png",
+      "alt": "TI-84 home screen, line by line: rand Int of 1, 325, 10. Result: a list beginning 318, 91, 90, 40, 18, 235, 5, and more, cut off at the right.",
+      "cap": "TI-84 home screen"
      },
      {
-      "t": "<p class=\"sact\"><strong>If not prompted:</strong> type the lower bound, upper bound, and sample size separated by commas.</p>",
-      "img": "img/www2/Statistics/img/technology/ticalc/ti-random-int-samp-step2b.png",
-      "alt": "TI-84 home screen, line by line: rand Int of 1, 897, 20.",
-      "cap": "TI-84 home screen, command typed"
+      "t": "<p class=\"sact\">To see the whole list, store it in <span aria-hidden=\"true\"><code>L1</code></span><span class=\"sr-only\">L1</span>: press <span aria-hidden=\"true\"><code>STO&rarr;</code></span><span class=\"sr-only\">STO arrow</span>, then <span aria-hidden=\"true\"><code>2nd</code></span><span class=\"sr-only\">2nd</span>, then <span aria-hidden=\"true\"><code>1</code></span><span class=\"sr-only\">1</span>, and press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>. Then press <span aria-hidden=\"true\"><code>STAT</code></span><span class=\"sr-only\">STAT</span>, choose <span aria-hidden=\"true\"><code>1:Edit</code></span><span class=\"sr-only\">1, Edit</span>, and read the IDs in <span aria-hidden=\"true\"><code>L1</code></span><span class=\"sr-only\">L1</span>.</p>",
+      "img": "img/ti/ti-ch01-1_3_3-m1-list.png",
+      "alt": "TI-84 list editor, line by line: Columns L1, L2, L3, L4, L5, with the L1 heading highlighted. L1: 318, 91, 90, 40, 18, 235, 5, 137, 100, 316. L2 to L5: empty. Bottom line: L1 = list 318, 91, 90, 40, 18, cut off at the right.",
+      "cap": "TI-84 list editor"
      },
      {
-      "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</p><p class=\"stail\">The random integers are listed on the screen.</p>",
-      "img": "img/www2/Statistics/img/technology/ti-random-samp-step2.png",
-      "alt": "TI-84 home screen, line by line: rand Int of 1, 897, 20. Result: a list beginning 847, 815, 132, 462, 365, 659, and more, cut off at the right.",
-      "cap": "TI-84 home screen with the random integers"
-     },
-     {
-      "t": "<p class=\"sact\">To store the sample in <span aria-hidden=\"true\"><code>L1</code></span><span class=\"sr-only\">L1</span>, press <span aria-hidden=\"true\"><code>STO&rarr;</code></span><span class=\"sr-only\">STO then</span>, then <span aria-hidden=\"true\"><code>2nd</code></span><span class=\"sr-only\">2nd</span>, then <span aria-hidden=\"true\"><code>1</code></span><span class=\"sr-only\">1</span>.</p>",
+      "t": "<p class=\"sact\">An ID can repeat. If one appears twice, ignore the repeat and draw another with <span aria-hidden=\"true\"><code>randInt(1,N,1)</code></span><span class=\"sr-only\">randInt, open parenthesis, 1, comma, N, comma, 1, close parenthesis</span>, until you have <i>n</i> different IDs.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</p>",
-      "img": "img/www2/Statistics/img/technology/ticalc/ti-random-int-samp-step4.png",
-      "alt": "TI-84 list editor, line by line: Columns L1, L2, L3, L4, L5, with the L1 heading highlighted. L1: 847, 815, 132, 462, 365, 659, 40, 305, 893, 180, 716. L2: empty. L3: empty. L4: empty. L5: empty. Bottom line: L1 = list 847, 815, 132, 462, 365, 659, cut off at the right.",
-      "cap": "TI-84 list editor, the sample in L1"
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: WITHOUT REPLACEMENT</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Press <span aria-hidden=\"true\"><code>MATH</code></span><span class=\"sr-only\">MATH</span>, select <span aria-hidden=\"true\"><code>PROB</code></span><span class=\"sr-only\">PROB</span>, and scroll down to <span aria-hidden=\"true\"><code>randIntNoRep(</code></span><span class=\"sr-only\">rand int no rep open parenthesis</span>. Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>.</p>",
+      "img": "img/ti/ti-ch01-1_3_3-menu.png",
+      "alt": "TI-84 MATH PROB menu, line by line: MATH tab; NUM tab; CMPLX tab; PROB tab, selected; FRAC tab. 1: rand. 2: n P r. 3: n C r. 4: factorial. 5: rand Int. 6: rand Norm. 7: rand Bin. 8: rand Int No Rep, highlighted.",
+      "cap": "TI-84 MATH PROB menu"
+     },
+     {
+      "t": "<p class=\"sact\"><strong>If prompted:</strong> input the smallest ID, the largest ID, and the sample size, then highlight <span aria-hidden=\"true\"><code>PASTE</code></span><span class=\"sr-only\">PASTE</span> and press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>. <strong>If not prompted:</strong> type them separated by commas (for example, <span aria-hidden=\"true\"><code>randIntNoRep(1,325,10)</code></span><span class=\"sr-only\">randIntNoRep, open parenthesis, 1, comma, 325, comma, 10, close parenthesis</span>).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>. The calculator lists <i>n</i> different IDs.</p>",
+      "img": "img/ti/ti-ch01-1_3_3-result.png",
+      "alt": "TI-84 home screen, line by line: rand Int No Rep of 1, 325, 10. Result: a list beginning 307, 296, 48, 168, 132, 239, and more, cut off at the right.",
+      "cap": "TI-84 home screen"
+     },
+     {
+      "t": "<p class=\"sact\">Arrow right to see the rest of the list.</p>",
+      "img": "img/ti/ti-ch01-1_3_3-right.png",
+      "alt": "TI-84 home screen, line by line: rand Int No Rep of 1, 325, 10. Result, scrolled to the end: 168, 132, 239, 15, 111, 324, 66, close brace.",
+      "cap": "TI-84 home screen"
+     },
+     {
+      "t": "<p class=\"sact\">To see the whole list, store it in <span aria-hidden=\"true\"><code>L1</code></span><span class=\"sr-only\">L1</span>: press <span aria-hidden=\"true\"><code>STO&rarr;</code></span><span class=\"sr-only\">STO arrow</span>, then <span aria-hidden=\"true\"><code>2nd</code></span><span class=\"sr-only\">2nd</span>, then <span aria-hidden=\"true\"><code>1</code></span><span class=\"sr-only\">1</span>, and press <span aria-hidden=\"true\"><code>ENTER</code></span><span class=\"sr-only\">ENTER</span>. Then press <span aria-hidden=\"true\"><code>STAT</code></span><span class=\"sr-only\">STAT</span>, choose <span aria-hidden=\"true\"><code>1:Edit</code></span><span class=\"sr-only\">1, Edit</span>, and read the IDs in <span aria-hidden=\"true\"><code>L1</code></span><span class=\"sr-only\">L1</span>.</p>",
+      "img": "img/ti/ti-ch01-1_3_3-list.png",
+      "alt": "TI-84 list editor, line by line: Columns L1, L2, L3, L4, L5, with the L1 heading highlighted. L1: 307, 296, 48, 168, 132, 239, 15, 111, 324, 66. L2 to L5: empty. Bottom line: L1 = list 307, 296, 48, 168, 132, cut off at the right.",
+      "cap": "TI-84 list editor"
      }
     ],
     "xl": [
@@ -5558,19 +5570,19 @@
      {
       "t": "<p class=\"sact\">In <strong>Total items (N)</strong>, enter the total number of items being arranged.</p>",
       "img": "img/hawkes/distperm_entry.png",
-      "alt": "The Hawkes Distinguishable Permutations screen, empty. Total items (N) is an empty box, below it are two empty item rows each with a count box, then a plus Add item button, and the prompt Enter N and repeat counts.",
+      "alt": "The Hawkes Distinguishable Permutations screen, empty. Total items (N) is an empty box. Below it, under the headings Item (optional) and Repeat count, are two empty rows, each with an item box and a Repeat count box, then a plus Add item button, and the prompt Enter N and repeat counts.",
       "cap": "Hawkes Statistics Calculator, Distinguishable Permutations"
      },
      {
       "t": "<p class=\"sact\">In the repeat-count boxes, enter how many times each repeated item repeats. Click <strong>+ Add item</strong> for each count after the second.</p><p class=\"stail\">An item that appears only once can be left out.</p>",
       "img": "img/hawkes/distperm_addrow.png",
-      "alt": "The same screen after plus Add item has been clicked. There are now three empty item rows, each with its own count box, above the plus Add item button.",
+      "alt": "The same screen after plus Add item has been clicked. There are now three empty rows under the Item (optional) and Repeat count headings, above the plus Add item button.",
       "cap": "Hawkes Statistics Calculator, Distinguishable Permutations, item rows added"
      },
      {
       "t": "<p class=\"sact\">The result appears under the entry as you type &mdash; there is no Calculate button.</p><p class=\"stail\">Example: <span aria-hidden=\"true\"><code>N = 9</code></span><span class=\"sr-only\">N equals 9</span> with repeats 4, 2 and 2 gives <span aria-hidden=\"true\"><code>3,780</code></span><span class=\"sr-only\">3,780</span> &mdash; the arrangements of TENNESSEE.</p>",
       "img": "img/hawkes/distperm_out.png",
-      "alt": "Hawkes Statistics Calculator, Distinguishable Permutations. Total items (N) is 9 and the repeat-count boxes read 4, 2 and 2. The tool shows the expression it has built, 9 factorial over 4 factorial times 2 factorial times 2 factorial, and Result = 3,780.",
+      "alt": "Hawkes Statistics Calculator, Distinguishable Permutations. Total items (N) is 9 and the Repeat count boxes read 4, 2 and 2; the item boxes are left empty. The tool shows the expression it has built, 9 factorial over 4 factorial times 2 factorial times 2 factorial, and Result = 3,780.",
       "cap": "Hawkes Statistics Calculator, Distinguishable Permutations with the result"
      }
     ]
@@ -10170,7 +10182,7 @@
       "cap": "Desmos Probability Distribution: t, 18 degrees of freedom"
      },
      {
-      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the tail that holds the given area, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and enter the area in that tail (for example, <b>Left</b> and 0.975).</p>",
+      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the region that holds the given area (<b>Left</b>, <b>Right</b>, <b>Outer</b> for two tails, or <b>Inner</b> for an area between <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span><var>t</var> and <var>t</var>), switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and enter the area (for example, <b>Left</b> and 0.975).</p><p class=\"stail\">With <b>Outer</b> or <b>Inner</b>, the two bounds are <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span><var>t</var> and <var>t</var>.</p>",
       "img": "img/desmos/tinv_s2_bounds.png",
       "alt": "Desmos line 1 holds tdist(18) with Cumulative Probability expanded, Left and Bounds selected: P(x less than or equal to 2.101) = 0.975, with the area to the left of 2.101 shaded.",
       "cap": "Desmos t critical value: 2.101"
@@ -10184,14 +10196,22 @@
     ],
     "r": [
      {
-      "t": "<p class=\"sact\">Type <span aria-hidden=\"true\"><code>qt(probability, df=degrees_of_freedom)</code></span><span class=\"sr-only\">qt open parenthesis probability comma df equals degrees_of_freedom close parenthesis</span>; the <var>t</var>-value appears in row <span aria-hidden=\"true\"><code>[1]</code></span><span class=\"sr-only\">[ 1 ]</span>.</p>",
+      "t": "<p class=\"sact\">Type <span aria-hidden=\"true\"><code>qt(area to the left, df)</code></span><span class=\"sr-only\">qt open parenthesis area to the left comma df close parenthesis</span> with your own numbers in place of the names, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>. The <var>t</var>-value appears in row <span aria-hidden=\"true\"><code>[1]</code></span><span class=\"sr-only\">[ 1 ]</span>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Example: <span aria-hidden=\"true\"><code>qt(0.975, df=18)</code></span><span class=\"sr-only\">qt open parenthesis 0.975 comma df equals 18 close parenthesis</span> returns <span aria-hidden=\"true\"><code>2.100922</code></span><span class=\"sr-only\">2.100922</span>.</p>",
+      "t": "<p class=\"sact\">Example: <span aria-hidden=\"true\"><code>qt(0.975, 9)</code></span><span class=\"sr-only\">qt open parenthesis 0.975 comma 9 close parenthesis</span> returns <span aria-hidden=\"true\"><code>2.262157</code></span><span class=\"sr-only\">2.262157</span>.</p>",
       "img": "img/r/inverse_t_t_critical_value_out.png",
       "alt": "R console: qt(0.975, 9) returns 2.262157.",
       "cap": "R console with qt"
+     },
+     {
+      "t": "<p class=\"sact\">For an area to the right, add <span aria-hidden=\"true\"><code>lower.tail=FALSE</code></span><span class=\"sr-only\">lower dot tail equals FALSE</span>: type <span aria-hidden=\"true\"><code>qt(area to the right, df, lower.tail=FALSE)</code></span><span class=\"sr-only\">qt open parenthesis area to the right comma df comma lower dot tail equals FALSE close parenthesis</span>.</p><p class=\"stail\">Example: <span aria-hidden=\"true\"><code>qt(0.025, 19, lower.tail=FALSE)</code></span><span class=\"sr-only\">qt open parenthesis 0.025 comma 19 comma lower dot tail equals FALSE close parenthesis</span> returns <span aria-hidden=\"true\"><code>2.093024</code></span><span class=\"sr-only\">2.093024</span>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">For an area in two tails, type <span aria-hidden=\"true\"><code>qt(1 - area/2, df)</code></span><span class=\"sr-only\">qt open parenthesis 1 minus area divided by 2 comma df close parenthesis</span>. For an area <i>c</i> between <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span><var>t</var> and <var>t</var>, type <span aria-hidden=\"true\"><code>qt(1 - (1 - c)/2, df)</code></span><span class=\"sr-only\">qt open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma df close parenthesis</span>. Each returns <var>t</var>; the other critical value is <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span><var>t</var>.</p><p class=\"stail\">Example: <span aria-hidden=\"true\"><code>qt(1 - (1 - 0.95)/2, 19)</code></span><span class=\"sr-only\">qt open parenthesis 1 minus open parenthesis 1 minus 0.95 close parenthesis divided by 2 comma 19 close parenthesis</span> returns <span aria-hidden=\"true\"><code>2.093024</code></span><span class=\"sr-only\">2.093024</span>.</p>",
+      "img": null
      }
     ],
     "mt": {
@@ -10320,13 +10340,13 @@
     ],
     "jmp": [
      {
-      "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Calculators</strong>.</p>",
+      "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Teaching Modules</strong>.</p>",
       "img": "img/jmp/ci8ff_sample_index.png",
       "alt": "The Sample Index window, with Content Type and Tool Type filters down the left and a list of entries on the right. It opens on Content Type: Data.",
       "cap": "JMP Sample Index"
      },
      {
-      "t": "<p class=\"sact\">Open <span class=\"mono\">DistributionCalculator.jsl</span> from the list.</p>",
+      "t": "<p class=\"sact\">Open <strong>DistributionCalculator.jsl</strong> from the list.</p>",
       "img": "img/jmp/ci8ff_dist_empty.png",
       "alt": "The Distribution Calculator as it opens, on the Normal distribution, with Distribution Characteristics, Type of Calculation and Calculations panels.",
       "cap": "JMP Distribution Calculator"
@@ -10364,13 +10384,13 @@
       "cap": "Hawkes Statistics Calculator, Continuous Distributions menu"
      },
      {
-      "t": "<p class=\"sact\">Choose the <strong>Region</strong> the area describes: <strong>Left tail</strong>, <strong>Right tail</strong>, <strong>Two tails</strong> or <strong>Central</strong>.</p><p class=\"stail\">The area box is renamed to match.</p>",
+      "t": "<p class=\"sact\">Choose <strong>Left tail</strong>, <strong>Right tail</strong>, <strong>Two tails</strong> or <strong>Central</strong> from <strong>Region</strong>.</p><p class=\"stail\">The area box is renamed to match: <strong>Area in the left tail</strong>, <strong>Area in the right tail</strong>, <strong>Total area in the two tails</strong> or <strong>Central area</strong>.</p>",
       "img": "img/hawkes/tinv_open.png",
       "alt": "The Hawkes Student t (inverse) page with Region set to Central and its area box labeled Central area.",
       "cap": "Hawkes Statistics Calculator, Student t (inverse)"
      },
      {
-      "t": "<p class=\"sact\">Type the area and <strong>Degrees of freedom (df)</strong>, click <strong>Calculate</strong>, and read the critical value.</p><p class=\"stail\"><strong>Two tails</strong> and <strong>Central</strong> give &minus;<i>t</i> and <i>t</i>. Example: Central, 0.95 and 19 give <strong>&plusmn;2.093024</strong>.</p>",
+      "t": "<p class=\"sact\">Type the area in that box and the <strong>Degrees of freedom (df)</strong>, and click <strong>Calculate</strong>.</p><p class=\"stail\">A left or right tail gives one critical value. Two tails and Central give &minus;<i>t</i> and <i>t</i>: read <strong>Right critical value (<i>t</i>)</strong>. Example: Central, 0.95 and 19 give <strong>&plusmn;2.093024</strong>.</p>",
       "img": "img/hawkes/tinv_central.png",
       "alt": "The Hawkes Student t (inverse) page with Central, area 0.95 and 19 degrees of freedom, showing left and right critical values of negative 2.093024 and 2.093024, and the t curve with the central area shaded.",
       "cap": "Hawkes Statistics Calculator, Student t (inverse) with the result"
@@ -10499,27 +10519,19 @@
     ],
     "r": [
      {
-      "t": "<p class=\"sact\">R has no built-in <var>z</var>-interval, so you calculate it by hand.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: summary statistics</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\"><strong>Lower endpoint:</strong> At the console, type <span aria-hidden=\"true\"><code>xbar - qnorm(1 - (1 - c)/2) * sigma/sqrt(n)</code></span><span class=\"sr-only\">xbar minus qnorm open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 close parenthesis times sigma divided by sqrt open parenthesis n close parenthesis</span> with your own numbers in place of xbar, <i>c</i>, sigma and <i>n</i>, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">qnorm gives the critical value <i>z</i>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">First save your data in an array.</p>",
+      "t": "<p class=\"sact\"><strong>Upper endpoint:</strong> Type <span aria-hidden=\"true\"><code>xbar + qnorm(1 - (1 - c)/2) * sigma/sqrt(n)</code></span><span class=\"sr-only\">xbar plus qnorm open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 close parenthesis times sigma divided by sqrt open parenthesis n close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">Example: <span aria-hidden=\"true\">x&#772;</span><span class=\"sr-only\">x bar</span> = 29.385, <span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma</span> = 3, <i>n</i> = 20 and <i>c</i> = 0.95 give <strong>28.07022</strong> to <strong>30.69978</strong>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Store the sample statistics in variables: <span aria-hidden=\"true\"><code>mean=mean(age)</code></span><span class=\"sr-only\">mean equals mean open parenthesis age close parenthesis</span>, <span aria-hidden=\"true\"><code>sd=sd(age)</code></span><span class=\"sr-only\">sd equals sd open parenthesis age close parenthesis</span>, <span aria-hidden=\"true\"><code>n=length(age)</code></span><span class=\"sr-only\">n equals length open parenthesis age close parenthesis</span>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: raw data</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Put your data in a vector, e.g. <span aria-hidden=\"true\"><code>x &lt;- c(...)</code></span><span class=\"sr-only\">x gets c open parenthesis close parenthesis</span>, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Find the critical value with <span aria-hidden=\"true\"><code>qnorm()</code></span><span class=\"sr-only\">qnorm open parenthesis close parenthesis</span>: take the confidence level, subtract from 100%, halve it, and convert to a decimal.</p><p class=\"stail\">For 95%, that is .025: <span aria-hidden=\"true\"><code>z=qnorm(.025)</code></span><span class=\"sr-only\">z equals qnorm open parenthesis dot 025 close parenthesis</span> returns <span aria-hidden=\"true\"><code>-1.959964</code></span><span class=\"sr-only\">minus 1.959964</span>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Compute the margin of error: <span aria-hidden=\"true\"><code>MOE = z*sd/sqrt(n)</code></span><span class=\"sr-only\">MOE equals z star sd divided by sqrt open parenthesis n close parenthesis</span>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Build the interval by adding and subtracting the margin of error from the mean: <span aria-hidden=\"true\"><code>mean-MOE</code></span><span class=\"sr-only\">mean minus MOE</span> and <span aria-hidden=\"true\"><code>mean+MOE</code></span><span class=\"sr-only\">mean plus MOE</span>.</p>",
+      "t": "<p class=\"sact\">Type <span aria-hidden=\"true\"><code>mean(x) + c(-1, 1) * qnorm(1 - (1 - c)/2) * sigma/sqrt(length(x))</code></span><span class=\"sr-only\">mean open parenthesis x close parenthesis plus c open parenthesis minus 1 comma 1 close parenthesis times qnorm open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 close parenthesis times sigma divided by sqrt open parenthesis length open parenthesis x close parenthesis close parenthesis</span> with your own numbers in place of <i>c</i> and sigma, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>. It returns the lower and upper endpoints.</p><p class=\"stail\">sigma is the known population standard deviation, not <span aria-hidden=\"true\"><code>sd(x)</code></span><span class=\"sr-only\">sd open parenthesis x close parenthesis</span>. For 95%, <span aria-hidden=\"true\"><code>qnorm(1 - (1 - 0.95)/2)</code></span><span class=\"sr-only\">qnorm open parenthesis 1 minus open parenthesis 1 minus 0.95 close parenthesis divided by 2 close parenthesis</span> is <span aria-hidden=\"true\"><code>qnorm(0.975)</code></span><span class=\"sr-only\">qnorm open parenthesis 0.975 close parenthesis</span>. Example: the 20 commute times with <span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma</span> = 3 give <strong>28.07022</strong> and <strong>30.69978</strong>.</p>",
       "img": "img/r/z_interval_mean_sigma_known_out.png",
       "alt": "R console: the expression mean(score) + c(-1,1)*qnorm(0.975)*15/sqrt(10) returns the 95 percent z confidence interval for the mean with a known standard deviation of 15, from 20.10307 to 38.69693.",
       "cap": "R console with qnorm"
@@ -10623,7 +10635,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Type <strong>Sample Mean</strong>, <strong>Pop. S.d.</strong> and <strong>Sample Size</strong>. Leave <strong>Sample S.d.</strong> empty.</p>",
+      "t": "<p class=\"sact\">Type <strong>Sample Mean</strong>, <strong>Pop. S.d.</strong> and <strong>Sample Size</strong>. Leave the Sample S.d. box empty.</p>",
       "img": "img/rguroo/ci_zmean_dlg.png",
       "alt": "The One Population Mean Inference dialog with the mean, population standard deviation and sample size filled in.",
       "cap": "Rguroo One Population Mean Inference dialog"
@@ -10765,7 +10777,7 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Choose how to enter the sample from <strong>Input</strong>: <strong>Summary statistics</strong> or <strong>Data</strong>.</p>",
+      "t": "<p class=\"sact\">Choose <strong>Summary statistics</strong> or <strong>Data</strong> from <strong>Input</strong>.</p>",
       "img": "img/hawkes/ci_meanz_open.png",
       "alt": "The Hawkes One Population Mean (z) page as it opens, with Input set to Summary statistics.",
       "cap": "Hawkes Statistics Calculator, One Population Mean (z)"
@@ -10907,7 +10919,7 @@
     ],
     "ds": [
      {
-      "t": "<p class=\"sact\">Click <b>+</b> above the expression list and choose <b>inference</b>, then <b>t-test</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: summary statistics</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b>+</b> above the expression list and choose <b>inference</b>, then <b>t-test</b>.</p>",
       "img": "img/desmos/tint_s1_ttest.png",
       "alt": "Desmos with the t-test panel open beside an empty expression list. The panel has a Data tab and a Stats tab; the Data tab is selected and shows Sample 1 with the field list of data, an optional Sample 2, and a Create Test button.",
       "cap": "Desmos t-test panel"
@@ -10941,23 +10953,39 @@
       "img": "img/desmos/tint_s6_typed.png",
       "alt": "Desmos line 2 holds the typed expression ttest(20, 216.53, 15.86), labelled sample size, mean, stdev, with Confidence Interval and Hypothesis Test sections below it.",
       "cap": "Desmos typed ttest(20, 216.53, 15.86)"
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: data values</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b>+</b> above the expression list and choose <b>inference</b>, then <b>t-test</b>. Stay on the <b>Data</b> tab, which takes a list of values.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the values into <b>list of data</b>, separated by commas, and click <b>Create Test</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Expand <b>Confidence Interval</b>, set <b>Confidence level</b>, and click the three-dot button beside the interval to read the <b>Lower bound</b> and <b>Upper bound</b>.</p><p class=\"stail\">Example: the 20 commute times at 0.95 give about 27.98 to 30.79.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">To enter the test as an expression, type <span aria-hidden=\"true\"><code>N=[...]</code></span><span class=\"sr-only\">N equals [ ]</span> with the values inside the brackets, separated by commas, and on the next line type <span aria-hidden=\"true\"><code>ttest(N)</code></span><span class=\"sr-only\">ttest open parenthesis N close parenthesis</span>.</p>",
+      "img": null
      }
     ],
     "r": [
      {
-      "t": "<p class=\"sact\">Save your data in an array (vector).</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: summary statistics</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\"><strong>Lower endpoint:</strong> At the console, type <span aria-hidden=\"true\"><code>xbar - qt(1 - (1 - c)/2, n - 1) * s/sqrt(n)</code></span><span class=\"sr-only\">xbar minus qt open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 close parenthesis times s divided by sqrt open parenthesis n close parenthesis</span> with your own numbers in place of xbar, <i>c</i>, <i>n</i> and <i>s</i>, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">qt gives the critical value <i>t</i> with <i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1 degrees of freedom.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Run <span aria-hidden=\"true\"><code>t.test()</code></span><span class=\"sr-only\">t dot test open parenthesis close parenthesis</span> on it; it computes the needed sample statistics automatically.</p><p class=\"stail\">The confidence level defaults to 95%. Example: <span aria-hidden=\"true\"><code>age=c(24,25,27,33,35,37)</code></span><span class=\"sr-only\">age equals c open parenthesis 24 comma 25 comma 27 comma 33 comma 35 comma 37 close parenthesis</span> then <span aria-hidden=\"true\"><code>t.test(age)</code></span><span class=\"sr-only\">t dot test open parenthesis age close parenthesis</span>.</p>",
+      "t": "<p class=\"sact\"><strong>Upper endpoint:</strong> Type <span aria-hidden=\"true\"><code>xbar + qt(1 - (1 - c)/2, n - 1) * s/sqrt(n)</code></span><span class=\"sr-only\">xbar plus qt open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 close parenthesis times s divided by sqrt open parenthesis n close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">Example: <span aria-hidden=\"true\">x&#772;</span><span class=\"sr-only\">x bar</span> = 29.385, <i>s</i> = 3.002854, <i>n</i> = 20 and <i>c</i> = 0.95 give <strong>27.97962</strong> to <strong>30.79038</strong>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Change the level with <span aria-hidden=\"true\"><code>conf.level</code></span><span class=\"sr-only\">conf dot level</span>, e.g. <span aria-hidden=\"true\"><code>t.test(age, conf.level=.90)</code></span><span class=\"sr-only\">t dot test open parenthesis age comma conf dot level equals dot 90 close parenthesis</span>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: raw data</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Put your data in a vector and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>, e.g. <span aria-hidden=\"true\"><code>commute &lt;- c(27.4, 31.2, 24.8, 29.6, 33.1, 26.0, 30.5, 28.3, 35.2, 25.7, 29.9, 32.4, 27.1, 30.8, 26.6, 34.0, 28.9, 31.7, 25.3, 29.2)</code></span><span class=\"sr-only\">commute gets c open parenthesis 27.4 comma 31.2 comma 24.8 comma 29.6 comma 33.1 comma 26.0 comma 30.5 comma 28.3 comma 35.2 comma 25.7 comma 29.9 comma 32.4 comma 27.1 comma 30.8 comma 26.6 comma 34.0 comma 28.9 comma 31.7 comma 25.3 comma 29.2 close parenthesis</span>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Read the bounds on the &ldquo;percent confidence interval&rdquo; line.</p>",
+      "t": "<p class=\"sact\">Type <span aria-hidden=\"true\"><code>t.test(x, conf.level = c)$conf.int</code></span><span class=\"sr-only\">t dot test open parenthesis x comma conf dot level equals c close parenthesis $ conf dot int</span> with your vector in place of x and your confidence level in place of <i>c</i>, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">R prints the two endpoints, plus the confidence level beneath them. Leave out <span aria-hidden=\"true\"><code>conf.level</code></span><span class=\"sr-only\">conf dot level</span> for 95%, the default. Example: <span aria-hidden=\"true\"><code>t.test(commute, conf.level = 0.95)$conf.int</code></span><span class=\"sr-only\">t dot test open parenthesis commute comma conf dot level equals 0.95 close parenthesis $ conf dot int</span> returns <strong>27.97962</strong> and <strong>30.79038</strong>.</p>",
       "img": "img/r/t_interval_mean_sigma_unknown_out.png",
       "alt": "R console: t.test(score)$conf.int returns the one-sample t confidence interval for the mean, from 19.79537 to 39.00463, with the attached conf.level attribute printing as 0.95.",
       "cap": "R console with t.test"
@@ -11065,7 +11093,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Type <strong>Sample Mean</strong>, <strong>Sample S.d.</strong> and <strong>Sample Size</strong>. Leave <strong>Pop. S.d.</strong> empty.</p>",
+      "t": "<p class=\"sact\">Type <strong>Sample Mean</strong>, <strong>Sample S.d.</strong> and <strong>Sample Size</strong>. Leave the Pop. S.d. box empty.</p>",
       "img": "img/rguroo/ci_tmean_dlg.png",
       "alt": "The One Population Mean Inference dialog with the mean, sample standard deviation and sample size filled in.",
       "cap": "Rguroo One Population Mean Inference dialog"
@@ -11263,7 +11291,7 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Choose how to enter the sample from <strong>Input</strong>: <strong>Summary statistics</strong> or <strong>Data</strong>.</p>",
+      "t": "<p class=\"sact\">Choose <strong>Summary statistics</strong> or <strong>Data</strong> from <strong>Input</strong>.</p>",
       "img": "img/hawkes/ci_meant_open.png",
       "alt": "The Hawkes One Population Mean (t) page as it opens, with Input set to Summary statistics.",
       "cap": "Hawkes Statistics Calculator, One Population Mean (t)"
@@ -11296,7 +11324,7 @@
    "hk": "Parameter Estimation > One Population Proportion",
    "syn": {
     "xl": "=CONFIDENCE.NORM(alpha, SQRT(p*(1-p)), n)",
-    "r": "prop.test(x, n)$conf.int"
+    "r": "phat - qnorm(1 - (1 - c)/2) * sqrt(phat*(1-phat)/n); phat + qnorm(1 - (1 - c)/2) * sqrt(phat*(1-phat)/n)"
    },
    "sc": {
     "mt": "Stat > Basic Statistics > 1 Proportion",
@@ -11393,18 +11421,12 @@
     ],
     "r": [
      {
-      "t": "<p class=\"sact\">Use <span aria-hidden=\"true\"><code>binom.test(x, n)</code></span><span class=\"sr-only\">binom dot test open parenthesis x comma n close parenthesis</span> &mdash; <var>x</var> is the number of successes (cases) and <var>n</var> is the sample size.</p><p class=\"stail\">The confidence level defaults to 95%. Example: <span aria-hidden=\"true\"><code>binom.test(5, 10)</code></span><span class=\"sr-only\">binom dot test open parenthesis 5 comma 10 close parenthesis</span>.</p>",
+      "t": "<p class=\"sact\"><strong>Lower endpoint:</strong> At the console, type <span aria-hidden=\"true\"><code>phat - qnorm(1 - (1 - c)/2) * sqrt(phat*(1-phat)/n)</code></span><span class=\"sr-only\">phat minus qnorm open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 close parenthesis times sqrt open parenthesis phat times open parenthesis 1 minus phat close parenthesis divided by n close parenthesis</span> with your own numbers in place of phat, <i>c</i> and <i>n</i>, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">phat is the sample proportion <span aria-hidden=\"true\">p&#770;</span><span class=\"sr-only\">p hat</span> = <i>x</i>/<i>n</i>, and qnorm gives the critical value <i>z</i>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Change the level with <span aria-hidden=\"true\"><code>conf.level</code></span><span class=\"sr-only\">conf dot level</span>, e.g. <span aria-hidden=\"true\"><code>binom.test(5, 10, conf.level=.90)</code></span><span class=\"sr-only\">binom dot test open parenthesis 5 comma 10 comma conf dot level equals dot 90 close parenthesis</span>.</p>",
+      "t": "<p class=\"sact\"><strong>Upper endpoint:</strong> Type <span aria-hidden=\"true\"><code>phat + qnorm(1 - (1 - c)/2) * sqrt(phat*(1-phat)/n)</code></span><span class=\"sr-only\">phat plus qnorm open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 close parenthesis times sqrt open parenthesis phat times open parenthesis 1 minus phat close parenthesis divided by n close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">Example: <i>x</i> = 13 of <i>n</i> = 20 (<span aria-hidden=\"true\">p&#770;</span><span class=\"sr-only\">p hat</span> = 0.65) and <i>c</i> = 0.95 give <strong>0.4409627</strong> to <strong>0.8590373</strong>.</p>",
       "img": null
-     },
-     {
-      "t": "<p class=\"sact\">Read the bounds on the &ldquo;percent confidence interval&rdquo; line of the output.</p>",
-      "img": "img/r/confidence_interval_proportion_out.png",
-      "alt": "R console: prop.test(6, 10)$conf.int returns the interval 0.2736697 to 0.8630694, with the attribute conf.level reported as 0.95.",
-      "cap": "R console with prop.test"
      }
     ],
     "mt": {
@@ -11649,7 +11671,7 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Type <strong>Confidence level (<i>c</i>)</strong> and <strong>Sample size (<i>n</i>)</strong>, choose <strong>Number of successes (<i>x</i>)</strong> or <strong>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</strong> from <strong>Sample statistic</strong>, type it, click <strong>Calculate</strong>, and read the limits.</p><p class=\"stail\">Example: 0.95, 20 and <i>x</i> = 13 give <strong>0.440963</strong> to <strong>0.859037</strong>.</p>",
+      "t": "<p class=\"sact\">Fill the inputs:</p><ul class=\"sact-ul\"><li>Type <strong>Confidence level (<i>c</i>)</strong> and <strong>Sample size (<i>n</i>)</strong>.</li><li>Choose <strong>Number of successes (<i>x</i>)</strong> from <strong>Sample statistic</strong> and type <i>x</i> in <strong>Number of successes (<i>x</i>)</strong>, or choose <strong>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</strong> from <strong>Sample statistic</strong> and type <span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span> in <strong>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</strong>.</li><li>Click <strong>Calculate</strong>, and read <strong>Lower limit</strong> and <strong>Upper limit</strong>.</li></ul><p class=\"stail\">Example: 0.95, 20 and <i>x</i> = 13 give <strong>0.440963</strong> to <strong>0.859037</strong>.</p>",
       "img": "img/hawkes/ci_prop.png",
       "alt": "The Hawkes One Population Proportion page with confidence level 0.95, sample size 20 and 13 successes, showing a standard error of 0.106654, a margin of error of 0.209037, a lower limit of 0.440963 and an upper limit of 0.859037 on a number line.",
       "cap": "Hawkes Statistics Calculator, One Population Proportion"
@@ -11702,6 +11724,18 @@
       "cap": "Excel worksheet, the upper endpoint"
      },
      {
+      "t": "<p class=\"sact\">If you have the sample standard deviation <i>s</i> instead, type <strong>sample std dev (s)</strong> in <strong>A2</strong> and <i>s</i> in <strong>B2</strong>, and square it with <span aria-hidden=\"true\"><code>B2^2</code></span><span class=\"sr-only\">B2 to the power of 2</span>. <strong>Lower endpoint:</strong> Click <strong>B4</strong>, type <span aria-hidden=\"true\"><code>=SQRT((B1-1)*B2^2/CHISQ.INV.RT((1-B3)/2,B1-1))</code></span><span class=\"sr-only\">equals SQRT open parenthesis open parenthesis B1 minus 1 close parenthesis times B2 to the power of 2 divided by CHISQ dot INV dot RT open parenthesis open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p>",
+      "img": "img/xl/ci8_ex_8_5_5a.png",
+      "alt": "Excel with n 86, s 0.1400 and c 0.99 in B1 to B3; B4 holds =SQRT((B1-1)*B2^2/CHISQ.INV.RT((1-B3)/2,B1-1)) and shows 0.116703.",
+      "cap": "Excel worksheet, the lower endpoint from s"
+     },
+     {
+      "t": "<p class=\"sact\"><strong>Upper endpoint:</strong> Relabel row 4 <strong>upper endpoint (std dev)</strong>, click <strong>B4</strong>, type <span aria-hidden=\"true\"><code>=SQRT((B1-1)*B2^2/CHISQ.INV.RT(1-(1-B3)/2,B1-1))</code></span><span class=\"sr-only\">equals SQRT open parenthesis open parenthesis B1 minus 1 close parenthesis times B2 to the power of 2 divided by CHISQ dot INV dot RT open parenthesis 1 minus open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p>",
+      "img": "img/xl/ci8_ex_8_5_5b.png",
+      "alt": "The same sheet with row 4 relabelled upper endpoint; B4 holds =SQRT((B1-1)*B2^2/CHISQ.INV.RT(1-(1-B3)/2,B1-1)) and shows 0.173775.",
+      "cap": "Excel worksheet, the upper endpoint from s"
+     },
+     {
       "t": "<p class=\"sact\">Shortcut: in one cell, type <span aria-hidden=\"true\"><code>=SQRT((n-1)*s^2/CHISQ.INV.RT((1-c)/2,n-1))</code></span><span class=\"sr-only\">equals SQRT open parenthesis open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by CHISQ dot INV dot RT open parenthesis open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 close parenthesis close parenthesis</span> for the lower endpoint and <span aria-hidden=\"true\"><code>=SQRT((n-1)*s^2/CHISQ.INV.RT(1-(1-c)/2,n-1))</code></span><span class=\"sr-only\">equals SQRT open parenthesis open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by CHISQ dot INV dot RT open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 close parenthesis close parenthesis</span> for the upper endpoint, with your own numbers in place of the names.</p>",
       "img": null
      },
@@ -11718,7 +11752,27 @@
     ],
     "ds": [
      {
-      "t": "<p class=\"sact\">Find the <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square</span> critical values <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis alpha divided by 2 close parenthesis</span> and <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(1-α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis 1 minus alpha divided by 2 close parenthesis</span> &mdash; the same values used for the <a href=\"?op=confidence-interval-variance\">Confidence Interval: Variance</a>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: the Probability Distribution menu</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b>+</b> above the expression list and choose <b>inference</b>, then <b>Probability Distribution</b>. Choose <b><span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square</span> distribution</b>, enter <i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1 in <b>degrees of freedom</b> (for example, 19), and click <b>Create Distribution</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the <b>Inner</b> region, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and enter the confidence level as the area (for example, 0.95).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">The two bounds are the critical values. Click the caret beside each to read it to full precision (for example, 8.906516 and 32.852327).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Compute (<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span>.</p><p class=\"stail\">Example: <i>n</i> = 20 and <i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> = 9.017132 give 19 <span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">times</span> 9.017132 = 171.325508.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Divide (<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> by each critical value and take the square root: <strong>lower endpoint</strong> = &radic;((<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> the right critical value), <strong>upper endpoint</strong> = &radic;((<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> the left critical value).</p><p class=\"stail\">Example: &radic;(171.325508 <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> 32.852327) = <strong>2.283642</strong> and &radic;(171.325508 <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> 8.906516) = <strong>4.385883</strong>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: typed expressions</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Find the <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square</span> critical values <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis alpha divided by 2 close parenthesis</span> and <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(1-α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis 1 minus alpha divided by 2 close parenthesis</span> &mdash; the same values used for the <a href=\"?op=confidence-interval-variance\">Confidence Interval: Variance</a>.</p>",
       "img": null
      },
      {
@@ -11730,7 +11784,15 @@
     ],
     "r": [
      {
-      "t": "<p class=\"sact\">Put your data in a vector, e.g. <span aria-hidden=\"true\"><code>x &lt;- c(...)</code></span><span class=\"sr-only\">x gets c open parenthesis close parenthesis</span>, and set <span aria-hidden=\"true\"><code>alpha</code></span><span class=\"sr-only\">alpha</span> (for a 95% interval, <span aria-hidden=\"true\"><code>alpha &lt;- 0.05</code></span><span class=\"sr-only\">alpha gets 0.05</span>).</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: summary statistics</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\"><strong>Lower endpoint:</strong> At the console, type <span aria-hidden=\"true\"><code>sqrt((n - 1)*s^2/qchisq((1 - c)/2, n - 1, lower.tail=FALSE))</code></span><span class=\"sr-only\">sqrt open parenthesis open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis close parenthesis</span> with your own numbers in place of <i>n</i>, <i>s</i> and <i>c</i>, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">qchisq with lower.tail=FALSE gives the critical value with that area to its right. Given the variance <i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span>, type it in place of s^2.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\"><strong>Upper endpoint:</strong> Type <span aria-hidden=\"true\"><code>sqrt((n - 1)*s^2/qchisq(1 - (1 - c)/2, n - 1, lower.tail=FALSE))</code></span><span class=\"sr-only\">sqrt open parenthesis open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">Example: <i>n</i> = 20, <i>s</i> = 3.002854 and <i>c</i> = 0.95 give <strong>2.283642</strong> to <strong>4.385883</strong>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: raw data</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Put your data in a vector, e.g. <span aria-hidden=\"true\"><code>x &lt;- c(...)</code></span><span class=\"sr-only\">x gets c open parenthesis close parenthesis</span>, and set <span aria-hidden=\"true\"><code>alpha</code></span><span class=\"sr-only\">alpha</span> (for a 95% interval, <span aria-hidden=\"true\"><code>alpha &lt;- 0.05</code></span><span class=\"sr-only\">alpha gets 0.05</span>).</p>",
       "img": null
      },
      {
@@ -11918,13 +11980,13 @@
       "cap": "JMP Confidence Intervals table"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: the Distribution Calculator &mdash; n and s only</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Calculators</strong>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: the Distribution Calculator &mdash; n and s only</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Teaching Modules</strong>.</p>",
       "img": "img/jmp/ci8ff_sample_index.png",
       "alt": "The Sample Index window, with Content Type and Tool Type filters down the left and a list of entries on the right. It opens on Content Type: Data.",
       "cap": "JMP Sample Index"
      },
      {
-      "t": "<p class=\"sact\">Open <span class=\"mono\">DistributionCalculator.jsl</span> from the list.</p>",
+      "t": "<p class=\"sact\">Open <strong>DistributionCalculator.jsl</strong> from the list.</p>",
       "img": "img/jmp/ci8ff_dist_empty.png",
       "alt": "The Distribution Calculator as it opens, on the Normal distribution, with Distribution Characteristics, Type of Calculation and Calculations panels.",
       "cap": "JMP Distribution Calculator"
@@ -11966,13 +12028,13 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Choose how to enter the sample from <strong>Input</strong>: <strong>Summary statistics</strong> or <strong>Data</strong>.</p>",
+      "t": "<p class=\"sact\">Choose <strong>Summary statistics</strong> or <strong>Data</strong> from <strong>Input</strong>.</p>",
       "img": "img/hawkes/ci_sd_open.png",
       "alt": "The Hawkes One Population Standard Deviation page as it opens, with Input set to Summary statistics.",
       "cap": "Hawkes Statistics Calculator, One Population Standard Deviation"
      },
      {
-      "t": "<p class=\"sact\">For summary statistics, type <strong>Confidence level (<i>c</i>)</strong> and <strong>Sample size (<i>n</i>)</strong>, choose <strong>Sample standard deviation (<i>s</i>)</strong> or <strong>Sample variance (<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</strong> from <strong>Sample statistic</strong>, type it, click <strong>Calculate</strong>, and read <strong>Lower limit</strong> and <strong>Upper limit</strong>.</p><p class=\"stail\">Example: 0.95, 20 and <i>s</i> = 3.002854 give <strong>2.283642</strong> to <strong>4.385883</strong>.</p>",
+      "t": "<p class=\"sact\">For summary statistics:</p><ul class=\"sact-ul\"><li>Type <strong>Confidence level (<i>c</i>)</strong> and <strong>Sample size (<i>n</i>)</strong>.</li><li>Choose <strong>Sample standard deviation (<i>s</i>)</strong> from <strong>Sample statistic</strong> and type <i>s</i> in <strong>Sample standard deviation (<i>s</i>)</strong>, or choose <strong>Sample variance (<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</strong> from <strong>Sample statistic</strong> and type <i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span> in <strong>Sample variance (<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</strong>.</li><li>Click <strong>Calculate</strong>, and read <strong>Lower limit</strong> and <strong>Upper limit</strong>.</li></ul><p class=\"stail\">Example: 0.95, 20 and <i>s</i> = 3.002854 give <strong>2.283642</strong> to <strong>4.385883</strong>.</p>",
       "img": "img/hawkes/ci_sd_sum.png",
       "alt": "The Hawkes One Population Standard Deviation page with confidence level 0.95, sample size 20 and sample standard deviation 3.002854, showing a lower limit of 2.283642 and an upper limit of 4.385883 on a number line.",
       "cap": "Hawkes Statistics Calculator, One Population Standard Deviation, summary statistics"
@@ -12047,7 +12109,27 @@
     ],
     "ds": [
      {
-      "t": "<p class=\"sact\">Find the <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square</span> critical values: <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis alpha divided by 2 close parenthesis</span> (lower) and <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(1-α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis 1 minus alpha divided by 2 close parenthesis</span> (upper).</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: the Probability Distribution menu</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b>+</b> above the expression list and choose <b>inference</b>, then <b>Probability Distribution</b>. Choose <b><span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square</span> distribution</b>, enter <i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1 in <b>degrees of freedom</b> (for example, 19), and click <b>Create Distribution</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the <b>Inner</b> region, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and enter the confidence level as the area (for example, 0.95).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">The two bounds are the critical values. Click the caret beside each to read it to full precision (for example, 8.906516 and 32.852327).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Compute (<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span>.</p><p class=\"stail\">Example: <i>n</i> = 20 and <i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> = 9.017132 give 19 <span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">times</span> 9.017132 = 171.325508.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Divide (<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> by each critical value: <strong>lower endpoint</strong> = (<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> the right critical value, <strong>upper endpoint</strong> = (<i>n</i> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus</span> 1)<i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> the left critical value.</p><p class=\"stail\">Example: 171.325508 <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> 32.852327 = <strong>5.215019</strong> and 171.325508 <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by</span> 8.906516 = <strong>19.235973</strong>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: typed expressions</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Find the <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square</span> critical values: <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis alpha divided by 2 close parenthesis</span> (lower) and <span aria-hidden=\"true\"><code>chisqdist(n-1).inversecdf(1-α/2)</code></span><span class=\"sr-only\">chisqdist open parenthesis n minus 1 close parenthesis dot inversecdf open parenthesis 1 minus alpha divided by 2 close parenthesis</span> (upper).</p>",
       "img": null
      },
      {
@@ -12059,11 +12141,15 @@
     ],
     "r": [
      {
-      "t": "<p class=\"sact\">Put your data in a vector, e.g. <span aria-hidden=\"true\"><code>x &lt;- c(...)</code></span><span class=\"sr-only\">x gets c open parenthesis close parenthesis</span>, and set <span aria-hidden=\"true\"><code>alpha</code></span><span class=\"sr-only\">alpha</span> (for a 95% interval, <span aria-hidden=\"true\"><code>alpha &lt;- 0.05</code></span><span class=\"sr-only\">alpha gets 0.05</span>).</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 1: summary statistics</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\"><strong>Lower endpoint:</strong> At the console, type <span aria-hidden=\"true\"><code>(n - 1)*s^2/qchisq((1 - c)/2, n - 1, lower.tail=FALSE)</code></span><span class=\"sr-only\">open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis</span> with your own numbers in place of <i>n</i>, <i>s</i> and <i>c</i>, and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">qchisq with lower.tail=FALSE gives the critical value with that area to its right. Given the variance <i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span>, type it in place of s^2.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">R has no single built-in variance-CI function, so build it from the chi-square distribution.</p>",
+      "t": "<p class=\"sact\"><strong>Upper endpoint:</strong> Type <span aria-hidden=\"true\"><code>(n - 1)*s^2/qchisq(1 - (1 - c)/2, n - 1, lower.tail=FALSE)</code></span><span class=\"sr-only\">open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis</span> and press <span aria-hidden=\"true\"><code>Enter</code></span><span class=\"sr-only\">Enter</span>.</p><p class=\"stail\">Example: <i>n</i> = 20, <i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">squared</span> = 9.017132 and <i>c</i> = 0.95 give <strong>5.215019</strong> to <strong>19.23597</strong>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: raw data</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Put your data in a vector, e.g. <span aria-hidden=\"true\"><code>x &lt;- c(...)</code></span><span class=\"sr-only\">x gets c open parenthesis close parenthesis</span>, and set <span aria-hidden=\"true\"><code>alpha</code></span><span class=\"sr-only\">alpha</span> (for a 95% interval, <span aria-hidden=\"true\"><code>alpha &lt;- 0.05</code></span><span class=\"sr-only\">alpha gets 0.05</span>).</p>",
       "img": null
      },
      {
@@ -12245,13 +12331,13 @@
       "cap": "JMP table with the squared endpoints"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: the Distribution Calculator &mdash; n and s&sup2; only</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Calculators</strong>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <strong>METHOD 2: the Distribution Calculator &mdash; n and s&sup2; only</strong> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Teaching Modules</strong>.</p>",
       "img": "img/jmp/ci8ff_sample_index.png",
       "alt": "The Sample Index window, with Content Type and Tool Type filters down the left and a list of entries on the right. It opens on Content Type: Data.",
       "cap": "JMP Sample Index"
      },
      {
-      "t": "<p class=\"sact\">Open <span class=\"mono\">DistributionCalculator.jsl</span> from the list.</p>",
+      "t": "<p class=\"sact\">Open <strong>DistributionCalculator.jsl</strong> from the list.</p>",
       "img": "img/jmp/ci8ff_dist_empty.png",
       "alt": "The Distribution Calculator as it opens, on the Normal distribution, with Distribution Characteristics, Type of Calculation and Calculations panels.",
       "cap": "JMP Distribution Calculator"
@@ -12293,7 +12379,7 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Choose how to enter the sample from <strong>Input</strong>: <strong>Summary statistics</strong> or <strong>Data</strong>.</p>",
+      "t": "<p class=\"sact\">Choose <strong>Summary statistics</strong> or <strong>Data</strong> from <strong>Input</strong>.</p>",
       "img": "img/hawkes/ci_var_open.png",
       "alt": "The Hawkes One Population Variance page as it opens, with Input set to Summary statistics.",
       "cap": "Hawkes Statistics Calculator, One Population Variance"
@@ -19108,22 +19194,28 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Choose the <strong>Parameter</strong>: <strong>Mean</strong>, <strong>Proportion</strong>, <strong>Standard deviation</strong> or <strong>Variance</strong>.</p><p class=\"stail\">The boxes change to match.</p>",
+      "t": "<p class=\"sact\">Choose <strong>Mean</strong>, <strong>Proportion</strong>, <strong>Standard deviation</strong> or <strong>Variance</strong> from <strong>Parameter</strong>.</p><p class=\"stail\">The boxes change to match.</p>",
       "img": "img/hawkes/minn_open.png",
       "alt": "The Hawkes Minimum Sample Size page as it opens, with Parameter set to Mean.",
       "cap": "Hawkes Statistics Calculator, Minimum Sample Size"
      },
      {
-      "t": "<p class=\"sact\">Type the values, click <strong>Calculate</strong>, and read <strong>Minimum sample size (<i>n</i>)</strong>.</p><p class=\"stail\">Example <span aria-hidden=\"true\">(</span>mean<span aria-hidden=\"true\">)</span>: 0.95, &sigma; = 3 and <i>E</i> = 1 give <strong>35</strong>.</p>",
+      "t": "<p class=\"sact\">For a mean, type <strong>Confidence level (<i>c</i>)</strong>, <strong>Population standard deviation (<span aria-hidden=\"true\"><var class=\"sym\">&sigma;</var></span><span class=\"sr-only\">sigma</span>)</strong> and <strong>Maximum margin of error (<i>E</i>)</strong>, click <strong>Calculate</strong>, and read <strong>Minimum sample size (<i>n</i>)</strong>.</p><p class=\"stail\">Example: 0.95, &sigma; = 3 and <i>E</i> = 1 give <strong>35</strong>.</p>",
       "img": "img/hawkes/minn_mean.png",
       "alt": "The Hawkes Minimum Sample Size page for a mean with confidence level 0.95, population standard deviation 3 and maximum margin of error 1, showing a critical value of 1.9600 and a minimum sample size of 35.",
       "cap": "Hawkes Statistics Calculator, Minimum Sample Size, mean"
      },
      {
-      "t": "<p class=\"sact\">For a proportion, leave <strong>Estimate of <i>p</i> (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</strong> blank when there is no estimate, and 0.5 is used.</p><p class=\"stail\">Example: 0.95 and <i>E</i> = 0.05 give <strong>385</strong>.</p>",
+      "t": "<p class=\"sact\">For a proportion, type <strong>Confidence level (<i>c</i>)</strong>, <strong>Maximum margin of error (<i>E</i>)</strong> and <strong>Estimate of <i>p</i> (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</strong>, and click <strong>Calculate</strong>. Leave the estimate blank when there is none, and 0.5 is used.</p><p class=\"stail\">Example: 0.95 and <i>E</i> = 0.05 with no estimate give <strong>385</strong>.</p>",
       "img": "img/hawkes/minn_prop.png",
       "alt": "The Hawkes Minimum Sample Size page for a proportion with confidence level 0.95, maximum margin of error 0.05 and no estimate of p, showing a critical value of 1.9600 and a minimum sample size of 385.",
       "cap": "Hawkes Statistics Calculator, Minimum Sample Size, proportion"
+     },
+     {
+      "t": "<p class=\"sact\">For a standard deviation, type <strong>Confidence level (<i>c</i>)</strong> and the percentage in <strong><i>s</i> is within this percentage of <span aria-hidden=\"true\"><var class=\"sym\">&sigma;</var></span><span class=\"sr-only\">sigma</span> (%)</strong>, and click <strong>Calculate</strong>. For a variance, the box is <strong><i>s</i><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span> is within this percentage of <span aria-hidden=\"true\"><var class=\"sym\">&sigma;</var></span><span class=\"sr-only\">sigma</span><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span> (%)</strong>.</p><p class=\"stail\">Example: 0.99 and 5 give <strong>1337</strong>.</p>",
+      "img": "img/hawkes/minn_sd.png",
+      "alt": "The Hawkes Minimum Sample Size page for a standard deviation with confidence level 0.99 and s within 5 percent of sigma, showing a minimum sample size of 1337.",
+      "cap": "Hawkes Statistics Calculator, Minimum Sample Size, standard deviation"
      }
     ]
    }
@@ -24006,13 +24098,13 @@
     ],
     "jmp": [
      {
-      "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Calculators</strong>.</p>",
+      "t": "<p class=\"sact\">Choose <span aria-hidden=\"true\"><code class=\"mpath\">Help &rsaquo; Sample Index</code></span><span class=\"sr-only\">Help then Sample Index</span>. Set <strong>Content Type</strong> to <strong>Tool</strong> and <strong>Tool Type</strong> to <strong>Teaching Modules</strong>.</p>",
       "img": "img/jmp/ci8ff_sample_index.png",
       "alt": "The Sample Index window, with Content Type and Tool Type filters down the left and a list of entries on the right. It opens on Content Type: Data.",
       "cap": "JMP Sample Index"
      },
      {
-      "t": "<p class=\"sact\">Open <span class=\"mono\">DistributionCalculator.jsl</span> from the list.</p>",
+      "t": "<p class=\"sact\">Open <strong>DistributionCalculator.jsl</strong> from the list.</p>",
       "img": "img/jmp/ci8ff_dist_empty.png",
       "alt": "The Distribution Calculator as it opens, on the Normal distribution, with Distribution Characteristics, Type of Calculation and Calculations panels.",
       "cap": "JMP Distribution Calculator"

@@ -500,11 +500,154 @@ def _page_panes(path: str) -> dict:
     return out
 
 
+# ------------------------------------------------- chapters read from the page
+# Chapter 8 is PATCHED IN PLACE (hawkes-other-technologies-widget, "Chapters 4 and 8
+# are PATCHED IN PLACE", 1.59.3): the builder's panels are only the first pass, and
+# apply_result_overrides / ch08_fixes / ch08_minn / spoken_pass then rewrite the
+# published HTML. So the builder's tool functions do not describe what a student
+# sees, and calling them was worse than stale: build_ch08_otech's EX is the JMP
+# capture table (dicts with op/spec/res, no "function" key), discover_examples took
+# it ahead of SPECS, and every non-JMP tool raised KeyError: 'function' (139 false
+# OT-ABSENT on 2026-10-30). It also produced the retired 8.1.6a/8.1.6b split, where
+# OT ships one Example_8.1.6, and missed the four minimum-sample-size pages.
+#
+# For these chapters the pages ARE the panels: one example per published page, the
+# lead, steps, typed syntax and Result taken from the HTML. The builder supplies only
+# what the page does not carry (the spec rows' slug, function and answer).
+PAGE_SOURCE_CHAPTERS = {"8"}
+
+_SR_ONLY = re.compile(r'<span class="sr-only">.*?</span>', re.S)
+
+
+def _page_text(h: str) -> str:
+    """Visible text: the spoken twins (sr-only) dropped so a formula is not read twice."""
+    return _text(_SR_ONLY.sub("", h or ""))
+
+
+def _page_syntax(h: str) -> list[str]:
+    """What the student types: <kbd class="kbd">, <span class="mono"> and a
+    <pre class="mono"> block (SPSS syntax) on the page.
+    A kbd may nest a twin (<span aria-hidden>formula</span><span sr-only>words</span>),
+    so match the kbd element whole and drop the twin before flattening."""
+    out = []
+    for m in re.finditer(r'<kbd class="kbd"[^>]*>(.*?)</kbd>|<span class="mono"[^>]*>(.*?)</span>'
+                         r'|<pre class="mono"[^>]*>(.*?)</pre>', h or "", re.S | re.I):
+        t = _page_text(next(g for g in m.groups() if g is not None))
+        if t:
+            out.append(t)
+    return out
+
+
+def _page_pane_full(pane: str) -> dict:
+    lead = re.search(r'<p class="lead">(.*?)</p>', pane, re.S)
+    ol = re.search(r'<ol class="steps">(.*?)</ol>', pane, re.S)
+    steps_html = re.findall(r'<li>(.*?)</li>', ol.group(1), re.S) if ol else []
+    rm = re.search(r'<span class="result">(.*?)</span>\s*</div>', pane, re.S)
+    warn = re.search(r'<div class="warn[^"]*"[^>]*>(.*?)</div>', pane, re.S)
+    media = []
+    if re.search(r"<img\b", pane, re.I):
+        media.append("image")
+    if re.search(r"<video\b", pane, re.I):
+        media.append("video")
+    syntax = []
+    for s in steps_html:
+        syntax += _page_syntax(s)
+    syntax += _page_syntax(lead.group(1) if lead else "")
+    return {"lead": _page_text(lead.group(1)) if lead else "",
+            "steps": [_page_text(s) for s in steps_html],
+            "syntax": syntax,
+            "result": _page_text(rm.group(1)) if rm else "",
+            "warn": _page_text(warn.group(1)) if warn else "",
+            "text": _page_text(pane),
+            "media": media}
+
+
+def snapshot_pages(mod: types.ModuleType, chapter: str, build_dir: str) -> dict:
+    """One record per published page of a page-source chapter."""
+    ch_dir = os.path.join(os.path.dirname(build_dir.rstrip("/\\")), "ch%02d" % int(chapter))
+    pages = sorted(glob.glob(os.path.join(ch_dir, "Example_*_other_technologies_inline.html")))
+    labels = {entry[0]: entry[1] for entry in discover_tools(mod, probe=None)}
+
+    # The spec rows, grouped the way the builder groups them into pages
+    # (main(): group_specs(SPECS + MINN.rows())).
+    rows = list(getattr(mod, "SPECS", None) or [])
+    minn = getattr(mod, "MINN", None)
+    if minn is not None and callable(getattr(minn, "rows", None)):
+        try:
+            rows += list(minn.rows())
+        except Exception:
+            pass
+    by_num = {}
+    grp, gnum = getattr(mod, "group_specs", None), getattr(mod, "group_num", None)
+    if rows and callable(grp) and callable(gnum):
+        try:
+            for g in grp(rows):
+                by_num[gnum(g)] = g
+        except Exception:
+            by_num = {}
+    ans = getattr(mod, "answer", None)
+
+    out = {}
+    for path in pages:
+        num = re.match(r"Example_(.+?)_other_technologies_inline\.html$",
+                       os.path.basename(path)).group(1)
+        group = by_num.get(num, [])
+        slugs = [r.get("slug") for r in group if r.get("slug")]
+        slug = "ex_" + num.replace(".", "_")
+        head = group[0] if group else {}
+        with open(path, encoding="utf-8") as fh:
+            s = re.sub(r'data:[^"\')]+', "DATA", fh.read())
+        starts = [(m.start(), m.group(1)) for m in _PANE.finditer(s)]
+        e = {"chapter": chapter, "lesson": lesson_and_num({"num": num}, chapter)[0],
+             "slug": slug, "slugs": slugs,
+             "op": (head.get("function") or "").strip().lower() or None,
+             "res": None, "dp": None, "label": "", "prompt": "",
+             "inputs": {"params": head.get("params", "")} if head else {},
+             "page": os.path.relpath(path, os.path.dirname(build_dir.rstrip("/\\"))),
+             "source": "page", "tools": {}}
+        if group and callable(ans):
+            try:
+                e["res"] = ", ".join(str(ans(r)) for r in group)
+            except Exception:
+                pass
+        for k, (i, tool) in enumerate(starts):
+            j = starts[k + 1][0] if k + 1 < len(starts) else len(s)
+            p = _page_pane_full(s[i:j])
+            ev, hits = "vendor-doc", []
+            for sl in (slugs or [slug]):
+                ev1, h1 = _evidence(build_dir, tool, sl)
+                hits += h1
+                if ev1 == "screenshot":
+                    ev = ev1
+            if ev == "vendor-doc" and p["media"]:
+                ev = "screenshot" if "image" in p["media"] else "recording"
+            base = {"label": labels.get(tool, tool), "tier": TOOL_TIER.get(tool, "C"),
+                    "evidence": ev, "captures": hits[:6]}
+            if not p["steps"]:
+                # No numbered steps: the pane is an "unavailable" note or a lone
+                # Be aware! box. Either way the tool documents nothing here.
+                e["tools"][tool] = {**base, "documented": False,
+                                    "reason": (p["warn"] or p["lead"] or p["text"])[:300]
+                                    or "no steps on the page"}
+                continue
+            e["tools"][tool] = {**base, "documented": True,
+                                "lead": p["lead"], "steps": p["steps"],
+                                "syntax": p["syntax"], "result": p["result"],
+                                "values": _result_value(p["result"]),
+                                "warn": p["warn"], "verified": bool(p["media"]),
+                                "media": p["media"]}
+        out[num] = e
+    return out
+
+
 def overlay_pages(examples: dict, build_dir: str) -> tuple[int, int]:
     """Replace each documented tool's result/values with the published page's, and
     record the page's pictures. Returns (pages read, panes updated)."""
     pages = panes = 0
     for num, rec in examples.items():
+        if rec.get("source") == "page":       # already read whole from the page
+            pages += 1
+            continue
         path = _page_path(build_dir, rec.get("chapter", ""), num)
         if not path or not os.path.isfile(path):
             continue
@@ -558,7 +701,8 @@ def main(argv=None):
         name = os.path.basename(path)
         try:
             mod = load_builder(path, bdir)
-            got = snapshot_builder(mod, ch, bdir)
+            got = (snapshot_pages(mod, ch, bdir) if ch in PAGE_SOURCE_CHAPTERS
+                   else snapshot_builder(mod, ch, bdir))
         except Exception as exc:
             meta[name] = {"chapter": ch, "status": "FAILED",
                           "error": "%s: %s" % (type(exc).__name__, exc)}
