@@ -79,14 +79,12 @@ Map the queue row into the build:
 
 ## Step 2 — validate, save, done
 
-- Run **both** validators — 0 errors on each. Neither is optional:
-  1. `hawkes-qb-authoring/scripts/validate_format_b.py` — structural pre-flight (the
-     `multiStepMixed` "error" is a known false positive, as in the live 6.3 CQ/RD set).
-  2. `hawkes-beg-authoring-rules/scripts/validate_format_b.py` — the house-rules
-     validator (tutor header, data tables, TextBoxSize, `<var>`/`<em>`,
-     DecimalAccuracy, tolerance, accessibility). **This is the one that gates
-     delivery.** #1 only proves the save will not 400; it does not check a single
-     house convention.
+- Run `hawkes-beg-authoring-rules/scripts/validate_format_b.py` — 0 errors. It is
+  the one validator: the structural checks QB rejects on save plus every house rule
+  (tutor header, data tables, TextBoxSize, `<var>`/`<em>`, DecimalAccuracy,
+  tolerance, accessibility). `hawkes-qb-authoring/scripts/validate_format_b.py` is
+  only a shim that runs it; the old structural copy it replaced passed files the
+  real validator fails (Chapter 8, 2026-10-30).
 - Save to the resolver's `TARGET FILE`. Deliver the paired iteration `.xlsx` for an
   iterated question.
 - Nothing else to track: on the next publish the coverage tracker's TB scan flips the

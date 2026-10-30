@@ -225,7 +225,8 @@ empty. There is no such thing as a harmless empty block.
    `MathML` is required when `Evaluation` is `Math`.
 6. All values are case-sensitive. Copy them exactly.
 
-Items 1, 2 and 5 are already in `scripts/validate_format_b.py`. Item 4 is not.
+Items 1, 2 and 5 are already in `hawkes-beg-authoring-rules/scripts/validate_format_b.py`
+(this skill's `scripts/validate_format_b.py` is a shim that runs it). Item 4 is not.
 
 ---
 

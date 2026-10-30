@@ -117,9 +117,9 @@ design-check ──▶ author JSONs ──▶ GAISE map ──▶ build review �
    Each is a Format B question — build it via `hawkes-qb-authoring`. **Every
    thread question is ALSO a full QB question:** it must satisfy the
    `hawkes-qb-authoring` + `hawkes-beg-authoring-rules` conventions and pass
-   **both** validators: `hawkes-qb-authoring/scripts/validate_format_b.py`
-   (structural pre-flight) *and* `hawkes-beg-authoring-rules/scripts/validate_format_b.py`
-   (house rules — the one that gates delivery), plus `scripts/lint_answers.py`.
+   the validator, `hawkes-beg-authoring-rules/scripts/validate_format_b.py`
+   (structural checks and house rules; `hawkes-qb-authoring/scripts/validate_format_b.py`
+   is only a shim that runs it), plus `scripts/lint_answers.py`.
    The thread rules are ADDITIONAL to — never a replacement for — the QB
    authoring rules.
 3. **GAISE map (rule 23).** Write `THn/_build/thn_gaise_map.json`, following the

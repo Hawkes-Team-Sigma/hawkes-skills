@@ -43,6 +43,16 @@ def strip(t):
     # are baked numerals, the same documented exception as SVG tick labels
     t=re.sub(r'<div class="zthl".*?</table>\s*</div>\s*</div>',' ',t,flags=re.S|re.I)
     t=re.sub(r'<table class="(?:qbx-)?zt".*?</table>',' ',t,flags=re.S|re.I)
+    # The t-table and the chi-square table are the same kind of reference grid
+    # and share one markup family: <div class="qbx-tthl"> holding a visible
+    # <span class="qbx-ttcap"> title and <table class="qbx-tt">, whose sr-only
+    # <caption> names the highlighted row and column ("df = 9", "0.975 and
+    # 0.025"). Both are the table, not prose. Without this, 8.2.RD1/RD2,
+    # 8.3.RD1/TB21-22 and 8.5.CQ5/RD1 reported every printed cell as residue
+    # (2026-10-30). Only the table and its own title go; the prose around the
+    # panel ("In the table, the critical values are ...") stays audited.
+    t=re.sub(r'<table class="qbx-tt".*?</table>',' ',t,flags=re.S|re.I)
+    t=re.sub(r'<span class="qbx-ttcap">.*?</span>',' ',t,flags=re.S|re.I)
     t=re.sub(r'<style\b.*?</style>',' ',t,flags=re.S|re.I)
     # A technology command that carries its spoken twin sits OUTSIDE the
     # Builder by rule, not by oversight: a cell range cannot be spoken

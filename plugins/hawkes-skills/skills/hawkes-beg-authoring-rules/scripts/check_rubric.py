@@ -63,7 +63,16 @@ def fields(d):
         for ri, row in enumerate((v or {}).get("set", []) or [], 1):
             for ci, cell in enumerate(row or []):
                 if isinstance(cell, str):
-                    yield f"var row{ri} col{chr(65+ci)}", cell, True
+                    yield f"var row{ri} col{_sheet_col(ci)}", cell, True
+
+
+def _sheet_col(i):
+    """0 -> A, 25 -> Z, 26 -> AA: the column name QB shows (chr(65+i) ran past Z)."""
+    s, i = "", i + 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
 
 
 def check(path):
@@ -82,7 +91,11 @@ def check(path):
         i = t.rfind(REDIRECT)
         if i == 0:
             continue                                   # EE is only the redirect
-        if not re.search(r'<br\s*/?>\s*\n\s*<br\s*/?>\s*\n\s*$', t[:i]):
+        # Either divider form: SEP "<br />\n<br />\n", or the approved SEP_PARA
+        # paragraph break "<br /><br />" with no newlines (spacing_rules.py
+        # SEP_PARA). The newline-only pattern failed every EE in Chapter 8 and
+        # lesson 6.4 that uses the approved closer (2026-10-30).
+        if not re.search(r'<br\s*/?>\s*<br\s*/?>\s*$', t[:i]):
             bad1.append(f"{lbl}: redirect not preceded by the divider")
         body = strip(t[:i])
         if body.count('.') > 1:
@@ -173,6 +186,14 @@ def check(path):
     r.verdict("tutor-voice-we", bad)
 
     # -- GEE shape by answerType -------------------------------------------
+    # A select-all (Checkbox) step -- an MC step with more than one correct
+    # answer -- REQUIRES Elite's opener "It appears you made a mistake in one or
+    # more of the following areas:" (SKILL.md, "Exception -- a select-all
+    # step"; EE_GEE_SBS_RULES.md, "Select-all step"; review_rubric.md). The ban
+    # on "It appears you" is for per-answer EEs and free-response GEEs, so on a
+    # select-all step that one opener is lifted out before the banned-phrase
+    # test, and nothing else is (8.1.CQ3, 8.3.CQ1, 8.4.CQ1, 8.5.CQ2, 2026-10-30).
+    SELECT_ALL_OPENER = "It appears you made a mistake in one or more of the following areas:"
     bad = []
     for si, s in enumerate(steps):
         gee = s.get("explainError") or ""
@@ -180,6 +201,9 @@ def check(path):
             continue
         body = gee.split(SEP, 1)[-1]
         fr = (s.get("answerType") or d.get("answerType") or "").lower().startswith("free")
+        n_correct = sum(1 for a in (s.get("answers") or []) if isinstance(a, dict)
+                        and (a.get("isCorrect") or (a.get("credit") or 0) >= 100))
+        select_all = not fr and n_correct > 1
         if fr:
             if "You may have made a mistake in one of the following" not in strip(body):
                 bad.append(f"steps[{si}] FR GEE: wrong opener")
@@ -187,8 +211,11 @@ def check(path):
                 bad.append(f"steps[{si}] FR GEE: no <ol> of -ing phrases")
         if REDIRECT not in strip(body):
             bad.append(f"steps[{si}] GEE: no closing redirect")
+        plain = strip(body)
+        if select_all:
+            plain = plain.replace(SELECT_ALL_OPENER, " ", 1)
         for banned in ("The answer you submitted is incorrect", "It appears you"):
-            if banned in strip(body):
+            if banned in plain:
                 bad.append(f"steps[{si}] GEE: banned phrasing {banned!r}")
     r.verdict("gee-shape", bad)
 

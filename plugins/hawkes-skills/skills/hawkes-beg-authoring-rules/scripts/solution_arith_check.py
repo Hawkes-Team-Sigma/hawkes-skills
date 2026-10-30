@@ -137,12 +137,22 @@ def chain_problems(latex, row):
             elif p.strip():
                 segs.append(p)
     vals = [_value(s) for s in segs]
+    # A minimum sample size rounds UP: "n = ... \approx 1067.111111 \approx 1068"
+    # is right (BEG3 Example 8.4.5 writes it so), and read as rounding it is
+    # 0.89 off. Accepted ONLY on a line whose left-hand side is the bare "n"
+    # and only when the next value is exactly the ceiling of the one before
+    # it -- any other step on such a line is still checked (8.4.CQ3,
+    # 2026-10-30).
+    n_line = bool(segs) and re.fullmatch(r'\s*n\s*', segs[0]) is not None
     bad = []
     for i in range(len(vals) - 1):
         a, b = vals[i], vals[i + 1]
         if not a or not b:
             continue
         x, y = a[1], b[1]
+        if (n_line and b[0] == 'num' and y == int(y) and x > 0
+                and y == math.ceil(x - 1e-9)):
+            continue
         da, db = _places(a[2]), _places(b[2])
         tol = 1e-9 + (0.5 * 10 ** -db if db is not None else 0) + (0.5 * 10 ** -da if da is not None else 0)
         if a[0] == 'expr' and (b[0] == 'expr' or db is None):

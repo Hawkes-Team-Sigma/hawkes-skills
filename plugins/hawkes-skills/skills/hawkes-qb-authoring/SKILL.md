@@ -235,19 +235,20 @@ Saving is a four-beat sequence. Skipping the disarm is the #1 cause of 500s:
   to match the collector-scraped reference shape.
 - MC answers use a `text` field; FR answers use a `value` field.
 
-Always validate before delivering — run **both** validators, in this order:
+Always validate before delivering with **the** validator:
+`hawkes-beg-authoring-rules/scripts/validate_format_b.py`. It makes the structural
+checks QB rejects on save (array-vs-object, missing field, bad UUID, separator,
+no correct answer at 100) *and* every house rule (tutor header, data table,
+TextBoxSize, `<var>`/`<em>`, DecimalAccuracy, tolerance, accessibility).
 
-1. `scripts/validate_format_b.py` (this skill) — the structural pre-flight. Catches
-   the array-vs-object, missing-field, bad-UUID, and separator mistakes, i.e. the
-   shapes QB rejects on save. Fast, dependency-free, run it on every write.
-2. `hawkes-beg-authoring-rules/scripts/validate_format_b.py` — the **house-rules**
-   validator, and the one that gates delivery. It carries the tutor-header,
-   data-table, TextBoxSize, `<var>`/`<em>`, DecimalAccuracy, tolerance and
-   accessibility checks. Step 1 passing means the save will succeed; it says
-   nothing about whether the question is correct.
+A question is not done until it reports 0 errors.
 
-A question is not done until #2 reports 0 errors. Running only #1 is the single
-most common way a house rule reaches review — see `../../RULE_COVERAGE.md`.
+`scripts/validate_format_b.py` in this skill is now only a shim that runs that
+validator with the same arguments and exit code. It used to be a separate
+225-line structural copy, and in the Chapter 8 review (2026-10-30) it printed
+"OK — 0 errors. Ready to load" on 18 files the real validator fails with 44
+errors. Running only the old copy was the single most common way a house rule
+reached review — see `../../RULE_COVERAGE.md`.
 
 Use `scripts/build_format_b.py` to stamp fresh UUIDs into a draft.
 
@@ -854,7 +855,7 @@ rules from memory:
 - `scripts/build_format_b.py` — stamp fresh UUIDs into all id-typed fields of a
   draft Format B JSON (questionId, variables, visuals, expressions). Run it
   before delivery so no hand-written ids slip through.
-- `scripts/validate_format_b.py` — pre-flight validator: single-object check,
-  required top-level fields, UUID format on every id field, `_writerMode`,
-  empty `iterations[]`, and a warning if any hint/solution body uses
-  `<br /><br />` without the `\n` separator. Run before delivering any question.
+- `scripts/validate_format_b.py` — a shim that runs
+  `hawkes-beg-authoring-rules/scripts/validate_format_b.py` (the one validator:
+  structural checks plus every house rule) with the same arguments and exit
+  code. Run before delivering any question.

@@ -58,9 +58,10 @@ which now carries the verified **Desmos** instructions (see
 for the answer VALUE and the `Tolerance` / `DecimalAccuracy` those conventions
 assume, and `hawkes-qb-objectives` for the objective. This skill adds the
 conventions an SME has locked in for the BEG textbook. **Run `scripts/validate_format_b.py question.json` before every
-delivery — 0 errors required. This is the validator that gates delivery; the
-one in `hawkes-qb-authoring` is a structural pre-flight only and passing it
-proves nothing about the house rules.** Deep-dive docs are in `references/`.
+delivery — 0 errors required. This is the one validator: it makes the
+structural checks and every house rule. `hawkes-qb-authoring/scripts/validate_format_b.py`
+is only a shim that runs this one (the stale structural copy it replaced passed
+18 Chapter 8 files this one fails, 2026-10-30).** Deep-dive docs are in `references/`.
 
 > ## A PROOFED QUESTION OUTRANKS THIS DOCUMENT (2026-09-02)
 >

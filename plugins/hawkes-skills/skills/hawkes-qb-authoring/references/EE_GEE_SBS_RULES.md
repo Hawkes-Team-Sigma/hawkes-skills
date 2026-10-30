@@ -104,6 +104,13 @@ You may want to check your work and try again.
 `validate_format_b.py` warns on a select-all step that still carries per-answer
 EEs, or whose GEE body is only the one-sentence safety net.
 
+The opener "It appears you made a mistake in one or more of the following
+areas:" is **required** here and nowhere else: the "It appears you…" ban
+(review_rubric.md) covers per-answer EEs and free-response GEEs only.
+`check_rubric.py` exempts exactly this opener on a select-all step (an MC step
+with more than one correct answer) and still fails any other "It appears you"
+(2026-10-30).
+
 ---
 
 ## Free Response questions (top-level, not SBS)

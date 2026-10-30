@@ -19,6 +19,11 @@ USAGE
 -----
     python3 check_lesson.py "<...>/BEG4/json writer/Chapter 6" 6_4
     python3 check_lesson.py "<...>/BEG4/json writer/Chapter 6"        # whole chapter
+    python3 check_lesson.py --verbose "<...>/Chapter 8" 8_2   # every hit in full
+
+The default view shortens each rule to ~110 characters so the groups read as a
+table. -v / --verbose adds, under each group, every hit with its file, its field
+and the FULL message -- the shortened rule alone hid what the finding was.
 
 Exit status: 1 if any ERROR, else 0. Warnings never fail the run — they are
 printed grouped, with the question list, so each group gets triaged explicitly.
@@ -47,6 +52,14 @@ def findings(path):
     return errors, warnings
 
 
+def split_field(msg):
+    """(field, rest) -- the validator prefixes most messages with 'steps[1].hint: '."""
+    m = re.match(r"^([^:]{0,60}):\s*", msg)
+    if m and re.search(r"[\[\].]|^[a-zA-Z_]+$", m.group(1)):
+        return m.group(1), msg[m.end():]
+    return "", msg
+
+
 def rule_key(msg):
     """Collapse a finding to the RULE it represents, so counts mean something."""
     msg = re.sub(r"^[^:]{0,60}:\s*", "", msg)        # drop the field label
@@ -62,11 +75,14 @@ def main():
             stream.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError):
             pass
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    verbose = any(a in ("-v", "--verbose") for a in args)
+    args = [a for a in args if a not in ("-v", "--verbose")]
+    if not args:
         print(__doc__)
         return 2
-    folder = sys.argv[1]
-    prefix = sys.argv[2] if len(sys.argv) > 2 else ""
+    folder = args[0]
+    prefix = args[1] if len(args) > 1 else ""
     files = [f for f in sorted(glob.glob(os.path.join(folder, "*.json")))
              if ".bak" not in f and "qml" not in f
              and (not prefix or prefix in os.path.basename(f))]
@@ -77,14 +93,17 @@ def main():
     err_groups = collections.defaultdict(list)
     warn_groups = collections.defaultdict(list)
     per_file = {}
+    full = collections.defaultdict(list)            # (title, rule) -> [(file, msg)]
     for f in files:
         name = os.path.basename(f)[:-5]
         e, w = findings(f)
         per_file[name] = (len(e), len(w))
         for m in e:
             err_groups[rule_key(m)].append(name)
+            full[("ERRORS", rule_key(m))].append((name, m))
         for m in w:
             warn_groups[rule_key(m)].append(name)
+            full[("WARNINGS", rule_key(m))].append((name, m))
 
     total_e = sum(v[0] for v in per_file.values())
     total_w = sum(v[1] for v in per_file.values())
@@ -100,6 +119,11 @@ def main():
             print(f"  [{len(who):3}x on {len(uniq):2} question(s)] {scope}")
             print(f"      {rule}")
             print(f"      {', '.join(n.replace('BEG_4e_', '') for n in uniq)}")
+            if verbose:
+                for name, m in full[(title, rule)]:
+                    field, rest = split_field(m)
+                    print(f"        - {name}.json  [{field or '-'}]")
+                    print(f"          {rest}")
         print()
 
     if warn_groups:
