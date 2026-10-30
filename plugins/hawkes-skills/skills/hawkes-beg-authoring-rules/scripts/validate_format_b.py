@@ -2311,7 +2311,20 @@ def check_expression_mathml(q, errors, warnings):
     for pos, e in enumerate(q.get("expressions") or []):
         if not isinstance(e, dict):
             continue
-        if str(e.get("value") or "").strip() and not str(e.get("mathml") or "").strip():
+        # An emptied expression (value "", <math></math>) fails the save the same way.
+        # BEG 4e 8.2.RD1/RD2, 2026-10-30: an unused expression was emptied rather than
+        # removed, to avoid renumbering; the batch save failed with 400 on both. Remove
+        # it and renumber the later expressions instead.
+        inner = re.sub(r"^\s*<math\b[^>]*>|</math>\s*$", "", str(e.get("mathml") or "")).strip()
+        if not str(e.get("value") or "").strip():
+            errors.append(
+                f"expressions[{pos}] (@Expression[{e.get('index')}]): the expression is empty "
+                f"(no value, MathML {'with no content' if not inner else 'left over'}) -- the save "
+                f"fails with 400. Remove it and renumber the later expressions and every "
+                f"@Expression[n] reference; never leave an unused expression emptied "
+                f"(BEG 4e 8.2.RD1, 2026-10-30).")
+            continue
+        if not inner:  # "" or an empty <math></math>
             errors.append(
                 f"expressions[{pos}] (@Expression[{e.get('index')}]): mathml is empty -- "
                 f"Expression MathML is required; the save fails with 400 for every "

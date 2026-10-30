@@ -767,6 +767,11 @@ MathJax (`tex2mml`), writing each `\variable[NAME][COL]` as `<mn>@Variable.NAME[
 Found on DIS 4e 16.1.12 (2026-10-19, 25 expressions); `validate_format_b.py` now ERRORS
 on it (`check_expression_mathml`).
 
+**Never empty an unused expression to avoid renumbering** (value `""`, `<math></math>`):
+the save fails the same way (BEG 4e 8.2.RD1 and RD2, 2026-10-30). Remove it, then move
+every later expression down one, both its `index` and every `@Expression[n]` reference.
+The validator ERRORS on an empty expression too.
+
 ### "Math input error" in the QB preview
 
 **Cause:** an expression's `mathml` holds LaTeX text, for example `<math>x_i</math>` or
