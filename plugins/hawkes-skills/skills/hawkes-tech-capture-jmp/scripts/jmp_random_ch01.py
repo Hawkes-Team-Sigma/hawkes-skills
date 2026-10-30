@@ -70,7 +70,7 @@ dt1 << New Column( "Store ID", Numeric, Continuous, Format( "Fixed Dec", 5, 0 ),
 	Formula( Random Integer( %(lo)d, %(hi)d ) ) );
 Try( dt1 << Delete Columns( "Column 1" ) );
 Wait( 1 );
-Try( FindWin( "Random IDs" ) << Size Window( 420, 420 ) );
+Try( FindWin( "Random IDs" ) << Size Window( 760, 330 ) );
 Wait( 1 );
 s1 = SaveShot( FindWin( "Random IDs" ), "%(out)s_m1_table.png" );
 v1 = Column( dt1, "Store ID" ) << Get Values;
@@ -105,7 +105,7 @@ For( i = 1, i <= N Items( bb ), i++,
 Wait( 3 );
 dt3 = Data Table( "Subset of Stores" );
 v2 = Column( dt3, "Store ID" ) << Get Values;
-Try( FindWin( "Subset of Stores" ) << Size Window( 420, 420 ) );
+Try( FindWin( "Subset of Stores" ) << Size Window( 760, 330 ) );
 Wait( 1 );
 s4 = SaveShot( FindWin( "Subset of Stores" ), "%(out)s_m2_output.png" );
 lg ||= "m2 " || Char( s3 ) || " " || Char( s4 ) || " " || Char( v2 ) || "\\!n";
@@ -158,6 +158,13 @@ def main():
         im = Image.open(dp)
         if im.width > 600:
             im.crop((0, 0, 490, im.height)).save(dp)
+        # Tables end at row 10 (y ~230); JMP keeps a minimum window height for its side
+        # panels, so cut below row 10 to keep the wide, short shape of the other tools.
+        for f in ("_m1_table.png", "_m2_output.png"):
+            tp = os.path.join(SHOTS, SLUG + f)
+            ti = Image.open(tp)
+            if ti.height > 300:
+                ti.crop((0, 0, ti.width, 252)).save(tp)
     except Exception as e:
         print("could not crop the Subset dialog:", e)
     json.dump(log, open(LOG, "w"), indent=1)

@@ -84,6 +84,24 @@ def random_integer(page, rows, col):
     put(page, "#maximum-value", HI)
 
 
+def sheet_shot(page):
+    """The worksheet the way the Excel picture shows a sheet (author, 2026-10-29): the
+    "Worksheet 1" tab, column heads C1 to C11 and rows 1 to 10, about 1134 x 417 -- wide
+    and short, so every tool's picture has a similar shape. minitab_desc_capture's
+    worksheet_shot crops to the USED cells only, which left a narrow strip of one column."""
+    from PIL import Image
+    page.keyboard.press("Control+Home")
+    page.mouse.move(4, 4)
+    page.wait_for_timeout(500)
+    box = page.locator("table.mtb-data-pane-table").first.bounding_box()
+    vp = page.viewport_size or {"width": 1568, "height": 860}
+    top = max(0, box["y"] - 44)                     # include the Worksheet 1 tab
+    clip = {"x": box["x"], "y": top, "width": min(680, vp["width"] - box["x"]),   # C1-C6: text stays readable at 500px
+            "height": min(404, vp["height"] - top)}   # ends at row 10
+    raw = page.screenshot(clip=clip)
+    return Image.open(io.BytesIO(raw)).convert("RGB")
+
+
 def method1(page):
     MC.open_analytics(page)
     try:
@@ -106,7 +124,7 @@ def method1(page):
         flat = [i for c in cols for i in c]
         if len(cols[0]) != N or not all(LO <= x <= HI for x in flat):
             raise RuntimeError("Method 1 worksheet holds %s" % cols)
-        o = MD.worksheet_shot(page)
+        o = sheet_shot(page)
         return d, o, cols
     finally:
         MC.close_project(page)
@@ -140,7 +158,7 @@ def method2(page):
         ids = ints(MD.read_column(page, 1)[0])
         if len(ids) != N or len(set(ids)) != N or not all(LO <= x <= HI for x in ids):
             raise RuntimeError("C2 should hold 10 different IDs and holds %s" % ids)
-        o = MD.worksheet_shot(page)
+        o = sheet_shot(page)
         return d, o, ids
     finally:
         MC.close_project(page)

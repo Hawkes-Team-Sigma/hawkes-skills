@@ -91,7 +91,14 @@ def grid_crop(desk, path):
     h = S.find_data_hwnd(desk)
     S.ensure_data_view(h)
     S.set_foreground(h)
-    time.sleep(0.6)
+    # Park the mouse in the screen's far corner, or a toolbar tooltip lands in the picture.
+    try:
+        import ctypes
+        u = ctypes.windll.user32
+        u.SetCursorPos(u.GetSystemMetrics(0) - 2, u.GetSystemMetrics(1) - 2)
+    except Exception:
+        pass
+    time.sleep(0.9)
     full = S.capture_printwindow(h)
     base = S.output_crop(full)
     box = full.getbbox()
@@ -105,8 +112,10 @@ def grid_crop(desk, path):
     if top is None:
         img = base
     else:
-        # +32: drop the cell-editor strip and toolbar corner above the column heads.
-        img = full.crop((0, top + 32, S.OUTPUT_BOX[2], top + (S.OUTPUT_BOX[3] - S.OUTPUT_BOX[1]) + 48))
+        # Like the Excel picture (author, 2026-10-29): the Data Editor's menus and toolbar
+        # above the grid, several columns wide, ending at row 10.
+        full.save(path[:-4] + "_full.png")
+        img = full.crop((0, 31, min(full.width, 720), top + (S.OUTPUT_BOX[3] - S.OUTPUT_BOX[1]) + 48))   # 31: no title bar
     img.save(path)
     return img
 

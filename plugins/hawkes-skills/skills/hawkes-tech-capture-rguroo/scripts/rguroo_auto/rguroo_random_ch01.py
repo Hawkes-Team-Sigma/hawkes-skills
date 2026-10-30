@@ -184,8 +184,13 @@ def run(page, name, replace):
         raise RuntimeError("%s: Without gave a repeat: %s" % (name, vals))
     r = g["rect"]
     page.mouse.move(4, 4)
+    # Like the Excel picture (author, 2026-10-29): the report toolbar (Sample, Statistic,
+    # Preview, Save As) above the grid, wide and short, ending at row 10. The first crop
+    # was the one column alone, 120 px wide, which read as a sliver.
+    top = max(0, r["y"] - 40)
     page.screenshot(path=str(OUT / ("%s_%s_output.png" % (SLUG, name))),
-                    clip={"x": r["x"], "y": r["y"], "width": min(r["w"], 120), "height": min(r["h"], 246)})
+                    clip={"x": r["x"], "y": top, "width": min(r["w"], 760),
+                          "height": (r["y"] - top) + 246})
     return vals, seed
 
 

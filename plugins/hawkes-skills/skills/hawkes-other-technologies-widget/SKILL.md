@@ -1984,3 +1984,20 @@ delivery; 1.3.3 went from up to 1695px to 561-821px.
   `width:96vw;height:92vh;object-fit:contain` and the in-frame fallback `width:94%;height:86%`.
 - **Text is the other half of the height.** With method headings, drop the panel's opening
   line (it repeats them), merge short steps, and cut explanation clauses the picture shows.
+
+## Frame a result picture like the Excel one (author, 2026-10-29, Example 1.3.3)
+
+The Excel picture is the model: the program's own ribbon or toolbar on top, several columns of
+the sheet (most of them empty), and rows down to the last one the example needs. Every
+worksheet-style result picture should look like that and have a similar WIDE, SHORT shape, so
+the pictures in one card are about the same length.
+
+- **Do not crop to the data alone.** The first 1.3.3 crops were Rguroo's one column (120 px wide)
+  and Minitab's used cells; both read as slivers. Neither is a picture of the program.
+- Landed frames: Minitab `Worksheet 1` tab + C1-C6 (680x404); SPSS menus + toolbar, no title bar
+  (720x351); JMP table window widened, cut below the last row (746x252); Rguroo report toolbar +
+  grid (760x286). Excel is 1150x509 at 1.67 px per point.
+- **Width decides how small the text gets.** A 1134 px Minitab sheet shrunk to 500 px made its
+  numbers too small to read; C1-C6 keeps them readable. Show a few empty columns, not eleven.
+- **Park the mouse before shooting a desktop app**, or a toolbar tooltip lands in the picture
+  (SPSS showed "Redo a user action").
