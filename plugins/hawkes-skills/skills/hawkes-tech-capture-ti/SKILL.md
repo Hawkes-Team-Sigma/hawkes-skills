@@ -142,6 +142,7 @@ ex_8_3_4_s1,"[ClrAllLists]{4.85,4.28,...}[sto][L1][enter][edit][L1head]",bottom:
    tolerated; still, frames failed on misreads in every chapter. A failed frame that matches
    the OT **digit for digit by eye** is promoted: `_failed/<slug>.png` → `ch<NN>/<slug>_ti.png`,
    plus a line in `_capture.log`. Never promote without comparing.
+8. **A run can skip the RAM reset** (already CLASSIC): lists and the random seed carry over. Start every random or list-editor row with `[ClrAllLists][clear]`, and run screens that must show the same draw as one `fresh=no` sequence (1.3.3, 2026-10-29). Random lists are checked with `has:` and by eye.
 
 ## After the run
 
