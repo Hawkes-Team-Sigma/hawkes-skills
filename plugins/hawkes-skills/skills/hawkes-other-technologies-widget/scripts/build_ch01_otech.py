@@ -115,8 +115,8 @@ def hawkes(e):
             "In the Hawkes Statistics Calculator, choose <b>Data Tools &rsaquo; Random Samples</b>.",
             "Enter <b>Smallest value</b> = %s, <b>Largest value</b> = %s and "
             "<b>Sample size</b> = %s." % (kbd(str(e["lo"])), kbd(str(e["hi"])), kbd(str(e["n"]))),
-            "Leave <b>Sampling</b> at <b>Without replacement</b> and <b>Order</b> at "
-            "<b>In the order drawn</b>.",
+            "Leave <b>Values</b> at <b>Whole numbers</b>, <b>Sampling</b> at <b>Without "
+            "replacement</b> and <b>Order</b> at <b>In the order drawn</b>.",
             "Click %s and read the %d IDs under <b>Random Sample</b>. Click %s again for a "
             "new sample." % (kbd("Generate"), e["n"], kbd("Generate")),
         ],
@@ -178,16 +178,14 @@ def minitab(e):
         "Enter <b>Number of rows of data to generate</b> = %s, <b>Store in column(s)</b> = %s, "
         "<b>Minimum value</b> = %s and <b>Maximum value</b> = %s, then click %s."
         % (kbd(str(e["n"])), kbd("C1"), kbd(str(e["lo"])), kbd(str(e["hi"])), kbd("OK")),
-        "An ID can repeat. If one appears twice, ignore the repeat and generate another number: "
-        "run <b>Random Data</b> again with <b>Number of rows of data to generate</b> = %s, "
-        "stored in the next empty column (%s, then %s), until you have %d different IDs."
+        "If an ID repeats, ignore it and run <b>Random Data</b> again for %s row in the next "
+        "empty column (%s, then %s) until you have %d different IDs."
         % (kbd("1"), kbd("C2"), kbd("C3"), e["n"]),
     ]
     m2 = [
         "Choose <b>Calc &rsaquo; Make Patterned Data &rsaquo; Simple Set of Numbers</b>. Enter "
         "<b>Store patterned data in</b> = %s, <b>From first value</b> = %s, <b>To last value</b> = %s "
-        "and <b>In steps of</b> = %s, leave both <b>Number of times</b> boxes at 1, and click %s. "
-        "C1 now lists the store IDs."
+        "and <b>In steps of</b> = %s, and click %s."
         % (kbd("C1"), kbd(str(e["lo"])), kbd(str(e["hi"])), kbd("1"), kbd("OK")),
         "Choose <b>Calc &rsaquo; Sample From Columns</b>. Enter "
         "<b>Number of rows to sample</b> = %s, <b>From columns</b> = %s and "
@@ -224,20 +222,16 @@ def rguroo(e):
         "Choose <b>Data &rsaquo; Data Import &rsaquo; Create New Dataset</b>. Enter "
         "<b>No. of Rows</b> = %s and <b>No. of Columns</b> = %s, and click %s."
         % (kbd(str(e["hi"])), kbd("1"), kbd("Create Dataset")),
-        "Open the store IDs above and click %s. Click the first cell under <b>Var1</b> and "
-        "press %s; the column fills with 1 to %d." % (kbd("Copy %d IDs" % e["hi"]), kbd("Ctrl+V"),
-                                                     e["hi"]),
-        "In the box beside <b>Save As...</b>, type %s and click <b>Save As...</b>."
-        % kbd("StoreIDs"),
+        "Copy the store IDs above, click the first cell under <b>Var1</b>, press %s, then "
+        "type %s beside <b>Save As...</b> and click it." % (kbd("Ctrl+V"), kbd("StoreIDs")),
         "Choose <b>Probability-Simulation &rsaquo; Probability &rsaquo; Random Selection</b>. "
         "Select <b>Dataset</b> = %s and enter <b>Sample Size</b> = %s."
         % (kbd("StoreIDs"), kbd(str(e["n"]))),
     ]
     m1 = ["Select <b>Replace</b> = <b>With</b> and click <b>Preview</b>. Var1 lists %d IDs."
           % e["n"],
-          "An ID can repeat. If one appears twice, ignore the repeat and generate another "
-          "number: set <b>Sample Size</b> = %s, change the <b>Seed</b>, and click <b>Preview</b>, "
-          "until you have %d different IDs." % (kbd("1"), e["n"])]
+          "If an ID repeats, ignore it: set <b>Sample Size</b> = %s, change the <b>Seed</b> and "
+          "click <b>Preview</b> until you have %d different IDs." % (kbd("1"), e["n"])]
     m2 = ["Select <b>Replace</b> = <b>Without</b> and click <b>Preview</b>. Var1 lists %d "
           "different IDs." % e["n"]]
     return dict(
@@ -256,31 +250,23 @@ def spss(e):
     RV.UNIFORM; Method 2 is Select Cases, which IBM documents as without replacement.
     Both work on the pasted ID column (a paste of 1..325 fills VAR00001, verified)."""
     setup = [
-        "Open the store IDs above and click %s. In the Data Editor's <b>Data View</b>, click "
-        "the first cell and press %s; the first column fills with 1 to %d."
-        % (kbd("Copy %d IDs" % e["hi"]), kbd("Ctrl+V"), e["hi"]),
-        "Click <b>Variable View</b>, type %s over the name <b>VAR00001</b>, then click "
-        "<b>Data View</b>." % kbd("StoreID"),
+        "Copy the store IDs above, click the first cell in <b>Data View</b> and press %s. In "
+        "<b>Variable View</b>, rename <b>VAR00001</b> to %s." % (kbd("Ctrl+V"), kbd("StoreID")),
     ]
     m1 = [
         "Choose <b>Transform &rsaquo; Compute Variable</b>. Enter <b>Target Variable</b> = %s "
-        "and <b>Numeric Expression</b> = %s, then click %s."
-        % (kbd("Pick"), kbd("TRUNC(RV.UNIFORM(%d,%d))" % (e["lo"], e["hi"] + 1)), kbd("OK")),
-        "RV.UNIFORM picks a decimal from %d up to %d, and TRUNC drops the decimals, so every "
-        "row of <b>Pick</b> holds a whole number from %d to %d. Read the first %d rows."
-        % (e["lo"], e["hi"] + 1, e["lo"], e["hi"], e["n"]),
-        "An ID can repeat. If one appears twice, ignore the repeat and read the next row, "
-        "until you have %d different IDs." % e["n"],
+        "and <b>Numeric Expression</b> = %s, then click %s. Read the first %d rows of <b>Pick</b>."
+        % (kbd("Pick"), kbd("TRUNC(RV.UNIFORM(%d,%d))" % (e["lo"], e["hi"] + 1)), kbd("OK"), e["n"]),
+        "If an ID repeats, ignore it and read the next row until you have %d different IDs."
+        % e["n"],
     ]
     m2 = [
-        "Choose <b>Data &rsaquo; Select Cases</b>, select <b>Random sample of cases</b>, and "
-        "click <b>Sample...</b>.",
-        "Select <b>Exactly</b>, enter %s cases from the first %s cases, and click %s."
+        "Choose <b>Data &rsaquo; Select Cases</b>, select <b>Random sample of cases</b>, click "
+        "<b>Sample...</b>, select <b>Exactly</b> %s cases from the first %s cases, and click %s."
         % (kbd(str(e["n"])), kbd(str(e["hi"])), kbd("Continue")),
         "Under <b>Output</b>, select <b>Copy selected cases to a new dataset</b>, enter "
         "<b>Dataset name</b> = %s, and click %s." % (kbd("StoreSample"), kbd("OK")),
-        "The new dataset lists %d different IDs, smallest to largest, because Select Cases "
-        "keeps the order of the rows." % e["n"],
+        "StoreSample lists %d different IDs, smallest to largest." % e["n"],
     ]
     return dict(
         lead="Both methods work on a column of the store IDs, so paste the IDs first.",
@@ -302,20 +288,16 @@ def jmp(e):
         "Name</b> = %s, choose <b>Column Properties &rsaquo; Formula</b>, enter %s in the "
         "formula editor, and click %s twice."
         % (kbd("Store ID"), kbd("Random Integer(%d, %d)" % (e["lo"], e["hi"])), kbd("OK")),
-        "An ID can repeat. If one appears twice, ignore the repeat and generate another number: "
-        "choose <b>Rows &rsaquo; Add Rows</b> and add %s row. The IDs already drawn stay, and "
-        "the new row gets a new one. Repeat until you have %d different IDs."
-        % (kbd("1"), e["n"]),
+        "If an ID repeats, ignore it: <b>Rows &rsaquo; Add Rows</b> %s adds one new ID and keeps "
+        "the others. Repeat until you have %d different IDs." % (kbd("1"), e["n"]),
     ]
     m2 = [
-        "Choose <b>File &rsaquo; New &rsaquo; Data Table</b>. Open the store IDs above, click "
-        "%s, click the first cell of <b>Column 1</b>, and press %s; the column fills with "
-        "1 to %d." % (kbd("Copy %d IDs" % e["hi"]), kbd("Ctrl+V"), e["hi"]),
+        "In a new data table, copy the store IDs above, click the first cell of <b>Column 1</b> "
+        "and press %s." % kbd("Ctrl+V"),
         "Choose <b>Tables &rsaquo; Subset</b>. Under <b>Rows</b>, select <b>Random - sample "
         "size</b>, enter %s, and click %s." % (kbd(str(e["n"])), kbd("OK")),
-        "The new table <b>Subset of</b> your table lists %d different IDs, smallest to "
-        "largest. The <b>Preview</b> in the Subset window is a separate draw, so read the "
-        "new table." % e["n"],
+        "Read the %d different IDs in the new <b>Subset</b> table (the window's Preview is a "
+        "separate draw)." % e["n"],
     ]
     return dict(
         lead="Method 1 samples with replacement, so an ID can repeat. Method 2 samples "
@@ -495,9 +477,9 @@ def alt_for(k):
     if k == "hk":
         ids = _ids_from_log("hawkes_stattool_ch01_log.json")
         if ids:
-            return ("Hawkes Statistics Calculator, Data Tools Random Samples: Smallest value 1, "
+            return ("Hawkes Statistics Calculator, Data Tools Random Samples: Values Whole numbers, Smallest value 1, "
                     "Largest value 325, Sample size 10, Without replacement, In the order drawn. "
-                    "The Random Sample section lists %s." % _list(ids))
+                    "The Random Sample section lists the Sample column: %s." % _list(ids))
     return None
 
 
@@ -608,7 +590,8 @@ def build(e):
                     '\n          </div>%s'
                     '\n        </div></div>\n    </div>'
                     % (k, hidden, color, lbl, hkavail(k),
-                       (('\n          <p class="lead">%s</p>' % c["lead"]) if c.get("lead") else "")
+                       (('\n          <p class="lead">%s</p>' % c["lead"])
+                        if c.get("lead") and not c.get("blocks") else "")
                        + (c.get("pre") or ""),
                        body_steps, c["result"], shot_html(k, lbl, slug)))
     panels = "".join(pans)
@@ -644,7 +627,32 @@ clip:rect(0 0 0 0)">%s</h4>
 </script>
 </body>
 </html>
-""" % (title, B4.CSS, sr, chips, panels, B4.SCRIPT)
+""" % (title, B4.CSS + FIT_CSS, sr, chips, panels, enlarge_fill(B4.SCRIPT))
+
+
+# PICTURES ARE NEVER STRETCHED (author, 2026-10-29). The shared rule sets every picture to
+# width:100% up to 500px, so a narrow capture was scaled UP: Rguroo's 120x246 list came out
+# 500x1023, blurry, and the panel ran to 1695px. Here a picture shows at its own size or
+# smaller, never larger, and a tall one is capped so the widget stays near 700-800px; the
+# click-to-enlarge view still shows it full size.
+FIT_CSS = ("\n#hw-otech .shot img{width:auto;max-width:min(100%,500px);max-height:220px;"
+           "object-fit:contain}"
+           "\n#hw-otech .shot video{width:auto!important;max-width:100%!important;"
+           "max-height:220px}\n")
+
+
+def enlarge_fill(script):
+    """The click-to-enlarge view FILLS the window (author, 2026-10-29). The shared script
+    shows the picture at its own size, so a narrow list opened as a small image in a big
+    empty window, the opposite of what enlarging is for. Here the picture is scaled to fit
+    the window, keeping its shape, in both the new tab and the in-frame fallback."""
+    a = "img{max-width:100%;max-height:100vh}"
+    b = "img{width:96vw;height:92vh;object-fit:contain}"
+    c = 'oi.style.cssText="max-width:94%;max-height:86%;'
+    d = 'oi.style.cssText="width:94%;height:86%;object-fit:contain;'
+    if a not in script or c not in script:
+        raise RuntimeError("enlarge_fill: the widget script no longer has the expected styles")
+    return script.replace(a, b).replace(c, d)
 
 
 def main():

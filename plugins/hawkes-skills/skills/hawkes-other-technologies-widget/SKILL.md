@@ -1967,3 +1967,20 @@ the author for this example:
 - **Editing a .bat from a shell heredoc:** a backslash before `r` became a carriage return
   and broke a path. Edit batch files with a script that writes `chr(92)`, keep CRLF endings,
   and check for stray CR bytes afterwards.
+
+## Panel height and picture size (author, 2026-10-29, Example 1.3.3)
+
+**Target: each tool panel about 700-800px tall at 740px wide**, so a learn screen does not
+need long scrolling. Measure every panel (and every Method / Dialog / Output view) before
+delivery; 1.3.3 went from up to 1695px to 561-821px.
+
+- **Never stretch a picture.** The shared rule (`#hw-otech .shot img{width:100%;max-width:500px}`)
+  scales a NARROW capture UP: Rguroo's 120x246 list came out 500x1023, blurry and huge. In
+  `build_ch01_otech.py` (FIT_CSS) a picture shows at its own size or smaller
+  (`width:auto;max-width:min(100%,500px)`) and is capped at `max-height:220px`; videos too.
+  Older chapters still carry the shared rule.
+- **Click-to-enlarge must FILL the window.** The shared script opened a picture at its own
+  size, so a small list sat in a big empty window. `enlarge_fill()` makes the new-tab view
+  `width:96vw;height:92vh;object-fit:contain` and the in-frame fallback `width:94%;height:86%`.
+- **Text is the other half of the height.** With method headings, drop the panel's opening
+  line (it repeats them), merge short steps, and cut explanation clauses the picture shows.

@@ -49,14 +49,15 @@ def main():
             page = ctx.new_page()
             page.goto(url)
             page.wait_for_selector("#rs-go")
+            page.select_option("#rs-kind", "whole")
             page.fill("#rs-min", str(e["lo"]))
             page.fill("#rs-max", str(e["hi"]))
             page.fill("#rs-n", str(e["n"]))
             page.select_option("#rs-rep", "no")
             page.select_option("#rs-order", "drawn")
             page.click("#rs-go")
-            page.wait_for_selector("#rs-list li")
-            ids = [int(t.strip().replace(",", "")) for t in page.locator("#rs-list li").all_inner_texts()]
+            page.wait_for_selector("#rs-body td")
+            ids = [int(t.strip().replace(",", "")) for t in page.locator("#rs-body td").all_inner_texts()]
             ok = (len(ids) == e["n"] and len(set(ids)) == e["n"]
                   and all(e["lo"] <= x <= e["hi"] for x in ids))
             path = os.path.join(OUT_DIR, e["slug"] + ".png")
