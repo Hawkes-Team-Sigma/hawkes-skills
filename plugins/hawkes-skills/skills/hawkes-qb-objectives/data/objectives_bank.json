@@ -2829,7 +2829,7 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate a Poisson probability for a given value of the random variable",
+   "objective": "Calculate a Poisson probability for a given value or range of values of the random variable",
    "objectiveId": "DP-50-A-02",
    "unit": "DP",
    "topic": "Discrete Probability Distributions",
