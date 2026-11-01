@@ -3115,7 +3115,7 @@
    "source": "seed"
   },
   {
-   "objective": "Compare two binomial distributions and determine how the success probability affects the distribution",
+   "objective": "Compare two binomial distributions and determine how the probability of success affects the distribution",
    "objectiveId": "DP-40-R-07",
    "unit": "DP",
    "topic": "Discrete Probability Distributions",
