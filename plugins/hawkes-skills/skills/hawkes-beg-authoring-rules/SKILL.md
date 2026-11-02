@@ -3475,6 +3475,25 @@ in the SETTLED closer block (colon, settled 2026-10-14).
   only one option has eight outcomes), and a Solution that SHOWS a figure does
   not narrate how to build it: say what it shows and use it (CQ6, CQ7, RD1).
   Not enforced: it needs a reader.
+- **A stated rule uses the book's own words (Elite, 4.6.TB6/TB13, 2026-11-02).**
+  Wherever a Hint, Solution or error explanation states a rule, formula or
+  definition, copy the book's wording and notation; never paraphrase it or swap
+  in another version. Section 4.4 (BEG3; same in BEG4): "When order is not
+  important, the following formula is used to calculate the number of
+  combinations." with nCr = n!/(r!(n - r)!), and "r objects are selected from a
+  group of n distinct objects". The Fundamental Counting Principle: "For a
+  multistage experiment with n stages where the first stage has k1 outcomes,
+  the second stage has k2 outcomes, the third stage has k3 outcomes, and so
+  forth, the total number of possible outcomes for the sequence of stages that
+  make up the multistage experiment is k1 . k2 . k3 . ... . kn." (the m-and-n
+  "two events" version is not the book's). Then Apply names each value in the
+  rule's notation and Calculate shows every count found (one substitution line
+  per case, e.g. 36C16, 36C17, 36C18), never a jump to the total. When the book
+  text is not to hand, ask the author for the page.
+- **Every free-response part has a general error explanation with a list**
+  (Elite, 2026-11-02): "You may have made a mistake in one of the following:"
+  then the numbered likely mistakes for that part, a "Remember that ..." line
+  with the rule, and the closer. A header-plus-closer explanation is not enough.
 - **Outcome sequences are read letter by letter.** Screen-reader text for an
   outcome such as HHT reads "H H T", matching the SVG, never "heads, heads,
   tails": spelled-out words run three tosses together and the listener cannot
