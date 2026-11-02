@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 56 |
-| validator checks total | 91 ERROR / 138 WARN |
+| validator checks total | 92 ERROR / 138 WARN |
 | reviewer checklist items | 122 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -246,7 +246,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 9/6 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 10/6 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 7/14 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |

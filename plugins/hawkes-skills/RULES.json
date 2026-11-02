@@ -896,7 +896,7 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 9,
+  "error_checks": 10,
   "warn_checks": 6,
   "note_checks": 0,
   "reviewer_items": [

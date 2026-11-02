@@ -201,6 +201,15 @@ review and Sigma review. The page migrates a stored `"SME review"` record to
 | SME approved, repo not refreshed | **Approved (needs sync)** | user (manual) |
 | Reviewed and finished | **Done** | **user (manual)** — never automatic for a CQ/RD |
 
+**Math sign-off gate (author, 2026-11-01).** A question with a computed
+(free-response) answer cannot be set to **Approved (needs sync)** until its math
+is signed off (`hawkes-qb-rebuild`, "The math sign-off"); the option is disabled
+on the page and reads "needs math sign-off" or "math sign-off out of date". After
+a sync, check the row still shows **math ✓**. **math: redo** right after a sync
+means the keys or data read back from QB differ from the checked file: compare
+the two and report the difference to Hala. Do not record a new sign-off to clear
+it, and do not mark the question Done.
+
 **Done is not automatic. Say so when you finish a sync.** The old rule
 ("a file with `_editUrl` shows Done") is dead; two things now override it.
 
