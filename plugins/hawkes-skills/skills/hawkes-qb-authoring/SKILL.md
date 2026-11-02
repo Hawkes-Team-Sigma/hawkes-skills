@@ -719,7 +719,10 @@ different version:
   tosses, a lettered set of objects) are marked "no real-world scale". The basis
   list goes into the proposal or the report with the rows, so the reviewer reads
   both together. Real-data questions already cite their data; their basis is that
-  citation.
+  citation. Scope (author, 2026-11-01): this is for NEW versions only, those of a
+  question being built now or a version added or replaced later. Questions already
+  built are never changed to meet it: their versions stay as they are, and a fix
+  to an existing question does not reopen its numbers.
 
 ## Graph architecture
 
