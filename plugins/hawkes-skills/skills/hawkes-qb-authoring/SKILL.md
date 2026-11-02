@@ -713,7 +713,18 @@ different version:
   answers, the condition and collision checks). The rows are chosen, not drawn at
   random, so they must be readable in one place, and rerunning the script must
   reproduce the JSON exactly. A fix made in the JSON is made in the script too,
-  or the next rerun undoes it.
+  or the next rerun undoes it: after ANY change to a question file (a fix, an
+  Elite note, a sync from QB), run QB-source
+  `tools/build_scripts/refresh_build_script.py <script> <question json> --write`
+  on its script (2026-11-02). It regenerates a snapshot script, merges the new
+  text into a computed script's QUESTION literal, refreshes its input rows and
+  reruns the formulas; "finding" means a formula gives a different value from
+  the question (fix the question or the formula, never hide it), and a change
+  the formulas cannot express (e.g. a spoken twin on computed choice cells) is
+  added to the script by hand. When the computer is linked, `--check
+  "<QB build scripts folder>" <QB-source> [--write]` checks every script at
+  once; the 89 first-build scripts (`first_build_scripts.txt`) are never
+  auto-refreshed.
 - **Every version's numbers carry their basis** (author, 2026-11-01). Rows that
   Claude writes (every version of a TB, CQ or DIS question beyond the book's own
   exercise) are chosen from general knowledge, so realism must be backed, not
