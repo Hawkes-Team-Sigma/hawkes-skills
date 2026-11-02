@@ -695,10 +695,19 @@ different version:
   NCES, CDC, etc.) and validate the exact figures before building.
 - **Deliver the paired iteration XLSX** alongside the JSON so the values are
   reviewable — an iterated question ships as both files, not JSON alone.
-- **Save the build script beside the question** (author, 2026-11-01). Every new
-  or rebuilt question keeps the script that made it, in the same folder, named
-  `_build_<code>.py` (e.g. `_build_7_3_TB9.py` beside `BEG_4e_7_3_TB9.json`), and
-  commits it with the JSON. The STARTING ROWS sit at the top in one list (the
+- **Save the build script on the author's computer, never in the repo** (author,
+  2026-11-01; overrules "beside the question, committed with the JSON": QB-source
+  is deployed with the website and its storage is limited). Every new or rebuilt
+  question keeps the script that made it, named `_build_<code>.py` (e.g.
+  `_build_7_3_TB9.py` for `BEG_4e_7_3_TB9.json`), in the author's **QB build
+  scripts** folder (Documents), under the book and the same subfolders the
+  question has in the repo (`QB build scripts/BEG4/Chapter 7/`,
+  `QB build scripts/BEG3/Chapter 9/Section 9.2/`). QB-source's `.gitignore`
+  refuses `_build_*.py`; never force-add one. When the session is linked to the
+  computer, Claude writes the script there through the bridge; otherwise it sends
+  the file for the author to save there. Once a question is approved, the author
+  moves its script to SharePoint as a template. Helper modules a script imports go
+  in the same local folder. The STARTING ROWS sit at the top in one list (the
   scenario words and the input numbers of every version, each real-data row with
   its source); everything below computes from them (derived values, keys, wrong
   answers, the condition and collision checks). The rows are chosen, not drawn at

@@ -162,9 +162,10 @@ upload file (`hawkes-qb-bulk-upload`).
    - **Structure.** A multi-skill question is split into one skill per step.
    - **Settings.** Objective and difficulty from the audit, with the objective
      checked against what the question asks; any mismatch is flagged, not fixed.
-   - **Method card** for every computed part whose numbers or method the
-     rebuild touches (see "The sign-off", moment 1). The "ok" on the proposal
-     approves the method only when the person says the method was checked.
+   - **Method card** for EVERY computed part (see "The sign-off", moment 1), even
+     when the rebuild keeps the deployed numbers: the deployed method itself may be
+     wrong. The "ok" on the proposal approves the method only when the person says
+     the method was checked.
 3. **Apply after "ok"**, then:
    - Run the validator from `hawkes-beg-authoring-rules`
      (`scripts/validate_format_b.py <file>`). The target is **0 errors**. The known
@@ -174,9 +175,9 @@ upload file (`hawkes-qb-bulk-upload`).
      warning is fixed or explained to Hala.
    - Regenerate the iteration table:
      `python3 tools/json_to_iteration.py "<writer json>" "<iterations xlsx>" --force`.
-   - Save or update the question's build script beside it (`_build_<code>.py`,
-     starting rows at the top; `hawkes-qb-authoring`, Iteration), so a rerun
-     reproduces the fixed file.
+   - Save or update the question's build script in the author's local QB build
+     scripts folder (`_build_<code>.py`, starting rows at the top; never committed;
+     `hawkes-qb-authoring`, Iteration), so a rerun reproduces the fixed file.
    - Log the change (below), rebuild the page, commit and push.
    - **Ask for the sign-off** (below): the TI-84 or hand check for computed parts
      (moment 2), concept for word-choice parts.
@@ -243,6 +244,19 @@ reading the question catches it.
   - a key or wording change after their last note reads "redo" (checked against the
     version at the note's date in the repo history), as for any check.
   Elite cannot run the tool and nothing on the page marks it; only Claude records it.
+
+**A rebuilt section ends with its TI-84 batch (author, 2026-11-01).** For a
+rebuild, moment 2 is the TI-84 route below by default, run once per section: when
+every question in the section is built and passes the automatic checks, Claude
+writes the section's plan (`tools/ti_signoff/plan_<book>_<section>.py`, e.g.
+`plan_beg3_9_2.py`), its review page and its "Math Sign-off TI-84 <book>
+<section> part K (double-click me).bat" files (at most 22 pictures each), and
+tells the author they are ready. The author confirms the methods on the review
+page (already OK'd on the method cards, so this is a last look), empties the
+Screen Capture window and runs each batch file. Claude imports the pictures,
+checks each one by eye against the key and records every part with
+`math_signoff.py add`. Questions rebuilt before this rule (BEG3 built before
+2026-11-01) get the same section batches as a catch-up round.
 
 **The TI-84 route for a whole chapter (author, 2026-11-01).** In place of a hand
 calculation per question, a chapter's computed parts can be signed off with the TI

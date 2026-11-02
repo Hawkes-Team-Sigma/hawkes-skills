@@ -90,9 +90,9 @@ Map the queue row into the build:
   only a shim that runs it; the old structural copy it replaced passed files the
   real validator fails (Chapter 8, 2026-10-30).
 - Save to the resolver's `TARGET FILE`. Deliver the paired iteration `.xlsx` for an
-  iterated question, and save its build script beside it (`_build_<code>.py`,
-  starting rows at the top with their `BASIS` sources; `hawkes-qb-authoring`,
-  Iteration).
+  iterated question, and save its build script in the author's local QB build
+  scripts folder, never in the repo (`_build_<code>.py`, starting rows at the top
+  with their `BASIS` sources; `hawkes-qb-authoring`, Iteration).
 - Nothing else to track: on the next publish the coverage tracker's TB scan flips the
   exercise(s) to **built**, and the Build Plan shows the task **In progress** (then
   the team sets SME/Sigma review → Approved → Done in the QB library; the plan reads
