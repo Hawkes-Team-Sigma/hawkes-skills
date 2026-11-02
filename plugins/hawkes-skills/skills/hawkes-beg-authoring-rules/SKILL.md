@@ -3350,6 +3350,18 @@ own rule overrules it (first bullet); the rest extend existing rules.
   complement is written A^c: Section 4.2 defines the complement of E as E^c
   (it also lists E' and E-bar). Example 4.4.3 writes "Not Spam" only because
   its events are named in words; with letter events, A^c is the book's form.
+- **How A^c is read aloud (author, 2026-11-02).** QB's preview honours the
+  MathML `intent="complement:postfix($a)"` and says "A complement"; the student
+  portal's reader (MathJax speech, ClearSpeak) ignores `intent` and says "A to
+  the c-th power". Where A^c is hand-written MathML in prose or in an iteration
+  cell (an answer choice from the table, a tutor line), give that math a spoken
+  twin: `<span aria-hidden="true"><math>...</math></span><span
+  class="sr-only">P of A complement given B</span>` (4.4.TB1 to TB4). In the
+  Expression Builder a twin is NOT allowed (it breaks the parse; see the
+  expressions rule), and no superscript form reads "complement" there, so keep
+  the book's A^c and answer Elite that it is a limit of the portal's reader, not
+  of the question; the fix belongs to the platform. Do not switch to A' or A-bar
+  to get a better reading.
 
 #### Findings from the 4.3.RD1 Elite review (2026-10-12)
 
