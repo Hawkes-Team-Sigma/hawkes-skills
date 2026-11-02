@@ -174,6 +174,9 @@ upload file (`hawkes-qb-bulk-upload`).
      warning is fixed or explained to Hala.
    - Regenerate the iteration table:
      `python3 tools/json_to_iteration.py "<writer json>" "<iterations xlsx>" --force`.
+   - Save or update the question's build script beside it (`_build_<code>.py`,
+     starting rows at the top; `hawkes-qb-authoring`, Iteration), so a rerun
+     reproduces the fixed file.
    - Log the change (below), rebuild the page, commit and push.
    - **Ask for the sign-off** (below): the TI-84 or hand check for computed parts
      (moment 2), concept for word-choice parts.

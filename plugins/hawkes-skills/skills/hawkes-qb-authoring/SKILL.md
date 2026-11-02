@@ -695,6 +695,16 @@ different version:
   NCES, CDC, etc.) and validate the exact figures before building.
 - **Deliver the paired iteration XLSX** alongside the JSON so the values are
   reviewable — an iterated question ships as both files, not JSON alone.
+- **Save the build script beside the question** (author, 2026-11-01). Every new
+  or rebuilt question keeps the script that made it, in the same folder, named
+  `_build_<code>.py` (e.g. `_build_7_3_TB9.py` beside `BEG_4e_7_3_TB9.json`), and
+  commits it with the JSON. The STARTING ROWS sit at the top in one list (the
+  scenario words and the input numbers of every version, each real-data row with
+  its source); everything below computes from them (derived values, keys, wrong
+  answers, the condition and collision checks). The rows are chosen, not drawn at
+  random, so they must be readable in one place, and rerunning the script must
+  reproduce the JSON exactly. A fix made in the JSON is made in the script too,
+  or the next rerun undoes it.
 
 ## Graph architecture
 
