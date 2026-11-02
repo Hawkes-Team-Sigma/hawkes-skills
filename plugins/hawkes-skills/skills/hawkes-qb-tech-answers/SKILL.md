@@ -516,6 +516,6 @@ to reverse it.
 - [ ] Dual-CA added (both `credit: 100`) iff the engine flagged
       `dual_correct_answer: true` and both routes are legitimate for the item.
 - [ ] Solution names the accepted values when there are two.
-- [ ] Math sign-off asked for (`hawkes-qb-rebuild`, "The math sign-off"): a person
+- [ ] Math sign-off asked for (`hawkes-qb-rebuild`, "The sign-off"): a person
       checks the method and works one iteration by hand. This skill's engine checks
       the arithmetic on every iteration; it cannot check the setup it was given.

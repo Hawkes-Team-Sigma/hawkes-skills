@@ -126,7 +126,7 @@ upload file (`hawkes-qb-bulk-upload`).
    | 10. Practice student: every correct route graded right, every misconception graded wrong, in every version | run after applying; say "to run" in the proposal |
    | 11. Same work in every version: the same number of data values and the same kind of numbers (negatives, decimals, a whole or decimal mean), so every student is graded on the same task | which versions differ; regroup them or change their numbers (practice student) |
    | Objective fits what every part asks | audit code, fits or flagged |
-   | 12. Math sign-off (any computed, free-response answer): method checked and one iteration worked by hand by a person | "to do: Hala" in the proposal; "signed off, iteration N" once recorded |
+   | 12. Sign-off by a person: math (computed parts: method checked, one iteration by hand) and concept (word-choice parts: every scenario read) | "to do: Hala (math), Elite (concept)" in the proposal; "signed off" once recorded |
 
    Then the proposed changes, using these checks:
    - **Keys.** Every version's key is correct.
@@ -172,57 +172,56 @@ upload file (`hawkes-qb-bulk-upload`).
    - Regenerate the iteration table:
      `python3 tools/json_to_iteration.py "<writer json>" "<iterations xlsx>" --force`.
    - Log the change (below), rebuild the page, commit and push.
-   - **Ask for the math sign-off** (below) when the question has a computed answer.
+   - **Ask for the sign-off** (below): math for computed parts, concept for word-choice parts.
 4. **Report** in two or three lines: what changed, validator result, what is next.
 
-## The math sign-off (author, 2026-11-01)
+## The sign-off (author, 2026-11-01)
 
-Every question with a computed (free-response) answer needs a math sign-off before
-it can be set to **Approved (needs sync)**. The library page blocks that status
-until it is recorded, and each row shows **math ✓**, **math: not signed** or
-**math: redo**. Why: the build script and the practice student both start from the
-method the builder chose, so a wrong setup (wrong tail, wrong formula, wrong
-degrees of freedom) passes both. Only a person working from the stem catches it.
+No question can be set to **Approved (needs sync)** until a person has signed off
+every kind of part it has. The library page blocks that status until then, and
+each row shows one badge per kind: **math** and **concept**, each ✓, "not signed"
+or "redo". Why: the build script and the practice student both start from what
+the builder chose, so a wrong setup or a wrong key passes both. Only a person
+reading the question catches it.
 
-**When.** Right after the build passes the validator and the practice student,
-before the question goes to Elite review. Elite only adds notes and never edits in
-QB, so the math changes only when a fix from their notes is rebuilt in the JSON.
-
-**What the person does** (usually Hala, since she runs the scripts):
-
-1. Checks the method against the stem and the book: formula, tail, degrees of
-   freedom, rounding rule.
-2. Works ONE iteration by hand from the stem, as a student sees it, with the
-   book's table or a calculator. The most extreme iteration, not the first.
-3. Sends the hand answers: the question, the iteration, one answer per
-   free-response part.
+| Part | Sign-off | Who, usually | What the person does |
+|---|---|---|---|
+| Free response, or multiple choice whose choices are numbers | **math** | Hala, right after the build passes the automatic checks, before Elite review | checks the method against the stem and the book (formula, tail, degrees of freedom, rounding rule); works ONE iteration by hand from the stem, the most extreme one; sends one answer per computed part |
+| Multiple choice whose choices are words (also words with numbers in them) | **concept** | Elite, in their review | reads EVERY scenario (versions repeating a scenario with new numbers count once); confirms the keyed answer is right in each and no wrong choice can fairly be defended; sends how many scenarios were read |
 
 **What Claude does.**
 
-- Asks for it in one short message naming the question and suggesting the most
-  extreme iteration. **Never shows the key or a worked answer for that iteration
-  first**, and never fills in a hand answer itself: a sign-off built on Claude's
-  own computation is not independent and does not count.
+- Asks for each sign-off in one short message naming the question (and, for math,
+  suggesting the most extreme iteration). **Never shows the key or a worked
+  answer for that iteration first**, and never supplies a hand answer or a
+  concept judgement itself: a sign-off built on Claude's own work is not
+  independent and does not count.
 - Records it in QB-source:
-  `python3 tools/math_signoff.py add "<question json>" --iter N --hand 1=<answer> --hand 2=<answer> --by <name> --method-ok`.
-  The tool compares each hand answer with every accepted key of that iteration,
-  rounded to the part's decimal places, and records who, when and the result.
-  `--method-ok` only when the person said the method was checked.
+  - math: `python3 tools/math_signoff.py add "<question json>" --iter N --hand 1=<answer> --hand 2=<answer> --by <name> --method-ok`
+    (`--method-ok` only when the person said the method was checked). Each hand
+    answer is compared with that iteration's key: a free-response part at its
+    decimal places, a multiple-choice part at the decimals the correct choice shows.
+  - concept: `python3 tools/math_signoff.py concept "<question json>" --scenarios-read N --by <name> --keys-ok`.
+    The tool counts the scenarios; it counts only when every one was read.
+  - `python3 tools/math_signoff.py check "<question json>"` shows what is needed.
 - On NO MATCH: says which part and stops. It is either a hand slip or a wrong
   setup; find which with the person before changing anything, and never adjust a
   key to match a hand answer without finding the cause.
 - Commits `math_signoff.json` with the question's other changes.
+- Elite cannot run the tool: when Elite's note says every scenario was read and
+  the keys are right, Claude records it with `--by Elite`. A review note that does
+  not say so is not a concept sign-off.
 
-**Redo.** The record holds a fingerprint of every key and data value in every
-iteration. Any later change to them (a fix from the review notes, or the version
-read back from QB) turns the row to **math: redo** and blocks approval again.
-Wording-only fixes do not change it. A redo after a fix means a new hand check of
-the edited question; a redo after a sync means the keys in QB differ from the
+**Redo.** Each record holds a fingerprint. Math covers every data value, key,
+formula and answer setting; concept covers all of that plus the wording of the
+stem, the parts and the choices. Any later change to what it covers (a fix from
+the review notes, or the version read back from QB) turns the badge to **redo**
+and blocks approval again. A wording-only fix redoes the concept sign-off, not
+the math one. A redo after a sync means the question in QB differs from the
 checked file (see `hawkes-qb-sync`).
 
-**Not covered.** Multiple-choice-only questions (no computed answer) need no
-sign-off. Questions already Done before 2026-11-01 keep their status and show the
-badge until someone signs them off.
+**Not covered.** Questions already Done before 2026-11-01 keep their status and
+show the badges until someone signs them off.
 
 ## The practice student (author, 2026-10-25)
 
