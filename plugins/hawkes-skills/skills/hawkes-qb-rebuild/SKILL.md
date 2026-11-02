@@ -228,7 +228,11 @@ batch: QB-source `tools/ti_signoff/plan_chNN.py` links each part to the book's
 method for that kind of problem (an Other Technologies TI screen already checked
 against the book's answer, or the book's formula), writes the TI line with the
 numbers of the most extreme version, and pre-checks it against the key. A review
-page shows, part by part, the question, the linked book method and the TI line;
+page shows, part by part, the question, the linked book method, the book
+FORMULA in math notation with this version's numbers substituted, and only then
+the TI keys, written with ², ×, − as the calculator shows them, never driver
+codes such as [sq] or ~ (author, 2026-11-01: the method is judged from the
+formula, not from calculator keystrokes);
 the person confirms each part is the same kind of problem as its book method
 (this is the method check). Only then does the person run the chapter's
 "Math Sign-off TI-84" batch files (`ti_signoff_chNN_part*.csv` beside the TI
