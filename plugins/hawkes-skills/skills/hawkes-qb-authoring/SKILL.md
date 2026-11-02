@@ -126,6 +126,16 @@ questions.
    iterated: how many iterations (aim for 50, see Iteration below), and what's the data source or value
    ranges/notes for the columns? (Fixed → empty `variables`, literal numbers.
    Iterated → values live in `variables[].set`; see Iteration below.)
+6. **Method check, before any iteration is built** (author, 2026-11-01). For
+   every computed part (a free-response number, or multiple choice whose choices
+   are numbers), show the author a method card and wait for an explicit OK
+   before writing the rows or the script that computes them: the book section or
+   example it follows, the book FORMULA in math notation with one version's
+   numbers substituted, and the tail or region, degrees of freedom, and the
+   rounding the stem asks for. No TI keystrokes or driver codes on the card; the
+   method is judged from the formula. A wrong method caught here costs one
+   message; caught after the build, it costs every version. The OK is recorded
+   later with the TI-84 or hand check (`hawkes-qb-rebuild`, "The sign-off").
 
 If the source material (a screenshot, pasted problem, or AC) already pins the
 scenario and the user just says "build it," still confirm steps + MC/FR if
@@ -679,6 +689,8 @@ different version:
   stop where the real options end. Every row still passes the model's
   conditions, the no-collision tolerance check and the other per-iteration
   checks, so more rows means more to check, not less.
+- **Build the rows only after the method check** (intake item 6): every row is
+  computed from the method the author approved, never from one Claude chose.
 - Pull iteration data from authoritative sources (OWID, Ember, World Bank, Pew,
   NCES, CDC, etc.) and validate the exact figures before building.
 - **Deliver the paired iteration XLSX** alongside the JSON so the values are

@@ -126,7 +126,7 @@ upload file (`hawkes-qb-bulk-upload`).
    | 10. Practice student: every correct route graded right, every misconception graded wrong, in every version | run after applying; say "to run" in the proposal |
    | 11. Same work in every version: the same number of data values and the same kind of numbers (negatives, decimals, a whole or decimal mean), so every student is graded on the same task | which versions differ; regroup them or change their numbers (practice student) |
    | Objective fits what every part asks | audit code, fits or flagged |
-   | 12. Sign-off by a person: math (computed parts: method checked, one iteration by hand) and concept (word-choice parts: every scenario read) | "to do: Hala (math), Elite (concept)" in the proposal; "signed off" once recorded |
+   | 12. Sign-off by a person: math (computed parts: method OK'd on the method card before the build, one iteration checked on the TI-84 or by hand after it) and concept (word-choice parts: every scenario read) | the method card goes in this proposal; "to do: Hala (TI-84 or hand), Elite (concept)"; "signed off" once recorded |
 
    Then the proposed changes, using these checks:
    - **Keys.** Every version's key is correct.
@@ -162,6 +162,9 @@ upload file (`hawkes-qb-bulk-upload`).
    - **Structure.** A multi-skill question is split into one skill per step.
    - **Settings.** Objective and difficulty from the audit, with the objective
      checked against what the question asks; any mismatch is flagged, not fixed.
+   - **Method card** for every computed part whose numbers or method the
+     rebuild touches (see "The sign-off", moment 1). The "ok" on the proposal
+     approves the method only when the person says the method was checked.
 3. **Apply after "ok"**, then:
    - Run the validator from `hawkes-beg-authoring-rules`
      (`scripts/validate_format_b.py <file>`). The target is **0 errors**. The known
@@ -172,7 +175,8 @@ upload file (`hawkes-qb-bulk-upload`).
    - Regenerate the iteration table:
      `python3 tools/json_to_iteration.py "<writer json>" "<iterations xlsx>" --force`.
    - Log the change (below), rebuild the page, commit and push.
-   - **Ask for the sign-off** (below): math for computed parts, concept for word-choice parts.
+   - **Ask for the sign-off** (below): the TI-84 or hand check for computed parts
+     (moment 2), concept for word-choice parts.
 4. **Report** in two or three lines: what changed, validator result, what is next.
 
 ## The sign-off (author, 2026-11-01)
@@ -186,8 +190,23 @@ reading the question catches it.
 
 | Part | Sign-off | Who, usually | What the person does |
 |---|---|---|---|
-| Free response, or multiple choice whose choices are numbers | **math** | Hala, right after the build passes the automatic checks, before Elite review | checks the method against the stem and the book (formula, tail, degrees of freedom, rounding rule); works ONE iteration by hand from the stem, the most extreme one; sends one answer per computed part |
+| Free response, or multiple choice whose choices are numbers | **math** | Hala, in two moments (below): the method BEFORE any iteration is built, the check of one iteration after the build passes the automatic checks, before Elite review | moment 1: OKs the method card (formula, tail, degrees of freedom, rounding rule); moment 2: runs ONE iteration, the most extreme one, on the TI-84 (batch, screen kept) or by hand; one answer per computed part |
 | Multiple choice whose choices are words (also words with numbers in them) | **concept** | Elite, in their review | reads EVERY scenario (versions repeating a scenario with new numbers count once); confirms the keyed answer is right in each and no wrong choice can fairly be defended; sends how many scenarios were read |
+
+**Two moments for math (author, 2026-11-01; overrules "right after the build").**
+
+1. **Method, before the build.** Before writing any iteration row or the script
+   that computes them, Claude shows a method card for each computed part: the
+   book section or example it follows, the book FORMULA in math notation with
+   one version's numbers substituted, the tail or region, degrees of freedom and
+   the rounding the stem asks for. No TI keystrokes or driver codes. Claude waits
+   for an explicit OK on the method; a change to the method after the OK needs a
+   new OK. A wrong method caught here costs one message, not a rebuild of every
+   version.
+2. **One iteration, after the build.** Once the build passes the automatic
+   checks, the most extreme iteration is checked on the TI-84 (the batch route
+   below, the screen kept as evidence) or by hand. It is recorded with
+   `--method-ok`, and the note gives the date of the method OK.
 
 **What Claude does.**
 
@@ -234,7 +253,8 @@ the TI keys, written with ², ×, − as the calculator shows them, never driver
 codes such as [sq] or ~ (author, 2026-11-01: the method is judged from the
 formula, not from calculator keystrokes);
 the person confirms each part is the same kind of problem as its book method
-(this is the method check). Only then does the person run the chapter's
+(this is the method check for questions built without a method card, that is,
+before 2026-11-01; a question whose method card was OK'd needs only the batch). Only then does the person run the chapter's
 "Math Sign-off TI-84" batch files (`ti_signoff_chNN_part*.csv` beside the TI
 driver; pictures go to `ti_shots/signoff/chNN`, never to the book folders). Each
 part is recorded with `math_signoff.py add`, the TI read-back as the answer,

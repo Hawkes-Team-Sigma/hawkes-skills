@@ -76,6 +76,10 @@ Map the queue row into the build:
   textbook text (directions field).
 - **Directions / Sample stem** = the real textbook wording — match it (the user's
   house rule is the stem tracks the book; see the 6.3.TB5 precedent).
+- **Method check first** (author, 2026-11-01): before any iteration is built,
+  show the method card for every computed part and wait for the author's OK
+  (`hawkes-qb-authoring`, intake item 6). After the build, ask for the TI-84 or
+  hand check (`hawkes-qb-rebuild`, "The sign-off").
 
 ## Step 2 — validate, save, done
 
