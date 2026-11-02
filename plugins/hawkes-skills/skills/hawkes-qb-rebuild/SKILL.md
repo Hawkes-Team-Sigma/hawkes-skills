@@ -114,7 +114,7 @@ upload file (`hawkes-qb-bulk-upload`).
 
    | Check | Result |
    |---|---|
-   | 1. Scenario and numbers realistic and modern | every version named that changes, or "all N fine" |
+   | 1. Scenario and numbers realistic and modern, each scenario's numbers backed by a looked-up source (the build script's `BASIS` list) | every version named that changes, or "all N fine, basis: N sources" |
    | 2. Every correct answer actually correct | checked in every version |
    | 3. Each wrong answer is a real misconception, with accurate feedback | |
    | 4. Every iteration checked, not a sample | how many checked |

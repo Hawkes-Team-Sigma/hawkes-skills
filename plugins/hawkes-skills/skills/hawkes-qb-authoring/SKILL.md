@@ -705,6 +705,21 @@ different version:
   random, so they must be readable in one place, and rerunning the script must
   reproduce the JSON exactly. A fix made in the JSON is made in the script too,
   or the next rerun undoes it.
+- **Every version's numbers carry their basis** (author, 2026-11-01). Rows that
+  Claude writes (every version of a TB, CQ or DIS question beyond the book's own
+  exercise) are chosen from general knowledge, so realism must be backed, not
+  assumed. Beside the starting rows, the build script keeps a `BASIS` list: for
+  each scenario, the quantities that make it realistic (a rate, a mean, a spread,
+  a sample size, a price) and a source that shows that range, with its URL and
+  what it says ("BTS 2024 on-time arrivals by carrier, 68% to 84%"). One source
+  may cover several rows. The source is looked up and read during the build (web
+  search or fetch); never cite from memory and never invent one. A value no
+  source supports is changed to one that a source does. Pure counting or
+  textbook-style values with no real-world scale (a die, a deck of cards, coin
+  tosses, a lettered set of objects) are marked "no real-world scale". The basis
+  list goes into the proposal or the report with the rows, so the reviewer reads
+  both together. Real-data questions already cite their data; their basis is that
+  citation.
 
 ## Graph architecture
 
