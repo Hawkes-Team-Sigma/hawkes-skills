@@ -208,9 +208,19 @@ reading the question catches it.
   setup; find which with the person before changing anything, and never adjust a
   key to match a hand answer without finding the cause.
 - Commits `math_signoff.json` with the question's other changes.
-- Elite cannot run the tool: when Elite's note says every scenario was read and
-  the keys are right, Claude records it with `--by Elite`. A review note that does
-  not say so is not a concept sign-off.
+- **Elite's review counts as a sign-off (author, 2026-11-01; overrules the earlier
+  "the note must say every scenario was read").** Elite's written process (email,
+  2026-11-01) solves 3 to 4 versions of every question independently and compares
+  the content with the textbook. So whenever Claude reads Elite's notes (the library's
+  shared notes), each question Elite reviewed is recorded for math and concept with
+  `math_signoff.py review "<json>" --by Elite --basis "..." --reviewed-file <the version
+  at their last note>`:
+  - a note that reports no math error counts as their check;
+  - a note that reports a math error (a wrong key, value or setup) does NOT count:
+    log it, fix it, and the fixed version needs a new check (Hala's TI-84 or hand check);
+  - a key or wording change after their last note reads "redo" (checked against the
+    version at the note's date in the repo history), as for any check.
+  Elite cannot run the tool and nothing on the page marks it; only Claude records it.
 
 **The TI-84 route for a whole chapter (author, 2026-11-01).** In place of a hand
 calculation per question, a chapter's computed parts can be signed off with the TI
