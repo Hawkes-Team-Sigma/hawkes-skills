@@ -1,20 +1,6 @@
 ---
 name: hawkes-thread-builder
-description: >
-  Build a complete Hawkes "threaded dataset" — one real dataset carried across several lessons
-  through the five stages of the 2026 GAISE College Report's process of working with data
-  (Understand Research Context → Data Gathering → Data Investigation → Data Analysis →
-  Communicating Results) to reach a decision, not skill-drill practice. Use this WHENEVER building, updating, planning, or reviewing a
-  BEG/stats thread (TH1…TH12), a "threaded project/investigation", a multi-lesson dataset spine,
-  the Student/Instructor Thread Guides, the per-thread dataset Excel, or appending TH rows to the
-  BEG4 TOC, the thread GAISE map, the general Threads Instructor Guide, or keeping the thread
-  trackers current. Triggers: "build a thread", "threaded dataset", "TH2"…"TH12", "Warming or
-  Weather", "Flight thread", "thread guide", "GAISE arc", "GAISE map", "remap a thread",
-  "carry one dataset across lessons", "thread blueprint", "dataset workbook for a thread",
-  "update TH2 to the new process", "general instructor guide". This is the THREAD layer that
-  ORCHESTRATES the per-question skills — it composes hawkes-qb-authoring (Format B JSON),
-  hawkes-qb-objectives, hawkes-qb-method-blocks, and hawkes-qb-tech-answers rather than replacing
-  them.
+description: "Build a complete Hawkes threaded dataset: one real dataset carried across several lessons through the five stages of the 2026 GAISE College Report's process of working with data (Understand Research Context, Data Gathering, Data Investigation, Data Analysis, Communicating Results) to reach a decision, not skill-drill practice. Use WHENEVER building, updating, planning or reviewing a BEG/stats thread (TH1 to TH12), a threaded project or investigation, the Student and Instructor Thread Guides, the per-thread dataset Excel, TH rows in the BEG4 TOC, the thread GAISE map, the general Threads Instructor Guide, or the thread trackers. Triggers: build a thread, threaded dataset, TH2, Flight thread, thread guide, GAISE arc, GAISE map, remap a thread, carry one dataset across lessons, thread blueprint, update a thread to the new process. It orchestrates hawkes-qb-authoring, hawkes-qb-objectives, hawkes-qb-method-blocks and hawkes-qb-tech-answers."
 ---
 
 # Hawkes Thread Builder

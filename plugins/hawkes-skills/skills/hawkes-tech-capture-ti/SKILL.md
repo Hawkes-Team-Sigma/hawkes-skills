@@ -1,14 +1,6 @@
 ---
 name: hawkes-tech-capture-ti
-description: >
-  Produce NEW TI-84 Plus CE screenshots for Hawkes stats lessons from TI-SmartView CE. Takes
-  a chapter's examples (book PDF for screen count/type, BEG4 Other Technologies files for the
-  numbers) and emits a ready-to-run ti_ch<NN>_examples.csv plus the double-click .bat; the
-  driver presses every calculator key, reads the answer back and takes each right screen with
-  SmartView's own Screen Capture (exact 320x240 pixels).
-  Use for "make the TI screenshots for chapter 9", "TI-84 shots for 8.3.4", "the TI capture
-  failed", "grey TI copies", "which keys for invT on SmartView". Tool #7 of the nine-tool
-  capture family; the widget it feeds is built by hawkes-other-technologies-widget.
+description: "Produce NEW TI-84 Plus CE screenshots for Hawkes stats lessons from TI-SmartView CE. Takes a chapter's examples (book PDF for screen count/type, BEG4 Other Technologies files for the numbers) and emits a ready-to-run ti_chNN_examples.csv plus the double-click .bat; the driver presses every calculator key, reads the answer back and takes each right screen with SmartView's own Screen Capture (exact 320x240 pixels). Use for \"make the TI screenshots for chapter 9\", \"TI-84 shots for 8.3.4\", \"the TI capture failed\", \"grey TI copies\", \"which keys for invT on SmartView\". Tool #7 of the nine-tool capture family; the widget it feeds is built by hawkes-other-technologies-widget."
 ---
 
 # TI-84 Plus CE screenshot production

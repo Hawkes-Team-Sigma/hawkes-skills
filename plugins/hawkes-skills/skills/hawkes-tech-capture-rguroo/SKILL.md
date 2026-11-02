@@ -1,13 +1,6 @@
 ---
 name: hawkes-tech-capture-rguroo
-description: >
-  Produce NEW Rguroo screenshots (filled Probability Calculator + shaded output) for Hawkes
-  stats lessons. Takes a chapter's question list (PDF, Word, Excel, or an existing
-  spec_ch<NN>.csv) and emits a ready-to-run rguroo_capture_ch<NN>.csv plus the double-click
-  .bat, choosing the Continuous or Discrete calculator shape for you. Use for "make the
-  Rguroo screenshots for chapter 6", "which Rguroo region for a right tail", "build
-  rguroo_capture_ch05.csv", "Rguroo shots for DBS". Tool #4 of the nine-tool capture family;
-  the widget it feeds is built by hawkes-other-technologies-widget.
+description: "Produce NEW Rguroo screenshots (filled Probability Calculator + shaded output) for Hawkes stats lessons. Takes a chapter's question list (PDF, Word, Excel, or an existing spec_chNN.csv) and emits a ready-to-run rguroo_capture_chNN.csv plus the double-click .bat, choosing the Continuous or Discrete calculator shape for you. Use for \"make the Rguroo screenshots for chapter 6\", \"which Rguroo region for a right tail\", \"build rguroo_capture_ch05.csv\", \"Rguroo shots for DBS\". Tool #4 of the nine-tool capture family; the widget it feeds is built by hawkes-other-technologies-widget."
 ---
 
 # Rguroo screenshot production

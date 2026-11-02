@@ -1,13 +1,6 @@
 ---
 name: hawkes-tech-capture-r
-description: >
-  Produce NEW R (RStudio console) screenshots for Hawkes stats lessons. Takes a chapter's
-  question list (PDF, Word, Excel, or an existing spec_ch<NN>.csv) and emits a ready-to-run
-  r_ch<NN>.csv plus the double-click .bat, with the region-to-command translation done for
-  you. Use for "make the R screenshots for chapter 6", "which R command for a right-tail
-  normal", "build r_ch07.csv", "R shots for DBS chapter 3", "the R console shows the wrong
-  value". Tool #2 of the nine-tool capture family; the widget it feeds is built by
-  hawkes-other-technologies-widget.
+description: "Produce NEW R (RStudio console) screenshots for Hawkes stats lessons. Takes a chapter's question list (PDF, Word, Excel, or an existing spec_chNN.csv) and emits a ready-to-run r_chNN.csv plus the double-click .bat, with the region-to-command translation done for you. Use for \"make the R screenshots for chapter 6\", \"which R command for a right-tail normal\", \"build r_ch07.csv\", \"R shots for DBS chapter 3\", \"the R console shows the wrong value\". Tool #2 of the nine-tool capture family; the widget it feeds is built by hawkes-other-technologies-widget."
 ---
 
 # R screenshot production

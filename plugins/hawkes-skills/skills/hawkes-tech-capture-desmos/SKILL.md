@@ -1,14 +1,6 @@
 ---
 name: hawkes-tech-capture-desmos
-description: >
-  Produce NEW Desmos live-session recordings for Hawkes stats lessons - the MP4 of the real
-  calculator being typed into that ships in the Desmos panel. Takes a chapter's question list
-  (PDF, Word, Excel, or an existing spec_ch<NN>.csv) and emits the actions CSV that
-  desmos_live_shots.py records, with the expression, shading and viewport worked out. Use for
-  "make the Desmos recordings for chapter 6", "which Desmos syntax for a right-tail normal",
-  "build desmos_live_ch07.csv", "the shaded region is missing", "the typing got trapped in a
-  subscript". Tool #6 of the nine-tool capture family; the widget it feeds is built by
-  hawkes-other-technologies-widget.
+description: "Produce NEW Desmos live-session recordings for Hawkes stats lessons - the MP4 of the real calculator being typed into that ships in the Desmos panel. Takes a chapter's question list (PDF, Word, Excel, or an existing spec_chNN.csv) and emits the actions CSV that desmos_live_shots.py records, with the expression, shading and viewport worked out. Use for \"make the Desmos recordings for chapter 6\", \"which Desmos syntax for a right-tail normal\", \"build desmos_live_ch07.csv\", \"the shaded region is missing\", \"the typing got trapped in a subscript\". Tool #6 of the nine-tool capture family; the widget it feeds is built by hawkes-other-technologies-widget."
 ---
 
 # Desmos recording production

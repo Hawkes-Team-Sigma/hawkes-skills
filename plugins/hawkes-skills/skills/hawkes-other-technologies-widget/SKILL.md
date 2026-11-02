@@ -1,35 +1,6 @@
 ---
 name: hawkes-other-technologies-widget
-description: >
-  Build the "Other Technologies" tab widget for a Hawkes GT Learn-Screen example — a
-  self-contained, GT-frame-sized HTML picker of the non-TI technologies (Excel, Desmos,
-  Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions; Excel,
-  R, Minitab, Rguroo, SPSS, JMP and Hawkes carry screenshots and Desmos carries a
-  LIVE-SESSION MP4 recording (cursor moves, clicks, types in the real calculator),
-  base64-inlined for the GT CMS. Use WHENEVER building or refreshing the third "Other Technologies" tab (next to
-  Tables and TI-83/84 Plus) for a learn-screen example, a technology-instructions tool
-  picker, or the Example_X.Y.Z_other_technologies HTML.
-  This skill assembles the widget but does NOT own the captures: each tool's screenshots,
-  syntax and spec CSV belong to its own capture skill — hawkes-tech-capture-excel, -r,
-  -minitab, -rguroo, -spss, -desmos, -jmp — so load the matching capture skill before
-  regenerating any shot ("redo the Minitab screenshots for chapter 7" is that skill's job,
-  not this one's). Sibling: hawkes-interactive-html, which owns the Interactive and CYU
-  widgets sharing this frame.
-  Triggers: "accessibility", "NVDA", "screen reader", "aria-label", "alt text for
-  the screenshot", "other technologies tab",
-  "tech picker widget", "learn screen technology instructions", "inline screenshots for GT",
-  "build the other-technologies HTML", "Example X.Y.Z other technologies", "tool picker with
-  steps and screenshots", "desmos live recording", "animated desmos video", "record the
-  desmos session", "how wide is the OT widget", "widget width", "max-width", "frame size",
-  "stretch to max width", "it feels snug", "744", "608", "the embed dimensions", "GT
-  Dimensions control", "widget height", "480 height", "renders on a phone", "iPhone Pro Max",
-  "QR code scan", "standalone widget", "white space at the bottom", "inner scrollbar",
-  "scroll within scroll", "collapse breakpoint", "media query 420",
-  "does this example meet the condition", "check the conditions", "np >= 10",
-  "n(1-p) >= 10", "n >= 30", "expected frequency", "expected counts", "chi-square
-  condition", "goodness of fit condition", "test for association", "80% rule",
-  "contingency table cells", "flag the example", "the sample is too small", "is the normal model
-  allowed".
+description: "Build the Other Technologies tab widget for a Hawkes GT Learn Screen example: a self-contained, GT-frame-sized HTML picker of the non-TI technologies (Excel, Desmos, Minitab, R, Rguroo, SPSS, JMP, Hawkes), each with step-by-step instructions, screenshots, and a live-session Desmos MP4, base64-inlined for the GT CMS. Use WHENEVER building or refreshing the third tab (next to Tables and TI-83/84 Plus), a technology-instructions tool picker, or the Example_X.Y.Z_other_technologies HTML. It assembles the widget but does NOT own the captures: load the matching capture skill (hawkes-tech-capture-excel, -r, -minitab, -rguroo, -spss, -desmos, -jmp, -ti) before regenerating any shot. Triggers: other technologies tab, tech picker widget, learn screen technology instructions, inline screenshots for GT, Example X.Y.Z other technologies, desmos live recording, widget width, frame size, does this example meet the condition, check the conditions, accessibility, NVDA, aria-label, alt text for the screenshot."
 ---
 
 # Hawkes "Other Technologies" Learn-Screen widget

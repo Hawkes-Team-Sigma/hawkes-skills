@@ -1,25 +1,6 @@
 ---
 name: hawkes-qb-tech-answers
-description: >
-  Guarantee calculation accuracy for a Hawkes QB question across all 9 solution
-  technologies (TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS, JMP, Hawkes).
-  ALWAYS use this when a BEG/DBS/CLC question's answer comes from a formula /
-  function and must be accepted no matter which tool (or by-hand table) the student
-  used. It (1) ACTUALLY COMPUTES the answer as each technology produces it -- not a
-  screenshot, the real number from each tool's own algorithm; (2) sets the FR
-  Tolerance + DecimalAccuracy so every technology variant and the table read-off are
-  accepted for ALL iterations with NO collision between the correct answer and a
-  distractor; (3) when a by-hand / table method diverges materially from technology
-  (e.g. the two p-values of an unequal-variance two-sample t in 11.2), emits TWO free-response
-  answers both at credit 100 so either route is accepted; (4) sets the decimal places
-  from the QUANTITY the step asks for, before any computing. Triggers: technology answer, tolerance, decimal accuracy / places,
-  percentile method differs, Excel PERCENTILE, degrees of freedom 11.2, Welch df,
-  table vs technology, 0.0001 difference, accept all iterations, no collision with
-  distractor, dual correct answer, two 100% answers, which technology, verify the
-  answer, the 55 functions, function finder, method block answer value, what decimal
-  accuracy, default decimal places, how many decimals for a margin of error / p-value /
-  quartile / critical value, precision by quantity, quantity defaults, the stem says
-  round to N places.
+description: "Guarantee calculation accuracy for a Hawkes QB question across all 9 technologies (TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS, JMP, Hawkes). ALWAYS use when a BEG/DBS/CLC answer comes from a formula or function: it computes the answer as each tool produces it, sets Tolerance and DecimalAccuracy so every technology and the table are accepted in every iteration with no distractor collision, adds a second 100% answer when the table or hand route differs (e.g. 11.2 Welch df), sets decimal places from the quantity asked, and checks every part against the chapter's rounding rules from the book. Triggers: technology answer, tolerance, decimal accuracy, rounding rules, round z to two places, six decimal places, full precision, table vs technology, dual correct answer, Welch df, percentile method, collision with distractor, how many decimals, the stem says round to N places, math sign-off."
 ---
 
 # Hawkes QB Tech Answers -- accuracy & tolerance across the 9 technologies

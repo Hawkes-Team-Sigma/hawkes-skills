@@ -1,13 +1,6 @@
 ---
 name: hawkes-tech-capture-minitab
-description: >
-  Produce NEW Minitab screenshots (filled dialog + output pane) for Hawkes stats lessons.
-  Takes a chapter's question list (PDF, Word, Excel, or an existing spec_ch<NN>.csv) and
-  emits a ready-to-run minitab_capture_ch<NN>.csv plus the double-click .bat. Use for "make
-  the Minitab screenshots for chapter 6", "which Minitab dialog for a right-tail normal",
-  "build minitab_capture_ch07.csv", "Minitab shots for DBS", "the Minitab dialog shows the
-  wrong value". Tool #3 of the nine-tool capture family; the widget it feeds is built by
-  hawkes-other-technologies-widget.
+description: "Produce NEW Minitab screenshots (filled dialog + output pane) for Hawkes stats lessons. Takes a chapter's question list (PDF, Word, Excel, or an existing spec_chNN.csv) and emits a ready-to-run minitab_capture_chNN.csv plus the double-click .bat. Use for \"make the Minitab screenshots for chapter 6\", \"which Minitab dialog for a right-tail normal\", \"build minitab_capture_ch07.csv\", \"Minitab shots for DBS\", \"the Minitab dialog shows the wrong value\". Tool #3 of the nine-tool capture family; the widget it feeds is built by hawkes-other-technologies-widget."
 ---
 
 # Minitab screenshot production

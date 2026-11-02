@@ -209,7 +209,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `rounding-instruction` | WARN | 0/1 | — | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
-| `runtogether-names` | WARN | 0/2 | 12b, 19j | 5 |
+| `runtogether-names` | WARN | 0/2 | 12b, 19j | 4 |
 | `runtogether-spoken` | WARN | 0/2 | 19j | 1 |
 | `sbs-header-matches-solution` | WARN | 0/1 | 7 | 1 |
 | `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |

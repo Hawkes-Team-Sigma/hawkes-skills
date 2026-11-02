@@ -1,16 +1,6 @@
 ---
 name: hawkes-tech-capture-excel
-description: >
-  Produce NEW Excel screenshots for Hawkes stats lessons - both the worksheet-formula
-  path and the Data Analysis ToolPak path. Takes a chapter's question list
-  (PDF, Word, Excel, or an existing build_ch<NN>_otech.py) and emits a ready-to-run capture
-  CSV plus the double-click .bat, with the region-to-formula translation done for you. Use
-  for "make the Excel screenshots for chapter 6", "which Excel formula for a right-tail
-  normal", "build functions_ch07.csv", "Excel shots for DBS chapter 3", "the Excel
-  screenshot shows the wrong value", "generate the Capture Excel bat", "capture the Data Analysis ToolPak output",
-  "highlight the mean row in the ToolPak table". Tool #1 of the
-  nine-tool capture family (Excel, R, Minitab, Rguroo, Desmos, SPSS, JMP, Hawkes, TI-84);
-  the widget it feeds is built by hawkes-other-technologies-widget.
+description: "Produce NEW Excel screenshots for Hawkes stats lessons - both the worksheet-formula path and the Data Analysis ToolPak path. Takes a chapter's question list (PDF, Word, Excel, or an existing build_chNN_otech.py) and emits a ready-to-run capture CSV plus the double-click .bat, with the region-to-formula translation done for you. Use for \"make the Excel screenshots for chapter 6\", \"which Excel formula for a right-tail normal\", \"build functions_ch07.csv\", \"Excel shots for DBS chapter 3\", \"the Excel screenshot shows the wrong value\", \"generate the Capture Excel bat\", \"capture the Data Analysis ToolPak output\", \"highlight the mean row in the ToolPak table\". Tool #1 of the nine-tool capture family (Excel, R, Minitab, Rguroo, Desmos, SPSS, JMP, Hawkes, TI-84); the widget it feeds is built by hawkes-other-technologies-widget."
 ---
 
 # Excel screenshot production

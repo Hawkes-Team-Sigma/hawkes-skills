@@ -1,20 +1,6 @@
 ---
 name: hawkes-qb-sync
-description: >
-  Sync an SME-approved Hawkes QB question from the live QB platform back into the
-  QB-source repo, and manage the question status pipeline + the /qb-writer/
-  library. Use this whenever the user uploads a scraped question JSON
-  (hawkes_qb_*.json) or a "Copy as Writer" file (hawkes_writer_*.json) and wants
-  it synced into the repo; mentions syncing an approved question, the Hawkes QB
-  Collector v4.12, the "⚡ Scrape current → Writer (B)" button, "🐛 Dump QB model",
-  scrape_to_writer, json_to_iteration, regenerating an iteration .xlsx, the QB
-  writer library page, question status (To do / In progress / Elite review /
-  Sigma review / Edits needed / Approved (needs sync) / Done), why a synced
-  question did not flip to Done, why the repo JSON is stale after an SME edited a
-  question in QB, or extending the scraper to a question type (frPattern,
-  multipleTextBoxes, per-step Step-By-Step, graphing). This is the POST-APPROVAL
-  sync side — distinct from hawkes-qb-authoring (building new questions) and
-  qb-question-review (proofing scraped questions).
+description: "Sync an SME-approved Hawkes QB question from the live QB platform back into the QB-source repo, and manage the question status pipeline and the qb-writer library. Use whenever the user uploads a scraped question JSON (hawkes_qb_*.json) or a Copy as Writer file (hawkes_writer_*.json) to sync; mentions the Hawkes QB Collector, the Scrape current to Writer button, Dump QB model, scrape_to_writer, json_to_iteration, regenerating an iteration xlsx, the QB writer library page, question status (To do, In progress, Elite review, Sigma review, Edits needed, Approved needs sync, Done), the math sign-off gate, a synced question that did not flip to Done, a stale repo JSON after an SME edit, or extending the scraper to a question type (frPattern, multipleTextBoxes, per-step Step-By-Step, graphing). This is the post-approval sync side, distinct from hawkes-qb-authoring and qb-question-review."
 ---
 
 # Hawkes QB Sync (approved question → repo)

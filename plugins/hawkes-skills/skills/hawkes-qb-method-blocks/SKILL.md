@@ -1,24 +1,6 @@
 ---
 name: hawkes-qb-method-blocks
-description: >
-  Build the "how to find the value" method block for a Hawkes QB question whose
-  solution or Step-By-Step shows a lookup (area under the normal curve, a
-  probability, a cumulative or critical value). ALWAYS use this when a BEG/DBS/CLC
-  stats question needs the table method, the technology method, or both. House
-  standard: ask the author "table, technology, or both", then emit renderer-safe
-  HTML. Table method is a scrollable standard-normal table with textbook-style row,
-  column, and intersection highlighting in the solution. Technology method is the
-  value-filled 9-tool tab widget (TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS,
-  JMP, Hawkes) — steps-only cards, each showing the value THAT tool displays —
-  NEVER an iframe embed (tech_embed/iframes are retired). Triggers: accessibility, NVDA,
-  screen reader, aria-label on a formula, x bar read as x, A1 to A4, table or
-  technology, using technology, Technology Instructions, tech block, 9-tool
-  widget, standard normal table in the solution, show both methods, method tabs,
-  filtered function, 6.2 area question with table and technology, quartile/IQR
-  tech block, mode tech block, 3.1 mode question, method-disagreement note,
-  "you may also use technology" sentence, technology link opens in a new tab,
-  target="_blank", technology-table.html topic link, hint link vs solution plain
-  text.
+description: "Build the how-to-find-the-value method block for a Hawkes QB question whose solution or Step-By-Step shows a lookup (area under the normal curve, a probability, a cumulative or critical value). ALWAYS use when a BEG/DBS/CLC question needs the table method, the technology method, or both: ask the author table, technology, or both, then emit renderer-safe HTML. The table method is a scrollable standard normal table with textbook-style row, column and intersection highlighting; the technology method is the value-filled 9-tool tab widget (TI-84, Excel, Desmos, R, Minitab, Rguroo, SPSS, JMP, Hawkes), steps-only cards, never an iframe. Triggers: table or technology, tech block, Technology Instructions, 9-tool widget, standard normal table in the solution, show both methods, method tabs, method-disagreement note, you may also use technology, technology link in a new tab, hint link vs solution plain text, accessibility, NVDA, aria-label on a formula."
 ---
 
 # Hawkes QB Method Blocks — table / technology / both

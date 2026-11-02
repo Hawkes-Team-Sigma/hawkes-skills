@@ -1,21 +1,6 @@
 ---
 name: hawkes-qb-objectives
-description: >
-  Single source of truth for Hawkes learning objectives. Use this WHENEVER a
-  question is being authored, reviewed, or re-tagged and it needs an objective —
-  to prevent duplicate objectives and keep new ones aligned to the framework.
-  Given a candidate objective it (1) checks the existing objective bank
-  (Master_Objective + the Objective Framework) for an equivalent, catching
-  plural/singular, article, tense, and wording variants; (2) proposes the
-  existing objective and its ObjectiveID when one matches; and (3) when nothing
-  matches, drafts a NEW objective and assigns its framework slot (topic/subtopic,
-  cognitive type, GAISE, verb) — the ObjectiveID itself is COMPUTED downstream by
-  formula, never hand-assigned. Triggers: "what objective for this question", "is
-  this objective a duplicate", "find/match an objective", "assign an objective",
-  "new objective", "objective id", "does this objective already exist", "tag this
-  objective's question", authoring or reviewing a QB question's objective. Pairs
-  with hawkes-qb-authoring (build), qb-question-review (proof), and
-  question-evaluation (score).
+description: "Single source of truth for Hawkes learning objectives. Use WHENEVER a question is authored, reviewed or re-tagged and needs an objective, to prevent duplicates and keep new ones aligned to the framework. Given a candidate objective it checks the objective bank (Master_Objective and the Objective Framework) for an equivalent, catching plural, article, tense and wording variants; proposes the existing objective and its ObjectiveID when one matches; and otherwise drafts a NEW objective with its framework slot (topic, subtopic, cognitive type, GAISE, verb). The ObjectiveID is computed downstream by formula, never hand-assigned. Triggers: what objective for this question, is this objective a duplicate, find or match an objective, assign an objective, new objective, objective id, does this objective already exist. Pairs with hawkes-qb-authoring, qb-question-review and question-evaluation."
 ---
 
 # Hawkes QB Objectives (bank + framework matcher)

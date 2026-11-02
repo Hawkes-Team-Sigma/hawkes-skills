@@ -1,13 +1,6 @@
 ---
 name: hawkes-tech-capture-spss
-description: >
-  Produce NEW SPSS screenshots (filled Compute Variable dialog + Data Editor result) for
-  Hawkes stats lessons. Takes a chapter's question list (PDF, Word, Excel, or an existing
-  spec_ch<NN>.csv), writes the shared spec that spss_spec.py reads, and emits the
-  double-click .bat. Use for "make the SPSS screenshots for chapter 6", "which SPSS
-  expression for a right-tail normal", "SPSS shots for DBS", "the SPSS output shows the
-  wrong value", "the Data Editor is showing a stale frame". Tool #5 of the nine-tool
-  capture family; the widget it feeds is built by hawkes-other-technologies-widget.
+description: "Produce NEW SPSS screenshots (filled Compute Variable dialog + Data Editor result) for Hawkes stats lessons. Takes a chapter's question list (PDF, Word, Excel, or an existing spec_chNN.csv), writes the shared spec that spss_spec.py reads, and emits the double-click .bat. Use for \"make the SPSS screenshots for chapter 6\", \"which SPSS expression for a right-tail normal\", \"SPSS shots for DBS\", \"the SPSS output shows the wrong value\", \"the Data Editor is showing a stale frame\". Tool #5 of the nine-tool capture family; the widget it feeds is built by hawkes-other-technologies-widget."
 ---
 
 # SPSS screenshot production
