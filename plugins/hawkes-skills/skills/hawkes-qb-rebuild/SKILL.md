@@ -212,6 +212,23 @@ reading the question catches it.
   the keys are right, Claude records it with `--by Elite`. A review note that does
   not say so is not a concept sign-off.
 
+**The TI-84 route for a whole chapter (author, 2026-11-01).** In place of a hand
+calculation per question, a chapter's computed parts can be signed off with the TI
+batch: QB-source `tools/ti_signoff/plan_chNN.py` links each part to the book's
+method for that kind of problem (an Other Technologies TI screen already checked
+against the book's answer, or the book's formula), writes the TI line with the
+numbers of the most extreme version, and pre-checks it against the key. A review
+page shows, part by part, the question, the linked book method and the TI line;
+the person confirms each part is the same kind of problem as its book method
+(this is the method check). Only then does the person run the chapter's
+"Math Sign-off TI-84" batch files (`ti_signoff_chNN_part*.csv` beside the TI
+driver; pictures go to `ti_shots/signoff/chNN`, never to the book folders). Each
+part is recorded with `math_signoff.py add`, the TI read-back as the answer,
+`--by "<person> (method), TI-84 batch"` and the picture named in `--note`. A part
+the person does not confirm is fixed and re-planned first. Do a full hand check on
+a few questions per chapter as well: confirming a line someone else wrote is
+easier to get wrong than writing it.
+
 **Redo.** Each record holds a fingerprint. Math covers every data value, key,
 formula and answer setting; concept covers all of that plus the wording of the
 stem, the parts and the choices. Any later change to what it covers (a fix from

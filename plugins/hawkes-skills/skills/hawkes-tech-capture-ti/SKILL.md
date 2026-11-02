@@ -167,6 +167,15 @@ ex_8_3_4_s1,"[ClrAllLists]{4.85,4.28,...}[sto][L1][enter][edit][L1head]",bottom:
 BEG4 ch3 12, ch4 20, ch5 13, ch6 21, ch7 9, ch8 13 (88) — all retaken with Screen Capture,
 1280x960 exact pixels, checked by eye against the OT, grey copies made.
 
+## QB math sign-off specs (2026-11-01)
+
+`ti_signoff_chNN_partK.csv` specs (slugs `so_<lesson>_<question>_p<part>`) type
+QB questions' sign-off lines, written by QB-source `tools/ti_signoff/plan_chNN.py`.
+The driver writes them to `ti_shots/signoff/chNN` and `ti_import_captures.py`
+files `so_` captures there, never in the book's chapter folders. Their batch files
+("Math Sign-off TI-84 ChNN part K") do not rebuild any panel. Same 22-picture limit.
+See `hawkes-qb-rebuild`, "The sign-off".
+
 ## Family
 
 Tool #7 of nine. Shared contract: `Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`.
