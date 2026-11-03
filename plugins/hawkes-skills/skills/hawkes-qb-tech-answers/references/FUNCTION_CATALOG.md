@@ -104,15 +104,15 @@ Blank = no copy-ready formula (menu-path / STEPS only). Graph-only ops (1-3, 5, 
 | 34 | Two-Sample t-Interval (paired) | `=CONFIDENCE.T(alpha, STDEV.S(diff_range), n)` | `t.test(x, y, paired=TRUE, conf.level=0.95)$conf.int` | -- |
 | 35 | Two-Sample Proportions z-Interval | -- | `(p1-p2)+c(-1,1)*qnorm(1-alpha/2)*sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2)` | -- |
 | 37 | t-Test (1-sample) | -- | `t.test(x, mu = m)` | -- |
-| 38 | One-Proportion z-Test | -- | `prop.test(x, n, p)` | -- |
+| 38 | One-Proportion z-Test | -- | `prop.test(x, n, p, correct=FALSE)` | -- |
 | 39 | Chi-Square Critical Value | `=CHISQ.INV.RT(area, df)` | `qchisq(1-area, df)` | `chisqdist(df).inversecdf(area)` |
 | 40 | Chi-Square Left-Tail (cdf) | `=CHISQ.DIST(x, df, TRUE)` | `pchisq(x, df)` | `chisqdist(df).cdf(x)` |
 | 41 | Chi-Square Right-Tail (cdf) | `=CHISQ.DIST.RT(x, df)` | `pchisq(x, df, lower.tail=FALSE)` | `1 - chisqdist(df).cdf(x)` |
 | 42 | Chi-Square Goodness of Fit | `=CHISQ.TEST(observed, expected)` | `chisq.test(obs, p=probs)` | -- |
-| 43 | Chi-Square Association | `=CHISQ.TEST(observed, expected)` | `chisq.test(tbl)` | -- |
+| 43 | Chi-Square Association | `=CHISQ.TEST(observed, expected)` | `chisq.test(tbl, correct=FALSE)` | -- |
 | 45 | Two-Sample t-Test (indep) | -- | `t.test(x, y)` | -- |
 | 46 | Two-Sample t-Test (paired) | -- | `t.test(x, y, paired=TRUE)` | -- |
-| 47 | Two-Proportion z-Test | -- | `prop.test(c(x1,x2), c(n1,n2))` | -- |
+| 47 | Two-Proportion z-Test | -- | `prop.test(c(x1,x2), c(n1,n2), correct=FALSE)` | -- |
 | 48 | Two-Sample F-Test | -- | `var.test(x, y)` | -- |
 | 49 | ANOVA (One-Way) | -- | `summary(aov(y ~ group))` | -- |
 | 50 | Scatterplot | -- | `plot(x, y)` | -- |
