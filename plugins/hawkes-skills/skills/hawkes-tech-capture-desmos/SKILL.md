@@ -419,3 +419,26 @@ panel sit behind a Method 1 / Method 2 toggle, and **each video needs its own ar
 or a screen reader hears two identical "Desmos live session" names. Convert both with
 `convert_live_videos.py "ex_1_3_3*"`. **Read values from a Desmos tab only while it is in
 front**: a background tab did not evaluate, and every value read back empty.
+
+## Hypothesis tests: Export Diagram gives the critical value (BEG4 ch10, 2026-11-03)
+
+Every Inference test (z, t, z for proportions, chi-square goodness of fit and
+independence) has a three-dot menu beside its p-value with TWO exports:
+- the icon beside **p-value** adds `T_1.null(h).pright|pleft|p` at full precision
+  (P-value Method), and
+- **Export Diagram** adds the test's distribution (`normaldist(0,1)`,
+  `tdist(T_1.dof)`, `chisqdist(T_1.dof)`) with Cumulative Probability: region +
+  **Bounds** + alpha as the area gives the critical value (Rejection Region Method).
+
+One recording per example, a step per method. Recorder action: `exportdiagram`
+(after `pvreveal`). Export Diagram INSERTS its lines under the test, above earlier
+exports -- compare expression sets, not the tail of the list. **Outer's area is
+both tails together**, so a two-tailed test types alpha, not alpha/2.
+
+No one-variance test exists: 10.5 uses the saved Hawkes template
+**efvxm1juc3** ("Chi-square test for a variance", source
+`_build/desmos_template_ch10_variance.js`, checked by
+`test_desmos_template_ch10.py`). Students type n, s, v (variance) and a. A long
+template renders only the lines in view: `focusexpr` the last line, then Escape,
+before `seetext`, and size `vh` so the checked values share the final frame.
+Generator `make_ch10_desmos.py`; runner `Capture Desmos Ch10 (double-click me).bat`.

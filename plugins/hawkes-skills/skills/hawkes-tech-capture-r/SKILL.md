@@ -270,3 +270,16 @@ made that day apply to every chapter:
 - **With no keyboard** (stdin closed: a batch log, or an agent running it), `get_ready` watches
   for the RStudio console for up to 5 minutes instead of a fixed 60 seconds, so the operator
   has time to sign in and open the project.
+
+## Hypothesis tests: two console shots, and `expect` as R prints (BEG4 ch10, 2026-11-03)
+
+`make_ch10_r.py` writes two rows per example: `<slug>` ends on the p-value
+(pnorm / pt / pchisq, or `prop.test(..., correct = FALSE)`, `chisq.test`),
+`<slug>_rr` ends on the critical value (qnorm / qt / qchisq with
+`lower.tail = FALSE` for a right tail, so alpha appears as the book states it).
+Both start from the same given values and test statistic.
+
+**`expect` must be what R PRINTS**: 7 significant figures with trailing zeros
+dropped (`'%.7g'`: 2.824370 prints `2.82437`). A prefix of a longer string failed
+three shots. In a test's printout (print.htest): statistic 5 significant figures,
+p-value 4, `< 2.2e-16` below that. Runner: `Capture R Ch10 (double-click me).bat`.

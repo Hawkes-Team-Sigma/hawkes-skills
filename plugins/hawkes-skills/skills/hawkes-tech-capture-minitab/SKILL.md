@@ -584,3 +584,26 @@ writes `minitab_random_map.txt`.
 - **WEB IS NOT DESKTOP again:** in the web app **Sample From Columns sits on the Calc menu
   itself**; the desktop help files it under Random Data. Write the web path.
 - Worksheet pictures use `minitab_desc_capture.worksheet_shot` (used-cells crop).
+
+## Hypothesis tests: the test plus Inverse CDF (BEG4 ch10, 2026-11-03)
+
+`minitab_ch10_capture.py` (run `--probe` first on a new release; `--test` runs
+three examples). P-value Method = the test's own dialog (`<slug>_dialog`,
+`_options`, `_output`); Rejection Region Method = Calc > Probability Distributions >
+Inverse Cumulative Distribution Function (`<slug>_rr_icdf`, `_rr_output`), with
+area 1 - alpha for a right tail and 1 - alpha/2 for a two-tailed z or t. Runner:
+`Capture Minitab Ch10 (double-click me).bat`.
+
+- 1 Proportion's Method list is **`#method-part`** (`#method` no longer exists);
+  choose Normal approximation, which prints the book's Z-Value and P-Value.
+- Inverse CDF names: `Normal` (match EXACTLY -- "normal" also hits Lognormal), `t`,
+  `Chi-Square`; df box `#degrees-of-freedom`.
+- Goodness-of-Fit (One Variable): match the menu by `Goodness`. `#observedCounts`;
+  `#equal-proportions`, or `#specific-proportions` + `#proportions-type` +
+  `#specificProportionsInputColumn`. Its output adds two charts; cut above them.
+- Test for Association: `#data-setup` = Summarized data in a two-way table; the
+  table box is a **TEXTAREA** -- an input/select/button dump never lists it.
+- 1 Variance's Alternative wording follows the test type (Variance ... / Standard
+  deviation ...).
+- The widget's picture toggle does not nest, so the panel has ONE tab row:
+  Rejection Region: Dialog / Output, P-value: Dialog / Options / Output.

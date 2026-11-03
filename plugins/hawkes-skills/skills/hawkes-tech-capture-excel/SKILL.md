@@ -380,3 +380,25 @@ learn BOTH methods.
   student to read the whole list again after filling another row.
 - The IDs on each picture go to `excel_random_ch01_log.json`; the builder writes the alt
   text from it.
+
+## Hypothesis tests: two sheets per example (BEG4 ch10, 2026-11-03)
+
+`make_ch10_excel.py` writes the chapter's cards once and splits each into TWO
+specs: `functions_ch10*.csv` ends on the p-value (P-value Method, `<slug>.png`),
+`functions_ch10*_rr.csv` ends on the critical value (Rejection Region Method,
+`<slug>_rr.png`). Each method's answer is the SELECTED cell, so the formula bar
+shows that method's formula. A rejection-region sheet must not carry the p-value
+or the other way round. Runner: `Capture Excel Ch10 (double-click me).bat`.
+
+- Excel has no one-sample test for summary data, so 10.2-10.5 are the book
+  formula with NORM.S.DIST / T.DIST / CHISQ.DIST (p-value) and NORM.S.INV / T.INV /
+  T.INV.2T / CHISQ.INV / CHISQ.INV.RT (critical value). 10.6-10.7 use CHISQ.TEST
+  with expected counts as formulas, never typed numbers.
+- A two-tailed p-value doubles the tail the statistic falls in, as the book does
+  (`=2*NORM.S.DIST(B5,TRUE)` when z < 0); the short formula also keeps the frame narrow.
+- `excel_data_shots.py` now takes `data1..data8`, a `headers` row (data start in
+  row 2; `{r}` is the real row) and `below=1` (results under the table, value in
+  the last data column, column D at least). Without `below` a 4x4 table plus its
+  expected table came out 1346 px wide and unreadable at 500.
+- After a COM crash an orphaned Excel blocks the next run ("can not automate the
+  makepy process"). Close only the Excel the crashed run opened (start time vs log).

@@ -2005,3 +2005,22 @@ Then diff each card against the last commit with the base64 stripped: only the p
 its description and any step that quotes the screen should change. Content.Interactives
 copies of the cards point Hawkes links at `../../../Shared/StatTools/Instructions/` instead
 of the Azure host; check that rewrite reproduces the company copy before writing over it.
+
+## Hypothesis tests show BOTH methods (BINDING, author, 2026-11-03)
+
+"Some instructions use the rejection region, not the p-value, so if a tool can give
+that we need to show it." Every chapter 10 panel shows the **Rejection Region
+Method** (critical value) and the **P-value Method**, in that order, with the
+shared steps (given values, test statistic) first and then one step per method.
+The Result line carries the statistic, the critical value(s) and the p-value.
+
+- Excel and R: two pictures behind a **Rejection Region Method / P-value Method**
+  toggle; each picture ends on its own method's answer only.
+- Desmos: one recording; the steps name the three-dot export (p-value) and Export
+  Diagram > Bounds > alpha (critical value).
+- Minitab: one tab row grouped by method (the toggle script does not nest).
+- The intro is ONE sentence naming the function(s), as chapters 6-9 do ("NORM.S.INV
+  returns the critical value, and NORM.S.DIST ..."). No explanation of why.
+Builder: `_build/build_ch10_otech.py`; decisions:
+`stat-tools/CH10_HYPOTHESIS_TEST_TOOL_METHODS.md`; author flags:
+`stat-tools/CH10_AUTHOR_FLAGS.md`.
