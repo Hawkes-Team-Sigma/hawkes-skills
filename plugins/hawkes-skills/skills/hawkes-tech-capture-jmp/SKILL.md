@@ -571,3 +571,34 @@ this machine from the script itself (no Ctrl+R). `--no-run` re-checks the last r
   literal backslash-n. The reader accepts both.
 - Force-closing JMP (`taskkill`) was refused by the session's safety check; scripts close
   their own leftover windows at the start instead.
+
+## Hypothesis tests (BEG4 ch10, 2026-11-03)
+
+Runner `Capture JMP Ch10 (double-click me).bat`; generator `make_ch10_jmp.py` (its
+docstring lists every route); per-example check in `jmp_ch10_verify.txt`. All 16 kept.
+
+- **10.2-10.4: Help > Sample Index > Tool > Calculators**, `TestMean.jsl` /
+  `TestProportion.jsl`, Summary Statistics. Drive them through their OWN source: load
+  the text up to `makeinputchoice`, `Eval( RunSummaryStats )`, set `statistic`
+  (1 z, 2 t), `alternative` (1 two-tailed, 2 less, 3 greater) and `parmVal`, then
+  `changeSummary; changeInference`. One window holds the inputs, the critical value(s)
+  and the p-value, so one picture serves both methods. Results are rounded to 4
+  decimals, and the p-value is computed from the ROUNDED z.
+- **10.5:** no one-variance test takes summary data (Test Std Dev needs rows; no
+  calculator ships) -> one-row formula table, `ChiSquare Quantile` and `ChiSquare
+  Distribution`, pictures of the table and Column Info.
+- **10.6: `Test Probabilities( Test( Hypothesized ), p1, f, p2, f, ... )`**, sent to the
+  platform, values in SORTED level order (day names sort Sunday..Saturday). Two silent
+  traps, both caught by probing: positional values inside `Nominal Distribution(...)`
+  are ignored (Hypoth Prob "."), and without the `f` flags only the FIRST value is
+  fixed while the rest are filled from the sample (10.6.2 gave p = 0.9952, not 0.5662).
+  The form came from JMP's own Scripting Index text, read out of `jmp.exe`.
+- **10.7:** `Contingency( Y(), X(), Freq() )`, then `Mosaic Plot( 0 )` and
+  `Contingency Table( Total %( 0 ), Col %( 0 ), Row %( 0 ) )` (both honoured).
+- **10.6/10.7 critical value:** JMP prints none -> one-row table with `ChiSquare
+  Quantile( 1 - alpha, df )`.
+- Column Info windows are titled with the column name ALONE (`p`).
+  `Window( name ) << Size Window( w, h )` widens a data-table window, but JMP keeps it
+  ~556 px tall: crop the picture afterwards (`make_ch10_jmp.py --crop`).
+- Probe before capture: five short probe runs (`jmp_ch10_probe*.jsl`) each logging the
+  text JMP shows, then the capture written from them. It worked first time.
