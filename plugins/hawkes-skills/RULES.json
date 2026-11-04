@@ -43,7 +43,9 @@
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
-  "documented_in": []
+  "documented_in": [
+   "hawkes-qb-authoring/SKILL.md"
+  ]
  },
  {
   "id": "ee-formula-centered",
