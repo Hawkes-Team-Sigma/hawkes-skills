@@ -344,3 +344,38 @@ pictures. Everything below was learned by driving the live app; do not re-derive
   that first, else opens a window and waits up to 5 minutes for sign-in.
 - `try_ids_ch01.py` holds the shared helpers (SET_JS, click_title, open_create, make_325);
   `probe_random_ch01.py` dumps the Transform and Random Selection fields.
+
+## Hypothesis tests (BEG4 ch10, 2026-11-03)
+
+Runner `Capture Rguroo Ch10 (double-click me).bat`; first time on an account, `Seed
+Rguroo Ch10 datasets`. The author only signs in. Scripts: `make_ch10_rguroo.py` (specs),
+`rguroo_ch10_capture.py` (10.2-10.5), `rguroo_ch10_tables.py` (10.6-10.7),
+`rguroo_cut_graph.py`. Every field name and behaviour is written at the top of
+`rguroo_ch10_tables.py`.
+
+- **10.2-10.5**: the chapter 8 dialogs, Test of Hypothesis section (fields recorded in
+  `rguroo_fields_ci_*.json`): mean R511 alpha / R01 alternative / RA7 mu0 / BA10 z / BA9 t;
+  proportion R87 / R79 / R80 / B18 Large sample z (p = p0); variance RM8 / RM6 / RM7 /
+  BN0 Chi-Square. Untick every Confidence Interval method. One report table holds the
+  statistic, the critical value(s) at alpha and the P-Value, so one output picture
+  serves both methods (cut above the P-value graph).
+- **10.6-10.7**: Goodness of Fit (I1, I30 Factor, I31 Frequency, B75, RC9; level table
+  grid `isc_ChiSquareTab_<n>_<m>`, column `ExpProbability`; blank = 1/k) and
+  Contingency Table (I1, RD9, RE0, RE1, B84, RE4) on datasets. No critical value in a
+  table: the **Critical Region graph** states it (5 significant figures) and is the
+  Rejection Region picture.
+- **Dialogs open themselves**: Analysis submenu items by `parameter`
+  (`MeanInferenceOnePopTab`, `ProportionOnePopTab`, `VarianceInferenceOnePopTab`),
+  Goodness of Fit / Contingency Table by title.
+
+**INSPECT A NEW DIALOG LIVE FIRST.** Open Rguroo in the browser pane, have the author
+sign in once, and read the SmartClient widgets before writing fill code. Three full
+runs written from assumptions failed on 10.6/10.7, each costing a sign-in. The causes,
+all found in one live session:
+- every analysis opens a new report tab; old tabs stay in the page OFF SCREEN at about
+  x = -9700, FULL SIZE -- test parent visibility / on-screen position, never size
+  (formOf, preview and showBasics now do);
+- Basics is a toggle: press it once (`_shoot_dialog` already presses it);
+- changing the Dataset empties the factor fields ~0.5 s later, even with the same
+  column names -- wait for the reset, fill, read back;
+- a hidden 574x716 login iframe wins "largest iframe" -- crop to the report frame.
