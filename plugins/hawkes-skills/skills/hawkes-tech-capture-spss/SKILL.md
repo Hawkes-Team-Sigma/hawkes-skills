@@ -462,3 +462,31 @@ methods before any dialog work.
 - A pasted column of 1..325 fills `VAR00001` (verified); the panel renames it StoreID.
 - SPSS starts every session at `SET SEED=2000000` (IBM SET reference), so a fresh session
   repeats the same draws; that is why two runs gave identical numbers.
+
+## Hypothesis tests: both methods (BEG4 ch10, 2026-11-03)
+
+Spec `spss_spec_ch10.py`, run with `SPSS_SPEC=spss_spec_ch10` on the ch3 engine
+(`spss_ch03_capture.py`). Runner: `Capture SPSS Ch10 (double-click me).bat`. Every
+example has two specs: `<slug>_rr` (Rejection Region Method) and `<slug>` (P-value
+Method). The panel has one tab row: Rejection Region: Dialog / Output, P-value:
+Dialog / Output (the widget toggle does not nest).
+
+- **Rejection Region** is always Compute Variable with `IDF.NORMAL` / `IDF.T` /
+  `IDF.CHISQ`. All take the area to the LEFT: a right tail at alpha is `IDF.T(1-alpha,df)`,
+  a two-tailed test `IDF.T(1-alpha/2,df)`.
+- **P-value Method** uses SPSS's own procedure wherever it has one:
+  - 10.2, 10.3, 10.5 (summary data, no procedure takes it): Compute Variable with
+    `CDF.NORMAL` / `CDF.T` / `CDF.CHISQ`; a two-tailed p-value doubles the tail the
+    statistic falls in, as the book does.
+  - 10.4: `PROPORTIONS /ONESAMPLE outcome TESTVAL=p0 TESTTYPES=SCORE CITYPES=NONE` on
+    weighted counts. The Score test is the book's z (no continuity correction). Read
+    One-Sided p or Two-Sided p to match the test.
+  - 10.6: legacy `NPAR TESTS /CHISQUARE=category /EXPECTED=EQUAL|values`.
+  - 10.7: `CROSSTABS /STATISTICS=CHISQ`; read the Pearson Chi-Square row.
+- **PROPORTIONS and NPAR use `picture=None` (the OMS PDF).** A Viewer crop gave a
+  13 px strip on 10.4.2 and the counts table without Test Statistics on 10.6.1.
+  CROSSTABS crops fine (`viewer_wide`).
+- **The engine warms up first** (`NEW FILE. EXECUTE.`, dismiss stray dialogs). After
+  SPSS was force-killed the first job of each run failed to write its verify file.
+- Open: P-value dialog pictures for 10.4, 10.6 and 10.7 (`dialog=None`). Read their
+  accelerators off the rendered labels at zoom before adding them to the key map.
