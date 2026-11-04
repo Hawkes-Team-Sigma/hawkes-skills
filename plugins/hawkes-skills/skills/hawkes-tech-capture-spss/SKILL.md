@@ -488,5 +488,20 @@ Dialog / Output (the widget toggle does not nest).
   CROSSTABS crops fine (`viewer_wide`).
 - **The engine warms up first** (`NEW FILE. EXECUTE.`, dismiss stray dialogs). After
   SPSS was force-killed the first job of each run failed to write its verify file.
-- Open: P-value dialog pictures for 10.4, 10.6 and 10.7 (`dialog=None`). Read their
-  accelerators off the rendered labels at zoom before adding them to the key map.
+- **Procedure dialogs** (kinds `prop1t`, `chisq`, `xtabs`; added 2026-11-03). Menus,
+  read off the title bar: Crosstabs `Alt+A, e, c`; legacy Chi-square `Alt+A, n, l, c`.
+  The pictured frame is One-Sample Proportions > **Tests** (Score only + Test Value),
+  the **Chi-square Test** dialog, and **Crosstabs: Statistics** (Chi-square ticked).
+  - Checkboxes TOGGLE and a fresh Tests sub-dialog ticks Mid-p AND Score, so
+    `_ticked()` reads each box off the picture and presses only the wrong ones.
+    Score (Continuity Corrected)'s key is c, which is Continue: never press it.
+  - Crosstabs and Chi-square have no source-list label (no access key). After Reset
+    the list has focus. In Crosstabs, after the first move focus sits in Row(s):
+    Shift+Tab TWICE to the list (once lands on the arrow, and Space moves the variable
+    BACK), then Tab Tab is the Column(s) arrow.
+  - Chi-square expected values: Alt+V, Tab, number, Alt+A for EACH value (Add drops
+    focus from the box).
+  - A frame is kept only if the syntax the dialog pastes matches the spec's
+    `paste_re` (`_paste_re_check`, which Continues out of a sub-dialog first).
+  - Twenty blind Tab-count tries all failed; one run photographing every keystroke
+    (`probe_ch10_steps.py`) found the walk. Photograph first.
