@@ -2024,3 +2024,18 @@ The Result line carries the statistic, the critical value(s) and the p-value.
 Builder: `_build/build_ch10_otech.py`; decisions:
 `stat-tools/CH10_HYPOTHESIS_TEST_TOOL_METHODS.md`; author flags:
 `stat-tools/CH10_AUTHOR_FLAGS.md`.
+
+## A confidence statement beside a test (BINDING, author, 2026-11-03)
+
+When a tool prints a confidence interval or bound beside a hypothesis test, set its
+level to 100(1 - alpha), so the printout agrees with the test (Minitab Options >
+Confidence level; R `conf.level`). Keep a picture only if it shows that level.
+
+For a ONE-TAILED test the printout is a one-sided bound, not an interval: left-tailed
+-> upper bound, right-tailed -> lower bound. Every such panel carries a Be aware! box
+above step 1 (`<div class="warn top">`), with the numbers on screen:
+"For this left-tailed test Minitab reports a one-sided 99% upper bound, not a
+confidence interval." Two-tailed tests print an ordinary interval and get no box. A tool
+whose output shows no interval (Excel, SPSS with CITYPES=NONE, Rguroo with the CI
+methods unticked, Desmos with Confidence Interval folded) gets no box -- check the
+picture, do not assume. Chapter 10 has it on Minitab 10.2-10.5 and R 10.4.2/10.4.4.
