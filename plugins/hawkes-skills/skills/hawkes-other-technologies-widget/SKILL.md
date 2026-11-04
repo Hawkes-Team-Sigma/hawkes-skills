@@ -2039,3 +2039,18 @@ confidence interval." Two-tailed tests print an ordinary interval and get no box
 whose output shows no interval (Excel, SPSS with CITYPES=NONE, Rguroo with the CI
 methods unticked, Desmos with Confidence Interval folded) gets no box -- check the
 picture, do not assume. Chapter 10 has it on Minitab 10.2-10.5 and R 10.4.2/10.4.4.
+
+## Sources: every function and method links to the tool's own latest docs (BINDING, 2026-11-03)
+
+Every panel cites the vendor's own, most recent documentation for each function it
+calls and each dialog it opens -- not only Excel. Chapter 10 shipped with links on the
+Excel and R panels only; the other tools had `refs=[]`. Read each page before adding it
+to `tool_docs.py` (quote + date), use the newest version the vendor publishes, and let
+the builder fail when a key is missing. Where the vendor documents nothing (Rguroo has
+no Variance Inference chapter), cite nothing rather than a page that does not support
+the step. To refresh links in a SHIPPED widget, replace only its Sources block: a plain
+rebuild throws away picture descriptions patched in after the build.
+
+The Hawkes Stat Tool's Chapter 10 panels show both methods like every other tool:
+two verified captures per example (Critical value approach, P-value approach), built by
+`ot_hk_ch10.py` from `hawkes_stattool_shots_ch10.py`.
