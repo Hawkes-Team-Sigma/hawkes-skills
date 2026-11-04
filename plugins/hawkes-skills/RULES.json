@@ -1,5 +1,53 @@
 [
  {
+  "id": "figure-box-width",
+  "statement": "A titled figure box (inline-block with a max-width) that holds a width:100% SVG sets width:100% itself; without it the portal shrinks the figure to the title bar and labels become unreadable (Elite, 4.1.CQ6/CQ7, 2026-11-04)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "sbs-mc-settings",
+  "statement": "A Step-By-Step multiple-choice sub-step carries the full settings block with ShowPreviousStepAnswer false (as 4.4.TB8); empty metadata after a free-response sub-step had the screen reader read that answer before every choice (Elite, 4.5.TB35-TB40, 2026-11-04). WARN until Elite confirms",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "complement-notation",
+  "statement": "The complement is A^{\\complement} (A∁), read 'A complement' in the student portal; the intent=\"complement:postfix\" markup and spoken twins are retired (author 2026-11-03; 4.4.TB3 missed, Elite 2026-11-04)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "ee-formula-centered",
+  "statement": "A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "static-text-in-iteration-table",
   "statement": "The iteration table holds only what varies (a word, phrase or number); text that is the same in every version stays in the question, with only the changing part as a variable (author, 2026-10-25). A column whose every cell is one whole figure (an <svg> or a QB graph) is exempt (author, 2026-10-28)",
   "enforced": "ERROR",
@@ -1093,7 +1141,7 @@
   "id": "table-width",
   "statement": "Data table has no fixed width",
   "enforced": "ERROR",
-  "error_checks": 1,
+  "error_checks": 2,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
@@ -1505,7 +1553,7 @@
   "statement": "FR steps set metadata.TextBoxSize, never Auto",
   "enforced": "ERROR",
   "error_checks": 4,
-  "warn_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [
    "12"
@@ -1739,7 +1787,7 @@
   "statement": "ShowPreviousStepAnswer true when a part reuses an earlier answer",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 2,
+  "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [
    "15"

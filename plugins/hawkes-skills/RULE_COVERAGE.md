@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 131 |
-| **not enforced at all** (manual review only) | **26** |
-| enforced as a WARNING only (never blocks) | 52 |
+| tracked rules | 135 |
+| **not enforced at all** (manual review only) | **27** |
+| enforced as a WARNING only (never blocks) | 54 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 56 |
-| validator checks total | 92 ERROR / 138 WARN |
+| not on the reviewer checklist | 60 |
+| validator checks total | 93 ERROR / 140 WARN |
 | reviewer checklist items | 122 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **ee-formula-centered** — A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
 - **rule-first-tutor** — When the question turns on a definition or rule (sample space, classical probability), the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -96,6 +99,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **sbs-mc-settings** — A Step-By-Step multiple-choice sub-step carries the full settings block with ShowPreviousStepAnswer false (as 4.4.TB8); empty metadata after a free-response sub-step had the screen reader read that answer before every choice (Elite, 4.5.TB35-TB40, 2026-11-04). WARN until Elite confirms  (1 warn checks)
+- **complement-notation** — The complement is A^{\complement} (A∁), read 'A complement' in the student portal; the intent="complement:postfix" markup and spoken twins are retired (author 2026-11-03; 4.4.TB3 missed, Elite 2026-11-04)  (1 warn checks)
 - **cv-mean-near-zero** — The coefficient of variation is not used when the mean is close to zero: a very small mean inflates the CV to an uninformative value; a keyed CV above 100% is the warning sign  (1 warn checks)
 - **full-precision-later-part** — A part that computes with an earlier part's answer uses a full-precision column for it, its key comes from that value, and its question says 'Use full precision, or at least six decimal places, in your calculations, not the rounded answer from the previous part.'; the earlier part keeps its own rounding  (1 warn checks)
 - **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
@@ -143,7 +148,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider  (1 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
-- **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (2 warn checks)
+- **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (3 warn checks)
 - **eqalign-variable-once** — Inside an \eqalign the left-hand side is written on the FIRST line only; later lines start at the relation. Repeating 'P=' reads as two assertions rather than one derivation. The chain ends ON the result, with \approx whenever ANY iteration does not divide evenly -- and the sentence that used to restate the result then goes  (1 warn checks)
 - **formula-then-case-separate** — A general formula and the same formula for the question's case (nCr, then nCn) are two expressions with a sentence between; &= continuation rows stay in one \eqalign. Paired statements (H0/Ha, np >= 10 / n(1-p) >= 10) are not covered by this ruling  (1 warn checks)
 - **sbs-header-matches-solution** — The SBS header opens with the Solution's 'You were asked to ...' sentence, word for word; a fix to one is a fix to both  (1 warn checks)
@@ -157,6 +162,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `choices-distinguishable` | NONE | 0/0 | — | 1 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
+| `ee-formula-centered` | NONE | 0/0 | — | 1 |
 | `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
 | `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
@@ -183,6 +189,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
 | `ask-repeated` | WARN | 0/2 | — | 2 |
+| `complement-notation` | WARN | 0/1 | — | 1 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `cv-mean-near-zero` | WARN | 0/1 | — | 1 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
@@ -212,9 +219,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `runtogether-names` | WARN | 0/2 | 12b, 19j | 4 |
 | `runtogether-spoken` | WARN | 0/2 | 19j | 1 |
 | `sbs-header-matches-solution` | WARN | 0/1 | 7 | 1 |
+| `sbs-mc-settings` | WARN | 0/1 | — | 1 |
 | `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
-| `show-prev-step` | WARN | 0/2 | 15 | 2 |
+| `show-prev-step` | WARN | 0/3 | 15 | 2 |
 | `signed-number-token` | WARN | 0/2 | 19h | 1 |
 | `solution-full-stop` | WARN | 0/1 | 14d | 1 |
 | `solution-references-previous-part` | WARN | 0/1 | 10b | 1 |
@@ -250,6 +258,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 7/14 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
+| `figure-box-width` | ERROR | 1/0 | — | 1 |
 | `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
@@ -271,10 +280,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
-| `table-width` | ERROR | 1/0 | — | 5 |
+| `table-width` | ERROR | 2/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
-| `textbox-size` | ERROR | 4/0 | 12 | 4 |
+| `textbox-size` | ERROR | 4/1 | 12 | 4 |
 | `thousands-separator` | NOTE | 0/0 | 19g | 1 |
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
 | `tolerance-missing` | ERROR | 1/0 | 16a | 1 |

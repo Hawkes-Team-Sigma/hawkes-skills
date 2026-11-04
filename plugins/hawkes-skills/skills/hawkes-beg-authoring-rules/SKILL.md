@@ -3219,6 +3219,38 @@ solution never says "approximately". The whole-number k and the key are checked 
 by version by the practice student's empirical rule calculator.
 
 
+#### Findings from the 4.1, 4.4 and 4.5 Elite review (2026-11-04)
+
+Ten questions came back as Edits needed. Two were fixes that never reached the
+student's screen, so check what the portal draws, not only the JSON.
+
+- **A figure box sets `width:100%` beside its max-width.** The titled box
+  (`<span style="display:inline-block;...;max-width:480px;width:100%;">`, title
+  bar span, then the figure) is shrink-to-fit. With an SVG inside at
+  `width:100%` and no width on the box, the browser sizes the box to its title
+  bar: 4.1.CQ6/CQ7's tree drew at about 190 px, so labels set to 16 showed at
+  6-7 px. Enlarging the font did nothing, and Elite reported it twice. With
+  `width:100%` on the box the tree drew at 454 px, labels about 15.5 px
+  (measured). ERROR (`check_figure_box_width`). The 4.2 figures already had it.
+- **A Step-By-Step multiple-choice sub-step carries the full settings block.**
+  Copy 4.4.TB8's: `ShowPreviousStepAnswer: false`, `MCAnswersPerLine: 1`, the
+  rest of its metadata (no `TextBoxSize` inside a sub-step's metadata; see
+  `check_sbs_metadata_textboxsize`), plus `textBoxSize: "Small"` and
+  `allAnswersAreLocked: false` on the sub-step. 4.5.TB35-TB40 had
+  `"metadata": {}` after a free-response sub-step, and the portal's screen
+  reader read that sub-step's answer ("n", "1", "n - 1") before every choice.
+  Filling the block is the fix applied; Elite's recheck is pending, so it is a
+  WARN (`check_sbs_mc_settings`) until confirmed. Still flagged and untouched:
+  4.3.CQ1_elite, 5.1.CQ2_elite, 5.1.RD3.
+- **A formula in an error explanation goes on its own centered line**, as in
+  the Solution: `...in the sample space.<br />&nbsp;<div
+  style="text-align:center">@Expression[11]</div><br />You may want to check
+  your work and try again.` Not at the end of the sentence (4.1.CQ7, 4.1.RD1).
+  Point to the formula, never to the values that give the answer (see the 4.1
+  findings of 2026-10-05).
+- **Complement:** see "How A^c is read aloud" below; 4.4.TB3 was missed when
+  the lesson was switched to `\complement`.
+
 #### Findings from the 4.2 Elite review (2026-10-06)
 
 Elite's notes on 4.2.CQ3, CQ4 and CQ5 (CQ2: no issues). Checked against the
@@ -3350,18 +3382,21 @@ own rule overrules it (first bullet); the rest extend existing rules.
   complement is written A^c: Section 4.2 defines the complement of E as E^c
   (it also lists E' and E-bar). Example 4.4.3 writes "Not Spam" only because
   its events are named in words; with letter events, A^c is the book's form.
-- **How A^c is read aloud (author, 2026-11-02).** QB's preview honours the
-  MathML `intent="complement:postfix($a)"` and says "A complement"; the student
-  portal's reader (MathJax speech, ClearSpeak) ignores `intent` and says "A to
-  the c-th power". Where A^c is hand-written MathML in prose or in an iteration
-  cell (an answer choice from the table, a tutor line), give that math a spoken
-  twin: `<span aria-hidden="true"><math>...</math></span><span
-  class="sr-only">P of A complement given B</span>` (4.4.TB1 to TB4). In the
-  Expression Builder a twin is NOT allowed (it breaks the parse; see the
-  expressions rule), and no superscript form reads "complement" there, so keep
-  the book's A^c and answer Elite that it is a limit of the portal's reader, not
-  of the question; the fix belongs to the platform. Do not switch to A' or A-bar
-  to get a better reading.
+- **How A^c is read aloud — write `\complement` (author, 2026-11-03; replaces
+  the 2026-11-02 spoken-twin rule).** The student portal's reader (MathJax
+  speech, ClearSpeak) ignores MathML `intent`, so `A^{c}` with
+  `intent="complement:postfix($a)"` is read "A to the c-th power" there, even
+  though QB's preview says "A complement". Write the complement as
+  `A^{\complement}` (shown A∁); the portal reads it "A complement". In
+  hand-written MathML (iteration cells, answer choices from the table) that is
+  `<msup><mi>A</mi><mi mathvariant="normal">&#x2201;</mi></msup>`, with no
+  `intent`. This works in the Expression Builder and in iteration cells alike,
+  so there is no spoken twin anywhere: the `<span aria-hidden>` +
+  `sr-only` twins of 2026-11-02 were reverted on 4.4.TB1, TB2, TB4 and TB3.
+  Done on 4.4.TB1 to TB10, 4.4.RD1, RD3 and 4.6.TB16. **When this fix is
+  applied to a lesson, grep EVERY question in it for `complement:postfix` and
+  `<mi>c</mi></msup>`** — 4.4.TB3 was missed on 2026-11-03 and came back from
+  Elite as "issue not fixed" (2026-11-04). Do not switch to A' or A-bar.
 
 #### Findings from the 4.3.RD1 Elite review (2026-10-12)
 

@@ -2190,6 +2190,84 @@ def check_prefix_equals(q, warnings):
                                 f"-- write it as '{v}=' (Elite, 4.2.CQ4, 2026-10-06)")
 
 
+def check_figure_box_width(q, errors):
+    """A titled figure box is a shrink-to-fit `display:inline-block` span with
+    a max-width. When the SVG inside it is `width:100%` and the box itself sets
+    no width, each waits on the other and the browser sizes the box to its
+    title bar: the student portal drew the 4.1.CQ6 tree at about 190 px, so
+    16-unit labels showed at 6-7 px and Elite reported them unreadable twice
+    after the font had been enlarged (2026-11-03, 2026-11-04). Fix: add
+    `width:100%;` to the box, beside its max-width, as the 4.2 figures do."""
+    cells = _var_cells(q)
+    def svg_full_width(chunk):
+        if re.search(r'<svg\b[^>]*style="[^"]*(?<![-\w])width:\s*100%', chunk):
+            return True
+        for name, col in re.findall(r'@Variable\.(\w+)\[([A-Z])\]', chunk):
+            if any(re.search(r'<svg\b[^>]*style="[^"]*(?<![-\w])width:\s*100%', c)
+                   for c in cells.get((name, col), [])):
+                return True
+        return False
+    seen = set()
+    for label, text in _iter_text_fields(q):
+        if label.startswith("variables["):
+            continue
+        for m in re.finditer(r'<span style="([^"]*display:\s*inline-block[^"]*)">', text):
+            style = m.group(1)
+            if "max-width" not in style or re.search(r'(?<![-\w])width:', style):
+                continue
+            if svg_full_width(text[m.end():m.end() + 1500]):
+                key = re.sub(r'\[\d+\]', '[*]', label)
+                if key in seen:
+                    continue
+                seen.add(key)
+                errors.append(
+                    f"{label}: a figure box (inline-block with max-width) holds a "
+                    f"width:100% SVG but sets no width of its own, so the portal "
+                    f"shrinks the figure to the title bar and its labels become "
+                    f"unreadable -- add 'width:100%;' to the box style "
+                    f"(Elite, 4.1.CQ6, 2026-11-04)")
+
+
+def check_complement_markup(q, warnings):
+    """The complement is A^{\\complement} (A∁), which the student portal reads
+    "A complement". The retired form, <msup intent="complement:postfix(...)">
+    over a letter c, is read "A to the c-th power" there; 4.4.TB3 kept it when
+    the rest of 4.4 was switched and came back from Elite (2026-11-04)."""
+    blob = json.dumps(q, ensure_ascii=False)
+    n = blob.count('complement:postfix')
+    if n:
+        warnings.append(
+            f"{n} complement(s) still use the retired complement:postfix intent "
+            f"markup, read 'A to the c-th power' in the student portal -- write "
+            f"A^{{\\complement}} (MathML mi mathvariant normal, &#x2201;), "
+            f"as 4.4.TB1 to TB10 do (Elite, 4.4.TB3, 2026-11-04)")
+
+
+def check_sbs_mc_settings(q, warnings):
+    """A Step-By-Step multiple-choice sub-step needs the full settings block,
+    with ShowPreviousStepAnswer false, as 4.4.TB8 has. 4.5.TB35-TB40 left it
+    as "metadata": {} after a free-response sub-step, and the portal's screen
+    reader read that sub-step's answer ("n", "1", "n - 1") before every
+    choice (Elite, 2026-11-04). Filling the block is the fix applied; WARN
+    until Elite confirms the reading is clean."""
+    for si, st in enumerate(q.get("steps") or []):
+        sbs = st.get("stepByStep") or []
+        for bi, sb in enumerate(sbs):
+            if not isinstance(sb, dict) or sb.get("answerType") != "multipleChoice":
+                continue
+            md = sb.get("metadata")
+            if not md:
+                after_fr = bi > 0 and isinstance(sbs[bi - 1], dict) and \
+                    sbs[bi - 1].get("answerType") == "freeResponse"
+                warnings.append(
+                    f"steps[{si}].stepByStep[{bi}].metadata: empty settings on a "
+                    f"multiple-choice sub-step"
+                    f"{' that follows a free-response sub-step' if after_fr else ''} "
+                    f"-- copy 4.4.TB8's block (ShowPreviousStepAnswer false, "
+                    f"MCAnswersPerLine 1, ...; no TextBoxSize inside metadata) "
+                    f"(Elite, 4.5.TB35, 2026-11-04)")
+
+
 def check_block_to_block_gap(q, NOTES):
     """`</div><br />&nbsp;<div>` renders TWO blank lines between two blocks
     (measured by rendering); one `<br />` is the house gap there (Elite,
@@ -5629,6 +5707,9 @@ def run_checks(data):
     check_outcome_sequence_spoken(data, warnings)
     check_prefix_equals(data, warnings)
     check_block_to_block_gap(data, NOTES)
+    check_figure_box_width(data, errors)
+    check_sbs_mc_settings(data, warnings)
+    check_complement_markup(data, warnings)
     check_part_capitalized(data, warnings)
     check_earlier_value_stated(data, warnings)
     check_negative_columns_lifted(data, warnings)

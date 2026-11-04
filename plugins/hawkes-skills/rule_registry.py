@@ -118,6 +118,30 @@ AUTHOR_DOCS = [
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
 
+    # --- Added 2026-11-04 from the 4.1 / 4.4 / 4.5 Elite review: two fixes that
+    # were in the JSON but never reached the student's screen, one missed file,
+    # and one layout note.
+    ("figure-box-width",
+     "A titled figure box (inline-block with a max-width) that holds a width:100% SVG sets "
+     "width:100% itself; without it the portal shrinks the figure to the title bar and labels "
+     "become unreadable (Elite, 4.1.CQ6/CQ7, 2026-11-04)",
+     ["figure box"]),
+    ("sbs-mc-settings",
+     "A Step-By-Step multiple-choice sub-step carries the full settings block with "
+     "ShowPreviousStepAnswer false (as 4.4.TB8); empty metadata after a free-response sub-step "
+     "had the screen reader read that answer before every choice (Elite, 4.5.TB35-TB40, "
+     "2026-11-04). WARN until Elite confirms",
+     ["multiple-choice sub-step"]),
+    ("complement-notation",
+     "The complement is A^{\\complement} (A∁), read 'A complement' in the student portal; the "
+     "intent=\"complement:postfix\" markup and spoken twins are retired (author 2026-11-03; "
+     "4.4.TB3 missed, Elite 2026-11-04)",
+     ["complement:postfix"]),
+    ("ee-formula-centered",
+     "A formula in an error explanation goes on its own centered line, as in the Solution, not "
+     "at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED",
+     ["own centered line"]),
+
     # --- Added 2026-10-25 by the author, while rebuilding BEG 3e 3.2 case 23: the
     # live question asked for the CV of two unnamed data sets, some shaped like test
     # and IQ scores, and nothing said an interval variable was not allowed.
