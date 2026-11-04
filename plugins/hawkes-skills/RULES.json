@@ -36,6 +36,16 @@
   ]
  },
  {
+  "id": "fr-answer-mathml",
+  "statement": "A free-response answer whose value is LaTeX with structure (a fraction, power or root) carries its MathML in textBoxes[].mathml with frPattern multipleAnswers; the writer sends none and the save fails with 400 'Answer Text Box MathML is required' (4.3.CQ1, 2026-11-04)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
   "id": "ee-formula-centered",
   "statement": "A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED",
   "enforced": "NONE",

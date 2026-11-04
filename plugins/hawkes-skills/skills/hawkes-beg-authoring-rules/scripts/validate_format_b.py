@@ -2228,6 +2228,39 @@ def check_figure_box_width(q, errors):
                     f"(Elite, 4.1.CQ6, 2026-11-04)")
 
 
+_FR_LATEX = re.compile(r'\\(?!variable\b|percent\b)[A-Za-z]+|[\^_]')
+
+
+def check_fr_answer_mathml(q, errors):
+    """A free-response answer whose value is LaTeX with structure (a fraction,
+    a power, a root: anything beyond one variable chip, a number or \\percent)
+    must carry its MathML in textBoxes[].mathml, with frPattern
+    "multipleAnswers". The writer builds MathML only for a bare chip or number;
+    for \\dfrac{...}{...} it sends none and the save fails with 400
+    "question.Steps[0].StepByStep.Steps[0].MathML: Answer[0] Text Box[0]
+    MathML is required." (4.3.CQ1_elite, 2026-11-04, scraped and never saved
+    before). Copy 4.5.TB35's shape: {"value": L, "textBoxes": [{"value": L,
+    "mathml": "<math ...><mfrac><mn>@Variable.N[C]</mn>...</math>"}]}."""
+    for si, st in enumerate(q.get("steps") or []):
+        subs = [(f"steps[{si}]", st)] + [
+            (f"steps[{si}].stepByStep[{bi}]", sb)
+            for bi, sb in enumerate(st.get("stepByStep") or []) if isinstance(sb, dict)]
+        for where, s in subs:
+            if s.get("answerType") != "freeResponse":
+                continue
+            for ai, a in enumerate(s.get("answers") or []):
+                boxes = a.get("textBoxes") or [{"value": a.get("value", "")}]
+                for ti, tb in enumerate(boxes):
+                    v = str(tb.get("value") or "")
+                    if v and _FR_LATEX.search(v) and not tb.get("mathml"):
+                        errors.append(
+                            f"{where}.answers[{ai}] text box {ti}: answer '{v[:50]}' is "
+                            f"LaTeX with structure but has no MathML -- the save fails "
+                            f"with 400 'Answer Text Box MathML is required'; add "
+                            f"textBoxes with its mathml, as 4.5.TB35 "
+                            f"(4.3.CQ1, 2026-11-04)")
+
+
 def check_complement_markup(q, warnings):
     """The complement is A^{\\complement} (A∁), which the student portal reads
     "A complement". The retired form, <msup intent="complement:postfix(...)">
@@ -5710,6 +5743,7 @@ def run_checks(data):
     check_figure_box_width(data, errors)
     check_sbs_mc_settings(data, warnings)
     check_complement_markup(data, warnings)
+    check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)
     check_earlier_value_stated(data, warnings)
     check_negative_columns_lifted(data, warnings)

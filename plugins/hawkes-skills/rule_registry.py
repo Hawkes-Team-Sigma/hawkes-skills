@@ -137,6 +137,11 @@ TOPICS = [
      "intent=\"complement:postfix\" markup and spoken twins are retired (author 2026-11-03; "
      "4.4.TB3 missed, Elite 2026-11-04)",
      ["complement:postfix"]),
+    ("fr-answer-mathml",
+     "A free-response answer whose value is LaTeX with structure (a fraction, power or root) "
+     "carries its MathML in textBoxes[].mathml with frPattern multipleAnswers; the writer sends "
+     "none and the save fails with 400 'Answer Text Box MathML is required' (4.3.CQ1, 2026-11-04)",
+     ["Text Box MathML is required"]),
     ("ee-formula-centered",
      "A formula in an error explanation goes on its own centered line, as in the Solution, not "
      "at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED",

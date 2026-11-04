@@ -832,6 +832,26 @@ the save fails the same way (BEG 4e 8.2.RD1 and RD2, 2026-10-30). Remove it, the
 every later expression down one, both its `index` and every `@Expression[n]` reference.
 The validator ERRORS on an empty expression too.
 
+### Known 400: "Answer[0] Text Box[0] MathML is required"
+
+```json
+{"message": "The request is invalid.",
+ "modelState": {"question.Steps[0].StepByStep.Steps[0].MathML":
+   ["Answer[0] Text Box[0] MathML is required."]}}
+```
+
+**Cause:** a free-response answer whose value is LaTeX with structure, such as
+`\dfrac{\variable[BEG4][H]}{\variable[BEG4][I]}`. The writer builds an answer's
+MathML only for a bare variable chip or a number, and sends none for a fraction,
+power or root. **Fix:** give the answer a `textBoxes` entry carrying its MathML, as in
+4.5.TB35, and set the step's `frPattern` to `"multipleAnswers"`:
+`{"value": L, "textBoxes": [{"value": L, "mathml": "<math ...><mstyle
+displaystyle=\"true\"><mfrac><mn>@Variable.BEG4[H]</mn><mn>@Variable.BEG4[I]</mn></mfrac></mstyle></math>"}]}`.
+The step numbers in the message are 0-based (`Steps[0]` is Step-By-Step Step 1).
+Found on BEG 4e 4.3.CQ1_elite (2026-11-04), a question scraped from Team Elite's
+folder and never saved by the writer before. `validate_format_b.py` now ERRORS on
+it (`check_fr_answer_mathml`).
+
 ### "Math input error" in the QB preview
 
 **Cause:** an expression's `mathml` holds LaTeX text, for example `<math>x_i</math>` or
