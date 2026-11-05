@@ -19,6 +19,14 @@ description: "Produce NEW R (RStudio console) screenshots for Hawkes stats lesso
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 
 ## STOP — the process is already established; do not re-derive it
@@ -298,3 +306,8 @@ Both start from the same given values and test statistic.
 dropped (`'%.7g'`: 2.824370 prints `2.82437`). A prefix of a longer string failed
 three shots. In a test's printout (print.htest): statistic 5 significant figures,
 p-value 4, `< 2.2e-16` below that. Runner: `Capture R Ch10 (double-click me).bat`.
+
+## Warnings after a fresh sign-in (2026-11-04)
+
+Right after sign-in, "invalid graphics state" warnings still printed under one answer
+despite the flush. Look at every picture; retake that row with `--only`.

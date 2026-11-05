@@ -19,6 +19,14 @@ description: "Build the Other Technologies tab widget for a Hawkes GT Learn Scre
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 > **Accessibility gate (binding).** Any change to a widget, by this skill or any other, ends with `python tools/a11y/audit_a11y.py <changed files>`. Any ERR blocks delivery: fix it, or tell the user in plain words which rule it breaks. The rules and codes are in `hawkes-widget-accessibility`, **Verify before delivering**.
 
@@ -2069,3 +2077,10 @@ rebuild throws away picture descriptions patched in after the build.
 The Hawkes Stat Tool's Chapter 10 panels show both methods like every other tool:
 two verified captures per example (Critical value approach, P-value approach), built by
 `ot_hk_ch10.py` from `hawkes_stattool_shots_ch10.py`.
+
+## Hawkes Stat Tool pages added for the Finder (2026-11-04)
+
+Continuous Distributions > Chi-Square (inverse) (`chiinv.js`) and Chi-Square (probability)
+(`chiprob.js`), built like F inverse / Student t probability, with smoke tests; captured by
+`hawkes_ff_chicrit_shots.py` / `hawkes_ff_chiprob_shots.py`. A card note names no lesson
+example (the Finder is shared by BEG, DBS and DIS) and never compares tools.

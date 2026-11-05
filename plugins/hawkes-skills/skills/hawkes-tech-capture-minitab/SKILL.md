@@ -19,6 +19,14 @@ description: "Produce NEW Minitab screenshots (filled dialog + output pane) for 
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 
 ## HOW MINITAB WEB BEHAVES — read this before debugging anything
@@ -622,3 +630,9 @@ area 1 - alpha for a right tail and 1 - alpha/2 for a two-tailed z or t. Runner:
   deviation ...).
 - The widget's picture toggle does not nest, so the panel has ONE tab row:
   Rejection Region: Dialog / Output, P-value: Dialog / Options / Output.
+
+## Cumulative Distribution Function route (2026-11-04)
+
+`minitab_ch10_capture.r_cdf` is `r_crit` on the CDF dialog (title "Cumulative Probability",
+same ids). The output heads its column P( X <= x ): cite that heading for "subtract from 1",
+never an absence claim. Map: `minitab_ch9_map.CDF_CHI` / `ICDF_CHI`.

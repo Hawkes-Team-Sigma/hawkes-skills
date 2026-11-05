@@ -19,6 +19,14 @@ description: "Produce NEW Rguroo screenshots (filled Probability Calculator + sh
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 
 ## STOP — the process is already established; do not re-derive it
@@ -394,3 +402,15 @@ all found in one live session:
 - changing the Dataset empties the factor fields ~0.5 s later, even with the same
   column names -- wait for the reset, fill, read back;
 - a hidden 574x716 login iframe wins "largest iframe" -- crop to the report frame.
+
+## Sign-in, tall windows, the inverse tail (2026-11-04)
+
+* Open at the NORMAL viewport and go tall (`page.set_viewport_size`) only after the
+  workspace is up: at 2300 px the "already logged in -- close the existing session?" box sat
+  below the screen and LOGIN did nothing.
+* A hidden `login.html` iframe stays after sign-in, so `rguroo_capture._logged_in` never
+  passes. `rguroo_capture_wait.py` waits for the open dialog -- no Enter key (an Enter typed
+  in a terminal tab never reached `input()`).
+* Probability => Values: the tail menu is `IType` (Lower Tail = Below, Upper Tail = Above);
+  set it with a `tail` spec column. Map: `_build/rguroo_auto/rguroo_probcalc_map.py`. Two rows
+  with identical inputs draw no new graph and time out.

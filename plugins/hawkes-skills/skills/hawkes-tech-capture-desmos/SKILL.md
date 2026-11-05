@@ -19,6 +19,14 @@ description: "Produce NEW Desmos live-session recordings for Hawkes stats lesson
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 
 ## STOP — the process is already established; do not re-derive it
@@ -457,3 +465,9 @@ No one-variance test exists: 10.5 uses the saved Hawkes template
 template renders only the lines in view: `focusexpr` the last line, then Escape,
 before `seetext`, and size `vh` so the checked values share the final frame.
 Generator `make_ch10_desmos.py`; runner `Capture Desmos Ch10 (double-click me).bat`.
+
+## Chi-square left tail in Bounds mode (2026-11-04)
+
+`distregion:left | distcompute:Bounds | distarea:0.025` (`desmos_ff_chicrit_left.csv`, df 10
+-> 3.247, caret 3.24697278024). Do not keep an untested "typing ... gives the same value"
+line: the old card's `inversecdf` sentence was dropped for that reason.

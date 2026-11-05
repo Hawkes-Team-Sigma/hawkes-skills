@@ -19,6 +19,14 @@ description: "Produce NEW Excel screenshots for Hawkes stats lessons - both the 
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 
 ## STOP — the process is already established; do not re-derive it
@@ -417,3 +425,8 @@ or the other way round. Runner: `Capture Excel Ch10 (double-click me).bat`.
   expected table came out 1346 px wide and unreadable at 500.
 - After a COM crash an orphaned Excel blocks the next run ("can not automate the
   makepy process"). Close only the Excel the crashed run opened (start time vs log).
+
+## Left-tail critical value sheet (2026-11-04)
+
+`functions_ff_chi_crit_left.csv` (=CHISQ.INV(B1,B2), 0.025, df 10 -> 3.246973). The `exp`
+column must be a plain number: `np.float64(...)` written into it failed the value check.

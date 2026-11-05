@@ -19,6 +19,14 @@ description: "Produce NEW SPSS screenshots (filled Compute Variable dialog + Dat
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 
 ## STOP — the process is already established; do not re-derive it
@@ -520,3 +528,10 @@ Dialog / Output (the widget toggle does not nest).
     `paste_re` (`_paste_re_check`, which Continues out of a sub-dialog first).
   - Twenty blind Tab-count tries all failed; one run photographing every keystroke
     (`probe_ch10_steps.py`) found the walk. Photograph first.
+
+## Crosstabs on raw data; IDF.CHISQ grids (2026-11-04)
+
+Two categorical columns as numeric codes with VALUE LABELS, no Weight Cases. For a 2x2 table
+Chi-Square Tests adds Continuity Correction and Fisher's Exact rows: steps read the Pearson
+row and say nothing about the others. Critical values: a `_grid` spec per tail,
+`IDF.CHISQ(1-area,df)` / `IDF.CHISQ(area,df)` (IBM's wording in tool_docs).

@@ -28,6 +28,14 @@ description: >
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 ## STOP — the process is established; do not re-derive it
 
@@ -617,3 +625,10 @@ docstring lists every route); per-example check in `jmp_ch10_verify.txt`. All 16
   ~556 px tall: crop the picture afterwards (`make_ch10_jmp.py --crop`).
 - Probe before capture: five short probe runs (`jmp_ch10_probe*.jsl`) each logging the
   text JMP shows, then the capture written from them. It worked first time.
+
+## Two raw categorical columns; Contingency options; chi-square formula columns (2026-11-04)
+
+Fit Y by X with no Freq counts the rows itself. Counts only: `Contingency Table(Total %(0),
+Col %(0), Row %(0))` and `Mosaic Plot(0)` (Contingency Table / Contingency Analysis red
+triangles; sourced in tool_docs). ChiSquare Quantile and ChiSquare Distribution take / give
+the area to the LEFT (JMP's wording in tool_docs). Scripts: `make_jmp_ch10_ff_{a,c,cp}.py`.

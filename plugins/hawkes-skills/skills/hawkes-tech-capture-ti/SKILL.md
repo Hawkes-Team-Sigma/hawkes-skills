@@ -19,6 +19,14 @@ description: "Produce NEW TI-84 Plus CE screenshots for Hawkes stats lessons fro
 > Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
 > add it to the tool and test it -- do not write a workaround note on Hala's behalf.
 
+> **BATCH A TOOL FOR THE WHOLE CHAPTER (binding, Hala, 2026-11-04).** Run each tool ONCE
+> per chapter: every card, both methods, both tails, in one spec and one run, then ONE
+> combined preview. Never one card for one tool at a time ("running one function one tool at
+> a time is stupid ... we used to run a whole tool batch for all the chapter"): on chapter 10
+> it meant a fresh sign-in or SmartView setup per card. `_build/make_ch10_ff_bats.py` writes
+> "Capture <Tool> Ch10 Finder (double-click me).bat" for all nine tools -- copy it for the
+> next chapter. When Hala says to run to the end without asking, do not stop for approvals.
+
 
 ## STOP — the process is already established; do not re-derive it
 
@@ -188,3 +196,11 @@ See `hawkes-qb-rebuild`, "The sign-off".
 Tool #7 of nine. Shared contract: `Other_Technologies/_build/docs/TECH_CAPTURE_PLAYBOOK.md`.
 The older guided script `ti_ff_shots.py` (a person presses keys) is for Function Finder cards,
 not book examples.
+
+## One list per chapter; the extra capture (2026-11-04)
+
+Run a chapter's Finder screens as ONE list (`ti_ch10_ff_all.csv`, 31 screens) so SmartView
+is set up and saved once. SmartView saved one MORE capture than the run took (a blank home
+screen, last): check the contact sheet and move the stray file out of `_work/saved` before
+`ti_import_captures.py`. A `has:{1` check failed on a correct list screen (the list prints
+with spaces): look before retaking.
