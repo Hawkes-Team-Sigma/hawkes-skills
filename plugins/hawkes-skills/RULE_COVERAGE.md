@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 61 |
-| validator checks total | 95 ERROR / 142 WARN |
+| validator checks total | 96 ERROR / 150 WARN |
 | reviewer checklist items | 122 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -98,7 +98,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 - **sbs-mc-settings** — A Step-By-Step multiple-choice sub-step carries the full settings block with ShowPreviousStepAnswer false (as 4.4.TB8); empty metadata after a free-response sub-step had the screen reader read that answer before every choice (Elite, 4.5.TB35-TB40, 2026-11-04). WARN until Elite confirms  (1 warn checks)
 - **complement-notation** — The complement is A^{\complement} (A∁), read 'A complement' in the student portal; the intent="complement:postfix" markup and spoken twins are retired (author 2026-11-03; 4.4.TB3 missed, Elite 2026-11-04)  (1 warn checks)
-- **ee-formula-centered** — A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04; 4.6.RD1, 2026-11-05)  (1 warn checks)
+- **ee-formula-centered** — A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04; 4.6.RD1, 2026-11-05)  (2 warn checks)
 - **cv-mean-near-zero** — The coefficient of variation is not used when the mean is close to zero: a very small mean inflates the CV to an uninformative value; a keyed CV above 100% is the warning sign  (1 warn checks)
 - **full-precision-later-part** — A part that computes with an earlier part's answer uses a full-precision column for it, its key comes from that value, and its question says 'Use full precision, or at least six decimal places, in your calculations, not the rounded answer from the previous part.'; the earlier part keeps its own rounding  (1 warn checks)
 - **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
@@ -194,7 +194,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 2 |
 | `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
-| `ee-formula-centered` | WARN | 0/1 | — | 1 |
+| `ee-formula-centered` | WARN | 0/2 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
@@ -252,9 +252,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 10/7 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 10/8 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 7/14 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 7/15 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
 | `fr-answer-mathml` | ERROR | 1/0 | — | 1 |
@@ -275,14 +275,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 5/10 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |
+| `sronly-twin` | ERROR | 5/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 2/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
 | `technology-link` | ERROR | 3/1 | — | 2 |
-| `textbox-size` | ERROR | 4/1 | 12 | 4 |
+| `textbox-size` | ERROR | 4/2 | 12 | 4 |
 | `thousands-separator` | NOTE | 0/0 | 19g | 1 |
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
 | `tolerance-missing` | ERROR | 1/0 | 16a | 1 |
@@ -291,4 +291,4 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
 | `var-not-expression` | ERROR | 3/0 | 19o | 2 |
-| `var-tag` | ERROR | 6/5 | 19o | 8 |
+| `var-tag` | ERROR | 6/6 | 19o | 8 |

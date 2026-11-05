@@ -2276,6 +2276,161 @@ def check_complement_markup(q, warnings):
             f"as 4.4.TB1 to TB10 do (Elite, 4.4.TB3, 2026-11-04)")
 
 
+# ---- Elite's 2026-11-05 notes, as checks (Chapter 5 sweep found each again) ----
+_CENTERED = re.compile(r'<div[^>]*text-align\s*:\s*center[^>]*>.*?</div>', re.S | re.I)
+_TECH_WIDGET = re.compile(r'<style>.*?</style>', re.S)
+_CALC = re.compile(r'\\d?frac|\\sqrt|\\sum|\\times|\\cdot|\\div|=\s*1\s*-')
+
+
+def _is_calc(v):
+    return bool(_CALC.search(v)) or (v.count("=") >= 2 and "," not in v)   # "(n=6, p=0.3)" is a list
+
+
+def _col_values(q, ref):
+    """Values of a variable column, from '@Variable.V[C]' or '\\variable[V][C]'."""
+    m = re.search(r'(?:@Variable\.(\w+)\[([A-Z]+)\]|\\variable\[(\w+)\]\[([A-Z]+)\])', ref)
+    if not m:
+        return []
+    name, col = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+    ci = ord(col) - 65 if len(col) == 1 else 26 * (ord(col[0]) - 64) + ord(col[1]) - 65
+    for v in q.get("variables") or []:
+        if v.get("name") == name:
+            return [str(r[ci]) for r in v.get("set") or [] if ci < len(r)]
+    return []
+
+
+def check_tutor_formula_inline(q, warnings):
+    """A formula or calculation in a Hint or Solution goes on its own centered
+    line with the substitution and result, not inside the sentence (Elite,
+    5.1.RD1 and 5.1.RD3, 2026-11-05). Notation such as P(X = x) or n = 10 may
+    stay in the sentence; only a formula or a calculation is flagged."""
+    exprs = {e.get("index"): (e.get("value") or "")
+             for e in (q.get("expressions") or []) if isinstance(e, dict)}
+    for label, st in _iter_steps(q):
+        for fld in ("hint", "solution"):
+            t = st.get(fld) or ""
+            outside = _CENTERED.sub(" ", _TECH_WIDGET.sub(" ", t))
+            for k in re.findall(r"@Expression\[(\d+)\]", outside):
+                if _is_calc(exprs.get(int(k), "")):
+                    warnings.append(
+                        f"{label}.{fld}: formula @Expression[{k}] sits inside the sentence -- put the "
+                        f"formula, substitution and result on their own centered lines "
+                        f"(Elite, 5.1.RD1/RD3, 2026-11-05)")
+                    break
+
+
+def check_var_equals_plain(q, warnings):
+    """'X =' that defines a random variable is Math ('X=' in the Expression
+    Builder); 'the number of ...' stays plain text (Elite, 5.1.CQ3, 2026-11-05)."""
+    for label, txt in _iter_text_fields(q):
+        if re.search(r'<var>[A-Z]</var>\s*=\s', txt or ""):
+            warnings.append(f"{label}: '<var>X</var> =' written as text -- build 'X=' in the "
+                            f"Expression Builder (Elite, 5.1.CQ3, 2026-11-05)")
+
+
+def check_article_before_vowel(q, warnings):
+    """'a @Variable' becomes 'a applicant' in a version whose value starts with
+    a vowel sound (Elite, 5.1.CQ3 rows 11-12, 2026-11-05)."""
+    blob = json.dumps(q.get("steps") or [], ensure_ascii=False)
+    seen = set()
+    for m in re.finditer(r'\b[Aa] (@Variable\.\w+\[[A-Z]+\])', blob):
+        ref = m.group(1)
+        if ref in seen:
+            continue
+        seen.add(ref)
+        bad = sorted({v for v in _col_values(q, ref)
+                      if re.match(r'[aeiouAEIOU]', v) and not re.match(r'(?i)(uni|use|usu|eu|one|once)', v)})
+        if bad:
+            warnings.append(f"'a {ref}' reads 'a {bad[0]}' in some versions -- reword or change the "
+                            f"values so the article fits every version (Elite, 5.1.CQ3, 2026-11-05)")
+
+
+def check_factor_dots(q, warnings):
+    """Numbers multiplied side by side (15 0.3^2 0.7^4, e^{-2.5}2.5^3) read as one
+    long number; put \\cdot between the factors (Elite, 5.2.CQ3, 2026-11-05)."""
+    V = r'\\variable\[\w+\]\[[A-Z]+\]'
+    pat = re.compile(r'(?:%s|\d|\})\s*%s\s*\^' % (V, V))
+    for e in q.get("expressions") or []:
+        v = (e.get("value") or "") if isinstance(e, dict) else ""
+        if pat.search(v):
+            warnings.append(f"expressions[{e.get('index')}]: factors written side by side with no "
+                            f"\\cdot -- the substituted numbers read as one number "
+                            f"(Elite, 5.2.CQ3, 2026-11-05)")
+
+
+def check_equals_on_rounded(q, warnings):
+    """A calculation that ends in a rounded value uses approx, not = (Elite,
+    5.2.CQ3, 2026-11-05: 15 0.3^2 0.7^4 = 0.3241, exact 0.324135). Flags a
+    calculation whose last value is a column with 4 or more decimals in every
+    version; an exact value may keep '=' (use a per-version sign column)."""
+    steps_blob = json.dumps(q.get("steps") or [])
+    for e in q.get("expressions") or []:
+        if not isinstance(e, dict) or "@Expression[%s]" % e.get("index") not in steps_blob:
+            continue
+        v = e.get("value") or ""
+        m = re.search(r'(=)\s*(\\variable\[\w+\]\[[A-Z]+\])\s*\}?\s*$', v)
+        if m and _is_calc(v[:m.start()] + "=") and re.search(r'\\d?frac|\^|\\cdot|\\times|C_|\\sqrt', v):
+            vals = _col_values(q, m.group(2))
+            if vals and all(re.fullmatch(r'-?\d*\.\d{4,}', x) for x in vals):
+                warnings.append(f"expressions[{e.get('index')}]: the calculation ends '= {m.group(2)}', a "
+                                f"4-decimal value -- if it is rounded, write approx "
+                                f"(Elite, 5.2.CQ3, 2026-11-05)")
+
+
+def check_math_in_card_title(q, errors):
+    """Math in a technology card's dark title bar renders dark on dark and
+    cannot be seen (Elite, 5.2.CQ3 screenshot, 2026-11-05). Title it in words."""
+    for label, st in _iter_steps(q):
+        for fld in ("hint", "solution"):
+            if re.search(r'<div style="background:#[0-9a-fA-F]{6};color:#fff[^>]*>[^<]*@Expression',
+                         st.get(fld) or ""):
+                errors.append(f"{label}.{fld}: an expression in the technology card's title bar is "
+                              f"invisible on the dark background -- use words, e.g. 'Find the "
+                              f"Probability with Technology' (Elite, 5.2.CQ3, 2026-11-05)")
+
+
+def check_sbs_fr_settings(q, warnings):
+    """Each Step-By-Step free-response step needs its own textBoxSize and
+    settings, with 'Accurate To' (DecimalAccuracy) matching the answer's
+    decimals; with none the box shows Auto (Elite, 5.1.RD3, 2026-11-05)."""
+    for si, st in enumerate(q.get("steps") or []):
+        for bi, sb in enumerate(st.get("stepByStep") or []):
+            if not isinstance(sb, dict) or sb.get("answerType") != "freeResponse":
+                continue
+            md = sb.get("metadata") or {}
+            lbl = f"steps[{si}].stepByStep[{bi}]"
+            if not sb.get("textBoxSize") or not md:
+                warnings.append(f"{lbl}: free-response sub-step with no textBoxSize/settings -- the "
+                                f"box shows Auto; size it to the answer and set Accurate To "
+                                f"(Elite, 5.1.RD3, 2026-11-05)")
+                continue
+            acc = md.get("DecimalAccuracy")
+            if acc is None:
+                continue
+            for a in sb.get("answers") or []:
+                if not (isinstance(a, dict) and a.get("isCorrect")):
+                    continue
+                val = str(a.get("value") or "")
+                vals = _col_values(q, val) if "variable" in val else [val]
+                decs = {len(x.split(".")[1]) if "." in x else 0 for x in vals
+                        if re.fullmatch(r'-?\d+(\.\d+)?', x)}
+                if decs and str(max(decs)) != str(acc):
+                    warnings.append(f"{lbl}: Accurate To is {acc} but the answer has {max(decs)} "
+                                    f"decimal place(s) (Elite, 5.1.RD3, 2026-11-05)")
+
+
+def check_bare_menu_arrow(q, warnings):
+    """A menu arrow '>' in technology steps is silent to the screen reader;
+    pair it with a spoken 'then' (aria-hidden arrow + sr-only 'then')
+    (Elite, 5.2.CQ3 and CQ9, 2026-11-05)."""
+    blob = json.dumps(q.get("steps") or [], ensure_ascii=False).replace('\\"', '"')
+    n = len(re.findall(r'(?<!<span aria-hidden="true">)(?:&rsaquo;|\u203a)', blob))
+    if n:
+        warnings.append(f"{n} menu arrow(s) with no spoken 'then' -- write <span aria-hidden=\"true\">"
+                        f"&rsaquo;</span><span class=\"sr-only\">then</span> (Elite, 5.2.CQ3/CQ9, "
+                        f"2026-11-05)")
+
+
 def check_ee_formula_inline(q, warnings):
     """A formula in an error explanation goes on its own centered line, as in
     the Solution, not inside the sentence (Elite, 4.1.CQ7/RD1 2026-11-04,
@@ -5815,6 +5970,14 @@ def run_checks(data):
     check_ee_formula_inline(data, warnings)
     check_mc_main_with_sbs_mc(data, warnings)
     check_formatted_column_in_mn(data, errors)
+    check_tutor_formula_inline(data, warnings)
+    check_var_equals_plain(data, warnings)
+    check_article_before_vowel(data, warnings)
+    check_factor_dots(data, warnings)
+    check_equals_on_rounded(data, warnings)
+    check_math_in_card_title(data, errors)
+    check_sbs_fr_settings(data, warnings)
+    check_bare_menu_arrow(data, warnings)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)
     check_earlier_value_stated(data, warnings)

@@ -2302,6 +2302,25 @@ could not know them. Each one is the author's own ruling, dated.
    add guidance when it can be given without revealing the answer. Never give the
    correct value (Elite, 2026-10-29). This overrules the earlier "the EE names
    the misconception, it does not prescribe the fix" for numerical questions.
+7b. **Elite's 2026-11-05 notes, now checked by `validate_format_b.py`** (each was
+   found again across Chapter 5, so they are general, not one-offs):
+   - a formula or calculation inside a Hint or Solution sentence: put the
+     formula, substitution and result on their own centred lines (5.1.RD1/RD3).
+     Notation such as P(X = x) or n = 10 may stay in the sentence;
+   - "X =" defining a random variable is Math (`X=` in the Builder); "the
+     number of ..." stays plain text (5.1.CQ3);
+   - "a @Variable" must read right in every version: no "a applicant" (5.1.CQ3);
+   - substituted factors take `\cdot` (15·0.3²·0.7⁴, e^{−2.5}·2.5³), or they read
+     as one number (5.2.CQ3);
+   - a calculation that ends in a rounded value uses ≈; an exact one keeps =,
+     with a per-version sign column when versions differ (5.2.CQ3);
+   - no math in a technology card's title bar: it is invisible on the dark
+     background (ERROR; 5.2.CQ3);
+   - every Step-By-Step free-response step has its textBoxSize and settings,
+     with Accurate To matching the answer's decimals (5.1.RD3);
+   - a menu arrow (›) is paired with a spoken "then":
+     `<span aria-hidden="true">&rsaquo;</span><span class="sr-only">then</span>`
+     (5.2.CQ3, CQ9).
 8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).
