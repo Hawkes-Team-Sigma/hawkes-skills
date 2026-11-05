@@ -2301,6 +2301,29 @@ def check_ee_formula_inline(q, warnings):
                     break
 
 
+def check_formatted_column_in_mn(q, errors):
+    """A column holding a LaTeX thousands separator ('1{,}947{,}792') shows the
+    '{,}' code when it sits in <mn> in an expression's MathML; in <mtext> it
+    renders as 1,947,792. 4.6.TB13 Step 2 had it in <mn> and Elite saw the code
+    (2026-11-05); TB6 and TB13 Step 1 use <mtext> and passed."""
+    cols = {}
+    for v in q.get("variables") or []:
+        rows = v.get("set") or []
+        for ci in range(max((len(r) for r in rows), default=0)):
+            if any(ci < len(r) and "{,}" in str(r[ci]) for r in rows):
+                name = chr(65 + ci) if ci < 26 else chr(64 + ci // 26) + chr(65 + ci % 26)
+                cols.setdefault(v.get("name"), set()).add(name)
+    for e in q.get("expressions") or []:
+        mml = e.get("mathml") or ""
+        for var, names in cols.items():
+            for c in sorted(names):
+                if "<mn>@Variable.%s[%s]</mn>" % (var, c) in mml:
+                    errors.append(
+                        f"expressions[{e.get('index')}]: column {c} holds a {{,}} thousands separator "
+                        f"inside <mn>, where the student sees the code -- put it in <mtext> "
+                        f"(Elite, 4.6.TB13, 2026-11-05)")
+
+
 def check_mc_main_with_sbs_mc(q, warnings):
     """When the main question is multiple choice AND its Step-By-Step has a
     multiple-choice sub-step, the student portal's screen reader announces the
@@ -5791,6 +5814,7 @@ def run_checks(data):
     check_complement_markup(data, warnings)
     check_ee_formula_inline(data, warnings)
     check_mc_main_with_sbs_mc(data, warnings)
+    check_formatted_column_in_mn(data, errors)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)
     check_earlier_value_stated(data, warnings)
