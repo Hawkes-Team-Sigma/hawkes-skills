@@ -5,6 +5,21 @@ description: "Produce NEW Desmos live-session recordings for Hawkes stats lesson
 
 # Desmos recording production
 
+> **NO CLAIM WITHOUT EVIDENCE (binding, Hala, 2026-11-04).** Every statement about what a
+> tool does, cannot do, shows or rounds -- in a step, a "Be aware!" note, a Result line, an
+> alt text, a plan or a reply -- must have one of two kinds of evidence BEFORE it is written:
+> **(1) a source** (the vendor's own documentation, quoted and listed in `tool_docs.py`), or
+> **(2) a test Hala has seen and approved** (a capture or probe of the live tool, shown to
+> her). A screenshot of the default view is NOT evidence of a limit: "SPSS reports the p-value
+> to three decimal places" shipped on 5 panels and 3 Finder cards from default-format captures,
+> and was wrong (Cell Properties > Cell Format > Decimals shows more). Text already in a panel,
+> a plan or an earlier session is not evidence either -- check it before copying it. When
+> there is no evidence, do not write the claim: say it is unverified and ask. A source list
+> under a note must actually support that note.
+> Hawkes's own Stat Tool is ours: when a page lacks something a card needs (a raw-data input),
+> add it to the tool and test it -- do not write a workaround note on Hala's behalf.
+
+
 
 ## STOP — the process is already established; do not re-derive it
 
