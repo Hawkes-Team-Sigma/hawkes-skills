@@ -2276,13 +2276,59 @@ def check_complement_markup(q, warnings):
             f"as 4.4.TB1 to TB10 do (Elite, 4.4.TB3, 2026-11-04)")
 
 
+def check_ee_formula_inline(q, warnings):
+    """A formula in an error explanation goes on its own centered line, as in
+    the Solution, not inside the sentence (Elite, 4.1.CQ7/RD1 2026-11-04,
+    4.6.RD1 2026-11-05). A formula is an @Expression whose value has '=' or a
+    fraction; a bare value (5, 0.2000) may stay in the sentence."""
+    exprs = {e.get("index"): (e.get("value") or "")
+             for e in (q.get("expressions") or []) if isinstance(e, dict)}
+    centered = re.compile(r'<div[^>]*text-align\s*:\s*center[^>]*>.*?</div>', re.S | re.I)
+    for label, st in _iter_steps(q):
+        for ai, a in enumerate(st.get("answers") or []):
+            ee = a.get("explainError") if isinstance(a, dict) else ""
+            if not ee:
+                continue
+            outside = centered.sub(" ", ee)
+            for k in re.findall(r"@Expression\[(\d+)\]", outside):
+                v = exprs.get(int(k), "")
+                if "=" in v or "\\frac" in v or "\\dfrac" in v:
+                    warnings.append(
+                        f"{label}.answers[{ai}].explainError: formula @Expression[{k}] "
+                        f"sits inside the sentence -- put it on its own centered line "
+                        f"(<br />&nbsp;<div style=\"text-align:center\">...</div><br />) "
+                        f"(Elite, 4.6.RD1, 2026-11-05)")
+                    break
+
+
+def check_mc_main_with_sbs_mc(q, warnings):
+    """When the main question is multiple choice AND its Step-By-Step has a
+    multiple-choice sub-step, the student portal's screen reader announces the
+    MAIN question's choice in the same position before each sub-step choice
+    (4.5.TB35-TB40; Elite's NVDA log 2026-11-05: Step 5's buttons read
+    "0", "n", "n!", "1", the main question's choices). Every Step-By-Step Elite
+    passed has a free-response main question (4.4.TB5-TB10). A portal defect,
+    not fixable in the question; WARN so it is known before review."""
+    for si, st in enumerate(q.get("steps") or []):
+        if (st.get("answerType") or "") != "multipleChoice":
+            continue
+        mc = [bi for bi, sb in enumerate(st.get("stepByStep") or [])
+              if isinstance(sb, dict) and sb.get("answerType") == "multipleChoice"]
+        if mc:
+            warnings.append(
+                f"steps[{si}]: multiple-choice main question with multiple-choice "
+                f"Step-By-Step sub-steps {[b + 1 for b in mc]} -- the portal's screen "
+                f"reader reads the main question's choices before each sub-step "
+                f"choice (portal defect, 4.5.TB35-TB40, 2026-11-05)")
+
+
 def check_sbs_mc_settings(q, warnings):
     """A Step-By-Step multiple-choice sub-step needs the full settings block,
     with ShowPreviousStepAnswer false, as 4.4.TB8 has. 4.5.TB35-TB40 left it
-    as "metadata": {} after a free-response sub-step, and the portal's screen
-    reader read that sub-step's answer ("n", "1", "n - 1") before every
-    choice (Elite, 2026-11-04). Filling the block is the fix applied; WARN
-    until Elite confirms the reading is clean."""
+    as "metadata": {} after a free-response sub-step. Filling the block was
+    applied 2026-11-04 but did NOT stop the extra reading in TB35-TB40; the
+    cause found 2026-11-05 is check_mc_main_with_sbs_mc. Keep the block for
+    consistency with 4.4.TB8."""
     for si, st in enumerate(q.get("steps") or []):
         sbs = st.get("stepByStep") or []
         for bi, sb in enumerate(sbs):
@@ -5743,6 +5789,8 @@ def run_checks(data):
     check_figure_box_width(data, errors)
     check_sbs_mc_settings(data, warnings)
     check_complement_markup(data, warnings)
+    check_ee_formula_inline(data, warnings)
+    check_mc_main_with_sbs_mc(data, warnings)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)
     check_earlier_value_stated(data, warnings)

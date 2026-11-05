@@ -144,7 +144,7 @@ TOPICS = [
      ["Text Box MathML is required", "check_fr_answer_mathml"]),
     ("ee-formula-centered",
      "A formula in an error explanation goes on its own centered line, as in the Solution, not "
-     "at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED",
+     "at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04; 4.6.RD1, 2026-11-05)",
      ["own centered line"]),
 
     # --- Added 2026-10-25 by the author, while rebuilding BEG 3e 3.2 case 23: the
@@ -638,7 +638,7 @@ TOPICS = [
      ["highlight announcement", "highlighted", "announce"]),
     ("no-math-in-table-cell", "NEVER <math> in a LOOKUP-table cell (<th> AND <td>) or a highlight announcement — MathJax speaks it as 'number minus 2 period 5' via aria-label on role=img; use the sr-only twin. SCOPE (2026-09-03): lookup = the student reads a published constant FROM it (z/t/chi-square, a Table F excerpt, at ANY size) → plain text; data = question data computed WITH → §4 Builder MathML in every numeric <td>. Splitting the two by TAG satisfies neither and is how 5.3.TB7-10/11-12/13-14/15-16 were fixed the wrong way",
      ["lookup-table cell", "lookup-table header", "highlight announcement", "number minus 2 period 5", "math in table", "negative row label", "silent minus", "lookup vs data", "table f excerpt"]),
-    ("ee-names-misconception-only", "A per-distractor EE names the misconception and STOPS -- no formula, no function name, no 'instead do X'. The student has another attempt coming and the Hint/Solution are where the method lives. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer",
+    ("ee-names-misconception-only", "A per-distractor EE names the misconception and never gives the correct value. UPDATED 2026-11-05 (Elite): on a numerical question it ALSO points to the formula or rule that reaches the correct answer (centered); on a conceptual question why-incorrect is enough. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer",
      ["gives away the method", "prescribe the fix", "names the misconception", "so use the", "instead do"]),
     ("answer-choice-count", "One correct answer and THREE incorrect. MC: flat requirement (571 of 639 steps). FR: a step may carry NO anticipated wrong answers (34 do), but one that catches some must catch three -- 5.4.CQ7 stopped at one. Every added value needs its own EE and must clear the FR Tolerance against the correct answer and the other distractors in EVERY iteration",
      ["incorrect answer choice", "anticipated wrong answer", "three incorrect", "distractor count", "house practice is"]),

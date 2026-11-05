@@ -49,10 +49,10 @@
  },
  {
   "id": "ee-formula-centered",
-  "statement": "A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED",
-  "enforced": "NONE",
+  "statement": "A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04; 4.6.RD1, 2026-11-05)",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
@@ -957,7 +957,7 @@
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
   "error_checks": 10,
-  "warn_checks": 6,
+  "warn_checks": 7,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1273,13 +1273,14 @@
  },
  {
   "id": "ee-names-misconception-only",
-  "statement": "A per-distractor EE names the misconception and STOPS -- no formula, no function name, no 'instead do X'. The student has another attempt coming and the Hint/Solution are where the method lives. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer",
+  "statement": "A per-distractor EE names the misconception and never gives the correct value. UPDATED 2026-11-05 (Elite): on a numerical question it ALSO points to the formula or rule that reaches the correct answer (centered); on a conceptual question why-incorrect is enough. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer",
   "enforced": "NONE",
   "error_checks": 0,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
    "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
   ]

@@ -205,10 +205,15 @@ def check(path):
                         and (a.get("isCorrect") or (a.get("credit") or 0) >= 100))
         select_all = not fr and n_correct > 1
         if fr:
-            if "You may have made a mistake in one of the following" not in strip(body):
-                bad.append(f"steps[{si}] FR GEE: wrong opener")
-            if "<ol" not in body.lower():
-                bad.append(f"steps[{si}] FR GEE: no <ol> of -ing phrases")
+            # Two accepted shapes (Elite, 2026-11-05): the mistake list, or, for a
+            # simple formula step, the definition with its formula on a centred line.
+            definition_form = ("text-align:center" in body.replace(" ", "")
+                               and "<ol" not in body.lower())
+            if not definition_form:
+                if "You may have made a mistake in one of the following" not in strip(body):
+                    bad.append(f"steps[{si}] FR GEE: wrong opener")
+                if "<ol" not in body.lower():
+                    bad.append(f"steps[{si}] FR GEE: no <ol> of -ing phrases (or a centred formula)")
         if REDIRECT not in strip(body):
             bad.append(f"steps[{si}] GEE: no closing redirect")
         plain = strip(body)

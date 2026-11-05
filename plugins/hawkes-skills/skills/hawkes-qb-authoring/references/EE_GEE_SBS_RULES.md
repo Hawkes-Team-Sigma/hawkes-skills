@@ -131,6 +131,25 @@ Body order:
 3. (blank line)
 4. Body content (Hawkes EE addressing misconceptions)
 
+**GEE body: a list is not always needed (Elite, 2026-11-05, rule going
+forward).** For a simple or basic formula-based step (find the mean, a single
+combination, one probability rule), the body can be the definition of the
+quantity and its formula, centred on its own line, then the redirect. A long
+list of steps or mistakes is not needed for those; Elite observed many questions
+using a list where a definition and formula would do. Keep the
+"You may have made a mistake in one of the following:" + `<ol>` form for steps
+with several distinct likely mistakes.
+
+```
+You were asked to …<br />&nbsp;<br />\n<br />\n
+The mean is the sum of the data values divided by the number of values.
+<br />&nbsp;<div style="text-align:center">@Expression[k]</div><br />
+You may want to check your work and try again.
+```
+
+`check_rubric.py` (`gee-shape`) accepts either form on a free-response GEE: the
+mistake list, or a body with a centred formula line.
+
 ### Per-distractor EEs
 
 **CORRECTED 2026-09-03. "n/a for FR" is wrong** — an FR step can carry
@@ -145,7 +164,30 @@ one. Every added value must clear the FR `Tolerance` against the correct answer
 *and* against the other distractors in **every** iteration, or a wrong answer
 scores 100. Checked by `check_answer_choice_count`.
 
-**The EE names the misconception. It does not prescribe the fix.** This is the
+**UPDATED 2026-11-05 (Elite, adopted by Hala as a rule going forward). The EE
+says why the answer is wrong, then, for a numerical question, guides the student
+to the method; it never gives the correct value.**
+
+- **Numerical question (a computed answer):** explain why the submitted answer is
+  incorrect AND point the student to how the correct answer is reached: name the
+  formula or rule to use, and put the formula on its own centred line
+  (`<br />&nbsp;<div style="text-align:center">@Expression[k]</div><br />`), with
+  what each symbol stands for in this question. Elite 4.6.RD2 (mandatory) and
+  4.6.TB6 / TB13: "explains why the answer is incorrect but does not show how to
+  get the correct answer".
+- **Conceptual question (a word-choice answer):** explaining why the answer is
+  incorrect is enough; add guidance toward the correct answer when it can be done
+  without giving the answer away.
+- **Never reveal the answer** (Elite, 2026-10-29): no correct value, no
+  "the answer is", and no fact that IS the final step (the 0! = 1 row below).
+  The formula and the concept are guidance; the result is not.
+
+The table below is kept for its "never reveal" rows. Its earlier advice "No
+formula, no function name, no 'instead do X'" is **overruled** for numerical
+questions by the rule above.
+
+**Superseded wording (pre-2026-11-05), kept for history:** The EE names the
+misconception. It does not prescribe the fix. This is the
 recurring defect and it is easy to write by accident, because explaining the
 error well and explaining the method are one sentence apart. The student has
 another attempt coming; handing over the method spends it.
@@ -159,9 +201,10 @@ another attempt coming; handing over the method spends it.
 | ✓ | "Remember that this value covers every outcome up to and including that number of defective chips, not the single count the question asks about." |
 | ✓ | "Remember that this value treats every draw as having the same chance of a defect, which is not the case when chips are removed from a finite batch and not replaced." |
 
-Name what the submitted value *is*, and what the question asked for instead. No
-formula, no function name, no "instead do X". The Hint and the Solution are where
-the method lives.
+Name what the submitted value *is*, and what the question asked for instead. For a
+numerical question, then name the formula or rule that leads to the correct
+answer, with the formula centred on its own line (2026-11-05 rule above). Never
+give the correct value.
 
 **The same applies to the stem.** 5.4.CQ7 opened *"Because the chips are selected
 without replacement from a finite batch, **the correct model is the

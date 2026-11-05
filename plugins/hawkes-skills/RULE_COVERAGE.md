@@ -5,19 +5,16 @@ A rule is only real if something fails when it is broken. This table is the answ
 | | count |
 |---|---|
 | tracked rules | 136 |
-| **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 54 |
+| **not enforced at all** (manual review only) | **26** |
+| enforced as a WARNING only (never blocks) | 55 |
 | ADVISORY only — a NOTE, deliberately not enforced | 8 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 61 |
-| validator checks total | 94 ERROR / 140 WARN |
+| validator checks total | 94 ERROR / 142 WARN |
 | reviewer checklist items | 122 |
 
 ## NOT ENFORCED — nothing fails when these break
 
-- **ee-formula-centered** — A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04). NOT ENFORCED  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
-  reviewer: **not checked**
 - **rule-first-tutor** — When the question turns on a definition or rule (sample space, classical probability), the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -78,8 +75,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **ee-redirect-separator** — A per-answer EE separates its closer with SEP_PARA (<br /><br />), never the Header/Body divider — the writer turns the FIRST <br />\n<br />\n into the divider, which would promote the diagnosis into a Header. NO CHECK YET: adding one needs a bank-wide ratchet re-bank first  
   documented in: **nowhere**  
   reviewer: **not checked**
-- **ee-names-misconception-only** — A per-distractor EE names the misconception and STOPS -- no formula, no function name, no 'instead do X'. The student has another attempt coming and the Hint/Solution are where the method lives. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer  
-  documented in: hawkes-qb-authoring/references/ANATOMY.md, hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md  
+- **ee-names-misconception-only** — A per-distractor EE names the misconception and never gives the correct value. UPDATED 2026-11-05 (Elite): on a numerical question it ALSO points to the formula or rule that reaches the correct answer (centered); on a conceptual question why-incorrect is enough. Same for the STEM: 5.4.CQ7 named the correct distribution in a question whose objective was to recognise it. The condition that determines the model is a given and stays; the model's name is the answer  
+  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-qb-authoring/references/ANATOMY.md, hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md  
   reviewer: **not checked**
 - **bare-value-not-explorable** — A bare value expression stores QB's braced ORD shape so it is not announced as "clickable math"; longer formulas stay explorable  
   documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md  
@@ -101,6 +98,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 - **sbs-mc-settings** — A Step-By-Step multiple-choice sub-step carries the full settings block with ShowPreviousStepAnswer false (as 4.4.TB8); empty metadata after a free-response sub-step had the screen reader read that answer before every choice (Elite, 4.5.TB35-TB40, 2026-11-04). WARN until Elite confirms  (1 warn checks)
 - **complement-notation** — The complement is A^{\complement} (A∁), read 'A complement' in the student portal; the intent="complement:postfix" markup and spoken twins are retired (author 2026-11-03; 4.4.TB3 missed, Elite 2026-11-04)  (1 warn checks)
+- **ee-formula-centered** — A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04; 4.6.RD1, 2026-11-05)  (1 warn checks)
 - **cv-mean-near-zero** — The coefficient of variation is not used when the mean is close to zero: a very small mean inflates the CV to an uninformative value; a keyed CV above 100% is the warning sign  (1 warn checks)
 - **full-precision-later-part** — A part that computes with an earlier part's answer uses a full-precision column for it, its key comes from that value, and its question says 'Use full precision, or at least six decimal places, in your calculations, not the rounded answer from the previous part.'; the earlier part keeps its own rounding  (1 warn checks)
 - **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
@@ -162,8 +160,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `choices-distinguishable` | NONE | 0/0 | — | 1 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
-| `ee-formula-centered` | NONE | 0/0 | — | 1 |
-| `ee-names-misconception-only` | NONE | 0/0 | — | 2 |
+| `ee-names-misconception-only` | NONE | 0/0 | — | 3 |
 | `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
 | `figure-at-deriving-step` | NONE | 0/0 | — | 1 |
@@ -197,6 +194,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 2 |
 | `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
+| `ee-formula-centered` | WARN | 0/1 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
@@ -254,7 +252,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 10/6 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 10/7 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 7/14 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |

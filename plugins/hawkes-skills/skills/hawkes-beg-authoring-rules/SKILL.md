@@ -343,6 +343,9 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   > ```
 - Per-distractor EE: **no** "You were asked to", **no** graph/table; start
   "Remember that ..." and end **"You may want to check your work and try again."**
+  On a numerical step it also points to the formula or rule that gives the
+  correct answer, centred on its own line, never the value (Elite, 2026-11-05;
+  rule 7a under the author's rulings).
 - **A multiple-choice step's GEE has the normal header and a ONE-SENTENCE body**
   (SME, 2026-08-05). On an MC step the GEE never triggers — the student always
   lands on the chosen distractor's own EE — so the **body** is a safety-net
@@ -2288,6 +2291,17 @@ could not know them. Each one is the author's own ruling, dated.
 7. **A free-response GEE lists mistakes, not steps.** It opens "You may have made a
    mistake in one of the following:", so each item names a common mistake a
    student might have made, never the correct procedure (2026-10-16).
+   **A list is not always needed (Elite, 2026-11-05):** for a simple or basic
+   formula-based step (the mean, one combination, one probability rule), the GEE
+   body can be the definition and its formula on a centred line instead of a
+   list. Full shape: `hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md`.
+7a. **Error explanations guide to the method (Elite, 2026-11-05).** For a
+   numerical question, each wrong-answer explanation says why the answer is
+   incorrect AND how to reach the correct one: the formula or rule to use, on its
+   own centred line. For a conceptual question, why it is incorrect is enough;
+   add guidance when it can be given without revealing the answer. Never give the
+   correct value (Elite, 2026-10-29). This overrules the earlier "the EE names
+   the misconception, it does not prescribe the fix" for numerical questions.
 8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).
