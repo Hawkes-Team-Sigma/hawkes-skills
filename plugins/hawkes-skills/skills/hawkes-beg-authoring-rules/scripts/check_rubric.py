@@ -97,6 +97,15 @@ def check(path):
         # lesson 6.4 that uses the approved closer (2026-10-30).
         if not re.search(r'<br\s*/?>\s*<br\s*/?>\s*$', t[:i]):
             bad1.append(f"{lbl}: redirect not preceded by the divider")
+        # A numerical EE now also guides to the method: a centred formula plus
+        # what its symbols stand for (Elite, rule going forward, 2026-11-05).
+        # The one-sentence limit applies to the why-incorrect part only.
+        guide = re.search(r'<br\s*/?>\s*&nbsp;\s*<div[^>]*text-align\s*:\s*center', t[:i], re.I)
+        if guide:
+            pre = strip(t[:guide.start()])
+            if pre.count('.') > 2:
+                bad2.append(f"{lbl}: {pre.count('.')} sentences before the formula")
+            continue
         body = strip(t[:i])
         if body.count('.') > 1:
             bad2.append(f"{lbl}: {body.count('.')} sentences")
