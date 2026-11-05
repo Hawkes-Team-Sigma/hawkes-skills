@@ -2277,13 +2277,24 @@ def check_complement_markup(q, warnings):
 
 
 # ---- Elite's 2026-11-05 notes, as checks (Chapter 5 sweep found each again) ----
-_CENTERED = re.compile(r'<div[^>]*text-align\s*:\s*center[^>]*>.*?</div>', re.S | re.I)
-_TECH_WIDGET = re.compile(r'<style>.*?</style>', re.S)
-_CALC = re.compile(r'\\d?frac|\\sqrt|\\sum|\\times|\\cdot|\\div|=\s*1\s*-')
+_CENTERED = re.compile(r'<div[^>]*(?:text-align\s*:\s*center|class="text-center")[^>]*>.*?</div>', re.S | re.I)
+_TECH_WIDGET = re.compile(r'<style\b.*?</style>.*?(?=<br />\s*Therefore|$)', re.S)   # the whole card
+# Not prose: technology steps and GEE lists (<ol>), tables, keystrokes, the quoted closer.
+_NOT_PROSE = re.compile(r'<ol\b.*?</ol>|<table\b.*?</table>|<kbd\b.*?</kbd>|<span class="kbd">.*?</span>'
+                        r'|<span class="mono">.*?</span>|&ldquo;.*?&rdquo;|<div class="[^"]*(?:pan|qbx)[^"]*".*?</div>',
+                        re.S | re.I)
+_CALC = re.compile(r'\\d?frac|\\sqrt|\\sum|\\times|\\cdot|\\div|=\s*1\s*-\s*\S')
 
 
 def _is_calc(v):
-    return bool(_CALC.search(v)) or (v.count("=") >= 2 and "," not in v)   # "(n=6, p=0.3)" is a list
+    """A formula or calculation, not notation: 'P(X = 0) = 0.27' is a value
+    statement, '(n = 6, p = 0.3)' a list, '=1-' an Excel keystroke."""
+    if re.fullmatch(r'\s*=\s*1\s*-\s*', v):
+        return False
+    if re.fullmatch(r'\s*\w+\s*=\s*\d?frac\{[^{}]*\}\{[^{}]*\}\s*', v):
+        return False                                  # p = 1/4 is a value
+    bare = re.sub(r'\\left\s*\(.*?\\right\s*\)', '()', v)
+    return bool(_CALC.search(v)) or (bare.count("=") >= 2 and "," not in bare and ":" not in bare)
 
 
 def _col_values(q, ref):
@@ -2309,7 +2320,7 @@ def check_tutor_formula_inline(q, warnings):
     for label, st in _iter_steps(q):
         for fld in ("hint", "solution"):
             t = st.get(fld) or ""
-            outside = _CENTERED.sub(" ", _TECH_WIDGET.sub(" ", t))
+            outside = _CENTERED.sub(" ", _NOT_PROSE.sub(" ", _TECH_WIDGET.sub(" ", t)))
             for k in re.findall(r"@Expression\[(\d+)\]", outside):
                 if _is_calc(exprs.get(int(k), "")):
                     warnings.append(
@@ -2323,7 +2334,7 @@ def check_var_equals_plain(q, warnings):
     """'X =' that defines a random variable is Math ('X=' in the Expression
     Builder); 'the number of ...' stays plain text (Elite, 5.1.CQ3, 2026-11-05)."""
     for label, txt in _iter_text_fields(q):
-        if re.search(r'<var>[A-Z]</var>\s*=\s', txt or ""):
+        if re.search(r'(?<!\()<var>[A-Z]</var>\s*=\s(?!<var>)', txt or ""):   # not P(X = x)
             warnings.append(f"{label}: '<var>X</var> =' written as text -- build 'X=' in the "
                             f"Expression Builder (Elite, 5.1.CQ3, 2026-11-05)")
 
