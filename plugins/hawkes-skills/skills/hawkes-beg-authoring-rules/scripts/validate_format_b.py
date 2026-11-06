@@ -2442,6 +2442,113 @@ def check_bare_menu_arrow(q, warnings):
                         f"2026-11-05)")
 
 
+_R_HEADER_BARE = re.compile(r'R (?:&middot;|&#183;|\u00b7) ([dpqr](?:norm|binom|nbinom|pois|hyper|geom|t|chisq|f|unif|exp))\s*<')
+
+
+def check_r_header_spoken(q, warnings):
+    """An R card header names its function bare ("R &middot; dbinom") and the
+    screen reader runs it together. The header takes the twin, read in parts:
+    <span aria-hidden="true">dbinom</span><span class="sr-only">d binom</span>
+    (ACCESSIBILITY_MARKUP_STANDARDS.md, 6.3.CQ4 2026-08-30; Elite, 5.2.CQ10,
+    5.3.RD2/RD3, 5.4.CQ7, 2026-11-06)."""
+    blob = json.dumps(q.get("steps") or [], ensure_ascii=False).replace('\\"', '"')
+    names = sorted(set(_R_HEADER_BARE.findall(blob)))
+    if names:
+        warnings.append(f"R card header names {', '.join(names)} bare -- the screen reader runs the "
+                        f"name together; write the twin read in parts (d binom, p pois) "
+                        f"(Elite, 5.2.CQ10/5.3.RD2, 2026-11-06)")
+
+
+_ONE_MINUS = re.compile(r"^=?\s*1\s*(?:-|\u2212|&minus;)\s*$")
+
+
+def check_one_minus_split(q, warnings):
+    """'1 - function(...)' in a technology card is ONE expression; an expression
+    that holds only '1-' or '=1-' followed by the function name as HTML splits
+    one formula into three objects (Elite, 5.2.CQ7/CQ8, 2026-11-06;
+    EXPRESSION_BUILDER_RULE.md, 'A technology formula is ONE expression')."""
+    exprs = {e.get("index"): (e.get("value") or "")
+             for e in (q.get("expressions") or []) if isinstance(e, dict)}
+    ones = {k for k, v in exprs.items() if _ONE_MINUS.match(v.strip())}
+    if not ones:
+        return
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str):
+            continue
+        for k in re.findall(r'@Expression\[(\d+)\]<span aria-hidden="true">', text):
+            if int(k) in ones:
+                warnings.append(f"{label}: @Expression[{k}] holds only the '1 -' of a technology formula -- "
+                                f"write the whole formula as one expression with the name in an "
+                                f"aria-label mrow (Elite, 5.2.CQ7/CQ8, 2026-11-06)")
+                break
+
+
+def check_fr_closer_names_quantity(q, warnings):
+    """A free-response Solution names the quantity asked ('Therefore, the mean
+    number of people who test positive is ...'); 'Therefore, the correct answer
+    is' is the multiple-choice closer (ruling 2026-09-28; Elite asked again on
+    5.2.CQ6/CQ7/CQ8, 2026-11-06)."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
+            continue
+        if "Therefore, the correct answer is" in (st.get("solution") or ""):
+            warnings.append(f"steps[{si}].solution: free-response Solution closes with the multiple-choice "
+                            f"phrase -- name the quantity asked instead (Therefore, the mean ... is ...) "
+                            f"(Elite, 2.1.RD2 2026-09-28; 5.2.CQ6, 2026-11-06)")
+
+
+def check_gee_list_names_rule(q, NOTES):
+    """A numerical step whose general error explanation keeps the list of
+    mistakes still names the rule or formula, centred, before the list
+    (Elite, 5.2.CQ6/CQ7/CQ8, 2026-11-06; extends the 2026-11-05 GEE rule).
+    ADVISORY: a list of pure reading slips may need no formula."""
+    centred = re.compile(r'<div[^>]*text-align\s*:\s*center[^>]*>\s*@Expression\[\d+\]', re.I)
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
+            continue
+        gee = st.get("explainError") or ""
+        if "<ol" in gee and not centred.search(gee):
+            NOTES.append(f"steps[{si}].explainError: general error explanation names no rule or formula "
+                         f"before its list -- put it centred first (advisory; Elite, 5.2.CQ6, 2026-11-06)")
+
+
+_PLACES = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+
+
+def check_answer_decimals_stored(q, NOTES):
+    """'Round your answer to N decimal places' -> every answer and distractor in
+    a variable column is stored with N places (10.00, 2.50), 'if necessary'
+    included (Elite, 5.2.CQ6, 2026-11-06). ADVISORY: grading is unaffected."""
+    sets = {}
+    for v in q.get("variables") or []:
+        if isinstance(v, dict) and v.get("name"):
+            sets[v["name"]] = v.get("set") or []
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
+            continue
+        m = re.search(r"Round your answer to (\w+) decimal places?", st.get("questionStatement") or "")
+        n = _PLACES.get(m.group(1).lower()) if m else None
+        if not n:
+            continue
+        short = set()
+        for a in st.get("answers") or []:
+            mm = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z])\]", (a.get("value") or "").strip()) \
+                if isinstance(a, dict) else None
+            if not mm or mm.group(1) not in sets:
+                continue
+            ci = ord(mm.group(2)) - 65
+            for row in sets[mm.group(1)]:
+                cell = str(row[ci]).strip() if ci < len(row) else ""
+                if re.fullmatch(r"-?\d+(?:\.\d+)?", cell):
+                    if (len(cell.split(".")[1]) if "." in cell else 0) != n:
+                        short.add(mm.group(2))
+                        break
+        if short:
+            NOTES.append(f"steps[{si}]: answer column(s) {', '.join(sorted(short))} stored with fewer or more "
+                         f"places than the stem asks -- write {n} places, trailing zeros included "
+                         f"(advisory; Elite, 5.2.CQ6, 2026-11-06)")
+
+
 def check_ee_formula_inline(q, warnings):
     """A formula in an error explanation goes on its own centered line, as in
     the Solution, not inside the sentence (Elite, 4.1.CQ7/RD1 2026-11-04,
@@ -6025,6 +6132,13 @@ def run_checks(data):
     check_formula_then_case(data, warnings)
     check_sbs_header_matches_solution(data, warnings)
     check_display_expression_in_div(data, warnings)
+
+    # --- lesson 5.2 review, 2026-11-06 ---
+    check_r_header_spoken(data, warnings)
+    check_one_minus_split(data, warnings)
+    check_fr_closer_names_quantity(data, warnings)
+    check_gee_list_names_rule(data, NOTES)
+    check_answer_decimals_stored(data, NOTES)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

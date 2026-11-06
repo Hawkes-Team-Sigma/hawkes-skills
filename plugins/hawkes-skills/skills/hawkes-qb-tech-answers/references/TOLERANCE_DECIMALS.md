@@ -119,6 +119,13 @@ correct answers, both `credit: 100`, so either route earns full marks:
 - For an iterated question, bake per-iteration answers in a variable column and run the
   collision check on every iteration; use ONE step-level Tolerance that clears them all.
 
+- **Write the stored value to the stem's places, trailing zeros included**
+  (Elite, 5.2.CQ6, 2026-11-06). "Round your answer to two decimal places"
+  stores `10.00`, `16.80`, `2.90` in the variable column, every distractor too,
+  with or without "if necessary". The grade does not change (DecimalAccuracy
+  does the rounding); what the student and reviewer see does. NOTE:
+  `check_answer_decimals_stored`.
+
 ## What the engine hands you
 
 `tech_answers.py ... ` (or `plan`) prints a `plan` block you transcribe directly:

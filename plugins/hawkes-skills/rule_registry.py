@@ -118,6 +118,38 @@ AUTHOR_DOCS = [
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
 
+    # --- Added 2026-11-06 from the 5.2 Elite review (5.2.CQ6/CQ7/CQ8/CQ10, 5.3.RD2/RD3,
+    # 5.4.CQ7). Two were existing rules the files broke unchecked; three are new.
+    ("r-header-spoken",
+     "An R card header carries the function name read in parts (d binom, p pois); Chapter 5 "
+     "shipped 16 bare headers two months after the 6.3.CQ4 rule (Elite, 5.2.CQ10, 2026-11-06)",
+     ["R card header names", "check_r_header_spoken"]),
+    ("one-minus-one-expression",
+     "'1 - function(...)' in a technology card is ONE expression, the function name in an "
+     "aria-label mrow; never an expression of '1-' then the name as HTML (Elite, 5.2.CQ7/CQ8, "
+     "2026-11-06)",
+     ["of a technology formula", "check_one_minus_split"]),
+    ("fr-closer-names-quantity",
+     "A free-response Solution closes by naming the quantity asked, never 'Therefore, the "
+     "correct answer is' (ruling 2026-09-28; Elite again on 5.2.CQ6/CQ7/CQ8, 2026-11-06)",
+     ["closes with the multiple-choice phrase", "check_fr_closer_names_quantity"]),
+    ("gee-list-names-rule",
+     "A numerical step's GEE that keeps its list of mistakes names the rule or formula by its "
+     "textbook name, centred, before the list (Elite, 5.2.CQ6/CQ7/CQ8, 2026-11-06). ADVISORY: "
+     "a list of reading slips may need no formula",
+     ["names no rule or formula", "check_gee_list_names_rule"]),
+    ("answer-decimals-stored",
+     "When the stem says 'Round your answer to N decimal places', every answer and distractor is "
+     "stored with N places, trailing zeros included (10.00), 'if necessary' or not (Elite, "
+     "5.2.CQ6, 2026-11-06). ADVISORY: grading is unaffected",
+     ["trailing zeros included", "check_answer_decimals_stored"]),
+    ("decision-cutoff-in-stem",
+     "A judgment step whose answer turns on a cutoff ('safe to ignore', 'a good chance', "
+     "'unlikely') states the cutoff in the stem and every opener; the Solution runs rule, earlier "
+     "value, centred comparison, conclusion (Hala, 5.2.CQ8, 2026-11-06). NOT ENFORCED: needs a "
+     "reader",
+     ["states the cutoff in the stem"]),
+
     # --- Added 2026-11-04 from the 4.1 / 4.4 / 4.5 Elite review: two fixes that
     # were in the JSON but never reached the student's screen, one missed file,
     # and one layout note.

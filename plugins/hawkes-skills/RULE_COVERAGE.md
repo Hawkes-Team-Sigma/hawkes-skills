@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 136 |
-| **not enforced at all** (manual review only) | **26** |
-| enforced as a WARNING only (never blocks) | 55 |
-| ADVISORY only — a NOTE, deliberately not enforced | 8 |
+| tracked rules | 142 |
+| **not enforced at all** (manual review only) | **27** |
+| enforced as a WARNING only (never blocks) | 58 |
+| ADVISORY only — a NOTE, deliberately not enforced | 10 |
 | not in any authoring doc | 7 |
-| not on the reviewer checklist | 61 |
-| validator checks total | 97 ERROR / 150 WARN |
+| not on the reviewer checklist | 67 |
+| validator checks total | 97 ERROR / 153 WARN |
 | reviewer checklist items | 122 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **decision-cutoff-in-stem** — A judgment step whose answer turns on a cutoff ('safe to ignore', 'a good chance', 'unlikely') states the cutoff in the stem and every opener; the Solution runs rule, earlier value, centred comparison, conclusion (Hala, 5.2.CQ8, 2026-11-06). NOT ENFORCED: needs a reader  
+  documented in: hawkes-beg-authoring-rules/SKILL.md  
+  reviewer: **not checked**
 - **rule-first-tutor** — When the question turns on a definition or rule (sample space, classical probability), the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -96,6 +99,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **r-header-spoken** — An R card header carries the function name read in parts (d binom, p pois); Chapter 5 shipped 16 bare headers two months after the 6.3.CQ4 rule (Elite, 5.2.CQ10, 2026-11-06)  (1 warn checks)
+- **one-minus-one-expression** — '1 - function(...)' in a technology card is ONE expression, the function name in an aria-label mrow; never an expression of '1-' then the name as HTML (Elite, 5.2.CQ7/CQ8, 2026-11-06)  (1 warn checks)
+- **fr-closer-names-quantity** — A free-response Solution closes by naming the quantity asked, never 'Therefore, the correct answer is' (ruling 2026-09-28; Elite again on 5.2.CQ6/CQ7/CQ8, 2026-11-06)  (1 warn checks)
 - **sbs-mc-settings** — A Step-By-Step multiple-choice sub-step carries the full settings block with ShowPreviousStepAnswer false (as 4.4.TB8); empty metadata after a free-response sub-step had the screen reader read that answer before every choice (Elite, 4.5.TB35-TB40, 2026-11-04). WARN until Elite confirms  (1 warn checks)
 - **complement-notation** — The complement is A^{\complement} (A∁), read 'A complement' in the student portal; the intent="complement:postfix" markup and spoken twins are retired (author 2026-11-03; 4.4.TB3 missed, Elite 2026-11-04)  (1 warn checks)
 - **ee-formula-centered** — A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04; 4.6.RD1, 2026-11-05)  (2 warn checks)
@@ -160,6 +166,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `choices-distinguishable` | NONE | 0/0 | — | 1 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
+| `decision-cutoff-in-stem` | NONE | 0/0 | — | 1 |
 | `ee-names-misconception-only` | NONE | 0/0 | — | 3 |
 | `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |
 | `ee-redirect-separator` | NONE | 0/0 | — | 0 |
@@ -198,6 +205,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
+| `fr-closer-names-quantity` | WARN | 0/1 | — | 1 |
 | `full-precision-later-part` | WARN | 0/1 | — | 1 |
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
@@ -206,12 +214,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
+| `one-minus-one-expression` | WARN | 0/1 | — | 2 |
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
 | `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
 | `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
 | `part-capitalized` | WARN | 0/2 | 10a | 1 |
 | `prefix-equals` | WARN | 0/1 | — | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
+| `r-header-spoken` | WARN | 0/1 | — | 2 |
 | `rounding-instruction` | WARN | 0/1 | — | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/2 | 12b, 19j | 4 |
@@ -238,9 +248,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-choice-count` | NOTE | 0/0 | — | 1 |
+| `answer-decimals-stored` | NOTE | 0/0 | — | 2 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 3/8 | 0, 7, 8, 19q | 7 |
+| `aria-label-retired` | ERROR | 3/9 | 0, 7, 8, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
@@ -252,7 +263,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 10/8 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 10/9 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 7/15 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
@@ -260,6 +271,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `fr-answer-mathml` | ERROR | 1/0 | — | 1 |
 | `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
+| `gee-list-names-rule` | NOTE | 0/0 | — | 2 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
 | `graph-metadata-string` | ERROR | 1/0 | — | 1 |
 | `hint-or-sbs` | ERROR | 1/0 | — | 2 |
@@ -291,4 +303,4 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
 | `var-not-expression` | ERROR | 3/0 | 19o | 2 |
-| `var-tag` | ERROR | 6/6 | 19o | 8 |
+| `var-tag` | ERROR | 6/6 | 19o | 9 |

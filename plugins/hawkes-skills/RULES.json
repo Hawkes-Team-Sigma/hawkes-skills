@@ -1,5 +1,81 @@
 [
  {
+  "id": "r-header-spoken",
+  "statement": "An R card header carries the function name read in parts (d binom, p pois); Chapter 5 shipped 16 bare headers two months after the 6.3.CQ4 rule (Elite, 5.2.CQ10, 2026-11-06)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md"
+  ]
+ },
+ {
+  "id": "one-minus-one-expression",
+  "statement": "'1 - function(...)' in a technology card is ONE expression, the function name in an aria-label mrow; never an expression of '1-' then the name as HTML (Elite, 5.2.CQ7/CQ8, 2026-11-06)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md"
+  ]
+ },
+ {
+  "id": "fr-closer-names-quantity",
+  "statement": "A free-response Solution closes by naming the quantity asked, never 'Therefore, the correct answer is' (ruling 2026-09-28; Elite again on 5.2.CQ6/CQ7/CQ8, 2026-11-06)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "gee-list-names-rule",
+  "statement": "A numerical step's GEE that keeps its list of mistakes names the rule or formula by its textbook name, centred, before the list (Elite, 5.2.CQ6/CQ7/CQ8, 2026-11-06). ADVISORY: a list of reading slips may need no formula",
+  "enforced": "NOTE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md"
+  ]
+ },
+ {
+  "id": "answer-decimals-stored",
+  "statement": "When the stem says 'Round your answer to N decimal places', every answer and distractor is stored with N places, trailing zeros included (10.00), 'if necessary' or not (Elite, 5.2.CQ6, 2026-11-06). ADVISORY: grading is unaffected",
+  "enforced": "NOTE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 1,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-tech-answers/references/TOLERANCE_DECIMALS.md"
+  ]
+ },
+ {
+  "id": "decision-cutoff-in-stem",
+  "statement": "A judgment step whose answer turns on a cutoff ('safe to ignore', 'a good chance', 'unlikely') states the cutoff in the stem and every opener; the Solution runs rule, earlier value, centred comparison, conclusion (Hala, 5.2.CQ8, 2026-11-06). NOT ENFORCED: needs a reader",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "figure-box-width",
   "statement": "A titled figure box (inline-block with a max-width) that holds a width:100% SVG sets width:100% itself; without it the portal shrinks the figure to the title bar and labels become unreadable (Elite, 4.1.CQ6/CQ7, 2026-11-04)",
   "enforced": "ERROR",
@@ -957,7 +1033,7 @@
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
   "error_checks": 10,
-  "warn_checks": 8,
+  "warn_checks": 9,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1467,6 +1543,7 @@
    "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
+   "hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md",
    "hawkes-qb-method-blocks/SKILL.md",
    "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
@@ -1515,7 +1592,7 @@
   "statement": "No aria-label in content — retired 2026-08-13",
   "enforced": "ERROR",
   "error_checks": 3,
-  "warn_checks": 8,
+  "warn_checks": 9,
   "note_checks": 0,
   "reviewer_items": [
    "0",
@@ -1526,6 +1603,7 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
    "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-authoring/references/ANATOMY.md",
    "hawkes-qb-method-blocks/SKILL.md",

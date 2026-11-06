@@ -186,6 +186,32 @@ Audited across BEG4 on 2026-09-09: 22 answer-box affixes in 7 files were typed
 units, and 2.2.TB9-10's `\percent` was wrong the same way — the macro in the
 text box rather than a reference. All were converted to `@Expression[N]`.
 
+## A technology formula is ONE expression, `1 -` included
+## (Elite, 5.2.CQ7/CQ8, 2026-11-06)
+
+A right-tail formula typed into a tool ("=1-BINOM.DIST(B1,B2,B3,TRUE)",
+"1-binomialdist(20,0.75).cdf(18)", "1-CDF.BINOM(18,20,0.75)") is one expression.
+Chapter 5 split it three ways: an expression holding only `1-` or `=1-`, the
+function name as plain HTML with its spoken twin, then an expression for the
+arguments. On screen that is three objects for one formula; Elite asked for
+"the whole in a single expression".
+
+The function name keeps its spoken form inside the MathML as an `aria-label`:
+
+```
+value:  =1-\text{BINOM.DIST}\left(\text{B1},\text{B2},\text{B3},\text{TRUE}\right)
+mathml: <math ...><mo>=</mo><mn>1</mn><mo>&#8722;</mo>
+        <mrow aria-label="Binom dot Dist"><mtext>BINOM.DIST</mtext></mrow>
+        <mo stretchy="false">(</mo><mtext>B1</mtext>...<mo stretchy="false">)</mo></math>
+```
+
+Spoken names used: `Binom dot Dist`, `Poisson dot Dist`, `binomial dist` and
+`dot CDF` (Desmos), `CDF dot Binom`, `CDF dot Poisson`. R already writes it as
+one expression with the name split (`1-\text{p}\text{binom}(...)`). A function
+with no `1 -` in front (the bare `CDF.BINOM(?,?,?)` that SPSS pastes) may stay
+as HTML text. WARN: `check_one_minus_split` flags an expression whose whole
+value is `1-` / `=1-` followed directly by an `aria-hidden` function name.
+
 ## Variable columns hold BARE NUMBERS only
 
 Put the raw number in the variable set (no `%`, no surrounding math). Add the

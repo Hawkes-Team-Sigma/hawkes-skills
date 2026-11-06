@@ -273,6 +273,13 @@ twin: `<span aria-hidden="true">qnorm</span><span class="sr-only">q norm</span>`
 6 had it exactly that way on 2026-08-30: the 6.3 files carried the header twin
 and *not* the Builder split; the 6.4 files carried neither.
 
+**Checked since 2026-11-06.** Chapter 5 shipped 16 R card headers with the bare
+name ("R &middot; dbinom") two months after this rule; Elite flagged four
+(5.2.CQ10, 5.3.RD2, RD3, 5.4.CQ7). `check_r_header_spoken` now WARNs on a bare
+d/p/q/r name in an R header. A function name inside a "1 - function(...)"
+formula rides in the formula's own expression as an `aria-label`; see
+EXPRESSION_BUILDER_RULE.md, "A technology formula is ONE expression".
+
 ### Ordinals: out of the Builder, but they still take the twin
 
 The Expression Builder rule exempts ordinals — `35<sup>th</sup>` stays HTML. That

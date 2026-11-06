@@ -728,6 +728,10 @@ with a tech block carries the same sentence in both fields, with different marku
   **above the tech block**. The instructions are already in the widget below it;
   a link there would send the student away from them.
 
+**Answer feedback carries no link either** (ruling, 2026-11-06): a reviewer
+request to link "technology" in an error explanation is not adopted; see the
+5.2 findings of 2026-11-06.
+
 **The technology link opens in a new tab.** Every link to the Technology
 Instructions table carries `target="_blank"` (add `rel="noopener"`) — without it
 the student loses their place in the question. (SME fix, Aug 2026.)
@@ -3283,6 +3287,66 @@ student's screen, so check what the portal draws, not only the JSON.
   findings of 2026-10-05).
 - **Complement:** see "How A^c is read aloud" below; 4.4.TB3 was missed when
   the lesson was switched to `\complement`.
+
+#### Findings from the 5.2 Elite review (2026-11-06)
+
+Elite's notes on 5.2.CQ6, CQ7, CQ8 and CQ10, 5.3.RD2, RD3 and 5.4.CQ7. Checked
+against the rules above. Two of the points were already rules that the files
+had broken (the free-response closer, and R names read in parts); both now have
+a validator check. One request was not adopted (the technology link, below).
+
+- **A judgment step that turns on a cutoff states the cutoff in the stem**
+  (Hala's ruling, 5.2.CQ8, 2026-11-06). "Can the store safely ignore it?",
+  "a good chance of passing", "unlikely for a fair coin", "uncommon but not a
+  freak": none of these has a number, so the tutor had to invent one, and the
+  reviewer asked for "the agreed criterion" that no document held. Put the rule
+  in the question ("The store treats an event as safe to ignore only if its
+  probability is less than 0.05.") and carry it in every opener ("..., using
+  the rule that an event is safe to ignore only if its probability is less than
+  0.05, for the following information."). The Solution then runs rule, the
+  earlier part's value, the comparison centred ("0.1465 > 0.05"), the
+  conclusion; the hint points to the comparison without the result. Pick the
+  cutoff so every version lands clearly on one side. Never cite a cutoff as
+  "the book's" without the page: BEG3 chapters 4-7 do not define a 0.05
+  "unusual" rule. When the cutoff is already in the question ("majority",
+  "less than one-half"), the Solution still shows the comparison centred
+  (5.2.CQ7 Step 2). NOT ENFORCED: needs a reader.
+- **A general error explanation that keeps its list still names the rule.** The
+  2026-11-05 rule lets a simple formula step drop the list; when the list stays,
+  the rule or formula by its textbook name goes first, centred, then "You may
+  have made a mistake in one of the following:" (Elite, 5.2.CQ6 mean and
+  standard deviation, 5.2.CQ7/CQ8 "Complement Rule for Probability"). The list
+  items use the formula's own letters: "Identifying the number of trials
+  <var>n</var>, the number of tickets sold;". NOTE (`check_gee_list_names_rule`).
+- **Name the rule by its textbook name, everywhere.** "The quickest route is the
+  complement" and "Use the complement rule." become "Use the Complement Rule for
+  Probability." (BEG3 4.2 box title) in the hint, Solution and error
+  explanations alike, and the hint says what n and p are without their values
+  (Elite, 5.2.CQ7/CQ8).
+- **Every answer is stored to the decimals the stem asks for.** "Round your
+  answer to two decimal places" means 10.00, 16.80 and 2.90 in the variable
+  columns, distractors included, with or without "if necessary" (Elite,
+  5.2.CQ6). A column used in a Solution follows (the endpoints 6.20 to 17.80);
+  quote the same digits in any answer-choice text that repeats them. NOTE
+  (`check_answer_decimals_stored`).
+- **"1 - function(...)" is one expression.** See EXPRESSION_BUILDER_RULE.md
+  "A technology formula is ONE expression" (Elite, 5.2.CQ7/CQ8). WARN
+  (`check_one_minus_split`).
+- **R card headers read in parts.** The rule was already in
+  ACCESSIBILITY_MARKUP_STANDARDS.md (6.3.CQ4, 2026-08-30); Chapter 5 shipped 16
+  bare headers ("R &middot; dbinom") and Elite flagged four of them. WARN
+  (`check_r_header_spoken`).
+- **Free-response closer: already settled, now checked.** Elite asked again on
+  5.2.CQ6/CQ7/CQ8 for "Therefore, the mean number of people who test positive is
+  ..." in place of "Therefore, the correct answer is ...". That is the
+  2026-09-28 ruling above; WARN (`check_fr_closer_names_quantity`).
+- **NOT ADOPTED: a technology link in answer feedback.** Elite asked for
+  "technology" to be a link everywhere except the Solution (5.2.CQ7/CQ8 Step 1
+  error explanations). The house rule keeps the link in the hint only: the
+  feedback sits under the question whose Solution already holds the nine-tool
+  instructions, and the validator ERRORs on a link anywhere else ("technology
+  link outside a hint"). The feedback keeps "technology" as plain text. If a
+  reviewer asks again, do not apply it: reply with this ruling.
 
 #### Findings from the 4.2 Elite review (2026-10-06)
 

@@ -140,6 +140,23 @@ using a list where a definition and formula would do. Keep the
 "You may have made a mistake in one of the following:" + `<ol>` form for steps
 with several distinct likely mistakes.
 
+**When the list stays, the rule still comes first (Elite, 2026-11-06).** A
+numerical step whose GEE keeps the "You may have made a mistake" list opens the
+body with the rule or formula by its textbook name, centred, then the list
+(5.2.CQ6, CQ7, CQ8):
+
+```
+…<br />&nbsp;<br />\n<br />\n
+This part uses the Complement Rule for Probability.
+<br />&nbsp;<div style="text-align:center">@Expression[7]</div><br />
+You may have made a mistake in one of the following:<br />&nbsp;
+<ol>
+	<li>Identifying the number of trials <var>n</var>, the number of tickets sold;</li>
+	...
+```
+
+Checked as a NOTE by `check_gee_list_names_rule`.
+
 ```
 You were asked to …<br />&nbsp;<br />\n<br />\n
 The mean is the sum of the data values divided by the number of values.
