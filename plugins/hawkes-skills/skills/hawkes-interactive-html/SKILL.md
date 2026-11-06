@@ -56,8 +56,9 @@ Examples:
 ## Naming
 
 Filename pattern per type is in the **Output location & naming** table above. General rules:
-- Keep the filename **stable** — the hosted URL and the QR are derived from it. Renaming breaks the QR.
-- The `<title>` and the on-page title (the second line of the title bar) use the full title, not the filename.
+- **The file name and the title say the same thing (decided 2026-11-06, needed by the automation).** After the prefix (`Interactive_10.1_`, `CYU_6.4a_`), the file name is the widget's title, word for word, with spaces as underscores and punctuation dropped: "Which Type of Error Is It?" is `Interactive_10.1_Which_Type_of_Error_Is_It.html`. No shortening, no other words. The `<title>` and the on-page title (the second line of the title bar) carry the same title with its normal spelling and punctuation; a label such as "Explore the Concept:" or "Check Your Understanding:" before it is not part of the match.
+- **When a title changes, rename the file to match** (git mv), then in the same commit: update every reference to the old name in both repos (`git grep` the old stem, including the Finder, `_build/instructor_guide_data.json`, `_build/explore_gaise.json`, `index.html` and any thread guide), and add a 301 redirect from the old URL to the new one at the top of `routes` in beg-evaluation's `staticwebapp.config.json`, so GT embeds and printed QR codes keep working. Never leave a stub file at the old name: the Finder and guide builders would list it as a widget.
+- Otherwise keep the file name **stable**: the hosted URL and the QR are derived from it.
 - **Worked-example interactive:** `Example_<chapter>.<section>.<example>_<short-descriptor>.html`, e.g. `Example_6.1.1_explorer.html`.
 - **Section-level interactive** (former lessons/tools, not tied to one example): `Interactive_<section>_<Name>.html`, e.g. `Interactive_6.2_Normal_Area.html`.
 - **Check Your Understanding widgets:** section-level, named `CYU_<section><letter>_<Topic>.html`, e.g. `CYU_6.4a_z_from_Area.html`. `<letter>` is `a/b/c` for the 1st/2nd/3rd CYU in that section — always include it (start at `a`) so adding a second never forces a rename. The title bar reads `Check Your Understanding` with the CYU's own title under it, never an example number (see **Title bar (style C)**).
