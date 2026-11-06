@@ -93,7 +93,8 @@ Every helper works a lesson in this order; one lesson per person at a time.
 
 **Each question** follows the per-question workflow below: scrape and draft side by
 side, the check table and the proposal, "ok", apply, the validator and the practice
-student both at 0 errors, log, iteration table, commit, upload. The check table
+student both at 0 errors, log, iteration table, commit (no upload per question: the
+whole lesson goes up together, see "Finishing a lesson"). The check table
 includes the same work in every version (check 11): before proposing, compare the
 versions' data sizes and kinds of numbers, and when they differ, propose regrouping
 the versions by size across the questions that share the objective, or new numbers.
@@ -439,7 +440,7 @@ All files are in QB-source.
   no changes.
 - **Status** has two values only (author, 2026-10-25), never new wording:
   - `Draft` (not built yet)
-  - `Built` (the rebuild is committed; Hala uploads it right after).
+  - `Built` (the rebuild is committed; it goes up with the lesson's bulk upload).
 - **Tracker** (`tools/beg3_findings.json` → `python3 tools/build_tracker.py`): log
   a NEW issue found in a deployed question (fields: found, book, lesson, question,
   where, case, pcid, step, problem, severity, detail, fix, status, source). First
@@ -481,5 +482,10 @@ All files are in QB-source.
 When every question in the lesson is done, build one bulk upload file with
 `hawkes-qb-bulk-upload` and tell Hala the question count, the difficulties, and
 that the objectives must be set in QB after uploading (the upload file has no
-place for them). Bulk upload always creates new questions: upload once, and later
-changes go through the Writer.
+place for them). The file holds EVERY rebuilt question in the lesson: the new
+questions from code-based cases AND the rebuilt versions of QB questions that are
+already live (author, 2026-11-06). The uploaded copies are tested first; once they
+pass, they replace the live questions. The author knows the upload creates new
+copies beside the live ones: do not warn about duplicates, do not suggest saving
+the rebuilt live questions with the HQ Writer, and do not ask to save a question in
+QB after it is built. Upload each file once.

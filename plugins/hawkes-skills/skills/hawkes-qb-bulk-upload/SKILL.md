@@ -1,6 +1,6 @@
 ---
 name: "hawkes-qb-bulk-upload"
-description: "Turn a folder of finished Hawkes Format B writer JSONs (a thread, a lesson batch) into one file for the QB Bulk Upload button. For new questions only; one question or updates still go through the HQ Writer."
+description: "Turn a folder of finished Hawkes Format B writer JSONs (a thread, a lesson batch, a rebuilt lesson including rebuilt versions of live questions) into one file for the QB Bulk Upload button. One question, or a quick fix to a live question, still goes through the HQ Writer."
 ---
 
 # Hawkes QB Bulk Upload
@@ -10,12 +10,21 @@ An **extra option** next to the HQ Writer (Tampermonkey). It does not replace th
 | Situation | Use |
 |---|---|
 | A whole folder of NEW questions (a thread, a lesson batch) | **This skill**: one bulk file, uploaded with QB's Bulk Upload button |
+| A **rebuilt lesson** (BEG3 / DBS2 / DIS4 rebuild), including the rebuilt versions of questions that are already live in QB | **This skill**: the whole lesson in one bulk file, once every question is done. The uploaded copies are tested first; once they pass, they replace the live questions (author's workflow, 2026-11-06) |
 | One new question | The HQ Writer, as usual |
-| Changing a question that already exists in QB (difficulty, wording, answers) | The HQ Writer, always. Bulk Upload cannot update |
+| A quick change to one live question outside a rebuild (difficulty, a wording fix) | The HQ Writer, which updates it in place |
+
+> **Do not raise the duplicate caveat for a rebuilt lesson** (author, 2026-11-06:
+> "we know that once we finish testing we can reupload as those are live
+> questions why do I have to keep repeating this"). The author knows the upload
+> creates new copies next to the live ones and swaps them in after testing. Do not
+> suggest saving the rebuilt live questions with the HQ Writer instead, and do not
+> warn about retiring the old ones; just include them in the lesson's file.
 
 ## What to know about Bulk Upload
 
-- **It always creates new questions.** It ignores every ID in the file, so uploading the same file twice makes duplicates. Upload once; make all later changes with the Writer.
+- **It always creates new questions.** It ignores every ID in the file, so uploading the same file twice makes duplicates. Upload each file once.
+- **Every free-response step must carry `DecimalAccuracy` in the file** (proven in WebTest and Learn, 2026-11-05). A step bulk-uploaded with a tolerance but no `DecimalAccuracy` shows "Accurate To: 6 Decimal Places" in QB but grades by WHOLE NUMBERS: any answer that rounds to the key's whole number gets full credit (4.40 accepted for 3.76). The converter below always writes a value ("6" when the writer JSON sets none), so files it makes are safe (tested: Test C1); a file built any other way, for example by hand or by another team, must be checked before upload. A question already uploaded without it is fixed by opening it in QB and clicking Edit, then Save. The decimal places should still be the question's rounding, not the "6" fallback (`hawkes-qb-tech-answers`).
 - **It does not read the writer (Format B) JSON.** It wants a JSON **array** of the server format (Format C, PascalCase fields), with each step's answers also copied into `Steps[].Answers`, and **no Folder field** (the folder is chosen in the upload dialog).
 - **Difficulty** is read as `Low`, `Medium` or `High`.
 - **A file may be at most 5 MB.** The converter writes compact JSON and, when a batch is still too big, splits it into `_part1`, `_part2`, ... each under 4.8 MB (BEG 3e 9.2: 18 questions came to 7 MB pretty-printed). Upload every part once, into the same folder.
@@ -41,7 +50,7 @@ The converter below handles all of that, using the same engine the Writer uses, 
    - "root element must be an array": the file is a single question, not an array.
    - A Folder type error: a Folder field was left in the file.
    - An answers count of 0: `Steps[].Answers` is missing.
-6. **After uploading**, any later change goes through the Writer on the existing question. Verify a batch by scraping it with the QB Collector and comparing with the source JSONs. Note: opening a tutor tab in the QB editor rewrites its HTML (sorts attributes, lowercases viewBox, empties SVG `<title>` text). That comes from the editor, not from the upload.
+6. **After uploading**, a quick change to one uploaded question goes through the Writer; a rebuilt lesson that changes again is fixed in its files and uploaded again for testing. Verify a batch by scraping it with the QB Collector and comparing with the source JSONs. Note: opening a tutor tab in the QB editor rewrites its HTML (sorts attributes, lowercases viewBox, empties SVG `<title>` text). That comes from the editor, not from the upload.
 
 ## Files
 
