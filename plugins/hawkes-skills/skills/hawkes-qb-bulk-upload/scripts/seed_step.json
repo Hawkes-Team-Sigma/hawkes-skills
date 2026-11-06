@@ -1,0 +1,682 @@
+{
+ "Id": "1bdb41b1-6438-4358-8051-3fad0ca76538",
+ "Statement": "Select the scenario which is an example of voluntary sampling.",
+ "Type": "MultipleChoice",
+ "Mode": "Radio",
+ "Order": 1,
+ "StepByStep": null,
+ "Hint": {
+  "Id": "1bdb41b1-6438-4358-8051-3fad0ca76538",
+  "Header": "You were asked to select the scenario which is an example of voluntary sampling.",
+  "Content": "To select the scenario which is an example of voluntary sampling, note that this &ldquo;sampling method&rdquo; is often seen in the media. Usually some question is posed to a large audience and people &ldquo;volunteer&rdquo; to participate in the sample."
+ },
+ "Solution": {
+  "Id": "1bdb41b1-6438-4358-8051-3fad0ca76538",
+  "Header": "You were asked to select the scenario which is an example of voluntary sampling.",
+  "Content": "The scenarios given in the question were as follows.\n<div style=\"margin-left:40px\"><br />\n@Variable.DBS81Bonus1[A]<br />\n<br />\n@Variable.DBS81Bonus1[B]<br />\n<br />\n@Variable.DBS81Bonus1[C]<br />\n<br />\n@Variable.DBS81Bonus1[D]</div>\n<br />\nCorrect answer:&nbsp;@Variable.DBS81Bonus1[A]<br />\n<br />\nThe&nbsp;@Variable.DBS81Bonus1[G]&nbsp;asked a&nbsp;large audience to &ldquo;volunteer&rdquo; to participate in the sample. Therefore, this scenario is an example of voluntary sampling."
+ },
+ "GeneralExplainError": {
+  "Id": "1bdb41b1-6438-4358-8051-3fad0ca76538",
+  "Header": "You were asked to select the scenario which is an example of voluntary sampling.<br />\n&nbsp;",
+  "Content": "The answer you entered is incorrect."
+ },
+ "Metadata": {
+  "ShowPreviousStepAnswer": false,
+  "CheckAdditionalUnsimplifiedForms": false,
+  "CheckUnsimplifiedCoefficientInFraction": false,
+  "MCAnswersPerLine": 1,
+  "AnswersPerLine": "1",
+  "EvaluateAs": "CompareExpression",
+  "Evaluation": "Math",
+  "Separator": ",",
+  "StartingDesmosGraph": {
+   "Width": 600,
+   "Height": 450,
+   "MaxExpressions": 0,
+   "Options": {
+    "lockViewport": false,
+    "zoomButtons": true,
+    "settingsMenu": true,
+    "expressions": true,
+    "expressionsTopbar": true,
+    "border": true,
+    "keypad": false,
+    "images": false,
+    "folders": true,
+    "notes": false,
+    "tables": false,
+    "distributions": false
+   },
+   "Settings": {
+    "viewport": {
+     "xmin": -10,
+     "xmax": 10,
+     "ymin": -10,
+     "ymax": 10
+    }
+   },
+   "Expressions": [],
+   "Version": 11
+  },
+  "StartingGraph": {
+   "Xml": "<graph><isqagraph>true</isqagraph><grid><type>cartesian</type><visible>true</visible><size>large</size><gridcaption></gridcaption><gridsummary></gridsummary><usename>true</usename><xgutter><left>60</left><right>25</right></xgutter><ygutter><bottom>60</bottom><top>25</top></ygutter><cartesian><xmin>-10</xmin><xmax>10</xmax><ymin>-10</ymin><ymax>10</ymax><xinterval>1</xinterval><yinterval>1</yinterval><autofit>true</autofit><unitratio>1</unitratio></cartesian><axis><visible>true</visible><usedescription>true</usedescription><horizontal><variable>x</variable><axiscaption></axiscaption><shiftlocation>0</shiftlocation><extend>both</extend><labelinterval>5</labelinterval><showzero>false</showzero><usedescription>true</usedescription></horizontal><vertical><variable>y</variable><axiscaption></axiscaption><shiftlocation>0</shiftlocation><extend>both</extend><labelinterval>5</labelinterval><showzero>false</showzero><usedescription>true</usedescription></vertical></axis></grid><graphobjects></graphobjects><template><button><type>reset</type><alignment>bottom</alignment><visible></visible><style></style></button></template></graph>",
+   "Json": {
+    "graph": {
+     "isqagraph": "true",
+     "grid": {
+      "type": "cartesian",
+      "visible": "true",
+      "size": "large",
+      "gridcaption": "",
+      "gridsummary": "",
+      "usename": "true",
+      "xgutter": {
+       "left": "60",
+       "right": "25"
+      },
+      "ygutter": {
+       "bottom": "60",
+       "top": "25"
+      },
+      "cartesian": {
+       "xmin": "-10",
+       "xmax": "10",
+       "ymin": "-10",
+       "ymax": "10",
+       "xinterval": "1",
+       "yinterval": "1",
+       "autofit": "true",
+       "unitratio": "1"
+      },
+      "axis": {
+       "visible": "true",
+       "usedescription": "true",
+       "horizontal": {
+        "variable": "x",
+        "axiscaption": "",
+        "shiftlocation": "0",
+        "extend": "both",
+        "labelinterval": "5",
+        "showzero": "false",
+        "usedescription": "true"
+       },
+       "vertical": {
+        "variable": "y",
+        "axiscaption": "",
+        "shiftlocation": "0",
+        "extend": "both",
+        "labelinterval": "5",
+        "showzero": "false",
+        "usedescription": "true"
+       }
+      }
+     },
+     "graphobjects": "",
+     "template": {
+      "button": [
+       {
+        "type": "reset",
+        "alignment": "bottom",
+        "visible": "",
+        "style": ""
+       }
+      ]
+     }
+    }
+   },
+   "errors": []
+  },
+  "FRAnswersPerLine": 1,
+  "DecimalAccuracy": "6",
+  "Tolerance": 0,
+  "RequireUnsimplifiedCheck": true,
+  "ShuffleSetOfValues": true,
+  "CaseSensitive": false
+ },
+ "ExpressionServerOptions": {
+  "CheckDivisionByZero": false,
+  "CheckEquationFormatAllowedDecimals": 5,
+  "CheckEquationCheckForExactFormat": false,
+  "CheckEquationSupportCommutativeLawForExactFormat": true,
+  "CheckEquationExactFormatAllowBothSidesMultipliedByANumericValue": false,
+  "CheckForPlusZeroAndMinusZero": true,
+  "CompExprAllowedPrecision": "0.00000005",
+  "EqUnSimpAllowSomethingAddedOnBothSides": false,
+  "EvalExprUseNegativeValueForEvenRadicals": false,
+  "UnSimpAllowExponentsToNumericValues": false,
+  "UnSimpAllowMinusOneInExponents": false,
+  "UnSimpAllowOneAsFactor": false,
+  "UnSimpTermsConsiderExpInParenthesisAsSingleTerm": false,
+  "UseCaseSensitiveExpressions": false,
+  "UnSimplifiedAllowBracesToValues": false,
+  "UseDegreeSymbolForAnswerValidation": false,
+  "UseLogarithmicExponentialRule": true,
+  "UsePositiveValuesForCompareExpressions": false,
+  "UsePositiveNumbersForCompareExpressionsWithLog": false,
+  "UseSmallValuesForVariables": false,
+  "UseDecimalValuesForVariables": false,
+  "ExpressionIsMixedFraction": false,
+  "CheckForOneInDenominatorAsNotUnSimplified": false,
+  "CheckForLargeFractionalExponentInExpressions": false,
+  "DoNotCheckForCompExprHighPrecision": false,
+  "EvaluateExpressionWithDiffVariableValues": false,
+  "UnSimpAllowZeroAsFactor": false,
+  "UseTrignometricUnits": "Radians",
+  "CheckAsNotAMixedNumber": false,
+  "CheckFor1InLogLnAsUnsimplified": false,
+  "UseNegativeValuesForCompareExpressions": false,
+  "DoNotCheckForUnsimplifiedRadical": false,
+  "UseeAsLogarithimicMathematicalConstant": false,
+  "UseSeedForGeneratingValuesForEvaluationAndComparison": false
+ },
+ "FreeResponseTextBoxOptions": {
+  "VerticalScrollbar": true,
+  "HorizontalScrollbar": true,
+  "FractionsAllowed": true,
+  "ExponentsAllowed": true,
+  "RadicalsAllowed": true,
+  "BaseLength": 115,
+  "FractionLength": 50,
+  "ExponentLength": 50,
+  "RadicandLength": 50,
+  "RadicalIndexLength": 3,
+  "FractionMaximumObjects": 10,
+  "ExponentMaximumObjects": 10,
+  "RadicalMaximumObjects": 15,
+  "ParenthesisMaximumObjects": 20,
+  "LogBaseLength": 50,
+  "MaximumExponentLevel": 3,
+  "MaximumFractionLevel": 3,
+  "MaximumRootLevel": 3,
+  "ValidBaseCharacters": {
+   "Characters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!$%*+-:=.,",
+   "Symbols": [
+    "QCBrac",
+    "QPBrac",
+    "QSBrac",
+    "QPSBrac",
+    "QSPBrac",
+    "QABrac",
+    "QSin",
+    "QCos",
+    "QTan",
+    "QCot",
+    "QSec",
+    "QCsc",
+    "QSinP",
+    "QCosP",
+    "QTanP",
+    "QCotP",
+    "QSecP",
+    "QCscP",
+    "QDashed",
+    "QGrInt",
+    "QMod",
+    "QLog",
+    "QLn",
+    "SymPi",
+    "SymInfinite",
+    "SymAlpha",
+    "SymBeta",
+    "SymC",
+    "SymPlusOrMinus",
+    "SymBelongsTo",
+    "SymConjunction",
+    "SymCross",
+    "SymDegree",
+    "SymDisjunction",
+    "SymDividedBy",
+    "SymFi",
+    "SymGreaterThan",
+    "SymGreaterThanOrEqualTo",
+    "SymIntegers",
+    "SymIntersection",
+    "SymLambda",
+    "SymLessThan",
+    "SymLessThanOrEqualTo",
+    "SymMinus",
+    "SymMu",
+    "SymNaturalNumbers",
+    "SymNegation",
+    "SymNotEqualTo",
+    "SymOmega",
+    "SymPipe",
+    "SymPlus",
+    "SymRationalNumbers",
+    "SymRealNumbers",
+    "SymSi",
+    "SymTheta",
+    "SymUnion",
+    "SymImplies"
+   ]
+  },
+  "ValidExponentCharacters": {
+   "Characters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890+-.",
+   "Symbols": [
+    "QCBrac",
+    "QPBrac",
+    "QSBrac",
+    "QPSBrac",
+    "QSPBrac",
+    "QMod",
+    "QGrInt",
+    "QLn",
+    "QLog",
+    "QSin",
+    "QCos",
+    "QTan",
+    "QCot",
+    "QSec",
+    "QCsc",
+    "QSinP",
+    "QCosP",
+    "QTanP",
+    "QCotP",
+    "QSecP",
+    "QCscP",
+    "SymMinus",
+    "SymCross",
+    "SymPlusOrMinus",
+    "SymPi",
+    "SymInfinite",
+    "SymAlpha",
+    "SymBeta",
+    "SymOmega",
+    "SymSi",
+    "SymTheta",
+    "SymLambda",
+    "SymDividedBy",
+    "SymMu"
+   ]
+  },
+  "ValidExponentBaseCharacters": {
+   "Characters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.",
+   "Symbols": [
+    "QPBrac",
+    "QSBrac",
+    "QPSBrac",
+    "QSPBrac",
+    "QABrac",
+    "QCBrac",
+    "QMod",
+    "QGrInt",
+    "QLog",
+    "QLn",
+    "QSin",
+    "QCos",
+    "QTan",
+    "QCot",
+    "QSec",
+    "QCsc",
+    "SymPi",
+    "SymPlus",
+    "SymMinus",
+    "SymPlusOrMinus",
+    "SymInfinite",
+    "SymAlpha",
+    "SymBeta",
+    "SymOmega",
+    "SymSi",
+    "SymTheta",
+    "SymLambda",
+    "SymMu"
+   ]
+  },
+  "ValidSubscriptBaseCharacters": {
+   "Characters": "xyab",
+   "Symbols": [
+    "QPBrac",
+    "QSBrac",
+    "QPSBrac",
+    "QSPBrac",
+    "QABrac",
+    "QCBrac",
+    "QMod",
+    "QGrInt"
+   ]
+  },
+  "ValidDashedCharacters": {
+   "Characters": "abcxyz",
+   "Symbols": []
+  },
+  "ValidSubscriptCharacters": {
+   "Characters": "1234567890.",
+   "Symbols": []
+  },
+  "ValidFractionNumeratorCharacters": {
+   "Characters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890,:.-+",
+   "Symbols": [
+    "QMod",
+    "QPBrac",
+    "QLog",
+    "QLn",
+    "QSBrac",
+    "QPSBrac",
+    "QSPBrac",
+    "QCBrac",
+    "QABrac",
+    "QSin",
+    "QCos",
+    "QTan",
+    "QCot",
+    "QSec",
+    "QCsc",
+    "QSinP",
+    "QCosP",
+    "QTanP",
+    "QCotP",
+    "QSecP",
+    "QCscP",
+    "QDashed",
+    "QGrInt",
+    "SymPlus",
+    "SymMinus",
+    "SymCross",
+    "SymPlusOrMinus",
+    "SymPi",
+    "SymAlpha",
+    "SymBeta",
+    "SymOmega",
+    "SymSi",
+    "SymTheta",
+    "SymLambda",
+    "SymDividedBy",
+    "SymMu"
+   ]
+  },
+  "ValidFractionDenominatorCharacters": {
+   "Characters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890,.-+",
+   "Symbols": [
+    "QPBrac",
+    "QSBrac",
+    "QPSBrac",
+    "QSPBrac",
+    "QCBrac",
+    "QABrac",
+    "QSin",
+    "QCos",
+    "QTan",
+    "QCot",
+    "QSec",
+    "QCsc",
+    "QSinP",
+    "QCosP",
+    "QTanP",
+    "QCotP",
+    "QSecP",
+    "QCscP",
+    "QDashed",
+    "QGrInt",
+    "QLog",
+    "QLn",
+    "QMag",
+    "SymPi",
+    "SymPlusOrMinus",
+    "SymPlus",
+    "SymMinus",
+    "SymCross",
+    "SymInfinite",
+    "SymAlpha",
+    "SymBeta",
+    "SymOmega",
+    "SymSi",
+    "SymTheta",
+    "SymLambda",
+    "SymDividedBy",
+    "SymMu"
+   ]
+  },
+  "ValidRadicalIndexCharacters": {
+   "Characters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.",
+   "Symbols": [
+    "SymPlusOrMinus"
+   ]
+  },
+  "ValidRadicandCharacters": {
+   "Characters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890,-+.",
+   "Symbols": [
+    "QPBrac",
+    "QSBrac",
+    "QPSBrac",
+    "QSPBrac",
+    "QCBrac",
+    "QABrac",
+    "QLn",
+    "QLog",
+    "QSin",
+    "QCos",
+    "QTan",
+    "QCot",
+    "QSec",
+    "QCsc",
+    "QSinP",
+    "QCosP",
+    "QTanP",
+    "QCotP",
+    "QSecP",
+    "QCscP",
+    "QDashed",
+    "QMod",
+    "QGrInt",
+    "SymPi",
+    "SymPlusOrMinus",
+    "SymPlus",
+    "SymMinus",
+    "SymCross",
+    "SymInfinite",
+    "SymAlpha",
+    "SymBeta",
+    "SymOmega",
+    "SymSi",
+    "SymTheta",
+    "SymLambda",
+    "SymDividedBy",
+    "SymMu"
+   ]
+  },
+  "ParenthesisMaximumNested": 20,
+  "ChildAcceptsParentValidCharacters": false,
+  "ValidCharactersAllowedOnlyOnce": false,
+  "Disabled": false,
+  "RecognizeFunctions": false
+ },
+ "FreeResponseAnswers": [
+  {
+   "Type": "FreeResponse",
+   "Correct": true,
+   "TextBoxes": [
+    {
+     "Id": "00000000-0000-0000-0000-000000000000",
+     "Prefix": null,
+     "Suffix": null,
+     "Value": null,
+     "MathML": null,
+     "Order": 1,
+     "PreviewHeightPx": null,
+     "PreviewWidthPx": null
+    }
+   ],
+   "Id": "00000000-0000-0000-0000-000000000000",
+   "Value": null,
+   "Explanation": null,
+   "CreditPercentage": 100,
+   "Order": 1,
+   "ShowAsCorrectAnswer": true,
+   "OrderLocked": false
+  }
+ ],
+ "MultipleChoiceAnswers": [
+  {
+   "Type": "MultipleChoice",
+   "Value": "@Variable.DBS81Bonus1[A]",
+   "Correct": true,
+   "Id": "02a57659-d6e8-4c18-843f-dd8a6270b492",
+   "Explanation": null,
+   "CreditPercentage": 100,
+   "Order": 1,
+   "ShowAsCorrectAnswer": false,
+   "OrderLocked": false
+  },
+  {
+   "Type": "MultipleChoice",
+   "Value": "@Variable.DBS81Bonus1[B]",
+   "Correct": false,
+   "Id": "56fa8acc-e3bf-413d-a6cd-089ab0db5a5d",
+   "Explanation": "The answer you submitted is incorrect.<br />\n<br />\nThe scenario you have chosen is an example of simple random sampling. However, you were asked to find the scenario which is an example of voluntary sampling.<br />\n<br />\nYou may want to check your work and try again.",
+   "CreditPercentage": 0,
+   "Order": 2,
+   "ShowAsCorrectAnswer": false,
+   "OrderLocked": false
+  },
+  {
+   "Type": "MultipleChoice",
+   "Value": "@Variable.DBS81Bonus1[C]",
+   "Correct": false,
+   "Id": "38f2f00b-8ac2-40c4-8333-b5212ce753ed",
+   "Explanation": "The answer you submitted is incorrect.<br />\n<br />\nThe scenario you have chosen is an example of @Variable.DBS81Bonus1[E]. However, you were asked to find the scenario which is an example of voluntary sampling.<br />\n<br />\nYou may want to check your work and try again.",
+   "CreditPercentage": 0,
+   "Order": 3,
+   "ShowAsCorrectAnswer": false,
+   "OrderLocked": false
+  },
+  {
+   "Type": "MultipleChoice",
+   "Value": "@Variable.DBS81Bonus1[D]",
+   "Correct": false,
+   "Id": "1bd725d6-c095-45ab-b5e4-8b2708f00958",
+   "Explanation": "The answer you submitted is incorrect.<br />\n<br />\nThe scenario you have chosen is an example of @Variable.DBS81Bonus1[F]. However, you were asked to find the scenario which is an example of voluntary sampling.<br />\n<br />\nYou may want to check your work and try again.",
+   "CreditPercentage": 0,
+   "Order": 4,
+   "ShowAsCorrectAnswer": false,
+   "OrderLocked": false
+  }
+ ],
+ "ClickInsertAnswers": [],
+ "ClickSelectAnswers": [],
+ "TextBoxSize": "Auto",
+ "GraphingAnswers": [
+  {
+   "Type": "Graphing",
+   "Correct": true,
+   "Id": "00000000-0000-0000-0000-000000000000",
+   "Value": null,
+   "Explanation": null,
+   "CreditPercentage": 100,
+   "Order": 1,
+   "ShowAsCorrectAnswer": true,
+   "OrderLocked": false,
+   "Graph": {
+    "Xml": "<graph><isqagraph>true</isqagraph><grid><type>cartesian</type><visible>true</visible><size>large</size><gridcaption></gridcaption><gridsummary></gridsummary><usename>true</usename><xgutter><left>60</left><right>25</right></xgutter><ygutter><bottom>60</bottom><top>25</top></ygutter><cartesian><xmin>-10</xmin><xmax>10</xmax><ymin>-10</ymin><ymax>10</ymax><xinterval>1</xinterval><yinterval>1</yinterval><autofit>true</autofit><unitratio>1</unitratio></cartesian><axis><visible>true</visible><usedescription>true</usedescription><horizontal><variable>x</variable><axiscaption></axiscaption><shiftlocation>0</shiftlocation><extend>both</extend><labelinterval>5</labelinterval><showzero>false</showzero><usedescription>true</usedescription></horizontal><vertical><variable>y</variable><axiscaption></axiscaption><shiftlocation>0</shiftlocation><extend>both</extend><labelinterval>5</labelinterval><showzero>false</showzero><usedescription>true</usedescription></vertical></axis></grid><graphobjects></graphobjects><template><button><type>reset</type><alignment>bottom</alignment><visible></visible><style></style></button></template></graph>",
+    "Json": {
+     "graph": {
+      "isqagraph": "true",
+      "grid": {
+       "type": "cartesian",
+       "visible": "true",
+       "size": "large",
+       "gridcaption": "",
+       "gridsummary": "",
+       "usename": "true",
+       "xgutter": {
+        "left": "60",
+        "right": "25"
+       },
+       "ygutter": {
+        "bottom": "60",
+        "top": "25"
+       },
+       "cartesian": {
+        "xmin": "-10",
+        "xmax": "10",
+        "ymin": "-10",
+        "ymax": "10",
+        "xinterval": "1",
+        "yinterval": "1",
+        "autofit": "true",
+        "unitratio": "1"
+       },
+       "axis": {
+        "visible": "true",
+        "usedescription": "true",
+        "horizontal": {
+         "variable": "[depth]",
+         "axiscaption": "[depth]",
+         "shiftlocation": "[depth]",
+         "extend": "[depth]",
+         "labelinterval": "[depth]",
+         "showzero": "[depth]",
+         "usedescription": "[depth]"
+        },
+        "vertical": {
+         "variable": "[depth]",
+         "axiscaption": "[depth]",
+         "shiftlocation": "[depth]",
+         "extend": "[depth]",
+         "labelinterval": "[depth]",
+         "showzero": "[depth]",
+         "usedescription": "[depth]"
+        }
+       }
+      },
+      "graphobjects": "",
+      "template": {
+       "button": [
+        {
+         "type": "[depth]",
+         "alignment": "[depth]",
+         "visible": "[depth]",
+         "style": "[depth]"
+        }
+       ]
+      }
+     }
+    },
+    "errors": []
+   }
+  }
+ ],
+ "DesmosGraphBuilderAnswers": [
+  {
+   "Order": 1,
+   "CreditPercentage": 100,
+   "ShowAsCorrectAnswer": true,
+   "Explanation": null,
+   "OrderLocked": false,
+   "Type": "DesmosGraphBuilder",
+   "EvaluationType": null,
+   "AnswerTolerance": 0,
+   "CorrectAnswerJson": "",
+   "DesmosGraph": {
+    "Width": 600,
+    "Height": 450,
+    "MaxExpressions": 0,
+    "Options": {
+     "lockViewport": false,
+     "zoomButtons": true,
+     "settingsMenu": true,
+     "expressions": true,
+     "expressionsTopbar": true,
+     "border": true,
+     "keypad": false,
+     "images": false,
+     "folders": true,
+     "notes": false,
+     "tables": false,
+     "distributions": false
+    },
+    "Settings": {
+     "viewport": {
+      "xmin": -10,
+      "xmax": 10,
+      "ymin": -10,
+      "ymax": 10
+     }
+    },
+    "Expressions": [],
+    "Version": 11
+   }
+  }
+ ],
+ "HasErrors": false,
+ "AllAnswersAreLocked": false
+}

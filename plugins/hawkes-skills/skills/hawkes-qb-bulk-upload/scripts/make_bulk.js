@@ -1,0 +1,207 @@
+// Bulk upload converter: Format B writer JSONs -> one JSON array for the QB "Bulk Upload" button.
+// Usage: node make_bulk.js <folder or file> [more folders/files] [-o output.json]
+// Uses the newest Hawkes_QB_Writer_v*.user.js so the payload matches what the Writer saves. It looks
+// next to this script (the copy bundled in the hawkes-qb-bulk-upload skill) and one folder up (tools/
+// in the QB-source repo), and takes the newest version found in either place.
+// Bulk upload always CREATES new questions (it ignores IDs). To update existing questions, use the Writer.
+const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
+
+const ver = f => (f.match(/v(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
+const WRITER_DIRS = [__dirname, path.resolve(__dirname, '..')];
+const writers = WRITER_DIRS.flatMap(d => { try { return fs.readdirSync(d).map(f => ({ d, f })); } catch { return []; } })
+  .filter(x => /^Hawkes_QB_Writer_v[\d.]+\.user\.js$/.test(x.f))
+  .sort((a, b) => { const x = ver(a.f), y = ver(b.f); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; });
+if (!writers.length) throw new Error('No Hawkes_QB_Writer_v*.user.js found in ' + WRITER_DIRS.join(' or '));
+const TOOLS = writers[writers.length - 1].d;
+const writerFile = writers[writers.length - 1].f;
+
+const win = {};
+const ctx = {
+  window: win, console: { log() {}, warn() {}, error: console.error },
+  GM_getValue: (k, d) => d, GM_setValue: () => {}, location: { href: '' },
+  XMLHttpRequest: function () {},
+  document: { body: null, getElementById: () => null, querySelectorAll: () => [], addEventListener() {}, createElement: () => ({}) },
+  setTimeout, crypto, URL, Blob: function () {},
+};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(TOOLS, writerFile), 'utf8'), ctx);
+const W = ctx.window.__HQ_WRITER;
+if (!W || !W.patchPayloadWith) throw new Error(writerFile + ' does not expose the writer engine (__HQ_WRITER)');
+
+const stepTpl = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed_step.json'), 'utf8'));
+const clone = o => JSON.parse(JSON.stringify(o));
+const U = () => crypto.randomUUID();
+
+function seedFor(q) {
+  const n = (q.steps || []).length || 1, steps = [];
+  for (let i = 0; i < n; i++) {
+    const s = clone(stepTpl);
+    s.Id = U(); s.Order = i + 1; s.StepByStep = null; s.Statement = '';
+    s.Hint = null; s.Solution = null; s.GeneralExplainError = null;
+    const maxMC = Math.max(4, ((q.steps[i] || {}).answers || []).length);
+    s.MultipleChoiceAnswers = Array.from({ length: maxMC }, (_, k) => ({
+      Type: 'MultipleChoice', Value: '', Correct: k === 0, Id: U(), Explanation: null,
+      CreditPercentage: k === 0 ? 100 : 0, Order: k + 1, ShowAsCorrectAnswer: false, OrderLocked: false }));
+    s.FreeResponseAnswers = clone(stepTpl.FreeResponseAnswers);
+    s.GraphingAnswers = []; s.DesmosGraphBuilderAnswers = [];
+    steps.push(s);
+  }
+  return { Id: U(), Name: '', Description: '', Difficulty: 'Medium', Steps: steps,
+           Variables: [], Expressions: [], Graphs: [], DesmosGraphs: [], Tags: [] };
+}
+
+// The bulk endpoint has no Folder field (the folder is picked in the upload dialog) and reads
+// each step's answers from Steps[].Answers, so drop editor-only fields and mirror the answers.
+function finish(p) {
+  for (const k of ['Folder', 'FolderId', 'Permissions', 'Version', 'ProcessedId', 'ProcessStatus', 'IsAssigned',
+                   'Shared', 'GraphsWithErrors', 'StepsHaveErrors', 'DateCreated', 'DateUpdated', 'Status', 'Details'])
+    delete p[k];
+  p.Id = U();
+  const fixStep = st => {
+    if (st.Metadata) { delete st.Metadata.StartingGraph; delete st.Metadata.StartingDesmosGraph; }
+    delete st.DesmosGraphBuilderAnswers;
+    if (st.Type === 'MultipleChoice') { st.FreeResponseAnswers = []; st.Answers = clone(st.MultipleChoiceAnswers || []); }
+    else if (st.Type === 'FreeResponse') { st.MultipleChoiceAnswers = []; st.Answers = clone(st.FreeResponseAnswers || []); }
+    if (!st.GraphingAnswers || st.Type !== 'Graphing') st.GraphingAnswers = [];
+    if (st.StepByStep && st.StepByStep.Steps) st.StepByStep.Steps.forEach(fixStep);
+  };
+  p.Steps.forEach(fixStep);
+  fillSetMathML(p);
+  return p;
+}
+
+// The QB editor fills Variables[].SetMathML when a question is SAVED; the Writer
+// leaves it null because the editor's Save fills it. Bulk upload never goes
+// through that Save, so with SetMathML null the answer boxes come in EMPTY until
+// someone opens and saves each question (BEG 3e 9.2, 2026-10-24: the model dump
+// of a saved question had SetMathML filled, an unsaved one had it null, and
+// nothing else differed). Build it the way the editor does: a numeric cell in a
+// column that an expression or an answer box uses becomes
+// <mn data-latex="9">9</mn> (a negative one <mrow><mo data-latex="-">−</mo><mn ...>),
+// every other cell is ''.
+function fillSetMathML(p) {
+  const used = new Set();
+  const scan = t => { for (const m of String(t || '').matchAll(/(?:\\variable\[|@Variable\.)(\w+)[\]\[]+(\w+)\]/g)) used.add(m[1] + '|' + m[2]); };
+  for (const e of p.Expressions || []) { scan(e.Value); scan(e.MathML); }
+  const scanStep = st => {
+    for (const k of ['FreeResponseAnswers', 'MultipleChoiceAnswers', 'Answers'])
+      for (const a of st[k] || []) for (const tb of a.TextBoxes || []) { scan(tb.Value); scan(tb.MathML); }
+    if (st.StepByStep && st.StepByStep.Steps) st.StepByStep.Steps.forEach(scanStep);
+  };
+  p.Steps.forEach(scanStep);
+  const colName = i => { let s = ''; i += 1; while (i) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const num = x => {
+    const v = String(x);
+    // Plain digits, decimals, and thousands with commas ("10,200": the house plain-comma
+    // dialect pairs with <mn>). The comma form is not yet confirmed against a saved dump.
+    if (!/^-?\d{1,3}(,\d{3})+(\.\d+)?$|^-?\d+(\.\d+)?$|^-?\.\d+$/.test(v)) return '';
+    const a = v.replace(/^-/, '');
+    const mn = `<mn data-latex="${a}">${a}</mn>`;
+    return v.startsWith('-') ? `<mrow><mo data-latex="-">\u2212</mo>${mn}</mrow>` : mn;
+  };
+  for (const v of p.Variables || []) {
+    if (!Array.isArray(v.Set)) continue;
+    v.SetMathML = v.Set.map(row => row.map((cell, c) => used.has(v.Name + '|' + colName(c)) ? num(cell) : ''));
+  }
+}
+
+const DMAP = { low: 'Low', easy: 'Low', medium: 'Medium', high: 'High', hard: 'High' };
+const args = process.argv.slice(2); let out = null; const inputs = [];
+for (let i = 0; i < args.length; i++) { if (args[i] === '-o') out = args[++i]; else inputs.push(args[i]); }
+if (!inputs.length) { console.error('Usage: node make_bulk.js <folder or file> [...] [-o output.json]'); process.exit(1); }
+
+const files = [];
+for (const a of inputs) {
+  if (fs.statSync(a).isDirectory())
+    fs.readdirSync(a).filter(f => f.toLowerCase().endsWith('.json')).sort((x, y) => x.localeCompare(y, undefined, { numeric: true }))
+      .forEach(f => files.push(path.join(a, f)));
+  else files.push(a);
+}
+if (!out) { const first = inputs[0].replace(/[\\/]+$/, ''); out = path.join(path.dirname(first), path.basename(first, '.json') + '_bulk_upload.json'); }
+
+// HARD ERROR (author, 2026-11-06): every free-response step must SET both
+// DecimalAccuracy and ShowPreviousStepAnswer in its own metadata. Bulk upload
+// does not apply QB's defaults the way the editor's Save does:
+//  - no DecimalAccuracy: QB shows 6 but grades by whole numbers (proven 2026-11-05);
+//  - no ShowPreviousStepAnswer: students see the previous step's answer although
+//    Question Builder shows the setting as off (reported by Elite, 2026-11-06).
+// The Writer would fill silent defaults ('6', false), so check the SOURCE, before
+// the engine runs, and write nothing if any question fails.
+const REQUIRED = ['DecimalAccuracy', 'ShowPreviousStepAnswer'];
+function missingSettings(q) {
+  const out = [];
+  q.steps.forEach((s, i) => {
+    if (String(s.answerType || '').toLowerCase() !== 'freeresponse') return;
+    const m = s.metadata || {};
+    const miss = REQUIRED.filter(k => m[k] === undefined || m[k] === null || m[k] === '');
+    if (miss.length) out.push(`step ${i + 1}: ${miss.join(' and ')} not set`);
+  });
+  return out;
+}
+// Safety net on the finished payload: every free-response step and sub-step
+// carries both keys in Metadata (guards against an engine change).
+function payloadMissing(p) {
+  const out = [];
+  const walk = (st, label) => {
+    if (st.Type === 'FreeResponse') {
+      const miss = REQUIRED.filter(k => !st.Metadata || st.Metadata[k] === undefined || st.Metadata[k] === null || st.Metadata[k] === '');
+      if (miss.length) out.push(`${label}: ${miss.join(' and ')} missing in the upload file`);
+    }
+    if (st.StepByStep && st.StepByStep.Steps) st.StepByStep.Steps.forEach((s, j) => walk(s, `${label} Step-By-Step ${j + 1}`));
+  };
+  p.Steps.forEach((st, i) => walk(st, `step ${i + 1}`));
+  return out;
+}
+
+const result = [], skipped = [], errors = [], inherited = [];
+for (const f of files) {
+  let data;
+  try { data = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch (e) { skipped.push([f, 'not valid JSON']); continue; }
+  for (const q of (Array.isArray(data) ? data : [data])) {
+    if (!q || !Array.isArray(q.steps) || !q.steps.length) { skipped.push([f, 'not a Format B writer question (no steps)']); continue; }
+    const miss = missingSettings(q);
+    if (miss.length) { errors.push([path.basename(f), q.name, miss]); continue; }
+    q.steps.forEach((s, i) => (Array.isArray(s.stepByStep) ? s.stepByStep : []).forEach((sb, j) => {
+      if (String(sb.answerType || 'freeResponse').toLowerCase() === 'freeresponse' && (sb.metadata || {}).DecimalAccuracy === undefined)
+        inherited.push(`${q.name} step ${i + 1} Step-By-Step ${j + 1}`);
+    }));
+    const p = JSON.parse(W.patchPayloadWith(JSON.stringify(seedFor(q)), q));
+    const pm = payloadMissing(p);
+    if (pm.length) { errors.push([path.basename(f), q.name, pm]); continue; }
+    const dl = String(q.difficulty || '').trim().toLowerCase();
+    if (DMAP[dl]) p.Difficulty = DMAP[dl];
+    result.push(finish(p));
+    console.log('ok   ', path.basename(f), '|', q.name, '|', p.Steps.length, 'step(s) |', p.Difficulty);
+  }
+}
+for (const [f, why] of skipped) console.log('skip ', path.basename(f), '|', why);
+if (errors.length) {
+  console.error(`\nERROR  ${errors.length} question(s) do not set Decimal Accuracy and Show Previous Step Answer on every free-response step.`);
+  console.error('       Set both in each step\'s metadata (for example "DecimalAccuracy": "2", "ShowPreviousStepAnswer": false). No file was written.\n');
+  for (const [f, name, miss] of errors) console.error(`ERROR  ${f} | ${name} | ${miss.join('; ')}`);
+  process.exit(1);
+}
+if (inherited.length) {
+  console.log(`\nNOTE  ${inherited.length} free-response Step-By-Step sub-step(s) take the main step's Decimal Accuracy (none of their own); check that is the right number of places:`);
+  for (const s of inherited) console.log('      ' + s);
+}
+if (!result.length) { console.error('No questions converted.'); process.exit(1); }
+// QB's Bulk Upload refuses a file over 5 MB (seen 2026-10-24 on BEG 3e 9.2:
+// 18 questions, 7 MB pretty-printed). Write compact JSON, and when that is
+// still too big, split into _part1, _part2, ... each under the limit, keeping
+// the questions in name order. Upload every part once, into the same folder.
+const LIMIT = 4.8e6;   // bytes, a margin under QB's 5 MB
+const size = a => Buffer.byteLength(JSON.stringify(a));
+const parts = [[]];
+for (const q of result) {
+  const cur = parts[parts.length - 1];
+  if (cur.length && size(cur.concat([q])) > LIMIT) parts.push([q]); else cur.push(q);
+}
+for (const q of result) if (size([q]) > LIMIT) console.log('WARN  one question is over the 5 MB upload limit on its own:', q.Name);
+const base = out.replace(/\.json$/i, '');
+const outFiles = parts.length === 1 ? [out] : parts.map((_, i) => `${base}_part${i + 1}.json`);
+parts.forEach((part, i) => {
+  fs.writeFileSync(outFiles[i], JSON.stringify(part));
+  console.log(`\n${part.length} question(s) -> ${outFiles[i]}  (${(size(part) / 1e6).toFixed(2)} MB)`);
+});
+console.log(`engine: ${writerFile}${parts.length > 1 ? `  |  ${parts.length} files: upload each once, same folder` : ''}`);

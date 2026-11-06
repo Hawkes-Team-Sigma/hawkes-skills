@@ -1,6 +1,6 @@
 ---
 name: "hawkes-qb-bulk-upload"
-description: "Turn a folder of finished Hawkes Format B writer JSONs (a thread, a lesson batch, a rebuilt lesson including rebuilt versions of live questions) into one file for the QB Bulk Upload button. One question, or a quick fix to a live question, still goes through the HQ Writer."
+description: "Turn finished Hawkes Format B writer JSONs into one file for the QB Bulk Upload button: a writer ZIP from the QB Collector (Crawl folder or Crawl list), loose writer files, or a repo folder (a thread, a lesson batch, a rebuilt lesson including rebuilt versions of live questions). Self-contained: the converter and the Writer engine are bundled in scripts/, so it works without the QB-source repo. Triggers: bulk upload, make the bulk upload file, convert the writer ZIP, convert these writer files, upload these questions to QB. One question, or a quick fix to a live question, still goes through the HQ Writer."
 ---
 
 # Hawkes QB Bulk Upload
@@ -39,29 +39,37 @@ The converter below handles all of that, using the same engine the Writer uses, 
 ## Steps
 
 1. **Confirm the questions are finished.** Bulk upload is for questions that already passed the usual authoring checks (hawkes-qb-authoring and hawkes-beg-authoring-rules). Do not use it to skip review.
-2. **Find the folder** of Format B JSONs in the QB-source repo (for example `BEG4/json writer/Threads/TH1`). Only files with a `steps` list are converted; other JSON files are skipped and listed.
-3. **Run the converter** from the repo root. When this session is linked to her computer, run it there with the device shell (the repo is at `~/mnt/GitHub/QB-source`) and write the result to her Downloads:
+2. **Get the writer files into one folder.**
+   - A **ZIP from the QB Collector** (`hawkes_writer_<folder or list>_<date>.zip`, made by *Crawl folder → Writer ZIP* or *Crawl list → Writer ZIP*): unzip it into a new, empty folder. Its `_manifest.json` is skipped by the converter; read it to report how many questions the crawl captured and whether any were missing.
+   - **Loose writer JSON files**: put them in one new folder.
+   - **A folder in the QB-source repo** (for example `BEG4/json writer/Threads/TH1`): use it as it is.
+   Only files with a `steps` list are converted; other JSON files are skipped and listed.
+3. **Run the converter bundled with this skill** (Node, no packages needed):
    ```
-   cd ~/mnt/GitHub/QB-source
-   node tools/bulk_upload/make_bulk.js "BEG4/json writer/Threads/TH1" -o ~/mnt/Downloads/BEG_4e_TH1_bulk_upload.json
+   node "<this skill's folder>/scripts/make_bulk.js" "<folder of writer files>" -o "<output folder>/<name>_bulk_upload.json"
    ```
+   - Name the output after the batch, for example `DBS_2e_Ch3_list_bulk_upload.json`. Write it where the person can download it (the outputs folder in Claude, or their Downloads when working on their computer).
    - Several folders or single files can be listed; all go into one file, in name order.
-   - It always uses the newest `tools/Hawkes_QB_Writer_v*.user.js`, so a new Writer version is picked up with no change here.
-   - Each question prints one line: name, number of steps, difficulty. Check the count and difficulties before handing it over.
-   - If her computer is not linked, stage the folder plus `tools/bulk_upload/` and the newest Writer file into the workspace (keep the same layout: the Writer in `tools/`, the converter in `tools/bulk_upload/`), run it there, and send the file with SendUserFile.
-4. **Tell her how to upload**, in plain words: in QB, open Bulk Upload, choose the destination folder in the dialog, pick the file. QB should report "N of N uploaded".
-5. **If some fail**, QB offers a failed-questions file. Read it for the error and fix the cause in the converter or the source JSON, not by hand-editing the output. Known errors and their causes:
+   - Each question prints one line: name, number of steps, difficulty. The last line names the Writer engine used. Check the count and difficulties before handing it over.
+   - **In the QB-source repo**, run `tools/bulk_upload/make_bulk.js` instead: it takes the newest Writer in `tools/`, so a Writer release is picked up there before this skill's copy is refreshed. (Either copy takes the newest Writer it finds next to itself or one folder up.)
+4. **If it stops with ERROR** (a free-response step without Decimal Accuracy or Show Previous Step Answer), no file was written. Name each question and step it lists. The fix is in the question, not the output:
+   - Someone who works in Question Builder: open the question, set **Accurate To** (the question's rounding) and **Show Previous Step Answer** on each listed step, Save, collect it again with the QB Collector, and convert again.
+   - Someone who authors the writer JSON: add both to that step's `metadata` (for example `"DecimalAccuracy": "2", "ShowPreviousStepAnswer": false`) and convert again.
+5. **Hand back the file and say how to upload it**, in plain words: in QB, open **Bulk Upload**, choose the destination folder in the dialog, pick the file. QB should report "N of N uploaded". When the converter split the batch (`_part1`, `_part2`, ...), upload each part once, into the same folder. Remind them that the upload creates new questions (questions already in QB stay where they are) and that each question's objective is set in QB afterwards.
+6. **If some fail**, QB offers a failed-questions file. Read it for the error and fix the cause in the converter or the source JSON, not by hand-editing the output. Known errors and their causes:
    - "root element must be an array": the file is a single question, not an array.
    - A Folder type error: a Folder field was left in the file.
    - An answers count of 0: `Steps[].Answers` is missing.
-6. **After uploading**, a quick change to one uploaded question goes through the Writer; a rebuilt lesson that changes again is fixed in its files and uploaded again for testing. Verify a batch by scraping it with the QB Collector and comparing with the source JSONs. Note: opening a tutor tab in the QB editor rewrites its HTML (sorts attributes, lowercases viewBox, empties SVG `<title>` text). That comes from the editor, not from the upload.
+7. **After uploading**, a quick change to one uploaded question goes through the Writer; a rebuilt lesson that changes again is fixed in its files and uploaded again for testing. Verify a batch by scraping it with the QB Collector and comparing with the source JSONs. Note: opening a tutor tab in the QB editor rewrites its HTML (sorts attributes, lowercases viewBox, empties SVG `<title>` text). That comes from the editor, not from the upload.
 
 ## Files
 
-- `tools/bulk_upload/make_bulk.js`: the converter (`node make_bulk.js <folder or file> [...] [-o output.json]`; without `-o` it writes `<folder>_bulk_upload.json` next to the input).
-- `tools/bulk_upload/seed_step.json`: the blank step template the engine fills.
-- `tools/Hawkes_QB_Writer_v*.user.js`: the Writer; the newest one is the engine.
+- `scripts/make_bulk.js`: the converter (`node make_bulk.js <folder or file> [...] [-o output.json]`; without `-o` it writes `<folder>_bulk_upload.json` next to the input).
+- `scripts/seed_step.json`: the blank step template the engine fills.
+- `scripts/Hawkes_QB_Writer_v2.11.54.user.js`: the Writer whose save logic is the engine, so a bulk-uploaded question matches what the Writer would save.
 
-## Talking to her
+The canonical copies live in the QB-source repo (`tools/bulk_upload/` and `tools/Hawkes_QB_Writer_v*.user.js`). **When the Writer gets a new version, or the converter changes, copy them here** (replace the old Writer file, do not keep two), rebuild the shared skill file with `python make_skill_zips.py hawkes-qb-bulk-upload`, and hand out the new file: a copy already shared keeps the old engine.
 
-Plain language: say "one file with all the questions in the folder" and "upload it with the Bulk Upload button", not format or field names. Say what was converted (how many questions, any skipped and why) and where the file is.
+## Talking to the person
+
+Plain language: say "one file with all the questions" and "upload it with the Bulk Upload button", not format or field names. Say what was converted (how many questions, any skipped and why) and where the file is.
