@@ -276,7 +276,7 @@ dialog along with everything else.
 ## ACCESSIBILITY — the chapter 6 review (2026-10-05, BINDING)
 
 The accessibility reviewers tested CYU 6.5a, the Technology Instructions window
-it opens, and `Interactive_6.5_Simulating_a_Binomial` (sheet:
+it opens, and `Interactive_6.5_How_n_and_p_Shape_a_Binomial_Distribution` (then `Interactive_6.5_Simulating_a_Binomial`) (sheet:
 `BEG4_Ch6_Interactives_Accessibility_Test_1.xlsx`). Every finding below was a
 real defect, fixed in those files (beg-evaluation 028a34d2). Build new widgets
 this way from the start. Where a rule here touches an older rule in this skill,
@@ -520,7 +520,7 @@ line (`white-space:nowrap`); a light grey sans-serif label breaking into
 ## ACCESSIBILITY — the chapter 6 review, round 3 (2026-10-07, BINDING)
 
 The reviewers tested CYU 6.2b, CYU 6.5a again, the Technology Instructions
-window, and `Interactive_6.4_Inverse_Normal` (sheet:
+window, and `Interactive_6.4_Inverse_Normal_Explorer_Find_z_from_an_Area` (then `Interactive_6.4_Inverse_Normal`) (sheet:
 `BEG4_Ch6_Interactives_Accessibility_Test_3.xlsx`). The fixes are in
 beg-evaluation e2a7b51b, e7d04d57, dbd3697e, 450afa15 and 88e644e4; the visible
 ones were decided by Hala on 2026-10-07. Where a rule here replaces part of an
@@ -861,7 +861,7 @@ step per line, as above.*
 ## ACCESSIBILITY — the chapter 6 review, round 4 (2026-10-13, BINDING)
 
 The reviewers re-tested CYU 6.2b, CYU 6.5a, the Technology Instructions window,
-`Interactive_6.5_Simulating_a_Binomial` and `Interactive_6.4_Inverse_Normal`
+`Interactive_6.5_How_n_and_p_Shape_a_Binomial_Distribution` (then `Interactive_6.5_Simulating_a_Binomial`) and `Interactive_6.4_Inverse_Normal_Explorer_Find_z_from_an_Area` (then `Interactive_6.4_Inverse_Normal`)
 (sheet: `BEG4_Ch6_Interactives_Accessibility_Test_4.xlsx`). The fixes are in
 beg-evaluation 054e1076, b3b40eae, e720c3c5 and 6b17ca17 to e3ff1f64; the
 visible ones were decided by Hala on 2026-10-13. Where a rule here replaces part

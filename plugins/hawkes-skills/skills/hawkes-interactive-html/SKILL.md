@@ -50,7 +50,7 @@ and chapter — **never at the repo root**:
 
 Examples:
 `BEG/BEG4/learn-screen/Interactives/ch06/Example_6.1.1_explorer.html`,
-`BEG/BEG4/learn-screen/Interactives/ch05/Interactive_5.1_Three_Coin_Game.html`,
+`BEG/BEG4/learn-screen/Interactives/ch05/Interactive_5.1_The_Three_Coin_Game.html`,
 `BEG/BEG4/learn-screen/Check_Your_Understanding/ch06/CYU_6.4a_z_from_Area.html`.
 
 ## Naming
