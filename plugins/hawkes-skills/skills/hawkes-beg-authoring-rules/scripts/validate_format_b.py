@@ -6047,6 +6047,21 @@ def run_checks(data):
                 f'{step.get("frPattern")!r} — set frPattern "multipleAnswers" '
                 f'or the writer collapses the boxes (FORMAT_B_SCHEMA §4, '
                 f'TH6 golden shape)')
+        # The same collapse on a Step-By-Step sub-step (2026-11-06, BEG3 9.1.14 and 9.1.15,
+        # seen in the uploaded copies): with frPattern "multipleTextBoxes" and SEVERAL
+        # answers, the writer folds them into ONE answer whose boxes are each answer's
+        # first box (technology, table and TI-84 lower endpoints side by side, no
+        # prefixes). One answer with several boxes uploads correctly either way.
+        for sj, sb in enumerate(step.get("stepByStep") or [], 1):
+            if not isinstance(sb, dict) or str(sb.get("answerType", "")).lower() != "freeresponse":
+                continue
+            sans = [a for a in sb.get("answers", []) or [] if isinstance(a, dict)]
+            if (len(sans) > 1 and any(a.get("textBoxes") for a in sans)
+                    and sb.get("frPattern") != "multipleAnswers"):
+                errors.append(
+                    f'steps[{si}].stepByStep[{sj - 1}]: {len(sans)} answers carry textBoxes[] but frPattern '
+                    f'is {sb.get("frPattern")!r} -- the writer folds them into ONE answer of mixed boxes; '
+                    f'set frPattern "multipleAnswers" (BEG3 9.1.14/9.1.15 upload, 2026-11-06)')
 
     # A SINGLE-STEP question carries NO questionHeader. QB renders a populated
     # header as its own box above "Step 1 of 1", so the student meets the
