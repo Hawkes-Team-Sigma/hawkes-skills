@@ -346,6 +346,31 @@ The ninth tab and its card are labeled **"Hawkes"**, never "Hawkes Tool". (The
 availability note's sentence, owned by `hawkes-tool-availability-note`, is a
 separate thing and keeps its own approved wording.)
 
+## All nine tools or none (author, 2026-11-06)
+
+A QB technology block carries **all nine tools** (TI-84, Excel, Desmos, R,
+Minitab, Rguroo, SPSS, JMP, Hawkes) **or no block at all**. Never ship a block
+with some of them.
+
+- **A template copied from a book Other Technologies panel has no TI-84 card**:
+  the book gives the TI-84 its own tab, so OT panels never include it. Every such
+  template must ADD the TI-84 card: from the Function Finder's TI-84 steps
+  (`ti_op`), and where the Function Finder has no op for the quantity, its nearest
+  steps plus the extra lines written for the template (`ti_keep` + `ti_add` in
+  QB-source `tools/tech_block_templates.json`; `tools/tb_ot.py`). Example:
+  `9.1_margin_of_error_ot` keeps the Inverse Normal steps and adds the home-screen
+  line invNorm(1 - alpha/2) x sqrt(s1^2/n1 + s2^2/n2).
+- **The TI-84 card's value needs evidence** (a TI-SmartView read-off or a model
+  built from one, e.g. the BEG3 9.1 `ti84_model.py`). Where the TI-84 can differ in
+  the last place, its value is accepted as another answer and the card carries a
+  Be aware! note.
+- **Check by card count, not by tool names.** A file can name all nine tools in
+  one block and miss one in another: count the `qbx-p-<code>-<tool>` panels of
+  each block (BEG3 9.1 PCN3, PCN4, PCN9-12 shipped an 8-card margin-of-error block
+  until 2026-11-06).
+- **No block** is right where there is nothing to compare: a point estimate from
+  two given means, or from raw data (BEG3 9.1.PCN1, PCN2, 9.1.1-2, 3-4, 6).
+
 ## Value-filled 9-tool tabs (the BEG 4e 6.2.28 house pattern)
 
 When the question wants **per-tool, value-filled instructions** (not the generic
