@@ -2741,6 +2741,10 @@ _CV_INTERVAL = re.compile(
 
 # a figure may sit inside layout <div>s (centering, side-by-side panels: 6.2.CQ2 N)
 _FIGURE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<svg\b|<p class="[^"]*\bqml_graph\b)')
+# a whole lookup-table excerpt (the highlighted t/z table, "qbx-tthl") is one object too:
+# its caption and screen-reader description repeat because they belong to the table
+# (author, 2026-11-06, BEG3 9.2 critical-value excerpts)
+_TABLE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<div class="[^"]*\bqbx-tthl\b|<table\b)')
 
 
 def check_static_text_in_variables(q, errors):
@@ -2754,7 +2758,9 @@ def check_static_text_in_variables(q, errors):
     (<p class="... qml_graph ...">) -- the shared words are the figure's own title,
     axis labels and description, not prose that belongs in the stem. Elite reviews
     a figure as one object (BEG 4e Chapter 6 notes, Aug-Sep 2026) and never asked
-    for its text to leave the table."""
+    for its text to leave the table. A whole table cell (a lookup-table excerpt such as
+    the highlighted critical-value table, or any cell that is one <table>) is exempt
+    the same way (author, 2026-11-06)."""
     for v in q.get("variables") or []:
         if not isinstance(v, dict):
             continue
@@ -2763,7 +2769,7 @@ def check_static_text_in_variables(q, errors):
             continue
         for i in range(max(len(r) for r in rows)):
             cells = [str(r[i]).strip() for r in rows if i < len(r) and str(r[i]).strip()]
-            if cells and all(_FIGURE_CELL.match(c) for c in cells):
+            if cells and all(_FIGURE_CELL.match(c) or _TABLE_CELL.match(c) for c in cells):
                 continue
             vals = [_html.unescape(re.sub(r"<[^>]+>", " ", str(r[i]))).split() if i < len(r) else [] for r in rows]
             if any(len(w) < 5 for w in vals):
