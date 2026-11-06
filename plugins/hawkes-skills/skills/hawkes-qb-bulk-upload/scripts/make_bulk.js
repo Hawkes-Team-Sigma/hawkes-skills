@@ -57,11 +57,18 @@ function finish(p) {
                    'Shared', 'GraphsWithErrors', 'StepsHaveErrors', 'DateCreated', 'DateUpdated', 'Status', 'Details'])
     delete p[k];
   p.Id = U();
+  // Measured by test uploads, 2026-11-06 (QB Collector 4.38.1 uses the same rules):
+  //  - settings go as TEXT, the way the editor stores them: a JSON false is stored as "False",
+  //    the text "false" is stored as "false" like a question saved in the editor;
+  //  - each answer goes ONCE, in Answers: an upload with the typed list emptied stored every answer.
+  const asText = md => { for (const k of Object.keys(md)) { const v = md[k]; if (typeof v === 'boolean') md[k] = v ? 'true' : 'false'; else if (typeof v === 'number') md[k] = String(v); } };
   const fixStep = st => {
-    if (st.Metadata) { delete st.Metadata.StartingGraph; delete st.Metadata.StartingDesmosGraph; }
+    // CheckUnsimplifiedCoefficientInFractions (plural) is an old misspelling some questions still store
+    // next to the right key; Bulk Upload rejects it ("Metadata key ... is not recognised", BEG 3e 2.R.1-2).
+    if (st.Metadata) { delete st.Metadata.StartingGraph; delete st.Metadata.StartingDesmosGraph; delete st.Metadata.CheckUnsimplifiedCoefficientInFractions; asText(st.Metadata); }
     delete st.DesmosGraphBuilderAnswers;
-    if (st.Type === 'MultipleChoice') { st.FreeResponseAnswers = []; st.Answers = clone(st.MultipleChoiceAnswers || []); }
-    else if (st.Type === 'FreeResponse') { st.MultipleChoiceAnswers = []; st.Answers = clone(st.FreeResponseAnswers || []); }
+    if (st.Type === 'MultipleChoice') { st.FreeResponseAnswers = []; st.Answers = clone(st.MultipleChoiceAnswers || []); st.MultipleChoiceAnswers = []; }
+    else if (st.Type === 'FreeResponse') { st.MultipleChoiceAnswers = []; st.Answers = clone(st.FreeResponseAnswers || []); st.FreeResponseAnswers = []; }
     if (!st.GraphingAnswers || st.Type !== 'Graphing') st.GraphingAnswers = [];
     if (st.StepByStep && st.StepByStep.Steps) st.StepByStep.Steps.forEach(fixStep);
   };
