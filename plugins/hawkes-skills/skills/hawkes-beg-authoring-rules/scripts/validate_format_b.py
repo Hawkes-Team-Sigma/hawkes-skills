@@ -2529,7 +2529,9 @@ def check_table_spacing(q, warnings):
                                 f"centred <div> (Elite, 5.2.RD1, 2026-11-09)")
                 break
         for m in re.finditer(r'</table>\s*<br\s*/?>\s*(?:&nbsp;\s*)?<br\s*/?>', t):
-            if div >= 0 and t.find("<br />", m.start()) == div:
+            # the table ends the tutor header: the run after it holds the Header/Body divider
+            # (hint/solution '<br />\n<br />\n'; the GEE header ending '<br />&nbsp;<br />\n<br />\n')
+            if div >= 0 and m.start() <= div <= m.end():
                 continue
             warnings.append(f"{label}: more than one <br /> after </table> -- use a single <br /> "
                             f"(Elite, 5.1.CQ3, 2026-11-09)")
