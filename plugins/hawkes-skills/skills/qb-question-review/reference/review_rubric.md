@@ -1515,6 +1515,9 @@ Group D — Delivery
      a card or after the tutor divider. *(review)*: every "Issues fixed by Elite" item is
      copied into the JSON the same day; a technology step names the variable, never the
      word "expression"; a figure's 0 does not look like the letter O.
+     *(auto, WARN, Hala's rulings 2026-11-09)*: every unit is in math, full words too
+     (`\unitapplication\unit{ms}`); a calculator command is one `\minorm{}` name
+     (`\minorm{normalcdf}`), while R names stay split.
 
 
 ## Chapter-specific statistics rules (apply by folder name)

@@ -895,6 +895,15 @@ TOPICS = [
      "No doubled spacing: one <br />&nbsp; before a figure div, no <br /><br /> before a card's "
      "<style>, nothing extra after the tutor divider (Elite, 6.2.RD1, 6.4.CQ3, 2026-11-09)",
      ["before a <div> -- use one", "before a technology card's <style>", "extra <br /> after the tutor divider"]),
+    # Hala's two rulings, 2026-11-09 (Elite's form wins in both).
+    ("units-always-math",
+     "Every unit goes in math, full words too: the value's expression ends \\unitapplication\\unit "
+     "(Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)",
+     ["after a value as plain text"]),
+    ("calculator-name-minorm",
+     "A calculator command is one \\minorm name (normalcdf, invNorm, normaldist), not split; R names "
+     "still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)",
+     ["calculator command split into two names"]),
 ]
 
 

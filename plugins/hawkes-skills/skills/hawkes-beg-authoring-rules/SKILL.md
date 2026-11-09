@@ -1242,7 +1242,7 @@ either. All WARNING; counts across 736 question files.
 | single `<br />` between paragraphs | two `<br />` separate paragraphs | 174 / 44 |
 | GEE list punctuation | `<ol><li>`, semicolons, final period — **§5a.4**, supersedes the "remove the terminal period" finding | 125 / 125 |
 | Technology Instructions list punctuation | same rule, now checked in tech cards too (SME 2026-08-14). Also check **variable cells** — §5a.5 | — |
-| units: full form vs abbreviated | full-form units are **plain text**, abbreviated units go through `\unitapplication\unit{}`. One shared expression cannot be built for some iterations and plain for others, so a mixed column follows its **majority** form and the minority is converted (author ruling, 2026-08-19) | — |
+| units: full form vs abbreviated | **every unit goes through `\unitapplication\unit{}`, full words included** (Hala's ruling 2026-11-09, adopting Elite's 6.4.CQ3/RD3 notes; replaces the 2026-08-19 ruling that kept full-form units plain) | — |
 | `<br />&nbsp;` on a non-GEE header | **only** the GEE header takes it; the check ran one direction and let the reverse through | — |
 | highlight announcement before the table, or after `</table>` | it goes at the **end of the `<caption>`**, after the table's own information (settled 2026-11-09 on Elite 2026-08-30/31; the older "after the table" and `<thead>`-row forms are retired) | — |
 | `<mark>` in an already-yellow cell | withdrawn 2026-08-14 — the background and the sentence both carry it | — |
@@ -1821,7 +1821,7 @@ the single most repeated mistake in this area.
 
 | | example | what the voice does | fix |
 |---|---|---|---|
-| **run-together** | `poissoncdf`, `normalcdf`, `invNorm` | segments on the word it knows and drops the rest — "Poisson" | **split the identifier**: `<mi>poisson</mi><mi>cdf</mi>`. Rendering-neutral (adjacent multi-char `<mi>` carry no lspace). Split before `pdf`/`cdf`/`dist`/`Norm` — never mid-word. The Expression Builder carries this fine. |
+| **run-together** | `poissoncdf`, `normalcdf`, `invNorm` | segments on the word it knows and drops the rest — "Poisson" | **In math: one `\minorm{}` name** — `\minorm{normalcdf}` → `<mi mathvariant="normal">normalcdf</mi>` (Hala's ruling 2026-11-09, adopting Elite's 6.2.CQ9 / 6.4.RD4 edits; the earlier split `<mi>poisson</mi><mi>cdf</mi>` is retired for calculator names). **In plain HTML** (a card title, a menu label): the spoken twin, "normal dist", "Poisson CDF" (§7d). R names are a different case and still split (§7c). |
 | **dotted** | `NORM.S.DIST`, `CDF.BINOM`, `lower.tail` | says "period" | **spoken twin** — `aria-hidden` visible half + `sr-only` half. The Builder **cannot** carry it. |
 
 Measured against speech-rule-engine 4.1.4, both rule sets, every variant —
@@ -1909,8 +1909,9 @@ Three or more arguments, or a non-numeric one, are unaffected.
 
 **A run-together name in a raw `<code>` string is still open debt** — see the
 `ff_snapshot.json` note in ACCESSIBILITY §3b. `say_dotted()` deliberately does
-not touch those: Elite ruled on 2026-08-06 that run-together names are fixed by
-splitting the identifier in the Builder, not by a hand-written label.
+not touch those: Elite ruled on 2026-08-06 that run-together names are fixed in
+the Builder, not by a hand-written label. (The Builder form is now one `\minorm{}`
+name for a calculator command — Hala's ruling 2026-11-09, §7d.)
 
 **4. List punctuation: semicolons, final period. (SME 2026-08-14.)**
 `<ol><li>`, every item ends `;`, the last ends `.`. Applies to GEE lists **and**
@@ -2413,11 +2414,17 @@ could not know them. Each one is the author's own ruling, dated.
      a card's `<style>`, nothing extra after the tutor divider (6.2.CQ2/RD1, 6.4.CQ3).
    *Review only (no check):* in technology steps name the variable or value, never the word
    "expression" (6.3.CQ3/CQ4); a figure's 0 must not look like the letter O (6.2.CQ2).
-   **Open, waiting on Hala's ruling:** (a) unit words — the author ruling of 2026-08-19 keeps
-   full-word units plain, but Elite's later notes (6.4.CQ3 2026-08-31, RD3 2026-09-02) say
-   every unit is `\unitapplication\unit{}` and they converted those two live; (b) calculator
-   names — §3 splits `normalcdf` as `<mi>normal</mi><mi>cdf</mi>`, while Elite wrote
-   `\minorm{normalcdf}` in 6.2.CQ9 and `\minorm{invNorm}` in 6.4.RD4.
+   **Two rulings, Hala 2026-11-09 — Elite's form wins in both:**
+   (a) **Every unit goes in math, full words too**: `25 milliseconds` is
+   `\variable[V][A]\unitapplication\unit{ms}` in the value's own expression, never
+   "@Expression[n] milliseconds" (Elite 6.4.CQ3 2026-08-31, RD3 2026-09-02). This replaces
+   the 2026-08-19 author ruling that kept full-form units plain. `validate_format_b.py` WARNs
+   on a unit word after a value;
+   (b) **A calculator command is one `\minorm{}` name**: `\minorm{normalcdf}`,
+   `\minorm{normalpdf}`, `\minorm{invNorm}` (`<mi mathvariant="normal">normalcdf</mi>`), as
+   Elite wrote in 6.2.CQ9 and 6.4.RD4. This replaces the split `<mi>normal</mi><mi>cdf</mi>`
+   for calculator names; **R names still split** after the first letter (`p norm`, `d binom`,
+   §7c). `validate_format_b.py` WARNs on a split calculator name.
 8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).

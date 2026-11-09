@@ -2800,6 +2800,41 @@ def check_doubled_spacing(q, warnings):
                             f"after '<br /><br />' (Elite, 6.4.CQ3, 2026-11-09)")
 
 
+_UNIT_WORDS = ("milliseconds", "seconds", "minutes", "hours", "days", "weeks", "months", "years",
+               "milligrams", "grams", "kilograms", "ounces", "pounds", "tons", "inches", "feet",
+               "yards", "miles", "millimeters", "centimeters", "meters", "kilometers", "liters",
+               "milliliters", "gallons", "calories", "degrees", "percent")
+
+
+def check_unit_word_after_value(q, warnings):
+    """Every unit goes in math, full words too: '@Expression[0] milliseconds' becomes the
+    value's own expression ending \\unitapplication\\unit{ms} (Hala's ruling 2026-11-09,
+    adopting Elite 6.4.CQ3 2026-08-31 and 6.4.RD3 2026-09-02)."""
+    pat = re.compile(r'@Expression\[\d+\]\s+(%s)\b' % "|".join(_UNIT_WORDS))
+    for label, txt in _strings_with_labels(q):
+        m = pat.search(txt or "")
+        if m:
+            warnings.append(f"{label}: unit word '{m.group(1)}' after a value as plain text -- put the "
+                            f"unit in the value's expression with \\unitapplication\\unit{{}} "
+                            f"(Elite, 6.4.CQ3, 2026-11-09)")
+
+
+def check_split_calculator_name(q, warnings):
+    """A calculator command is one \\minorm{} name: \\minorm{normalcdf}, not
+    \\text{normal}\\text{cdf} (Hala's ruling 2026-11-09, adopting Elite's 6.2.CQ9 and 6.4.RD4
+    edits). R names still split after the first letter (p norm, d binom)."""
+    for e in q.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        if re.search(r'\\text\{(normal|inv|poisson|binom|geomet|chi|t)\}\s*\\text\{(cdf|pdf|Norm|T|dist)\}',
+                     e.get("value") or "") or \
+                re.search(r'<mi>(normal|inv|poisson|binom|geomet)</mi>\s*<mi>(cdf|pdf|Norm|dist)</mi>',
+                          e.get("mathml") or ""):
+            warnings.append(f"expressions[{e.get('index')}]: calculator command split into two names -- "
+                            f"write it as one \\minorm{{}} name, e.g. \\minorm{{normalcdf}} "
+                            f"(Elite, 6.2.CQ9, 2026-11-09)")
+
+
 def check_bare_menu_arrow(q, warnings):
     """A menu arrow '>' in technology steps is silent to the screen reader;
     pair it with a spoken 'then' (aria-hidden arrow + sr-only 'then')
@@ -6486,6 +6521,8 @@ def run_checks(data):
     check_single_letter_in_table(data, warnings)
     check_solution_technology_once(data, warnings)
     check_doubled_spacing(data, warnings)
+    check_unit_word_after_value(data, warnings)
+    check_split_calculator_name(data, warnings)
     check_bare_menu_arrow(data, warnings)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)

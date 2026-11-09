@@ -929,6 +929,11 @@ Affected names are every run-together TI function: `poissoncdf`, `poissonpdf`,
 `normalcdf`, `invNorm`, `binomcdf`, `binompdf`, `geometcdf`, `tcdf`, `Fcdf`,
 `X²cdf`.
 
+> **Superseded for calculator names, 2026-11-09 (Hala's ruling, adopting Elite's
+> 6.2.CQ9 and 6.4.RD4 edits):** a calculator command is one `\minorm{}` name,
+> `\minorm{normalcdf}` → `<mi mathvariant="normal">normalcdf</mi>`. The split
+> below is kept as history; R names still split after the first letter.
+
 **Fix:** route the whole command through the **Expression Builder** so the
 `mathml` carries the spoken form, exactly as §1a requires for any other
 mathematical string. Concretely, the Builder fix is to **split the identifier

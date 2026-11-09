@@ -1460,10 +1460,11 @@
   "statement": "An ABBREVIATED unit goes through \\unitapplication\\unit{} -- typed after a reference it is prose",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 2,
+  "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [
-   "14c"
+   "14c",
+   "19t"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -1523,7 +1524,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 8,
-  "warn_checks": 18,
+  "warn_checks": 19,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
@@ -1710,11 +1711,12 @@
   "statement": "Full-form units plain text; abbreviated units via \\unit{}",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 4,
+  "warn_checks": 5,
   "note_checks": 0,
   "reviewer_items": [
    "7",
-   "14c"
+   "14c",
+   "19t"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -2210,6 +2212,26 @@
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 3,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "units-always-math",
+  "statement": "Every unit goes in math, full words too: the value's expression ends \\unitapplication\\unit (Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "calculator-name-minorm",
+  "statement": "A calculator command is one \\minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": []
