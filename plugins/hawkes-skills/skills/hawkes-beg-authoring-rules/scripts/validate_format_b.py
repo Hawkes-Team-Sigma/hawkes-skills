@@ -1594,7 +1594,7 @@ DEGREE_UNIT = re.compile(
 
 # ACCESSIBILITY: R/Python names split after the LEADING letter (Elite, 6.4.CQ6).
 RSTYLE = ("qnorm", "pnorm", "dnorm", "rnorm", "dbinom", "pbinom", "qbinom",
-          "rbinom", "ppois", "dpois", "qpois", "dgeom", "pgeom")
+          "rbinom", "ppois", "dpois", "qpois", "dgeom", "pgeom", "dhyper", "phyper", "qhyper")
 
 
 def check_written_but_unenforced(q, warnings):
@@ -1655,7 +1655,11 @@ def check_written_but_unenforced(q, warnings):
     for e in q.get("expressions") or []:
         val = e.get("value") or ""
         for nm in RSTYLE:
-            if ("\\text{%s}" % nm) in val or ("\\mmlToken{mi}{%s}" % nm) in val:
+            # The MathML is what the reader speaks: 5.3.RD2 had \text{p}\text{pois} in the TeX
+            # and <mi>ppois</mi> in the MathML (Elite, 5.3.RD2/RD3 and 5.4.CQ7, 2026-11-09).
+            mml = e.get("mathml") or ""
+            if (("\\text{%s}" % nm) in val or ("\\mmlToken{mi}{%s}" % nm) in val
+                    or re.search(r"<m(?:i|text)>%s</m(?:i|text)>" % nm, mml)):
                 if ("rstyle", e.get("index"), nm) in seen:
                     continue
                 seen.add(("rstyle", e.get("index"), nm))
@@ -2481,6 +2485,210 @@ def check_sbs_fr_settings(q, warnings):
                 if decs and str(max(decs)) != str(acc):
                     warnings.append(f"{lbl}: Accurate To is {acc} but the answer has {max(decs)} "
                                     f"decimal place(s) (Elite, 5.1.RD3, 2026-11-05)")
+
+
+# ---- Elite's 2026-11-09 notes, as checks (Chapter 5, second round) ----
+_TUTOR_FLDS = ("hint", "solution", "explainError")
+_CMP_WORDS = re.compile(r'\b(?:is|are|was|lies)\s+(?:(?:far|much|well|still|only)\s+)?'
+                        r'(?:below|above|less than|greater than|more than|higher than|lower than|'
+                        r'smaller than|larger than|bigger than|'
+                        r'(?:higher|lower|greater|smaller|larger)(?=[.,;]))', re.I)
+
+
+def _expr_map(q):
+    return {e.get("index"): e for e in (q.get("expressions") or []) if isinstance(e, dict)}
+
+
+def _norm_tex(v):
+    v = re.sub(r'\\unit\{\$\}\\invistimes\s*', '', v or "")
+    v = re.sub(r'\\percent|\\%|\s|\{,\}', '', v)
+    return v.rstrip('}')
+
+
+def _header_end(text):
+    """End of the tutor header: the first Header/Body divider, or -1."""
+    return text.find("<br />\n<br />\n")
+
+
+def check_table_spacing(q, warnings):
+    """A table sits like a centred <div>: '<br />&nbsp;' before <table> and a
+    single '<br />' after </table> (Elite, 5.1.RD1, 5.1.CQ3 and 5.2.RD1,
+    2026-11-09). In a tutor field whose header ENDS with the table, the
+    '<br /><br />' after it is the Header/Body divider and stays."""
+    for label, txt in _iter_text_fields(q):
+        if not txt or "<table" not in txt or label.startswith("variables"):
+            continue
+        t = _TECH_WIDGET.sub(lambda m: " " * len(m.group(0)), txt)       # keep positions
+        div = _header_end(t) if any(label.endswith(f) for f in _TUTOR_FLDS) else -1
+        for m in re.finditer(r'<table\b', t):
+            if re.search(r'(?:qbx|qbx-tthl)', t[m.start():m.start() + 120]):
+                continue
+            pre = t[:m.start()].rstrip()
+            if pre and not pre.endswith("<br />&nbsp;") and not re.search(r'<div[^>]*>\s*$', pre):
+                warnings.append(f"{label}: no '<br />&nbsp;' before <table> -- a table is spaced like a "
+                                f"centred <div> (Elite, 5.2.RD1, 2026-11-09)")
+                break
+        for m in re.finditer(r'</table>\s*<br\s*/?>\s*(?:&nbsp;\s*)?<br\s*/?>', t):
+            if div >= 0 and t.find("<br />", m.start()) == div:
+                continue
+            warnings.append(f"{label}: more than one <br /> after </table> -- use a single <br /> "
+                            f"(Elite, 5.1.CQ3, 2026-11-09)")
+            break
+
+
+def check_times_between_factors(q, warnings):
+    """Substituted values are multiplied with a dot, as the book writes them:
+    50 . 0.2, not 50 x 0.2 (Elite, 5.2.CQ6, 2026-11-09). Scientific notation
+    (\\times 10^) is exempt."""
+    V = r'\\variable\[\w+\]\[[A-Z]+\]'
+    pat = re.compile(r'(?:\d|%s|\\right\)|\))\s*\\times\s*(?!10\^)(?:\d|%s|\\left\(|\()' % (V, V))
+    for e in q.get("expressions") or []:
+        v = (e.get("value") or "") if isinstance(e, dict) else ""
+        if pat.search(v):
+            warnings.append(f"expressions[{e.get('index')}]: substituted values multiplied with "
+                            f"\\times -- the book writes the product with a dot, \\cdot "
+                            f"(Elite, 5.2.CQ6, 2026-11-09)")
+
+
+def check_dfrac_display_size(q, warnings):
+    """A \\dfrac must render at display size: its MathML needs displaystyle="true"
+    (an <mstyle> wrapper or a displaystyle <mtable>). Without it the GEE
+    fractions showed small (Elite, 5.4.RD2, 2026-11-09)."""
+    for e in q.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        v, mml = e.get("value") or "", e.get("mathml") or ""
+        if "\\dfrac" in v and "<mfrac" in mml and 'displaystyle="true"' not in mml:
+            warnings.append(f"expressions[{e.get('index')}]: \\dfrac without displaystyle in its MathML "
+                            f"-- the fraction renders small; wrap the <mfrac> in <mstyle "
+                            f"displaystyle=\"true\"> (Elite, 5.4.RD2, 2026-11-09)")
+
+
+def check_one_calculation_split(q, warnings):
+    """One continuous calculation is one expression (an \\eqalign), not two
+    expressions stacked in one centred <div>: sigma^2 = ... then sigma = sqrt(sigma^2)
+    (Elite, 5.4.RD2, 2026-11-09). Flagged only when the second expression uses
+    the first one's left side, so two separate results (spring and summer) pass."""
+    E = _expr_map(q)
+    for label, txt in _iter_text_fields(q):
+        for m in re.finditer(r'<div[^>]*text-align\s*:\s*center[^>]*>\s*@Expression\[(\d+)\]\s*(?:<br\s*/?>\s*)+'
+                             r'@Expression\[(\d+)\]\s*</div>', txt or "", re.I):
+            a, b = (E.get(int(i), {}).get("value") or "" for i in m.groups())
+            a = re.sub(r'^\\eqalign\{', '', a)
+            lhs = a.split("=")[0].replace("&", "").strip()
+            rhs_b = "=".join(b.split("=")[1:])
+            if len(lhs) >= 2 and lhs in rhs_b:
+                warnings.append(f"{label}: @Expression[{m.group(1)}] and @Expression[{m.group(2)}] are one "
+                                f"continuous calculation -- make them one expression with \\eqalign "
+                                f"(Elite, 5.4.RD2, 2026-11-09)")
+
+
+def check_fr_wrong_answers(q, warnings):
+    """A free-response step carries incorrect answers with feedback, as a
+    multiple-choice step does (house practice: three, from real mistakes). A
+    multi-box step does it with textBoxes[] per answer, as 5.4.CQ2 (Elite,
+    5.4.RD2, 2026-11-09)."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
+            continue
+        ans = [a for a in st.get("answers") or [] if isinstance(a, dict)]
+        if ans and not any(not a.get("isCorrect") for a in ans):
+            warnings.append(f"steps[{si}]: free-response step with no incorrect answers -- add the "
+                            f"common mistakes with feedback, three where real ones exist; a multi-box "
+                            f"step uses textBoxes[] per answer (Elite, 5.4.RD2, 2026-11-09)")
+
+
+def check_result_before_calculation(q, warnings):
+    """The calculation comes first and the sentence stating its result follows:
+    not 'the expected gain is $31.90.' and then the display that computes $31.90
+    (Elite, 5.1.RD3, 2026-11-09)."""
+    E = _expr_map(q)
+    for label, st in _iter_steps(q):
+        t = st.get("solution") or ""
+        for m in re.finditer(r'\bis\s+@Expression\[(\d+)\]\.?\s*(?:<br\s*/?>|&nbsp;|\s)*'
+                             r'<div[^>]*text-align\s*:\s*center[^>]*>\s*@Expression\[(\d+)\]', t, re.I):
+            res = _norm_tex(E.get(int(m.group(1)), {}).get("value"))
+            calc = _norm_tex(E.get(int(m.group(2)), {}).get("value"))
+            if res and calc != res and calc.endswith(res) and "=" in calc:
+                warnings.append(f"{label}.solution: the result @Expression[{m.group(1)}] is stated before "
+                                f"the display that calculates it -- show the calculation first, then "
+                                f"the sentence (Elite, 5.1.RD3, 2026-11-09)")
+
+
+def check_comparison_in_prose(q, warnings):
+    """When the answer rests on comparing two values, the comparison is shown on
+    its own centred line ($16.00 < $170) before the conclusion, not only in a
+    sentence (Elite, 5.1.RD1 and 5.1.RD3, 2026-11-09)."""
+    E = _expr_map(q)
+    REF = r'@Expression\[\d+\]|@Variable\.\w+\[[A-Z]+\]'
+    SIGNS = {"<", ">", "&lt;", "&gt;", "&#x2264;", "&#x2265;", "\u2264", "\u2265", "\\le", "\\ge", "\\lt", "\\gt"}
+
+    def is_comparison(v):
+        if re.search(r'<|>|\\[lg]eq?(?![a-z])|\\[lg]t(?![a-z])|\\neq', v):
+            return True
+        # the sign can be a per-version column: \variable[var][Q] holding < or >
+        return any(set(_col_values(q, c)) and set(_col_values(q, c)) <= SIGNS
+                   for c in re.findall(r'\\variable\[\w+\]\[[A-Z]+\]', v))
+
+    for label, st in _iter_steps(q):
+        t = st.get("solution") or ""
+        if any(is_comparison(E.get(int(k), {}).get("value") or "")
+               for d in _CENTERED.findall(t) for k in re.findall(r'@Expression\[(\d+)\]', d)):
+            continue
+        end = _header_end(t)
+        body = t[end:] if end > 0 else t                      # the tutor header repeats the question
+        prose = _CENTERED.sub(" ", _NOT_PROSE.sub(" ", _TECH_WIDGET.sub(" ", body)))
+        for m in _CMP_WORDS.finditer(prose):
+            before = re.split(r'[.;:](?:\s|<)', prose[max(0, m.start() - 90):m.start()])[-1]
+            after = re.split(r'[.;:](?:\s|<)', prose[m.end():m.end() + 70])[0]
+            bare = not re.search(r'than|below|above$', m.group(0))   # "... is higher." -- values came before
+            if re.search(REF, before) and (bare or re.search(REF, after)):
+                warnings.append(f"{label}.solution: comparison made only in the sentence ('{m.group(0)}') "
+                                f"-- show it on its own centred line before the conclusion "
+                                f"(Elite, 5.1.RD1/RD3, 2026-11-09)")
+                break
+
+
+def check_hint_technology_once(q, warnings):
+    """A hint mentions technology once, as the link: 'Find it from a table or
+    technology. ... You may also use technology.' says it twice (Elite,
+    5.2.CQ11, 2026-11-09)."""
+    for label, st in _iter_steps(q):
+        h = st.get("hint") or ""
+        if "technology-table" not in h:
+            continue
+        plain = re.sub(r'<a\b.*?</a>', ' ', h, flags=re.S | re.I)
+        plain = re.sub(r'<style\b.*?</style>', ' ', plain, flags=re.S)
+        if re.search(r'\btechnology\b', _strip_tags(plain), re.I):
+            warnings.append(f"{label}.hint: 'technology' appears as plain text and as the link -- keep "
+                            f"one mention, the link (Elite, 5.2.CQ11, 2026-11-09)")
+
+
+def check_partly_iterative_table(q, warnings):
+    """A table whose size changes by version is one variable column holding the
+    whole table, not fixed headings plus a variable that adds the rest (Elite,
+    5.2.RD1, 2026-11-09)."""
+    for label, txt in _iter_text_fields(q):
+        if label.startswith("variables"):
+            continue
+        if re.search(r'</th>\s*@Variable\.\w+\[[A-Z]+\]\s*</tr>', txt or ""):
+            warnings.append(f"{label}: table headings are partly fixed and partly a variable -- bake "
+                            f"the whole table into one variable column (Elite, 5.2.RD1, 2026-11-09)")
+
+
+def check_table_above_in_header(q, warnings):
+    """A tutor header that repeats the table cannot say 'the table above': in
+    the tutor the table appears BELOW that sentence (Elite, 5.2.RD1, 2026-11-09)."""
+    for label, st in _iter_steps(q):
+        for fld in _TUTOR_FLDS:
+            t = st.get(fld) or ""
+            end = _header_end(t)
+            head = t[:end] if end > 0 else t[:600]
+            first = head.split("<br />")[0]
+            if re.search(r'table above', first, re.I) and re.search(r'<table\b|@Variable\.\w+\[[A-Z]+\]\s*(?:<br|$)', head[len(first):]):
+                warnings.append(f"{label}.{fld}: the tutor header says 'the table above' but shows the "
+                                f"table below it -- say 'the table' or 'the distribution table' "
+                                f"(Elite, 5.2.RD1, 2026-11-09)")
 
 
 def check_bare_menu_arrow(q, warnings):
@@ -6155,6 +6363,16 @@ def run_checks(data):
     check_equals_on_rounded(data, warnings)
     check_math_in_card_title(data, errors)
     check_sbs_fr_settings(data, warnings)
+    check_table_spacing(data, warnings)
+    check_times_between_factors(data, warnings)
+    check_dfrac_display_size(data, warnings)
+    check_one_calculation_split(data, warnings)
+    check_fr_wrong_answers(data, warnings)
+    check_result_before_calculation(data, warnings)
+    check_comparison_in_prose(data, warnings)
+    check_hint_technology_once(data, warnings)
+    check_partly_iterative_table(data, warnings)
+    check_table_above_in_header(data, warnings)
     check_bare_menu_arrow(data, warnings)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)

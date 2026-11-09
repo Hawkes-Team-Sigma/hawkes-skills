@@ -56,6 +56,13 @@ the first time a lesson uses it.
 | a `@Variable` value (`{}_{\variable[var][A]}C_{\variable[var][B]}`) | `<mmultiscripts><mi aria-label="choose">C</mi>POST<none/><mprescripts/>PRE<none/></mmultiscripts>`; a permutation keeps a plain `<mi>P</mi>` | "8 choose 3" / "8 P 3" |
 | the TI-84 **command** typed between two numbers (`8 nCr 3`, 5.4.CQ7) | `<mrow aria-label="n C r">` around it | "8 n C r 3" |
 
+**Open, 2026-11-09 (Elite, 5.4.CQ7):** NVDA on the live page read 5.4.CQ7's
+whole Solution formula as blank ("clickable, math"). That expression used the
+`mmultiscripts` form on both rows. Its letters row now uses the `<mrow
+aria-label="k choose x">` msub form, which NVDA reads correctly live (4.5.TB35,
+Elite screenshot 2026-11-09); the value row keeps the variable form below. Elite
+is retesting: if the value row is still silent, the variable form needs replacing.
+
 Why the variable form differs: a `@Variable` is not known to be filled inside an
 attribute (`hawkes-qb-authoring` § Iteration: it resolves in SVG text, not SVG attributes), so
 the value stays a real `<mn>` and only the C carries a label. MathSpeak reads

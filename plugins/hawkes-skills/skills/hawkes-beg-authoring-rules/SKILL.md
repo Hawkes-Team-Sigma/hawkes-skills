@@ -2306,7 +2306,11 @@ could not know them. Each one is the author's own ruling, dated.
    **A list is not always needed (Elite, 2026-11-05):** for a simple or basic
    formula-based step (the mean, one combination, one probability rule), the GEE
    body can be the definition and its formula on a centred line instead of a
-   list. Full shape: `hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md`.
+   list. **Elite, 5.2.CQ6, 2026-11-09: for such a step, write it that way** —
+   "The mean of a binomial distribution is found with the following formula,
+   where n is the number of trials and p is the probability of success." and the
+   formula, with no mistake list. Keep the list for a step with several moves.
+   Full shape: `hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md`.
 7a. **Error explanations guide to the method (Elite, 2026-11-05).** For a
    numerical question, each wrong-answer explanation says why the answer is
    incorrect AND how to reach the correct one: the formula or rule to use, on its
@@ -2333,6 +2337,57 @@ could not know them. Each one is the author's own ruling, dated.
    - a menu arrow (›) is paired with a spoken "then":
      `<span aria-hidden="true">&rsaquo;</span><span class="sr-only">then</span>`
      (5.2.CQ3, CQ9).
+7c. **Elite's 2026-11-09 notes (Chapter 5, second round).** One had been flagged
+   by the validator and shipped anyway, six had no written rule and eight had a
+   rule nothing checked. Each is now a `validate_format_b.py` WARN unless marked
+   *review*:
+   - **Table spacing:** `<br />&nbsp;` before `<table>` and a single `<br />` after
+     `</table>`, like a centred `<div>` (5.1.RD1, 5.1.CQ3, 5.2.RD1). Exception: in a
+     tutor field whose header ends with the table, the `<br /><br />` after it is the
+     Header/Body divider and stays;
+   - **A table whose size changes by version is one variable column** holding the
+     whole table (§4, baked table), never fixed headings plus a variable that adds
+     the rest (5.2.RD1);
+   - **A tutor header that repeats the table never says "the table above"**: in the
+     tutor the table is below that sentence. Say "the distribution table" (5.2.RD1);
+   - **Show the work, then state it:** each calculation (formula, substitution,
+     result) is displayed first and the sentence stating the result follows, never
+     "the expected gain is $31.90." and then the display (5.1.RD3). A Solution that
+     states a value never skips the display that produces it: name n and p in
+     notation, then the formula, substitution and result in one centred display
+     (5.2.TB25 "mandatory", TB29) — *review* for the second half;
+   - **A comparison the answer depends on gets its own centred line**
+     ($16.00 < $170; $50.45 > $31.90) before the conclusion (5.1.RD1, RD3). Elite's
+     own 9.4 CQ files compare a p-value with α in the sentence, so this stays a WARN;
+   - **Substituted values are multiplied with a dot**, as the book writes them:
+     50 · 0.2, not 50 × 0.2 (5.2.CQ6). Scientific notation keeps × 10ⁿ;
+   - **A `\dfrac` renders at display size**: its MathML carries
+     `displaystyle="true"` (an `<mstyle>` wrapper or the `\eqalign` table). Without
+     it the GEE fractions looked small (5.4.RD2);
+   - **One continuous calculation is one expression** (`\eqalign`): σ² = … and
+     σ = √σ² stacked as two expressions in one `<div>` was flagged (5.4.RD2). Two
+     separate results (spring and summer) stay two expressions;
+   - **Free-response steps carry wrong answers too**, three from real mistakes where
+     they exist, with feedback that shows the formula. A multi-box step does it with
+     `textBoxes[]` on every answer and `frPattern` `multipleAnswers`, as 5.4.CQ2
+     (5.4.RD2);
+   - **A hint mentions technology once, as the link** (5.2.CQ11). Answer feedback
+     keeps "technology" as plain text (§7b);
+   - **A later part restates what it reuses:** "From Part 1, we know that the mean,
+     np, is 10." before the substitution, and Part 3 states μ and σ before building
+     μ ± 2σ (5.2.CQ6) — *review*;
+   - **A hint never hands over the values or the answer's wording:** say what n and
+     p are, not which numbers to multiply; say to find μ − 2σ and μ + 2σ, not the
+     endpoints (5.2.CQ6); no hint sentence that matches the correct choice
+     (5.2.TB29) — *review*: run the full-student audit on every lesson, not only
+     threads;
+   - **R function names are split in the MathML**, not only the TeX:
+     `\text{p}\text{pois}` with `<mi>ppois</mi>` was still read "ppois" (5.3.RD2,
+     RD3; 5.4.CQ7 `dhyper`). Write `<mi>p</mi><mi>pois</mi>`, as 5.2 writes
+     `d binom` (Elite passed 5.2.CQ10). The `is unsplit` check now reads the MathML;
+   - **A Solution ends with a full stop**, inside the closing quote:
+     &ldquo;@Expression[2].&rdquo; (5.2.RD1). This was already a WARN and shipped:
+     clear every WARN before a question goes to Elite.
 8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).

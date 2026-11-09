@@ -832,6 +832,48 @@ TOPICS = [
      "A displayed expression in the SBS header sits in <br />&nbsp;<div style=\"text-align:center\">"
      "...</div><br />, as in the Solution, never on a bare <br /><br /> line",
      ["displayed expression not in a centred", "display-expression-in-div"]),
+
+    # --- Added 2026-11-09 (Elite, BEG 4e Chapter 5 second round). Of 15 notes, one had a
+    # WARN that shipped, six had no written rule and eight had a rule no check read.
+    ("table-spacing",
+     "A table is spaced like a centred div: <br />&nbsp; before <table> and a single <br /> after "
+     "</table>; in a tutor header that ends with the table the <br /><br /> after it is the divider "
+     "(Elite, 5.1.RD1, 5.1.CQ3, 5.2.RD1, 2026-11-09)",
+     ["a table is spaced like a centred", "more than one <br /> after </table>"]),
+    ("whole-table-iterative",
+     "A table whose size changes by version is one variable column holding the whole table, not "
+     "fixed headings plus a variable that adds the rest (Elite, 5.2.RD1, 2026-11-09)",
+     ["partly fixed and partly a variable"]),
+    ("tutor-header-no-table-above",
+     "A tutor header that repeats the table never says 'the table above' (Elite, 5.2.RD1, 2026-11-09)",
+     ["says 'the table above'"]),
+    ("calculation-before-result",
+     "Each calculation is displayed first and the sentence stating its result follows "
+     "(Elite, 5.1.RD3, 2026-11-09)",
+     ["is stated before the display"]),
+    ("comparison-own-line",
+     "A comparison the answer depends on is shown on its own centred line before the conclusion "
+     "(Elite, 5.1.RD1/RD3, 2026-11-09)",
+     ["comparison made only in the sentence"]),
+    ("product-dot-not-times",
+     "Substituted values are multiplied with \\cdot, as the book writes them, not \\times "
+     "(Elite, 5.2.CQ6, 2026-11-09)",
+     ["multiplied with"]),
+    ("dfrac-display-size",
+     "A \\dfrac's MathML carries displaystyle so the fraction renders at display size "
+     "(Elite, 5.4.RD2, 2026-11-09)",
+     ["without displaystyle"]),
+    ("one-calculation-one-expression",
+     "One continuous calculation is one \\eqalign expression, not two stacked in one div "
+     "(Elite, 5.4.RD2, 2026-11-09)",
+     ["one continuous calculation"]),
+    ("fr-wrong-answers",
+     "A free-response step carries incorrect answers with feedback, three from real mistakes; a "
+     "multi-box step uses textBoxes[] per answer (Elite, 5.4.RD2, 2026-11-09)",
+     ["free-response step with no incorrect answers"]),
+    ("hint-technology-once",
+     "A hint mentions technology once, as the link (Elite, 5.2.CQ11, 2026-11-09)",
+     ["appears as plain text and as the link"]),
 ]
 
 

@@ -1493,6 +1493,20 @@ Group D — Delivery
      header is an @Expression). The twin is for one sub/superscript, x-bar, a
      `<code>` command or a Roman numeral. *(auto, ERROR: `formula typed as HTML`)*
      (TH8 10.6, 2026-11-09)
+- 19s **Elite's Chapter 5 notes of 2026-11-09** (`hawkes-beg-authoring-rules` §7c).
+     *(auto, WARN)*: `<br />&nbsp;` before a table and one `<br />` after; a
+     table that changes size by version is one variable column; no "table above"
+     in a tutor header that shows the table; the calculation before the sentence
+     stating its result; a comparison the answer rests on on its own centred line;
+     `\cdot`, not `\times`, between substituted values; `\dfrac` at display size;
+     one continuous calculation is one expression; free-response steps carry wrong
+     answers; "technology" once in a hint, as the link; R names split in the MathML.
+     *(review)*: a Solution never states a value without the display that
+     produces it (n and p named first); a later part restates the value it reuses
+     ("From Part 1, ..."); a hint names what n and p are and never gives the
+     values, the endpoints or the correct choice's wording; a one-formula GEE is
+     the definition and formula only. Clear every WARN before sending to Elite: the
+     5.2.RD1 missing full stop was a WARN and shipped.
 
 
 ## Chapter-specific statistics rules (apply by folder name)

@@ -1047,7 +1047,7 @@
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
   "error_checks": 10,
-  "warn_checks": 9,
+  "warn_checks": 11,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1521,7 +1521,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 8,
-  "warn_checks": 15,
+  "warn_checks": 16,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
@@ -1725,7 +1725,7 @@
   "statement": "<br />&nbsp; before a panel <div>, single <br /> after",
   "enforced": "ERROR",
   "error_checks": 1,
-  "warn_checks": 7,
+  "warn_checks": 8,
   "note_checks": 0,
   "reviewer_items": [
    "7"
@@ -2053,5 +2053,111 @@
   "documented_in": [
    "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
   ]
+ },
+ {
+  "id": "table-spacing",
+  "statement": "A table is spaced like a centred div: <br />&nbsp; before <table> and a single <br /> after </table>; in a tutor header that ends with the table the <br /><br /> after it is the divider (Elite, 5.1.RD1, 5.1.CQ3, 5.2.RD1, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 2,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "whole-table-iterative",
+  "statement": "A table whose size changes by version is one variable column holding the whole table, not fixed headings plus a variable that adds the rest (Elite, 5.2.RD1, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "tutor-header-no-table-above",
+  "statement": "A tutor header that repeats the table never says 'the table above' (Elite, 5.2.RD1, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "calculation-before-result",
+  "statement": "Each calculation is displayed first and the sentence stating its result follows (Elite, 5.1.RD3, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "comparison-own-line",
+  "statement": "A comparison the answer depends on is shown on its own centred line before the conclusion (Elite, 5.1.RD1/RD3, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "product-dot-not-times",
+  "statement": "Substituted values are multiplied with \\cdot, as the book writes them, not \\times (Elite, 5.2.CQ6, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "dfrac-display-size",
+  "statement": "A \\dfrac's MathML carries displaystyle so the fraction renders at display size (Elite, 5.4.RD2, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "one-calculation-one-expression",
+  "statement": "One continuous calculation is one \\eqalign expression, not two stacked in one div (Elite, 5.4.RD2, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 3,
+  "note_checks": 0,
+  "reviewer_items": [
+   "19s"
+  ],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "fr-wrong-answers",
+  "statement": "A free-response step carries incorrect answers with feedback, three from real mistakes; a multi-box step uses textBoxes[] per answer (Elite, 5.4.RD2, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "hint-technology-once",
+  "statement": "A hint mentions technology once, as the link (Elite, 5.2.CQ11, 2026-11-09)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
  }
 ]

@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 143 |
+| tracked rules | 153 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 58 |
+| enforced as a WARNING only (never blocks) | 68 |
 | ADVISORY only — a NOTE, deliberately not enforced | 10 |
-| not in any authoring doc | 7 |
-| not on the reviewer checklist | 67 |
-| validator checks total | 98 ERROR / 153 WARN |
-| reviewer checklist items | 123 |
+| not in any authoring doc | 15 |
+| not on the reviewer checklist | 76 |
+| validator checks total | 98 ERROR / 164 WARN |
+| reviewer checklist items | 124 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -157,6 +157,16 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **formula-then-case-separate** — A general formula and the same formula for the question's case (nCr, then nCn) are two expressions with a sentence between; &= continuation rows stay in one \eqalign. Paired statements (H0/Ha, np >= 10 / n(1-p) >= 10) are not covered by this ruling  (1 warn checks)
 - **sbs-header-matches-solution** — The SBS header opens with the Solution's 'You were asked to ...' sentence, word for word; a fix to one is a fix to both  (1 warn checks)
 - **display-expression-in-div** — A displayed expression in the SBS header sits in <br />&nbsp;<div style="text-align:center">...</div><br />, as in the Solution, never on a bare <br /><br /> line  (1 warn checks)
+- **table-spacing** — A table is spaced like a centred div: <br />&nbsp; before <table> and a single <br /> after </table>; in a tutor header that ends with the table the <br /><br /> after it is the divider (Elite, 5.1.RD1, 5.1.CQ3, 5.2.RD1, 2026-11-09)  (2 warn checks)
+- **whole-table-iterative** — A table whose size changes by version is one variable column holding the whole table, not fixed headings plus a variable that adds the rest (Elite, 5.2.RD1, 2026-11-09)  (1 warn checks)
+- **tutor-header-no-table-above** — A tutor header that repeats the table never says 'the table above' (Elite, 5.2.RD1, 2026-11-09)  (1 warn checks)
+- **calculation-before-result** — Each calculation is displayed first and the sentence stating its result follows (Elite, 5.1.RD3, 2026-11-09)  (1 warn checks)
+- **comparison-own-line** — A comparison the answer depends on is shown on its own centred line before the conclusion (Elite, 5.1.RD1/RD3, 2026-11-09)  (1 warn checks)
+- **product-dot-not-times** — Substituted values are multiplied with \cdot, as the book writes them, not \times (Elite, 5.2.CQ6, 2026-11-09)  (1 warn checks)
+- **dfrac-display-size** — A \dfrac's MathML carries displaystyle so the fraction renders at display size (Elite, 5.4.RD2, 2026-11-09)  (1 warn checks)
+- **one-calculation-one-expression** — One continuous calculation is one \eqalign expression, not two stacked in one div (Elite, 5.4.RD2, 2026-11-09)  (3 warn checks)
+- **fr-wrong-answers** — A free-response step carries incorrect answers with feedback, three from real mistakes; a multi-box step uses textBoxes[] per answer (Elite, 5.4.RD2, 2026-11-09)  (1 warn checks)
+- **hint-technology-once** — A hint mentions technology once, as the link (Elite, 5.2.CQ11, 2026-11-09)  (1 warn checks)
 
 ## Full registry
 
@@ -193,11 +203,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `abbrev-unit-built` | WARN | 0/2 | 14c | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
 | `ask-repeated` | WARN | 0/2 | — | 2 |
+| `calculation-before-result` | WARN | 0/1 | — | 0 |
+| `comparison-own-line` | WARN | 0/1 | — | 0 |
 | `complement-notation` | WARN | 0/1 | — | 1 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `cv-mean-near-zero` | WARN | 0/1 | — | 1 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
 | `degree-unit` | WARN | 0/1 | — | 1 |
+| `dfrac-display-size` | WARN | 0/1 | — | 0 |
 | `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 2 |
 | `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
@@ -206,20 +219,24 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
 | `fr-closer-names-quantity` | WARN | 0/1 | — | 1 |
+| `fr-wrong-answers` | WARN | 0/1 | — | 0 |
 | `full-precision-later-part` | WARN | 0/1 | — | 1 |
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
+| `hint-technology-once` | WARN | 0/1 | — | 0 |
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
+| `one-calculation-one-expression` | WARN | 0/3 | 19s | 1 |
 | `one-minus-one-expression` | WARN | 0/1 | — | 2 |
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
 | `outcome-sequence-spoken` | WARN | 0/1 | — | 1 |
 | `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
 | `part-capitalized` | WARN | 0/2 | 10a | 1 |
 | `prefix-equals` | WARN | 0/1 | — | 1 |
+| `product-dot-not-times` | WARN | 0/1 | — | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `r-header-spoken` | WARN | 0/1 | — | 2 |
 | `rounding-instruction` | WARN | 0/1 | — | 1 |
@@ -236,16 +253,19 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-references-previous-part` | WARN | 0/1 | 10b | 1 |
 | `source-small` | WARN | 0/2 | — | 3 |
 | `subscript-label-size` | WARN | 0/1 | 19f | 1 |
+| `table-spacing` | WARN | 0/2 | — | 0 |
 | `tech-list-name` | WARN | 0/1 | 19n | 1 |
 | `tech-sentence-hint-only` | WARN | 0/1 | 10d | 5 |
 | `tolerance-answer-drift` | WARN | 0/1 | — | 1 |
 | `tolerance-ladder` | WARN | 0/1 | 16a | 1 |
 | `tutor-header-comma` | WARN | 0/1 | 19a | 1 |
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
+| `tutor-header-no-table-above` | WARN | 0/1 | — | 0 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 2 |
 | `units-form` | WARN | 0/4 | 7, 14c | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
+| `whole-table-iterative` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-choice-count` | NOTE | 0/0 | — | 1 |
 | `answer-decimals-stored` | NOTE | 0/0 | — | 2 |
@@ -259,13 +279,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 8 |
-| `div-spacing` | ERROR | 1/7 | 7 | 7 |
+| `div-spacing` | ERROR | 1/8 | 7 | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 10/9 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 10/11 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 8/15 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 8/16 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
 | `formula-not-html-twin` | ERROR | 1/0 | 19r | 1 |
