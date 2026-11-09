@@ -64,7 +64,7 @@ ZTSTYLE = ("<style>.qbx-ztcap{display:block;font-size:11px;color:#64748b;margin:
  "@media print{.qbx-ztwrap{max-height:none !important;overflow:visible !important;}}</style>")
 def normal_table():
     """Static scrollable cumulative standard-normal table (z = -3.4..3.4)."""
-    head = '<th scope="col">z</th>' + ''.join('<th scope="col">.0%d</th>' % c for c in range(10))
+    head = '<th scope="col"><var>z</var></th>' + ''.join('<th scope="col">.0%d</th>' % c for c in range(10))
     rows = ''
     for r in range(-34, 35):
         R = r / 10.0
@@ -78,7 +78,7 @@ def normal_table():
                 '<span class="sr-only">negative %.1f</span>') % (abs(R), abs(R))
                ) if R < 0 else ('%.1f' % R)
         rows += '<tr><th scope="row">%s</th>%s</tr>' % (lab, cells)
-    return ('<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
+    return ('<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of <var>z</var></span>'
             '<div class="qbx-ztwrap"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
 def table_highlight(zstr, both_tails=True, announce=True, area=None, neg=False):
     """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .qbx-zthl.
@@ -360,7 +360,7 @@ def build_table_tab(highlight_var, table_html, readoff):
     only). table_html: the <table class="qbx-zt">...</table> from normal_table().
     readoff: the 'find the area ... read off z' sentence."""
     return (highlight_var + '<div class="qbx-zthl">'
-            '<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of z</span>'
+            '<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of <var>z</var></span>'
             '<div class="qbx-ztwrap">' + table_html + "</div></div><br />\n" + readoff)
 
 def tech_tabs(suf, op, table_inner, vals, title=None):

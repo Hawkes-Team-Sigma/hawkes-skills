@@ -632,6 +632,15 @@ def check_tutor_standard(data, errors, warnings):
                             f"it ({m.group(0).strip()[:40]!r}) — the standard is "
                             f"'for the following <information/data/sample>.' "
                             f"(TUTOR_HEADER_STANDARD rule 1)")
+        # ... and an opener with NO connector at all ("You were asked to find the
+        # cutoff value." then the setup). Elite added ", for the following
+        # information." by hand to 7 Chapter 6 questions; our JSON never had it, so
+        # every sync reverted them (ch6 audit, 2026-11-09).
+        _first = re.split(r'<br\s*/?>', head, maxsplit=1)[0]
+        if _first.lstrip().startswith(ASKED) and "for the following" not in _first:
+            warnings.append(f"{label}: tutor opener has no connector -- end the first "
+                            f"sentence ', for the following information.' "
+                            f"(TUTOR_HEADER_STANDARD rule 1; Elite, Chapter 6, 2026-11-09)")
         # The Header restates the question and names what must be found. It is
         # NOT the first step of the solution: the moment it says "First,
         # standardize…" the student is being given working before they have
@@ -2691,6 +2700,104 @@ def check_table_above_in_header(q, warnings):
                 warnings.append(f"{label}.{fld}: the tutor header says 'the table above' but shows the "
                                 f"table below it -- say 'the table' or 'the distribution table' "
                                 f"(Elite, 5.2.RD1, 2026-11-09)")
+
+
+# ---- Chapter 6 audit of Elite's notes, 2026-11-09: rules that existed but nothing read ----
+_RUNON_NAMES = ("normaldist", "binomialdist", "poissondist", "normalcdf", "normalpdf", "poissoncdf",
+                "poissonpdf", "binomcdf", "binompdf", "invNorm", "invT", "geometcdf", "geometpdf")
+_SPOKEN_ZONE = re.compile(r'<span aria-hidden="true">.*?</span>|<span class="sr-only"[^>]*>.*?</span>'
+                          r'|<code\b.*?</code>|<style\b.*?</style>', re.S | re.I)
+
+
+def _strings_with_labels(q):
+    for label, txt in _iter_text_fields(q):
+        if isinstance(txt, str):
+            yield label, txt
+
+
+def check_function_names_in_html(q, warnings):
+    """A software name written as plain HTML is read wrong: a menu label such as
+    <b>Cdf.Normal</b> is read 'Cdf period Normal', a card title 'Desmos . normaldist'
+    is read 'normal'. Outside the Builder it takes the aria-hidden/sr-only twin
+    ('Cdf dot Normal', 'normal dist'). The dotted and run-together checks read only
+    MathML and <code>, so 10 Chapter 6 files kept both after our replies said they
+    were fixed (Elite, 6.2.RD1, 6.3.CQ3-CQ5, TB5; audit 2026-11-09)."""
+    seen = set()
+    for label, txt in _strings_with_labels(q):
+        plain = _SPOKEN_ZONE.sub(" ", txt)
+        for m in re.finditer(r'<b>\s*([A-Za-z]+\.[A-Za-z]+(?:\.[A-Za-z]+)?)\s*</b>', plain):
+            key = (label, m.group(1))
+            if key not in seen:
+                seen.add(key)
+                warnings.append(f"{label}: '{m.group(1)}' as plain text -- a screen reader says "
+                                f"'period'; twin it ('... dot ...') (Elite, 6.2.RD1, 2026-11-09)")
+        for nm in _RUNON_NAMES:
+            if re.search(r'(?:&middot;|·)\s*%s\s*<' % nm, plain):
+                key = (label, nm)
+                if key not in seen:
+                    seen.add(key)
+                    warnings.append(f"{label}: card title '{nm}' as plain text -- a screen reader "
+                                    f"reads the first word only; twin it (Elite, 6.3.CQ3, 2026-11-09)")
+
+
+def check_single_letter_in_table(q, warnings):
+    """A single-letter variable in a table heading or caption is <var>, as in prose:
+    <th>z</th> and '... to the left of z' were plain in 23 Chapter 6 files after Elite
+    fixed them live (Elite, 6.2.CQ2/CQ10, 6.3.CQ3/CQ4, 6.5.CQ2; audit 2026-11-09)."""
+    for label, txt in _strings_with_labels(q):
+        if re.search(r'<th[^>]*>\s*[A-Za-z]\s*</th>', txt or "") or \
+                re.search(r'(?:left of|the row) [a-z](?:</span>| =)', txt or ""):
+            warnings.append(f"{label}: a single-letter variable in a table heading or caption is plain "
+                            f"text -- wrap it in <var> (Elite, 6.2.CQ2, 2026-11-09)")
+
+
+def check_solution_technology_once(q, warnings):
+    """The Solution says 'technology' once, outside the technology card: 'Find it
+    using a table or technology:' then later 'the table and technology give the same
+    cutoff' says it twice (Elite, 6.4.CQ2/CQ3/RD2, 6.3.TB5; audit 2026-11-09)."""
+    def drop_cards(t):
+        """Remove each technology card (a balanced <div class="qbx…|mp-…">…</div>) and
+        every <style>, keeping the prose before AND after the card."""
+        t = re.sub(r'<style\b.*?</style>', ' ', t, flags=re.S | re.I)
+        out, i = [], 0
+        for m in re.finditer(r'<div class="[^"]*(?:qbx|mp-|pans|pan-)[^"]*"[^>]*>', t):
+            if m.start() < i:
+                continue                     # inside a card already dropped
+            depth, j = 0, len(t)
+            for tag in re.finditer(r'<(/?)div\b[^>]*>', t[m.start():]):
+                depth += -1 if tag.group(1) else 1
+                if depth == 0:
+                    j = m.start() + tag.end()
+                    break
+            out.append(t[i:m.start()])
+            i = j
+        out.append(t[i:])
+        return " ".join(out)
+
+    for label, st in _iter_steps(q):
+        t = _strip_tags(drop_cards(st.get("solution") or ""))
+        # house-standard sentences that name technology and are not a repeat: the Hawkes
+        # availability note inside the card, and the closing "Note: ... table and technology ..."
+        t = re.sub(r'use another technology above', ' ', t)
+        t = re.sub(r'Note:[^.]*\.', ' ', t)
+        if len(re.findall(r'\btechnology\b', t, re.I)) >= 2:
+            warnings.append(f"{label}.solution: 'technology' appears more than once outside the "
+                            f"technology card -- say it once (Elite, 6.4.CQ2, 2026-11-09)")
+
+
+def check_doubled_spacing(q, warnings):
+    """Spacing that doubles up: '<br />&nbsp;<br />&nbsp;<div>' before a figure,
+    '<br /><br /><style>' before a technology card, and an extra '<br /><br />' right
+    after the tutor divider (Elite, 6.2.CQ2/RD1, 6.4.CQ3; audit 2026-11-09)."""
+    for label, txt in _strings_with_labels(q):
+        if re.search(r'<br\s*/>\s*&nbsp;\s*<br\s*/>\s*&nbsp;\s*<div', txt or ""):
+            warnings.append(f"{label}: two '<br />&nbsp;' before a <div> -- use one (Elite, 6.2.RD1, 2026-11-09)")
+        if re.search(r'<br\s*/>\s*<br\s*/>\s*<style', txt or ""):
+            warnings.append(f"{label}: '<br /><br />' before a technology card's <style> -- the card "
+                            f"brings its own '<br />&nbsp;' (Elite, 6.2.CQ2, 2026-11-09)")
+        if re.search(r'<br />\n<br />\n<br />(?!\s*&nbsp;)', txt or ""):   # a figure div brings its own <br />&nbsp;
+            warnings.append(f"{label}: an extra <br /> after the tutor divider -- the body starts right "
+                            f"after '<br /><br />' (Elite, 6.4.CQ3, 2026-11-09)")
 
 
 def check_bare_menu_arrow(q, warnings):
@@ -6375,6 +6482,10 @@ def run_checks(data):
     check_hint_technology_once(data, warnings)
     check_partly_iterative_table(data, warnings)
     check_table_above_in_header(data, warnings)
+    check_function_names_in_html(data, warnings)
+    check_single_letter_in_table(data, warnings)
+    check_solution_technology_once(data, warnings)
+    check_doubled_spacing(data, warnings)
     check_bare_menu_arrow(data, warnings)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)

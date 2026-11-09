@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 153 |
+| tracked rules | 158 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 68 |
+| enforced as a WARNING only (never blocks) | 73 |
 | ADVISORY only — a NOTE, deliberately not enforced | 10 |
-| not in any authoring doc | 15 |
-| not on the reviewer checklist | 76 |
-| validator checks total | 98 ERROR / 164 WARN |
-| reviewer checklist items | 124 |
+| not in any authoring doc | 20 |
+| not on the reviewer checklist | 81 |
+| validator checks total | 98 ERROR / 172 WARN |
+| reviewer checklist items | 125 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -146,7 +146,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
 - **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (2 warn checks)
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
-- **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (3 warn checks)
+- **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (4 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (2 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (4 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
@@ -167,6 +167,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **one-calculation-one-expression** — One continuous calculation is one \eqalign expression, not two stacked in one div (Elite, 5.4.RD2, 2026-11-09)  (3 warn checks)
 - **fr-wrong-answers** — A free-response step carries incorrect answers with feedback, three from real mistakes; a multi-box step uses textBoxes[] per answer (Elite, 5.4.RD2, 2026-11-09)  (1 warn checks)
 - **hint-technology-once** — A hint mentions technology once, as the link (Elite, 5.2.CQ11, 2026-11-09)  (1 warn checks)
+- **software-name-html-twin** — A software name in plain HTML (an SPSS menu label Cdf.Normal, a JMP file name, a card title normaldist) takes the spoken twin, not only in MathML or <code> (Elite, 6.2.RD1, 6.3.CQ3, 2026-11-09)  (2 warn checks)
+- **table-heading-var** — A single-letter variable in a table heading or caption is <var> (Elite, 6.2.CQ2, 2026-11-09)  (1 warn checks)
+- **tutor-opener-connector** — Every tutor opener ends ', for the following information.' (TUTOR_HEADER_STANDARD rule 1; Elite, Chapter 6, 2026-11-09)  (1 warn checks)
+- **solution-technology-once** — The Solution says 'technology' once outside the technology card (Elite, 6.4.CQ2, 2026-11-09)  (1 warn checks)
+- **no-doubled-spacing** — No doubled spacing: one <br />&nbsp; before a figure div, no <br /><br /> before a card's <style>, nothing extra after the tutor divider (Elite, 6.2.RD1, 6.4.CQ3, 2026-11-09)  (3 warn checks)
 
 ## Full registry
 
@@ -213,7 +218,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `dfrac-display-size` | WARN | 0/1 | — | 0 |
 | `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 2 |
-| `dotted-names` | WARN | 0/3 | 12c, 19h | 7 |
+| `dotted-names` | WARN | 0/4 | 12c, 19h | 7 |
 | `ee-formula-centered` | WARN | 0/2 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
@@ -228,6 +233,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
+| `no-doubled-spacing` | WARN | 0/3 | — | 0 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
 | `one-calculation-one-expression` | WARN | 0/3 | 19s | 1 |
 | `one-minus-one-expression` | WARN | 0/1 | — | 2 |
@@ -249,10 +255,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/3 | 15 | 2 |
 | `signed-number-token` | WARN | 0/2 | 19h | 1 |
+| `software-name-html-twin` | WARN | 0/2 | — | 0 |
 | `solution-full-stop` | WARN | 0/1 | 14d | 1 |
 | `solution-references-previous-part` | WARN | 0/1 | 10b | 1 |
+| `solution-technology-once` | WARN | 0/1 | — | 0 |
 | `source-small` | WARN | 0/2 | — | 3 |
 | `subscript-label-size` | WARN | 0/1 | 19f | 1 |
+| `table-heading-var` | WARN | 0/1 | — | 0 |
 | `table-spacing` | WARN | 0/2 | — | 0 |
 | `tech-list-name` | WARN | 0/1 | 19n | 1 |
 | `tech-sentence-hint-only` | WARN | 0/1 | 10d | 5 |
@@ -261,6 +270,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-comma` | WARN | 0/1 | 19a | 1 |
 | `tutor-header-complete` | WARN | 0/2 | — | 1 |
 | `tutor-header-no-table-above` | WARN | 0/1 | — | 0 |
+| `tutor-opener-connector` | WARN | 0/1 | — | 0 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 2 |
 | `units-form` | WARN | 0/4 | 7, 14c | 5 |
@@ -279,13 +289,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 8 |
-| `div-spacing` | ERROR | 1/8 | 7 | 7 |
+| `div-spacing` | ERROR | 1/9 | 7 | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
 | `expr-refs-variable-only` | ERROR | 10/11 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 8/16 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 8/18 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
 | `formula-not-html-twin` | ERROR | 1/0 | 19r | 1 |
@@ -308,9 +318,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 6/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |
+| `sronly-twin` | ERROR | 6/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
-| `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
+| `table-caption` | ERROR | 2/7 | 12, 13, 14, 19t | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 2/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
@@ -320,8 +330,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tolerance-collision` | ERROR | 1/1 | 16b | 1 |
 | `tolerance-missing` | ERROR | 1/0 | 16a | 1 |
 | `tolerance-redundant` | NOTE | 0/0 | 16a | 1 |
-| `tutor-header-divider` | ERROR | 3/2 | 9, 19b | 6 |
+| `tutor-header-divider` | ERROR | 3/3 | 9, 19b, 19t | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
 | `var-not-expression` | ERROR | 3/0 | 19o | 2 |
-| `var-tag` | ERROR | 6/6 | 19o | 9 |
+| `var-tag` | ERROR | 6/7 | 19o, 19t | 9 |

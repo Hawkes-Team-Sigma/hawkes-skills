@@ -874,6 +874,27 @@ TOPICS = [
     ("hint-technology-once",
      "A hint mentions technology once, as the link (Elite, 5.2.CQ11, 2026-11-09)",
      ["appears as plain text and as the link"]),
+
+    # --- Added 2026-11-09 (Chapter 6 audit of Elite's notes): 37 of 295 items were missing
+    # from the JSON, 25 of them Elite's own live edits that every sync reverted.
+    ("software-name-html-twin",
+     "A software name in plain HTML (an SPSS menu label Cdf.Normal, a JMP file name, a card title "
+     "normaldist) takes the spoken twin, not only in MathML or <code> (Elite, 6.2.RD1, 6.3.CQ3, 2026-11-09)",
+     ["a screen reader says 'period'", "reads the first word only"]),
+    ("table-heading-var",
+     "A single-letter variable in a table heading or caption is <var> (Elite, 6.2.CQ2, 2026-11-09)",
+     ["single-letter variable in a table heading"]),
+    ("tutor-opener-connector",
+     "Every tutor opener ends ', for the following information.' (TUTOR_HEADER_STANDARD rule 1; "
+     "Elite, Chapter 6, 2026-11-09)",
+     ["tutor opener has no connector"]),
+    ("solution-technology-once",
+     "The Solution says 'technology' once outside the technology card (Elite, 6.4.CQ2, 2026-11-09)",
+     ["appears more than once outside the"]),
+    ("no-doubled-spacing",
+     "No doubled spacing: one <br />&nbsp; before a figure div, no <br /><br /> before a card's "
+     "<style>, nothing extra after the tutor divider (Elite, 6.2.RD1, 6.4.CQ3, 2026-11-09)",
+     ["before a <div> -- use one", "before a technology card's <style>", "extra <br /> after the tutor divider"]),
 ]
 
 

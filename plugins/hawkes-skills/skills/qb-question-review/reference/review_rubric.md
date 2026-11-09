@@ -1507,6 +1507,14 @@ Group D — Delivery
      values, the endpoints or the correct choice's wording; a one-formula GEE is
      the definition and formula only. Clear every WARN before sending to Elite: the
      5.2.RD1 missing full stop was a WARN and shipped.
+- 19t **Chapter 6 audit of Elite's notes, 2026-11-09** (`hawkes-beg-authoring-rules` §7d).
+     *(auto, WARN)*: a software name in plain HTML (`Cdf.Normal`, `normaldist`, a `.jsl`
+     file) takes the spoken twin; a single letter in a table heading or caption is
+     `<var>`; every tutor opener ends ", for the following information."; the Solution
+     says "technology" once outside the card; no doubled spacing before a figure, before
+     a card or after the tutor divider. *(review)*: every "Issues fixed by Elite" item is
+     copied into the JSON the same day; a technology step names the variable, never the
+     word "expression"; a figure's 0 does not look like the letter O.
 
 
 ## Chapter-specific statistics rules (apply by folder name)

@@ -960,9 +960,11 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   fixed and Elite stated it as a list on 2026-08-26: (1) **table information** —
   the visible `.ztcap` sentence that introduces the table and says what it is
   for, (2) **table caption** — the `<caption>`, carrying the table's own
-  information and never the highlight, (3) **highlighted values or rows** — one
-  sentence, delivered as the LEADING sr-only row of `<thead>`
-  (`a11y_table.announce_row()`), (4) **all values in the table**. A value
+  information, (3) **highlighted values or rows** — one sentence, appended at the
+  END of the `<caption>` after that information (**settled 2026-11-09**: Elite,
+  2026-08-30/31, *"we can include it in the table caption itself"*; every
+  Chapter 6 table follows it and Elite's later notes accept it. The older
+  "leading sr-only `<thead>` row" form is retired), (4) **all values in the table**. A value
   announced ahead of the table lands on a listener who has no idea what table it
   belongs to; a value announced after the grid is "the bottom of the table",
   which Elite excludes by name. Nothing about the highlight follows `</table>` —
@@ -1242,7 +1244,7 @@ either. All WARNING; counts across 736 question files.
 | Technology Instructions list punctuation | same rule, now checked in tech cards too (SME 2026-08-14). Also check **variable cells** — §5a.5 | — |
 | units: full form vs abbreviated | full-form units are **plain text**, abbreviated units go through `\unitapplication\unit{}`. One shared expression cannot be built for some iterations and plain for others, so a mixed column follows its **majority** form and the minority is converted (author ruling, 2026-08-19) | — |
 | `<br />&nbsp;` on a non-GEE header | **only** the GEE header takes it; the check ran one direction and let the reverse through | — |
-| highlight announcement before `</table>` or in the `<caption>` | it goes **after** the table (§4a; 2026-08-14, briefly moved to the caption 2026-08-21, restored 2026-08-25) | — |
+| highlight announcement before the table, or after `</table>` | it goes at the **end of the `<caption>`**, after the table's own information (settled 2026-11-09 on Elite 2026-08-30/31; the older "after the table" and `<thead>`-row forms are retired) | — |
 | `<mark>` in an already-yellow cell | withdrawn 2026-08-14 — the background and the sentence both carry it | — |
 | run-together name split mid-word | `poissond\|ist` speaks "poissond ist"; split before `pdf`/`cdf`/`dist`/`Norm` | — |
 | Tutor Header reads like a solution step | the Header carries the question, never the working | 18 / 15 |
@@ -1923,8 +1925,9 @@ step and answer fields silently misses them. The Chapter 10 Elite questions bake
 the entire technology card into a per-iteration variable column — 204 of 218
 outstanding list violations were there. Walk `variables[].set[][]` too.
 
-**Bonus, same class:** the highlighted-table announcement goes **after**
-`</table>` (§4a, 2026-08-14, reconfirmed 2026-08-25). Keep the `<style>` block and the announcement in
+**Bonus, same class:** the highlighted-table announcement goes at the end of the
+`<caption>` (settled 2026-11-09 on Elite 2026-08-30/31; the "after `</table>`" form of
+2026-08-14/25 is retired). Keep the `<style>` block and the announcement in
 the **same** variable cell and move that one ref after the table — splitting them
 into two columns breaks the validator's style↔announcement pairing and reports
 as `highlight-announce` regressions even though the render is correct.
@@ -2388,6 +2391,33 @@ could not know them. Each one is the author's own ruling, dated.
    - **A Solution ends with a full stop**, inside the closing quote:
      &ldquo;@Expression[2].&rdquo; (5.2.RD1). This was already a WARN and shipped:
      clear every WARN before a question goes to Elite.
+7d. **Chapter 6 audit of Elite's notes (2026-11-09).** Of 295 items in 38 questions, 37
+   were missing from the JSON and 25 of those were Elite's own live edits, which every
+   sync from our JSON reverted. **"Issues fixed by Elite" are fixes WE must copy into the
+   JSON the same day**, or the next sync undoes them; a "Fixed" reply is a claim to check
+   against the file, not proof (the 10-06 replies said `Cdf.Normal` was spoken "dot"; ten
+   files said otherwise). Now `validate_format_b.py` WARNs:
+   - **A software name in plain HTML takes the spoken twin**, not only in MathML or
+     `<code>`: an SPSS menu label `<b>Cdf.Normal</b>` / `<b>Idf.Normal</b>` is "Cdf dot
+     Normal", a JMP file `DistributionCalculator.jsl` is "Distribution Calculator dot J S L",
+     and a card title `Desmos · normaldist` is "normal dist" (6.2.RD1, 6.3.CQ3–CQ5, TB5);
+   - **A single letter in a table heading or caption is `<var>`**: `<th><var>z</var></th>`,
+     "the cumulative area to the left of `<var>z</var>`", "the row `<var>z</var>` = …"
+     (6.2.CQ2/CQ10, 6.3.CQ3/CQ4, 6.5.CQ2). `method_blocks.py` wrote the bare form;
+   - **Every tutor opener ends ", for the following information."** (TUTOR_HEADER_STANDARD
+     rule 1; Elite added it by hand to 6.4.CQ2/CQ3/CQ6/RD1 and 6.5.CQ2/CQ5/CQ6);
+   - **The Solution says "technology" once** outside the card ("Find it using a table or
+     technology:"); "the table and technology give the same cutoff" was the repeat
+     (6.4.CQ2/CQ3/RD2, 6.3.TB5). The availability note and the closing "Note: …" are exempt;
+   - **No doubled spacing**: one `<br />&nbsp;` before a figure div, no `<br /><br />` before
+     a card's `<style>`, nothing extra after the tutor divider (6.2.CQ2/RD1, 6.4.CQ3).
+   *Review only (no check):* in technology steps name the variable or value, never the word
+   "expression" (6.3.CQ3/CQ4); a figure's 0 must not look like the letter O (6.2.CQ2).
+   **Open, waiting on Hala's ruling:** (a) unit words — the author ruling of 2026-08-19 keeps
+   full-word units plain, but Elite's later notes (6.4.CQ3 2026-08-31, RD3 2026-09-02) say
+   every unit is `\unitapplication\unit{}` and they converted those two live; (b) calculator
+   names — §3 splits `normalcdf` as `<mi>normal</mi><mi>cdf</mi>`, while Elite wrote
+   `\minorm{normalcdf}` in 6.2.CQ9 and `\minorm{invNorm}` in 6.4.RD4.
 8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).
@@ -4185,11 +4215,14 @@ RD4. This is the opposite of the R-style rule, where `qnorm` **must** split to
 `\text{q}\text{norm}` — R's one-letter prefix is a separate morpheme, `inv` is
 not. Judge by whether the pieces are meaningful names, not by appearance.
 
-#### TWO LIVE CONTRADICTIONS — do not "fix" either without a ruling
+#### TWO CONTRADICTIONS (the first is settled)
 
-Both are Elite against Elite, and both were left as-is on 2026-09-01:
+Both were Elite against Elite, and both were left as-is on 2026-09-01:
 
-- **`Enter area = EXPR`.** The residual-maths EXEMPT list records that 6.4.CQ2
+- **`Enter area = EXPR` — SETTLED 2026-11-09: one expression.** Every Chapter 6 file
+  and the 2026-10-06 replies to Elite already join `area = value` into one
+  expression, as 6.4.RD2 asked, and Elite's later reviews accepted it. The history:
+  the residual-maths EXEMPT list records that 6.4.CQ2
   ships this and **Elite reviewed it clean** — it mirrors the calculator's own
   screen and is not a relation. The 6.4.RD2 note asks for the label and value to
   be joined into one expression. Decides ~13 questions in Chapter 6.
