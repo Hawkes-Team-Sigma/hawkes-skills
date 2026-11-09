@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 142 |
+| tracked rules | 143 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 58 |
 | ADVISORY only — a NOTE, deliberately not enforced | 10 |
 | not in any authoring doc | 7 |
 | not on the reviewer checklist | 67 |
-| validator checks total | 97 ERROR / 153 WARN |
-| reviewer checklist items | 122 |
+| validator checks total | 98 ERROR / 153 WARN |
+| reviewer checklist items | 123 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -265,9 +265,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
 | `expr-refs-variable-only` | ERROR | 10/9 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 7/15 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 8/15 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
+| `formula-not-html-twin` | ERROR | 1/0 | 19r | 1 |
 | `fr-answer-mathml` | ERROR | 1/0 | — | 1 |
 | `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
@@ -287,7 +288,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 5/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |
+| `sronly-twin` | ERROR | 6/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b | 8 |
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
 | `table-caption` | ERROR | 2/6 | 12, 13, 14 | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |

@@ -812,6 +812,14 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
   `/` becomes "slash", parentheses vanish. Pair the whole string:
   `<span aria-hidden="true"><code>=AVERAGE(A1:A4)</code></span><span class="sr-only">equals AVERAGE, open parenthesis, A1 to A4, close parenthesis</span>`.
   In prose, just write the words ("divided by", "times", "x bar").
+  - **"Formulas" here means technology formulas and commands, never maths.** A
+    maths formula (a variable and an operator, such as (O &minus; E)<sup>2</sup>/E
+    or P(X = x)) is an Expression Builder expression wherever it appears: prose, an
+    answer choice, and a **table header** (an @Expression in a `<th>` renders,
+    for example "Predicted @Expression[25] of Sales"). Its HTML twin is an ERROR
+    (`validate_format_b.py`: `formula typed as HTML`; TH8 10.6, 2026-11-09). The
+    twin stays right for one sub/superscript or x-bar, a `<code>` command, a Roman
+    numeral, a book lookup-table excerpt and text the student types into a tool.
   - **The spoken half says EVERY symbol the visible half shows, empty
     parentheses included** (Elite, 3.2.RD1, 2026-09-29). `stdev()` twinned as
     "S T dev" was reported: *"the parentheses in these expressions are not being

@@ -1936,6 +1936,59 @@ def check_prose_mathml(q, warnings):
                 f"3.1.RD1 + 3.2.RD1, 2026-09-04)")
 
 
+_FORMULA_TWIN = re.compile(
+    r'<span[^>]*aria-hidden="true"[^>]*>((?:(?!</span>).)*)</span>\s*'
+    r'(?=<span[^>]*class="[^"]*\bsr-only\b)', re.S | re.I)
+_FORMULA_OPS = re.compile('[−+=×÷/·⋅≈≤≥<>]')
+
+
+def check_formula_twin(q, errors):
+    """A maths formula is an expression, never an HTML twin -- in prose, a table header
+    or an answer choice.
+
+    The twin is for ONE sub/superscript or x-bar (s squared, n sub 1, z sub alpha/2),
+    technology commands in <code>, Roman numerals and ranges. A visible half that holds
+    a variable and an operator OUTSIDE any sub/sup ("(O - E)^2/E", "P(X = x)") is a
+    formula typed as HTML. TH8 10.6 shipped one in its table header and a solution,
+    2026-11-09; the residual-maths warning listed it, but its first examples were
+    exempt caption numbers and it was waved through. So this one blocks.
+
+    Exempt: a book lookup-table excerpt (qbx-tthl, "Excerpt from the table", up to its
+    </table>; author, 2026-11-06) and text the student types into a tool ("In A5 type
+    P(x-bar > ...").
+    """
+    fields = list(_iter_text_fields(q))
+    for si, step in enumerate(q.get("steps", []) or []):
+        for ai, a in enumerate((step or {}).get("answers", []) or []):
+            if isinstance(a, dict) and isinstance(a.get("text"), str):
+                fields.append((f"steps[{si}].answers[{ai}].text", a["text"]))
+    seen = set()
+    for label, text in fields:
+        for m in _FORMULA_TWIN.finditer(text):
+            vis = m.group(1)
+            if re.search(r'<code\b', vis, re.I) or not re.search(r'<(?:var|sup|sub)\b', vis, re.I):
+                continue
+            outer = re.sub(r'<(su[bp])\b[^>]*>.*?</\1>', ' ', vis, flags=re.S | re.I)
+            if not _FORMULA_OPS.search(_html.unescape(re.sub(r'<[^>]+>', '', outer))):
+                continue
+            pre = text[:m.start()]
+            if re.search(r'\btype\s*$', pre, re.I):
+                continue
+            if any(i >= 0 and '</table>' not in pre[i:]
+                   for i in (pre.rfind('qbx-tthl'), pre.rfind('Excerpt from the table'))):
+                continue
+            shown = _html.unescape(re.sub(r'<[^>]+>', '', vis)).strip()
+            key = (re.sub(r'\[\d+\]', '[*]', label), shown)
+            if key in seen:
+                continue
+            seen.add(key)
+            errors.append(
+                f"{label}: formula typed as HTML -- {shown!r} is an aria-hidden/sr-only "
+                f"twin of a formula. A formula goes through the Expression Builder, in a "
+                f"table header too; the twin is only for one sub/superscript, x-bar, a "
+                f"<code> command or a Roman numeral (TH8 10.6, 2026-11-09)")
+
+
 _SVG_BLOCK = re.compile(r'<svg\b.*?</svg>', re.S | re.I)
 _SPACED_DASH = re.compile(r'(?:&nbsp;|\s)(?:&mdash;|&ndash;|\u2014|\u2013)|'
                           r'(?:&mdash;|&ndash;|\u2014|\u2013)(?:&nbsp;|\s)')
@@ -6063,6 +6116,7 @@ def run_checks(data):
     check_tolerance(data, errors, warnings, NOTES)
     check_written_but_unenforced(data, warnings)
     check_prose_mathml(data, warnings)
+    check_formula_twin(data, errors)
     check_table_cell_expressions(data, errors)
     check_interval_bounds_built(data, errors)
     check_unit_suffix_built(data, errors)

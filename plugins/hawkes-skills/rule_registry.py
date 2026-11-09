@@ -118,6 +118,14 @@ AUTHOR_DOCS = [
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
 
+    # --- Added 2026-11-09 (TH8 10.6): a formula column header and a solution sentence were
+    # typed as an HTML twin; the residual-maths WARN listed it and was waved through.
+    ("formula-not-html-twin",
+     "A maths formula (a variable and an operator) is an Expression Builder expression in "
+     "prose, answer choices and table headers; its aria-hidden/sr-only HTML twin is an error "
+     "(TH8 10.6, 2026-11-09)",
+     ["formula typed as HTML", "check_formula_twin"]),
+
     # --- Added 2026-11-06 from the 5.2 Elite review (5.2.CQ6/CQ7/CQ8/CQ10, 5.3.RD2/RD3,
     # 5.4.CQ7). Two were existing rules the files broke unchecked; three are new.
     ("r-header-spoken",

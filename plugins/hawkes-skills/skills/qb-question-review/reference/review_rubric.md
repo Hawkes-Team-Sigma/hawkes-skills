@@ -1488,6 +1488,11 @@ Group D — Delivery
      "n choose r" / "n P r"** through an `aria-label` on the MathML `<mrow>`.
      *(auto: `counting-notation-braced`, `counting-notation-spoken`)* (Elite,
      4.5.TB35, 2026-10-29)
+- 19r **A maths formula is an expression, never an HTML twin**, in prose, answer
+     choices and table headers alike ((O &minus; E)<sup>2</sup>/E as a column
+     header is an @Expression). The twin is for one sub/superscript, x-bar, a
+     `<code>` command or a Roman numeral. *(auto, ERROR: `formula typed as HTML`)*
+     (TH8 10.6, 2026-11-09)
 
 
 ## Chapter-specific statistics rules (apply by folder name)
