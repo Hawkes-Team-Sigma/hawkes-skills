@@ -81,7 +81,11 @@ revised in that review and overrule older text here:
   asked, the unrounded value, the value before the final subtraction) goes in
   as its own wrong answer with this feedback, on free-response steps as well as
   multiple choice. It is a listed wrong answer (C10), never part of the general
-  error explanation (C8).
+  error explanation (C8). This encouraging wording is the one exception to the
+  book-voice rule (C1); reviewers do not flag it.
+- **A11 (ANOVA, added 2026-11-10):** in a one-way ANOVA question the largest
+  sample standard deviation is at most twice the smallest, in every iteration.
+  Our rule; the book only assumes equal variances.
 
 ## WHICH RULE WINS, and the author's rulings on conflicts (author, 2026-10-25)
 
