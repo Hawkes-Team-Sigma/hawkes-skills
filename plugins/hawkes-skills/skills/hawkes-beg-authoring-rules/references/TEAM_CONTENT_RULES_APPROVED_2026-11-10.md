@@ -4,7 +4,7 @@ Part 1 is the content house rules. Part 2 is the assumptions and requirements by
 
 # Part 1. House Rules (content)
 
-**Approved 10 November 2026.** All 40 rules were approved in the team review. Rules A5, A8, A10 and C10 were revised during the review; their revised wording is the approved version. A1 was revised after the review to match Part 2 (which proportion each size check uses). The date in brackets is the date of the ruling each rule comes from.
+**Approved 10 November 2026.** All 40 rules were approved in the team review, and A11 was added the same day. Rules A5, A8, A10 and C10 were revised during the review; their revised wording is the approved version. A1 was revised after the review to match Part 2 (which proportion each size check uses), and C1 and C10 were clarified. The date in brackets is the date of the ruling each rule comes from.
 
 These rules cover what a question says and which answers it accepts. Platform and markup rules (Expression Builder, accessibility markup, spacing, QB settings) are not in this list.
 
@@ -72,6 +72,10 @@ Use names that represent a wide range of countries of origin and ethnicities, an
 
 Show men and women outside traditional gender roles: for example, a woman who is the CEO, or a man making lunch for his children.
 
+**A11. ANOVA: equal spread across groups.** [2026-11-10]
+
+In a one-way ANOVA question (11.6), the largest sample standard deviation is at most twice the smallest, in every iteration. This is our rule; the book only assumes equal variances.
+
 ---
 
 ## B. Accepted answers, technology and the table
@@ -136,7 +140,7 @@ No technology instructions are needed; the only technology content is this note,
 
 **C1. Use the book’s wording.** [Elite 2026-11-02; 2026-11-08]
 
-A rule, formula or definition is stated in the book’s own words and notation, never paraphrased. Write in the book’s voice: no idioms, slang or chatty phrasing.
+A rule, formula or definition is stated in the book’s own words and notation, never paraphrased. Write in the book’s voice: no idioms, slang or chatty phrasing. Exception: the encouraging feedback C10 allows for a correct but unfinished step (“You’re on the right track! …”).
 
 **C2. Solution order.** [2026-10-09, 2026-11-09]
 
@@ -252,6 +256,7 @@ Chapter 1 sets the design conditions that every later inference depends on: a re
 *Qualitative vs quantitative, discrete vs continuous, nominal, ordinal, interval, ratio*
 
 - Classify by what the variable means, not how it is coded (ZIP codes and jersey numbers are labels)
+- discrete data are a count with gaps between the possible values, not “whole numbers only”; continuous data are a measurement that can fall anywhere in a range (D5)
 - ordinal data order but do not give meaningful differences
 - interval data have differences but no true zero
 - ratio data need a true zero for ratios to make sense
@@ -339,8 +344,8 @@ Chapter 3 conditions are about data type, shape, outliers, and whether the data 
 - Quantitative data only
 - sample formulas divide by n − 1 and population formulas by N
 - standard deviation is not resistant to outliers
-- the Empirical Rule (68-95-99.7) requires a roughly bell-shaped, symmetric distribution
-- Chebyshev’s Theorem works for any shape but needs k > 1
+- the Empirical Rule (68-95-99.7) requires a roughly bell-shaped, symmetric distribution, and the values asked about are exactly 1, 2 or 3 standard deviations from the mean
+- Chebyshev’s Theorem works for any shape but needs k > 1, and it gives a minimum, so the question asks for “at least”
 - the coefficient of variation compares spread across data with different units or means; the data must be ratio data and the mean must not be close to zero
 
 ### 3.3 Measures of Relative Position
@@ -487,6 +492,7 @@ The normal model is only as good as the data’s shape. Section 6.5 carries the 
 - convert to z first or use technology
 - P(X ≤ a) = P(X < a) because the variable is continuous
 - the answer is an area, so it lies between 0 and 1
+- for a quantity that cannot be negative, the standard deviation is at most one third of the mean (A4)
 
 ### 6.4 Finding Values of a Normally Distributed Random Variable
 
@@ -495,6 +501,7 @@ The normal model is only as good as the data’s shape. Section 6.5 carries the 
 - The variable is approximately normal with known μ and σ
 - the given area must be a cumulative area to the left (convert right-tail areas first)
 - x = μ + zσ
+- for a quantity that cannot be negative, the standard deviation is at most one third of the mean (A4)
 
 ### 6.5 Approximating a Binomial Distribution Using a Normal Distribution
 
@@ -819,7 +826,7 @@ The design question (independent or dependent samples) comes first again. A two-
 - random samples or random assignment
 - independent observations within and between groups
 - each population approximately normal (the test tolerates mild departures, especially with equal group sizes)
-- equal population variances (the book assumes this, especially with equal group sizes; in our questions we impose that the largest standard deviation is no more than twice the smallest)
+- equal population variances (the book assumes this, especially with equal group sizes; House rule A11: in our questions the largest sample standard deviation is no more than twice the smallest)
 - H₀ says all means are equal and Hₐ says at least one differs
 - the test is right-tailed with df = k − 1 and N − k
 - a significant result does not say which means differ
@@ -908,12 +915,8 @@ Regression inference rests on four conditions about the residuals: linearity, in
 
 ---
 
-# Open items between Part 1 and Part 2
+# Open item
 
-Both parts are approved, but these points still differ between them and should be settled in a later revision:
+The differences between Part 1 and Part 2 were settled on 10 November 2026 (A1, 3.2, 6.3, 6.4, 1.2, C1, and the new rule A11). One item is left:
 
-- **A6 and 3.2:** A6 adds that Empirical Rule values are exactly 1, 2 or 3 standard deviations from the mean and that Chebyshev items ask for “at least”; 3.2 does not.
-- **A4 and 6.3, 6.4:** the rule that the standard deviation is at most one third of the mean (for a quantity that cannot be negative) is not in Part 2.
-- **11.6 and 12.4:** “largest standard deviation at most twice the smallest” (ANOVA) and “no severe multicollinearity” are imposed by us, not the book, and are not yet House rules.
-- **D5 and 1.2:** D5’s definition of discrete (a count with gaps between the values) is not in 1.2.
-- **C10 and C1:** the “You’re on the right track!” wording in C10 is friendlier than C1 allows; decide whether C1 needs an exception. (C8 is separate: the “forgot the last step” answer is added as its own wrong answer under C10, not written into the general error explanation.)
+- **12.4, multicollinearity:** “no severe multicollinearity” is imposed by us, not the book. It is not a House rule yet; decide when the 12.4 entry is verified.

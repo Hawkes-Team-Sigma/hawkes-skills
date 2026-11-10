@@ -128,7 +128,7 @@ from memory.
 | two means, independent samples (9.1, 9.2, 11.1, 11.2) | each population (approximately) normal, or both n1 and n2 >= 30 | Part 2 |
 | paired samples (9.3, 11.3) | the differences are approximately normal, or at least 30 pairs | Part 2 |
 | a variance or two variances (8.5, 9.5, 10.5, 11.5) | the population(s) normal -- STRICT: a large n does not fix it | Part 2 |
-| ANOVA (11.6) | each population approximately normal; largest sample standard deviation at most twice the smallest (imposed by us, not the book; not yet a House rule) | Part 2 |
+| ANOVA (11.6) | each population approximately normal; largest sample standard deviation at most twice the smallest, in every iteration (our rule, not the book) | House rule A11 |
 | chi-square goodness of fit (10.6) | every expected frequency >= 5, plus two more -- see below | team rule |
 | chi-square test for association (10.7) | the same three requirements as 10.6 | team rule |
 
