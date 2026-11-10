@@ -52,7 +52,7 @@
  "full-precision-later-part": "WARN",
  "full-precision-rejected": "ERROR",
  "gee-header-nbsp": "WARN",
- "gee-list-names-rule": "NOTE",
+ "gee-one-structure": "WARN",
  "gee-list-numbered-capitalized": "NOTE",
  "graph-metadata-string": "ERROR",
  "hawkes-availability-note": "NONE",

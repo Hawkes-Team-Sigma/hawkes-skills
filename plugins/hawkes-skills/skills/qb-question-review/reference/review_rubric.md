@@ -1103,7 +1103,10 @@ Group C — Explain Errors (Language & Structure)
 - 12 EEs follow the approved format and tone, and a per-answer EE is ONE sentence (§3b).
      Per-answer EE opens "Remember that…";
      a GEE opens "You may have made a mistake in one of the following:" and must NOT be
-     failed for lacking "Remember that…". Carries §4 (redirect on its own line).
+     failed for lacking "Remember that…". A one-formula free-response part may instead
+     use the definition form (definition, centred formula, what each variable is).
+     FAIL a GEE that mixes the two: a list next to a centred formula or a "Remember
+     that" rule (Elite, 2026-11-10). Carries §4 (redirect on its own line).
 - 13 Step-list format uses "-ing" verbs when appropriate.
 - 14 Feedback is clear, specific, and non-misleading.
 - 15 EE feedback does not contradict / restate solution language.

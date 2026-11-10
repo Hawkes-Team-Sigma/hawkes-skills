@@ -2304,16 +2304,32 @@ could not know them. Each one is the author's own ruling, dated.
    restated 2026-10-24). Never add a hint to a Step-By-Step step, not even to
    carry the technology link; the linked sentence goes in the hint only when the
    step has one (see `hawkes-qb-method-blocks`).
-7. **A free-response GEE lists mistakes, not steps.** It opens "You may have made a
-   mistake in one of the following:", so each item names a common mistake a
-   student might have made, never the correct procedure (2026-10-16).
-   **A list is not always needed (Elite, 2026-11-05):** for a simple or basic
-   formula-based step (the mean, one combination, one probability rule), the GEE
-   body can be the definition and its formula on a centred line instead of a
-   list. **Elite, 5.2.CQ6, 2026-11-09: for such a step, write it that way** —
-   "The mean of a binomial distribution is found with the following formula,
-   where n is the number of trials and p is the probability of success." and the
-   formula, with no mistake list. Keep the list for a step with several moves.
+7. **A free-response GEE uses ONE structure (Elite, 2026-11-10; this OVERRULES the
+   2026-10-16 "lists mistakes" wording, the 2026-11-02 "every free-response part has
+   a list" bullet and the 2026-11-06 "rule first, then the list" shape).** Two
+   shapes are allowed, never mixed:
+   - **Definition form, the default for a part that is one calculation with one
+     textbook formula** (a mean, one combination, one probability rule, the
+     Complement Rule): the definition in the book's words, the formula centred on
+     its own line, what each variable represents in THIS question, optionally one
+     line on how to combine results, then "You may want to check your work and try
+     again." No list, no "Remember that" reminder. Elite's own model (4.6.TB6):
+     "A combination is a selection of objects from a group without regard to their
+     arrangement. When order is not important, the following formula is used to
+     calculate the number of combinations. [formula] In this formula, r objects are
+     selected from a group of n distinct objects. Here, n is the number of
+     violinists and r is the section size. Find the number of combinations for
+     every acceptable section size, from the lower limit to the upper limit, and
+     then add these counts to get the total." 5.2.CQ6 is the binomial model: "The
+     mean of a binomial distribution is found with the following formula, where n
+     is the number of trials and p is the probability of success."
+   - **List form, only for a part with several distinct likely mistakes and no
+     single formula** (a judgment, a reading of several values): "You may have made
+     a mistake in one of the following:" then the numbered mistakes, then the
+     closer. No formula and no "Remember that" line beside the list.
+   A list next to a centred formula or a "Remember that ..." reminder is the
+   defect Elite flagged on 4.6.RD1, RD2, TB6, TB13, 5.1.RD2 and 5.2.CQ7, CQ8,
+   CQ11 ("mixes two structures"). WARN (`check_gee_one_structure`).
    Full shape: `hawkes-qb-authoring/references/EE_GEE_SBS_RULES.md`.
 7a. **Error explanations guide to the method (Elite, 2026-11-05).** For a
    numerical question, each wrong-answer explanation says why the answer is
@@ -3624,10 +3640,9 @@ below is about a probability rule or definition in a CQ tutor only.
   the given values named in the question's notation (P(E), P(F), P(E and F)),
   "Substituting the known values:" with the work as ONE aligned expression
   (\eqalign), then "Therefore, ..." naming the quantity. Free-response GEE:
-  "You may have made a mistake in one of the following:" then numbered items
-  (identifying the probability asked for, in notation; choosing the rule and
-  why; reading or naming the values; substituting). Not enforced: needs a
-  reader.
+  SUPERSEDED 2026-11-10 (rule 7 of "The author's standing rules"): a part that
+  applies one probability rule gets the definition form (the rule in words, its
+  formula centred, what each value is), not the list this line used to give.
 - **A rule or definition a CQ tutor relies on is stated in the text, not in a
   fold-open box.** 4.2.CQ11 states its rule inline; the 4.3 boxes were removed
   for that reason. When the question's events use letters, the setup defines
@@ -3722,10 +3737,10 @@ in the SETTLED closer block (colon, settled 2026-10-14).
   rule's notation and Calculate shows every count found (one substitution line
   per case, e.g. 36C16, 36C17, 36C18), never a jump to the total. When the book
   text is not to hand, ask the author for the page.
-- **Every free-response part has a general error explanation with a list**
-  (Elite, 2026-11-02): "You may have made a mistake in one of the following:"
-  then the numbered likely mistakes for that part, a "Remember that ..." line
-  with the rule, and the closer. A header-plus-closer explanation is not enough.
+- **Every free-response part has a real general error explanation** (Elite,
+  2026-11-02): a header-plus-closer explanation is not enough. SUPERSEDED in its
+  shape on 2026-11-10: the body is the definition form OR the list form, never a
+  list plus a "Remember that ..." rule (rule 7 of "The author's standing rules").
 - **Outcome sequences are read letter by letter.** Screen-reader text for an
   outcome such as HHT reads "H H T", matching the SVG, never "heads, heads,
   tails": spelled-out words run three tosses together and the listener cannot

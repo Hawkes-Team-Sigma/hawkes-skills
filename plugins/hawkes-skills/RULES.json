@@ -52,12 +52,12 @@
   ]
  },
  {
-  "id": "gee-list-names-rule",
-  "statement": "A numerical step's GEE that keeps its list of mistakes names the rule or formula by its textbook name, centred, before the list (Elite, 5.2.CQ6/CQ7/CQ8, 2026-11-06). ADVISORY: a list of reading slips may need no formula",
-  "enforced": "NOTE",
+  "id": "gee-one-structure",
+  "statement": "A free-response GEE uses one structure: for one formula, the definition, the formula centred and what each variable is; otherwise the list of mistakes. Never a list beside a centred formula or a 'Remember that' rule (Elite, 4.6.TB6 and six more, 2026-11-10; replaces gee-list-names-rule, 2026-11-06, which asked for the mixed shape)",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
-  "note_checks": 1,
+  "warn_checks": 1,
+  "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",

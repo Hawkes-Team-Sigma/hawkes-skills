@@ -140,22 +140,31 @@ using a list where a definition and formula would do. Keep the
 "You may have made a mistake in one of the following:" + `<ol>` form for steps
 with several distinct likely mistakes.
 
-**When the list stays, the rule still comes first (Elite, 2026-11-06).** A
-numerical step whose GEE keeps the "You may have made a mistake" list opens the
-body with the rule or formula by its textbook name, centred, then the list
-(5.2.CQ6, CQ7, CQ8):
+**One structure, never both (Elite, 2026-11-10; OVERRULES the 2026-11-06
+"rule first, then the list" shape that used to stand here).** A GEE that puts the
+rule or formula, centred, and then "You may have made a mistake in one of the
+following:" with a list "mixes two structures" (Elite on 4.6.RD1, RD2, TB6, TB13,
+5.1.RD2, 5.2.CQ7, CQ8, CQ11). For a part that is one calculation with one textbook
+formula the body is the definition form below: the definition in the book's words,
+the formula centred, what each variable represents in this question, optionally one
+line on how to combine results, then the redirect. Elite's model (4.6.TB6):
 
 ```
 …<br />&nbsp;<br />\n<br />\n
-This part uses the Complement Rule for Probability.
-<br />&nbsp;<div style="text-align:center">@Expression[7]</div><br />
-You may have made a mistake in one of the following:<br />&nbsp;
-<ol>
-	<li>Identifying the number of trials <var>n</var>, the number of tickets sold;</li>
-	...
+A combination is a selection of objects from a group without regard to their
+arrangement. When order is not important, the following formula is used to
+calculate the number of combinations.<br />&nbsp;<div style="text-align:center">@Expression[7]</div><br />
+In this formula, <var>r</var> objects are selected from a group of <var>n</var>
+distinct objects. Here, <var>n</var> is the number of violinists and <var>r</var>
+is the section size.<br /><br />
+Find the number of combinations for every acceptable section size, from the lower
+limit to the upper limit, and then add these counts to get the total.<br /><br />
+You may want to check your work and try again.
 ```
 
-Checked as a NOTE by `check_gee_list_names_rule`.
+The list form is kept only for a part with several distinct mistakes and no single
+formula, and then it carries no formula and no "Remember that" line.
+WARN: `check_gee_one_structure` (`validate_format_b.py`).
 
 ```
 You were asked to …<br />&nbsp;<br />\n<br />\n
@@ -165,7 +174,8 @@ You may want to check your work and try again.
 ```
 
 `check_rubric.py` (`gee-shape`) accepts either form on a free-response GEE: the
-mistake list, or a body with a centred formula line.
+mistake list, or a body with a centred formula line. Both at once is the mixed
+shape (2026-11-10) and `validate_format_b.py` warns on it.
 
 ### Per-distractor EEs
 
@@ -625,7 +635,9 @@ input) is NOT one phrase. Structure:
    table — same as Hint/Solution, and naming the ACTUAL question, never
    "a numeric answer for the question shown"), ending with `<br />&nbsp;`, then
    the `<br />\n<br />\n` divider;
-2. `You may have made a mistake in one of the following:` followed by a
+2. EITHER the definition form (one formula: the definition, the formula centred,
+   what each variable represents; Elite 2026-11-10, see "One structure, never
+   both" above) OR `You may have made a mistake in one of the following:` followed by a
    numbered `<ol>` of the step's common errors (numbers via `@Expression[N]`),
    never `<ul>` bullets and never `&bull;` lines (Elite, 2.4.TB21 and 2.1.RD2,
    2026-09-24; supersedes the `<ul>` this line used to prescribe);

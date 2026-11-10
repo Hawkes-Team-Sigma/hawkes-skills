@@ -147,7 +147,10 @@ only one of those four places is how this list got long.
    opening is a **per-answer EE** rule only. A General Explain Error opens
    "You may have made a mistake in one of the following:" and must **not** be failed
    for lacking "Remember that…" — that misreading produced a false finding against a
-   correct 3.3.TB5. Both EEs and GEEs still close with "You may want to check your
+   correct 3.3.TB5. A one-formula free-response GEE may use the definition form
+   instead (definition, centred formula, what each variable is); a GEE that mixes a
+   list with a formula or a "Remember that" rule is a finding (Elite, 2026-11-10).
+   Both EEs and GEEs still close with "You may want to check your
    work and try again.", and you must FLAG either that still says "The answer you
    submitted is incorrect." or "It appears you…".
 

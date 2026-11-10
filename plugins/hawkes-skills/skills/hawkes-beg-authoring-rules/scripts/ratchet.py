@@ -71,6 +71,9 @@ CATEGORIES = [
     (re.compile(r"the ask is repeated below a paraphrase"), "ask-repeated"),
     (re.compile(r"second blank line"), "list-break-spacing"),
     (re.compile(r"HTML markup inside an expression"), "html-in-expression"),
+    # added 2026-11-10 (Elite: one GEE structure). 36 files carried the mixed
+    # shape when the check landed; their counts were banked under this key.
+    (re.compile(r"mixes a list of mistakes"), "gee-mixed"),
 ]
 
 

@@ -141,11 +141,12 @@ TOPICS = [
      "A free-response Solution closes by naming the quantity asked, never 'Therefore, the "
      "correct answer is' (ruling 2026-09-28; Elite again on 5.2.CQ6/CQ7/CQ8, 2026-11-06)",
      ["closes with the multiple-choice phrase", "check_fr_closer_names_quantity"]),
-    ("gee-list-names-rule",
-     "A numerical step's GEE that keeps its list of mistakes names the rule or formula by its "
-     "textbook name, centred, before the list (Elite, 5.2.CQ6/CQ7/CQ8, 2026-11-06). ADVISORY: "
-     "a list of reading slips may need no formula",
-     ["names no rule or formula", "check_gee_list_names_rule"]),
+    ("gee-one-structure",
+     "A free-response GEE uses one structure: for one formula, the definition, the formula centred "
+     "and what each variable is; otherwise the list of mistakes. Never a list beside a centred "
+     "formula or a 'Remember that' rule (Elite, 4.6.TB6 and six more, 2026-11-10; replaces "
+     "gee-list-names-rule, 2026-11-06, which asked for the mixed shape)",
+     ["mixes a list of mistakes", "check_gee_one_structure"]),
     ("answer-decimals-stored",
      "When the stem says 'Round your answer to N decimal places', every answer and distractor is "
      "stored with N places, trailing zeros included (10.00), 'if necessary' or not (Elite, "

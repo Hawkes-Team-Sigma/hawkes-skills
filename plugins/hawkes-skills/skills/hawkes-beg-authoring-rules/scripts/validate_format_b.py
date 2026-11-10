@@ -2902,19 +2902,29 @@ def check_fr_closer_names_quantity(q, warnings):
                             f"(Elite, 2.1.RD2 2026-09-28; 5.2.CQ6, 2026-11-06)")
 
 
-def check_gee_list_names_rule(q, NOTES):
-    """A numerical step whose general error explanation keeps the list of
-    mistakes still names the rule or formula, centred, before the list
-    (Elite, 5.2.CQ6/CQ7/CQ8, 2026-11-06; extends the 2026-11-05 GEE rule).
-    ADVISORY: a list of pure reading slips may need no formula."""
+def check_gee_one_structure(q, warnings):
+    """A free-response general error explanation uses ONE structure: the
+    definition form (definition, formula centred, what each variable is) or the
+    list form ("You may have made a mistake in one of the following:" + <ol>),
+    never both. A list beside a centred formula or a "Remember that" reminder
+    "mixes two structures" (Elite, 4.6.RD1/RD2/TB6/TB13, 5.1.RD2, 5.2.CQ7/CQ8/
+    CQ11, 2026-11-10). This REPLACES check_gee_list_names_rule (2026-11-06),
+    which asked for exactly that mixed shape. Only the BODY is read: the Header
+    restates the question and may carry a centred figure or formula."""
     centred = re.compile(r'<div[^>]*text-align\s*:\s*center[^>]*>\s*@Expression\[\d+\]', re.I)
     for si, st in enumerate(q.get("steps") or []):
         if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
             continue
         gee = st.get("explainError") or ""
-        if "<ol" in gee and not centred.search(gee):
-            NOTES.append(f"steps[{si}].explainError: general error explanation names no rule or formula "
-                         f"before its list -- put it centred first (advisory; Elite, 5.2.CQ6, 2026-11-06)")
+        sep = gee.find("<br />\n<br />\n")
+        body = gee[sep + len("<br />\n<br />\n"):] if sep >= 0 else gee
+        if "<ol" not in body.lower():
+            continue
+        if centred.search(body) or re.search(r"\bRemember that\b", body):
+            warnings.append(f"steps[{si}].explainError: general error explanation mixes a list of mistakes "
+                            f"with a formula or 'Remember that' rule -- use one structure: for one formula, "
+                            f"the definition, the formula centred and what each variable is, no list "
+                            f"(Elite, 4.6.TB6, 2026-11-10)")
 
 
 _PLACES = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
@@ -6559,7 +6569,7 @@ def run_checks(data):
     check_r_header_spoken(data, warnings)
     check_one_minus_split(data, warnings)
     check_fr_closer_names_quantity(data, warnings)
-    check_gee_list_names_rule(data, NOTES)
+    check_gee_one_structure(data, warnings)
     check_answer_decimals_stored(data, NOTES)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):

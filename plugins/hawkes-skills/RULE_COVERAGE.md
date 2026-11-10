@@ -6,11 +6,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|
 | tracked rules | 160 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 75 |
-| ADVISORY only — a NOTE, deliberately not enforced | 10 |
+| enforced as a WARNING only (never blocks) | 76 |
+| ADVISORY only — a NOTE, deliberately not enforced | 9 |
 | not in any authoring doc | 22 |
 | not on the reviewer checklist | 83 |
-| validator checks total | 98 ERROR / 174 WARN |
+| validator checks total | 98 ERROR / 175 WARN |
 | reviewer checklist items | 125 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -102,6 +102,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **r-header-spoken** — An R card header carries the function name read in parts (d binom, p pois); Chapter 5 shipped 16 bare headers two months after the 6.3.CQ4 rule (Elite, 5.2.CQ10, 2026-11-06)  (1 warn checks)
 - **one-minus-one-expression** — '1 - function(...)' in a technology card is ONE expression, the function name in an aria-label mrow; never an expression of '1-' then the name as HTML (Elite, 5.2.CQ7/CQ8, 2026-11-06)  (1 warn checks)
 - **fr-closer-names-quantity** — A free-response Solution closes by naming the quantity asked, never 'Therefore, the correct answer is' (ruling 2026-09-28; Elite again on 5.2.CQ6/CQ7/CQ8, 2026-11-06)  (1 warn checks)
+- **gee-one-structure** — A free-response GEE uses one structure: for one formula, the definition, the formula centred and what each variable is; otherwise the list of mistakes. Never a list beside a centred formula or a 'Remember that' rule (Elite, 4.6.TB6 and six more, 2026-11-10; replaces gee-list-names-rule, 2026-11-06, which asked for the mixed shape)  (1 warn checks)
 - **sbs-mc-settings** — A Step-By-Step multiple-choice sub-step carries the full settings block with ShowPreviousStepAnswer false (as 4.4.TB8); empty metadata after a free-response sub-step had the screen reader read that answer before every choice (Elite, 4.5.TB35-TB40, 2026-11-04). WARN until Elite confirms  (1 warn checks)
 - **complement-notation** — The complement is A^{\complement} (A∁), read 'A complement' in the student portal; the intent="complement:postfix" markup and spoken twins are retired (author 2026-11-03; 4.4.TB3 missed, Elite 2026-11-04)  (1 warn checks)
 - **ee-formula-centered** — A formula in an error explanation goes on its own centered line, as in the Solution, not at the end of the sentence (Elite, 4.1.CQ7/RD1, 2026-11-04; 4.6.RD1, 2026-11-05)  (2 warn checks)
@@ -230,6 +231,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `fr-wrong-answers` | WARN | 0/1 | — | 0 |
 | `full-precision-later-part` | WARN | 0/1 | — | 1 |
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
+| `gee-one-structure` | WARN | 0/1 | — | 2 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
 | `hint-technology-once` | WARN | 0/1 | — | 0 |
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
@@ -306,7 +308,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `fr-answer-mathml` | ERROR | 1/0 | — | 1 |
 | `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
-| `gee-list-names-rule` | NOTE | 0/0 | — | 2 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
 | `graph-metadata-string` | ERROR | 1/0 | — | 1 |
 | `hint-or-sbs` | ERROR | 1/0 | — | 2 |
