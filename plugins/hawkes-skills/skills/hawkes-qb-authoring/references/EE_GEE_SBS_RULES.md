@@ -620,6 +620,12 @@ percentage instead of a decimal." or "You're almost there; don't forget to round
 to 2 decimal places." Use it only for an answer that is a correct step of the
 right method.
 
+**When possible, add it.** On an FR calculation step, the value a student gets by
+forgetting the last step (the decimal when a percentage is asked, the unrounded
+value, the value before the final subtraction) is one of the wrong-answer entries
+(credit 0), with this feedback. Check it does not round to an accepted answer in
+any iteration.
+
 ```html
 Remember that the sample standard deviation divides by n minus @Expression[5], not by n.<br /><br />You may want to check your work and try again.
 ```

@@ -76,7 +76,12 @@ revised in that review and overrule older text here:
   name the missing step: "You're on the right track! Don't forget to write the
   answer as a percentage instead of a decimal." or "You're almost there; don't
   forget to round to 2 decimal places." Only for an answer that is a correct
-  step of the right method.
+  step of the right method. **When possible, ADD this answer:** the value a
+  student gets by forgetting the last step (the decimal when a percentage is
+  asked, the unrounded value, the value before the final subtraction) goes in
+  as its own wrong answer with this feedback, on free-response steps as well as
+  multiple choice. It is a listed wrong answer (C10), never part of the general
+  error explanation (C8).
 
 ## WHICH RULE WINS, and the author's rulings on conflicts (author, 2026-10-25)
 

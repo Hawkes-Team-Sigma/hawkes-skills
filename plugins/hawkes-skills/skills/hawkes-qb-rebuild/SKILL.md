@@ -151,7 +151,8 @@ upload file (`hawkes-qb-bulk-upload`).
      that misconception, ending `<br /><br />You may want to check your work and try again.`
      Exception (team rule C10): a wrong answer that is a correct but unfinished
      step of the right method gets "You're on the right track! Don't forget to ..."
-     naming the missing step.
+     naming the missing step. When possible, add that "forgot the last step"
+     value as its own wrong answer (FR steps too).
    - **Solution.** House tutor shape (below); keep the deployed explanation where
      it is right; drop "rather than".
    - **Step-By-Step.** Read it as a student: each step asks something, its key is

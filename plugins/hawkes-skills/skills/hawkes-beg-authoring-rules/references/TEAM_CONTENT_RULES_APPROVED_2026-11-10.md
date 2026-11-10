@@ -177,6 +177,8 @@ Start with “Remember that …” (or a close form) and end with “You may wan
 
 Exception: when the wrong answer is a correct step of the right method and the student has only not finished, the explanation says so and names the missing step. For example: “You’re on the right track! Don’t forget to write the answer as a percentage instead of a decimal.” or “You’re almost there; don’t forget to round to 2 decimal places.” Use this only when the answer is a correct step of the right method.
 
+When possible, add this common error as its own wrong answer: the value a student gets by forgetting the last step (the decimal when a percentage is asked, the unrounded value, the value before the final subtraction), with this feedback. This applies to free-response steps as well as multiple choice.
+
 **C11. Words to avoid.** [2026-09-24, 2026-10-15, 2026-10-24]
 
 “rather” (say “not”); “sit”/“sits” for where something lies; all-caps or bold for emphasis; table, figure or example numbers (“Table 8.1.1”), because they change by edition. Describe the resource instead (“the table of critical z-values”).
@@ -914,4 +916,4 @@ Both parts are approved, but these points still differ between them and should b
 - **A4 and 6.3, 6.4:** the rule that the standard deviation is at most one third of the mean (for a quantity that cannot be negative) is not in Part 2.
 - **11.6 and 12.4:** “largest standard deviation at most twice the smallest” (ANOVA) and “no severe multicollinearity” are imposed by us, not the book, and are not yet House rules.
 - **D5 and 1.2:** D5’s definition of discrete (a count with gaps between the values) is not in 1.2.
-- **C10 and C1:** the “You’re on the right track!” wording in C10 is friendlier than C1 allows; decide whether C1 needs an exception, and whether the C10 exception also belongs in C8.
+- **C10 and C1:** the “You’re on the right track!” wording in C10 is friendlier than C1 allows; decide whether C1 needs an exception. (C8 is separate: the “forgot the last step” answer is added as its own wrong answer under C10, not written into the general error explanation.)
