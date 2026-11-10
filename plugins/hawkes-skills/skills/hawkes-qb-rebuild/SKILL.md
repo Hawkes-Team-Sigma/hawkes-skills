@@ -132,8 +132,11 @@ upload file (`hawkes-qb-bulk-upload`).
    Then the proposed changes, using these checks:
    - **Keys.** Every version's key is correct.
    - **Versions.** Realistic and modern today (dated items such as CD players,
-     taped TV shows, telephone calls; old money amounts). Replace sensitive
-     topics (gender, religion, weight gain, crime) with neutral ones. A value that
+     taped TV shows, telephone calls; old money amounts). Sensitive topics follow
+     team rule A8 (2026-11-10): politics, drugs and health stay when the data are
+     real and cited and the question takes no position; religion is never
+     introduced; a version that takes a side is replaced. Names and roles follow A10 (varied origins; men and women outside
+     traditional roles). A value that
      only works because it is rounded or ambiguous (IQ "reported in whole
      numbers" as discrete) is replaced. Real names, titles and facts are checked
      against a source and cited (for example, a film's rating, runtime, director).
@@ -146,6 +149,9 @@ upload file (`hawkes-qb-bulk-upload`).
      replaced.
    - **Feedback.** One "Remember that ..." explanation per wrong answer aimed at
      that misconception, ending `<br /><br />You may want to check your work and try again.`
+     Exception (team rule C10): a wrong answer that is a correct but unfinished
+     step of the right method gets "You're on the right track! Don't forget to ..."
+     naming the missing step.
    - **Solution.** House tutor shape (below); keep the deployed explanation where
      it is right; drop "rather than".
    - **Step-By-Step.** Read it as a student: each step asks something, its key is

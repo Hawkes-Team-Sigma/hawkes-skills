@@ -190,6 +190,11 @@ teaches the method.
 
 Semicolons are fine inside the one sentence; a second full stop is the tell.
 
+**PASS, do not flag** the team's "unfinished step" form (rule C10, 2026-11-10)
+on a wrong answer that is a correct step of the right method: "You're on the
+right track! Don't forget to ..." / "You're almost there; don't forget to ...".
+FAIL it when the answer is not a correct step of the right method.
+
 ### 4. EE closing redirect sits on its own line → `copy_all` item 12
 ### (CORRECTED 2026-08-24 — the separator is SEP_PARA, not the divider)
 

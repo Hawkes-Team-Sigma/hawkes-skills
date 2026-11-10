@@ -49,6 +49,32 @@ is only a shim that runs this one (the stale structural copy it replaced passed
 > formula, list, Roman numeral, or Technology Instructions block. Those rules came
 > out of an NVDA pass on 3.1.CQ6 and are binding for every new question.
 
+## The team's approved content rules (2026-11-10)
+
+`references/TEAM_CONTENT_RULES_APPROVED_2026-11-10.md` is the content rule list
+the team approved on 2026-11-10 and gave to Elite (40 rules: data and conditions,
+accepted answers and the table vs technology note, writing, choices and
+giveaways). It is the short form of this skill's content rules. Four rules were
+revised in that review and overrule older text here:
+
+- **A5:** coefficient of variation needs ratio data, and the mean must not be
+  close to zero.
+- **A8 (sensitive topics):** politics, drugs and health are allowed when the data
+  are real and cited and the question takes no position (party affiliation by
+  gender, students offered drugs, vaccinations, heart attacks). Religion is never
+  introduced as a topic. This replaces "replace sensitive topics with neutral
+  ones".
+- **A10 (names and roles):** names from a wide range of countries of origin and
+  ethnicities, not the same few reused; show men and women outside traditional
+  gender roles (a woman who is the CEO, a man making lunch for his children).
+- **C10 (wrong-choice explanations):** "Remember that ..." and the closer, never
+  pointing at another choice. **Exception:** when the wrong answer is a correct
+  step of the right method and the student only has not finished, say so and
+  name the missing step: "You're on the right track! Don't forget to write the
+  answer as a percentage instead of a decimal." or "You're almost there; don't
+  forget to round to 2 decimal places." Only for an answer that is a correct
+  step of the right method.
+
 ## WHICH RULE WINS, and the author's rulings on conflicts (author, 2026-10-25)
 
 A full read of every skill file (2026-10-25) found about 95 places where two written
@@ -72,7 +98,10 @@ Rulings on the conflicts no date settled (author, 2026-10-25):
   not a conflict. Do not flag its wording.
 - **A wrong-answer explanation prefers "Remember that ..."**; a close equivalent
   ("Recall that", "Note that", "Keep in mind that") is fine when the context reads
-  better with it.
+  better with it. Exception (team rule C10, 2026-11-10): a wrong answer that is a
+  correct step of the right method, left unfinished, gets "You're on the right
+  track! Don't forget to ..." or "You're almost there; don't forget to ...",
+  naming the missing step.
 - **A data list is one row of values with a Copy Data button**: `<table class="basic"
   data-clipboard-source="questionStatementTable1" role="presentation">`, one `<tr>`,
   no headers, then the Copy Data button, as the live QB questions show it (DIS 3e
@@ -345,7 +374,8 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   "Remember that ..." and end **"You may want to check your work and try again."**
   On a numerical step it also points to the formula or rule that gives the
   correct answer, centred on its own line, never the value (Elite, 2026-11-05;
-  rule 7a under the author's rulings).
+  rule 7a under the author's rulings). Exception: an unfinished correct step
+  ("You're on the right track! Don't forget to ..."), team rule C10, 2026-11-10.
 - **A multiple-choice step's GEE has the normal header and a ONE-SENTENCE body**
   (SME, 2026-08-05). On an MC step the GEE never triggers — the student always
   lands on the chosen distractor's own EE — so the **body** is a safety-net
@@ -4002,9 +4032,18 @@ chapter files — the only changes were TB7's three false warnings disappearing.
   multiple-choice item, including each step of a multi-step question.
 - **No giveaways in the stem** — don't state the classification being tested;
   put any leading term in the answer, not the stem.
-- **Diverse names** (Aisha, Mateo, Priya, Kwame, Mei, Diego, Fatima, Arjun,
-  Yuki, Tariq). Critique items: the correct answer leads with the variable
-  label, not the student's name.
+- **Varied names and roles** (team rule A10, 2026-11-10). Names represent a wide
+  range of countries of origin and ethnicities; do not reuse the same few names
+  across questions (draw them at random, not from a short house list). Show men
+  and women outside traditional gender roles: a woman who is the CEO, a man
+  making lunch for his children. Critique items: the correct answer leads with
+  the variable label, not the student's name.
+- **Sensitive topics are treated neutrally** (team rule A8, 2026-11-10).
+  Politics, drugs and health are allowed when the data are real and cited and
+  the question takes no position on the issue: party affiliation (Republican,
+  Democrat, Independent) against gender in a town; high school students who say
+  a peer has offered them drugs; people who have received a vaccine or had a
+  heart attack. Do not introduce religion as a topic.
 - **SD ≤ 1/3 of the mean (non-negative quantities).** For a normal model of a
   quantity that cannot be negative (time, weight, counts, prices, vitals, scores),
   choose/iterate μ and σ so **σ ≤ μ/3** — then 0 sits ≥ 3 SD below the mean and

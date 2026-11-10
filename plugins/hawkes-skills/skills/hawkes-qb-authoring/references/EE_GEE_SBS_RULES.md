@@ -612,6 +612,14 @@ One "Remember that ..." reminder sentence (Hawkes voice, states the correct
 concept), inline `@Expression[N]` refs for every number, then the closer.
 Nothing else.
 
+**Exception (team rule C10, 2026-11-10):** when the wrong answer is a correct
+step of the right method and the student only has not finished (a decimal where
+a percentage is asked, an unrounded value), the EE says so and names the missing
+step: "You're on the right track! Don't forget to write the answer as a
+percentage instead of a decimal." or "You're almost there; don't forget to round
+to 2 decimal places." Use it only for an answer that is a correct step of the
+right method.
+
 ```html
 Remember that the sample standard deviation divides by n minus @Expression[5], not by n.<br /><br />You may want to check your work and try again.
 ```

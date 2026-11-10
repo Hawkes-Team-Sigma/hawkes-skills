@@ -231,7 +231,10 @@ graph instead of a single break).
 1. **No** `"You were asked to"` header.
 2. **No** graph/table (it is already shown above in the GEE).
 3. State the misconception briefly (start with `"Remember that ..."`) and end
-   with `"You may want to check your work and try again."`
+   with `"You may want to check your work and try again."` Exception (team rule
+   C10, 2026-11-10): a wrong answer that is a correct but unfinished step of the
+   right method says so and names the missing step ("You're on the right track!
+   Don't forget to write the answer as a percentage instead of a decimal.").
 
 ## Why it breaks if you get the separator wrong
 

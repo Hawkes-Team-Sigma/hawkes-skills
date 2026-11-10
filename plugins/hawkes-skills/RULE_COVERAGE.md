@@ -294,7 +294,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `counting-notation-braced` | ERROR | 1/0 | 19q | 1 |
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
-| `decimal-accuracy` | ERROR | 3/3 | 16a | 8 |
+| `decimal-accuracy` | ERROR | 3/3 | 16a | 9 |
 | `div-spacing` | ERROR | 1/9 | 7 | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
