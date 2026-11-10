@@ -4,7 +4,7 @@ Part 1 is the content house rules. Part 2 is the assumptions and requirements by
 
 # Part 1. House Rules (content)
 
-**Approved 10 November 2026.** All 40 rules were approved in the team review. Rules A5, A8, A10 and C10 were revised during the review; their revised wording is the approved version. The date in brackets is the date of the ruling each rule comes from.
+**Approved 10 November 2026.** All 40 rules were approved in the team review. Rules A5, A8, A10 and C10 were revised during the review; their revised wording is the approved version. A1 was revised after the review to match Part 2 (which proportion each size check uses). The date in brackets is the date of the ruling each rule comes from.
 
 These rules cover what a question says and which answers it accepts. Platform and markup rules (Expression Builder, accessibility markup, spacing, QB settings) are not in this list.
 
@@ -14,7 +14,7 @@ When two rules disagree, the newer dated ruling wins. If it is still unclear, as
 
 ## A. Data and conditions
 
-**A1. The conditions hold for every iteration.** [2026-09-18]
+**A1. The conditions hold for every iteration.** [2026-09-18; revised 2026-11-10]
 
 Before the numbers are final, check the section’s condition against every row of the iteration table, not only the first one. Use the threshold for that section:
 
@@ -22,11 +22,14 @@ Before the numbers are final, check the section’s condition against every row 
 |---|---|
 | Normal approximation to the binomial (6.5) | np ≥ 10 and n(1 − p) ≥ 10 |
 | Sample mean (7.2 and later) | the population is normal, or n ≥ 30 |
-| Sample proportion (7.3), CI for a proportion (8.4), test for a proportion (10.4) | np ≥ 10 and n(1 − p) ≥ 10 |
-| Two proportions (9.4) | all four: n₁p₁, n₁(1 − p₁), n₂p₂, n₂(1 − p₂) are each ≥ 10 |
+| Sample proportion (7.3) | np ≥ 10 and n(1 − p) ≥ 10 |
+| CI for a proportion (8.4) | np̂ ≥ 10 and n(1 − p̂) ≥ 10, using the sample proportion p̂ |
+| Test for a proportion (10.4) | np₀ ≥ 10 and n(1 − p₀) ≥ 10, using the hypothesized proportion p₀, not p̂ |
+| CI for two proportions (9.4) | all four: n₁p₁, n₁(1 − p₁), n₂p₂, n₂(1 − p₂) are each ≥ 10 |
+| Test for two proportions (11.4) | all four with the pooled proportion p̄: n₁p̄, n₁(1 − p̄), n₂p̄, n₂(1 − p̄) are each ≥ 10 |
 | Chi-square goodness of fit (10.6) and test for association (10.7) | random sample; frequency counts, not percentages; every **expected** frequency ≥ 5 |
 
-For a section not in this table, ask for its condition before choosing numbers.
+Every other section’s conditions, including the 5% guideline for sampling without replacement and the strict normality of the variance sections (8.5, 9.5, 10.5, 11.5), are in Part 2. For a section in neither place, ask for its condition before choosing numbers.
 
 **A2. Chi-square uses the book’s flat rule.** [2026-09-18]
 
@@ -907,7 +910,6 @@ Regression inference rests on four conditions about the residuals: linearity, in
 
 Both parts are approved, but these points still differ between them and should be settled in a later revision:
 
-- **A1 and 8.4, 10.4, 11.4:** Part 2 says which proportion the size check uses (p̂ for 8.4, p₀ for 10.4, the pooled p̄ for 11.4). A1 does not, and has no 11.4 row. Part 2 also adds the 5% guideline and strict normality for 8.5, 9.5, 10.5 and 11.5.
 - **A5 and 3.2:** A5 requires ratio data and a mean not close to zero; 3.2 still says only “needs a positive mean”. Casey is updating 3.2 to match.
 - **A6 and 3.2:** A6 adds that Empirical Rule values are exactly 1, 2 or 3 standard deviations from the mean and that Chebyshev items ask for “at least”; 3.2 does not.
 - **A4 and 6.3, 6.4:** the rule that the standard deviation is at most one third of the mean (for a quantity that cannot be negative) is not in Part 2.
