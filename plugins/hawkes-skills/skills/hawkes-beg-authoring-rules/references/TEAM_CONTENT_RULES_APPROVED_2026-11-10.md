@@ -339,7 +339,7 @@ Chapter 3 conditions are about data type, shape, outliers, and whether the data 
 - standard deviation is not resistant to outliers
 - the Empirical Rule (68-95-99.7) requires a roughly bell-shaped, symmetric distribution
 - Chebyshev’s Theorem works for any shape but needs k > 1
-- the coefficient of variation compares spread across data with different units or means and needs a positive mean
+- the coefficient of variation compares spread across data with different units or means; the data must be ratio data and the mean must not be close to zero
 
 ### 3.3 Measures of Relative Position
 
@@ -910,7 +910,6 @@ Regression inference rests on four conditions about the residuals: linearity, in
 
 Both parts are approved, but these points still differ between them and should be settled in a later revision:
 
-- **A5 and 3.2:** A5 requires ratio data and a mean not close to zero; 3.2 still says only “needs a positive mean”. Casey is updating 3.2 to match.
 - **A6 and 3.2:** A6 adds that Empirical Rule values are exactly 1, 2 or 3 standard deviations from the mean and that Chebyshev items ask for “at least”; 3.2 does not.
 - **A4 and 6.3, 6.4:** the rule that the standard deviation is at most one third of the mean (for a quantity that cannot be negative) is not in Part 2.
 - **11.6 and 12.4:** “largest standard deviation at most twice the smallest” (ANOVA) and “no severe multicollinearity” are imposed by us, not the book, and are not yet House rules.
