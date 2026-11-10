@@ -118,17 +118,29 @@ from memory.
 
 | The example is about | Condition | Source |
 |---|---|---|
-| the normal approximation to the binomial (6.5) | np >= 10 and n(1 - p) >= 10 | team rule |
-| a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 | team rule |
+| the normal approximation to the binomial (6.5) | the binomial conditions, and np >= 10 and n(1 - p) >= 10 | team rule |
+| a sample mean (7.2, and later sections that use one) | the population is normal, or n >= 30 (heavily skewed populations may need more) | team rule |
 | a sample proportion (7.3) | np >= 10 and n(1 - p) >= 10 | team rule |
-| a confidence interval for a proportion (8.4) | np >= 10 and n(1 - p) >= 10 | team rule |
-| a hypothesis test for a proportion (10.4) | np >= 10 and n(1 - p) >= 10 | team rule |
-| comparing TWO proportions (9.4) | all four: n1*p1 >= 10, n1(1 - p1) >= 10, n2*p2 >= 10, n2(1 - p2) >= 10 | team rule |
+| a confidence interval for a proportion (8.4) | n p-hat >= 10 and n(1 - p-hat) >= 10, computed with p-hat | team rule; Part 2 |
+| a hypothesis test for a proportion (10.4) | n p0 >= 10 and n(1 - p0) >= 10, computed with the hypothesized p0, NOT p-hat | team rule; Part 2 |
+| comparing TWO proportions, interval (9.4) | all four: n1*p1 >= 10, n1(1 - p1) >= 10, n2*p2 >= 10, n2(1 - p2) >= 10 | team rule |
+| comparing TWO proportions, test (11.4) | all four with the POOLED p-bar: n1 p-bar, n1(1 - p-bar), n2 p-bar, n2(1 - p-bar), each >= 10 | Part 2 |
+| two means, independent samples (9.1, 9.2, 11.1, 11.2) | each population (approximately) normal, or both n1 and n2 >= 30 | Part 2 |
+| paired samples (9.3, 11.3) | the differences are approximately normal, or at least 30 pairs | Part 2 |
+| a variance or two variances (8.5, 9.5, 10.5, 11.5) | the population(s) normal -- STRICT: a large n does not fix it | Part 2 |
+| ANOVA (11.6) | each population approximately normal; largest sample standard deviation at most twice the smallest (imposed by us, not the book; not yet a House rule) | Part 2 |
 | chi-square goodness of fit (10.6) | every expected frequency >= 5, plus two more -- see below | team rule |
 | chi-square test for association (10.7) | the same three requirements as 10.6 | team rule |
 
-A section not in this table has its own condition: ask the team for it before building, and add
-the row.
+Sampling without replacement: n is at most 5% of N (5.2, 7.2, 7.3, 8.4, 9.4, 10.4, 11.4; Part 2).
+
+**Every other section's assumptions are in Part 2** of
+`hawkes-beg-authoring-rules/references/TEAM_CONTENT_RULES_APPROVED_2026-11-10.md`
+("Assumptions and Requirements by Section", Casey, approved 2026-11-10). Its 4.4,
+12.1 and 12.4 entries are marked Verify and are NOT approved: check them against the
+book before relying on them. Part 2 was written from standard practice, not the
+book's text, so it is never a source of book wording. A section in neither place:
+ask the team before choosing numbers, and add the row.
 
 **9.4 is the one place the book writes the condition with p-hat**, and it names all FOUR
 quantities, one pair per sample -- a two-sample example clears the condition only when the
