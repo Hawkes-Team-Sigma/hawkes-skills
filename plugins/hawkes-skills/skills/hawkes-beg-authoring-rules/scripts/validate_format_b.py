@@ -2616,7 +2616,7 @@ def check_result_before_calculation(q, warnings):
     E = _expr_map(q)
     for label, st in _iter_steps(q):
         t = st.get("solution") or ""
-        for m in re.finditer(r'\bis\s+@Expression\[(\d+)\]\.?\s*(?:<br\s*/?>|&nbsp;|\s)*'
+        for m in re.finditer(r'@Expression\[(\d+)\]\s*[.:]?\s*(?:<br\s*/?>|&nbsp;|\s)*'
                              r'<div[^>]*text-align\s*:\s*center[^>]*>\s*@Expression\[(\d+)\]', t, re.I):
             res = _norm_tex(E.get(int(m.group(1)), {}).get("value"))
             calc = _norm_tex(E.get(int(m.group(2)), {}).get("value"))
@@ -2833,6 +2833,136 @@ def check_split_calculator_name(q, warnings):
             warnings.append(f"expressions[{e.get('index')}]: calculator command split into two names -- "
                             f"write it as one \\minorm{{}} name, e.g. \\minorm{{normalcdf}} "
                             f"(Elite, 6.2.CQ9, 2026-11-09)")
+
+
+# ---- Elite's notes of 2026-11-10 and 2026-11-11 (Chapters 4-5), as checks ----
+def _step_exprs(st, E):
+    ids = set()
+    for k in ("hint", "solution", "explainError"):
+        ids.update(int(i) for i in re.findall(r"@Expression\[(\d+)\]", st.get(k) or ""))
+    return [E[i] for i in sorted(ids) if i in E]
+
+
+def check_ncr_spoken_one_way(q, warnings):
+    """Combination notation is spoken one way in the whole item: "n choose r"
+    (Elite, 4.6.RD1/RD2, 2026-11-10: "should use one structure throughout ... 'n
+    choose r' is preferred"). The TI-84 command spoken "n C r" next to a formula
+    spoken "choose" was the mix they flagged."""
+    blob = json.dumps(q, ensure_ascii=False)
+    if re.search(r'choose', blob) and re.search(r'(?:aria-label=\\"|sr-only[^>]*>)[^<"]*\bn C r\b', blob):
+        warnings.append("combination notation is spoken two ways ('n C r' and 'choose') -- use 'n choose r' "
+                        "throughout, the TI-84 command included (Elite, 4.6.RD1, 2026-11-10)")
+
+
+def check_formula_in_var_tags(q, warnings):
+    """'N - n' or 'N - k' written as <var>N</var> &minus; <var>n</var> is an expression, not two
+    tagged letters: build it in the Expression Builder (Elite, 5.4.RD2, 2026-11-10)."""
+    pat = re.compile(r'<var>[A-Za-z]</var>\s*(?:&minus;|&#x2212;|&#8722;|\u2212|-|\+|&plus;|&times;|&plusmn;)\s*<var>[A-Za-z]</var>')
+    for label, txt in _strings_with_labels(q):
+        t = re.sub(r'<code\b.*?</code>', ' ', txt or "", flags=re.S)
+        m = pat.search(t)
+        if m:
+            warnings.append(f"{label}: '{_strip_tags(m.group(0))}' is an expression written as tagged letters "
+                            f"-- build it in the Expression Builder (Elite, 5.4.RD2, 2026-11-10)")
+
+
+def check_random_variable_stated(q, warnings):
+    """Before a binomial formula is used, the Solution names the random variable and says it
+    is binomial: "Let X be the number of sales closed in 10 calls. X is a binomial random
+    variable ..." (Elite, 5.2.CQ6 2026-11-10, 5.2.TB25 2026-11-11)."""
+    E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
+    stem = " ".join(str(q.get(k) or "") for k in ("questionHeader", "questionStatement"))
+    binom = re.compile(r'\\mu\s*=\s*np|C_\{x\}\s*p\^\{x\}|np\\left\(1-p\\right\)|\{\}_\{n\}C_\{x\}')
+    said = re.compile(r'<var>X</var>\s+(?:is|follows)\s+(?:a\s+)?binomial')
+    stated = bool(said.search(stem.replace("&nbsp;", " ")))
+    for label, st in _iter_steps(q):
+        sol = st.get("solution") or ""
+        # "The mean of a binomial random variable is ..." names the rule, not X: it must say
+        # that X IS one (5.2.CQ6 and TB25 both had only the rule sentence). Once an earlier
+        # part has said it, a later part may build on it (Elite asked for it in Step 1 only).
+        here = bool(said.search(sol.replace("&nbsp;", " ")))
+        if not any(binom.search(E.get(int(i), "")) for i in re.findall(r"@Expression\[(\d+)\]", sol)):
+            stated = stated or here
+            continue
+        if not (stated or here):
+            warnings.append(f"{label}.solution: a binomial formula is used but the Solution never says X is a "
+                            f"binomial random variable -- define X and state it before the formula "
+                            f"(Elite, 5.2.CQ6/TB25, 2026-11-10/11)")
+        stated = stated or here
+
+
+def check_bare_P(q, warnings):
+    """A probability line starts P(E) =, matching the classical formula, never a bare
+    'P =' (Elite, 4.6.TB6 2026-11-10, 4.6.TB13 2026-11-11)."""
+    vals = [(e.get("index"), e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)]
+    if not any(re.search(r'P\\left\s*\(\s*E', v) for _, v in vals):
+        return
+    for i, v in vals:
+        if re.match(r'\s*(?:\\eqalign\{)?\s*P\s*&?=', v):
+            warnings.append(f"expressions[{i}]: the line starts with a bare 'P =' -- write P(E) =, as in the "
+                            f"formula (Elite, 4.6.TB13, 2026-11-11)")
+
+
+def check_count_without_substitution(q, warnings):
+    """A combination is worked, not just stated: 'n(S) = 37C6 = 2,324,784' with no substitution
+    was flagged (Elite, 4.6.TB13, 2026-11-11). Show the formula, the substitution and the
+    cancelled factorials, as Part 1 does. A count carried over from an earlier part ("Part 1
+    also found ...") is a restatement and is exempt (4.6.TB6, 2026-11-10)."""
+    E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
+    pat = re.compile(r'C_\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}\s*=\s*(?:\\variable\[\w+\]\[\w+\]|[\d,{}.]+)\s*\}?\s*$')
+    seen = set()
+    for label, st in _iter_steps(q):
+        s = st.get("solution") or ""
+        for m in re.finditer(r"@Expression\[(\d+)\]", s):
+            i = int(m.group(1))
+            v = E.get(i, "")
+            if i in seen or not (v.count("C_{") == 1 and "\\dfrac" not in v and "!" not in v and pat.search(v)):
+                continue
+            if re.search(r'Part \d', _strip_tags(s[max(0, m.start() - 220):m.start()])):
+                continue
+            seen.add(i)
+            warnings.append(f"expressions[{i}]: a combination goes straight to its value -- show "
+                            f"the formula and the substitution (Elite, 4.6.TB13, 2026-11-11)")
+
+
+def check_long_expanded_sum(q, warnings):
+    """The mean or variance of a distribution with many values is shown in a calculation
+    table (x, P(X = x), x P(X = x), x^2 P(X = x), Total row), not as a long expanded sum
+    (Elite, 5.1.RD2, 2026-11-11: "long to scroll through"). Only expressions in use count."""
+    used = set(int(i) for i in re.findall(r"@Expression\[(\d+)\]", json.dumps(q.get("steps") or [])))
+    for e in q.get("expressions") or []:
+        v = (e.get("value") or "") if isinstance(e, dict) else ""
+        if e.get("index") not in used:
+            continue
+        if "\\sum" in v and len(re.findall(r'\\right\)\s*(?:\^\{?2\}?)?\s*\\left\(', v)) >= 4:
+            warnings.append(f"expressions[{e.get('index')}]: a sum written out term by term -- show it in a "
+                            f"calculation table with a Total row instead (Elite, 5.1.RD2, 2026-11-11)")
+
+
+def check_hint_gives_solution_formula(q, warnings):
+    """The hint gives the textbook formula the Solution uses, centred, so the two follow one
+    method: 5.1.RD2's hint had no formula for the mean, variance or SD (2026-11-10), 4.6.RD1's
+    Step 3 hint did not name classical probability (2026-11-10), 4.6.TB13's never pointed to
+    the n! rule the Solution used (2026-11-11)."""
+    E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
+
+    def is_formula(v):        # a general formula: letters and an '=', no per-version values
+        return "=" in v and "\\variable" not in v and not re.search(r'\d{2,}|\d\.\d', v) and \
+            re.search(r'\\dfrac|\\sum|\\sqrt|C_\{|!|np|\\mu', v)
+    for label, st in _iter_steps(q):
+        h, s = st.get("hint") or "", st.get("solution") or ""
+        if not h.strip():
+            continue
+        sol_f = {int(i) for i in re.findall(r"@Expression\[(\d+)\]", _CENTERED_TEXT(s)) if is_formula(E.get(int(i), ""))}
+        hint_f = {int(i) for i in re.findall(r"@Expression\[(\d+)\]", h) if is_formula(E.get(int(i), ""))}
+        if sol_f and not hint_f:
+            warnings.append(f"{label}.hint: the Solution uses a formula (e.g. @Expression[{min(sol_f)}]) that the "
+                            f"hint never gives -- put the textbook formula in the hint, centred, with what each "
+                            f"letter stands for (Elite, 5.1.RD2/4.6.RD1, 2026-11-10)")
+
+
+def _CENTERED_TEXT(t):
+    return " ".join(_CENTERED.findall(t or ""))
 
 
 def check_bare_menu_arrow(q, warnings):
@@ -6531,6 +6661,13 @@ def run_checks(data):
     check_doubled_spacing(data, warnings)
     check_unit_word_after_value(data, warnings)
     check_split_calculator_name(data, warnings)
+    check_ncr_spoken_one_way(data, warnings)
+    check_formula_in_var_tags(data, warnings)
+    check_random_variable_stated(data, warnings)
+    check_bare_P(data, warnings)
+    check_count_without_substitution(data, warnings)
+    check_long_expanded_sum(data, warnings)
+    check_hint_gives_solution_formula(data, warnings)
     check_bare_menu_arrow(data, warnings)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)

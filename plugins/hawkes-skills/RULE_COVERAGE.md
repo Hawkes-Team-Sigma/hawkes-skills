@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 161 |
+| tracked rules | 168 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 76 |
+| enforced as a WARNING only (never blocks) | 83 |
 | ADVISORY only — a NOTE, deliberately not enforced | 9 |
-| not in any authoring doc | 23 |
-| not on the reviewer checklist | 84 |
-| validator checks total | 98 ERROR / 175 WARN |
-| reviewer checklist items | 125 |
+| not in any authoring doc | 30 |
+| not on the reviewer checklist | 91 |
+| validator checks total | 98 ERROR / 182 WARN |
+| reviewer checklist items | 126 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -173,6 +173,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-opener-connector** — Every tutor opener ends ', for the following information.' (TUTOR_HEADER_STANDARD rule 1; Elite, Chapter 6, 2026-11-09)  (1 warn checks)
 - **solution-technology-once** — The Solution says 'technology' once outside the technology card (Elite, 6.4.CQ2, 2026-11-09)  (1 warn checks)
 - **no-doubled-spacing** — No doubled spacing: one <br />&nbsp; before a figure div, no <br /><br /> before a card's <style>, nothing extra after the tutor divider (Elite, 6.2.RD1, 6.4.CQ3, 2026-11-09)  (3 warn checks)
+- **hint-gives-solution-formula** — The hint gives the formula the Solution uses, centred, with what each letter stands for (Elite, 5.1.RD2, 4.6.RD1, 2026-11-10)  (1 warn checks)
+- **binomial-x-stated** — X is defined and named a binomial random variable before a binomial formula is used (Elite, 5.2.CQ6, 5.2.TB25, 2026-11-10/11)  (1 warn checks)
+- **probability-line-PE** — A probability line starts P(E) =, matching the formula, never a bare 'P =' (Elite, 4.6.TB6/TB13)  (1 warn checks)
+- **combination-worked** — A combination is worked from the formula through the substitution, not stated with its value; a count carried over from an earlier part is exempt (Elite, 4.6.TB13, 2026-11-11)  (1 warn checks)
+- **distribution-calc-table** — The mean and variance of a distribution with many values are shown in a calculation table (x, P, xP, x^2P, Total row), not as long expanded sums (Elite, 5.1.RD2, 2026-11-11)  (1 warn checks)
+- **expression-not-var-letters** — An expression such as N - n is built in the Builder, never written as tagged letters (Elite, 5.4.RD2, 2026-11-10)  (1 warn checks)
+- **ncr-spoken-one-way** — Combination notation is spoken one way in an item, 'n choose r', the TI-84 command included (Elite, 4.6.RD1/RD2, 2026-11-10)  (1 warn checks)
 - **units-always-math** — Every unit goes in math, full words too: the value's expression ends \unitapplication\unit (Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)  (1 warn checks)
 - **calculator-name-minorm** — A calculator command is one \minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)  (1 warn checks)
 
@@ -211,8 +218,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `abbrev-unit-built` | WARN | 0/3 | 14c, 19t | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
 | `ask-repeated` | WARN | 0/2 | — | 2 |
+| `binomial-x-stated` | WARN | 0/1 | — | 0 |
 | `calculation-before-result` | WARN | 0/1 | — | 0 |
 | `calculator-name-minorm` | WARN | 0/1 | — | 0 |
+| `combination-worked` | WARN | 0/1 | — | 0 |
 | `comparison-own-line` | WARN | 0/1 | — | 0 |
 | `complement-notation` | WARN | 0/1 | — | 1 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
@@ -221,10 +230,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `degree-unit` | WARN | 0/1 | — | 1 |
 | `dfrac-display-size` | WARN | 0/1 | — | 0 |
 | `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
+| `distribution-calc-table` | WARN | 0/1 | — | 0 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 2 |
 | `dotted-names` | WARN | 0/4 | 12c, 19h | 7 |
 | `ee-formula-centered` | WARN | 0/2 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
+| `expression-not-var-letters` | WARN | 0/1 | — | 0 |
 | `figure-desc-from-data` | WARN | 0/1 | — | 0 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
 | `fr-closer-names-quantity` | WARN | 0/1 | — | 1 |
@@ -233,11 +244,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `gee-one-structure` | WARN | 0/1 | — | 2 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
+| `hint-gives-solution-formula` | WARN | 0/1 | — | 0 |
 | `hint-technology-once` | WARN | 0/1 | — | 0 |
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
+| `ncr-spoken-one-way` | WARN | 0/1 | — | 0 |
 | `no-doubled-spacing` | WARN | 0/3 | — | 0 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
 | `one-calculation-one-expression` | WARN | 0/3 | 19s | 1 |
@@ -247,6 +260,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `parallel-calc-table` | WARN | 0/1 | 19m | 1 |
 | `part-capitalized` | WARN | 0/2 | 10a | 1 |
 | `prefix-equals` | WARN | 0/1 | — | 1 |
+| `probability-line-PE` | WARN | 0/1 | — | 0 |
 | `product-dot-not-times` | WARN | 0/1 | — | 1 |
 | `question-trailing-spacing` | WARN | 0/1 | 19 | 1 |
 | `r-header-spoken` | WARN | 0/1 | — | 2 |
@@ -300,9 +314,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 10/11 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 10/12 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 8/19 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 8/20 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
 | `formula-not-html-twin` | ERROR | 1/0 | 19r | 1 |
@@ -340,4 +354,4 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
 | `var-not-expression` | ERROR | 3/0 | 19o | 2 |
-| `var-tag` | ERROR | 6/7 | 19o, 19t | 9 |
+| `var-tag` | ERROR | 6/7 | 19o, 19t, 19u | 9 |

@@ -1048,7 +1048,7 @@
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
   "error_checks": 10,
-  "warn_checks": 11,
+  "warn_checks": 12,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1524,7 +1524,7 @@
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
   "error_checks": 8,
-  "warn_checks": 19,
+  "warn_checks": 20,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
@@ -1552,7 +1552,8 @@
   "note_checks": 0,
   "reviewer_items": [
    "19o",
-   "19t"
+   "19t",
+   "19u"
   ],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -2213,6 +2214,76 @@
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 3,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "hint-gives-solution-formula",
+  "statement": "The hint gives the formula the Solution uses, centred, with what each letter stands for (Elite, 5.1.RD2, 4.6.RD1, 2026-11-10)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "binomial-x-stated",
+  "statement": "X is defined and named a binomial random variable before a binomial formula is used (Elite, 5.2.CQ6, 5.2.TB25, 2026-11-10/11)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "probability-line-PE",
+  "statement": "A probability line starts P(E) =, matching the formula, never a bare 'P =' (Elite, 4.6.TB6/TB13)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "combination-worked",
+  "statement": "A combination is worked from the formula through the substitution, not stated with its value; a count carried over from an earlier part is exempt (Elite, 4.6.TB13, 2026-11-11)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "distribution-calc-table",
+  "statement": "The mean and variance of a distribution with many values are shown in a calculation table (x, P, xP, x^2P, Total row), not as long expanded sums (Elite, 5.1.RD2, 2026-11-11)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "expression-not-var-letters",
+  "statement": "An expression such as N - n is built in the Builder, never written as tagged letters (Elite, 5.4.RD2, 2026-11-10)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "ncr-spoken-one-way",
+  "statement": "Combination notation is spoken one way in an item, 'n choose r', the TI-84 command included (Elite, 4.6.RD1/RD2, 2026-11-10)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": []

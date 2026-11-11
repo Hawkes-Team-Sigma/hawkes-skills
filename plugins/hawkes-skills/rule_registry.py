@@ -896,6 +896,34 @@ TOPICS = [
      "No doubled spacing: one <br />&nbsp; before a figure div, no <br /><br /> before a card's "
      "<style>, nothing extra after the tutor divider (Elite, 6.2.RD1, 6.4.CQ3, 2026-11-09)",
      ["before a <div> -- use one", "before a technology card's <style>", "extra <br /> after the tutor divider"]),
+    # Elite's notes of 2026-11-10 and 2026-11-11 (Chapters 4-5).
+    ("hint-gives-solution-formula",
+     "The hint gives the formula the Solution uses, centred, with what each letter stands for "
+     "(Elite, 5.1.RD2, 4.6.RD1, 2026-11-10)",
+     ["that the hint never gives"]),
+    ("binomial-x-stated",
+     "X is defined and named a binomial random variable before a binomial formula is used "
+     "(Elite, 5.2.CQ6, 5.2.TB25, 2026-11-10/11)",
+     ["never says X is a binomial random variable"]),
+    ("probability-line-PE",
+     "A probability line starts P(E) =, matching the formula, never a bare 'P =' (Elite, 4.6.TB6/TB13)",
+     ["bare 'P ='"]),
+    ("combination-worked",
+     "A combination is worked from the formula through the substitution, not stated with its value; "
+     "a count carried over from an earlier part is exempt (Elite, 4.6.TB13, 2026-11-11)",
+     ["a combination goes straight to its value"]),
+    ("distribution-calc-table",
+     "The mean and variance of a distribution with many values are shown in a calculation table "
+     "(x, P, xP, x^2P, Total row), not as long expanded sums (Elite, 5.1.RD2, 2026-11-11)",
+     ["a sum written out term by term"]),
+    ("expression-not-var-letters",
+     "An expression such as N - n is built in the Builder, never written as tagged letters "
+     "(Elite, 5.4.RD2, 2026-11-10)",
+     ["is an expression written as tagged letters"]),
+    ("ncr-spoken-one-way",
+     "Combination notation is spoken one way in an item, 'n choose r', the TI-84 command included "
+     "(Elite, 4.6.RD1/RD2, 2026-11-10)",
+     ["spoken two ways"]),
     # Hala's two rulings, 2026-11-09 (Elite's form wins in both).
     ("units-always-math",
      "Every unit goes in math, full words too: the value's expression ends \\unitapplication\\unit "

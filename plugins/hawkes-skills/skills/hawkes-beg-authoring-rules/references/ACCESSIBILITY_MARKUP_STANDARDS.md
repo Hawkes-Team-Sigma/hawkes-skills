@@ -54,7 +54,7 @@ the first time a lesson uses it.
 |---|---|---|
 | letters or numbers (`{}_{n}C_{r}`, `{}_{70}C_{5}`) | `<mrow aria-label="70 choose 5">` around the two `<msub>` | "70 choose 5" |
 | a `@Variable` value (`{}_{\variable[var][A]}C_{\variable[var][B]}`) | `<mmultiscripts><mi aria-label="choose">C</mi>POST<none/><mprescripts/>PRE<none/></mmultiscripts>`; a permutation keeps a plain `<mi>P</mi>` | "8 choose 3" / "8 P 3" |
-| the TI-84 **command** typed between two numbers (`8 nCr 3`, 5.4.CQ7) | `<mrow aria-label="n C r">` around it | "8 n C r 3" |
+| the TI-84 **command** typed between two numbers (`8 nCr 3`, 5.4.CQ7) | `<mrow aria-label="choose">` around it — **one structure per item, "choose"** (Elite, 4.6.RD1/RD2, 2026-11-10; was "n C r") | "8 choose 3" |
 
 **Open, 2026-11-09 (Elite, 5.4.CQ7):** NVDA on the live page read 5.4.CQ7's
 whole Solution formula as blank ("clickable, math"). That expression used the

@@ -1526,6 +1526,15 @@ Group D — Delivery
      *(auto, WARN, Hala's rulings 2026-11-09)*: every unit is in math, full words too
      (`\unitapplication\unit{ms}`); a calculator command is one `\minorm{}` name
      (`\minorm{normalcdf}`), while R names stay split.
+- 19u **Elite's notes of 2026-11-10/11** (`hawkes-beg-authoring-rules` §7e). *(auto, WARN)*:
+     the hint gives the formula the Solution uses; X is defined and named binomial before
+     a binomial formula; a probability line starts P(E) =; a combination is worked, not
+     stated; a distribution with many values uses a calculation table with a Total row;
+     an expression is never tagged letters (`<var>N</var> &minus; <var>n</var>`); nCr is
+     spoken "n choose r" throughout, the TI-84 command included; no value stated before
+     the display that makes it. *(review)*: every tutor part gives the same formulas; name
+     the values in notation before substituting; a later part computes with the earlier
+     part's value.
 
 
 ## Chapter-specific statistics rules (apply by folder name)

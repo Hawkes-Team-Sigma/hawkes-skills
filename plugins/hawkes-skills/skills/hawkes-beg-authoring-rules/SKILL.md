@@ -2486,6 +2486,40 @@ could not know them. Each one is the author's own ruling, dated.
    Elite wrote in 6.2.CQ9 and 6.4.RD4. This replaces the split `<mi>normal</mi><mi>cdf</mi>`
    for calculator names; **R names still split** after the first letter (`p norm`, `d binom`,
    §7c). `validate_format_b.py` WARNs on a split calculator name.
+7e. **Elite's notes of 2026-11-10 and 2026-11-11 (Chapters 4-5).** Now `validate_format_b.py`
+   WARNs unless marked *review*; each check fires on the version Elite flagged:
+   - **The hint gives the formula the Solution uses**, centred, with what each letter
+     stands for, then the direction (5.1.RD2: no formula for the mean, variance or SD;
+     4.6.RD1 Step 3: name classical probability, P(E) = n(E)/n(S), and say what n(E) and
+     n(S) are here). The check catches a hint with no formula; a hint that gives some
+     formulas but not the one the Solution relies on (4.6.TB13's n! for arranging) is
+     *review*;
+   - **A rule appears the same way in every tutor part**: the hint, the Solution and the
+     general error explanation give the same formulas (4.6.TB13) — *review*;
+   - **X is defined and named binomial before a binomial formula**: "Let X be the number of
+     sales closed in 10 calls. X is a binomial random variable ..." ("The mean of a binomial
+     random variable is" names the rule, not X). Once a part says it, later parts may build
+     on it (5.2.CQ6, TB25);
+   - **A probability line starts P(E) =**, as the formula does, never a bare "P ="
+     (4.6.TB6, TB13);
+   - **A combination is worked, not just stated**: formula, substitution, cancelled
+     factorials, result — n(S) = ₃₇C₆ = 2,324,784 alone was flagged (4.6.TB13). A count
+     carried over from an earlier part ("Part 1 also found ...") is a restatement;
+   - **A distribution's mean and variance with many values go in a calculation table**:
+     columns x, P(X = x), x · P(X = x), x² · P(X = x), a Total row, then μ, σ² and σ from
+     the totals in one display — not long expanded sums (5.1.RD2);
+   - **A sentence never states a value before the display that produces it**: "The company
+     collects the premium for a full year, $216." then 12($18) = $216 was flagged (5.1.RD3);
+     the §7c check now catches any sentence ending in the value, not only "is ...";
+   - **An expression is never written as tagged letters**: `<var>N</var> &minus;
+     <var>n</var>` is the expression N − n, built in the Builder (5.4.RD2);
+   - **nCr is spoken one way in the whole item, "n choose r"**, the TI-84 command included
+     (4.6.RD1, RD2). This replaces the §0b table's "n C r" for the command;
+   - **Name the values in notation before the substitution** (n and r; n(S) and n(E) from
+     Part 1), and **a later part computes with the value it restates** — use the Part 1
+     mean in place of np rather than recomputing it (4.6.RD2, 4.6.TB6, 5.2.CQ6) — *review*;
+   - **A general error explanation has one structure** (definition and centred formula, or a
+     list, never both) — already checked since 2026-11-10 (5888d95).
 8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).
