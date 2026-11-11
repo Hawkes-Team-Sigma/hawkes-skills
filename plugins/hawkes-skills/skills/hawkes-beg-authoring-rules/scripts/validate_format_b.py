@@ -2973,6 +2973,144 @@ def _CENTERED_TEXT(t):
     return " ".join(_CENTERED.findall(t or ""))
 
 
+# ---- Approved team content rules (2026-11-10), mechanical parts as checks (Chapter 7 audit, 2026-11-11) ----
+def _rows_of(q):
+    out = {}
+    for v in q.get("variables") or []:
+        if isinstance(v, dict) and v.get("set"):
+            out[v.get("name")] = [r for r in v["set"] if isinstance(r, list)]
+    return out
+
+
+def _render_versions(text, q, limit=60):
+    """The text as each version shows it: @Variable refs filled from each row, tags and
+    expressions reduced to a short placeholder. One string if the item has no variables."""
+    rows = _rows_of(q)
+    refs = re.findall(r"@Variable\.(\w+)\[([A-Z]+)\]", text)
+    names = {n for n, _ in refs if n in rows}
+    if not names:
+        return [text]
+    n_rows = min(len(rows[n]) for n in names)
+    out = []
+    for i in range(min(n_rows, limit)):
+        def fill(m):
+            r = rows.get(m.group(1))
+            ci = 0
+            for ch in m.group(2):
+                ci = ci * 26 + ord(ch) - 64
+            ci -= 1
+            return str(r[i][ci]) if r and i < len(r) and ci < len(r[i]) else ""
+        out.append(re.sub(r"@Variable\.(\w+)\[([A-Z]+)\]", fill, text))
+    return out
+
+
+def _vis_len(t):
+    t = re.sub(r"@Expression\[\d+\]", "xxx", t or "")
+    t = re.sub(r"<math\b.*?</math>", "xxx", t, flags=re.S)
+    return len(_html.unescape(re.sub(r"<[^>]+>", "", t)).strip())
+
+
+def check_correct_option_longest(q, warnings):
+    """D1: all choices about the same length; the correct answer is never the longest or most
+    detailed. Flagged when the correct option is the longest by 30% and 15 characters over the
+    next one in at least half the versions (Chapter 7 audit, 2026-11-11: 7.1.CQ1/CQ2/TB24,
+    7.2.CQ1/RD2/TB31/TB32, 7.3.CQ1)."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "multipleChoice":
+            continue
+        ans = [a for a in st.get("answers") or [] if isinstance(a, dict) and isinstance(a.get("text"), str)]
+        good = [a for a in ans if a.get("isCorrect")]
+        bad = [a for a in ans if not a.get("isCorrect")]
+        if len(good) != 1 or len(bad) < 2:
+            continue
+        g_versions = _render_versions(good[0]["text"], q)
+        b_versions = [_render_versions(a["text"], q) for a in bad]
+        n = min([len(g_versions)] + [len(b) for b in b_versions])
+        hits = 0
+        for i in range(n):
+            gl = _vis_len(g_versions[i])
+            bl = max(_vis_len(b[i]) for b in b_versions)
+            if gl >= 1.3 * bl and gl - bl >= 15:
+                hits += 1
+        if n and hits * 2 >= n:
+            warnings.append(f"steps[{si}]: the correct option is clearly the longest in {hits} of {n} version(s) -- "
+                            f"balance the choices (approved rule D1)")
+
+
+_C10_OK = re.compile(r"^\s*(?:<[^>]+>\s*)*(?:Remember|Recall|Keep in mind|Note that|You(?:&rsquo;|'|’)re on the right track)", re.I)
+
+
+def check_wrong_choice_opener(q, warnings):
+    """C10: a wrong-choice explanation starts with "Remember that ..." (or a close form) and
+    ends with "You may want to check your work and try again." Flags the openers the Chapter 7
+    audit found: "The answer you submitted is incorrect.", "It appears you ..." (7.1.CQ1-CQ3)."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "multipleChoice":
+            continue
+        for ai, a in enumerate(st.get("answers") or []):
+            if not isinstance(a, dict) or a.get("isCorrect"):
+                continue
+            ee = (a.get("explainError") or "").strip()
+            if not ee:
+                continue
+            ee = _render_versions(ee, q, limit=1)[0].strip()      # feedback held in a variable cell
+            if not _C10_OK.match(ee):
+                start = _strip_tags(ee)[:40]
+                warnings.append(f"steps[{si}].answers[{ai}].EE: a wrong-choice explanation opens {start!r} -- start "
+                                f"with 'Remember that ...' (approved rule C10)")
+
+
+def check_closing_line_both_answers(q, warnings):
+    """B8: with two accepted answers (table and technology), the Therefore line gives both and
+    says which is more accurate (technology) (Chapter 7 audit: 6 questions in 7.3, 7.2.CQ3)."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
+            continue
+        # "accepted" means full credit: a second accepted value is stored isCorrect false, credit 100
+        ok = [a for a in st.get("answers") or []
+              if isinstance(a, dict) and (a.get("isCorrect") or a.get("credit") == 100)]
+        vals = {str(a.get("value")) for a in ok if not a.get("textBoxes")}
+        if len(vals) < 2 or st.get("frPattern") == "multipleTextBoxes":
+            continue
+        sol = st.get("solution") or ""
+        i = sol.rfind("Therefore")
+        # the Therefore sentence itself; the "Note: The table and technology ..." after it does not count
+        tail = _strip_tags(re.split(r"Note:", sol[i:])[0]) if i >= 0 else ""
+        if i >= 0 and "technology" not in tail.lower():
+            warnings.append(f"steps[{si}].solution: two answers are accepted but the Therefore line gives one -- give "
+                            f"both and say which is more accurate (technology) (approved rule B8)")
+
+
+def check_constant_column(q, warnings):
+    """D7: the iteration table holds only what changes. A column with the same value in every
+    version belongs in the question (Chapter 7 audit: 7.2.CQ1/CQ2/CQ3/CQ5). Figures, whole
+    tables and empty columns are exempt; so are one-version (real-data) items."""
+    used = json.dumps(q.get("steps") or []) + json.dumps(q.get("expressions") or []) + \
+        str(q.get("questionHeader") or "") + str(q.get("questionStatement") or "")
+    for v in q.get("variables") or []:
+        if not isinstance(v, dict):
+            continue
+        rows = [r for r in (v.get("set") or []) if isinstance(r, list)]
+        if len(rows) < 4:
+            continue
+        for i in range(max(len(r) for r in rows)):
+            vals = {str(r[i]).strip() for r in rows if i < len(r)}
+            if len(vals) != 1:
+                continue
+            only = vals.pop()
+            if not only or _FIGURE_CELL.match(only) or _TABLE_CELL.match(only):
+                continue
+            ci = i + 1
+            name = ""
+            while ci:
+                ci, rem = divmod(ci - 1, 26)
+                name = chr(65 + rem) + name
+            if ("[%s][%s]" % (v.get("name"), name) not in used) and ("%s[%s]" % (v.get("name"), name) not in used):
+                continue
+            warnings.append(f"variables {v.get('name')}[{name}]: the same value ({only[:30]!r}) in every version -- "
+                            f"put it in the question; the table holds only what changes (approved rule D7)")
+
+
 def check_bare_menu_arrow(q, warnings):
     """A menu arrow '>' in technology steps is silent to the screen reader;
     pair it with a spoken 'then' (aria-hidden arrow + sr-only 'then')
@@ -5984,7 +6122,7 @@ def check_list_lead_spacer(q, warnings):
                 f"(§5b; Elite restated it on lesson 3.2, 2026-09-18)")
 
 
-def check_mc_closer_shape(q, notes):
+def check_mc_closer_shape(q, warnings):
     """WHETHER to write a closer is editorial; its SHAPE is not.
 
     solution-closer stays advisory — Elite cut the closer from 6.2.CQ2 and the
@@ -6006,11 +6144,11 @@ def check_mc_closer_shape(q, notes):
         colon = bool(re.search(r"correct\s+answer\s+is:", m.group(0)))
         if quoted and colon:
             continue
-        NOTES.append(
+        warnings.append(
             f"steps[{si}].solution: the closing statement quotes the option — "
             f"Therefore, the correct answer is: &ldquo;<option, verbatim>&rdquo; "
             f"(colon after 'is', settled 2026-10-14; quotes, Elite lesson 3.2, "
-            f"2026-09-18). Advisory, not enforced: whether "
+            f"2026-09-18; approved rule C4, 2026-11-10). Whether "
             f"to carry a closer at all remains the author's call "
             f"(solution-closer)")
 
@@ -6676,6 +6814,10 @@ def run_checks(data):
     check_count_without_substitution(data, warnings)
     check_long_expanded_sum(data, warnings)
     check_hint_gives_solution_formula(data, warnings)
+    check_correct_option_longest(data, warnings)
+    check_wrong_choice_opener(data, warnings)
+    check_closing_line_both_answers(data, warnings)
+    check_constant_column(data, warnings)
     check_bare_menu_arrow(data, warnings)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)
@@ -6688,7 +6830,7 @@ def run_checks(data):
     check_question_trailing_spacing(data, warnings)
     check_tutor_header_connector(data, warnings)
     check_list_lead_spacer(data, warnings)
-    check_mc_closer_shape(data, NOTES)
+    check_mc_closer_shape(data, warnings)
     check_mc_gee_short_fallback(data, warnings)
     check_abbrev_minorm(data, warnings)
     check_subscript_label_size(data, warnings)

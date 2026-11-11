@@ -1535,6 +1535,15 @@ Group D — Delivery
      the display that makes it. *(review)*: every tutor part gives the same formulas; name
      the values in notation before substituting; a later part computes with the earlier
      part's value.
+- 19v **Approved team content rules, checked before any chapter goes to Elite** (Chapter 7
+     audit, 2026-11-11: 31 of 32 questions broke one). *(auto, WARN)*: C4 the MC closing line
+     has the colon and the quoted option; D1 the correct option is not clearly the longest;
+     C10 wrong-choice feedback opens "Remember that ..."; B8 two accepted answers are both in
+     the Therefore line; D7 no column with the same value in every version. *(review, per
+     `TEAM_CONTENT_RULES_APPROVED_2026-11-10.md`)*: A7-A10 sources, topics, names and roles;
+     the section's conditions in every version (and "less than 5% of the population");
+     C3 no walk through the wrong options; C5 "From Part 1"; C6 comparisons as inequalities;
+     C8 the GEE structure; D3 no answer that needs a fact the stem does not give.
 
 
 ## Chapter-specific statistics rules (apply by folder name)

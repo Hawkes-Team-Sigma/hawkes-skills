@@ -2520,6 +2520,18 @@ could not know them. Each one is the author's own ruling, dated.
      mean in place of np rather than recomputing it (4.6.RD2, 4.6.TB6, 5.2.CQ6) — *review*;
    - **A general error explanation has one structure** (definition and centred formula, or a
      list, never both) — already checked since 2026-11-10 (5888d95).
+7f. **Before a chapter goes to Elite, check it against the approved team content rules**
+   (`references/TEAM_CONTENT_RULES_APPROVED_2026-11-10.md`), not only the validator. The
+   Chapter 7 pre-review audit (2026-11-11) found 31 of 32 questions breaking an approved rule
+   while the validator showed 0 errors, mostly from shared templates. `validate_format_b.py`
+   now WARNs on the mechanical ones: **C4** the multiple-choice closing line has the colon
+   and the quoted option; **D1** the correct option is not clearly the longest; **C10**
+   wrong-choice feedback opens "Remember that ..." (not "The answer you submitted is
+   incorrect."); **B8** two accepted answers are both in the Therefore line (a second accepted
+   value is stored `isCorrect: false, credit: 100`); **D7** no column holds the same value in
+   every version. The rest needs a read of every version row, one lesson at a time: A7-A10
+   (sources, topics, names, roles), the section's conditions and "less than 5% of the
+   population", C3, C5, C6, C8, D3.
 8. **Tables are read caption first**, then the column and row headings, then the
    highlighted value. When the caption and the summary say the same thing, keep
    the caption and remove the summary (2026-10-14).

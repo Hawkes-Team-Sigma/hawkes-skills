@@ -924,6 +924,22 @@ TOPICS = [
      "Combination notation is spoken one way in an item, 'n choose r', the TI-84 command included "
      "(Elite, 4.6.RD1/RD2, 2026-11-10)",
      ["spoken two ways"]),
+    # Approved team content rules (2026-11-10), mechanical parts. The Chapter 7 pre-review audit
+    # (2026-11-11) found 31 of 32 questions breaking a rule no check read.
+    ("correct-option-not-longest",
+     "D1: the correct option is never clearly the longest (30% and 15 characters over the next, in "
+     "half the versions or more)",
+     ["the correct option is clearly the longest"]),
+    ("wrong-choice-opener",
+     "C10: a wrong-choice explanation starts 'Remember that ...' (or a close form), not 'The answer "
+     "you submitted is incorrect.'",
+     ["a wrong-choice explanation opens"]),
+    ("closing-line-both-answers",
+     "B8: with two accepted answers the Therefore line gives both and says which is more accurate",
+     ["two answers are accepted but the Therefore line gives one"]),
+    ("constant-iteration-column",
+     "D7: a column with the same value in every version belongs in the question",
+     ["put it in the question; the table holds only what changes"]),
     # Hala's two rulings, 2026-11-09 (Elite's form wins in both).
     ("units-always-math",
      "Every unit goes in math, full words too: the value's expression ends \\unitapplication\\unit "

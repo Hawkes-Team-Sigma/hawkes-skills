@@ -323,10 +323,10 @@
  {
   "id": "mc-closer-quoted",
   "statement": "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the student can match it against the choice on screen: Therefore, the correct answer is &ldquo;<option>&rdquo; -- WITH the colon after 'is' (settled 2026-10-14, matching Elite's 3.2.CQ8 and 4.1 notes; this retires the no-colon rulings of 2026-09-16 and 2026-09-28). ADVISORY (NOTE) like its parent solution-closer -- that one is about WHETHER to carry a closer, this is about its shape once there is one",
-  "enforced": "NOTE",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
-  "note_checks": 1,
+  "warn_checks": 1,
+  "note_checks": 0,
   "reviewer_items": [
    "19c"
   ],
@@ -1172,10 +1172,10 @@
  {
   "id": "solution-closer",
   "statement": "ADVISORY (NOTE, never blocks). Whether a Solution ends with 'Therefore, the correct answer is …' is an editorial judgment call: Elite cut it from 6.2.CQ2 (2026-08-13), the 6.4.RD5 reviewer asked for it (2026-09-01). Both readings are defensible and no regex settles it — the author decides. Its FORM is settled (Elite, 2.1.RD2, 2026-09-28): multiple choice 'Therefore, the correct answer is: \"<option>\".' (colon, 2026-10-14); free response names the quantity, no 'correct answer', no quotes",
-  "enforced": "NOTE",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
-  "note_checks": 2,
+  "warn_checks": 1,
+  "note_checks": 1,
   "reviewer_items": [
    "19c"
   ],
@@ -2281,6 +2281,46 @@
  {
   "id": "ncr-spoken-one-way",
   "statement": "Combination notation is spoken one way in an item, 'n choose r', the TI-84 command included (Elite, 4.6.RD1/RD2, 2026-11-10)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "correct-option-not-longest",
+  "statement": "D1: the correct option is never clearly the longest (30% and 15 characters over the next, in half the versions or more)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "wrong-choice-opener",
+  "statement": "C10: a wrong-choice explanation starts 'Remember that ...' (or a close form), not 'The answer you submitted is incorrect.'",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "closing-line-both-answers",
+  "statement": "B8: with two accepted answers the Therefore line gives both and says which is more accurate",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "constant-iteration-column",
+  "statement": "D7: a column with the same value in every version belongs in the question",
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,

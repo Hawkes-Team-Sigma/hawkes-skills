@@ -4,14 +4,14 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 168 |
+| tracked rules | 172 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 83 |
-| ADVISORY only — a NOTE, deliberately not enforced | 9 |
-| not in any authoring doc | 30 |
-| not on the reviewer checklist | 91 |
-| validator checks total | 98 ERROR / 182 WARN |
-| reviewer checklist items | 126 |
+| enforced as a WARNING only (never blocks) | 89 |
+| ADVISORY only — a NOTE, deliberately not enforced | 7 |
+| not in any authoring doc | 34 |
+| not on the reviewer checklist | 95 |
+| validator checks total | 98 ERROR / 187 WARN |
+| reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
 
@@ -111,6 +111,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **question-trailing-spacing** — Nothing follows the question, so nothing needs spacing after it. A trailing break RUN, or a trailing &nbsp;, on questionStatement / questionHeader / questionTemplate is the defect; a single <br /> is the house form after the Copy Data div. DISTINCT from gee-header-nbsp, which is the one place the spacer belongs  (1 warn checks)
 - **tutor-header-comma** — The tutor header connector takes a comma: 'You were asked to <ask>, for the following information/data/graph.' It separates what the learner was asked to determine from the information given to answer it. The connector itself was already house ('for the following', never 'given the following'); the comma was in no document  (1 warn checks)
 - **list-lead-spacer** — <br />&nbsp; before a list, exactly as before a panel div. div-spacing has said this for <div> since 2026-08-11 and list-break-spacing covers only what FOLLOWS a list, so the lead-in was the uncovered half. SEP (with newlines) legitimately precedes a list that opens a body and is not this defect  (1 warn checks)
+- **mc-closer-quoted** — Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the student can match it against the choice on screen: Therefore, the correct answer is &ldquo;<option>&rdquo; -- WITH the colon after 'is' (settled 2026-10-14, matching Elite's 3.2.CQ8 and 4.1 notes; this retires the no-colon rulings of 2026-09-16 and 2026-09-28). ADVISORY (NOTE) like its parent solution-closer -- that one is about WHETHER to carry a closer, this is about its shape once there is one  (1 warn checks)
 - **rounding-instruction** — The answer-precision instruction is 'Round your answer to N decimal places.', never 'Express your answer as a decimal.' (Elite, 4.1.CQ7/RD1/RD2, 2026-10-05). The 2.1 'Round up' wording still applies where the Solution rounds up  (1 warn checks)
 - **outcome-sequence-spoken** — An outcome made of several results (HHH, HHT) is read letter by letter in screen-reader text, 'H H T', to match the figure -- never 'heads, heads, tails' (Elite, 4.1.CQ6, 2026-10-05)  (1 warn checks)
 - **prefix-equals** — A free-response answer box whose prefix names the quantity ends in an equal sign: 'P(E or F) =', not 'P(E or F)' (Elite, 4.2.CQ3/CQ4, 2026-10-06)  (1 warn checks)
@@ -136,6 +137,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (3 warn checks)
 - **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
 - **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
+- **solution-closer** — ADVISORY (NOTE, never blocks). Whether a Solution ends with 'Therefore, the correct answer is …' is an editorial judgment call: Elite cut it from 6.2.CQ2 (2026-08-13), the 6.4.RD5 reviewer asked for it (2026-09-01). Both readings are defensible and no regex settles it — the author decides. Its FORM is settled (Elite, 2.1.RD2, 2026-09-28): multiple choice 'Therefore, the correct answer is: "<option>".' (colon, 2026-10-14); free response names the quantity, no 'correct answer', no quotes  (1 warn checks)
 - **list-punctuation** — List items end ';', the last ends '.' (SME 2026-08-14)  (2 warn checks)
 - **ask-repeated** — §1a: the ask appears ONCE, in the opening paraphrase. Checked by comparing the STEM's own ask sentences against the text below the paraphrase — tutor_shape_check.py compared against questionHeader, which a single-step question does not have, so it could not see the repeat at all  (2 warn checks)
 - **list-break-spacing** — A list already carries its own bottom margin: '</ul><br /><br />' renders a SECOND blank line. One blank line between paragraphs, not two. NB the Header/Body divider ('<br />\n<br />\n', with newlines) legitimately follows a list and is not this defect  (1 warn checks)
@@ -180,6 +182,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **distribution-calc-table** — The mean and variance of a distribution with many values are shown in a calculation table (x, P, xP, x^2P, Total row), not as long expanded sums (Elite, 5.1.RD2, 2026-11-11)  (1 warn checks)
 - **expression-not-var-letters** — An expression such as N - n is built in the Builder, never written as tagged letters (Elite, 5.4.RD2, 2026-11-10)  (1 warn checks)
 - **ncr-spoken-one-way** — Combination notation is spoken one way in an item, 'n choose r', the TI-84 command included (Elite, 4.6.RD1/RD2, 2026-11-10)  (1 warn checks)
+- **correct-option-not-longest** — D1: the correct option is never clearly the longest (30% and 15 characters over the next, in half the versions or more)  (1 warn checks)
+- **wrong-choice-opener** — C10: a wrong-choice explanation starts 'Remember that ...' (or a close form), not 'The answer you submitted is incorrect.'  (1 warn checks)
+- **closing-line-both-answers** — B8: with two accepted answers the Therefore line gives both and says which is more accurate  (1 warn checks)
+- **constant-iteration-column** — D7: a column with the same value in every version belongs in the question  (1 warn checks)
 - **units-always-math** — Every unit goes in math, full words too: the value's expression ends \unitapplication\unit (Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)  (1 warn checks)
 - **calculator-name-minorm** — A calculator command is one \minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)  (1 warn checks)
 
@@ -221,9 +227,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `binomial-x-stated` | WARN | 0/1 | — | 0 |
 | `calculation-before-result` | WARN | 0/1 | — | 0 |
 | `calculator-name-minorm` | WARN | 0/1 | — | 0 |
+| `closing-line-both-answers` | WARN | 0/1 | — | 0 |
 | `combination-worked` | WARN | 0/1 | — | 0 |
 | `comparison-own-line` | WARN | 0/1 | — | 0 |
 | `complement-notation` | WARN | 0/1 | — | 1 |
+| `constant-iteration-column` | WARN | 0/1 | — | 0 |
+| `correct-option-not-longest` | WARN | 0/1 | — | 0 |
 | `currency-in-expression` | WARN | 0/1 | — | 3 |
 | `cv-mean-near-zero` | WARN | 0/1 | — | 1 |
 | `dash-spacing-closed-up` | WARN | 0/1 | — | 1 |
@@ -249,6 +258,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
+| `mc-closer-quoted` | WARN | 0/1 | 19c | 1 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
 | `ncr-spoken-one-way` | WARN | 0/1 | — | 0 |
 | `no-doubled-spacing` | WARN | 0/3 | — | 0 |
@@ -275,6 +285,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `show-prev-step` | WARN | 0/3 | 15 | 2 |
 | `signed-number-token` | WARN | 0/2 | 19h | 1 |
 | `software-name-html-twin` | WARN | 0/2 | — | 0 |
+| `solution-closer` | WARN | 0/1 | 19c | 0 |
 | `solution-full-stop` | WARN | 0/1 | 14d | 1 |
 | `solution-references-previous-part` | WARN | 0/1 | 10b | 1 |
 | `solution-technology-once` | WARN | 0/1 | — | 0 |
@@ -296,6 +307,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `units-form` | WARN | 0/5 | 7, 14c, 19t | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `whole-table-iterative` | WARN | 0/1 | — | 0 |
+| `wrong-choice-opener` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-choice-count` | NOTE | 0/0 | — | 1 |
 | `answer-decimals-stored` | NOTE | 0/0 | — | 2 |
@@ -330,13 +342,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
-| `mc-closer-quoted` | NOTE | 0/0 | 19c | 1 |
 | `negative-braces` | ERROR | 1/5 | 12e, 19q | 4 |
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
-| `solution-closer` | NOTE | 0/0 | 19c | 0 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 6/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
