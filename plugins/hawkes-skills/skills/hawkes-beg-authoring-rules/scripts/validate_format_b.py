@@ -2943,13 +2943,21 @@ def check_hint_gives_solution_formula(q, warnings):
     """The hint gives the textbook formula the Solution uses, centred, so the two follow one
     method: 5.1.RD2's hint had no formula for the mean, variance or SD (2026-11-10), 4.6.RD1's
     Step 3 hint did not name classical probability (2026-11-10), 4.6.TB13's never pointed to
-    the n! rule the Solution used (2026-11-11)."""
+    the n! rule the Solution used (2026-11-11).
+
+    Calculation steps only (free response). A conceptual multiple-choice step may show a
+    formula in its Solution to explain, while its hint rightly asks the student to reason;
+    and a Discover question (DIS) leads to the rule instead of stating it."""
     E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
+    if re.search(r'\bDIS\d', str(q.get("name") or "")):
+        return
 
     def is_formula(v):        # a general formula: letters and an '=', no per-version values
         return "=" in v and "\\variable" not in v and not re.search(r'\d{2,}|\d\.\d', v) and \
             re.search(r'\\dfrac|\\sum|\\sqrt|C_\{|!|np|\\mu', v)
     for label, st in _iter_steps(q):
+        if st.get("answerType") != "freeResponse":
+            continue
         h, s = st.get("hint") or "", st.get("solution") or ""
         if not h.strip():
             continue
