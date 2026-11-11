@@ -2990,26 +2990,24 @@ def check_ee_formula_inline(q, warnings):
 
 
 def check_formatted_column_in_mn(q, errors):
-    """A column holding a LaTeX thousands separator ('1{,}947{,}792') shows the
-    '{,}' code when it sits in <mn> in an expression's MathML; in <mtext> it
-    renders as 1,947,792. 4.6.TB13 Step 2 had it in <mn> and Elite saw the code
-    (2026-11-05); TB6 and TB13 Step 1 use <mtext> and passed."""
-    cols = {}
+    """An iteration-table cell never holds the LaTeX separator '{,}'. Write the plain
+    comma ('1,947,792'): it renders right in <mn>, in <mtext> and in prose.
+
+    History: '{,}' shows as the literal code in <mn> (4.6.TB13 Step 2, Elite
+    2026-11-05) and in prose (8.3.RD1, TB23-24). The old rule allowed it in <mtext>
+    only, so every later edit that wrote a new expression the default way (<mn>)
+    broke it again: 4.6.TB6 shipped on 2026-11-10 with this ERROR reported and Elite
+    flagged it a second time on 2026-11-11. The cells were converted to plain commas
+    that day and the braced form is now refused outright."""
     for v in q.get("variables") or []:
         rows = v.get("set") or []
-        for ci in range(max((len(r) for r in rows), default=0)):
-            if any(ci < len(r) and "{,}" in str(r[ci]) for r in rows):
-                name = chr(65 + ci) if ci < 26 else chr(64 + ci // 26) + chr(65 + ci % 26)
-                cols.setdefault(v.get("name"), set()).add(name)
-    for e in q.get("expressions") or []:
-        mml = e.get("mathml") or ""
-        for var, names in cols.items():
-            for c in sorted(names):
-                if "<mn>@Variable.%s[%s]</mn>" % (var, c) in mml:
-                    errors.append(
-                        f"expressions[{e.get('index')}]: column {c} holds a {{,}} thousands separator "
-                        f"inside <mn>, where the student sees the code -- put it in <mtext> "
-                        f"(Elite, 4.6.TB13, 2026-11-05)")
+        bad = sorted({ci for r in rows for ci, c in enumerate(r) if isinstance(c, str) and "{,}" in c})
+        if bad:
+            names = [chr(65 + ci) if ci < 26 else chr(64 + ci // 26) + chr(65 + ci % 26) for ci in bad]
+            errors.append(
+                f"variables {v.get('name')}: column(s) {', '.join(names)} hold a {{,}} thousands separator "
+                f"-- a cell takes the plain comma (1,947,792); '{{,}}' shows as the code in <mn> and prose "
+                f"(Elite, 4.6.TB6/TB13, 2026-11-05 and 2026-11-11)")
 
 
 def check_mc_main_with_sbs_mc(q, warnings):

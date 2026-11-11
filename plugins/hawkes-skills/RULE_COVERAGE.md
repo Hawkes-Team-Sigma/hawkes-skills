@@ -4,12 +4,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 160 |
+| tracked rules | 161 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 76 |
 | ADVISORY only — a NOTE, deliberately not enforced | 9 |
-| not in any authoring doc | 22 |
-| not on the reviewer checklist | 83 |
+| not in any authoring doc | 23 |
+| not on the reviewer checklist | 84 |
 | validator checks total | 98 ERROR / 175 WARN |
 | reviewer checklist items | 125 |
 
@@ -289,6 +289,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 3/9 | 0, 7, 8, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
+| `cell-plain-comma` | ERROR | 1/0 | — | 0 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
 | `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
 | `counting-notation-braced` | ERROR | 1/0 | 19q | 1 |

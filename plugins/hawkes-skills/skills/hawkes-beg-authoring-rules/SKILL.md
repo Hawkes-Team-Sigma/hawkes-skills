@@ -2310,12 +2310,15 @@ Neither is reasoned from the rule — both come from counting the bank on
   each tool prints; a comma in the first breaks grading and in the second
   misreports the tool. Its data table already carries commas, so the question is
   consistent where a reader sees it.
-- **A plain-comma cell pairs with `<mn>`; the braced `{,}` form pairs with
-  `<mtext>`.** 33 columns against 14 across BEG4 — two dialects, not one right
-  and one wrong. **They cannot be split across an expression**: putting the
-  braced form in `value` and the plain one in `mathml` is exactly what
-  `check_value_mathml_refs_agree` rejects, and that was tried on 3.2.TB40 before
-  the count settled it.
+- **An iteration-table cell holds the PLAIN comma, never `{,}`** (ERROR,
+  2026-11-11). `1,947,792` renders right in `<mn>`, `<mtext>` and prose; `{,}`
+  shows as the literal code in `<mn>` and in prose. The old "two dialects" rule
+  (braced form allowed with `<mtext>`) was a trap: any later edit that wrote a new
+  expression the default way, with `<mn>`, broke it again, and 4.6.TB6 went back to
+  Elite with the code showing on 2026-11-11 after it had been fixed on 11-05. All
+  seven braced files were converted (3.2.TB40, 4.5.RD2, 4.6.TB6/TB13, 7.3.TB1-6,
+  8.3.RD1/TB23-24). `{,}` still belongs in an expression's TeX `value` written by
+  hand (`10{,}000`); it is only the variable CELL that takes the plain comma.
 
 #### One thing for whoever writes the next checker
 

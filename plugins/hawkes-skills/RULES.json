@@ -2228,6 +2228,16 @@
   "documented_in": []
  },
  {
+  "id": "cell-plain-comma",
+  "statement": "An iteration-table cell holds the plain comma (1,947,792), never the LaTeX {,}, which shows as the code in <mn> and prose (Elite, 4.6.TB6/TB13, 2026-11-05 and 2026-11-11)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
   "id": "calculator-name-minorm",
   "statement": "A calculator command is one \\minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)",
   "enforced": "WARN",

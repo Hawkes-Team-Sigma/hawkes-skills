@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""
+commit_gate.py -- block a commit that makes a question WORSE, and nothing else.
+
+WHY (2026-11-11)
+  The pre-commit hook (QB-source tools/check_house_rules.sh) was switched off on
+  2026-09-20 because it blocked on OLD debt: ratchet.py fails on any validator
+  ERROR anywhere in the chapter folder, and spacing_rules / tech_card_prose fail
+  on findings a file already had. With 194 files carrying an ERROR, nearly every
+  commit was blocked, so the hook was renamed .off -- and then nothing ran.
+  4.6.TB6 went out on 2026-11-10 with 4 ERRORs ("{,} thousands separator inside
+  <mn>") that the validator reported; the same defect Elite had already flagged
+  twice.
+
+WHAT IT DOES
+  For each staged question JSON, run the checks on the STAGED blob and on the
+  HEAD blob, and compare:
+    * a new validator ERROR                       -> blocked
+    * a new spacing_rules / tech_card_prose line  -> blocked
+    * a new validator WARN                        -> listed, not blocked
+  A file that is new to the repo is compared against nothing, so all its ERRORs
+  block. Old debt never blocks; new debt cannot get in.
+
+USAGE (from the hook)
+  python commit_gate.py --repo <QB-source root> <staged path> [...]
+Exit 0 = nothing got worse. Exit 1 = blocked, with the new findings.
+"""
+import argparse
+import collections
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VALIDATOR = os.path.join(HERE, "validate_format_b.py")
+HARD = [os.path.join(HERE, n) for n in ("spacing_rules.py", "tech_card_prose.py")]
+
+
+def norm(line):
+    """Compare by message, not by position: indices shift when expressions renumber."""
+    line = re.sub(r"\[\d+\]", "[#]", line)
+    line = re.sub(r"@Expression\[#\]|expressions\[#\]", "E[#]", line)
+    return line.strip()
+
+
+def run(script, path):
+    p = subprocess.run([sys.executable, script, path], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    return p.stdout.splitlines()
+
+
+def findings(path):
+    out = {"ERROR": collections.Counter(), "WARN": collections.Counter(), "HARD": collections.Counter()}
+    for l in run(VALIDATOR, path):
+        if l.startswith("ERROR"):
+            out["ERROR"][norm(l)] += 1
+        elif l.startswith("WARN"):
+            out["WARN"][norm(l)] += 1
+    for h in HARD:
+        if os.path.exists(h):
+            for l in run(h, path):
+                if l.strip() and not l.startswith("OK"):
+                    out["HARD"][norm(l)] += 1
+    return out
+
+
+def blob(repo, ref_path):
+    p = subprocess.run(["git", "-C", repo, "show", ref_path], capture_output=True)
+    return p.stdout if p.returncode == 0 else None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("paths", nargs="+")
+    a = ap.parse_args()
+    blocked = False
+    tmp = tempfile.mkdtemp(prefix="commit_gate_")
+    for rel in a.paths:
+        staged = blob(a.repo, ":" + rel)
+        if staged is None:
+            continue
+        old = blob(a.repo, "HEAD:" + rel)
+        sp = os.path.join(tmp, "staged_" + os.path.basename(rel))
+        open(sp, "wb").write(staged)
+        now = findings(sp)
+        if old is not None:
+            hp = os.path.join(tmp, "head_" + os.path.basename(rel))
+            open(hp, "wb").write(old)
+            was = findings(hp)
+        else:
+            was = {k: collections.Counter() for k in now}
+        new = {k: now[k] - was[k] for k in now}
+        name = os.path.basename(rel)
+        if new["ERROR"] or new["HARD"]:
+            blocked = True
+            print("BLOCKED  %s%s" % (name, "  (new file)" if old is None else ""))
+            for k in ("ERROR", "HARD"):
+                for msg, n in new[k].items():
+                    print("   new %-5s x%d  %s" % (k, n, msg[:220]))
+        if new["WARN"]:
+            print("note     %s: %d new warning(s), not blocking" % (name, sum(new["WARN"].values())))
+            for msg in list(new["WARN"])[:5]:
+                print("   new WARN   %s" % msg[:200])
+    if blocked:
+        print("\nCommit blocked: these files gained a validator ERROR or a spacing/technology-card finding.\n"
+              "Old debt never blocks; only what this commit adds. Fix it, or (genuinely needed) git commit --no-verify")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
