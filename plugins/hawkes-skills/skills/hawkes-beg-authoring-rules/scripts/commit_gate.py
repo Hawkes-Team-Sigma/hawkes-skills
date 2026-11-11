@@ -39,7 +39,9 @@ HARD = [os.path.join(HERE, n) for n in ("spacing_rules.py", "tech_card_prose.py"
 
 
 def norm(line):
-    """Compare by message, not by position: indices shift when expressions renumber."""
+    """Compare by message, not by position: indices shift when expressions renumber,
+    and the checkers print the temp copy's path (staged_X vs head_X)."""
+    line = re.sub(r"\S*commit_gate_\S*?[\\/](?:staged|head)_", "<file>", line)
     line = re.sub(r"\[\d+\]", "[#]", line)
     line = re.sub(r"@Expression\[#\]|expressions\[#\]", "E[#]", line)
     return line.strip()
