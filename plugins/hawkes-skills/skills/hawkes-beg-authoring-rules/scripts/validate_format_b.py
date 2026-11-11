@@ -2873,7 +2873,7 @@ def check_random_variable_stated(q, warnings):
     E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
     stem = " ".join(str(q.get(k) or "") for k in ("questionHeader", "questionStatement"))
     binom = re.compile(r'\\mu\s*=\s*np|C_\{x\}\s*p\^\{x\}|np\\left\(1-p\\right\)|\{\}_\{n\}C_\{x\}')
-    said = re.compile(r'<var>X</var>\s+(?:is|follows)\s+(?:a\s+)?binomial')
+    said = re.compile(r'<var>X</var>\s+(?:is|follows|can be modeled by|is modeled by)\s+(?:a\s+)?binomial')
     stated = bool(said.search(stem.replace("&nbsp;", " ")))
     for label, st in _iter_steps(q):
         sol = st.get("solution") or ""
