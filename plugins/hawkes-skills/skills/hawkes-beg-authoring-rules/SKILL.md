@@ -114,12 +114,12 @@ Rulings on the conflicts no date settled (author, 2026-10-25):
   correct step of the right method, left unfinished, gets "You're on the right
   track! Don't forget to ..." or "You're almost there; don't forget to ...",
   naming the missing step.
-- **A data list is one row of values with a Copy Data button**: `<table class="basic"
-  data-clipboard-source="questionStatementTable1" role="presentation">`, one `<tr>`,
-  no headers, then the Copy Data button, as the live QB questions show it (DIS 3e
-  4.2.Bonus1). The Copy Data button appears ONCE, in the stem; the tutor
-  headers (hint, solution, error explanations, Step-By-Step) repeat the data list
-  without the button and without `data-clipboard-source`.
+- **SUPERSEDED 2026-11-12 by the Copy Data rule in §4 (author):** ~~A data list is one
+  row of values with no headers.~~ That shape pastes as one unnamed row, which R, SPSS,
+  JMP and Minitab cannot read. A data list is ONE named column (a header row with the
+  variable name, one value per row), with the title above the table (§4, "A Copy Data
+  table must paste cleanly"). The Copy Data button still appears ONCE, in the stem; the
+  tutor headers repeat the table without the button.
 - **The iteration table holds only what varies**: a word, a phrase or a number. Text
   that is the same in every version stays in the question itself, with only the
   changing part as a variable ("How will the standard deviation be affected if
@@ -586,10 +586,22 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   shared scenario + graph.** The header does not exempt the steps.
 
 ### 4. Hawkes data-table  (REVISED — accessibility/QA review of 3.1.CQ6, Aug 2026)
-Always `class="data-table"`, a `<caption>`, and `scope="col"` on each `<th>`
+Always `class="data-table"`, a NAME for the table, and `scope="col"` on each `<th>`
 (thead/tbody; `scope="row"` on row-header `<th>`s). Attribute order: `class`,
-`data-clipboard-source`, `summary` (when a summary is warranted). A table is a
-visual — it appears in the tutor Header like a graph.
+`data-clipboard-source`, `aria-labelledby` (Copy Data table), `summary` (when a
+summary is warranted). A table is a visual — it appears in the tutor Header like a graph.
+
+**The name is a `<caption>`, EXCEPT on a Copy Data table** (author, 2026-11-12). Copy
+Data copies the whole `<table>`, so a caption is pasted as the first line and R, SPSS,
+JMP and Minitab read it as the column names. A Copy Data table takes its title from a
+`<p id="qbx-<source>-title" style="text-align:center">` directly above it, and the
+table points to it with `aria-labelledby="qbx-<source>-title"`. Both forms give the
+table the same accessible name (tested in Learn: the accessibility tree names the
+table with the title; the copied text starts at the column names). Accessibility and
+Copy Data are BOTH honoured only in this form; do not put the caption back to satisfy
+an older rule, and do not drop the `aria-labelledby`, which is what keeps the name. The
+full Copy Data rule (columns, plain numbers, grouped minus, no hidden text in cells) is
+further down this section.
 
 - **NO fixed width — this reverses the old rule.** Do **not** put
   `style="width: 500px;"` (or a `width` attribute) on the `<table>`. Tables resize
@@ -726,21 +738,30 @@ visual — it appears in the tutor Header like a graph.
   tables all retain the attribute; only the `<button>` is gone.
 
 ```html
-<!-- question statement / shared questionHeader -->
-<table class="data-table" data-clipboard-source="questionStatementTable1" summary="<only if it says something the caption does not; otherwise omit>">
-  <caption>...</caption>
-  <thead><tr><th scope="col">...</th><th scope="col">...</th></tr></thead>
-  <tbody><tr><th scope="row">...</th><td>...</td></tr></tbody>
+<!-- question statement / shared questionHeader: a Copy Data table (2026-11-12 form) -->
+<p id="qbx-questionStatementTable1-title" style="text-align:center">Title</p>
+<table class="data-table" data-clipboard-source="questionStatementTable1" aria-labelledby="qbx-questionStatementTable1-title" summary="<only if it adds something the title does not; otherwise omit>">
+  <thead><tr><th scope="col">Hughes</th><th scope="col">Price ($)</th></tr></thead>
+  <tbody><tr><td>@Expression[N]</td><td>@Expression[M]</td></tr></tbody>
 </table>
 <div style="text-align:right"><button class="btn btn-default" data-clipboard-target="questionStatementTable1" type="button">Copy Data</button></div>
 <br />
 
-<!-- tutor Header (GEE / Hint / Solution / SBS): SAME table, no button -->
-<table class="data-table" data-clipboard-source="questionStatementTable1">
-  <caption>...</caption>
+<!-- tutor Header (GEE / Hint / Solution / SBS): SAME title and table, no button -->
+<p id="qbx-questionStatementTable1-title" style="text-align:center">Title</p>
+<table class="data-table" data-clipboard-source="questionStatementTable1" aria-labelledby="qbx-questionStatementTable1-title">
+  ...
+</table>
+
+<!-- a table with NO Copy Data (summary statistics, solution steps): keeps its caption -->
+<table class="basic">
+  <caption>Title</caption>
   ...
 </table>
 ```
+
+The tutor copy repeats the title paragraph with the same id (the §1a copy rule); the
+two ids name the same text, so either one gives the right name.
 
 **Baked variable-column tables need TWO columns.** When the table is baked into a
 variable column and injected with `@Variable.VAR[X]`, one injected string cannot

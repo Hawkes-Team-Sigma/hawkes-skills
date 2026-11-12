@@ -238,7 +238,17 @@ From the 3.1.CQ6 accessibility/QA review (Aug 2026), reversing an older rule.
   now **FAIL** — tables resize to their content. Watch for doubled declarations
   (`style="width: 500px; width:50%"`) and widths on tables baked into variable
   columns.
-- **`<caption>` required** on every data-table.
+- **A name required** on every data-table: a `<caption>`, or, on a Copy Data table,
+  the title `<p id="qbx-<source>-title">` above it with `aria-labelledby` pointing
+  to it (D9, author 2026-11-12). **Do not flag the title-outside form as a missing
+  caption, and do not ask for a caption on a Copy Data table**: a caption is pasted
+  as the first line and breaks R, SPSS, JMP and Minitab. FAIL a Copy Data table
+  that has the title paragraph but no `aria-labelledby` (no accessible name).
+- **Copy Data table pastes cleanly (D9).** One named column per variable, one
+  observation per row; a data list is one named column, not one row; no `$`, `%`
+  or thousands commas in cells (unit in the header); negatives as the grouped minus
+  `<mrow><mo>&#x2212;</mo><mn>…</mn></mrow>`; no sr-only twin in a cell when a
+  visible form says it (ranges "50 to 54"; acronym twins allowed).
 - **`summary` must not duplicate the caption.** Identical text = FAIL; either give
   the summary context the caption lacks, or drop the attribute.
 
@@ -1311,7 +1321,8 @@ Group C — Tables and highlighted values
      "Expression 7" typeset, not a reference (`<mi>Expression</mi><mn>7</mn>`),
      so it never takes the iteration's value. Inline what it points at.
      *(2026-08-21)*
-- 13 `<caption>` holds the table's name only; the longer description is a `<p>`
+- 13 `<caption>` (or, on a Copy Data table, the `aria-labelledby` title `<p>`,
+     D9 2026-11-12) holds the table's name only; the longer description is a `<p>`
      above the table. `summary` carries nothing the caption already has.
 - 14 Table furniture (caption, header axes) with an operator or a variable in it
      goes through MathML.

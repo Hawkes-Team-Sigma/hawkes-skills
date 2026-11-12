@@ -9,6 +9,34 @@ Use this doc to:
 
 ---
 
+## Nov 12, 2026 — Copy Data must paste into statistics software (author; Elite rule D9)
+
+An instructor asked for Copy Data output that R and other tools can read. The exact
+clipboard text was recorded and pasted into R, Excel, JMP, SPSS and Minitab. A
+`<caption>` was pasted as the first line (R stopped there); a one-row data list had
+no column name; `$`, `%`, thousands commas and an ungrouped true minus made numbers
+text in at least one tool; sr-only twins in cells were pasted as extra words.
+
+The rule (full text in `hawkes-beg-authoring-rules` §4, "A Copy Data table must
+paste cleanly"):
+
+1. one named column per variable, one observation per row; a data list is one
+   named column (SUPERSEDES the 2026-10-25 one-row data list);
+2. the title in `<p id="qbx-<source>-title" style="text-align:center">` above the
+   table, `aria-labelledby` on the `<table>`, no caption;
+3. plain numbers, the unit in the header;
+4. negatives as `<mrow><mo>&#x2212;</mo><mn>…</mn></mrow>`;
+5. no sr-only twin in a cell when a visible form says it (acronyms excepted).
+
+**Accessibility is kept, not traded.** The `aria-labelledby` title gives the same
+accessible name a caption does (checked in the Learn accessibility tree); the
+grouped minus is still read "negative". The validator counts a table named by
+`aria-labelledby` as named and reports a caption on a Copy Data table as a NOTE.
+Tables without Copy Data keep their caption. Applied to all BEG4 Copy Data tables
+(2026-11-12); the BEG3/DBS2/DIS4 bank is logged in the To fix tracker (107 questions).
+
+---
+
 ## Aug 21, 2026 — Elite review of BEG **6.3.CQ4 / 6.3.CQ5**
 
 Two findings returned, plus five fixes Elite had already applied to CQ5. Working

@@ -61,7 +61,9 @@ these, but the load decision happens here, before the first line of JSON.
 > formula, list, Roman numeral, or answer box, read
 > `hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md` and
 > ANATOMY.md formatting standards #6-#10. The short version: no fixed table
-> widths; `summary` never duplicates the `<caption>`; the "Copy Data" button is
+> widths; every table is named (a `<caption>`, or on a Copy Data table the title
+> `<p>` above it plus `aria-labelledby`, so the paste starts at the column names:
+> D9, 2026-11-12); `summary` never duplicates the name; the "Copy Data" button is
 > right-aligned and appears **only** in the question statement / `questionHeader`,
 > never in a tutor; lists are `<ol>`/`<ul>`, never `&bull;`; single-letter
 > variables are `<var>`; every formula, cell range, and Roman numeral carries a

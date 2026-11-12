@@ -1015,9 +1015,29 @@ accessibility-relevant points:
 
 - **No fixed width** on the `<table>` -- no `style="width: 500px;"`, no `width`
   attribute. Tables size to their content and reflow at zoom / on narrow screens.
-- **`<caption>` always. `summary` only when it adds something.** A `summary` that
-  repeats the caption is announced twice and tells the student nothing -- omit the
-  attribute instead.
+- **Every table has a name. `summary` only when it adds something.** A `summary`
+  that repeats the name is announced twice and tells the student nothing -- omit the
+  attribute instead. The name is a `<caption>`, **except on a Copy Data table**
+  (author, 2026-11-12), which takes it from a centred `<p id="qbx-<source>-title">`
+  directly above the table, with `aria-labelledby="qbx-<source>-title"` on the
+  `<table>`. Copy Data copies the whole `<table>`, so a caption is pasted as the
+  first line and statistics software reads it as the column names. The
+  `aria-labelledby` gives the table the same accessible name as a caption (tested
+  in the Learn accessibility tree, 2026-11-12); a Copy Data table with the title
+  paragraph but no `aria-labelledby` has NO name and fails.
+- **Inside a Copy Data table** (D9, 2026-11-12) the cells hold what the student
+  pastes, so the accessible form must also be the paste-ready form:
+  - no sr-only spoken twin in a cell when a visible form says it: a class range is
+    written "50 to 54", not "50&ndash;54" with a hidden "to" (Copy Data pastes the
+    hidden word too). An acronym label whose letters must be spelled out (SQL,
+    TOEFL) may keep its twin;
+  - a negative value is the grouped house minus,
+    `<mrow><mo>&#x2212;</mo><mn>2.5</mn></mrow>`: it pastes as "-2.5" and is read
+    "negative 2.5";
+  - no `$`, `%` or thousands commas in a cell; the unit goes in the column header
+    ("Price ($)"), where it is read once.
+  A table with no Copy Data button (summary statistics, solution steps) keeps its
+  `<caption>` and all the usual spoken twins.
 - `scope="col"` on every column header `<th>`, `scope="row"` on row headers.
 - The **"Copy Data"** button is right-aligned -- `<div style="text-align:right">`
   directly after `</table>`, then a `<br />` -- and lives with the question

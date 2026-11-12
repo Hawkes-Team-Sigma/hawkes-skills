@@ -5,7 +5,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | | count |
 |---|---|
 | tracked rules | 172 |
-| **not enforced at all** (manual review only) | **28** |
+| **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 89 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 33 |
@@ -18,9 +18,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **decision-cutoff-in-stem** — A judgment step whose answer turns on a cutoff ('safe to ignore', 'a good chance', 'unlikely') states the cutoff in the stem and every opener; the Solution runs rule, earlier value, centred comparison, conclusion (Hala, 5.2.CQ8, 2026-11-06). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **static-text-in-iteration-table** — The iteration table holds only what varies (a word, phrase or number); text that is the same in every version stays in the question, with only the changing part as a variable (author, 2026-10-25). A column whose every cell is one whole figure (an <svg> or a QB graph) is exempt (author, 2026-10-28)  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
-  reviewer: 8
 - **rule-first-tutor** — When the question turns on a definition or rule (sample space, classical probability), the Hint opens with it and the Solution runs Concept/Rule -> Apply -> Calculate/Reason -> Conclude. The Hint still gives nothing away. A Solution that shows a figure does not narrate how to build it (Elite, 4.1.CQ6/CQ7/RD1, 2026-10-05). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -220,7 +217,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `single-letter-variable-column-var` | NONE | 0/0 | — | 1 |
 | `single-value-variable` | NONE | 0/0 | — | 1 |
 | `static-question-variables` | NONE | 0/0 | 14e | 1 |
-| `static-text-in-iteration-table` | NONE | 0/0 | 8 | 1 |
 | `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-command-twin-when-static` | NONE | 0/0 | 6 | 5 |
@@ -317,11 +313,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-decimals-stored` | NOTE | 0/0 | — | 2 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 4/9 | 0, 7, 8, 19q | 8 |
+| `aria-label-retired` | ERROR | 4/9 | 0, 7, 8, 13, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `cell-plain-comma` | ERROR | 1/0 | — | 0 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
-| `copy-data` | ERROR | 5/0 | 17, 19 | 6 |
+| `copy-data` | ERROR | 5/0 | 17, 13, 19 | 6 |
 | `counting-notation-braced` | ERROR | 1/0 | 19q | 1 |
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
@@ -353,6 +349,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 6/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
+| `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
 | `table-caption` | ERROR | 2/7 | 12, 13, 14, 19t | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 2/0 | — | 5 |
