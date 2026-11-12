@@ -3099,8 +3099,11 @@ def check_closing_line_both_answers(q, warnings):
         tails = _render_versions(re.split(r"Note:", sol[i:])[0], q)
         bad = 0
         for vi in range(min(n_rows, 60)):
-            if len({cell(v, vi) for v in ok}) < 2:
-                continue                                  # the answers agree in this version
+            # The closing line names the technology answer (first, isCorrect) and the table
+            # answer (second). A third accepted value (a tool that takes a rounded standard
+            # deviation; 7.3.TB8/TB9/TB12) is accepted without being listed (Hala, 2026-11-11).
+            if cell(ok[0], vi) == cell(ok[1], vi):
+                continue                                  # technology and table agree in this version
             tail = _strip_tags(tails[vi] if vi < len(tails) else tails[0]).lower()
             if "more accurate" not in tail:
                 bad += 1
