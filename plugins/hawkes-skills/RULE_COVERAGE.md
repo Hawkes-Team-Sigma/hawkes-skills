@@ -8,9 +8,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 89 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
-| not in any authoring doc | 34 |
+| not in any authoring doc | 33 |
 | not on the reviewer checklist | 95 |
-| validator checks total | 98 ERROR / 187 WARN |
+| validator checks total | 98 ERROR / 191 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -133,7 +133,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
 - **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
-- **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  (1 warn checks)
+- **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  (2 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (3 warn checks)
 - **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
 - **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
@@ -245,7 +245,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-formula-centered` | WARN | 0/2 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `expression-not-var-letters` | WARN | 0/1 | — | 0 |
-| `figure-desc-from-data` | WARN | 0/1 | — | 0 |
+| `figure-desc-from-data` | WARN | 0/2 | — | 1 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
 | `fr-closer-names-quantity` | WARN | 0/1 | — | 1 |
 | `fr-wrong-answers` | WARN | 0/1 | — | 0 |
@@ -326,7 +326,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 10/12 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 10/13 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 8/20 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
@@ -342,7 +342,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
-| `negative-braces` | ERROR | 1/5 | 12e, 19q | 4 |
+| `negative-braces` | ERROR | 1/7 | 12e, 19q | 4 |
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |

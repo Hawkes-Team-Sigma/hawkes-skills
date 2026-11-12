@@ -1048,7 +1048,7 @@
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
   "error_checks": 10,
-  "warn_checks": 12,
+  "warn_checks": 13,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1097,10 +1097,12 @@
   "statement": "A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [],
-  "documented_in": []
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
  },
  {
   "id": "gee-header-nbsp",
@@ -1694,7 +1696,7 @@
   "statement": "A negative number is one braced token, {-1.45}",
   "enforced": "ERROR",
   "error_checks": 1,
-  "warn_checks": 5,
+  "warn_checks": 7,
   "note_checks": 0,
   "reviewer_items": [
    "12e",

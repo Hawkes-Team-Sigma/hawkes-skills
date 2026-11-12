@@ -1533,9 +1533,9 @@ BARE_MINUS_TH = re.compile(r'<th\b[^>]*>\s*(?:&#8722;|&minus;|−)[\d.]+\s*</th>
 # was U+2212 + <mn> + braced, the state every rule called correct, and Elite
 # still heard "minus 1 period 5 5". Only the lift (<mo>&#x2212;</mo><mn>N</mn>)
 # reads "negative". So: a column that is negative in EVERY iteration and is
-# referenced from an expression must be lifted. A mixed-sign column has no
-# working form and is deliberately NOT flagged here -- it is an open problem,
-# not a fixable defect (see SKILL.md).
+# referenced from an expression must be lifted. A mixed-sign column takes a
+# SIGN COLUMN (Elite 6.2.CQ4, 2026-11-12): <mo>@Variable.V[S]</mo><mn>@Variable.V[M]</mn>
+# with S = U+2212 or empty -- check_elite_2026_11_12 (MIXED_SIGN) flags it.
 _NUMERIC = re.compile(r'^[-−]?\d+(\.\d+)?$')
 _LIFT = '<mo>&#x2212;</mo>'
 
@@ -4037,6 +4037,79 @@ def check_negative_columns_lifted(q, warnings):
                     "<mo>&#x2212;</mo><mn>@Variable.%s[ABS]</mn> against an "
                     "absolute-value column (Elite, 6.4.CQ5, 2026-08-30)."
                     % (name, _col_name(i), name, name))
+
+
+_NUM_E = re.compile(r'^[-−]?\d+(\.\d+)?(E\d+)?$')
+_SR_DIV = re.compile(r'<div class="sr-only"[^>]*>([^<]*)</div>')
+
+
+def _all_strings(o, path=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from _all_strings(v, path + "." + k if path else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from _all_strings(v, "%s[%d]" % (path, i))
+    elif isinstance(o, str):
+        yield path, o
+
+
+def check_elite_2026_11_12(q, warnings):
+    """Elite's 6.2.CQ4-CQ8 notes (2026-11-12), SKILL.md §4c-ter.
+
+    MIXED_SIGN     a column negative in some versions only, shown as <mn>/<mtext>@Variable
+                   -- read "minus 0 point 50"; use a sign column + magnitude column.
+    ZSCORE_OF_Z    "z-score of/is @Expression[n]" where expression n already shows "z =".
+    SR_BARE_MINUS  U+2212 before a digit in an sr-only figure description (silent in NVDA).
+    MICRO_SIGN     U+00B5 anywhere (read "macro"); micrograms use Greek mu U+03BC.
+    """
+    exprs = [e for e in (q.get("expressions") or []) if isinstance(e, dict)]
+    sets = {v.get("name"): v.get("set") or [] for v in (q.get("variables") or [])
+            if isinstance(v, dict) and v.get("type") == "Set"}
+    seen = set()
+    for e in exprs:
+        for tag, name, col in re.findall(r"<(mn|mtext)>@Variable\.(\w+)\[([A-Z]+)\]</\1>", e.get("mathml") or ""):
+            rows = sets.get(name)
+            if not rows or (name, col) in seen:
+                continue
+            i = _col_index(col)
+            vals = [str(r[i]).strip() for r in rows if isinstance(r, list) and i < len(r)]
+            if not vals or not all(_NUM_E.fullmatch(v) for v in vals):
+                continue
+            neg = [v for v in vals if v.startswith(("-", "−"))]
+            if neg and len(neg) < len(vals):
+                seen.add((name, col))
+                warnings.append(
+                    "MIXED_SIGN: %s[%s] is negative in %d of %d versions and expression %s shows it as "
+                    "<%s>@Variable.%s[%s]</%s>, so a negative is read \"minus 0 point 50\". Add a magnitude "
+                    "column M and a sign column S (U+2212 or empty): value {\\variable[%s][S]\\variable[%s][M]}, "
+                    "mathml <mrow><mo>@Variable.%s[S]</mo><mn>@Variable.%s[M]</mn></mrow> (Elite, 6.2.CQ4, 2026-11-12)."
+                    % (name, col, len(neg), len(vals), e.get("index"), tag, name, col, tag, name, name, name, name))
+    zexpr = {e.get("index") for e in exprs if re.match(r"\s*z\s*=", e.get("value") or "")}
+    for path, t in _all_strings(q):
+        if path.startswith(("expressions", "variables")):
+            continue
+        for m in re.finditer(r"<var>z</var>-score (?:of |is )?@Expression\[(\d+)\]", t):
+            if int(m.group(1)) in zexpr:
+                warnings.append(
+                    "ZSCORE_OF_Z: %s: '%s' reads 'a z-score of z = 1.40' because expression %s already shows "
+                    "'z ='. Write 'which corresponds to @Expression[%s]' or use a value-only expression "
+                    "(Elite, 6.2.CQ4, 2026-11-12)." % (path, m.group(0), m.group(1), m.group(1)))
+                break
+    reported = set()
+    for path, t in _all_strings(q):
+        for m in _SR_DIV.finditer(t):
+            if re.search(r"−\d", m.group(1)) and "sr" not in reported:
+                reported.add("sr")
+                warnings.append(
+                    "SR_BARE_MINUS: %s: the figure description has a bare minus sign before a number; NVDA "
+                    "skips it at the default punctuation level. Write it in words: 'z = negative 1.50' "
+                    "(Elite, 6.2.CQ4, 2026-11-12)." % path)
+        if "µ" in t and "mu" not in reported:
+            reported.add("mu")
+            warnings.append(
+                "MICRO_SIGN: %s: the micro sign U+00B5 is read 'macro'. Use the Greek letter mu U+03BC "
+                "(μg/m³) (Elite, 6.2.CQ8, 2026-11-12)." % path)
 
 
 # §Card shape (METHOD_STEPS, Elite 6.4.CQ4 2026-08-30): a Technology Instruction
@@ -6855,6 +6928,7 @@ def run_checks(data):
     check_part_capitalized(data, warnings)
     check_earlier_value_stated(data, warnings)
     check_negative_columns_lifted(data, warnings)
+    check_elite_2026_11_12(data, warnings)
     check_dotted_function_names(data, warnings)
     check_answer_choice_count(data, warnings)
 

@@ -1084,10 +1084,21 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
      claim that "the other 20 Chapter 6 files use U+2212 — deliberately" is
      withdrawn; those are unfixed, not a considered choice.
 
-     **A MIXED-SIGN column is an open problem.** The lift needs an
-     absolute-value column and a sign that never changes, so it cannot express
-     one. Do not pretend U+2212 solves it — flag the question and raise it,
-     or split the column so each iteration's sign is fixed.
+     **A MIXED-SIGN column takes a SIGN COLUMN** (Elite, 6.2.CQ4, 2026-11-12:
+     "minus 0 point 50"). Add a magnitude column M and a sign column S that
+     holds U+2212 for the negative versions and is EMPTY for the others, then
+     write the token as
+     `value  z={ariable[V][S]ariable[V][M]}`
+     `mathml <mi>z</mi><mo>=</mo><mrow><mo>@Variable.V[S]</mo><mn>@Variable.V[M]</mn></mrow>`
+     — the same inside a longer expression (`pprox{...}`, `pnorm({...})`,
+     Rguroo's `lower={...}` with `1E99`). MathJax 3.2.2 speech, checked
+     2026-11-12: "z equals negative 0.50" and "z equals 1.40" — the empty `<mo>`
+     is silent. Empty set cells already ship in live Chapter 10 questions.
+     **Still to confirm with NVDA in QB** (6.2.CQ4/CQ5 went back to Elite
+     2026-11-12); if Elite reports it, this paragraph is wrong. Applied across
+     Chapter 6 the same day (`fix_ch6_sweep_2026-11-12.py` in QB-source). Never
+     re-sign a graded value — the rule below still applies. `MIXED_SIGN` in the
+     validator flags a mixed-sign column shown in an `<mn>`/`<mtext>` token.
 
   3. **An unbraced negative in the LaTeX `value` is a third fault.** (Elite,
      6.3.RD1, 2026-08-26.) Wrap the whole negative number, sign included, in
@@ -1447,6 +1458,17 @@ to these and the review is mostly pre-answered:
 | SVG axis | labelled `z` (standard normal) or `x` (raw score), at the far right end |
 | SVG description | the four-part shape, one shading clause, no duplication |
 | SVG title | plain text; no MathML, no Expression Builder |
+
+**Added from the 6.2.CQ4–CQ8 notes (Elite, 2026-11-12)** — all four now have a
+validator check:
+
+| Finding | Rule |
+|---|---|
+| "a z-score of z = 1.40" | Never write "*z*-score of/is" before an expression that already shows `z =`. Write "which corresponds to @Expression[n]", or give the sentence a value-only twin expression ("has a *z*-score of 1.25"). Check: `ZSCORE_OF_Z`. |
+| negative z read "minus 0 point 50" | A sign inside the number token is spelled out; a column whose sign changes takes a sign column (§4c, "A MIXED-SIGN column"). Check: `MIXED_SIGN`. |
+| figure description read wrong | The sr-only description writes negatives in words: "a marker at z = negative 1.50", "drawn from negative 4 to 4". A bare U+2212 in plain text is silent at NVDA's default level. Check: `SR_BARE_MINUS`. |
+| "µ" read as "macro" | Micrograms use the Greek letter mu U+03BC (`μg/m³`), never the micro sign U+00B5 — §Units. Check: `MICRO_SIGN`. |
+| "double" break before a table | One `<br />` between a centred line and the z-table: `</div><br /><div class="qbx-zthl"><style>…</style><span class="qbx-ztcap">` — the table's `<style>` goes INSIDE its wrapper. A `<br />` both before and after the `<style>` renders two blank lines, and so does `</div><br />&nbsp;<div` (existing NOTE). |
 
 Two of their notes are **not** actionable as written and should be answered
 rather than obeyed:
@@ -4299,6 +4321,14 @@ RIGHT   a mean of @Expression[0]     where expression[0] = 98.25 \unitapplicatio
 `DEGREE_UNIT` in `validate_format_b.py` now flags it (WARNING). Bound to a
 preceding `@Expression`/`@Variable` reference on purpose — a bare `&deg;` inside an
 SVG tick label or a variable cell is legitimate.
+
+#### Micro is the Greek letter mu, not the micro sign
+#### (Elite, 6.2.CQ8, 2026-11-12)
+
+`µg/m³` written with the MICRO SIGN U+00B5 was read as "macro". Use the Greek
+small letter mu U+03BC: `μg/m³` (also `μm`, `μL`). The two look identical;
+`MICRO_SIGN` in the validator tells them apart. Do not split the letter into
+its own `<mi mathvariant="normal">` — MathJax then says "normal mu".
 
 #### Single-character variables are `<var>` in ANSWER CHOICES too
 #### (Elite, 6.4.RD5, 2026-09-01)

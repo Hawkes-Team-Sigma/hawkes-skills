@@ -223,8 +223,15 @@ reported *"read as 'minus 1 period 5 5' instead of 'negative 1 point 55'"*.
 
 **The lift is the fix, not an alternative to U+2212.** SKILL.md's
 "real MINUS SIGN" item was corrected the same day. It needs a column that is
-negative in *every* iteration; a mixed-sign column has no form that works and
-should be raised rather than papered over.
+negative in *every* iteration. A mixed-sign column (2026-11-12, Elite 6.2.CQ4)
+takes a **sign column**: `<mrow><mo>@Variable.V[S]</mo><mn>@Variable.V[M]</mn></mrow>`,
+S = U+2212 or empty, M = the magnitude. MathJax 3.2.2: "negative 0.50" / "1.40";
+NVDA in QB not yet confirmed. See SKILL.md §4c.
+
+| form | what MathJax says |
+|---|---|
+| `<mrow><mo>@Variable.V[S]</mo><mn>@Variable.V[M]</mn></mrow>`, S = U+2212 | "negative 0.50" |
+| same, S empty | "1.40" (the empty `<mo>` is silent) |
 
 ### "Clickable math" — when MathJax offers exploration, and when it should not
 ### (author, 2026-08-31)
