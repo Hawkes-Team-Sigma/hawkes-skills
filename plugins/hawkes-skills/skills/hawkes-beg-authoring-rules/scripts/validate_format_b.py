@@ -488,6 +488,31 @@ def prev_answer_var_refs(data):
                     seen.update(_VAR_TOKEN.findall(part) and
                                 ["@Variable.%s[%s]" % t
                                  for t in _VAR_TOKEN.findall(part)])
+    # A sign column + magnitude column split from a shown answer column (the
+    # MIXED_SIGN form, Elite 6.2.CQ4 2026-11-12) prints the same value, so it
+    # is shown too: 3.3.RD2_v4 Part 2's "z = sign magnitude" (2026-11-12).
+    derived = {}
+    for v in data.get("variables") or []:
+        if not (isinstance(v, dict) and v.get("type") == "Set" and v.get("set")):
+            continue
+        rows = [r for r in v["set"] if isinstance(r, list)]
+        if not rows:
+            continue
+        width = min(len(r) for r in rows)
+        cols = [[str(r[i]).strip() for r in rows] for i in range(width)]
+        for i, c in enumerate(cols):
+            mag = [x.lstrip("-−") for x in c]
+            sgn = ["−" if x.startswith(("-", "−")) else "" for x in c]
+            if mag == c:
+                continue
+            key = "@Variable.%s[%s]" % (v.get("name"), _col_name(i))
+            for j, c2 in enumerate(cols):
+                if j != i and (c2 == mag or c2 == sgn):
+                    derived.setdefault(key, set()).add(
+                        "@Variable.%s[%s]" % (v.get("name"), _col_name(j)))
+    for si in out:
+        for k in list(out[si]):
+            out[si] |= derived.get(k, set())
     return out
 
 
