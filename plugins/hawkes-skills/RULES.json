@@ -1227,7 +1227,7 @@
   "enforced": "ERROR",
   "error_checks": 2,
   "warn_checks": 7,
-  "note_checks": 0,
+  "note_checks": 1,
   "reviewer_items": [
    "12",
    "13",
@@ -1263,9 +1263,9 @@
   "id": "copy-data",
   "statement": "Copy Data button: required, right-aligned, question statement only",
   "enforced": "ERROR",
-  "error_checks": 4,
+  "error_checks": 5,
   "warn_checks": 0,
-  "note_checks": 0,
+  "note_checks": 1,
   "reviewer_items": [
    "17",
    "19"
@@ -1612,9 +1612,9 @@
   "id": "aria-label-retired",
   "statement": "No aria-label in content — retired 2026-08-13",
   "enforced": "ERROR",
-  "error_checks": 3,
+  "error_checks": 4,
   "warn_checks": 9,
-  "note_checks": 0,
+  "note_checks": 1,
   "reviewer_items": [
    "0",
    "7",

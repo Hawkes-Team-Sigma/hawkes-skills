@@ -313,11 +313,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-decimals-stored` | NOTE | 0/0 | — | 2 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 3/9 | 0, 7, 8, 19q | 8 |
+| `aria-label-retired` | ERROR | 4/9 | 0, 7, 8, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `cell-plain-comma` | ERROR | 1/0 | — | 0 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
-| `copy-data` | ERROR | 4/0 | 17, 19 | 6 |
+| `copy-data` | ERROR | 5/0 | 17, 19 | 6 |
 | `counting-notation-braced` | ERROR | 1/0 | 19q | 1 |
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |

@@ -2555,9 +2555,14 @@ def check_table_spacing(q, warnings):
         t = _TECH_WIDGET.sub(lambda m: " " * len(m.group(0)), txt)       # keep positions
         div = _header_end(t) if any(label.endswith(f) for f in _TUTOR_FLDS) else -1
         for m in re.finditer(r'<table\b', t):
-            if re.search(r'(?:qbx|qbx-tthl)', t[m.start():m.start() + 120]):
+            # widget tables carry a qbx- CLASS; a Copy Data table's
+            # aria-labelledby="qbx-...-title" is not one (2026-11-12)
+            if re.search(r'class="[^"]*qbx', t[m.start():m.start() + 120]):
                 continue
             pre = t[:m.start()].rstrip()
+            # a Copy Data table's title paragraph is part of the table block
+            # (Hala, 2026-11-12): the spacer goes before the title
+            pre = re.sub(r'<p id="qbx-[^"]*-title"[^>]*>.*?</p>\s*$', '', pre, flags=re.S).rstrip()
             if pre and not pre.endswith("<br />&nbsp;") and not re.search(r'<div[^>]*>\s*$', pre):
                 warnings.append(f"{label}: no '<br />&nbsp;' before <table> -- a table is spaced like a "
                                 f"centred <div> (Elite, 5.2.RD1, 2026-11-09)")
@@ -3597,7 +3602,10 @@ _FIGURE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<svg\b|<p class="[^"]*\bqml_g
 # a whole lookup-table excerpt (the highlighted t/z table, "qbx-tthl") is one object too:
 # its caption and screen-reader description repeat because they belong to the table
 # (author, 2026-11-06, BEG3 9.2 critical-value excerpts)
-_TABLE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<div class="[^"]*\bqbx-tthl\b|<table\b)')
+# A Copy Data table opens with its title paragraph, linked by aria-labelledby
+# (Hala, 2026-11-12); the title belongs to the table like a caption does.
+_TABLE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<p id="qbx-[^"]*-title"[^>]*>.*?</p>\s*)?'
+                         r'(?:<div class="[^"]*\bqbx-tthl\b|<table\b)', re.S)
 
 
 def check_static_text_in_variables(q, errors):
@@ -4216,8 +4224,26 @@ def check_house_conventions(data, errors, warnings):
                 errors.append(f"{label}: data-table has a fixed width — remove "
                               f'style="width: ...;" / width="..."; tables resize '
                               f"to their content (3.1.CQ6, Aug 2026)")
-            if "<caption>" not in tbl:
-                errors.append(f"{label}: data-table missing <caption>")
+            # A Copy Data table names itself with aria-labelledby pointing at a
+            # title just above it (Hala, 2026-11-12): Copy Data copies the whole
+            # <table>, so a <caption> is pasted as the first line and R, SPSS,
+            # JMP and Minitab read it as the column names. Tested in Learn: the
+            # title is not copied and the accessibility tree still names the
+            # table with it. Either form names the table; one is required.
+            _lb = re.search(r'aria-labelledby="([^"]+)"', tag)
+            _named_by_title = bool(_lb and re.search(r'id="' + re.escape(_lb.group(1)) + r'"', text))
+            if "<caption>" not in tbl and not _named_by_title:
+                errors.append(f"{label}: data-table missing <caption> (or, on a "
+                              f"Copy Data table, a title above it linked with "
+                              f"aria-labelledby)")
+            # NOTE, not WARN, while the bank is converted: a WARN would raise the
+            # ratchet count of every unconverted file. Promote once BEG4 is done.
+            if "<caption>" in tbl and "data-clipboard-source" in tag:
+                NOTES.append(f"{label}: Copy Data table carries its title in a "
+                                f"<caption>, which Copy Data pastes as the first "
+                                f"line — put the title in a <p id=\"qbx-<source>-title\"> "
+                                f"above the table and add aria-labelledby "
+                                f"(tools/copydata_title_out.py; Hala, 2026-11-12)")
             cap = CAPTION_TXT.search(tbl)
             summ = SUMMARY_TXT.search(tag)
             if cap and summ and _strip_tags(cap.group(1)) == _strip_tags(summ.group(1)):

@@ -682,15 +682,42 @@ visual — it appears in the tutor Header like a graph.
   and **no** button; a single `<br />` follows `</table>`.
   `validate_format_b.py` requires the button only on a stem table that carries
   `data-clipboard-source`.
-- **A data LIST is a basic table with no headers** (author, 2026-10-25; overrules the
-  data-table form above for this case). When the data is a short list of values (the
-  BEG3 3.2 code-based stems show "Consider the following data:" and one comma list),
-  show it the way QB's own questions do (BEG 3e 2.R.1-2, DIS 3e 4.2.Bonus1): a
-  `<table class="basic" data-clipboard-source="questionStatementTable1">` with one row
-  of `<td>` values, no `<caption>`, no `<th>`, then the right-aligned Copy Data `<div>`
-  in the statement. QB's own copies add `role="presentation"`; leave it off (ARIA
-  warning below). Tutors repeat the table without the button. A data set with
-  variables or several columns stays a data table.
+- **SUPERSEDED 2026-11-12 (author, Copy Data rule below):** ~~A data LIST is a basic
+  table with no headers (one row of `<td>` values, no `<caption>`, no `<th>`).~~ That
+  shape pastes as one row with no name, which R, SPSS, JMP and Minitab cannot read. A data
+  list is now ONE named column: a header row with the variable name, one value per row.
+- **A Copy Data table must paste cleanly into R, Excel, JMP, SPSS and Minitab**
+  (author, 2026-11-12: *"if the value of having the copy data functioning is more
+  important then we can drop it"*). Copy Data copies the whole `<table>` as
+  tab-separated text, so everything inside it is pasted. Measured in Learn and in each
+  tool on 2026-11-12 (`QB-source/Claude outputs/CopyData_tool_tests_2026-11-12.md`,
+  audit in `Claude outputs/copydata_audit/`). Inside a Copy Data table:
+  1. **The title is NOT a `<caption>`.** It is `<p id="qbx-<source>-title"
+     style="text-align:center">Title</p>` directly above the table, and the table carries
+     `aria-labelledby="qbx-<source>-title"`. Tested: the title is not copied, and the
+     accessibility tree still names the table with it. Tutor copies take the same form
+     (§1a copy rule). `tools/copydata_title_out.py` converts a question. This overrules
+     the `<caption>` requirement above for Copy Data tables only; a basic table keeps its
+     caption.
+  2. **One column per variable, one observation per row, a header row with the names.**
+     Never variables in rows, never a grid of values, never one row with no header.
+  3. **Plain numbers in the cells**: no thousands commas (an exception to the comma
+     rule for numbers over 9,999, for these cells only), no `%` and no `$` in a cell; the
+     unit goes in the column header: "Share of total electricity (%)", "Total gross ($)".
+     `tools/copydata_plain_numbers.py`.
+  4. **A negative number is the house minus GROUPED**: `<mrow><mo>&#x2212;</mo><mn>2.5</mn></mrow>`
+     (or the braced Builder form). Tested: copies as "-2.5" and reads "negative 2.5". An
+     ungrouped `<mo>&#x2212;</mo><mn>` copies as U+2212, which every tool but JMP reads as
+     text; a hyphen inside `<mn>` reads "number minus 2 period 5".
+  5. **No hidden screen-reader text in a cell** where a visible form can say it: a class
+     range is written "50 to 54" in words, not "50&ndash;54" with an sr-only "to"
+     (`tools/copydata_range_words.py`). Exception kept by the author: an acronym twin such
+     as SQL / "S Q L" (Elite, 2.4.RD1).
+  6. Summary statistics stay a basic table with no Copy Data (rule above).
+  Student instructions per tool: R `read.delim(text = "...")`; SPSS Edit > Paste with
+  Variable Names; JMP Edit > Paste With Column Names; Minitab paste into the C1 name cell;
+  Rguroo pastes the names as a data row (delete it); Desmos only builds a table from
+  all-number columns.
 - **"Copy Data" NEVER appears in a tutor.** It belongs to the question statement /
   shared `questionHeader` only, where it already sits in the header the student
   sees. The tutor Header still repeats the `<table>` (§1) — repeat the table,
