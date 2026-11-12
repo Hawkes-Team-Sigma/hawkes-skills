@@ -62,6 +62,8 @@ Data about politics, drugs or health is allowed when the data are real and cited
 
 Do not introduce religion as a topic.
 
+> **Clarified by Hala, 2026-11-11:** only real-data (RD) questions need real, sourced data. Every other question may use invented data, on these topics too, as long as the values are realistic and the question takes no position. Invented data in a non-RD question is not a break of A7 or A8.
+
 **A9. No invented sources.** [2026-11-08]
 
 Never make up a viral post, tweet or quote. A claim in a scenario comes from a real, cited source; a scenario character who makes a decision is fine.
