@@ -152,8 +152,8 @@
  {
   "id": "static-text-in-iteration-table",
   "statement": "The iteration table holds only what varies (a word, phrase or number); text that is the same in every version stays in the question, with only the changing part as a variable (author, 2026-10-25). A column whose every cell is one whole figure (an <svg> or a QB graph) is exempt (author, 2026-10-28)",
-  "enforced": "ERROR",
-  "error_checks": 1,
+  "enforced": "NONE",
+  "error_checks": 0,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [

@@ -3642,7 +3642,11 @@ def check_static_text_in_variables(q, errors):
                 if k >= 4:
                     errors.append(
                         f"variables {v.get('name')}[{_col_letter(i) if '_col_letter' in globals() else i}]: static text in the "
-                        f"iteration table: every version {side} with the same words ({' '.join(pick(vals[0], k))!r}). "
+                        # quote only the first 8 shared words: a long quote changed whenever
+                        # any later cell text changed, and the commit gate then read the same
+                        # old error as a new one (3.3.TB6, 2026-11-12)
+                        f"iteration table: every version {side} with the same words "
+                        f"({' '.join(pick(vals[0], k)[:8] if side == 'starts' else pick(vals[0], k)[-8:])!r}, {k} words). "
                         f"The table holds only what varies; text that is the same in every version stays in the stem "
                         f"(author, 2026-10-25).")
                     break
