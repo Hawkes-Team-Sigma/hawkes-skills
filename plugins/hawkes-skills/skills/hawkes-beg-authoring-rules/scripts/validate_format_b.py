@@ -2780,6 +2780,8 @@ def check_solution_technology_once(q, warnings):
         # availability note inside the card, and the closing "Note: ... table and technology ..."
         t = re.sub(r'use another technology above', ' ', t)
         t = re.sub(r'Note:[^.]*\.', ' ', t)
+        # B8's closing line names technology on purpose ("... using technology, which is more accurate, or ...")
+        t = re.sub(r'Therefore,(?:(?!Therefore,).)*?which is more accurate(?:(?!Therefore,).)*', ' ', t, flags=re.S)
         if len(re.findall(r'\btechnology\b', t, re.I)) >= 2:
             warnings.append(f"{label}.solution: 'technology' appears more than once outside the "
                             f"technology card -- say it once (Elite, 6.4.CQ2, 2026-11-09)")
@@ -3061,24 +3063,51 @@ def check_wrong_choice_opener(q, warnings):
 
 
 def check_closing_line_both_answers(q, warnings):
-    """B8: with two accepted answers (table and technology), the Therefore line gives both and
-    says which is more accurate (technology) (Chapter 7 audit: 6 questions in 7.3, 7.2.CQ3)."""
+    """B8: with two accepted answers (technology and the table), the Therefore line gives both
+    and says which is more accurate: "... is 0.1356 using technology, which is more accurate, or
+    0.1357 using the table." A version where the two values agree gives the one answer
+    (Technology Answers guide, 2026-10-15/17; Chapter 7 audit: 6 questions in 7.3, 7.2.CQ3).
+    Checked per version: the accepted values are read from each row."""
+    rows = _rows_of(q)
+
+    def cell(val, i):
+        m = re.fullmatch(r"\s*\\variable\[(\w+)\]\[([A-Z]+)\]\s*", val)
+        if not m or m.group(1) not in rows or i >= len(rows[m.group(1)]):
+            return val
+        ci = 0
+        for ch in m.group(2):
+            ci = ci * 26 + ord(ch) - 64
+        r = rows[m.group(1)][i]
+        return str(r[ci - 1]) if ci - 1 < len(r) else val
+
+    n_rows = max([len(r) for r in rows.values()] or [1])
     for si, st in enumerate(q.get("steps") or []):
         if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
             continue
+        if st.get("frPattern") == "multipleTextBoxes":
+            continue
         # "accepted" means full credit: a second accepted value is stored isCorrect false, credit 100
-        ok = [a for a in st.get("answers") or []
-              if isinstance(a, dict) and (a.get("isCorrect") or a.get("credit") == 100)]
-        vals = {str(a.get("value")) for a in ok if not a.get("textBoxes")}
-        if len(vals) < 2 or st.get("frPattern") == "multipleTextBoxes":
+        ok = [str(a.get("value")) for a in st.get("answers") or []
+              if isinstance(a, dict) and (a.get("isCorrect") or a.get("credit") == 100) and not a.get("textBoxes")]
+        if len(set(ok)) < 2:
             continue
         sol = st.get("solution") or ""
         i = sol.rfind("Therefore")
+        if i < 0:
+            continue
         # the Therefore sentence itself; the "Note: The table and technology ..." after it does not count
-        tail = _strip_tags(re.split(r"Note:", sol[i:])[0]) if i >= 0 else ""
-        if i >= 0 and "technology" not in tail.lower():
-            warnings.append(f"steps[{si}].solution: two answers are accepted but the Therefore line gives one -- give "
-                            f"both and say which is more accurate (technology) (approved rule B8)")
+        tails = _render_versions(re.split(r"Note:", sol[i:])[0], q)
+        bad = 0
+        for vi in range(min(n_rows, 60)):
+            if len({cell(v, vi) for v in ok}) < 2:
+                continue                                  # the answers agree in this version
+            tail = _strip_tags(tails[vi] if vi < len(tails) else tails[0]).lower()
+            if "more accurate" not in tail:
+                bad += 1
+        if bad:
+            warnings.append(f"steps[{si}].solution: two answers are accepted but the Therefore line gives one in "
+                            f"{bad} version(s) -- give both and say which is more accurate, e.g. '... using "
+                            f"technology, which is more accurate, or ... using the table' (approved rule B8)")
 
 
 def check_constant_column(q, warnings):
