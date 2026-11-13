@@ -64,6 +64,15 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    them", the DBS and DIS definition, which BEG's "countable" fits). Ask Hala for
    the book pages if they are not in the Project files.
 
+## What you get (team workflow, author 2026-11-13)
+
+Every build gives the person two kinds of files. Hand back both, and say how to use them:
+
+1. **A bulk upload file.** In QB, open Bulk Upload, choose a folder, and pick the file. For new questions, choose the folder where they belong. For rebuilt or scraped questions, start a new folder for testing. The upload always creates new questions and never changes questions already in QB, so upload each file once. Set each question's objective in QB afterwards.
+2. **A writer JSON for each question.** Keep these. They document the question and are used to sync the approved version back.
+
+**To re-upload a folder later** (for example, after the questions are fixed in QB), use the QB Collector in Tampermonkey: open the folder, click Crawl folder, and upload the bulk upload file it makes. It builds the file from the questions as they are in QB now, with every edit made since.
+
 ## The lesson workflow (author, 2026-10-25)
 
 Every helper works a lesson in this order; one lesson per person at a time.
