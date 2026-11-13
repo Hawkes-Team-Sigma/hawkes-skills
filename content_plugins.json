@@ -5,7 +5,6 @@
     "hawkes-qb": [
       "hawkes-qb-authoring",
       "hawkes-qb-bulk-upload",
-      "hawkes-qb-sync",
       "qb-dashboard-builder",
       "qb-question-review-calculus"
     ],
@@ -33,7 +32,8 @@
       "hawkes-tech-capture-jmp",
       "hawkes-tech-capture-ti",
       "hawkes-other-technologies-widget",
-      "beg4-widget-simplify"
+      "beg4-widget-simplify",
+      "hawkes-qb-sync"
     ]
   }
 }
