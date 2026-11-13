@@ -1,0 +1,37 @@
+{
+  "_about": "Which company plugin each skill goes to. publish_content_plugins.py reads this. A skill not listed here stops the publish until it is added.",
+  "target": "../hawkes-content-plugins",
+  "plugins": {
+    "hawkes-qb": [
+      "hawkes-qb-authoring",
+      "hawkes-qb-bulk-upload",
+      "hawkes-qb-sync",
+      "qb-dashboard-builder",
+      "hawkes-interactive-html",
+      "hawkes-widget-accessibility",
+      "qb-question-review-calculus"
+    ],
+    "hawkes-stat": [
+      "hawkes-beg-authoring-rules",
+      "hawkes-qb-objectives",
+      "hawkes-qb-method-blocks",
+      "hawkes-qb-tech-answers",
+      "hawkes-tool-availability-note",
+      "hawkes-qb-rebuild",
+      "hawkes-qb-build-from-queue",
+      "hawkes-thread-builder",
+      "qb-question-review",
+      "question-evaluation",
+      "hawkes-tech-capture-excel",
+      "hawkes-tech-capture-r",
+      "hawkes-tech-capture-minitab",
+      "hawkes-tech-capture-rguroo",
+      "hawkes-tech-capture-spss",
+      "hawkes-tech-capture-desmos",
+      "hawkes-tech-capture-jmp",
+      "hawkes-tech-capture-ti",
+      "hawkes-other-technologies-widget",
+      "beg4-widget-simplify"
+    ]
+  }
+}
