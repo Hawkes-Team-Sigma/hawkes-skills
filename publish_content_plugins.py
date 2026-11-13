@@ -3,19 +3,25 @@ r"""
 publish_content_plugins.py -- copy the skills into the company plugin repo.
 
 hawkes-skills (this repo) is where skills are written. The company repo
-(hawkes-content-plugins) is only how the team receives them: two plugins,
-hawkes-qb (any title) and hawkes-stat (statistics). content_plugins.json says
-which skill goes where.
+(Tools.Blueprints.Content, cloned at ../hawkes-content-plugins) is how the team
+receives them: hawkes-qb (any title), hawkes-interactives (widgets) and
+hawkes-stat (statistics). content_plugins.json says which skill goes where.
 
 Usage:
-    python publish_content_plugins.py            # copy, commit, push if a remote is set
+    python publish_content_plugins.py            # copy, rebuild docs, commit, push the PR branch
     python publish_content_plugins.py --dry-run  # show what would change, touch nothing
-    python publish_content_plugins.py --no-push  # copy and commit only
+    python publish_content_plugins.py --no-push  # copy, rebuild docs and commit only
 
 Each skill folder in the target is replaced by a fresh copy, so edits and
 deletions both carry over. A skill in this repo that content_plugins.json does
-not list stops the run: decide its plugin first. The target's own files
-(marketplace.json, plugin.json, README) are never touched.
+not list stops the run: decide its plugin first. The target's README skill
+table and docs/skill-catalog.md are rebuilt by its tools/build_docs.py; its
+other files (marketplace.json, plugin.json, docs) are never touched.
+
+Master on the company repo only takes pull requests. The run first merges
+master in (so merged PRs are not lost), then pushes to the branch
+content-marketplace and prints the link to open the PR. An open PR from that
+branch picks up the new commit by itself.
 """
 
 import argparse
@@ -29,6 +35,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.join(HERE, "plugins", "hawkes-skills", "skills")
 MAP = os.path.join(HERE, "content_plugins.json")
+BRANCH = "content-marketplace"
 
 # Same exclusions as make_skill_zips.py: caches and per-run working folders.
 SKIP_DIRS = {"__pycache__", ".git", ".ipynb_checkpoints", "outputs"}
@@ -70,6 +77,17 @@ def main():
     target = os.path.normpath(os.path.join(HERE, cfg["target"]))
     if not os.path.isfile(os.path.join(target, ".claude-plugin", "marketplace.json")):
         sys.exit(f"No marketplace at {target}")
+    has_remote = bool(git(target, "remote", check=False))
+    if git(target, "status", "--porcelain"):
+        sys.exit(f"{target} has uncommitted changes. Commit or remove them first.")
+    if has_remote and not a.dry_run:
+        os.environ["GIT_TERMINAL_PROMPT"] = "0"
+        git(target, "fetch", "-q", "origin")
+        r = subprocess.run(["git", "merge", "-q", "--no-edit", "origin/master"],
+                           cwd=target, capture_output=True, text=True)
+        if r.returncode:
+            subprocess.run(["git", "merge", "--abort"], cwd=target)
+            sys.exit("Merging the company repo's master failed; nothing was copied:\n" + r.stderr)
 
     where = {}
     for plugin, names in cfg["plugins"].items():
@@ -117,6 +135,13 @@ def main():
         print("Dry run: nothing written.")
         return
 
+    docs = os.path.join(target, "tools", "build_docs.py")
+    if os.path.isfile(docs):
+        r = subprocess.run([sys.executable, docs], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit("Rebuilding the docs failed:\n" + r.stderr)
+        print(r.stdout.strip())
+
     src_rev = git(HERE, "rev-parse", "--short", "HEAD")
     dirty = git(HERE, "status", "--porcelain", "--", "plugins")
     note = f" (hawkes-skills {src_rev}{' + uncommitted edits' if dirty else ''})"
@@ -132,11 +157,15 @@ def main():
 
     if a.no_push:
         return
-    if not git(target, "remote", check=False):
+    if not has_remote:
         print("No remote set on the company repo yet, so nothing was pushed.")
         return
-    git(target, "push", "-q")
-    print("Pushed. The team gets it the next time Claude Code starts.")
+    git(target, "push", "-q", "origin", "HEAD:refs/heads/" + BRANCH)
+    url = git(target, "remote", "get-url", "origin")
+    print(f"Pushed to branch {BRANCH}.")
+    print("If no PR is open from it yet, open one into master:")
+    print(f"  {url}/pullrequestcreate?sourceRef={BRANCH}&targetRef=master")
+    print("The team gets it once the PR is merged and Claude Code restarts.")
 
 
 if __name__ == "__main__":
