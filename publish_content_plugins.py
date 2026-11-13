@@ -3,7 +3,7 @@ r"""
 publish_content_plugins.py -- copy the skills into the company plugin repo.
 
 hawkes-skills (this repo) is where skills are written. The company repo
-(Tools.Blueprints.Content, cloned at ../hawkes-content-plugins) is how the team
+(Tools.Blueprints.Content, cloned at ../Tools.Blueprints.Content) is how the team
 receives them: hawkes-qb (any title), hawkes-interactives (widgets) and
 hawkes-stat (statistics). content_plugins.json says which skill goes where.
 

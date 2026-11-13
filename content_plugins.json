@@ -1,6 +1,6 @@
 {
   "_about": "Which company plugin each skill goes to. publish_content_plugins.py reads this. A skill not listed here stops the publish until it is added. Skills in not_published stay in hawkes-skills only.",
-  "target": "../hawkes-content-plugins",
+  "target": "../Tools.Blueprints.Content",
   "plugins": {
     "hawkes-qb": [
       "hawkes-qb-authoring",
