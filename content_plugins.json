@@ -7,9 +7,11 @@
       "hawkes-qb-bulk-upload",
       "hawkes-qb-sync",
       "qb-dashboard-builder",
-      "hawkes-interactive-html",
-      "hawkes-widget-accessibility",
       "qb-question-review-calculus"
+    ],
+    "hawkes-interactives": [
+      "hawkes-interactive-html",
+      "hawkes-widget-accessibility"
     ],
     "hawkes-stat": [
       "hawkes-beg-authoring-rules",
