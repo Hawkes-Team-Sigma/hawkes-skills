@@ -1,11 +1,10 @@
 {
-  "_about": "Which company plugin each skill goes to. publish_content_plugins.py reads this. A skill not listed here stops the publish until it is added.",
+  "_about": "Which company plugin each skill goes to. publish_content_plugins.py reads this. A skill not listed here stops the publish until it is added. Skills in not_published stay in hawkes-skills only.",
   "target": "../hawkes-content-plugins",
   "plugins": {
     "hawkes-qb": [
       "hawkes-qb-authoring",
       "hawkes-qb-bulk-upload",
-      "qb-dashboard-builder",
       "qb-question-review-calculus"
     ],
     "hawkes-interactives": [
@@ -35,5 +34,8 @@
       "beg4-widget-simplify",
       "hawkes-qb-sync"
     ]
-  }
+  },
+  "not_published": [
+    "qb-dashboard-builder"
+  ]
 }

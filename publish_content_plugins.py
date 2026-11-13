@@ -96,12 +96,17 @@ def main():
                 sys.exit(f"{n} is listed under both {where[n]} and {plugin}")
             where[n] = plugin
 
+    skip = set(cfg.get("not_published", []))
+    both = skip & set(where)
+    if both:
+        sys.exit("Listed both in a plugin and in not_published: " + ", ".join(sorted(both)))
     have = sorted(d for d in os.listdir(SKILLS)
-                  if os.path.isfile(os.path.join(SKILLS, d, "SKILL.md")))
+                  if os.path.isfile(os.path.join(SKILLS, d, "SKILL.md")) and d not in skip)
     unlisted = [s for s in have if s not in where]
     if unlisted:
-        sys.exit("Not in content_plugins.json yet, add each to hawkes-qb or "
-                 "hawkes-stat:\n  " + "\n  ".join(unlisted))
+        sys.exit("Not in content_plugins.json yet, add each to a plugin "
+                 "(" + ", ".join(cfg["plugins"]) + ") or to not_published:\n  "
+                 + "\n  ".join(unlisted))
     gone = [s for s in where if s not in have]
 
     changed, removed = [], []
@@ -150,7 +155,10 @@ def main():
              for s, p in new.items()]
     names += [r.split("/", 1)[1] + " removed" for r in removed
               if r.split("/", 1)[1] not in new]
-    msg = "Update " + ", ".join(names) + note
+    upd = [n for n in names if not n.endswith(" removed")]
+    rem = [n[:-len(" removed")] for n in names if n.endswith(" removed")]
+    parts = (["Update " + ", ".join(upd)] if upd else []) + (["Remove " + ", ".join(rem)] if rem else [])
+    msg = "; ".join(parts) + note
     git(target, "add", "-A")
     git(target, "commit", "-q", "-m", msg)
     print("Committed: " + git(target, "log", "--oneline", "-1"))
