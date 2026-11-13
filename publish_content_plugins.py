@@ -120,7 +120,11 @@ def main():
     src_rev = git(HERE, "rev-parse", "--short", "HEAD")
     dirty = git(HERE, "status", "--porcelain", "--", "plugins")
     note = f" (hawkes-skills {src_rev}{' + uncommitted edits' if dirty else ''})"
-    names = [c.split("/", 1)[1] for c in changed] + [r.split("/", 1)[1] + " removed" for r in removed]
+    new = {c.split("/", 1)[1]: c.split("/", 1)[0] for c in changed}
+    names = [f"{s} moved to {p}" if any(r.endswith("/" + s) for r in removed) else s
+             for s, p in new.items()]
+    names += [r.split("/", 1)[1] + " removed" for r in removed
+              if r.split("/", 1)[1] not in new]
     msg = "Update " + ", ".join(names) + note
     git(target, "add", "-A")
     git(target, "commit", "-q", "-m", msg)
