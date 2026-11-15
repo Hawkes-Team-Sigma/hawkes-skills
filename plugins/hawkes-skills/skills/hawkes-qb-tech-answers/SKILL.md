@@ -436,6 +436,26 @@ answer"*. **On a single-route question that WARN is expected and should not be
 "fixed" back to 0.05.** Set it to zero deliberately, and leave a reviewer no reason
 to reverse it.
 
+## A tool's displayed decimals must not double-round (author, 2026-11-15)
+
+A card's Result is what the tool SHOWS, and a student rounds that shown value to the stem's
+places. When the tool's default display carries only one or two places more than the stem asks
+for, rounding the display can land one unit off the key (Minitab 1 Variance shows the interval
+to about three significant figures: 30.25 for 30.246, which rounds to 30.3, not 30.2). Fix it in
+the card, never in the key:
+
+- **Minitab:** the tool already has the setting, and the Function Finder and OT 9.x cards use it:
+  "In the output, click the arrow at the top-right of the <table> table, choose **Table
+  Options**, and under **Column Options** set **Decimal places** to **Custom**, N." Pick N so
+  that the N-place value rounds to the key in EVERY version (assert it in the build script); 4 is
+  the OT 9.2.1 value, and 6 was needed for the BEG3 8.5 intervals at three places.
+- **Other tools:** widen the display the tool's own documented way (SPSS Variable View
+  Decimals, Excel cell format) before falling back to accepting the tool's answer as an extra
+  100% answer (the TI-84 last-digit and JMP four-decimal cases, where no setting exists).
+
+A build that asserts "every tool's Result rounds to the technology key" catches this; never drop
+a tool from that assertion to make it pass.
+
 ## Guardrails learned the hard way
 
 - **Compare the ROUNDED values, not the raw ones.** QB rounds the entry to

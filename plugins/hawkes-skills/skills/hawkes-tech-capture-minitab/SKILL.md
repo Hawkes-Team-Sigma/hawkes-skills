@@ -190,6 +190,18 @@ from the spec keeps every tool on the same numbers.
 Add its dialog field names, its `function`/`distribution` values per region, and its
 direct-probability calculation for the verification. All three or none.
 
+## Output decimal places: Table Options (author, 2026-11-15)
+
+Minitab web prints its output tables at a precision it picks from the data (1 Variance: the
+interval to about three significant figures of s; see `minitab_ch8_ci_dump.txt` and
+`minitab_85_rebuild_dump.txt`). Any table can show more: click the arrow at the top-right of the
+table in the output, choose **Table Options**, and under **Column Options** set **Decimal places**
+to **Custom** and type the number. The Function Finder's Minitab cards and the OT 9.x panels
+already carry this step. Use it on a card whenever the default display could round to a
+different answer than the key at the stem's places (rule: hawkes-qb-tech-answers, "A tool's
+displayed decimals must not double-round"). Do not write that Minitab "shows N decimals" as a
+limit: it is a default, and the setting changes it.
+
 ## TWO destinations, two rigs — pick the right one FIRST
 
 Minitab captures feed two different products, and the wrong rig produces a
