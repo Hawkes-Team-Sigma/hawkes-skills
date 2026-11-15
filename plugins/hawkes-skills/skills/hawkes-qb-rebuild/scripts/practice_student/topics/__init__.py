@@ -25,7 +25,7 @@ formula in the question cannot confirm itself. A topic module provides:
 A finding is (level, code, [where,] message[, example]); level is ERROR, WARN or NOTE.
 Add a topic here and in TOPICS, then name it in the lesson's spec file.
 """
-from . import one_var_spread, two_sample_t, two_sample_z, two_set_cv, empirical_rule, chebyshev, grouped_spread
+from . import one_var_spread, two_sample_t, two_sample_z, two_set_cv, empirical_rule, chebyshev, grouped_spread, variance_ci
 
 TOPICS = {
     'two_sample_t_ci': two_sample_t,
@@ -35,6 +35,7 @@ TOPICS = {
     'empirical_rule': empirical_rule,
     'chebyshev': chebyshev,
     'grouped_spread': grouped_spread,
+    'variance_ci': variance_ci,
 }
 
 
