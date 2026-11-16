@@ -2389,6 +2389,10 @@ Neither is reasoned from the rule — both come from counting the bank on
   (tried as Writer v2.11.56, withdrawn). History: 2026-11-11 the cells went to plain
   commas, which Elite then flagged in the code. A column an answer box reads is exempt;
   a cell is never placed straight in prose.
+  **A Copy Data table is the exception: its values stay bare numbers (`1498824`, no
+  comma and no `{,}`)** so the paste works in R, Excel, SPSS and the other tools
+  (Copy Data rule, 2026-11-12); a column that feeds both a data table and the math
+  gets two columns, bare for the table and `{,}` for the math.
 
 #### One thing for whoever writes the next checker
 
