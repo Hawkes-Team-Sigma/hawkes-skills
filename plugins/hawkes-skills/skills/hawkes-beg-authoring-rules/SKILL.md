@@ -2381,14 +2381,14 @@ Neither is reasoned from the rule — both come from counting the bank on
   misreports the tool. Its data table already carries commas, so the question is
   consistent where a reader sees it.
 - **An iteration-table cell writes a big number `1{,}947{,}792`, never the plain
-  comma** (ERROR `cell-braced-comma`, Elite 4.6.TB6/TB13, 2026-11-16). The question is
-  saved with **HQ Writer v2.11.56 or later** (or built by `make_bulk.js`), which writes
-  the student copy of the table (SetMathML) with the plain comma, so students see
-  `1,947,792` in `<mn>` and `<mtext>` alike. History: `{,}` showed students the code in
-  `<mn>` (4.6.TB13/TB6, 2026-11-05, 11-11) because the student copy carried it; the
-  2026-11-11 switch to plain commas then broke Elite's code rule (2026-11-16). Tested
-  live on a copy of 4.6.TB6, Writer and Bulk Upload routes. A column an answer box reads
-  is exempt, and a cell is never placed straight in prose.
+  comma, and every expression holds that column as TEXT:
+  `<mtext>@Variable.var[S]</mtext>`, never `<mn>@Variable.var[S]</mn>`** (ERROR
+  `cell-braced-comma`, Elite 4.6.TB6/TB13, 2026-11-16). Proven live on 4.6.TB6: with
+  the same `{,}` cells, `<mtext>` shows students `119,759,850` and `<mn>` shows
+  `420{,}300{,}045`. Filling the table's student copy (SetMathML) does not fix it
+  (tried as Writer v2.11.56, withdrawn). History: 2026-11-11 the cells went to plain
+  commas, which Elite then flagged in the code. A column an answer box reads is exempt;
+  a cell is never placed straight in prose.
 
 #### One thing for whoever writes the next checker
 

@@ -148,10 +148,10 @@ usually referenced from both sides: `\variable[var][F]` in the `value` *and*
 `<mn>@Variable.var[F]</mn>` in the `mathml`. One cell cannot be `{,}` for one
 and `,` for the other.
 
-**Superseded 2026-11-16:** a cell writes `62{,}500` in every column (Elite's rule,
-4.6.TB6/TB13). The braces reached the student only through the table's student copy
-(SetMathML); HQ Writer v2.11.56 and `make_bulk.js` now write that copy with the plain
-comma, tested live on a copy of 4.6.TB6. The old advice follows for the record.
+**Superseded 2026-11-16 (live test on 4.6.TB6):** a cell writes `62{,}500` (Elite's
+rule) and every expression holds that column as text, `<mtext>@Variable.var[F]</mtext>`,
+which shows students `62,500`. In `<mn>` the braces show. The old advice follows for the
+record.
 
 **So a column whose value lands inside `<mn>` holds a plain comma** —
 `62,500` — which is also the bank's own form for a literal (`<mn>1,057,315</mn>`).

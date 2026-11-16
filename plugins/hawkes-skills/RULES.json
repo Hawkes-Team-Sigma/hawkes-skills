@@ -2344,9 +2344,9 @@
  },
  {
   "id": "cell-braced-comma",
-  "statement": "An iteration-table cell writes a big number 1{,}947{,}792, never the plain comma; saved with HQ Writer v2.11.56+ so students see 1,947,792 (Elite, 4.6.TB6/TB13, 2026-11-16)",
+  "statement": "An iteration-table cell writes a big number 1{,}947{,}792, never the plain comma, and every expression holds that column as text, <mtext>@Variable.var[X]</mtext>, never <mn> (Elite 4.6.TB6/TB13; live test 2026-11-16)",
   "enforced": "ERROR",
-  "error_checks": 1,
+  "error_checks": 2,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],

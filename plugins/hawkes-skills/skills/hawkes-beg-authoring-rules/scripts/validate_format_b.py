@@ -3328,17 +3328,16 @@ def check_ee_formula_inline(q, warnings):
 
 
 def check_formatted_column_in_mn(q, errors):
-    """An iteration-table cell writes a big number the Expression Builder way,
-    1{,}947{,}792, never with the plain comma (Elite's rule, 4.6.TB6/TB13, 2026-11-16).
+    """A big number in an iteration-table cell is written 1{,}947{,}792 (Elite's rule,
+    4.6.TB6/TB13, 2026-11-16), and every expression holds that column as TEXT,
+    <mtext>@Variable.var[S]</mtext>, never as a number, <mn>@Variable.var[S]</mn>.
 
-    History: '{,}' once showed students the code in <mn> (4.6.TB13/TB6, Elite
-    2026-11-05 and 2026-11-11), so on 2026-11-11 the cells went to plain commas and
-    Elite then flagged the plain commas in the code (2026-11-16). The code was never
-    the problem: the student copy of the table (SetMathML) carried '{,}' into <mn>.
-    HQ Writer v2.11.56 and make_bulk.js now write that copy with the plain comma,
-    tested live on a copy of 4.6.TB6 (Writer and Bulk Upload routes), so the cell
-    takes '{,}' everywhere. A column an answer box reads is exempt: the grader
-    compares the raw text."""
+    Proven live on 4.6.TB6 (Hala, 2026-11-16): with the same {,} cells, Step 1's
+    <mtext> showed 119,759,850 while Step 2's <mn> showed 420{,}300{,}045; after the
+    <mn> became <mtext>, Step 2 showed 97,704,407,790. Filling the table's student copy
+    (SetMathML) with plain commas did NOT fix it (Writer v2.11.56, withdrawn).
+    History: 2026-11-11 the cells went to plain commas, which Elite then flagged in the
+    code. A column an answer box reads is exempt: the grader compares the raw text."""
     import re as _re
     graded = set()
     def _scan(o, in_ans=False):
@@ -3349,11 +3348,12 @@ def check_formatted_column_in_mn(q, errors):
             for v in o:
                 _scan(v, in_ans)
         elif isinstance(o, str) and in_ans:
-            for m in _re.finditer(r"(?:\\variable\[|@Variable\.)(\w+)[\]\[]+(\w+)\]", o):
+            for m in _re.finditer(r"(?:\variable\[|@Variable\.)(\w+)[\]\[]+(\w+)\]", o):
                 graded.add((m.group(1), m.group(2)))
     _scan(q.get("steps") or [])
     col = lambda ci: chr(65 + ci) if ci < 26 else chr(64 + ci // 26) + chr(65 + ci % 26)
     plain = _re.compile(r"-?\d{1,3}(,\d{3})+(\.\d+)?")
+    braced = set()
     for v in q.get("variables") or []:
         rows = v.get("set") or []
         bad = sorted({ci for r in rows for ci, c in enumerate(r)
@@ -3361,8 +3361,27 @@ def check_formatted_column_in_mn(q, errors):
         if bad:
             errors.append(
                 f"variables {v.get('name')}: column(s) {', '.join(col(ci) for ci in bad)} hold a plain-comma "
-                f"thousands separator -- a cell writes 1{{,}}947{{,}}792 (Elite, 4.6.TB6/TB13, 2026-11-16); "
-                f"save with HQ Writer v2.11.56 or later so students see the comma")
+                f"thousands separator -- a cell writes 1{{,}}947{{,}}792 (Elite, 4.6.TB6/TB13, 2026-11-16)")
+        braced |= {(v.get("name"), col(ci)) for r in rows for ci, c in enumerate(r) if isinstance(c, str) and "{,}" in c}
+    mml = []
+    def _mml(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if isinstance(v, str) and k.lower() == "mathml":
+                    mml.append(v)
+                else:
+                    _mml(v)
+        elif isinstance(o, list):
+            for v in o:
+                _mml(v)
+    _mml(q)
+    inmn = sorted({(m.group(1), m.group(2)) for t in mml
+                   for m in _re.finditer(r"<mn>\s*@Variable\.(\w+)\[(\w+)\]\s*</mn>", t)} & braced)
+    if inmn:
+        errors.append(
+            f"variables: column(s) {', '.join(n + '[' + c + ']' for n, c in inmn)} hold 1{{,}}000 and sit in "
+            f"<mn> -- students see the code '{{,}}'; hold them as text, <mtext>@Variable.var[X]</mtext> "
+            f"(4.6.TB6 live test, 2026-11-16)")
 
 
 def check_mc_main_with_sbs_mc(q, warnings):
@@ -3584,8 +3603,8 @@ def check_expression_mathml(q, errors, warnings):
                 i = i * 26 + ord(ch) - 64
             i -= 1
             vals = [r[i] for r in rows if isinstance(r, list) and i < len(r)]
-            # A number grouped 1{,}947{,}792 is exempt: HQ Writer v2.11.56 writes its student
-            # copy with the plain comma (cell-braced-comma, 2026-11-16).
+            # A number grouped 1{,}947{,}792 is exempt: held in <mtext> it shows the comma
+            # (cell-braced-comma; check_formatted_column_in_mn errors on <mn>), 2026-11-16.
             hit = next((x for x in vals if re.search(r"\\[A-Za-z]+|[{}^]", str(x))
                         and not re.fullmatch(r"-?\d{1,3}(\{,\}\d{3})+(\.\d+)?", str(x))), None)
             if hit is not None:

@@ -99,12 +99,11 @@ function fillSetMathML(p) {
   const colName = i => { let s = ''; i += 1; while (i) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };
   const num = x => {
     const v = String(x);
-    // Plain digits, decimals, and thousands written 10{,}200 (Elite's Expression Builder rule)
-    // or 10,200. The student copy always shows the plain comma: '{,}' inside <mn> shows the
-    // code (4.6.TB6, 2026-11-16; tested live on the Writer and Bulk Upload routes).
-    if (!/^-?\d{1,3}((,|\{,\})\d{3})+(\.\d+)?$|^-?\d+(\.\d+)?$|^-?\.\d+$/.test(v)) return '';
+    // Plain digits, decimals, and thousands with commas ("10,200": the house plain-comma
+    // dialect pairs with <mn>). The comma form is not yet confirmed against a saved dump.
+    if (!/^-?\d{1,3}(,\d{3})+(\.\d+)?$|^-?\d+(\.\d+)?$|^-?\.\d+$/.test(v)) return '';
     const a = v.replace(/^-/, '');
-    const mn = `<mn data-latex="${a}">${a.replace(/\{,\}/g, ',')}</mn>`;
+    const mn = `<mn data-latex="${a}">${a}</mn>`;
     return v.startsWith('-') ? `<mrow><mo data-latex="-">\u2212</mo>${mn}</mrow>` : mn;
   };
   for (const v of p.Variables || []) {
