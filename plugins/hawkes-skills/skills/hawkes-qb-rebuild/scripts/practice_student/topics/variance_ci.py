@@ -35,7 +35,7 @@ from scipy import stats
 
 FAMILY = {
     'half': 'alpha/2 and 1 - alpha/2', 'df': 'degrees of freedom', 'crit': 'critical values',
-    'ci': 'confidence interval', 'n': 'sample size', 's': 'sample standard deviation',
+    'ci': 'confidence interval', 'n': 'sample size', 's': 'sample standard deviation', 's2': 'sample variance',
 }
 
 PREFIX_FAMILY = [
@@ -44,6 +44,7 @@ PREFIX_FAMILY = [
     ('crit', r'χ'),
     ('df', r'd\s*f\s*='),
     ('n', r'^\s*n\s*=\s*$'),
+    ('s2', r'^\s*s\s*2\s*=\s*$'),
     ('s', r'^\s*s\s*=\s*$'),
 ]
 TEXT_FAMILY = [
@@ -144,6 +145,7 @@ def quantities(q, row, spec):
     add('n', 'n', 'right', n, 'the sample size')
     add('n_df', 'n', 'wrong', df, 'the degrees of freedom in place of the sample size')
     add('s', 's', 'right', math.sqrt(var), 'the sample standard deviation')
+    add('s2', 's2', 'right', var, 'the sample variance')
     # critical values (right-tail areas alpha/2 and 1 - alpha/2)
     xR, xL = stats.chi2.isf(a / 2, df), stats.chi2.isf(1 - a / 2, df)
     tR, how, rows = table_value(df, a / 2)
