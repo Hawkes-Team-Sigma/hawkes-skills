@@ -96,7 +96,9 @@ def quantities(q, row, spec):
             for o in others:
                 add('other', 'wrong', 100 * G[o][1] / G[o][0], 'the other set\'s coefficient of variation', fb=True)
         return Q
-    key = (id(q), row)
+    # keyed by the file, not id(q): Python reuses an id once a question is freed, so a batch run handed one
+    # question another's cached answers (BEG 2e 8.5.26 got PCN12b's interval, 2026-11-16)
+    key = (getattr(q, 'path', id(q)), row)
     if key in _cache:
         return _cache[key]
     A, B = _stats(_set(q, row, spec, 'a')), _stats(_set(q, row, spec, 'b'))

@@ -33,6 +33,14 @@ import subprocess
 import sys
 import tempfile
 
+# A warning can hold a character the console code page cannot print (U+2212 minus, 2026-11-16): the print
+# raised UnicodeEncodeError and the commit failed for a non-blocking warning. Write UTF-8, replace what fails.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding='utf-8', errors='replace')
+    except Exception:
+        pass
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 VALIDATOR = os.path.join(HERE, "validate_format_b.py")
 HARD = [os.path.join(HERE, n) for n in ("spacing_rules.py", "tech_card_prose.py")]

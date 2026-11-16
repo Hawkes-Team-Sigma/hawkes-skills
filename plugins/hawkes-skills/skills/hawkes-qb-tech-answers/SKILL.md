@@ -452,9 +452,45 @@ the card, never in the key:
 - **Other tools:** widen the display the tool's own documented way (SPSS Variable View
   Decimals, Excel cell format) before falling back to accepting the tool's answer as an extra
   100% answer (the TI-84 last-digit and JMP four-decimal cases, where no setting exists).
+- **SPSS Frequencies (tested in SPSS 2026-11-16, BEG3 8.5):** the Statistics table prints the
+  standard deviation to the data variable's Decimals plus 3 (typed data defaults to 2, so
+  .41662) and the variance to 3 places whatever the Decimals (.002 for 0.002020; Descriptives,
+  Means and Explore print it the same). A card whose Result needs more ends with the 5.1 card's
+  step: "To see the decimals, double-click the table, select the **Variance** (or **Std.
+  Deviation**) cell, right-click, choose **Cell Properties**, and set **Decimals** to 6."
+- **JMP Distribution (tested on 203 versions, 2026-11-16):** Summary Statistics shows 7 decimal
+  places and the Confidence Intervals table 6, trailing zeros dropped (0.416619, 0.275458). A
+  card's JMP Result uses those rules, not a count of significant figures.
+- **Desmos:** shows 12 significant digits of its own double arithmetic; an endpoint the student
+  divides in Desmos uses the critical value as Desmos displays it.
 
 A build that asserts "every tool's Result rounds to the technology key" catches this; never drop
-a tool from that assertion to make it pass.
+a tool from that assertion to make it pass. The **tool check** (`hawkes-qb-rebuild`, Finishing
+a lesson) runs the cards in the real tools and catches a Result that is right but shown with
+digits the tool does not print.
+
+## Wrong answers when two routes are accepted (author, 2026-11-16)
+
+When the table answer and the technology answer are both 100%, a student can make the SAME
+mistake from either route, and the two give different numbers. Store each mistake from BOTH
+routes, with the same feedback:
+
+- Each listed mistake that uses the critical values (endpoints swapped, no square root or
+  square roots taken, n in place of n − 1, α in place of α/2, s in place of s², the other
+  confidence level) gets a twin from the other route's critical values.
+- A mistake only one route can make keeps one entry (the row for df = n, the farther row, one
+  row alone at a halfway df: the table only).
+- Where both routes give the same numbers at the question's decimals, or the twin would equal a
+  correct box or another listed mistake (a different feedback), the twin slot repeats the
+  mistake. The validator does not flag two equal wrong answers.
+
+**Why:** in the BEG3 8.5 live test (2026-11-16) a student who forgot the square root after
+reading the table got only the general feedback, because the stored mistake held the
+technology numbers (21.9043, 72.3469 against the table's 21.9045, 72.3436). The build scripts,
+the validator and the practice student all passed it. The practice student (`variance_ci`)
+now works each mistake from the other route as well and reports "(the same mistake from the
+other route) gets only the general feedback"; that note on a question with two accepted routes
+is a defect to fix, not background.
 
 ## Guardrails learned the hard way
 

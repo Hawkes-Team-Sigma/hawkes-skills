@@ -516,13 +516,67 @@ All files are in QB-source.
 
 ## Finishing a lesson
 
-When every question in the lesson is done, build one bulk upload file with
-`hawkes-qb-bulk-upload` and tell Hala the question count, the difficulties, and
-that the objectives must be set in QB after uploading (the upload file has no
-place for them). The file holds EVERY rebuilt question in the lesson: the new
+Three steps, in this order, after the last question is built (author, 2026-11-16, BEG3 8.5):
+the tool check, the bulk upload, the live student walk. Each caught something the build,
+the validator and the practice student had passed.
+
+### 1. The tool check (before the upload)
+
+The OT and Function Finder captures already prove each ROUTE (screenshots, the capture batch
+files in `beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build`). Start from them;
+never rebuild a capture rig for a route that has one, and run a capture batch file only for a
+route that is missing. What the captures do not prove is every VERSION's numbers: the tool
+check runs each card's own inputs, version by version, in the real tool and compares what the
+tool shows with the card's Result and with the key. Scripts: `scripts/tool_check/` (README
+there). Headless, no screen needed: Excel (COM, hidden), SPSS (its batch Python), R (the R
+bundled with SPSS). Needs the browser pane visible: Desmos. Needs JMP open with no dialog
+showing: JMP (automation). Minitab, Rguroo, TI-84 and the Hawkes tool need Hala's sign-in; use
+the existing capture batch files for them.
+
+Report per tool: values that match, values the tool shows with more or fewer digits than the
+card (cosmetic, fix the card), and any value that rounds to a different answer (a real defect).
+BEG3 8.5 found: SPSS's variance printed to 3 places (the card needed a Cell Properties step),
+JMP's display rules, two Desmos last digits.
+
+### 2. The bulk upload
+
+Build one bulk upload file with `hawkes-qb-bulk-upload` and tell Hala the question count and
+the difficulties. Objectives sync through the repo workflow; do not ask her to set them. The file holds EVERY rebuilt question in the lesson: the new
 questions from code-based cases AND the rebuilt versions of QB questions that are
 already live (author, 2026-11-06). The uploaded copies are tested first; once they
 pass, they replace the live questions. The author knows the upload creates new
 copies beside the live ones: do not warn about duplicates, do not suggest saving
 the rebuilt live questions with the HQ Writer, and do not ask to save a question in
 QB after it is built. Upload each file once.
+
+### 3. The live student walk (after Hala assigns the uploaded folder in Learn)
+
+Walk every question in Learn as a student, independent of the build: never read the writer
+JSON or the build script for an expected answer. For each question:
+
+- Read the version from the page; work it from the page alone (R for technology, the book's
+  table and its row rule for the table route; the book PDF for any other table).
+- Type the correct answer: it must be marked correct.
+- Where the table and technology can differ, find versions (Try Similar) where they do and type
+  each route on its own version: both must get full credit; check once per question that the
+  Correct Answer box shows the technology answer and the Solution gives both.
+- On another version type one common mistake: it must be marked wrong, and Explain Error must
+  show its own feedback (read the text). On two-route questions make the mistake from the table
+  values too.
+- Open the Solution once per question type (data table, tech block, Therefore line), the Hint
+  where there is one (the technology link opens in a new tab), and Copy Data on raw-data
+  questions (one named column on the clipboard).
+- Log every try in `Claude outputs/<BOOK>_<lesson>_live_test_<date>.md`: version, typed,
+  Learn's verdict, the feedback text. Findings at the end, then the fixes made.
+
+Pitfalls (BEG3 8.5):
+- Read the page text raw. A cleanup that merges repeated words (the page says each math value
+  twice for screen readers) turned "measured in inches" into "measured inches" and "Construct
+  the" into "Constructhe": a typo report that was not real.
+- The practice counter counts each question once; on a second correct try read the result
+  message instead.
+- Two answer boxes: click each box by its position; Tab does not always move between them.
+- The app's built-in browser handles the clipboard differently from Chrome: a Copy Data
+  leftover seen there did not happen in Chrome. Check a display oddity in Chrome before
+  reporting it.
+- Opening the Solution closes that version; use Try Similar for the next try.

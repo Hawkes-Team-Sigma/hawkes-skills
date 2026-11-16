@@ -1,0 +1,44 @@
+# Tool check: each card's steps, every version, in the real tool
+
+Built for the BEG3 8.5 rebuild (2026-11-16). Step 1 of "Finishing a lesson" in `../../SKILL.md`.
+The OT and Function Finder captures prove each ROUTE; this checks every VERSION's numbers: it reads
+each question's technology panels (the tool's typed inputs and formulas, and the Result values the card
+says the tool shows), runs them in the tool, and compares.
+
+Run every script from an empty output folder (results are written to the current folder, or to
+`TOOL_CHECK_OUT`). Give the writer files as arguments (files, globs or a folder).
+
+| Tool | How it runs | Screen | Scripts |
+|---|---|---|---|
+| Excel | COM, hidden window: types the card's inputs and formulas, reads the cell's `.Text` at default width and its full value | none | `run_excel.py <files>` -> `excel_report.json` |
+| SPSS | SPSS's own batch Python (`statisticspython3.bat`): Compute Variable expressions, the card's syntax, Frequencies printed via OMS | none | `TOOL_CHECK_FILES` = one path per line, then `statisticspython3.bat run_spss.py`; `spss_compare.py <files>` |
+| R | the R bundled with SPSS (`.../SPSS Statistics/R/bin/Rscript.exe`) | none | `student_ci.R`, `student_sd_ci_6place.R` (the live student walk's calculator) |
+| Desmos | desmos.com in the browser pane, page `Calc` object | pane VISIBLE | `make_desmos_jobs.py <files>`, `desmos_request.py` -> `desmos_run.js` (run with the browser javascript tool, save the returned list as `desmos_all.txt`), `desmos_compare.py` |
+| JMP | automation (`JMP.Application`, `RunJSLFile`) | JMP open, no dialog | `make_jmp_jsl.py <files>` -> `run_jmp.jsl` (quantiles); `make_jmp2.py <files>` -> `run_jmp2.jsl` (minimum sample sizes, Distribution); `jmp_drive.py run_jmp.jsl jmp_out.txt`, `jmp_drive.py run_jmp2.jsl jmp_out2.txt`; `jmp_compare.py <files>` |
+
+Minitab, Rguroo, TI-84 and the Hawkes tool need Hala's sign-in; use the capture batch files in
+`beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build` (for example
+"Check Minitab QB 8.5 intervals (double-click me).bat", which reads Minitab's interval at full precision).
+
+## What the comparisons say
+
+- **same / rounded**: the tool gives the card's value (the card may give it rounded, an "approximately" line).
+- **narrow / shows fewer places**: the tool shows fewer digits than the card. Cosmetic, but fix the card, or
+  add the tool's step to show more (SPSS Cell Properties).
+- **SPSS Frequencies** is read at SPSS's default display. When the card adds the Cell Properties step
+  (Decimals 6), 'spss shows fewer places' is expected; confirm the step once with `SpssClient`
+  (set the cell's decimals, read the cell text).
+- **KEY**: the tool's value rounds to the answer key at the question's places. **KEY WRONG / WRONG** is a real defect.
+
+## Traps found on the first run (2026-11-16)
+
+- Desmos only evaluates while the browser pane is visible; a local page with the public API key does not know
+  `chisqdist`; desmos.com blocks fetches to localhost.
+- JMP: a script started with `jmp.exe file.jsl` sat behind an unseen dialog; `||=` broke a JSL script with no
+  log; a 4,999-row formula table hung under automation (make_jmp2 loops instead). Ask Hala to clear any JMP
+  dialog first.
+- SPSS: the `stats.exe` GUI is not needed; `SpssClient` (in the GUI's Python) can set a pivot cell's
+  decimals, which is what Cell Properties does, to confirm a card step.
+- Panels are parsed from the solution HTML (`panels.py`): the interval, critical-value, minimum-sample-size and
+  raw-data descriptive cards of 8.5. A new card shape needs its parser added before its numbers can be trusted;
+  a SKIP line in the output means a panel was not understood.

@@ -117,7 +117,9 @@ _cache = {}
 
 
 def quantities(q, row, spec):
-    key = (id(q), row)
+    # keyed by the file, not id(q): Python reuses an id once a question is freed, so a batch run handed one
+    # question another's cached answers (BEG 2e 8.5.26 got PCN12b's interval, 2026-11-16)
+    key = (getattr(q, 'path', id(q)), row)
     if key in _cache:
         return _cache[key]
     n, var, cl = inputs(q, row, spec)
@@ -183,6 +185,23 @@ def quantities(q, row, spec):
         add('ci_s', 'ci', 'wrong', ci(df * math.sqrt(var), tR, tL), 's in place of s squared', fb=True)
     else:
         add('ci_root', 'ci', 'wrong', ci(v, tR, tL, root=True), 'square roots taken (the standard deviation interval)', fb=True)
+    # THE SAME MISTAKE FROM THE OTHER ROUTE (live test, BEG3 8.5, 2026-11-16): a student who forgot the square root
+    # after reading the table got only the general feedback, because the stored mistake held the technology
+    # numbers. Each critical-value mistake above is worked from one route; its twin from the other route must
+    # land on a listed mistake too. A twin that rounds to the same answer adds nothing and is skipped.
+    tR_a, tL_a = table_value(df, a)[0], table_value(df, 1 - a)[0]
+    tech_lo, tech_hi = ci(v, xR, xL)
+    twins = [('ci_swap', (tech_hi, tech_lo)),
+             ('ci_n', ci(n * var, tR, tL)),
+             ('ci_alpha', ci(v, tR_a, tL_a))]
+    if sd:
+        twins += [('ci_noroot', ci(v, xR, xL, root=False)), ('ci_s', ci(df * math.sqrt(var), xR, xL))]
+    else:
+        twins += [('ci_root', ci(v, xR, xL, root=True))]
+    for nm, val in twins:
+        if nm in Q:
+            src = Q[nm]
+            add(nm + '_other', src['family'], 'wrong', val, src['label'] + ' (the same mistake from the other route)', fb=True)
     _cache[key] = Q
     return Q
 
