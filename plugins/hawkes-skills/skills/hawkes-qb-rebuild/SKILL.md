@@ -45,9 +45,28 @@ computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
    feedback for every wrong answer only when the scrape ran with "probe all wrong".
 2. **The audit** (`beg3_audit.json`, `dbs2_audit.json`, `dis4_audit.json` in
    QB-source) decides the objective (ObjectiveID, ObjectiveName) and the level of
-   difficulty (LOD 0 = Low, 1 = Medium, 2 = High). Both can be changed later at
+   difficulty (0 = Low, 1 = Medium, 2 = High). Both can be changed later at
    deployment. The objectives shown in the live course are the old ones; the
    audit wins over the live course.
+   **The level comes from the audit's `New LOD` column, never the old `LOD`
+   column** (student-performance formula, Hala 2026-11-16). `New LOD` is the
+   case's level from its own Certify results; `LOD basis` says why. Write it in
+   the JSON's `"difficulty"` as `Low`, `Medium` or `High`:
+   - **Case rebuilt as it is** (or split into parts that keep the case's skill):
+     `New LOD`.
+   - **`LOD basis` starts with "Held: Tricky"** (students answer fast but miss
+     often, so the review checks for a design flaw first). A rebuild fixes the
+     design, so the rebuilt question takes the **`Objective LOD`** column instead;
+     its own results are rechecked after 100 students.
+   - **New question with no case of its own** (a new split such as PCN1b, a new
+     part): the level of its objective. Run
+     `python tools/new_lod.py <ObjectiveID>` in QB-source; a new objective falls
+     back to its subtopic (marked estimated). No objective ID means no level yet:
+     flag it to Hala with the objective proposal.
+   - Never raise a level because the question is long or has many steps; go one
+     level up only when one answer bundles several skills.
+   `python tools/new_lod.py <problem case ID or QB name>` prints the level and its
+   basis for any case. State the level and its basis in the proposal.
    **Then check that the audit's objective is accurate for this question**
    (author, 2026-10-24): read what every part actually asks students to do and
    compare it with the objective's wording, verb and scope. If it does not match
@@ -177,8 +196,10 @@ upload file (`hawkes-qb-bulk-upload`).
      answer is rechecked. A failure in the deployed question is also logged on the
      tracker (problem "Condition not met").
    - **Structure.** A multi-skill question is split into one skill per step.
-   - **Settings.** Objective and difficulty from the audit, with the objective
-     checked against what the question asks; any mismatch is flagged, not fixed.
+   - **Settings.** Objective from the audit, checked against what the question
+     asks (any mismatch is flagged, not fixed). Difficulty from the audit's
+     `New LOD` (or `Objective LOD` for a held Tricky case or a new split), as in
+     "The source of truth", step 2.
    - **Method card** for EVERY computed part (see "The sign-off", moment 1), even
      when the rebuild keeps the deployed numbers: the deployed method itself may be
      wrong. The "ok" on the proposal approves the method only when the person says
