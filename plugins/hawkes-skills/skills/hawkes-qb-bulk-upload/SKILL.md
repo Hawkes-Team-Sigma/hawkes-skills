@@ -81,7 +81,7 @@ The converter below handles all of that, using the same engine the Writer uses, 
 
 - `scripts/make_bulk.js`: the converter (`node make_bulk.js <folder or file> [...] [-o output.json]`; without `-o` it writes `<folder>_bulk_upload.json` next to the input).
 - `scripts/seed_step.json`: the blank step template the engine fills.
-- `scripts/Hawkes_QB_Writer_v2.11.54.user.js`: the Writer whose save logic is the engine, so a bulk-uploaded question matches what the Writer would save.
+- `scripts/Hawkes_QB_Writer_v2.11.56.user.js`: the Writer whose save logic is the engine, so a bulk-uploaded question matches what the Writer would save.
 
 The canonical copies live in the QB-source repo (`tools/bulk_upload/` and `tools/Hawkes_QB_Writer_v*.user.js`). **When the Writer gets a new version, or the converter changes, copy them here** (replace the old Writer file, do not keep two), rebuild the shared skill file with `python make_skill_zips.py hawkes-qb-bulk-upload`, and hand out the new file: a copy already shared keeps the old engine.
 

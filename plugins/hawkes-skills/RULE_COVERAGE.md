@@ -315,7 +315,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 4/9 | 0, 7, 8, 13, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
-| `cell-plain-comma` | ERROR | 1/0 | — | 0 |
+| `cell-braced-comma` | ERROR | 1/0 | — | 0 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
 | `copy-data` | ERROR | 5/0 | 17, 13, 19 | 6 |
 | `counting-notation-braced` | ERROR | 1/0 | 19q | 1 |

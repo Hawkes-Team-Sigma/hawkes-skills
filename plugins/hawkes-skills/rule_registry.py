@@ -945,13 +945,13 @@ TOPICS = [
      "Every unit goes in math, full words too: the value's expression ends \\unitapplication\\unit "
      "(Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)",
      ["after a value as plain text"]),
-    # 2026-11-11: 4.6.TB6 came back to Elite with '{,}' showing. The check existed (ERROR)
-    # but had no registry entry and no commit gate ran it; the rule allowed '{,}' with
-    # <mtext>, a trap any new <mn> expression reopened. Cells now take the plain comma.
-    ("cell-plain-comma",
-     "An iteration-table cell holds the plain comma (1,947,792), never the LaTeX {,}, which shows "
-     "as the code in <mn> and prose (Elite, 4.6.TB6/TB13, 2026-11-05 and 2026-11-11)",
-     ["thousands separator -- a cell takes the plain comma"]),
+    # 2026-11-16: reversed. Elite wants {,} in the code; the '{,}'-on-screen defect came
+    # from the student copy (SetMathML), which Writer v2.11.56 / make_bulk.js now fill
+    # with the plain comma (tested live on a copy of 4.6.TB6).
+    ("cell-braced-comma",
+     "An iteration-table cell writes a big number 1{,}947{,}792, never the plain comma; saved with "
+     "HQ Writer v2.11.56+ so students see 1,947,792 (Elite, 4.6.TB6/TB13, 2026-11-16)",
+     ["plain-comma thousands separator -- a cell writes"]),
     ("calculator-name-minorm",
      "A calculator command is one \\minorm name (normalcdf, invNorm, normaldist), not split; R names "
      "still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)",

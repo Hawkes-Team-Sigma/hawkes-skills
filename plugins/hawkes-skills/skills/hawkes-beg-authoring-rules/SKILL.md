@@ -2380,15 +2380,15 @@ Neither is reasoned from the rule — both come from counting the bank on
   each tool prints; a comma in the first breaks grading and in the second
   misreports the tool. Its data table already carries commas, so the question is
   consistent where a reader sees it.
-- **An iteration-table cell holds the PLAIN comma, never `{,}`** (ERROR,
-  2026-11-11). `1,947,792` renders right in `<mn>`, `<mtext>` and prose; `{,}`
-  shows as the literal code in `<mn>` and in prose. The old "two dialects" rule
-  (braced form allowed with `<mtext>`) was a trap: any later edit that wrote a new
-  expression the default way, with `<mn>`, broke it again, and 4.6.TB6 went back to
-  Elite with the code showing on 2026-11-11 after it had been fixed on 11-05. All
-  seven braced files were converted (3.2.TB40, 4.5.RD2, 4.6.TB6/TB13, 7.3.TB1-6,
-  8.3.RD1/TB23-24). `{,}` still belongs in an expression's TeX `value` written by
-  hand (`10{,}000`); it is only the variable CELL that takes the plain comma.
+- **An iteration-table cell writes a big number `1{,}947{,}792`, never the plain
+  comma** (ERROR `cell-braced-comma`, Elite 4.6.TB6/TB13, 2026-11-16). The question is
+  saved with **HQ Writer v2.11.56 or later** (or built by `make_bulk.js`), which writes
+  the student copy of the table (SetMathML) with the plain comma, so students see
+  `1,947,792` in `<mn>` and `<mtext>` alike. History: `{,}` showed students the code in
+  `<mn>` (4.6.TB13/TB6, 2026-11-05, 11-11) because the student copy carried it; the
+  2026-11-11 switch to plain commas then broke Elite's code rule (2026-11-16). Tested
+  live on a copy of 4.6.TB6, Writer and Bulk Upload routes. A column an answer box reads
+  is exempt, and a cell is never placed straight in prose.
 
 #### One thing for whoever writes the next checker
 

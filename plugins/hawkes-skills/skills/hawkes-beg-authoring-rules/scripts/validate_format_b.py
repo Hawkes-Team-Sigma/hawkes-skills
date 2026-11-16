@@ -3328,24 +3328,41 @@ def check_ee_formula_inline(q, warnings):
 
 
 def check_formatted_column_in_mn(q, errors):
-    """An iteration-table cell never holds the LaTeX separator '{,}'. Write the plain
-    comma ('1,947,792'): it renders right in <mn>, in <mtext> and in prose.
+    """An iteration-table cell writes a big number the Expression Builder way,
+    1{,}947{,}792, never with the plain comma (Elite's rule, 4.6.TB6/TB13, 2026-11-16).
 
-    History: '{,}' shows as the literal code in <mn> (4.6.TB13 Step 2, Elite
-    2026-11-05) and in prose (8.3.RD1, TB23-24). The old rule allowed it in <mtext>
-    only, so every later edit that wrote a new expression the default way (<mn>)
-    broke it again: 4.6.TB6 shipped on 2026-11-10 with this ERROR reported and Elite
-    flagged it a second time on 2026-11-11. The cells were converted to plain commas
-    that day and the braced form is now refused outright."""
+    History: '{,}' once showed students the code in <mn> (4.6.TB13/TB6, Elite
+    2026-11-05 and 2026-11-11), so on 2026-11-11 the cells went to plain commas and
+    Elite then flagged the plain commas in the code (2026-11-16). The code was never
+    the problem: the student copy of the table (SetMathML) carried '{,}' into <mn>.
+    HQ Writer v2.11.56 and make_bulk.js now write that copy with the plain comma,
+    tested live on a copy of 4.6.TB6 (Writer and Bulk Upload routes), so the cell
+    takes '{,}' everywhere. A column an answer box reads is exempt: the grader
+    compares the raw text."""
+    import re as _re
+    graded = set()
+    def _scan(o, in_ans=False):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                _scan(v, in_ans or k == "answers")
+        elif isinstance(o, list):
+            for v in o:
+                _scan(v, in_ans)
+        elif isinstance(o, str) and in_ans:
+            for m in _re.finditer(r"(?:\\variable\[|@Variable\.)(\w+)[\]\[]+(\w+)\]", o):
+                graded.add((m.group(1), m.group(2)))
+    _scan(q.get("steps") or [])
+    col = lambda ci: chr(65 + ci) if ci < 26 else chr(64 + ci // 26) + chr(65 + ci % 26)
+    plain = _re.compile(r"-?\d{1,3}(,\d{3})+(\.\d+)?")
     for v in q.get("variables") or []:
         rows = v.get("set") or []
-        bad = sorted({ci for r in rows for ci, c in enumerate(r) if isinstance(c, str) and "{,}" in c})
+        bad = sorted({ci for r in rows for ci, c in enumerate(r)
+                      if isinstance(c, str) and plain.fullmatch(c) and (v.get("name"), col(ci)) not in graded})
         if bad:
-            names = [chr(65 + ci) if ci < 26 else chr(64 + ci // 26) + chr(65 + ci % 26) for ci in bad]
             errors.append(
-                f"variables {v.get('name')}: column(s) {', '.join(names)} hold a {{,}} thousands separator "
-                f"-- a cell takes the plain comma (1,947,792); '{{,}}' shows as the code in <mn> and prose "
-                f"(Elite, 4.6.TB6/TB13, 2026-11-05 and 2026-11-11)")
+                f"variables {v.get('name')}: column(s) {', '.join(col(ci) for ci in bad)} hold a plain-comma "
+                f"thousands separator -- a cell writes 1{{,}}947{{,}}792 (Elite, 4.6.TB6/TB13, 2026-11-16); "
+                f"save with HQ Writer v2.11.56 or later so students see the comma")
 
 
 def check_mc_main_with_sbs_mc(q, warnings):
@@ -3567,7 +3584,10 @@ def check_expression_mathml(q, errors, warnings):
                 i = i * 26 + ord(ch) - 64
             i -= 1
             vals = [r[i] for r in rows if isinstance(r, list) and i < len(r)]
-            hit = next((x for x in vals if re.search(r"\\[A-Za-z]+|[{}^]", str(x))), None)
+            # A number grouped 1{,}947{,}792 is exempt: HQ Writer v2.11.56 writes its student
+            # copy with the plain comma (cell-braced-comma, 2026-11-16).
+            hit = next((x for x in vals if re.search(r"\\[A-Za-z]+|[{}^]", str(x))
+                        and not re.fullmatch(r"-?\d{1,3}(\{,\}\d{3})+(\.\d+)?", str(x))), None)
             if hit is not None:
                 warnings.append(
                     f"variables[{name}][{col}]: the column holds LaTeX ({str(hit)[:30]!r}) and is used inside "
