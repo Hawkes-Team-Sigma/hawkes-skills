@@ -3,7 +3,7 @@ and a confidence level (BEG3 8.5, DBS2 9.4, DIS4 10.5).
 
 Spec (one entry per question in the spec file):
   {"topic": "variance_ci",
-   "n": "A",                     # the sample size column
+   "n": "A",                     # the sample size column (or "n_value": 8 when every version has the same n)
    "s2": "B",                    # the sample variance column; or "s": "B" for a given standard deviation
    "cl": "D",                    # the confidence level: 95, 0.95 or "95%"
    "target": "variance",         # or "sd": the interval asked for
@@ -86,7 +86,7 @@ def inputs(q, row, spec):
 
     def c(k):
         return _num(q.cell(sn, spec[k], row))
-    n = int(round(c('n')))
+    n = int(spec['n_value']) if spec.get('n_value') else int(round(c('n')))     # n_value: the same n in every version
     var = c('s2') if spec.get('s2') else c('s') ** 2
     cl = c('cl')
     if cl > 1:

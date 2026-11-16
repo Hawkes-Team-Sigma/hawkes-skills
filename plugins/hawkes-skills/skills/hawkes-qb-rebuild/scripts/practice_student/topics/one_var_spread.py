@@ -4,6 +4,7 @@ range, and the population versions (BEG 3.2, DBS 4.2, DIS 4.2).
 Spec (one entry per question in the spec file):
   {"topic": "one_var_spread",
    "data": "A:G",          # the columns that hold the data values
+   (or "data_list": "H",   # one column holding the whole list, comma separated: a varying n)
    "set": "var"}           # optional; the first Set otherwise
 
 Every route gives the same value here (the book's formula and every technology), so
@@ -28,6 +29,9 @@ FAMILY = {'var': 'sample variance', 'sd': 'sample standard deviation', 'range': 
           'dev3': 'deviations of the first three data values', 'sq3': 'squared deviations of the first three data values'}
 
 TEXT_FAMILY = [
+    # a point estimate for a population parameter is the SAMPLE statistic (BEG3 8.5 case 13)
+    ('var', r'point estimate for the population variance'),
+    ('sd', r'point estimate for the population standard deviation'),
     ('pvar', r'population variance'),
     ('psd', r'population standard deviation'),
     ('var', r'sample variance|\bvariance\b'),
@@ -69,7 +73,8 @@ def family_of_text(question, prefix):
 
 
 def D(x):
-    return Decimal(repr(float(x)))
+    # exact for data-built values (an exact half at the rounding place stays a half: 0.00725 -> 0.0073)
+    return x if isinstance(x, Decimal) else Decimal(repr(float(x)))
 
 
 def _num(v):
@@ -78,8 +83,13 @@ def _num(v):
 
 def data(q, row, spec):
     sn = spec.get('set') or next(iter(q.sets))
-    a, b = spec['data'].split(':')
-    return [_num(q.cell(sn, col_letter(i), row)) for i in range(col_index(a), col_index(b) + 1)]
+    if spec.get('data_list'):            # one cell holds the whole list, "1.2, 2.3, ..." (a varying sample size)
+        cells = [x for x in str(q.cell(sn, spec['data_list'], row)).split(',') if x.strip()]
+    else:
+        a, b = spec['data'].split(':')
+        cells = [q.cell(sn, col_letter(i), row) for i in range(col_index(a), col_index(b) + 1)]
+    # exact decimals, so the variance of two-decimal data is exact (floats turned 0.00725 into 0.0072499...)
+    return [Decimal(repr(_num(c))) for c in cells]
 
 
 _cache = {}
@@ -155,7 +165,7 @@ def check_version(q, row, spec):
     """A version whose sample variance and standard deviation round to the same value lets
     a student who forgets the square root be graded right."""
     out = []
-    shown = [_num(t) for t in _shown(q, row)]
+    shown = [Decimal(repr(_num(t))) for t in _shown(q, row)]
     x = data(q, row, spec)
     if shown and sorted(shown) != sorted(x):
         out.append(('ERROR', 'data-not-shown', 'stem',
@@ -169,7 +179,7 @@ def check_version(q, row, spec):
                      if str((st.get('metadata') or {}).get('DecimalAccuracy') or '').isdigit()} - {0}) or [1]
     for p in places[:1]:
         qv = Decimal(1).scaleb(-p)
-        if round(v, p) == round(s, p) and v != 0:
+        if round(v, p) == round(D(s), p) and v != 0:
             out.append(('WARN', 'var-equals-sd', 'data',
                         'the sample variance and standard deviation are equal at %d decimal places, so the '
                         'missing square root cannot be told apart.' % p, f'{v.quantize(qv)} and {s.quantize(qv)}'))
@@ -183,4 +193,4 @@ def load(q, row, spec):
     n = len(x)
     m = sum(x) / n
     return {'number of data values': n,
-            'mean is a whole number': abs(m - round(m)) < 1e-9}
+            'mean is a whole number': m == m.to_integral_value()}
