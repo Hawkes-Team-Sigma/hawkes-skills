@@ -35,10 +35,11 @@ from scipy import stats
 
 FAMILY = {
     'half': 'alpha/2 and 1 - alpha/2', 'df': 'degrees of freedom', 'crit': 'critical values',
-    'ci': 'confidence interval', 'n': 'sample size', 's': 'sample standard deviation', 's2': 'sample variance',
+    'ci': 'confidence interval', 'vci': 'confidence interval for the variance (a step of a standard deviation question)', 'n': 'sample size', 's': 'sample standard deviation', 's2': 'sample variance',
 }
 
 PREFIX_FAMILY = [
+    ('vci', r'σ\s*2|σ²'),          # a step that asks for the variance interval (its box label is '< σ² <')
     ('ci', r'lower endpoint|upper endpoint'),
     ('half', r'α\s*/\s*2\s*=|alpha\s*/\s*2'),
     ('crit', r'χ'),
@@ -170,6 +171,8 @@ def quantities(q, row, spec):
         R, L = tab(n, a / 2), tab(n, 1 - a / 2)
         add('crit_dfn', 'crit', 'wrong', (R, L), 'the row for df = n')
         add('ci_dfn', 'ci', 'wrong', ci(v, R, L), 'the row for df = n', fb=True)
+    add('vci_tech', 'vci', 'right', ci(v, xR, xL, root=False), 'the variance interval with technology', ('tech',))
+    add('vci_tbl', 'vci', 'right', ci(v, tR, tL, root=False), 'the variance interval with the table values', ('table',))
     lo, hi = ci(v, tR, tL)
     add('ci_swap', 'ci', 'wrong', (hi, lo), 'the endpoints swapped', fb=True)
     add('ci_n', 'ci', 'wrong', ci(n * var, xR, xL), 'n in place of n - 1', fb=True)
