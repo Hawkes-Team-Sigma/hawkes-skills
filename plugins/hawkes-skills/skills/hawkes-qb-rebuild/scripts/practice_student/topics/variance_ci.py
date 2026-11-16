@@ -35,7 +35,7 @@ from scipy import stats
 
 FAMILY = {
     'half': 'alpha/2 and 1 - alpha/2', 'df': 'degrees of freedom', 'crit': 'critical values',
-    'ci': 'confidence interval',
+    'ci': 'confidence interval', 'n': 'sample size', 's': 'sample standard deviation',
 }
 
 PREFIX_FAMILY = [
@@ -43,6 +43,8 @@ PREFIX_FAMILY = [
     ('half', r'α\s*/\s*2\s*=|alpha\s*/\s*2'),
     ('crit', r'χ'),
     ('df', r'd\s*f\s*='),
+    ('n', r'^\s*n\s*=\s*$'),
+    ('s', r'^\s*s\s*=\s*$'),
 ]
 TEXT_FAMILY = [
     ('half', r'find\s+α\s*/\s*2|α\s*/\s*2\s+and\s+1\s*[−-]\s*α\s*/\s*2'),
@@ -138,6 +140,10 @@ def quantities(q, row, spec):
     # degrees of freedom
     add('df', 'df', 'right', df, 'the degrees of freedom, n - 1')
     add('df_n', 'df', 'wrong', n, 'the sample size in place of n - 1')
+    # a data-set question's first steps (BEG3 8.5 case 10): the sample size, then s
+    add('n', 'n', 'right', n, 'the sample size')
+    add('n_df', 'n', 'wrong', df, 'the degrees of freedom in place of the sample size')
+    add('s', 's', 'right', math.sqrt(var), 'the sample standard deviation')
     # critical values (right-tail areas alpha/2 and 1 - alpha/2)
     xR, xL = stats.chi2.isf(a / 2, df), stats.chi2.isf(1 - a / 2, df)
     tR, how, rows = table_value(df, a / 2)
