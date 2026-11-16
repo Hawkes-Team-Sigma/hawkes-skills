@@ -68,6 +68,10 @@ Map the queue row into the build:
 - **`name`** = the Proposed QB name, **verbatim**. **File** = its transform, saved to
   `BEG4/json writer/Chapter <ch>/` (the resolver prints `TARGET FILE`).
 - **`field`** = the scenario discipline (controlled vocab in beg-authoring-rules).
+- **`difficulty`** = the objective's level from student data, never a guess:
+  `python tools/new_lod.py <ObjectiveID>` in QB-source (the same value as the
+  question's `LOD` in `beg4_toc.json`). See "Level of difficulty" in
+  `hawkes-beg-authoring-rules`.
 - **Skill / part** drives the objective and the step(s); a DRILL that lists parts
   a/b/c (e.g. "Qualitative or quantitative" / "Discrete/continuous" / "Level of
   measurement") is one multi-step question, one part per step.

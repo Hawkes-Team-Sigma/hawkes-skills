@@ -226,6 +226,10 @@ its SharePoint folder; keep the link when editing the row.
 - **Objectives** flow through the objective manager: `harvest_objectives.py` →
   `stamp_objective_ids.py` → overrides baked in CI. Resolve via
   `hawkes-qb-objectives`; write `objectiveId` + `objective` into each JSON.
+- **Difficulty** is the objective's level from student data (a thread question is
+  new): `python tools/new_lod.py <ObjectiveID>` in QB-source; write it as the
+  JSON's `difficulty` and the TOC row's `LOD` (0/1/2). Never raise it for length.
+  See "Level of difficulty" in `hawkes-beg-authoring-rules`.
 - **TOC rows** (`beg4_toc.json`, sheet "BEG4 New TOC", 33 cols), one per case:
   `Chapter="TH"`, `Lesson Prefix="TH.n"`, `LessonName`=thread name, `Lesson="TH.n
   <name>"`, `LessonID=""` (blank for now), `CaseSort`=1..k in GAISE order,

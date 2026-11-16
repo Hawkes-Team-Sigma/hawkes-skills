@@ -87,6 +87,32 @@ revised in that review and overrule older text here:
   sample standard deviation is at most twice the smallest, in every iteration.
   Our rule; the book only assumes equal variances.
 
+## Level of difficulty (LOD): set from student data, never by judgment (Hala, 2026-11-16)
+
+The `"difficulty"` of every BEG question (`Low`, `Medium`, `High`; audits store
+0, 1, 2) comes from the student-performance formula: the share of answers missed
+on Certify, blended toward the objective's average when few students answered,
+split 25 / 50 / 25 at **17.2%** and **31.7%** missed. Look it up; do not estimate it.
+
+- **A question in use** (BEG3, DBS2, DIS4 case or QB question): the `New LOD`
+  column of its title audit (`beg3_audit.json`, `dbs2_audit.json`,
+  `dis4_audit.json` in QB-source). `LOD basis` says why. Never use the old `LOD`
+  column.
+- **Tricky** (answered fast, missed often; `LOD basis` starts with "Held"): the
+  level stays as it is until the question is reviewed for a design flaw. If the
+  review finds a flaw, or a rebuild fixes it, it takes `Objective LOD`.
+- **A new question** (BEG4, a thread, a new split or part): its objective's level.
+  In QB-source run `python tools/new_lod.py <ObjectiveID>`; a new objective falls
+  back to its subtopic (estimated). New BEG4 questions also carry it in the `LOD`
+  column of `beg4_toc.json`. No objective ID means no level yet: settle the
+  objective first (`hawkes-qb-objectives`).
+- **Length is not difficulty.** Never raise a level because a question has many
+  steps or takes long. Go one level up only when one answer bundles several
+  skills (better: split it into parts).
+- A new question's level is rechecked once 100 or more students have answered it.
+- `python tools/new_lod.py <problem case ID, QB name or ObjectiveID>` prints the
+  level and its basis. State both when you propose a question.
+
 ## WHICH RULE WINS, and the author's rulings on conflicts (author, 2026-10-25)
 
 A full read of every skill file (2026-10-25) found about 95 places where two written
