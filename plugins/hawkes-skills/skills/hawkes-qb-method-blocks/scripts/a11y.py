@@ -97,7 +97,8 @@ DOTTED_FN = [
     ("NORM.INV",    "NORM dot INV"),
     ("lower.tail",  "lower dot tail"),
     ("upper.tail",  "upper dot tail"),
-    (".inversecdf", " dot inverse CDF"),
+    # Elite, 6.4, 2026-11-16: "inverse C D F", letters spelled out.
+    (".inversecdf", " dot inverse C D F"),
     (".cdf",        " dot CDF"),
     (".pdf",        " dot PDF"),
 ]

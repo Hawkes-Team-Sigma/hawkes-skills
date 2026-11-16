@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 172 |
+| tracked rules | 174 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 89 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
-| not in any authoring doc | 33 |
-| not on the reviewer checklist | 95 |
-| validator checks total | 99 ERROR / 191 WARN |
+| not in any authoring doc | 35 |
+| not on the reviewer checklist | 97 |
+| validator checks total | 101 ERROR / 191 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -326,7 +326,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 10/13 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 12/13 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 8/20 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
@@ -343,6 +343,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
 | `negative-braces` | ERROR | 1/7 | 12e, 19q | 4 |
+| `portal-mtext-edge-space` | ERROR | 1/0 | — | 0 |
+| `portal-unit-space` | ERROR | 1/0 | — | 0 |
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |

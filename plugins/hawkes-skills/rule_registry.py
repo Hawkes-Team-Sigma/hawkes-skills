@@ -947,6 +947,14 @@ TOPICS = [
      ["after a value as plain text"]),
     # 2026-11-16: reversed. Elite wants {,} in the code; it shows students the comma when the
     # expression holds the column in <mtext> (proven live on 4.6.TB6), the code when in <mn>.
+    ("portal-mtext-edge-space",
+     "An <mtext> never starts or ends with a plain space; the portal drops it, so write &#160; "
+     "(Elite, 6.4.CQ6, 2026-11-16)",
+     ["starts or ends with a plain space, which the portal drops"]),
+    ("portal-unit-space",
+     "A unit follows <mo rspace=\"thickmathspace\">&#x2062;</mo>; the bare OP-mrow form shows no space "
+     "in the portal (Elite, 6.4.RD3, 2026-11-16)",
+     ["the unit has no space before it in the portal"]),
     ("cell-braced-comma",
      "An iteration-table cell writes a big number 1{,}947{,}792, never the plain comma, and every "
      "expression holds that column as text, <mtext>@Variable.var[X]</mtext>, never <mn> "

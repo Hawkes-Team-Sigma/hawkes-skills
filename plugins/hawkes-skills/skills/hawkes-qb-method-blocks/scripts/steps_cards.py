@@ -274,8 +274,14 @@ _INVNORM = ('<span aria-hidden="true">invNorm</span><span class="sr-only" '
             'style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;'
             'overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);'
             'white-space:nowrap;border:0;">inv Norm</span>')
+# Elite, 6.4.CQ2/CQ3/CQ6/RD1/RD3, 2026-11-16: the bare header "inversecdf" is read as
+# one word; it is spoken "inverse C D F".
+_INVCDF = ('<span aria-hidden="true">inversecdf</span><span class="sr-only" '
+           'style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;'
+           'overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);'
+           'white-space:nowrap;border:0;">inverse C D F</span>')
 HDR_INV = {"ti": "TI-84 Plus &middot; " + _INVNORM, "xl": "Excel &middot; NORM.S.INV",
-           "ds": "Desmos &middot; inversecdf", "r": "R &middot; qnorm",
+           "ds": "Desmos &middot; " + _INVCDF, "r": "R &middot; qnorm",
            "mt": "Minitab &middot; Inverse Normal", "rg": "Rguroo &middot; Probability Calculator",
            "sp": "SPSS &middot; IDF.NORMAL", "jmp": "JMP &middot; Normal Quantile",
            "hk": "Hawkes &middot; Normal (inverse)"}

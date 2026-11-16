@@ -1047,7 +1047,7 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 10,
+  "error_checks": 12,
   "warn_checks": 13,
   "note_checks": 0,
   "reviewer_items": [
@@ -2338,6 +2338,26 @@
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "portal-mtext-edge-space",
+  "statement": "An <mtext> never starts or ends with a plain space; the portal drops it, so write &#160; (Elite, 6.4.CQ6, 2026-11-16)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "portal-unit-space",
+  "statement": "A unit follows <mo rspace=\"thickmathspace\">&#x2062;</mo>; the bare OP-mrow form shows no space in the portal (Elite, 6.4.RD3, 2026-11-16)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": []

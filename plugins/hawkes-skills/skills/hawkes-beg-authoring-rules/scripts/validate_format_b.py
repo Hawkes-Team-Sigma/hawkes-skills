@@ -3384,6 +3384,26 @@ def check_formatted_column_in_mn(q, errors):
             f"(4.6.TB6 live test, 2026-11-16)")
 
 
+def check_portal_spacing(q, errors):
+    r"""Two spaces the QB editor shows but the student portal drops (Elite, 6.4, 2026-11-16):
+    1. a plain space at the edge of <mtext> (' to ') -- write &#160; (6.4.CQ6);
+    2. a unit after <mrow data-mjx-texclass="OP"><mo>&#x2062;</mo></mrow> with no rspace
+       ('3712grams', 6.4.RD3) -- write <mo rspace="thickmathspace">&#x2062;</mo> then
+       <mi class="MathML-Unit" mathvariant="normal">, the form \unitapplication gives."""
+    import re as _re
+    for e in q.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        m = str(e.get("mathml") or "")
+        if _re.search(r"<mtext>( [^<]*|[^<]* )</mtext>", m):
+            errors.append(f"expressions @Expression[{e.get('index')}]: <mtext> starts or ends with a plain space, "
+                          f"which the portal drops -- use &#160; (Elite, 6.4.CQ6, 2026-11-16)")
+        if _re.search(r'data-mjx-texclass="OP">\s*<mo>&#x2062;</mo>\s*</mrow>\s*</mrow>\s*<mrow class="MathML-Unit">\s*<mi data-mjx-auto-op', m):
+            errors.append(f"expressions @Expression[{e.get('index')}]: the unit has no space before it in the portal -- "
+                          f"use <mo rspace=\"thickmathspace\">&#x2062;</mo><mi class=\"MathML-Unit\" mathvariant=\"normal\"> "
+                          f"(Elite, 6.4.RD3, 2026-11-16)")
+
+
 def check_mc_main_with_sbs_mc(q, warnings):
     """When the main question is multiple choice AND its Step-By-Step has a
     multiple-choice sub-step, the student portal's screen reader announces the
@@ -6983,6 +7003,7 @@ def run_checks(data):
     check_ee_formula_inline(data, warnings)
     check_mc_main_with_sbs_mc(data, warnings)
     check_formatted_column_in_mn(data, errors)
+    check_portal_spacing(data, errors)
     check_tutor_formula_inline(data, warnings)
     check_var_equals_plain(data, warnings)
     check_article_before_vowel(data, warnings)
