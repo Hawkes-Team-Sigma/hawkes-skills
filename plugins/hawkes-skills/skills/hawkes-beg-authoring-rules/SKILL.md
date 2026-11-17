@@ -1959,7 +1959,7 @@ the single most repeated mistake in this area.
 
 | | example | what the voice does | fix |
 |---|---|---|---|
-| **run-together** | `poissoncdf`, `normalcdf`, `invNorm` | segments on the word it knows and drops the rest — "Poisson" | **In math: one `\minorm{}` name** — `\minorm{normalcdf}` → `<mi mathvariant="normal">normalcdf</mi>` (Hala's ruling 2026-11-09, adopting Elite's 6.2.CQ9 / 6.4.RD4 edits; the earlier split `<mi>poisson</mi><mi>cdf</mi>` is retired for calculator names). **In plain HTML** (a card title, a menu label): the spoken twin, "normal dist", "Poisson CDF" (§7d). R names are a different case and still split (§7c). |
+| **run-together** | `poissoncdf`, `normalcdf`, `invNorm` | segments on the word it knows and drops the rest — "Poisson" | **In math:** the word part is one `\minorm{}` name and the abbreviation part is one `\text{}` per letter: `\minorm{normal}\text{c}\text{d}\text{f}`, read "normal c d f" (Hala's ruling 2026-11-17, on Elite's 6.5.CQ2_compare note; replaces the one-name `\minorm{normalcdf}` of 2026-11-09, which a screen reader says as one word). **In plain HTML** (a card title, a menu label): the spoken twin, "normal C D F", "Poisson C D F" (§7d). R names are a different case and still split (§7c). |
 | **dotted** | `NORM.S.DIST`, `CDF.BINOM`, `lower.tail` | says "period" | **spoken twin** — `aria-hidden` visible half + `sr-only` half. The Builder **cannot** carry it. |
 
 Measured against speech-rule-engine 4.1.4, both rule sets, every variant —
@@ -2048,8 +2048,9 @@ Three or more arguments, or a non-numeric one, are unaffected.
 **A run-together name in a raw `<code>` string is still open debt** — see the
 `ff_snapshot.json` note in ACCESSIBILITY §3b. `say_dotted()` deliberately does
 not touch those: Elite ruled on 2026-08-06 that run-together names are fixed in
-the Builder, not by a hand-written label. (The Builder form is now one `\minorm{}`
-name for a calculator command — Hala's ruling 2026-11-09, §7d.)
+the Builder, not by a hand-written label. (The Builder form for a calculator command is the word part in `\minorm{}` and the
+abbreviation spelled out, `\minorm{normal}\text{c}\text{d}\text{f}` — Hala's ruling
+2026-11-17, §7d.)
 
 **4. List punctuation: semicolons, final period. (SME 2026-08-14.)**
 `<ol><li>`, every item ends `;`, the last ends `.`. Applies to GEE lists **and**
@@ -2581,11 +2582,29 @@ could not know them. Each one is the author's own ruling, dated.
    "@Expression[n] milliseconds" (Elite 6.4.CQ3 2026-08-31, RD3 2026-09-02). This replaces
    the 2026-08-19 author ruling that kept full-form units plain. `validate_format_b.py` WARNs
    on a unit word after a value;
-   (b) **A calculator command is one `\minorm{}` name**: `\minorm{normalcdf}`,
-   `\minorm{normalpdf}`, `\minorm{invNorm}` (`<mi mathvariant="normal">normalcdf</mi>`), as
-   Elite wrote in 6.2.CQ9 and 6.4.RD4. This replaces the split `<mi>normal</mi><mi>cdf</mi>`
-   for calculator names; **R names still split** after the first letter (`p norm`, `d binom`,
-   §7c). `validate_format_b.py` WARNs on a split calculator name.
+   (b) **A calculator command shows as the calculator writes it and is read word part, then
+   abbreviation letter by letter** (REVISED 2026-11-17, Hala's ruling on Elite's
+   6.5.CQ2_compare note: "normalcdf is being read as a single word. It should be read as
+   normal C D F"). The one-name `\minorm{normalcdf}` of 2026-11-09 (from Elite's 6.2.CQ9 and
+   6.4.RD4 edits) fixed "only normal is heard" but is read as one word, so it is retired.
+   The goal is the same in all three notes: the student hears the whole name.
+
+   | shown | math (value) | read |
+   |---|---|---|
+   | normalcdf, normalpdf | `\minorm{normal}\text{c}\text{d}\text{f}` | normal c d f |
+   | binompdf, binomcdf | `\minorm{binom}\text{p}\text{d}\text{f}` | binom p d f |
+   | poissonpdf, poissoncdf | `\minorm{poisson}\text{c}\text{d}\text{f}` | poisson c d f |
+   | geometpdf, geometcdf | `\minorm{geomet}\text{p}\text{d}\text{f}` | geomet p d f |
+   | tcdf, Fcdf, &chi;&sup2;cdf | `\text{t}`, `\text{F}` or `\chi^{2}`, then `\text{c}\text{d}\text{f}` | t c d f, F c d f, chi squared c d f |
+   | invNorm, invT | `\minorm{inv}\text{Norm}`, `\minorm{inv}\text{T}` | inv Norm, inv T |
+
+   MathML: the word part `<mi mathvariant="normal">normal</mi>`, each letter its own
+   `<mtext>c</mtext>`. Nothing changes on screen. Measured with speech-rule-engine 4.1.4,
+   MathSpeak and ClearSpeak: a single `<mi>` letter with mathvariant normal is read "normal c",
+   and a mixed-case `<mi>Norm</mi>` is spelled "upper N o r m", which is why the letters and
+   `Norm` are `<mtext>`. **Plain HTML** (a card header): the twin speaks the same words, "normal
+   C D F", "inv Norm". **R names still split** after the first letter (`p norm`, `d binom`,
+   §7c). `validate_format_b.py` WARNs on the one-name form (`check_calculator_name_spoken`).
 7e. **Elite's notes of 2026-11-10 and 2026-11-11 (Chapters 4-5).** Now `validate_format_b.py`
    WARNs unless marked *review*; each check fires on the version Elite flagged:
    - **The hint gives the formula the Solution uses**, centred, with what each letter

@@ -1535,8 +1535,9 @@ Group D — Delivery
      copied into the JSON the same day; a technology step names the variable, never the
      word "expression"; a figure's 0 does not look like the letter O.
      *(auto, WARN, Hala's rulings 2026-11-09)*: every unit is in math, full words too
-     (`\unitapplication\unit{ms}`); a calculator command is one `\minorm{}` name
-     (`\minorm{normalcdf}`), while R names stay split.
+     (`\unitapplication\unit{ms}`); a calculator command shows as the calculator writes it and is read
+     word part then letters (`\minorm{normal}\text{c}\text{d}\text{f}`, "normal C D F";
+     Hala's ruling 2026-11-17), while R names stay split.
 - 19u **Elite's notes of 2026-11-10/11** (`hawkes-beg-authoring-rules` §7e). *(auto, WARN)*:
      the hint gives the formula the Solution uses; X is defined and named binomial before
      a binomial formula; a probability line starts P(E) =; a combination is worked, not

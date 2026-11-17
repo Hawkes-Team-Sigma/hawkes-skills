@@ -2851,20 +2851,36 @@ def check_unit_word_after_value(q, warnings):
                             f"(Elite, 6.4.CQ3, 2026-11-09)")
 
 
-def check_split_calculator_name(q, warnings):
-    """A calculator command is one \\minorm{} name: \\minorm{normalcdf}, not
-    \\text{normal}\\text{cdf} (Hala's ruling 2026-11-09, adopting Elite's 6.2.CQ9 and 6.4.RD4
-    edits). R names still split after the first letter (p norm, d binom)."""
+_TI_WORD = r'(normal|binom|poisson|geomet)'
+_TI_ABBR = r'(cdf|pdf)'
+
+
+def check_calculator_name_spoken(q, warnings):
+    """A TI calculator command shows as the calculator writes it and is read word part, then
+    the abbreviation letter by letter: \\minorm{normal}\\text{c}\\text{d}\\text{f}, "normal c d f";
+    invNorm is \\minorm{inv}\\text{Norm} (Hala's ruling 2026-11-17 on Elite's 6.5.CQ2_compare
+    note). This retires the one-name \\minorm{normalcdf} of 2026-11-09, which a screen reader
+    says as one word, and the older split \\text{normal}\\text{cdf} ("normal cdf" as a word).
+    The HTML twin of a card header speaks the same letters: "normal C D F".
+    R names still split after the first letter (p norm, d binom)."""
     for e in q.get("expressions") or []:
         if not isinstance(e, dict):
             continue
-        if re.search(r'\\text\{(normal|inv|poisson|binom|geomet|chi|t)\}\s*\\text\{(cdf|pdf|Norm|T|dist)\}',
-                     e.get("value") or "") or \
-                re.search(r'<mi>(normal|inv|poisson|binom|geomet)</mi>\s*<mi>(cdf|pdf|Norm|dist)</mi>',
-                          e.get("mathml") or ""):
-            warnings.append(f"expressions[{e.get('index')}]: calculator command split into two names -- "
-                            f"write it as one \\minorm{{}} name, e.g. \\minorm{{normalcdf}} "
-                            f"(Elite, 6.2.CQ9, 2026-11-09)")
+        v, mm = e.get("value") or "", e.get("mathml") or ""
+        if re.search(r'\\minorm\{' + _TI_WORD + _TI_ABBR + r'\}|\\minorm\{inv(Norm|T)\}', v) or \
+                re.search(r'\\(?:text|minorm)\{' + _TI_WORD + r'\}\s*\\(?:text|minorm)\{' + _TI_ABBR + r'\}', v) or \
+                re.search(r'<mi[^>]*>' + _TI_WORD + _TI_ABBR + r'</mi>|<mi[^>]*>inv(Norm|T)</mi>', mm) or \
+                re.search(r'<mi[^>]*>' + _TI_WORD + r'</mi>\s*<m(?:i|text)[^>]*>' + _TI_ABBR + r'</m(?:i|text)>', mm):
+            warnings.append(f"expressions[{e.get('index')}]: calculator command read as a word -- write the "
+                            f"word part in \\minorm{{}} and spell the abbreviation, e.g. "
+                            f"\\minorm{{normal}}\\text{{c}}\\text{{d}}\\text{{f}} (\"normal c d f\"), "
+                            f"\\minorm{{inv}}\\text{{Norm}} (Hala's ruling 2026-11-17, Elite 6.5.CQ2)")
+    blob = json.dumps(q, ensure_ascii=False).replace('\\"', '"')
+    for m in re.finditer(r'aria-hidden="true">' + _TI_WORD + _TI_ABBR + r'</span>\s*<span[^>]*sr-only[^>]*>([^<]*)<', blob):
+        if not re.search(r'\b[CP] D F\b', m.group(3)):
+            warnings.append(f"'{m.group(1)}{m.group(2)}' twin reads {m.group(3)!r} -- spell the abbreviation: "
+                            f"\"{m.group(1)} {' '.join(m.group(2).upper())}\" (Hala's ruling 2026-11-17)")
+            break
 
 
 # ---- Elite's notes of 2026-11-10 and 2026-11-11 (Chapters 4-5), as checks ----
@@ -4620,7 +4636,7 @@ def check_house_conventions(data, errors, warnings):
             # flagged mention 2 -- inflating the count and demanding the exact
             # stutter the rule forbids.
             lead = _strip_tags(text[:m.start()]).lower()
-            if spoken.lower() in lead:
+            if spoken.lower() in lead or f"{stem} {' '.join(kind)}".lower() in lead:
                 continue
             warnings.append(f"{label}: {name!r} as literal text — a screen "
                             f"reader announces only the leading word "
@@ -7026,7 +7042,7 @@ def run_checks(data):
     check_solution_technology_once(data, warnings)
     check_doubled_spacing(data, warnings)
     check_unit_word_after_value(data, warnings)
-    check_split_calculator_name(data, warnings)
+    check_calculator_name_spoken(data, warnings)
     check_ncr_spoken_one_way(data, warnings)
     check_formula_in_var_tags(data, warnings)
     check_random_variable_stated(data, warnings)
