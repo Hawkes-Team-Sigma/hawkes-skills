@@ -961,9 +961,11 @@ TOPICS = [
      "(Elite 4.6.TB6/TB13; live test 2026-11-16)",
      ["plain-comma thousands separator -- a cell writes", "sit in <mn> -- students see the code"]),
     ("calculator-name-minorm",
-     "A calculator command is one \\minorm name (normalcdf, invNorm, normaldist), not split; R names "
-     "still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)",
-     ["calculator command split into two names"]),
+     "A TI calculator command is read word part, then the abbreviation letter by letter: "
+     "\\minorm{normal}\\text{c}\\text{d}\\text{f} (\"normal c d f\"), \\minorm{inv}\\text{Norm}; its HTML "
+     "twin says \"normal C D F\"; R names still split (Hala 2026-11-17 on Elite 6.5.CQ2_compare, "
+     "replacing the one-name form of 2026-11-09)",
+     ["calculator command read as a word", "twin reads"]),
 ]
 
 

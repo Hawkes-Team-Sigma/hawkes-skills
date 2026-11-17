@@ -13,7 +13,7 @@
  "binomial-x-stated": "WARN",
  "block-to-block-gap": "NOTE",
  "calculation-before-result": "WARN",
- "calculator-name-minorm": "NONE",
+ "calculator-name-minorm": "WARN",
  "cell-braced-comma": "ERROR",
  "chebyshev-minimum": "ERROR",
  "choices-distinguishable": "NONE",

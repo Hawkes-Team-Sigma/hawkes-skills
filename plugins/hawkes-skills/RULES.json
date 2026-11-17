@@ -2374,10 +2374,10 @@
  },
  {
   "id": "calculator-name-minorm",
-  "statement": "A calculator command is one \\minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)",
-  "enforced": "NONE",
+  "statement": "A TI calculator command is read word part, then the abbreviation letter by letter: \\minorm{normal}\\text{c}\\text{d}\\text{f} (\"normal c d f\"), \\minorm{inv}\\text{Norm}; its HTML twin says \"normal C D F\"; R names still split (Hala 2026-11-17 on Elite 6.5.CQ2_compare, replacing the one-name form of 2026-11-09)",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": []
