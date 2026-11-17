@@ -325,6 +325,7 @@ After the gates pass and before the widget is committed or shown to Hala, walk i
 
 **Real data (when the scenario uses it)**
 12. Each scenario says who is asking and why the answer matters, and the closing feedback says what the result means for that decision, without overstating it.
+    Real data are always cited on screen, in the house form under the data or scenario: `Source: General Social Survey, 2024, NORC at the University of Chicago.` (CYU 10.7a; 11.4a shipped without it and Hala caught it, 2026-11-17).
 13. With fixed real data the generator cannot redraw, check that the table route and technology give the same rounded answer for every scenario (z to two places, p to four); drop or replace a scenario where they differ.
 
 Report the walk-through to Hala in a few lines: what was changed and anything left as is, with the reason.
