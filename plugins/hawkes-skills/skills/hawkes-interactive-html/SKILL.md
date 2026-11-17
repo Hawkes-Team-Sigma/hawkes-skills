@@ -302,6 +302,33 @@ No automated check can tell whether feedback teaches the right thing. Whenever a
 4. Is anything asserted about the scenario that isn't true of every scenario it appears in?
 5. Read the prompt and the feedback together: some defects are invisible in either alone.
 
+### The student walk-through after every build (BINDING, Hala 2026-11-17)
+
+After the gates pass and before the widget is committed or shown to Hala, walk it **as a student, screen by screen, in the browser** (take a screenshot of every step or part), then read it as a reviewer. This is a required check for every Explore and CYU build, not something to wait to be asked for. A fresh-eyes reader (a subagent given the files, the book's method for the section, and this list, not the build notes) catches what the builder no longer sees; apply what it finds before asking for approval.
+
+**Goal and order (Explore)**
+1. The Objective says plainly what the student will find out, in words a student who has just read the section understands, and ties it to the scenario's own question (11.4: "which sample a follow-up survey should enlarge"), not abstract wording ("how the sample sizes weight that estimate").
+2. The numbered questions under the Objective match the step questions, word for word in meaning, and follow a logical teaching order: each step builds on the one before.
+3. "What you found" answers the Objective and the scenario's question first (what it means for the person or group in the story), then explains why. A student who reads only that box knows what the activity was for.
+
+**Instructions and screen load**
+4. Every step's instruction says exactly what to do (the value to set, the button to choose) **and what to watch** ("Watch the two terms under the square root, and the test statistic.").
+5. **Each step shows only what that step needs.** List what is on screen at each step; anything the current question does not use is hidden until its step (11.4: step 1 the test, step 2 the number line without the test, steps 3-4 the 1/n terms and the test, the last step everything). Never reveal every panel at the first click.
+6. A question never names a number the student has not been shown yet, and the wait line says what opens the question.
+
+**Answers and feedback (Explore and CYU)**
+7. Every number on screen and in feedback matches the route the book teaches. When a p-value is shown beside a z rounded to two places, show the **table** value for that z (11.4: 0.0910, not technology's 0.0914), or label which route it is.
+8. Exactly one defensible answer per question: no distractor that is true, partly true or arguable (11.4 Q2: "older adults are a larger part of the population" is roughly why the sample is larger, so it was replaced). No absolutes ("always", "whatever") that mark a distractor; the correct answer is not the longest or the only one with specific numbers.
+9. Statements about the data say no more than the data show: the survey question's real scope ("at their present or most recent job", not "ever"), no causal language, "not sufficient evidence" (never "no evidence" or "no difference").
+10. Use the book's wording for conclusions ("there is (not) sufficient evidence at the 0.05 level of significance to ..."), plain voice, no idioms, subject-verb agreement ("a greater proportion ... has").
+11. Feedback for a two-tailed test never says "the direction of the alternative hypothesis".
+
+**Real data (when the scenario uses it)**
+12. Each scenario says who is asking and why the answer matters, and the closing feedback says what the result means for that decision, without overstating it.
+13. With fixed real data the generator cannot redraw, check that the table route and technology give the same rounded answer for every scenario (z to two places, p to four); drop or replace a scenario where they differ.
+
+Report the walk-through to Hala in a few lines: what was changed and anything left as is, with the reason.
+
 
 ## Multi-part CYUs: tabs, controls, completion and Datum (BINDING, Oct 2026)
 
