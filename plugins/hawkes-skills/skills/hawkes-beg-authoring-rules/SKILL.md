@@ -1,9 +1,9 @@
 ---
 name: hawkes-beg-authoring-rules
-description: "House conventions and the delivery-gating validator for Hawkes BEG (Beginning Statistics) question-bank questions. Use ALONGSIDE hawkes-qb-authoring whenever building, revising or reviewing a BEG Format B question: tutor-header standard, all numbers in the Expression Builder, multi-step layout, data tables and Copy Data, separators and div spacing, SVG bell curves and house figures, conceptual (CQ) and classification items, conditions every iteration must meet (np, n(1-p), n of 30 or more), accessibility and screen-reader reading order, braced negatives, answer-order lock, and content rules (verified data, balanced answers, no giveaways, diverse names). Triggers: build a BEG question, house rules, validator, validate_format_b, accessibility, NVDA, screen reader, alt text, expression builder, tutor header, eqalign, var vs em tags, house figure, bell curve SVG, data-table, multistep question, iteration xlsx, check the conditions, Elite review notes."
+description: "House conventions and the delivery-gating validator for Hawkes statistics question-bank questions (BEG, DBS, DIS and any other stat title). Use ALONGSIDE hawkes-qb-authoring whenever building, revising or reviewing a stat Format B question: tutor-header standard, all numbers in the Expression Builder, multi-step layout, data tables and Copy Data, separators and div spacing, SVG bell curves and house figures, conceptual (CQ) and classification items, conditions every iteration must meet (np, n(1-p), n of 30 or more), accessibility and screen-reader reading order, braced negatives, answer-order lock, and content rules (verified data, balanced answers, no giveaways, diverse names). Triggers: build a stat question, build a BEG question, house rules, validator, validate_format_b, accessibility, NVDA, screen reader, alt text, expression builder, tutor header, eqalign, var vs em tags, house figure, bell curve SVG, data-table, multistep question, iteration xlsx, check the conditions, Elite review notes."
 ---
 
-# Hawkes BEG Authoring Rules (house conventions)
+# Hawkes Stat Authoring Rules (house conventions)
 
 Use this with `hawkes-qb-authoring` (which covers the Format B schema and the
 writer), `hawkes-qb-method-blocks` for any table/technology method block —
@@ -11,7 +11,8 @@ which now carries the verified **Desmos** instructions (see
 `BEG/BEG4/docs/Desmos_Technology_Instructions.docx`) — `hawkes-qb-tech-answers`
 for the answer VALUE and the `Tolerance` / `DecimalAccuracy` those conventions
 assume, and `hawkes-qb-objectives` for the objective. This skill adds the
-conventions an SME has locked in for the BEG textbook. **Run `scripts/validate_format_b.py question.json` before every
+conventions an SME has locked in for Hawkes statistics questions (BEG, DBS, DIS
+and any other stat title); a note tied to one book says which book. **Run `scripts/validate_format_b.py question.json` before every
 delivery — 0 errors required. This is the one validator: it makes the
 structural checks and every house rule. `hawkes-qb-authoring/scripts/validate_format_b.py`
 is only a shim that runs this one (the stale structural copy it replaced passed
@@ -89,7 +90,7 @@ revised in that review and overrule older text here:
 
 ## Level of difficulty (LOD): set from student data, never by judgment (Hala, 2026-11-16)
 
-The `"difficulty"` of every BEG question (`Low`, `Medium`, `High`; audits store
+The `"difficulty"` of every stat question (`Low`, `Medium`, `High`; audits store
 0, 1, 2) comes from the student-performance formula: the share of answers missed
 on Certify, blended toward the objective's average when few students answered,
 split 25 / 50 / 25 at **17.2%** and **31.7%** missed. Look it up; do not estimate it.
