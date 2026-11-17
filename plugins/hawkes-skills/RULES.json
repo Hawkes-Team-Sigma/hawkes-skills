@@ -2375,9 +2375,9 @@
  {
   "id": "calculator-name-minorm",
   "statement": "A calculator command is one \\minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)",
-  "enforced": "WARN",
+  "enforced": "NONE",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": []

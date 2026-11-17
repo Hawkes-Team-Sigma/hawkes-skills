@@ -5,12 +5,12 @@ A rule is only real if something fails when it is broken. This table is the answ
 | | count |
 |---|---|
 | tracked rules | 174 |
-| **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 89 |
+| **not enforced at all** (manual review only) | **28** |
+| enforced as a WARNING only (never blocks) | 88 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
 | not on the reviewer checklist | 97 |
-| validator checks total | 101 ERROR / 191 WARN |
+| validator checks total | 101 ERROR / 192 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -94,6 +94,9 @@ A rule is only real if something fails when it is broken. This table is the answ
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **realdata-links-in-tutors** — A real-data question's <ul> of DATA-SET LINKS is NOT source apparatus and STAYS in the hint, Solution and GEE. They are the data file the student works from, and the tutor screen hides the question, so a tutor without them strands the student. Only a source CITATION follows the appears-once rule. Reversed 2026-09-23 the same day it was written the other way: Elite's 'the source only needs to be in the question statement' was read as covering the links, and the author had already answered that point in writing the day before  
+  documented in: **nowhere**  
+  reviewer: **not checked**
+- **calculator-name-minorm** — A calculator command is one \minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)  
   documented in: **nowhere**  
   reviewer: **not checked**
 
@@ -187,7 +190,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **closing-line-both-answers** — B8: with two accepted answers the Therefore line gives both and says which is more accurate  (1 warn checks)
 - **constant-iteration-column** — D7: a column with the same value in every version belongs in the question  (1 warn checks)
 - **units-always-math** — Every unit goes in math, full words too: the value's expression ends \unitapplication\unit (Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)  (1 warn checks)
-- **calculator-name-minorm** — A calculator command is one \minorm name (normalcdf, invNorm, normaldist), not split; R names still split (Hala 2026-11-09, adopting Elite 6.2.CQ9/6.4.RD4)  (1 warn checks)
 
 ## Full registry
 
@@ -195,6 +197,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|---|---|---|
 | `attached-panel-no-spacer` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
+| `calculator-name-minorm` | NONE | 0/0 | — | 0 |
 | `choices-distinguishable` | NONE | 0/0 | — | 1 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `decision-cutoff-in-stem` | NONE | 0/0 | — | 1 |
@@ -226,7 +229,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ask-repeated` | WARN | 0/2 | — | 2 |
 | `binomial-x-stated` | WARN | 0/1 | — | 0 |
 | `calculation-before-result` | WARN | 0/1 | — | 0 |
-| `calculator-name-minorm` | WARN | 0/1 | — | 0 |
 | `closing-line-both-answers` | WARN | 0/1 | — | 0 |
 | `combination-worked` | WARN | 0/1 | — | 0 |
 | `comparison-own-line` | WARN | 0/1 | — | 0 |
