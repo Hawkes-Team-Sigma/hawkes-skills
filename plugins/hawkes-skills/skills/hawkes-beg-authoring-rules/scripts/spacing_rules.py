@@ -137,8 +137,11 @@ def check(path):
                 continue                      # a table under its own caption
             if re.search(r'<br\s*/?>\s*&nbsp;\s*$', before):
                 continue
-            if re.search(r'</div>\s*$', before):
-                continue                      # div stacked on div
+            if re.search(r'</div>\s*(?:<br\s*/?>\s*)?$', before):
+                continue                      # div stacked on div; one <br />
+                                              # between two blocks is the house
+                                              # form (Elite 4.2.CQ3 2026-10-06,
+                                              # 6.5.RD1 2026-11-17)
             if re.search(r'</table>\s*$', before):
                 continue                      # a table already ends its block;
                                               # 33 in the bank sit this way
