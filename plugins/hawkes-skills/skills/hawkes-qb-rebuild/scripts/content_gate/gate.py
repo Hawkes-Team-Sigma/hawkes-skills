@@ -149,7 +149,10 @@ def generic_checks(path):
         da = st.get('metadata', {}).get('DecimalAccuracy')
         def val(a, r):
             vals = []
-            for tb in a.get('textBoxes') or []:
+            # writer files store a one-box answer in 'value' with no textBoxes; reading only textBoxes made
+            # every such answer the empty tuple, so all answers "collided" (BEG4 5.3.TB, 6.2.CQ2, 2026-11-18)
+            boxes = a.get('textBoxes') or ([{'value': a['value']}] if a.get('value') not in (None, '') else [])
+            for tb in boxes:
                 refs = re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', tb['value'])
                 if len(refs) > 1 or ',' in tb['value']:
                     # a list in one box (e.g. a five-number summary): compare the whole filled-in list

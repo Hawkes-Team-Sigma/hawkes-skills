@@ -27,8 +27,31 @@ CANDIDATES = (
 )
 
 
+def _sibling_plugins():
+    """The company marketplace puts this skill (plugin hawkes-qb) and the validator (plugin
+    hawkes-stat) in different plugins: plugins/<plugin>/skills/... in the repo, and
+    <marketplace>/<plugin>/<version>/skills/... in an installed plugin cache."""
+    rel = os.path.join("hawkes-beg-authoring-rules", "scripts", "validate_format_b.py")
+    found, d = [], os.path.dirname(HERE)
+    for _ in range(6):
+        d = os.path.dirname(d)
+        try:
+            subs = [e for e in os.listdir(d) if os.path.isdir(os.path.join(d, e))]
+        except OSError:
+            continue
+        for s in subs:
+            found.append(os.path.join(d, s, "skills", rel))
+            try:
+                vers = [v for v in os.listdir(os.path.join(d, s)) if os.path.isdir(os.path.join(d, s, v))]
+            except OSError:
+                vers = []
+            found += [os.path.join(d, s, v, "skills", rel) for v in vers]
+    return found
+
+
 def main():
-    for path in CANDIDATES:
+    env_path = os.environ.get("HAWKES_VALIDATOR")
+    for path in ((env_path,) if env_path else ()) + CANDIDATES + tuple(_sibling_plugins()):
         path = os.path.normpath(path)
         if os.path.isfile(path):
             env = dict(os.environ, PYTHONUTF8=os.environ.get("PYTHONUTF8", "1"))

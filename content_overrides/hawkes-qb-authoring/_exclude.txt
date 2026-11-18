@@ -1,0 +1,6 @@
+# Files of the source skill that the company (team) copy leaves out: maintainer history,
+# people and dates, or rules SKILL.md already states.
+references/BATCH_SAVE_MECHANISM.md
+references/EE_GEE_SBS_RULES.md
+references/HAWKES_TUTOR_RULES.md
+references/STANDARDS_LOG.md
