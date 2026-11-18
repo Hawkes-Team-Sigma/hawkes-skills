@@ -34,7 +34,7 @@ conditions for every section. The scripts are in `scripts/`.
 | File | What it is | How it gets into QB |
 |---|---|---|
 | **Writer JSON**, one per question | The question in Format B (see `hawkes-qb-authoring`) | Load it into the **HQ Writer** (v2.11.50 or later) in the QB editor and save. Use this for one question, or for a fix to a question already in QB, which it updates in place. |
-| **Bulk upload file**, one per batch | All the writer JSONs of a batch converted into QB's upload format (`hawkes-qb-bulk-upload`) | In QB, open **Bulk Upload**, choose the folder, pick the file. |
+| **Bulk upload file**, one per batch | All the writer JSONs of a batch converted into QB's upload format (`hawkes-qb-bulk-upload`), built with `--new-questions`: every writer file must first pass the validator with 0 errors | In QB, open **Bulk Upload**, choose the folder, pick the file. |
 
 Both come from the same writer JSON, so every rule here applies to both. Keep the
 writer JSONs: they are the record of each question.

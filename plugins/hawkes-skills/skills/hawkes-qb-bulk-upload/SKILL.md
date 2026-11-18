@@ -56,6 +56,7 @@ The converter below handles all of that, using the same engine the Writer uses, 
 
 1. **Confirm the questions are finished.** Bulk upload is for questions that already passed the usual authoring checks (hawkes-qb-authoring and hawkes-beg-authoring-rules). Do not use it to skip review.
    **Content gate (author, 2026-11-17, BINDING):** `make_bulk.js` refuses to build unless `<folder>/_content_gate/report.json` is a fresh PASS from `hawkes-qb-rebuild/scripts/content_gate/gate.py run <folder>` (every version of every question checked by a topic calculator, validator ERRORs and generic checks clean, exceptions approved). Run the gate first; see "The content gate" in hawkes-qb-rebuild. `--gate-override "<reason>"` exists for an explicit decision by the author only; it is printed and saved next to the output.
+   **New questions (author, 2026-11-18):** the gate is for rebuilds of questions that are live. A folder of NEW questions (written by a writer, not a rebuild of a live question) is built with `--new-questions`: the gate is skipped and instead every writer file must pass `hawkes-beg-authoring-rules/scripts/validate_format_b.py` with 0 errors, or no file is written. Never use `--new-questions` for a rebuild or for questions copied from QB. The converter finds the gate and the validator in a sibling plugin of an installed marketplace too (`HAWKES_CONTENT_GATE` / `HAWKES_VALIDATOR` set a path by hand).
 2. **Get the writer files into one folder.**
    - A **ZIP from the QB Collector** (`hawkes_writer_<folder or list>_<date>.zip`, made by *Crawl folder → Writer ZIP* or *Crawl list → Writer ZIP*): unzip it into a new, empty folder. Its `_manifest.json` is skipped by the converter; read it to report how many questions the crawl captured and whether any were missing.
    - **Loose writer JSON files**: put them in one new folder.
@@ -81,7 +82,7 @@ The converter below handles all of that, using the same engine the Writer uses, 
 
 ## Files
 
-- `scripts/make_bulk.js`: the converter (`node make_bulk.js <folder or file> [...] [-o output.json]`; without `-o` it writes `<folder>_bulk_upload.json` next to the input).
+- `scripts/make_bulk.js`: the converter (`node make_bulk.js <folder or file> [...] [-o output.json] [--new-questions]`; without `-o` it writes `<folder>_bulk_upload.json` next to the input).
 - `scripts/seed_step.json`: the blank step template the engine fills.
 - `scripts/Hawkes_QB_Writer_v2.11.54.user.js`: the Writer whose save logic is the engine, so a bulk-uploaded question matches what the Writer would save.
 

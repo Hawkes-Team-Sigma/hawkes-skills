@@ -156,25 +156,73 @@ function fillSetMathML(p) {
 const cellMathMLErrors = [];
 
 const DMAP = { low: 'Low', easy: 'Low', medium: 'Medium', high: 'High', hard: 'High' };
-const args = process.argv.slice(2); let out = null; const inputs = []; let gateOverride = null;
+const args = process.argv.slice(2); let out = null; const inputs = []; let gateOverride = null; let newQuestions = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '-o') out = args[++i];
   else if (args[i] === '--gate-override') gateOverride = args[++i];
+  else if (args[i] === '--new-questions') newQuestions = true;
   else inputs.push(args[i]);
 }
-if (!inputs.length) { console.error('Usage: node make_bulk.js <folder or file> [...] [-o output.json] [--gate-override "<reason>"]'); process.exit(1); }
+if (!inputs.length) { console.error('Usage: node make_bulk.js <folder or file> [...] [-o output.json] [--new-questions | --gate-override "<reason>"]'); process.exit(1); }
+
+// A sibling skill's script, found in this repo layout (skills side by side), the company
+// marketplace layout (plugins/<plugin>/skills/...) or an installed plugin cache
+// (<marketplace>/<plugin>/<version>/skills/...): the converter (hawkes-qb) and the gate and
+// validator (hawkes-stat) can sit in different plugins.
+function findSkillScript(envVar, skill, rel) {
+  const hits = [process.env[envVar]];
+  let dir = path.resolve(__dirname, '..');
+  for (let up = 0; up < 7; up++) {
+    dir = path.dirname(dir);
+    hits.push(path.join(dir, skill, rel), path.join(dir, 'skills', skill, rel),
+      path.join(dir, 'plugins', 'hawkes-skills', 'skills', skill, rel),
+      path.join(dir, 'hawkes-skills', 'plugins', 'hawkes-skills', 'skills', skill, rel));
+    let subs = [];
+    try { subs = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name); } catch (e) { }
+    for (const sub of subs) {
+      hits.push(path.join(dir, sub, 'skills', skill, rel));
+      let vers = [];
+      try { vers = fs.readdirSync(path.join(dir, sub), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name); } catch (e) { }
+      for (const v of vers) hits.push(path.join(dir, sub, v, 'skills', skill, rel));
+    }
+  }
+  return hits.find(g => g && fs.existsSync(g));
+}
+
+// NEW QUESTIONS (author, 2026-11-18): writers building new questions (not rebuilds of live
+// ones) are not run through the rebuild content gate. Every writer file must still pass the
+// house validator with 0 errors, or no file is written.
+if (newQuestions) {
+  if (gateOverride) { console.error('Use --new-questions or --gate-override, not both.'); process.exit(1); }
+  const { spawnSync } = require('child_process');
+  const validator = findSkillScript('HAWKES_VALIDATOR', 'hawkes-beg-authoring-rules', path.join('scripts', 'validate_format_b.py'));
+  if (!validator) { console.error('REFUSED: the validator (hawkes-beg-authoring-rules/scripts/validate_format_b.py) was not found. Set HAWKES_VALIDATOR to its path. No file was written.'); process.exit(1); }
+  const list = [];
+  for (const a of inputs) {
+    if (fs.statSync(a).isDirectory()) fs.readdirSync(a).filter(f => f.toLowerCase().endsWith('.json') && !f.startsWith('_')).forEach(f => list.push(path.join(a, f)));
+    else list.push(a);
+  }
+  const bad = [];
+  for (const f of list) {
+    const r = spawnSync('python', [validator, f], { encoding: 'utf8' });
+    if (r.status !== 0) bad.push(path.basename(f) + ':\n' + ((r.stdout || '') + (r.stderr || '')).split('\n').filter(l => /^ERROR|error/.test(l)).slice(0, 8).join('\n'));
+  }
+  if (bad.length) {
+    console.error('\nREFUSED: these writer files do not pass the validator (0 errors needed):\n' + bad.join('\n\n') + '\nNo file was written.\n');
+    process.exit(1);
+  }
+  console.log(`New questions: ${list.length} writer file(s) pass the validator (the rebuild content gate does not apply).`);
+}
 
 // CONTENT GATE (author, 2026-11-17): no upload file is built unless the content gate has
 // checked EVERY version of EVERY question in the folder and passed, on these exact files
 // (the report stores each file's SHA-256, so any later edit makes it stale). Run:
 //   python <skills>/hawkes-qb-rebuild/scripts/content_gate/gate.py run <folder>
 // The only way past is --gate-override "<reason>", which is printed and saved next to the output.
-{
+// New questions (--new-questions) skip it and pass the validator instead (above).
+if (!newQuestions) {
   const { spawnSync } = require('child_process');
-  const gate = [process.env.HAWKES_CONTENT_GATE,
-    path.resolve(__dirname, '..', '..', 'hawkes-qb-rebuild', 'scripts', 'content_gate', 'gate.py'),
-    path.resolve(__dirname, '..', '..', '..', 'hawkes-skills', 'plugins', 'hawkes-skills', 'skills', 'hawkes-qb-rebuild', 'scripts', 'content_gate', 'gate.py')]
-    .find(g => g && fs.existsSync(g));
+  const gate = findSkillScript('HAWKES_CONTENT_GATE', 'hawkes-qb-rebuild', path.join('scripts', 'content_gate', 'gate.py'));
   if (!gate && !gateOverride) { console.error('REFUSED: the content gate (gate.py) was not found. Set HAWKES_CONTENT_GATE to its path. No file was written.'); process.exit(1); }
   const folders = [...new Set(inputs.map(a => fs.statSync(a).isDirectory() ? a : path.dirname(a)))];
   const failed = [];
