@@ -139,7 +139,10 @@ def program(tool, t):
         need = set(re.findall(r'B\d+', ''.join(f for _, f in forms)))
         if need - set(cells):
             return 'cells %s have no value in the card' % sorted(need - set(cells))
-        p.update(cells=cells, formulas=forms)
+        # a card that has the student widen a column ("Double-click the line between the B and C column
+        # headings") is read after Excel's AutoFit of that column, as the student sees it (7.2.CQ5, 2026-11-18)
+        p.update(cells=cells, formulas=forms,
+                 autofit=re.findall(r'line between the\s+([A-Z])\s+and\s+[A-Z]\s+column headings', t))
         n = len(forms)
         p['cmd'] = ['%s=%s' % (c, v) for c, v in sorted(cells.items())] + ['%s: %s' % cf for cf in forms]
     elif tool == 'r':
@@ -292,6 +295,9 @@ def run_excel():
                     ws.Range(c).Formula = v
                 for c, f in j['formulas']:
                     ws.Range(c).Formula2 = f
+                ws.Columns.ColumnWidth = ws.StandardWidth
+                for col_ in j.get('autofit') or []:
+                    ws.Columns(col_).AutoFit()
                 res.append(dict(j, fulls=[repr(ws.Range(c).Value) for c, _ in j['formulas']],
                                 showns=[ws.Range(c).Text.strip() for c, _ in j['formulas']]))
                 continue
