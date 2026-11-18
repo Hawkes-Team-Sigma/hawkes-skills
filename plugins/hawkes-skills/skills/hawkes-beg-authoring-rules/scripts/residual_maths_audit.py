@@ -95,6 +95,10 @@ def strip(t):
     t=re.sub(r'<span[^>]*aria-hidden="true"[^>]*>\s*(?:<var>[^<]*</var>|[A-Za-z]+)\s*'
              r'<su[bp]>[^<]{1,6}</su[bp]>\s*</span>\s*'
              r'<span[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>[^<]*</span>',' ',t,flags=re.I)
+    # A technology formula typed as code in <samp> (Excel: =QUARTILE.INC(A1:R1,3)) is the command
+    # as the student types it, the same rule as the <code> card above: its arguments are not
+    # unbuilt maths (Arkansas Tech 4.3 technology notes, 2026-11-17).
+    t=re.sub(r'<samp\b.*?</samp>',' ',t,flags=re.S|re.I)
     t=_drop_figure_descriptions(t)
     t=re.sub(r'<svg\b.*?</svg>',' ',t,flags=re.S|re.I)          # §7: tick labels exempt
     t=re.sub(r'<math\b.*?</math>',' ',t,flags=re.S|re.I)
@@ -112,6 +116,7 @@ EXEMPT=re.compile(r"""
  | \bTI-\d+\b | \bTI-\d+\s*Plus\b
  | \b[A-Z]{3,}-\d+\b                # a named designation, "COVID-19" (4.4.RD3)
  | \b\d:\d-Var\s+Stats\b | \b\d-Var\s+Stats\b | \bL\d\b   # TI menu item and list names
+ | \b(?:Steps|Parts)\s+\d+(?:\s*,\s*\d+)*(?:\s*,?\s*and\s+\d+)?\b   # "Steps 1, 2 and 4" (labels)
  | \b(?:Step|Row|Column|Chapter|Lesson|Part|Table|Figure)\s+\d+\b
  | \bValue\s+\d+\b(?=\s+EXPR)   # a dialog's own NUMBERED FIELD LABEL, and only
                                   # when the field's contents follow it as a built

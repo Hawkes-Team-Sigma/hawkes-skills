@@ -45,7 +45,9 @@ def numbers_in_prose(q):
     S = q['variables'][0]['set']
     out = []
     for where, s in _fields(q):
-        prose = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>', ' ', s, flags=re.S)
+        # math, tables, code, scripts (the QML graph settings) and SVG drawings are not prose
+        prose = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>',
+                       ' ', s, flags=re.S)
         seen = set()
         for m in VAR.finditer(prose):
             c = m.group(1)
@@ -61,7 +63,12 @@ def numbers_in_prose(q):
             # a text cell with a number in its prose ('Table D does not list 42 degrees of freedom', '13 patients'):
             # the number reaches the student as plain text; inline MathML in the cell (<math><mn>42</mn></math>) fixes it
             def bare(v):
-                t = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<[^>]+>|&[a-z#0-9]+;', ' ', str(v), flags=re.S)
+                # a figure's description (<div id=.. class="sr-only"> after the <svg>) is the spoken copy of the
+                # drawing: exempt like the tick labels (house rule §11 Group B)
+                t = re.sub(r'(</svg>|</graph>|</span>)\s*<div\b[^>]*\bid="[^"]+"[^>]*class="[^"]*sr-only[^"]*"[^>]*>.*?</div>',
+                           r'\1', str(v), flags=re.S)
+                t = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
+                           r'<[^>]+>|&[a-z#0-9]+;', ' ', t, flags=re.S)
                 t = re.sub(r'\b\d+(st|nd|rd|th)\b', ' ', t)          # ordinals stay plain (house rule)
                 t = re.sub(r'\b(Part|Step|Table|Example|Chapter|Section)\s+\d+', ' ', t)   # labels, not math
                 return re.search(r'(?<![\w.])\d+(\.\d+)?(?![\w])', t)

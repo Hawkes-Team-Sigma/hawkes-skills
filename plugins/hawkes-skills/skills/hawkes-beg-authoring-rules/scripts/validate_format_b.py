@@ -2842,7 +2842,9 @@ def check_unit_word_after_value(q, warnings):
     """Every unit goes in math, full words too: '@Expression[0] milliseconds' becomes the
     value's own expression ending \\unitapplication\\unit{ms} (Hala's ruling 2026-11-09,
     adopting Elite 6.4.CQ3 2026-08-31 and 6.4.RD3 2026-09-02)."""
-    pat = re.compile(r'@Expression\[\d+\]\s+(%s)\b' % "|".join(_UNIT_WORDS))
+    # a non-breaking space between the value and the unit hid it from this check (2026-11-17);
+    # "degrees of freedom" is not a unit
+    pat = re.compile(r'@Expression\[\d+\](?:\s|&nbsp;| )+(%s)\b(?!\s+of\s+freedom)' % "|".join(_UNIT_WORDS))
     for label, txt in _strings_with_labels(q):
         m = pat.search(txt or "")
         if m:
@@ -5589,7 +5591,9 @@ def check_cross_field(data, errors, warnings):
     for label, text in _iter_text_fields(data):
         if not any(t in label for t in TUTOR_LABELS):
             continue
-        bare = re.sub(r'<math.*?</math>|<style.*?</style>|<table.*?</table>',
+        # a technology formula typed as code (<samp>=PERCENTRANK.INC(A1:Q1,@Variable...)</samp>) is the
+        # command as the student types it: its arguments are not prose (2026-11-17)
+        bare = re.sub(r'<math.*?</math>|<style.*?</style>|<table.*?</table>|<samp\b.*?</samp>',
                       ' ', text, flags=re.S)
         for m in re.finditer(r'@Variable\.(\w+)\[(\w+)\]', bare):
             if (m.group(1), m.group(2)) not in numeric_cols:
