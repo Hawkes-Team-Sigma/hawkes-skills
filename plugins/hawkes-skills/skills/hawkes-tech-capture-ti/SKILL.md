@@ -159,6 +159,13 @@ ex_8_3_4_s1,"[ClrAllLists]{4.85,4.28,...}[sto][L1][enter][edit][L1head]",bottom:
    plus a line in `_capture.log`. Never promote without comparing.
 8. **A run can skip the RAM reset** (already CLASSIC): lists and the random seed carry over. Start every random or list-editor row with `[ClrAllLists][clear]`, and run screens that must show the same draw as one `fresh=no` sequence (1.3.3, 2026-10-29). Random lists are checked with `has:` and by eye.
 
+9. **normalcdf is not the exact area (2026-11-18).** The TI-84 uses the textbook
+   approximation A&S 26.2.17, so its normalcdf differs from Excel/R/Desmos from about the
+   7th decimal (0.4400510148 vs exact 0.4400510718). `expect` for a normalcdf row is the
+   TI value from `hawkes-qb-tech-answers/scripts/tech_answers.py` (`ti84_show(ti84_normalcdf(...))`),
+   never the exact area. invNorm, binomcdf, poissoncdf and the rest have no model yet:
+   their `expect` comes from a SmartView read-off.
+
 ## After the run
 
 - Zoom into every picture: only pure TI colours, no grey fringe. Then every tile of

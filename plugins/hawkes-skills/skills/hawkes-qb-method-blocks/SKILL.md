@@ -326,7 +326,7 @@ What every card does, as the OT panels do:
 
 | tool | shows |
 |---|---|
-| TI-84 | 7 significant digits |
+| TI-84 | the TI-84's own value: pass `ti=(lo, hi, mu, sd)` and normalcdf comes from the TI-84's formula (hawkes-qb-tech-answers rule 7); 7 significant digits only without inputs (invNorm, no model yet) |
 | Excel | 9 dp |
 | Desmos | 12 significant digits |
 | Minitab | 6 significant digits |
@@ -364,6 +364,12 @@ with some of them.
   built from one, e.g. the BEG3 9.1 `ti84_model.py`). Where the TI-84 can differ in
   the last place, its value is accepted as another answer and the card carries a
   Be aware! note.
+- **normalcdf has a model (2026-11-18):** the TI-84 uses A&S 26.2.17, not the exact
+  area (hawkes-qb-tech-answers rule 7, `tech_answers.ti84_normalcdf` / `ti84_show`;
+  reproduced 34 of 34 SmartView screens). A TI-84 card quotes that value; when the
+  card's Result column is shared with cards that show the exact value (Excel, Desmos),
+  the TI card gets its own column. Check a built block with
+  `hawkes-qb-tech-answers/scripts/ti84_card_check.py`.
 - **Check by card count, not by tool names.** A file can name all nine tools in
   one block and miss one in another: count the `qbx-p-<code>-<tool>` panels of
   each block (BEG3 9.1 PCN3, PCN4, PCN9-12 shipped an 8-card margin-of-error block

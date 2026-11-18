@@ -141,6 +141,7 @@ and technology answer for every version and sets the settings below.
 2. **No rounding instruction on a multiple-choice step.**
 3. **Tolerance is 0**, and `DecimalAccuracy` matches the rounding instruction. Never widen the tolerance to accept a second route: it also accepts the values next to the answer, where the wrong answers are.
 4. **When two routes round to different answers, both are accepted at 100%.** The technology value, rounded half up, is the one marked correct (`isCorrect: true, credit: 100`); the table or hand value is a second answer stored `isCorrect: false, credit: 100`.
+   - The TI-84 is a route of its own: its normal areas come from a textbook approximation, not the exact area, so they can differ from the other tools from about the 7th decimal place. `hawkes-qb-tech-answers` checks the TI-84 value too; when it rounds to a different answer, it is accepted as well.
 5. **Check every route in every version.** No wrong answer may round to an accepted answer in any version.
    - When two routes are accepted, store each common mistake from **both** routes, with the same feedback (endpoints swapped, no square root, n in place of n − 1, α in place of α/2, s in place of s², the other confidence level). Otherwise a student who makes the mistake from the table route gets only the general feedback.
    - A mistake only one route can make (for example, reading the wrong row of the table) keeps one entry. Where both routes give the same number at the question's decimals, the second entry repeats the first.
