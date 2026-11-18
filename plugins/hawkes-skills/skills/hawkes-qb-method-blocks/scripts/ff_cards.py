@@ -235,9 +235,13 @@ PRECISION_RULE = {"ti": ("sig", 10), "xl": ("sig", 10), "ds": ("sig", 10),
 #   Hawkes  6 decimal places (0.926471, 198.676520, 0.537640)
 # TI-84 is not in the OT panels. Its normalcdf / invNorm drift from the exact value
 # past about the seventh digit (6.5.3 screen 0.5376405433, exact 0.5376404813;
-# 6.5.4 screen 4.44429795E-5, exact 4.442470956E-5), so a card cannot match the
-# screen to 10 digits from a computed value: it shows 7 significant digits (author,
-# 2026-10-29).
+# 6.5.4 screen 4.44429795E-5, exact 4.442470956E-5). Until 2026-11-18 a card showed 7
+# significant digits of the exact value (author, 2026-10-29). NOW (author, 2026-11-18,
+# hawkes-qb-tech-answers rule 7): a normalcdf card quotes the TI-84's OWN value, worked with
+# the formula the TI-84 uses (A&S 26.2.17, reproduced all 34 SmartView screens of the BEG4
+# 7.2/7.3 tool check) -- pass the card's inputs as precision(x, op, ti=(lo, hi, mu, sd)).
+# The 7-significant-digit rule stays only as the fallback for invNorm and any TI value
+# with no inputs given (invNorm has no model yet: read it off SmartView).
 NORMAL_OT = {"ti": ("sig", 7), "xl": ("xl", 10), "ds": ("sig", 12), "mt": ("sigk", 6), "r": ("sig", 7),
              "rg": ("sig", 5), "sp": ("dp", 5), "jmp": ("dp", 5), "hk": ("dp", 6),
              # JMP's Distribution Calculator (the OT's first route) prints 4 dp
@@ -261,12 +265,27 @@ def _render(x: float, kind: str, n: int) -> str:
     return _dp(x, n)
 
 
-def precision(x: float, op: str | None = None) -> dict[str, str]:
+def _tech_answers():
+    import os, sys
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hawkes-qb-tech-answers", "scripts")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import tech_answers
+    return tech_answers
+
+
+def precision(x: float, op: str | None = None, ti=None) -> dict[str, str]:
     """{tool: x rendered the way that tool displays it}. See the module docstring
     for provenance — verify against a live capture for unusual magnitudes. Pass the
-    Function Finder operation name as ``op`` to apply the OT-derived rule for it."""
+    Function Finder operation name as ``op`` to apply the OT-derived rule for it.
+    ti=(lo, hi, mu, sd), with None for an open bound: the TI-84 card gets the TI-84's own
+    normalcdf value as the calculator shows it (tech-answers rule 7), not x."""
     rule = dict(PRECISION_RULE, **PRECISION_BY_OP.get(op or "", {}))
-    return {tool: _render(x, kind, n) for tool, (kind, n) in rule.items()}
+    out = {tool: _render(x, kind, n) for tool, (kind, n) in rule.items()}
+    if ti is not None and "ti" in out:
+        ta = _tech_answers()
+        out["ti"] = ta.ti84_show(ta.ti84_normalcdf(*ti))
+    return out
 
 
 # ------------------------------------------------------------------- card assembly

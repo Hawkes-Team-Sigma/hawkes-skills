@@ -241,6 +241,46 @@ def op_two_sample_t_df(n1: int, s1: float, n2: int, s2: float) -> ComputeResult:
 # distribution lookups -- all tools agree to full precision; the only spread  #
 # is table-rounded vs technology.                                             #
 # --------------------------------------------------------------------------- #
+_AS26217 = (0.319381530, -0.356563782, 1.781477937, -1.821255978, 1.330274429)
+
+
+def ti84_phi(z: float) -> float:
+    """The TI-84's normal left area: Abramowitz & Stegun 26.2.17 (not the exact area). Reproduces
+    every digit of 34 TI-SmartView CE normalcdf screens (BEG4 7.2/7.3 tool check, 2026-11-18)."""
+    if z == np.inf:
+        return 1.0
+    if z == -np.inf:
+        return 0.0
+    if z < 0:
+        return 1.0 - ti84_phi(-z)
+    t = 1.0 / (1.0 + 0.2316419 * z)
+    poly = sum(b * t ** (i + 1) for i, b in enumerate(_AS26217))
+    return 1.0 - math.exp(-z * z / 2.0) / math.sqrt(2.0 * math.pi) * poly
+
+
+def ti84_normalcdf(lo: Optional[float], hi: Optional[float], mean: float = 0.0, sd: float = 1.0) -> float:
+    """normalcdf(lo, hi, mean, sd) as the TI-84 computes it (None or |x| >= 1E99 = no bound)."""
+    a = 0.0 if lo is None or lo <= -1e99 else ti84_phi((lo - mean) / sd)
+    b = 1.0 if hi is None or hi >= 1e99 else ti84_phi((hi - mean) / sd)
+    return b - a
+
+
+def ti84_show(x: float) -> str:
+    """A number written the way the TI-84 home screen (Normal Float) writes it: ten digits after
+    the leading "0." for 0.001 <= |x| < 1 (0.4400510148, 0.0046612218), ten significant digits
+    otherwise, trailing zeros dropped (0.105649839); below 0.001 it switches to E notation."""
+    ax = abs(x)
+    if ax == 0:
+        return '0'
+    if 0.001 <= ax < 1:
+        s = ('%.10f' % x).rstrip('0').rstrip('.')
+        return s
+    if ax < 0.001:
+        m, e = ('%.9e' % x).split('e')
+        return m.rstrip('0').rstrip('.') + 'E' + str(int(e))
+    return '%.10g' % x
+
+
 def op_normal_cdf(mean: float, sd: float, lo: Optional[float], hi: Optional[float],
                   table_dp: int = 4) -> ComputeResult:
     """Area between lo and hi (use None for -inf / +inf)."""
@@ -248,9 +288,12 @@ def op_normal_cdf(mean: float, sd: float, lo: Optional[float], hi: Optional[floa
     hi_z = np.inf if hi is None else hi
     full = float(stats.norm.cdf(hi_z, mean, sd) - stats.norm.cdf(lo_z, mean, sd))
     methods = [MethodResult(
-        "Technology (full precision)", full, list(TOOLS),
+        "Technology (full precision)", full, [t for t in TOOLS if t != "TI-84"],
         "Excel NORM.DIST; R pnorm; Desmos normaldist(mean,SD).cdf(lo,hi); "
-        "TI normalcdf; Minitab/Rguroo/SPSS/JMP/Hawkes normal calculator.")]
+        "Minitab/Rguroo/SPSS/JMP/Hawkes normal calculator."),
+        MethodResult(
+        "TI-84 normalcdf (its own approximation)", ti84_normalcdf(lo, hi, mean, sd), ["TI-84"],
+        "A&S 26.2.17, as the TI-84 computes it; the TI card quotes ti84_show(this) (SKILL rule 7).")]
     # table-rounded: each z-area read from a 4-dp table, then subtracted.
     def area_left(z):
         if z == -np.inf:

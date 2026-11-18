@@ -56,6 +56,24 @@ For EVERY question whose answer is produced by one of the 55 functions:
    `@Expression` in the solution sentence and the rounded `\variable` as the answer
    `value`. Never round the number printed inside a tool card to the answer's decimals;
    that is the single most-missed step.
+7. **TI-84 cards quote the TI-84's own value (author, 2026-11-18).** A TI-84 card's Result is
+   the number the calculator shows, never the exact value a computer gives.
+   - **normalcdf:** the TI-84 uses the textbook approximation Abramowitz & Stegun 26.2.17,
+     not the exact normal area, so it differs from the exact value from about the 7th
+     decimal place: `normalcdf(3.38, 3.53, 3.5, 0.84/√(49))` shows 0.4400510148, the exact
+     area is 0.4400510718. Work the card value with that formula
+     (`scripts/tech_answers.py`: `ti84_normalcdf`, written with `ti84_show`): 1 − φ(z)·(b1·t +
+     b2·t² + b3·t³ + b4·t⁴ + b5·t⁵), t = 1/(1 + 0.2316419·z), by symmetry for negative z,
+     written the TI-84 way (10 significant digits, trailing zeros dropped). A card that
+     doubles a tail or subtracts from 1 does that step on the TI value.
+   - **Evidence:** TI-SmartView CE, BEG4 7.2 and 7.3, 34 screens; the formula reproduces
+     every digit of all 34 (2026-11-18, `ti_shots/signoff/toolcheck`).
+   - **Grading:** the key is unchanged. Check that the TI value rounds to a 100% answer in
+     every version; if not, add it as an extra 100% answer ("accept the TI value", BEG3 9.1).
+     In BEG4 Chapter 7 it rounds to a key in all 504 versions.
+   - **Other TI functions** (invNorm, tcdf, binomcdf, poissoncdf, ...) need their own TI-84
+     reading before a card may quote them; until then read the value off SmartView. invNorm
+     differs in the 10th digit (BEG3 9.1); Poisson CDF in the last digit (BEG4 5.3).
 
 Reference question for the value-filled 9-tool layout: **BEG 4e 6.2.28**
 (`BEG_4e_6.2.28_RD_table_tech_tabs.json`) -- it stores the technology answer with
