@@ -199,20 +199,42 @@ def scenario_count(q):
 # ---------- fingerprints ----------
 
 def _math_blob(q):
-    data = {name: [[norm(c) for c in row] for row in r] for name, r in sorted(var_rows(q).items())}
+    """What the math sign-off certifies (narrowed 2026-11-17): the computed parts' answers and settings, the
+    expressions those answer values use, and the version cells that are numbers, data tables, or used by them."""
+    rows = var_rows(q)
+    msteps = [s for s in q.get("steps") or [] if step_kind(q, s) == "math"]
+    ans_vals = json.dumps([[a.get("value", a.get("text", "")), [b.get("value") for b in a.get("textBoxes") or []]]
+                           for s in msteps for a in s.get("answers") or []])
+    used_cols = set(VAR_ANY.findall(ans_vals)) | set(AT_VAR.findall(ans_vals))
+    used_cols = {(n.lower(), c.upper()) for n, c in used_cols}
+    data = {}
+    for name, r in sorted(rows.items()):
+        keep = []
+        for ci in range(max((len(x) for x in r), default=0)):
+            colv = [str(x[ci]) if ci < len(x) else "" for x in r]
+            letters = ""
+            n = ci + 1
+            while n:
+                n, rem = divmod(n - 1, 26)
+                letters = chr(65 + rem) + letters
+            if ((name, letters) in used_cols or any(as_number(v) is not None for v in colv)
+                    or any("<td" in v for v in colv)):
+                keep.append((letters, [norm(v) for v in colv]))
+        data[name] = keep
     steps = []
-    for s in q.get("steps") or []:
+    for s in msteps:
         md = s.get("metadata") or {}
         steps.append({
             "type": str(s.get("answerType", "")),
             "dp": str(md.get("DecimalAccuracy", "")),
             "tol": str(md.get("Tolerance", "")),
-            "answers": [[a.get("credit"), bool(a.get("isCorrect")), str(a.get("value", a.get("text", ""))).strip()]
+            "answers": [[a.get("credit"), bool(a.get("isCorrect")), str(a.get("value", a.get("text", ""))).strip(),
+                         [str(b.get("value", "")).strip() for b in a.get("textBoxes") or []]]
                         for a in s.get("answers") or []],
         })
-    exprs = sorted((k, v.strip()) for k, v in expr_values(q).items())
-    return {"data": data, "steps": steps, "expressions": exprs}
-
+    used = {int(i) for i in AT_EXPR.findall(ans_vals)}
+    exprs = sorted((k, v.strip()) for k, v in expr_values(q).items() if k in used)
+    return {"data": data, "steps": steps, "expressions": exprs, "fp": 3}
 
 def fingerprint(q, kind="math"):
     blob = _math_blob(q)

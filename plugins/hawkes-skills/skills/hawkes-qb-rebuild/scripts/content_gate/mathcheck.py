@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 
 MATH_WARN = re.compile(r"remain in prose|typed as HTML|typed as letters|carries no tag|maths as plain text|"
                        r"NUMERIC column used raw|operator sits in prose between expression|as plain text — a symbol|"
-                       r"unit word '(?!degrees)")
+                       r"unit word '(?!degrees)|calculation line does not evaluate|the calculation ends .* if it is rounded")
 ARITY = {'mfrac': 2, 'msub': 2, 'msup': 2, 'msubsup': 3, 'mover': 2, 'munder': 2, 'munderover': 3, 'mroot': 2}
 NUM = re.compile(r'^\s*-?[\d,{}]+(\.\d+)?\s*%?\s*$')
 ONE = re.compile(r'^-?\d+(\.\d+)?$')
@@ -57,6 +57,19 @@ def numbers_in_prose(q):
             if nums:
                 out.append((where, 'column %s is a number (e.g. %r) placed as plain text; build it as an expression'
                             % (c, vals[nums[0] - 1]), nums))
+                continue
+            # a text cell with a number in its prose ('Table D does not list 42 degrees of freedom', '13 patients'):
+            # the number reaches the student as plain text; inline MathML in the cell (<math><mn>42</mn></math>) fixes it
+            def bare(v):
+                t = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<[^>]+>|&[a-z#0-9]+;', ' ', str(v), flags=re.S)
+                t = re.sub(r'\b\d+(st|nd|rd|th)\b', ' ', t)          # ordinals stay plain (house rule)
+                t = re.sub(r'\b(Part|Step|Table|Example|Chapter|Section)\s+\d+', ' ', t)   # labels, not math
+                return re.search(r'(?<![\w.])\d+(\.\d+)?(?![\w])', t)
+            txt = [i + 1 for i, v in enumerate(vals) if not NUM.match(str(v)) and bare(v)]
+            if txt:
+                ex = bare(vals[txt[0] - 1]).group(0)
+                out.append((where, 'column %s is text with a plain number in it (e.g. %r in %r); put the number in '
+                            'MathML inside the cell' % (c, ex, re.sub(r'<[^>]+>', '', str(vals[txt[0] - 1]))[:60]), txt))
     return out
 
 
@@ -72,6 +85,17 @@ def structure(q):
         except ET.ParseError as err:
             out.append(('expression %s' % e['index'], 'MathML does not parse (%s)' % err, None))
             continue
+        # a cell holding a LaTeX command ('6\text{, }16') inside the MathML renders BLANK in Learn (seen 2026-11-17,
+        # 10.3.Bonus3 tutor setup); a plain subscript cell ('Q_{3}') renders correctly, so only commands fail
+        for mt in root.iter('mtext'):
+            m = mt.text and re.fullmatch(r'\s*@Variable\.\w+\[([A-Z]+)\]\s*', mt.text)
+            if m:
+                c = m.group(1)
+                vals = [r[col(c)] for r in S if col(c) < len(r)]
+                bad = [i + 1 for i, v in enumerate(vals) if re.search(r'\\[a-zA-Z]+', str(v))]
+                if bad:
+                    out.append(('expression %s' % e['index'], 'column %s holds a LaTeX command (e.g. %r); Learn shows the '
+                                'formula blank: put plain values in the cell or show the data another way' % (c, vals[bad[0] - 1][:40]), bad))
         for el in root.iter():
             n = ARITY.get(el.tag)
             if n is None:
@@ -80,6 +104,7 @@ def structure(q):
             if len(kids) != n:
                 out.append(('expression %s' % e['index'], '%s has %d parts (needs %d)' % (el.tag, len(kids), n), None))
             for ch in kids:
+                m = None
                 m = ch.tag == 'mtext' and ch.text and re.fullmatch(r'\s*@Variable\.\w+\[([A-Z]+)\]\s*', ch.text)
                 if m:
                     c = m.group(1)

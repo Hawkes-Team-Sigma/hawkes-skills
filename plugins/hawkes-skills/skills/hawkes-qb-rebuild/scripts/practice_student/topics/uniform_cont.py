@@ -129,6 +129,9 @@ def check_version(q, row, spec):
     unit = (cell(q, row, spec, 'unit') or '').strip() if 'unit' in spec else ''
     stem = _stem(q, row)
     flat = re.sub(r'\s+', ' ', stem)
+    # a cell over 9,999 is written 54{,}000 (house rule) and shows as 54,000: compare digits only. The cell
+    # values are read by D(), which already drops the {,}.
+    flat = re.sub(r'(?<=\d)(?:\{,\}|,)(?=\d{3}(?!\d))', '', flat)
     if a >= b:
         out.append(('ERROR', 'unif-ab', 'data', 'the lower bound is not below the upper bound.', '%s, %s' % (a, b)))
     pat = r'between %s %s and %s %s' % (re.escape(_fmt(a)), re.escape(unit), re.escape(_fmt(b)), re.escape(unit))
