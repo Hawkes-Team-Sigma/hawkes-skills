@@ -2473,7 +2473,8 @@ def check_equals_on_rounded(q, warnings):
         m = re.search(r'(=)\s*(\\variable\[\w+\]\[[A-Z]+\])\s*\}?\s*$', v)
         if m and _is_calc(v[:m.start()] + "=") and re.search(r'\\d?frac|\^|\\cdot|\\times|C_|\\sqrt', v):
             vals = _col_values(q, m.group(2))
-            if vals and all(re.fullmatch(r'-?\d*\.\d{4,}', x) for x in vals):
+            if vals and all(re.fullmatch(r'-?\d*\.\d{4,}', x) for x in vals) and not _ends_exact(q, v):
+                # exact in every version (2 x 0.336302 = 0.672604, BEG4 7.3.TB12, 2026-11-18) keeps '='
                 warnings.append(f"expressions[{e.get('index')}]: the calculation ends '= {m.group(2)}', a "
                                 f"4-decimal value -- if it is rounded, write approx "
                                 f"(Elite, 5.2.CQ3, 2026-11-05)")
@@ -3509,6 +3510,14 @@ def check_part_capitalized(q, warnings):
                                 f"(\"From Part 1, ...\"); QB shows the student parts, not steps")
 
 
+
+def _strip_events(v):
+    """A LaTeX value with every probability event P(...) and every HTML tag (the <br /> of a multi-line
+    eqalign, read as 'less than') blanked out."""
+    v = re.sub(r'<[a-zA-Z/][^>]*>', ' ', v or "")
+    v = re.sub(r'P\s*\\left\s*\(.*?\\right\s*\)', ' ', v, flags=re.S)
+    return re.sub(r'P\s*\([^()]*\)', ' ', v)
+
 _CMP_VALUE = re.compile(r'(?:[<>]|\\[gl]eq?\b|\\[gl]t\b|\\ne\b|'
                         r'\\variable\[\w+\]\[\w+\]\s*\\variable\[\w+\]\[\w+\]\s*-?[\d.]+\s*$)')
 
@@ -3529,12 +3538,24 @@ def check_earlier_value_stated(q, warnings):
     if len(steps) < 2:
         return
     ex = {str(e.get("index")): (e.get("value") or "") for e in (q.get("expressions") or [])}
+    # the columns earlier free-response parts are graded on; a comparison that uses none of them
+    # (the np >= 10 condition check in a later part) compares no earlier result (BEG4 7.3.TB12,
+    # 2026-11-18). With no such column (earlier parts all multiple choice) every comparison counts.
+    ans_cols = []
+    for st in steps:
+        cs = set()
+        for a in st.get("answers") or []:
+            if isinstance(a, dict) and str(a.get("credit")) == "100":
+                for tb in [a] + list(a.get("textBoxes") or []):
+                    cs |= set(re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', str(tb.get("value") or "")))
+        ans_cols.append(cs)
     for si, st in enumerate(steps):
         if si == 0:
             continue
         sol = st.get("solution") or ""
         if not re.search(r'\bPart \d+\b', sol, re.I):
             continue
+        earlier_cols = set().union(*ans_cols[:si])
         # Only the BODY is checked. The Header restates the question, and the
         # Header rule (§1a) requires it to carry every given -- including a
         # comparison-shaped value such as P(X >= 8) = 0.21 -- so a Header
@@ -3544,7 +3565,11 @@ def check_earlier_value_stated(q, warnings):
         start = sep + len("<br />\n<br />\n") if sep >= 0 else 0
         cmp_pos = None
         for m in re.finditer(r'@Expression\[(\d+)\]', sol[start:]):
-            if _CMP_VALUE.search(ex.get(m.group(1), "")):
+            # the inequality inside an event, P(p-hat < 0.69 or p-hat > 0.75), names what is asked; it
+            # compares no earlier result (BEG4 7.3.TB12, 2026-11-18)
+            val = _strip_events(ex.get(m.group(1), ""))
+            if _CMP_VALUE.search(val) and (not earlier_cols or earlier_cols & set(
+                    re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', val))):
                 cmp_pos = start + m.start()
                 break
         if cmp_pos is None:
@@ -3921,6 +3946,67 @@ def check_solution_arithmetic(q, errors, warnings):
                             f"(first: iteration {it}), beyond the rounding of the values shown.")
 
 
+try:
+    from solution_arith_check import _chain as _arith_chain, _value as _arith_value
+except ImportError:                                    # pragma: no cover
+    _arith_chain = _arith_value = None
+
+
+def _set_rows(q):
+    return next((v.get("set") for v in q.get("variables") or []
+                 if isinstance(v, dict) and v.get("set")), []) or []
+
+
+def _ends_exact(q, latex):
+    """True when the calculation's last '=' step evaluates exactly in every version (2 x 0.336302 =
+    0.672604; p-hat = 66/150 = 0.44). False when it cannot be evaluated or is rounded anywhere."""
+    if _arith_chain is None:
+        return False
+    rows = _set_rows(q) or [[]]
+    for row in rows:
+        try:
+            segs, rels = _arith_chain(latex, row)
+        except Exception:
+            return False
+        if not rels or rels[-1] != "=" or len(segs) != len(rels) + 1:
+            return False
+        a, b = _arith_value(segs[-2]), _arith_value(segs[-1])
+        if not a or not b:
+            return False
+        x, y = a[1], b[1]
+        if abs(x - y) > 1e-11 * max(1.0, abs(y)):
+            return False
+    return True
+
+
+def _exact_columns(q):
+    """Columns that are the exact result of a calculation the question shows with '=' in every version,
+    e.g. p-hat = x/n = 66/150 = 0.44: a later part that computes with such a column is not using a rounded
+    value (7.3.TB8/TB10, 2026-11-18)."""
+    out = set()
+    for e in q.get("expressions") or []:
+        v = str(e.get("value") or "") if isinstance(e, dict) else ""
+        for line in re.split(r"\\\\", v):
+            m = re.search(r"=\s*\\variable\[\w+\]\[([A-Z]+)\]\s*\}*\s*(?:<br\s*/?>)?\s*\}*\s*$", line)
+            if m and _ends_exact(q, re.sub(r"\\eqalign\{|&", "", line).rstrip("} \n")):
+                out.add(m.group(1))
+    return out
+
+
+_ARITH_OP = re.compile(r"\\d?frac|\\sqrt|\\cdot|\\times|\^|[-+*/]")
+_REL_SPLIT = re.compile(r"\\approx|\\[gl]eq?\b|\\[gl]t\b|\\ne\b|=|<|>|&lt;|&gt;|&")
+
+
+def _computing_columns(text):
+    """Columns that sit in an arithmetic side of a relation (an operand: (p-hat - p)/sigma), not ones
+    that are only restated or compared (P = 0.1367; np = 52.8 >= 10; about 14 in 100)."""
+    out = set()
+    for side in _REL_SPLIT.split(text):
+        if _ARITH_OP.search(re.sub(r"\\variable\[[^\]]+\]\[[A-Z]+\]|\\left|\\right|\{-|-\\infty|^\s*-", " ", side)):
+            out |= set(re.findall(r"\\variable\[[^\]]+\]\[([A-Z]+)\]", side))
+    return out
+
+
 def check_full_precision_note(q, warnings):
     """A part that computes with an earlier part's ROUNDED answer column.
 
@@ -3960,14 +4046,29 @@ def check_full_precision_note(q, warnings):
         vals = [str(r[k]) for r in rows if k < len(r)]
         return any(re.fullmatch(r"-?[\d,{}]*\.\d+", v.strip()) for v in vals)
 
+    exact_cols = _exact_columns(q)
+
+    def operands(text, seen=None):
+        # only the columns a shown calculation works WITH: restating the earlier answer, reading it as
+        # a rate ("about 14 in every 100") or comparing it with a cutoff is not computing with it
+        # (BEG4 7.2.CQ5, 7.3.CQ2/TB7/TB9/TB12, 2026-11-18)
+        seen = set() if seen is None else seen
+        out = set()
+        for m in re.findall(r"@Expression\[(\d+)\]", text):
+            i = int(m)
+            if i in ex and i not in seen:
+                seen.add(i)
+                out |= _computing_columns(ex[i])
+        return out
+
     earlier = {}
     for si, st in enumerate(steps):
         stmt = " ".join(str(st.get(k) or "") for k in ("questionStatement", "questionTemplate"))
         if si:
-            used = cols(str(st.get("solution") or "") + " " + " ".join(
+            used = operands(str(st.get("solution") or "") + " " + " ".join(
                 str(sb.get("instruction") or "") for sb in st.get("stepByStep") or []
                 if isinstance(sb, dict)))
-            hit = sorted(c for c in used if c in earlier and has_decimals(c))
+            hit = sorted(c for c in used if c in earlier and has_decimals(c) and c not in exact_cols)
             if hit and "full precision" not in stmt.lower():
                 warnings.append(
                     f"steps[{si}]: the Solution/Step-By-Step computes with Part "

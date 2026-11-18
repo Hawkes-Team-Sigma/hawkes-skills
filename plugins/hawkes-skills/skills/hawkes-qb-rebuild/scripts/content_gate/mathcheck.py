@@ -25,6 +25,14 @@ ONE = re.compile(r'^-?\d+(\.\d+)?$')
 VAR = re.compile(r'@Variable\.\w+\[([A-Z]+)\]')
 
 
+def rows(q):
+    """The version table; a question with no versions (an RD question with fixed values: 'variables': [])
+    is one version with no cells, so its @Expression checks still run (crashed with IndexError, BEG4 Ch 7
+    RD questions, 2026-11-18)."""
+    v = (q.get('variables') or [{}])[0] or {}
+    return v.get('set') or [[]]
+
+
 def col(c):
     return sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(c))) - 1
 
@@ -42,7 +50,7 @@ def _fields(q):
 
 
 def numbers_in_prose(q):
-    S = q['variables'][0]['set']
+    S = rows(q)
     out = []
     for where, s in _fields(q):
         # math, tables, code, scripts (the QML graph settings) and SVG drawings are not prose
@@ -83,7 +91,7 @@ def numbers_in_prose(q):
 
 
 def structure(q):
-    S = q['variables'][0]['set']
+    S = rows(q)
     out = []
     for e in q.get('expressions') or []:
         x = re.sub(r'xmlns="[^"]*"|<!--.*?-->', '', e.get('mathml') or '', flags=re.S)

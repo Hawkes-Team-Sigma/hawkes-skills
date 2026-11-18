@@ -67,7 +67,7 @@ def compare(Q, O):
     or it is new. The content gate asks for a sign-off on exactly these parts."""
     graded_parts = set()
     if True:
-        rows_q, rows_o = Q['variables'][0]['set'], O['variables'][0]['set']
+        rows_q, rows_o = [((X.get('variables') or [{}])[0] or {}).get('set') or [[]] for X in (Q, O)]
         lines = []
         pairs, rewritten = pair_versions(rows_o, rows_q)
         gone = sorted(set(range(len(rows_o))) - {i for i, _ in pairs})

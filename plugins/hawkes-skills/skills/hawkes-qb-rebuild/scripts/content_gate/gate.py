@@ -129,7 +129,8 @@ def generic_checks(path):
     """Per-version checks that need no topic calculator."""
     q = json.load(open(path, encoding='utf-8'))
     out = []
-    V = q['variables'][0]; S = V['set']
+    # a question with no versions (RD with fixed values, 'variables': []) is one version with no cells
+    V = (q.get('variables') or [{}])[0] or {}; S = V.get('set') or [[]]
     col = lambda c: sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(c))) - 1
     exprs = {e['index'] for e in q.get('expressions') or []}
     blob = json.dumps([q.get('questionHeader'), q.get('questionStatement'), q['steps']])
@@ -138,7 +139,7 @@ def generic_checks(path):
             out.append(('ERROR', 'missing-expression', 'text', '@Expression[%s] is used but not defined' % m))
     width = len(S[0])
     for t, c in set(re.findall(r'@Variable\.(\w+)\[([A-Z]+)\]', blob)):
-        if t != V['name'] or col(c) >= width:
+        if t != V.get('name') or col(c) >= width:
             out.append(('ERROR', 'missing-variable', 'text', '@Variable.%s[%s] points at no column' % (t, c)))
     for si, st in enumerate(q['steps']):
         if st.get('answerType') != 'freeResponse':
