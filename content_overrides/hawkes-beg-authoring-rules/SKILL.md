@@ -46,6 +46,11 @@ About Bulk Upload:
   the upload (it is in the question's writer JSON).
 - A file may be at most 5 MB. A bigger batch is split into `_part1`, `_part2`, ...;
   upload every part once, into the same folder.
+- A cell an expression shows as text (`<mtext>`) is shown in Learn from its MathML
+  form; the converter fills that in and makes no file when a cell has none. Fix
+  the cell in the writer JSON, then convert again.
+- After an upload, open one version of each question in Learn and read the stem
+  and Solution: a gap where a number or sign belongs means a cell is wrong.
 
 **Settings every free-response step must have.** Bulk Upload does not fill in
 defaults, so a missing setting changes how students are graded. The bulk upload
@@ -137,6 +142,8 @@ and technology answer for every version and sets the settings below.
 3. **Tolerance is 0**, and `DecimalAccuracy` matches the rounding instruction. Never widen the tolerance to accept a second route: it also accepts the values next to the answer, where the wrong answers are.
 4. **When two routes round to different answers, both are accepted at 100%.** The technology value, rounded half up, is the one marked correct (`isCorrect: true, credit: 100`); the table or hand value is a second answer stored `isCorrect: false, credit: 100`.
 5. **Check every route in every version.** No wrong answer may round to an accepted answer in any version.
+   - When two routes are accepted, store each common mistake from **both** routes, with the same feedback (endpoints swapped, no square root, n in place of n − 1, α in place of α/2, s in place of s², the other confidence level). Otherwise a student who makes the mistake from the table route gets only the general feedback.
+   - A mistake only one route can make (for example, reading the wrong row of the table) keeps one entry. Where both routes give the same number at the question's decimals, the second entry repeats the first.
 6. **Choose versions so the routes agree where possible** (for example degrees of freedom that are rows of the t table). With fixed real data, keep the data and add the table value as the second answer.
 7. **The "Therefore" line**: with two accepted answers it gives both and says technology's is more accurate; with one, it gives that one.
 8. **99% critical z**: BEG4 and every BEG3 rebuild use **2.576** only, in every stem, answer, Solution and feedback. DBS and DIS books print 2.575. The BEG3 and DIS4 test banks accept 2.575, 2.576 and technology's value (2.5758...); 2.57 and 2.58 stay wrong.
@@ -252,6 +259,7 @@ You were asked to …<full question><br />&nbsp;<br />
 
 **What is built**
 - Every number 10 and above, decimal, negative, percent, value with a unit and equation, in the stem, answers and every tutor field, is an expression (`@Expression[N]`). Whole numbers 0 to 9 in a sentence ("the 3 classes") and years are plain text.
+- A number that changes by version is never placed straight into prose as `@Variable.V[C]`; it goes through an expression. Sub- and superscripts in math are built in the Builder, not typed as HTML `<sub>`/`<sup>` (ordinals excepted, below).
 - A label and its value are one expression ("Mean = 4", `\text{mean}=\unit{$}\invistimes\variable[V][A]`). A relation (`P(X<4)=0.5`) is one expression: never leave `=`, `<`, `>` or `−` as text between two expressions.
 - A symbol with a value (μ = 1024), x̄ and p̂ go in the Builder. A lone single letter in a sentence is `<var>x</var>`, never `<em>`, including in choices, closers, table headings and captions (`<var>z</var>-score`). Greek letters on their own are entities in `<var>` (`<var>&mu;</var>`).
 - An expression refers to variables only, never to another expression. In its LaTeX `value` a variable is a chip, `\variable[VAR][A]`, never the typed words `@Variable` or `\text{Variable}`; in its MathML a variable is `@Variable.VAR[A]`.
@@ -278,9 +286,15 @@ You were asked to …<full question><br />&nbsp;<br />
 
 Never a hyphen inside `\text{}` (it is read "minus"). Never tag letters to fake an expression.
 
+**Iteration cells**
+- A text cell with a number in it ("13 patients") holds the number as MathML inside the cell, not as plain text.
+- A cell used inside an expression holds no LaTeX command (`6\text{, }16` shows blank in Learn). A plain subscript cell such as `Q_{3}` is fine.
+- A cell that holds a sum or a sign and sits directly inside a fraction, power, subscript or root is grouped: `{...}` in LaTeX, `<mrow>` in MathML. Otherwise Learn splits it.
+
 **Calculations**
 - One continuous calculation is ONE expression with `\eqalign{}`: `&` before each `=`, the variable named on the first line only, later lines start `&=`. In JSON the line break is written `\\\\`.
-- The chain ends on the answer. Use `\approx` when any version is rounded and `=` only when every version is exact; intermediate values have at most 6 decimals, and the same digits wherever reused.
+- The chain ends on the answer, and the numbers a line shows give the result it shows, in every version (recompute the cells from the values shown).
+- `=` only before an exact value, `\approx` before a rounded one. When some versions are exact and some rounded, the sign is a cell shown as `<mo>@Variable.V[S]</mo>`. Intermediate values have at most 6 decimals, and the same digits wherever reused.
 - Two calculations with the same steps (lower and upper endpoint) sit side by side in a two-column table, one `\eqalign` per cell.
 - A probability line starts "P(E) =", never "P =". A combination is worked to its result. A binomial formula follows defining X and naming it binomial. A distribution's mean and variance with many values use a table with a Total row.
 
@@ -389,7 +403,8 @@ stem is never behind a reveal.
    ```
    0 errors is required. Clear the warnings too; read the notes.
 2. Check by hand what the validator cannot:
-   - the conditions (section 3) and every accepted answer (section 4) in **every** version;
+   - the conditions (section 3) and every accepted answer (section 4) in **every** version, and each mistake stored from both routes when two are accepted;
+   - every calculation line gives its shown result in every version, with `=` or `≈` right for that version;
    - the table vs technology note is there when the routes can differ, in the approved wording;
    - the Solution order and closing line (section 5);
    - no giveaways and balanced choices (section 6);
