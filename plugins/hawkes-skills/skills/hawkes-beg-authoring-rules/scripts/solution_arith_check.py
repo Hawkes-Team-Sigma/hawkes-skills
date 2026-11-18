@@ -94,6 +94,29 @@ def _value(seg):
         return None
 
 
+def _slack(seg):
+    """How far an expression can move when each decimal it shows is off by half a unit in its
+    last place (the shown values are rounded: "\\sqrt{12.666667/2}" stands for the exact
+    sum of squares 12.666...). Without it a correct full-precision result on the rounding
+    boundary read as wrong, and a fix to "make the line evaluate" put a wrong value in its
+    place (DIS 4e 10.3.Bonus3 v10 s = 2.516611, 2026-11-17)."""
+    try:
+        s = seg.strip().rstrip('.').strip()
+        p = _tex2py(s).replace('\u2212', '-')
+        p = re.sub(r'\)\s*(?=[\d(])', ')*', p)
+        p = re.sub(r'(?<=\d)\s*\(', '*(', p)
+        env = {'__builtins__': {}, 'sqrt': math.sqrt}
+        base = eval(p, env)
+        tot = 0.0
+        for m in re.finditer(r'(?<![\w.])\d+\.(\d+)', p):
+            h = 0.5 * 10 ** -len(m.group(1))
+            q = p[:m.start()] + repr(float(m.group(0)) + h) + p[m.end():]
+            tot += abs(eval(q, env) - base)
+        return tot
+    except Exception:
+        return 0.0
+
+
 def _places(s):
     # U+2212 is how the bank writes a negative; without this, "−0.17" had no
     # decimal places and fell to a 0.1% tolerance (6.2.RD1, 2026-10-28)
@@ -157,6 +180,10 @@ def chain_problems(latex, row):
         tol = 1e-9 + (0.5 * 10 ** -db if db is not None else 0) + (0.5 * 10 ** -da if da is not None else 0)
         if a[0] == 'expr' and (b[0] == 'expr' or db is None):
             tol = max(tol, 1e-3 * abs(x))
+        if a[0] == 'expr':
+            tol += _slack(a[2])
+        if b[0] == 'expr':
+            tol += _slack(b[2])
         if abs(x - y) > tol * 1.0001 + 1e-12:
             bad.append((a[2].strip()[:70], rels[i] if i < len(rels) else '=', b[2].strip()[:70], x, y))
     return bad
