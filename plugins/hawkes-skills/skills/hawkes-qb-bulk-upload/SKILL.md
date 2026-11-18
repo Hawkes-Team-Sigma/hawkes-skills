@@ -54,6 +54,7 @@ The converter below handles all of that, using the same engine the Writer uses, 
 ## Steps
 
 1. **Confirm the questions are finished.** Bulk upload is for questions that already passed the usual authoring checks (hawkes-qb-authoring and hawkes-beg-authoring-rules). Do not use it to skip review.
+   **Content gate (author, 2026-11-17, BINDING):** `make_bulk.js` refuses to build unless `<folder>/_content_gate/report.json` is a fresh PASS from `hawkes-qb-rebuild/scripts/content_gate/gate.py run <folder>` (every version of every question checked by a topic calculator, validator ERRORs and generic checks clean, exceptions approved). Run the gate first; see "The content gate" in hawkes-qb-rebuild. `--gate-override "<reason>"` exists for an explicit decision by the author only; it is printed and saved next to the output.
 2. **Get the writer files into one folder.**
    - A **ZIP from the QB Collector** (`hawkes_writer_<folder or list>_<date>.zip`, made by *Crawl folder → Writer ZIP* or *Crawl list → Writer ZIP*): unzip it into a new, empty folder. Its `_manifest.json` is skipped by the converter; read it to report how many questions the crawl captured and whether any were missing.
    - **Loose writer JSON files**: put them in one new folder.

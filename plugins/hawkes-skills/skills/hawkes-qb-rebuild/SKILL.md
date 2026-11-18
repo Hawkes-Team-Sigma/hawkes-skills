@@ -22,6 +22,41 @@ Load these alongside it: `hawkes-qb-authoring`, `hawkes-beg-authoring-rules`
 (rules + validator), `hawkes-qb-objectives`, and, when a step has a lookup or a
 computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
 
+## The content gate (author, 2026-11-17, BINDING)
+
+Nothing is "fixed", "done" or "ready to upload" until the **content gate** passes for
+every question in the folder. This applies to every job that changes question files: a
+rebuild, a ticket fix, a sweep, a custom folder for a school. It exists because a 56-question
+fix (DIS 4e, Arkansas Tech, 2026-11-12/17) was reported "fixed" on spot checks, one Learn
+version per question and validator counts, and shipped wrong keys, a choice reading "$7.2"
+where the value was $325, and true distractors. The validator checks format, never truth.
+
+1. **Every topic has a calculator.** Before checking, every answer screen must be covered by a
+   practice-student topic (`scripts/practice_student/topics/`, auto-registered via
+   `TOPIC_NAMES`). If a topic has none, build it first, from the book's method, computing from
+   the inputs the student sees, never from the key. "Not checked by a calculator" is a FAIL.
+2. **Run the gate:** `python scripts/content_gate/gate.py run <writer folder>`, with the specs
+   in `<folder>/_content_gate/specs/*.json`. It runs the practice student on every version
+   (every right route, every wrong answer, every multiple-choice key and distractor judged
+   true/false), the house validator, and generic checks (unfilled references, a wrong answer
+   equal to a right one, two wrong answers with the same value and different feedback). It
+   writes `<folder>/_content_gate/report.json` and `report.md`, tied to each file's SHA-256.
+3. **Exceptions only with an approver.** A finding that is right to keep goes in
+   `<folder>/_content_gate/exceptions.json` as `{question, source, match, reason,
+   approved_by, date}`; without `approved_by` it still fails. Propose each one to the author.
+4. **Key changes are listed and justified.** `python scripts/content_gate/key_changes.py
+   <original folder> <current folder> -o <folder>/_content_gate/key_changes.md` lists every
+   change to what is graded. Each change needs a reason and a rule source (book page or house
+   rule) before upload; show the list to the author.
+5. **Builds refuse without it.** `make_bulk.js` (hawkes-qb-bulk-upload) runs
+   `gate.py verify` and writes no file unless the report is fresh and PASS; the only way past is
+   `--gate-override "<reason>"`, which is printed and saved next to the output. Writer files are
+   handed over only with a fresh PASS report in the folder.
+6. **Last, an independent check.** A fresh reviewer (an agent with no access to your reasoning)
+   checks every version and reports to the author unfiltered.
+7. **Words.** Say "fixed" or "ready" only with the gate report attached. Until then say what
+   is done and what the gate still shows.
+
 ## Working with Hala (and any reviewer)
 
 - **One question at a time.** Never sweep the same edit across a lesson in one go.

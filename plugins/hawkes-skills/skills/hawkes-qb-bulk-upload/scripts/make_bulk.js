@@ -113,9 +113,40 @@ function fillSetMathML(p) {
 }
 
 const DMAP = { low: 'Low', easy: 'Low', medium: 'Medium', high: 'High', hard: 'High' };
-const args = process.argv.slice(2); let out = null; const inputs = [];
-for (let i = 0; i < args.length; i++) { if (args[i] === '-o') out = args[++i]; else inputs.push(args[i]); }
-if (!inputs.length) { console.error('Usage: node make_bulk.js <folder or file> [...] [-o output.json]'); process.exit(1); }
+const args = process.argv.slice(2); let out = null; const inputs = []; let gateOverride = null;
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '-o') out = args[++i];
+  else if (args[i] === '--gate-override') gateOverride = args[++i];
+  else inputs.push(args[i]);
+}
+if (!inputs.length) { console.error('Usage: node make_bulk.js <folder or file> [...] [-o output.json] [--gate-override "<reason>"]'); process.exit(1); }
+
+// CONTENT GATE (author, 2026-11-17): no upload file is built unless the content gate has
+// checked EVERY version of EVERY question in the folder and passed, on these exact files
+// (the report stores each file's SHA-256, so any later edit makes it stale). Run:
+//   python <skills>/hawkes-qb-rebuild/scripts/content_gate/gate.py run <folder>
+// The only way past is --gate-override "<reason>", which is printed and saved next to the output.
+{
+  const { spawnSync } = require('child_process');
+  const gate = [process.env.HAWKES_CONTENT_GATE,
+    path.resolve(__dirname, '..', '..', 'hawkes-qb-rebuild', 'scripts', 'content_gate', 'gate.py'),
+    path.resolve(__dirname, '..', '..', '..', 'hawkes-skills', 'plugins', 'hawkes-skills', 'skills', 'hawkes-qb-rebuild', 'scripts', 'content_gate', 'gate.py')]
+    .find(g => g && fs.existsSync(g));
+  if (!gate && !gateOverride) { console.error('REFUSED: the content gate (gate.py) was not found. Set HAWKES_CONTENT_GATE to its path. No file was written.'); process.exit(1); }
+  const folders = [...new Set(inputs.map(a => fs.statSync(a).isDirectory() ? a : path.dirname(a)))];
+  const failed = [];
+  for (const d of (gate ? folders : [])) {
+    const r = spawnSync('python', [gate, 'verify', d], { encoding: 'utf8' });
+    if (r.status !== 0) failed.push(d + ': ' + ((r.stdout || '') + (r.stderr || '')).trim());
+  }
+  if (failed.length && !gateOverride) {
+    console.error('\nREFUSED: the content gate has not passed for these files.\n  ' + failed.join('\n  ') +
+      '\nRun the gate (gate.py run <folder>), fix every FAIL or get each exception approved, then build again.\n' +
+      'No file was written.\n');
+    process.exit(1);
+  }
+  if (failed.length) console.error('\nWARNING: content gate OVERRIDDEN: ' + gateOverride + '\n  ' + failed.join('\n  ') + '\n');
+}
 
 const files = [];
 for (const a of inputs) {
@@ -212,3 +243,8 @@ parts.forEach((part, i) => {
   console.log(`\n${part.length} question(s) -> ${outFiles[i]}  (${(size(part) / 1e6).toFixed(2)} MB)`);
 });
 console.log(`engine: ${writerFile}${parts.length > 1 ? `  |  ${parts.length} files: upload each once, same folder` : ''}`);
+if (gateOverride) {
+  fs.writeFileSync(base + '.GATE_OVERRIDE.txt', 'Built WITHOUT a passing content gate.\nReason given: ' + gateOverride +
+    '\nDate: ' + new Date().toISOString() + '\n');
+  console.log('GATE OVERRIDE recorded in ' + base + '.GATE_OVERRIDE.txt');
+}

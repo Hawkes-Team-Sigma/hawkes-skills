@@ -24,7 +24,14 @@ formula in the question cannot confirm itself. A topic module provides:
 
 A finding is (level, code, [where,] message[, example]); level is ERROR, WARN or NOTE.
 Add a topic here and in TOPICS, then name it in the lesson's spec file.
+
+Auto-registration (2026-11-17): a new module in this folder that defines
+TOPIC_NAMES = ('name', ...) is registered under each of those names without
+editing this file, so several topics can be added at the same time.
 """
+import importlib
+import pkgutil
+
 from . import one_var_spread, two_sample_t, two_sample_z, two_set_cv, empirical_rule, chebyshev, grouped_spread, variance_ci
 
 TOPICS = {
@@ -37,6 +44,13 @@ TOPICS = {
     'grouped_spread': grouped_spread,
     'variance_ci': variance_ci,
 }
+
+for _m in pkgutil.iter_modules(__path__):
+    _mod = importlib.import_module(__name__ + '.' + _m.name)
+    for _n in getattr(_mod, 'TOPIC_NAMES', ()):
+        if _n in TOPICS and TOPICS[_n] is not _mod:
+            raise ValueError('topic name %r is defined twice' % _n)
+        TOPICS[_n] = _mod
 
 
 def get(name):
