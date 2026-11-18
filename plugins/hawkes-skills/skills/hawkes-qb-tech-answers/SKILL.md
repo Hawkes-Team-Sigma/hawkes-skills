@@ -71,6 +71,15 @@ For EVERY question whose answer is produced by one of the 55 functions:
    - **Grading:** the key is unchanged. Check that the TI value rounds to a 100% answer in
      every version; if not, add it as an extra 100% answer ("accept the TI value", BEG3 9.1).
      In BEG4 Chapter 7 it rounds to a key in all 504 versions.
+   - **Every other tool gives the exact normal area** (probe of 15 z values from 0.5 to 6 and
+     -1.25, -3, 2026-11-18, `QB-source/Claude outputs/normal_cdf_probe_2026-11-18`): Excel
+     NORM.S.DIST (and the old NORMSDIST), R pnorm (Cody 1993, R's own source), SPSS CDF.NORMAL,
+     Desmos and JMP Normal Distribution() match the exact value to about 1e-16; Hawkes to every
+     digit it shows (Decimal places 10); Minitab (6 significant digits) and Rguroo (5) agree with
+     exact at what they print, and z = -3 tells them apart from the TI-84 formula (exact
+     0.00134990, Rguroo 0.0013499; A&S 26.2.17 gives 0.00134997). The TI-84 screens matched
+     A&S 26.2.17 in the far tails too (z = 3 to 6). Only R publishes its method; for the rest
+     this probe is the evidence. Minitab prints 1.00000 for z of 4.5 and above.
    - **Other TI functions** (invNorm, tcdf, binomcdf, poissoncdf, ...) need their own TI-84
      reading before a card may quote them; until then read the value off SmartView. invNorm
      differs in the 10th digit (BEG3 9.1); Poisson CDF in the last digit (BEG4 5.3).
