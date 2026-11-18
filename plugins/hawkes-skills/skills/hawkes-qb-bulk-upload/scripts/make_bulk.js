@@ -106,11 +106,54 @@ function fillSetMathML(p) {
     const mn = `<mn data-latex="${a}">${a}</mn>`;
     return v.startsWith('-') ? `<mrow><mo data-latex="-">\u2212</mo>${mn}</mrow>` : mn;
   };
+  // Learn shows an expression's <mtext>@Variable.X[C]</mtext> by putting that cell's SetMathML in its
+  // place, NOT the cell text: with SetMathML '' the spot is BLANK (DIS 4e Arkansas Tech Bonus, Learn walk
+  // 2026-11-18: "Of the 80 penalty kicks, [ ] were missed" for the word "eight"; "between [ ] pounds and
+  // [ ] pounds" for 27{,}000; "28.4444 ÷ 2 [ ] 14.2222" for a sign cell; the empty numerator of a sum
+  // cell, which in a bare mfrac showed MathJax's yellow "mfrac"). A cell in <mo>/<mi> or in prose shows
+  // its text and is unaffected. So every non-empty cell of a column an expression holds in <mtext> gets
+  // its MathML here; a cell the converter cannot read stops the build (cellMathMLErrors).
+  const inMtext = new Set();
+  const shownBlob = JSON.stringify([p.Header, p.QuestionHeader, p.Steps]);
+  const shownExpr = new Set([...shownBlob.matchAll(/@Expression\[(\d+)\]/g)].map(m => +m[1]));
+  for (const e of (p.Expressions || []).filter(e => shownExpr.has(+e.Index)))
+    for (const m of String(e.MathML || '').matchAll(/<mtext[^>]*>\s*@Variable\.(\w+)\[(\w+)\]\s*<\/mtext>/g)) inMtext.add(m[1] + '|' + m[2]);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const cellMML = x => {
+    const v = String(x).trim();
+    if (!v) return '';
+    const n = num(v); if (n) return n;
+    if (v === '=') return '<mo data-latex="=">=</mo>';
+    if (v === '\u2248' || v === '&#x2248;' || v === '\\approx') return '<mo data-latex="\\approx">\u2248</mo>';
+    let m;
+    if ((m = v.match(/^(-?)(\d{1,3}(?:\{,\}\d{3})+(?:\.\d+)?)$/))) {          // 27{,}000 (house thousands)
+      const shown = m[2].replace(/\{,\}/g, ',');
+      const mn = `<mn data-latex="${m[2]}">${shown}</mn>`;
+      return m[1] ? `<mrow><mo data-latex="-">\u2212</mo>${mn}</mrow>` : mn;
+    }
+    if ((m = v.match(/^([A-Za-z])_\{?(\d+)\}?$/))) return `<msub data-latex="${esc(v)}"><mi>${m[1]}</mi><mn>${m[2]}</mn></msub>`;  // Q_{3}
+    if (/^[A-Za-z][A-Za-z '\-]*$/.test(v)) return `<mtext data-latex="\\text{${esc(v)}}">${esc(v)}</mtext>`;              // a word
+    if (/^[\d.+\-()\s]+$/.test(v) && /\d/.test(v)) {                         // a sum such as 3+(-2)+7
+      const toks = v.replace(/\s+/g, '').match(/\d+(?:\.\d+)?|[+\-()]/g) || [];
+      if (toks.join('') !== v.replace(/\s+/g, '')) return null;
+      return '<mrow>' + toks.map(t => /\d/.test(t) ? `<mn>${t}</mn>` : `<mo>${t === '-' ? '\u2212' : t}</mo>`).join('') + '</mrow>';
+    }
+    return null;
+  };
   for (const v of p.Variables || []) {
     if (!Array.isArray(v.Set)) continue;
-    v.SetMathML = v.Set.map(row => row.map((cell, c) => used.has(v.Name + '|' + colName(c)) ? num(cell) : ''));
+    v.SetMathML = v.Set.map((row, r) => row.map((cell, c) => {
+      const key = v.Name + '|' + colName(c);
+      if (inMtext.has(key)) {
+        const mml = cellMML(cell);
+        if (mml === null) { cellMathMLErrors.push(`${p.Name}: ${v.Name}[${colName(c)}] version ${r + 1} = ${JSON.stringify(String(cell).slice(0, 60))} is shown through <mtext> in an expression but has no MathML form; Learn would show it blank`); return ''; }
+        return mml;
+      }
+      return used.has(key) ? num(cell) : '';
+    }));
   }
 }
+const cellMathMLErrors = [];
 
 const DMAP = { low: 'Low', easy: 'Low', medium: 'Medium', high: 'High', hard: 'High' };
 const args = process.argv.slice(2); let out = null; const inputs = []; let gateOverride = null;
@@ -217,6 +260,11 @@ if (errors.length) {
   console.error(`\nERROR  ${errors.length} question(s) do not set Decimal Accuracy and Show Previous Step Answer on every free-response step.`);
   console.error('       Set both in each step\'s metadata (for example "DecimalAccuracy": "2", "ShowPreviousStepAnswer": false). No file was written.\n');
   for (const [f, name, miss] of errors) console.error(`ERROR  ${f} | ${name} | ${miss.join('; ')}`);
+  process.exit(1);
+}
+if (cellMathMLErrors.length) {
+  console.error(`\nERROR  ${cellMathMLErrors.length} cell(s) an expression shows through <mtext> have no MathML form, so Learn would show them blank. No file was written.`);
+  for (const s of cellMathMLErrors.slice(0, 40)) console.error('ERROR  ' + s);
   process.exit(1);
 }
 if (inherited.length) {
