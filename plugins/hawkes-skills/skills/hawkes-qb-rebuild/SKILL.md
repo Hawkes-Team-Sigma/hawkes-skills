@@ -64,7 +64,10 @@ where the value was $325, and true distractors. The validator checks format, nev
    the fixes (moment 1), the hand check after the gate's other checks pass (moment 2).
 4b. **Every workflow step is a gate step (gate 1.2, 2026-11-17, BINDING).** `gate.py run` ends with a
    status table: checks, sign-off, tool check, independent review, Question Changes rows (upload stage)
-   and the Learn walk (live stage), each PASS / FAIL / NOT RUN; NOT RUN is FAIL. Evidence files in
+   and the Learn walk (live stage), each PASS / FAIL / NOT RUN; NOT RUN is FAIL. The Learn walk records, per
+   question, a right answer, a mistake, every accepted route, and **display**: every number and sign of one
+   version's stem and Solution read on screen, with no gap where a value belongs (2026-11-18: words, `27{,}000`,
+   sums and `=`/`≈` cells held in `<mtext>` came out blank after a bulk upload; see hawkes-qb-bulk-upload). Evidence files in
    `_content_gate/` (`tool_check.json`, `review.json`, `live_walk.json`, formats in
    `scripts/content_gate/steps.py`) are tied to each file's SHA-256, so a fix makes them stale and the
    step is run again. A review finding passes only when fixed and re-reviewed, or approved by a person.

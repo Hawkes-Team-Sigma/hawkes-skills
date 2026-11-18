@@ -23,8 +23,9 @@ Evidence formats (each written by the step's own script or by Claude from that s
                    PASS: fresh (the review read these exact files) and every finding approved by a
                    person. A finding fixed in the files makes the review stale: review again.
   live_walk.json   {"run_at", "files": {file: sha}, "questions": {name: {"correct": bool, "mistake": bool,
-                    "routes": bool|null, "notes": str}}}
-                   PASS: fresh, every question present with correct and mistake true and routes not false.
+                    "routes": bool|null, "display": bool, "notes": str}}}
+                   PASS: fresh, every question present with correct and mistake true, routes not false, and
+                   display true (every number and sign of one version's stem and Solution read on screen, no blank).
 """
 import json, os
 
@@ -109,7 +110,10 @@ def live_walk(sub, shas, names):
         return 'FAIL', 'walk ' + why
     Q = ev.get('questions') or {}
     miss = [n for n in names if n not in Q]
-    bad = [n for n in names if n in Q and not (Q[n].get('correct') and Q[n].get('mistake') and Q[n].get('routes') is not False)]
+    # display: every number and sign of one version's stem and Solution is on screen (no blank where Learn
+    # dropped a cell: words, 27{,}000, sums, sign cells shown through <mtext>; ATU walk 2026-11-18)
+    bad = [n for n in names if n in Q and not (Q[n].get('correct') and Q[n].get('mistake') and Q[n].get('routes') is not False
+                                               and Q[n].get('display') is True)]
     if miss or bad:
         return 'FAIL', '%d not walked, %d with a problem, e.g. %s' % (len(miss), len(bad), (miss or bad)[0])
     return 'PASS', '%d questions walked' % len(names)
