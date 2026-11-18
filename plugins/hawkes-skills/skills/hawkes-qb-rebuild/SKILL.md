@@ -62,6 +62,17 @@ where the value was $325, and true distractors. The validator checks format, nev
    settings makes it "redo". A record by Claude never counts, no exception covers a missing
    sign-off, and Claude never records one from its own work. Ask for the method approval BEFORE
    the fixes (moment 1), the hand check after the gate's other checks pass (moment 2).
+4b. **Every workflow step is a gate step (gate 1.2, 2026-11-17, BINDING).** `gate.py run` ends with a
+   status table: checks, sign-off, tool check, independent review, Question Changes rows (upload stage)
+   and the Learn walk (live stage), each PASS / FAIL / NOT RUN; NOT RUN is FAIL. Evidence files in
+   `_content_gate/` (`tool_check.json`, `review.json`, `live_walk.json`, formats in
+   `scripts/content_gate/steps.py`) are tied to each file's SHA-256, so a fix makes them stale and the
+   step is run again. A review finding passes only when fixed and re-reviewed, or approved by a person.
+   `gate.py status <folder>` prints the table; `gate.py verify <folder> [--stage live]` is what builds
+   and replacing live call. **Before saying anything is done, ready, fixed or next, paste the status
+   table**; QB-source hooks (`tools/content_gate_hook.py`, `.claude/settings.local.json`, active folders
+   in `.claude/content_gate_active.txt`) put it in front of Claude on every message and block a reply
+   that claims ready/fixed/upload/done without it.
 5. **Builds refuse without it.** `make_bulk.js` (hawkes-qb-bulk-upload) runs
    `gate.py verify` and writes no file unless the report is fresh and PASS; the only way past is
    `--gate-override "<reason>"`, which is printed and saved next to the output. Writer files are

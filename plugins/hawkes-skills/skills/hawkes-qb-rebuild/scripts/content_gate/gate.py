@@ -43,7 +43,7 @@ PS_DIR = SKILLS + '/hawkes-qb-rebuild/scripts/practice_student'
 VALIDATOR = SKILLS + '/hawkes-beg-authoring-rules/scripts/validate_format_b.py'
 SUB = '_content_gate'                     # report, specs and exceptions live here, next to the files
 REPORT = SUB + '/report.json'
-GATE_VERSION = '1.1 (2026-11-17, sign-off)'
+GATE_VERSION = '1.2 (2026-11-17, workflow steps)'
 sys.path.insert(0, PS_DIR)
 sys.path.insert(0, HERE)
 NOT_A_PERSON = {'', 'claude', 'assistant', 'ai', 'agent', 'gate'}
@@ -237,26 +237,65 @@ def run(folder, specs_dir, exc_path, base_override=None):
         results.append({'question': name, 'file': os.path.basename(p), 'sha256': sha(p),
                         'versions': rep.q.nver, 'status': 'PASS' if not fails else 'FAIL',
                         'signoff_needed': need, 'failures': fails, 'accepted_exceptions': accepted})
-    overall = 'PASS' if all(r['status'] == 'PASS' for r in results) else 'FAIL'
-    so_path = os.path.join(folder, SUB, 'signoffs.json')
+    import steps as stp
+    sub = os.path.join(folder, SUB)
+    os.makedirs(sub, exist_ok=True)
+    shas = {r['file']: r['sha256'] for r in results}
+    names = [r['question'] for r in results]
+    non_so = sum(1 for r in results for f in r['failures'] if f['source'] != 'signoff')
+    so_n = sum(1 for r in results for f in r['failures'] if f['source'] == 'signoff')
+    st = {'checks': {'status': 'PASS' if not non_so else 'FAIL',
+                     'detail': '%d finding(s) open' % non_so if non_so else '%d questions, every version' % len(results)},
+          'signoff': {'status': 'PASS' if not so_n else 'FAIL',
+                      'detail': '%d sign-off(s) missing or redo' % so_n if so_n else 'all changed parts signed off'}}
+    # a Question Changes row for EVERY question that differs from the copy students use now (skill: one row
+    # per rebuilt question), not only those whose grading changed
+    def differs(fn):
+        if not base or not os.path.exists(os.path.join(base, fn)):
+            return True
+        a, b = json.load(open(os.path.join(folder, fn), encoding='utf-8')), json.load(open(os.path.join(base, fn), encoding='utf-8'))
+        return json.dumps(a, sort_keys=True) != json.dumps(b, sort_keys=True)
+    needed = [r['question'] for r in results if differs(r['file'])]
+    qc_path = question_changes_path(folder)
+    for k, (s, d) in (('tool_check', stp.tool_check(sub, shas, names)), ('review', stp.review(sub, shas)),
+                      ('question_changes', stp.question_changes(qc_path, needed)),
+                      ('live_walk', stp.live_walk(sub, shas, names))):
+        st[k] = {'status': s, 'detail': d}
+    overall = 'PASS' if all(st[k]['status'] == 'PASS' for k in stp.UPLOAD) else 'FAIL'
     report = {'gate': GATE_VERSION, 'run_at': datetime.datetime.now().isoformat(timespec='seconds'),
-              'folder': os.path.abspath(folder), 'baseline': base,
-              'signoffs_sha256': sha(so_path) if os.path.exists(so_path) else None, 'overall': overall,
+              'folder': os.path.abspath(folder), 'baseline': base, 'question_changes_file': qc_path,
+              'evidence_sha256': evidence_shas(folder, qc_path), 'steps': st, 'overall': overall,
+              'overall_live': 'PASS' if overall == 'PASS' and st['live_walk']['status'] == 'PASS' else 'FAIL',
               'passed': sum(r['status'] == 'PASS' for r in results), 'total': len(results), 'questions': results}
-    os.makedirs(os.path.join(folder, SUB), exist_ok=True)
     json.dump(report, open(os.path.join(folder, REPORT), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    write_md(report, os.path.join(folder, SUB, 'report.md'))
-    print('content gate: %s (%d of %d questions pass)' % (overall, report['passed'], report['total']))
-    for r in results:
-        if r['status'] == 'FAIL':
-            print('  FAIL %s: %d finding(s)' % (r['question'], len(r['failures'])))
+    write_md(report, os.path.join(sub, 'report.md'))
+    print(stp.table(report))
     return 0 if overall == 'PASS' else 1
 
 
+EVIDENCE = ('signoffs.json', 'tool_check.json', 'review.json', 'live_walk.json', 'exceptions.json', 'config.json')
+
+
+def question_changes_path(folder):
+    cfg = os.path.join(folder, SUB, 'config.json')
+    if os.path.exists(cfg):
+        p = json.load(open(cfg, encoding='utf-8')).get('question_changes')
+        if p:
+            return p if os.path.isabs(p) else os.path.abspath(os.path.join(folder, p))
+    # default: QB-source next to the hawkes-skills repo
+    return os.path.abspath(os.path.join(SKILLS, '..', '..', '..', '..', 'QB-source', 'tools', 'question_changes.json'))
+
+
+def evidence_shas(folder, qc_path):
+    out = {n: (sha(os.path.join(folder, SUB, n)) if os.path.exists(os.path.join(folder, SUB, n)) else None) for n in EVIDENCE}
+    out['question_changes'] = sha(qc_path) if qc_path and os.path.exists(qc_path) else None
+    return out
+
+
 def write_md(rep, path):
-    L = ['# Content gate report', '', 'Gate %s, run %s. **%s**: %d of %d questions pass.' % (
-        rep['gate'], rep['run_at'], rep['overall'], rep['passed'], rep['total']), '',
-        'Baseline (the copy students use now): %s' % (rep.get('baseline') or 'none: every part needs a sign-off'), '']
+    import steps as stp
+    L = ['# Content gate report', '', stp.table(rep), '',
+         'Baseline (the copy students use now): %s' % (rep.get('baseline') or 'none: every part needs a sign-off'), '']
     todo = [(r['question'], f['message']) for r in rep['questions'] for f in r['failures'] if f['source'] == 'signoff']
     if todo:
         L += ['## Sign-offs still needed (%d)' % len(todo), '']
@@ -274,35 +313,62 @@ def write_md(rep, path):
     open(path, 'w', encoding='utf-8').write('\n'.join(L))
 
 
-def verify(folder):
-    p = os.path.join(folder, REPORT)
-    if not os.path.exists(p):
-        print('GATE: no content gate report in %s. Run: gate.py run "%s"' % (folder, folder)); return 2
-    rep = json.load(open(p, encoding='utf-8'))
+def _staleness(folder, rep):
     files = {os.path.basename(f): f for f in glob.glob(os.path.join(folder, '*_writer.json'))}
     stale = [r['file'] for r in rep['questions'] if r['file'] not in files or sha(files[r['file']]) != r['sha256']]
     missing = sorted(set(files) - {r['file'] for r in rep['questions']})
     if stale or missing:
-        print('GATE: report is stale. Changed since the run: %s; not in the report: %s' % (stale[:10], missing[:10])); return 3
-    if 'signoffs_sha256' not in rep:
-        print('GATE: report is from gate %s, before the sign-off check. Run: gate.py run "%s"' % (rep.get('gate'), folder)); return 3
-    so_path = os.path.join(folder, SUB, 'signoffs.json')
-    if (sha(so_path) if os.path.exists(so_path) else None) != rep['signoffs_sha256']:
-        print('GATE: sign-offs changed since the run. Run: gate.py run "%s"' % folder); return 3
-    if rep['overall'] != 'PASS':
-        print('GATE: report says FAIL (%d of %d pass). Fix or get an approved exception first.' % (rep['passed'], rep['total'])); return 4
-    print('GATE: PASS, %d questions, run %s' % (rep['total'], rep['run_at'])); return 0
+        return 'questions changed since the run: %s; not in the report: %s' % (stale[:5], missing[:5])
+    if 'evidence_sha256' not in rep:
+        return 'report is from gate %s, before the workflow steps' % rep.get('gate')
+    now = evidence_shas(folder, rep.get('question_changes_file'))
+    moved = [k for k, v in now.items() if rep['evidence_sha256'].get(k) != v]
+    if moved:
+        return 'evidence changed since the run: %s' % ', '.join(moved)
+    return ''
+
+
+def verify(folder, stage='upload'):
+    p = os.path.join(folder, REPORT)
+    if not os.path.exists(p):
+        print('GATE: no content gate report in %s. Run: gate.py run "%s"' % (folder, folder)); return 2
+    rep = json.load(open(p, encoding='utf-8'))
+    why = _staleness(folder, rep)
+    if why:
+        print('GATE: report is stale (%s). Run: gate.py run "%s"' % (why, folder)); return 3
+    key = 'overall' if stage == 'upload' else 'overall_live'
+    if rep.get(key) != 'PASS':
+        import steps as stp
+        print('GATE: %s not allowed.\n%s' % (stage, stp.table(rep))); return 4
+    print('GATE: PASS for %s, %d questions, run %s' % (stage, rep['total'], rep['run_at'])); return 0
+
+
+def status(folder):
+    """The table Claude pastes before saying anything is done, ready or next."""
+    import steps as stp
+    p = os.path.join(folder, REPORT)
+    if not os.path.exists(p):
+        print('Content gate status: %s\nNO REPORT: nothing has been checked. Run gate.py run first.' % folder); return 2
+    rep = json.load(open(p, encoding='utf-8'))
+    why = _staleness(folder, rep)
+    print(stp.table(rep))
+    if why:
+        print('\nSTALE: %s. This table is out of date: run gate.py run before relying on it.' % why); return 3
+    return 0 if rep.get('overall') == 'PASS' else 4
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['run', 'verify'])
+    ap.add_argument('cmd', choices=['run', 'verify', 'status'])
     ap.add_argument('folder')
     ap.add_argument('--specs', default=None)
     ap.add_argument('--exceptions', default=None)
     ap.add_argument('--baseline', default=None, help='folder with the copy students use now (else _content_gate/config.json)')
+    ap.add_argument('--stage', choices=['upload', 'live'], default='upload', help='verify: upload (default) or live (replace the live questions)')
     a = ap.parse_args()
     if a.cmd == 'run':
         sys.exit(run(a.folder, a.specs or os.path.join(a.folder, SUB, 'specs'),
                      a.exceptions or os.path.join(a.folder, SUB, 'exceptions.json'), a.baseline))
-    sys.exit(verify(a.folder))
+    if a.cmd == 'status':
+        sys.exit(status(a.folder))
+    sys.exit(verify(a.folder, a.stage))
