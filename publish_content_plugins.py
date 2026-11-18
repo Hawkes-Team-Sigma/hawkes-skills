@@ -114,7 +114,10 @@ def main():
     has_remote = bool(git(target, "remote", check=False))
     if git(target, "status", "--porcelain"):
         sys.exit(f"{target} has uncommitted changes. Commit or remove them first.")
-    if has_remote and not a.dry_run:
+    # The dry run merges the company master too (a local merge, nothing pushed), so its preview is
+    # what the real run will do: on 2026-11-18 a dry run against a stale local master showed no
+    # removal, and the real run then removed a colleague's skill merged that morning.
+    if has_remote:
         os.environ["GIT_TERMINAL_PROMPT"] = "0"
         git(target, "fetch", "-q", "origin")
         r = subprocess.run(["git", "merge", "-q", "--no-edit", "origin/master"],
