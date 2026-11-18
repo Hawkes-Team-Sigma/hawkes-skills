@@ -154,14 +154,26 @@ def main():
                 shutil.rmtree(dst, ignore_errors=True)
                 shutil.copytree(src, dst, ignore=ignore)
 
-    # A skill that moved plugin, or was removed from this repo or the map.
+    # A skill that moved plugin, or was retired from this repo. A skill that someone added to the
+    # company repo by hand (not from hawkes-skills) is NEVER removed: it is not ours to delete
+    # (2026-11-18: a run removed Caitlin Coleman's question-creation-stb-bulkupload, PR 17809,
+    # because it was not in this repo; restored the same day). Retire one of ours by listing it
+    # under "retired" in content_plugins.json.
+    retired = set(cfg.get("retired", []))
+    kept = []
     for plugin in cfg["plugins"]:
         sdir = os.path.join(target, "plugins", plugin, "skills")
         for s in (os.listdir(sdir) if os.path.isdir(sdir) else []):
-            if where.get(s) != plugin:
+            if where.get(s) == plugin:
+                continue
+            if s in where or s in retired:
                 removed.append(f"{plugin}/{s}")
                 if not a.dry_run:
                     shutil.rmtree(os.path.join(sdir, s))
+            else:
+                kept.append(f"{plugin}/{s}")
+    for k in kept:
+        print("  keep    %s (added in the company repo, not from hawkes-skills)" % k)
 
     if gone:
         print("Listed but not in this repo (ignored): " + ", ".join(gone))
