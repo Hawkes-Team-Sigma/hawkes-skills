@@ -42,3 +42,13 @@ Minitab, Rguroo, TI-84 and the Hawkes tool need Hala's sign-in; use the capture 
 - Panels are parsed from the solution HTML (`panels.py`): the interval, critical-value, minimum-sample-size and
   raw-data descriptive cards of 8.5. A new card shape needs its parser added before its numbers can be trusted;
   a SKIP line in the output means a panel was not understood.
+
+## Distribution cards (BEG4 5.3 Poisson, 6.2 normal area; 2026-11-18)
+
+`dist_cards.py` reads any card set marked `(qbx-)p-<set>-<tool> (qbx-)pan-<set>`, takes each card's own
+command (Excel formula, R command, SPSS expression; a SPSS `?,?` template is filled from "the first ? is ..."
+and "lambda = ..."; `CDF.NORMAL(z,..)` with two rows is run twice, shown at 6 places and subtracted) and runs
+it per version: `jobs <files>`, `excel`, R via `dist_r.R`, `statisticspython3.bat dist_cards.py spss`,
+`compare`. `narrow` = the card's value is the tool's value, but Excel at its default column width shows fewer
+digits (cosmetic). Do not write tool_check.json until every tool has run: a file with only some tools passes
+the gate's coverage count.
