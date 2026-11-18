@@ -52,3 +52,16 @@ it per version: `jobs <files>`, `excel`, R via `dist_r.R`, `statisticspython3.ba
 `compare`. `narrow` = the card's value is the tool's value, but Excel at its default column width shows fewer
 digits (cosmetic). Do not write tool_check.json until every tool has run: a file with only some tools passes
 the gate's coverage count.
+
+**Chapter 7 shapes (BEG4 7.2/7.3, 2026-11-18).** Cards the 5.3/6.2 parser does not take (the
+`pan-<set> p-<set>-<tool>` class order, or a card in any part after Part 1) are read per version from the
+rendered card text (`kind: prog` jobs; the 5.3/6.2 jobs are byte-identical). Handled: questions with no
+versions (`"variables": []`, literal numbers); the function name in the card text with only the arguments
+in the expression (`type = NORM.DIST ⟦(...)⟧`, `type pnorm ⟦(...)⟧`, `Enter CDF.NORMAL ⟦(...)⟧`) or the
+whole command in it (`1-pnorm(...)`); commands held in `@Variable` cells as MathML; Excel worksheets
+("in B1 type ...", "... in row 2") typed into column B with each formula put in the cell the card names
+(Click B5, type ...); and the follow-on step the card has the student do on the SHOWN value: subtract from
+1, multiply by 2, subtract the second area from the first (SPSS: two Data View rows, `1-`/`2*` typed into
+the expression, parts read at the card's decimals). Every 100% answer of that part is a key, at that part's
+DecimalAccuracy. A card it cannot read (e.g. a typeset `\sqrt{}` in the command) prints one SKIP line per
+card with the reason and is never counted. R writes `P<job>_<command>` lines to `dist_r.txt`.

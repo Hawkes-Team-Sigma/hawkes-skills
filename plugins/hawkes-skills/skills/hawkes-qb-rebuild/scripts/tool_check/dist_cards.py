@@ -72,14 +72,167 @@ def key_col(q):
     return VAR.search(a['value']).group(1), int(q['steps'][0]['metadata'].get('DecimalAccuracy', 4))
 
 
+# ---- Program cards (BEG4 Ch 7, 2026-11-18): any step, either class order, no-version questions,
+# function name in the card text, Excel worksheet cells, follow-on arithmetic (1 -, x 2, subtract). ----
+CARD_ANY = re.compile(r'class="(?:qbx-)?(?:p-\w+-(\w+) (?:qbx-)?pan-\w+|pan-\w+ (?:qbx-)?p-\w+-(\w+))"')
+TOK = re.compile('⟦([^⟧]*)⟧')
+NUM = r'-?\d+(?:\.\d+)?'
+FUNCS = r'pnorm|qnorm|ppois|dpois|pbinom|dbinom|pt|qt|pchisq'
+
+
+def html_text(h):
+    """Card HTML -> text; screen-reader twins dropped, each <math> becomes one ⟦token⟧ with no inner spaces."""
+    h = re.sub(r'<span class="sr-only"[^>]*>[^<]*</span>', '', h)
+    h = re.sub(r'<math\b.*?</math>', lambda m: ' ⟦%s⟧ ' % html.unescape(re.sub(r'<[^>]+>', '', m.group(0))), h, flags=re.S)
+    return html.unescape(re.sub(r'<[^>]+>', ' ', h))
+
+
+def render(seg, E, row):
+    """One version's card text: @Variable cells and @Expression values filled in, each expression a ⟦token⟧."""
+    seg = re.sub(r'@Variable\.V\[([A-Z]+)\]', lambda m: str(row[colidx(m.group(1))]) if row else '', seg)
+    t = html_text(seg)
+    t = re.sub(r'@Expression\[(\d+)\]', lambda m: ' ⟦%s⟧ ' % html.unescape(fill(plain(E[int(m.group(1))]), row)) if row
+               else ' ⟦%s⟧ ' % html.unescape(plain(E[int(m.group(1))])), t)
+    t = t.replace('−', '-').replace('≈', '~')
+    t = TOK.sub(lambda m: '⟦%s⟧' % re.sub(r'\s+', '', m.group(1)), t)
+    return re.sub(r'\s+', ' ', t)
+
+
+def step_keys(st, row):
+    keys = []
+    for a in st['answers']:
+        if a.get('isCorrect') or str(a.get('credit')) == '100':
+            m = VAR.search(a.get('value') or '')
+            keys.append(str(row[colidx(m.group(1))]).replace('−', '-') if m else str(a.get('value') or '').strip())
+    dp = (st.get('metadata') or {}).get('DecimalAccuracy')
+    return keys, (int(dp) if dp not in (None, '') else None)
+
+
+def program(tool, t):
+    """Parse one rendered card. Returns dict(cells, formulas | cmds, rows, op, card, parts_card) or a SKIP reason (str)."""
+    low = t.lower()
+    toks = TOK.findall(t)
+    if not toks:
+        return 'no values in card'
+    mcard = re.findall(NUM, toks[-1])
+    if not mcard or not re.fullmatch(r'[-\d.=~]+', toks[-1]):
+        return 'last value is not a number: %r' % toks[-1]
+    card = mcard[-1]
+    parts_card = []
+    for tk in toks:
+        m = re.fullmatch(r'(%s)-(%s)[=~](%s)' % (NUM, NUM, NUM), tk)
+        if m:
+            parts_card = [m.group(1), m.group(2)]
+    m = re.search('boundary, ⟦(%s)⟧' % NUM, t)
+    if m and not parts_card:
+        parts_card = [m.group(1)]
+    p = dict(card=card, parts_card=parts_card, op=None)
+    if tool == 'xl':
+        cells = {}
+        for c, v in re.findall('in (B\\d+) type ⟦(%s)⟧' % NUM, t):
+            cells[c] = v
+        for v, r in re.findall('⟦(%s)⟧ in row (\\d+)' % NUM, t):
+            cells['B' + r] = v
+        forms = [(c, re.sub('[\\s⟦⟧]', '', f)) for c, f in re.findall(r'Click (B\d+) ,? type (.*?) and press Enter', t)]
+        if not forms or not all(f.startswith('=') for _, f in forms):
+            return 'no Excel formula found'
+        need = set(re.findall(r'B\d+', ''.join(f for _, f in forms)))
+        if need - set(cells):
+            return 'cells %s have no value in the card' % sorted(need - set(cells))
+        p.update(cells=cells, formulas=forms)
+        n = len(forms)
+        p['cmd'] = ['%s=%s' % (c, v) for c, v in sorted(cells.items())] + ['%s: %s' % cf for cf in forms]
+    elif tool == 'r':
+        cmds = []
+        for fn, tk in re.findall('(?:type|Type) (?:(%s) )?⟦([^⟧]+)⟧' % FUNCS, t):
+            c = (fn or '') + tk
+            if re.search(r'\b(%s)\(' % FUNCS, c):
+                cmds.append(c)
+        if not cmds:
+            return 'no R command found'
+        p.update(cmds=cmds, cmd=list(cmds))
+        n = len(cmds)
+    else:
+        rows = re.findall('row (?:1, )?type ⟦(%s)⟧' % NUM, t)
+        m = re.search('in row 2 type ⟦(%s)⟧' % NUM, t)
+        if m:
+            rows = rows[:1] + [m.group(1)]
+        m = re.search('type both bounds, ⟦(%s)⟧ and ⟦(%s)⟧ , in rows ⟦1⟧ and ⟦2⟧' % (NUM, NUM), t)
+        if m:
+            rows = [m.group(1), m.group(2)]
+        ex = re.findall('Enter (CDF\\.NORMAL )?⟦([^⟧]+)⟧', t)
+        if len(ex) != 1 or not rows:
+            return 'SPSS expression or Data View rows not found (%d expressions, rows %s)' % (len(ex), rows)
+        e = (ex[0][0].strip() + ex[0][1]) if ex[0][0] else ex[0][1]
+        if '\\' in e or '{' in e:
+            return 'typeset LaTeX left in the command (not typeable): %s' % e
+        if not re.search(r'CDF\.\w+\(', e) or not re.search(r'\(z,', e):
+            return 'SPSS expression is not CDF.xxx(z, ...): %s' % e
+        if re.search('subtract it from ⟦1⟧', t):
+            e = '1-' + e
+        elif re.search('multiply the whole expression by ⟦2⟧', t):
+            e = '2*' + e
+        elif 'subtract it' in low or 'multiply the whole' in low:
+            return 'SPSS follow-on step not understood'
+        if len(rows) == 2:
+            if 'p(upper)-p(lower)' in low.replace(' ', '') or 'p\\left(\\text{upper}' in low:
+                rows = sorted(rows, key=lambda v: -float(v))      # upper bound's row first
+            elif 'subtract the second from the first' not in low:
+                return 'two Data View rows but no subtraction order'
+            p['op'] = 'SUB'
+        p.update(cmds=[re.sub(r'\(z,', '((%s),' % v, e) for v in rows])
+        p['cmd'] = list(p['cmds'])
+        return p
+    # Excel / R follow-on arithmetic the card has the student do on the shown value
+    bad = [c for c in p['cmd'] if '\\' in c or '{' in c]
+    if bad:
+        return 'typeset LaTeX left in the command (not typeable): %s' % bad[0]
+    if n == 2 and 'subtract the second from the first' in low:
+        p['op'] = 'SUB'
+    elif n == 1 and re.search('subtract (?:that cumulative area|the result) from ⟦1⟧', t):
+        p['op'] = 'ONEMINUS'
+    elif n == 1 and re.search('multiply that area by ⟦2⟧', low):
+        p['op'] = 'TIMES2'
+    elif n != 1 or 'subtract' in low or 'multiply' in low:
+        return '%d commands, follow-on step not understood' % n
+    return p
+
+
+def make_prog_jobs(f, q, name, legacy_tools):
+    jobs, rows = [], (q['variables'][0]['set'] if q.get('variables') else [None])
+    E = {e['index']: e['value'] for e in q['expressions']}
+    for si, st in enumerate(q['steps']):
+        s = st.get('solution') or ''
+        idx = [(m.start(), m.group(1) or m.group(2)) for m in CARD_ANY.finditer(s)] + [(len(s), None)]
+        for (a, tool), (b, _) in zip(idx, idx[1:]):
+            if tool not in ('xl', 'r', 'sp') or (si == 0 and tool in legacy_tools):
+                continue
+            skips = {}
+            for i, row in enumerate(rows):
+                p = program(tool, render(s[a:b], E, row))
+                keys, dp = step_keys(st, row)
+                if isinstance(p, str) or not keys or dp is None:
+                    reason = p if isinstance(p, str) else 'step has no 100% key or no DecimalAccuracy'
+                    skips.setdefault(re.sub(r':.*', '', reason), [[], reason])[0].append(i + 1)
+                    continue
+                jobs.append(dict(p, q=name, part=si + 1, tool=tool, v=i + 1, kind='prog', key=keys, dp=dp))
+            for vs, reason in skips.values():   # one line per card and reason; a skip is never counted as checked
+                print('SKIP', name, 'part', si + 1, tool, '%d of %d versions:' % (len(vs), len(rows)), reason[:160])
+    return jobs
+
+
 def make_jobs(files):
     jobs = []
     for f in files:
         q = json.load(open(f, encoding='utf-8'))
-        S = q['variables'][0]['set']
-        E, C = cards(q)
-        kc, dp = key_col(q)
         name = os.path.basename(f).replace('_writer.json', '')
+        E, C = cards(q)
+        jobs_prog = make_prog_jobs(f, q, name, set(C))
+        if not C:
+            jobs += jobs_prog
+            continue
+        S = q['variables'][0]['set']
+        kc, dp = key_col(q)
         for tool in ('xl', 'r', 'sp'):
             if tool not in C:
                 continue
@@ -109,12 +262,16 @@ def make_jobs(files):
             for i, row in enumerate(S):
                 jobs.append(dict(q=name, tool=tool, v=i + 1, cmd=[fill(c, row) for c in cmd],
                                  card=row[colidx(rc)], card_col=rc, key=row[colidx(kc)], dp=dp))
+        jobs += jobs_prog
     json.dump(jobs, open(os.path.join(OUT, 'dist_jobs.json'), 'w'), indent=0)
-    rj = [j for j in jobs if j['tool'] == 'r']
+    rj = [j for j in jobs if j['tool'] == 'r' and j.get('kind') != 'prog']
     with open(os.path.join(OUT, 'dist_r.R'), 'w') as fh:
         # full value at 15 digits; the shown value as the console prints it at R's default (7 significant digits)
         for k, j in enumerate(rj):
             fh.write('cat(%d, format(%s, digits=15), "|", capture.output(print(%s)), "\\n")\n' % (k, j['cmd'][0], j['cmd'][0]))
+        for k, j in enumerate(x for x in jobs if x['tool'] == 'r' and x.get('kind') == 'prog'):
+            for pi, c in enumerate(j['cmds']):
+                fh.write('cat("P%d_%d", format(%s, digits=15), "|", capture.output(print(%s)), "\\n")\n' % (k, pi, c, c))
     print(len(jobs), 'jobs:', {t: sum(j['tool'] == t for j in jobs) for t in ('xl', 'r', 'sp')})
 
 
@@ -129,6 +286,15 @@ def run_excel():
     res = []
     try:
         for j in [j for j in jobs if j['tool'] == 'xl']:
+            if j.get('kind') == 'prog':   # type the card's values into column B, its formulas into the cells it names
+                ws.Cells.Clear()
+                for c, v in j['cells'].items():
+                    ws.Range(c).Formula = v
+                for c, f in j['formulas']:
+                    ws.Range(c).Formula2 = f
+                res.append(dict(j, fulls=[repr(ws.Range(c).Value) for c, _ in j['formulas']],
+                                showns=[ws.Range(c).Text.strip() for c, _ in j['formulas']]))
+                continue
             ws.Range('D1').Formula2 = j['cmd'][0]
             res.append(dict(j, full=repr(ws.Range('D1').Value), shown=ws.Range('D1').Text.strip()))
     finally:
@@ -143,7 +309,7 @@ def run_spss():
     jobs = [j for j in json.load(open(os.path.join(OUT, 'dist_jobs.json'))) if j['tool'] == 'sp']
     exprs = []
     for j in jobs:
-        exprs += [c for c in j['cmd'] if c != 'SUBTRACT6']
+        exprs += j['cmds'] if j.get('kind') == 'prog' else [c for c in j['cmd'] if c != 'SUBTRACT6']
     spss.Submit(['NEW FILE.', 'INPUT PROGRAM.', 'COMPUTE v = 1.', 'END CASE.', 'END FILE.', 'END INPUT PROGRAM.', 'EXECUTE.'])
     spss.Submit(['COMPUTE x%d = %s.' % (k, e) for k, e in enumerate(exprs)] + ['EXECUTE.'])
     cur = spss.Cursor()
@@ -152,10 +318,12 @@ def run_spss():
     vals = list(row[1:])
     res, k = [], 0
     for j in jobs:
-        n = len([c for c in j['cmd'] if c != 'SUBTRACT6'])
+        n = len(j['cmds']) if j.get('kind') == 'prog' else len([c for c in j['cmd'] if c != 'SUBTRACT6'])
         got = vals[k:k + n]
         k += n
-        if j['cmd'][-1] == 'SUBTRACT6':   # what the card has the student do: two values shown at 6 places, subtracted
+        if j.get('kind') == 'prog':   # SPSS shows a value at the Decimals the student sets: the card's places
+            res.append(dict(j, fulls=[repr(v) for v in got], showns=[None] * n))
+        elif j['cmd'][-1] == 'SUBTRACT6':   # what the card has the student do: two values shown at 6 places, subtracted
             q6 = [D(repr(v)).quantize(D('0.000001'), ROUND_HALF_UP) for v in got]
             res.append(dict(j, full=repr(got[0] - got[1]), shown=str(q6[0] - q6[1]), parts=[repr(v) for v in got]))
         else:
@@ -187,6 +355,26 @@ def judge(card, full, shown):
     return 'narrow'
 
 
+def finish_prog(r):
+    """The card's follow-on arithmetic, done on what the tool shows (as the student does) and on the full value."""
+    f = [D(x) for x in r['fulls']]
+    s = [D(x) if x not in (None, '') and re.fullmatch(NUM, x) else None for x in r['showns']]
+    if r['tool'] == 'sp' and r['parts_card']:   # SPSS: the student widens Decimals to the card's places
+        s = [q(fv, places(pc)) for fv, pc in zip(f, r['parts_card'])]
+    op = r['op']
+    if op == 'SUB':
+        full, shown = f[0] - f[1], (s[0] - s[1] if None not in s else None)
+    elif op == 'ONEMINUS':
+        full, shown = 1 - f[0], (1 - s[0] if s[0] is not None else None)
+    elif op == 'TIMES2':
+        full, shown = 2 * f[0], (2 * s[0] if s[0] is not None else None)
+    else:
+        full, shown = f[0], s[0]
+    np_ = len(r['parts_card'])
+    return dict(r, full=str(full), shown=None if shown is None else str(shown),
+                part_fulls=[str(x) for x in f[:np_]], part_showns=[None if x is None else str(x) for x in s[:np_]])
+
+
 def compare():
     rows = []
     for fn in ('dist_excel.json', 'dist_spss.json'):
@@ -195,20 +383,46 @@ def compare():
             rows += json.load(open(p))
     rp = os.path.join(OUT, 'dist_r.txt')
     if os.path.exists(rp):
-        rj = [j for j in json.load(open(os.path.join(OUT, 'dist_jobs.json'))) if j['tool'] == 'r']
+        alljobs = json.load(open(os.path.join(OUT, 'dist_jobs.json')))
+        rj = [j for j in alljobs if j['tool'] == 'r' and j.get('kind') != 'prog']
+        pj = [j for j in alljobs if j['tool'] == 'r' and j.get('kind') == 'prog']
+        got = {}
         for line in open(rp, encoding='utf-8', errors='replace'):
             m = re.match(r'(\d+) (\S+) \| \[1\] (\S+)', line.strip())
             if m:
                 rows.append(dict(rj[int(m.group(1))], full=m.group(2), shown=m.group(3)))
+            m = re.match(r'P(\d+)_(\d+) (\S+) \| \[1\] (\S+)', line.strip())
+            if m:
+                got.setdefault(int(m.group(1)), {})[int(m.group(2))] = (m.group(3), m.group(4))
+        for k, j in enumerate(pj):
+            g = got.get(k, {})
+            if len(g) == len(j['cmds']):
+                rows.append(dict(j, fulls=[g[i][0] for i in range(len(g))], showns=[g[i][1] for i in range(len(g))]))
+            else:
+                print('MISSING R output for', j['q'], j['part'], 'v%d' % j['v'])
     out = []
+    rank = {'same': 0, 'rounded': 1, 'narrow': 2, 'WRONG': 3}
     for r in rows:
-        card_ok = judge(r['card'], r['full'], r['shown'])
-        tool_val = r['shown'] if r['shown'] not in (None, '') else r['full']
-        key_ok = q(D(tool_val), r['dp']) == D(str(r['key']).replace('\u2212', '-'))
+        extra = {}
+        if r.get('kind') == 'prog':
+            r = finish_prog(r)
+            card_ok = judge(r['card'], r['full'], r['shown'])
+            parts = [(pc, pf, ps, judge(pc, pf, ps)) for pc, pf, ps in zip(r['parts_card'], r['part_fulls'], r['part_showns'])]
+            for p in parts:
+                if rank[p[3]] > rank[card_ok]:
+                    card_ok = p[3]
+            tool_val = r['shown'] if r['shown'] not in (None, '') else r['full']
+            key_ok = any(q(D(tool_val), r['dp']) == D(k) for k in r['key'])
+            extra = dict(part=r['part'], op=r['op'],
+                         parts=[dict(card=pc, tool_full=pf, tool_shows=ps, status=s) for pc, pf, ps, s in parts])
+        else:
+            card_ok = judge(r['card'], r['full'], r['shown'])
+            tool_val = r['shown'] if r['shown'] not in (None, '') else r['full']
+            key_ok = q(D(tool_val), r['dp']) == D(str(r['key']).replace('\u2212', '-'))
         st = card_ok if key_ok else 'KEY WRONG'
         out.append(dict(question='BEG 4e ' + re.sub(r'^BEG_4e_(\d)_(\d)_', r'\1.\2.', r['q']).replace('_compare', ''),
                         tool=r['tool'], version=r['v'], command=' ; '.join(r['cmd']), tool_shows=r['shown'],
-                        tool_full=r['full'], card=r['card'], key=r['key'], status=st))
+                        tool_full=r['full'], card=r['card'], key=r['key'], status=st, **extra))
     json.dump(out, open(os.path.join(OUT, 'dist_report.json'), 'w'), indent=1, ensure_ascii=False)
     from collections import Counter
     print(Counter((o['tool'], o['status']) for o in out))

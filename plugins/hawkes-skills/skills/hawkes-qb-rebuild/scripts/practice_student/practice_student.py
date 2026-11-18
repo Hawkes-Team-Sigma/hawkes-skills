@@ -587,7 +587,12 @@ def check_tech_cards(q, rep):
                 # the student rounds the card's value as the stem asks, to the places the key shows
                 # (one more place than the data, per version, in 3.2: author, 2026-10-25)
                 kp = key_places([kv])
-                if vs and not any(accepts(round_half_up(v, kp), kv, da, tol) for v in vs):
+                # a part with several 100% answers (table and technology) accepts the card when any one of them
+                # does, as Learn grades it; checking only the first key reported every table card as wrong
+                keys = [(q.value(boxes(a)[0], row), settings(unit, a)) for a in unit.get('answers') or []
+                        if (a.get('credit') or 0) >= 100 and len(boxes(a)) == 1]
+                keys = [(k, s) for k, s in keys if k is not None] or [(kv, (da, tol))]
+                if vs and not any(accepts(round_half_up(v, kp), k, d, t) for v in vs for k, (d, t) in keys):
                     bad.setdefault(tool, []).append((row, vs[-1], kv))
         for tool, hits in bad.items():
             row, v, kv = hits[0]
