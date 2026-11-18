@@ -61,17 +61,12 @@ def pair_versions(rows_o, rows_q):
     return sorted(pairs, key=lambda p: p[1]), rewritten
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('orig'); ap.add_argument('cur'); ap.add_argument('-o', default=None)
-    a = ap.parse_args()
-    L = ['# Key changes: original -> current', '',
-         'Every change to what a student is graded on. Each needs a reason and a rule source before upload.', '']
-    total = 0
-    for f in sorted(glob.glob(os.path.join(a.cur, '*_writer.json'))):
-        name = os.path.basename(f); o = os.path.join(a.orig, name)
-        if not os.path.exists(o):
-            L.append('## %s: NEW (no original)' % name); continue
-        Q, O = json.load(open(f, encoding='utf-8')), json.load(open(o, encoding='utf-8'))
+def compare(Q, O):
+    """(report lines, set of current part indices whose grading changed). Dropped versions alone change
+    no part: a part counts when its correct answers, their number, DecimalAccuracy or Tolerance changed,
+    or it is new. The content gate asks for a sign-off on exactly these parts."""
+    graded_parts = set()
+    if True:
         rows_q, rows_o = Q['variables'][0]['set'], O['variables'][0]['set']
         lines = []
         pairs, rewritten = pair_versions(rows_o, rows_q)
@@ -111,27 +106,45 @@ def main():
             step_pairs[si] = (sq, O['steps'][oi] if oi is not None else None)
         for si, (sq, so) in enumerate(step_pairs):
             if so is None:
-                lines.append('- Part %d: NEW part' % (si + 1)); continue
+                lines.append('- Part %d: NEW part' % (si + 1)); graded_parts.add(si); continue
             for k in (('DecimalAccuracy', 'Tolerance') if sq.get('answerType') == 'freeResponse' else ()):
                 a1, a2 = (so.get('metadata') or {}).get(k), (sq.get('metadata') or {}).get(k)
                 if str(a1) != str(a2):
-                    lines.append('- Part %d %s: %s -> %s' % (si + 1, k, a1, a2))
+                    lines.append('- Part %d %s: %s -> %s' % (si + 1, k, a1, a2)); graded_parts.add(si)
             co = sum(1 for x in so.get('answers') or [] if int(x.get('credit') or 0) == 100)
             cq = sum(1 for x in sq.get('answers') or [] if int(x.get('credit') or 0) == 100)
             wo = sum(1 for x in so.get('answers') or [] if int(x.get('credit') or 0) == 0)
             wq = sum(1 for x in sq.get('answers') or [] if int(x.get('credit') or 0) == 0)
             if (co, wo) != (cq, wq):
                 lines.append('- Part %d answers: %d correct / %d wrong -> %d correct / %d wrong' % (si + 1, co, wo, cq, wq))
+            if co != cq:
+                graded_parts.add(si)
             changed = []
             for i, j in pairs:
                 g1, g2 = graded(O, so, rows_o[i]), graded(Q, sq, rows_q[j])
                 if g1.get(100) != g2.get(100):
                     changed.append((i + 1, g1.get(100), g2.get(100)))
             if changed:
+                graded_parts.add(si)
                 lines.append('- Part %d correct answers changed in %d version(s), e.g. %s' % (
                     si + 1, len(changed), '; '.join('v%d %s -> %s' % c for c in changed[:4])))
         if len(Q['steps']) != len(O['steps']):
             lines.append('- parts: %d -> %d' % (len(O['steps']), len(Q['steps'])))
+    return lines, graded_parts
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('orig'); ap.add_argument('cur'); ap.add_argument('-o', default=None)
+    a = ap.parse_args()
+    L = ['# Key changes: original -> current', '',
+         'Every change to what a student is graded on. Each needs a reason and a rule source before upload.', '']
+    total = 0
+    for f in sorted(glob.glob(os.path.join(a.cur, '*_writer.json'))):
+        name = os.path.basename(f); o = os.path.join(a.orig, name)
+        if not os.path.exists(o):
+            L.append('## %s: NEW (no original)' % name); continue
+        Q, O = json.load(open(f, encoding='utf-8')), json.load(open(o, encoding='utf-8'))
+        lines, _ = compare(Q, O)
         if lines:
             total += 1
             L.append('## %s' % (Q.get('name') or name)); L += lines; L.append('')

@@ -13,7 +13,15 @@ Checks EVERY version of EVERY question in a folder of writer (Format B) files:
   4. Generic per-version checks that need no calculator: an unfilled @Variable or
      @Expression, two wrong answers with the same value but different feedback, a wrong
      answer equal to a correct one, a free-response step with no 100% answer.
-Only findings listed in an exceptions file WITH an approver count as accepted.
+  5. SIGN-OFF by a person (2026-11-17, BINDING): every part whose grading changed against the
+     baseline (the copy students use now: _content_gate/config.json "baseline", or --baseline)
+     needs a current sign-off in _content_gate/signoffs.json, recorded with signoff.py:
+       math (computed part): the person approved the method AND worked one version by hand or on
+         the TI-84, and it matched the key;  concept (word-choice part): every scenario read.
+     No baseline = a new question: every part needs it. A sign-off covers the file as it is; any
+     later change to data, answers or settings makes it "redo". Claude never records one from its
+     own work, a record "by Claude" never counts, and no exception can cover a missing sign-off.
+Only findings listed in an exceptions file WITH an approver count as accepted (never sign-off ones).
 
 The report is tied to the exact files: it stores each file's SHA-256, so editing any
 file after the run makes the report stale. Build tools call `gate.py verify <folder>`
@@ -35,8 +43,58 @@ PS_DIR = SKILLS + '/hawkes-qb-rebuild/scripts/practice_student'
 VALIDATOR = SKILLS + '/hawkes-beg-authoring-rules/scripts/validate_format_b.py'
 SUB = '_content_gate'                     # report, specs and exceptions live here, next to the files
 REPORT = SUB + '/report.json'
-GATE_VERSION = '1.0 (2026-11-17)'
+GATE_VERSION = '1.1 (2026-11-17, sign-off)'
 sys.path.insert(0, PS_DIR)
+sys.path.insert(0, HERE)
+NOT_A_PERSON = {'', 'claude', 'assistant', 'ai', 'agent', 'gate'}
+
+
+def baseline_dir(folder, override=None):
+    if override:
+        return os.path.abspath(override)
+    cfg = os.path.join(folder, SUB, 'config.json')
+    if os.path.exists(cfg):
+        b = json.load(open(cfg, encoding='utf-8')).get('baseline')
+        if b:
+            return b if os.path.isabs(b) else os.path.abspath(os.path.join(folder, b))
+    return None
+
+
+def signoff_findings(path, folder, base):
+    """[(code, message)] for every part whose grading changed and has no current sign-off by a person,
+    and a summary {kind: [parts]} of what this question needs."""
+    import signoff as ms
+    from key_changes import compare
+    ms.STORE = os.path.join(folder, SUB, 'signoffs.json')
+    q = json.load(open(path, encoding='utf-8'))
+    o = os.path.join(base, os.path.basename(path)) if base else None
+    if o and os.path.exists(o):
+        _, parts = compare(q, json.load(open(o, encoding='utf-8')))
+        basis = 'grading changed against the baseline'
+    else:
+        parts = set(range(len(q['steps'])))
+        basis = 'new question (no baseline copy)' if base else 'no baseline set: every part'
+    need = defaultdict(list)
+    for i in sorted(parts):
+        k = ms.step_kind(q, q['steps'][i])
+        if k:
+            need[k].append(i + 1)
+    out = []
+    entry = ms.load_store().get(ms.file_key(path)) or {}
+    for kind, ps_ in need.items():
+        fp = ms.fingerprint(q, kind)
+        recs = ms.checks(entry, kind)
+        good = [c for c in recs if ms._rec_ok(c, kind) and (c.get('by') or '').strip().lower() not in NOT_A_PERSON]
+        if any(c.get('fingerprint') == fp for c in good):
+            continue
+        what = ('method approved and one version worked by hand or on the TI-84' if kind == 'math'
+                else 'every scenario read, keys confirmed')
+        if good:
+            out.append(('signoff-redo', '%s sign-off for Part(s) %s was given, but the question changed since: redo it (%s)'
+                        % (kind, ps_, what)))
+        else:
+            out.append(('not-signed-off', '%s sign-off needed for Part(s) %s (%s; %s)' % (kind, ps_, basis, what)))
+    return out, dict(need)
 
 
 def sha(path):
@@ -132,10 +190,11 @@ def generic_checks(path):
     return out
 
 
-def run(folder, specs_dir, exc_path):
+def run(folder, specs_dir, exc_path, base_override=None):
     import practice_student as ps
     specs = load_specs(specs_dir)
     exc = load_exceptions(exc_path)
+    base = baseline_dir(folder, base_override)
     files = sorted(glob.glob(os.path.join(folder, '*_writer.json')))
     if not files:
         raise SystemExit('no *_writer.json files in ' + folder)
@@ -147,7 +206,7 @@ def run(folder, specs_dir, exc_path):
             text = '%s %s %s %s' % (code, where, msg, versions or '')
             if level != 'ERROR':
                 return
-            e = excepted(exc, name, source, text)
+            e = None if source == 'signoff' else excepted(exc, name, source, text)
             item = {'source': source, 'code': code, 'where': where, 'message': msg, 'versions': versions}
             if e:
                 item['exception'] = {k: e[k] for k in ('reason', 'approved_by', 'date') if k in e}
@@ -171,12 +230,18 @@ def run(folder, specs_dir, exc_path):
         # 4 generic
         for level, code, where, msg in generic_checks(p):
             judge('generic', level, code, where, msg)
+        # 5 sign-off by a person
+        so, need = signoff_findings(p, folder, base)
+        for code, msg in so:
+            judge('signoff', 'ERROR', code, 'sign-off', msg)
         results.append({'question': name, 'file': os.path.basename(p), 'sha256': sha(p),
                         'versions': rep.q.nver, 'status': 'PASS' if not fails else 'FAIL',
-                        'failures': fails, 'accepted_exceptions': accepted})
+                        'signoff_needed': need, 'failures': fails, 'accepted_exceptions': accepted})
     overall = 'PASS' if all(r['status'] == 'PASS' for r in results) else 'FAIL'
+    so_path = os.path.join(folder, SUB, 'signoffs.json')
     report = {'gate': GATE_VERSION, 'run_at': datetime.datetime.now().isoformat(timespec='seconds'),
-              'folder': os.path.abspath(folder), 'overall': overall,
+              'folder': os.path.abspath(folder), 'baseline': base,
+              'signoffs_sha256': sha(so_path) if os.path.exists(so_path) else None, 'overall': overall,
               'passed': sum(r['status'] == 'PASS' for r in results), 'total': len(results), 'questions': results}
     os.makedirs(os.path.join(folder, SUB), exist_ok=True)
     json.dump(report, open(os.path.join(folder, REPORT), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -190,7 +255,13 @@ def run(folder, specs_dir, exc_path):
 
 def write_md(rep, path):
     L = ['# Content gate report', '', 'Gate %s, run %s. **%s**: %d of %d questions pass.' % (
-        rep['gate'], rep['run_at'], rep['overall'], rep['passed'], rep['total']), '']
+        rep['gate'], rep['run_at'], rep['overall'], rep['passed'], rep['total']), '',
+        'Baseline (the copy students use now): %s' % (rep.get('baseline') or 'none: every part needs a sign-off'), '']
+    todo = [(r['question'], f['message']) for r in rep['questions'] for f in r['failures'] if f['source'] == 'signoff']
+    if todo:
+        L += ['## Sign-offs still needed (%d)' % len(todo), '']
+        L += ['- %s: %s' % t for t in todo]
+        L.append('')
     for r in rep['questions']:
         L.append('## %s: %s (%d versions)' % (r['question'], r['status'], r['versions']))
         for f in r['failures']:
@@ -213,6 +284,11 @@ def verify(folder):
     missing = sorted(set(files) - {r['file'] for r in rep['questions']})
     if stale or missing:
         print('GATE: report is stale. Changed since the run: %s; not in the report: %s' % (stale[:10], missing[:10])); return 3
+    if 'signoffs_sha256' not in rep:
+        print('GATE: report is from gate %s, before the sign-off check. Run: gate.py run "%s"' % (rep.get('gate'), folder)); return 3
+    so_path = os.path.join(folder, SUB, 'signoffs.json')
+    if (sha(so_path) if os.path.exists(so_path) else None) != rep['signoffs_sha256']:
+        print('GATE: sign-offs changed since the run. Run: gate.py run "%s"' % folder); return 3
     if rep['overall'] != 'PASS':
         print('GATE: report says FAIL (%d of %d pass). Fix or get an approved exception first.' % (rep['passed'], rep['total'])); return 4
     print('GATE: PASS, %d questions, run %s' % (rep['total'], rep['run_at'])); return 0
@@ -224,8 +300,9 @@ if __name__ == '__main__':
     ap.add_argument('folder')
     ap.add_argument('--specs', default=None)
     ap.add_argument('--exceptions', default=None)
+    ap.add_argument('--baseline', default=None, help='folder with the copy students use now (else _content_gate/config.json)')
     a = ap.parse_args()
     if a.cmd == 'run':
         sys.exit(run(a.folder, a.specs or os.path.join(a.folder, SUB, 'specs'),
-                     a.exceptions or os.path.join(a.folder, SUB, 'exceptions.json')))
+                     a.exceptions or os.path.join(a.folder, SUB, 'exceptions.json'), a.baseline))
     sys.exit(verify(a.folder))

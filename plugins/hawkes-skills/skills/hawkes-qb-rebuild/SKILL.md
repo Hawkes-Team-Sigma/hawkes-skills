@@ -48,6 +48,20 @@ where the value was $325, and true distractors. The validator checks format, nev
    <original folder> <current folder> -o <folder>/_content_gate/key_changes.md` lists every
    change to what is graded. Each change needs a reason and a rule source (book page or house
    rule) before upload; show the list to the author.
+4a. **A person signs off every changed method (2026-11-17, BINDING).** The gate compares each
+   question with the baseline, the copy students use now (`<folder>/_content_gate/config.json`
+   `{"baseline": "<folder>"}`; no baseline means a new question and every part needs it). Every
+   part whose grading changed (correct answers, their number, DecimalAccuracy, Tolerance, a new
+   part) FAILS until `<folder>/_content_gate/signoffs.json` holds a current sign-off by a person,
+   recorded with `scripts/content_gate/signoff.py` (bundled copy of QB-source
+   `tools/math_signoff.py`), run with `MATH_SIGNOFF_STORE=<folder>/_content_gate/signoffs.json`:
+   math, `signoff.py add <file> --iter N --hand 1=<answer> --by <name> --method-ok`, only after
+   the person approved the method card and worked version N themself (the most extreme one;
+   never show them its key first); concept, `signoff.py concept <file> --scenarios-read N --by
+   <name> --keys-ok`. Dropped versions alone need none. Any later change to the data, answers or
+   settings makes it "redo". A record by Claude never counts, no exception covers a missing
+   sign-off, and Claude never records one from its own work. Ask for the method approval BEFORE
+   the fixes (moment 1), the hand check after the gate's other checks pass (moment 2).
 5. **Builds refuse without it.** `make_bulk.js` (hawkes-qb-bulk-upload) runs
    `gate.py verify` and writes no file unless the report is fresh and PASS; the only way past is
    `--gate-override "<reason>"`, which is printed and saved next to the output. Writer files are
