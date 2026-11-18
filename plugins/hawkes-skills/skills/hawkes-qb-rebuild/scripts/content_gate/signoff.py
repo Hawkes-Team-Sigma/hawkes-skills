@@ -199,14 +199,22 @@ def scenario_count(q):
 # ---------- fingerprints ----------
 
 def _math_blob(q):
-    """What the math sign-off certifies (narrowed 2026-11-17): the computed parts' answers and settings, the
-    expressions those answer values use, and the version cells that are numbers, data tables, or used by them."""
+    """What the math sign-off certifies (narrowed 2026-11-17, fp 4): the computed parts' answers and settings, the
+    expressions those answer values use, data tables, and the number cells the question shows or an answer uses
+    (a number shown only in the Solution, hint or a note is display, not certified)."""
     rows = var_rows(q)
     msteps = [s for s in q.get("steps") or [] if step_kind(q, s) == "math"]
     ans_vals = json.dumps([[a.get("value", a.get("text", "")), [b.get("value") for b in a.get("textBoxes") or []]]
                            for s in msteps for a in s.get("answers") or []])
     used_cols = set(VAR_ANY.findall(ans_vals)) | set(AT_VAR.findall(ans_vals))
     used_cols = {(n.lower(), c.upper()) for n, c in used_cols}
+    # what the student is given: header, statement, each part's question and choices, and the expressions there
+    given = json.dumps([q.get("questionHeader"), q.get("questionStatement")] +
+                       [[s.get("questionStatement"), s.get("questionTemplate"),
+                         [a.get("text") for a in s.get("answers") or []]] for s in q.get("steps") or []])
+    ev = expr_values(q)
+    given += json.dumps([ev.get(int(i), "") for i in AT_EXPR.findall(given)])
+    shown_cols = {(n.lower(), c.upper()) for n, c in set(VAR_ANY.findall(given)) | set(AT_VAR.findall(given))}
     data = {}
     for name, r in sorted(rows.items()):
         keep = []
@@ -217,7 +225,7 @@ def _math_blob(q):
             while n:
                 n, rem = divmod(n - 1, 26)
                 letters = chr(65 + rem) + letters
-            if ((name, letters) in used_cols or any(as_number(v) is not None for v in colv)
+            if ((name, letters) in used_cols or ((name, letters) in shown_cols and any(as_number(v) is not None for v in colv))
                     or any("<td" in v for v in colv)):
                 keep.append((letters, [norm(v) for v in colv]))
         data[name] = keep
@@ -234,7 +242,7 @@ def _math_blob(q):
         })
     used = {int(i) for i in AT_EXPR.findall(ans_vals)}
     exprs = sorted((k, v.strip()) for k, v in expr_values(q).items() if k in used)
-    return {"data": data, "steps": steps, "expressions": exprs, "fp": 3}
+    return {"data": data, "steps": steps, "expressions": exprs, "fp": 4}
 
 def fingerprint(q, kind="math"):
     blob = _math_blob(q)

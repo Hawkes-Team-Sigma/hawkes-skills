@@ -189,6 +189,74 @@ def chain_problems(latex, row):
     return bad
 
 
+def sign_problems(latex, row):
+    """[(left, relation, right, left value, right value, problem)]: a computed segment followed by
+    '=' and a number that is NOT its exact value (rounded: needs approx), or by approx and a number
+    that IS its exact value (needs =). Only a computed left side (an expression) is judged."""
+    v = VAR.sub(lambda m: '{' + (str(row[_col(m.group(2))]).strip() if _col(m.group(2)) < len(row) else '?') + '}', latex)
+    v = re.sub(r'<br\s*/?>', '', v).replace('&amp;', '').replace('&', '').strip()
+    k = v.find('\\eqalign')
+    if k >= 0:
+        try:
+            v, _ = _brace(v, v.index('{', k))
+        except Exception:
+            return []
+    segs, rels = [], []
+    for line in re.split(r'\\\\(?:\[[^\]]*\])?', v):
+        for p in _split0(line):
+            if p in ('=', '\\approx'):
+                rels.append(p)
+            elif p.strip():
+                segs.append(p)
+    if len(rels) != len(segs) - 1:
+        return []
+    n_line = bool(segs) and re.fullmatch(r'\s*n\s*', segs[0]) is not None
+    vals = [_value(x) for x in segs]
+    out = []
+    for i in range(len(vals) - 1):
+        a, b = vals[i], vals[i + 1]
+        if not a or not b or a[0] != 'expr' or b[0] != 'num':
+            continue
+        x, y = a[1], b[1]
+        if n_line and y == int(y) and y == math.ceil(x - 1e-9):
+            continue
+        exact = abs(x - y) <= 1e-11 * max(1.0, abs(y))
+        # a left side built from a value already rounded to six places (a full-precision s = 1.732051)
+        # is itself approximate, so approx stays right even when the arithmetic lands exactly
+        approx_in = re.search(r'(?<![\d.])\d+\.\d{6,}', a[2]) is not None
+        if rels[i] == '=' and not exact:
+            out.append((a[2].strip()[:70], '=', b[2].strip()[:70], x, y, "uses '=' before a rounded value"))
+        elif rels[i] == '\\approx' and exact and not approx_in:
+            out.append((a[2].strip()[:70], '\\approx', b[2].strip()[:70], x, y, "uses approx before an exact value"))
+    return out
+
+
+def check_signs(q):
+    """[(expression index, problem, versions (1-based), first example)] for = / approx, per version."""
+    ex = {e.get('index'): str(e.get('value', '')) for e in q.get('expressions') or [] if isinstance(e, dict)}
+    rows = []
+    for var in q.get('variables') or []:
+        if isinstance(var, dict) and var.get('set'):
+            rows = var['set']; break
+    if not rows:
+        rows = [[]]
+    blob = json.dumps([q.get('questionHeader'), q.get('questionStatement'), q.get('steps')])
+    used = {int(m) for m in re.findall(r'@Expression\[(\d+)\]', blob)}
+    out = {}
+    for i in sorted(used):
+        v = ex.get(i, '')
+        if '=' not in v and 'approx' not in v:
+            continue
+        for it, row in enumerate(rows, 1):
+            for a, rel, b, x, y, prob in sign_problems(v, row):
+                key = (i, prob)
+                if key not in out:
+                    out[key] = ([], (a, rel, b, x, y))
+                if it not in out[key][0]:
+                    out[key][0].append(it)
+    return [(i, prob, its, ex1) for (i, prob), (its, ex1) in out.items()]
+
+
 def check_question(q):
     """[(expression index, iterations off, iterations, first iteration, problem)]."""
     ex = {e.get('index'): str(e.get('value', '')) for e in q.get('expressions') or [] if isinstance(e, dict)}

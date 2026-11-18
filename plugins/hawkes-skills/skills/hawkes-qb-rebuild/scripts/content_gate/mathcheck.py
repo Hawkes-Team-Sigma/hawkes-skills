@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 
 MATH_WARN = re.compile(r"remain in prose|typed as HTML|typed as letters|carries no tag|maths as plain text|"
                        r"NUMERIC column used raw|operator sits in prose between expression|as plain text — a symbol|"
-                       r"unit word '(?!degrees)|calculation line does not evaluate|the calculation ends .* if it is rounded")
+                       r"unit word '(?!degrees)|calculation line does not evaluate|the calculation ends .* if it is rounded|before a rounded value|before an exact value")
 ARITY = {'mfrac': 2, 'msub': 2, 'msup': 2, 'msubsup': 3, 'mover': 2, 'munder': 2, 'munderover': 3, 'mroot': 2}
 NUM = re.compile(r'^\s*-?[\d,{}]+(\.\d+)?\s*%?\s*$')
 ONE = re.compile(r'^-?\d+(\.\d+)?$')

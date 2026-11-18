@@ -103,8 +103,9 @@ def check_version(q, row, spec):
         out += G.audit_stored(q, row, st, lab, Q, 'me')
         sol = q.render(st.get('solution') or '', row)
         w = lab + ' solution'
-        G.said(sol, r'p\^1\s*=\s*[\d,]+\s*/\s*[\d,]+\s*=\s*' + G.NUM, p['p1'], 6, w, 'p-hat 1', out)
-        G.said(sol, r'p\^2\s*=\s*[\d,]+\s*/\s*[\d,]+\s*=\s*' + G.NUM, p['p2'], 6, w, 'p-hat 2', out)
+        # p-hat = x/n is exact only when it ends; a rounded one takes approx (independent review 2026-11-17)
+        G.said(sol, r'p\^1\s*=\s*[\d,]+\s*/\s*[\d,]+\s*(?:=|≈)\s*' + G.NUM, p['p1'], 6, w, 'p-hat 1', out)
+        G.said(sol, r'p\^2\s*=\s*[\d,]+\s*/\s*[\d,]+\s*(?:=|≈)\s*' + G.NUM, p['p2'], 6, w, 'p-hat 2', out)
         m = re.search(r'p\^1\s*=\s*([\d,]+)\s*/\s*([\d,]+)', sol)
         if m and (float(m.group(1).replace(',', '')), float(m.group(2).replace(',', ''))) != (p['x1'], p['n1']):
             out.append(('ERROR', 'text-number', w, 'p-hat 1 is built from other counts than the table shows.', m.group(0)))
@@ -112,6 +113,8 @@ def check_version(q, row, spec):
         da = int(str((st.get('metadata') or {}).get('DecimalAccuracy') or 4))
         for x in re.findall(r'≈\s*' + G.NUM, sol):
             v = G.D(x.replace(',', ''))
+            if v in (round_half_up(p['p1'], 6), round_half_up(p['p2'], 6)):
+                continue   # the six-place sample proportions, checked by the p-hat lines above
             if not any(round_half_up(it['value'], da) == v for it in Q.values() if it['kind'] == 'right'):
                 out.append(('ERROR', 'text-number', w, f'the Solution gives {v}, which no legitimate route gives.'))
     return out

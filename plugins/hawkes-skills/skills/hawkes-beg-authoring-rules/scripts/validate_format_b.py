@@ -3900,6 +3900,16 @@ def check_solution_arithmetic(q, errors, warnings):
     except Exception as exc:                           # pragma: no cover
         warnings.append(f"calculation-line arithmetic check could not run: {exc}")
         return
+    try:
+        from solution_arith_check import check_signs as _signs
+        for idx, prob, its, (a, rel, b, x, y) in _signs(q):
+            warnings.append(f"@Expression[{idx}]: a tutor calculation line {prob} in {len(its)} of "
+                            f"{len(((q.get('variables') or [{}])[0] or {}).get('set') or [[]])} iterations "
+                            f"(first: iteration {its[0]}: '{a}' {rel} '{b}', exact {x:.10g}); "
+                            f"use a per-version sign cell when some versions are exact and some rounded "
+                            f"(independent review, DIS 4e ATU Bonus, 2026-11-17).")
+    except ImportError:
+        pass
     for idx, k, of, it, (a, rel, b, x, y) in found:
         if abs(x - y) > 0.05 * max(abs(x), abs(y), 1e-12):
             errors.append(f"@Expression[{idx}]: a tutor calculation line does not evaluate to the next "
