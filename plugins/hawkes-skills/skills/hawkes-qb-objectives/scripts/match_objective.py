@@ -168,6 +168,12 @@ def suggest_slot(cand, fw):
     return [s for _, s in best[:3]]
 
 def main():
+    # Objectives use U+2011 and other non-ASCII characters; a Windows console (cp1252) crashed printing them.
+    for st in (sys.stdout, sys.stderr):
+        try:
+            st.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument("objective")
     ap.add_argument("--unit"); ap.add_argument("--sub"); ap.add_argument("--cog", choices=["R","U","A"])

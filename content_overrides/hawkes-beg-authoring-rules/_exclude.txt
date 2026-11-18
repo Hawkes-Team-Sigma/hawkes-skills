@@ -1,0 +1,9 @@
+# Files of the source skill that the company (team) copy leaves out: they hold the
+# maintainer's review history, people and dates. The team SKILL.md does not need them.
+references/SESSION_HANDOFF_6.x.md
+references/PER_QUESTION_NOT_PER_BATCH.md
+references/TUTOR_HEADER_STANDARD.md
+references/EXPRESSION_BUILDER_RULE.md
+references/FIGURE_STANDARD.md
+references/ACCESSIBILITY_MARKUP_STANDARDS.md
+references/TEAM_CONTENT_RULES_APPROVED_2026-11-10.md

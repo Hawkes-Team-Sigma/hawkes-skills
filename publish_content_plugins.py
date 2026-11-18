@@ -13,7 +13,10 @@ Usage:
     python publish_content_plugins.py --no-push  # copy, rebuild docs and commit only
 
 Each skill folder in the target is replaced by a fresh copy, so edits and
-deletions both carry over. A skill in this repo that content_plugins.json does
+deletions both carry over. content_overrides/<skill>/ (if any) is laid over the
+copy: its files replace or add to the skill's, and the paths listed in its
+_exclude.txt are left out. This is how the team gets a different version of a
+skill than the one installed here (hawkes-beg-authoring-rules, 2026-11-18). A skill in this repo that content_plugins.json does
 not list stops the run: decide its plugin first. The target's README skill
 table and docs/skill-catalog.md are rebuilt by its tools/build_docs.py; its
 other files (marketplace.json, plugin.json, docs) are never touched.
@@ -31,10 +34,12 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.join(HERE, "plugins", "hawkes-skills", "skills")
 MAP = os.path.join(HERE, "content_plugins.json")
+OVERRIDES = os.path.join(HERE, "content_overrides")
 BRANCH = "content-marketplace"
 
 # Same exclusions as make_skill_zips.py: caches and per-run working folders.
@@ -65,6 +70,35 @@ def tree_differs(src, dst):
             return True
         return any(walk(s) for s in c.subdirs.values())
     return walk(c)
+
+
+def staged(name, tmp):
+    """The skill folder as the company repo gets it: the source, plus its override."""
+    src = os.path.join(SKILLS, name)
+    ovr = os.path.join(OVERRIDES, name)
+    if not os.path.isdir(ovr):
+        return src
+    out = os.path.join(tmp, name)
+    shutil.copytree(src, out, ignore=ignore)
+    excl = os.path.join(ovr, "_exclude.txt")
+    if os.path.isfile(excl):
+        for line in open(excl, encoding="utf-8"):
+            rel = line.strip()
+            if not rel or rel.startswith("#"):
+                continue
+            path = os.path.join(out, *rel.split("/"))
+            if not os.path.exists(path):
+                sys.exit(f"content_overrides/{name}/_exclude.txt: {rel} is not in the skill")
+            (shutil.rmtree if os.path.isdir(path) else os.remove)(path)
+    for root, dirs, files in os.walk(ovr):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for f in files:
+            if f == "_exclude.txt" or os.path.splitext(f)[1] in SKIP_EXT:
+                continue
+            rel = os.path.relpath(os.path.join(root, f), ovr)
+            os.makedirs(os.path.dirname(os.path.join(out, rel)), exist_ok=True)
+            shutil.copy2(os.path.join(root, f), os.path.join(out, rel))
+    return out
 
 
 def main():
@@ -110,13 +144,15 @@ def main():
     gone = [s for s in where if s not in have]
 
     changed, removed = [], []
+    tmp = tempfile.mkdtemp(prefix="content_publish_")
     for s in have:
         dst = os.path.join(target, "plugins", where[s], "skills", s)
-        if tree_differs(os.path.join(SKILLS, s), dst):
+        src = staged(s, tmp)
+        if tree_differs(src, dst):
             changed.append(f"{where[s]}/{s}")
             if not a.dry_run:
                 shutil.rmtree(dst, ignore_errors=True)
-                shutil.copytree(os.path.join(SKILLS, s), dst, ignore=ignore)
+                shutil.copytree(src, dst, ignore=ignore)
 
     # A skill that moved plugin, or was removed from this repo or the map.
     for plugin in cfg["plugins"]:

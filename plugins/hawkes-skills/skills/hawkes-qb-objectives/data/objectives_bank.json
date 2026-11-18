@@ -1,6 +1,105 @@
 {
- "count": 823,
+ "count": 836,
  "objectives": [
+  {
+   "objective": "Calculate the best point estimate for a population standard deviation given a data set",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Application",
+   "gaise": null,
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the best point estimate for a population standard deviation given a sample variance",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Application",
+   "gaise": null,
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the best point estimate for a population variance given a data set",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Application",
+   "gaise": null,
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the best point estimate for a population variance given a sample standard deviation",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Application",
+   "gaise": null,
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the minimum sample size required to estimate a population standard deviation",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Application",
+   "gaise": null,
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the minimum sample size required to estimate a population variance",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Application",
+   "gaise": null,
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Construct a confidence interval for a population standard deviation given a data set",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Application",
+   "gaise": null,
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the best point estimate for a population standard deviation given a sample standard deviation",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Understanding",
+   "gaise": null,
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the best point estimate for a population variance given a sample variance",
+   "objectiveId": null,
+   "unit": null,
+   "topic": null,
+   "subtopic": null,
+   "cognitiveType": "Understanding",
+   "gaise": null,
+   "questionType": "Understanding",
+   "source": "seed"
+  },
   {
    "objective": "Calculate critical F-values",
    "objectiveId": "CM-60-A-04",
@@ -117,6 +216,28 @@
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Paired Data",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the point estimate and the margin of error, then construct a confidence interval for the true difference between two population means (σ unknown and assumed equal)",
+   "objectiveId": "CM-20-A-09",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the point estimate and the margin of error, then construct a confidence interval for the true difference between two population means (σ unknown and not equal)",
+   "objectiveId": "CM-20-A-14",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
    "cognitiveType": "Application",
    "gaise": "Data Analysis",
    "questionType": "Application",
@@ -409,7 +530,7 @@
    "source": "seed"
   },
   {
-   "objective": "Determine whether pooled or nonpooled variance should be used in a two-sample t-test",
+   "objective": "Determine whether a pooled or unpooled variance should be used in a confidence interval for the difference between two population means",
    "objectiveId": "CM-20-R-01",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
@@ -420,7 +541,7 @@
    "source": "seed"
   },
   {
-   "objective": "Determine whether pooled variance, nonpooled variance, or paired differences should be used in a two-sample comparison",
+   "objective": "Determine whether pooled variance, unpooled variance, or paired differences should be used in a two-sample comparison",
    "objectiveId": "CM-30-R-01",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
@@ -768,6 +889,17 @@
    "subtopic": "Two Independent Means",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a confidence interval for the difference between two population means",
+   "objectiveId": "CM-20-U-15",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Understanding",
+   "gaise": "Communicating Results",
    "questionType": "Understanding",
    "source": "seed"
   },
@@ -1454,17 +1586,6 @@
    "source": "seed"
   },
   {
-   "objective": "Critique a <var>z</var>-score calculation and identify the error",
-   "objectiveId": "CP-20-R-01",
-   "unit": "CP",
-   "topic": "Continuous Probability Distributions",
-   "subtopic": "Standard Normal and Standardizing",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Critique a normal approximation to the binomial and identify the error",
    "objectiveId": "CP-50-R-03",
    "unit": "CP",
@@ -1800,17 +1921,6 @@
    "unit": "CP",
    "topic": "Continuous Probability Distributions",
    "subtopic": "Normal Distribution Properties",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Interpret the meaning of a <var>z</var>-score in the context of a normal distribution",
-   "objectiveId": "CP-20-U-05",
-   "unit": "CP",
-   "topic": "Continuous Probability Distributions",
-   "subtopic": "Standard Normal and Standardizing",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
@@ -2907,17 +3017,6 @@
   },
   {
    "objective": "Calculate and interpret the expected value of a discrete random variable in real-world contexts",
-   "objectiveId": "DP-30-U-04",
-   "unit": "DP",
-   "topic": "Discrete Probability Distributions",
-   "subtopic": "Expected Value and Variance",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate and interpret the expected value of a discrete random variable in real‑world contexts",
    "objectiveId": "DP-30-U-04",
    "unit": "DP",
    "topic": "Discrete Probability Distributions",
@@ -4195,17 +4294,6 @@
   {
    "objective": "Interpret a confidence interval for a population standard deviation, and explain how the level of confidence and the sample size affect its width",
    "objectiveId": "EP-20-U-03",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Understanding",
-   "gaise": "Communicating Results",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Interpret a confidence interval for the difference between two population means",
-   "objectiveId": "EP-20-U-01",
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Variance or Standard Deviation",
@@ -6173,6 +6261,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the variance and standard deviation of grouped data",
+   "objectiveId": "ND-90-A-03",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Grouped Data",
+   "cognitiveType": "Application",
+   "gaise": "Data Investigation",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the weighted mean",
    "objectiveId": "ND-10-A-03",
    "unit": "ND",
@@ -6415,18 +6514,18 @@
    "source": "seed"
   },
   {
-   "objective": "Evaluate statements involving percentiles, measures of center, spread, and z-scores",
-   "objectiveId": "ND-30-R-01",
+   "objective": "Evaluate a statement about variance and standard deviation",
+   "objectiveId": "ND-20-R-12",
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
-   "subtopic": "Percentiles, Quartiles, and z-Scores",
+   "subtopic": "Measures of Variability",
    "cognitiveType": "Reasoning",
    "gaise": "Data Investigation",
    "questionType": "Reasoning",
    "source": "seed"
   },
   {
-   "objective": "Evaluate statements involving percentiles, measures of center, spread, and z‑scores",
+   "objective": "Evaluate statements involving percentiles, measures of center, spread, and z-scores",
    "objectiveId": "ND-30-R-01",
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
@@ -6621,7 +6720,7 @@
    "cognitiveType": "Understanding",
    "gaise": "Data Investigation",
    "questionType": "Understanding",
-   "source": "author 2026-10-25 (BEG 3e 3.2.PCN5)"
+   "source": "seed"
   },
   {
    "objective": "Subset a data set and calculate summary statistics for the subset",
@@ -8131,6 +8230,17 @@
    "source": "seed"
   },
   {
+   "objective": "Classify a given research scenario as a cross-sectional study or a longitudinal study",
+   "objectiveId": "DS-30-U-16",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Sampling Methods and Sources of Bias",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Classify a given research scenario as a meta‑analysis or a case study",
    "objectiveId": "DS-20-U-03",
    "unit": "DS",
@@ -8210,6 +8320,17 @@
   {
    "objective": "Classify data as discrete or continuous",
    "objectiveId": "DS-50-U-02",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Types and Levels of Measurement",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Classify data as qualitative or quantitative",
+   "objectiveId": "DS-50-U-10",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Data Types and Levels of Measurement",
@@ -8342,6 +8463,17 @@
   {
    "objective": "Determine whether a sampling method is likely to produce a representative sample",
    "objectiveId": "DS-30-R-02",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Sampling Methods and Sources of Bias",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Gathering",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine whether a sampling method is stratified sampling or cluster sampling",
+   "objectiveId": "DS-30-R-13",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Sampling Methods and Sources of Bias",
@@ -8791,6 +8923,17 @@
    "source": "seed"
   },
   {
+   "objective": "Identify the treatment, placebo, treatment group, or control group described in an experiment",
+   "objectiveId": "DS-20-U-07",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Study Designs and Experimental Components",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Identify the type of study, the response and explanatory variables, and the control and treatment groups in a study",
    "objectiveId": "DS-20-U-06",
    "unit": "DS",
@@ -9053,28 +9196,6 @@
    "gaise": "Communicating Results",
    "questionType": "Reasoning",
    "source": "seed"
-  },
-  {
-   "objective": "Evaluate a statement about variance and standard deviation",
-   "objectiveId": "ND-20-R-12",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Measures of Variability",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "author 2026-10-25 (BEG 3e 3.2 audit)"
-  },
-  {
-   "objective": "Calculate the variance and standard deviation of grouped data",
-   "objectiveId": "ND-90-A-03",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Grouped Data",
-   "cognitiveType": "Application",
-   "gaise": "Data Investigation",
-   "questionType": "Application",
-   "source": "author 2026-10-25 (BEG 3e 3.2 audit)"
   }
  ]
 }

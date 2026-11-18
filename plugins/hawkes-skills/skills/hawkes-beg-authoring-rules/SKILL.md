@@ -1163,9 +1163,9 @@ Full detail, symbol lookup table, and the pre-delivery greps live in
      "minus 0 point 50"). Add a magnitude column M and a sign column S that
      holds U+2212 for the negative versions and is EMPTY for the others, then
      write the token as
-     `value  z={ariable[V][S]ariable[V][M]}`
+     `value  z={\variable[V][S]\variable[V][M]}`
      `mathml <mi>z</mi><mo>=</mo><mrow><mo>@Variable.V[S]</mo><mn>@Variable.V[M]</mn></mrow>`
-     — the same inside a longer expression (`pprox{...}`, `pnorm({...})`,
+     — the same inside a longer expression (`\approx{...}`, `pnorm({...})`,
      Rguroo's `lower={...}` with `1E99`). MathJax 3.2.2 speech, checked
      2026-11-12: "z equals negative 0.50" and "z equals 1.40" — the empty `<mo>`
      is silent. Empty set cells already ship in live Chapter 10 questions.
