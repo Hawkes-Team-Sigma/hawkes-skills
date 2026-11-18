@@ -78,8 +78,16 @@ where the value was $325, and true distractors. The validator checks format, nev
    as letters, untagged single letters, maths as plain text, numeric columns raw in prose) are gate failures, not
    warnings; plus two checks the validator cannot make because it reads the template: a version's numeric cell
    placed straight into prose (54000 with no comma), and a cell holding a sum or sign as a direct child of a
-   fraction, power, subscript or root (Learn splits it and MathJax prints "mfrac" in yellow). "degrees" of
-   freedom is not a unit and is not flagged.
+   fraction, power, subscript or root (Learn splits it and MathJax prints "mfrac" in yellow; group it with
+   `{...}` / `<mrow>`). Also failures: a TEXT cell with a plain number in it ("13 patients"; put the number
+   in MathML inside the cell); a cell holding a LaTeX command (`6\text{, }16`) used inside an expression,
+   which Learn shows BLANK (a plain subscript cell such as `Q_{3}` renders fine); a value's unit typed as
+   text after the value (`@Expression[4]&nbsp;percent`: build it into the expression with
+   `\unitapplication\unit{percent}`); a calculation line whose shown numbers do not give the shown result
+   (recompute the cells from the values shown); and "=" before a value that is rounded (use "≈"; when
+   some versions are exact and some rounded, a per-version sign cell shown as `<mo>@Variable…</mo>`).
+   "degrees" of freedom is not a unit and is not flagged. Numbers in ordinals, Part/Step/Table labels,
+   `<samp>` code, graph settings, SVG and figure descriptions are exempt.
 5. **Builds refuse without it.** `make_bulk.js` (hawkes-qb-bulk-upload) runs
    `gate.py verify` and writes no file unless the report is fresh and PASS; the only way past is
    `--gate-override "<reason>"`, which is printed and saved next to the output. Writer files are

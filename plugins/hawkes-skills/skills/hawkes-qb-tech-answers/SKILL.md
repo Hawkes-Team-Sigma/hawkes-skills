@@ -205,6 +205,13 @@ the same. The note says exactly that:
 > answer when rounded."* ("may show", not "gives": a tool can show the exact value, as
 > Excel shows 8 for a variance of 8; author, 2026-10-25.)
 
+**Few differing versions: drop them first (author, 2026-11-17).** Before adding a second
+100% answer, count the versions where the routes actually round differently. When it is
+only one or a few (for example 1 of 40, 2 of 49), propose dropping those versions (or
+changing their numbers) so the part has one answer and one box; drop a row by matching its
+values, not only its position, then check the removed box equals the key in every remaining
+version. A version-specific note that was true only for a dropped version goes with it.
+
 **2. Different rounded answers — a second 100% answer, Tolerance "0".** In at least one
 iteration a route rounds to a different answer. That route's value becomes a second answer
 at credit 100 (dual-CA above: only the first is shown as correct), and the note says the
