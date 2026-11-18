@@ -65,9 +65,11 @@ def numbers_in_prose(q):
             def bare(v):
                 # a figure's description (<div id=.. class="sr-only"> after the <svg>) is the spoken copy of the
                 # drawing: exempt like the tick labels (house rule §11 Group B)
-                t = re.sub(r'(</svg>|</graph>|</span>)\s*<div\b[^>]*\bid="[^"]+"[^>]*class="[^"]*sr-only[^"]*"[^>]*>.*?</div>',
+                # either attribute order: our figures write class before id (BEG4 6.2/6.5, 2026-11-18)
+                t = re.sub(r'(</svg>|</graph>|</span>)\s*<div\b(?=[^>]*\bid="[^"]+")(?=[^>]*\bclass="[^"]*sr-only[^"]*")[^>]*>.*?</div>',
                            r'\1', str(v), flags=re.S)
-                t = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
+                # a <style> block is CSS (nth-child(10)), never shown as text
+                t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
                            r'<[^>]+>|&[a-z#0-9]+;', ' ', t, flags=re.S)
                 t = re.sub(r'\b\d+(st|nd|rd|th)\b', ' ', t)          # ordinals stay plain (house rule)
                 t = re.sub(r'\b(Part|Step|Table|Example|Chapter|Section)\s+\d+', ' ', t)   # labels, not math
