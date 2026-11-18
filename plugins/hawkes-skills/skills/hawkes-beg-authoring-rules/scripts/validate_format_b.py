@@ -3903,7 +3903,7 @@ def check_solution_arithmetic(q, errors, warnings):
     try:
         from solution_arith_check import check_signs as _signs
         for idx, prob, its, (a, rel, b, x, y) in _signs(q):
-            warnings.append(f"@Expression[{idx}]: a tutor calculation line {prob} in {len(its)} of "
+            warnings.append(f"{('@Expression[' + str(idx) + ']') if isinstance(idx, int) else idx}: a tutor calculation line {prob} in {len(its)} of "
                             f"{len(((q.get('variables') or [{}])[0] or {}).get('set') or [[]])} iterations "
                             f"(first: iteration {its[0]}: '{a}' {rel} '{b}', exact {x:.10g}); "
                             f"use a per-version sign cell when some versions are exact and some rounded "

@@ -189,45 +189,137 @@ def chain_problems(latex, row):
     return bad
 
 
-def sign_problems(latex, row):
-    """[(left, relation, right, left value, right value, problem)]: a computed segment followed by
-    '=' and a number that is NOT its exact value (rounded: needs approx), or by approx and a number
-    that IS its exact value (needs =). Only a computed left side (an expression) is judged."""
-    v = VAR.sub(lambda m: '{' + (str(row[_col(m.group(2))]).strip() if _col(m.group(2)) < len(row) else '?') + '}', latex)
-    v = re.sub(r'<br\s*/?>', '', v).replace('&amp;', '').replace('&', '').strip()
+def _rounded_input(text):
+    """A number shown to six or more places whose last digit is not 0: a value already rounded."""
+    return re.search(r'(?<![\d.])\d+\.\d{5,}[1-9](?!\d)', text) is not None
+
+
+def _judge(segs, rels):
+    """[(left, relation, right, x, y, problem, relation index)] for a chain of segments and relations."""
+    if len(rels) != len(segs) - 1:
+        return []
+    n_line = bool(segs) and re.fullmatch(r'\s*n\s*', segs[0]) is not None
+    vals = [_value(x) for x in segs]
+    # a restated symbol (p-hat on the next line) carries the value of the segment before it
+    for i in range(1, len(vals)):
+        if vals[i] is None and segs[i].strip() and any(segs[i].strip() == segs[j].strip() for j in range(i)):
+            if vals[i - 1] is not None:
+                vals[i] = vals[i - 1]
+    # an expression is exact when none of its inputs is a rounded value, or when it equals, exactly, an exact
+    # expression before it (6.630625 = 2.575^2 is exact because the line above shows 2.575^2)
+    exact_src = [v is not None and v[0] == 'expr' and not _rounded_input(s) for v, s in zip(vals, segs)]
+    for i in range(1, len(vals)):
+        if (not exact_src[i] and vals[i] and vals[i][0] == 'expr' and exact_src[i - 1] and vals[i - 1]
+                and abs(vals[i][1] - vals[i - 1][1]) <= 1e-11 * max(1.0, abs(vals[i][1]))):
+            exact_src[i] = True
+    out = []
+    for i in range(len(vals) - 1):
+        a, b = vals[i], vals[i + 1]
+        if not a or not b or a[0] != 'expr':
+            continue
+        x, y = a[1], b[1]
+        if n_line and b[0] == 'num' and y == int(y) and y == math.ceil(x - 1e-9):
+            continue
+        exact = abs(x - y) <= 1e-11 * max(1.0, abs(y))
+        rel = rels[i]
+        if b[0] == 'num':
+            if rel == '=' and not exact:
+                out.append((a[2].strip()[:70], '=', b[2].strip()[:70], x, y, "uses '=' before a rounded value", i))
+            elif rel == '\\approx' and exact and exact_src[i]:
+                out.append((a[2].strip()[:70], '\\approx', b[2].strip()[:70], x, y, "uses approx before an exact value", i))
+        elif b[0] == 'expr' and rel == '\\approx' and exact and exact_src[i]:
+            out.append((a[2].strip()[:70], '\\approx', b[2].strip()[:70], x, y, "uses approx between two exact forms", i))
+    return out
+
+
+def _chain(latex, row):
+    def fill(m):
+        c = str(row[_col(m.group(2))]).strip() if _col(m.group(2)) < len(row) else '?'
+        return ' ' + c + ' ' if c in ('=', '\u2248') else '{' + c + '}'   # a per-version sign cell is a relation
+    v = VAR.sub(fill, latex)
+    v = re.sub(r'\\worknote\{.*?\}\}|\\quad', ' ', v)     # side notes ("Rounded to three decimal places")
+    v = re.sub(r'<br\s*/?>', '', v).replace('&amp;', '').replace('&', '').replace('\u2248', '\\approx ').strip()
     k = v.find('\\eqalign')
     if k >= 0:
         try:
             v, _ = _brace(v, v.index('{', k))
         except Exception:
-            return []
+            return [], []
     segs, rels = [], []
     for line in re.split(r'\\\\(?:\[[^\]]*\])?', v):
-        for p in _split0(line):
+        parts = [p for p in _split0(line) if p in ('=', '\\approx') or p.strip()]
+        # a line that restates the left side ("p-hat approx 0.200" under "p-hat = 569/2845") continues the chain
+        if parts and parts[0] not in ('=', '\\approx') and segs and _value(parts[0]) is None \
+                and any(parts[0].strip() == s.strip() for s in segs):
+            parts = parts[1:]
+        for p in parts:
+            if p in ('=', '\\approx'):
+                rels.append(p)
+            else:
+                segs.append(p)
+    return segs, rels
+
+
+def sign_problems(latex, row):
+    """[(left, relation, right, left value, right value, problem, relation index)]: '=' before a rounded value,
+    approx before an exact one (or between two exact forms of the same number)."""
+    segs, rels = _chain(latex, row)
+    return _judge(segs, rels)
+
+
+_MO = {'\u22c5': '*', '\u00d7': '*', '\u00b7': '*', '\u2212': '-', '-': '-', '+': '+', '(': '(', ')': ')', '/': '/'}
+
+
+def _mml_lin(el):
+    """A MathML element as a LaTeX-like string _value can read; relations become '=' / '\\approx'."""
+    tag = el.tag.split('}')[-1]
+    kids = list(el)
+    txt = (el.text or '').strip()
+    if tag == 'mn':
+        return txt
+    if tag == 'mo':
+        t = txt.replace('&#x2248;', '\u2248')
+        if t in ('=',):
+            return ' = '
+        if t == '\u2248':
+            return ' \\approx '
+        return _MO.get(t, ' \\sym ')
+    if tag in ('mi', 'mtext', 'ms'):
+        return ' \\sym ' if txt else ''
+    if tag == 'mfrac' and len(kids) == 2:
+        return '\\dfrac{' + _mml_lin(kids[0]) + '}{' + _mml_lin(kids[1]) + '}'
+    if tag == 'msqrt':
+        return '\\sqrt{' + ''.join(_mml_lin(k) for k in kids) + '}'
+    if tag == 'msup' and len(kids) == 2:
+        return '{' + _mml_lin(kids[0]) + '}^{' + _mml_lin(kids[1]) + '}'
+    if tag in ('msub', 'mover', 'munder', 'msubsup', 'mtable', 'mtr', 'mtd'):
+        return ' \\sym '
+    return ''.join(_mml_lin(k) for k in kids)
+
+
+def cell_sign_problems(cell):
+    """Problems in the MathML calculations a cell holds (each <math> on its own)."""
+    import xml.etree.ElementTree as ET
+    out = []
+    for k, m in enumerate(re.finditer(r'<math\b.*?</math>', str(cell), flags=re.S)):
+        x = re.sub(r'xmlns="[^"]*"|<!--.*?-->', '', m.group(0), flags=re.S).replace('&#x2248;', '\u2248')
+        x = re.sub(r'&#x([0-9A-Fa-f]+);', lambda h: chr(int(h.group(1), 16)), x).replace('&nbsp;', ' ')
+        try:
+            root = ET.fromstring(re.sub(r'&(?!amp;|lt;|gt;|quot;|#)', '&amp;', x))
+        except ET.ParseError:
+            continue
+        lin = _mml_lin(root)
+        if '=' not in lin and 'approx' not in lin:
+            continue
+        segs, rels = [], []
+        for p in _split0(lin):
             if p in ('=', '\\approx'):
                 rels.append(p)
             elif p.strip():
                 segs.append(p)
-    if len(rels) != len(segs) - 1:
-        return []
-    n_line = bool(segs) and re.fullmatch(r'\s*n\s*', segs[0]) is not None
-    vals = [_value(x) for x in segs]
-    out = []
-    for i in range(len(vals) - 1):
-        a, b = vals[i], vals[i + 1]
-        if not a or not b or a[0] != 'expr' or b[0] != 'num':
-            continue
-        x, y = a[1], b[1]
-        if n_line and y == int(y) and y == math.ceil(x - 1e-9):
-            continue
-        exact = abs(x - y) <= 1e-11 * max(1.0, abs(y))
-        # a left side built from a value already rounded to six places (a full-precision s = 1.732051)
-        # is itself approximate, so approx stays right even when the arithmetic lands exactly
-        approx_in = re.search(r'(?<![\d.])\d+\.\d{6,}', a[2]) is not None
-        if rels[i] == '=' and not exact:
-            out.append((a[2].strip()[:70], '=', b[2].strip()[:70], x, y, "uses '=' before a rounded value"))
-        elif rels[i] == '\\approx' and exact and not approx_in:
-            out.append((a[2].strip()[:70], '\\approx', b[2].strip()[:70], x, y, "uses approx before an exact value"))
+        segs = [sg if '\\sym' not in sg else 'SYM' for sg in segs]
+        for pr in _judge(segs, [r.strip() for r in rels]):
+            out.append((k,) + pr)
     return out
 
 
@@ -248,12 +340,24 @@ def check_signs(q):
         if '=' not in v and 'approx' not in v:
             continue
         for it, row in enumerate(rows, 1):
-            for a, rel, b, x, y, prob in sign_problems(v, row):
+            for a, rel, b, x, y, prob, _ri in sign_problems(v, row):
                 key = (i, prob)
                 if key not in out:
                     out[key] = ([], (a, rel, b, x, y))
                 if it not in out[key][0]:
                     out[key][0].append(it)
+    # calculations a version's cells hold as their own MathML (shown through @Variable in the text)
+    shown = set(re.findall(r'@Variable\.\w+\[([A-Z]+)\]', blob))
+    for c in sorted(shown):
+        ci = _col(c)
+        for it, row in enumerate(rows, 1):
+            if ci < len(row) and '<math' in str(row[ci]):
+                for k, a, rel, b, x, y, prob, _ri in cell_sign_problems(row[ci]):
+                    key = ('cell ' + c, prob)
+                    if key not in out:
+                        out[key] = ([], (a, rel, b, x, y))
+                    if it not in out[key][0]:
+                        out[key][0].append(it)
     return [(i, prob, its, ex1) for (i, prob), (its, ex1) in out.items()]
 
 
