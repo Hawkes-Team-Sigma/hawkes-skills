@@ -223,10 +223,17 @@ def run(folder, specs_dir, exc_path, base_override=None):
                   'answer screens not checked by a calculator: %s' % (', '.join(unchecked) or 'all (no topic spec)'))
         # 3 validator
         r = subprocess.run([sys.executable, VALIDATOR, p], capture_output=True, text=True, encoding='utf-8', errors='replace')
+        import mathcheck
         for line in r.stdout.splitlines():
             m = re.match(r'ERROR\s+([^:]+):\s*(.*)', line)
             if m:
                 judge('validator', 'ERROR', 'validator', m.group(1), m.group(2))
+            m = re.match(r'WARN\s+([^:]+):\s*(.*)', line)
+            if m and mathcheck.MATH_WARN.search(m.group(2)):
+                # math must go through the Expression Builder: these warnings fail the gate (2026-11-17)
+                judge('math', 'ERROR', 'math-as-text', m.group(1), m.group(2))
+        for code, where, msg, vs in mathcheck.checks(json.load(open(p, encoding='utf-8'))):
+            judge('math', 'ERROR', code, where, msg, vs)
         # 4 generic
         for level, code, where, msg in generic_checks(p):
             judge('generic', level, code, where, msg)

@@ -73,6 +73,13 @@ where the value was $325, and true distractors. The validator checks format, nev
    table**; QB-source hooks (`tools/content_gate_hook.py`, `.claude/settings.local.json`, active folders
    in `.claude/content_gate_active.txt`) put it in front of Claude on every message and block a reply
    that claims ready/fixed/upload/done without it.
+4c. **Math through the Expression Builder fails the gate (2026-11-17).** `scripts/content_gate/mathcheck.py`:
+   the validator's math warnings (numbers or operators left in prose, sub/superscripts typed as HTML, short forms
+   as letters, untagged single letters, maths as plain text, numeric columns raw in prose) are gate failures, not
+   warnings; plus two checks the validator cannot make because it reads the template: a version's numeric cell
+   placed straight into prose (54000 with no comma), and a cell holding a sum or sign as a direct child of a
+   fraction, power, subscript or root (Learn splits it and MathJax prints "mfrac" in yellow). "degrees" of
+   freedom is not a unit and is not flagged.
 5. **Builds refuse without it.** `make_bulk.js` (hawkes-qb-bulk-upload) runs
    `gate.py verify` and writes no file unless the report is fresh and PASS; the only way past is
    `--gate-override "<reason>"`, which is printed and saved next to the output. Writer files are

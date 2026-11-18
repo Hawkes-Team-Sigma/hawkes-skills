@@ -1,0 +1,101 @@
+"""Math through the Expression Builder: checks the gate fails on (2026-11-17, Hala: "I still see some numbers not in
+expression builder"). The house validator reports these only as warnings, and it reads the TEMPLATE, so a number that
+reaches the student through a version's cell is invisible to it. Three sources:
+
+1. validator warnings of the math kinds (MATH_WARN): numbers/operators left in prose, sub/superscripts typed as HTML,
+   short forms typed as letters (IQR), single letters with no tag (p-value, y-hat), maths as plain text in a prefix,
+   numeric columns used raw in tutor prose, an operator in prose between expressions, a value's unit as plain text
+   (not 'degrees' of freedom, which is not a unit).
+2. numbers placed in prose: an @Variable outside every expression, MathML, table and code whose cell is a number in
+   any version (the student sees a plain number; 54000 with no comma).
+3. split cells: a <mtext>@Variable</mtext> that is a direct child of an element needing a fixed number of children
+   (mfrac, msub, msup, msubsup, mover, munder, munderover, mroot) while its cell holds more than one token in some
+   version ('13+19+22'): Learn splits it, the element breaks and MathJax prints its name in yellow ('mfrac').
+   Also any of those elements with the wrong number of children in the stored MathML.
+"""
+import json, re
+import xml.etree.ElementTree as ET
+
+MATH_WARN = re.compile(r"remain in prose|typed as HTML|typed as letters|carries no tag|maths as plain text|"
+                       r"NUMERIC column used raw|operator sits in prose between expression|as plain text — a symbol|"
+                       r"unit word '(?!degrees)")
+ARITY = {'mfrac': 2, 'msub': 2, 'msup': 2, 'msubsup': 3, 'mover': 2, 'munder': 2, 'munderover': 3, 'mroot': 2}
+NUM = re.compile(r'^\s*-?[\d,{}]+(\.\d+)?\s*%?\s*$')
+ONE = re.compile(r'^-?\d+(\.\d+)?$')
+VAR = re.compile(r'@Variable\.\w+\[([A-Z]+)\]')
+
+
+def col(c):
+    return sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(c))) - 1
+
+
+def _fields(q):
+    yield 'questionHeader', q.get('questionHeader') or ''
+    yield 'questionStatement', q.get('questionStatement') or ''
+    for i, st in enumerate(q['steps']):
+        for k in ('questionStatement', 'questionTemplate', 'hint', 'solution', 'explainError'):
+            yield 'Part %d %s' % (i + 1, k), st.get(k) or ''
+        for j, a in enumerate(st.get('answers') or []):
+            yield 'Part %d answer %d feedback' % (i + 1, j + 1), a.get('explainError') or ''
+            if st.get('answerType') != 'freeResponse':
+                yield 'Part %d choice %d' % (i + 1, j + 1), a.get('text') or ''
+
+
+def numbers_in_prose(q):
+    S = q['variables'][0]['set']
+    out = []
+    for where, s in _fields(q):
+        prose = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>', ' ', s, flags=re.S)
+        seen = set()
+        for m in VAR.finditer(prose):
+            c = m.group(1)
+            if c in seen:
+                continue
+            seen.add(c)
+            vals = [r[col(c)] for r in S if col(c) < len(r)]
+            nums = [i + 1 for i, v in enumerate(vals) if NUM.match(str(v))]
+            if nums:
+                out.append((where, 'column %s is a number (e.g. %r) placed as plain text; build it as an expression'
+                            % (c, vals[nums[0] - 1]), nums))
+    return out
+
+
+def structure(q):
+    S = q['variables'][0]['set']
+    out = []
+    for e in q.get('expressions') or []:
+        x = re.sub(r'xmlns="[^"]*"|<!--.*?-->', '', e.get('mathml') or '', flags=re.S)
+        if not x:
+            continue
+        try:
+            root = ET.fromstring(re.sub(r'&(?!amp;|lt;|gt;|quot;|#)', '&amp;', x))
+        except ET.ParseError as err:
+            out.append(('expression %s' % e['index'], 'MathML does not parse (%s)' % err, None))
+            continue
+        for el in root.iter():
+            n = ARITY.get(el.tag)
+            if n is None:
+                continue
+            kids = list(el)
+            if len(kids) != n:
+                out.append(('expression %s' % e['index'], '%s has %d parts (needs %d)' % (el.tag, len(kids), n), None))
+            for ch in kids:
+                m = ch.tag == 'mtext' and ch.text and re.fullmatch(r'\s*@Variable\.\w+\[([A-Z]+)\]\s*', ch.text)
+                if m:
+                    c = m.group(1)
+                    vals = [r[col(c)] for r in S if col(c) < len(r)]
+                    bad = [i + 1 for i, v in enumerate(vals)
+                           if str(v).strip() and not ONE.match(str(v).strip().replace('{,}', '')) and NUM.match(str(v)) is None
+                           and re.search(r'[+\-*/×,\s()]', str(v).strip()[1:] if str(v).strip().startswith('-') else str(v))]
+                    if bad:
+                        out.append(('expression %s' % e['index'], 'column %s (e.g. %r) splits inside %s in Learn: '
+                                    'wrap it in a group ({...} / <mrow>)' % (c, vals[bad[0] - 1], el.tag), bad))
+    # only expressions the question shows
+    used = set(int(i) for i in re.findall(r'@Expression\[(\d+)\]', json.dumps([q.get('questionHeader'), q.get('questionStatement'), q['steps']])))
+    return [o for o in out if int(o[0].split()[-1]) in used]
+
+
+def checks(q):
+    """[(code, where, message, versions)] for the gate."""
+    return ([('number-in-prose', w, m, v) for w, m, v in numbers_in_prose(q)] +
+            [('math-structure', w, m, v) for w, m, v in structure(q)])
