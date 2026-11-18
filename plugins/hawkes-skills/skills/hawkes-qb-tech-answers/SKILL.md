@@ -75,8 +75,9 @@ For EVERY question whose answer is produced by one of the 55 functions:
      -1.25, -3, 2026-11-18, `QB-source/Claude outputs/normal_cdf_probe_2026-11-18`): Excel
      NORM.S.DIST (and the old NORMSDIST), R pnorm (Cody 1993, R's own source), SPSS CDF.NORMAL,
      Desmos and JMP Normal Distribution() match the exact value to about 1e-16; Hawkes to every
-     digit it shows (Decimal places 10); Minitab (6 significant digits) and Rguroo (5) agree with
-     exact at what they print, and z = -3 tells them apart from the TI-84 formula (exact
+     digit it shows (Decimal places 10); Minitab matches exact to all 10 places with Table Options >
+     Custom 10 (and the 7.2.CQ5 card's Custom 7 shows 0.1056498, rerun 2026-11-18); Rguroo (5
+     significant digits) agrees with exact at what it prints, and z = -3 tells them apart from the TI-84 formula (exact
      0.00134990, Rguroo 0.0013499; A&S 26.2.17 gives 0.00134997). The TI-84 screens matched
      A&S 26.2.17 in the far tails too (z = 3 to 6). Only R publishes its method; for the rest
      this probe is the evidence. Minitab prints 1.00000 for z of 4.5 and above.
