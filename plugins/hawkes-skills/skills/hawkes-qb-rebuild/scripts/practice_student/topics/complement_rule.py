@@ -179,6 +179,8 @@ def check_version(q, row, spec):
         else:
             c, tot = cell(q, row, spec, 'count'), cell(q, row, spec, 'total')
             w = (cell(q, row, spec, 'count_word') or '').strip() if 'count_word' in spec else c
+            # a numeral count held as inline MathML in the cell (<math><mn>20</mn></math>) reads as its number
+            w = re.sub(r'<[^>]+>', '', str(w)).strip()
             wn = WORDS.get(w.lower(), int(w) if w.isdigit() else None)
             if wn is None or wn != int(D(c)):
                 out.append(('ERROR', 'count-word', 'stem', 'the count printed in words is not the count used.',

@@ -116,8 +116,14 @@ function fillSetMathML(p) {
   const inMtext = new Set();
   const shownBlob = JSON.stringify([p.Header, p.QuestionHeader, p.Steps]);
   const shownExpr = new Set([...shownBlob.matchAll(/@Expression\[(\d+)\]/g)].map(m => +m[1]));
-  for (const e of (p.Expressions || []).filter(e => shownExpr.has(+e.Index)))
+  // a cell written as \text{\variable[..][C]} is drawn from its text, upright, and needs nothing
+  // (4.3.Bonus6 "East : 45 - 23 = 22", seen in Learn 2026-11-18 with SetMathML empty)
+  const inText = new Set();
+  for (const e of (p.Expressions || []).filter(e => shownExpr.has(+e.Index))) {
+    for (const m of String(e.Value || '').matchAll(/\\text\{\s*\\variable\[(\w+)\]\[(\w+)\]\s*\}/g)) inText.add(m[1] + '|' + m[2]);
     for (const m of String(e.MathML || '').matchAll(/<mtext[^>]*>\s*@Variable\.(\w+)\[(\w+)\]\s*<\/mtext>/g)) inMtext.add(m[1] + '|' + m[2]);
+  }
+  for (const k of inText) inMtext.delete(k);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const cellMML = x => {
     const v = String(x).trim();
@@ -132,7 +138,10 @@ function fillSetMathML(p) {
       return m[1] ? `<mrow><mo data-latex="-">\u2212</mo>${mn}</mrow>` : mn;
     }
     if ((m = v.match(/^([A-Za-z])_\{?(\d+)\}?$/))) return `<msub data-latex="${esc(v)}"><mi>${m[1]}</mi><mn>${m[2]}</mn></msub>`;  // Q_{3}
-    if (/^[A-Za-z][A-Za-z '\-]*$/.test(v)) return `<mtext data-latex="\\text{${esc(v)}}">${esc(v)}</mtext>`;              // a word
+    // A WORD cannot go through an expression: Learn drew "eight" as five italic math letters (e·i·g·h·t,
+    // read letter by letter) even with an <mtext> SetMathML (ATU 7.4.Bonus3, 2026-11-18). Keep word cells in
+    // prose (@Variable outside any expression) and give number versions inline MathML in the cell.
+    if (/^[A-Za-z][A-Za-z '\-]*$/.test(v)) return null;
     if (/^[\d.+\-()\s]+$/.test(v) && /\d/.test(v)) {                         // a sum such as 3+(-2)+7
       const toks = v.replace(/\s+/g, '').match(/\d+(?:\.\d+)?|[+\-()]/g) || [];
       if (toks.join('') !== v.replace(/\s+/g, '')) return null;
