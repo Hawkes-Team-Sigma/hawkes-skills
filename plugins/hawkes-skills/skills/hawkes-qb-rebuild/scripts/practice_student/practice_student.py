@@ -451,6 +451,12 @@ def check_grading(q, rep, topic, spec):
                     continue
                 if all(round_half_up(v, p) == k for v, k in zip(val, kv)):
                     match[name] += 1
+        # a key the core cannot read (a list in one box) counts as checked only when the topic
+        # says it grades that screen itself, version by version, in check_version
+        covered = topic.covers(q, unit, spec) if not match and hasattr(topic, 'covers') else None
+        if covered:
+            rep.coverage.append((lab, True, covered))
+            continue
         if not match:
             rep.coverage.append((lab, False, fam_text or ''))
             rep.add('NOTE', 'unchecked', lab,

@@ -19,16 +19,47 @@ def graded(q, st, row):
         for a in st.get('answers') or []:
             t = a.get('text') or a.get('value') or ''
             t = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: row[col(m.group(1))] if col(m.group(1)) < len(row) else '?', t)
-            out[int(a.get('credit') or 0)].append(re.sub(r'<[^>]+>|\s+', '', t)[:60])
+            out[int(a.get('credit') or 0)].append(re.sub(r'<[^>]+>|&nbsp;|\s+', '', t)[:60])
         return {k: sorted(v) for k, v in out.items()}
     for a in st.get('answers') or []:
         vals = []
         for tb in (a.get('textBoxes') or ([{'value': a.get('value')}] if a.get('value') else [])):
-            m = re.findall(r'\[([A-Z]+)\]', tb.get('value') or '')
-            v = (row[col(m[-1])] if m and col(m[-1]) < len(row) else '?') if m else tb.get('value')
-            vals.append(('-' if (tb.get('value') or '').startswith('-') else '') + str(v))
+            raw = tb.get('value') or ''
+            refs = re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', raw)
+            if len(refs) > 1:     # a list in one box: every value, in order
+                vals.append(re.sub(r'\s+', '', re.sub(r'\\variable\[\w+\]\[([A-Z]+)\]',
+                    lambda m: row[col(m.group(1))] if col(m.group(1)) < len(row) else '?', raw)))
+                continue
+            m = refs or re.findall(r'\[([A-Z]+)\]', raw)
+            v = (row[col(m[-1])] if m and col(m[-1]) < len(row) else '?') if m else raw
+            vals.append(('-' if raw.startswith('-') else '') + str(v))
         out[int(a.get('credit') or 0)].append(','.join(vals))
     return {k: sorted(v) for k, v in out.items()}
+
+def pair_versions(rows_o, rows_q):
+    """[(original index, current index)]: each current version paired with the original version it came
+    from, by the most equal cells (dropped versions shift every later position, so position is no guide).
+    Greedy on the best scores; a pair needs at least half its non-empty cells equal."""
+    def score(a, b):
+        n = sum(1 for x, y in zip(a, b) if x and x == y)
+        m = max(1, min(sum(1 for x in a if x), sum(1 for y in b if y)))
+        return n / m
+    cand = sorted(((score(o, q), i, j) for i, o in enumerate(rows_o) for j, q in enumerate(rows_q)), reverse=True)
+    used_o, used_q, pairs = set(), set(), []
+    for s, i, j in cand:
+        if s < 0.5:
+            break
+        if i in used_o or j in used_q:
+            continue
+        used_o.add(i); used_q.add(j); pairs.append((i, j))
+    # versions left over on both sides (their columns were rewritten): paired in order
+    lo = [i for i in range(len(rows_o)) if i not in used_o]
+    lq = [j for j in range(len(rows_q)) if j not in used_q]
+    k = min(len(lo), len(lq)) if len(rows_o) == len(rows_q) else 0
+    rewritten = set(lq[:k])
+    pairs += list(zip(lo[:k], lq[:k]))
+    return sorted(pairs, key=lambda p: p[1]), rewritten
+
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('orig'); ap.add_argument('cur'); ap.add_argument('-o', default=None)
@@ -43,9 +74,44 @@ def main():
         Q, O = json.load(open(f, encoding='utf-8')), json.load(open(o, encoding='utf-8'))
         rows_q, rows_o = Q['variables'][0]['set'], O['variables'][0]['set']
         lines = []
-        if len(rows_q) != len(rows_o):
-            lines.append('- versions: %d -> %d' % (len(rows_o), len(rows_q)))
-        for si, (sq, so) in enumerate(zip(Q['steps'], O['steps'])):
+        pairs, rewritten = pair_versions(rows_o, rows_q)
+        gone = sorted(set(range(len(rows_o))) - {i for i, _ in pairs})
+        new = sorted(set(range(len(rows_q))) - {j for _, j in pairs})
+        if len(rows_q) != len(rows_o) or gone or new:
+            lines.append('- versions: %d -> %d%s%s' % (len(rows_o), len(rows_q),
+                         ('; dropped (original numbers) v%s' % ', v'.join(str(i + 1) for i in gone)) if gone else '',
+                         ('; new (current numbers) v%s' % ', v'.join(str(j + 1) for j in new)) if new else ''))
+        if rewritten:
+            lines.append('- %d version(s) have most of their columns rewritten (paired by position)' % len(rewritten))
+        renum = any(i != j for i, j in pairs)
+        if renum:
+            lines.append('- versions below are named by their ORIGINAL number')
+        # parts paired by what they ask (a part moved to another position is the same part)
+        # same position when the part still asks the same thing; otherwise the original part (not yet
+        # used) that asks the most similar thing
+        import difflib
+        ask = lambda st: re.sub(r'<[^>]+>|&nbsp;|\s+', '', st.get('questionStatement') or st.get('questionTemplate') or '')
+        step_pairs, used = [None] * len(Q['steps']), set()
+        for si, sq in enumerate(Q['steps']):
+            if si < len(O['steps']) and ask(O['steps'][si]) == ask(sq):
+                step_pairs[si] = (sq, O['steps'][si]); used.add(si)
+        for si, sq in enumerate(Q['steps']):
+            if step_pairs[si]:
+                continue
+            best = max(((difflib.SequenceMatcher(None, ask(so), ask(sq)).ratio(), oi) for oi, so in enumerate(O['steps']) if oi not in used),
+                       default=(0, None))
+            oi = best[1] if best[0] >= 0.6 else None
+            if oi is None and si < len(O['steps']) and si not in used:
+                oi = si
+                lines.append('- Part %d: question wording changed (compared with original Part %d)' % (si + 1, si + 1))
+            if oi is not None:
+                used.add(oi)
+                if oi != si:
+                    lines.append('- parts reordered: current Part %d was Part %d' % (si + 1, oi + 1))
+            step_pairs[si] = (sq, O['steps'][oi] if oi is not None else None)
+        for si, (sq, so) in enumerate(step_pairs):
+            if so is None:
+                lines.append('- Part %d: NEW part' % (si + 1)); continue
             for k in (('DecimalAccuracy', 'Tolerance') if sq.get('answerType') == 'freeResponse' else ()):
                 a1, a2 = (so.get('metadata') or {}).get(k), (sq.get('metadata') or {}).get(k)
                 if str(a1) != str(a2):
@@ -57,10 +123,10 @@ def main():
             if (co, wo) != (cq, wq):
                 lines.append('- Part %d answers: %d correct / %d wrong -> %d correct / %d wrong' % (si + 1, co, wo, cq, wq))
             changed = []
-            for v in range(min(len(rows_q), len(rows_o))):
-                g1, g2 = graded(O, so, rows_o[v]), graded(Q, sq, rows_q[v])
+            for i, j in pairs:
+                g1, g2 = graded(O, so, rows_o[i]), graded(Q, sq, rows_q[j])
                 if g1.get(100) != g2.get(100):
-                    changed.append((v + 1, g1.get(100), g2.get(100)))
+                    changed.append((i + 1, g1.get(100), g2.get(100)))
             if changed:
                 lines.append('- Part %d correct answers changed in %d version(s), e.g. %s' % (
                     si + 1, len(changed), '; '.join('v%d %s -> %s' % c for c in changed[:4])))

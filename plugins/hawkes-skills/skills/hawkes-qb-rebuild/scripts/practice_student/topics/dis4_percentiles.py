@@ -217,6 +217,12 @@ def design(q, spec):
         return _design[key]
     named = _note_routes(q)
     acc = {r: 'named in the technology note' for r in named}
+    acc.setdefault('book', "the book's method is always accepted")   # never decided by the file's own answers
+    for r in spec.get('routes') or []:           # the routes the author ruled must be accepted (spec "routes")
+        acc[r] = 'required by the spec'
+    if spec.get('routes'):
+        _design[key] = acc
+        return acc
     seen, hit = {}, {}
     for row in range(q.nver):
         Q = _route_values(q, row, spec)
@@ -800,6 +806,18 @@ def check_version(q, row, spec):
     return out
 
 
+def covers(q, unit, spec):
+    """A five-number-summary screen (the key is a comma list in one box) is graded by _fr_checks in
+    check_version, every version: each 100% list must be one accepted route, each accepted route must be
+    graded right, each 0% list must be no route. Report it as checked."""
+    if spec.get('topic') != 'dis4_five_number' or unit.get('answerType') != 'freeResponse':
+        return None
+    key = next((a for a in unit.get('answers') or [] if (a.get('credit') or 0) >= 100), None)
+    if key is None or not isinstance(_ans_values(q, 0, key), tuple):
+        return None
+    return 'five-number summary (list), every route'
+
+
 def _fr_checks(q, row, spec):
     """Every 100% answer is an accepted route; every 0% answer is no route, and is a known slip."""
     out = []
@@ -844,7 +862,8 @@ def _fr_checks(q, row, spec):
                         out.append(('WARN', 'wrong-answer-unexplained', lab, 'wrong answer %d (%s) matches no known slip.'
                                     % (ai + 1, _ref(a)), _fmt(v)))
                 fb = re.sub(r'\s+', ' ', q.render(a.get('explainError') or '', row)).strip()
-                k = _fmt(v)
+                # compared as Learn grades: both rounded to the step's DecimalAccuracy (10.5 and 11 collide at 0 places)
+                k = _fmt(tuple(round_half_up(w, da) for w in v) if isinstance(v, tuple) else round_half_up(v, da))
                 if k in seen_wrong and seen_wrong[k][1] != fb:
                     out.append(('ERROR', 'wrong-answers-collide', lab, 'wrong answers %d and %d have the same value but '
                                 'different feedback; Learn shows only one of them.' % (seen_wrong[k][0] + 1, ai + 1), k))

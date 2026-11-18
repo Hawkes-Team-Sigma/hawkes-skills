@@ -92,7 +92,14 @@ def generic_checks(path):
         def val(a, r):
             vals = []
             for tb in a.get('textBoxes') or []:
-                m = re.findall(r'\[([A-Z]+)\]', tb['value'])
+                refs = re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', tb['value'])
+                if len(refs) > 1 or ',' in tb['value']:
+                    # a list in one box (e.g. a five-number summary): compare the whole filled-in list
+                    vals.append(re.sub(r'\s+', '', re.sub(r'-?\\variable\[\w+\]\[([A-Z]+)\]',
+                                                          lambda m: ('-' if m.group(0).startswith('-') else '') + str(r[col(m.group(1))]),
+                                                          tb['value'])))
+                    continue
+                m = refs
                 v = r[col(m[-1])] if m else tb['value']
                 try:
                     x = float(str(v).replace('{,}', '').replace(',', ''))

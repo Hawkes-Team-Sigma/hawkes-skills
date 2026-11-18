@@ -137,6 +137,12 @@ def genfb_findings(q):
         if sbs:
             continue
         g = unit.get('explainError') or ''
+        wrong = [a for a in unit.get('answers') or [] if (a.get('credit') or 0) < 100]
+        if unit.get('answerType') == 'multipleChoice' and wrong and all((a.get('explainError') or '').strip()
+                                                                       for a in wrong):
+            # house rule (validate_format_b check_gee_filler): this GEE never triggers, so its body is
+            # one safety-net sentence, not a list
+            continue
         if not g.strip():
             out.append(('WARN', 'genfb-missing', lab, 'the part has no general feedback.'))
         elif not re.search(r'<li\b|•|&bull;', g):
