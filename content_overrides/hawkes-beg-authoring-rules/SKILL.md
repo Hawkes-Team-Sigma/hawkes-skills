@@ -24,7 +24,7 @@ Technology Instructions cards and screenshots. Do not build them, and do not loa
 `hawkes-qb-method-blocks` or the capture skills. The only technology content is
 the accepted technology answers and the table vs technology note (section 4).
 
-`references/CONTENT_RULES.md` gives the content rules with examples and the
+`references/TEAM_CONTENT_RULES.md` gives the content rules with examples and the
 conditions for every section. The scripts are in `scripts/`.
 
 ---
@@ -96,7 +96,7 @@ rounded to 2 places is `"2"`), not the final answer's.
 
 ## 3. Content rules: data and conditions
 
-Full text with examples: `references/CONTENT_RULES.md` (Part 1, section A;
+Full text with examples: `references/TEAM_CONTENT_RULES.md` (Part 1, section A;
 Part 2 gives the conditions for every section).
 
 1. **The conditions hold in every version**, not only the first. Use the section's own threshold:
@@ -249,8 +249,8 @@ You were asked to …<full question><br />&nbsp;<br />
     Framework rules: at most two verbs from the approved list, the most demanding first, stating the task, not the method. Approved: Identify, Describe, Explain, Interpret, Distinguish, Classify (understanding); Apply, Calculate, Compute, Construct, Perform, Estimate (application); Analyze, Compare, Determine, Assess, Verify, Differentiate, Evaluate, Justify, Critique, Conclude, Decide, Defend, Combine (reasoning). Never Understand, Recognize, Discuss, Categorize, Choose, Define, Investigate, Solve, Read, Organize, State, Use, Find, Reason.
 11. **Difficulty** (`"difficulty"`: `Low`, `Medium` or `High`) comes from student data, never from judgment:
     - A question already in QB keeps its level.
-    - A new question takes its objective's level: `python scripts/lod_lookup.py <objectiveId>`.
-    - A new objective with no code takes its subtopic's level: run the lookup with the subtopic code of the closest objective (the first part of its code, for example `CP-30` from `CP-30-A-03`).
+    - A new question takes its objective's level: find its `objectiveId` in Part 3 of `references/TEAM_CONTENT_RULES.md`.
+    - A new objective with no code takes its subtopic's level: find the subtopic code of the closest objective (the first part of its code, for example `CP-30` from `CP-30-A-03`) in the subtopic table of Part 3.
     - Length is not difficulty. Go one level up only when one answer bundles several skills (better: split it into parts).
 
 ---
