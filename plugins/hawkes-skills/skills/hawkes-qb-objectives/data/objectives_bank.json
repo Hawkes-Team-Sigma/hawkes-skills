@@ -8362,7 +8362,7 @@
    "source": "seed"
   },
   {
-   "objective": "Classify the graph as a cross‑sectional study or a time‑series study",
+   "objective": "Classify a graph as a time‑series graph or a cross‑sectional graph",
    "objectiveId": "DS-60-U-01",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
