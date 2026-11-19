@@ -7143,7 +7143,9 @@ def check_one_before_plural(q, warnings):
         m = re.fullmatch(r'\s*\\variable\[(\w+)\]\[([A-Z]+)\]\s*', v)
         if m:
             single[k] = (m.group(1), m.group(2))
-    rx = re.compile(r'(@Expression\[(\d+)\]|@Variable\.(\w+)\[([A-Z]+)\])(?:\s|&nbsp;)+(' + _PLURAL_UNITS + r')\b')
+    # one word may sit between the number and the unit ("1 passing units", 5.2.CQ3 Part 2, re-review 2026-11-18)
+    rx = re.compile(r'(@Expression\[(\d+)\]|@Variable\.(\w+)\[([A-Z]+)\])(?:\s|&nbsp;)+(?:[a-z]+(?:\s|&nbsp;)+)?('
+                    + _PLURAL_UNITS + r')\b')
     done = set()
     for label, text in _iter_text_fields(q):
         if not isinstance(text, str) or label.startswith("variables"):
