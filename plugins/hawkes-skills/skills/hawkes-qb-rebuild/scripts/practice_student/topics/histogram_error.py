@@ -27,7 +27,7 @@ from .gate_text_common import norm, wording_checks
 
 TOPIC_NAMES = ('histogram_error',)
 FAMILY = {}
-WORDS = {'widths': (r'different widths', r'widths are not the same'),
+WORDS = {'widths': (r'different widths', r'widths are not the same', r'widths are not equal'),
          'touch': (r'do not touch', r'not touching'),
          'nolabel': (r'axes are not labeled', r'no labels'),
          'notitle': (r'no title', r'title is missing', r'missing its title'),
@@ -89,8 +89,11 @@ def check_version(q, row, spec):
     pid, cell = _pic(q, row, spec)
     info = (spec.get('pictures') or {}).get(pid) or {}
     if 'widths' in info.get('errors', []):
-        m = re.search(r'x-axis[^.]*?labeled as ([\d, and]+)', cell)
-        nums = [int(x) for x in re.findall(r'\d+', m.group(1))] if m else []
+        # the horizontal labels: boundaries ("x-axis ... labeled as 55, 70, ...") or class middles
+        # ("the values 75.5, 90, ... under the bars"); either way unequal steps mean unequal classes
+        m = (re.search(r'x-axis[^.]*?labeled as ([\d., and]+)', cell)
+             or re.search(r'values ([\d., and]+?) (?:are )?under the bars', cell))
+        nums = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', m.group(1))] if m else []
         if len(nums) < 3 or len({b - a for a, b in zip(nums, nums[1:])}) < 2:
             out.append(('ERROR', 'he-widths', 'stem', 'the description\'s horizontal labels do not give unequal class '
                         'widths.', str(nums)))
