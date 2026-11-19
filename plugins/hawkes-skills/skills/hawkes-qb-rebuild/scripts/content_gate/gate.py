@@ -43,7 +43,7 @@ PS_DIR = SKILLS + '/hawkes-qb-rebuild/scripts/practice_student'
 VALIDATOR = SKILLS + '/hawkes-beg-authoring-rules/scripts/validate_format_b.py'
 SUB = '_content_gate'                     # report, specs and exceptions live here, next to the files
 REPORT = SUB + '/report.json'
-GATE_VERSION = '1.2 (2026-11-17, workflow steps)'
+GATE_VERSION = '1.3 (2026-11-19, student-data design review)'
 sys.path.insert(0, PS_DIR)
 sys.path.insert(0, HERE)
 NOT_A_PERSON = {'', 'claude', 'assistant', 'ai', 'agent', 'gate'}
@@ -268,7 +268,10 @@ def run(folder, specs_dir, exc_path, base_override=None):
         return json.dumps(a, sort_keys=True) != json.dumps(b, sort_keys=True)
     needed = [r['question'] for r in results if differs(r['file'])]
     qc_path = question_changes_path(folder)
-    for k, (s, d) in (('tool_check', stp.tool_check(sub, shas, names)), ('review', stp.review(sub, shas)),
+    sys.path.insert(0, os.path.dirname(HERE))
+    import student_data
+    for k, (s, d) in (('design_review', student_data.check(folder)),
+                      ('tool_check', stp.tool_check(sub, shas, names)), ('review', stp.review(sub, shas)),
                       ('question_changes', stp.question_changes(qc_path, needed)),
                       ('live_walk', stp.live_walk(sub, shas, names))):
         st[k] = {'status': s, 'detail': d}
@@ -284,7 +287,7 @@ def run(folder, specs_dir, exc_path, base_override=None):
     return 0 if overall == 'PASS' else 1
 
 
-EVIDENCE = ('signoffs.json', 'tool_check.json', 'review.json', 'live_walk.json', 'exceptions.json', 'config.json')
+EVIDENCE = ('design_review.json', 'signoffs.json', 'tool_check.json', 'review.json', 'live_walk.json', 'exceptions.json', 'config.json')
 
 
 def question_changes_path(folder):

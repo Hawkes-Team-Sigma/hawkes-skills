@@ -41,6 +41,11 @@ where the value was $325, and true distractors. The validator checks format, nev
    true/false), the house validator, and generic checks (unfilled references, a wrong answer
    equal to a right one, two wrong answers with the same value and different feedback). It
    writes `<folder>/_content_gate/report.json` and `report.md`, tied to each file's SHA-256.
+2a. **Student data first (2026-11-19, BINDING).** The gate's first step fails while any
+   question the student data marks tricky has no design review decided by a person
+   (`<folder>/_content_gate/design_review.json`, written by `scripts/student_data.py record`;
+   see "Student data: the design review"). It reads QB-source `tools/lod_analysis.json`
+   (config.json `qb_source`, `HAWKES_QB_SOURCE`, or the QB-source folder above the files).
 3. **Exceptions only with an approver.** A finding that is right to keep goes in
    `<folder>/_content_gate/exceptions.json` as `{question, source, match, reason,
    approved_by, date}`; without `approved_by` it still fails. Propose each one to the author.
@@ -145,6 +150,10 @@ where the value was $325, and true distractors. The validator checks format, nev
      level up only when one answer bundles several skills.
    `python tools/new_lod.py <problem case ID or QB name>` prints the level and its
    basis for any case. State the level and its basis in the proposal.
+   **The student data is also a design check** (Hala 2026-11-19, BINDING; see
+   "Student data: the design review"). A question students answer fast but miss
+   often is TRICKY in the analysis, whether or not its level is "Held". Its design
+   is reviewed BEFORE its proposal; the gate blocks it otherwise.
    **Then check that the audit's objective is accurate for this question**
    (author, 2026-10-24): read what every part actually asks students to do and
    compare it with the objective's wording, verb and scope. If it does not match
@@ -176,6 +185,13 @@ Every helper works a lesson in this order; one lesson per person at a time.
 
 **Before the first question**
 
+0. **Read the lesson's student data** (Hala 2026-11-19, BINDING):
+   `python scripts/student_data.py plan <QB-source> "<title> <lesson>"` (for example
+   `"BEG3 2.3"`). Paste its table into the lesson plan: every question's students,
+   share missed, seconds, pattern, level and its objective's average. Every row
+   marked **DESIGN REVIEW REQUIRED** (tricky) gets the design review below before
+   its proposal. Do not rely on the audit's "Held" note: in BEG3 2.3 only 1 of the
+   4 tricky questions was held.
 1. **Get the lesson's scrape** (the team folder holds the scrapes each helper is
    assigned) and its drafts in QB-source, if any. A draft marked "Draft" is NOT
    checked work: it gets the full
@@ -221,6 +237,7 @@ upload file (`hawkes-qb-bulk-upload`).
 
    | Check | Result |
    |---|---|
+   | 0. Student data: students, % missed, seconds, pattern (`student_data.py plan`); a TRICKY question's design review (likely cause, the evidence, the fix proposed) | the numbers; "not tricky", or the review's finding and the fix offered for Hala's decision |
    | 1. Scenario and numbers realistic and modern; a version this rebuild ADDS or REPLACES has its numbers backed by a looked-up source (the build script's `BASIS` list); versions kept from the deployed question are not reopened for a source | every version named that changes, or "all N fine"; the sources for any new version |
    | 2. Every correct answer actually correct | checked in every version |
    | 3. Each wrong answer is a real misconception, with accurate feedback | |
@@ -298,6 +315,41 @@ upload file (`hawkes-qb-bulk-upload`).
    - **Ask for the sign-off** (below): the TI-84 or hand check for computed parts
      (moment 2), concept for word-choice parts.
 4. **Report** in two or three lines: what changed, validator result, what is next.
+
+## Student data: the design review (Hala 2026-11-19, BINDING)
+
+Why: DIS 3e 3.5.5 (BEG3 2.3 case 13) was marked "Held: Tricky, check for a design
+flaw first" (126,790 students, 63% missed in 36 seconds). It was rebuilt with new data
+and wording but the same design, because nothing in the planning made the check happen.
+
+**Tricky** = type 2 in QB-source `tools/lod_analysis.json`: answered fast, missed often.
+That pattern means students are tripped by the question, not by the skill. For every
+tricky question, before its proposal:
+
+1. **Look for the cause, in the question students actually see** (the scrape, the
+   pictures, Learn). Check each of these and write down what you found:
+   - a wrong choice a student can fairly defend, or a key that disagrees with the book;
+   - a choice or step that tests a different skill from the objective (DIS 3e 3.5.5: a
+     misplotted graph tests reading 11 table values, not the scale), or one the lesson
+     never teaches (DIS 4e 3.4.8: "tick marks every 10 instead of 5");
+   - two choices that look the same, or a figure whose values cannot be read exactly
+     (measure it: the size of the difference as a share of the graph's height, the axis
+     marks against the values);
+   - a stem that asks for something other than what is graded, or hides a condition;
+   - what fast students would pick (the most attractive wrong choice) and why.
+2. **Measure, do not guess.** Give the evidence: counts, sizes, the book page, what
+   Learn shows. The results give only the share missed, not which choice students
+   picked; say so when the cause is a reading of the evidence, not proof.
+3. **Propose the fix** in the proposal (check row 0), with the alternatives. Hala
+   decides. A rebuild that keeps the design must say why the design is not the cause.
+4. **Record it** after her decision:
+   `python scripts/student_data.py record <writer folder> "<QB name>" --finding "..."
+   --evidence "..." --decision "<her words>" --by Hala`.
+   The gate's first step ("Student data") fails until every tricky question in the
+   folder has a review with a finding, evidence and a person's decision.
+
+A rebuild that fixes the design takes the `Objective LOD` (as for a held case); its own
+results are rechecked after 100 students.
 
 ## The sign-off (author, 2026-11-01)
 

@@ -5,6 +5,9 @@ NOT RUN counts as FAIL. Evidence lives in <folder>/_content_gate/ and is tied to
 (SHA-256 per file), so any change to a question makes that step's evidence stale (FAIL).
 
   stage "upload" (make_bulk.js refuses until all PASS):
+    design_review     every question the student data marks tricky (fast but often missed) has a design
+                      review decided by a person, recorded before its proposal (design_review.json,
+                      ../student_data.py; Hala 2026-11-19)
     checks            calculators, validator, generic per-version checks   (gate.py run)
     signoff           a person's sign-off on every part whose grading changed  (signoffs.json)
     tool_check        the Solutions' technology values run in the real tools    (tool_check.json)
@@ -29,9 +32,10 @@ Evidence formats (each written by the step's own script or by Claude from that s
 """
 import json, os
 
-UPLOAD = ['checks', 'signoff', 'tool_check', 'review', 'question_changes']
+UPLOAD = ['design_review', 'checks', 'signoff', 'tool_check', 'review', 'question_changes']
 LIVE = UPLOAD + ['live_walk']
-LABEL = {'checks': 'Calculators, validator, per-version checks',
+LABEL = {'design_review': 'Student data: design review of every tricky question (planning)',
+         'checks': 'Calculators, validator, per-version checks',
          'signoff': 'Sign-off by a person (method + TI-84 or hand; concept)',
          'tool_check': 'Tool check of the technology values',
          'review': 'Fresh independent review of these files',
