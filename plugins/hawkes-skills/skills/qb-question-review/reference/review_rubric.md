@@ -1780,6 +1780,23 @@ random variable? Why or why not?"). Mirrors hawkes-beg-authoring-rules §
   needs its own EE, and each value must clear the FR Tolerance against the
   correct answer and the other distractors in every iteration.
 
+## Read EVERY version, not just version 1 (close review of passed questions, 2026-11-18)
+
+A close review of 68 already-passed BEG4 Chapter 5-6 questions found issues in about a third of
+them, all in versions other than 1 or in text the iteration-1 checklist does not reach. For
+each item below, render every version (hawkes-beg-authoring-rules, "Build it right the first
+time", has the rules):
+
+- [ ] Every version's text fits that version's scenario (a fixed sentence naming a medium,
+      group, purpose or unit: "unsafe water" under air-quality samples, "comedy" topic with an
+      "action" success, "fuel savings for each traveler", "hypothermia" for normal readings).
+- [ ] Grammar follows the number: 1 hour / 1 success / 1 unit.
+- [ ] Each choice's feedback answers that choice in every version.
+- [ ] "=" vs "≈" is right per version (exact at the shown places or not).
+- [ ] Figure descriptions say exactly what is shaded and name only labels on the axis.
+- [ ] Every tool card value is the tool's screen value, and that screen value rounds to the key.
+- [ ] Real-data numbers and the source line match the source (period, kind of average, count).
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but

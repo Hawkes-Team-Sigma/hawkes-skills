@@ -1,5 +1,65 @@
 [
  {
+  "id": "mathml-cell-raw-lt",
+  "statement": "A cell inserted into MathML never holds a raw '<'; store '&lt;' (6.5.CQ1a/b, 2026-11-18)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "mtext-cell-no-latex",
+  "statement": "A cell shown through <mtext> holds no LaTeX command; a sign goes in <mo> as &gt; / &lt; / = (5.2.CQ1_elite printed '\\gt' in 30 versions, 2026-11-18)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "one-before-plural",
+  "statement": "A per-version number that is 1 in some version is not followed by a fixed plural unit (1 hour, 1 success; Elite 5.3.TB7-10, review 6.3.CQ6, 2026-11-18)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "card-field-is",
+  "statement": "In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "figure-shading-described",
+  "statement": "A figure's description says exactly what is shaded (left tail, right tail, or between the mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "formula-not-html-twin",
   "statement": "A maths formula (a variable and an operator) is an Expression Builder expression in prose, answer choices and table headers; its aria-hidden/sr-only HTML twin is an error (TH8 10.6, 2026-11-09)",
   "enforced": "ERROR",
@@ -1402,7 +1462,8 @@
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
-   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md"
+   "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
+   "hawkes-qb-method-blocks/SKILL.md"
   ]
  },
  {

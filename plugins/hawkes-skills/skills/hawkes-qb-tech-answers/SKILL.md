@@ -83,7 +83,24 @@ For EVERY question whose answer is produced by one of the 55 functions:
      this probe is the evidence. Minitab prints 1.00000 for z of 4.5 and above.
    - **Other TI functions** (invNorm, tcdf, binomcdf, poissoncdf, ...) need their own TI-84
      reading before a card may quote them; until then read the value off SmartView. invNorm
-     differs in the 10th digit (BEG3 9.1); Poisson CDF in the last digit (BEG4 5.3).
+     differs in the 10th digit (BEG3 9.1); Poisson CDF in the last digit (BEG4 5.3: 20 of 50
+     screens, and 14-digit decimal arithmetic does NOT reproduce them, so there is no model).
+   - **Written as the screen shows it:** no trailing zeros (0.324135, never 0.3241350; the
+     TI-84 drops them), no rounding to fewer digits than the screen.
+8. **Every tool's SCREEN value must round to the key (tool check, 2026-11-18).** A card shows
+   what the student sees on that tool's screen (rule 6), and the student then rounds THAT
+   number to the answer's places. When a tool shows few digits the two roundings can split:
+   Rguroo shows 5 significant digits, so the exact 0.4932455 appears as **0.49325**, which a
+   student rounds to 0.4933 while the key is 0.4932 (BEG4 5.3.TB13-14 v5; 6.2.CQ2 v4: 0.84895).
+   - When choosing versions, round each tool's DISPLAYED value (TI-84 10 significant, Excel at
+     the card's places, Rguroo and SPSS 5 significant, Minitab/Hawkes 6 places, JMP 4 places)
+     to the answer's places; every one must give the key. If one does not, pick other numbers
+     for that version (or drop it). Never let a card say "Rounding gives <key>" under a screen
+     value that rounds to something else.
+   - Multiple choice is the exception only when the key is still the one nearest choice; say so
+     in the review, do not leave it unchecked.
+   - The tool check (`hawkes-qb-rebuild/scripts/tool_check/dist_cards.py compare`) reports
+     `KEY WRONG` for this case.
 
 Reference question for the value-filled 9-tool layout: **BEG 4e 6.2.28**
 (`BEG_4e_6.2.28_RD_table_tech_tabs.json`) -- it stores the technology answer with

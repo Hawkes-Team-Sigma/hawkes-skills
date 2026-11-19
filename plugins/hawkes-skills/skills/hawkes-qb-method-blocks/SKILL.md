@@ -377,6 +377,27 @@ with some of them.
 - **No block** is right where there is nothing to compare: a point estimate from
   two given means, or from raw data (BEG3 9.1.PCN1, PCN2, 9.1.1-2, 3-4, 6).
 
+## Card wording: one expression per command, each field "is" its value (Elite, 2026-11-18)
+
+Elite's 5.3 technology notes, applied to every tool card in every chapter (they were missed on
+the Hawkes and Desmos cards until a fresh review, and the same Hawkes wording was still in 5.2
+and 5.4 when the validator check was added):
+
+- **Each field is linked to its value with "is":** "Value (x) is 4", "Mean (λ) is 1.80",
+  "Number of trials (n) is 20", "both bounds are 4", "the bound is 3". Never "set Value (x) to
+  4", "Enter Number of trials (n) 20", "enter 4 as the bound". Choosing from a menu reads
+  "Choose exactly from Region". Validator: `check_card_field_is` (WARN).
+- **One expression per command:** an Excel, SPSS or Desmos command the student types is ONE
+  expression (=POISSON.DIST(4,7,FALSE), PDF.POISSON(4,7), poissondist(7).pdf(4)), never split
+  into pieces with HTML between them.
+- **Desmos names its parameter:** poissondist(λ = 7), so the value is read with its symbol.
+- **JMP options in math:** "Value 1 is … and Value 2 is …" with the values as expressions.
+- **TI-84 prompt line:** "If prompted: input two values—the mean is … and the number of
+  successes is …" (no double colon, the values named).
+- **The card's number is the tool's screen** (hawkes-qb-tech-answers rules 6-8): full
+  precision as shown, TI-84 its own value without trailing zeros, and every screen value must
+  round to the key.
+
 ## Value-filled 9-tool tabs (the BEG 4e 6.2.28 house pattern)
 
 When the question wants **per-tool, value-filled instructions** (not the generic

@@ -118,6 +118,27 @@ AUTHOR_DOCS = [
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
 
+    # --- Added 2026-11-18 (BEG4 Ch5-6 Elite notes and the close review of passed questions).
+    ("mathml-cell-raw-lt",
+     "A cell inserted into MathML never holds a raw '<'; store '&lt;' (6.5.CQ1a/b, 2026-11-18)",
+     ["holds a raw '<'", "check_mathml_cell_raw_lt"]),
+    ("mtext-cell-no-latex",
+     "A cell shown through <mtext> holds no LaTeX command; a sign goes in <mo> as &gt; / &lt; / = "
+     "(5.2.CQ1_elite printed '\\gt' in 30 versions, 2026-11-18)",
+     ["holds a LaTeX command", "check_mtext_cell_latex"]),
+    ("one-before-plural",
+     "A per-version number that is 1 in some version is not followed by a fixed plural unit "
+     "(1 hour, 1 success; Elite 5.3.TB7-10, review 6.3.CQ6, 2026-11-18)",
+     ["followed by the plural", "check_one_before_plural"]),
+    ("card-field-is",
+     "In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology "
+     "notes, 2026-11-18)",
+     ["sets a field 'to' its value", "check_card_field_is"]),
+    ("figure-shading-described",
+     "A figure's description says exactly what is shaded (left tail, right tail, or between the "
+     "mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)",
+     ["tail is shaded", "check_figure_shading_description"]),
+
     # --- Added 2026-11-09 (TH8 10.6): a formula column header and a solution sentence were
     # typed as an HTML twin; the residual-maths WARN listed it and was waved through.
     ("formula-not-html-twin",

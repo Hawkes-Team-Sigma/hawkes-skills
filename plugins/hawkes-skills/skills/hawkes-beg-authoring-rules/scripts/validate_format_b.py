@@ -7079,6 +7079,153 @@ def check_display_expression_in_div(q, warnings):
                     f"(Elite, 4.5.TB35, 2026-10-29)")
 
 
+# --- BEG4 chapters 5-6 Elite notes and close review, 2026-11-18 ---------------------------------
+def _mathml_cell_refs(q, tag):
+    """(expression index, set name, column) for every @Variable placed directly inside <tag> in an
+    expression's MathML."""
+    rx = re.compile(r'<' + tag + r'\b[^>]*>\s*@Variable\.(\w+)\[([A-Z]+)\]\s*</' + tag + '>')
+    for e in q.get("expressions") or []:
+        if isinstance(e, dict):
+            for m in rx.finditer(e.get("mathml") or ""):
+                yield e.get("index"), m.group(1), m.group(2)
+
+
+def _named_set_rows(q, name):
+    for v in q.get("variables") or []:
+        if isinstance(v, dict) and (v.get("name") == name or len(q.get("variables") or []) == 1):
+            return v.get("set") or []
+    return []
+
+
+def check_mathml_cell_raw_lt(q, errors):
+    """A cell inserted inside MathML is pasted in as-is, so a raw '<' breaks the MathML (6.5.CQ1a/b,
+    close review 2026-11-18). Store the sign as '&lt;' (5.2.CQ6 column W, Elite-passed)."""
+    seen = set()
+    for idx, name, col in _mathml_cell_refs(q, r'(?:mo|mn|mi|mtext)'):
+        rows = _named_set_rows(q, name)
+        bad = [i + 1 for i, r in enumerate(rows)
+               if _col_index(col) < len(r) and re.search(r'<(?![a-zA-Z/!])', str(r[_col_index(col)]))]
+        if bad and (name, col) not in seen:
+            seen.add((name, col))
+            errors.append(f"expressions[{idx}]: column {col} holds a raw '<' (versions {bad[:6]}) and is "
+                          f"inserted into MathML, which breaks the line -- store it as '&lt;' "
+                          f"(close review 2026-11-18, 6.5.CQ1a/b; pattern of 5.2.CQ6)")
+
+
+def check_mtext_cell_latex(q, errors):
+    """A cell shown through <mtext> prints as plain text, so a LaTeX command in it (\\gt, \\lt, \\le)
+    shows as '7.00 \\gt 3' in Learn (5.2.CQ1_elite, 30 of 46 versions, close review 2026-11-18). Put
+    the sign in <mo> and the cell as '&gt;' / '&lt;' / '='."""
+    seen = set()
+    for idx, name, col in _mathml_cell_refs(q, 'mtext'):
+        rows = _named_set_rows(q, name)
+        bad = [i + 1 for i, r in enumerate(rows)
+               if _col_index(col) < len(r) and re.search(r'\\[A-Za-z]+', str(r[_col_index(col)]))]
+        if bad and (name, col) not in seen:
+            seen.add((name, col))
+            errors.append(f"expressions[{idx}]: column {col} is shown in <mtext> but holds a LaTeX command "
+                          f"(versions {bad[:6]}), so Learn prints it as text -- put a sign in <mo> as "
+                          f"'&gt;' / '&lt;' / '=' (close review 2026-11-18, 5.2.CQ1_elite)")
+
+
+_PLURAL_UNITS = ("hours|minutes|seconds|days|weeks|months|years|successes|failures|people|persons|"
+                 "students|customers|points|units|items|calls|cars|children|trials|games|goals|errors|"
+                 "defects|dollars|miles|inches|feet|meters|pounds|ounces|visits|patients")
+
+
+def check_one_before_plural(q, warnings):
+    """A per-version number that is 1 in some version must not sit before a fixed plural unit:
+    '1 hours' (6.3.CQ6 v1-6), '1 successes' (Elite, 5.3.TB7-10, 2026-11-18). Put the unit in a
+    per-version cell (hour/hours, success/successes)."""
+    exprs = {e.get("index"): (e.get("value") or "") for e in (q.get("expressions") or []) if isinstance(e, dict)}
+    single = {}
+    for k, v in exprs.items():
+        m = re.fullmatch(r'\s*\\variable\[(\w+)\]\[([A-Z]+)\]\s*', v)
+        if m:
+            single[k] = (m.group(1), m.group(2))
+    rx = re.compile(r'(@Expression\[(\d+)\]|@Variable\.(\w+)\[([A-Z]+)\])(?:\s|&nbsp;)+(' + _PLURAL_UNITS + r')\b')
+    done = set()
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str) or label.startswith("variables"):
+            continue
+        for m in rx.finditer(text):
+            ref = single.get(int(m.group(2))) if m.group(2) else (m.group(3), m.group(4))
+            if not ref or (ref, m.group(5)) in done:
+                continue
+            rows = _named_set_rows(q, ref[0])
+            ones = [i + 1 for i, r in enumerate(rows)
+                    if _col_index(ref[1]) < len(r) and re.fullmatch(r'\s*1(?:\.0+)?\s*', str(r[_col_index(ref[1])]))]
+            if ones:
+                done.add((ref, m.group(5)))
+                warnings.append(f"{label}: column {ref[1]} is 1 in versions {ones[:6]} but is followed by the plural "
+                                f"'{m.group(5)}' -- put the unit in a per-version cell (1 hour, 1 success) "
+                                f"(close review 2026-11-18, 6.3.CQ6; Elite, 5.3.TB7-10)")
+
+
+_CARD_FIELD_TO = re.compile(r'</b>\s*(?:\([^)]{0,30}\))?\s*to\s+@Expression\[\d+\]')
+
+
+def check_card_field_is(q, warnings):
+    """In a Technology Instructions card each field is linked to its value with 'is': 'Value (x) is 4',
+    'Mean (lambda) is 1.80', never 'set Value (x) to 4' (Elite, 5.3 technology notes, 2026-11-18;
+    missed on the Hawkes and Desmos cards until the fresh review)."""
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str) or 'pan-' not in text:
+            continue
+        for seg in re.split(r'class="(?:qbx-)?p-\w+-(?=\w+ (?:qbx-)?pan-)', text)[1:]:
+            tool = seg.split(' ', 1)[0]
+            m = _CARD_FIELD_TO.search(seg)
+            if m:
+                warnings.append(f"{label}: the {tool} card sets a field 'to' its value ({_plain(seg[max(0, m.start() - 40):m.end()])[:80]!r}) "
+                                f"-- link each field to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)")
+
+
+def _svg_paths(svg):
+    out = []
+    for m in re.finditer(r'<path\b([^>]*)>', svg):
+        attrs = m.group(1)
+        d = re.search(r'\sd="([^"]+)"', attrs)
+        fill = re.search(r'fill="([^"]+)"', attrs)
+        if not d:
+            continue
+        xs = [float(x) for x in re.findall(r'[ML]\s*(-?\d+(?:\.\d+)?)', d.group(1))]
+        if xs:
+            out.append(((fill.group(1) if fill else ''), min(xs), max(xs), len(xs)))
+    return out
+
+
+def check_figure_shading_description(q, warnings):
+    """A figure's description must say what is shaded. Three Chapter 6 questions said 'the area to the
+    left of it is shaded' where only the strip from the mean to the marker was shaded, and 6.2.RD1 said
+    'region beyond 20 minutes' for a left tail (close review 2026-11-18). Compares the description's side
+    with the shaded path against the curve."""
+    for vi, v in enumerate(q.get("variables") or []):
+        for ri, row in enumerate((v or {}).get("set") or []):
+            for ci, cell in enumerate(row or []):
+                if not isinstance(cell, str) or '<svg' not in cell:
+                    continue
+                txt = _plain(cell)
+                left = re.search(r'area to the left of (?:it|the boundary|the marker)|region below\b', txt)
+                right = re.search(r'area to the right of (?:it|the boundary|the marker)|region (?:beyond|above)\b', txt)
+                if not (left or right) or (left and right):
+                    continue
+                paths = _svg_paths(cell)
+                curves = [p for p in paths if p[0] in ('none', '') and p[3] > 20]
+                shaded = [p for p in paths if p[0] not in ('none', '') and p[3] > 3]
+                if not curves or len(shaded) != 1:
+                    continue
+                c0, c1 = min(p[1] for p in curves), max(p[2] for p in curves)
+                s0, s1 = shaded[0][1], shaded[0][2]
+                tol = 0.04 * (c1 - c0)
+                wrong = (left and s0 > c0 + tol) or (right and s1 < c1 - tol)
+                if wrong:
+                    side = 'left' if left else 'right'
+                    warnings.append(f"variables[{vi}].set[{ri}][{ci}] (version {ri + 1}): the description says the "
+                                    f"{side} tail is shaded, but the shaded region runs from x = {s0:.0f} to "
+                                    f"{s1:.0f} on a curve from {c0:.0f} to {c1:.0f} -- describe what is shaded "
+                                    f"(e.g. 'the area between the mean and that marker') (close review 2026-11-18)")
+
+
 def run_checks(data):
     """Every check this validator has, for one question: (errors, warnings, notes).
 
@@ -7208,6 +7355,13 @@ def run_checks(data):
     check_fr_closer_names_quantity(data, warnings)
     check_gee_one_structure(data, warnings)
     check_answer_decimals_stored(data, NOTES)
+
+    # --- BEG4 ch5-6 Elite notes and close review, 2026-11-18 ---
+    check_mathml_cell_raw_lt(data, errors)
+    check_mtext_cell_latex(data, errors)
+    check_one_before_plural(data, warnings)
+    check_card_field_is(data, warnings)
+    check_figure_shading_description(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

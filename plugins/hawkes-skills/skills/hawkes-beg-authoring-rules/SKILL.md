@@ -88,6 +88,51 @@ revised in that review and overrule older text here:
   sample standard deviation is at most twice the smallest, in every iteration.
   Our rule; the book only assumes equal variances.
 
+## Build it right the first time: BEG4 Ch5-6 Elite notes and close review (2026-11-18, BINDING)
+
+Goal: fewer Elite notes. Every rule below is something Elite flagged, or a fresh close review of
+already-passed questions found, in BEG4 Chapters 5 and 6. Apply them while building; the
+validator enforces the ones a script can see. Card wording is in hawkes-qb-method-blocks ("Card
+wording"); tool values in hawkes-qb-tech-answers (rules 6-8).
+
+1. **Feedback shows the formula, not the substitution** (Elite, 5.3.TB13-16): a general error
+   explanation gives the formula (and what each symbol is), never the line with this version's
+   numbers put in. The Solution carries the worked line.
+2. **Figures** (Elite, 6.2.CQ2/CQ3/CQ6): draw them 1.25 times the old size; write the
+   description in Elite's model form ("Normal curve with a mean of … and a marker at z = …;
+   the area … is shaded. The horizontal axis is labeled … and marked at …").
+   - **Say exactly what is shaded**: "to the left of it" only when the whole left tail is
+     shaded; a strip from the mean to the marker is "the area between the mean and that
+     marker"; a left tail is "below", never "beyond". Validator:
+     `check_figure_shading_description` (WARN). (6.2.CQ4/CQ5/CQ7, 6.2.RD1 v6-8.)
+   - **Name only labels that are on the axis**: when the mean label sits at the top of the
+     dashed line, say so ("a mean of 100 labeled at the top of a dashed line") (6.4.RD4 v5/v8).
+3. **Multi-step order** (Elite, 6.2.CQ9/CQ10): calculate the z-score before showing the figure;
+   a later part that uses an earlier answer states that value in full before comparing.
+4. **Grammar follows the number in every version**: "1 success" / "3 successes", "1 hour" /
+   "1.25 hours", "1 unit". A per-version number before a fixed plural unit needs the unit in its
+   own cell. Validator: `check_one_before_plural` (WARN). (Elite 5.3.TB7-10; review 6.3.CQ6,
+   6.3.CQ5, 5.2.CQ3.)
+5. **Sign cells**: "=" when the value is exact at the places shown, "≈" when it is rounded,
+   checked per version (6.5.CQ2 v13, 6.5.CQ7 v6/v11/v13). A sign shown in MathML sits in
+   `<mo>` with the cell holding '&gt;', '&lt;' or '=' (5.2.CQ6 pattern): a raw '<' breaks the
+   MathML (validator ERROR `check_mathml_cell_raw_lt`), and a LaTeX command (\gt, \lt) in a cell
+   shown in `<mtext>` prints as text (validator ERROR `check_mtext_cell_latex`). (5.2.CQ1_elite,
+   6.5.CQ1a/b.)
+6. **Real data: the source line says where each number comes from.** Check every count and
+   statistic against the source before building, and name the period and the kind of average
+   (6.3.RD1: "≈ 10%" is the 1928-2024 compound average, not the 1975-2024 mean of 13.6%;
+   5.3.RD2: 309 hurricanes 1851-2025, not 291; 6.4.RD5/RD6: the 130-adult data set is Shoemaker
+   1996, based on Mackowiak et al. 1992). Rule A8 still applies.
+7. **Every version's text fits that version's scenario**: a fixed sentence that names a medium,
+   a group or a purpose must hold in all versions, or become a cell (6.2.CQ8 v4 air-quality
+   samples under "unsafe water"; 5.2.CQ2 v6 topic "comedy" with success "chose action"; 5.1.CQ2
+   "fuel savings for each traveler"; 6.4.RD5 "hypothermia screening" for normal readings).
+   The fresh review reads every version for this.
+8. **Choice feedback answers its own choice in every version**: when a choice cell changes
+   meaning in some versions (6.3.CQ1_elite z = 0: "cannot be compared because the standard
+   deviation must be zero"), its feedback must change with it (a cell).
+
 ## Level of difficulty (LOD): set from student data, never by judgment (Hala, 2026-11-16)
 
 The `"difficulty"` of every stat question (`Low`, `Medium`, `High`; audits store

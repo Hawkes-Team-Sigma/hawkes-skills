@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 174 |
+| tracked rules | 179 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 89 |
+| enforced as a WARNING only (never blocks) | 92 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
-| not on the reviewer checklist | 97 |
-| validator checks total | 101 ERROR / 193 WARN |
+| not on the reviewer checklist | 102 |
+| validator checks total | 103 ERROR / 196 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -99,6 +99,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **one-before-plural** — A per-version number that is 1 in some version is not followed by a fixed plural unit (1 hour, 1 success; Elite 5.3.TB7-10, review 6.3.CQ6, 2026-11-18)  (1 warn checks)
+- **card-field-is** — In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)  (1 warn checks)
+- **figure-shading-described** — A figure's description says exactly what is shaded (left tail, right tail, or between the mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)  (1 warn checks)
 - **r-header-spoken** — An R card header carries the function name read in parts (d binom, p pois); Chapter 5 shipped 16 bare headers two months after the 6.3.CQ4 rule (Elite, 5.2.CQ10, 2026-11-06)  (1 warn checks)
 - **one-minus-one-expression** — '1 - function(...)' in a technology card is ONE expression, the function name in an aria-label mrow; never an expression of '1-' then the name as HTML (Elite, 5.2.CQ7/CQ8, 2026-11-06)  (1 warn checks)
 - **fr-closer-names-quantity** — A free-response Solution closes by naming the quantity asked, never 'Therefore, the correct answer is' (ruling 2026-09-28; Elite again on 5.2.CQ6/CQ7/CQ8, 2026-11-06)  (1 warn checks)
@@ -227,6 +230,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `binomial-x-stated` | WARN | 0/1 | — | 0 |
 | `calculation-before-result` | WARN | 0/1 | — | 0 |
 | `calculator-name-minorm` | WARN | 0/2 | — | 0 |
+| `card-field-is` | WARN | 0/1 | — | 1 |
 | `closing-line-both-answers` | WARN | 0/1 | — | 0 |
 | `combination-worked` | WARN | 0/1 | — | 0 |
 | `comparison-own-line` | WARN | 0/1 | — | 0 |
@@ -240,12 +244,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `dfrac-display-size` | WARN | 0/1 | — | 0 |
 | `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
 | `distribution-calc-table` | WARN | 0/1 | — | 0 |
-| `dotted-function-name-twin` | WARN | 0/1 | — | 2 |
+| `dotted-function-name-twin` | WARN | 0/1 | — | 3 |
 | `dotted-names` | WARN | 0/4 | 12c, 19h | 7 |
 | `ee-formula-centered` | WARN | 0/2 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `expression-not-var-letters` | WARN | 0/1 | — | 0 |
 | `figure-desc-from-data` | WARN | 0/2 | — | 1 |
+| `figure-shading-described` | WARN | 0/1 | — | 1 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
 | `fr-closer-names-quantity` | WARN | 0/1 | — | 1 |
 | `fr-wrong-answers` | WARN | 0/1 | — | 0 |
@@ -263,6 +268,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ncr-spoken-one-way` | WARN | 0/1 | — | 0 |
 | `no-doubled-spacing` | WARN | 0/3 | — | 0 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
+| `one-before-plural` | WARN | 0/1 | — | 1 |
 | `one-calculation-one-expression` | WARN | 0/3 | 19s | 1 |
 | `one-minus-one-expression` | WARN | 0/1 | — | 2 |
 | `ordinal-spoken` | WARN | 0/1 | 19i | 1 |
@@ -342,6 +348,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
+| `mathml-cell-raw-lt` | ERROR | 1/0 | — | 1 |
+| `mtext-cell-no-latex` | ERROR | 1/0 | — | 1 |
 | `negative-braces` | ERROR | 1/7 | 12e, 19q | 4 |
 | `portal-mtext-edge-space` | ERROR | 1/0 | — | 0 |
 | `portal-unit-space` | ERROR | 1/0 | — | 0 |
