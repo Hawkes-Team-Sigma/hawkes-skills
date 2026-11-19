@@ -5,8 +5,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | | count |
 |---|---|
 | tracked rules | 179 |
-| **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 92 |
+| **not enforced at all** (manual review only) | **28** |
+| enforced as a WARNING only (never blocks) | 91 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
 | not on the reviewer checklist | 102 |
@@ -15,6 +15,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **card-field-is** — In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)  
+  documented in: hawkes-qb-method-blocks/SKILL.md  
+  reviewer: **not checked**
 - **decision-cutoff-in-stem** — A judgment step whose answer turns on a cutoff ('safe to ignore', 'a good chance', 'unlikely') states the cutoff in the stem and every opener; the Solution runs rule, earlier value, centred comparison, conclusion (Hala, 5.2.CQ8, 2026-11-06). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -100,7 +103,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 ## WARNING ONLY — ratcheted, but never blocks a save
 
 - **one-before-plural** — A per-version number that is 1 in some version is not followed by a fixed plural unit (1 hour, 1 success; Elite 5.3.TB7-10, review 6.3.CQ6, 2026-11-18)  (1 warn checks)
-- **card-field-is** — In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)  (1 warn checks)
 - **figure-shading-described** — A figure's description says exactly what is shaded (left tail, right tail, or between the mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)  (1 warn checks)
 - **r-header-spoken** — An R card header carries the function name read in parts (d binom, p pois); Chapter 5 shipped 16 bare headers two months after the 6.3.CQ4 rule (Elite, 5.2.CQ10, 2026-11-06)  (1 warn checks)
 - **one-minus-one-expression** — '1 - function(...)' in a technology card is ONE expression, the function name in an aria-label mrow; never an expression of '1-' then the name as HTML (Elite, 5.2.CQ7/CQ8, 2026-11-06)  (1 warn checks)
@@ -198,6 +200,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|---|---|---|
 | `attached-panel-no-spacer` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
+| `card-field-is` | NONE | 0/0 | — | 1 |
 | `choices-distinguishable` | NONE | 0/0 | — | 1 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `decision-cutoff-in-stem` | NONE | 0/0 | — | 1 |
@@ -230,7 +233,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `binomial-x-stated` | WARN | 0/1 | — | 0 |
 | `calculation-before-result` | WARN | 0/1 | — | 0 |
 | `calculator-name-minorm` | WARN | 0/2 | — | 0 |
-| `card-field-is` | WARN | 0/1 | — | 1 |
 | `closing-line-both-answers` | WARN | 0/1 | — | 0 |
 | `combination-worked` | WARN | 0/1 | — | 0 |
 | `comparison-own-line` | WARN | 0/1 | — | 0 |

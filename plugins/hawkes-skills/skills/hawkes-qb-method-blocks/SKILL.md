@@ -387,6 +387,19 @@ and 5.4 when the validator check was added):
   "Number of trials (n) is 20", "both bounds are 4", "the bound is 3". Never "set Value (x) to
   4", "Enter Number of trials (n) 20", "enter 4 as the bound". Choosing from a menu reads
   "Choose exactly from Region". Validator: `check_card_field_is` (WARN).
+- **Hawkes cards name each box as the page names it** (stat-tool/src/calcs/normal.js, checked
+  2026-11-18; Chapter 6 said "Enter Mean 32" and "Pick the region to the right, enter 46"):
+  - Normal: "Enter the values: **Mean (μ)** is 32 and **Standard deviation (σ)** is 8;"
+    "Choose **Right tail** from **Region**; **x value** is 46;" (two values: **Between two
+    values**, **Lower x value** is … and **Upper x value** is …), then "Click **Calculate** and
+    read the area: …". Region choices: Left tail, Right tail, Between two values, Outside two values.
+  - Normal (inverse): "Choose **Left tail** from **Region**;" then "Enter the values: **Mean (μ)**
+    is …, **Standard deviation (σ)** is …, and **Area in the left tail** is …;" (the area box is
+    named for the region: Area in the right tail, Total area in the two tails, Central area).
+  - Binomial, Poisson, Hypergeometric: "Enter the values: **Number of trials (n)** is …";
+    "Enter the mean: **Mean (λ)** is …"; "Choose **at least** from **Region**; **Value (x)** is …".
+  On the Hawkes card the validator also flags a field with no "is" ("Enter **Mean** 32") and a
+  value with no field ("enter 46", "the values are …", "the area 0.90").
 - **One expression per command:** an Excel, SPSS or Desmos command the student types is ONE
   expression (=POISSON.DIST(4,7,FALSE), PDF.POISSON(4,7), poissondist(7).pdf(4)), never split
   into pieces with HTML between them.

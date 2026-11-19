@@ -38,9 +38,9 @@
  {
   "id": "card-field-is",
   "statement": "In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)",
-  "enforced": "WARN",
+  "enforced": "NONE",
   "error_checks": 0,
-  "warn_checks": 1,
+  "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [

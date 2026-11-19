@@ -7164,22 +7164,50 @@ def check_one_before_plural(q, warnings):
                                 f"(close review 2026-11-18, 6.3.CQ6; Elite, 5.3.TB7-10)")
 
 
-_CARD_FIELD_TO = re.compile(r'</b>\s*(?:\([^)]{0,30}\))?\s*to\s+@Expression\[\d+\]')
+_CARD_FIELD_TO = re.compile(r'</b>\s*(?:\([^)]{0,30}\))?\s*(?:to|as)\s+@Expression\[\d+\]')
+_CARD_SET_TO_CHOICE = re.compile(r'\bSet <b>[^<]+</b> to <b>')
+# Hawkes card only (the other tools' cards keep their own prompt wording): a bold field followed straight by
+# its value ("Enter <b>Mean</b> 32"), or a value with no field at all ("Pick the region to the right, enter 46",
+# "the values are 332 and 700", "and the area 0.90").
+_HK_FIELD_NO_IS = re.compile(r'</b>\s*@Expression\[\d+\]|\benter @Expression\[\d+\]|\bthe values are @Expression\['
+                             r'|\bthe area @Expression\[|\bPick the region\b')
+_CARD_HEAD = re.compile(r'>\s*([A-Z][\w\- ]{0,20}?)\s*(?:&middot;|·)')
 
 
 def check_card_field_is(q, warnings):
-    """In a Technology Instructions card each field is linked to its value with 'is': 'Value (x) is 4',
+    """In a Technology Instructions card each field is named and linked to its value with 'is': 'Value (x) is 4',
     'Mean (lambda) is 1.80', never 'set Value (x) to 4' (Elite, 5.3 technology notes, 2026-11-18;
-    missed on the Hawkes and Desmos cards until the fresh review)."""
+    missed on the Hawkes and Desmos cards until the fresh review). Widened 2026-11-18 (Hala): the cards are
+    found by their header ("Hawkes &middot; Normal"), so panels whose class order is "pan-X p-X-hk" are read
+    too (5.2.CQ3, 5.2.CQ9 and 5.3.RD1-RD3 passed with the old form); "Enter the Mean as 1.8", "Set Region to
+    exactly" and, on the Hawkes card, a field with no "is" ("Enter Mean 32", "Pick the region ..., enter 46")
+    are flagged. The Hawkes field names are the page's own: Mean (mu), Standard deviation (sigma), x value,
+    Lower/Upper x value, Area in the left tail (stat-tool/src/calcs/normal.js)."""
     for label, text in _iter_text_fields(q):
-        if not isinstance(text, str) or 'pan-' not in text:
+        if not isinstance(text, str) or ('pan-' not in text and '&middot;' not in text):
             continue
-        for seg in re.split(r'class="(?:qbx-)?p-\w+-(?=\w+ (?:qbx-)?pan-)', text)[1:]:
-            tool = seg.split(' ', 1)[0]
-            m = _CARD_FIELD_TO.search(seg)
+        heads = list(_CARD_HEAD.finditer(text))
+        for i, h in enumerate(heads):
+            tool = h.group(1).strip()
+            end = text.find('</ol>', h.end())
+            nxt = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+            seg = text[h.end():(end if 0 <= end < nxt else nxt)]
+            hits = [_CARD_FIELD_TO.search(seg)]
+            if tool == 'Hawkes':
+                # Minitab and JMP keep "Set <b>Form of input</b> to <b>A single value</b>" (a dropdown, FF house
+                # style); on the Hawkes card the region is chosen: "Choose <b>R</b> from <b>Region</b>"
+                hits.append(_CARD_SET_TO_CHOICE.search(seg))
+                for x in _HK_FIELD_NO_IS.finditer(seg):
+                    li = seg.rfind('<li>', 0, x.start())
+                    if 'read' not in seg[li if li >= 0 else 0:x.start()].lower():   # "read <b>Mean</b> 28" is output
+                        hits.append(x)
+                        break
+            m = next((x for x in hits if x), None)
             if m:
-                warnings.append(f"{label}: the {tool} card sets a field 'to' its value ({_plain(seg[max(0, m.start() - 40):m.end()])[:80]!r}) "
-                                f"-- link each field to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)")
+                warnings.append(f"{label}: the {tool} card does not link a field to its value with 'is' "
+                                f"({_plain(seg[max(0, m.start() - 40):m.end() + 20])[:90]!r}) -- name the field as the "
+                                f"tool names it and write '<b>Field</b> is value', 'Choose <b>R</b> from <b>Region</b>' "
+                                f"(Elite, 5.3 technology notes, 2026-11-18)")
 
 
 def _svg_paths(svg):
