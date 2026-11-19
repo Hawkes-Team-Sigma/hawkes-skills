@@ -4424,13 +4424,15 @@ def check_house_conventions(data, errors, warnings):
             # table with it. Either form names the table; one is required.
             _lb = re.search(r'aria-labelledby="([^"]+)"', tag)
             _named_by_title = bool(_lb and re.search(r'id="' + re.escape(_lb.group(1)) + r'"', text))
-            if "<caption>" not in tbl and not _named_by_title:
+            # '<caption\b', not "<caption>": a caption may carry a style (centred, 2026-11-19)
+            _has_cap = re.search(r'<caption\b', tbl) is not None
+            if not _has_cap and not _named_by_title:
                 errors.append(f"{label}: data-table missing <caption> (or, on a "
                               f"Copy Data table, a title above it linked with "
                               f"aria-labelledby)")
             # NOTE, not WARN, while the bank is converted: a WARN would raise the
             # ratchet count of every unconverted file. Promote once BEG4 is done.
-            if "<caption>" in tbl and "data-clipboard-source" in tag:
+            if _has_cap and "data-clipboard-source" in tag:
                 NOTES.append(f"{label}: Copy Data table carries its title in a "
                                 f"<caption>, which Copy Data pastes as the first "
                                 f"line — put the title in a <p id=\"qbx-<source>-title\"> "
@@ -7262,7 +7264,9 @@ def check_figure_shading_description(q, warnings):
 # Five were rules already that no check could see; five are new. Each check was run on the
 # copies Elite flagged (QB-source git ccd477f4) and on the fixed copies (f173596b, ceb512b3).
 
-_DEF_CUE = re.compile(r'\b(?:where|here,|stands? for|represent\w*|is the|are the|denotes?|equals?|equal to)\b', re.I)
+# "is the same as" / "is the complement of" (5.3.TB13-16) relate events; they define no letter
+_DEF_CUE = re.compile(r'\b(?:where|stands? for|represent\w*|is the(?! same| complement)|are the|denotes?|equals?|'
+                      r'equal to)\b|\bhere,', re.I)
 
 
 def check_hint_formula_symbols(q, warnings):
