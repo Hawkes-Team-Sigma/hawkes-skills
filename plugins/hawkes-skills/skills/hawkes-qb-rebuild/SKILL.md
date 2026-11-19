@@ -329,6 +329,9 @@ tricky question, before its proposal:
 1. **Look for the cause, in the question students actually see** (the scrape, the
    pictures, Learn). Check each of these and write down what you found:
    - a wrong choice a student can fairly defend, or a key that disagrees with the book;
+   - a wrong answer that is not a common misconception with its own explanation (Hala
+     2026-11-19: "each wrong answer need to be a common misconception with ee"); a slip,
+     a trick or a different task is dropped, even if fewer than three choices are left;
    - a choice or step that tests a different skill from the objective (DIS 3e 3.5.5: a
      misplotted graph tests reading 11 table values, not the scale), or one the lesson
      never teaches (DIS 4e 3.4.8: "tick marks every 10 instead of 5");
