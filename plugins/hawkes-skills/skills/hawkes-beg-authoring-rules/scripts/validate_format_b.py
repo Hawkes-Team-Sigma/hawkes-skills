@@ -591,12 +591,37 @@ def check_tutor_standard(data, errors, warnings):
             # printed by ShowPreviousStepAnswer. See header_given_reaches /
             # prev_answer_var_refs for why each is narrow.
             _shown = _prev_ans.get(_hdr_stmt["si"], set())
+            def _col_cells(ref, _data=data):
+                _pm = re.fullmatch(r"@Variable\.(\w+)\[([A-Z]+)\]", ref)
+                if not _pm:
+                    return None
+                for _v in _data.get("variables") or []:
+                    if _v.get("name") == _pm.group(1):
+                        _ci = 0
+                        for _ch in _pm.group(2):
+                            _ci = _ci * 26 + ord(_ch) - 64
+                        return [str(r[_ci - 1]) if _ci - 1 < len(r) else "" for r in (_v.get("set") or [])]
+                return None
+            def _same_figure_copy(w, _head):
+                _a = _col_cells(w)
+                if not _a or not all("<img" in c or "<svg" in c for c in _a):
+                    return False
+                _norm = lambda c: re.sub(r'\b(id|aria-describedby)="[^"]*"', "", c)
+                for _t in set(re.findall(r"@Variable\.\w+\[\w+\]", _head)):
+                    _b = _col_cells(_t)
+                    if _t != w and _b and len(_b) == len(_a) and all(_norm(x) == _norm(y) for x, y in zip(_a, _b)):
+                        return True
+                return False
             def _supplied(w, _head=head, _shown=_shown):
                 if w in _head:
                     return True
                 if any(t in _head for t in _twins.get(w, ())):
                     return True
                 if _reaches(_head, w):
+                    return True
+                # a tutor copy of a figure column: the same cells except the description id, so a
+                # screen reader on the tutor screen reads its own description (BEG 3e 2.3.8, 2026-11-19)
+                if _same_figure_copy(w, _head):
                     return True
                 _m = re.fullmatch(r"@Expression\[(\d+)\]", w)
                 # A built statement that STARTS with the asked-about expression

@@ -31,7 +31,7 @@ WORDS = {'widths': (r'different widths', r'widths are not the same', r'widths ar
          'touch': (r'do not touch', r'not touching'),
          'nolabel': (r'axes are not labeled', r'no labels'),
          'notitle': (r'no title', r'title is missing', r'missing its title'),
-         'mislabel': (r'mislabeled',),
+         'mislabel': (r'mislabeled', r'on the wrong axes'),
          'swapped': (r'swapped',),
          'large': (r'scale is too large',),
          'zero': (r'(does not|doesn.t) start at zero',)}
