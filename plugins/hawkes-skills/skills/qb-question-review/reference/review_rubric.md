@@ -1797,6 +1797,15 @@ time", has the rules):
 - [ ] Every tool card value is the tool's screen value, and that screen value rounds to the key.
 - [ ] Real-data numbers and the source line match the source (period, kind of average, count).
 
+Elite notes of 2026-11-19 (hawkes-beg-authoring-rules, rules 9-18):
+
+- [ ] The hint says what each letter of its formula stands for.
+- [ ] Every tool card writes a function with its arguments as one expression.
+- [ ] The header's opening line does not repeat a probability the setup gives.
+- [ ] No `<br /><br />&nbsp;` before a centred block; captions centred.
+- [ ] In every version: the legend crosses no line, every shaded region can be seen.
+- [ ] The last Step-By-Step step accepts every answer the main screen credits at 100%.
+
 ## Verdict rules
 
 For each role: `verdict = fail` if ANY item is `fail`; `verdict = flag` if uncertain but

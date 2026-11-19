@@ -73,6 +73,12 @@ must:
    > — e.g. *"You were asked to solve the following problem."* — then deleting
    > the asking sentence below leaves the tutor with a scenario and no question
    > at all. That happened on 6.4.CQ1_elite and 6.2.RD1 on 2026-08-19.
+
+   **The paraphrase does not repeat the setup either** (Elite, 6.5.CQ3/CQ4, 2026-11-19):
+   "You were asked to critique a student's normal approximation of P(X ≥ 52) and identify the
+   error" put P(X ≥ 52) in the opening line while the setup below said "A student approximates
+   P(X ≥ 52)". Name the task only: "You were asked to identify the error in the student's work,
+   for the following information." Validator: `check_header_paraphrase_repeats`.
    >
    > **That opener is not banned.** Only the one string in §1 is
    > (`"provide a numeric answer for the question shown"`). A general opener is

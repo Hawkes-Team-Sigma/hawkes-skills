@@ -118,6 +118,52 @@ AUTHOR_DOCS = [
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
 
+    # --- Added 2026-11-19 (BEG4 Elite notes of 2026-11-19). Five were rules already that no check
+    # could see (hint symbols, card function split, header paraphrase, <br /><br />&nbsp;, legend);
+    # five are new (Step-By-Step answers, description in a no-wrap row, invisible shading, caption
+    # centred, normal-curve description model).
+    ("hint-formula-symbols",
+     "A hint that shows a formula says what each letter stands for, right after it (Elite, "
+     "5.3.TB11-16, 2026-11-19; hint-gives-solution-formula)",
+     ["never says what its letters stand for", "check_hint_formula_symbols"]),
+    ("sbs-last-accepts-main",
+     "The last Step-By-Step step accepts every value the main screen credits at 100% (table and "
+     "technology) (Elite, 6.2.CQ2, 2026-11-19)",
+     ["main screen credits at 100%", "check_sbs_last_accepts_main"]),
+    ("card-function-one-expression",
+     "In a technology card a function and its arguments are one expression (=NORM.S.DIST(z, TRUE)), "
+     "never code text followed by an argument expression (Elite, 6.2.RD1, 2026-11-19)",
+     ["write the function and its arguments as one expression", "check_card_function_one_expression"]),
+    ("header-paraphrase-question-only",
+     "The tutor header's opening line paraphrases the question only; it does not repeat a "
+     "probability the setup below gives (Elite, 6.5.CQ3/CQ4, 2026-11-19)",
+     ["paraphrase the question only", "check_header_paraphrase_repeats"]),
+    ("no-double-break-nbsp",
+     "'<br /><br />&nbsp;' before a centred block renders two blank lines; the lead is "
+     "'<br />&nbsp;' (Elite, 6.5.CQ7/RD2/RD3, 2026-11-19)",
+     ["before a <div> -- two blank lines", "check_double_break_nbsp"]),
+    ("sr-desc-wraps",
+     "A figure description inside a white-space:nowrap row carries white-space:normal (Elite, "
+     "6.2.CQ2, 2026-11-19)",
+     ["white-space:nowrap row", "check_sr_desc_in_nowrap"]),
+    ("shaded-region-visible",
+     "A shaded region too thin to see is outlined and pointed to by an arrow with its value "
+     "(Elite, 6.2.CQ9, 2026-11-19)",
+     ["the shaded region cannot be seen", "check_shaded_region_visible"]),
+    ("legend-clear-of-lines",
+     "A figure legend never crosses a line of the plot; below the axis when top-right does not "
+     "fit (Elite, 6.5.CQ2_compare, 2026-11-19)",
+     ["legend crosses a dashed line", "check_legend_clear_of_lines"]),
+    ("caption-centered",
+     "A visible table caption is centred above the table: <caption style=\"text-align:center\"> "
+     "(Elite, 6.5.RD2/RD3, 2026-11-19)",
+     ["visible table caption is not centred", "check_caption_centered"]),
+    ("normal-figure-description",
+     "A normal-curve description gives shape, axis, mean and standard deviation, labeled values, "
+     "dashed mean line, marker, and what is shaded with its colour (Elite, 6.2.RD1, 2026-11-19). "
+     "Checked on x-axis curves (a z-axis curve's standard deviation is 1)",
+     ["never give the standard deviation", "check_normal_figure_description"]),
+
     # --- Added 2026-11-18 (BEG4 Ch5-6 Elite notes and the close review of passed questions).
     ("mathml-cell-raw-lt",
      "A cell inserted into MathML never holds a raw '<'; store '&lt;' (6.5.CQ1a/b, 2026-11-18)",
@@ -133,7 +179,8 @@ TOPICS = [
     ("card-field-is",
      "In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology "
      "notes, 2026-11-18)",
-     ["sets a field 'to' its value", "check_card_field_is"]),
+     # keyword moved with the message (2026-11-19): it now reads "does not link a field to its value"
+     ["sets a field 'to' its value", "does not link a field to its value", "check_card_field_is"]),
     ("figure-shading-described",
      "A figure's description says exactly what is shaded (left tail, right tail, or between the "
      "mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)",

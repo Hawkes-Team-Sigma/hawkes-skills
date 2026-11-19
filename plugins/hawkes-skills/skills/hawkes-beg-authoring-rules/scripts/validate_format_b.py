@@ -5193,7 +5193,9 @@ def check_house_conventions(data, errors, warnings):
                                 f"description names it, but a <title> is the "
                                 f"house form (§4b)")
                 break
-            dsc = re.search(r'<div class="sr-only" id="%s">(.*?)</div>'
+            # [^>]* since 2026-11-19: a description may carry its own style
+            # (white-space:normal when it sits in a no-wrap row, 6.2.CQ2)
+            dsc = re.search(r'<div class="sr-only" id="%s"[^>]*>(.*?)</div>'
                             % re.escape(did), text, re.S)
             if not dsc:
                 errors.append(f"{label}: svg aria-labelledby points at "
@@ -7256,6 +7258,250 @@ def check_figure_shading_description(q, warnings):
                                     f"(e.g. 'the area between the mean and that marker') (close review 2026-11-18)")
 
 
+# --- BEG4 Elite notes, 2026-11-19 -------------------------------------------------------------
+# Five were rules already that no check could see; five are new. Each check was run on the
+# copies Elite flagged (QB-source git ccd477f4) and on the fixed copies (f173596b, ceb512b3).
+
+_DEF_CUE = re.compile(r'\b(?:where|here,|stands? for|represent\w*|is the|are the|denotes?)\b', re.I)
+
+
+def check_hint_formula_symbols(q, warnings):
+    """A hint that shows a formula says what each letter stands for (rule hint-gives-solution-formula,
+    Elite 2026-11-10). 5.3.TB11-16 showed the Poisson sum with lambda and k and never said what they
+    were; the general feedback did (Elite, 2026-11-19). Flags a hint whose centred formula has no
+    'where ... is' / 'Here, ... is the ...' sentence after it."""
+    E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
+    if re.search(r'\bDIS\d', str(q.get("name") or "")):
+        return
+
+    def is_formula(v):
+        return "=" in v and "\\variable" not in v and not re.search(r'\d{2,}|\d\.\d', v) and \
+            re.search(r'\\dfrac|\\sum|\\sqrt|C_\{|!|\\lambda|\\mu|\\sigma', v)
+    for label, st in _iter_steps(q):
+        h = st.get("hint") or ""
+        # the tutor header repeats the question's setup (its formulas are the question's, not the
+        # hint's): read the body below the header/body divider only
+        if h.lstrip().startswith("You were asked"):
+            dv = re.search(r'<br\s*/?>[^\S\n]*\n\s*<br\s*/?>[^\S\n]*\n', h)
+            h = h[dv.end():] if dv else h
+        for m in _CENTERED.finditer(h):
+            idx = [int(i) for i in re.findall(r"@Expression\[(\d+)\]", m.group(0))]
+            f = next((i for i in idx if is_formula(E.get(i, ""))), None)
+            if f is None:
+                continue
+            rest = h[m.end():]
+            # a definition list built as an expression ("n &= \text{total number of items}") also counts
+            defs = any("\\text{" in E.get(int(i), "") and "=" in E.get(int(i), "")
+                       for i in re.findall(r"@Expression\[(\d+)\]", rest))
+            if not defs and not _DEF_CUE.search(_plain(rest)):
+                warnings.append(f"{label}.hint: formula @Expression[{f}] is shown but the hint never says what "
+                                f"its letters stand for -- add 'Here, ... is ...' after it (Elite, 5.3.TB11-12, "
+                                f"2026-11-19; hint-gives-solution-formula)")
+            break
+
+
+def check_sbs_last_accepts_main(q, warnings):
+    """The last Step-By-Step sub-step that asks for the step's answer accepts every value the main
+    screen credits at 100% (Elite, 6.2.CQ2, 2026-11-19: the main screen took the table and the
+    technology value, the last sub-step only the table value)."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or not st.get("stepByStep"):
+            continue
+        main = {str(a.get("value")).strip() for a in st.get("answers") or []
+                if isinstance(a, dict) and a.get("credit") == 100}
+        if len(main) < 2:
+            continue
+        frs = [(bi, s) for bi, s in enumerate(st["stepByStep"])
+               if isinstance(s, dict) and s.get("answerType") == "freeResponse"]
+        if not frs:
+            continue
+        bi, last = frs[-1]
+        got = {str(a.get("value")).strip() for a in last.get("answers") or []
+               if isinstance(a, dict) and a.get("credit") == 100}
+        if got & main and main - got:
+            warnings.append(f"steps[{si}].stepByStep[{bi}]: the last Step-By-Step step does not accept "
+                            f"{sorted(main - got)} that the main screen credits at 100% -- add it at credit 100, "
+                            f"isCorrect false (Elite, 6.2.CQ2, 2026-11-19)")
+
+
+_CARD_CODE_SPLIT = re.compile(r'</code>\s*@Expression\[(\d+)\]')
+
+
+def check_card_function_one_expression(q, warnings):
+    """In a technology card a function and its arguments are ONE expression: '=NORM.S.DIST(z, TRUE)',
+    'CDF.NORMAL(z, 0, 1)' (method-blocks 'Card wording', 2026-11-18). 6.2.RD1 typed the name as code
+    and the arguments as an expression (Elite, 2026-11-19). Flags a <code> span followed straight by
+    an expression that opens with a parenthesis."""
+    E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str) or ('pan-' not in text and '&middot;' not in text):
+            continue
+        for m in _CARD_CODE_SPLIT.finditer(text):
+            v = E.get(int(m.group(1)), "").lstrip()
+            if v.startswith("\\left(") or v.startswith("("):
+                code = _plain(text[text.rfind('<code', 0, m.start()):m.start()])
+                warnings.append(f"{label}: function {code[:30]!r} is code text and its arguments "
+                                f"@Expression[{m.group(1)}] a separate expression -- write the function and its "
+                                f"arguments as one expression (Elite, 6.2.RD1, 2026-11-19)")
+                break
+
+
+def check_header_paraphrase_repeats(q, warnings):
+    """The tutor header's opening line paraphrases the QUESTION only and does not re-describe the
+    scenario (TUTOR_HEADER_STANDARD 1a). 6.5.CQ4 opened 'You were asked to critique a student's
+    normal approximation of P(X >= 52) ...' and the setup below said 'A student approximates
+    P(X >= 52)'; 6.5.CQ3 named the event twice (Elite, 2026-11-19). Flags a probability statement
+    (P(...)) that sits in both the opening line and the setup below it. A given such as '95%' or
+    'H0: rho = 0' named in both is left alone: the setup is copied as is and the paraphrase may
+    name what the question is about."""
+    E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
+
+    def is_prob(i):
+        return re.match(r'\s*P\s*\\left\s*\(|\s*P\s*\(', E.get(int(i), "")) is not None
+    for label, st in _iter_steps(q):
+        for k in ("hint", "solution", "explainError"):
+            t = st.get(k) or ""
+            m = re.match(r'\s*You were asked to(.*?)<br\s*/?>\s*<br\s*/?>(.*?)(?:<br\s*/?>\s*(?:&nbsp;\s*)?<br\s*/?>|<hr\b|\Z)',
+                         t, re.S)
+            if not m:
+                continue
+            both = sorted((i for i in set(re.findall(r'@Expression\[(\d+)\]', m.group(1)))
+                           & set(re.findall(r'@Expression\[(\d+)\]', m.group(2))) if is_prob(i)), key=int)
+            if both:
+                warnings.append(f"{label}.{k}: the header's opening line repeats @Expression[{both[0]}], which the "
+                                f"setup below also gives -- paraphrase the question only (Elite, 6.5.CQ4, "
+                                f"2026-11-19; TUTOR_HEADER_STANDARD 1a)")
+                break
+
+
+def check_double_break_nbsp(q, warnings):
+    """'<br /><br />&nbsp;' before a centred block renders two blank lines; the house lead is
+    '<br />&nbsp;' (div-spacing). The S0 check caught '<br /><br />' straight before a <div> but not
+    this form, which shipped in 6.5.CQ7, RD2 and RD3 (Elite, 'double spaces', 2026-11-19)."""
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str) or label.startswith("variables["):
+            continue
+        n = len(re.findall(r'<br\s*/?>[^\S\n]*<br\s*/?>[^\S\n]*&nbsp;\s*<div\b', text))
+        if n:
+            warnings.append(f"{label}: {n} '<br /><br />&nbsp;' before a <div> -- two blank lines; use "
+                            f"'<br />&nbsp;' (Elite, 6.5.CQ7, 2026-11-19; div-spacing)")
+
+
+_SR_DIV = re.compile(r'<div class="sr-only"([^>]*)>([^<]{60,})</div>')
+
+
+def check_sr_desc_in_nowrap(q, warnings):
+    """A figure description must be able to wrap: in 6.2.CQ2 the three-curve row is white-space:nowrap
+    and each curve's sr-only description sat inside it, so a reviewer's 'show sr-only text' pushed the
+    curves out of view (Elite, 2026-11-19). The description carries white-space:normal there."""
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str) or 'white-space:nowrap' not in text or 'sr-only' not in text:
+            continue
+        for m in _SR_DIV.finditer(text):
+            if 'white-space:normal' in m.group(1):
+                continue
+            opens = [x.start() for x in re.finditer(r'<div style="[^"]*white-space:nowrap', text[:m.start()])]
+            if not opens:
+                continue
+            before = text[opens[-1]:m.start()]
+            if before.count('<div') > before.count('</div>'):
+                warnings.append(f"{label}: a figure description sits inside a white-space:nowrap row -- add "
+                                f"style=\"white-space:normal\" to its sr-only div (Elite, 6.2.CQ2, 2026-11-19)")
+                break
+
+
+def _svg_cells(q):
+    for vi, v in enumerate(q.get("variables") or []):
+        for ri, row in enumerate((v or {}).get("set") or []):
+            for ci, cell in enumerate(row or []):
+                if isinstance(cell, str) and '<svg' in cell:
+                    yield (vi, ci), ri, cell
+
+
+def check_shaded_region_visible(q, warnings):
+    """A shaded area under a curve that is only a few units tall cannot be seen (6.2.CQ9 at
+    z = -3.00: 1.2 of 226 units; Elite, 2026-11-19). It gets an outline and an arrow pointing to it
+    with its value. Flags a filled region under 3 units tall in a figure with no arrowhead."""
+    bad = {}
+    for col, ri, svg in _svg_cells(q):
+        if '<polygon' in svg or 'marker-end' in svg:
+            continue
+        for m in re.finditer(r'<path\b([^>]*)>', svg):
+            a = m.group(1)
+            fill = re.search(r'fill="([^"]+)"', a)
+            d = re.search(r'\sd="([^"]+)"', a)
+            if not fill or not d or fill.group(1) in ('none', '#ffffff', '#fff', 'white'):
+                continue
+            ys = [float(y) for y in re.findall(r'-?\d+(?:\.\d+)?[ ,]+(-?\d+(?:\.\d+)?)', d.group(1))]
+            if len(ys) > 3 and max(ys) - min(ys) < 3:
+                bad.setdefault(col, []).append(ri + 1)
+                break
+    for (vi, ci), rows in bad.items():
+        warnings.append(f"variables[{vi}] column {ci}: the shaded region cannot be seen (under 3 units tall) in "
+                        f"versions {rows[:8]} -- outline it and point an arrow at it with its value (Elite, "
+                        f"6.2.CQ9, 2026-11-19)")
+
+
+def check_legend_clear_of_lines(q, warnings):
+    """A legend box sits clear of the plot: top-right only when nothing crosses it, otherwise below
+    the axis (STAT SVG rule, ACCESSIBILITY_MARKUP_STANDARDS). 6.5.CQ2_compare's legend crossed the
+    dashed boundary line in 16 of 22 versions (Elite, 2026-11-19). Flags a vertical dashed line that
+    passes through a white legend box."""
+    bad = []
+    for col, ri, svg in _svg_cells(q):
+        boxes = [tuple(map(float, b)) for b in re.findall(
+            r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" fill="(?:#ffffff|#fff|white)"', svg)]
+        boxes = [b for b in boxes if b[2] > 60]
+        for ln in re.finditer(r'<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"[^>]*stroke-dasharray', svg):
+            x1, y1, x2, y2 = map(float, ln.groups())
+            if abs(x1 - x2) > 0.5:
+                continue
+            lo, hi = min(y1, y2), max(y1, y2)
+            if any(bx <= x1 <= bx + bw and lo < by + bh and hi > by for bx, by, bw, bh in boxes):
+                bad.append(ri + 1)
+                break
+    if bad:
+        warnings.append(f"figure legend crosses a dashed line in versions {bad[:8]}{' ...' if len(bad) > 8 else ''} "
+                        f"-- move the legend below the axis (Elite, 6.5.CQ2_compare, 2026-11-19)")
+
+
+def check_caption_centered(q, warnings):
+    """A visible table caption is centred above the table (Elite, 6.5.RD2/RD3, 2026-11-19: the
+    platform sets captions left). Screen-reader-only captions are exempt."""
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str) or '<caption' not in text:
+            continue
+        for m in re.finditer(r'<caption([^>]*)>', text):
+            a = m.group(1)
+            if 'clip' in a or 'sr-only' in a or 'text-align:center' in a.replace(' ', ''):
+                continue
+            warnings.append(f"{label}: a visible table caption is not centred -- write "
+                            f"<caption style=\"text-align:center\"> (Elite, 6.5.RD2, 2026-11-19)")
+            break
+
+
+def check_normal_figure_description(q, warnings):
+    """A normal-curve figure's description follows Elite's model (6.2.RD1, 2026-11-19): 'A bell-shaped
+    normal distribution curve drawn on a horizontal x-axis using a mean of 26.2 minutes and a standard
+    deviation of 13.2 minutes, with the values 26.2 and 45 labeled on the axis. A dashed vertical line
+    marks the mean at 26.2, and a red tick mark marks 45. The area under the curve to the right of 45
+    is shaded blue.' Flags a normal curve on an x-axis (not the standard normal z-axis, whose standard
+    deviation is 1 by definition) whose description never gives the standard deviation."""
+    rows = []
+    for col, ri, svg in _svg_cells(q):
+        dm = re.search(r'<div class="sr-only"[^>]*>(.*?)</div>', svg, re.S)
+        if not dm:
+            continue
+        d = dm.group(1).lower()
+        if ('normal' in d and 'curve' in d and 'standard deviation' not in d and 'binomial' not in d
+                and 'standard normal' not in d and not re.search(r'\blabeled z\b|\bz-axis\b|\bz = ', d)):
+            rows.append(ri + 1)
+    if rows:
+        warnings.append(f"normal-curve description(s) never give the standard deviation in versions {rows[:8]} -- "
+                        f"use Elite's model: shape, axis, mean and standard deviation, labeled values, dashed "
+                        f"mean line, marker, what is shaded and its colour (Elite, 6.2.RD1, 2026-11-19)")
+
+
 def run_checks(data):
     """Every check this validator has, for one question: (errors, warnings, notes).
 
@@ -7392,6 +7638,18 @@ def run_checks(data):
     check_one_before_plural(data, warnings)
     check_card_field_is(data, warnings)
     check_figure_shading_description(data, warnings)
+
+    # --- BEG4 Elite notes, 2026-11-19 ---
+    check_hint_formula_symbols(data, warnings)
+    check_sbs_last_accepts_main(data, warnings)
+    check_card_function_one_expression(data, warnings)
+    check_header_paraphrase_repeats(data, warnings)
+    check_double_break_nbsp(data, warnings)
+    check_sr_desc_in_nowrap(data, warnings)
+    check_shaded_region_visible(data, warnings)
+    check_legend_clear_of_lines(data, warnings)
+    check_caption_centered(data, warnings)
+    check_normal_figure_description(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
         errors.append(

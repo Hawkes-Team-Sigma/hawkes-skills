@@ -54,6 +54,7 @@ WHAT IS DELIBERATELY NOT COPIED
 """
 
 import math
+import re
 
 # --- house canvas (shipped practice-page figure) ----------------------------
 CANVAS_W = 255.0
@@ -327,7 +328,12 @@ def _op(sym, spoken):
 def _cell(svg):
     """A div, not a span: the figure carries a trailing <div class="sr-only">
     and a div inside a span is invalid nesting -- the browser hoists it out of
-    the inline-block and the row breaks."""
+    the inline-block and the row breaks.
+
+    The row around the cells is white-space:nowrap, so the description is told it may wrap:
+    unwrapped, a reviewer's 'show sr-only text' pushed the curves out of view (Elite,
+    6.2.CQ2, 2026-11-19)."""
+    svg = re.sub(r'(<div class="sr-only" id="[^"]+")>', r'\1 style="white-space:normal">', svg)
     return f'<div style="display:inline-block;vertical-align:middle">{svg}</div>'
 
 

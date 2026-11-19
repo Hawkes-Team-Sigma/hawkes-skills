@@ -100,7 +100,8 @@ wording"); tool values in hawkes-qb-tech-answers (rules 6-8).
    numbers put in. The Solution carries the worked line.
 2. **Figures** (Elite, 6.2.CQ2/CQ3/CQ6): draw them 1.25 times the old size; write the
    description in Elite's model form ("Normal curve with a mean of … and a marker at z = …;
-   the area … is shaded. The horizontal axis is labeled … and marked at …").
+   the area … is shaded. The horizontal axis is labeled … and marked at …"). For a new or
+   rebuilt figure use the fuller model Elite wrote on 2026-11-19 (rule 14 below).
    - **Say exactly what is shaded**: "to the left of it" only when the whole left tail is
      shaded; a strip from the mean to the marker is "the area between the mean and that
      marker"; a left tail is "below", never "beyond". Validator:
@@ -132,6 +133,56 @@ wording"); tool values in hawkes-qb-tech-answers (rules 6-8).
 8. **Choice feedback answers its own choice in every version**: when a choice cell changes
    meaning in some versions (6.3.CQ1_elite z = 0: "cannot be compared because the standard
    deviation must be zero"), its feedback must change with it (a cell).
+
+### Elite notes of 2026-11-19 (BINDING)
+
+Rules 9-13 were already rules; they shipped because no check could see them. Each now has a
+validator check (WARN, NOTE for 14), tested on the copies Elite flagged and on the fixes.
+
+9. **The hint says what each letter of its formula stands for**, right after the formula:
+   "Here, *λ* is the mean number of successes in each interval and *k* is the largest value of
+   *x* to include." Use the same sentence as the general feedback (5.3.TB11-16; rule
+   hint-gives-solution-formula). Validator: `check_hint_formula_symbols`.
+10. **A technology card writes a function with its arguments as ONE expression**:
+    `=NORM.S.DIST(z, TRUE)`, `CDF.NORMAL(z, 0, 1)`, never `<code>=NORM.S.DIST</code>` followed
+    by an expression `(z, TRUE)` (6.2.RD1; method-blocks "Card wording"). Check every tool card.
+    Validator: `check_card_function_one_expression`.
+11. **The tutor header's opening line names the question only.** It does not repeat a
+    probability or event that the setup below gives: "You were asked to identify the error in
+    the student's work, for the following information.", not "...critique a student's normal
+    approximation of P(X ≥ 52)..." when the setup says "A student approximates P(X ≥ 52)"
+    (6.5.CQ3/CQ4; TUTOR_HEADER_STANDARD 1a). The full setup below stays, as the standard says.
+    Validator: `check_header_paraphrase_repeats`.
+12. **One break before a centred block: `<br />&nbsp;`**, never `<br /><br />&nbsp;` (two
+    blank lines; Elite calls it "double spaces") (6.5.CQ7/RD2/RD3; div-spacing). Validator:
+    `check_double_break_nbsp`.
+13. **A legend never crosses a line of the plot.** Top-right only when nothing passes through
+    it in ANY version (a boundary line moves with the version); otherwise one row under the axis
+    title (6.5.CQ2_compare, 16 of 22 versions). Validator: `check_legend_clear_of_lines`.
+
+New rules:
+
+14. **Normal-curve description, Elite's model** (6.2.RD1): "A bell-shaped normal distribution
+    curve drawn on a horizontal x-axis using a mean of 26.2 minutes and a standard deviation of
+    13.2 minutes, with the values 26.2 and 45 labeled on the axis. A dashed vertical line marks
+    the mean at 26.2, and a red tick mark marks 45. The area under the curve to the right of 45
+    is shaded blue." Every phrase must match that version's figure (side, colour, labels).
+    Validator: `check_normal_figure_description` (x-axis curves; a z-axis curve's standard
+    deviation is 1).
+15. **The last Step-By-Step step accepts every answer the main screen credits at 100%.** When
+    the main screen takes the table and the technology value, the last sub-step takes both too:
+    the sub-step's own route stays the shown answer, the other at credit 100, isCorrect false
+    (6.2.CQ2). Validator: `check_sbs_last_accepts_main`.
+16. **A figure description in a no-wrap row can wrap.** Inside a `white-space:nowrap` row (the
+    three-curve subtraction row) the sr-only description carries `style="white-space:normal"`,
+    or a reviewer's "show sr-only text" pushes the curves out of view (6.2.CQ2). `house_figure.py`
+    writes it. Validator: `check_sr_desc_in_nowrap`.
+17. **A shaded region must be visible.** When the area is too thin to see (a tail beyond
+    z = ±2.5 is about one unit tall), outline it in the marker colour and point an arrow at it
+    with its value; never stretch the curve (6.2.CQ9). Validator: `check_shaded_region_visible`.
+18. **A visible table caption is centred above the table:** `<caption style="text-align:center">`
+    (the platform sets captions left) (6.5.RD2/RD3). Screen-reader-only captions are exempt.
+    Validator: `check_caption_centered`.
 
 ## Level of difficulty (LOD): set from student data, never by judgment (Hala, 2026-11-16)
 

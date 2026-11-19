@@ -387,6 +387,10 @@ and 5.4 when the validator check was added):
   "Number of trials (n) is 20", "both bounds are 4", "the bound is 3". Never "set Value (x) to
   4", "Enter Number of trials (n) 20", "enter 4 as the bound". Choosing from a menu reads
   "Choose exactly from Region". Validator: `check_card_field_is` (WARN).
+- **A function and its arguments are one expression** in every card: `=NORM.S.DIST(z, TRUE)`,
+  `CDF.NORMAL(z, 0, 1)`, never the name as `<code>` text followed by an argument expression
+  (Elite, 6.2.RD1, 2026-11-19; missed on the Excel and SPSS cards after the 2026-11-18 rule).
+  Validator: `check_card_function_one_expression` (WARN).
 - **Hawkes cards name each box as the page names it** (stat-tool/src/calcs/normal.js, checked
   2026-11-18; Chapter 6 said "Enter Mean 32" and "Pick the region to the right, enter 46"):
   - Normal: "Enter the values: **Mean (μ)** is 32 and **Standard deviation (σ)** is 8;"

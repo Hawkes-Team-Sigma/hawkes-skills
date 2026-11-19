@@ -1,5 +1,127 @@
 [
  {
+  "id": "hint-formula-symbols",
+  "statement": "A hint that shows a formula says what each letter stands for, right after it (Elite, 5.3.TB11-16, 2026-11-19; hint-gives-solution-formula)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "sbs-last-accepts-main",
+  "statement": "The last Step-By-Step step accepts every value the main screen credits at 100% (table and technology) (Elite, 6.2.CQ2, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "card-function-one-expression",
+  "statement": "In a technology card a function and its arguments are one expression (=NORM.S.DIST(z, TRUE)), never code text followed by an argument expression (Elite, 6.2.RD1, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
+  "id": "header-paraphrase-question-only",
+  "statement": "The tutor header's opening line paraphrases the question only; it does not repeat a probability the setup below gives (Elite, 6.5.CQ3/CQ4, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-beg-authoring-rules/references/TUTOR_HEADER_STANDARD.md"
+  ]
+ },
+ {
+  "id": "no-double-break-nbsp",
+  "statement": "'<br /><br />&nbsp;' before a centred block renders two blank lines; the lead is '<br />&nbsp;' (Elite, 6.5.CQ7/RD2/RD3, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "sr-desc-wraps",
+  "statement": "A figure description inside a white-space:nowrap row carries white-space:normal (Elite, 6.2.CQ2, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "shaded-region-visible",
+  "statement": "A shaded region too thin to see is outlined and pointed to by an arrow with its value (Elite, 6.2.CQ9, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "legend-clear-of-lines",
+  "statement": "A figure legend never crosses a line of the plot; below the axis when top-right does not fit (Elite, 6.5.CQ2_compare, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "caption-centered",
+  "statement": "A visible table caption is centred above the table: <caption style=\"text-align:center\"> (Elite, 6.5.RD2/RD3, 2026-11-19)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "normal-figure-description",
+  "statement": "A normal-curve description gives shape, axis, mean and standard deviation, labeled values, dashed mean line, marker, and what is shaded with its colour (Elite, 6.2.RD1, 2026-11-19). Checked on x-axis curves (a z-axis curve's standard deviation is 1)",
+  "enforced": "WARN",
+  "error_checks": 0,
+  "warn_checks": 1,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "mathml-cell-raw-lt",
   "statement": "A cell inserted into MathML never holds a raw '<'; store '&lt;' (6.5.CQ1a/b, 2026-11-18)",
   "enforced": "ERROR",
@@ -38,9 +160,9 @@
  {
   "id": "card-field-is",
   "statement": "In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)",
-  "enforced": "NONE",
+  "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 0,
+  "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
@@ -1108,7 +1230,7 @@
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
   "error_checks": 12,
-  "warn_checks": 13,
+  "warn_checks": 16,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1157,7 +1279,7 @@
   "statement": "A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 2,
+  "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
@@ -1286,7 +1408,7 @@
   "statement": "Data table has a <caption>; summary never duplicates it",
   "enforced": "ERROR",
   "error_checks": 2,
-  "warn_checks": 7,
+  "warn_checks": 8,
   "note_checks": 1,
   "reviewer_items": [
    "12",
@@ -1700,7 +1822,7 @@
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
   "error_checks": 6,
-  "warn_checks": 11,
+  "warn_checks": 12,
   "note_checks": 0,
   "reviewer_items": [
    "1",
@@ -1777,7 +1899,7 @@
   "statement": "Full-form units plain text; abbreviated units via \\unit{}",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 5,
+  "warn_checks": 6,
   "note_checks": 0,
   "reviewer_items": [
    "7",
@@ -1797,7 +1919,7 @@
   "statement": "<br />&nbsp; before a panel <div>, single <br /> after",
   "enforced": "ERROR",
   "error_checks": 1,
-  "warn_checks": 9,
+  "warn_checks": 10,
   "note_checks": 0,
   "reviewer_items": [
    "7"

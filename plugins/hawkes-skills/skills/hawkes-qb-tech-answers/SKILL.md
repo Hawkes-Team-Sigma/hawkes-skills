@@ -220,6 +220,10 @@ iterations at once.
 - Store the **technology full-precision value, rounded HALF-UP** to DecimalAccuracy,
   as the correct answer's `value`. Not the table value. (`round_half_up` in the
   engine; Python's default banker's rounding is wrong for the displayed answer.)
+- **Dual-CA reaches the Step-By-Step too** (Elite, 6.2.CQ2, 2026-11-19): the last Step-By-Step
+  sub-step that asks for the step's answer accepts every value the main screen credits at 100%.
+  Its own route (the table subtraction, say) stays `isCorrect: true`; the other is `credit: 100`,
+  `isCorrect: false`. Validator: `check_sbs_last_accepts_main`.
 - **Dual-CA:** two `answers` entries, both `credit: 100`, but **only the first `isCorrect: true`** (Elite, 3.3.TB5,7,9, 2026-09-25: *"we mark only one answer as 'Show as Correct Answer'. For alternate answers, we select 'Credit as 100'"* — `isCorrect` drives Show as Correct Answer; the alternate is still accepted at full credit and is not displayed). Supersedes the earlier "both `isCorrect: true`". Under
   `frPattern: "multipleAnswers"`. Example shape (matches 6.2.28):
   ```json

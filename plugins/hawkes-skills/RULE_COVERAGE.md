@@ -4,20 +4,17 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 179 |
-| **not enforced at all** (manual review only) | **28** |
-| enforced as a WARNING only (never blocks) | 91 |
+| tracked rules | 189 |
+| **not enforced at all** (manual review only) | **27** |
+| enforced as a WARNING only (never blocks) | 102 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
-| not on the reviewer checklist | 102 |
-| validator checks total | 103 ERROR / 196 WARN |
+| not on the reviewer checklist | 112 |
+| validator checks total | 103 ERROR / 206 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
 
-- **card-field-is** — In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)  
-  documented in: hawkes-qb-method-blocks/SKILL.md  
-  reviewer: **not checked**
 - **decision-cutoff-in-stem** — A judgment step whose answer turns on a cutoff ('safe to ignore', 'a good chance', 'unlikely') states the cutoff in the stem and every opener; the Solution runs rule, earlier value, centred comparison, conclusion (Hala, 5.2.CQ8, 2026-11-06). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -102,7 +99,18 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 ## WARNING ONLY — ratcheted, but never blocks a save
 
+- **hint-formula-symbols** — A hint that shows a formula says what each letter stands for, right after it (Elite, 5.3.TB11-16, 2026-11-19; hint-gives-solution-formula)  (1 warn checks)
+- **sbs-last-accepts-main** — The last Step-By-Step step accepts every value the main screen credits at 100% (table and technology) (Elite, 6.2.CQ2, 2026-11-19)  (1 warn checks)
+- **card-function-one-expression** — In a technology card a function and its arguments are one expression (=NORM.S.DIST(z, TRUE)), never code text followed by an argument expression (Elite, 6.2.RD1, 2026-11-19)  (1 warn checks)
+- **header-paraphrase-question-only** — The tutor header's opening line paraphrases the question only; it does not repeat a probability the setup below gives (Elite, 6.5.CQ3/CQ4, 2026-11-19)  (1 warn checks)
+- **no-double-break-nbsp** — '<br /><br />&nbsp;' before a centred block renders two blank lines; the lead is '<br />&nbsp;' (Elite, 6.5.CQ7/RD2/RD3, 2026-11-19)  (1 warn checks)
+- **sr-desc-wraps** — A figure description inside a white-space:nowrap row carries white-space:normal (Elite, 6.2.CQ2, 2026-11-19)  (1 warn checks)
+- **shaded-region-visible** — A shaded region too thin to see is outlined and pointed to by an arrow with its value (Elite, 6.2.CQ9, 2026-11-19)  (1 warn checks)
+- **legend-clear-of-lines** — A figure legend never crosses a line of the plot; below the axis when top-right does not fit (Elite, 6.5.CQ2_compare, 2026-11-19)  (1 warn checks)
+- **caption-centered** — A visible table caption is centred above the table: <caption style="text-align:center"> (Elite, 6.5.RD2/RD3, 2026-11-19)  (1 warn checks)
+- **normal-figure-description** — A normal-curve description gives shape, axis, mean and standard deviation, labeled values, dashed mean line, marker, and what is shaded with its colour (Elite, 6.2.RD1, 2026-11-19). Checked on x-axis curves (a z-axis curve's standard deviation is 1)  (1 warn checks)
 - **one-before-plural** — A per-version number that is 1 in some version is not followed by a fixed plural unit (1 hour, 1 success; Elite 5.3.TB7-10, review 6.3.CQ6, 2026-11-18)  (1 warn checks)
+- **card-field-is** — In a technology card each field is linked to its value with 'is' (Elite, 5.3 technology notes, 2026-11-18)  (1 warn checks)
 - **figure-shading-described** — A figure's description says exactly what is shaded (left tail, right tail, or between the mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)  (1 warn checks)
 - **r-header-spoken** — An R card header carries the function name read in parts (d binom, p pois); Chapter 5 shipped 16 bare headers two months after the 6.3.CQ4 rule (Elite, 5.2.CQ10, 2026-11-06)  (1 warn checks)
 - **one-minus-one-expression** — '1 - function(...)' in a technology card is ONE expression, the function name in an aria-label mrow; never an expression of '1-' then the name as HTML (Elite, 5.2.CQ7/CQ8, 2026-11-06)  (1 warn checks)
@@ -138,7 +146,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **tutor-header-complete** — Header is SELF-SUFFICIENT — the tutor screen hides the question, so it carries the scenario, every given, the figure and the task (may paraphrase, may not lose)  (2 warn checks)
 - **tutor-shape-verbatim** — §1a: the setup under the opener is questionHeader COPIED as is — not re-typed, not re-paragraphed  (3 warn checks)
 - **tutor-shape-break** — §1a: the opening paraphrase is followed by '<br /><br />', then the setup  (1 warn checks)
-- **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  (2 warn checks)
+- **figure-desc-from-data** — A figure's alt text is derived from the DATA columns, never from the existing description or from axis-label document order (left-tail figures emit the boundary first)  (3 warn checks)
 - **gee-header-nbsp** — GEE header ends with <br />&nbsp; before the divider  (3 warn checks)
 - **degree-unit** — A degree unit after an expression is built in as \unitapplication\unit{℉}, never typed as &deg;F prose (§Units; ABBREV_UNIT listed letter-abbreviations only)  (1 warn checks)
 - **var-in-answer-text** — Single-character variables are <var> in EVERY field, answer choices included — _iter_text_fields yielded answers[].EE but not answers[].text, so choices were never checked (§3)  (1 warn checks)
@@ -156,7 +164,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
 - **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (4 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (2 warn checks)
-- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (5 warn checks)
+- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (6 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider  (1 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
@@ -200,7 +208,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|---|---|---|
 | `attached-panel-no-spacer` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
-| `card-field-is` | NONE | 0/0 | — | 1 |
 | `choices-distinguishable` | NONE | 0/0 | — | 1 |
 | `citation-label-plain` | NONE | 0/0 | — | 2 |
 | `decision-cutoff-in-stem` | NONE | 0/0 | — | 1 |
@@ -233,6 +240,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `binomial-x-stated` | WARN | 0/1 | — | 0 |
 | `calculation-before-result` | WARN | 0/1 | — | 0 |
 | `calculator-name-minorm` | WARN | 0/2 | — | 0 |
+| `caption-centered` | WARN | 0/1 | — | 1 |
+| `card-field-is` | WARN | 0/1 | — | 1 |
+| `card-function-one-expression` | WARN | 0/1 | — | 2 |
 | `closing-line-both-answers` | WARN | 0/1 | — | 0 |
 | `combination-worked` | WARN | 0/1 | — | 0 |
 | `comparison-own-line` | WARN | 0/1 | — | 0 |
@@ -251,7 +261,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-formula-centered` | WARN | 0/2 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `expression-not-var-letters` | WARN | 0/1 | — | 0 |
-| `figure-desc-from-data` | WARN | 0/2 | — | 1 |
+| `figure-desc-from-data` | WARN | 0/3 | — | 1 |
 | `figure-shading-described` | WARN | 0/1 | — | 1 |
 | `formula-then-case-separate` | WARN | 0/1 | 19p | 1 |
 | `fr-closer-names-quantity` | WARN | 0/1 | — | 1 |
@@ -259,17 +269,22 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `full-precision-later-part` | WARN | 0/1 | — | 1 |
 | `gee-header-nbsp` | WARN | 0/3 | 9, 19 | 5 |
 | `gee-one-structure` | WARN | 0/1 | — | 2 |
+| `header-paraphrase-question-only` | WARN | 0/1 | — | 2 |
 | `highlight-announce` | WARN | 0/16 | 12 | 9 |
+| `hint-formula-symbols` | WARN | 0/1 | — | 1 |
 | `hint-gives-solution-formula` | WARN | 0/1 | — | 0 |
 | `hint-technology-once` | WARN | 0/1 | — | 0 |
+| `legend-clear-of-lines` | WARN | 0/1 | — | 1 |
 | `list-break-spacing` | WARN | 0/1 | — | 0 |
 | `list-lead-spacer` | WARN | 0/1 | 19b | 1 |
 | `list-punctuation` | WARN | 0/2 | 12a | 5 |
 | `mc-closer-quoted` | WARN | 0/1 | 19c | 1 |
 | `mc-gee-short-fallback` | WARN | 0/1 | 19d | 1 |
 | `ncr-spoken-one-way` | WARN | 0/1 | — | 0 |
+| `no-double-break-nbsp` | WARN | 0/1 | — | 1 |
 | `no-doubled-spacing` | WARN | 0/3 | — | 0 |
 | `no-math-in-table-cell` | WARN | 0/3 | — | 3 |
+| `normal-figure-description` | WARN | 0/1 | — | 1 |
 | `one-before-plural` | WARN | 0/1 | — | 1 |
 | `one-calculation-one-expression` | WARN | 0/3 | 19s | 1 |
 | `one-minus-one-expression` | WARN | 0/1 | — | 2 |
@@ -287,8 +302,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `runtogether-names` | WARN | 0/2 | 12b, 19j | 4 |
 | `runtogether-spoken` | WARN | 0/2 | 19j | 1 |
 | `sbs-header-matches-solution` | WARN | 0/1 | 7 | 1 |
+| `sbs-last-accepts-main` | WARN | 0/1 | — | 1 |
 | `sbs-mc-settings` | WARN | 0/1 | — | 1 |
 | `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |
+| `shaded-region-visible` | WARN | 0/1 | — | 1 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
 | `show-prev-step` | WARN | 0/3 | 15 | 2 |
 | `signed-number-token` | WARN | 0/2 | 19h | 1 |
@@ -298,6 +315,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-references-previous-part` | WARN | 0/1 | 10b | 1 |
 | `solution-technology-once` | WARN | 0/1 | — | 0 |
 | `source-small` | WARN | 0/2 | — | 3 |
+| `sr-desc-wraps` | WARN | 0/1 | — | 1 |
 | `subscript-label-size` | WARN | 0/1 | 19f | 1 |
 | `table-heading-var` | WARN | 0/1 | — | 0 |
 | `table-spacing` | WARN | 0/2 | — | 0 |
@@ -312,7 +330,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 2 |
 | `units-always-math` | WARN | 0/1 | — | 0 |
-| `units-form` | WARN | 0/5 | 7, 14c, 19t | 5 |
+| `units-form` | WARN | 0/6 | 7, 14c, 19t | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `whole-table-iterative` | WARN | 0/1 | — | 0 |
 | `wrong-choice-opener` | WARN | 0/1 | — | 0 |
@@ -330,11 +348,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 9 |
-| `div-spacing` | ERROR | 1/9 | 7 | 7 |
+| `div-spacing` | ERROR | 1/10 | 7 | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 12/13 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 12/16 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 8/20 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
@@ -360,9 +378,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 6/11 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
+| `sronly-twin` | ERROR | 6/12 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
-| `table-caption` | ERROR | 2/7 | 12, 13, 14, 19t | 6 |
+| `table-caption` | ERROR | 2/8 | 12, 13, 14, 19t | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |
 | `table-width` | ERROR | 2/0 | — | 5 |
 | `tech-card-steps-shape` | ERROR | 1/2 | 12a | 6 |
