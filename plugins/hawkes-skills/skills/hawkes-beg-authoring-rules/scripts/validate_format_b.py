@@ -3700,7 +3700,9 @@ _CV_INTERVAL = re.compile(
 
 
 # a figure may sit inside layout <div>s (centering, side-by-side panels: 6.2.CQ2 N)
-_FIGURE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<svg\b|<p class="[^"]*\bqml_graph\b)')
+# a QB graph is wrapped in <p class="qml_graph ..."> or, as QB itself saves one in an answer
+# choice, <span class="qml_graph ..."> (DIS 3e 3.5.5; BEG3 2.3 graph choices, 2026-11-19)
+_FIGURE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<svg\b|<(?:p|span) class="[^"]*\bqml_graph\b)')
 # a whole lookup-table excerpt (the highlighted t/z table, "qbx-tthl") is one object too:
 # its caption and screen-reader description repeat because they belong to the table
 # (author, 2026-11-06, BEG3 9.2 critical-value excerpts)
