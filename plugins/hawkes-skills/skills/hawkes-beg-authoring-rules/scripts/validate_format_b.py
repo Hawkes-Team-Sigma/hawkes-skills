@@ -7344,7 +7344,8 @@ def check_card_function_one_expression(q, warnings):
             continue
         for m in _CARD_CODE_SPLIT.finditer(text):
             v = E.get(int(m.group(1)), "").lstrip()
-            if v.startswith("\\left(") or v.startswith("("):
+            # "\left (" with a space too (7.3.RD1/RD2 slipped past the first version of this check)
+            if re.match(r'\\left\s*\(|\(', v):
                 code = _plain(text[text.rfind('<code', 0, m.start()):m.start()])
                 warnings.append(f"{label}: function {code[:30]!r} is code text and its arguments "
                                 f"@Expression[{m.group(1)}] a separate expression -- write the function and its "
