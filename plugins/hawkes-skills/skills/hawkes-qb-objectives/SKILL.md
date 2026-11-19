@@ -73,6 +73,14 @@ flows in with its code; delete one and its orphan is pruned — JSONs stay the t
    recommended verb) and `"objectiveId"` (the code the matcher returns). The
    sequence is the next free one in that unit-sub-cog series; the pipeline anchors
    it so it never renumbers. You are done — nothing goes into the Manager.
+   The proposed code skips **every ID ever used** in the slot: the bank, both
+   `oldId` and `newId` in QB-source `tools/objective_crosswalk.json`, and the
+   `ObjectiveID` / `Old ObjectiveID` columns of `beg3/dbs2/dis4_audit.json`
+   (QB-source found via `--qb-source`, `HAWKES_QB_SOURCE`, a nearby folder or
+   `~/GitHub/QB-source`). Reusing an old ID re-files the new objective under
+   another one through the crosswalk (2.3.PCN8 got `GD-50-U-02`, an old ID of
+   `DS-60-U-01`, 2026-11-19). If it warns that QB-source was not found, do not
+   use the code until you rerun with `--qb-source`.
 
 Use `--json` for machine-readable output when chaining into the authoring step.
 

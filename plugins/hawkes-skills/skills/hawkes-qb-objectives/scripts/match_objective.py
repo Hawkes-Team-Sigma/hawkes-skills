@@ -128,16 +128,80 @@ def load():
     check_stale()
     return bank, fw
 
-def next_id(bank, unit, sub, cog):
+def find_qb_source(explicit=None):
+    """QB-source checkout: --qb-source, then $HAWKES_QB_SOURCE, then a QB-source folder
+    next to this skill (repo layout), in the working directory's parents, or ~/GitHub."""
+    import os
+    cands = [explicit, os.environ.get("HAWKES_QB_SOURCE")]
+    for base in [DATA, *DATA.parents, Path.cwd(), *Path.cwd().parents]:
+        cands += [base / "QB-source", base if base.name == "QB-source" else None]
+    cands.append(Path.home() / "GitHub" / "QB-source")
+    for c in cands:
+        if c and (Path(c) / "tools" / "objective_crosswalk.json").exists():
+            return Path(c)
+    return None
+
+def used_ids(bank, qb_source=None):
+    """Every ObjectiveID that must never be handed to a NEW objective: the bank's IDs,
+    both sides of QB-source tools/objective_crosswalk.json (oldId AND newId), and the
+    ObjectiveID / Old ObjectiveID columns of the title audits (beg3/dbs2/dis4_audit.json).
+    Why (2026-11-19): BEG 3e 2.3.PCN8 was proposed GD-50-U-02, the crosswalk's oldId of
+    the time-series objective (now DS-60-U-01); the publish workflow and
+    build_title_audit.py then re-filed the new objective under DS-60-U-01.
+    Returns (ids, sources_read)."""
+    ids = {str(e.get("objectiveId") or "").strip() for e in bank}
+    read = ["bundled bank"]
+    root = find_qb_source(qb_source)
+    if root:
+        xp = root / "tools" / "objective_crosswalk.json"
+        try:
+            xw = json.loads(xp.read_text(encoding="utf-8"))
+            rows = xw if isinstance(xw, list) else xw.get("rows", xw.get("crosswalk", []))
+            for r in rows:
+                for k in ("oldId", "newId"):
+                    ids.add(str(r.get(k) or "").strip())
+            read.append(str(xp))
+        except Exception as ex:
+            print(f"WARNING: could not read {xp}: {ex}", file=sys.stderr)
+        for f in ("beg3_audit.json", "dbs2_audit.json", "dis4_audit.json"):
+            ap = root / f
+            if not ap.exists():
+                continue
+            try:
+                d = json.loads(ap.read_text(encoding="utf-8"))
+                cols, rows = d["columns"], d["rows"]
+                for col in ("ObjectiveID", "Old ObjectiveID"):
+                    if col not in cols:
+                        continue
+                    i = cols.index(col)
+                    for r in rows:
+                        v = r.get(col) if isinstance(r, dict) else (r[i] if i < len(r) else None)
+                        ids.add(str(v or "").strip())
+                read.append(str(ap))
+            except Exception as ex:
+                print(f"WARNING: could not read {ap}: {ex}", file=sys.stderr)
+    else:
+        print("WARNING: QB-source not found (pass --qb-source or set HAWKES_QB_SOURCE); "
+              "the proposed ID was checked against the bundled bank only and may "
+              "collide with an OLD ID in tools/objective_crosswalk.json.", file=sys.stderr)
+    ids.discard("")
+    return ids, read
+
+def next_id(bank, unit, sub, cog, qb_source=None):
+    """Lowest-free is NOT used: the next number after the highest ID ever used in the
+    slot (bank, crosswalk old/new, audits), so an old ID is never re-issued."""
     if not (unit and sub and cog): return None
     prefix = f"{unit}-{sub}-{cog}-"
+    ids, _ = used_ids(bank, qb_source)
     seqs = []
-    for e in bank:
-        oid = e.get("objectiveId") or ""
+    for oid in ids:
         if oid.startswith(prefix):
-            m = re.search(r"-(\d+)$", oid)
+            m = re.fullmatch(re.escape(prefix) + r"(\d+)", oid)
             if m: seqs.append(int(m.group(1)))
-    return f"{prefix}{(max(seqs)+1) if seqs else 1:02d}"
+    n = (max(seqs) + 1) if seqs else 1
+    while f"{prefix}{n:02d}" in ids:
+        n += 1
+    return f"{prefix}{n:02d}"
 
 def match(cand, bank, topk=6):
     ck = key(cand)
@@ -178,6 +242,8 @@ def main():
     ap.add_argument("objective")
     ap.add_argument("--unit"); ap.add_argument("--sub"); ap.add_argument("--cog", choices=["R","U","A"])
     ap.add_argument("--topk", type=int, default=6); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--qb-source", help="QB-source checkout (crosswalk + audits) for the new-ID check; "
+                    "default $HAWKES_QB_SOURCE or a QB-source folder found nearby")
     a = ap.parse_args()
     bank, fw = load()
     hits = match(a.objective, bank, a.topk)
@@ -196,7 +262,7 @@ def main():
         # Emit the proposed id whenever the caller supplied a slot — an author who
         # has judged a NEAR to be a template collision still needs the new code.
         if a.unit or a.sub or a.cog or v == "NONE":
-            out["proposedId"] = next_id(bank, a.unit, a.sub, a.cog)
+            out["proposedId"] = next_id(bank, a.unit, a.sub, a.cog, a.qb_source)
             out["frameworkSlots"] = suggest_slot(a.objective, fw)
         print(json.dumps(out, ensure_ascii=False, indent=2)); return
 
@@ -223,7 +289,7 @@ def main():
         print("\n>>> REVIEW: similar objectives exist. Reuse one if it means the same skill; "
               "otherwise draft a new one (below).")
     if v in ("WEAK", "NONE") or a.unit or a.sub or a.cog:
-        pid = next_id(bank, a.unit, a.sub, a.cog)
+        pid = next_id(bank, a.unit, a.sub, a.cog, a.qb_source)
         print("\n>>> DRAFT A NEW OBJECTIVE from the framework:")
         if pid: print(f"    proposed ObjectiveID: {pid}  (pass --unit/--sub/--cog to compute)")
         else:   print("    proposed ObjectiveID: pass --unit --sub --cog (e.g. --unit ND --sub 30 --cog U)")
