@@ -143,7 +143,8 @@ def check_choice(q, row, unit, spec, lab):
         if not keyed and s == want:
             out.append(('ERROR', 'gs-second-right', 'a choice marked wrong also has the asked shape.',
                         'asked %s' % want))
-        if not keyed and want == 'symmetric' and s == 'uniform':
+        # a uniform GRAPH is also symmetric; a uniform DEFINITION does not define symmetric
+        if not keyed and want == 'symmetric' and s == 'uniform' and kind == 'graph':
             out.append(('ERROR', 'gs-uniform-is-symmetric', 'a uniform graph is also symmetric, so it cannot be a wrong '
                         'choice when the question asks for a symmetric shape.', ''))
         fb = norm(q.render(a.get('explainError') or '', row))
