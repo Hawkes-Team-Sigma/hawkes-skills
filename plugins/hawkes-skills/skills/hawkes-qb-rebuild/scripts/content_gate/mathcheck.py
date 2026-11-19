@@ -74,7 +74,8 @@ def numbers_in_prose(q):
                 # a figure's description (<div id=.. class="sr-only"> after the <svg>) is the spoken copy of the
                 # drawing: exempt like the tick labels (house rule §11 Group B)
                 # either attribute order: our figures write class before id (BEG4 6.2/6.5, 2026-11-18)
-                t = re.sub(r'(</svg>|</graph>|</span>)\s*<div\b(?=[^>]*\bid="[^"]+")(?=[^>]*\bclass="[^"]*sr-only[^"]*")[^>]*>.*?</div>',
+                # a picture (<img aria-describedby=..>) followed by its description counts too (DIS 4e 3.4.8)
+                t = re.sub(r'(</svg>|</graph>|</span>|<img\b[^>]*>)\s*<div\b(?=[^>]*\bid="[^"]+")(?=[^>]*\bclass="[^"]*sr-only[^"]*")[^>]*>.*?</div>',
                            r'\1', str(v), flags=re.S)
                 # a <style> block is CSS (nth-child(10)), never shown as text
                 t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
