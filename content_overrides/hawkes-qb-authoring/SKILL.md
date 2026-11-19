@@ -180,7 +180,7 @@ You were asked to …<full question><br />&nbsp;<br />
 <body>
 ```
 (one `<br />` before the `&nbsp;`, never two).
-- **Free response, definition form** (a part that is one calculation with one formula): the definition, the formula centred, what each variable is in this question, then "You may want to check your work and try again." No "Remember that" line and no list.
+- **Free response, definition form** (a part that is one calculation with one formula): the definition, the formula centred, what each variable is in this question, then "You may want to check your work and try again." No "Remember that" line and no list. The formula is shown in general form, never the line with this version's numbers put in (that line belongs in the Solution).
 - **Free response, list form** (only a part with several distinct likely mistakes and no single formula): "You may have made a mistake in one of the following:" and a numbered `<ol>` of mistakes a student might make (not the correct steps). No formula and no "Remember that" line beside it. Never mix the two forms.
 - **Multiple choice**: one short sentence, for example "You may want to check your work and try again."
 - **Select-all (checkbox) step**: no EE on the answers (every `explainError` is `""`). One GEE: "It appears you made a mistake in one or more of the following areas:" and an `<ol>`; this opener is used on a select-all step only. The Solution takes each choice in turn and ends with the correct choices.
@@ -209,6 +209,7 @@ You were asked to …<full question><br />&nbsp;<br />
 3. **No giveaways**: the stem never names the answer; no step that only reads the largest value from a table; the answer never depends on a fact the stem does not give; a fact one step needs goes in that step; a figure in the stem never shows the value to be found (a figure labelled with a derived value goes in the step that derives it).
 4. **Versions**: 8 to 10 or more. The iteration table holds only what changes (a word, a phrase or a number); text that is the same in every version stays in the question. A value that never changes is typed into the Expression Builder, not made a variable. A figure column (a whole SVG with its description) may repeat its title and labels.
 5. **"a @Variable" must read right in every version** (no "a applicant").
+   - **Every version reads right**: the grammar follows the number ("1 hour", "1 success", "1 unit"; a number that is 1 in some version takes its unit from a cell); a fixed sentence that names a medium, a group, a purpose or a unit fits every version or becomes a cell ("unsafe water" cannot stay in a version about air quality); each choice's explanation answers that choice in every version (a choice cell that changes meaning needs an explanation cell too). Render and read every version, not only the first.
 6. **Conceptual (critique) items**: one misconception, a realistic setup, and a stem that does not assume an error exists ("Is there an error in ...? If so, which statement best explains it?"). Every choice answers the prompt; a "no error" choice is checked by computation. The shown calculation stays in the question.
 7. **Scenario `field`**: exactly one of Business / Management; Economics; Finance; Psychology; Sociology; Political Science; Biology; Public Health; Nursing / Allied Health; Engineering; Computer Science; Data Science / Analytics; Technology; Education; Environmental Science; Agriculture / Food Science; Communications / Journalism; Criminal Justice / Criminology; Medicine / Pre-Med; General; Mixed (Iterated scenario); Sports. "Mixed" only when versions span fields; "General" when none applies.
 8. **Objective: use an existing one.** Run the matcher in `hawkes-qb-objectives` (`python scripts/match_objective.py "<objective>"`) and take the best fit: copy its text into `objective` and its code into `objectiveId`. Never make up an objective code.
@@ -255,6 +256,7 @@ Never a hyphen inside `\text{}` (it is read "minus"). Never tag letters to fake 
 **Iteration cells**
 - A text cell with a number in it ("13 patients") holds the number as MathML inside the cell, not as plain text.
 - A cell used inside an expression holds no LaTeX command (`6\text{, }16` shows blank in Learn). A plain subscript cell such as `Q_{3}` is fine.
+- A sign that changes by version (<, >, =, ≈) sits in `<mo>` and its cell holds `&lt;`, `&gt;`, `=` or `≈`: a raw `<` breaks the MathML, and `\gt` or `\lt` in a cell shown through `<mtext>` prints as text ("7.00 \gt 3"). `=` only when the value is exact at the places shown, checked in every version.
 - A cell that holds a sum or a sign and sits directly inside a fraction, power, subscript or root is grouped: `{...}` in LaTeX, `<mrow>` in MathML. Otherwise Learn splits it.
 
 **Calculations**
@@ -310,7 +312,9 @@ stem is never behind a reveal.
 
 ## 10. Figures
 
-A figure is an SVG with a short plain-text `<title>` and an sr-only description joined with `aria-describedby`; the description gives each detail once and names every labelled value. Every `<text>` carries both `font-size="N"` and `style="font-size:Npx"`. No bare `<math>` inside an SVG. No label gives the answer away, and labels look the same in the figure, the text and the description.
+A figure is an SVG with a short plain-text `<title>` and an sr-only description joined with `aria-describedby`; the description gives each detail once and names every labelled value.
+
+- **The description says exactly what is shaded**: "the area to the left of it" only when the whole left tail is shaded; a strip from the mean to the marker is "the area between the mean and that marker"; a left tail is "below", never "beyond". Name only labels that sit on the axis ("a mean of 100 labeled at the top of a dashed line"). A figure that shows a computed value comes after the step that computes it. Every `<text>` carries both `font-size="N"` and `style="font-size:Npx"`. No bare `<math>` inside an SVG. No label gives the answer away, and labels look the same in the figure, the text and the description.
 
 ---
 
@@ -361,6 +365,7 @@ A figure is an SVG with a short plain-text `<title>` and an sr-only description 
 2. Check by hand, in **every** version:
    - the scenario and numbers are realistic;
    - every correct answer is correct, and every calculation line gives its shown result, with `=` or `≈` right for that version;
+   - every version reads right: grammar with the number, sentences that fit that version's scenario, and each choice's explanation answering that choice;
    - every wrong answer is a real misconception with an accurate explanation, and none rounds to a correct answer;
    - the wording is clear, in the book's voice, and the book's wording is used for every rule and definition;
    - the Solution follows the book's method and the Solution order (section 5);

@@ -124,7 +124,7 @@ Part 2 gives the conditions for every section).
 4. **Normal model of a quantity that cannot be negative**: SD ≤ mean ÷ 3 in every version.
 5. **Coefficient of variation needs ratio data**: prices, counts, weights, times. Never temperatures, years, IQ, SAT/ACT, ratings, pH, or data that can be negative. The mean is not close to zero.
 6. **Empirical rule**: the stem says the data are bell-shaped (or approximately normal); values are exactly 1, 2 or 3 SD from the mean; the Solution says "approximately". **Chebyshev**: k > 1, and the question asks for a minimum ("at least").
-7. **Real data (RD questions) match the cited source exactly.** The source is one short line, data source only, in italics at the bottom of the stem, and never repeated in a tutor field. GSS data use the main sample only. Other question types may use invented data, as long as the values are realistic.
+7. **Real data (RD questions) match the cited source exactly.** The source is one short line, data source only, in italics at the bottom of the stem, and never repeated in a tutor field. Check every count and statistic against the source before building, and say in the source line what each number is (the period it covers, and "compound average" or "mean"). GSS data use the main sample only. Other question types may use invented data, as long as the values are realistic.
 8. **Sensitive topics** (politics, drugs, health) are fine when the question takes no position; in an RD question the data are real and cited. No religion.
 9. **No invented sources**: never a made-up post, tweet or quote. A scenario character who makes a decision is fine.
 10. **Names and roles**: names from a wide range of countries and ethnicities, not the same few names again; men and women outside traditional roles.
@@ -211,7 +211,7 @@ You were asked to …<full question><br />&nbsp;<br />
 <body>
 ```
 (one `<br />` before the `&nbsp;`, never two).
-- **Free response, definition form** (a part that is one calculation with one formula): the definition, the formula centred, what each variable is in this question, then "You may want to check your work and try again." No "Remember that" line and no list.
+- **Free response, definition form** (a part that is one calculation with one formula): the definition, the formula centred, what each variable is in this question, then "You may want to check your work and try again." No "Remember that" line and no list. The formula is shown in general form, never the line with this version's numbers put in (that line belongs in the Solution).
 - **Free response, list form** (only a part with several distinct likely mistakes and no single formula): "You may have made a mistake in one of the following:" and a numbered `<ol>` of mistakes a student might make (not the correct steps). No formula and no "Remember that" line beside it. Never mix the two forms.
 - **Multiple choice**: one short sentence, for example "You may want to check your work and try again."
 - **Select-all (checkbox) step**: no EE on the answers (every `explainError` is `""`). One GEE: "It appears you made a mistake in one or more of the following areas:" and an `<ol>`; this opener is used on a select-all step only. The Solution takes each choice in turn and ends with the correct choices.
@@ -241,6 +241,7 @@ You were asked to …<full question><br />&nbsp;<br />
 3. **No giveaways**: the stem never names the answer; no step that only reads the largest value from a table; the answer never depends on a fact the stem does not give; a fact one step needs goes in that step; a figure in the stem never shows the value to be found (a figure labelled with a derived value goes in the step that derives it).
 4. **Versions**: 8 to 10 or more. The iteration table holds only what changes (a word, a phrase or a number); text that is the same in every version stays in the question. A value that never changes is typed into the Expression Builder, not made a variable. A figure column (a whole SVG with its description) may repeat its title and labels.
 5. **"a @Variable" must read right in every version** (no "a applicant").
+   - **Every version reads right**: the grammar follows the number ("1 hour", "1 success", "1 unit"; a number that is 1 in some version takes its unit from a cell); a fixed sentence that names a medium, a group, a purpose or a unit fits every version or becomes a cell ("unsafe water" cannot stay in a version about air quality); each choice's explanation answers that choice in every version (a choice cell that changes meaning needs an explanation cell too). Render and read every version, not only the first.
 6. **Section fit**: a question belongs to the lesson whose objectives and exercises it matches. In BEG4, content the learn-screen widgets teach is in scope even when BEG3 did not cover it (for example, per-category contributions in 10.6).
 7. **Conceptual (critique) items**: one misconception, a realistic setup, and a stem that does not assume an error exists ("Is there an error in ...? If so, which statement best explains it?"). Every choice answers the prompt; a "no error" choice is checked by computation. The shown calculation stays in the question.
 8. **Discrete vs continuous**: discrete is a count with gaps between the possible values, never "whole numbers only". The type belongs to the quantity, not to how it was measured.
@@ -290,6 +291,7 @@ Never a hyphen inside `\text{}` (it is read "minus"). Never tag letters to fake 
 **Iteration cells**
 - A text cell with a number in it ("13 patients") holds the number as MathML inside the cell, not as plain text.
 - A cell used inside an expression holds no LaTeX command (`6\text{, }16` shows blank in Learn). A plain subscript cell such as `Q_{3}` is fine.
+- A sign that changes by version (<, >, =, ≈) sits in `<mo>` and its cell holds `&lt;`, `&gt;`, `=` or `≈`: a raw `<` breaks the MathML, and `\gt` or `\lt` in a cell shown through `<mtext>` prints as text ("7.00 \gt 3"). `=` only when the value is exact at the places shown, checked in every version.
 - A cell that holds a sum or a sign and sits directly inside a fraction, power, subscript or root is grouped: `{...}` in LaTeX, `<mrow>` in MathML. Otherwise Learn splits it.
 
 **Calculations**
@@ -355,6 +357,7 @@ stem is never behind a reveal.
 - No label collides with another in any version, and figure values use the step's decimal places.
 - Every `<text>` carries both `font-size="N"` and `style="font-size:Npx"`; numbers use `font-family="'DejaVu Sans','Segoe UI',Arial,Helvetica,sans-serif"`.
 - No bare `<math>` inside an SVG (plain `<text>` is the default).
+- **The description says exactly what is shaded**: "the area to the left of it" only when the whole left tail is shaded; a strip from the mean to the marker is "the area between the mean and that marker"; a left tail is "below", never "beyond". Name only labels that sit on the axis ("a mean of 100 labeled at the top of a dashed line"). A figure that shows a computed value comes after the step that computes it.
 - **Accessible name**: the `<title>` is a short plain-text name and the description is an sr-only div, joined with `aria-describedby`. If the title only repeats the description, drop the title and point `aria-labelledby` at the description. The description gives each detail once, states the shading once, names every labelled value, and says negatives in words ("z = negative 1.50").
 
 ---
@@ -406,6 +409,7 @@ stem is never behind a reveal.
 2. Check by hand what the validator cannot:
    - the conditions (section 3) and every accepted answer (section 4) in **every** version, and each mistake stored from both routes when two are accepted;
    - every calculation line gives its shown result in every version, with `=` or `≈` right for that version;
+   - every version reads right: grammar with the number, sentences that fit that version's scenario, and each choice's explanation answering that choice;
    - the table vs technology note is there when the routes can differ, in the approved wording;
    - the Solution order and closing line (section 5);
    - no giveaways and balanced choices (section 6);
