@@ -23,7 +23,8 @@ Every choice is judged: the keyed choice must have the asked shape and be the on
 does. A wrong choice whose feedback says "The graph you chose is <shape>" must have that shape.
 A choice that is a definition sentence is matched to its shape by the book's words.
 
-Spec: {"topic": "graph_shape"}   (optionally "set": the variable set name)
+Spec: {"topic": "graph_shape"}   (optionally "set": the variable set name; "graph": the column of a
+graph SHOWN in the question, when the question asks for that graph's shape and the choices are words)
 """
 import re
 from decimal import Decimal
@@ -81,7 +82,23 @@ def shape(h):
 
 
 def definition_shape(text):
-    t = text.lower()
+    t = text.lower().strip().rstrip('.')
+    # a choice that is just a shape name ("Symmetric, but not uniform" is symmetric)
+    if t in ('uniform',):
+        return 'uniform'
+    if t.startswith('symmetric'):
+        return 'symmetric'
+    if t in ('skewed to the right', 'skewed to the left'):
+        return t
+    # "where do the data fall" statements (BEG 3e 2.3.PCN8-11 Step-By-Step part 1)
+    if t.startswith('evenly across all'):
+        return 'uniform'
+    if t.startswith('evenly on both sides'):
+        return 'symmetric'
+    if t.startswith('on the left side') and 'tail on the right' in t:
+        return 'skewed to the right'
+    if t.startswith('on the right side') and 'tail on the left' in t:
+        return 'skewed to the left'
     if 'relatively the same' in t or 'rectangular' in t:
         return 'uniform'
     if 'mirror' in t or 'evenly on both sides' in t:
@@ -116,6 +133,16 @@ def check_choice(q, row, unit, spec, lab):
     if unit.get('answerType') != 'multipleChoice':
         return None
     want = asked(_prompt(q, unit, row))
+    shown = None
+    if want is None and spec.get('graph'):
+        h = bars(q.cell(spec.get('set') or next(iter(q.sets)), spec['graph'], row))
+        if h:
+            want, near, why = shape(h)
+            shown = why
+            if want is None:
+                return [('ERROR', 'gs-no-shape', "the question's graph has no clear shape.", why)]
+            if near:
+                pass                          # reported once per version in check_version
     if want is None:
         return None
     out = []
@@ -148,7 +175,7 @@ def check_choice(q, row, unit, spec, lab):
             out.append(('ERROR', 'gs-uniform-is-symmetric', 'a uniform graph is also symmetric, so it cannot be a wrong '
                         'choice when the question asks for a symmetric shape.', ''))
         fb = norm(q.render(a.get('explainError') or '', row))
-        m = re.search(r'The graph you chose is (uniform|symmetric|skewed to the right|skewed to the left)', fb)
+        m = re.search(r'The graph you chose is (uniform|symmetric|skewed to the right|skewed to the left)', fb)             or (re.search(r'shape is (uniform|symmetric|skewed to the right|skewed to the left)', fb) if shown else None)
         if m and m.group(1) != s:
             out.append(('ERROR', 'gs-feedback-shape', 'a wrong choice\'s feedback names a different shape from its graph.',
                         'feedback says %s, graph is %s' % (m.group(1), s)))
@@ -161,6 +188,13 @@ def check_choice(q, row, unit, spec, lab):
 
 def check_version(q, row, spec):
     out = list(wording_checks(q, row))
+    if spec.get('graph'):
+        h = bars(q.cell(spec.get('set') or next(iter(q.sets)), spec['graph'], row))
+        if h:
+            s_, near, why = shape(h)
+            if near:
+                out.append(('WARN', 'gs-near-cutoff', 'stem', "the question's graph is close to the line between two "
+                            'shapes; a person should look at it.', '%s: %s' % (s_, why)))
     for lab, unit, sbs in q.parts():
         if unit.get('answerType') != 'multipleChoice':
             continue
