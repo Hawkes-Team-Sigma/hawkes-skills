@@ -7262,14 +7262,14 @@ def check_figure_shading_description(q, warnings):
 # Five were rules already that no check could see; five are new. Each check was run on the
 # copies Elite flagged (QB-source git ccd477f4) and on the fixed copies (f173596b, ceb512b3).
 
-_DEF_CUE = re.compile(r'\b(?:where|here,|stands? for|represent\w*|is the|are the|denotes?)\b', re.I)
+_DEF_CUE = re.compile(r'\b(?:where|here,|stands? for|represent\w*|is the|are the|denotes?|equals?|equal to)\b', re.I)
 
 
 def check_hint_formula_symbols(q, warnings):
     """A hint that shows a formula says what each letter stands for (rule hint-gives-solution-formula,
     Elite 2026-11-10). 5.3.TB11-16 showed the Poisson sum with lambda and k and never said what they
     were; the general feedback did (Elite, 2026-11-19). Flags a hint whose centred formula has no
-    'where ... is' / 'Here, ... is the ...' sentence after it."""
+    'where ... is' / 'Here, ... is the ...' sentence before or after it in the hint body."""
     E = {e.get("index"): (e.get("value") or "") for e in q.get("expressions") or [] if isinstance(e, dict)}
     if re.search(r'\bDIS\d', str(q.get("name") or "")):
         return
@@ -7289,7 +7289,9 @@ def check_hint_formula_symbols(q, warnings):
             f = next((i for i in idx if is_formula(E.get(i, ""))), None)
             if f is None:
                 continue
-            rest = h[m.end():]
+            # the letters may be named before the formula too ("where n is the number of trials and
+            # p is ...: mu = np", 5.2.CQ6; "the standard error is the ... divided by ... n", 7.1.CQ4)
+            rest = h[:m.start()] + " " + h[m.end():]
             # a definition list built as an expression ("n &= \text{total number of items}") also counts
             defs = any("\\text{" in E.get(int(i), "") and "=" in E.get(int(i), "")
                        for i in re.findall(r"@Expression\[(\d+)\]", rest))
