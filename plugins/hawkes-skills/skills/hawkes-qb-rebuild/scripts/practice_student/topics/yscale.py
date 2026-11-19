@@ -8,7 +8,8 @@ The book gives the principle ("check to make sure that the scale represents the 
 cut-offs are ours (BEG 3e 2.3.PCN6, Hala 2026-11-19), set so each version is clearly one kind:
   appropriate  axis from 0 to at most 1.5 times the largest value;
   too large    axis from 0 to at least 3 times the largest value;
-  too small    axis starts above 0, at or above half of the smallest value.
+  too small    axis starts above 0, at or above half of the smallest value, and at least 40% of the way up
+               the axis (2026-11-19 review: starts at 14-30% read as appropriate).
 Anything else is "unclear" and an ERROR: the version could be argued either way.
 
 Judged: the keyed choice names the graph's kind and no other choice does; a wrong choice's feedback
@@ -53,7 +54,7 @@ def kind(cell):
         return 'ok', why
     if lo == 0 and hi >= 3 * max(vals):
         return 'large', why
-    if lo > 0 and lo >= min(vals) / 2 and lo <= min(vals):
+    if lo > 0 and lo >= min(vals) / 2 and lo <= min(vals) and lo >= 0.4 * hi:
         return 'small', why
     return 'unclear', why
 
