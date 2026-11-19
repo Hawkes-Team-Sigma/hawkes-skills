@@ -126,6 +126,11 @@ where the value was $325, and true distractors. The validator checks format, nev
    reach it, ask her to attach it. Read every seed: each seed's question, choices
    and key (`correctCaption`). The solution is captured for the first seed only;
    feedback for every wrong answer only when the scrape ran with "probe all wrong".
+   **Pictures.** The scraper (5.8.0 on) saves the pictures Learn serves itself, but a QB
+   question's picture sits on QB's image server, which a page cannot read, so the scrape
+   holds only its address. Right after the scrape, run
+   `python tools/scrape_add_qb_pictures.py <scrape.json>` in QB-source: it downloads every
+   QB picture into the scrape's `images` as `qb_<uuid>` (2026-11-19, BEG3 2.3: 14 pictures).
 2. **The audit** (`beg3_audit.json`, `dbs2_audit.json`, `dis4_audit.json` in
    QB-source) decides the objective (ObjectiveID, ObjectiveName) and the level of
    difficulty (0 = Low, 1 = Medium, 2 = High). Both can be changed later at
