@@ -489,6 +489,38 @@ def _save(path, q, kind, rec):
     entry[kind + "_checks"] = lst + [rec]     # a new check by the same person replaces theirs
     store[file_key(path)] = entry
     save_store(store)
+    _mirror(path, q, kind, rec)
+
+
+def _mirror(path, q, kind, rec):
+    """The gate keeps its own store (_content_gate/signoffs.json), but the QB-source library page reads
+    QB-source/math_signoff.json. A gate sign-off of a file inside QB-source is written there too, so the
+    page shows it (Hala 2026-11-18: the Chapter 7 gate sign-offs never reached the page). The entry's
+    'file' points at the question in the repo when one with the same key exists."""
+    ap = os.path.abspath(path)
+    parts = ap.replace("\\", "/").split("/")
+    if "QB-source" not in parts:
+        return
+    repo = "/".join(parts[:parts.index("QB-source") + 1])
+    mirror = os.path.join(repo, "math_signoff.json")
+    if os.path.abspath(mirror) == os.path.abspath(STORE) or not os.path.exists(mirror):
+        return
+    key = file_key(path)
+    m = json.load(open(mirror, encoding="utf-8"))
+    e = m.get(key) or {}
+    e["question"] = q.get("name") or key
+    if not e.get("file"):
+        import glob as _g
+        hit = _g.glob(os.path.join(repo, "*", "json writer", "*", key + ".json"))
+        e["file"] = os.path.relpath(hit[0] if hit else ap, repo).replace("\\", "/")
+    e[kind] = rec
+    lst = [c for c in e.get(kind + "_checks") or [] if not (c.get("by") == rec.get("by") and c.get("type") == rec.get("type"))]
+    e[kind + "_checks"] = lst + [rec]
+    m[key] = e
+    with open(mirror, "w", encoding="utf-8") as f:
+        json.dump(m, f, indent=2, ensure_ascii=False, sort_keys=True)
+        f.write("\n")
+    print("also recorded in", mirror)
 
 
 def main():
