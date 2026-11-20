@@ -539,6 +539,30 @@ def check_tutor_standard(data, errors, warnings):
     def has_visual(text):
         return bool(VISUAL.search(text)) or bool(DATA_DIV.search(text)) or any(r in text for r in vrefs)
 
+    # A per-distractor EE may centre a FORMULA on its own line (Elite 4.6.RD1, 2026-11-05: "the formula
+    # or rule that gives the correct answer, centred on its own line"). Only a centred expression that is
+    # a data display (no relation in it) counts as repeating the graph/table. Before 2026-11-20 every
+    # centred @Expression counted, so a multiple-choice EE could not follow the centring rule at all
+    # (6.4.RD1-RD3, CQ2, CQ3: WARN inline vs ERROR centred).
+    _expr_val = {e["index"]: (e.get("value") or "") for e in (data.get("expressions") or [])
+                 if isinstance(e, dict) and isinstance(e.get("index"), int)}
+    _CENTRED_EXPR = re.compile(r'<div[^>]*text-align:\s*center[^>]*>\s*@Expression\[(\d+)\]\s*</div>', re.I)
+
+    def ee_has_visual(text):
+        if VISUAL.search(text) or any(r in text for r in vrefs):
+            return True
+        if not DATA_DIV.search(text):
+            return False
+        for m in DATA_DIV.finditer(text):
+            frag = text[m.start():m.start() + 200]
+            cm = _CENTRED_EXPR.match(frag)
+            if not cm:
+                return True
+            v = _expr_val.get(int(cm.group(1)), "")
+            if not re.search(r"=|\\(?:approx|le|ge|lt|gt|neq|leq|geq)\b|[<>]", v):
+                return True
+        return False
+
     _hdr_stmt = {"cur": "", "si": None}
 
     def check_header_field(label, value, stmt_has_visual):
@@ -745,7 +769,7 @@ def check_tutor_standard(data, errors, warnings):
         if value.lstrip().startswith(ASKED):
             errors.append(f"{label}: per-distractor EE must NOT use the "
                           f"'{ASKED}' header")
-        if has_visual(value):
+        if ee_has_visual(value):
             errors.append(f"{label}: per-distractor EE must not repeat the "
                           f"graph/table")
         # The closing sentence is often baked into the variable column, so the
@@ -7381,6 +7405,37 @@ def check_card_function_one_expression(q, warnings):
                 break
 
 
+_DOTTED_NO_FA = re.compile(r'<mtext>[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+</mtext>(?:\s*</mrow>)*\s*<mo[^>]*>\(</mo>')
+_SINGLE_ARG_MN = re.compile(r'<mo>&#x2061;</mo>\s*<mo[^>]*>\(</mo>\s*<mn>[^<]*</mn>\s*<mo[^>]*>\)</mo>')
+_OLD_UNIT = re.compile(r'<mrow[^>]*class="MathML-Unit"[^>]*>\s*<mi mathvariant="normal"[^>]*>[^<]{1,8}</mi>\s*</mrow>')
+
+
+def check_learn_speech_forms(q, errors):
+    """MathML forms that Learn's reader (MathJax 4.1.0) speaks wrongly, measured on the live page
+    2026-11-20 (Elite 6.3.CQ3: 'NVDA reads times between DIST and the parenthesis'):
+    - a dotted command name in <mtext> straight before '(' -> 'NORM dot DIST times open paren'. Put
+      <mo>&#x2061;</mo> after the name. An Expression Builder re-save drops the mark, so this guards it;
+    - a single <mn> argument after the mark -> 'NORM dot S dot INV of 0.7000' (parentheses lost). Hold
+      the argument in <mtext>;
+    - a unit whose class sits on an <mrow> around <mi mathvariant="normal"> -> '98.25 normal F'. Use
+      <mo rspace="thickmathspace">&#x2062;</mo><mi class="MathML-Unit" mathvariant="normal">F</mi>."""
+    for e in q.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        m = e.get("mathml") or ""
+        idx = e.get("index")
+        if _DOTTED_NO_FA.search(m):
+            errors.append(f"expressions[{idx}]: a dotted command name is followed by '(' with no "
+                          f"<mo>&#x2061;</mo> -- Learn reads it 'times open paren' (Elite 6.3.CQ3, 2026-11-20)")
+        if _SINGLE_ARG_MN.search(m):
+            errors.append(f"expressions[{idx}]: single <mn> argument after a command -- Learn drops the "
+                          f"parentheses ('of 0.7000'); hold the argument in <mtext> (2026-11-20)")
+        if _OLD_UNIT.search(m):
+            errors.append(f"expressions[{idx}]: unit class on an <mrow> -- Learn reads 'normal' before the "
+                          f"unit; use <mi class=\"MathML-Unit\" mathvariant=\"normal\"> after "
+                          f"<mo rspace=\"thickmathspace\">&#x2062;</mo> (2026-11-20)")
+
+
 def check_header_paraphrase_repeats(q, warnings):
     """The tutor header's opening line paraphrases the QUESTION only and does not re-describe the
     scenario (TUTOR_HEADER_STANDARD 1a). 6.5.CQ4 opened 'You were asked to critique a student's
@@ -7678,6 +7733,7 @@ def run_checks(data):
     check_hint_formula_symbols(data, warnings)
     check_sbs_last_accepts_main(data, warnings)
     check_card_function_one_expression(data, warnings)
+    check_learn_speech_forms(data, errors)
     check_header_paraphrase_repeats(data, warnings)
     check_double_break_nbsp(data, warnings)
     check_sr_desc_in_nowrap(data, warnings)
