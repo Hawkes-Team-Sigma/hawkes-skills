@@ -7406,7 +7406,7 @@ def check_card_function_one_expression(q, warnings):
 
 
 _DOTTED_NO_FA = re.compile(r'<mtext>[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+</mtext>(?:\s*</mrow>)*\s*<mo[^>]*>\(</mo>')
-_SINGLE_ARG_MN = re.compile(r'<mo>&#x2061;</mo>\s*<mo[^>]*>\(</mo>\s*<mn>[^<]*</mn>\s*<mo[^>]*>\)</mo>')
+_SINGLE_ARG_MN = re.compile(r'<mo>&#x2061;</mo>\s*<mo[^>]*>\(</mo>\s*(?:<mn>[^<]*</mn>|<mtext>@Variable[^<]*</mtext>)\s*<mo[^>]*>\)</mo>')
 _OLD_UNIT = re.compile(r'<mrow[^>]*class="MathML-Unit"[^>]*>\s*<mi mathvariant="normal"[^>]*>[^<]{1,8}</mi>\s*</mrow>')
 
 
@@ -7415,8 +7415,11 @@ def check_learn_speech_forms(q, errors):
     2026-11-20 (Elite 6.3.CQ3: 'NVDA reads times between DIST and the parenthesis'):
     - a dotted command name in <mtext> straight before '(' -> 'NORM dot DIST times open paren'. Put
       <mo>&#x2061;</mo> after the name. An Expression Builder re-save drops the mark, so this guards it;
-    - a single <mn> argument after the mark -> 'NORM dot S dot INV of 0.7000' (parentheses lost). Hold
-      the argument in <mtext>;
+    - a single <mn> argument after the mark -> 'NORM dot S dot INV of 0.7000' (parentheses lost). An
+      <mtext>@Variable</mtext> argument does not help: Learn swaps in the cell's SetMathML (<mn>), walk 3
+      2026-11-20. Hold the brackets as text beside the name, with aria-labels:
+      <mrow aria-label="NORM dot S dot INV open paren"><mtext>NORM.S.INV(</mtext></mrow> arg
+      <mrow aria-label="close paren"><mtext>)</mtext></mrow> (tested on Learn);
     - a unit whose class sits on an <mrow> around <mi mathvariant="normal"> -> '98.25 normal F'. Use
       <mo rspace="thickmathspace">&#x2062;</mo><mi class="MathML-Unit" mathvariant="normal">F</mi>."""
     for e in q.get("expressions") or []:
@@ -7429,7 +7432,8 @@ def check_learn_speech_forms(q, errors):
                           f"<mo>&#x2061;</mo> -- Learn reads it 'times open paren' (Elite 6.3.CQ3, 2026-11-20)")
         if _SINGLE_ARG_MN.search(m):
             errors.append(f"expressions[{idx}]: single <mn> argument after a command -- Learn drops the "
-                          f"parentheses ('of 0.7000'); hold the argument in <mtext> (2026-11-20)")
+                          f"parentheses ('of 0.7000'); put '(' in the name's <mtext> with aria-label '... open paren' and ')' in "
+                          f"an <mtext> labelled 'close paren' (2026-11-20)")
         if _OLD_UNIT.search(m):
             errors.append(f"expressions[{idx}]: unit class on an <mrow> -- Learn reads 'normal' before the "
                           f"unit; use <mi class=\"MathML-Unit\" mathvariant=\"normal\"> after "
