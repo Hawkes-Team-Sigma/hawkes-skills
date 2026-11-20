@@ -249,6 +249,8 @@ d.addEventListener("keydown", function (e) {
 *History (Aug 2026): 31 widgets across chapters 2–6 shipped the selecting form.
 It is the defect the reviewer logged as systematic issue 19.*
 
+*(QA round 6, 2026-11-20.)* This is for choices that are graded. Choices that only switch what is shown, such as the option chips on a Function Finder card, select at once on an arrow key (Hala, 2026-11-20; rule 65 (g)).
+
 **8. A dialog takes focus, gives it back, and marks the rest INERT.** The
 Technology Instructions partial does all three — if you paste it unmodified you
 inherit them. Opening without moving focus leaves a reader on the question
@@ -1158,6 +1160,8 @@ this skill or in `hawkes-interactive-html`, dated, so the next screen reuses it.
 An assumption is not an approved requirement.
 
 *(QA round 6, 2026-11-20.)* Decided by Hala (SME), 2026-11-20: (a) after "all parts complete" an Explore widget stays in free exploration: Run, sliders and Clear graph stay usable, with no more guided steps or step messages (6.5 #58); (b) the graph-only "Clear graph" is hidden while guided Run steps are in progress and shown only in free exploration (rule 79); (c) number-box limits stay as rule 58 says, set for each widget where the figure still reads, with a message naming the range; (d) axis range as rule 70 says.
+
+*(QA round 6, 2026-11-20.)* Decided by Hala, 2026-11-20, for the Technology Instructions window (Function Finder): (e) opened from a CYU (compact=1) it follows the CYU's theme, which is light; the sun button still switches, and a choice made there is not saved for the next CYU; (f) its step examples keep their own numbers and do not take the CYU's values: the Finder is shared by every example and chapter (6.5a Technology Instructions item 20, closed as by design); (g) the option chips on a Finder card (A value x or z, A sample mean, ...) select at once on an arrow key, the standard radio pattern: nothing is graded, so no commit step is needed. Rule 7's move-then-commit stays for CYU answer choices, where a selection is graded.
 
 **66. Write the focus map before building.** A short table, one row per action
 that changes the screen (Start, Next part, Back, choosing a tab, Run, Reset part,
