@@ -6,11 +6,11 @@ A rule is only real if something fails when it is broken. This table is the answ
 |---|---|
 | tracked rules | 189 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 102 |
+| enforced as a WARNING only (never blocks) | 100 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
 | not on the reviewer checklist | 112 |
-| validator checks total | 103 ERROR / 206 WARN |
+| validator checks total | 106 ERROR / 206 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -134,7 +134,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **subscript-label-size** — A word subscript carrying a VARIABLE placeholder renders at full size in <mtext>: MathJax applies scriptlevel to <mi> and not to a text token substituted after the row is sized, so the MathML subscript matched the body text while the HTML <sub> beside it shrank. Write <mi mathvariant="normal">. NOT \text{SAT} from the Builder, which sizes correctly -- matching that flagged seven correct expressions in 3.3.RD1  (1 warn checks)
 - **signed-number-token** — A sign INSIDE the number token is read 'minus 1 period 71'. The expression-side rules have said this since 2026-08-26; what had no check was hand-written MathML in a VARIABLE CELL, where 3.2.RD1's squared-deviation tables carried <mn>-1.71</mn> in every row. The sign is its own <mo> inside a braced ORD row  (2 warn checks)
 - **ordinal-spoken** — An ordinal stays plain HTML per the Expression Builder exception AND still takes §0's spoken twin. Two rules that look like one, which is why the second went unwritten: a numeric ordinal reads as the word ('fourth'), a VARIABLE one as 'i superscript t h'  (1 warn checks)
-- **runtogether-spoken** — stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here. Extended 2026-09-29 (Elite, 3.2.RD1): a twin speaks every symbol the visible half shows, so stdev() is 'S T dev, open parenthesis, close parenthesis'  (2 warn checks)
 - **parallel-calc-table** — Two calculations with the same steps (the lower and upper endpoint of an interval) go side by side in a two-column data-table under one lead-in, the way the book prints them, not as two stacked centred expressions under two lead-ins. Overrules 'separate expressions each get their own sentence' for that case. Elite, 3.2.CQ8, 2026-09-29  (1 warn checks)
 - **tech-list-name** — No one-letter list name in a technology step: sd(a) / a <- c(...) was reported as not heard clearly. Name the list for what it holds (denver, boston). x and y pass (Elite's own 3.2.CQ1); other letters are unruled, so the check fires on a and b only. Elite, 3.2.RD1, 2026-09-29  (1 warn checks)
 - **solution-full-stop** — A Solution ends with a full stop, never a blank, a bare value or an unpunctuated quote. DISTINCT from solution-closer, which is about whether to write a 'Therefore' closer at all and stays an editorial call. A check must resolve @Expression / @Variable refs first or it is 87% false positives  (1 warn checks)
@@ -162,7 +161,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
 - **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (3 warn checks)
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
-- **dotted-names** — Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only  (4 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (2 warn checks)
 - **units-form** — Full-form units plain text; abbreviated units via \unit{}  (6 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
@@ -257,7 +255,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `display-expression-in-div` | WARN | 0/1 | 7 | 1 |
 | `distribution-calc-table` | WARN | 0/1 | — | 0 |
 | `dotted-function-name-twin` | WARN | 0/1 | — | 3 |
-| `dotted-names` | WARN | 0/4 | 12c, 19h | 7 |
 | `ee-formula-centered` | WARN | 0/2 | — | 1 |
 | `eqalign-variable-once` | WARN | 0/1 | — | 1 |
 | `expression-not-var-letters` | WARN | 0/1 | — | 0 |
@@ -300,7 +297,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `rounding-instruction` | WARN | 0/1 | — | 1 |
 | `rstyle-fn-split` | WARN | 0/1 | — | 2 |
 | `runtogether-names` | WARN | 0/2 | 12b, 19j | 4 |
-| `runtogether-spoken` | WARN | 0/2 | 19j | 1 |
 | `sbs-header-matches-solution` | WARN | 0/1 | 7 | 1 |
 | `sbs-last-accepts-main` | WARN | 0/1 | — | 1 |
 | `sbs-mc-settings` | WARN | 0/1 | — | 1 |
@@ -349,6 +345,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 9 |
 | `div-spacing` | ERROR | 1/10 | 7 | 7 |
+| `dotted-names` | ERROR | 1/4 | 12c, 19h | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
@@ -374,6 +371,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `portal-mtext-edge-space` | ERROR | 1/0 | — | 0 |
 | `portal-unit-space` | ERROR | 1/0 | — | 0 |
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
+| `runtogether-spoken` | ERROR | 1/2 | 19j | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |

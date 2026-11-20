@@ -743,8 +743,8 @@
  {
   "id": "runtogether-spoken",
   "statement": "stdev and stdevp take the sr-only twin, spoken 'S T dev' / 'S T dev p'. The split that repairs poissoncdf does not apply -- the pieces are not separate morphemes -- so the run-together debt the dotted-name rule parks is discharged with a twin here. Extended 2026-09-29 (Elite, 3.2.RD1): a twin speaks every symbol the visible half shows, so stdev() is 'S T dev, open parenthesis, close parenthesis'",
-  "enforced": "WARN",
-  "error_checks": 0,
+  "enforced": "ERROR",
+  "error_checks": 1,
   "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
@@ -1756,8 +1756,8 @@
  {
   "id": "dotted-names",
   "statement": "Dotted function names (NORM.S.DIST) take a spoken twin, tutor-only",
-  "enforced": "WARN",
-  "error_checks": 0,
+  "enforced": "ERROR",
+  "error_checks": 1,
   "warn_checks": 4,
   "note_checks": 0,
   "reviewer_items": [
