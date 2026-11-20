@@ -195,6 +195,8 @@ Never write `canvas.setAttribute('aria-label', ...)`. If the canvas has been
 converted to `aria-labelledby`, that call updates an attribute nothing reads,
 and the description silently freezes at its initial value.
 
+*(QA round 6, 2026-11-20.)* An SVG figure is named the same way: `role="img"` + `aria-labelledby` on the SVG itself, never a separate hidden line beside an aria-hidden SVG, so a mouse click or a touch screen reader reads it (6.2b #24).
+
 **4. Visible keyboard focus.** WCAG 2.4.7. The skeleton ships a scoped
 `:focus-visible` rule. Widgets built before 2026-08 mostly lacked one.
 
@@ -410,6 +412,8 @@ Round 2 (issues 24, 28, 30 to 32), everywhere maths appears, feedback included:
 Never `&#8217;`, `&rsquo;` or `\u2019`. Same decision as the Other Technologies
 widgets.
 
+*(QA round 6, 2026-11-20.)* Straight double quotes too, not only apostrophes: no curly quotes in feedback or step text ("at least 32," in feedback; "more than 100" in TI-84 step 2; 6.5a #62, #79).
+
 **17. Numbers in a figure description match the page.** "probability of success
 0.50" next to a page that says 0.5 reads as a different value. Format the
 description the way the visible text writes it (0.5, 0.167; a slider's own
@@ -473,6 +477,8 @@ current step is marked:
 <li aria-current="step">Run 50 experiments.</li>
 ```
 
+*(QA round 6, 2026-11-20.)* Completed items in the Objective list are marked like completed steps (`<span class="sr-only">Completed: </span>`; 6.5 #53).
+
 **23. A control appears only when it first does something, and its arrival is
 announced.** "Show normal curve" and the plot's Reset sat under an empty graph,
 doing nothing. Show them after the first run of the part (from the start only
@@ -490,6 +496,8 @@ first (`aria-describedby="<step text id> hx-fb"`), point at the message that
 explains THIS fault (the "Enter a number" line for an empty box, the feedback
 for a wrong one), and re-apply the mark whenever the step re-renders: a box
 built in script (`createElement('input')`) needs it as much as one in the markup.
+
+*(QA round 6, 2026-11-20.)* A typed box is described by its step text at all times, in the markup, not only after Check (6.5 #52).
 
 **25. A number box accepts only digits and one decimal point**, in every
 browser: filter on `beforeinput` and on paste (`inputmode="decimal"` alone does
@@ -572,6 +580,8 @@ once with the result:
 elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span><b>Correct.</b> ' + reason;
 ```
 
+*(QA round 6, 2026-11-20.)* "You selected ..." uses the choice's own name ("Area 0.2119"), and the space before the next sentence sits outside the hidden span (rule 49), so the words never run together (6.2b #25, #29; 6.5a #73).
+
 **33. The next part unlocks on the correct answer, and the part then locks.**
 - A correct answer unlocks the next part at once (not when Next part is
   pressed), and the student hears once: "Part c is now unlocked. 3 to go."
@@ -638,6 +648,8 @@ too, uses the minus sign (U+2212), never a hyphen
 instructions, titles and box labels are `<var>z</var>`, `<var>&#956;</var>`: it
 looks the same and is read inside the sentence. MathML is for expressions.
 
+*(QA round 6, 2026-11-20.)* A letter with a mark is a spoken twin: `<span aria-hidden="true">x̄</span><span class="sr-only">x bar</span>`, and "p hat" the same; NVDA read "x̄" as "x" (Technology Instructions).
+
 **39. Number boxes: `step="any"`, their own arrow steps, and no silent fixes.**
 - `step="0.1"` with `min="0.0001"` made the browser call σ = 1 and an area of
   0.7357 "invalid entry". Use `step="any"` and handle Up/Down Arrow in script with
@@ -673,6 +685,8 @@ a side note.
 figure description moves to `aria-describedby`. Left/Right Arrow move 0.01,
 Shift + arrow or Page Up/Down 0.1, Home/End to the ends. Without it the line
 moved only with a mouse, and Enter on the "clickable" graphic made it jump.
+
+*(QA round 6, 2026-11-20.)* Every range slider has `aria-valuetext` with its meaning ("p equals 0.30", "z equals 1.28"); the status line after the student stops (rule 47) says only what changed in the figure, never the value again (6.4; 6.5 Part d).
 
 **42. Labels on a plot stay inside it and never collide.** Clamp each label's x
 so the whole label fits (leave the axis letter its corner); give the axis room
@@ -789,6 +803,8 @@ Round 3 (2026-10-07; issue numbers from the 6.5a CYU sheet):
 - **A choice set on a merged card is named by what it chooses** (`reglab`:
   "Which tail for Chi-Square Probability").
 
+*(QA round 6, 2026-11-20.)* When focus leaves the technology tab list, the Tab stop returns to the selected tab; the four dropdowns have visible labels like Search, and Chapter follows the chosen Section.
+
 ## ACCESSIBILITY — further findings (2026-10-07, BINDING)
 
 From the same chapter 6 test sheets, findings fixed in a widget that no earlier rule covered.
@@ -826,6 +842,8 @@ students with attention difficulties.
 @media (prefers-reduced-motion: reduce){ #hw-cyu .ti-btn{ animation:none; } }
 ```
 *(CYU 6.2b and 6.5a pulsed forever; decided 2026-10-07.)*
+
+*(QA round 6, 2026-11-20.)* A recording never autoplays or loops, with or without reduced motion; it starts paused with Play, as the OT recordings do (Technology Instructions, Desmos). Rule 60 follows this.
 
 **49. Displayed math is read in order, fits a phone, and is easy to find when
 magnified.** (Decided Oct 2026; layout in **Displayed math** in
@@ -924,6 +942,8 @@ z-values, minimum sample size):
 "fits without a sideways scrollbar", and in rule 34, "the pop-up title is
 Standard Normal Table". Rule 36's keyboard and highlight rules stand.*
 
+*(QA round 6, 2026-11-20.)* The table is named ONCE, by its caption. The scroll area has no role or aria-label of its own; the table is already one Tab stop (rule 36). This wins over any older wording in rule 36 (6.2b #23: name read three times).
+
 **52. In a CYU, the progress line is read at the end of the feedback.** Nothing
 is sent to the status message when an answer is picked, so nothing can be read
 before the result. The progress line ("Part c is now unlocked. 3 to go.", and on
@@ -958,6 +978,8 @@ target.focus();
 setTimeout(function(){ elLive.textContent = msg; }, 150);
 ```
 *(Extends rule 5, which already sets the message last.)*
+
+*(QA round 6, 2026-11-20.)* When a run opens a step with an answer box, focus goes to the step's instruction (`tabindex="-1"`), not the empty box; the student Tabs to the box, which is described by its step text (rule 24; 6.5 #44, reopened).
 
 **55. A run's message ends with one short line about the graph.** "Run
 complete. 551 experiments. Most fall between 1 and 4; the tallest bars are at 2
@@ -1002,6 +1024,8 @@ hidden page heading ends with it as a sentence: "Explore the Concept: How n and
 p Shape a Binomial Distribution. Activity type: Discover." (Look in
 `hawkes-interactive-html`, **Type tag**. Extends rule 44.)
 
+*(QA round 6, 2026-11-20.)* A badge that is not a control ("Steps" on a Finder card) is not styled like a button (rule 68).
+
 **60. The Technology Instructions window, round 4** (built into
 `stat-tools/BEG_Function_Finder.html`):
 - **The Steps button is outlined** like Copy (blue border, blue text), never
@@ -1028,6 +1052,8 @@ p Shape a Binomial Distribution. Activity type: Discover." (Look in
 - **Every screenshot is served with the Finder** (`img/www2/...`), never from
   www2.hawkeslearning.com, so nothing depends on the external site and Chrome
   asks for no local network access.
+
+*(QA round 6, 2026-11-20.)* Every tool's formula on a card has a spoken version, not only TI-84 (Excel, Desmos, R); maths inside step text (√(np(1−p)), P(X ≤ x)) has one too; card menu paths use › spoken "then" (">" was read "greater"); each caption is different (TI-84 steps 3 to 5 and Excel steps 2 to 4 repeated); every version of a Steps card has its screenshots (Minitab Desktop had none); on open, the Steps viewer focuses the step group (6.5a #60, #68, #74, #80).
 
 ## ACCESSIBILITY — round 5, systematic issues (2026-10-23, BINDING)
 
@@ -1061,6 +1087,8 @@ selecting a part". Next part, Back to the part before, and choosing a tab
   part sends it (the shared `cyuEnterPart()` helper). Nothing is announced
   (rule 31 stands). Replaces "the tab keeps focus" in rules 9 and 31.
 
+*(QA round 6, 2026-11-20.)* After focus moves from a tab into the part, check with NVDA that it is back in browse mode, so Down Arrow reads on: focus the heading, never the answer group (6.2b #26).
+
 **63. An earlier part's answer is read with the next part's question.** A
 "From Part a: ..." line goes INSIDE the question element, as
 `<span class="carry">` on its own line (`.prompt .carry{display:block}`), never
@@ -1092,20 +1120,21 @@ alongside their own skill.
 | 1 Keyboard accessibility | 4, 7, 8, 29, 41, 45 |
 | 2 Tab order | 13, 29, 36, 67 |
 | 3 Focus management | **Focus must land**, 11, 54, 62, 66 |
-| 4 Buttons, toggles, control names | 10, 13, 30, 46, 68 |
+| 4 Buttons, toggles, control names | 10, 13, 30, 46, 68, 83, 85 |
 | 5 Tabs, options, part navigation | 29, 30, 33, 62, 68; FF tabs under rule 45 |
-| 6 Announcements, dynamic content | 3, 9, 21, 47, 52, 54, 69 |
+| 6 Announcements, dynamic content | 3, 9, 21, 47, 52, 54, 69, 84, 86, 87 |
 | 7 Graphs and sliders | 3, 27, 41, 42, 47, 55, 56, 70 |
 | 8 Images, SVGs, alt text | 3, 60; FF alt text and empty figures under rule 45 |
 | 9 Tables | 36, 51, 71 |
 | 10 MathML and symbols | 15, 37, 38, 49 |
 | 11 Inputs and validation | 24, 25, 39, 57, 58, 72 |
 | 12 Dialogs and enlarged views | 8, 45; FF dialogs under rule 45 |
-| 13 Run, Reset, state | 13, 14, 23, 33, 56, 73 |
+| 13 Run, Reset, state | 13, 14, 23, 33, 56, 73, 79, 80 |
 | 14 Layout, zoom, contrast | **Contrast**, 19, 49, 74 |
-| 15 Content and wording | 16, 17, 26, 34, 43, 75 |
+| 15 Content and wording | 16, 17, 26, 34, 43, 75, 81, 82 |
 | 16 Decisions needing confirmation | 65 |
 | 17 Reuse and regressions | 76 |
+| Rules that pull against each other | **Rule conflicts** (after rule 87) |
 | Definition of done, required output | 77, 78 |
 
 **65. Never invent an instructional decision: ask first.** These need an
@@ -1127,6 +1156,8 @@ the subject-matter expert for the maths), then ask and wait. Meanwhile fix
 confirmed defects without changing unrelated behaviour. Record the decision in
 this skill or in `hawkes-interactive-html`, dated, so the next screen reuses it.
 An assumption is not an approved requirement.
+
+*(QA round 6, 2026-11-20.)* Decided by Hala (SME), 2026-11-20: (a) after "all parts complete" an Explore widget stays in free exploration: Run, sliders and Clear graph stay usable, with no more guided steps or step messages (6.5 #58); (b) the graph-only "Clear graph" is hidden while guided Run steps are in progress and shown only in free exploration (rule 79); (c) number-box limits stay as rule 58 says, set for each widget where the figure still reads, with a message naming the range; (d) axis range as rule 70 says.
 
 **66. Write the focus map before building.** A short table, one row per action
 that changes the screen (Start, Next part, Back, choosing a tab, Run, Reset part,
@@ -1169,6 +1200,8 @@ interaction (rule 41). A missing value is a rule 65 question. Keep the graph the
 same size across comparable modes and parts. Test each mode at the minimum, the
 maximum and two closely spaced values, by keyboard and with NVDA (rule 42).
 
+*(QA round 6, 2026-11-20.)* Axis range (decided by Hala, 2026-11-20): for a binomial with n of 20 or less, the x-axis runs from 0 to n with every value labelled, never cut short (6.5 Part d stopped at 14); with μ = 0 and σ = 1 the z-axis is labelled −3 to 3 (6.4 retest R4).
+
 **71. A data table is a real table.** `<table>` with `<th scope="col">` and
 `<th scope="row">`, and a visible `<caption>` where the table has a name (rule
 51); never a grid of `<div>`s that looks like a table and loses its headers. Test
@@ -1182,6 +1215,8 @@ non-numeric text. For each: nothing is changed in silence, a clear message is
 linked to the box, `aria-invalid` is set and then cleared once it is fixed, the
 previous valid result stays, nothing is computed from the bad value, and a valid
 value never shows an "invalid" message. Rules 24, 25, 39 and 58.
+
+*(QA round 6, 2026-11-20.)* Each box has its own message line; two boxes never share one, and every box's error can show at the same time (6.4 #4).
 
 **73. Each Reset has a named scope, and state never leaks between parts.**
 Write down what each Reset control clears (the whole part, or only the graph:
@@ -1199,11 +1234,15 @@ when the mode changes. The contrast floors under **Contrast** hold in dark mode
 too. Colour is never the only signal: a right or wrong mark has a word, and a
 curve's colour has a label.
 
+*(QA round 6, 2026-11-20.)* Graph text stays at least 12 px at 320 px (SVG viewBox labels shrank to about 8 px); the Finder's Steps viewer fits its screenshot with one scroll area (6.5a #64).
+
 **75. Words agree everywhere.** The same term for the same thing in visible
 text, accessible names and status messages; percentages with no space ("95%");
 an abbreviation spelled out in spoken text where it would be unclear. Proofread
 instructions, labels, buttons, feedback, captions and descriptions. Do not change
 maths or instructional content without review (rule 65).
+
+*(QA round 6, 2026-11-20.)* One notation per quantity in every tool: the symbols the tool prompts (TI-84 `normalcdf(lower, upper, μ, σ)`, not `mean, SD`); one number format (the same decimals for x and z; no space before %; 6.4 retest R5).
 
 **76. Fix once, everywhere, and retest the latest build.**
 - Reuse the shared, tested pieces (the skeleton, `assets/round5_helpers.js`,
@@ -1234,6 +1273,8 @@ maths speech, live announcements or the learning flow. Claude cannot run NVDA,
 so whatever was not tested by hand is reported as **not verified**, never as
 passed.
 
+*(QA round 6, 2026-11-20.)* Also: NVDA is tested in Firefox AND Chrome, with a Speech Viewer log for each speech finding; a "Partially fixed" or "Reopened" finding blocks release; the abuse paths are tested (a button pressed twice, Reset in the middle of a step, acting after completion). A number at the end of a sentence is checked by ear: "z = 2.18." was read "2 point 1 eh" (6.2b #27); recheck with another voice and with JAWS before changing anything, and if it is the voice, a hidden pause in the spoken twin fixes it.
+
 **78. The handoff summary.** Every build or fix ends with a short summary:
 - files and components changed;
 - the accessibility and functional checks run;
@@ -1243,3 +1284,59 @@ passed.
 - the checklist items that still fail or were not verified;
 - the design or maths questions waiting on a decision (rule 65);
 - the related screens that need a regression test.
+
+## ACCESSIBILITY — QA retest findings, round 6 (2026-11-20, BINDING)
+
+QA retested all five chapter 6 screens on the 11/09 build (CYU 6.2b, CYU 6.5a and its Technology Instructions window, OT 6.2.10a, Interactive 6.4, Interactive 6.5). Each rule below comes from a defect that rules 1 to 78 did not cover. Added by Hala from QA's proposals v2.
+
+**79. Guided steps count their own runs; the graph's Clear graph never breaks them.** In Interactive 6.5 Parts a and b, step 2 was complete at `total >= 51` and step 3 at `total >= 551`. The graph's clear set the total back to 0 without touching the steps, so after a clear, Run 50 gave only 50, the step stayed open, and Run 50 could be pressed again and again; the steps and the graph no longer agreed (6.5 #50).
+
+- Each guided step records what was run in that step, and its gate reads that record:
+
+```js
+stepRuns[stepIdx] = (stepRuns[stepIdx] || 0) + m;   // in add(m) and runOne()
+gates: [ function(){ return stepRuns[0] >= 1; }, function(){ return stepRuns[1] >= 50; }, ... ]
+```
+
+- The graph-only clear ("Clear graph", rule 68) is hidden while guided Run steps are in progress and shown only in free exploration, including after all parts are complete (Hala, 2026-11-20; rules 13, 65, 73).
+- While the graph is empty, Show normal curve and the dashed mean line are hidden (6.5 #51; rule 56).
+
+**80. A Run button cannot be pressed again while its run is animating.** Disable every Run button when one is pressed, and enable them again when the batch has finished drawing; move focus as rule 13 says. Extra presses queued extra batches, so the count jumped and the result was announced late (6.5 Part d).
+
+**81. The text says what the screen checks and does.** A step, a note or a closing line never promises something the screen does not do:
+
+- if a step says "run 50, then 500", the gate requires that order; otherwise the step says "run 50 or 500" (6.5 #57);
+- the closing note does not say "practice that part again" when the parts are locked (rule 33); it says "review", or the tab unlocks the part (6.5a #63).
+
+This takes rule 75 from words to behaviour.
+
+**82. Calculator keys are shown as keys.** A negative number on a TI-84 uses the (−) key; the subtraction key gives ERROR: SYNTAX. Show it as a key and say it: `(−)1E99`, "Use the (−) key, not the minus key. Type E with 2nd then , (EE)." (Technology Instructions, TI-84 step 4 showed `-1E99`.) Typed spreadsheet and R code keep the character a student types (`1-p`); rules 15 and 37 apply to displayed maths.
+
+**83. Copy keeps focus and says it worked.** After Copy, focus stays on the Copy button and the status message says "Copied to clipboard.", cleared after 3 seconds (rule 69). Use `navigator.clipboard.writeText()`; if a hidden textarea fallback is needed, return focus to the button afterwards. In the Function Finder, focus fell to the page after Copy and nothing was announced. (The OT widgets already do this, OT #18 and #28.)
+
+**84. A tab change says what changed.** Choosing a technology announces it ("Excel selected."), not the result count. "Showing 1 of 67 operations." was announced on every tool change; the count is announced only for search results.
+
+**85. Links and buttons say when they open something new.** A link with `target="_blank"` ends with hidden text: `<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>`; NVDA read "↗" as "north east arrow" (rule 10). A button that opens a dialog (Technology Instructions, Steps, Standard Normal Table) has `aria-haspopup="dialog"`.
+
+**86. A window that loads says so.** The Technology Instructions window stayed blank for 5 to 7 seconds while about 2.7 MB loaded (6.5a #81). Show "Loading instructions…" in the window (in the status region, rule 69), and move focus as rule 8 says once it is ready.
+
+**87. An operator is spoken once, in words.** A spoken twin says "times", never "asterisk times" (6.5a #15); "sqrt" is spoken "the square root of", never as one word (6.5a #69, #75: 44 steps).
+
+### Rule conflicts (check before every fix)
+
+Several reopened or new issues came from one rule meeting another. Each line says which rule wins, so a fix for one issue does not create a new one.
+
+| Rules | Side effect seen | Issue | Resolution |
+|---|---|---|---|
+| 36 vs 51 | Table name read three times; "Table.Cumulative" run together | 6.2b #23 | 51 wins: the caption is the only name; the scroll area has no role or label. |
+| 50 → 62 | After choosing a part tab, reading jumps to the answers and Down Arrow stops | 6.2b #26 | 62 wins: focus the part heading (`tabindex="-1"`), never the answer group. |
+| 6, 9 (round 2) → 31 | Question read three times; hidden instruction for screen readers only | 6.5a #44, #48; 6.2b #1 | 31 wins for choice groups. The older wording in 6 and 9 round 2 is superseded and is not rebuilt. |
+| 9 vs 52 (with 32, 49) | "You selected 0.2454.Not quite." words run together | 6.2b #25; 6.5a #73 | 52 for CYUs, 9 for Explore widgets; the space goes outside the hidden span. |
+| 54 + 24 | The empty np box is read before its instruction | 6.5 #44 | Focus the step instruction; describe the box by its step text at all times. |
+| 13, 23, 56, 73 vs 79 | Graph clear during guided steps lets Run repeat; curve and mean line on an empty graph | 6.5 #50, #51 | Rule 79. |
+| 40, 46, 9 (round 2), 69 | Result read twice; status message filled on load; result before "pressed" | 6.4 #6, #8 | Status message empty on load, cleared after it is read, set 0.5 s after the toggle; visible result line `aria-hidden`. Test the three together. |
+| 41 vs 47 | The value read twice | 6.4; 6.5 Part d | `aria-valuetext` gives the value; the line after stopping says only what changed. |
+| 15, 37 vs Finder round 2 vs 82 | Excel `1-p` is right as typed; TI-84 `-1E99` hides the (−) key | Technology Instructions | Displayed maths uses −; typed code keeps `-`; TI-84 negatives show (−). A hyphen check skips `<code>`. |
+| 48 vs 60 | Desmos recording autoplays and loops without reduced motion | Technology Instructions | 48 wins: never autoplay. |
+| 33 vs 64 | Closing note promises practice; the tab shows a locked part | 6.5a #63 | Rule 81. |
+| 1 (shared `.sr-only` CSS) | A shared change reaches every widget | All screens | Rule 76: list the screens and retest them. |
