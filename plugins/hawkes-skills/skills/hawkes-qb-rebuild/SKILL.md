@@ -255,7 +255,7 @@ upload file (`hawkes-qb-bulk-upload`).
    | 10. Practice student: every correct route graded right, every misconception graded wrong, in every version | run after applying; say "to run" in the proposal |
    | 11. Same work in every version: the same number of data values and the same kind of numbers (negatives, decimals, a whole or decimal mean), so every student is graded on the same task | which versions differ; regroup them or change their numbers (practice student) |
    | Objective fits what every part asks | audit code, fits or flagged |
-   | 12. Sign-off by a person: math (computed parts: method OK'd on the method card before the build, one iteration checked on the TI-84 or by hand after it) and concept (word-choice parts: every scenario read) | the method card goes in this proposal; "to do: Hala (TI-84 or hand), Elite (concept)"; "signed off" once recorded |
+   | 12. Sign-off by a person: math (computed parts: method OK'd on the method card before the build, one iteration checked on the TI-84 or by hand after it) and concept (word-choice parts: every scenario read) | the method card goes in this proposal; "to do: Hala (TI-84 or hand); concept: Hala for a rebuild, Elite for new questions"; "signed off" once recorded |
 
    Then the proposed changes, using these checks:
    - **Keys.** Every version's key is correct.
@@ -371,7 +371,7 @@ reading the question catches it.
 | Part | Sign-off | Who, usually | What the person does |
 |---|---|---|---|
 | Free response, or multiple choice whose choices are numbers | **math** | Hala, in two moments (below): the method BEFORE any iteration is built, the check of one iteration after the build passes the automatic checks, before Elite review | moment 1: OKs the method card (formula, tail, degrees of freedom, rounding rule); moment 2: runs ONE iteration, the most extreme one, on the TI-84 (batch, screen kept) or by hand; one answer per computed part |
-| Multiple choice whose choices are words (also words with numbers in them) | **concept** | Elite, in their review | reads EVERY scenario (versions repeating a scenario with new numbers count once); confirms the keyed answer is right in each and no wrong choice can fairly be defended; sends how many scenarios were read |
+| Multiple choice whose choices are words (also words with numbers in them) | **concept** | Elite, in their review, for new questions (BEG4); for a REBUILD (BEG3, DBS2, DIS4) Hala does it, Elite does not review rebuilds (Hala 2026-11-19) | reads EVERY scenario (versions repeating a scenario with new numbers count once); confirms the keyed answer is right in each and no wrong choice can fairly be defended; sends how many scenarios were read |
 
 **Two moments for math (author, 2026-11-01; overrules "right after the build").**
 
