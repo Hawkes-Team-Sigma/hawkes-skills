@@ -706,6 +706,7 @@ JSON or the build script for an expected answer. For each question:
 - On another version type one common mistake: it must be marked wrong, and Explain Error must
   show its own feedback (read the text). On two-route questions make the mistake from the table
   values too.
+- Hints follow the hint level rule (hawkes-beg-authoring-rules, 'Hint and Step-By-Step levels', 2026-11-20): general form only, never this question's event rewritten or a result; read each rebuilt Hint against it.
 - Open the Solution once per question type (data table, tech block, Therefore line), the Hint
   where there is one (the technology link opens in a new tab), and Copy Data on raw-data
   questions (one named column on the clipboard).

@@ -7440,6 +7440,85 @@ def check_learn_speech_forms(q, errors):
                           f"<mo rspace=\"thickmathspace\">&#x2062;</mo> (2026-11-20)")
 
 
+# --- Hint level rule (Hala 2026-11-20, from VanLehn 2006 and Shute 2008) ---
+_HINT_DIV = "<br />\n<br />\n"
+_REL = re.compile(r"=|\\le|\\ge|\\lt|\\gt|\\leq|\\geq|<|>|\\ne")
+_PCALL = re.compile(r"P\s*\\left|P\s*\(")
+_SIMPLE_EVENT = re.compile(r"^\s*X\s*(\\gt|\\ge|\\geq|\\lt|\\le|\\leq|<|>|=)\s*\\variable\[[^\]]+\]\[[^\]]+\]\s*$")
+_RESULT_WORDS = re.compile(r"raised to the negative|is the same as the cumulative probability through|"
+                           r"so evaluate|which gives|the answer is", re.I)
+
+
+def _hint_body(h):
+    parts = (h or "").split(_HINT_DIV)
+    return parts[-1] if len(parts) > 1 else (h or "")
+
+
+def _words(s):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = re.sub(r"&[a-z]+;|&#\d+;", " ", s)
+    return re.findall(r"[a-z0-9@\[\]\.]+", s.lower())
+
+
+def _runs(ws, n=6):
+    return {" ".join(ws[i:i + n]) for i in range(len(ws) - n + 1)}
+
+
+def check_hint_level(q, errors, warnings):
+    """The Hint is the first, weakest level of help: it points to the idea and states it in general
+    form; it never applies the idea to this question (Hala 2026-11-20; VanLehn 2006 'How to hint the
+    next step': Point, Teach, Bottom-out; Shute 2008 Table 1 p. 160, Table 3 p. 179). Applying it is
+    the Step-By-Step's job; the finished work is the Solution's.
+    ERROR: a hint shows an expression that rewrites this question's probability (two P(...) with a
+           version value, or 1 - P(...): P(X < 4) = P(X <= 3), P(X >= 5) = 1 - P(X <= 4)),
+           or a result phrase ('raised to the negative ...', 'so evaluate ...').
+    WARN:  a hint expression puts a version value into a relation (other than the plain event
+           X > value), or a hint shares a run of 6+ words with the correct choice; wrong-answer
+           feedback that shares 6+ words with the correct choice (feedback states the rule, not
+           the deciding fact)."""
+    ev = {e.get("index"): (e.get("value") or "") for e in (q.get("expressions") or []) if isinstance(e, dict)}
+    stem_runs = _runs(_words(q.get("questionStatement") or ""))
+    for si, s in enumerate(q.get("steps") or []):
+        if not isinstance(s, dict):
+            continue
+        body = _hint_body(s.get("hint") or "")
+        if body.strip():
+            for k in sorted({int(x) for x in re.findall(r"@Expression\[(\d+)\]", body)}):
+                v = ev.get(k, "")
+                if "\\variable" not in v or not _REL.search(v):
+                    continue
+                if len(_PCALL.findall(v)) >= 2 or re.search(r"1\s*-\s*P", v):
+                    errors.append(f"steps[{si}].hint: @Expression[{k}] ({v[:60]}) rewrites or evaluates this "
+                                  f"question's probability -- that is the Step-By-Step/Solution's work. Give the "
+                                  f"rule in general form with letters (hint level rule, 2026-11-20)")
+                elif not _SIMPLE_EVENT.match(v):
+                    warnings.append(f"steps[{si}].hint: @Expression[{k}] ({v[:60]}) puts this question's value in "
+                                    f"a relation -- a hint gives the general form only (hint level rule, 2026-11-20)")
+            m = _RESULT_WORDS.search(re.sub(r"<[^>]+>", " ", body))
+            if m:
+                errors.append(f"steps[{si}].hint: '{m.group(0)}' hands over the step's result -- a hint names the "
+                              f"idea, it does not apply it (hint level rule, 2026-11-20)")
+        answers = [a for a in (s.get("answers") or []) if isinstance(a, dict)]
+        correct = [a for a in answers if a.get("isCorrect") or a.get("credit") == 100]
+        if len(answers) < 2:
+            continue
+        for c in correct:
+            cr = _runs(_words(c.get("text") or "")) - stem_runs
+            if not cr:
+                continue
+            if body.strip() and cr & _runs(_words(body)):
+                warnings.append(f"steps[{si}].hint shares 6+ words with the correct choice "
+                                f"('{sorted(cr & _runs(_words(body)))[0]}') (hint level rule, 2026-11-20)")
+            for ai, a in enumerate(answers):
+                if a is c:
+                    continue
+                hit = cr & _runs(_words(a.get("explainError") or ""))
+                if hit:
+                    warnings.append(f"steps[{si}].answers[{ai}].explainError shares 6+ words with the correct choice "
+                                    f"('{sorted(hit)[0]}') -- feedback explains the mistake by the rule, not by "
+                                    f"the deciding fact (hint level rule, 2026-11-20)")
+
+
 def check_header_paraphrase_repeats(q, warnings):
     """The tutor header's opening line paraphrases the QUESTION only and does not re-describe the
     scenario (TUTOR_HEADER_STANDARD 1a). 6.5.CQ4 opened 'You were asked to critique a student's
@@ -7738,6 +7817,7 @@ def run_checks(data):
     check_sbs_last_accepts_main(data, warnings)
     check_card_function_one_expression(data, warnings)
     check_learn_speech_forms(data, errors)
+    check_hint_level(data, errors, warnings)
     check_header_paraphrase_repeats(data, warnings)
     check_double_break_nbsp(data, warnings)
     check_sr_desc_in_nowrap(data, warnings)

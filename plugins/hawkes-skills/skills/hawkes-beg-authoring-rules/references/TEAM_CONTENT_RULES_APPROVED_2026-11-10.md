@@ -165,9 +165,9 @@ A later part names the quantity it is about (never “this”), refers to “Par
 
 For example, 0.71 > 0.50, with the symbol that matches the wording (“at least” is ≥).
 
-**C7. The Hint is specific to this question and gives nothing away.** [2026-09-16, 2026-09-25]
+**C7. The Hint teaches in general form; it never applies the idea to this question.** [2026-09-16, 2026-09-25; rewritten 2026-11-20]
 
-It names the method or formula in general form. The Solution follows the same steps as the Hint and derives the answer; it never starts from the answer and checks it.
+The tutor header already restates what was asked, so the Hint body names the idea in a few words, gives the formula in general form (letters only) with what each letter means, and the technology link when the Solution has a technology block (existing house rule: link in the Hint, block in the Solution). It never rewrites this question's event (P(X < 4) = P(X ≤ 3)), never puts this question's numbers into a formula, never states a result ("is e raised to the negative mean"), never lists the steps in order, and never says which way a comparison comes out. A decision step's Hint names the comparison with the cutoff the question states. The Step-By-Step applies the idea to this question, with the student doing each part; the Solution gives the finished work. Test: with only the question and the Hint, a student cannot type or pick the answer without doing the step. Sources: VanLehn (2006), The Behavior of Tutoring Systems, IJAIED 16(3), ‘How to hint the next step’ (point, teach, bottom-out); Shute (2008), Focus on Formative Feedback, Review of Educational Research 78(1), Table 1 p. 160 and Table 3 p. 179. Approved before/after examples: hawkes-beg-authoring-rules SKILL.md, ‘Hint and Step-By-Step levels’. The Solution follows the same steps and derives the answer; it never starts from the answer and checks it.
 
 **C8. General error explanation (free response).** [Elite 2026-11-10; 2026-10-16]
 

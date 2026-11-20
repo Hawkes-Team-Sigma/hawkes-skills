@@ -184,6 +184,82 @@ New rules:
     (the platform sets captions left) (6.5.RD2/RD3). Screen-reader-only captions are exempt.
     Validator: `check_caption_centered`.
 
+## Hint and Step-By-Step levels (Hala, 2026-11-20, BINDING; replaces content rule C7)
+
+Research on step-based tutors gives help for a step in levels, from weak to strong. Each level
+gives away more:
+- **Point:** names what in the problem shows which idea applies.
+- **Teach, general:** states the idea in general form.
+- **Teach, applied:** shows how the idea applies to this problem.
+- **Bottom-out:** tells the student the step.
+
+Sources: VanLehn, K. (2006), "The Behavior of Tutoring Systems", *IJAIED* 16(3), section "How
+to hint the next step". Shute, V. J. (2008), "Focus on Formative Feedback", *Review of
+Educational Research* 78(1), 153–189: Table 1 (p. 160) says hints guide without giving the
+correct answer; Table 3 (p. 179) says avoid hints that always end in the correct answer.
+
+| Level | Hawkes part |
+|---|---|
+| Point | **tutor header** ("You were asked to find P(X < 4), for the following information ...") |
+| Teach, general | **Hint body** |
+| Teach, applied | **Step-By-Step** (a step has a Hint or a Step-By-Step, never both: B10) |
+| Bottom-out | **Solution** |
+
+**The Hint body teaches in general form, and nothing more.** It has at most these parts:
+1. The idea, named in a few words: "Use the cumulative Poisson probability." The header already
+   points, so the body never restates the question.
+2. The formula in general form, letters only, centred.
+3. What each letter means, in words (rule 9).
+4. The technology link when the Solution has a technology block (existing house rule: link in
+   the Hint, block in the Solution).
+
+For a decision step, the body is the comparison to make, with a cutoff that the question
+states: "Compare the probability from Part 1 with 0.05." For a find-the-error step, it is a
+method reminder plus "Work the problem yourself and compare each step with the student's."
+
+A Hint body **never** contains:
+- this question's event rewritten (P(X < 4) = P(X ≤ 3); P(X ≥ 5) = 1 − P(X ≤ 4));
+- this question's numbers in a formula, or a value from an earlier part (λ = 1.16);
+- a result or simplified form ("is e raised to the negative mean");
+- steps in order ("add those probabilities, then subtract from 1");
+- which way a comparison comes out, a fact about this question's data that decides the
+  answer, or wording from the correct choice.
+
+**Test:** with only the question and the Hint, a student cannot type or pick the answer without
+doing the step.
+
+**The Step-By-Step is teaching, applied.** It may use this question's numbers and its own
+event. It splits the work into parts and the student does each one: no sub-result is shown
+before the student enters it. It never ends by handing over the final answer, which belongs to
+the Solution. Each part's own hint follows the Hint rule.
+
+**Wrong-answer feedback** explains the mistake using the general rule. It does not state the
+deciding fact or reword the correct choice.
+
+**Validator: `check_hint_level`.**
+- ERROR when a Hint expression rewrites this question's probability (two P(...) with a version
+  value, or 1 − P(...)).
+- ERROR when a Hint uses a result phrase ("raised to the negative", "is the same as the
+  cumulative probability through", "so evaluate", "which gives", "the answer is").
+- WARN when a Hint expression puts a version value in a relation, other than the plain event
+  X > value.
+- WARN when a Hint, or the feedback on a wrong choice, shares 6 or more words with the correct
+  choice.
+
+The check catches the mechanical cases only. A body that walks through steps in words still
+needs the review read.
+
+**Approved examples** (Hala, 2026-11-20; the header is unchanged in each):
+
+| Question | Before (body) | After (body) |
+|---|---|---|
+| 5.3.TB13-14, find P(X < 4) | Because the inequality is strict, P(X < 4) is the same as the cumulative probability through one less than k: P(X < 4) = P(X ≤ 3). That cumulative probability adds several Poisson probabilities. [formula] Here, λ ... k ... Add those probabilities, or read the cumulative value straight from a cumulative Poisson function. | Use the cumulative Poisson probability. [P(X ≤ k) = Σ e^(−λ)λ^x / x!] Here, λ is the mean number of successes in each interval and k is the largest value of x to include. |
+| 5.3.TB15-16, find P(X ≥ 3) | "At least x = 3" is the complement of everything below it, so use the Complement Rule for Probability. [P(X ≥ 3) = 1 − P(X ≤ 2)] [formula] Here, λ ... k ... Add the probabilities up to x = 2, then subtract the total from 1. | Use the Complement Rule for Probability with a cumulative Poisson probability. [P(E) = 1 − P(E∁)] [P(X ≤ k) = Σ ...] Here, E∁ is the complement of the event E, λ is the mean number of successes in each interval and k is the largest value of x to include. |
+| 5.3.TB11-12, find P(X ≤ 2) | Recall that P(X ≤ 2) is cumulative: it adds the individual Poisson probabilities from x = 0 through x = 2. [formula] Here, λ ... k ... Add those probabilities, or read ... | Use the cumulative Poisson probability. [formula] Here, λ ... and k is the largest value of x to include. |
+| 5.3.RD3 Step 1, P(0–0) | A 0–0 means the goal count is exactly zero, so evaluate P(X = 0) for a mean of 2.93. For a Poisson model the probability of zero successes is e raised to the negative mean. | Use the Poisson probability formula. [P(X = x) = e^(−λ)λ^x / x!] Here, λ is the mean number of goals per match and x is the number of goals. |
+| 5.2.CQ9 Step 1 (also CQ7, CQ8, CQ11) | Passing is the event X ≥ 4. Use the Complement Rule for Probability. [P(X ≥ 4) = 1 − P(X ≤ 3)] To read the cumulative binomial table, you need n ... and p .... Find the cumulative probability from the table. | Use the Complement Rule for Probability. [P(X ≥ k) = 1 − P(X ≤ k − 1)] Here, k is the passing mark. To read the cumulative binomial table, you need n, the number of trials (the questions), and p, the probability of success (the probability of guessing a question correctly). |
+| 5.3.RD1 Step 2 | The probability of obtaining exactly x successes is found with the Poisson probability formula. [formula] Here, λ is the mean for the interval, λ = 1.16 from Part 1. | Use the Poisson probability formula. [formula] Here, λ is the mean for the interval, found in Part 1, and x is the number of successes. |
+
 ## Level of difficulty (LOD): set from student data, never by judgment (Hala, 2026-11-16)
 
 The `"difficulty"` of every stat question (`Low`, `Medium`, `High`; audits store

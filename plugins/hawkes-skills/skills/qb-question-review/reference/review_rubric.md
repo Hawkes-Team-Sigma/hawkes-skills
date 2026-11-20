@@ -1818,3 +1818,5 @@ The question's top-level `verdict` = the worst of the three role verdicts
 Quote the EXACT problematic text, then state the error in one conclusive sentence. State
 the conclusion directly — no reasoning steps, no "actually…", no self-correction, no
 arithmetic working inside the note. Pass/na notes may be brief or empty.
+
+**Hint level (BINDING, 2026-11-20).** FAIL a Hint body that rewrites this question's event (P(X < 4) = P(X ≤ 3)), puts this question's numbers or an earlier part's value into a formula, states a result, lists the steps in order, or says which way a comparison comes out. The Hint teaches in general form only (idea, formula with letters, what each letter means); the Step-By-Step applies it; the Solution finishes it. Rule, sources and approved examples: hawkes-beg-authoring-rules SKILL.md, 'Hint and Step-By-Step levels'.

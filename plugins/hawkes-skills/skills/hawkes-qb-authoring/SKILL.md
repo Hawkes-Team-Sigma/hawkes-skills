@@ -597,6 +597,10 @@ comma or semicolon, two when nothing or only a unit separates the boxes.
 
 ---
 
+## Hint level (BINDING, 2026-11-20)
+
+The Hint body teaches in general form only: the idea named, the formula with letters and what each letter means, and the technology link when the Solution has a technology block (existing house rule: link in the Hint, block in the Solution). Never this question's event rewritten, its numbers in a formula, a result, or the steps in order; the Step-By-Step applies the idea, the Solution finishes it. Full rule, sources and approved before/after examples: hawkes-beg-authoring-rules SKILL.md, ‘Hint and Step-By-Step levels’; validator check_hint_level.
+
 ## Tutor field headers (hint / solution / GEE)
 
 Every tutor field (hint, solution, step-level GEE) opens with a header that is

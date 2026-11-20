@@ -142,6 +142,7 @@ Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–33). In brief:
   purpose; multi-step is fine but the final step carries it. The thread's last
   question makes the decision, then closes with the whole-picture check (rule 27).
 - **Answer craft.** Solutions detailed for every step. Hints, EE, GEE, and step
+  Hints follow the hint level rule (hawkes-beg-authoring-rules, 'Hint and Step-By-Step levels', 2026-11-20): general form only.
   prompts are brief, non-redundant, and give nothing away. Correct answer and
   distractors are ~ equal length; the CA is not obvious and does not
   over-explain (keep the detail for the solution); distractors are plausible and
