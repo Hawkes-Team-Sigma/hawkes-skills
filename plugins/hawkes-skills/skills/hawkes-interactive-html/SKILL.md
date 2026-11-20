@@ -393,7 +393,7 @@ Put the general method before any shortcut. When one part has a shortcut that on
 
 The first time every part is answered, a plain line appears directly below the last part's feedback (outside the feedback box) and stays on the last tab:
 
-- Drill style: **"Select any tab to practice that part again, or select Reset to start over with new values."**
+- Drill style: **"Select any tab to review a part, and New values to practice it again. Select Reset to start over with new values."** (QA round 6, 2026-11-20, accessibility rule 81: a solved part is locked, so the tab alone cannot practise it.)
 - Linked: **"Select any tab to review a part, or select Reset to start over with new values."**
 
 Screen readers: focus lands on the feedback as usual, and the feedback ends, in hidden text, with "All N parts answered." + Datum's finishing caption (if Datum is there); the visible completion note is read once from the page. Nothing goes to the status message on a pick (accessibility rule 52, round 4; this replaces the status-message form). If a solved part is cleared (New values), the announcement can fire again when everything is answered again.
