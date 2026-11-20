@@ -43,10 +43,11 @@ PS_DIR = SKILLS + '/hawkes-qb-rebuild/scripts/practice_student'
 VALIDATOR = SKILLS + '/hawkes-beg-authoring-rules/scripts/validate_format_b.py'
 SUB = '_content_gate'                     # report, specs and exceptions live here, next to the files
 REPORT = SUB + '/report.json'
-GATE_VERSION = '1.3 (2026-11-19, student-data design review)'
+GATE_VERSION = '1.4 (2026-11-19, concept read at the Learn walk for rebuilds)'
 sys.path.insert(0, PS_DIR)
 sys.path.insert(0, HERE)
 NOT_A_PERSON = {'', 'claude', 'assistant', 'ai', 'agent', 'gate'}
+CONCEPT_AT_WALK = False
 
 
 def baseline_dir(folder, override=None):
@@ -195,6 +196,9 @@ def generic_checks(path):
 
 
 def run(folder, specs_dir, exc_path, base_override=None):
+    global CONCEPT_AT_WALK
+    _cfg = os.path.join(folder, SUB, 'config.json')
+    CONCEPT_AT_WALK = bool(os.path.exists(_cfg) and json.load(open(_cfg, encoding='utf-8')).get('concept_at_walk'))
     import practice_student as ps
     specs = load_specs(specs_dir)
     exc = load_exceptions(exc_path)
@@ -244,7 +248,10 @@ def run(folder, specs_dir, exc_path, base_override=None):
         # 5 sign-off by a person
         so, need = signoff_findings(p, folder, base)
         for code, msg in so:
-            judge('signoff', 'ERROR', code, 'sign-off', msg)
+            # a rebuild's concept read may be done in the Learn walk (config "concept_at_walk": true,
+            # Hala 2026-11-19): it then blocks replacing the live questions, not the test upload
+            src = 'concept' if (CONCEPT_AT_WALK and msg.startswith('concept ')) else 'signoff'
+            judge(src, 'ERROR', code, 'sign-off', msg)
         results.append({'question': name, 'file': os.path.basename(p), 'sha256': sha(p),
                         'versions': rep.q.nver, 'status': 'PASS' if not fails else 'FAIL',
                         'signoff_needed': need, 'failures': fails, 'accepted_exceptions': accepted})
@@ -253,10 +260,14 @@ def run(folder, specs_dir, exc_path, base_override=None):
     os.makedirs(sub, exist_ok=True)
     shas = {r['file']: r['sha256'] for r in results}
     names = [r['question'] for r in results]
-    non_so = sum(1 for r in results for f in r['failures'] if f['source'] != 'signoff')
+    non_so = sum(1 for r in results for f in r['failures'] if f['source'] not in ('signoff', 'concept'))
+    co_n = sum(1 for r in results for f in r['failures'] if f['source'] == 'concept')
     so_n = sum(1 for r in results for f in r['failures'] if f['source'] == 'signoff')
     st = {'checks': {'status': 'PASS' if not non_so else 'FAIL',
                      'detail': '%d finding(s) open' % non_so if non_so else '%d questions, every version' % len(results)},
+          'concept': {'status': 'PASS' if not co_n else 'FAIL',
+                      'detail': ('%d concept read(s) to record in the Learn walk' % co_n) if co_n else
+                                ('all concept reads recorded' if CONCEPT_AT_WALK else 'in the sign-off step')},
           'signoff': {'status': 'PASS' if not so_n else 'FAIL',
                       'detail': '%d sign-off(s) missing or redo' % so_n if so_n else 'all changed parts signed off'}}
     # a Question Changes row for EVERY question that differs from the copy students use now (skill: one row
@@ -279,7 +290,7 @@ def run(folder, specs_dir, exc_path, base_override=None):
     report = {'gate': GATE_VERSION, 'run_at': datetime.datetime.now().isoformat(timespec='seconds'),
               'folder': os.path.abspath(folder), 'baseline': base, 'question_changes_file': qc_path,
               'evidence_sha256': evidence_shas(folder, qc_path), 'steps': st, 'overall': overall,
-              'overall_live': 'PASS' if overall == 'PASS' and st['live_walk']['status'] == 'PASS' else 'FAIL',
+              'overall_live': 'PASS' if overall == 'PASS' and all(st[k]['status'] == 'PASS' for k in stp.LIVE) else 'FAIL',
               'passed': sum(r['status'] == 'PASS' for r in results), 'total': len(results), 'questions': results}
     json.dump(report, open(os.path.join(folder, REPORT), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     write_md(report, os.path.join(sub, 'report.md'))

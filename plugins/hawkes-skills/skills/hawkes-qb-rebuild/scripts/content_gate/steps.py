@@ -33,13 +33,14 @@ Evidence formats (each written by the step's own script or by Claude from that s
 import json, os
 
 UPLOAD = ['design_review', 'checks', 'signoff', 'tool_check', 'review', 'question_changes']
-LIVE = UPLOAD + ['live_walk']
+LIVE = UPLOAD + ['concept', 'live_walk']
 LABEL = {'design_review': 'Student data: design review of every tricky question (planning)',
          'checks': 'Calculators, validator, per-version checks',
          'signoff': 'Sign-off by a person (method + TI-84 or hand; concept)',
          'tool_check': 'Tool check of the technology values',
          'review': 'Fresh independent review of these files',
          'question_changes': 'Question Changes rows',
+         'concept': 'Concept reads (rebuild: in the Learn walk, before replacing live)',
          'live_walk': 'Learn walk after the upload (before replacing live)'}
 NOT_A_PERSON = {'', 'claude', 'assistant', 'ai', 'agent', 'gate'}
 
@@ -132,6 +133,6 @@ def table(rep, stage='live'):
         s = st.get(k) or {'status': 'NOT RUN', 'detail': ''}
         L.append('| %s | %s | %s |' % (LABEL[k], s['status'], str(s.get('detail', '')).replace('|', '/')))
     up = all((st.get(k) or {}).get('status') == 'PASS' for k in UPLOAD)
-    lv = up and (st.get('live_walk') or {}).get('status') == 'PASS'
+    lv = up and all((st.get(k) or {}).get('status') == 'PASS' for k in LIVE)
     L += ['', 'Upload allowed: %s.  Replace live allowed: %s.' % ('YES' if up else 'NO', 'YES' if lv else 'NO')]
     return '\n'.join(L)

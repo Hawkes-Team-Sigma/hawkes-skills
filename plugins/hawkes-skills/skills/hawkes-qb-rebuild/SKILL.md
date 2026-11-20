@@ -41,6 +41,11 @@ where the value was $325, and true distractors. The validator checks format, nev
    true/false), the house validator, and generic checks (unfilled references, a wrong answer
    equal to a right one, two wrong answers with the same value and different feedback). It
    writes `<folder>/_content_gate/report.json` and `report.md`, tied to each file's SHA-256.
+2b. **A rebuild's concept reads may happen in the Learn walk** (Hala 2026-11-19). With
+   `{"concept_at_walk": true}` in `<folder>/_content_gate/config.json`, a missing concept sign-off no
+   longer blocks the test upload; the step "Concept reads" blocks replacing the live questions
+   instead. Math sign-offs still block the upload. Record each read during the walk:
+   `signoff.py concept <file> --scenarios-read N --by Hala`.
 2a. **Student data first (2026-11-19, BINDING).** The gate's first step fails while any
    question the student data marks tricky has no design review decided by a person
    (`<folder>/_content_gate/design_review.json`, written by `scripts/student_data.py record`;
