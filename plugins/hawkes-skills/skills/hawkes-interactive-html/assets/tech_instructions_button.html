@@ -102,3 +102,32 @@
   window.addEventListener('message', function(e){ if(!ov.hidden && e.source===frame.contentWindow && e.data && e.data.hwFinder==='close') close(); });
 })();
 </script>
+
+<script id="hw-ti-r6">
+/* QA round 6 (rules 85 and 86): the Technology Instructions button says it opens a
+   dialog, and the window says it is loading. The window stayed blank for 5 to 7
+   seconds while about 2.7 MB loaded; "Loading instructions..." shows in the window
+   until the page inside has loaded. Focus stays where rule 8 puts it (Close). */
+(function(){
+  function wire(){
+    var b = document.querySelectorAll('.ti-btn');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-haspopup', 'dialog');
+    var f = document.querySelector('.ti-frame');
+    if (!f || f.getAttribute('data-hw-load')) return;
+    f.setAttribute('data-hw-load', '1');
+    var m = document.createElement('div');
+    m.className = 'ti-loading'; m.setAttribute('role', 'status');
+    m.style.cssText = 'font-size:15px;line-height:1.4;color:#1F2A37;padding:0 16px;';
+    f.parentNode.insertBefore(m, f);
+    var t = null;
+    function on(){ m.style.padding = '12px 16px'; clearTimeout(t); t = setTimeout(function(){ m.textContent = 'Loading instructions\u2026'; }, 60); }
+    function off(){ clearTimeout(t); m.textContent = ''; m.style.padding = '0 16px'; }
+    if (window.MutationObserver) {
+      new MutationObserver(function(rs){ for (var j = 0; j < rs.length; j++) { if (rs[j].attributeName === 'src' && f.getAttribute('src')) on(); } }).observe(f, { attributes: true });
+    }
+    f.addEventListener('load', function(){ if (f.getAttribute('src')) off(); });
+    window.addEventListener('message', function(e){ if (e.source === f.contentWindow && e.data && e.data.hwFinder === 'ready') off(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();
+</script>
