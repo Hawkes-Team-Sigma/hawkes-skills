@@ -56,8 +56,14 @@ def norm(line):
 
 
 def run(script, path):
+    # The checkers print to a pipe, and a child Python on Windows writes a pipe in the console code page (cp1252):
+    # the first finding holding a character it cannot encode (an approx sign in tech_card_prose's context line)
+    # killed the run, so the HEAD copy reported only the findings before that line and every later one read as
+    # NEW in the staged copy (BEG4 Ch 8, 2026-11-21: 51 "new HARD" that all existed at HEAD). Make the child
+    # write UTF-8, which is how this side decodes it.
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
     p = subprocess.run([sys.executable, script, path], capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+                       encoding="utf-8", errors="replace", env=env)
     return p.stdout.splitlines()
 
 
