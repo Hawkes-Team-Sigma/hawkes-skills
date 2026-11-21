@@ -176,7 +176,21 @@ def txt(q, row, spec, key):
 
 
 def data_values(q, row, spec):
-    """The second column of the data table the student sees (the first is the row label)."""
+    """The second column of the data table the student sees (the first is the row label).
+    spec 'data' is a Set column holding the table HTML, or "stem": the data table in the question statement,
+    built one expression per cell (house rule, BEG3 8.5.PCN10 2026-11-16), each cell rendered for this version."""
+    if spec.get('data') == 'stem':
+        m = re.search(r'<table[^>]*class="[^"]*\bdata-table\b[^"]*"[^>]*>.*?<tbody>(.*?)</tbody>',
+                      q.d.get('questionStatement') or '', re.S)
+        out = []
+        for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', m.group(1) if m else '', re.S):
+            tds = re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)
+            if tds:
+                v = q.render(tds[-1], row).replace('−', '-').replace('█', '')
+                v = re.sub(r'\s+', '', v)
+                if v:
+                    out.append(D(v))
+        return out
     html = str(cell(q, row, spec, 'data') or '')
     body = re.search(r'<tbody>(.*?)</tbody>', html, re.S)
     out = []
