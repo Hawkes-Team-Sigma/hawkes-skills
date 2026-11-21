@@ -71,7 +71,9 @@ def findings(path):
     for h in HARD:
         if os.path.exists(h):
             for l in run(h, path):
-                if l.strip() and not l.startswith("OK"):
+                # "FOUND <file>: N" is the script's own summary line, not a finding; a lower N
+                # read as a NEW line and blocked a commit that removed a finding (3.2.CQ1, 2026-11-20).
+                if l.strip() and not l.startswith("OK") and not l.startswith("FOUND"):
                     out["HARD"][norm(l)] += 1
     return out
 
