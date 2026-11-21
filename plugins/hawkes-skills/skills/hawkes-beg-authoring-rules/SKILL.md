@@ -228,6 +228,11 @@ A Hint body **never** contains:
 **Test:** with only the question and the Hint, a student cannot type or pick the answer without
 doing the step.
 
+**Formal language** (Hala, 2026-11-20). Use verbs like "Recall", "Use", "Compare", "Decide", "Determine",
+"Consider". Never "ask whether", "think about", "you can think of it as", "be sure you", "tells you", or
+contractions. No vague back-references either ("found that way"): name the thing. "The probability you found in
+Part 1" stays (house form).
+
 **The Step-By-Step is teaching, applied.** It may use this question's numbers and its own
 event. It splits the work into parts and the student does each one: no sub-result is shown
 before the student enters it. It never ends by handing over the final answer, which belongs to
