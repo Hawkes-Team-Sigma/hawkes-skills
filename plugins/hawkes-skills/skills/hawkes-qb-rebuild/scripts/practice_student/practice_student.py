@@ -546,13 +546,55 @@ TOOL_NAMES = {'ti': 'TI-84', 'xl': 'Excel', 'ds': 'Desmos', 'r': 'R', 'mt': 'Min
               'sp': 'SPSS', 'jmp': 'JMP', 'hk': 'Hawkes', 'tbl': 'Table', 'table': 'Table'}
 
 
+CARD_REL = re.compile(r'^\s*([^=]+?)\s*(?:=|\\approx)\s*\{?(\\variable\[\w+\]\[[A-Z]+\])\}?\s*$')
+
+
+def _lhs_key(s):
+    """A relation's left side reduced for comparison: n, \\left(n\\right) and {n} are the same quantity."""
+    return re.sub(r'\\left|\\right|\\displaystyle|\\,|\\:|\\ |[\s{}()]', '', s or '')
+
+
+def answer_quantity(key, E):
+    """The quantity the answer box asks for, from a prefix expression 'X=' ('E=', 'n=', 't_{\\alpha/2}='), or None."""
+    refs = re.findall(r'@Expression\[(\d+)\]', str(key.get('prefix') or ''))
+    if len(refs) != 1:
+        return None
+    m = re.fullmatch(r'\s*([^=]+?)\s*=\s*', (E.get(int(refs[0])) or {}).get('value') or '')
+    return _lhs_key(m.group(1)) if m else None
+
+
+def card_values(q, unit, key, E):
+    """[(tool, [value refs])]: what each technology card in this unit's Solution shows as 'X = value' or
+    'X ~ value'. When the answer box names its quantity in a prefix ('E =', 'n ='), only a relation for THAT
+    quantity is the card's answer; a card that finds a critical value on the way to E, or shows an input typed
+    into the tool ('(1 - c)/2 = 0.05', 'E = 0.03'), shows no answer and is not graded (BEG4 Ch 8, 2026-11-21:
+    once those relations went through the Expression Builder they were read as answers and reported as graded
+    wrong). Without such a prefix every relation counts, as before."""
+    sol = unit.get('solution') or ''
+    want = answer_quantity(key, E)
+    cards = []
+    for m in re.finditer(r'<div class="qbx-pan-[\w-]+ qbx-p-[\w]+-(\w+)">', sol):
+        # the panel ends at its own closing </div>; text after the widget is not on the card
+        depth, pos = 1, m.end()
+        for t in re.finditer(r'<div\b|</div>', sol[m.end():]):
+            depth += 1 if t.group(0) != '</div>' else -1
+            if depth == 0:
+                pos = m.end() + t.start()
+                break
+        refs = [E.get(int(r)) for r in re.findall(r'@Expression\[(\d+)\]', sol[m.end():pos])]
+        rels = [CARD_REL.match(e['value']) for e in refs if e and CARD_REL.match(e['value'])]
+        vals = [r.group(2) for r in rels if want is None or _lhs_key(r.group(1)) == want]
+        if vals:
+            cards.append((m.group(1), vals))   # a card may show several values; one must be the answer
+    return cards
+
+
 def check_tech_cards(q, rep):
     """Every technology card's final value must grade as correct (author, 2026-10-25): the
     value a card shows, rounded as the stem asks (to the places the key shows) and entered in
     the answer box, is graded exactly as Learn does. A card whose number does not match the
     answer key is an ERROR."""
     E = {int(e['index']): e for e in (q.d.get('expressions') or []) if str(e.get('index', '')).lstrip('-').isdigit()}
-    one = re.compile(r'^\s*[^=]+?\s*(?:=|\\approx)\s*\{?(\\variable\[\w+\]\[[A-Z]+\])\}?\s*$')
     for lab, unit, sbs in q.parts():
         sol = unit.get('solution') or ''
         if 'qbx-p-' not in sol or unit.get('answerType') != 'freeResponse':
@@ -561,19 +603,7 @@ def check_tech_cards(q, rep):
         if not key or len(boxes(key)) != 1:
             continue
         da, tol = settings(unit, key)
-        cards = []
-        for m in re.finditer(r'<div class="qbx-pan-[\w-]+ qbx-p-[\w]+-(\w+)">', sol):
-            # the panel ends at its own closing </div>; text after the widget is not on the card
-            depth, pos = 1, m.end()
-            for t in re.finditer(r'<div\b|</div>', sol[m.end():]):
-                depth += 1 if t.group(0) != '</div>' else -1
-                if depth == 0:
-                    pos = m.end() + t.start()
-                    break
-            refs = [E.get(int(r)) for r in re.findall(r'@Expression\[(\d+)\]', sol[m.end():pos])]
-            vals = [one.match(e['value']).group(1) for e in refs if e and one.match(e['value'])]
-            if vals:
-                cards.append((m.group(1), vals))   # a card may show several values; one must be the answer
+        cards = card_values(q, unit, key, E)
         if not cards:
             continue
         bad = {}
