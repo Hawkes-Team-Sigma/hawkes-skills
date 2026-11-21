@@ -65,3 +65,17 @@ whole command in it (`1-pnorm(...)`); commands held in `@Variable` cells as Math
 the expression, parts read at the card's decimals). Every 100% answer of that part is a key, at that part's
 DecimalAccuracy. A card it cannot read (e.g. a typeset `\sqrt{}` in the command) prints one SKIP line per
 card with the reason and is never counted. R writes `P<job>_<command>` lines to `dist_r.txt`.
+
+## Confidence-interval cards (BEG4 Chapter 8, 2026-11-21)
+
+`ci_cards.py` reads the Ch 8 cards, whose Result is an interval, `(n)=134` or `z ~ 1.6449` (dist_cards prints
+SKIP for all of them and is unchanged, so Ch 5-7 job files are identical). Cards are rendered per version
+(`dist_cards.render`), typed values come from the MathML-built tokens, and the data for raw-data cards from the
+question's `data-table`. `jobs <writer folder>`, `excel`, `Rscript ci_r.R > ci_r.txt`,
+`statisticspython3.bat ci_cards.py spss`, `ci_desmos_run.js` then `ci_desmos_collect.js` in the browser pane
+(saved as `ci_desmos_out.json`), `jmp` (automation ran with no dialog on 2026-11-21), `compare`.
+`ci_manual.json` holds the TI-84 / Minitab / Rguroo / Hawkes inputs for the batch-file specs.
+Learned on the first run: Desmos reads a z / t interval as `T.conf(level).lower / .upper` (what the three-dot
+button adds); a hidden pane is throttled, so the run goes in the background and is polled; SPSS gives a new
+computed variable F8.2 (a card that reads Data View without the Decimals step shows 2 places), and Explore's
+printed bounds come with the full value from OMS OXML.

@@ -1,0 +1,756 @@
+"""Tool check for confidence-interval cards (BEG4 Chapter 8, 2026-11-21): critical values (z, t, chi-square),
+z and t intervals (summary statistics or raw data), chi-square intervals for sigma, minimum sample sizes.
+
+dist_cards.py reads cards whose Result is ONE plain number (Ch 5-7). The Ch 8 cards give an interval,
+"(n)=134" or "z_{alpha/2} ~ 1.6449", so dist_cards prints SKIP for every Ch 8 card; this module reads them
+and leaves dist_cards untouched (Ch 5-7 job files are byte-identical).
+
+Each card is rendered per version (dist_cards.render: every @Variable / \\variable filled, each expression
+one token) and parsed into the commands the card tells the student to type. Excel, R, SPSS, Desmos and JMP
+run them; TI-84, Minitab, Rguroo and Hawkes get a per-tool list of the inputs and the card's Result (to be
+checked from Hala's runs or existing captures).
+
+  python ci_cards.py jobs <writer folder or files>   -> ci_jobs.json, ci_r.R, ci_desmos_run.js, ci_jmp.jsl,
+                                                        ci_manual.json (TI/Minitab/Rguroo/Hawkes inputs)
+  python ci_cards.py excel                           -> ci_excel.json   (Excel via COM, hidden)
+  "<SPSS>/R/bin/Rscript.exe" ci_r.R > ci_r.txt
+  statisticspython3.bat ci_cards.py spss             -> ci_spss.json    (SPSS batch Python)
+  ci_desmos_run.js in the browser pane on desmos.com -> save the returned string as ci_desmos_out.json
+  python ci_cards.py jmp                             -> ci_jmp_out.txt  (JMP automation, RunJSLFile)
+  python ci_cards.py compare                         -> ci_report.json  (one row per tool/question/part/version)
+
+Statuses as dist_cards.judge: same / rounded / narrow / WRONG (card vs tool), KEY WRONG (the tool's value,
+rounded at the part's DecimalAccuracy, is none of the part's 100% answers). A card whose Result is an
+intermediate value (a critical value on a part whose answer is the interval or the margin of error) is
+compared with the card only: key 'n/a (card gives <quantity>)'. Every card that cannot be read prints SKIP
+with the reason and gets a SKIP row in the report; nothing is dropped silently.
+"""
+import html, json, os, re, sys
+from decimal import Decimal as D, ROUND_HALF_UP
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import dist_cards as DC   # noqa: E402
+
+OUT = os.environ.get('TOOL_CHECK_OUT') or os.getcwd()
+NUM = r'-?\d+(?:\.\d+)?'
+TOK = re.compile('⟦([^⟧]*)⟧')
+AUTO = ('xl', 'r', 'sp', 'ds', 'jmp')
+MANUAL = ('ti', 'mt', 'rg', 'hk')
+TOOLNAME = {'xl': 'Excel', 'r': 'R', 'sp': 'SPSS', 'ds': 'Desmos', 'jmp': 'JMP', 'ti': 'TI-84', 'mt': 'Minitab',
+            'rg': 'Rguroo', 'hk': 'Hawkes'}
+
+
+def colidx(c):
+    return DC.colidx(c)
+
+
+def typeable(s):
+    """A card token -> the characters the student types; None when LaTeX is left that cannot be typed."""
+    s = re.sub(r'\\mmlToken\{mtext\}\{([^{}]*)\}', r'\1', s)
+    s = re.sub(r'\\minorm\{([^{}]*)\}', r'\1', s)
+    s = s.replace('\\:', '').replace('\\,', '').replace('\\ ', '').replace('\\lt', '<').replace('\\gt', '>')
+    s = s.replace('{-', '-') if s.startswith('{-') else s
+    s = re.sub(r'\s+', '', s)
+    return None if ('\\' in s or '{' in s or '}' in s) else s
+
+
+def nums_of(tok):
+    s = re.sub(r'_\{[^{}]*\}|\^\{[^{}]*\}', '', tok)
+    s = re.sub(r'\\[a-zA-Z]+', ' ', s)
+    s = re.sub(r'\([a-zA-Z]\)', ' ', s)
+    s = s.replace('{,}', '').replace('{', '').replace('}', '')
+    return re.findall(NUM, s)
+
+
+def result_of(t):
+    """The card's Result values: the first token after 'Result:' that holds a relation or an interval."""
+    i = t.rfind('Result:')
+    if i < 0:
+        return None
+    for tk in TOK.findall(t[i:]):
+        if re.search(r'\\approx|=|\(|~', tk):
+            v = nums_of(tk)
+            if v:
+                return v
+    m = re.search(r'Result:[^⟦]*~\s*⟦([^⟧]*)⟧', t[i:])
+    return nums_of(m.group(1)) if m else None
+
+
+def quantity(t):
+    """What the card's Result is: 'n', 'ci', 'z', 't'."""
+    i = t.rfind('Result:')
+    s = t[i:i + 160].lower()
+    if 'minimum sample size' in s:
+        return 'n'
+    if 'confidence interval (' in s or 'confidence interval for the mean' in s:
+        return 'ci'
+    if 'critical value' in s and 'z_' in s:
+        return 'z'
+    if 'critical t' in s:
+        return 't'
+    return '?'
+
+
+# ---- data and keys ----------------------------------------------------------------------------------------
+
+def data_of(q, row):
+    """The data the student copies: the last column of the first data-table in the question (stem or a
+    Set cell it references), each cell rendered for this version."""
+    s = (q.get('questionStatement') or '')
+    s = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: str(row[colidx(m.group(1))]) if row else '', s)
+    m = re.search(r'<table[^>]*class="[^"]*\bdata-table\b[^"]*"[^>]*>.*?<tbody>(.*?)</tbody>', s, re.S)
+    if not m:
+        return None
+    out = []
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', m.group(1), re.S):
+        tds = re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)
+        if tds:
+            v = html.unescape(re.sub(r'<[^>]+>', '', tds[-1])).replace('−', '-').replace('{,}', '').replace(',', '')
+            v = re.sub(r'\s+', '', v)
+            if v:
+                out.append(v)
+    return out
+
+
+def keys_of(st, row):
+    """Every 100% answer of the part: a tuple of its boxes' values (one box, or lower and upper)."""
+    out = []
+    for a in st.get('answers') or []:
+        if not (a.get('isCorrect') or str(a.get('credit')) == '100'):
+            continue
+        vals = [b.get('value') for b in a.get('textBoxes') or []] or [a.get('value')]
+        tup = []
+        for v in vals:
+            m = DC.VAR.fullmatch(str(v or '').strip())
+            tup.append(str(row[colidx(m.group(1))]).replace('−', '-') if m and row else str(v or '').strip())
+        if all(re.fullmatch(NUM, x) for x in tup):
+            out.append(tup)
+    dp = (st.get('metadata') or {}).get('DecimalAccuracy')
+    return out, (int(dp) if dp not in (None, '') else None)
+
+
+# ---- per-tool parsers: each returns a dict (the commands) or a SKIP reason (str) ----------------------------
+
+def parse_xl(t, data):
+    cells = dict(re.findall('in (B\\d+) type ⟦(%s)⟧' % NUM, t))
+    forms = []
+    for c, f in re.findall(r'[Cc]lick ([A-Z]\d+) ,? type (.*?) and press Enter', t):
+        f = typeable(f.replace('⟦', '').replace('⟧', ''))
+        if not f or not f.startswith('='):
+            return 'Excel formula not typeable: %r' % f
+        forms.append((c, f))
+    if not forms:
+        return 'no Excel formula found'
+    m = re.search('type the ⟦(\\d+)⟧ values in ⟦A1:A(\\d+)⟧', t)
+    if m:
+        if not data or len(data) != int(m.group(1)):
+            return 'card types %s data values, the question table has %s' % (m.group(1), len(data or []))
+    need = set(re.findall(r'(?<![A-Z:])B\d+', ''.join(f for _, f in forms)))
+    if need - set(cells):
+        return 'cells %s have no value in the card' % sorted(need - set(cells))
+    return dict(cells=cells, formulas=forms, data=data if m else None,
+                cmd=['%s=%s' % kv for kv in sorted(cells.items())] + (['A1:A%d = data' % len(data)] if m else []) +
+                ['%s: %s' % cf for cf in forms])
+
+
+def parse_r(t, data):
+    cmds = []
+    for raw in re.findall(r'type (⟦[^⟧]+⟧(?: with the ⟦\d+⟧ [^,;]*? in place of the dots)?|t\.test\(.*?\)\$conf\.int)\s*,?\s*and press Enter', t):
+        if raw.startswith('t.test'):
+            c = typeable(raw.replace('⟦', '').replace('⟧', ''))
+        else:
+            c = typeable(TOK.search(raw).group(1).replace('\\ldots', '...'))
+            if c and '...' in c:
+                if not data:
+                    return 'R data command but no data table'
+                c = c.replace('...', ','.join(data))
+        if not c:
+            return 'R command not typeable: %r' % raw
+        cmds.append(c)
+    if not cmds:
+        return 'no R command found'
+    return dict(cmds=cmds, cmd=list(cmds))
+
+
+def parse_sp(t, data):
+    low = t.lower()
+    if 'Explore' in t and 'Confidence Interval for Mean' in t:
+        m = re.search('Confidence Interval for Mean to ⟦(%s)⟧' % NUM, t)
+        if not data or not m:
+            return 'SPSS Explore card: no data table or no confidence level'
+        return dict(explore=data, level=m.group(1), cmd=['EXAMINE x, %s%% CI (%d values)' % (m.group(1), len(data))])
+    exprs = []
+    for e in re.findall(r'(?:type|with|so) ⟦([^⟧]*(?:IDF|SQRT|CDF)[^⟧]*)⟧', t):
+        e = typeable(e)
+        if not e:
+            return 'SPSS expression not typeable'
+        exprs.append(e)
+    if len(exprs) == 1 and '(?,?,?)' in exprs[0]:
+        a = re.search('row 1, type the area ⟦(%s)⟧' % NUM, t)
+        ms = re.search('the mean ⟦(%s)⟧ , and the standard deviation ⟦(%s)⟧' % (NUM, NUM), t)
+        if not a or not ms:
+            return 'SPSS ?-template: area, mean or standard deviation not found'
+        exprs = [exprs[0].replace('(?,?,?)', '(%s,%s,%s)' % (a.group(1), ms.group(1), ms.group(2)))]
+    if not exprs:
+        return 'no SPSS expression found'
+    p = dict(exprs=exprs, cmd=list(exprs), widen='widen decimals' in low, op=None)
+    # "Read n in Data View (X) and round it up", or since 2026-11-21 "Read n in Data View (widen Decimals in
+    # Variable View to see the full value), X, and round it up" (the student then sees X at the card's places)
+    # and since Hala's option 2 (2026-11-21): "Read n in Data View, X (widen Decimals in Variable View to see the
+    # full value), and round it up"
+    m = re.search('Read n in Data View ?(?:\\( ⟦(%s)⟧ \\)|\\(widen Decimals in Variable View to see the full value\\) ?, ⟦(%s)⟧ ,'
+                  '|, ⟦(%s)⟧ \\(widen Decimals in Variable View to see the full value\\) ?,) ?and round it up' % (NUM, NUM, NUM), t)
+    if m:
+        p.update(op='CEIL', shown_card=m.group(1) or m.group(2) or m.group(3))
+    elif 'round it up' in t:
+        return 'SPSS card rounds up but its Data View read step was not understood'
+    return p
+
+
+def parse_ds(t, data):
+    # chi-square: Inner bounds of chisqdist(df) for the area, then sqrt(K / bound) for each endpoint
+    m = re.search('degrees of freedom ⟦(\\d+)⟧ .*?Inner region.*?Enter ⟦(%s)⟧ as the area' % NUM, t)
+    if 'chi^2 distribution' in t and m:
+        k = re.search('Compute ⟦\\(n-1\\)s\\^\\{2\\}=[^⟧]*=(%s)⟧' % NUM, t)
+        reads = re.findall('read ⟦(%s)⟧ and ⟦(%s)⟧' % (NUM, NUM), t)
+        if not k:
+            return 'Desmos chi-square card: (n-1)s^2 not found'
+        df, a = m.group(1), m.group(2)
+        lo, hi = '(1-%s)/2' % a, '(1+%s)/2' % a
+        lines = ['q_{1}=\\operatorname{chisqdist}(%s).\\operatorname{inversecdf}(%s)' % (df, lo),
+                 'q_{2}=\\operatorname{chisqdist}(%s).\\operatorname{inversecdf}(%s)' % (df, hi)]
+        return dict(lines=lines, read=['q_{1}', 'q_{2}', '\\sqrt{%s/q_{2}}' % k.group(1), '\\sqrt{%s/q_{1}}' % k.group(1)],
+                    parts_card=list(reads[0]) if reads else [], cmd=lines + ['sqrt(%s/q2)' % k.group(1), 'sqrt(%s/q1)' % k.group(1)])
+    # several lines typed one after another (z=..., then ceil(...))
+    first = re.search(r'Click an empty expression line and type ⟦([^⟧]+)⟧', t)
+    nxt = re.search(r'On the next line type ⟦([^⟧]+)⟧', t)
+    if first and nxt:
+        a, b = typeable(first.group(1)), typeable(nxt.group(1))
+        if not a or not b:
+            return 'Desmos line not typeable'
+        return dict(lines=[latex(a), latex(b)], read=[latex(a).split('=')[0], latex(b)], cmd=[a, b], parts_from=0)
+    d = re.search(r'To enter the expression directly, type ⟦([^⟧]+)⟧', t)
+    if d:
+        e = typeable(d.group(1))
+        if not e:
+            return 'Desmos expression not typeable'
+        cl = re.search('set Confidence level to ⟦(%s)⟧' % NUM, t)
+        if e.startswith(('ztest', 'ttest')):
+            if not cl:
+                return 'Desmos test card: no confidence level'
+            # the interval's three-dot read-out is Desmos's own T.conf(level).lower / .upper (2026-11-21)
+            return dict(lines=['T_{1}=' + latex(e)], level=cl.group(1), cmd=[e + ' (level %s)' % cl.group(1)],
+                        read=[r'T_{1}.\operatorname{conf}(%s).\operatorname{lower}' % cl.group(1),
+                              r'T_{1}.\operatorname{conf}(%s).\operatorname{upper}' % cl.group(1)])
+        return dict(lines=[], read=[latex(e)], cmd=[e])
+    if 'ttest(N)' in t:
+        cl = re.search('set Confidence level to ⟦(%s)⟧' % NUM, t)
+        if not data:
+            return 'Desmos ttest card: no data table'
+        if not cl:
+            return 'Desmos ttest card: no confidence level'
+        return dict(lines=['N=[%s]' % ','.join(data), r'T_{1}=\operatorname{ttest}(N)'], level=cl.group(1),
+                    read=[r'T_{1}.\operatorname{conf}(%s).\operatorname{lower}' % cl.group(1),
+                          r'T_{1}.\operatorname{conf}(%s).\operatorname{upper}' % cl.group(1)],
+                    cmd=['N=[%d values]; ttest(N) (level %s)' % (len(data), cl.group(1))])
+    return 'Desmos card: no typed expression found'
+
+
+def latex(e):
+    """Typed Desmos text -> LaTeX for setExpression: functions as operatorname, ^2 as ^{2}."""
+    e = re.sub(r'\b(normaldist|tdist|chisqdist|ztest|ttest)\b', r'\\operatorname{\1}', e)
+    e = e.replace('.inversecdf', '.\\operatorname{inversecdf}')
+    e = re.sub(r'\bceil\(', r'\\operatorname{ceil}(', e)
+    e = re.sub(r'\^(\d+)', r'^{\1}', e)
+    return e
+
+
+def parse_jmp(t, data):
+    m = re.search(r'(?:Enter|Formula )\s*⟦([^⟧]*(?:Quantile|Ceiling)[^⟧]*)⟧', t)
+    if m:
+        f = typeable(m.group(1))
+        if not f:
+            return 'JMP formula not typeable'
+        return dict(jsl=f, cmd=[f])
+    if 'DistributionCalculator' in t:
+        dist = re.search(r'Set Distribution to (t|Chi Square) and DF to ⟦(\d+)⟧', t)
+        p = re.search('Central probability and type ⟦(%s)⟧ in Probability' % NUM, t)
+        if not dist or not p:
+            return 'JMP Distribution Calculator: distribution, DF or probability not found'
+        out = dict(calc=dist.group(1), df=dist.group(2), p=p.group(1), cmd=['%s DF %s central %s' % (dist.group(1), dist.group(2), p.group(1))])
+        if dist.group(1) == 'Chi Square':
+            k = re.search('Divide ⟦\\(\\d+-1\\)\\([^⟧]*\\)=(%s)⟧' % NUM, t)
+            v = re.search('⟦low=(%s)⟧ , ⟦high=(%s)⟧' % (NUM, NUM), t)
+            if not k or not v:
+                return 'JMP chi-square card: (n-1)s^2 or the read values not found'
+            out.update(K=k.group(1), parts_card=[v.group(1), v.group(2)])
+        else:
+            v = re.search('Read Value beneath the options: ⟦(%s)⟧' % NUM, t)
+            out.update(parts_card=[v.group(1)] if v else [])
+        return out
+    if 'ConfidenceIntervalsForTheMean' in t:
+        xb = re.search('Sample Average ⟦(%s)⟧ , Population Standard Deviation ⟦(%s)⟧ and Sample Size ⟦(\\d+)⟧' % (NUM, NUM), t)
+        c = re.search('Set Confidence Level to ⟦(%s)⟧' % NUM, t)
+        if not xb or not c:
+            return 'JMP CI calculator: inputs not found'
+        return dict(zci=[xb.group(1), xb.group(2), xb.group(3), c.group(1)],
+                    cmd=['z interval xbar %s sigma %s n %s c %s' % (xb.group(1), xb.group(2), xb.group(3), c.group(1))])
+    if 'Sample Size Explorers' in t:
+        c = re.search('type ⟦(%s)⟧ in Confidence Level' % NUM, t)
+        sd = re.search('Std Dev value under its plot and type ⟦(%s)⟧' % NUM, t)
+        e = re.search('type ⟦(%s)⟧ in Margin of Error' % NUM, t)
+        if not (c and sd and e):
+            return 'JMP sample size explorer: inputs not found'
+        return dict(ss=[c.group(1), sd.group(1), e.group(1)], cmd=['explorer c %s sd %s E %s, round up' % (c.group(1), sd.group(1), e.group(1))])
+    if 'Analyze › Distribution' in t and 'Confidence Interval › ⟦' in t:
+        c = re.search('Confidence Interval › ⟦(%s)⟧' % NUM, t)
+        if not data:
+            return 'JMP Distribution card: no data table'
+        return dict(dist=data, level=c.group(1), cmd=['Distribution, Confidence Interval %s (%d values)' % (c.group(1), len(data))])
+    return 'JMP card shape not recognised'
+
+
+def manual_inputs(tool, t):
+    """TI-84, Minitab, Rguroo, Hawkes: the card's typed values in order (for the batch files / captures)."""
+    return [x for x in (typeable(v) for v in TOK.findall(t[:t.rfind('Result:')] if 'Result:' in t else t)) if x]
+
+
+PARSE = dict(xl=parse_xl, r=parse_r, sp=parse_sp, ds=parse_ds, jmp=parse_jmp)
+
+
+def qname(name):
+    return 'BEG 4e ' + re.sub(r'^BEG_4e_(\d+)_(\d+)_', r'\1.\2.', name)
+
+
+def make_jobs(files):
+    jobs, manual, skips = [], [], []
+    for f in files:
+        q = json.load(open(f, encoding='utf-8'))
+        name = os.path.basename(f).replace('_writer.json', '')
+        rows = q['variables'][0]['set'] if q.get('variables') else [None]
+        E = {e['index']: e['value'] for e in q['expressions']}
+        for si, st in enumerate(q['steps']):
+            s = st.get('solution') or ''
+            idx = [(m.start(), m.group(1) or m.group(2), m.group(0)) for m in DC.CARD_ANY.finditer(s)] + [(len(s), None, '')]
+            for (a, tool, cls), (b, _, _) in zip(idx, idx[1:]):
+                if tool in (None, 'table'):
+                    continue
+                blk = re.search(r'pan-(\w+)', cls).group(1)
+                sk = {}
+                for i, row in enumerate(rows):
+                    t = DC.render(s[a:b], E, row)
+                    res = result_of(t)
+                    keys, dp = keys_of(st, row)
+                    base = dict(q=name, question=qname(name), part=si + 1, block=blk, tool=tool, v=i + 1,
+                                card=res, kind=quantity(t), key=keys, dp=dp)
+                    if not res:
+                        if tool in MANUAL:
+                            manual.append(dict(base, inputs=manual_inputs(tool, t), status='no Result on card', text=t[:600]))
+                        else:
+                            sk.setdefault('card states no Result value', []).append(i + 1)
+                        continue
+                    if tool in MANUAL:
+                        manual.append(dict(base, inputs=manual_inputs(tool, t), text=t[:1500]))
+                        continue
+                    p = PARSE[tool](t, data_of(q, row))
+                    if isinstance(p, str):
+                        sk.setdefault(p, []).append(i + 1)
+                        continue
+                    jobs.append(dict(base, **p))
+                for reason, vs in sk.items():
+                    line = 'SKIP %s part %d %s %s: %d of %d versions: %s' % (name, si + 1, blk, tool, len(vs), len(rows), reason)
+                    print(line)
+                    skips.append(dict(question=qname(name), part=si + 1, block=blk, tool=tool, versions=vs, reason=reason))
+    json.dump(dict(jobs=jobs, skips=skips), open(os.path.join(OUT, 'ci_jobs.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+    json.dump(manual, open(os.path.join(OUT, 'ci_manual.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+    write_r(jobs)
+    write_desmos(jobs)
+    write_jmp(jobs)
+    from collections import Counter
+    print(len(jobs), 'jobs:', dict(Counter(j['tool'] for j in jobs)), '| manual rows:', dict(Counter(m['tool'] for m in manual)),
+          '| skipped cards:', len(skips))
+
+
+# ---- R -------------------------------------------------------------------------------------------------------
+
+def write_r(jobs):
+    with open(os.path.join(OUT, 'ci_r.R'), 'w', encoding='utf-8') as fh:
+        fh.write('options(digits = 7)\n')
+        for k, j in enumerate(x for x in jobs if x['tool'] == 'r'):
+            for pi, c in enumerate(j['cmds']):
+                if '<-' in c:
+                    fh.write('%s\n' % c)
+                    continue
+                fh.write('local({x <- %s; cat("P%d_%d", paste(format(as.numeric(x), digits = 15), collapse = ";"), "|", '
+                         'sub("^\\\\[1\\\\] *", "", capture.output(print(x))[1]), "\\n")})\n' % (c, k, pi))
+
+
+# ---- Desmos ----------------------------------------------------------------------------------------------------
+
+def write_desmos(jobs):
+    """JavaScript for the browser pane on desmos.com: each UNIQUE calculation in its own blank calculator state,
+    values read with Calc.HelperExpression (the page's own Desmos engine). The interval of a z / t test is
+    Desmos's own T.conf(level).lower / .upper: what the three-dot button beside the interval adds to the list
+    (checked on desmos.com 2026-11-21). The run goes in the background (window.__R) because a hidden pane is
+    throttled and one call can time out; poll with ci_desmos_collect.js, save its string as ci_desmos_out.json."""
+    dj = [dict(k=k, lines=j.get('lines'), read=j.get('read')) for k, j in enumerate(x for x in jobs if x['tool'] == 'ds')]
+    groups = {}
+    for x in dj:
+        groups.setdefault(json.dumps([x['lines'], x['read']]), []).append(x['k'])
+    U = [json.loads(g) for g in groups]
+    json.dump(list(groups.values()), open(os.path.join(OUT, 'ci_desmos_groups.json'), 'w'))
+    js = ('window.__U=%s;\nwindow.__R=[]; window.__done=false;\n' % json.dumps(U, separators=(',', ':')) +
+          '(async()=>{ for (const [lines, read] of window.__U) { Calc.setBlank(); Calc.setExpressions(lines.map((l,i)=>({id:"l"+i, latex:l})));\n'
+          ' const hs=read.map(r=>Calc.HelperExpression({latex:r}));\n'
+          ' for (let t=0;t<300;t++){ await new Promise(r=>setTimeout(r,100)); if (hs.every(h=>typeof h.numericValue==="number")) break; }\n'
+          ' window.__R.push(hs.map(h=>typeof h.numericValue==="number"? h.numericValue.toPrecision(17): null)); } window.__done=true; })();\n'
+          'window.__U.length\n')
+    open(os.path.join(OUT, 'ci_desmos_run.js'), 'w', encoding='utf-8').write(js)
+    open(os.path.join(OUT, 'ci_desmos_collect.js'), 'w', encoding='utf-8').write(
+        'JSON.stringify({done: window.__done, R: window.__R})\n')
+    json.dump(dj, open(os.path.join(OUT, 'ci_desmos_jobs.json'), 'w'), indent=0)
+
+
+# ---- JMP -------------------------------------------------------------------------------------------------------
+
+def write_jmp(jobs):
+    out = os.path.join(OUT, 'ci_jmp_out.txt').replace('\\', '/')
+    js = ['Names Default To Here(1);', 'out = "";']
+    for k, j in enumerate(x for x in jobs if x['tool'] == 'jmp'):
+        if 'jsl' in j:
+            js.append('v = Eval(Parse("%s")); out = out || "J%d " || Char(v, 30, 15) || "\\!N";' % (j['jsl'], k))
+        elif 'calc' in j:
+            p, df = j['p'], j['df']
+            fn = 't Quantile' if j['calc'] == 't' else 'ChiSquare Quantile'
+            if j['calc'] == 't':
+                js.append('out = out || "J%d " || Char(%s((1+%s)/2, %s), 30, 15) || "\\!N";' % (k, fn, p, df))
+            else:
+                js.append('out = out || "J%d " || Char(%s((1-%s)/2, %s), 30, 15) || ";" || Char(%s((1+%s)/2, %s), 30, 15) || "\\!N";'
+                          % (k, fn, p, df, fn, p, df))
+        elif 'zci' in j:
+            xb, sd, n, c = j['zci']
+            js.append('e = Normal Quantile(1-(1-%s)/2) * %s / Sqrt(%s); out = out || "J%d " || Char(%s - e, 30, 15) || ";" || Char(%s + e, 30, 15) || "\\!N";'
+                      % (c, sd, n, k, xb, xb))
+        elif 'ss' in j:
+            c, sd, e = j['ss']
+            js.append('out = out || "J%d " || Char((Normal Quantile(1-(1-%s)/2) * %s / %s)^2, 30, 15) || "\\!N";' % (k, c, sd, e))
+        elif 'dist' in j:
+            js.append(('dt = New Table("ci%d", Invisible, New Column("mass", Numeric, Continuous, Values({%s}))); '
+                       'dd = dt << Distribution(Continuous Distribution(Column(:mass), Confidence Interval(%s))); '
+                       'm = Report(dd)[Outline Box("Confidence Intervals")][Table Box(1)] << Get As Matrix; '
+                       'out = out || "J%d " || Char(m) || "\!N"; dd << Close Window; Close(dt, NoSave);') % (k, ','.join(j['dist']), j['level'], k))
+    js = js[:2] + ['Try(%s, out = out || "J%s ERROR " || Char(exception_msg) || "\!N");' % (x.rstrip().rstrip(';'), re.search(r'"J(\d+)', x).group(1))
+                   if re.search(r'"J(\d+)', x) else x for x in js[2:]]
+    js.append('Save Text File("%s", out);' % out)
+    open(os.path.join(OUT, 'ci_jmp.jsl'), 'w', encoding='utf-8').write('\n'.join(js))
+
+
+def run_jmp():
+    import time
+    import win32com.client as W
+    target = os.path.join(OUT, 'ci_jmp_out.txt')
+    if os.path.exists(target):
+        os.remove(target)
+    j = W.Dispatch('JMP.Application')
+    j.RunJSLFile(os.path.join(OUT, 'ci_jmp.jsl'))
+    for _ in range(300):
+        if os.path.exists(target):
+            break
+        time.sleep(1)
+    print('JMP output', os.path.exists(target))
+    try:
+        print(str(j.GetLogContents)[-2000:])
+    except Exception as e:
+        print('no log:', e)
+
+
+# ---- Excel -----------------------------------------------------------------------------------------------------
+
+def run_excel():
+    import win32com.client as W
+    jobs = json.load(open(os.path.join(OUT, 'ci_jobs.json'), encoding='utf-8'))['jobs']
+    xl = W.DispatchEx('Excel.Application')
+    xl.Visible = False
+    xl.DisplayAlerts = False
+    wb = xl.Workbooks.Add()
+    ws = wb.Worksheets(1)
+    res = []
+    try:
+        for j in [j for j in jobs if j['tool'] == 'xl']:
+            ws.Cells.Clear()
+            ws.Columns.ColumnWidth = ws.StandardWidth
+            for r, v in enumerate(j.get('data') or []):
+                ws.Cells(r + 1, 1).Value = float(v)
+            for c, v in j['cells'].items():
+                ws.Range(c).Formula = v
+            fulls, showns = [], []
+            for c, f in j['formulas']:      # typed one after another; a cell retyped is read before the next formula
+                ws.Range(c).Formula2 = f
+                fulls.append(repr(ws.Range(c).Value))
+                showns.append(ws.Range(c).Text.strip())
+            res.append(dict(j, fulls=fulls, showns=showns, version=xl.Version))
+    finally:
+        wb.Close(False)
+        xl.Quit()
+    json.dump(res, open(os.path.join(OUT, 'ci_excel.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+    print('excel', len(res), 'jobs, Excel', res[0]['version'] if res else '')
+
+
+# ---- SPSS ------------------------------------------------------------------------------------------------------
+
+def run_spss():
+    import tempfile
+    import spss
+    jobs = [j for j in json.load(open(os.path.join(OUT, 'ci_jobs.json'), encoding='utf-8'))['jobs'] if j['tool'] == 'sp']
+    exprs = [e for j in jobs if 'exprs' in j for e in j['exprs']]
+    spss.Submit(['NEW FILE.', 'DATA LIST FREE / v.', 'BEGIN DATA', '1', 'END DATA.'])
+    for k in range(0, len(exprs), 200):
+        spss.Submit(['COMPUTE x%d = %s.' % (k + n, e) for n, e in enumerate(exprs[k:k + 200])] + ['EXECUTE.'])
+    fmt = spss.GetVariableFormat(1) if exprs else None      # the format SPSS gives a new computed variable
+    cur = spss.Cursor()
+    row = cur.fetchone()
+    cur.close()
+    vals = list(row[1:])
+    res, k = [], 0
+    for j in jobs:
+        if 'exprs' in j:
+            got = vals[k:k + len(j['exprs'])]
+            k += len(j['exprs'])
+            res.append(dict(j, fulls=[repr(v) for v in got], new_var_format=fmt))
+    for j in jobs:
+        if 'explore' not in j:
+            continue
+        outf = os.path.join(tempfile.gettempdir(), 'ci_spss_oms_%d.txt' % os.getpid())
+        outx = os.path.join(tempfile.gettempdir(), 'ci_spss_oms_%d.xml' % os.getpid())
+        # the data typed into a new Data View column: SPSS's default new-variable format, F8.2
+        spss.Submit(['NEW FILE.', 'DATA LIST FREE / x.', 'BEGIN DATA', ' '.join(j['explore']), 'END DATA.',
+                     'OMS /SELECT TABLES /IF SUBTYPES=["Descriptives"] /DESTINATION FORMAT=TEXT OUTFILE="%s" /TAG="t".' % outf,
+                     'OMS /SELECT TABLES /IF SUBTYPES=["Descriptives"] /DESTINATION FORMAT=OXML OUTFILE="%s" /TAG="x".' % outx,
+                     'EXAMINE VARIABLES=x /PLOT NONE /STATISTICS DESCRIPTIVES /CINTERVAL %s /MISSING LISTWISE /NOTOTAL.' % j['level'],
+                     'OMSEND TAG=["t" "x"].'])
+        txt = open(outf, encoding='utf-8', errors='replace').read()
+        xml = open(outx, encoding='utf-8', errors='replace').read()
+        lo = re.search(r'Lower Bound\s+([-\d.,]+)', txt)
+        hi = re.search(r'Upper Bound\s+([-\d.,]+)', txt)
+        full = [re.search(r'text="%s".*?<cell[^>]*?number="([^"]+)"' % b, xml, re.S) for b in ('Lower Bound', 'Upper Bound')]
+        res.append(dict(j, showns=[lo.group(1).replace(',', '') if lo else None, hi.group(1).replace(',', '') if hi else None],
+                        fulls=[m.group(1) if m else None for m in full], data_format=spss.GetVariableFormat(0),
+                        oms=txt[-1500:]))
+    json.dump(res, open(os.path.join(OUT, 'ci_spss.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+    print('spss', len(res), 'jobs; new computed variable format', fmt)
+
+
+# ---- compare ---------------------------------------------------------------------------------------------------
+
+def places(x):
+    return len(x.split('.')[1]) if '.' in x else 0
+
+
+def qz(v, k):
+    return D(v).quantize(D(1).scaleb(-k), rounding=ROUND_HALF_UP)
+
+
+def ceil_(x):
+    i = x.to_integral_value(rounding='ROUND_CEILING')
+    return D(int(i))
+
+
+def key_status(j, tool_vals):
+    """'KEY' when the tool's values, rounded at the part's places, are one 100% answer; 'n/a (...)' for an
+    intermediate card; 'KEY WRONG' otherwise."""
+    keys, dp = j['key'], j['dp']
+    if not keys or dp is None:
+        return 'n/a (part has no numeric key)'
+    if len(keys[0]) != len(tool_vals):
+        return 'n/a (card gives %s, key has %d value(s))' % (j['kind'], len(keys[0]))
+    got = [qz(v, dp) for v in tool_vals]
+    if any(all(g == D(k) for g, k in zip(got, kt)) for kt in keys):
+        return 'KEY'
+    if j['kind'] in ('z', 't') and j['kind'] != 'ci':
+        return 'n/a (card gives the critical %s, key is %s)' % (j['kind'], ', '.join('/'.join(kt) for kt in keys))
+    return 'KEY WRONG'
+
+
+def row_out(j, tool, fulls, showns, note=''):
+    """Compare the last len(card) tool values with the card's Result values."""
+    card = j['card']
+    n = len(card)
+    fulls, showns = fulls[-n:], (showns or [None] * len(fulls))[-n:]
+    if len(fulls) != n:
+        return dict(base(j, tool), status='ERROR: tool gave %d value(s), card %d' % (len(fulls), n))
+    sts = [DC.judge(c, f, s) for c, f, s in zip(card, fulls, showns)]
+    rank = {'same': 0, 'rounded': 1, 'narrow': 2, 'WRONG': 3}
+    st = max(sts, key=lambda x: rank[x])
+    tv = [s if s not in (None, '') else f for f, s in zip(fulls, showns)]
+    ks = key_status(j, tv)
+    if ks == 'KEY WRONG':
+        st = 'KEY WRONG'
+    return dict(base(j, tool), value=', '.join(tv), tool_full=fulls, tool_shows=showns, card_value=card, key_check=ks,
+                status=st, note=note)
+
+
+def base(j, tool):
+    return dict(question=j['question'], part=j['part'], block=j['block'], tool=TOOLNAME[tool], version=j['v'],
+                key=['/'.join(k) for k in j['key']] or None, command=' ; '.join(j.get('cmd') or []))
+
+
+def compare():
+    jd = json.load(open(os.path.join(OUT, 'ci_jobs.json'), encoding='utf-8'))
+    jobs, skips = jd['jobs'], jd['skips']
+    out = []
+    done = set()
+    p = os.path.join(OUT, 'ci_excel.json')
+    if os.path.exists(p):
+        for r in json.load(open(p, encoding='utf-8')):
+            out.append(row_out(r, 'xl', r['fulls'], r['showns']))
+            done.add(('xl', r['q'], r['part'], r['block'], r['v']))
+    p = os.path.join(OUT, 'ci_spss.json')
+    if os.path.exists(p):
+        for r in json.load(open(p, encoding='utf-8')):
+            if 'explore' in r:
+                sh, fu = r['showns'], r.get('fulls') or [None, None]
+                if None in sh or None in fu:
+                    out.append(dict(base(r, 'sp'), status='ERROR: Explore bounds not found'))
+                else:
+                    out.append(row_out(r, 'sp', [str(D(x)) for x in fu], sh,
+                                       note='Explore Descriptives table: printed %s, full value from OMS OXML; data format %s'
+                                            % (' / '.join(sh), r.get('data_format'))))
+            else:
+                f = [D(x) for x in r['fulls']]
+                fmt = r.get('new_var_format') or 'F8.2'
+                dec = int(re.search(r'\.(\d+)', fmt).group(1)) if re.search(r'\.(\d+)', fmt) else 2
+                if r.get('op') == 'CEIL':
+                    # with the Decimals step the student widens n to the card's places
+                    shown_n = str(qz(f[-1], places(r['shown_card']) if r.get('widen') else dec))
+                    st_mid = DC.judge(r['shown_card'], str(f[-1]), shown_n)
+                    rr = row_out(r, 'sp', [str(ceil_(f[-1]))], [str(ceil_(f[-1]))],
+                                 note='Data View shows n as %s (%s); card says %s: %s' % (
+                                     shown_n, "after the card's Decimals step" if r.get('widen') else 'new variable format ' + fmt,
+                                     r['shown_card'], st_mid))
+                    if st_mid == 'WRONG':
+                        rr['status'] = 'WRONG (Data View value)'
+                    elif st_mid == 'narrow' and rr['status'] in ('same', 'rounded'):
+                        rr['status'] = 'narrow'
+                    out.append(rr)
+                else:
+                    sh = [None] * len(f) if r.get('widen') else [str(qz(x, dec)) for x in f]
+                    out.append(row_out(r, 'sp', [str(x) for x in f], sh,
+                                       note='card has the Decimals step' if r.get('widen') else 'shown at %s' % fmt))
+            done.add(('sp', r['q'], r['part'], r['block'], r['v']))
+    p = os.path.join(OUT, 'ci_r.txt')
+    if os.path.exists(p):
+        got = {}
+        for line in open(p, encoding='utf-8', errors='replace'):
+            m = re.match(r'P(\d+)_(\d+) (\S+) \| (.*)$', line.strip())
+            if m:
+                got.setdefault(int(m.group(1)), {})[int(m.group(2))] = (m.group(3).split(';'), m.group(4).split())
+        for k, j in enumerate(x for x in jobs if x['tool'] == 'r'):
+            g = got.get(k)
+            if not g:
+                out.append(dict(base(j, 'r'), status='ERROR: no R output'))
+                continue
+            fulls = [x for i in sorted(g) for x in g[i][0]]
+            showns = [x for i in sorted(g) for x in g[i][1]]
+            out.append(row_out(j, 'r', fulls, showns))
+            done.add(('r', j['q'], j['part'], j['block'], j['v']))
+    p = os.path.join(OUT, 'ci_desmos_out.json')
+    if os.path.exists(p):
+        dv = json.load(open(p, encoding='utf-8'))
+        if isinstance(dv, str):
+            dv = json.loads(dv)
+        if 'R' in dv:   # ci_desmos_collect.js: results per unique calculation, mapped back to the jobs
+            groups = json.load(open(os.path.join(OUT, 'ci_desmos_groups.json')))
+            dv = {str(k): r for g, r in zip(groups, dv['R']) for k in g}
+        for k, j in enumerate(x for x in jobs if x['tool'] == 'ds'):
+            g = dv.get(str(k))
+            if g is None:
+                out.append(dict(base(j, 'ds'), status='ERROR: no Desmos output'))
+                continue
+            if isinstance(g, dict):
+                if 'lower' in g:
+                    out.append(row_out(j, 'ds', [g['lower'], g['upper']], None, note='desmos.com test, level %s' % j.get('level')))
+                else:
+                    out.append(dict(base(j, 'ds'), status='ERROR: Desmos test not read'))
+                continue
+            if None in g:
+                out.append(dict(base(j, 'ds'), status='ERROR: Desmos did not evaluate'))
+                continue
+            vals = [str(D(x)) for x in g]
+            r = row_out(j, 'ds', vals, None, note='desmos.com Calc.HelperExpression')
+            if j.get('parts_card'):
+                ps = [DC.judge(c, f, None) for c, f in zip(j['parts_card'], vals[:2])]
+                if 'WRONG' in ps:
+                    r['status'] = 'WRONG (critical values)'
+                r['parts'] = list(zip(j['parts_card'], vals[:2], ps))
+            out.append(r)
+            done.add(('ds', j['q'], j['part'], j['block'], j['v']))
+    p = os.path.join(OUT, 'ci_jmp_out.txt')
+    if os.path.exists(p):
+        got = {}
+        for line in open(p, encoding='utf-8', errors='replace'):
+            m = re.match(r'J(\d+) (.*)$', line.strip())
+            if m:
+                got[int(m.group(1))] = m.group(2).strip()
+        for k, j in enumerate(x for x in jobs if x['tool'] == 'jmp'):
+            g = got.get(k)
+            if g is None:
+                out.append(dict(base(j, 'jmp'), status='ERROR: no JMP output'))
+                continue
+            if 'jsl' in j or 'ss' in j:
+                v = D(g)
+                if 'ss' in j or re.search(r'Ceiling', j.get('jsl', '')):
+                    full = str(ceil_(v)) if 'ss' in j else str(v)
+                    out.append(row_out(j, 'jmp', [full], [full], note='JMP value %s' % g))
+                else:
+                    out.append(row_out(j, 'jmp', [str(v)], None))
+            elif 'calc' in j:
+                vs = [D(x) for x in g.split(';')]
+                if j['calc'] == 't':
+                    out.append(row_out(j, 'jmp', [str(vs[0])], [str(qz(vs[0], 4))], note='calculator shows 4 decimals (card)'))
+                else:
+                    sh = [qz(x, 4) for x in vs]          # the calculator's 4-decimal read-out, then the card's arithmetic
+                    K = D(j['K'])
+                    ends = [str((K / sh[1]).sqrt()), str((K / sh[0]).sqrt())]
+                    r = row_out(j, 'jmp', ends, None, note='JMP quantiles %s; endpoints from the 4-decimal read-outs' % g)
+                    ps = [DC.judge(c, str(f), str(s)) for c, f, s in zip(j['parts_card'], vs, sh)]
+                    if 'WRONG' in ps:
+                        r['status'] = 'WRONG (read-out values)'
+                    out.append(r)
+            elif 'zci' in j:
+                vs = g.split(';')
+                out.append(row_out(j, 'jmp', vs, None))
+            elif 'dist' in j:
+                ns = re.findall(NUM, g)
+                out.append(dict(base(j, 'jmp'), status='ERROR: JMP Distribution read not parsed', raw=g) if len(ns) < 2 else
+                           row_out(j, 'jmp', ns[:2] if len(ns) == 2 else ns[1:3], None, note='Distribution report matrix %s' % g))
+            done.add(('jmp', j['q'], j['part'], j['block'], j['v']))
+    for s in skips:
+        for v in s['versions']:
+            out.append(dict(question=s['question'], part=s['part'], block=s['block'], tool=TOOLNAME[s['tool']], version=v,
+                            status='SKIP: ' + s['reason']))
+    json.dump(out, open(os.path.join(OUT, 'ci_report.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    from collections import Counter
+    c = Counter((o['tool'], o['status']) for o in out)
+    for k in sorted(c):
+        print(k, c[k])
+    for o in out:
+        if o['status'] not in ('same', 'rounded'):
+            print(json.dumps({k: o.get(k) for k in ('question', 'part', 'tool', 'version', 'status', 'value', 'card_value', 'key', 'key_check', 'note')}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1]
+    if mode == 'jobs':
+        files = []
+        for a in sys.argv[2:]:
+            files += sorted(os.path.join(a, f) for f in os.listdir(a) if f.endswith('_writer.json')) if os.path.isdir(a) else [a]
+        make_jobs(files)
+    elif mode == 'excel':
+        run_excel()
+    elif mode == 'spss':
+        run_spss()
+    elif mode == 'jmp':
+        run_jmp()
+    elif mode == 'compare':
+        compare()
