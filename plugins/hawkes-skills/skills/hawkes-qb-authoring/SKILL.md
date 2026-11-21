@@ -599,7 +599,19 @@ comma or semicolon, two when nothing or only a unit separates the boxes.
 
 ## Hint level (BINDING, 2026-11-20)
 
-The Hint body teaches in general form only: the idea named, the formula with letters and what each letter means, and the technology link when the Solution has a technology block (existing house rule: link in the Hint, block in the Solution). Never this question's event rewritten, its numbers in a formula, a result, or the steps in order; the Step-By-Step applies the idea, the Solution finishes it. Full rule, sources and approved before/after examples: hawkes-beg-authoring-rules SKILL.md, ‘Hint and Step-By-Step levels’; validator check_hint_level.
+The tutor header points to the question; the Hint teaches the idea in general form; the Step-By-Step applies it to this question; the Solution gives the finished work.
+- The header already restates the question, so the Hint does not repeat it.
+- Name the idea in a few words ("Use the cumulative Poisson probability."), give the formula in general form with letters only, centred, then say what each letter means ("Here, *λ* is the mean number of successes in each interval and *k* is the largest value of *x* to include.").
+- Add the technology link when the Solution has a technology block.
+- A decision step names the comparison with the cutoff the question states: "Compare the probability from Part 1 with 0.05."
+- A find-the-error step gives a method reminder, then "Work the problem yourself and compare each step with the student's."
+- Never in a Hint: the question's event rewritten (P(X < 4) = P(X ≤ 3)); the question's numbers or an earlier part's value in a formula; a result; the steps in order; which way a comparison comes out; the correct choice's wording or the fact that decides it. When the rule itself is the answer, name what to look at instead.
+- Formal language: Recall, Use, Compare, Decide, Determine, Consider. Never "think about", "ask whether", "tells you", contractions, or vague endings such as "found that way".
+- Test: with only the question and the Hint, a student cannot type or pick the answer without doing the step.
+- Example. Before: "Because the inequality is strict, P(X < 4) is the same as … P(X < 4) = P(X ≤ 3). … Add those probabilities …" After: "Use the cumulative Poisson probability. [P(X ≤ k) = Σ e^(−λ)λ^x / x!] Here, *λ* is the mean number of successes in each interval and *k* is the largest value of *x* to include."
+- A step has a Hint **or** a Step-By-Step, never both. The Step-By-Step may use the question's numbers; the student does each part, and it does not hand over the final answer. A Step-By-Step carries the plain sentence "You may also use technology." with no link.
+
+Sources, the Step-By-Step rule and Hala's approved examples: hawkes-beg-authoring-rules SKILL.md, 'Hint and Step-By-Step levels'; validator check_hint_level.
 
 ## Tutor field headers (hint / solution / GEE)
 
