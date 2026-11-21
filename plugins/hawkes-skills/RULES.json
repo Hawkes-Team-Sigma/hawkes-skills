@@ -1229,8 +1229,8 @@
   "id": "expr-refs-variable-only",
   "statement": "An expression may reference a VARIABLE only — never another expression (@Expression[N] resolves in field HTML, not inside the Builder; QB rejects the save)",
   "enforced": "ERROR",
-  "error_checks": 12,
-  "warn_checks": 16,
+  "error_checks": 13,
+  "warn_checks": 17,
   "note_checks": 0,
   "reviewer_items": [
    "12d",
@@ -1796,7 +1796,7 @@
   "id": "aria-label-retired",
   "statement": "No aria-label in content — retired 2026-08-13",
   "enforced": "ERROR",
-  "error_checks": 4,
+  "error_checks": 5,
   "warn_checks": 9,
   "note_checks": 1,
   "reviewer_items": [
@@ -1873,6 +1873,7 @@
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
+   "hawkes-qb-authoring/SKILL.md",
    "hawkes-qb-method-blocks/SKILL.md"
   ]
  },

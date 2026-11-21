@@ -196,8 +196,17 @@ Minitab web prints its output tables at a precision it picks from the data (1 Va
 interval to about three significant figures of s; see `minitab_ch8_ci_dump.txt` and
 `minitab_85_rebuild_dump.txt`). Any table can show more: click the arrow at the top-right of the
 table in the output, choose **Table Options**, and under **Column Options** set **Decimal places**
-to **Custom** and type the number. The Function Finder's Minitab cards and the OT 9.x panels
-already carry this step. Use it on a card whenever the default display could round to a
+to **Custom** and type the number. Evidence (Hala, live Minitab web, 2026-11-21): 1 Variance,
+n 30, s 410, 95%: the Descriptive Statistics table shows (327, 551) by default and (326.5268,
+551.1692) at Custom 4, with N, StDev and Variance also at 4 places (screenshots:
+`QB-source/Claude outputs/BEG4_Ch8_gate_2026-11-21/tool_evidence/minitab_8_5_CQ5_v4_*_Hala_2026-11-21.png`).
+Minitab's own pages: the Web App release of 14 August 2024 ("precision of numeric values in
+table columns through the Table Options context menu",
+https://www.minitab.com/en-us/support/minitab/minitab-software-updates/) and Reports
+(changing an output table's decimal places). No Minitab page names Column Options or Custom;
+those come from the capture. When a card that reads a Stat output table needs the step, where
+it is today, and the wording: hawkes-qb-tech-answers. A retake of an output
+picture after adding the step shows the table at Custom N. Use it on a card whenever the default display could round to a
 different answer than the key at the stem's places (rule: hawkes-qb-tech-answers, "A tool's
 displayed decimals must not double-round"). Do not write that Minitab "shows N decimals" as a
 limit: it is a default, and the setting changes it.

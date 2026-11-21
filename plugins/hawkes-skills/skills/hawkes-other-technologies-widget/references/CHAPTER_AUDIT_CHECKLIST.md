@@ -69,6 +69,13 @@ Open every capture. Not a sample; every one. For each, read off the screen:
 - [ ] **The column/field decimal width matches the precision the step quotes.** A step
       saying "read 0.53764" beside a column reading `0.537640` names a number that
       cannot be read off the picture.
+- [ ] **A Minitab card that reads a Stat output table has the Table Options step before the
+      read step** whenever its capture shows fewer than two more places than the answer
+      ("In the output, click the arrow at the top-right of the <table> table,
+      choose Table Options, and under Column Options set Decimal places to Custom, N."), and
+      its output picture shows the table at N places. Minitab picks a table's places from the
+      data, so the default can show fewer places than the answer (8.5.4 showed 0.018 for
+      0.0175; Hala 2026-11-21). Rule and wording: hawkes-qb-tech-answers.
 - [ ] **Duplicate frames.** Hash the captures. One image serving five examples is
       sometimes legitimate and always worth a deliberate note.
 - [ ] **Stale captures.** Compare each shot's date against the spec that drives it. A

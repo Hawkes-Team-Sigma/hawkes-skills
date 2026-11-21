@@ -500,11 +500,29 @@ for, rounding the display can land one unit off the key (Minitab 1 Variance show
 to about three significant figures: 30.25 for 30.246, which rounds to 30.3, not 30.2). Fix it in
 the card, never in the key:
 
-- **Minitab:** the tool already has the setting, and the Function Finder and OT 9.x cards use it:
+- **Minitab:** the tool has the setting. **A Minitab card that reads a Stat output table**
+  (1-Sample Z/t, 1 Variance, 2-Sample t, Paired t, 2 Variances, a test's Test table, ANOVA,
+  Chi-Square tables) **gets the step, before the read step, unless the captures show at least
+  two more places than the key in every version; when in doubt, add it** (Hala 2026-11-21,
+  Minitab decimal-places audit, `QB-source/Claude outputs/Minitab_decimal_places_audit_2026-11-21.html`).
+  Minitab picks an output table's places from the data (Hala's 1 Variance capture: (327, 551)
+  by default, (326.5268, 551.1692) at Custom 4; 11.3.TH1's T-Value 8.08 by default), so one
+  version's capture does not tell the default for another. 1/2 Proportions print 6 places. QB wording, as approved in 7.2.CQ5 / 8.5.CQ5: "In the output,
+  click the arrow at the top-right of the <table> table and choose **Table Options**;" then
+  "Under **Column Options**, set **Decimal places** to **Custom**, N;". OT panels use one step:
   "In the output, click the arrow at the top-right of the <table> table, choose **Table
-  Options**, and under **Column Options** set **Decimal places** to **Custom**, N." Pick N so
-  that the N-place value rounds to the key in EVERY version (assert it in the build script); 4 is
-  the OT 9.2.1 value, and 6 was needed for the BEG3 8.5 intervals at three places.
+  Options**, and under **Column Options** set **Decimal places** to **Custom**, N." Name the
+  table when the output has more than one (Estimation for Difference, Test). Pick N = the
+  key's places + 2, at least 4; the card's Result then shows the value at N places, and the
+  build asserts it rounds to the key in EVERY version (6 was needed for the BEG3 8.5 intervals
+  at three places). In OT and the Function Finder, OK stays in the step that filled the dialog
+  ("click **OK** in both dialogs"), never its own step. Cards that read Calc > Probability
+  Distributions or the Calculator (about 6 significant figures) do not need it. Where it is:
+  OT 8.3.4, 8.5.4, 8.5.5, 9.2.1, 9.3.3, 9.3.4, 9.5.2, 9.5.3 and all Ch 10-11 tests; the Function
+  Finder's t-Interval, CI for a standard deviation and variance, two-sample t-intervals and
+  every test card; QB 7.2.CQ5, 8.5.CQ5, 8.5.RD1, 9.2.TH1, 9.3.TH1, 11.3.TH1 and the BEG3 8.5 and
+  9.2 rebuilds; the Technology Answers templates built from them. Never write that Minitab
+  "shows N decimal places": it is a default.
 - **Other tools:** widen the display the tool's own documented way (SPSS Variable View
   Decimals, Excel cell format) before falling back to accepting the tool's answer as an extra
   100% answer (the TI-84 last-digit and JMP four-decimal cases, where no setting exists).
