@@ -865,7 +865,7 @@ def check_choice(q, row, unit, spec, lab):
         else:
             rules = [(r'^We are ([\d.]+) % confident that the mean .* is between ([\d.]+) and ([\d.]+)',
                       lambda m: D(m.group(1)) == cl and D(m.group(2)) == lo and D(m.group(3)) == hi),
-                     (r'^If many samples of the same size were taken, about ([\d.]+) % of the intervals built this way would contain the mean .*?; this sample gave the interval from ([\d.]+) to ([\d.]+)',
+                     (r'^If many samples of the same size were (?:taken|selected), about ([\d.]+) % of the intervals (?:built|constructed) this way would contain the mean .*?; (?:this sample gave the interval from|the interval from this sample is from) ([\d.]+) to ([\d.]+)',
                       lambda m: D(m.group(1)) == cl and D(m.group(2)) == lo and D(m.group(3)) == hi),
                      (r'^[\d.]+ % of all', F), (r'^There is a [\d.]+ % probability', F)]
         return _judge(ch, _rules(rules), 'summary is %s' % kind)
