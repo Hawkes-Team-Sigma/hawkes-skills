@@ -866,7 +866,9 @@ def check_choice(q, row, unit, spec, lab):
             return _judge(ch, _rules(rules), 'IQR outliers: %s' % (out_ or 'none'))
         if spec.get('mc') == 'fish':
             st = stem(q, row)
-            m = re.search(r'group of (\d+) adult .*? fish equal to ([\d.]+) ?% of its body mass each day, and it orders fish once a week', st)
+            m = (re.search(r'group of (\d+) adult .*? fish equal to ([\d.]+) ?% of its body mass each day, and it orders fish once a week', st)
+                 # 8.3.RD1 wording of 2026-11-21 (final review, Hala 'Approve all'): long-term budget for a habitat
+                 or re.search(r'habitat that holds (\d+) birds\. .*? fish equal to ([\d.]+) ?% of its body mass each day, and the budget is set by the week', st))
             if not m:
                 return [('ERROR', 'cannot-read-scenario', 'the calculator could not read the group size and the feeding rate.', st[:300])]
             k, pct = D(m.group(1)), D(m.group(2))
