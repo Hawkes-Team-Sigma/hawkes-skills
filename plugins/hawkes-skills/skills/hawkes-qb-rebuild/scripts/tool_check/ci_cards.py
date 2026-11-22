@@ -299,7 +299,8 @@ def parse_jmp(t, data):
         return out
     if 'ConfidenceIntervalsForTheMean' in t:
         xb = re.search('Sample Average ⟦(%s)⟧ , Population Standard Deviation ⟦(%s)⟧ and Sample Size ⟦(\\d+)⟧' % (NUM, NUM), t)
-        c = re.search('Set Confidence Level to ⟦(%s)⟧' % NUM, t)
+        # "Set Confidence Level to 0.95" or, since 2026-11-21 ("**Field** is value"), "Confidence Level is 0.95"
+        c = re.search('(?:Set Confidence Level to|Confidence Level is) ⟦(%s)⟧' % NUM, t)
         if not xb or not c:
             return 'JMP CI calculator: inputs not found'
         return dict(zci=[xb.group(1), xb.group(2), xb.group(3), c.group(1)],

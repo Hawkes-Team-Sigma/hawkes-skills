@@ -1060,7 +1060,7 @@ def check_choice(q, row, unit, spec, lab):
                  (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the estimate of the variance uses n.1 degrees of freedom', stated),
                  (r'the same number of degrees of freedom as the number of observations', F),
                  (r'two degrees of freedom are lost', F), (r'depend on the number of days', F),
-                 (r'the degrees of freedom count the \d+ days measured', F)]
+                 (r'the degrees of freedom count the (?:\d+ )?days measured', F)]
         return _judge(ch, _rules(rules), 'df %s, count %s %s the exclusion' % (df, count, when))
     if t == 'ch8_sd_interpret':
         cl, lo, hi = v('cl'), v('lo'), v('hi')
