@@ -562,7 +562,10 @@ def check_choice(q, row, unit, spec, lab):
         rules = [[(r'^It decreases because the margin of error, E, shrinks as the value of n increases', True),
                   (r'^It (increases|decreases) because', F)],
                  [(r'^A larger sample size makes us more certain of our results, requiring less wiggle room', True),
-                  (r'^A larger sample size makes us', F)]]
+                  (r'^A larger sample size makes us', F),
+                  # 8.1.CQ1 Part 2 wording of 2026-11-21 (final review should-fix: no idiom)
+                  (r'^A larger sample size gives a more precise estimate, so the confidence interval needs a smaller margin of error', True),
+                  (r'^A larger sample size gives a (more|less) precise estimate', F)]]
         return _judge(ch, _rules(rules[part]), 'sigma known, n increases')
     if t == 'ch8_width_cl':
         rules = [[(r'^The increase in confidence results in a wider interval because the z-value is larger', True),
@@ -571,8 +574,8 @@ def check_choice(q, row, unit, spec, lab):
         return _judge(ch, _rules(rules[part]), '95% to 99%')
     if t == 'ch8_ci_interpret':
         cl, lo, hi = v('cl'), v('lo'), v('hi')
-        rules = [(r'should result in (\d+) out of 100 confidence intervals containing the actual mean', lambda m: D(m.group(1)) == cl),
-                 (r'^We are ([\d.]+) % confident that the true mean .* is between ([\d.]+) and ([\d.]+)',
+        rules = [(r'should result in (?:about )?(\d+) out of 100 confidence intervals containing the actual mean', lambda m: D(m.group(1)) == cl),
+                 (r'^We are ([\d.]+) % confident that the true mean .* is between ([\d.]*\d) and ([\d.]*\d)',
                   lambda m: D(m.group(1)) == cl and D(m.group(2)) == lo and D(m.group(3)) == hi),
                  (r'^There is a [\d.]+ % probability', F)]
         return _judge(ch, _rules(rules), '%s%% interval (%s, %s)' % (cl, lo, hi))
@@ -731,6 +734,7 @@ def check_choice(q, row, unit, spec, lab):
             rules = [(r'^Raise (\d+) chicks; a smaller critical value and a smaller standard error give a narrower interval',
                       lambda m: D(m.group(1)) == max(n, n2)),
                      (r'^Raise \d+ chicks; the critical value is the same', F),
+                     (r'^Raise \d+ chicks; the sample size does not affect the width', F),
                      (r'^Raise \d+ chicks; a larger sample gives a larger critical value', F),
                      (r'critical value equals the critical z-value', F)]
             return _judge(ch, _rules(rules), '%s or %s chicks' % (n, n2))
@@ -812,7 +816,11 @@ def check_choice(q, row, unit, spec, lab):
                      (r'heavier tails of the Student.s t-distribution allow', F),
                      (r'^The sample is sufficiently large, so the skewness in the data does not matter', n >= 30),
                      (r'cannot be used, whatever the sample size', F),
-                     (r'^The population is approximately normally distributed, so the condition is met for any sample size', pop_normal)]
+                     (r'^The population is approximately normally distributed, so the condition is met for any sample size', pop_normal),
+                     # 8.3.CQ3 Part 2 wording of 2026-11-21 (final review should-fix: balanced choice lengths)
+                     (r'^The data show no strong skewness or outliers, so a normal population is reasonable', n < 30 and good_data),
+                     (r'^The sample is sufficiently large, so the condition is met even though the data are skewed', n >= 30),
+                     (r'^The population is approximately normal, so any sample size meets the condition', pop_normal)]
         return _judge(ch, _rules(rules), 'n %s, %s' % (n, desc[:60]))
     if t == 'ch8_t_cond_sample':
         how = (txt(q, row, spec, 'how') + ' ' + txt(q, row, spec, 'where')).lower()
@@ -838,7 +846,7 @@ def check_choice(q, row, unit, spec, lab):
             kind = 'prob'
         elif re.search(r'of all samples of the same size', s):
             kind = 'samples'
-        elif re.search(r'confident that the mean', s):
+        elif re.search(r'confident that the (?:population )?mean', s):  # 8.3.CQ5 v4/v8 wording of 2026-11-21
             kind = 'none'
         elif re.search(r'% of all .* have', s):
             kind = 'indiv'
@@ -895,6 +903,8 @@ def check_choice(q, row, unit, spec, lab):
             pct = r(100 * k / N, 0)
             rules = [(r'^No; the interval is for the mean, and about (\d+) % of the waits are longer than ([\d.]+) minutes',
                       lambda m: D(m.group(1)) == pct and D(m.group(2)) == hi2 and pct > 10),
+                     # 8.3.RD2 Part 4 wording of 2026-11-21 (the share of long waits is not shown to the student)
+                     (r'^No; the interval estimates the mean wait, and individual waits vary far more than the interval', pct > 10),
                      (r'^Yes; the company is [\d.]+ % confident', F), (r'^Yes; the interval comes from all', F)]
         return _judge(ch, _rules(rules), '(%s, %s) from %s vs (%s, %s) from %s' % (lo1, hi1, n1, lo2, hi2, N))
     if t == 'ch8_ci_parts':
@@ -949,9 +959,10 @@ def check_choice(q, row, unit, spec, lab):
         proof, close = mp.group(1), mc_.group(1)
         spans = lo < Decimal('0.5') < hi
         p = v('p')
-        rules = [(r'^(\w+ \w) is correct; since the interval contains values (above|below) 50 ?%, we can.t say for certain there is (no )?a? ?majority',
+        # 8.4.CQ2 wording of 2026-11-21: names keep their period; 'we cannot conclude that there is'
+        rules = [(r'^(\w+ \w)\.? is correct; since the interval contains values (above|below) 50 ?%, we (?:can.t say for certain|cannot conclude that) there is (no )?a? ?majority',
                   lambda m: m.group(1) == close and spans and (m.group(2) == 'above') == (p < 50)),
-                 (r'^(\w+ \w) is correct; since p \^ = ([\d.]+) ?%, it proves', F),
+                 (r'^(\w+ \w)\.? is correct; since p \^ = ([\d.]+) ?%, it proves', F),
                  (r'^Neither is correct', F), (r'^It.s impossible to determine', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s); %s = proof, %s = too close' % (lo, hi, proof, close))
     if t == 'ch8_n_prop':
@@ -977,6 +988,7 @@ def check_choice(q, row, unit, spec, lab):
                 rules = [(r'^Yes; the entire interval for her customers is at or above her minimum', lo >= mn),
                          (r'^No; the interval for her customers includes values below her minimum', lo < mn),
                          (r'^No; only about a quarter of all adults', F),
+                         (r'^Yes; the upper endpoint of the interval for her customers is above her minimum', F),
                          (r'^No; the interval includes values below one half', F if lo >= mn else None),
                          (r'^Yes; the point estimate for her customers is above her minimum', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s) vs minimum %s%%' % (lo, p + E, mn))
@@ -1031,7 +1043,7 @@ def check_choice(q, row, unit, spec, lab):
                   (r'^Nothing can be done', F), (r'should be thrown out', F)]]
         return _judge(ch, _rules(rules[part]), 's^2 varies a lot for small n')
     if t == 'ch8_var_ci_why':
-        rules = [(r'is not centered around the respective estimate', True), (r'is based off an asymmetric distribution', True),
+        rules = [(r'is not centered around the respective estimate', True), (r'is based o(?:ff|n) an asymmetric distribution', True),
                  (r'does not take sample size into consideration', F), (r'^Only confidence intervals for a mean or proportion', F)]
         return _judge(ch, _rules(rules), 'chi-square is not symmetric')
     if t == 'ch8_df_count':
