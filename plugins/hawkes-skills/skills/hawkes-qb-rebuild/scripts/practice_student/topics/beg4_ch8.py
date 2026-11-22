@@ -1011,7 +1011,7 @@ def check_choice(q, row, unit, spec, lab):
                          (r'^Yes; both endpoints of the Snapchat interval are higher', F)]
             else:
                 rules = [(r'^YouTube; its entire interval is well above one half', yt - E > 50),
-                         (r'^Snapchat; it has the higher estimate', F),
+                         (r'^Snapchat; it(?: has the higher estimate|s estimate is higher than the estimate for Instagram)', F),
                          (r'^Instagram; the upper endpoint of its interval is close to one half', F if ig + E <= 50 else None)]
             return _judge(ch, _rules(rules), 'YouTube %s, Snapchat %s, Instagram %s, E %s' % (yt, sc, ig, E))
         return None
