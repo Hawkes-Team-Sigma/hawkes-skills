@@ -179,6 +179,9 @@ def generic_checks(path):
                 if int(a.get('credit') or 0) != 0:
                     continue
                 v = val(a, r); fb = re.sub(r'\s+', ' ', a.get('explainError') or '')
+                # compare the feedback this version shows: a feedback sentence held in a cell is filled in
+                # (8.5.CQ5, 2026-11-21: version 6 repeats a wrong pair and gets that pair's feedback from cell DP)
+                fb = re.sub(r'@Variable\.(?:VAR|var)\[([A-Z]+)\]', lambda m: str(r[col(m.group(1))]), fb)
                 if v in right:
                     coll[str(v)].append(vi + 1)
                 if v in seen and seen[v] != fb:

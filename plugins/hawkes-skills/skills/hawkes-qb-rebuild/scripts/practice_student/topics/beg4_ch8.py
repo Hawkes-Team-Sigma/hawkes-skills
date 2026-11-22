@@ -611,7 +611,7 @@ def check_choice(q, row, unit, spec, lab):
             rules = [(r'^If many samples of this size were taken, about ([\d.]+) % of the resulting intervals would contain the population mean',
                       lambda m: D(m.group(1)) == cl),
                      (r'^There is a [\d.]+ % probability that the population mean', F),
-                     (r'^About [\d.]+ % of all .* have values between', F),
+                     (r'^About [\d.]+ % of all .* (?:have values|use|set out|buy|throw out) between', F),
                      (r'% of the sample means would be between', F)]
         else:
             rules = [(r'^The claim is not supported, because the population mean could fall anywhere in the interval', True),
@@ -781,7 +781,7 @@ def check_choice(q, row, unit, spec, lab):
         ok = df == n - 1
         rules = [(r'^σ is estimated from the sample and based on the sample mean\. So (\d+) of the deviations from the mean can vary freely, and the last must bring their sum to zero',
                   lambda m: D(m.group(1)) == n - 1 and ok),
-                 (r'tossed out', F), (r'^σ is known in this case', F),
+                 (r'tossed out', F), (r'most extreme of the \d+ .* be removed', F), (r'^σ is known in this case', F),
                  (r'^σ is estimated from the sample and based on the sample mean\. One degree of freedom is used to estimate the mean, leaving (\d+) to estimate the variability',
                   lambda m: D(m.group(1)) == n - 1 and ok)]
         return _judge(ch, _rules(rules), 'n %s, df %s' % (n, df))
@@ -798,7 +798,7 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch8_t_cond_shape':
         n = v('n')
         desc = txt(q, row, spec, 'desc').lower()
-        pop_normal = bool(re.search(r'records .* approximately normally distributed', desc))
+        pop_normal = bool(re.search(r'(?:records|studies) .* approximately normally distributed', desc))
         bad = bool(re.search(r'skew|outlier|far above|far below|very high values', desc)) and not re.search(r'no outliers', desc) \
             or bool(re.search(r'strongly skewed', desc))
         good_data = bool(re.search(r'roughly symmetric|no outliers|no strong skew', desc)) and not re.search(r'strongly skewed', desc)
@@ -813,7 +813,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^The sample is small, so the Student.s t-distribution cannot be used', F),
                      (r'^The sample is a simple random sample, so the conditions are met', F),
                      (r'^The sample is small, and the data are strongly skewed or have an outlier', n < 30 and bad and not pop_normal),
-                     (r'heavier tails of the Student.s t-distribution allow', F),
+                     (r'(?:heavier|fatter) tails of the Student.s t-distribution allow', F),
                      (r'^The sample is sufficiently large, so the skewness in the data does not matter', n >= 30),
                      (r'cannot be used, whatever the sample size', F),
                      (r'^The population is approximately normally distributed, so the condition is met for any sample size', pop_normal),
@@ -963,7 +963,7 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^(\w+ \w)\.? is correct; since the interval contains values (above|below) 50 ?%, we (?:can.t say for certain|cannot conclude that) there is (no )?a? ?majority',
                   lambda m: m.group(1) == close and spans and (m.group(2) == 'above') == (p < 50)),
                  (r'^(\w+ \w)\.? is correct; since p \^ = ([\d.]+) ?%, it proves', F),
-                 (r'^Neither is correct', F), (r'^It.s impossible to determine', F)]
+                 (r'^Neither is correct', F), (r'^It(?:.s| is) impossible to determine', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s); %s = proof, %s = too close' % (lo, hi, proof, close))
     if t == 'ch8_n_prop':
         if part == 1:
@@ -1039,7 +1039,8 @@ def check_choice(q, row, unit, spec, lab):
         rules = [[(r'^When n is small, even one large deviation will have a proportionally larger effect', True),
                   (r'^When n is small, even one large deviation will have a proportionally smaller', F),
                   (r'poor sampling techniques', F), (r'biased estimator', F)],
-                 [(r'more reliable if we increase the sample size', True), (r'more reliable if we decrease', F),
+                 [(r'more reliable (?:if we increase the sample size|as the sample size increases)', True),
+                  (r'more reliable (?:if we decrease|as the sample size decreases)', F),
                   (r'^Nothing can be done', F), (r'should be thrown out', F)]]
         return _judge(ch, _rules(rules[part]), 's^2 varies a lot for small n')
     if t == 'ch8_var_ci_why':
@@ -1058,7 +1059,8 @@ def check_choice(q, row, unit, spec, lab):
                   lambda m: stated(m) and D(m.group(4)) == df + 1),
                  (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the estimate of the variance uses n.1 degrees of freedom', stated),
                  (r'the same number of degrees of freedom as the number of observations', F),
-                 (r'two degrees of freedom are lost', F), (r'depend on the number of days', F)]
+                 (r'two degrees of freedom are lost', F), (r'depend on the number of days', F),
+                 (r'the degrees of freedom count the \d+ days measured', F)]
         return _judge(ch, _rules(rules), 'df %s, count %s %s the exclusion' % (df, count, when))
     if t == 'ch8_sd_interpret':
         cl, lo, hi = v('cl'), v('lo'), v('hi')
