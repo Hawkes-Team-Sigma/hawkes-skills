@@ -779,16 +779,16 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch8_df_free':
         n, df = v('n'), v('df')
         ok = df == n - 1
-        rules = [(r'^σ is estimated from the sample and based on the sample mean\. So (\d+) of the deviations from the mean can vary freely, and the last must bring their sum to zero',
+        rules = [(r'^σ is estimated (?:from the sample and based on the sample mean|by the sample standard deviation, which is computed from the sample mean)\. So (\d+) of the deviations from the mean can vary freely, and the last must bring their sum to zero',
                   lambda m: D(m.group(1)) == n - 1 and ok),
                  (r'tossed out', F), (r'most extreme of the \d+ .* be removed', F), (r'^σ is known in this case', F),
-                 (r'^σ is estimated from the sample and based on the sample mean\. One degree of freedom is used to estimate the mean, leaving (\d+) to estimate the variability',
+                 (r'^σ is estimated (?:from the sample and based on the sample mean|by the sample standard deviation, which is computed from the sample mean)\. One degree of freedom is used to estimate the mean, leaving (\d+) to estimate the variability',
                   lambda m: D(m.group(1)) == n - 1 and ok)]
         return _judge(ch, _rules(rules), 'n %s, df %s' % (n, df))
     if t == 'ch8_df_free2':
         n, df = v('n'), v('df')
         if part == 0:
-            rules = [(r'^The [\w-]+ (lowest|highest)', F),
+            rules = [(r'^The [\w-]+ (lowest|highest)', F), (r'^The fact that one of the \d+ .* is removed before σ is estimated', F),
                      (r'^The fact that σ is estimated from (\d+) .*?, (\d+) of which have deviations that vary freely',
                       lambda m: D(m.group(1)) == n and D(m.group(2)) == n - 1 and df == n - 1),
                      (r'all of which have deviations that vary freely', F)]
@@ -812,6 +812,8 @@ def check_choice(q, row, unit, spec, lab):
                       n < 30 and good_data),
                      (r'^The sample is small, so the Student.s t-distribution cannot be used', F),
                      (r'^The sample is a simple random sample, so the conditions are met', F),
+                     (r'^A simple random sample is the only condition that must be checked', F),
+                     (r'^The population standard deviation is unknown, so the Student.s t-distribution cannot be used', F),
                      (r'^The sample is small, and the data are strongly skewed or have an outlier', n < 30 and bad and not pop_normal),
                      (r'(?:heavier|fatter) tails of the Student.s t-distribution allow|extra area in the tails of the Student.s t-distribution allows', F),
                      (r'^The sample is sufficiently large, so the skewness in the data does not matter', n >= 30),
@@ -862,6 +864,8 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^There is no error', kind == 'none')]
         else:
             rules = [(r'^We are ([\d.]+) % confident that the mean .* is between ([\d.]+) and ([\d.]+)',
+                      lambda m: D(m.group(1)) == cl and D(m.group(2)) == lo and D(m.group(3)) == hi),
+                     (r'^If many samples of the same size were taken, about ([\d.]+) % of the intervals built this way would contain the mean .*?; this sample gave the interval from ([\d.]+) to ([\d.]+)',
                       lambda m: D(m.group(1)) == cl and D(m.group(2)) == lo and D(m.group(3)) == hi),
                      (r'^[\d.]+ % of all', F), (r'^There is a [\d.]+ % probability', F)]
         return _judge(ch, _rules(rules), 'summary is %s' % kind)
@@ -963,7 +967,10 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^(\w+ \w)\.? is correct; since the interval contains values (above|below) 50 ?%, we (?:can.t say for certain|cannot conclude that) there is (no )?a? ?majority',
                   lambda m: m.group(1) == close and spans and (m.group(2) == 'above') == (p < 50)),
                  (r'^(\w+ \w)\.? is correct; since p \^ = ([\d.]+) ?%, it proves', F),
-                 (r'^Neither is correct', F), (r'^It(?:.s| is) impossible to determine', F)]
+                 (r'^(\w+ \w)\.? is correct; since the interval contains values (above|below) 50 ?%, we cannot conclude that most adults (oppose|favor) the policy',
+                  lambda m: m.group(1) == close and spans and (m.group(2) == 'above') == (p < 50)
+                  and (m.group(2) == 'above') == (m.group(3) == 'oppose')),
+                 (r'^Neither is correct', F), (r'^It(?:.s| is) impossible to determine', F), (r'^Neither claim can be evaluated', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s); %s = proof, %s = too close' % (lo, hi, proof, close))
     if t == 'ch8_n_prop':
         if part == 1:
