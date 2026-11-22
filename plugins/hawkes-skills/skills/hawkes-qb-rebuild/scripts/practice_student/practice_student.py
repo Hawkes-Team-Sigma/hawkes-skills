@@ -195,6 +195,12 @@ def check_text(q, rep):
             t = q.render(raw, row, miss)
             for mm in miss:
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
+            # A reference typed inside a Set cell is not filled in by QB: the student sees the raw code
+            # (8.1.TB31 v2/4/6/8, 2026-11-21: "last @Variable.VAR[A]'s mean"; no earlier check caught it).
+            m3 = re.search(r'@(?:Variable|Expression)\S*', t)
+            if m3:
+                rep.add('ERROR', 'raw-reference', place,
+                        f'shows "{m3.group(0)[:40]}" as text: a reference inside a Set cell is not filled in.', row)
             if negative_zero(t):
                 rep.add('ERROR', 'negative-zero', place, 'shows a negative zero.', row)
             m2 = DOUBLESIGN.search(t)
