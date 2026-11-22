@@ -156,6 +156,13 @@ def parse_xl(t, data):
 
 def parse_r(t, data):
     cmds = []
+    # the data list typed as text (8.3.RD1 since daed9b8f): "type mass <- c( 4500, 4450, ... ) and press Enter"
+    m = re.search(r'type (\w+) <- c\( ([-\d., ]+) \) and press Enter', t)
+    if m:
+        vals = [v.strip() for v in m.group(2).split(',')]
+        if data and vals != data:
+            return 'R data list on the card differs from the question table'
+        cmds.append('%s <- c( %s )' % (m.group(1), m.group(2).strip()))     # exactly as the card has it typed
     for raw in re.findall(r'type (⟦[^⟧]+⟧(?: with the ⟦\d+⟧ [^,;]*? in place of the dots)?|t\.test\(.*?\)\$conf\.int)\s*,?\s*and press Enter', t):
         if raw.startswith('t.test'):
             c = typeable(raw.replace('⟦', '').replace('⟧', ''))
@@ -274,7 +281,8 @@ def parse_jmp(t, data):
             return 'JMP formula not typeable'
         return dict(jsl=f, cmd=[f])
     if 'DistributionCalculator' in t:
-        dist = re.search(r'Set Distribution to (t|Chi Square) and DF to ⟦(\d+)⟧', t)
+        # "Set Distribution to t and DF to 9" or, since 2026-11-21, "Distribution is t and DF is 9"
+        dist = re.search(r'(?:Set Distribution to|Distribution is) (t|Chi Square) and DF (?:to|is) ⟦(\d+)⟧', t)
         p = re.search('Central probability and type ⟦(%s)⟧ in Probability' % NUM, t)
         if not dist or not p:
             return 'JMP Distribution Calculator: distribution, DF or probability not found'
@@ -339,7 +347,11 @@ def make_jobs(files):
                 blk = re.search(r'pan-(\w+)', cls).group(1)
                 sk = {}
                 for i, row in enumerate(rows):
-                    t = DC.render(s[a:b], E, row)
+                    # @Variable.<set>[COL] cells in the card prose (e.g. 8.3.RD1's R data list, 2026-11-21) are
+                    # filled for the version; dist_cards.render fills only @Variable.V[...] and \variable cells
+                    seg_ = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: str(row[colidx(m.group(1))]) if row else '', s[a:b])
+                    # braced thousands separators (4{,}874{,}900) are display only: the number is 4874900
+                    t = DC.render(seg_, E, row).replace('{,}', '')
                     res = result_of(t)
                     keys, dp = keys_of(st, row)
                     base = dict(q=name, question=qname(name), part=si + 1, block=blk, tool=tool, v=i + 1,
