@@ -695,7 +695,7 @@ def check_choice(q, row, unit, spec, lab):
         smaller = 'smaller with progressively higher' in txt(q, row, spec, 'dir')
         if larger == smaller:
             return [('ERROR', 'cannot-read-scenario', 'the calculator could not tell which way the stem runs.', txt(q, row, spec, 'dir'))]
-        rules = [(r'^They provide a (larger|smaller) margin of error to capture (more|less) of the distribution since the estimate of the population standard deviation is (less|more) reliable',
+        rules = [(r'^They provide a (larger|smaller) margin of error to (?:capture|contain) (more|less) of the distribution since the estimate of the population standard deviation is (less|more) reliable',
                   lambda m: larger and m.groups() == ('larger', 'more', 'less')),
                  (r'^The estimate for the population standard deviation becomes (more|less) reliable, allowing a (smaller|larger) margin of error',
                   lambda m: smaller and m.groups() == ('more', 'smaller'))]
@@ -704,13 +704,13 @@ def check_choice(q, row, unit, spec, lab):
         rules = [[(r'^It decreases and gets closer to the critical z-value', True), (r'^It increases', F),
                   (r'closer to 0', F), (r'until 30 degrees of freedom', F)],
                  [(r's estimates σ more reliably, so the tails get thinner and the curve approaches the standard normal', True),
-                  (r'level of confidence increases', F), (r'tails get fatter', F), (r'sample mean gets closer', F)]]
+                  (r'level of confidence increases', F), (r'tails get fatter|t-distribution has more area in its tails', F), (r'sample mean gets closer', F)]]
         return _judge(ch, _rules(rules[part]), 't falls toward z as df grows')
     if t == 'ch8_t_vs_z_small':
         cl, n = v('cl'), v('n')
         tv, zv = t_tab(int(n) - 1, (1 - level(cl)) / 2), z_tab(level(cl))
         if part == 0:
-            rules = [(r'^The critical t-value is larger, because the t-distribution.s fatter tails account for estimating σ with s', tv > zv),
+            rules = [(r'^The critical t-value is larger, because the t-distribution.s (?:fatter tails account|extra area in the tails accounts) for estimating σ with s', tv > zv),
                      (r'^The critical t-value is smaller', F), (r'only used when the sample size is less than 30', F),
                      (r'higher level of confidence than a z-interval', F)]
         else:
@@ -731,7 +731,7 @@ def check_choice(q, row, unit, spec, lab):
             return _judge(ch, _rules(rules), 't %s vs z %s: %s%% wider' % (tv, zv, pct))
         if spec.get('mc') == 'chicks':
             n2 = v('n2')
-            rules = [(r'^Raise (\d+) chicks; a smaller critical value and a smaller standard error give a narrower interval',
+            rules = [(r'^Raise (\d+) chicks; a smaller critical value and a smaller standard error(?: of the mean)? give a narrower interval',
                       lambda m: D(m.group(1)) == max(n, n2)),
                      (r'^Raise \d+ chicks; the critical value is the same', F),
                      (r'^Raise \d+ chicks; the sample size does not affect the width', F),
@@ -813,7 +813,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^The sample is small, so the Student.s t-distribution cannot be used', F),
                      (r'^The sample is a simple random sample, so the conditions are met', F),
                      (r'^The sample is small, and the data are strongly skewed or have an outlier', n < 30 and bad and not pop_normal),
-                     (r'(?:heavier|fatter) tails of the Student.s t-distribution allow', F),
+                     (r'(?:heavier|fatter) tails of the Student.s t-distribution allow|extra area in the tails of the Student.s t-distribution allows', F),
                      (r'^The sample is sufficiently large, so the skewness in the data does not matter', n >= 30),
                      (r'cannot be used, whatever the sample size', F),
                      (r'^The population is approximately normally distributed, so the condition is met for any sample size', pop_normal),
