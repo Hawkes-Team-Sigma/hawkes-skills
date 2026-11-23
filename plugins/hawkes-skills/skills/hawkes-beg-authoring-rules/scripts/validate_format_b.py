@@ -7695,6 +7695,23 @@ def check_function_mrow_paren(data, errors):
                           f"with '(' and no <mo>&#x2061;</mo> -- Learn reads 'times open paren' (7.3.RD1, 2026-11-23)")
 
 
+_EXPR_FOUR_DIGIT_COMMA = re.compile(r'(?<![\d{},])\d\{,\}\d{3}(?![\d{]|\{,\})')
+
+
+def check_expression_four_digit_comma(data, errors):
+    """A number under 10,000 takes no comma separator (Elite, 2.2.RD2, 2026-09-25) -- inside an expression
+    too: '6{,}010' shows students '6,010'. check_lesson22_review only read plain text, so six such
+    expressions reached Learn (1.5.RD1, 5.4.RD2, 7.1.RD1, 8.4.RD1; found on the Ch4 walk 2026-11-23).
+    Write 6010."""
+    for e in data.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        m = _EXPR_FOUR_DIGIT_COMMA.search(str(e.get("value") or ""))
+        if m:
+            errors.append(f"expressions[{e.get('index')}]: '{m.group(0)}' -- a number under 10,000 takes no "
+                          f"comma separator, in an expression too (Elite 2.2.RD2; Ch4 walk 2026-11-23)")
+
+
 _SPEECH_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "speech")
 
 
@@ -8178,6 +8195,7 @@ def run_checks(data):
     check_sronly_no_inline_style(data, errors)
     check_function_mrow_paren(data, errors)
     check_function_speech(data, errors)
+    check_expression_four_digit_comma(data, errors)
     return errors, warnings, list(NOTES)
 
 

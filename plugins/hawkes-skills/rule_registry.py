@@ -147,6 +147,10 @@ TOPICS = [
      "No function name reads 'times open paren' in Learn's speech engine; <mo>&#x2061;</mo> after the name "
      "(Learn read 'q norm times open paren', 8.1.RD1, Ch8 walk 2026-11-23)",
      ["times open paren' -- put", "check_function_speech"]),
+    ("expression-four-digit-no-comma",
+     "A number under 10,000 takes no comma inside an expression either ('6{,}010' shows '6,010'; Elite 2.2.RD2, "
+     "Ch4 walk 2026-11-23)",
+     ["comma separator, in an expression too", "check_expression_four_digit_comma"]),
     ("sronly-class-only",
      "An sr-only element uses class=\"sr-only\" alone, no inline style (Elite, 6.4.CQ5; Hala chose "
      "class-only 2026-11-23)",
