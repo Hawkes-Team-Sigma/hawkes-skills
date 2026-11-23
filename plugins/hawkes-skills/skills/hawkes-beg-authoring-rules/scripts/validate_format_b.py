@@ -7767,14 +7767,46 @@ def check_card_label_value(data, errors):
     in all areas'). Link them: 'Mean is 216', 'Value 1 is 7 and Value 2 is 9'. Widens check_card_field_is,
     which covered only the Hawkes card and only warned."""
     for label, text in _iter_text_fields(data):
-        if not isinstance(text, str) or '&middot;' not in text:
+        for m in card_label_runs(text):
+            plain = _plain(text[max(0, m - 60):m + 16])
+            errors.append(f"{label}: a card field runs into its value ({plain[-60:]!r}) -- write "
+                          f"'<b>Field</b> is value' (Elite 6.3.CQ6/CQ7, 2026-11-23)")
+
+
+_CARD_FIELD = (r'Value(?:\s*\d)?|Mean(?:\s*\(lambda\))?|Std\.\s*Dev\.|Standard deviation|(?:stdev\s*)?S T dev(?: p)?|'
+               r'number of (?:successes|trials)|trials|(?:success|event) probability|No\.\s*of\s*Trials|'
+               r'Prob\.\s*of\s*Success|P\(Success\)|N|DF\s*\(\s*\S+\s*\)|degrees of freedom|df|'
+               r'(?:lower|upper) endpoint|critical value|Population [Ss]ize(?:\s*\(\s*N\s*\))?|'
+               r'Event count in population\s*\(\s*M\s*\)|Sample [Ss]ize(?:\s*\(\s*n\s*\))?|Sample Mean|'
+               r'Sample Average|Pop\.\s*S\.d\.|Population Standard Deviation|x value|Lower x value|Upper x value|'
+               r'Area in the left tail|Probability|Lambda|Trials|Successes')
+_CARD_LABEL_RUN = re.compile(
+    r'(?:(?:^|\b)(?:enter|set|input|type|fill in|and|with|choose|read)|[,;:])\s+(?:the\s+)?(?:%s)\s*$' % _CARD_FIELD,
+    re.I)
+
+
+def card_label_runs(text):
+    """Positions of @Expression[n] inside a technology card (from its 'Tool &middot; ...' header to the
+    end of its steps list) that follow a field label right after an entry verb or a list separator:
+    'enter Mean @E', ', Standard deviation @E', 'Result: critical value @E'. Prose such as 'for the
+    critical value @E' or 'a random variable with mean @E' is not a field entry and is left alone."""
+    if not isinstance(text, str) or '&middot;' not in text:
+        return []
+    spans = []
+    for h in re.finditer(r'&middot;', text):
+        end = text.find('</ol>', h.end())
+        spans.append((h.end(), end if end >= 0 else len(text)))
+    out = []
+    for m in re.finditer(r'@Expression\[\d+\]', text):
+        if not any(a <= m.start() < b for a, b in spans):
             continue
-        for m in re.finditer(r'@Expression\[\d+\]', text):
-            before = text[max(0, m.start() - 80):m.start()]
-            if _CARD_LABEL_BEFORE.search(before):
-                plain = _plain(text[max(0, m.start() - 60):m.end()])
-                errors.append(f"{label}: a card field runs into its value ({plain[-60:]!r}) -- write "
-                              f"'<b>Field</b> is value' (Elite 6.3.CQ6/CQ7, 2026-11-23)")
+        pre = _plain(text[max(0, m.start() - 160):m.start()]).replace(' ', ' ')
+        pre = re.sub(r'\s+', ' ', pre)
+        if re.search(r'variable with mean\s*$', pre, re.I):
+            continue
+        if _CARD_LABEL_RUN.search(pre):
+            out.append(m.start())
+    return out
 
 
 def check_split_function_name(data, errors):

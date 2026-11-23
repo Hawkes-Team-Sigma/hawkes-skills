@@ -52,6 +52,10 @@ def norm(line):
     line = re.sub(r"\S*commit_gate_\S*?[\\/](?:staged|head)_", "<file>", line)
     line = re.sub(r"\[\d+\]", "[#]", line)
     line = re.sub(r"@Expression\[#\]|expressions\[#\]", "E[#]", line)
+    # Column letters shift too when the variable manager is cleaned (empty/unused columns removed,
+    # 2026-11-23): an old finding on var[N] reads var[L] afterwards and must not count as new.
+    line = re.sub(r"\[[A-Z]{1,3}\]", "[#]", line)
+    line = re.sub(r"\b[Cc]olumns? [A-Z]{1,3}\b", "column #", line)
     return line.strip()
 
 
