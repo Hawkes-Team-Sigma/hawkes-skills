@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 189 |
+| tracked rules | 194 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 100 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
-| not on the reviewer checklist | 112 |
-| validator checks total | 108 ERROR / 209 WARN |
+| not on the reviewer checklist | 117 |
+| validator checks total | 115 ERROR / 209 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -335,8 +335,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-decimals-stored` | NOTE | 0/0 | — | 2 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
-| `aria-label-retired` | ERROR | 5/9 | 0, 7, 8, 13, 19q | 8 |
+| `aria-label-retired` | ERROR | 6/9 | 0, 7, 8, 13, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
+| `card-label-not-into-value` | ERROR | 1/0 | — | 1 |
 | `cell-braced-comma` | ERROR | 2/0 | — | 0 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
 | `copy-data` | ERROR | 5/0 | 17, 13, 19 | 6 |
@@ -351,7 +352,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
 | `expr-refs-variable-only` | ERROR | 13/17 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 8/20 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 9/20 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
 | `formula-not-html-twin` | ERROR | 1/0 | 19r | 1 |
@@ -363,11 +364,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `hint-or-sbs` | ERROR | 1/0 | — | 2 |
 | `html-in-expression` | ERROR | 2/0 | — | 2 |
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
+| `latex-lt-not-tag` | ERROR | 1/0 | — | 1 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
 | `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
 | `mathml-cell-raw-lt` | ERROR | 1/0 | — | 1 |
 | `mtext-cell-no-latex` | ERROR | 1/0 | — | 1 |
 | `negative-braces` | ERROR | 1/7 | 12e, 19q | 4 |
+| `number-variable-in-math` | ERROR | 1/0 | — | 1 |
 | `portal-mtext-edge-space` | ERROR | 1/0 | — | 0 |
 | `portal-unit-space` | ERROR | 1/0 | — | 0 |
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
@@ -375,6 +378,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `sep-para` | ERROR | 1/0 | — | 4 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
+| `split-function-one-arg-spoken` | ERROR | 1/0 | — | 1 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
 | `sronly-twin` | ERROR | 6/12 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
@@ -393,3 +397,4 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
 | `var-not-expression` | ERROR | 3/0 | 19o | 2 |
 | `var-tag` | ERROR | 6/7 | 19o, 19t, 19u | 9 |
+| `variable-manager-clean` | ERROR | 3/0 | — | 1 |

@@ -1,5 +1,65 @@
 [
  {
+  "id": "latex-lt-not-tag",
+  "statement": "An expression's LaTeX writes \\lt, never '<' before a letter: QB's Expression Builder reads '<X' as an HTML tag and turns the next variable into typed text (Elite, 6.3.CQ3/CQ6, 2026-11-23)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "number-variable-in-math",
+  "statement": "A variable that holds a number is shown through a math expression, never as plain-text @Variable -- prose and screen-reader captions included; lookup-table cells are exempt (Elite, 6.3.CQ3, 2026-11-22)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "card-label-not-into-value",
+  "statement": "In every technology card a field label never runs straight into its value: 'Mean is 216', 'Value 1 is 7 and Value 2 is 9' (Elite, 6.3.CQ6/CQ7, 2026-11-23)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "split-function-one-arg-spoken",
+  "statement": "A function name in pieces (inv + Norm) with one argument holds '(' in the name's text with aria-label '... open paren' and ')' labelled 'close paren'; otherwise Learn reads 'times' (Elite, 6.4.RD4, 2026-11-23)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "variable-manager-clean",
+  "statement": "The variable manager has no empty, repeated or unused columns; a column named only by expressions nothing shows is unused (Elite, 6.4.CQ5/RD2/RD4-RD6, 2026-11-23)",
+  "enforced": "ERROR",
+  "error_checks": 3,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "hint-formula-symbols",
   "statement": "A hint that shows a formula says what each letter stands for, right after it (Elite, 5.3.TB11-16, 2026-11-19; hint-gives-solution-formula)",
   "enforced": "WARN",
@@ -1709,7 +1769,7 @@
   "id": "expression-builder",
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
-  "error_checks": 8,
+  "error_checks": 9,
   "warn_checks": 20,
   "note_checks": 0,
   "reviewer_items": [
@@ -1796,7 +1856,7 @@
   "id": "aria-label-retired",
   "statement": "No aria-label in content — retired 2026-08-13",
   "enforced": "ERROR",
-  "error_checks": 5,
+  "error_checks": 6,
   "warn_checks": 9,
   "note_checks": 1,
   "reviewer_items": [
