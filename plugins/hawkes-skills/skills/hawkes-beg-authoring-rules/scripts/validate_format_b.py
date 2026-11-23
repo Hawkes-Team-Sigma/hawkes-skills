@@ -7675,6 +7675,161 @@ def check_normal_figure_description(q, warnings):
                         f"mean line, marker, what is shaded and its colour (Elite, 6.2.RD1, 2026-11-19)")
 
 
+
+# --- QB editor and screen-reader checks (Hala 2026-11-23: "why does this keep happening") ---
+# Elite reviews in the QB editor and with a screen reader; we tested the stored MathML and Learn.
+# These five checks cover what that gap let through, one Elite note at a time.
+
+_LT_TAG = re.compile(r'<(?=[A-Za-z!/?])')
+_TEXT_VAR = re.compile(r'@Variable\.([A-Za-z0-9_]+)\[([A-Z]+)\]')
+_NUM_CELL = re.compile(r'^\s*(?:[-−]\s*)?\$?(?:\d[\d,]*(?:\.\d+)?|\.\d+)\s*%?\s*$')
+_SPLIT_NAME_PAREN = re.compile(
+    r'(?:<m(?:i|text)\b[^>]*>[A-Za-z]+</m(?:i|text)>){2,}(?:</mrow>)*(?:<mrow\b[^>]*>)?<mo\b[^>]*>\(</mo>'
+    r'(?:<mrow\b[^>]*>)?<m(?:n|i|text)\b[^>]*>[^<]*</m(?:n|i|text)>(?:</mrow>)?<mo\b[^>]*>\)</mo>')
+_CARD_LABEL_BEFORE = re.compile(
+    r'(?:</b>|\b(?:Value(?:\s*\d)?|Mean|Std\.\s*Dev\.|Standard deviation|SD|Lower|Upper|Lambda|Trials|'
+    r'Successes|df|x value|Lower x value|Upper x value))\s*$', re.I)
+
+
+def _col_letters(i):
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def check_latex_tag_lt(data, errors):
+    """A '<' straight before a letter in an expression's LaTeX. QB's Expression Builder holds the LaTeX as
+    HTML, reads '<X' as the start of a tag and drops the rest: in 6.3.CQ3 Step 2 the Builder showed
+    'P\\left( [V[C]] V[D]\\right)= [V[I]]' -- the '< X <' gone and V[D] turned into typed text (Elite
+    2026-11-23: 'the variable is written manually'). Learn reads the stored MathML, so the walk never sees
+    it. Write \\lt (and \\gt), as Elite's own questions do (8.5.CQ2, 10.3.CQ6)."""
+    for e in data.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        v = re.sub(r'<br\s*/?>', '', str(e.get("value") or ""))
+        if _LT_TAG.search(v):
+            errors.append(f"expressions[{e.get('index')}]: '<' before a letter in the LaTeX "
+                          f"({v[max(0, _LT_TAG.search(v).start() - 15):_LT_TAG.search(v).start() + 15]!r}) -- QB's "
+                          f"Expression Builder reads it as an HTML tag and turns the next variable into typed text; "
+                          f"write \\lt (Elite 6.3.CQ3, 2026-11-23)")
+
+
+def _set_columns(data):
+    """{(name, letter): [cell per row]} for every Set variable."""
+    cols = {}
+    for v in data.get("variables") or []:
+        if not isinstance(v, dict):
+            continue
+        rows = v.get("set") or []
+        width = max((len(r or []) for r in rows), default=0)
+        for c in range(width):
+            cols[(v.get("name"), _col_letters(c))] = [
+                (r[c] if r and c < len(r) else "") for r in rows]
+    return cols
+
+
+def check_text_variable_number(data, errors):
+    """A plain-text @Variable whose cells are all numbers. House rule: every number goes in the Expression
+    Builder. 6.3's Table-tab caption ('the row z = @Variable.V[S] in column @Variable.V[T] ...') held
+    three per lookup and nothing caught it because the caption is screen-reader-only (Elite 6.3.CQ3,
+    2026-11-22). Figures, tables and word cells are not numbers, so they pass."""
+    cols = _set_columns(data)
+    fields = list(_iter_text_fields(data))
+    for si, step in enumerate(data.get("steps") or []):
+        for ai, a in enumerate((step or {}).get("answers") or []):
+            if isinstance(a, dict):
+                for k in ("text", "prefix", "suffix"):
+                    if isinstance(a.get(k), str):
+                        fields.append((f"steps[{si}].answers[{ai}].{k}", a[k]))
+    seen = set()
+    for label, text in fields:
+        if not isinstance(text, str) or label.startswith("variables"):
+            continue
+        for m in _TEXT_VAR.finditer(text):
+            pre = text[:m.start()]
+            if max(pre.rfind('<td'), pre.rfind('<th')) > max(pre.rfind('</td>'), pre.rfind('</th>')):
+                continue   # lookup-table cells stay plain, like the static z-table (open question to Hala)
+            key = (m.group(1), m.group(2))
+            cells = [str(c) for c in cols.get(key, []) if str(c).strip() != ""]
+            if cells and all(_NUM_CELL.match(c) for c in cells) and (label, key) not in seen:
+                seen.add((label, key))
+                errors.append(f"{label}: @Variable.{key[0]}[{key[1]}] holds a number ({cells[0]!r}) but sits in "
+                              f"plain text -- put it in a math expression from the variable manager "
+                              f"(Elite 6.3.CQ3, 2026-11-22)")
+
+
+def check_card_label_value(data, errors):
+    """In a technology card a field label runs straight into its value: 'enter Mean 216 and Std. Dev. 25',
+    'Value 1 7 Value 2 9'. A screen reader runs them together (Elite 6.3.CQ6/CQ7, 2026-11-23: 'check these
+    in all areas'). Link them: 'Mean is 216', 'Value 1 is 7 and Value 2 is 9'. Widens check_card_field_is,
+    which covered only the Hawkes card and only warned."""
+    for label, text in _iter_text_fields(data):
+        if not isinstance(text, str) or '&middot;' not in text:
+            continue
+        for m in re.finditer(r'@Expression\[\d+\]', text):
+            before = text[max(0, m.start() - 80):m.start()]
+            if _CARD_LABEL_BEFORE.search(before):
+                plain = _plain(text[max(0, m.start() - 60):m.end()])
+                errors.append(f"{label}: a card field runs into its value ({plain[-60:]!r}) -- write "
+                              f"'<b>Field</b> is value' (Elite 6.3.CQ6/CQ7, 2026-11-23)")
+
+
+def check_split_function_name(data, errors):
+    """A function name built from two or more tokens ('inv' + 'Norm') with ONE argument in parentheses:
+    Learn reads 'inv norm times 0.2500' (Elite 6.4.RD4, 2026-11-23). Measured with speech-rule-engine
+    (MathJax 4.1 ClearSpeak) 2026-11-23: several arguments read 'p norm of open paren ...', a bare
+    'normalcdf(' reads 'open paren' -- only the one-argument form says 'times', and adding
+    <mo>&#x2061;</mo> alone drops the parentheses ('inv Norm equals'). Use the tested form from
+    check_learn_speech_forms: '(' inside the name's text with aria-label '... open paren', the argument,
+    then ')' in an <mtext> labelled 'close paren'."""
+    for e in data.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        m = re.sub(r'>\s+<', '><', str(e.get("mathml") or ""))
+        if _SPLIT_NAME_PAREN.search(m):
+            errors.append(f"expressions[{e.get('index')}]: a function name in pieces takes one argument in "
+                          f"parentheses -- Learn reads 'inv norm times 0.2500'; hold '(' in the name's text with "
+                          f"aria-label '... open paren' and ')' labelled 'close paren' (Elite 6.4.RD4, 2026-11-23)")
+
+
+def check_variable_columns(data, errors):
+    """Empty, repeated and unused columns in the variable manager (Elite 6.4.CQ5, RD2, RD4-RD6, 2026-11-23).
+    A column is used when a used place names it: question text, tutors, answers, visuals, another
+    column's cell, or an expression that one of those shows. A column named only by expressions that
+    nothing shows is unused (6.4.CQ5 column K)."""
+    cols = _set_columns(data)
+    if not cols:
+        return
+    body = {k: v for k, v in data.items() if k not in ("variables", "expressions")}
+    shown_text = json.dumps(body, ensure_ascii=False)
+    var_text = json.dumps(data.get("variables") or [], ensure_ascii=False)
+    exprs = {e.get("index"): e for e in data.get("expressions") or [] if isinstance(e, dict)}
+    used_ex = {int(n) for n in re.findall(r'@Expression\[(\d+)\]', shown_text + var_text)}
+    refs = shown_text + var_text + "".join(
+        str(exprs[i].get("value", "")) + str(exprs[i].get("mathml", "")) for i in used_ex if i in exprs)
+    names = {k[0] for k in cols}
+    by_values = {}
+    for (name, col), cells in cols.items():
+        tag = f"variables {name}[{col}]"
+        if all(str(c).strip() == "" for c in cells):
+            errors.append(f"{tag}: empty column -- remove it (Elite 6.4.RD2, 2026-11-23)")
+            continue
+        sig = (name, tuple(str(c) for c in cells))
+        if sig in by_values:
+            errors.append(f"{tag}: repeats column {by_values[sig]} in every version -- point the references "
+                          f"at one column and remove the other (Elite 6.4.RD2, 2026-11-23)")
+        else:
+            by_values[sig] = col
+        pat = re.compile(r'(?:@Variable\.%s\[%s\]|\\\\?variable\[%s\]\[%s\])'
+                         % (re.escape(name), col, re.escape(name), col))
+        if not pat.search(refs):
+            errors.append(f"{tag}: not used anywhere the student sees (cells like {str(cells[0])[:30]!r}) -- "
+                          f"remove it (Elite 6.4.CQ5, 2026-11-23)")
+
+
 def run_checks(data):
     """Every check this validator has, for one question: (errors, warnings, notes).
 
@@ -7919,6 +8074,13 @@ def run_checks(data):
     # which is exactly what this check is for. 36 residues across 7 questions in
     # Chapter 6 on the day it was connected, every one of them an RD.
     check_residual_maths(data, warnings)
+
+    # QB editor + screen-reader checks (Hala 2026-11-23): what Elite kept finding one note at a time
+    check_latex_tag_lt(data, errors)
+    check_text_variable_number(data, errors)
+    check_card_label_value(data, errors)
+    check_split_function_name(data, errors)
+    check_variable_columns(data, errors)
     return errors, warnings, list(NOTES)
 
 

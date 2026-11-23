@@ -118,6 +118,32 @@ AUTHOR_DOCS = [
 # sources by keyword; a topic missing from any column is the finding.
 TOPICS = [
 
+    # --- Added 2026-11-23 (Hala: "why does this keep happening"). Elite reviews in the QB editor and
+    # with a screen reader; our checks read the stored MathML and Learn. These rules had no check that
+    # could see them, so Elite found them one question at a time.
+    ("latex-lt-not-tag",
+     "An expression's LaTeX writes \\lt, never '<' before a letter: QB's Expression Builder reads '<X' "
+     "as an HTML tag and turns the next variable into typed text (Elite, 6.3.CQ3/CQ6, 2026-11-23)",
+     ["before a letter in the LaTeX", "check_latex_tag_lt"]),
+    ("number-variable-in-math",
+     "A variable that holds a number is shown through a math expression, never as plain-text "
+     "@Variable -- prose and screen-reader captions included; lookup-table cells are exempt "
+     "(Elite, 6.3.CQ3, 2026-11-22)",
+     ["but sits in", "check_text_variable_number"]),
+    ("card-label-not-into-value",
+     "In every technology card a field label never runs straight into its value: 'Mean is 216', "
+     "'Value 1 is 7 and Value 2 is 9' (Elite, 6.3.CQ6/CQ7, 2026-11-23)",
+     ["runs into its value", "check_card_label_value"]),
+    ("split-function-one-arg-spoken",
+     "A function name in pieces (inv + Norm) with one argument holds '(' in the name's text with "
+     "aria-label '... open paren' and ')' labelled 'close paren'; otherwise Learn reads 'times' "
+     "(Elite, 6.4.RD4, 2026-11-23)",
+     ["function name in pieces", "check_split_function_name"]),
+    ("variable-manager-clean",
+     "The variable manager has no empty, repeated or unused columns; a column named only by "
+     "expressions nothing shows is unused (Elite, 6.4.CQ5/RD2/RD4-RD6, 2026-11-23)",
+     ["empty column", "repeats column", "not used anywhere the student sees", "check_variable_columns"]),
+
     # --- Added 2026-11-19 (BEG4 Elite notes of 2026-11-19). Five were rules already that no check
     # could see (hint symbols, card function split, header paraphrase, <br /><br />&nbsp;, legend);
     # five are new (Step-By-Step answers, description in a no-wrap row, invisible shading, caption

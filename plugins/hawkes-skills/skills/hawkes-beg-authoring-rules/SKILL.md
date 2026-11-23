@@ -184,6 +184,28 @@ New rules:
     (the platform sets captions left) (6.5.RD2/RD3). Screen-reader-only captions are exempt.
     Validator: `check_caption_centered`.
 
+## Build for the QB editor and the screen reader, not only for Learn (Hala, 2026-11-23, BINDING)
+
+Elite reviews in the QB editor and with a screen reader. Learn reads the stored MathML, so a walk
+can pass while the editor or the reader breaks. All five are ERRORs (commit gate blocks new ones).
+
+1. **`\lt`, never `<` before a letter, in LaTeX.** The Expression Builder reads `<X` as an HTML tag:
+   `P\left(\variable[V][C]<X<\variable[V][D]\right)` loads as `P\left( [V[C]] V[D]\right)` and V[D]
+   becomes typed text (6.3.CQ3/CQ6). Write `\variable[V][C]\lt X\lt \variable[V][D]`.
+   Validator: `check_latex_tag_lt`.
+2. **A number variable is never plain-text `@Variable`** -- prose and screen-reader captions included
+   (6.3 Table-tab caption). Lookup-table cells stay plain, like the static z-table.
+   Validator: `check_text_variable_number`.
+3. **No card field runs into its value**, on every tool card: `<b>Mean</b> is @Expression[n]`,
+   "Value 1 is 7 and Value 2 is 9" (6.3.CQ6/CQ7). Validator: `check_card_label_value`.
+4. **A function name in pieces with one argument** (`\minorm{inv}\text{Norm}(0.25)`) reads "inv
+   norm times 0.25" (6.4.RD4); `<mo>&#x2061;</mo>` alone drops the parentheses. Hold `(` in the
+   name's text with `aria-label="... open paren"` and `)` labelled "close paren".
+   Validator: `check_split_function_name`.
+5. **Clean variable manager:** no empty, repeated or unused columns; a column named only by an
+   expression nothing shows is unused (6.4.CQ5/RD2/RD4-RD6). Validator: `check_variable_columns`.
+   New expressions take `max(index) + 1`, not the list length (indices need not match positions).
+
 ## Hint and Step-By-Step levels (Hala, 2026-11-20, BINDING; replaces content rule C7)
 
 Research on step-based tutors gives help for a step in levels, from weak to strong. Each level
