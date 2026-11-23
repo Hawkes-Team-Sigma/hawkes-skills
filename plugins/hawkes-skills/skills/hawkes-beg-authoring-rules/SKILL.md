@@ -201,7 +201,11 @@ can pass while the editor or the reader breaks. All five are ERRORs (commit gate
 4. **A function name in pieces with one argument** (`\minorm{inv}\text{Norm}(0.25)`) reads "inv
    norm times 0.25" (6.4.RD4); `<mo>&#x2061;</mo>` alone drops the parentheses. Hold `(` in the
    name's text with `aria-label="... open paren"` and `)` labelled "close paren".
-   Validator: `check_split_function_name`.
+   Validator: `check_split_function_name`. A name followed by an opening `<mrow>` that holds `(`
+   (`<mrow aria-label="NORM dot DIST"><mtext>NORM.DIST</mtext></mrow><mrow><mo>(</mo>...`,
+   `<mi>SQRT</mi><mrow><mo>(</mo>`) also reads "times" (7.3.RD1/RD2 walk): put `<mo>&#x2061;</mo>` between
+   them. Validator: `check_function_mrow_paren`. Card values that are plain-text variables are linked
+   with "is" too (`check_card_label_value`).
 5. **Clean variable manager:** no empty, repeated or unused columns; a column named only by an
    expression nothing shows is unused (6.4.CQ5/RD2/RD4-RD6). Validator: `check_variable_columns`.
    New expressions take `max(index) + 1`, not the list length (indices need not match positions).

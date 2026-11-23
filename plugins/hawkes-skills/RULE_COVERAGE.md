@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 195 |
+| tracked rules | 196 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 100 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
-| not on the reviewer checklist | 118 |
-| validator checks total | 116 ERROR / 209 WARN |
+| not on the reviewer checklist | 119 |
+| validator checks total | 117 ERROR / 209 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -359,6 +359,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `fr-answer-mathml` | ERROR | 1/0 | — | 1 |
 | `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
+| `function-mrow-paren-spoken` | ERROR | 1/0 | — | 1 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
 | `graph-metadata-string` | ERROR | 1/0 | — | 1 |
 | `hint-or-sbs` | ERROR | 1/0 | — | 2 |

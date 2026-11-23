@@ -139,6 +139,10 @@ TOPICS = [
      "aria-label '... open paren' and ')' labelled 'close paren'; otherwise Learn reads 'times' "
      "(Elite, 6.4.RD4, 2026-11-23)",
      ["function name in pieces", "check_split_function_name"]),
+    ("function-mrow-paren-spoken",
+     "A function name followed by an opening <mrow> holding '(' takes <mo>&#x2061;</mo> between them; "
+     "Learn read 'NORM dot DIST times open paren' (7.3.RD1/RD2, Learn walk 2026-11-23)",
+     ["followed by a group that opens", "check_function_mrow_paren"]),
     ("sronly-class-only",
      "An sr-only element uses class=\"sr-only\" alone, no inline style (Elite, 6.4.CQ5; Hala chose "
      "class-only 2026-11-23)",

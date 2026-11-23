@@ -7679,6 +7679,22 @@ def check_normal_figure_description(q, warnings):
 _SRONLY_STYLED = re.compile(r'<(?:span|div|caption|p)\b(?=[^<>]*class=\\*"sr-only\\*")(?=[^<>]*\sstyle=)[^<>]*>', re.I)
 
 
+_FN_MROW_PAREN = re.compile(
+    r'(?:<mrow\b[^>]*aria-label="[^"]*"[^>]*>\s*<mtext>[A-Za-z][A-Za-z0-9.]*</mtext>\s*</mrow>'
+    r'|<mi\b[^>]*>[A-Za-z]{2,}</mi>)(?:\s*</mrow>)*\s*<mrow\b[^>]*>\s*<mo\b[^>]*>\(</mo>')
+
+
+def check_function_mrow_paren(data, errors):
+    """A function name followed by an opening <mrow> that holds '(' with no <mo>&#x2061;</mo>. Learn reads
+    'NORM dot DIST times open paren ... SQRT times open paren' (7.3.RD1/RD2, Learn walk 2026-11-23); R cards
+    where '(' follows the name directly (pnorm(...), dbinom(...)) read correctly. Put <mo>&#x2061;</mo>
+    between the name and the group."""
+    for e in data.get("expressions") or []:
+        if isinstance(e, dict) and _FN_MROW_PAREN.search(str(e.get("mathml") or "")):
+            errors.append(f"expressions[{e.get('index')}]: a function name is followed by a group that opens "
+                          f"with '(' and no <mo>&#x2061;</mo> -- Learn reads 'times open paren' (7.3.RD1, 2026-11-23)")
+
+
 def check_sronly_no_inline_style(data, errors):
     """An element with class="sr-only" carries no inline style: the class does the hiding (Learn's
     .sr-only measured working, FIGURE_STANDARD). Elite 6.4.CQ5, 2026-11-23 asked for
@@ -7812,7 +7828,9 @@ def card_label_runs(text):
         end = text.find('</ol>', h.end())
         spans.append((h.end(), end if end >= 0 else len(text)))
     out = []
-    for m in re.finditer(r'@Expression\[\d+\]', text):
+    # a value may also be a plain-text variable whose cell holds math plus words ("110 (the standard
+    # error)", 7.2.CQ3 Minitab card, Learn walk 2026-11-23)
+    for m in re.finditer(r'@Expression\[\d+\]|@Variable\.[A-Za-z0-9_]+\[[A-Z]+\]', text):
         if not any(a <= m.start() < b for a, b in spans):
             continue
         pre = _plain(text[max(0, m.start() - 600):m.start()]).replace(' ', ' ')
@@ -8129,6 +8147,7 @@ def run_checks(data):
     check_split_function_name(data, errors)
     check_variable_columns(data, errors)
     check_sronly_no_inline_style(data, errors)
+    check_function_mrow_paren(data, errors)
     return errors, warnings, list(NOTES)
 
 
