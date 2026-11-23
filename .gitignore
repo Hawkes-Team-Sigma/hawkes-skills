@@ -14,3 +14,7 @@ plugins/hawkes-skills/skills/*/outputs/
 
 # Commit-message scratch pads
 _commit_msg*.txt
+
+# Speech engine for the function-speech check (npm install in that folder)
+plugins/hawkes-skills/skills/hawkes-beg-authoring-rules/scripts/speech/node_modules/
+plugins/hawkes-skills/skills/hawkes-beg-authoring-rules/scripts/speech/package-lock.json

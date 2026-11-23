@@ -7695,6 +7695,35 @@ def check_function_mrow_paren(data, errors):
                           f"with '(' and no <mo>&#x2061;</mo> -- Learn reads 'times open paren' (7.3.RD1, 2026-11-23)")
 
 
+_SPEECH_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "speech")
+
+
+def check_function_speech(data, errors):
+    """A function name Learn reads as multiplication: 'q norm times open paren 1 minus ...' (BEG4 8.1.RD1,
+    Ch8 Learn walk 2026-11-23). Whether MathJax treats a name as a function depends on the argument as well as
+    the name (pnorm, sqrt, RND read 'of' in one formula and 'times' in another), so no regex can tell. This
+    asks the same speech engine Learn runs (speech/fn_speech.mjs, MathJax 4.1.0; its speech for 8.1.RD1 matched
+    the Learn page word for word) and reports only names where <mo>&#x2061;</mo> after the name turns
+    'times' into 'of' and changes nothing else. Skipped, with a note, when node or the engine is missing
+    (npm install in scripts/speech once)."""
+    import shutil, subprocess
+    node = shutil.which("node")
+    if not node or not os.path.isdir(os.path.join(_SPEECH_DIR, "node_modules", "speech-rule-engine")):
+        NOTES.append("function-speech check skipped: run 'npm install' in "
+                     "hawkes-beg-authoring-rules/scripts/speech (needs node)")
+        return
+    try:
+        r = subprocess.run([node, os.path.join(_SPEECH_DIR, "fn_speech.mjs")], input=json.dumps(data),
+                           capture_output=True, text=True, encoding="utf-8", timeout=120)
+        found = json.loads(r.stdout or "[]")
+    except Exception as exc:  # the check must never hide the rest of the report
+        NOTES.append(f"function-speech check could not run: {exc}")
+        return
+    for f in found:
+        errors.append(f"{f['where']}: Learn reads '{f['name']} times open paren' -- put <mo>&#x2061;</mo> between "
+                      f"'{f['name']}' and '(' (reads '{f['name']} of open paren'; BEG4 8.1.RD1, 2026-11-23)")
+
+
 def check_sronly_no_inline_style(data, errors):
     """An element with class="sr-only" carries no inline style: the class does the hiding (Learn's
     .sr-only measured working, FIGURE_STANDARD). Elite 6.4.CQ5, 2026-11-23 asked for
@@ -8148,6 +8177,7 @@ def run_checks(data):
     check_variable_columns(data, errors)
     check_sronly_no_inline_style(data, errors)
     check_function_mrow_paren(data, errors)
+    check_function_speech(data, errors)
     return errors, warnings, list(NOTES)
 
 

@@ -1,0 +1,9 @@
+{
+  "name": "hawkes-fn-speech",
+  "private": true,
+  "description": "Speech engine for validate_format_b.check_function_speech -- MathJax 4.1.0, the version Learn runs.",
+  "type": "module",
+  "dependencies": {
+    "@mathjax/src": "4.1.0"
+  }
+}

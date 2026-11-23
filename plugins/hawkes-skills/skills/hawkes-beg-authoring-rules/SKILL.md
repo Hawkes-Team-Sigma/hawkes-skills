@@ -205,7 +205,11 @@ can pass while the editor or the reader breaks. All five are ERRORs (commit gate
    (`<mrow aria-label="NORM dot DIST"><mtext>NORM.DIST</mtext></mrow><mrow><mo>(</mo>...`,
    `<mi>SQRT</mi><mrow><mo>(</mo>`) also reads "times" (7.3.RD1/RD2 walk): put `<mo>&#x2061;</mo>` between
    them. Validator: `check_function_mrow_paren`. Card values that are plain-text variables are linked
-   with "is" too (`check_card_label_value`).
+   with "is" too (`check_card_label_value`). A name with `(` straight after it can read "times" too,
+   depending on the argument: `qnorm(1 - (1 - 0.95)/2)` read "q norm times open paren" (8.1.RD1, Ch8
+   walk), while `qnorm(0.25, 0, 1)` reads fine. Put `<mo>&#x2061;</mo>` after the name ("q norm of open
+   paren"). Validator: `check_function_speech` runs Learn's speech engine (MathJax 4.1.0) on every
+   expression; run `npm install` once in `scripts/speech`, or the check is skipped with a note.
 5. **Clean variable manager:** no empty, repeated or unused columns; a column named only by an
    expression nothing shows is unused (6.4.CQ5/RD2/RD4-RD6). Validator: `check_variable_columns`.
    New expressions take `max(index) + 1`, not the list length (indices need not match positions).
