@@ -139,6 +139,10 @@ TOPICS = [
      "aria-label '... open paren' and ')' labelled 'close paren'; otherwise Learn reads 'times' "
      "(Elite, 6.4.RD4, 2026-11-23)",
      ["function name in pieces", "check_split_function_name"]),
+    ("sronly-class-only",
+     "An sr-only element uses class=\"sr-only\" alone, no inline style (Elite, 6.4.CQ5; Hala chose "
+     "class-only 2026-11-23)",
+     ["sr-only element also carries an inline style", "check_sronly_no_inline_style"]),
     ("variable-manager-clean",
      "The variable manager has no empty, repeated or unused columns; a column named only by "
      "expressions nothing shows is unused (Elite, 6.4.CQ5/RD2/RD4-RD6, 2026-11-23)",

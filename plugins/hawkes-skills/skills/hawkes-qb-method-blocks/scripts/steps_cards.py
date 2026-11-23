@@ -11,7 +11,8 @@ BG = {"ti": "#3a3a3c", "xl": "#217346", "ds": "#2f9e44", "r": "#276DC3",
 # normalcdf is RUN-TOGETHER: a reader announces "normal" and drops the tail,
 # and say_dotted() only handles DOTTED names. Same fix as HDR_INV's invNorm.
 _NORMALCDF = ('<span aria-hidden="true">normalcdf</span>'
-              '<span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;">normal cdf</span>')
+              '<span class="sr-only">normal cdf</span>')
+# class="sr-only" only, no inline style (Elite 6.4.CQ5, 2026-11-23; house pattern; Learn's .sr-only measured)
 HDR = {"ti": "TI-84 Plus &middot; " + _NORMALCDF, "xl": "Excel &middot; NORM.S.DIST",
        "ds": "Desmos &middot; normaldist", "r": "R &middot; pnorm",
        "mt": "Minitab &middot; Normal", "rg": "Rguroo &middot; Probability Calculator",
@@ -270,16 +271,10 @@ STEP['invnorm'] = {
 # invNorm is RUN-TOGETHER, not dotted, so say_dotted() leaves it alone and the
 # voice drops the tail ("inv"). 6.4.CQ2 ships the twin here; carry it in the
 # header string so the generator matches what was reviewed.
-_INVNORM = ('<span aria-hidden="true">invNorm</span><span class="sr-only" '
-            'style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;'
-            'overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);'
-            'white-space:nowrap;border:0;">inv Norm</span>')
+_INVNORM = ('<span aria-hidden="true">invNorm</span><span class="sr-only">inv Norm</span>')
 # Elite, 6.4.CQ2/CQ3/CQ6/RD1/RD3, 2026-11-16: the bare header "inversecdf" is read as
 # one word; it is spoken "inverse C D F".
-_INVCDF = ('<span aria-hidden="true">inversecdf</span><span class="sr-only" '
-           'style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;'
-           'overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);'
-           'white-space:nowrap;border:0;">inverse C D F</span>')
+_INVCDF = ('<span aria-hidden="true">inversecdf</span><span class="sr-only">inverse C D F</span>')
 HDR_INV = {"ti": "TI-84 Plus &middot; " + _INVNORM, "xl": "Excel &middot; NORM.S.INV",
            "ds": "Desmos &middot; " + _INVCDF, "r": "R &middot; qnorm",
            "mt": "Minitab &middot; Inverse Normal", "rg": "Rguroo &middot; Probability Calculator",

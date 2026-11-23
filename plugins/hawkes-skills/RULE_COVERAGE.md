@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 194 |
+| tracked rules | 195 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 100 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
-| not on the reviewer checklist | 117 |
-| validator checks total | 115 ERROR / 209 WARN |
+| not on the reviewer checklist | 118 |
+| validator checks total | 116 ERROR / 209 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -380,7 +380,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `split-function-one-arg-spoken` | ERROR | 1/0 | — | 1 |
 | `split-reference` | ERROR | 1/0 | — | 0 |
-| `sronly-twin` | ERROR | 6/12 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
+| `sronly-class-only` | ERROR | 1/0 | — | 1 |
+| `sronly-twin` | ERROR | 7/12 | 1, 7, 8, 12, 12c, 14b, 15, 15b, 19t | 8 |
 | `static-text-in-iteration-table` | ERROR | 1/0 | 8 | 1 |
 | `table-caption` | ERROR | 2/8 | 12, 13, 14, 19t | 6 |
 | `table-cell-expression` | ERROR | 1/0 | 14a | 1 |

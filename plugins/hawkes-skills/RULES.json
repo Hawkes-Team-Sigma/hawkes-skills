@@ -48,6 +48,18 @@
   ]
  },
  {
+  "id": "sronly-class-only",
+  "statement": "An sr-only element uses class=\"sr-only\" alone, no inline style (Elite, 6.4.CQ5; Hala chose class-only 2026-11-23)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
   "id": "variable-manager-clean",
   "statement": "The variable manager has no empty, repeated or unused columns; a column named only by expressions nothing shows is unused (Elite, 6.4.CQ5/RD2/RD4-RD6, 2026-11-23)",
   "enforced": "ERROR",
@@ -1881,7 +1893,7 @@
   "id": "sronly-twin",
   "statement": "Hidden glyph carries an sr-only spoken twin",
   "enforced": "ERROR",
-  "error_checks": 6,
+  "error_checks": 7,
   "warn_checks": 12,
   "note_checks": 0,
   "reviewer_items": [

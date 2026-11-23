@@ -7676,6 +7676,21 @@ def check_normal_figure_description(q, warnings):
 
 
 
+_SRONLY_STYLED = re.compile(r'<(?:span|div|caption|p)\b(?=[^<>]*class=\\*"sr-only\\*")(?=[^<>]*\sstyle=)[^<>]*>', re.I)
+
+
+def check_sronly_no_inline_style(data, errors):
+    """An element with class="sr-only" carries no inline style: the class does the hiding (Learn's
+    .sr-only measured working, FIGURE_STANDARD). Elite 6.4.CQ5, 2026-11-23 asked for
+    <span aria-hidden="true">75<sup>th</sup></span><span class="sr-only">seventy-fifth</span>; Hala chose
+    class-only the same day (1,493 styled spans in 59 BEG4 files cleaned). Captions and cells that hide
+    themselves with a style and NO class (a11y_table.SR_STYLE) are a different pattern and pass."""
+    for label, text in _iter_text_fields(data):
+        if isinstance(text, str) and _SRONLY_STYLED.search(text):
+            errors.append(f"{label}: an sr-only element also carries an inline style -- use "
+                          f"class=\"sr-only\" alone (Elite 6.4.CQ5, 2026-11-23)")
+
+
 # --- QB editor and screen-reader checks (Hala 2026-11-23: "why does this keep happening") ---
 # Elite reviews in the QB editor and with a screen reader; we tested the stored MathML and Learn.
 # These five checks cover what that gap let through, one Elite note at a time.
@@ -8113,6 +8128,7 @@ def run_checks(data):
     check_card_label_value(data, errors)
     check_split_function_name(data, errors)
     check_variable_columns(data, errors)
+    check_sronly_no_inline_style(data, errors)
     return errors, warnings, list(NOTES)
 
 

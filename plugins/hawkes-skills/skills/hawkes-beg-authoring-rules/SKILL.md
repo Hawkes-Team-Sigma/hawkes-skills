@@ -205,6 +205,9 @@ can pass while the editor or the reader breaks. All five are ERRORs (commit gate
 5. **Clean variable manager:** no empty, repeated or unused columns; a column named only by an
    expression nothing shows is unused (6.4.CQ5/RD2/RD4-RD6). Validator: `check_variable_columns`.
    New expressions take `max(index) + 1`, not the list length (indices need not match positions).
+6. **sr-only is class-only:** `<span class="sr-only">fifth</span>`, never with an inline style
+   (Elite 6.4.CQ5; Hala 2026-11-23). Learn's `.sr-only` is measured working. Validator:
+   `check_sronly_no_inline_style`. (a11y_table's class-free styled caption/cell is a separate pattern.)
 
 ## Hint and Step-By-Step levels (Hala, 2026-11-20, BINDING; replaces content rule C7)
 
