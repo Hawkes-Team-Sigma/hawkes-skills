@@ -52,7 +52,11 @@ MASK = [
     (re.compile(r'<math.*?</math>', re.S), ' \x01 '),
     (re.compile(r'@Expression\[\d+\]'), ' \x01 '),
     (re.compile(r'@Variable\.[A-Za-z0-9_]+\[[A-Z]+\]'), ' \x01 '),
-    (re.compile(r'<span class="sr-only">.*?</span>', re.S), ' '),
+    # A twin's visual half (aria-hidden) followed straight by its spoken half is built: a reader hears
+    # the sr-only text, not the code. Masked BEFORE the sr-only half goes, or "mass <- c(" + data + ")"
+    # reads as a bare function call (8.3.RD1, 2026-11-23, once sr-only spans lost their inline style).
+    (re.compile(r'<span aria-hidden="true">(?:(?!</span>).)*</span>(?=\s*<span class="sr-only")', re.S), ' \x01 '),
+    (re.compile(r'<span class="sr-only"[^>]*>.*?</span>', re.S), ' '),
     # The standard-normal / binomial LOOKUP table in a Table tab is a reference
     # grid of baked numerals -- the same exception residual_maths_audit.py
     # makes. Its last cell sits against the @Variable after </table>, which

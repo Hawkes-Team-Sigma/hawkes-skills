@@ -7815,7 +7815,7 @@ def card_label_runs(text):
     for m in re.finditer(r'@Expression\[\d+\]', text):
         if not any(a <= m.start() < b for a, b in spans):
             continue
-        pre = _plain(text[max(0, m.start() - 160):m.start()]).replace(' ', ' ')
+        pre = _plain(text[max(0, m.start() - 600):m.start()]).replace(' ', ' ')
         pre = re.sub(r'\s+', ' ', pre)
         if re.search(r'variable with mean\s*$', pre, re.I):
             continue
