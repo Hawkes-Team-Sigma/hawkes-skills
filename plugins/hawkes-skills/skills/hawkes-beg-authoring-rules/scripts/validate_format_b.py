@@ -7833,6 +7833,8 @@ def check_text_variable_number(data, errors):
                 continue   # lookup-table cells stay plain, like the static z-table (open question to Hala)
             key = (m.group(1), m.group(2))
             cells = [str(c) for c in cols.get(key, []) if str(c).strip() != ""]
+            if cells and all(re.fullmatch(r"\s*(1[89]|20)\d\d\s*", c) for c in cells):
+                continue   # a year stays plain text (rule 2026-10-08; Hala 2026-11-24 "yes year in text")
             if cells and all(_NUM_CELL.match(c) for c in cells) and (label, key) not in seen:
                 seen.add((label, key))
                 errors.append(f"{label}: @Variable.{key[0]}[{key[1]}] holds a number ({cells[0]!r}) but sits in "
