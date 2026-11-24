@@ -300,6 +300,15 @@ def check_tolerance(data, errors, warnings, notes=None):
             if not twin:
                 continue
             tlab, tvals = twin
+            # A table-directed question shows the table value; technology is accepted by another
+            # 100% answer that is not shown (Hala 2026-11-24, 6.2.CQ2: "If this question stem and
+            # objective says using table then it must only show table"). Then no student who used
+            # technology is marked wrong, so neither error applies.
+            def _takes_tech(vals):
+                return all(_round_half_up(f, dp) is not None and abs(_round_half_up(f, dp) - v) <= 10.0 ** -(dp + 6)
+                           for f, v in zip(tvals, vals))
+            if any(_takes_tech(ov) for oa, olab, ov in corrects if olab != clab):
+                continue
             for r, (full, stored) in enumerate(zip(tvals, cvals), start=1):
                 want = _round_half_up(full, dp)
                 if want is not None and abs(want - stored) > 10.0 ** -(dp + 6):
