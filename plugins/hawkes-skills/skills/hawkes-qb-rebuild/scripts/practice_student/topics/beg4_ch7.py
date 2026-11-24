@@ -588,7 +588,8 @@ def check_choice(q, row, unit, spec, lab):
         rules = [[(r'^It decreases as the sample size increases', True), (r'^It increases', F), (r'stays the same', F),
                   (r'decreases only until', F)],
                  [(r'^Means of larger samples are less likely to be (?:very different|far) from the population mean', True), (r'population less variable', F),
-                  (r'exactly equal to the population mean', F), (r'satisfy the Central Limit Theorem', F)]]
+                  (r'exactly equal to the population mean', F), (r'satisfy the Central Limit Theorem', F),
+                  (r'a normal distribution always has a smaller spread', F)]]
         return out + _judge(ch, _rules(rules[part]), 'SE falls as n grows')
 
     if t == 'ch7_single_vs_mean_claim':
@@ -758,7 +759,8 @@ def _prop_choice(q, row, unit, spec, part, ch):
                      (r'^Yes, because both n\s*p and n\s*\(\s*1\s*[-−]\s*p\s*\) are at least 10', met),
                      (r'because the sample is random and each', F), (r'large enough for the Central Limit Theorem', F),
                      (r'only one of the two quantities', F), (r'normal model is never appropriate', F),
-                     (r'population is not normally distributed', F), (r'population proportion is not one-half', F)]
+                     (r'population is not normally distributed', F), (r'population proportion is not one-half', F),
+                     (r'too small a part of the whole population', F)]
         elif part == 2:
             rules = [(r'^The (binomial distribution|normal approximation), since the requirements in Part 2 are (not met|met)',
                       lambda m: (m.group(1) == 'normal approximation') == met and (m.group(2) == 'met') == met),
