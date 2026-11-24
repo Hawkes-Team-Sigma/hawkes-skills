@@ -266,12 +266,16 @@ def _prop_quantities(q, row, spec):
                 _q('phat_p', 'phat', 'wrong', p, 'the population proportion p'),
                 _q('phat_comp', 'phat', 'wrong', 1 - k / n, '1 - x / n'),
                 _q('phat_inv', 'phat', 'wrong', n / k, 'n / x'),
-                _q('phat_diff', 'phat', 'wrong', (n - k) / n, '(n - x) / n')]
+                _q('phat_diff', 'phat', 'wrong', (n - k) / n, '(n - x) / n'),
+                _q('phat_pct', 'phat', 'wrong', 100 * k / n, 'the percentage 100x / n in place of the proportion')]
     if spec.get('npq'):
         out += [_q('npq', 'npq', 'right', (n * p, n * (1 - p)), 'np and n(1 - p)'),
                 _q('npq_p', 'npq', 'wrong', (p, 1 - p), 'p and 1 - p'),
                 _q('npq_swap', 'npq', 'wrong', (n * (1 - p), n * p), 'the two values in the wrong boxes'),
                 _q('npq_pct', 'npq', 'wrong', (100 * n * p, 100 * n * (1 - p)), 'the percentage in place of p')]
+        if 'cut' in spec:
+            c = val(q, row, spec, 'cut')
+            out += [_q('npq_cut', 'npq', 'wrong', (n * c, n * (1 - c)), 'the cut-off proportion used as p')]
     if spec.get('z'):
         k = v('count')
         ph = k / n
@@ -428,6 +432,7 @@ def check_choice(q, row, unit, spec, lab):
                  (r'sample size is large enough for the Central Limit Theorem', n >= 30),
                  (r'sample size is too small to apply the CLT', (not normal) and n < 30),
                  (r'population distribution must also be normal', F),
+                 (r'sample this small may not have a mean close to the population mean', F),
                  (r'same shape as the population distribution', F)]
         return _judge(ch, _rules(rules), 'n = %s, %s' % (n, pop))
 
@@ -529,6 +534,8 @@ def check_choice(q, row, unit, spec, lab):
         if mc == 'school':
             rules = [(r'^Use several years of scores, since a mean of (\d+) students. scores has a standard error of ([\d.,]+)',
                       lambda m: D(m.group(1)) == n and same(D(m.group(2)), se) and se > 0),
+                     (r'^Use several years of scores, since the mean score of a small school varies a lot from year to year',
+                      n < 30 and se > 0),
                      (r'^Reward the 50 largest increases', F), (r'^Reward only large schools', F)]
         elif mc == 'tuna':
             rules = [(r'^Keep eating it, since the mean of (\d+) cans typically differs from ([\d.]+) ?ppm by only about ([\d.]+)',
@@ -672,7 +679,7 @@ def check_choice(q, row, unit, spec, lab):
         p2 = 1 - phi((x - mu) / (sd / sqrt(n2)))
         rules = [[(r'^Lower$', p2 < p1), (r'^Higher$', p2 > p1), (r'^The same$', p2 == p1),
                   (r'cannot be determined', F if min(n1, n2) >= 30 else None)],
-                 [(r'larger sample makes the standard error smaller, so less area lies to the right of ([\d.,{}]+)',
+                 [(r'larger sample makes the standard error smaller,? (?:so )?less area lies to the right of ([\d.,{}]+)',
                    lambda m: n2 > n1 and x > mu and D(m.group(1)) == x),
                   (r'standard error of the mean larger', F), (r'population standard deviation smaller', F),
                   (r'moves the mean of the sampling distribution', F)]]
@@ -722,6 +729,8 @@ def _prop_choice(q, row, unit, spec, part, ch):
                       r'(one of them is less than|both are at least) 10',
                       lambda m: (m.group(1) == 'Yes') == met and same(D(m.group(2)), npv) and same(D(m.group(3)), nq)
                       and (m.group(4).startswith('both')) == met),
+                     (r'^No, because one of n\s*p and n\s*\(\s*1\s*[-−]\s*p\s*\) is less than 10', not met),
+                     (r'^Yes, because both n\s*p and n\s*\(\s*1\s*[-−]\s*p\s*\) are at least 10', met),
                      (r'because the sample is random and each', F), (r'large enough for the Central Limit Theorem', F),
                      (r'only one of the two quantities', F), (r'normal model is never appropriate', F),
                      (r'population is not normally distributed', F), (r'population proportion is not one-half', F)]
