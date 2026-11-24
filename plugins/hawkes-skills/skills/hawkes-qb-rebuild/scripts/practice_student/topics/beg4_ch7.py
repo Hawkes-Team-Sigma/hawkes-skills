@@ -267,7 +267,8 @@ def _prop_quantities(q, row, spec):
                 _q('phat_comp', 'phat', 'wrong', 1 - k / n, '1 - x / n'),
                 _q('phat_inv', 'phat', 'wrong', n / k, 'n / x'),
                 _q('phat_diff', 'phat', 'wrong', (n - k) / n, '(n - x) / n'),
-                _q('phat_pct', 'phat', 'wrong', 100 * k / n, 'the percentage 100x / n in place of the proportion')]
+                _q('phat_pct', 'phat', 'wrong', 100 * k / n, 'the percentage 100x / n in place of the proportion'),
+                _q('phat_hundred', 'phat', 'wrong', k / 100, 'the count divided by 100 in place of n')]
     if spec.get('npq'):
         out += [_q('npq', 'npq', 'right', (n * p, n * (1 - p)), 'np and n(1 - p)'),
                 _q('npq_p', 'npq', 'wrong', (p, 1 - p), 'p and 1 - p'),
@@ -430,7 +431,7 @@ def check_choice(q, row, unit, spec, lab):
         normal = 'normally distributed' in pop
         rules = [(r'population is normally distributed, so the sample size does not matter', normal),
                  (r'sample size is large enough for the Central Limit Theorem', n >= 30),
-                 (r'sample size is too small to apply the CLT', (not normal) and n < 30),
+                 (r'sample size is too small to apply the (?:CLT|Central Limit Theorem)', (not normal) and n < 30),
                  (r'population distribution must also be normal', F),
                  (r'sample this small may not have a mean close to the population mean', F),
                  (r'same shape as the population distribution', F)]
@@ -452,8 +453,8 @@ def check_choice(q, row, unit, spec, lab):
         def reason(s):
             rr = [(r'With n\s*=\s*(\d+)\s*,? the Central Limit Theorem makes both sampling distributions approximately normal',
                    lambda m: n_is(m) and n >= 30 and both_non),
-                  (r'District ([AB])\W+s population is normal, so its sampling distribution of sample means is normal for '
-                   r'any sample size; with n\s*=\s*(\d+)\s*,? the Central Limit Theorem makes District ([AB])\W+s approximately normal',
+                  (r'District ([AB])\W+s population is normal(?:, so its sampling distribution of sample means is normal for '
+                   r'any sample size)?; with n\s*=\s*(\d+)\s*,? the Central Limit Theorem makes District ([AB])\W+s approximately normal',
                    lambda m: ({'A': pa, 'B': pb}[m.group(1)] == 'normal' and {'A': pa, 'B': pb}[m.group(3)] != 'normal'
                               and m.group(1) != m.group(3) and D(m.group(2)) == n and n >= 30)),
                   (r'sample size is too small for the Central Limit Theorem to apply', n < 30),
@@ -562,7 +563,7 @@ def check_choice(q, row, unit, spec, lab):
             out.append(('ERROR', 'se-cell', 'the given standard error is not sigma / sqrt(n).', '%s vs %s' % (se1, sd / sqrt(n1))))
         rules = [[(r'^It decreases as the sample size increases', True), (r'^It increases', F), (r'stays the same', F),
                   (r'decreases only until', F)],
-                 [(r'^Means of larger samples are less likely to be very different', True), (r'population less variable', F),
+                 [(r'^Means of larger samples are less likely to be (?:very different|far) from the population mean', True), (r'population less variable', F),
                   (r'exactly equal to the population mean', F), (r'satisfy the Central Limit Theorem', F)]]
         return out + _judge(ch, _rules(rules[part]), 'SE falls as n grows')
 
@@ -759,8 +760,9 @@ def _prop_choice(q, row, unit, spec, part, ch):
         m_ = v('margin')
         z = m_ / s
         w = (phi(z) - phi(-z), table_left(z) - table_left(-z))
-        rules = [(r'^About (\d+) samples in every 100 land within ([\d.]+) ?% of the population proportion, and the other (\d+) miss by more',
-                  lambda m: hundred(m.group(1), w) and D(m.group(1)) + D(m.group(3)) == 100 and D(m.group(2)) == 100 * m_),
+        rules = [(r'^About (\d+) samples in every 100 land within ([\d.]+) ?(%?) of the population proportion, and the other (\d+) miss by more',
+                  lambda m: hundred(m.group(1), w) and D(m.group(1)) + D(m.group(4)) == 100
+                  and D(m.group(2)) == (100 * m_ if m.group(3) else m_)),
                  (r'two probabilities are equal', r4(w[0]) == r4(1 - w[0])),
                  (r'each of those shows that the true proportion', F),
                  (r'larger sample would not change that rate', F)]
