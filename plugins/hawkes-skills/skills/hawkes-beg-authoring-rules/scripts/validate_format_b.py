@@ -5754,6 +5754,9 @@ def check_cross_field(data, errors, warnings):
             continue
         for ci in range(len(rows[0])):
             vals = [str(r[ci]).strip() for r in rows if ci < len(r)]
+            # years stay plain text (Hala 2026-11-24; same exemption as check_text_variable_number)
+            if vals and all(re.fullmatch(r'(1[89]|20)\d\d', x) for x in vals):
+                continue
             if vals and all(re.fullmatch(r'-?[\d.,]+', x) for x in vals):
                 numeric_cols.add((str(v.get("name")), _col_letter(ci)))
     seen_bare = set()
