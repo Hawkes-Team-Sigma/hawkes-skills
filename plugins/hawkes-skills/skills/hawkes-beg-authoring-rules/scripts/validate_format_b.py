@@ -70,7 +70,9 @@ REQUIRED = [
 
 # The Header/Content DIVIDER Hawkes renders: two <br> with a newline between
 # them. The first one in a tutor field splits Header (above) from Body (below).
-DIVIDER = re.compile(r"<br\s*/?>\s*\n\s*<br\s*/?>")
+# The HQ Writer and the bulk upload split at <br />\n<br />\n: the second break must END the line.
+# "<br />\n<br />&nbsp;" is no divider and the Header goes blank (BEG4 4.1.CQ1_elite Solution, 2026-11-23).
+DIVIDER = re.compile(r"<br\s*/?>\s*\n\s*<br\s*/?>[ \t]*\n")
 # A paragraph break with NO newline. Valid inside body content, but if it is the
 # ONLY separator in a tutor field there is no divider and the Header goes blank.
 PARA_NObr = re.compile(r"<br\s*/?>[^\S\n]*<br\s*/?>(?!\s*\n)")
