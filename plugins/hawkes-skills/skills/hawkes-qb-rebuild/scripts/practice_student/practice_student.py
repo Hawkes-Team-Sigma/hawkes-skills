@@ -178,7 +178,8 @@ def unit_slot_groups(q):
     unit is split over alternative columns, a math unit in \\unit{\\variable[V][X]} or a percent in
     \\mmlToken{mo}{\\variable[V][X]} inside the expression, or a counted noun typed as text right after it
     ('@Expression[8]@Variable.VAR[N]'). Each version fills the slot it needs and leaves the others empty."""
-    unit = re.compile(r'\\(?:unit|mmlToken\{mo\})\{\\variable\[\w+\]\[([A-Z]+)\]\}')
+    # the operator slot may carry attributes: \mmlToken{mo}[rspace="thickmathspace"]{...} (1d7d327e)
+    unit = re.compile(r'\\(?:unit|mmlToken\{mo\}(?:\[[^\]]*\])?)\{\\variable\[\w+\]\[([A-Z]+)\]\}')
     groups = {}
     for e in q.d.get('expressions') or []:
         cols = set(unit.findall(e.get('value') or ''))
