@@ -173,6 +173,42 @@ def text_fields(q, unit, is_sbs):
     return [(k, v) for k, v in out if v]
 
 
+def unit_slot_groups(q):
+    """{expression index: set of columns} for the house unit form (Elite 6.2.CQ7, BEG4 Ch 7 2026-11-24): a value's
+    unit is split over alternative columns, a math unit in \\unit{\\variable[V][X]} or a percent in
+    \\mmlToken{mo}{\\variable[V][X]} inside the expression, or a counted noun typed as text right after it
+    ('@Expression[8]@Variable.VAR[N]'). Each version fills the slot it needs and leaves the others empty."""
+    unit = re.compile(r'\\(?:unit|mmlToken\{mo\})\{\\variable\[\w+\]\[([A-Z]+)\]\}')
+    groups = {}
+    for e in q.d.get('expressions') or []:
+        cols = set(unit.findall(e.get('value') or ''))
+        if cols and str(e.get('index', '')).lstrip('-').isdigit():
+            groups[int(e['index'])] = cols
+    blob = json.dumps([q.d.get('questionHeader'), q.d.get('questionStatement'), q.d.get('scenario'), q.steps])
+    for i, c in re.findall(r'@Expression\[(\d+)\]@Variable\.\w+\[([A-Z]+)\]', blob):
+        if int(i) in groups:
+            groups[int(i)].add(c)
+    return groups
+
+
+def unit_slot_filled_elsewhere(q, groups, name, row):
+    """An empty unit-slot cell is no gap when, in this version, every unit group that holds it has another
+    slot filled (the unit is shown there). A version whose slots are ALL empty is still a gap."""
+    m = re.fullmatch(r'\w+\[([A-Z]+)\]', name)
+    if not m:
+        return False
+    col = m.group(1)
+    mine = [cols for cols in groups.values() if col in cols]
+    if not mine:
+        return False
+    V = (q.d.get('variables') or [{}])[0] or {}
+    vname = V.get('name')
+    def filled(c):
+        v = q.cell(vname, c, row)
+        return v is not None and str(v).strip() != ''
+    return all(any(filled(c) for c in cols if c != col) for cols in mine)
+
+
 def check_text(q, rep):
     top = [('stem', q.d.get('questionStatement')), ('header', q.d.get('questionHeader')),
            ('scenario', q.d.get('scenario'))]
@@ -181,6 +217,7 @@ def check_text(q, rep):
         for k, v in text_fields(q, unit, sbs):
             fields.append((lab, unit, sbs, k, v))
     seen_pron = set()
+    units = unit_slot_groups(q)
     for where, unit, sbs, k, raw in fields:
         place = f'{where} {k}'.strip()
         # number agreement around a filled-in word: "@X is" where X is plural
@@ -194,6 +231,8 @@ def check_text(q, rep):
             miss = []
             t = q.render(raw, row, miss)
             for mm in miss:
+                if unit_slot_filled_elsewhere(q, units, mm, row):
+                    continue
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
             # A reference typed inside a Set cell is not filled in by QB: the student sees the raw code
             # (8.1.TB31 v2/4/6/8, 2026-11-21: "last @Variable.VAR[A]'s mean"; no earlier check caught it).

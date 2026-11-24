@@ -364,6 +364,9 @@ def _choices(q, row, unit, safe=False):
     for a in unit.get('answers') or []:
         raw = a.get('text') or ''
         t = render_safe(q, raw, row) if safe else q.render(raw, row)
+        # an empty unit slot (house unit form: '489 visitors', '19.3 hours') renders as a hole mark; the judge
+        # reads the words and numbers, and the practice student's unfilled check still reports any real gap
+        t = t.replace('█', ' ')
         out.append((_clean(t), (a.get('credit') or 0) >= 100))
     return out
 
@@ -680,7 +683,7 @@ def check_choice(q, row, unit, spec, lab):
         p2 = 1 - phi((x - mu) / (sd / sqrt(n2)))
         rules = [[(r'^Lower$', p2 < p1), (r'^Higher$', p2 > p1), (r'^The same$', p2 == p1),
                   (r'cannot be determined', F if min(n1, n2) >= 30 else None)],
-                 [(r'larger sample makes the standard error smaller,? (?:so )?less area lies to the right of ([\d.,{}]+)',
+                 [(r'larger sample makes the standard error smaller,? (?:so )?less area lies to the right of (?:\$\s*)?([\d.,{}]+)',
                    lambda m: n2 > n1 and x > mu and D(m.group(1)) == x),
                   (r'standard error of the mean larger', F), (r'population standard deviation smaller', F),
                   (r'moves the mean of the sampling distribution', F)]]
