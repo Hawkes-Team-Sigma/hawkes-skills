@@ -140,6 +140,16 @@ def tail_routes(fam, z_of, event, what, wrong_sds):
     return out
 
 
+def diff_as_z(fam, d, event):
+    """The difference between the two proportions used as the standard score (never divided by the standard
+    deviation): technology reads the exact difference, the table the difference to 2 places."""
+    left = event in ('lt', 'le')
+    tech, table = phi(d), table_left(d)
+    lab = 'the difference p-hat - p used as z (not standardized)'
+    return [_q(fam + '_diff_tech', fam, 'wrong', tech if left else 1 - tech, lab + ', technology'),
+            _q(fam + '_diff_table', fam, 'wrong', table if left else 1 - table, lab + ', table')]
+
+
 MEAN_WRONG_SDS = [('sigma', 'sigma in place of sigma / sqrt(n)'), ('sigma_n', 'sigma / n in place of sigma / sqrt(n)')]
 
 
@@ -217,7 +227,8 @@ def quantities(q, row, spec):
                         _q('p_table', 'p', 'right', table, 'the 4-place table areas subtracted'),
                         _q('p_upper', 'p', 'wrong', table_left(z2), 'the area left of the upper z only'),
                         _q('p_sum', 'p', 'wrong', table_left(z2) + table_left(z1), 'the two table areas added'),
-                        _q('p_comp', 'p', 'wrong', 1 - tech, '1 minus the area between')]
+                        _q('p_comp', 'p', 'wrong', 1 - tech, '1 minus the area between'),
+                        _q('p_comp_table', 'p', 'wrong', 1 - table, '1 minus the area between, table')]
             else:
                 out += [_q('p_wsd_tech', 'p', 'wrong', tech, lab + ', technology'),
                         _q('p_wsd_table', 'p', 'wrong', table, lab + ', table')]
@@ -284,6 +295,8 @@ def _prop_quantities(q, row, spec):
         out += [_q('z', 'z', 'right', (ph - p) / s, '(p-hat - p) / sqrt(p(1 - p) / n)'),
                 _q('z_sign', 'z', 'wrong', (p - ph) / s, 'p - p-hat (sign flipped)'),
                 _q('z_no_n', 'z', 'wrong', (ph - p) / sqrt(p * (1 - p)), 'sqrt(p(1 - p)) without n'),
+                _q('z_no_sub', 'z', 'wrong', ph / s, 'p-hat / sigma (p not subtracted)'),
+                _q('z_no_root', 'z', 'wrong', (ph - p) / (p * (1 - p) / n), 'p(1 - p) / n without the square root'),
                 _q('z_rounded', 'z', 'wrong', (r4(ph) - p) / s, 'the rounded previous answer (p-hat to 4 places)',
                    tags=('precision',))]
     s = sqrt(p * (1 - p) / n)
@@ -297,6 +310,7 @@ def _prop_quantities(q, row, spec):
             fam = 'p'
             z_of = lambda k: (cut - (pr if k == 'rounded' else p)) / sds[k]
             out += tail_routes(fam, z_of, spec['event'], 'the tail area', wrong)
+            out += diff_as_z(fam, cut - p, spec['event'])
             # the rounded previous answer is a precision slip, kept apart from the method errors
             zr = z_of('rounded')
             left = spec['event'] in ('lt', 'le')
@@ -309,6 +323,7 @@ def _prop_quantities(q, row, spec):
             for fam, nn in fams:
                 sd = {'right': sqrt(p * (1 - p) / nn), 'no_n': sqrt(p * (1 - p)), 'pq_n': p * (1 - p) / nn}
                 out += tail_routes(fam, lambda k, sd=sd: (cut - p) / sd[k], spec['event'], 'the tail area', wrong)
+                out += diff_as_z(fam, cut - p, spec['event'])
             if 'n2' in spec:
                 o1 = dict(out)
                 # each part answered with the other sample size
@@ -328,7 +343,13 @@ def _prop_quantities(q, row, spec):
                 _q('o_table', 'p_out', 'right', 1 - within_tb, '1 minus the area within, table'),
                 _q('o_one', 'p_out', 'wrong', 1 - phi(z), 'one tail only'),
                 _q('o_within', 'p_out', 'wrong', within_t, 'the area within in place of the area outside'),
-                _q('o_no_n', 'p_out', 'wrong', 1 - (phi(zn) - phi(-zn)), 'sqrt(p(1 - p)) without n')]
+                _q('o_no_n', 'p_out', 'wrong', 1 - (phi(zn) - phi(-zn)), 'sqrt(p(1 - p)) without n'),
+                # the same mistakes read from the table (z to 2 places, 4-place areas)
+                _q('w_one_table', 'p', 'wrong', table_left(z), 'the area left of the upper z only, table'),
+                _q('w_half_table', 'p', 'wrong', table_left(z) - Decimal('0.5'), 'only one half of the area within, table'),
+                _q('w_no_n_table', 'p', 'wrong', table_left(zn) - table_left(-zn), 'sqrt(p(1 - p)) without n, table'),
+                _q('o_one_table', 'p_out', 'wrong', 1 - table_left(z), 'one tail only, table'),
+                _q('o_no_n_table', 'p_out', 'wrong', 1 - (table_left(zn) - table_left(-zn)), 'sqrt(p(1 - p)) without n, table')]
     return dict(out)
 
 
