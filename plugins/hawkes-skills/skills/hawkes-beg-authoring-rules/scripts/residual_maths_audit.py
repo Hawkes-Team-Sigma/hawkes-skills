@@ -146,6 +146,11 @@ EXEMPT=re.compile(r"""
  | \d+\s*(?:–|-|—|to)\s*(?:to\s*)?\d+                 # a printed range, incl. the en-dash twin
  | \b\d+[\s-]*and[\s-]*(?:older|above|over|under|below)\b   # "60-and-older" band label
  | \bnegative\s+\d+(?:\.\d+)?\b     # the sr-only twin of a row label
+ | (?<![\w.,$&;−-])\b\d\b(?![.,]\d)(?=\s+(?!(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|inch(?:es)?|feet|foot|pounds?|ounces?|miles?|percent|degrees?|grams?|kilograms?|liters?|meters?|dollars?|cents?|kg|g|mg|cm|mm|km|lb|oz|ml|mL)\b)[a-z])
+                                  # a whole number under 10 in a sentence ("2 of every",
+                                  # "1 sample"): plain text by the author's ruling of
+                                  # 2026-10-25 (SKILL.md, rulings on the conflicts).
+                                  # A value WITH a unit ("2 hours") is still audited.
 """,re.I|re.X)
 
 MATHS=re.compile(r'(?<![\w.])\d+(?:[.,]\d+)?(?![\w])|(?:&minus;|&#8722;|−|&times;|×|&plusmn;|±)|(?<=\s)=(?=\s)')
