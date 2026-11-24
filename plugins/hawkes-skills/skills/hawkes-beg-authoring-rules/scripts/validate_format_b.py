@@ -5395,18 +5395,9 @@ def check_cross_field(data, errors, warnings):
                 continue
             i = ord(col) - 65
             vals = [r[i] for r in (v.get("set") or []) if len(r) > i]
-            full = [u for u in vals if re.search(r'[a-z]{5,}|\s', str(u))]
-            if full and len(full) != len(vals):
-                warnings.append(
-                    f"variables[{nm}][{col}] is fed into \\unit{{}} but MIXES "
-                    f"forms — {len(full)} full-form of {len(vals)} (e.g. "
-                    f"{full[0]!r}). Full-form units are plain text; pick the "
-                    f"column's majority form and convert the rest")
-            elif full and len(full) == len(vals):
-                warnings.append(
-                    f"variables[{nm}][{col}] is entirely FULL-FORM units "
-                    f"(e.g. {full[0]!r}) but goes through \\unit{{}} — full-form "
-                    f"units belong in plain text next to the built number")
+            # SUPERSEDED 2026-11-24 (Hala): every unit goes through \unit{}, full words
+            # included (ruling 2026-11-09, SKILL.md units row). A full-form or mixed
+            # unit column fed into \unit{} is the house form, so nothing is reported.
             break
 
     # -- every @Variable reference resolves to a real column ---------------

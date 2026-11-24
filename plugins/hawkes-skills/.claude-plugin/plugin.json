@@ -1,6 +1,6 @@
 {
   "name": "hawkes-skills",
-  "version": "1.71.86",
+  "version": "1.71.87",
   "description": "Hawkes question-bank skills: threaded-dataset builder (GAISE threads), QB authoring, the question-bank rebuild driver, BEG authoring rules, method blocks, tech answers, the Hawkes Tool availability note, objectives, interactive HTML widgets, widget accessibility, BEG4 learn-screen widget simplification, technology screenshot capture (Excel, R, Minitab, Rguroo, SPSS, Desmos, JMP, TI-84), QB dashboards, statistics question review, calculus question review, and question evaluation.",
   "author": {
     "name": "Sigma"
