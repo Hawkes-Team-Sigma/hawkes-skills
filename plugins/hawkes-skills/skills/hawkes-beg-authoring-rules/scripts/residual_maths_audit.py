@@ -118,7 +118,8 @@ EXEMPT=re.compile(r"""
  | \b\d:\d-Var\s+Stats\b | \b\d-Var\s+Stats\b | \bL\d\b   # TI menu item and list names
  | \b(?:Steps|Parts)\s+\d+(?:\s*,\s*\d+)*(?:\s*,?\s*and\s+\d+)?\b   # "Steps 1, 2 and 4" (labels)
  | \b(?:Step|Row|Column|Chapter|Lesson|Part|Table|Figure)\s+\d+\b
- | \bValue\s+\d+\b(?=\s+EXPR)   # a dialog's own NUMBERED FIELD LABEL, and only
+ | \bValue\s+\d+\b(?=\s+(?:is\s+)?EXPR)   # a dialog's own NUMBERED FIELD LABEL, and only
+                                  # ("Value 1 is <ref>": the house card form, Elite 97f0cf11)
                                   # when the field's contents follow it as a built
                                   # ref. JMP's two-boundary option really is
                                   # captioned "Value 1" / "Value 2", the same class
