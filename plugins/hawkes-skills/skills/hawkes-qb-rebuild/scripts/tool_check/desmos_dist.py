@@ -113,6 +113,8 @@ def make_jobs(files):
                     m_sd = (re.search(r'as the mean and [^\u27e6;]*?\u27e6([^\u27e7]+)\u27e7 in the stdev', t)
                             or re.search(r'as the mean and [^;]*? ([\d.]+/sqrt\([^;]*?\)) in the stdev', t)
                             or re.search(r'as the mean and ([\d.]+) as the stdev', t)
+                            # Ch 6 after d320d03e: 'enter ⟦48⟧ as the mean and ⟦15⟧ as the stdev'
+                            or re.search(r'as the mean and ⟦([^⟧]+)⟧ as the stdev', t)
                             # 'the stdev S T dev is' (the screen-reader twin is in the card text)
                             or re.search(r'and the stdev\b[^\u27e6;]*? is \u27e6([^\u27e7]+)\u27e7', t))
                     m_reg = re.search(r'click the (Left|Right|Inner|Outer) region and enter (?:the bounds? )?'
@@ -122,6 +124,8 @@ def make_jobs(files):
                     if m_inv and not m_reg:
                         m_reg = m_inv
                     m_res = (re.search(r'at full precision: \u27e6([-\d.]+)\u27e7', t)
+                             # a Result with its unit (1317.47530851 points, 6.4.RD2 2026-11-24)
+                             or re.search(r'at full precision: \u27e6([-\d.]+)\\unitapplication\\unit\{?[^{}\u27e7]*\}?\u27e7', t)
                              or re.search(r'region and enter [^:]*?\u27e7 ?: \u27e6([-\d.]+)\u27e7', t))
                     if not (m_mean and m_sd and m_reg and m_res):
                         skips.append((name, si + 1, vi + 1, 'card not understood: %s' % t[t.find('Choose Normal'):][:160]))

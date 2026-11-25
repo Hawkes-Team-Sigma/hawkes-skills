@@ -188,6 +188,7 @@ def program(tool, t):
     toks = TOK.findall(t)
     if not toks:
         return 'no values in card'
+    toks[-1] = UNITS.sub('', toks[-1])   # a Result with its unit (1317.475309 points, BEG4 6.4.RD2 2026-11-24)
     mcard = re.findall(NUM, toks[-1])
     if not mcard or not re.fullmatch(r'[-\d.=~]+', toks[-1]):
         return 'last value is not a number: %r' % toks[-1]
@@ -463,7 +464,8 @@ def judge(card, full, shown):
 def jmp_program(t):
     m = re.search('⟦(NormalQuantile\\(%s,%s,%s\\))⟧' % (NUM, NUM, NUM), t)
     toks = TOK.findall(t)
-    card = toks[-1] if toks and re.fullmatch(NUM, toks[-1]) else None
+    last = UNITS.sub('', toks[-1]) if toks else ''
+    card = last if re.fullmatch(NUM, last) else None
     if card is None:
         return 'last value is not a number'
     if m:
