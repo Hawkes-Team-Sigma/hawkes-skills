@@ -292,6 +292,11 @@ def _two_curves(q, row, spec, part, ch):
                           r"so (.+?)'s scores are higher and more alike", s)
             if m:
                 return m.group(1) == low and mean[low] == 'higher' and spread[low] == 'lower'
+            # 2026-11-24 (Hala): 'optional' dropped from stem and key: 'Mostly stronger students chose to take the SAT
+            # in <state>, so its scores are higher and more alike.'
+            m = re.search(r"Mostly stronger students chose to take the SAT in (.+?), so its scores are higher and more alike", s)
+            if m:
+                return m.group(1) == low and mean[low] == 'higher' and spread[low] == 'lower'
             return _rules([(r'(?:just )?sample size', F), (r'(?:simply )?more capable', F), (r'random chance', F)])(s)
         return out + _judge(ch, truth, 'lower participation: %s (%s%% vs %s%%)' % (low, min(pa, pb), max(pa, pb)))
     return None
