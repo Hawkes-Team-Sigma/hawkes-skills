@@ -13,12 +13,21 @@ Result and with every 100% key of that part.
 
 Regions as Desmos computes them: Left = cdf(b), Right = 1 - cdf(b) (written cdf(b, infinity)), Inner =
 cdf(a, b), Outer = 1 - cdf(a, b).
+
+Chapter 6 shapes (2026-11-24): card classes without the qbx- prefix; 'enter the mean is <m> and the stdev is <s>';
+'click the Right region and enter <b> : <Result>'; inverse cards ('click the Left region, and switch COMPUTE from
+Area to Bounds ; Type the area <p> ... at full precision: <x>' -> normaldist(m,s).inversecdf(p), tested on
+desmos.com 2026-11-24: 55.86600769062061 for 6.4.CQ2 v1); a typeset square-root stdev; multiple-choice keys
+(dist_cards.mc_info / mc_judge: the Desmos value must round to or select the keyed choice).
 """
+
 import html, json, os, re, sys
 from decimal import Decimal as D, ROUND_HALF_UP
 
 OUT = os.environ.get('TOOL_CHECK_OUT') or os.getcwd()
-CARD = re.compile(r'class="(?:qbx-pan-\w+ qbx-p-\w+-(\w+)|qbx-p-\w+-(\w+) qbx-pan-\w+)"')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dist_cards as DC   # noqa: E402  (multiple-choice keys, Ch 6)
+CARD = re.compile(r'class="(?:(?:qbx-)?pan-\w+ (?:qbx-)?p-\w+-(\w+)|(?:qbx-)?p-\w+-(\w+) (?:qbx-)?pan-\w+)"')
 VAR = re.compile(r'\\variable\[\w+\]\[([A-Z]+)\]')
 ATV = re.compile(r'@Variable\.\w+\[([A-Z]+)\]')
 
@@ -45,6 +54,8 @@ def plain(latex, row):
     t = VAR.sub(lambda m: cell(row, m.group(1)), latex)
     for _ in range(4):
         t = re.sub(r'\\text\{([^{}]*)\}', r'\1', t)
+    for _ in range(3):   # a typeset \sqrt{15(0.05)(1-0.05)} (Ch 6 6.5.CQ2) is typed as sqrt(...)
+        t = re.sub(r'\\sqrt\{([^{}]*)\}', r'sqrt(\1)', t)
     t = re.sub(r'\\left\s*\(', '(', t)
     t = re.sub(r'\\right\s*\)', ')', t)
     t = t.replace('{,}', '').replace('{', '').replace('}', '')
@@ -97,22 +108,39 @@ def make_jobs(files):
                     t = ATV.sub(lambda m: mathml_text(cell(row, m.group(1))), seg)
                     t = re.sub(r'@Expression\[(\d+)\]', lambda m: '\u27e6' + plain(E[int(m.group(1))], row) + '\u27e7', t)
                     t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
-                    m_mean = re.search(r'enter \u27e6([^\u27e7]+)\u27e7 as the mean', t)
+                    m_mean = (re.search(r'enter \u27e6([^\u27e7]+)\u27e7 as the mean', t)
+                              or re.search(r'enter the mean is \u27e6([^\u27e7]+)\u27e7', t))
                     m_sd = (re.search(r'as the mean and [^\u27e6;]*?\u27e6([^\u27e7]+)\u27e7 in the stdev', t)
                             or re.search(r'as the mean and [^;]*? ([\d.]+/sqrt\([^;]*?\)) in the stdev', t)
-                            or re.search(r'as the mean and ([\d.]+) as the stdev', t))
-                    m_reg = re.search(r'click the (Left|Right|Inner|Outer) region and enter the bounds? '
+                            or re.search(r'as the mean and ([\d.]+) as the stdev', t)
+                            # 'the stdev S T dev is' (the screen-reader twin is in the card text)
+                            or re.search(r'and the stdev\b[^\u27e6;]*? is \u27e6([^\u27e7]+)\u27e7', t))
+                    m_reg = re.search(r'click the (Left|Right|Inner|Outer) region and enter (?:the bounds? )?'
                                       r'\u27e6([^\u27e7]+)\u27e7(?: and \u27e6([^\u27e7]+)\u27e7)?', t)
-                    m_res = re.search(r'at full precision: \u27e6([-\d.]+)\u27e7', t)
+                    m_inv = re.search(r'click the (Left) region, and switch COMPUTE from Area to Bounds ; Type the area '
+                                      r'\u27e6([-\d.]+)\u27e7', t)
+                    if m_inv and not m_reg:
+                        m_reg = m_inv
+                    m_res = (re.search(r'at full precision: \u27e6([-\d.]+)\u27e7', t)
+                             or re.search(r'region and enter [^:]*?\u27e7 ?: \u27e6([-\d.]+)\u27e7', t))
                     if not (m_mean and m_sd and m_reg and m_res):
                         skips.append((name, si + 1, vi + 1, 'card not understood: %s' % t[t.find('Choose Normal'):][:160]))
                         continue
-                    jobs.append(dict(q=name, part=si + 1, v=vi + 1, mean=m_mean.group(1), sd=m_sd.group(1),
-                                     region=m_reg.group(1), b1=m_reg.group(2), b2=m_reg.group(3),
-                                     card=m_res.group(1), keys=keys_of(st, row), dp=dp))
+                    j = dict(q=name, part=si + 1, v=vi + 1, mean=m_mean.group(1), sd=m_sd.group(1),
+                             region=m_reg.group(1), b1=m_reg.group(2), b2=None if m_reg is m_inv else m_reg.group(3),
+                             card=DC.unbrace(m_res.group(1)), keys=keys_of(st, row), dp=dp)
+                    if m_reg is m_inv:
+                        j['inverse'] = True
+                    if DC.is_mc(st):   # Ch 6: the keyed choice, as dist_cards reads it
+                        last = [m.start() for m in DC.CARD_ANY.finditer(s)][-1]
+                        j['mc'] = DC.mc_info(st, E, row, DC.render(s[last:], E, row, unbraced=True))
+                        j['keys'] = [c['text'] for c in j['mc']['choices'] if c['keyed']]
+                    jobs.append(j)
     for j in jobs:
         dist = 'normaldist(%s,%s)' % (to_desmos(j['mean']), to_desmos(j['sd']))
-        if j['region'] == 'Left':
+        if j.get('inverse'):
+            j['latex'] = '%s.inversecdf(%s)' % (dist, j['b1'])
+        elif j['region'] == 'Left':
             j['latex'] = '%s.cdf(%s)' % (dist, j['b1'])
         elif j['region'] == 'Right':
             j['latex'] = '%s.cdf(%s,\\infty)' % (dist, j['b1'])
@@ -122,7 +150,8 @@ def make_jobs(files):
             j['latex'] = '1-%s.cdf(%s,%s)' % (dist, j['b1'], j['b2'])
         # Desmos LaTeX names its functions with \operatorname (tested on desmos.com 2026-11-18: the bare
         # 'normaldist(..).cdf(..)' gives NaN, the operatorname form gives 0.8185946141203637 for 7.2.CQ3 v1)
-        j['latex'] = j['latex'].replace('normaldist(', '\\operatorname{normaldist}(').replace('.cdf(', '.\\operatorname{cdf}(')
+        j['latex'] = j['latex'].replace('normaldist(', '\\operatorname{normaldist}(').replace('.cdf(', '.\\operatorname{cdf}(').replace(
+            '.inversecdf(', '.\\operatorname{inversecdf}(')
     json.dump(jobs, open(os.path.join(OUT, 'desmos_dist_jobs.json'), 'w', encoding='utf-8'), indent=0)
     uniq = sorted({j['latex'] for j in jobs})
     js = ('(async () => { const L = %s; const out = {}; Calc.setBlank();\n'
@@ -153,10 +182,15 @@ def compare():
         else:
             pl = len(j['card'].split('.')[1]) if '.' in j['card'] else 0
             card_ok = q_(repr(v), pl) == D(j['card'])
-            key_ok = any(q_(repr(v), j['dp']) == D(k) for k in j['keys'])
+            if j.get('mc'):
+                key_ok, how = DC.mc_judge(repr(v), j['mc'], not j.get('inverse'))
+                j['key_check'] = how
+            else:
+                key_ok = any(q_(repr(v), j['dp']) == D(k) for k in j['keys'])
             st = ('same' if card_ok else 'WRONG (card %s)' % j['card']) if key_ok else 'KEY WRONG'
         rows.append(dict(question=j['q'], part=j['part'], tool='ds', version=j['v'], command=j['latex'],
-                         tool_full=repr(v), card=j['card'], key=j['keys'], status=st))
+                         tool_full=repr(v), card=j['card'], key=j['keys'], status=st,
+                         **({'key_check': j['key_check']} if j.get('key_check') else {})))
     json.dump(rows, open(os.path.join(OUT, 'desmos_dist_report.json'), 'w', encoding='utf-8'), indent=1)
     from collections import Counter
     print(Counter(r['status'] for r in rows))

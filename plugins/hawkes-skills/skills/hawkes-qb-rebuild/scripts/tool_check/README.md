@@ -79,3 +79,24 @@ Learned on the first run: Desmos reads a z / t interval as `T.conf(level).lower 
 button adds); a hidden pane is throttled, so the run goes in the background and is polled; SPSS gives a new
 computed variable F8.2 (a card that reads Data View without the Decimals step shows 2 places), and Explore's
 printed bounds come with the full value from OMS OXML.
+
+## Chapter 6 shapes (BEG4 6.2-6.5, 2026-11-24)
+
+The 11 Ch 6 card sets are read by the program reader in every part (6.3.TB5 Parts 1-3), with these added:
+inverse normal cards (`=NORM.INV(..)` / `=NORM.S.INV(..)`, `qnorm(..)`, SPSS `IDF.NORMAL (?,?,?)` filled from
+"the column a, the mean is m and the standard deviation is s", Desmos "switch COMPUTE from Area to Bounds ;
+Type the area p" run as `normaldist(m,s).inversecdf(p)`); Excel "In a cell / In one cell / In another cell, type
+=..."; "subtract it / that area from 1"; braced negatives and braced cells (`{-14}`) read as the typed number
+(`render(..., unbraced=True)`, program reader only: ci_cards keeps the braces); `@Variable.<any name>[..]`;
+Desmos card classes without `qbx-`, "enter the mean is m and the stdev is s", "enter b : Result".
+**Multiple-choice keys** (`mc_info`, `mc_judge`): the tool's value must ROUND to the number in the keyed
+choice (a probability read as a percent when the choice is a percent and the card is an area), or SELECT it
+(the keyed choice is strictly the nearest choice: 6.2.RD1 table-value percents, 6.4.RD2 cutoffs to the
+nearest 10); a keyed statement choice must have the Solution's carried value (`z ~ 1.645` after the cards),
+and the tool's value must round to it. The row's `key_check` says which.
+**JMP** (`jmpjobs <files>`, `jmp`, then `compare`): JMP's own functions by automation (`JMP.Application`
+`RunJSLFile`, no dialog; separate `dist_jmp_jobs.json`, so `dist_jobs.json` is unchanged): Distribution
+Calculator cards as `Normal Distribution()`, Normal Quantile cards as the card's formula. The calculator
+window itself is not driven.
+Regression (2026-11-24): Ch 7 dist / Desmos jobs and the Ch 8 ci_cards jobs are byte-identical to the
+previous scripts.

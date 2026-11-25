@@ -87,15 +87,24 @@ def html_text(h):
     return html.unescape(re.sub(r'<[^>]+>', ' ', h))
 
 
-def render(seg, E, row):
-    """One version's card text: @Variable cells and @Expression values filled in, each expression a ⟦token⟧."""
-    seg = re.sub(r'@Variable\.V\[([A-Z]+)\]', lambda m: str(row[colidx(m.group(1))]) if row else '', seg)
+def render(seg, E, row, unbraced=False):
+    """One version's card text: @Variable cells and @Expression values filled in, each expression a ⟦token⟧.
+    unbraced: a braced number in a token ({-14}, {0.7000}) becomes the number typed (the program reader;
+    ci_cards reads the braces itself, so its default render is unchanged)."""
+    seg = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: str(row[colidx(m.group(1))]) if row else '', seg)
     t = html_text(seg)
     t = re.sub(r'@Expression\[(\d+)\]', lambda m: ' ⟦%s⟧ ' % html.unescape(fill(plain(E[int(m.group(1))]), row)) if row
                else ' ⟦%s⟧ ' % html.unescape(plain(E[int(m.group(1))])), t)
     t = t.replace('−', '-').replace('≈', '~')
-    t = TOK.sub(lambda m: '⟦%s⟧' % re.sub(r'\s+', '', m.group(1)), t)
+    t = TOK.sub(lambda m: '⟦%s⟧' % (unbrace if unbraced else str)(re.sub(r'\s+', '', m.group(1))), t)
     return re.sub(r'\s+', ' ', t)
+
+
+def unbrace(tok):
+    """{-14} -> -14 inside a token (BEG4 Ch 6 braced negatives and braced cells, 2026-11-24)."""
+    for _ in range(3):
+        tok = re.sub(r'\{(-?\d+(?:\.\d+)?)\}', r'\1', tok)
+    return tok
 
 
 def step_keys(st, row):
@@ -106,6 +115,71 @@ def step_keys(st, row):
             keys.append(str(row[colidx(m.group(1))]).replace('−', '-') if m else str(a.get('value') or '').strip())
     dp = (st.get('metadata') or {}).get('DecimalAccuracy')
     return keys, (int(dp) if dp not in (None, '') else None)
+
+
+# ---- Multiple-choice keys (BEG4 Ch 6, 2026-11-24): the keyed choice gives the number (About 38.59%,
+# $56, 0.0668 - about 6.7%) or is a statement ('The z-score still needs to be converted'). ----
+UNITS = re.compile(r'\\unit\{[^{}]*\}|\\unitapplication|\\invistimes|\\,')
+
+
+def is_mc(st):
+    return bool(st.get('answers')) and not any('value' in a for a in st['answers'])
+
+
+def choice_nums(text):
+    """Numbers a rendered choice shows, in order: [(number, is_percent)]; only tokens that are one number."""
+    out = []
+    for tk in TOK.findall(text):
+        pct = '\\percent' in tk
+        v = UNITS.sub('', tk.replace('\\percent', ''))
+        if re.fullmatch(NUM, v):
+            out.append((v, pct))
+    return out
+
+
+def mc_info(st, E, row, sol_after):
+    """The choices of an MC step for one version, and the value the Solution carries on from the cards
+    (the first 'z ~ 1.645' / 'z = 1.28' after the card set), for a keyed choice that is a statement."""
+    ch = []
+    for a in st['answers']:
+        t = render(a.get('text') or '', E, row, unbraced=True)
+        ch.append(dict(text=re.sub(r'\s+', ' ', t).strip(), nums=choice_nums(t),
+                       keyed=a.get('isCorrect') in (True, 'True') or str(a.get('credit')) == '100'))
+    m = re.search(r'⟦z(?:~|=|\\approx)(%s)⟧' % NUM, sol_after)
+    return dict(choices=ch, carried=m.group(1) if m else None)
+
+
+AREA_FN = re.compile(r'pnorm|NORM\.S?\.?DIST|CDF\.|ppois|pbinom|pt\(|pchisq', re.I)
+
+
+def mc_judge(val, mc, area):
+    """(ok, how). The tool's value must ROUND to the number in the keyed choice (a probability read as a
+    percent when the choice is a percent), or SELECT it: the keyed choice is the one nearest to the tool's
+    value, with no other choice as near. A statement key: the tool's value rounds to the value the Solution
+    carries on (z ~ 1.645)."""
+    val = D(val)
+    keyed = [c for c in mc['choices'] if c['keyed']]
+    if len(keyed) != 1:
+        return False, '%d keyed choices' % len(keyed)
+    kc = keyed[0]
+    if not kc['nums']:
+        c = mc['carried']
+        if c is None:
+            return False, 'keyed choice is a statement and the Solution carries no value from the cards'
+        ok = q(val, places(c)) == D(c)
+        return ok, 'keyed choice is a statement; the tool\'s value %s the Solution\'s z ~ %s' % (
+            'rounds to' if ok else 'does NOT round to', c)
+    for num, pct in kc['nums']:
+        v = val * 100 if (pct and area) else val
+        if q(v, places(num)) == D(num):
+            return True, 'rounds to the keyed choice %s%s' % (num, '%' if pct else '')
+    num, pct = kc['nums'][0]
+    v = val * 100 if (pct and area) else val
+    d = sorted((abs(v - D(c['nums'][0][0])), c['keyed'], c['nums'][0][0]) for c in mc['choices'] if c['nums'])
+    if d and d[0][1] and (len(d) == 1 or d[1][0] > d[0][0]):
+        return True, 'selects the keyed choice %s%s (nearest to the tool\'s %s; next nearest %s)' % (
+            num, '%' if pct else '', v.normalize(), d[1][2] if len(d) > 1 else '-')
+    return False, 'tool\'s %s does not round to or select the keyed choice %s (nearest: %s)' % (v, num, d[0][2] if d else '-')
 
 
 def program(tool, t):
@@ -134,6 +208,9 @@ def program(tool, t):
         for v, r in re.findall('⟦(%s)⟧ in row (\\d+)' % NUM, t):
             cells['B' + r] = v
         forms = [(c, re.sub('[\\s⟦⟧]', '', f)) for c, f in re.findall(r'Click (B\d+) ,? type (.*?) and press Enter', t)]
+        if not forms:   # Ch 6: 'In a cell, type ⟦=NORM.INV(..)⟧', 'In one cell ... In another cell, type ⟦..⟧'
+            forms = [('D%d' % (k + 1), f) for k, f in
+                     enumerate(re.findall(r'In (?:a|one|another) cell,? type ⟦(=[^⟧]+)⟧', t))]
         if not forms or not all(f.startswith('=') for _, f in forms):
             return 'no Excel formula found'
         need = set(re.findall(r'B\d+', ''.join(f for _, f in forms)))
@@ -151,12 +228,18 @@ def program(tool, t):
             c = (fn or '') + tk
             if re.search(r'\b(%s)\(' % FUNCS, c):
                 cmds.append(c)
+        if len(cmds) == 1 and 'subtract the second from the first' in low:
+            more = [tk for tk in toks if re.match(r'(%s)\(' % FUNCS, tk) and tk not in cmds]
+            cmds += more[:1]
         if not cmds:
             return 'no R command found'
         p.update(cmds=cmds, cmd=list(cmds))
         n = len(cmds)
     else:
-        rows = re.findall('row (?:1, )?type ⟦(%s)⟧' % NUM, t)
+        rows = re.findall('row (?:1, )?type (?:the area )?⟦(%s)⟧' % NUM, t)
+        m = re.search('type ⟦(%s)⟧ in row 1 and ⟦(%s)⟧ in row 2' % (NUM, NUM), t)
+        if m:
+            rows = [m.group(1), m.group(2)]
         m = re.search('in row 2 type ⟦(%s)⟧' % NUM, t)
         if m:
             rows = rows[:1] + [m.group(1)]
@@ -164,13 +247,17 @@ def program(tool, t):
         if m:
             rows = [m.group(1), m.group(2)]
         ex = re.findall('Enter (CDF\\.NORMAL )?⟦([^⟧]+)⟧', t)
+        m = re.search('IDF\\.NORMAL \\(\\?,\\?,\\?\\) in order: the column \\w+ , the mean is ⟦(%s)⟧ and the '
+                      'standard deviation is ⟦(%s)⟧' % (NUM, NUM), t)
+        if m and not ex:   # Ch 6 inverse cards: the template's three ? replaced by the column, mean, SD
+            ex = [('', 'IDF.NORMAL(z,%s,%s)' % (m.group(1), m.group(2)))]
         if len(ex) != 1 or not rows:
             return 'SPSS expression or Data View rows not found (%d expressions, rows %s)' % (len(ex), rows)
         e = (ex[0][0].strip() + ex[0][1]) if ex[0][0] else ex[0][1]
         if '\\' in e or '{' in e:
             return 'typeset LaTeX left in the command (not typeable): %s' % e
-        if not re.search(r'CDF\.\w+\(', e) or not re.search(r'\(z,', e):
-            return 'SPSS expression is not CDF.xxx(z, ...): %s' % e
+        if not re.search(r'[CI]DF\.\w+\(', e) or not re.search(r'\(z,', e):
+            return 'SPSS expression is not CDF.xxx(z, ...) or IDF.xxx(z, ...): %s' % e
         if re.search('subtract it from ⟦1⟧', t):
             e = '1-' + e
         elif re.search('multiply the whole expression by ⟦2⟧', t):
@@ -192,7 +279,7 @@ def program(tool, t):
         return 'typeset LaTeX left in the command (not typeable): %s' % bad[0]
     if n == 2 and 'subtract the second from the first' in low:
         p['op'] = 'SUB'
-    elif n == 1 and re.search('subtract (?:that cumulative area|the result) from ⟦1⟧', t):
+    elif n == 1 and re.search('subtract (?:that cumulative area|the result|that area|it) from ⟦1⟧', t, re.I):
         p['op'] = 'ONEMINUS'
     elif n == 1 and re.search('multiply that area by ⟦2⟧', low):
         p['op'] = 'TIMES2'
@@ -211,9 +298,15 @@ def make_prog_jobs(f, q, name, legacy_tools):
             if tool not in ('xl', 'r', 'sp') or (si == 0 and tool in legacy_tools):
                 continue
             skips = {}
+            last_card = [m.start() for m in CARD_ANY.finditer(s)][-1]
             for i, row in enumerate(rows):
-                p = program(tool, render(s[a:b], E, row))
-                keys, dp = step_keys(st, row)
+                p = program(tool, render(s[a:b], E, row, unbraced=True))
+                mc = mc_info(st, E, row, render(s[last_card:], E, row, unbraced=True)) if is_mc(st) else None
+                keys, dp = ([c['text'] for c in mc['choices'] if c['keyed']], None) if mc else step_keys(st, row)
+                if not isinstance(p, str) and mc:
+                    jobs.append(dict(p, q=name, part=si + 1, tool=tool, v=i + 1, kind='prog', key=keys, dp=None, mc=mc,
+                                     area=bool(AREA_FN.search(' '.join(p['cmd'])))))
+                    continue
                 if isinstance(p, str) or not keys or dp is None:
                     reason = p if isinstance(p, str) else 'step has no 100% key or no DecimalAccuracy'
                     skips.setdefault(re.sub(r':.*', '', reason), [[], reason])[0].append(i + 1)
@@ -230,6 +323,8 @@ def make_jobs(files):
         q = json.load(open(f, encoding='utf-8'))
         name = os.path.basename(f).replace('_writer.json', '')
         E, C = cards(q)
+        if is_mc(q['steps'][0]):   # Ch 6: the 5.3/6.2 reader needs a typed key; MC parts are read per version
+            C = {}
         jobs_prog = make_prog_jobs(f, q, name, set(C))
         if not C:
             jobs += jobs_prog
@@ -361,6 +456,89 @@ def judge(card, full, shown):
     return 'narrow'
 
 
+# ---- JMP (BEG4 Ch 6, 2026-11-24): JMP's own functions by automation (JMP.Application RunJSLFile, no dialog).
+# Distribution Calculator cards (Mean, Std. Dev., 'X > q' / 'X < q' / 'q1 < X <= q2', Value) run as
+# Normal Distribution(); Normal Quantile cards run the card's own formula. A separate job file, so the
+# Excel / R / SPSS job file (dist_jobs.json) is unchanged. ----
+def jmp_program(t):
+    m = re.search('⟦(NormalQuantile\\(%s,%s,%s\\))⟧' % (NUM, NUM, NUM), t)
+    toks = TOK.findall(t)
+    card = toks[-1] if toks and re.fullmatch(NUM, toks[-1]) else None
+    if card is None:
+        return 'last value is not a number'
+    if m:
+        f = m.group(1)
+        return dict(cmds=['Normal Quantile' + f[len('NormalQuantile'):]], cmd=[f], card=card, parts_card=[], op=None)
+    mm = re.search('Mean is ⟦(%s)⟧ and Std\\. Dev\\. is ⟦(%s)⟧' % (NUM, NUM), t)
+    if not mm or 'Normal' not in t:
+        return 'not a Normal Distribution Calculator or Normal Quantile card'
+    mu, sd = mm.groups()
+    nd = lambda v: 'Normal Distribution(%s, %s, %s)' % (v, mu, sd)
+    # the option as text (X > q) or as a typeset token (⟦X\ltq⟧, 6.3.RD1)
+    m1 = re.search(r'choose (?:X (>|<|≤|≥) q|⟦X\\(gt|lt|le|ge|geq|leq)q⟧) and enter Value is ⟦(%s)⟧' % NUM, t)
+    m2 = re.search('choose q1 < X ≤ q2 and enter Value 1 is ⟦(%s)⟧ and Value 2 is ⟦(%s)⟧' % (NUM, NUM), t)
+    if m1:
+        right = (m1.group(1) or '') in ('>', '≥') or (m1.group(2) or '').startswith('g')
+        e = ('1 - ' + nd(m1.group(3))) if right else nd(m1.group(3))
+    elif m2:
+        e = '%s - %s' % (nd(m2.group(2)), nd(m2.group(1)))
+    else:
+        return 'Probability Option not understood'
+    return dict(cmds=[e], cmd=[e], card=card, parts_card=[], op=None)
+
+
+def make_jmp(files):
+    jobs = []
+    for f in files:
+        q_ = json.load(open(f, encoding='utf-8'))
+        name = os.path.basename(f).replace('_writer.json', '')
+        rows = q_['variables'][0]['set'] if q_.get('variables') else [None]
+        E = {e['index']: e['value'] for e in q_['expressions']}
+        for si, st in enumerate(q_['steps']):
+            s = st.get('solution') or ''
+            idx = [(m.start(), m.group(1) or m.group(2)) for m in CARD_ANY.finditer(s)] + [(len(s), None)]
+            for (a, tool), (b, _) in zip(idx, idx[1:]):
+                if tool != 'jmp':
+                    continue
+                last_card = [m.start() for m in CARD_ANY.finditer(s)][-1]
+                skips = []
+                for i, row in enumerate(rows):
+                    p = jmp_program(render(s[a:b], E, row, unbraced=True))
+                    mc = mc_info(st, E, row, render(s[last_card:], E, row, unbraced=True)) if is_mc(st) else None
+                    keys, dp = ([c['text'] for c in mc['choices'] if c['keyed']], None) if mc else step_keys(st, row)
+                    if isinstance(p, str) or not (mc or (keys and dp is not None)):
+                        skips.append((i + 1, p if isinstance(p, str) else 'no key'))
+                        continue
+                    jobs.append(dict(p, q=name, part=si + 1, tool='jmp', v=i + 1, kind='prog', key=keys, dp=dp, mc=mc,
+                                     area='Distribution(' in p['cmds'][0]))
+                if skips:
+                    print('SKIP', name, 'part', si + 1, 'jmp', '%d of %d versions:' % (len(skips), len(rows)), skips[0][1])
+    json.dump(jobs, open(os.path.join(OUT, 'dist_jmp_jobs.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+    target = os.path.join(OUT, 'dist_jmp_out.txt').replace('\\', '/')
+    L = ['out = "";'] + ['out = out || "J%d " || Char(%s, 30, 16) || "\\!N";' % (k, j['cmds'][0]) for k, j in enumerate(jobs)]
+    L.append('Save Text File("%s", out);' % target)
+    open(os.path.join(OUT, 'dist_jmp.jsl'), 'w', encoding='utf-8').write('\n'.join(L))
+    print(len(jobs), 'JMP jobs')
+
+
+def run_jmp():
+    import time
+    import win32com.client as W
+    jobs = json.load(open(os.path.join(OUT, 'dist_jmp_jobs.json'), encoding='utf-8'))
+    target = os.path.join(OUT, 'dist_jmp_out.txt')
+    if os.path.exists(target):
+        os.remove(target)
+    W.Dispatch('JMP.Application').RunJSLFile(os.path.join(OUT, 'dist_jmp.jsl'))
+    for _ in range(300):
+        if os.path.exists(target):
+            break
+        time.sleep(1)
+    got = dict(re.findall(r'J(\d+) (\S+)', open(target, encoding='utf-8', errors='replace').read()))
+    res = [dict(j, fulls=[got[str(k)]], showns=[None]) for k, j in enumerate(jobs) if str(k) in got]
+    json.dump(res, open(os.path.join(OUT, 'dist_jmp.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+    print('jmp', len(res), 'of', len(jobs))
+
+
 def finish_prog(r):
     """The card's follow-on arithmetic, done on what the tool shows (as the student does) and on the full value."""
     f = [D(x) for x in r['fulls']]
@@ -383,10 +561,10 @@ def finish_prog(r):
 
 def compare():
     rows = []
-    for fn in ('dist_excel.json', 'dist_spss.json'):
+    for fn in ('dist_excel.json', 'dist_spss.json', 'dist_jmp.json'):
         p = os.path.join(OUT, fn)
         if os.path.exists(p):
-            rows += json.load(open(p))
+            rows += json.load(open(p, encoding='utf-8'))
     rp = os.path.join(OUT, 'dist_r.txt')
     if os.path.exists(rp):
         alljobs = json.load(open(os.path.join(OUT, 'dist_jobs.json')))
@@ -418,8 +596,13 @@ def compare():
                 if rank[p[3]] > rank[card_ok]:
                     card_ok = p[3]
             tool_val = r['shown'] if r['shown'] not in (None, '') else r['full']
-            key_ok = any(q(D(tool_val), r['dp']) == D(k) for k in r['key'])
-            extra = dict(part=r['part'], op=r['op'],
+            if r.get('mc'):
+                key_ok, how = mc_judge(tool_val, r['mc'], r.get('area'))
+                extra_key = dict(key_check=how)
+            else:
+                key_ok = any(q(D(tool_val), r['dp']) == D(k) for k in r['key'])
+                extra_key = {}
+            extra = dict(part=r['part'], op=r['op'], **extra_key,
                          parts=[dict(card=pc, tool_full=pf, tool_shows=ps, status=s) for pc, pf, ps, s in parts])
         else:
             card_ok = judge(r['card'], r['full'], r['shown'])
@@ -429,7 +612,7 @@ def compare():
         out.append(dict(question='BEG 4e ' + re.sub(r'^BEG_4e_(\d)_(\d)_', r'\1.\2.', r['q']).replace('_compare', ''),
                         tool=r['tool'], version=r['v'], command=' ; '.join(r['cmd']), tool_shows=r['shown'],
                         tool_full=r['full'], card=r['card'], key=r['key'], status=st, **extra))
-    json.dump(out, open(os.path.join(OUT, 'dist_report.json'), 'w'), indent=1, ensure_ascii=False)
+    json.dump(out, open(os.path.join(OUT, 'dist_report.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     from collections import Counter
     print(Counter((o['tool'], o['status']) for o in out))
     for o in out:
@@ -448,5 +631,12 @@ if __name__ == '__main__':
         run_excel()
     elif mode == 'spss':
         run_spss()
+    elif mode == 'jmpjobs':
+        files = []
+        for a in sys.argv[2:]:
+            files += sorted(os.path.join(a, f) for f in os.listdir(a) if f.endswith('_writer.json')) if os.path.isdir(a) else [a]
+        make_jmp(files)
+    elif mode == 'jmp':
+        run_jmp()
     elif mode == 'compare':
         compare()
