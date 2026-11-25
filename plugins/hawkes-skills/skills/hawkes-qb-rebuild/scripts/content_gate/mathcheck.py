@@ -81,9 +81,15 @@ def numbers_in_prose(q):
                 t = re.sub(r'(</svg>|</graph>|</span>|<img\b[^>]*>)\s*<div\b(?=[^>]*\bid="[^"]+")(?=[^>]*\bclass="[^"]*sr-only[^"]*")[^>]*>.*?</div>',
                            r'\1', str(v), flags=re.S)
                 # a <style> block is CSS (nth-child(10)), never shown as text
+                t = re.sub(r'(\d)<sup>(st|nd|rd|th)</sup>', r'\1\2', t)   # 5<sup>th</sup> is an ordinal too
                 t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
                            r'<[^>]+>|&[a-z#0-9]+;', ' ', t, flags=re.S)
-                t = re.sub(r'\b\d+(st|nd|rd|th)\b', ' ', t)          # ordinals stay plain (house rule)
+                t = re.sub(r'\b\d+(\.\d+)?(st|nd|rd|th)\b', ' ', t)   # ordinals stay plain (house rule), 2.5th too
+                # a whole number under 10 before a word stays plain, unless the word is a unit (house rule,
+                # residual_maths_audit 1.71.88)
+                t = re.sub(r'(?<![\w.,$&;−-])\b\d\b(?![.,]\d)(?=\s+(?!(?:seconds?|minutes?|hours?|days?|weeks?|months?|'
+                           r'years?|inch(?:es)?|feet|foot|pounds?|ounces?|miles?|percent|degrees?|grams?|kilograms?|liters?|'
+                           r'meters?|dollars?|cents?|kg|g|mg|cm|mm|km|lb|oz|ml|mL)\b)[a-z])', ' ', t)
                 # years stay plain text (Hala 2026-11-24): a 4-digit year after a year word or a comma, so a count
                 # such as '1500 patients' is still caught
                 t = re.sub(r'(\b(?:in|since|from|to|of|by|for|during|and|through|until|before|after|between|year|years|'
