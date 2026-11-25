@@ -64,6 +64,9 @@ def numbers_in_prose(q):
             seen.add(c)
             vals = [r[col(c)] for r in S if col(c) < len(r)]
             nums = [i + 1 for i, v in enumerate(vals) if NUM.match(str(v))]
+            # years stay plain text (Hala 2026-11-24; validator 1.71.83): a column of years only is not math
+            if nums and all(re.fullmatch(r'(1[89]|20)\d\d', str(vals[i - 1]).strip()) for i in nums):
+                nums = []
             if nums:
                 out.append((where, 'column %s is a number (e.g. %r) placed as plain text; build it as an expression'
                             % (c, vals[nums[0] - 1]), nums))
@@ -81,6 +84,13 @@ def numbers_in_prose(q):
                 t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
                            r'<[^>]+>|&[a-z#0-9]+;', ' ', t, flags=re.S)
                 t = re.sub(r'\b\d+(st|nd|rd|th)\b', ' ', t)          # ordinals stay plain (house rule)
+                # years stay plain text (Hala 2026-11-24): a 4-digit year after a year word or a comma, so a count
+                # such as '1500 patients' is still caught
+                t = re.sub(r'(\b(?:in|since|from|to|of|by|for|during|and|through|until|before|after|between|year|years|'
+                           r'January|February|March|April|May|June|July|August|September|October|November|December|'
+                           r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|spring|summer|fall|autumn|winter|the)\.?\s+|,\s*|\(\s*|'
+                           r'[a-z]-)'
+                           r'(1[89]|20)\d\d(?![\w]|[.,]\d)', r'\1 ', t, flags=re.I)
                 t = re.sub(r'\b(Part|Step|Table|Example|Chapter|Section)\s+\d+', ' ', t)   # labels, not math
                 return re.search(r'(?<![\w.])\d+(\.\d+)?(?![\w])', t)
             txt = [i + 1 for i, v in enumerate(vals) if not NUM.match(str(v)) and bare(v)]
