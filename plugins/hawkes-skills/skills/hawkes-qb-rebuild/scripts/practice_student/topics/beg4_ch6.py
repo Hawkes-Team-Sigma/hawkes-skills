@@ -24,6 +24,7 @@ Multiple choice (check_choice judges every choice true or false in every version
   ch6_two_curves    {"graph", "a", "b", "mc", ...}        6.1.CQ7 (mc "fund"), 6.1.RD1 (mc "sat", "pa", "pb")
                     centre and spread read from the two curves drawn in the SVG (peak position, half-height
                     width), matched to the legend names
+  ch6_three_centers {"graph", "a", "b", "c"}             6.1.CQ5   three curves, same spread: where fund a is centred
   ch6_continuous    {"x", "p", "table"}                   6.1.CQ8   P(X = x) = 0 for a continuous variable
   ch6_area_compare  {"a1","s1","b1","t1","a2","s2","b2","t2"}  6.2.CQ1   two intervals of z (value, sign cell)
   ch6_z_rounding    {"mu","sd","x","p","pr","z","zr"}     6.2.CQ10  z rounded to 1 place before the table
@@ -59,7 +60,7 @@ from .beg4_ch7 import r, r2, r4, phi, table_left, _q, _choices, _rules, _clean
 TOPIC_NAMES = ('ch6_probs', 'ch6_param_claim', 'ch6_two_curves', 'ch6_continuous', 'ch6_area_compare',
                'ch6_z_rounding', 'ch6_tail_pct', 'ch6_z_meaning', 'ch6_left_interp', 'ch6_cutoff_method',
                'ch6_cutoff', 'ch6_sd_cutoff', 'ch6_percentile_sym', 'ch6_central_change', 'ch6_z_not_converted',
-               'ch6_central_one_tail', 'ch6_binom_normal')
+               'ch6_central_one_tail', 'ch6_binom_normal', 'ch6_three_centers')
 FAMILY = {'p_gt': 'probability of more than a value', 'p_lt': 'probability of less than a value',
           'p_between': 'probability between two values'}
 F = False
@@ -237,10 +238,13 @@ def _two_curves(q, row, spec, part, ch):
     if mc == 'fund':
         def truth(s):
             vol = None
-            m = re.search(r'the two funds are equally volatile', s)
+            m = re.search(r'the two funds (?:are equally volatile|have the same variability)', s)
             if m:
                 vol = ('eq', None)
-            m2 = re.search(r'^\s*(?:but|and) (?:it|(.+?)) is (more|less) volatile than (.+?)\.?$', s.split(',', 1)[-1])
+            m2 = re.search(r'^\s*(?:but|and) (?:it|(.+?)) (?:is (more|less) volatile|has (more|less) variability in its returns) than (.+?)\.?$', s.split(',', 1)[-1])
+            vol_who = vol_rel = None   # 2026-11-24: 'volatile' replaced by 'variability' in the questions; read either form
+            if m2:
+                vol_who, vol_rel = m2.group(1), m2.group(2) or m2.group(3)
             m1 = re.match(r'^(.+?) earns a (higher|lower) average annual return than (.+?),', s)
             m0 = re.match(r'^(.+?) and (.+?) earn the same average annual return', s)
             if m1:
@@ -255,10 +259,10 @@ def _two_curves(q, row, spec, part, ch):
             if vol and vol[0] == 'eq':
                 ok_vol = spread[subj] == 'same'
             elif m2:
-                who = m2.group(1) or subj
+                who = vol_who or subj
                 if who not in spread:
                     return None
-                ok_vol = spread[who] == ('higher' if m2.group(2) == 'more' else 'lower')
+                ok_vol = spread[who] == ('higher' if vol_rel == 'more' else 'lower')
             else:
                 return None
             return ok_mean and ok_vol
@@ -332,6 +336,32 @@ def check_choice(q, row, unit, spec, lab):
 
     if t == 'ch6_two_curves':
         return _two_curves(q, row, spec, part, ch)
+
+    if t == 'ch6_three_centers':
+        # 6.1.CQ5 (added 2026-11-24): three curves with the same spread; where fund A's centre sits
+        cv = _curves(str(cell(q, row, spec, 'graph') or ''))
+        names = [txt(q, row, spec, k) for k in ('a', 'b', 'c')]
+        if any(n not in cv for n in names):
+            return [('ERROR', 'cannot-read-graph', 'the calculator could not find all three curves in the legend.', ', '.join(names))]
+        (xa, wa, _), others = cv[names[0]], [cv[n] for n in names[1:]]
+        # the half-height width is read off sampled points (4.4 px apart in these SVGs), so one sample step of
+        # difference is the drawing grid, not a different spread
+        if any(abs(w - wa) > 5 for _, w, _ in others):
+            out.append(('ERROR', 'graph-spread', 'the stem says the three curves have the same spread, but their widths differ.',
+                        ', '.join('%s %.0f' % (n, cv[n][1]) for n in names)))
+        pos = ('higher' if all(xa - x > 3 for x, _, _ in others) else
+               'lower' if all(x - xa > 3 for x, _, _ in others) else 'between')
+
+        def truth(s):
+            m = re.match(r'^(.+?) earns a (higher|lower) average annual return than the other two funds', s)
+            if m:
+                return m.group(1) == names[0] and m.group(2) == pos
+            if re.search(r'varies more from year to year than the other two', s):
+                return False
+            if re.search(r'tracked over a larger number of years', s):
+                return False
+            return None
+        return out + _judge(ch, truth, '%s centred %s than the other two' % (names[0], pos))
 
     if t == 'ch6_continuous':
         x, p = v('x'), v('p')
