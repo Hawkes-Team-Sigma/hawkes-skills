@@ -97,7 +97,19 @@ def numbers_in_prose(q):
                            r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|spring|summer|fall|autumn|winter|the)\.?\s+|,\s*|\(\s*|'
                            r'[a-z]-)'
                            r'(1[89]|20)\d\d(?![\w]|[.,]\d)', r'\1 ', t, flags=re.I)
+                # a calendar date stays plain like its year: a day or day range right after a month name ('May 27',
+                # 'May 10-16'), BEG4 3.1.RD1 / 3.2.RD1
+                t = re.sub(r'\b(January|February|March|April|May|June|July|August|September|October|November|December|'
+                           # entities are already spaces here (May&nbsp;10&ndash;16), and a spoken copy may follow
+                           # ('10 to 16'), so the day list takes spaces, dashes and 'to' between days
+                           r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s+\d{1,2}(?:\s*(?:[–—-]|to)?\s*\d{1,2}\b)*\b',
+                           r'\1 ', t)
                 t = re.sub(r'\b(Part|Step|Table|Example|Chapter|Section)\s+\d+', ' ', t)   # labels, not math
+                # a number that is part of a name ('Order 52', 'Station 14', 'Seedling 27'): a capitalised noun
+                # followed by its ID number, not a quantity (BEG4 3.3.TB40)
+                t = re.sub(r'\b(Order|Station|Seedling|Casting|Batch|Lot|Unit|Room|Store|Route|Gate|Plot|Bin|'
+                           r'Sample|Specimen|Patient|Item|Case|Ward|Line|Machine|Truck|Bus|Flight|Shift|Team|Group|'
+                           r'Building|Site|Box|Bed|Lane|Field|Tank|Well|Pump)\s+#?\d+\b', ' ', t)
                 return re.search(r'(?<![\w.])\d+(\.\d+)?(?![\w])', t)
             txt = [i + 1 for i, v in enumerate(vals) if not NUM.match(str(v)) and bare(v)]
             if txt:
