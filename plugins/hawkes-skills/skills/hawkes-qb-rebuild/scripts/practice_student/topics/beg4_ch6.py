@@ -287,10 +287,12 @@ def _two_curves(q, row, spec, part, ch):
         low = na if pa < pb else nb
 
         def truth(s):
-            m = re.search(r"Where the SAT is optional, mostly stronger students take it, so (.+?)'s scores are higher and more alike", s)
+            # key reworded 2026-11-24 (review 1 item 19): 'Mostly stronger students take an optional SAT, so ...'
+            m = re.search(r"(?:Where the SAT is optional, mostly stronger students take it|Mostly stronger students take an optional SAT), "
+                          r"so (.+?)'s scores are higher and more alike", s)
             if m:
                 return m.group(1) == low and mean[low] == 'higher' and spread[low] == 'lower'
-            return _rules([(r'just sample size', F), (r'simply more capable', F), (r'random chance', F)])(s)
+            return _rules([(r'(?:just )?sample size', F), (r'(?:simply )?more capable', F), (r'random chance', F)])(s)
         return out + _judge(ch, truth, 'lower participation: %s (%s%% vs %s%%)' % (low, min(pa, pb), max(pa, pb)))
     return None
 
@@ -329,7 +331,7 @@ def check_choice(q, row, unit, spec, lab):
             m = re.match(r'^Correct, because (increasing|decreasing) the (mean|standard deviation) (?:makes the curve|pulls the center of the curve to the) (.+?)\.?$', s)
             if m:
                 return right and m.group(1).startswith(verb[:4]) and m.group(2) == param
-            if re.match(r"^Incorrect, because it's impossible to change a normal curve", s):
+            if re.match(r"^Incorrect, because it(?:'s| is) impossible to change a normal curve", s):   # 'it is' since 2026-11-24
                 return False
             return None
         return out + _judge(ch, truth, '%s the %s -> %s; claim: %s' % (verb, param, effect, look))
@@ -435,7 +437,7 @@ def check_choice(q, row, unit, spec, lab):
                 if m:
                     return zr != z2 and D(m.group(1)) == z2
                 return _rules([(r'calculation is correct', zr == z2), (r'nearest whole number', F),
-                               (r'subtracted from one', F)])(s)
+                               (r'subtracted from (?:one|1)\b', F)])(s)
             return out + _judge(ch, truth, 'z %s rounded to %s' % (z2, zr))
 
         def truth(s):
@@ -449,20 +451,29 @@ def check_choice(q, row, unit, spec, lab):
         z = (x - mu) / sd
         tab = (1 - table_left(z)) if right else table_left(z)
         tech = (1 - phi(z)) if right else phi(z)
-        key = r(tab * 100, 2)
-        mistakes = {r((1 - tab) * 100, 2): 'the other side', r(abs(tab - Decimal('0.5')) * 100, 2): 'between the mean and x',
-                    r(2 * tab * 100, 2): 'both tails'}
+        # B5 (Hala 'Yes, fix them' 2026-11-24, review 1 item 20): the key shows the technology value rounded half up;
+        # the table route must still land nearest the key. Each distractor is a real mistake made by either route.
+        key = r(tech * 100, 2)
+        mistakes = {}
+        for p in (tab, tech):
+            mistakes[r((1 - p) * 100, 2)] = 'the other side'
+            mistakes[r(abs(p - Decimal('0.5')) * 100, 2)] = 'between the mean and x'
+            mistakes[r(2 * p * 100, 2)] = 'both tails'
+        # the same mistakes made on the shown (rounded) percentage, as a student working from it would
+        mistakes[r(100 - key, 2)] = 'the other side'
+        mistakes[r(abs(key - 50), 2)] = 'between the mean and x'
+        mistakes[r(2 * key, 2)] = 'both tails'
         vals = []
         for s, keyed in ch:
             m = re.search(r'About ([\d.]+)\s*%', s)
             vals.append(D(m.group(1)) if m else None)
-        out += _nearest(ch, vals, [key, r(tech * 100, 2)], 'technology percent %s' % r(tech * 100, 2))
+        out += _nearest(ch, vals, [r(tab * 100, 2), key], 'table percent %s, technology percent %s' % (r(tab * 100, 2), key))
         out += _distractors(ch, vals, key, mistakes)
 
         def truth(s):
             m = re.search(r'About ([\d.]+)\s*%', s)
             return D(m.group(1)) == key if m else None
-        return out + _judge(ch, truth, 'P = %s (table)' % r4(tab))
+        return out + _judge(ch, truth, 'P = %s (technology; table %s)' % (r4(tech), r4(tab)))
 
     if t == 'ch6_z_meaning':
         stem = stem_text(q, row, unit).replace('−', '-')
