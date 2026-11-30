@@ -45,7 +45,7 @@ Multiple choice (check_choice judges every choice true or false in every version
                     pick the same choice), distractors without / with the wrong continuity correction or with
                     the variance in place of sigma; Part 2 the comparison with the exact binomial
 Added 2026-11-30 (the other 21 questions of the gate folder; 6.2.CQ9 uses beg4_poisson_normal's normalcdf_error)
-  ch6_three_curves  {"graph","a","b","c","mc"}             6.1.CQ3 (mc "spread"), 6.1.CQ4 (mc "center")
+  ch6_three_curves  {"graph","a","b","c","mc"}             6.1.CQ2, CQ3 (mc "spread"), 6.1.CQ4 (mc "center")
   ch6_two_drugs     {"graph","a","b"}                      6.1.CQ6
   ch6_shaded_area   {"graph","x"}                          6.1.RD2   area and side measured on the drawing
   ch6_z_reading     {"who","what","size","unit"}           6.2.CQ3 to CQ6   z read from the stem
@@ -845,7 +845,14 @@ def _three(q, row, spec, ch):
             m = re.match(r'^(.+?) earns a (higher|lower) average annual return than the other two funds', s)
             if m:
                 return m.group(1) == names[0] and m.group(2) == pos
-            return F if re.search(r'has been tracked over a larger number of years', s) else None
+            # 6.1.CQ2: the same question with drugs
+            m = re.match(r"^Patients' responses to (.+?) (vary more widely|are more consistent) than their responses to the other two drugs", s)
+            if m:
+                return m.group(1) == names[0] and wid == ('higher' if 'widely' in m.group(2) else 'lower')
+            m = re.match(r'^(.+?) lowers blood pressure by a (greater|smaller) average amount than the other two drugs', s)
+            if m:
+                return m.group(1) == names[0] and pos == ('higher' if m.group(2) == 'greater' else 'lower')
+            return F if re.search(r'has been tracked over a larger number of years|was given to a larger number of patients', s) else None
         return out + _judge(ch, truth, '%s spread %s, centre %s' % (names[0], wid, pos))
     if wid != 'same':
         out.append(('ERROR', 'graph-spread', 'the stem says the three curves have the same spread, but their widths differ.', wid))
