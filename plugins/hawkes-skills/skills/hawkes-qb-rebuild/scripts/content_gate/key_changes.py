@@ -12,14 +12,30 @@ from collections import defaultdict
 
 def col(c): return sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(c))) - 1
 
+def filled(q, row, t):
+    """A choice as the student reads it in one version: expressions and variables filled in, nothing cut off; only
+    spacing and unit markup removed (2026-11-30: a key held in an expression, or changed after 60 characters,
+    was never compared)."""
+    ex = {e.get('index'): str(e.get('value', '')) for e in q.get('expressions') or []}
+    for _ in range(4):
+        t = re.sub(r'@Expression\[(\d+)\]', lambda m: ex.get(int(m.group(1)), '?'), t)
+        t = re.sub(r'(?:@Variable\.|\\variable\[)\w+\]?\[([A-Z]+)\]',
+                   lambda m: str(row[col(m.group(1))]) if col(m.group(1)) < len(row) else '?', t)
+    t = re.sub(r'\\mmlToken\{\w+\}(?:\[[^\]]*\])?\{([^}]*)\}', r'\1', t)
+    t = re.sub(r'<[^>]+>|&nbsp;|\\(?:unitapplication|invistimes|unit)(?![A-Za-z])|[{}\u2061\u2062]|\s+', '', t)
+    return t.replace('\\percent', '%')
+
+
 def graded(q, st, row):
     """{credit: sorted list of the values a student must type} for one version of one step."""
     out = defaultdict(list)
     if st.get('answerType') != 'freeResponse':
         for a in st.get('answers') or []:
             t = a.get('text') or a.get('value') or ''
+            out[int(a.get('credit') or 0)].append(filled(q, row, t))
+            # the form compared before 2026-11-30, kept beside it: a change either form sees is a change
             t = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: row[col(m.group(1))] if col(m.group(1)) < len(row) else '?', t)
-            out[int(a.get('credit') or 0)].append(re.sub(r'<[^>]+>|&nbsp;|\s+', '', t)[:60])
+            out[('raw', int(a.get('credit') or 0))].append(re.sub(r'<[^>]+>|&nbsp;|\s+', '', t)[:60])
         return {k: sorted(v) for k, v in out.items()}
     for a in st.get('answers') or []:
         vals = []
@@ -76,6 +92,8 @@ def compare(Q, O):
             lines.append('- versions: %d -> %d%s%s' % (len(rows_o), len(rows_q),
                          ('; dropped (original numbers) v%s' % ', v'.join(str(i + 1) for i in gone)) if gone else '',
                          ('; new (current numbers) v%s' % ', v'.join(str(j + 1) for j in new)) if new else ''))
+        if new:
+            graded_parts |= set(range(len(Q['steps'])))   # a version nobody has read: every part (2026-11-30)
         if rewritten:
             lines.append('- %d version(s) have most of their columns rewritten (paired by position)' % len(rewritten))
         renum = any(i != j for i, j in pairs)
@@ -122,7 +140,7 @@ def compare(Q, O):
             changed = []
             for i, j in pairs:
                 g1, g2 = graded(O, so, rows_o[i]), graded(Q, sq, rows_q[j])
-                if g1.get(100) != g2.get(100):
+                if g1.get(100) != g2.get(100) or g1.get(('raw', 100)) != g2.get(('raw', 100)):
                     changed.append((i + 1, g1.get(100), g2.get(100)))
             if changed:
                 graded_parts.add(si)
