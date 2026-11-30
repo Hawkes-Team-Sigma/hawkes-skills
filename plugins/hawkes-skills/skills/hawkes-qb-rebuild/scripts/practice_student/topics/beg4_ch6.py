@@ -56,6 +56,7 @@ Added 2026-11-30 (the other 21 questions of the gate folder; 6.2.CQ9 uses beg4_p
   ch6_normal_ok     {"n","pct","p","np","nq","npsign","nqsign"}    6.5.CQ1a, CQ1b
   ch6_continuity    {"n","p","k"}                          6.5.CQ3
   ch6_poultry       {}                                     6.5.RD2   n, p and ranges read from the table
+  ch6_dairy         {}                                     6.5.RD3   the same; the condition fails in at least one region
 Replaces beg4_poisson_normal's z_rounding and binom_normal for these files: since 2026-11-18 the 6.2.CQ10 cells
 moved (a context column was added, the z cells hold the size of z) and 6.5.CQ2's key became the technology
 value (Hala, 7723694e: key from the unrounded sigma).
@@ -1313,18 +1314,54 @@ def _poultry(q, row, spec, unit, part, ch):
     return out + _judge(ch, _rules(rules), what)
 
 
+def _dairy(q, row, spec, unit, part, ch):
+    """6.5.RD3: each region's n and p read from the table; the condition fails in at least one region, the same one wherever it fails."""
+    stem = _whole(q, row)
+    rows = re.findall(r'(SE\d+ \([^)]+\)) \| (\d+) \| ([\d.]+)\s*% \| ([\d.]+)\s*%\s*[–-]\s*([\d.]+)\s*%', stem)
+    if len(rows) != 3:
+        return [('ERROR', 'cannot-read-table', 'the calculator could not read the three rows of the table in the stem.', stem[-200:])]
+    out, G = [], []
+    for name, n, p, lo, hi in rows:
+        n, ph = int(n), D(p) / 100
+        e = Decimal(int(r(n * ph, 0))) / n
+        # published value kept: Roelofs 2024, Table 2 prints 3.9% for 2 of 52 (findings_6_5.md, 2026-10-28)
+        if r(e * 100, 1) != D(p) and (name.split()[0], n, p) != ('SE32', 52, '3.9'):
+            out.append(('ERROR', 'proportion', 'no whole number of herds gives the proportion shown.', '%s: %s%% of %d' % (name, p, n)))
+        m95 = Decimal('1.959964') * (e * (1 - e) / n).sqrt()
+        raw = ((e - m95) * 100, (e + m95) * 100)
+        if (max(r(raw[0], 1), Decimal(0)), min(r(raw[1], 1), Decimal(100))) != (D(lo), D(hi)):
+            out.append(('ERROR', 'range', 'the reported range is not p +/- 1.96 sqrt(p(1 - p)/n), kept between 0% and 100%.', '%s: %s-%s vs %.2f-%.2f' % (name, lo, hi, *raw)))
+        ex = _exact_interval(int(r(n * ph, 0)), n)
+        G.append((n * ph, n * (1 - ph), float(raw[1] - raw[0]), ex[1] - ex[0]))
+    np_bad, nq_bad = any(g[0] < 10 for g in G), any(g[1] < 10 for g in G)
+    what = '; '.join('np %s, n(1 - p) %s' % g[:2] for g in G)
+    if part == 0:
+        indep = 'sampled independently' in stem and 'either positive or negative' in stem
+        rules = [(r'^The n\s*p\s*≥\s*10 condition, because the expected number of test-positive herds is too small', np_bad),
+                 (r'^The n\s*\(\s*1\s*[-−]\s*p\s*\)\s*≥\s*10 condition, because the expected number of test-negative herds is below 10', nq_bad),
+                 (r'^The independence condition', F if indep else None),
+                 (r'^The fixed-number-of-trials condition', F)]
+        return out + _judge(ch, _rules(rules), what)
+    bad = [g for g in G if g[0] < 10 or g[1] < 10]
+    rules = [(r'^The reported range is unreliable, so the exact binomial distribution should be used', bool(bad)),
+             (r'^The range is only slightly too wide', bool(bad) and all(w > e for _, _, w, e in bad)),
+             (r'^There is no real consequence', not bad),
+             (r'^Only the point estimate is affected', F)]
+    return out + _judge(ch, _rules(rules), what)
+
+
 def _added(q, row, spec, unit, part):
     t = spec['topic']
     ch = [(re.sub(r'(?<=\d) (?=[.,])', '', _clean(BLANKS.sub(' ', s))), k) for s, k in _choices(q, row, unit, True)]
     if t in ('ch6_three_curves', 'ch6_two_drugs'):
         return (_three if t == 'ch6_three_curves' else _two_drugs)(q, row, spec, ch)
-    if t in ('ch6_z_order', 'ch6_left_for_right', 'ch6_prob_interp', 'ch6_poultry'):
+    if t in ('ch6_z_order', 'ch6_left_for_right', 'ch6_prob_interp', 'ch6_poultry', 'ch6_dairy'):
         return {'ch6_z_order': _z_order, 'ch6_left_for_right': _left_for_right, 'ch6_prob_interp': _prob_interp,
-                'ch6_poultry': _poultry}[t](q, row, spec, unit, part, ch)
+                'ch6_poultry': _poultry, 'ch6_dairy': _dairy}[t](q, row, spec, unit, part, ch)
     return {'ch6_shaded_area': _shaded_area, 'ch6_z_reading': _z_reading, 'ch6_tail_error': _tail_error,
             'ch6_normal_ok': _normal_ok, 'ch6_continuity': _continuity}[t](q, row, spec, unit, ch)
 
 
 ADDED = ('ch6_three_curves', 'ch6_two_drugs', 'ch6_shaded_area', 'ch6_z_reading', 'ch6_z_order', 'ch6_left_for_right',
-         'ch6_prob_interp', 'ch6_tail_error', 'ch6_normal_ok', 'ch6_continuity', 'ch6_poultry')
+         'ch6_prob_interp', 'ch6_tail_error', 'ch6_normal_ok', 'ch6_continuity', 'ch6_poultry', 'ch6_dairy')
 TOPIC_NAMES = TOPIC_NAMES + ADDED
