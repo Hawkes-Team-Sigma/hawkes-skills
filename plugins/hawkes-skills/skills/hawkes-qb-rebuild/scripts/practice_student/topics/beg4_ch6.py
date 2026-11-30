@@ -329,6 +329,7 @@ def check_choice(q, row, unit, spec, lab):
 
     if t == 'ch6_param_claim':
         look, verb, param = (txt(q, row, spec, k).lower() for k in ('look', 'verb', 'param'))
+        look = re.sub(r'^appear ', '', look)          # a cell may read 'appear taller and narrower'
         up = verb.startswith('incr')
         if param == 'mean':
             effect = 'shift to the right' if up else 'shift to the left'
@@ -347,6 +348,14 @@ def check_choice(q, row, unit, spec, lab):
                 fact = (m.group(2) == 'mean') == (m.group(3) == 'affect the spread')
                 relevant = (m.group(3) == 'move the center') == shift_look
                 return (not right) and same_claim and fact and relevant
+            m = re.match(r'^(Correct|Incorrect), because (increasing|decreasing) the (mean|standard deviation) '
+                         r'(?:shifts the curve to the (right|left)|makes the curve (taller and narrower|flatter and wider))\.?$', s)
+            if m and (m.group(1) == 'Incorrect' or m.group(4) or right):
+                said = 'shift to the ' + m.group(4) if m.group(4) else m.group(5)
+                if not (m.group(2).startswith(verb[:4]) and m.group(3) == param):
+                    return False
+                # 'Correct': the claim is right and names that look; 'Incorrect': the claim is wrong and this is the real effect
+                return (right and said == look) if m.group(1) == 'Correct' else ((not right) and said == effect)
             m = re.match(r'^Correct, because (increasing|decreasing) the (mean|standard deviation) (?:makes the curve|pulls the center of the curve to the) (.+?)\.?$', s)
             if m:
                 return right and m.group(1).startswith(verb[:4]) and m.group(2) == param
