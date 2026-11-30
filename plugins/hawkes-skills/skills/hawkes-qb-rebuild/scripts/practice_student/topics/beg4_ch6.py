@@ -509,7 +509,7 @@ def check_choice(q, row, unit, spec, lab):
             if mm:
                 n = word_num(mm.group(1))
                 return None if n is None else (n == abs(z) and mm.group(2) == ('above' if z > 0 else 'below'))
-            return _rules([(r'times (?:slower|faster|lower|higher|shorter|longer) than', F),
+            return _rules([(r'times (?:slower|faster|lower|higher|shorter|longer|less far|farther) than', F),
                            (r'(?:kilometers|points|minutes) (?:less|more) than', F),
                            (r'^Without knowing', F)])(s)
         return _judge(ch, truth, 'z = %s' % z)
@@ -950,7 +950,8 @@ def _z_reading(q, row, spec, unit, ch):
         return [('ERROR', 'cannot-read-z', 'the calculator could not read the z-score in the stem.', stem[-120:])]
     z = D(m.group(2)) * (-1 if m.group(1) else 1)
     out = []
-    subj, what, unit_w = (txt(q, row, spec, k) for k in ('who', 'what', 'unit'))
+    # a name cell may hold inline math ('<math><mn>40</mn></math>-yard dash time'): compare what is shown
+    subj, what, unit_w = (_clean(re.sub(r'<[^>]+>', '', str(cell(q, row, spec, k) or ''))) for k in ('who', 'what', 'unit'))
     if abs(z) != val(q, row, spec, 'size') or z == 0 or r2(z) != z:
         out.append(('ERROR', 'z-cells', 'the z-score shown is not the one in the cells, is zero, or is not to 2 places.', str(z)))
     side = 'above' if z > 0 else 'below'
