@@ -173,6 +173,16 @@ def mc_judge(val, mc, area):
         v = val * 100 if (pct and area) else val
         if q(v, places(num)) == D(num):
             return True, 'rounds to the keyed choice %s%s' % (num, '%' if pct else '')
+    # a sentence that happens to hold a number (6.4.RD3 'the lowest 5%', RD4 'the cumulative area should be 0.9500')
+    # is a statement: when some choice gives no number, 'nearest' compares unlike things and proves nothing
+    # (2026-11-30: it passed 42 values and failed 6 of 48 right ones)
+    if any(not c['nums'] for c in mc['choices']):
+        c = mc['carried']
+        if c is None:
+            return False, 'keyed choice is a statement and the Solution carries no value from the cards'
+        ok = q(val, places(c)) == D(c)
+        return ok, 'keyed choice is a statement; the tool\'s value %s the Solution\'s z ~ %s' % (
+            'rounds to' if ok else 'does NOT round to', c)
     num, pct = kc['nums'][0]
     v = val * 100 if (pct and area) else val
     d = sorted((abs(v - D(c['nums'][0][0])), c['keyed'], c['nums'][0][0]) for c in mc['choices'] if c['nums'])
