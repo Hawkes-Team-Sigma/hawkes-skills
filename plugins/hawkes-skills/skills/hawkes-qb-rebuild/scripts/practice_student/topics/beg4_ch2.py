@@ -1240,7 +1240,7 @@ def check_choice(q, row, unit, spec, lab):
             if not m:
                 return None
             if re.fullmatch(neg, m.group(1)):
-                return max(v) < 25 and v[-1] > v[0] and 'minuscule increases' in s
+                return max(v) < 25 and v[-1] > v[0] and s.startswith('Despite increases in')
             return min(v) > 70 and 'high across the months' in s
         return J(truth, 'bars %s' % [str(x) for x in v])
 
