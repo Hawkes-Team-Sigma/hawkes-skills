@@ -703,7 +703,7 @@ def quantities(q, row, spec):
 
 # what a 0% answer's own feedback says went wrong -> the quantity the stored value must be (first match wins)
 FEEDBACK = {
-    'p3t': [('is a fraction, not a count', 'cnt'), ('found by multiplying two by itself three times', 'six'), ('not the number of attempts', 'three')],
+    'p3t': [('is a fraction, not a count', 'cnt'), ('found by multiplying two by itself three times', 'six'), ('not by multiplying two by three', 'six'), ('not the number of attempts', 'three')],
     'cross': [('number of favorable cells is a count', 'cnt'), ('not as a percent', 'pct'), ('counting the cells the other way', 'oth')],
     'or': [('so they are not counted twice', 'add'), ('it does not add them', 'plus'), ('either event, not just one', 'pe|pf'),
            ('means you add their probabilities', 'prod'), ('instead of using just one', 'one_a|one_b')],
@@ -718,7 +718,8 @@ FEEDBACK = {
     'w1': [('one dish from each type', 'w1_prod'), ('a combination and not a permutation', 'w1_perm'), ('not the probability of a selection', 'w1_inv')],
     'w2': [('one dish from each allowed type', 'w2_prod'), ('a combination and not a permutation', 'w2_perm'), ('not the probability of a selection', 'w2_inv')],
     'w3': [('not the other way around', 'w3_flip'), ('not its complement', 'w3_comp'),
-           ('favorable outcomes are only the selections meeting', 'w3_toomany')],
+           ('favorable outcomes are only the selections meeting', 'w3_toomany'),
+           ('every selection that meets the requirement, not a single selection', 'w3_one')],
     'o1': [('a section of a single size', 'mid'), ('the largest section is only one', 'big'), ('not just the two end sizes', 'ends')],
     'o2': [('smallest section size is not', 'small'), ('largest section size is not', 'large'), ('denominator is every possible section', 'ratio')],
 }
@@ -1006,7 +1007,9 @@ def c_cond(q, row, unit, spec, lab):
         (r'^They condition on different events: one assumes B occurred, the other assumes A occurred', T),      # CONCEPT (definition)
         (r'^They are equal, since both describe the probability that A and B occur together', not diff),
         (r'^They are equal whenever A and B are independent', all(p['A|B'] == p['B|A'] for p in J if p['AB'] == p['A'] * p['B'])),
-        (r'^The larger of the two is always the one that conditions on the rarer event', rarer)]), 'checked on %d joint distributions' % len(J))
+        (r'^The larger of the two is always the one that conditions on the rarer event', rarer),
+        (r'^The larger of the two is always the one that conditions on the more common event',
+         all((p['A|B'] > p['B|A']) == (p['B'] > p['A']) for p in diff))]), 'checked on %d joint distributions' % len(J))
     fb = ' '.join(txt(q, a.get('explainError') or '', row) for a in unit['answers'])
     if rarer and 'which one is larger depends on the probabilities involved, not on a fixed rule' in fb:
         out.append(('ERROR', 'feedback-false', 'the feedback says no fixed rule decides which is larger, but P(A | B) / P(B | A) = '
@@ -1249,7 +1252,9 @@ def v_exclusive(q, row, spec):
         if (a.get('credit') or 0) >= 100:
             continue
         c, f = txt(q, a['text'], row), fb_of(q, row, a)
-        p = ('no such condition exists' if c.startswith('There are no conditions') else 'never occur together' if c.startswith('These events') else
+        p = ('depends on the outcomes available' if 'depends on the outcomes available' in f and c.startswith('There are no conditions') else
+             'cannot also be never mutually exclusive' if 'cannot also be never' in f and c.startswith('These events') else
+             'no such condition exists' if c.startswith('There are no conditions') else 'never occur together' if c.startswith('These events') else
              'how common each one is' if c.startswith('The two char') else 'never occurring together' if c.startswith('There are no') else
              'always occurring together' if c.startswith('All') else 'at least one option has both')
         if p not in f:
