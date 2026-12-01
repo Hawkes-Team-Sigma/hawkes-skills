@@ -7859,6 +7859,30 @@ def check_text_variable_number(data, errors):
                               f"(Elite 6.3.CQ3, 2026-11-22)")
 
 
+_YEAR_LEAD = r'(?:\b(?:[Ii]n|[Ss]ince|[Dd]uring|[Yy]ears?|[Ff]rom|[Bb]etween|[Uu]sing)|[”"]|&rdquo;|&#8221;)[\s,]*(?:<[^>]+>)*\s*'
+
+
+def check_year_in_math(data, errors):
+    """An expression that holds only a year (1800-2099), shown where the sentence reads it as a year. Years are
+    plain text, even from a variable (Hala 2026-11-24, 3.3.RD1_v1). 'from 1995 calories' and other counts pass."""
+    cols = _set_columns(data)
+    isy = lambda c: re.fullmatch(r"\s*(?:1[89]|20)\d\d\s*", str(c))
+    body = json.dumps([t for _, t in _iter_text_fields(data)], ensure_ascii=False).replace('\\"', '"').replace("&nbsp;", " ")
+    for e in data.get("expressions") or []:
+        v = str(e.get("value", "")).strip()
+        m = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z]+)\]", v)
+        cells = [c for c in cols.get(m.groups(), []) if str(c).strip()] if m else [v]
+        if not cells or not all(isy(c) for c in cells):
+            continue
+        ref = r"@Expression\[%s\]" % e.get("index")
+        # a round number before a plural noun is a count ('in 2000 trials')
+        count = r"(?!(?:<[^>]+>|\s)*(?:[a-z]+s\b|people\b))" if all(int(str(c)) % 100 == 0 for c in cells) else ""
+        if re.search(_YEAR_LEAD + ref + count, body) or re.search(r"(?:\b[Tt]he|\bon|,)\s+" + ref + r"\s+[A-Z]", body) \
+                or re.search(r"\b[Ff]rom\s+@Expression\[\d+\]\s+to\s+" + ref + r"(?=[.,;])", body):
+            errors.append(f"expressions[{e.get('index')}] holds only a year ({str(cells[0]).strip()}) -- years are plain "
+                          f"text, not math (Hala 2026-11-24)")
+
+
 def check_card_label_value(data, errors):
     """In a technology card a field label runs straight into its value: 'enter Mean 216 and Std. Dev. 25',
     'Value 1 7 Value 2 9'. A screen reader runs them together (Elite 6.3.CQ6/CQ7, 2026-11-23: 'check these
@@ -8210,6 +8234,7 @@ def run_checks(data):
 
     # QB editor + screen-reader checks (Hala 2026-11-23): what Elite kept finding one note at a time
     check_latex_tag_lt(data, errors)
+    check_year_in_math(data, errors)
     check_text_variable_number(data, errors)
     check_card_label_value(data, errors)
     check_split_function_name(data, errors)
