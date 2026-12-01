@@ -579,10 +579,10 @@ pick, so "checked" is never announced. Start the feedback with hidden text, read
 once with the result:
 
 ```js
-elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '. </span><b>Correct.</b> ' + reason;
+elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '.&nbsp;</span><b>Correct.</b> ' + reason;
 ```
 
-*(QA round 6, 2026-11-20.)* "You selected ..." uses the choice's own name ("Area 0.2119"), and the space before the next sentence sits outside the hidden span (rule 49), so the words never run together (6.2b #25, #29; 6.5a #73).
+*(QA round 6, 2026-11-20.)* "You selected ..." uses the choice's own name ("Area 0.2119"), and the hidden text ends with `&nbsp;` INSIDE the span, so the words never run together (6.2b #25, #29; 6.5a #73). Chrome drops a plain space beside hidden text, inside or outside the span (NVDA 2026.1.1, 2026-11-30: "You selected Dropouts.Not quite."). Drop a period the choice already ends with. The audit checks this: `r32-join`.
 
 **33. The next part unlocks on the correct answer, and the part then locks.**
 - A correct answer unlocks the next part at once (not when Next part is
@@ -860,9 +860,11 @@ magnified.** (Decided Oct 2026; layout in **Displayed math** in
   screen reader announces "table, 3 rows".
 - **Check names and descriptions built from displayed math.** A prompt that names
   a choice group (rule 31) and feedback that describes a wrong box (rule 24) are
-  read as one string, with the spoken twins joined together. Put a space in the
-  page markup between one line and the next (never by editing the builder's
-  output), and check the name or description in the rendered accessibility tree,
+  read as one string, with the spoken twins joined together. Start and end every
+  displayed line with a hidden `<span class="sr-only">&nbsp;</span>`, in the
+  helper that builds the line (never by editing the builder's output): Chrome
+  drops a plain space between lines (10.4a was read "0.283422z equals",
+  2026-11-30; the audit checks this: `r49-join`), and check the name or description in the rendered accessibility tree,
   never the source, so that no two words run together ("sigmaequals").
 - **No sideways scrolling at 320 px (WCAG 1.4.10).** Breaking at each equals sign
   is how a long chain fits. Never wrap displayed math in a scrolling box: a
@@ -952,10 +954,11 @@ before the result. The progress line ("Part c is now unlocked. 3 to go.", and on
 the last part "All five parts answered. Datum is free. Great job!") goes at the
 end of the feedback as hidden text, added before the feedback takes focus:
 ```js
-elFb.insertAdjacentHTML('beforeend', '<span class="sr-only"> ' + progress + '</span>');
+elFb.insertAdjacentHTML('beforeend', '<span class="sr-only">&nbsp;' + progress + '</span>');
 elLive.textContent = '';
 elFb.focus();
 ```
+The line goes before the closing note when there is one: use `hwProgInFb(elFb, progress)` from `assets/round5_helpers.js`, after render() and before focus moves (2026-11-30).
 The visible completion note under the feedback is read once, from the page.
 *Replaces, for CYUs, "the status region carries ... Part b is now unlocked" in
 rule 9 and "the status message says once" in rule 33.*
@@ -1196,6 +1199,8 @@ both. Check with NVDA Speech Viewer after Run, Reset, an input change, a part
 change and a graph update: each message is heard once, complete, not cut off
 (rule 54), and true to the current state (counts, steps, results).
 
+*(2026-11-30, NVDA in Chrome.)* Clear a passing message about 3 seconds after setting it, or a student reading down the page meets it again (Explore 1.5). Leave text that mirrors a visible result (rule 40). The 3 seconds is not confirmed with a real voice: nobody has yet listened to check that a long message is not cut off.
+
 **70. Every graph has a written spec before it is built.** For each graph, write
 down: the controls and parameters that change it; their valid values and step
 sizes; how the graph responds; what a screen reader gets (the name, the
@@ -1335,7 +1340,7 @@ Several reopened or new issues came from one rule meeting another. Each line say
 | 36 vs 51 | Table name read three times; "Table.Cumulative" run together | 6.2b #23 | 51 wins: the caption is the only name; the scroll area has no role or label. |
 | 50 → 62 | After choosing a part tab, reading jumps to the answers and Down Arrow stops | 6.2b #26 | 62 wins: focus the part heading (`tabindex="-1"`), never the answer group. |
 | 6, 9 (round 2) → 31 | Question read three times; hidden instruction for screen readers only | 6.5a #44, #48; 6.2b #1 | 31 wins for choice groups. The older wording in 6 and 9 round 2 is superseded and is not rebuilt. |
-| 9 vs 52 (with 32, 49) | "You selected 0.2454.Not quite." words run together | 6.2b #25; 6.5a #73 | 52 for CYUs, 9 for Explore widgets; the space goes outside the hidden span. |
+| 9 vs 52 (with 32, 49) | "You selected 0.2454.Not quite." words run together | 6.2b #25; 6.5a #73 | 52 for CYUs, 9 for Explore widgets; the space is `&nbsp;` INSIDE the hidden span (Chrome drops a plain one, 2026-11-30). |
 | 54 + 24 | The empty np box is read before its instruction | 6.5 #44 | Focus the step instruction; describe the box by its step text at all times. |
 | 13, 23, 56, 73 vs 79 | Graph clear during guided steps lets Run repeat; curve and mean line on an empty graph | 6.5 #50, #51 | Rule 79. |
 | 40, 46, 9 (round 2), 69 | Result read twice; status message filled on load; result before "pressed" | 6.4 #6, #8 | Status message empty on load, cleared after it is read, set 0.5 s after the toggle; visible result line `aria-hidden`. Test the three together. |

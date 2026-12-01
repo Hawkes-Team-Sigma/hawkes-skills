@@ -78,3 +78,13 @@ function hwNoteInFb(show){
   }
   place(false);
 }
+
+/* Round 4 (rule 52): the progress line is read at the END of the feedback, before
+   the closing line, never from the status message, so nothing is read before the
+   result. Call it after render() and before the feedback takes focus. */
+function hwProgInFb(fb, msg){
+  if (!fb || !msg) return;
+  var h = '<span class="sr-only">&nbsp;' + msg + '</span>', note = fb.querySelector('.cnote-in');
+  if (note) note.insertAdjacentHTML('beforebegin', h);
+  else fb.insertAdjacentHTML('beforeend', h);
+}
