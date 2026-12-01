@@ -118,6 +118,11 @@ def main():
             V.run_checks(x)
         except Exception as ex:
             bad.append("the validator crashes: %s: %s" % (type(ex).__name__, ex))
+    for p in glob.glob(os.path.join(ROOT, 'skills', '**', '*.py'), recursive=True):   # every script still compiles
+        try:
+            compile(open(p, encoding='utf-8-sig').read(), p, 'exec')
+        except SyntaxError as ex:
+            bad.append('%s does not compile: %s' % (os.path.relpath(p, REPO), ex))
     src = open(V.__file__, encoding="utf-8").read()
     for r in RULES:
         name = r["check"].__closure__[0].cell_contents.__name__

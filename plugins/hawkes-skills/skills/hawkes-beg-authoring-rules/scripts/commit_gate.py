@@ -70,8 +70,7 @@ def run(script, path):
                        encoding="utf-8", errors="replace", env=env)
     if "Traceback (most recent call last)" in (p.stderr or ""):
         # A crash prints no finding, so it read as a clean file (2026-12-01: a broken validator passed the gate).
-        print("house-rules: %s CRASHED, so nothing was checked:
-%s" % (os.path.basename(script), p.stderr[-600:]))
+        print("house-rules: %s CRASHED, so nothing was checked:\n%s" % (os.path.basename(script), p.stderr[-600:]))
         sys.exit(1)
     return p.stdout.splitlines()
 
