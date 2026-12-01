@@ -459,7 +459,7 @@ NEEDED = {'ch2_courses': [('en_total', 'enrol'), ('en_diff', 'enrol'), ('en_fr',
 
 # what a 0% answer's own feedback says went wrong -> the quantity the stored value must be (first match wins)
 FEEDBACK = {
-    'ch2_quakes': [('divided by the total', r'rf_c\d'), ('not everything outside', 'rf_comp'), ('not the count itself', 'rf_f'),
+    'ch2_quakes': [('not the count of another class', r'rf_c\d'), ('not everything outside', 'rf_comp'), ('not the count itself', 'rf_f'),
                    ('instead of a decimal', 'rf_dec')],
     'ch2_obesity': [('never to the nearest', 'cw_near'), ('range is only the first step', 'cw_range'),
                     ('rounded up to the precision of the data', 'cw_whole'),
@@ -472,8 +472,8 @@ FEEDBACK = {
                     (r'this is the (?:freshman|sophomore) class in (.+?), not', 'en_o_%s')],
     'ch2_pie': [('belongs to a different category', r'sh_c\d'), ('a frequency is a count', 'sh_f'),
                 ('other categories combined', 'sh_other'), ('what is left over', 'sh_left')],
-    'ch2_pictograph': [('you must multiply by', 'inc_10'), ('added the old amount and the new', 'inc_sum'),
-                       ('did not calculate the percentage increase', 'inc_d')],
+    'ch2_pictograph': [('you must multiply by 100, not by 10', 'inc_10'), ('not by adding the old amount and the new', 'inc_sum'),
+                       ('amount increased is not the percentage increase', 'inc_d')],
     'ch2_infographic': [('share of everything else', 'two_c'), ('asks for two categories together', 'two_a'),
                         ('not a count of gallons', 'gal_p'), ('multiplying by the percentage instead', 'gal_x'),
                         ('uses the share of', 'gal_d')],
@@ -704,7 +704,7 @@ def valid_version(q, row, spec):
         out.append(err('tie', 'table', 'two categories have the same value, so the Pareto order is not unique.'))
     if o is not None and ('ordinal data' in s or 'nominal data, which' in s) and ('represent ordinal' in s) != o:
         out.append(err('solution-line', 'Part 1 solution', 'the Solution names the other level of measurement.'))
-    m = re.search(r'bars would run (.+?), (?:which|and nothing)', s)
+    m = re.search(r'bars would run (.+?), (?:which|and no(?:thing| information))', s)
     if m:
         if m.group(1) != ', '.join(by):
             out.append(err('solution-line', 'Part 1 solution', 'the order of the bars is not by frequency.', m.group(1)))
@@ -740,17 +740,14 @@ def order_version(q, row, spec):
         L = plain(fill(q, a.get('text') or '', row)).rstrip('.').split(', ')
         f = plain(fill(q, a.get('explainError') or '', row))
         ok = False
-        m = re.search(r'so (.+?) comes before (.+?)\. You', f)
-        if m:
-            x, y = m.groups()
-            ok = val.get(x, 0) > val.get(y, 0) and y in L and x in L and L.index(y) < L.index(x)
-        m = re.search(r'that order puts (.+?) ahead of (.+?), which has more votes', f)
-        if m:
-            x, y = m.groups()
-            ok = L == names and val.get(x, 0) < val.get(y, 0) and L.index(x) < L.index(y)
-        m = re.search(r'opens on (.+?), the fewest votes .* leaves (.+?), the most, until last', f)
-        if m:
-            ok = L == sorted(names, key=val.get) and (L[0], L[-1]) == m.groups()
+        key = sorted(names, key=val.get, reverse=True)
+        off = [i for i in range(len(key)) if i < len(L) and L[i] != key[i]]
+        if 'not in the order the table happens to list them' in f:
+            ok = L == names and L != key
+        elif 'down to the smallest, not upward' in f:
+            ok = L == key[::-1]
+        elif 'two neighboring bars do not follow' in f:
+            ok = sorted(L) == sorted(key) and len(off) == 2 and off[1] == off[0] + 1 and len(key) == {'three': 3, 'four': 4}.get((re.search(r'of the (\w+) bars', f) or [0, ''])[1])
         if not ok:
             out.append(err('feedback-mismatch', 'Part 1', 'the feedback does not describe this choice\'s order.', f[:120]))
     return out
@@ -902,8 +899,8 @@ def picto_version(q, row, spec):
     if g('sign') != ('=' if pct == pr else '≈') or ('approximately' in g('by')) == (pct == pr):
         out.append(err('sign', 'Part 1 solution', 'the = / ≈ sign or the word "approximately" is wrong for this version.', '%.4f' % pct))
     out += missing('Part 1 solution', sol(q, row, 0), [a, b, b - a, pr])
-    out += missing('Part 2 solution', sol(q, row, 1), [round_half_up(area, 1), round_half_up(b / a, 1)])
-    if D(g('area')) != round_half_up(area, 1) or D(g('ratio')) != round_half_up(b / a, 1):
+    out += missing('Part 2 solution', sol(q, row, 1), [round_half_up(area, 1), round_half_up(b / a, 2 if round_half_up(b / a, 1) == 2 else 1)])
+    if D(g('area')) != round_half_up(area, 1) or D(g('ratio')) != round_half_up(b / a, 2 if round_half_up(b / a, 1) == 2 else 1):
         out.append(err('solution-line', 'Part 2 solution', 'the area or growth ratio shown is wrong.', '%s %.3f' % (area, b / a)))
     big = pct > 100
     for k, v in (('more', 'more than' if big else 'less than'), ('doub', 'more than doubled' if big else 'did not quite double'),
@@ -912,9 +909,9 @@ def picto_version(q, row, spec):
             out.append(err('solution-line', 'Part 2 solution', 'the words of the Solution do not match this version.', '%s, not %s' % (g(k), v)))
     for x in q.steps[1]['answers']:
         f, c = plain(fill(q, x.get('explainError') or '', row)), plain(fill(q, x.get('text') or '', row))
-        if (x.get('credit') or 0) < 100 and c.startswith('No.') and ('increased by %s than it actually did' % ('less' if big else 'more')) not in f:
+        if (x.get('credit') or 0) < 100 and c.startswith('No.') and ('change claimed for the %s fund does not match the percentage from Part 1' % ('scholarship' if 'scholarship' in c else 'donation') not in f or ('more than doubled' in c) == big):
             out.append(err('feedback-mismatch', 'Part 2', 'the feedback says more / less wrongly.', f[:100]))
-    if round_half_up(b / a, 1) == 2:
+    if D(g('ratio')) == 2:
         out.append(('NOTE', 'shown-2.0', 'Part 2 solution', 'the growth shown as 2.0 stands beside "more than doubled" or "did not quite double".',
                     '%.3f' % (b / a)))
     return out
@@ -1072,7 +1069,7 @@ def display_version(q, row, spec):
     out = []
     for a in q.steps[0]['answers']:
         c, f = (plain(fill(q, a.get(k) or '', row)).lower() for k in ('text', 'explainError'))
-        m = re.match(r"(?:though )?(?:an? )?(?:you're on the right track, but )?(pie chart|bar graph|pareto chart|side-by-side bar graph|"
+        m = re.match(r"(?:remember that )?(?:though )?(?:an? )?(?:you're on the right track, but )?(pie chart|bar graph|pareto chart|side-by-side bar graph|"
                      r"stacked bar graph)", f)
         if (a.get('credit') or 0) < 100 and m and m.group(1) != c:
             out.append(err('feedback-mismatch', 'Part 1', 'the feedback describes another display than this choice.', '%s: %s' % (c, f[:80])))
@@ -1259,7 +1256,7 @@ def check_choice(q, row, unit, spec, lab):
         r = b / a
         return J(_rules([(r'more than doubled, so the graphic for (\d{4}) should be even larger',
                           lambda m: r > 2 and area < r and m.group(1) == y2),
-                         (r"didn['’]t quite double, but the graphic for (\d{4}) has an area considerably more than double",
+                         (r"did not quite double, but the graphic for (\d{4}) has an area considerably more than double",
                           lambda m: r < 2 and area > Decimal('2.5') and m.group(1) == y2),
                          (r'^Yes\. The area .* proportionally', abs(area - r) / r < Decimal('0.05'))]),
                  'growth %.2f times, area %.2f times' % (r, area))
