@@ -112,6 +112,12 @@ def main():
             f = r["check"](x)
             if f:
                 bad.append("%s: right example %d is flagged: %s" % (r["id"], i + 1, f[0][:160]))
+    # the whole validator must run: a name error inside it passed both gates unseen (2026-12-01)
+    for x in [q("@Expression[0]", [(r"\minorm{normal}(1)", "<math><mn>5</mn></math>")], [("5", "minutes")]), q("plain")]:
+        try:
+            V.run_checks(x)
+        except Exception as ex:
+            bad.append("the validator crashes: %s: %s" % (type(ex).__name__, ex))
     src = open(V.__file__, encoding="utf-8").read()
     for r in RULES:
         name = r["check"].__closure__[0].cell_contents.__name__

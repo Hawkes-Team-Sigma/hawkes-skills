@@ -234,6 +234,8 @@ def run(folder, specs_dir, exc_path, base_override=None):
                   'answer screens not checked by a calculator: %s' % (', '.join(unchecked) or 'all (no topic spec)'))
         # 3 validator
         r = subprocess.run([sys.executable, VALIDATOR, p], capture_output=True, text=True, encoding='utf-8', errors='replace')
+        if 'Traceback (most recent call last)' in (r.stderr or ''):   # a crash is not a pass (2026-12-01)
+            judge('validator', 'ERROR', 'validator-crash', 'validator', 'the validator crashed, nothing was checked: ' + r.stderr.strip()[-200:])
         import mathcheck
         for line in r.stdout.splitlines():
             m = re.match(r'ERROR\s+([^:]+):\s*(.*)', line)

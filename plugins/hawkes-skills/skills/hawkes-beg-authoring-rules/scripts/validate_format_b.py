@@ -2944,6 +2944,10 @@ def check_break_after_block_cell(data, errors):
                           f"next sentence (Elite 7.1.CQ2, 2026-12-01)")
 
 
+_TI_WORD = r'(normal|binom|poisson|geomet)'
+_TI_ABBR = r'(cdf|pdf)'
+
+
 def check_calculator_name_spoken(q, warnings):
     """A TI calculator command shows as the calculator writes it and is read word part, then
     the abbreviation letter by letter: \\minorm{normal}\\text{c}\\text{d}\\text{f}, "normal c d f";
