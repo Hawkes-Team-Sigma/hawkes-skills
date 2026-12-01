@@ -671,7 +671,7 @@ Cards show the value **as that tool prints it**. `ff_cards.precision(x)` applies
 |---|---|
 | TI-84, Excel, Desmos | 10 significant digits |
 | R | 7 significant digits (R's default `options(digits = 7)`) |
-| Minitab | an output table: 5 significant digits by default (Table Options changes it); a Calculator result in the worksheet: 6 significant digits (16.0383, Hala live 2026-11-30; Format Column changes it) |
+| Minitab | an output table (Display Descriptive Statistics): 6 significant digits by default, e.g. 6.85714 (OT 3.1.1; Table Options changes it); test and interval tables vary with the data; a Calculator result in the worksheet: 6 significant digits (16.0383, Hala live 2026-11-30; Format Column changes it) |
 | Rguroo, Hawkes | 4 decimal places |
 | SPSS, JMP | 5 decimal places |
 
