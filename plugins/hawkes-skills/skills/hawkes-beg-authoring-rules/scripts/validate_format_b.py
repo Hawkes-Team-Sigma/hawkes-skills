@@ -2892,6 +2892,9 @@ _UNIT_WORDS = ("milliseconds", "seconds", "minutes", "hours", "days", "weeks", "
 
 def _full_unit(u):
     """A unit written out ('minutes', 'beats per minute'), not an abbreviation ('mg/dL', 'mmHg', '\u2109')."""
+    # 'thousand' alone is part of the number, not a unit name (3.2.CQ1_elite; Hala 2026-12-01 'Yes, save')
+    if re.fullmatch(r'\s*(?:thousand|million|billion)\s*', str(u).replace('\xa0', ' ')):
+        return False
     words = re.findall(r'[A-Za-z]+', re.sub(r'&\w+;', ' ', str(u)))
     return any((w.islower() and len(w) >= 5) or w in _SHORT_UNIT_WORDS or w[:1].isupper() and w[1:].islower() and len(w) >= 7
                for w in words)
