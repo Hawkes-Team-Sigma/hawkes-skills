@@ -377,10 +377,10 @@ def check_version(q, row, spec):
     if t == 'ch3_pctl_state':
         out += _state_cells(q, row, spec)
     if t == 'ch3_grouped_flood' and 'shown' in spec:
-        mean_c = _grouped(q, row, spec)[1]
-        if round_half_up(mean_c, 2) != val(q, row, spec, 'shown'):
+        mean_b = _grouped(q, row, spec)[0]
+        if round_half_up(mean_b, 2) != val(q, row, spec, 'shown'):
             out.append(('ERROR', 'shown-mean', 'solution', 'the mean shown in the solution is not the weighted mean of the midpoints.',
-                        '%s vs %s' % (val(q, row, spec, 'shown'), round_half_up(mean_c, 2))))
+                        '%s vs %s' % (val(q, row, spec, 'shown'), round_half_up(mean_b, 2))))
     return out
 
 
