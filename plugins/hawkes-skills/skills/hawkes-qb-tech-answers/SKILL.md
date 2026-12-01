@@ -501,7 +501,7 @@ to about three significant figures: 30.25 for 30.246, which rounds to 30.3, not 
 the card, never in the key:
 
 - **Minitab:** the tool has the setting. **A Minitab card that reads a Stat output table**
-  (1-Sample Z/t, 1 Variance, 2-Sample t, Paired t, 2 Variances, a test's Test table, ANOVA,
+  (Display Descriptive Statistics, 1-Sample Z/t, 1 Variance, 2-Sample t, Paired t, 2 Variances, a test's Test table, ANOVA,
   Chi-Square tables) **gets the step, before the read step, unless the captures show at least
   two more places than the key in every version; when in doubt, add it** (Hala 2026-11-21,
   Minitab decimal-places audit, `QB-source/Claude outputs/Minitab_decimal_places_audit_2026-11-21.html`).

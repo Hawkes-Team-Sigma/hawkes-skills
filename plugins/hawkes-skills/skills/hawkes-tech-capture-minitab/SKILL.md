@@ -208,7 +208,8 @@ those come from the capture. When a card that reads a Stat output table needs th
 it is today, and the wording: hawkes-qb-tech-answers. A retake of an output
 picture after adding the step shows the table at Custom N. Use it on a card whenever the default display could round to a
 different answer than the key at the stem's places (rule: hawkes-qb-tech-answers, "A tool's
-displayed decimals must not double-round"). Do not write that Minitab "shows N decimals" as a
+displayed decimals must not double-round"). A Calculator result in the worksheet: right-click the column header, **Format Column...**, **Format** Decimal,
+**Decimal Places** (Hala, live Minitab web, 2026-11-30; the dialog previews 1,123.1415). Do not write that Minitab "shows N decimals" as a
 limit: it is a default, and the setting changes it.
 
 ## TWO destinations, two rigs — pick the right one FIRST
