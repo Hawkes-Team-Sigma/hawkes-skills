@@ -2890,23 +2890,58 @@ _UNIT_WORDS = ("milliseconds", "seconds", "minutes", "hours", "days", "weeks", "
                "milliliters", "gallons", "calories", "degrees", "percent")
 
 
-def check_unit_word_after_value(q, warnings):
-    """Every unit goes in math, full words too: '@Expression[0] milliseconds' becomes the
-    value's own expression ending \\unitapplication\\unit{ms} (Hala's ruling 2026-11-09,
-    adopting Elite 6.4.CQ3 2026-08-31 and 6.4.RD3 2026-09-02)."""
-    # a non-breaking space between the value and the unit hid it from this check (2026-11-17);
-    # "degrees of freedom" is not a unit
-    pat = re.compile(r'@Expression\[\d+\](?:\s|&nbsp;| )+(%s)\b(?!\s+of\s+freedom)' % "|".join(_UNIT_WORDS))
-    for label, txt in _strings_with_labels(q):
-        m = pat.search(txt or "")
-        if m:
-            warnings.append(f"{label}: unit word '{m.group(1)}' after a value as plain text -- put the "
-                            f"unit in the value's expression with \\unitapplication\\unit{{}} "
-                            f"(Elite, 6.4.CQ3, 2026-11-09)")
+def _full_unit(u):
+    """A unit written out ('minutes', 'beats per minute'), not an abbreviation ('mg/dL', 'mmHg', '\u2109')."""
+    words = re.findall(r'[A-Za-z]+', re.sub(r'&\w+;', ' ', str(u)))
+    return any((w.islower() and len(w) >= 5) or w in _SHORT_UNIT_WORDS or w[:1].isupper() and w[1:].islower() and len(w) >= 7
+               for w in words)
 
 
-_TI_WORD = r'(normal|binom|poisson|geomet)'
-_TI_ABBR = r'(cdf|pdf)'
+_SHORT_UNIT_WORDS = ("day", "days", "hour", "week", "year", "foot", "feet", "inch", "mile", "gram", "yard", "ton", "tons")
+
+
+def check_units_form(data, errors):
+    """SETTLED (settled_rules.py, units-form): a full unit name is plain text after the number; only an
+    abbreviation goes through \\unitapplication\\unit{}. Elite 6.2.CQ3 2026-08-19 ('When units are written in
+    their full form, they can be written in plain text. When ... abbreviated ... \\unitapplication\\unit{}') and
+    7.1.CQ4 2026-12-01 ('Do not use the full unit names in math expressions'). An expression used only as an
+    answer box's prefix or suffix is the box's own affix and passes (Elite 2.1.RD2)."""
+    cols = _set_columns(data)
+    body = " ".join(t for _, t in _iter_text_fields(data) if isinstance(t, str))
+    body += " ".join(str(a.get("text") or "") for s in data.get("steps") or [] if isinstance(s, dict)
+                     for a in s.get("answers") or [] if isinstance(a, dict))
+    affix = " ".join(str(a.get(k) or "") for s in data.get("steps") or [] if isinstance(s, dict)
+                     for a in s.get("answers") or [] if isinstance(a, dict) for k in ("prefix", "suffix"))
+    for e in data.get("expressions") or []:
+        if not isinstance(e, dict):
+            continue
+        ref = "@Expression[%s]" % e.get("index")
+        if ref in affix and ref not in body:
+            continue
+        for u in re.findall(r'\\unit\{((?:[^{}]|\{[^{}]*\})*)\}', str(e.get("value") or "")):
+            m = re.fullmatch(r'\\variable\[(\w+)\]\[([A-Z]+)\]', u)
+            bad = sorted({str(c) for c in (cols.get((m.group(1), m.group(2)), []) if m else [u]) if _full_unit(c)})
+            if bad:
+                errors.append(f"expressions[{e.get('index')}]: a full unit name ({bad[0]!r}) inside \\unit{{}} -- write it "
+                              f"as plain text after the number; only abbreviations are built (Elite 6.2.CQ3, 7.1.CQ4)")
+                break
+    for (name, col), cells in cols.items():
+        hit = next((m.group(1) for c in cells for m in re.finditer(r'MathML-Unit"[^>]*>([^<@]+)<', str(c))
+                    if _full_unit(m.group(1))), None)
+        if hit:
+            errors.append(f"variables[{name}][{col}]: a full unit name ({hit!r}) built as a math unit -- write it as "
+                          f"plain text after the number (Elite 6.2.CQ3, 7.1.CQ4)")
+
+
+def check_break_after_block_cell(data, errors):
+    """A centred block inside a variable cell needs '<br />' after its </div> before the next sentence; the field
+    checks did not read cells (Elite 7.1.CQ2 and 7.1.CQ3, 2026-12-01)."""
+    for (name, col), cells in _set_columns(data).items():
+        n = sum(1 for c in cells if re.search(r'text-align:center">(?:(?!</?div).)*</div>\s*[A-Z@]', str(c), re.S)
+                and '<svg' not in str(c) and '<table' not in str(c))
+        if n:
+            errors.append(f"variables[{name}][{col}]: {n} centred block(s) with no '<br />' after </div> before the "
+                          f"next sentence (Elite 7.1.CQ2, 2026-12-01)")
 
 
 def check_calculator_name_spoken(q, warnings):
@@ -5379,26 +5414,7 @@ def check_cross_field(data, errors, warnings):
                         f"number is one token, {{-1.45}}")
                     break
 
-    # -- RULE units-form (added 2026-08-19) --------------------------------
-    # Full-form units ('inches', 'minutes') are PLAIN TEXT; abbreviated units
-    # ('cm', 'mg/dL') go through \unitapplication\unit{}. One shared expression
-    # cannot be built for some iterations and plain for others, so a column fed
-    # into \unit{} must be entirely one form — a MIXED column is the defect,
-    # and it is resolved to the column's majority form.
-    unit_refs = set()
-    for e in data.get("expressions") or []:
-        unit_refs |= set(re.findall(r'\\unit\{\\variable\[(\w+)\]\[([A-Z])\]\}',
-                                    str(e.get("value") or "")))
-    for nm, col in sorted(unit_refs):
-        for v in data.get("variables") or []:
-            if str(v.get("name")) != nm:
-                continue
-            i = ord(col) - 65
-            vals = [r[i] for r in (v.get("set") or []) if len(r) > i]
-            # SUPERSEDED 2026-11-24 (Hala): every unit goes through \unit{}, full words
-            # included (ruling 2026-11-09, SKILL.md units row). A full-form or mixed
-            # unit column fed into \unit{} is the house form, so nothing is reported.
-            break
+    # units-form (2026-08-19): see check_units_form
 
     # -- every @Variable reference resolves to a real column ---------------
     for v in data.get("variables") or []:
@@ -8016,8 +8032,9 @@ def run_checks(data):
     check_single_letter_in_table(data, warnings)
     check_solution_technology_once(data, warnings)
     check_doubled_spacing(data, warnings)
-    check_unit_word_after_value(data, warnings)
     check_calculator_name_spoken(data, warnings)
+    check_units_form(data, errors)
+    check_break_after_block_cell(data, errors)
     check_ncr_spoken_one_way(data, warnings)
     check_formula_in_var_tags(data, warnings)
     check_random_variable_stated(data, warnings)

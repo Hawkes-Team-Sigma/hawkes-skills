@@ -165,7 +165,6 @@
  "tutor-shape-break": "WARN",
  "tutor-shape-verbatim": "WARN",
  "unit-suffix-built": "ERROR",
- "units-always-math": "WARN",
  "units-form": "WARN",
  "var-in-answer-text": "WARN",
  "var-not-expression": "ERROR",

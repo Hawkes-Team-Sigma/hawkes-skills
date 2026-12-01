@@ -830,7 +830,7 @@ TOPICS = [
     ("negative-braces",       "A negative number is one braced token, {-1.45}",
      ["negative", "braced", "{-"]),
     ("units-form",            "Full-form units plain text; abbreviated units via \\unit{}",
-     ["unitapplication", "MIXES forms", "units"]),
+     ["unitapplication", "full unit name", "units"]),
     ("div-spacing",           "<br />&nbsp; before a panel <div>, single <br /> after",
      ["<div>", "div-spacing", "not preceded by"]),
     ("source-small",          "Source citation wrapped in <small>",
@@ -1051,10 +1051,7 @@ TOPICS = [
      "D7: a column with the same value in every version belongs in the question",
      ["put it in the question; the table holds only what changes"]),
     # Hala's two rulings, 2026-11-09 (Elite's form wins in both).
-    ("units-always-math",
-     "Every unit goes in math, full words too: the value's expression ends \\unitapplication\\unit "
-     "(Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)",
-     ["after a value as plain text"]),
+    # units-always-math (2026-11-09) RETIRED 2026-12-01: settled rule units-form, settled_rules.py
     # 2026-11-16: reversed. Elite wants {,} in the code; it shows students the comma when the
     # expression holds the column in <mtext> (proven live on 4.6.TB6), the code when in <mn>.
     ("portal-mtext-edge-space",

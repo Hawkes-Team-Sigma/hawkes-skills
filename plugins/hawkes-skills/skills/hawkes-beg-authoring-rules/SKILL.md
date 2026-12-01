@@ -88,6 +88,14 @@ revised in that review and overrule older text here:
   sample standard deviation is at most twice the smallest, in every iteration.
   Our rule; the book only assumes equal variances.
 
+## Settled rules (2026-12-01, BINDING)
+
+`scripts/settled_rules.py` lists the rules Elite and Hala have settled, with the note that settled each one, a
+wrong and a right example, and the texts that contradict it. It runs before every commit in hawkes-skills and
+QB-source, and a drift blocks the commit. Before asking Hala to rule on anything, look there, then in the
+tracker notes, and quote the note with its date. A document that disagrees with a check is not a reason to
+delete the check. When Elite or Hala settle a rule that a script can test, add it there the same day.
+
 ## Build it right the first time: BEG4 Ch5-6 Elite notes and close review (2026-11-18, BINDING)
 
 Goal: fewer Elite notes. Every rule below is something Elite flagged, or a fresh close review of
@@ -677,9 +685,8 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
 - **"Every number" includes bare INTEGERS and UNITS** (SME, 6.2.CQ3 and 6.2.CQ6,
   2026-08-14). A whole number typed into prose — `3 students`, `a sample of 40` —
   is the same defect as a typed decimal, and it is the one people talk
-  themselves out of because it "looks fine". Units go through the builder too,
-  as `\unitapplication\unit{[unit]}` (§Units below), not as a typed word after
-  the number. The only survivors are the documented exceptions: numerals baked
+  themselves out of because it "looks fine". An abbreviated unit goes through the builder too,
+  as `\unitapplication\unit{[unit]}`; a full name is plain text (§Units below). The only survivors are the documented exceptions: numerals baked
   into an SVG figure's tick labels, and citation labels.
 - Variable columns hold **bare numbers only** (no `%`); add `%`, `=`, `( )` in
   the expression `value`.
@@ -1580,7 +1587,7 @@ either. All WARNING; counts across 736 question files.
 | single `<br />` between paragraphs | two `<br />` separate paragraphs | 174 / 44 |
 | GEE list punctuation | `<ol><li>`, semicolons, final period — **§5a.4**, supersedes the "remove the terminal period" finding | 125 / 125 |
 | Technology Instructions list punctuation | same rule, now checked in tech cards too (SME 2026-08-14). Also check **variable cells** — §5a.5 | — |
-| units: full form vs abbreviated | **every unit goes through `\unitapplication\unit{}`, full words included** (Hala's ruling 2026-11-09, adopting Elite's 6.4.CQ3/RD3 notes; replaces the 2026-08-19 ruling that kept full-form units plain) | — |
+| units: full form vs abbreviated | **SETTLED, units-form** (§Units): full names plain text, abbreviations through `\unitapplication\unit{}` | — |
 | `<br />&nbsp;` on a non-GEE header | **only** the GEE header takes it; the check ran one direction and let the reverse through | — |
 | highlight announcement before the table, or after `</table>` | it goes at the **end of the `<caption>`**, after the table's own information (settled 2026-11-09 on Elite 2026-08-30/31; the older "after the table" and `<thead>`-row forms are retired) | — |
 | `<mark>` in an already-yellow cell | withdrawn 2026-08-14 — the background and the sentence both carry it | — |
@@ -1735,7 +1742,7 @@ to these and the review is mostly pre-answered:
 
 | Recurring finding | Rule |
 |---|---|
-| Units as plain text | `\unitapplication\unit{}` — §Units. Build the unit into the expression; never leave `@Expression[n] @Variable.X[unit]`. |
+| Units | §Units, settled: an abbreviation is built into the expression; a full name stays plain text after it. |
 | Tutor header | `<br /><br />` after the "You were asked …" line — TUTOR_HEADER_STANDARD rule 2 |
 | Show Previous Step Answer | **Yes** whenever a later step uses an earlier step's answer |
 | Single characters | `<var>`, never `<em>` or bare text |
@@ -2787,12 +2794,9 @@ could not know them. Each one is the author's own ruling, dated.
      a card's `<style>`, nothing extra after the tutor divider (6.2.CQ2/RD1, 6.4.CQ3).
    *Review only (no check):* in technology steps name the variable or value, never the word
    "expression" (6.3.CQ3/CQ4); a figure's 0 must not look like the letter O (6.2.CQ2).
-   **Two rulings, Hala 2026-11-09 — Elite's form wins in both:**
-   (a) **Every unit goes in math, full words too**: `25 milliseconds` is
-   `\variable[V][A]\unitapplication\unit{ms}` in the value's own expression, never
-   "@Expression[n] milliseconds" (Elite 6.4.CQ3 2026-08-31, RD3 2026-09-02). This replaces
-   the 2026-08-19 author ruling that kept full-form units plain. `validate_format_b.py` WARNs
-   on a unit word after a value;
+   **Two rulings, Hala 2026-11-09:**
+   (a) **Units:** this ruling is RETIRED (2026-12-01). It was written too wide from two notes whose fixes were
+   abbreviations (`ms`, `g`). The settled rule is §Units, units-form;
    (b) **A calculator command shows as the calculator writes it and is read word part, then
    abbreviation letter by letter** (REVISED 2026-11-17, Hala's ruling on Elite's
    6.5.CQ2_compare note: "normalcdf is being read as a single word. It should be read as
@@ -4707,20 +4711,23 @@ Both were Elite against Elite, and both were left as-is on 2026-09-01:
   points" is clean; a reviewer flagged the bare `10` anyway. Removing the
   exemption fires bank-wide.
 
-#### A unit trailing an expression as plain text is a DEFECT
-#### (SME, 6.2.CQ7, 2026-08-18)
+#### SETTLED (units-form): full names are plain text, abbreviations are built
+#### (Elite 6.2.CQ3 2026-08-19; Elite 7.1.CQ4 2026-12-01; Hala 2026-12-01)
 
-`@Expression[0] @Variable.VAR[C]` — a built number followed by the unit as a bare
-text variable — is the shape to look for. It reads as maths-then-prose, the space
-is an ordinary word space rather than `thickmathspace`, and the unit is not marked
-up as a unit at all. The unit belongs **inside** the expression:
+Elite, 7.1.CQ4: "Please use only `\unitapplication\unit{}` for units in mathematical expressions. Do not use
+the full unit names in math expressions. Full unit names can be used in regular text." Percent is `\percent`,
+dollars the `\unit{$}` prefix, temperature `\unit{℉}`. Earlier Elite notes ("units always in math", 6.2.CQ6,
+6.2.CQ7, 6.4.CQ3, 6.4.RD3) were about abbreviations. Pick one form for the whole question.
 
 ```
-❌  a mean of @Expression[0] @Variable.VAR[C]        expr 0 = \variable[VAR][D]
-✅  a mean of @Expression[0]                         expr 0 = \variable[VAR][D]\unitapplication\unit{\variable[VAR][C]}
+full name      @Expression[0] minutes               expr 0 = \variable[VAR][D]
+               @Expression[0] @Variable.VAR[C]      column C = minutes, grams, beats per minute
+abbreviation   @Expression[0]                       expr 0 = \variable[VAR][D]\unitapplication\unit{\variable[VAR][C]}
 ```
 
-**When the unit varies down the iteration column, feed the variable into
+Validator ERROR: `check_units_form`. Test: `scripts/settled_rules.py`.
+
+**When an abbreviated unit varies down the iteration column, feed the variable into
 `\unit{}`** — `\unit{\variable[VAR][C]}`, with `@Variable.VAR[C]` substituted
 inside the single `<mi class="MathML-Unit">`. The column stays plain text
 (`mg/dL`, `mmHg`, `mEq/L`, `mmol/L`); do not put LaTeX in it.

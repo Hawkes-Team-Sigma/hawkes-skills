@@ -900,7 +900,7 @@ Sources, in precedence order. Where they disagree, the newer page wins:
   files ordinals under "Cardinal Numbers" — ignore it.)*
 - A variable **by itself** uses `<var>`, not the Builder: `Solve for <var>x</var>`.
 - Text variables are inserted as variables, not through the Builder.
-- Whole-word units are not built; abbreviated units are.
+- SETTLED (units-form, hawkes-beg-authoring-rules §Units): whole-word units are not built; abbreviated units are.
 - Inline LaTeX in the Variable table but outside the Builder is banned — it breaks
   Student Portal and Export display.
 
@@ -1534,7 +1534,7 @@ Group D — Delivery
      a card or after the tutor divider. *(review)*: every "Issues fixed by Elite" item is
      copied into the JSON the same day; a technology step names the variable, never the
      word "expression"; a figure's 0 does not look like the letter O.
-     *(auto, WARN, Hala's rulings 2026-11-09)*: every unit is in math, full words too
+     *(auto, WARN, Hala's rulings 2026-11-09)*: a full unit name is plain text, an abbreviation is built (SETTLED, units-form)
      (`\unitapplication\unit{ms}`); a calculator command shows as the calculator writes it and is read
      word part then letters (`\minorm{normal}\text{c}\text{d}\text{f}`, "normal C D F";
      Hala's ruling 2026-11-17), while R names stay split.

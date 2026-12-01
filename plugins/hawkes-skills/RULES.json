@@ -60,6 +60,28 @@
   ]
  },
  {
+  "id": "function-speech-not-times",
+  "statement": "No function name reads 'times open paren' in Learn's speech engine; <mo>&#x2061;</mo> after the name (Learn read 'q norm times open paren', 8.1.RD1, Ch8 walk 2026-11-23)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-beg-authoring-rules/SKILL.md"
+  ]
+ },
+ {
+  "id": "expression-four-digit-no-comma",
+  "statement": "A number under 10,000 takes no comma inside an expression either ('6{,}010' shows '6,010'; Elite 2.2.RD2, Ch4 walk 2026-11-23)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
   "id": "sronly-class-only",
   "statement": "An sr-only element uses class=\"sr-only\" alone, no inline style (Elite, 6.4.CQ5; Hala chose class-only 2026-11-23)",
   "enforced": "ERROR",
@@ -1730,7 +1752,7 @@
   "statement": "An ABBREVIATED unit goes through \\unitapplication\\unit{} -- typed after a reference it is prose",
   "enforced": "WARN",
   "error_checks": 0,
-  "warn_checks": 3,
+  "warn_checks": 2,
   "note_checks": 0,
   "reviewer_items": [
    "14c",
@@ -1793,8 +1815,8 @@
   "id": "expression-builder",
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
-  "error_checks": 9,
-  "warn_checks": 20,
+  "error_checks": 11,
+  "warn_checks": 19,
   "note_checks": 0,
   "reviewer_items": [
    "18a",
@@ -1982,9 +2004,9 @@
  {
   "id": "units-form",
   "statement": "Full-form units plain text; abbreviated units via \\unit{}",
-  "enforced": "WARN",
-  "error_checks": 0,
-  "warn_checks": 6,
+  "enforced": "ERROR",
+  "error_checks": 2,
+  "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [
    "7",
@@ -2593,16 +2615,6 @@
  {
   "id": "constant-iteration-column",
   "statement": "D7: a column with the same value in every version belongs in the question",
-  "enforced": "WARN",
-  "error_checks": 0,
-  "warn_checks": 1,
-  "note_checks": 0,
-  "reviewer_items": [],
-  "documented_in": []
- },
- {
-  "id": "units-always-math",
-  "statement": "Every unit goes in math, full words too: the value's expression ends \\unitapplication\\unit (Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)",
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,

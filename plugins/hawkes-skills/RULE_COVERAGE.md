@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 196 |
+| tracked rules | 197 |
 | **not enforced at all** (manual review only) | **27** |
-| enforced as a WARNING only (never blocks) | 100 |
+| enforced as a WARNING only (never blocks) | 98 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
-| not on the reviewer checklist | 119 |
-| validator checks total | 117 ERROR / 209 WARN |
+| not on the reviewer checklist | 120 |
+| validator checks total | 122 ERROR / 206 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -159,10 +159,9 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **ztable-caption-structure** — The z-table <caption> carries the table's STRUCTURE, never a repeat of the visible .ztcap title  (1 warn checks)
 - **shading-clause-once** — A figure description states what is shaded exactly ONCE -- never an opening clause plus a closing repeat  (1 warn checks)
 - **currency-in-expression** — Currency is \unit{$}\invistimes INSIDE the expression -- never a $ typed in prose ahead of the reference  (1 warn checks)
-- **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (3 warn checks)
+- **abbrev-unit-built** — An ABBREVIATED unit goes through \unitapplication\unit{} -- typed after a reference it is prose  (2 warn checks)
 - **rstyle-fn-split** — R/Python-style names (qnorm, dbinom, ppois) split after the LEADING letter -- <mi>q</mi><mi>norm</mi> in the Builder, the sr-only twin in a card header  (1 warn checks)
 - **runtogether-names** — Run-together names split before pdf/cdf/dist/Norm  (2 warn checks)
-- **units-form** — Full-form units plain text; abbreviated units via \unit{}  (6 warn checks)
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider  (1 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
@@ -197,7 +196,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **wrong-choice-opener** — C10: a wrong-choice explanation starts 'Remember that ...' (or a close form), not 'The answer you submitted is incorrect.'  (1 warn checks)
 - **closing-line-both-answers** — B8: with two accepted answers the Therefore line gives both and says which is more accurate  (1 warn checks)
 - **constant-iteration-column** — D7: a column with the same value in every version belongs in the question  (1 warn checks)
-- **units-always-math** — Every unit goes in math, full words too: the value's expression ends \unitapplication\unit (Hala 2026-11-09, adopting Elite 6.4.CQ3/RD3; replaces the 2026-08-19 full-form-plain ruling)  (1 warn checks)
 - **calculator-name-minorm** — A TI calculator command is read word part, then the abbreviation letter by letter: \minorm{normal}\text{c}\text{d}\text{f} ("normal c d f"), \minorm{inv}\text{Norm}; its HTML twin says "normal C D F"; R names still split (Hala 2026-11-17 on Elite 6.5.CQ2_compare, replacing the one-name form of 2026-11-09)  (2 warn checks)
 
 ## Full registry
@@ -232,7 +230,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-command-twin-when-static` | NONE | 0/0 | 6 | 5 |
 | `abbrev-minorm` | WARN | 0/1 | 19e | 1 |
-| `abbrev-unit-built` | WARN | 0/3 | 14c, 19t | 4 |
+| `abbrev-unit-built` | WARN | 0/2 | 14c, 19t | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
 | `ask-repeated` | WARN | 0/2 | — | 2 |
 | `binomial-x-stated` | WARN | 0/1 | — | 0 |
@@ -325,8 +323,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-opener-connector` | WARN | 0/1 | — | 0 |
 | `tutor-shape-break` | WARN | 0/1 | 15a | 2 |
 | `tutor-shape-verbatim` | WARN | 0/3 | 15a | 2 |
-| `units-always-math` | WARN | 0/1 | — | 0 |
-| `units-form` | WARN | 0/6 | 7, 14c, 19t | 5 |
 | `var-in-answer-text` | WARN | 0/1 | — | 0 |
 | `whole-table-iterative` | WARN | 0/1 | — | 0 |
 | `wrong-choice-opener` | WARN | 0/1 | — | 0 |
@@ -352,7 +348,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
 | `expr-refs-variable-only` | ERROR | 13/17 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 9/20 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 11/19 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-four-digit-no-comma` | ERROR | 1/0 | — | 0 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
 | `formula-not-html-twin` | ERROR | 1/0 | 19r | 1 |
@@ -360,6 +357,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
 | `full-precision-rejected` | ERROR | 1/0 | 16c | 1 |
 | `function-mrow-paren-spoken` | ERROR | 1/0 | — | 1 |
+| `function-speech-not-times` | ERROR | 1/0 | — | 1 |
 | `gee-list-numbered-capitalized` | NOTE | 0/0 | — | 1 |
 | `graph-metadata-string` | ERROR | 1/0 | — | 1 |
 | `hint-or-sbs` | ERROR | 1/0 | — | 2 |
@@ -397,6 +395,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `tutor-header-divider` | ERROR | 3/3 | 9, 19b, 19t | 6 |
 | `tutor-header-wording` | ERROR | 1/0 | 8 | 7 |
 | `unit-suffix-built` | ERROR | 2/0 | 14c | 1 |
+| `units-form` | ERROR | 2/3 | 7, 14c, 19t | 5 |
 | `var-not-expression` | ERROR | 3/0 | 19o | 2 |
 | `var-tag` | ERROR | 6/7 | 19o, 19t, 19u | 9 |
 | `variable-manager-clean` | ERROR | 3/0 | — | 1 |

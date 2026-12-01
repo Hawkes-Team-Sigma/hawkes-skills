@@ -476,7 +476,7 @@ Sources, in precedence order. Where they disagree, the newer page wins:
   files ordinals under "Cardinal Numbers" — ignore it.)*
 - A variable **by itself** uses `<var>`, not the Builder: `Solve for <var>x</var>`.
 - Text variables are inserted as variables, not through the Builder.
-- Whole-word units are not built; abbreviated units are.
+- SETTLED (units-form, hawkes-beg-authoring-rules §Units): whole-word units are not built; abbreviated units are.
 - Inline LaTeX in the Variable table but outside the Builder is banned — it breaks
   Student Portal and Export display.
 

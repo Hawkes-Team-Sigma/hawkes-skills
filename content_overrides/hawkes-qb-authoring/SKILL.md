@@ -248,7 +248,7 @@ You were asked to …<full question><br />&nbsp;<br />
 | Fraction | `\dfrac{a}{b}` in display; `\frac` only inside an exponent |
 | Multiplying substituted values | `\cdot` (scientific notation keeps × 10ⁿ) |
 | Percent | `\percent`, never `\%` |
-| Units | inside the expression: `5\unitapplication\unit{cm}`, whole words too (`\unit{ms}`, degrees `98.25\unitapplication\unit{℉}`). A unit that changes by version: `\unit{\variable[VAR][C]}`. Never a unit typed as text after an expression. Answer-box suffix: no `\unitapplication`. |
+| Units | full names are plain text after the number (`@Expression[0] minutes`); abbreviations go inside the expression (`5\unitapplication\unit{cm}`, `\unit{ms}`, degrees `98.25\unitapplication\unit{℉}`). A unit that changes by version: `\unit{\variable[VAR][C]}`. Never an abbreviation typed as text after an expression. Answer-box suffix: no `\unitapplication`. |
 | Dollars | `\unit{$}\invistimes 12{,}500`, never `\$` |
 | Thousands | a comma above 9,999 only, braced: `10{,}000`. In iteration cells write `1{,}947{,}792`, and expressions hold that column as `<mtext>@Variable.V[C]</mtext>`, never `<mn>`. Copy Data cells have no commas (section 9), so a column used in both places needs two columns. |
 | Negatives | braced: `{-1.45}`, `{\variable[V][D]}`, `{-\infty}`; a real subtraction stays bare. Retype the value in the Builder and keep the MathML QB makes. Never a minus inside `<mn>`. |
