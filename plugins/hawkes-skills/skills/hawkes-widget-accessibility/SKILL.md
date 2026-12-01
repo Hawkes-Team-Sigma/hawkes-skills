@@ -30,6 +30,9 @@ the retest fixes from drifting back:
 | Code | Rule | What it catches |
 |---|---|---|
 | `r9-once` | 9 | feedback sent to the status message AND focused, so it is read twice |
+| `r32-join` | 32, 63 | hidden feedback text, or a "From Part a" line, with no hidden `&nbsp;`, so Chrome joins it to the next word |
+| `r49-join` | 49 | a displayed math line that does not start and end with a hidden `&nbsp;` |
+| `r52-status` | 52 | a CYU that sends the progress line to the status message |
 | `r61-label` | 61 | a box inside its label with other text, or a box with a visible label and an aria-label |
 | `r61-ac` | 61 | a typed box (HTML or built in script) without `autocomplete="off"` |
 | `r62-part` | 62 | a part change (Next part, Back, a tab) that focuses the tab, not the part |
@@ -215,6 +218,8 @@ elNewVals.addEventListener('click', function(){
 
 MC widgets do the same with the scenario and the current part's prompt
 (`'New question. ' + spoken(elPrompt.innerHTML)`).
+
+*(2026-11-30.)* New values must give different values in every part it redraws. If no other values are left, the message says so; never announce new values over the old question (5.3b and 5.4c left it unchanged and said "New values").
 
 **6. The rounding / selection instruction must be REFERENCED, not just printed.**
 *(For a choice group this is replaced by rule 31, round 3: no hidden instruction; the group is named by its question.)*
@@ -501,6 +506,8 @@ built in script (`createElement('input')`) needs it as much as one in the markup
 
 *(QA round 6, 2026-11-20.)* A typed box is described by its step text at all times, in the markup, not only after Check (6.5 #52).
 
+*(2026-11-30, NVDA in Chrome.)* In a typed CYU, focus moves to the feedback first and the feedback's id is added to the box's `aria-describedby` after that (`setTimeout(link, 0)` when the box still has focus). Added while the box has focus, the feedback is read there and again from the panel. References: `markAns()` in 4.2a and 4.3a.
+
 **25. A number box accepts only digits and one decimal point**, in every
 browser: filter on `beforeinput` and on paste (`inputmode="decimal"` alone does
 not stop letters on a computer), and keep the caret where it was. A box whose
@@ -583,6 +590,8 @@ elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '.&nbsp;</
 ```
 
 *(QA round 6, 2026-11-20.)* "You selected ..." uses the choice's own name ("Area 0.2119"), and the hidden text ends with `&nbsp;` INSIDE the span, so the words never run together (6.2b #25, #29; 6.5a #73). Chrome drops a plain space beside hidden text, inside or outside the span (NVDA 2026.1.1, 2026-11-30: "You selected Dropouts.Not quite."). Drop a period the choice already ends with. The audit checks this: `r32-join`.
+
+*(2026-11-30 and 2026-12-01, NVDA in Chrome.)* The same joining happens after "Correct.", "Not quite." and "Answer." when the text that follows starts with math or hidden text, inside a heading, and before "Choose another answer." Put `<span class="sr-only">&nbsp;</span>` there too. Text in its own paragraph, list or div is read separately and needs nothing. A hidden verdict after a choice is its own sentence (`<span class="sr-only">&nbsp;Not correct.</span>`), never ", not correct" (Explore 9.5).
 
 **33. The next part unlocks on the correct answer, and the part then locks.**
 - A correct answer unlocks the next part at once (not when Next part is
@@ -1096,7 +1105,9 @@ selecting a part". Next part, Back to the part before, and choosing a tab
 
 **63. An earlier part's answer is read with the next part's question.** A
 "From Part a: ..." line goes INSIDE the question element, as
-`<span class="carry">` on its own line (`.prompt .carry{display:block}`), never
+`<span class="carry">` on its own line (`.prompt .carry{display:block}`), ending
+with `<span class="sr-only">&nbsp;</span>` inside it, or Chrome joins it to
+"Part b." (9.3a and 11.6a, NVDA 2026-12-01; audit `r32-join`), never
 as a separate paragraph above it: focus goes to the question when the part
 opens, so a line above it was skipped (CYU 6.2a, round 5). CYU 2.2b and 8.1b
 are the references.

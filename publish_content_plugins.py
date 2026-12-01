@@ -11,6 +11,7 @@ Usage:
     python publish_content_plugins.py            # copy, rebuild docs, commit, push the PR branch
     python publish_content_plugins.py --dry-run  # show what would change, touch nothing
     python publish_content_plugins.py --no-push  # copy, rebuild docs and commit only
+    python publish_content_plugins.py --only a,b # publish only these skills, remove nothing
 
 Each skill folder in the target is replaced by a fresh copy, so edits and
 deletions both carry over. content_overrides/<skill>/ (if any) is laid over the
@@ -105,7 +106,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--only", help="comma-separated skill names; other skills are left as they are")
     a = ap.parse_args()
+    only = set(a.only.split(",")) if a.only else None
 
     cfg = json.load(open(MAP, encoding="utf-8"))
     target = os.path.normpath(os.path.join(HERE, cfg["target"]))
@@ -146,9 +149,13 @@ def main():
                  + "\n  ".join(unlisted))
     gone = [s for s in where if s not in have]
 
+    if only and only - set(have):
+        sys.exit("--only: not a skill here: " + ", ".join(sorted(only - set(have))))
     changed, removed = [], []
     tmp = tempfile.mkdtemp(prefix="content_publish_")
     for s in have:
+        if only and s not in only:
+            continue
         dst = os.path.join(target, "plugins", where[s], "skills", s)
         src = staged(s, tmp)
         if tree_differs(src, dst):
@@ -168,6 +175,8 @@ def main():
         sdir = os.path.join(target, "plugins", plugin, "skills")
         for s in (os.listdir(sdir) if os.path.isdir(sdir) else []):
             if where.get(s) == plugin:
+                continue
+            if only and (s in where or s in retired):
                 continue
             if s in where or s in retired:
                 removed.append(f"{plugin}/{s}")
