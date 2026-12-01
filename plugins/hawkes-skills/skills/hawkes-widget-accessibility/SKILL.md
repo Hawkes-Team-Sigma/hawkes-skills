@@ -31,6 +31,7 @@ the retest fixes from drifting back:
 |---|---|---|
 | `r9-once` | 9 | feedback sent to the status message AND focused, so it is read twice |
 | `r32-join` | 32, 63 | hidden feedback text, or a "From Part a" line, with no hidden `&nbsp;`, so Chrome joins it to the next word |
+| `r32-verdict` | 32 | a hidden ", correct" or ", not correct" after a choice, instead of its own sentence |
 | `r49-join` | 49 | a displayed math line that does not start and end with a hidden `&nbsp;` |
 | `r52-status` | 52 | a CYU that sends the progress line to the status message |
 | `r61-label` | 61 | a box inside its label with other text, or a box with a visible label and an aria-label |
