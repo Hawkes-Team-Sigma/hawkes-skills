@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 35 |
 | not on the reviewer checklist | 120 |
-| validator checks total | 122 ERROR / 206 WARN |
+| validator checks total | 123 ERROR / 206 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break

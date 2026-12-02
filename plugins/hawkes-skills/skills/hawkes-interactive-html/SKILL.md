@@ -71,7 +71,7 @@ A "Check Your Understanding" (CYU) is the multiple-choice practice widget that f
 - **Feedback colours are semantic, not brand.** Correct feedback stays green (`#1f9d57` on `#effaf1`, border `#bfe6cb`) and incorrect stays red (`#d14b4b` on `#fdeeee`, border `#f0c4c4`). Never repaint these to the family colour — they signal right/wrong, not identity.
 - **Structure:** a short `.context` line stating the distribution, locked tabs for a multi-part CYU (see **Multi-part CYUs** below), one MC question per part (`Part a.`, `Part b.`, ...), a 2-column `.choices` grid, and a feedback panel.
 - **Figures:** only when the figure does one of the three jobs in **Figures by widget type** below; otherwise a CYU is text and choices.
-- **Size:** `max-width:740px` — the standard width every learn-screen widget targets — and a `min-height` floor (CYU uses `min-height: 460px` on the card) — see **Embed frame** below. The navigator swaps parts in place, so verify the tallest part (longest choices + feedback open) reads well; if it needs more room, raise the floor and the GT Dimensions height rather than shrinking type. 460 is the minimum: measure every scenario and every choice with its feedback open, and set the floor just above the tallest; never copy another CYU's height (1.5b copied 1.4b's 520px and showed a large blank space, 2026-11-30). Check every scenario at 320, 340 and 375 px too, not only the first one drawn (one 9.4a table was too wide at 320 and 340 px, 2026-12-01). Never a fixed `height`, and nothing a student reads below **14px** (see the Type row under **Embed frame**).
+- **Size:** `max-width:740px` — the standard width every learn-screen widget targets — and a **flexible height: no `min-height` floor** on the card (see the Height row under **Embed frame** below). The card is as tall as the page on screen, grows when feedback opens, and posts its height to the frame on every change, like the chapter 10 hypothesis-testing CYUs. Never set a floor to clear the tallest state: 1.5b copied 1.4b's 520px and 4.6a was raised to 630px, and both showed a large blank space (Hala 2026-11-30 and 2026-12-01: "the widgets should have flexible height"). Check every scenario at 320, 340 and 375 px too, not only the first one drawn (one 9.4a table was too wide at 320 and 340 px, 2026-12-01). Never a fixed `height`, and nothing a student reads below **14px** (see the Type row under **Embed frame**).
 - **MC + EE + solution (all three required):** every choice carries feedback. The **correct** choice's feedback contains the full worked **solution** (e.g. `z = (x - μ)/σ = (54 - 60)/4 = -1.5`). Every **distractor** carries an **error explanation (EE)** that names the specific mistake (reversed subtraction order, forgot to divide by σ, divided by the mean, etc.). It names the mistake and stops: it never states the correct value (see **Question integrity**, rule 3).
 - **Assess the example's exact objective, do not copy it.** Use the same skill the Example teaches and the same abstract style (e.g. "Consider a normal distribution with a mean of μ = … and a standard deviation of σ = …"). Do NOT reuse the example's exact numbers and do NOT invent a real-world scenario unless the Example itself uses one.
 - **Standard Normal Table and Technology Instructions buttons:** which one a CYU carries follows the method the book section teaches; see **Technology Instructions button** below.
@@ -651,7 +651,7 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 - **Left-aligned with an indent**, never centred: `#hw-cyu .hx-disp{ display:block; margin:6px 0 6px 1.5em; text-align:left; }`. An Explore the Concept widget uses the same rule under its own wrapper id (`#hw-x .hx-disp{ ... }`, or whatever id the widget is scoped to). Each line is its own `.hx-disp` block built with its own `M` call (the builder is not hand-edited).
 - **Answer choices stay inline.** Display lines are for prompts, feedback and worked solutions. Inside a choice tile, a fraction is stacked at display size but stays in the line.
 - **Wrong-answer feedback stops before the final line.** A chain in wrong feedback ends at the formula or a middle step, never the value (**Question integrity**, rule 3).
-- **Check the height.** Stacked steps make feedback taller. Open the tallest part with its feedback showing, and raise `min-height` and the GT Dimensions height if needed; never shrink type below 14px.
+- **Check the height.** Stacked steps make feedback taller. The card grows with them (flexible height, no floor): open the tallest part with its feedback showing and check that nothing runs off the card at 320 and 375 px; never shrink type below 14px.
 
 Accessibility for displayed math: accessibility rule 49.
 
@@ -767,8 +767,8 @@ scaled score, years-elapsed for a calendar year, elapsed time for a clock.
 | | Rule |
 |---|---|
 | Width | **`width:100%; max-width:740px` — BOTH, always.** `max-width` alone does nothing: the card is a flex item of `body{display:flex}`, and a flex item sizes to its CONTENT, so the card stops wherever its content stops and 740 is a number that never happens. Most widgets hide this because four sentence-length choice buttons or a nine-tool tab strip push the card out to 740 anyway; a widget whose content is narrow (a short prompt plus figures) renders visibly narrow beside its siblings while every declaration in it says 740. Found Aug 2026 on CYU 2.2a; 211 of 220 widgets were missing `width:100%`. **`max-width:740px` is the STANDARD, and it is a target.** Every learn-screen widget takes it — CYU, Interactives, and Other Technologies alike — so the three families line up when a student meets them one after another in a lesson. No fixed `width`; the card still shrinks below 740 on a narrow frame. Corrected Aug 2026: this row read "744px as a CEILING, never a target", which is why widgets shipped with inner figures capped well under the card and 50px of dead space down each side. Retarget swept 220 widget files and the three Finder iframes to 740. |
-| Height | Use **`min-height`, never `height`**. A `min-height` floor can grow when content needs it; a fixed `height` cannot, and clips. |
-| Type | **14px is the floor for anything a student reads.** It matches the Learn screen's own body text (~14–16px); type a step below that reads as a caption on the page it sits in. **12px is the absolute hard floor** — a remediation target, not a design choice. Figure micro-labels may go to ~10px only when the figure genuinely has no room. Never shrink type to hit a height budget — raise the `min-height` floor and the GT Dimensions height instead. |
+| Height | **Flexible: no `height` and no `min-height` floor on the card** (decided by Hala; 58 CYU floors removed 2026-12-01). The content sets the height on every page and the widget posts it to the frame (`hw-resize`). A fixed `height` clips; a floor leaves blank space under a short page. |
+| Type | **14px is the floor for anything a student reads.** It matches the Learn screen's own body text (~14–16px); type a step below that reads as a caption on the page it sits in. **12px is the absolute hard floor** — a remediation target, not a design choice. Figure micro-labels may go to ~10px only when the figure genuinely has no room. Never shrink type to hit a height budget — the height is flexible, so let the card grow. |
 
 ### Page padding belongs to `body.hw-standalone`, never bare `body` (Aug 2026)
 
@@ -822,7 +822,7 @@ A widget is reached **three** ways and a fixed height is right for only one:
 
 | Context | Frame | Correct height |
 |---|---|---|
-| Embedded in the GT / Learn iframe | fixed height | the `min-height` floor, content scrolls or grows inside |
+| Embedded in the GT / Learn iframe | flexible | the content's own height, posted to the frame on every change |
 | Opened standalone from a printed QR | none | `height:auto`, the page scrolls once |
 | Opened from a **section QR**, via a Finder modal | the Finder's iframe | the Finder sizes the frame from the height the widget posts |
 
@@ -962,8 +962,8 @@ f.removeAttribute('srcdoc'); f.src='about:blank';
 
 Reference builds: `CYU_3.2a_Choosing_a_Dispersion_Formula.html` and
 `CYU_3.2b_Coefficient_of_Variation.html`. CYU never suffered the squeeze, because
-its card floor was always `min-height: 460px` rather than a fixed height — which is
-exactly why `min-height` is the rule above. All 21 CYU files sit at a 12px floor.
+its card never had a fixed height. (Its old 460px floor was removed 2026-12-01: the
+height is flexible, see the Height row above.) All 21 CYU files sit at a 12px floor.
 
 ## Title bar (style C) -- CYU and Interactives (decided Oct 2026)
 
@@ -1168,5 +1168,5 @@ the frame-height limit above). The widget posts its height so a listening iframe
 ```
 
 Remember: the GT **Embed/HTML** blocks do not act on this resize message — the iframe height comes
-from the block's own **Dimensions** control instead. So set that height to match the widget's
-`min-height` floor, and keep the postMessage for embeds that do listen (see **Embed frame** above).
+from the block's own **Dimensions** control instead. The widget's height is flexible (no
+floor), so keep the postMessage, which embeds that listen use to size the frame (see **Embed frame** above).
