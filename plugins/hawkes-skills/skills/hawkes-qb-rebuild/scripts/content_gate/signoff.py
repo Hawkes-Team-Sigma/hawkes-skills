@@ -29,6 +29,15 @@ reads "redo" and approval is blocked again.
 - concept covers all of that plus the stem, the part questions and the choices.
 So a wording-only fix redoes the concept sign-off but not the math one.
 
+Fingerprint v2 (Hala 2026-12-02 "Fix the gate"): the same contents, but every @Variable.X[COL] /
+\variable[X][COL] reference is replaced by that column's values in every version, and columns are
+kept by their values, not their letters (empty columns are not counted). Moving data to other
+column letters therefore changes nothing; a changed value, key, expression or setting still does.
+A record is current when its "fingerprint" (v1) equals today's v1 OR its "fp_v2" equals today's v2;
+new records store both. Records made before v2 store only v1: `carry` adds fp_v2 to such a record
+only when the copy that was signed (--from-file) still has the stored v1 fingerprint AND has the
+same v2 as the question now (the two differ in column letters only). It records no new approval.
+
 Records live in math_signoff.json at the repo root, keyed by the question's file
 name (without _writer.json / .json), so moving a file keeps its record.
 
@@ -38,6 +47,8 @@ Usage (Claude runs this when a person reports their check):
       --hand 1=0.2345 --hand 2=-2.70 --by Hala --method-ok
   python3 tools/math_signoff.py concept "<question json>" --scenarios-read 6 \
       --by Elite --keys-ok
+  python3 tools/math_signoff.py carry "<question json>" --kind math \
+      --from-file "<the copy that was signed>"     (run by Hala, never by Claude)
 """
 import argparse, datetime, hashlib, json, os, re, sys
 from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
@@ -244,14 +255,58 @@ def _math_blob(q):
     exprs = sorted((k, v.strip()) for k, v in expr_values(q).items() if k in used)
     return {"data": data, "steps": steps, "expressions": exprs, "fp": 4}
 
-def fingerprint(q, kind="math"):
+def _blob(q, kind):
     blob = _math_blob(q)
     if kind == "concept":
         blob["text"] = [str(q.get(k, "")).strip() for k in ("questionHeader", "questionStatement", "scenario")]
         blob["parts"] = [[str(s.get("questionStatement", "")).strip(),
                           [str(a.get("text", "")).strip() for a in s.get("answers") or []]]
                          for s in q.get("steps") or []]
+    return blob
+
+
+def fingerprint(q, kind="math"):
+    """v1: column letters are part of what is fingerprinted."""
+    return hashlib.sha256(json.dumps(_blob(q, kind), sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def _column_token(rows, name, letters):
+    """A column reference as its values in every version (None for an unknown variable set)."""
+    r = rows.get(str(name).lower())
+    if r is None:
+        return None
+    c = col_index(letters)
+    return "{col:" + "|".join(norm(x[c]) if c < len(x) else "" for x in r) + "}"
+
+
+def _letters_resolved(x, rows):
+    if isinstance(x, str):
+        x = VAR_ANY.sub(lambda m: _column_token(rows, m.group(1), m.group(2)) or m.group(0), x)
+        return AT_VAR.sub(lambda m: _column_token(rows, m.group(1), m.group(2)) or m.group(0), x)
+    if isinstance(x, dict):
+        return {k: _letters_resolved(v, rows) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_letters_resolved(v, rows) for v in x]
+    return x
+
+
+def fingerprint_v2(q, kind="math"):
+    """The same contents as fingerprint(), independent of iteration-table column letters (2026-12-02):
+    every variable reference is replaced by its column's values in every version, the kept data columns
+    are listed by their values (sorted, letters dropped) and an empty column is not counted."""
+    rows = var_rows(q)
+    blob = _blob(q, kind)
+    blob["data"] = {name: sorted(json.dumps(vals) for _, vals in cols if any(v != "" for v in vals))
+                    for name, cols in blob["data"].items()}
+    blob = _letters_resolved(blob, rows)
+    blob["fp"] = "v2"
     return hashlib.sha256(json.dumps(blob, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def is_current(rec, q, kind, fps=None):
+    """True when a record still covers the question: v1 fingerprint equal, or v2 equal (letters moved only)."""
+    v1, v2 = fps or (fingerprint(q, kind), fingerprint_v2(q, kind))
+    return rec.get("fingerprint") == v1 or (bool(rec.get("fp_v2")) and rec.get("fp_v2") == v2)
 
 
 # ---------- store and status ----------
@@ -298,8 +353,8 @@ def statuses(path, store=None):
         if not good:
             out[kind] = "none"
         else:
-            fp = fingerprint(q, kind)
-            out[kind] = "ok" if any(c.get("fingerprint") == fp for c in good) else "redo"
+            fps = (fingerprint(q, kind), fingerprint_v2(q, kind))
+            out[kind] = "ok" if any(is_current(c, q, kind, fps) for c in good) else "redo"
     return out
 
 
@@ -423,7 +478,7 @@ def cmd_add(a):
                                  "decimal_places": dp, "match": ok}
     rec = {"by": a.by, "date": a.date or datetime.date.today().isoformat(),
            "method_ok": bool(a.method_ok), "iteration": a.iter, "parts": parts,
-           "match": all_match, "fingerprint": fingerprint(q, "math")}
+           "match": all_match, "fingerprint": fingerprint(q, "math"), "fp_v2": fingerprint_v2(q, "math")}
     if missing:
         rec["parts_covered_elsewhere"] = {"parts": missing, "by": a.rest_covered_by}
     if a.note:
@@ -445,7 +500,8 @@ def cmd_concept(a):
     counted = bool(a.keys_ok) and a.scenarios_read >= found
     rec = {"by": a.by, "date": a.date or datetime.date.today().isoformat(),
            "keys_ok": bool(a.keys_ok), "scenarios_read": a.scenarios_read, "scenarios_found": found,
-           "counted": counted, "fingerprint": fingerprint(q, "concept")}
+           "counted": counted, "fingerprint": fingerprint(q, "concept"),
+           "fp_v2": fingerprint_v2(q, "concept")}
     if a.note:
         rec["note"] = a.note
     _save(a.json, q, "concept", rec)
@@ -469,13 +525,59 @@ def cmd_review(a):
         if kind not in kinds_needed(q):
             continue
         rec = {"type": "review", "by": a.by, "date": a.date or datetime.date.today().isoformat(),
-               "basis": a.basis, "counted": True, "fingerprint": fingerprint(then, kind)}
+               "basis": a.basis, "counted": True, "fingerprint": fingerprint(then, kind),
+               "fp_v2": fingerprint_v2(then, kind)}
         if a.note:
             rec["note"] = a.note
         _save(a.json, q, kind, rec)
-        same = rec["fingerprint"] == fingerprint(q, kind)
+        same = is_current(rec, q, kind)
         print(f"{kind}: review by {a.by} recorded" + ("" if same else
               " (changed since that review: reads redo until checked again)"))
+
+
+CARRY_NOTE = "carried over: column letters only, checked by fingerprint"
+
+
+def cmd_carry(a):
+    """Add fp_v2 to a record that holds only a v1 fingerprint, when the copy that was signed (--from-file)
+    and the question now differ in column letters only. Run by Hala. It records no approval: a record that
+    did not count before does not count after, and nothing is written unless every check passes."""
+    global STORE
+    if a.store:
+        STORE = os.path.abspath(a.store)
+    q, then = load_q(a.json), load_q(a.from_file)
+    key = file_key(a.json)
+    if file_key(a.from_file) != key:
+        sys.exit(f"REFUSED: --from-file is {file_key(a.from_file)}, not {key}.")
+    if a.kind not in kinds_needed(q):
+        sys.exit(f"REFUSED: {key} has no part that needs a {a.kind} sign-off.")
+    store = load_store()
+    entry = store.get(key)
+    if not entry:
+        sys.exit(f"REFUSED: {STORE} has no record for {key}.")
+    v1_then, v2_then = fingerprint(then, a.kind), fingerprint_v2(then, a.kind)
+    v1_now, v2_now = fingerprint(q, a.kind), fingerprint_v2(q, a.kind)
+    recs = [c for c in ([entry.get(a.kind)] + list(entry.get(a.kind + "_checks") or []))
+            if isinstance(c, dict) and c.get("fingerprint") == v1_then]
+    if not recs:
+        have = sorted({c.get("fingerprint") for c in checks(entry, a.kind)})
+        sys.exit(f"REFUSED: no {a.kind} record of {key} was signed on --from-file "
+                 f"(its fingerprint {v1_then}; stored {', '.join(map(str, have)) or 'none'}).")
+    if v2_then != v2_now:
+        sys.exit(f"REFUSED: {key} {a.kind}: the question changed in more than column letters since that copy "
+                 f"(v2 {v2_then} -> {v2_now}); the sign-off must be redone.")
+    if v1_then == v1_now:
+        print(f"{key} {a.kind}: the stored fingerprint already matches the question; nothing to carry.")
+        return
+    note = f"{CARRY_NOTE} ({datetime.date.today().isoformat()}, from {os.path.basename(a.from_file)})"
+    for c in recs:                     # entry[kind] and its copy in <kind>_checks are separate objects
+        c["fp_v2"] = v2_now
+        c["carry_note"] = note
+    save_store(store)
+    who = sorted({f"{c.get('by')} {c.get('date')}" for c in recs})
+    print(f"{key} {a.kind}: CARRIED OVER ({'; '.join(who)}): fp_v2 {v2_now} added to {STORE}")
+    if not any(_rec_ok(c, a.kind) for c in recs):
+        print("Note: that record did not count before and still does not count.")
 
 
 def _save(path, q, kind, rec):
@@ -558,6 +660,12 @@ def main():
     r.add_argument("--date")
     r.add_argument("--note")
     r.set_defaults(fn=cmd_review)
+    k = sub.add_parser("carry", help="carry a sign-off over a column-letter-only change (run by Hala)")
+    k.add_argument("json", help="the question as it is now")
+    k.add_argument("--from-file", required=True, help="the copy of the question that was signed")
+    k.add_argument("--kind", choices=["math", "concept"], required=True)
+    k.add_argument("--store", help="the sign-off store to update (default: %s)" % ("MATH_SIGNOFF_STORE or math_signoff.json"))
+    k.set_defaults(fn=cmd_carry)
     a = p.parse_args()
     a.fn(a)
 

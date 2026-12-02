@@ -21,6 +21,8 @@ Checks EVERY version of EVERY question in a folder of writer (Format B) files:
      No baseline = a new question: every part needs it. A sign-off covers the file as it is; any
      later change to data, answers or settings makes it "redo". Claude never records one from its
      own work, a record "by Claude" never counts, and no exception can cover a missing sign-off.
+     Column letters do not count (2026-12-02): a record is current when its v1 fingerprint OR its fp_v2
+     (letters replaced by the column values) matches; `signoff.py carry` adds fp_v2 to an older record.
 Only findings listed in an exceptions file WITH an approver count as accepted (never sign-off ones).
 
 The report is tied to the exact files: it stores each file's SHA-256, so editing any
@@ -43,7 +45,7 @@ PS_DIR = SKILLS + '/hawkes-qb-rebuild/scripts/practice_student'
 VALIDATOR = SKILLS + '/hawkes-beg-authoring-rules/scripts/validate_format_b.py'
 SUB = '_content_gate'                     # report, specs and exceptions live here, next to the files
 REPORT = SUB + '/report.json'
-GATE_VERSION = '1.4 (2026-11-19, concept read at the Learn walk for rebuilds)'
+GATE_VERSION = '1.5 (2026-12-02, sign-offs and version pairing independent of column letters)'
 sys.path.insert(0, PS_DIR)
 sys.path.insert(0, HERE)
 NOT_A_PERSON = {'', 'claude', 'assistant', 'ai', 'agent', 'gate'}
@@ -83,10 +85,10 @@ def signoff_findings(path, folder, base):
     out = []
     entry = ms.load_store().get(ms.file_key(path)) or {}
     for kind, ps_ in need.items():
-        fp = ms.fingerprint(q, kind)
+        fps = (ms.fingerprint(q, kind), ms.fingerprint_v2(q, kind))   # v2: column letters do not count (2026-12-02)
         recs = ms.checks(entry, kind)
         good = [c for c in recs if ms._rec_ok(c, kind) and (c.get('by') or '').strip().lower() not in NOT_A_PERSON]
-        if any(c.get('fingerprint') == fp for c in good):
+        if any(ms.is_current(c, q, kind, fps) for c in good):
             continue
         what = ('method approved and one version worked by hand or on the TI-84' if kind == 'math'
                 else 'every scenario read, keys confirmed')

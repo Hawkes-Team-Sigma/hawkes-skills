@@ -55,19 +55,31 @@ def graded(q, st, row):
 def pair_versions(rows_o, rows_q):
     """[(original index, current index)]: each current version paired with the original version it came
     from, by the most equal cells (dropped versions shift every later position, so position is no guide).
-    Greedy on the best scores; a pair needs at least half its non-empty cells equal."""
-    def score(a, b):
+    Greedy on the best scores; a pair needs at least half its non-empty cells equal. Two passes
+    (2026-12-02): first the same cells in the same columns; then, for versions still unpaired, the same
+    cell VALUES whatever their column letter (relettered columns made every version of 8.3.RD1 look new),
+    with the same-column score breaking ties; only what is left after both is paired by position."""
+    from collections import Counter
+
+    def same_col(a, b):
         n = sum(1 for x, y in zip(a, b) if x and x == y)
         m = max(1, min(sum(1 for x in a if x), sum(1 for y in b if y)))
         return n / m
-    cand = sorted(((score(o, q), i, j) for i, o in enumerate(rows_o) for j, q in enumerate(rows_q)), reverse=True)
+
+    def same_val(a, b):
+        ca, cb = Counter(x for x in a if x), Counter(y for y in b if y)
+        m = max(1, min(sum(ca.values()), sum(cb.values())))
+        return sum((ca & cb).values()) / m, same_col(a, b)
     used_o, used_q, pairs = set(), set(), []
-    for s, i, j in cand:
-        if s < 0.5:
-            break
-        if i in used_o or j in used_q:
-            continue
-        used_o.add(i); used_q.add(j); pairs.append((i, j))
+    for score in (same_col, same_val):
+        cand = sorted(((score(o, q), i, j) for i, o in enumerate(rows_o) if i not in used_o
+                       for j, q in enumerate(rows_q) if j not in used_q), reverse=True)
+        for s, i, j in cand:
+            if (s[0] if isinstance(s, tuple) else s) < 0.5:
+                break
+            if i in used_o or j in used_q:
+                continue
+            used_o.add(i); used_q.add(j); pairs.append((i, j))
     # versions left over on both sides (their columns were rewritten): paired in order
     lo = [i for i in range(len(rows_o)) if i not in used_o]
     lq = [j for j in range(len(rows_q)) if j not in used_q]
