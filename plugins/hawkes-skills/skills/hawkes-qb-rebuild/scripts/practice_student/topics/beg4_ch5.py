@@ -386,7 +386,9 @@ def tail_facts(q, row):
     """(n, p, k, event 'gt' / 'ge', threshold of Part 2) from the words of 5.2.CQ7, CQ8, CQ9, CQ11."""
     h, p1 = head(q, row), txt(q, q.steps[0].get('questionStatement'), row)
     p2 = txt(q, q.steps[1].get('questionStatement'), row) if len(q.steps) > 1 else ''
-    m = re.search(r'operates an? (\d+)-seat aircraft\. To allow for no-shows, it sells (\d+) tickets', h)
+    # "operates an aircraft with N seats" (2026-12-02); "operates a N-seat aircraft" before it
+    m = re.search(r'operates an aircraft with (\d+) seats\. To allow for no-shows, it sells (\d+) tickets', h) or \
+        re.search(r'operates an? (\d+)-seat aircraft\. To allow for no-shows, it sells (\d+) tickets', h)
     if m and re.search(r'P\(X > %s\)' % m.group(1), p1):
         return int(m.group(2)), pct(h, r'shows up independently with a probability of (\d+)%'), int(m.group(1)), 'gt', Fraction(1, 2), 'majority'
     m = re.search(r'buys a lot of (\d+) of these phones', h)
@@ -868,7 +870,8 @@ def check_cum_tables(q, row, i, want=None):
             bad.append('rows %s, not 0 to %d' % (sorted(body_)[:3] + ['...'] + sorted(body_)[-2:], n))
         if bad:
             out.append(err('table', 'Part %d solution' % (i + 1), 'a cell of the cumulative binomial table is not P(X <= x) to four places.', '; '.join(bad[:4])))
-        h = re.search(r'Highlighted: row x = (\d+), column p = (\d+(?:\.\d+)?), value (\d+(?:\.\d+)?)', cap)
+        # "row x=1" / "column p=0.50" when the caption holds an expression (2026-12-02), "x = 1" in plain text before
+        h = re.search(r'Highlighted: row x ?= ?(\d+), column p ?= ?(\d+(?:\.\d+)?), value (\d+(?:\.\d+)?)', cap)
         if 'Highlighted' in cap and not h:
             out.append(err('table', 'Part %d solution' % (i + 1), 'the caption of the table excerpt was not understood.', cap[-90:]))
         if want and h:
@@ -1093,7 +1096,7 @@ def c_binterp(q, row, unit, i, j):
     t = txt(q, q.steps[0].get('questionStatement'), row)
     p = pct(t, r'independently with a probability of (\d+)%')
     n = N1(r'follows a group of (\d+) ', t, int)
-    m = re.search(r'P\(X=(\d+)\)=(\d+(?:\.\d+)?)%', t.replace(' ', ''))
+    m = re.search(r'P\(X=(\d+)\)[=≈](\d+(?:\.\d+)?)%', t.replace(' ', ''))     # ≈ since 2026-12-02, = before
     if not (p and n and m):
         return [('ERROR', 'cannot-read-data', 'the stem could not be read.', t[:200])]
     x, st = int(m.group(1)), D(m.group(2))
@@ -1305,7 +1308,9 @@ def c_lambda(q, row, unit, i, j):
     lam, new, unitw, _ = f
     if i == 0:
         return J(q, row, unit, rules([(r'is the mean number of calls in %s' % re.escape(unitw), T), (r'maximum possible', F),           # CONCEPT
-                                      (r'most common \(mode\)', F), (r'standard deviation', F)]), 'CONCEPT: lambda is the mean count in the interval')
+                                      (r'most common \(mode\)', F), (r'standard deviation', F),
+                                      (r'^It is the probability of receiving a call in %s\.$' % re.sub(r'^one\\ ', '(?:one|an?) ', re.escape(unitw)), F)]),   # λ is a count, not a probability (2026-12-02)
+                     'CONCEPT: lambda is the mean count in the interval')
     if i == 1:
         return J(q, row, unit, rules([(r'^The new λ would stay (\d+(?:\.\d+)?)', lambda m: D(m.group(1)) == new),
                                       (r'^The new λ would be (\d+(?:\.\d+)?), since the expected number of calls is proportional to time, and probabilities would shift toward fewer', lambda m: D(m.group(1)) == new and new < lam),
@@ -1324,7 +1329,7 @@ def c_lambda(q, row, unit, i, j):
 def pi_facts(q, row):
     t = txt(q, q.steps[0].get('questionStatement'), row)
     lam = N1(r'at an average rate of (\d+(?:\.\d+)?) per', t)
-    m = re.search(r'P\(X ?= ?(\d+)\) ?= ?(\d+(?:\.\d+)?)', t)
+    m = re.search(r'P\(X ?= ?(\d+)\) ?[=≈] ?(\d+(?:\.\d+)?)', t)                 # ≈ since 2026-12-02, = before
     return (lam, int(m.group(1)), D(m.group(2))) if lam is not None and m else None
 
 
@@ -1333,8 +1338,12 @@ def c_pinterp(q, row, unit, i, j):
     if not f:
         return [('ERROR', 'cannot-read-data', 'the stem could not be read.')]
     lam, x, st = f
-    P = R(ppmf(lam, x), 3)
-    ge = R(1 - pcdf(lam, x - 1), 3)
+    # Poisson probabilities to four places (BEG3 5.3; 2026-12-02 files); the older copies state three
+    dp = len(str(st).split('.')[1]) if '.' in str(st) else 0
+    if dp not in (3, 4):
+        return [('ERROR', 'cannot-read-data', 'the stated probability has %d decimal places, not four (or the older three).' % dp)]
+    P = R(ppmf(lam, x), dp)
+    ge = R(1 - pcdf(lam, x - 1), dp)
     return J(q, row, unit, rules([(r'there is about a (\d+(?:\.\d+)?) probability that exactly (\d+) ', lambda m: D(m.group(1)) == P == st and int(m.group(2)) == x),
                                   (r'there is about a (\d+(?:\.\d+)?) probability that at least (\d+) ', lambda m: D(m.group(1)) == ge),
                                   (r'^About [\d.]+% of all .* occur in groups of exactly', F),                          # CONCEPT
@@ -1377,7 +1386,7 @@ def c_pscale(q, row, unit, i, j):
 def pa_facts(q, row):
     t = txt(q, q.steps[0].get('questionStatement'), row)
     lam = N1(r'at an average rate of (\d+(?:\.\d+)?) per', t)
-    st = N1(r'P\(X ?≥ ?1\) ?= ?(\d+(?:\.\d+)?)', t)
+    st = N1(r'P\(X ?≥ ?1\) ?[=≈] ?(\d+(?:\.\d+)?)', t)                       # ≈ since 2026-12-02, = before
     return (lam, st) if lam is not None and st is not None else None
 
 
@@ -1396,7 +1405,9 @@ def c_patleast(q, row, unit, i, j):
 def shoe_facts(q, row):
     h = head(q, row)
     rate = N1(r'at an average rate of (\d+(?:\.\d+)?) catches per hour', h)
-    hrs = N1(r'for an? (\d+)-hour daylight session', h)
+    hrs = N1(r'for a daylight session of (\d+) hours', h)                       # 2026-12-02 wording
+    if hrs is None:
+        hrs = N1(r'for an? (\d+)-hour daylight session', h)
     return (rate, hrs, rate * hrs) if rate and hrs else None
 
 
@@ -1948,8 +1959,11 @@ def v_pinterp(q, row, spec):
         return unread('the stem', ask(q, row)[:200])
     lam, x, st = f
     out = []
-    if R(ppmf(lam, x), 3) != st:
-        out.append(err('stem-data', 'stem', 'the P(X = x) stated is not the Poisson value.', '%s vs %s' % (st, R(ppmf(lam, x), 3))))
+    dp = len(str(st).split('.')[1]) if '.' in str(st) else 0      # four places (2026-12-02 files), three in the older copies
+    if dp not in (3, 4):
+        out.append(err('stem-data', 'stem', 'the P(X = x) stated has %d decimal places, not four (or the older three).' % dp, str(st)))
+    elif R(ppmf(lam, x), dp) != st:
+        out.append(err('stem-data', 'stem', 'the P(X = x) stated is not the Poisson value.', '%s vs %s' % (st, R(ppmf(lam, x), dp))))
     return out + need(q, row, 0, [x, st, lam])
 
 
@@ -2020,7 +2034,8 @@ def v_hurr(q, row, spec):
     # the table excerpt (Table panel): every row is the Poisson P(X = x) to four places; its sum and the complement
     tab = [t for t in tables(q, q.steps[0].get('solution'), row) if t['rows'] and t['rows'][0][0] == 'x']
     rows_ = [(int(r[0]), D(r[1])) for t in tab for r in t['rows'][1:] if len(r) == 2 and r[0].isdigit()]
-    if rows_ != [(x, R(ppmf(lam, x), 4)) for x in range(k)] or not tab or 'λ = %s' % lam not in tab[0]['caption'] or 'λ=%s' % lam not in tab[0]['rows'][0][-1].replace(' ', ''):
+    # the caption's "λ = 1.8" is an expression since 2026-12-02 (renders "λ=1.8"); plain text before
+    if rows_ != [(x, R(ppmf(lam, x), 4)) for x in range(k)] or not tab or not re.search(r'λ ?= ?%s(?!\d)' % re.escape(str(lam)), tab[0]['caption']) or 'λ=%s' % lam not in tab[0]['rows'][0][-1].replace(' ', ''):
         out.append(err('table', 'Part 1 solution', 'the Poisson table excerpt is not P(X = x) for x = 0 to %d, lambda = %s.' % (k - 1, lam), rows_))
     tp = ''.join(txt(q, h_, row) for tl, h_ in panels(q, 0) if tl == 'table').replace(' ', '')
     rs = [R(ppmf(lam, x), 4) for x in range(k)]
