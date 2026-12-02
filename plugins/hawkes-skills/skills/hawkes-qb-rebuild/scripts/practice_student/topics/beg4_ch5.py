@@ -1210,7 +1210,17 @@ def c_btable(q, row, unit, i, j):
     n, p, xs, ps = f
     if i == 0:
         mode = xs[ps.index(max(ps))]
-        return J(q, row, unit, lambda s: D(s) == mode if re.fullmatch(r'\d+', s) else None, 'the largest probability is at x = %d' % mode)
+        def mode_true(s):
+            # a bare count, or a count with its reason (5.2.RD1 since 2026-12-02): the count must be the mode, and a reason
+            # that quotes P(X = x) = p must quote the mode and its table probability
+            m = re.fullmatch(r'(\d+)(?:, because (.*))?', s)
+            if not m:
+                return None
+            if D(m.group(1)) != mode:
+                return False
+            pq = re.search(r'P\s*\(\s*X\s*=\s*(\d+)\s*\)\s*=\s*([\d.]+)', m.group(2) or '')
+            return not pq or (D(pq.group(1)) == mode and D(pq.group(2)) == max(ps))
+        return J(q, row, unit, mode_true, 'the largest probability is at x = %d' % mode)
     v = ps[xs.index(n)] if n in xs else None
     return J(q, row, unit, lambda s: D(s) == v if re.fullmatch(r'[\d.]+', s) else None, 'P(X = %d) = %s' % (n, v))
 
