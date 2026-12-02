@@ -387,13 +387,14 @@ def tail_facts(q, row):
     h, p1 = head(q, row), txt(q, q.steps[0].get('questionStatement'), row)
     p2 = txt(q, q.steps[1].get('questionStatement'), row) if len(q.steps) > 1 else ''
     # "operates an aircraft with N seats" (2026-12-02); "operates a N-seat aircraft" before it
-    m = re.search(r'operates an aircraft with (\d+) seats\. To allow for no-shows, it sells (\d+) tickets', h) or \
+    m = re.search(r'has (\d+) appointment slots in a day\. To allow for no-shows, it books (\d+) patients', h) or \
+        re.search(r'operates an aircraft with (\d+) seats\. To allow for no-shows, it sells (\d+) tickets', h) or \
         re.search(r'operates an? (\d+)-seat aircraft\. To allow for no-shows, it sells (\d+) tickets', h)
     if m and re.search(r'P\(X > %s\)' % m.group(1), p1):
         return int(m.group(2)), pct(h, r'shows up independently with a probability of (\d+)%'), int(m.group(1)), 'gt', Fraction(1, 2), 'majority'
-    m = re.search(r'buys a lot of (\d+) of these phones', h)
+    m = re.search(r'plants (\d+) of these seeds', h) or re.search(r'buys a lot of (\d+) of these phones', h)
     k = N1(r'Find P\(X > (\d+)\)', p1, int)
-    if m and k is not None and re.search(r'more than (?:one|%d) phones? in the lot fails' % k, p1):
+    if m and k is not None and re.search(r'more than (?:one|%d) (?:phones? in the lot fails|of the planted seeds fails)' % k, p1):
         th = N1(r'only if its probability is less than (\d+(?:\.\d+)?)', p2)
         return int(m.group(1)), pct(h, r'independently with a probability of (\d+)%'), k, 'gt', Fraction(th) if th else None, 'negligible'
     m = re.search(r'A quiz has (\d+) multiple-choice questions, each with (\d+) answer choices and one correct answer\. A student passes by answering at least (\d+) questions correctly', h)
@@ -414,9 +415,9 @@ def tail_value(n, p, k, ev_):
 
 def zero_facts(q, row):
     h = head(q, row)
-    n, p = N1(r'orders a shipment of (\d+) ', h, int), pct(h, r'defective independently with probability (\d+)%')
+    n, p = N1(r'orders a shipment of (\d+) ', h, int), pct(h, r'defective (?:\(fails to bloom\) )?independently with probability (\d+)%')
     p2 = txt(q, q.steps[1].get('questionStatement'), row)
-    n2, q2 = N1(r'ships (\d+) [\w ]+ per shipment', p2, int), pct(p2, r'defective independently with probability (\d+)%')
+    n2, q2 = N1(r'ships (\d+) [\w ]+ per shipment', p2, int), pct(p2, r'defective (?:\(fails to bloom\) )?independently with probability (\d+)%')
     return (n, p, n2, q2) if None not in (n, p, n2, q2) else None
 
 
@@ -541,7 +542,7 @@ def quantities(q, row, spec):
             put(Q, 'tail_tbl', 'tail', 'right', 1 - R(bcdf(n, k if e == 'gt' else k - 1, p), 4), '1 minus the 4-place table value')
             if e == 'gt':
                 ws = [('ge', r'does not belong in the count|includes the case of exactly'), ('eq', r'means two or more, not exactly'),
-                      ('le', r'this is the probability (?:that the flight is not|of at most)')]
+                      ('le', r'this is the probability (?:that the (?:flight|day) is not|of at most)')]
                 put(Q, 'w_all', 'tail', 'wrong', bpmf(n, n, p), 'P(X = n), every trial a success', r'not only when every')
             else:
                 ws = [('gt', r'must be included and not excluded'), ('eq', r'not exactly the passing mark|not for that exact number alone'),
@@ -1155,14 +1156,14 @@ def c_tail(q, row, unit, i, j):
     ab = lambda m: D(m.group(1)) == P4
     if kind == 'majority':
         rs = [(r'^No\. Overbooking has probability only about (\d+(?:\.\d+)?), so it occurs on a small share', lambda m: ab(m) and P < th),
-              (r'^Yes\. Passengers are very likely to show up, so most flights end up overbooked', P > th),
-              (r'^Yes\. A chance of about (\d+(?:\.\d+)?) is high enough to expect overbooking on nearly every flight', lambda m: P > Fraction(9, 10)),
+              (r'^Yes\. (?:Passengers|Patients) are very likely to show up, so most (?:flights|days) end up overbooked', P > th),
+              (r'^Yes\. A chance of about (\d+(?:\.\d+)?) is high enough to expect overbooking on nearly every (?:flight|day)', lambda m: P > Fraction(9, 10)),
               (r'^No\. An overbooking situation can never actually occur', P == 0)]
     elif kind == 'negligible':
         rs = [(r'^No\. A probability of about (\d+(?:\.\d+)?) is not negligible', lambda m: ab(m) and P >= th),
-              (r'^Yes\. A single phone rarely fails, so more than one almost never does', P < th),
+              (r'^Yes\. A single (?:phone rarely fails|seed rarely fails to sprout), so more than one almost never does', P < th),
               (r'^Yes\. A probability of about (\d+(?:\.\d+)?) is small enough to treat as zero', lambda m: P < th),
-              (r'^No\. More than one phone is certain to fail', P == 1)]
+              (r'^No\. More than one (?:phone|seed) is certain to fail', P == 1)]
     elif kind == 'good':
         rs = [(r'^No\. The probability of passing by guessing is only about (\d+(?:\.\d+)?)', lambda m: ab(m) and P < th),
               (r'^Yes\. Guessing each question gives a good chance', P >= th),
