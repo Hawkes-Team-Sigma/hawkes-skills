@@ -195,7 +195,9 @@ def parse_sp(t, data):
         exprs.append(e)
     if len(exprs) == 1 and '(?,?,?)' in exprs[0]:
         a = re.search('row 1, type the area ⟦(%s)⟧' % NUM, t)
-        ms = re.search('the mean ⟦(%s)⟧ , and the standard deviation ⟦(%s)⟧' % (NUM, NUM), t)
+        # "the mean 0, and the standard deviation 1" or, since the 2026-12 voice pass, "the mean is 0, and the
+        # standard deviation is 1"
+        ms = re.search('the mean (?:is )?⟦(%s)⟧ , and the standard deviation (?:is )?⟦(%s)⟧' % (NUM, NUM), t)
         if not a or not ms:
             return 'SPSS ?-template: area, mean or standard deviation not found'
         exprs = [exprs[0].replace('(?,?,?)', '(%s,%s,%s)' % (a.group(1), ms.group(1), ms.group(2)))]
@@ -217,7 +219,8 @@ def parse_sp(t, data):
 
 def parse_ds(t, data):
     # chi-square: Inner bounds of chisqdist(df) for the area, then sqrt(K / bound) for each endpoint
-    m = re.search('degrees of freedom ⟦(\\d+)⟧ .*?Inner region.*?Enter ⟦(%s)⟧ as the area' % NUM, t)
+    # "degrees of freedom 24" or, since the 2026-12 voice pass, "degrees of freedom is 24"
+    m = re.search('degrees of freedom (?:is )?⟦(\\d+)⟧ .*?Inner region.*?Enter ⟦(%s)⟧ as the area' % NUM, t)
     if 'chi^2 distribution' in t and m:
         k = re.search('Compute ⟦\\(n-1\\)s\\^\\{2\\}=[^⟧]*=(%s)⟧' % NUM, t)
         reads = re.findall('read ⟦(%s)⟧ and ⟦(%s)⟧' % (NUM, NUM), t)
@@ -298,7 +301,10 @@ def parse_jmp(t, data):
             out.update(parts_card=[v.group(1)] if v else [])
         return out
     if 'ConfidenceIntervalsForTheMean' in t:
-        xb = re.search('Sample Average ⟦(%s)⟧ , Population Standard Deviation ⟦(%s)⟧ and Sample Size ⟦(\\d+)⟧' % (NUM, NUM), t)
+        # "Enter Sample Average 67, ..." or, since the 2026-12 voice pass, "Enter Sample Average is 67, ...
+        # and Sample Size is 85"
+        xb = re.search('Sample Average (?:is )?⟦(%s)⟧ , Population Standard Deviation (?:is )?⟦(%s)⟧ and Sample Size (?:is )?⟦(\\d+)⟧'
+                       % (NUM, NUM), t)
         # "Set Confidence Level to 0.95" or, since 2026-11-21 ("**Field** is value"), "Confidence Level is 0.95"
         c = re.search('(?:Set Confidence Level to|Confidence Level is) ⟦(%s)⟧' % NUM, t)
         if not xb or not c:
