@@ -93,7 +93,7 @@ one investigation told across lessons, so the review adds what a lesson walk can
   `thn_tech.py`, `thn_guide_content.py`), never in the JSONs by hand; rebuild the questions, the guides (TH2
   prototypes) and the workbook; `tools/check_thread_arc.py n` PASS and validator 0 errors on every question; a
   question fix that changes a key, a wording the guides quote, or a number carries to both guides in the same commit.
-  Upload list: "BEG 4e Real Data Thread n | BEG 4e x.y.THn".
+  Upload list: "<QB folder exactly as QB shows it> | BEG 4e x.y.THn" (thread folders are "BEG4 Thread n: <title>"; TH9 is "BEG4 Thread 9; A Matter of Heart"; never guess it).
 
 ## What the pilot taught (keep)
 - Most dropped findings were decisions a reviewer had not seen -> DECIDED.md for every lane.
