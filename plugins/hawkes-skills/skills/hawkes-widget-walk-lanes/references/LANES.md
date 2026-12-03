@@ -172,7 +172,7 @@ Each finding quotes the book's wording to use instead.
 - Same end button.
 - Same typed-answer checking (decimals, tolerance, what a wrong typed value shows).
 - Same keyboard behaviour.
-- Same source line form.
+- Same source line form: the book's citation pattern (`Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`), as lane 13 gives it.
 
 Give a table: `Behaviour | This widget | Reference widgets (names) | Rule`. A difference with no written rule is a JUDGMENT item. Name the majority pattern as the proposed standard.
 

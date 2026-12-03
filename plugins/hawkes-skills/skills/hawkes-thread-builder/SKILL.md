@@ -154,7 +154,10 @@ Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–33). In brief:
   so by-hand work matches.
 - **Verified, cited real data (required).** Every number is verified against its
   primary source before use and cited with an access date — in the scenario
-  text, in the JSON (`realData: "Yes"`, `dataSource`), and in the Excel. No
+  text, in the JSON (`realData: "Yes"`, `dataSource`), and in the Excel.
+  The on-screen source line follows the book's citation pattern (Hala, 2026-12-03):
+  `Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`
+  (organization as author when no person; dates like `17 Sep. 2018`; access date in brackets). No
   invented or unverified values; if a figure can't be traced to the source, it
   doesn't ship.
 

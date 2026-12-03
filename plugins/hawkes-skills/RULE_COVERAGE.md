@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
 | not in any authoring doc | 36 |
 | not on the reviewer checklist | 121 |
-| validator checks total | 124 ERROR / 206 WARN |
+| validator checks total | 124 ERROR / 207 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -73,7 +73,7 @@ A rule is only real if something fails when it is broken. This table is the answ
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
 - **citation-label-plain** — Citation coordinates (journal year/volume/issue/page, 'Table 226.40') stay PLAIN TEXT; a quoted statistic in the same source line is data and goes through the Expression Builder  
-  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md  
+  documented in: hawkes-beg-authoring-rules/SKILL.md, hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md, hawkes-qb-authoring/SKILL.md  
   reviewer: **not checked**
 - **ee-redirect-separator** — A per-answer EE separates its closer with SEP_PARA (<br /><br />), never the Header/Body divider — the writer turns the FIRST <br />\n<br />\n into the divider, which would promote the diagnosis into a Header. NO CHECK YET: adding one needs a bank-wide ratchet re-bank first  
   documented in: **nowhere**  
@@ -205,7 +205,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `attached-panel-no-spacer` | NONE | 0/0 | — | 1 |
 | `bare-value-not-explorable` | NONE | 0/0 | — | 2 |
 | `choices-distinguishable` | NONE | 0/0 | — | 1 |
-| `citation-label-plain` | NONE | 0/0 | — | 2 |
+| `citation-label-plain` | NONE | 0/0 | — | 3 |
 | `decision-cutoff-in-stem` | NONE | 0/0 | — | 1 |
 | `ee-names-misconception-only` | NONE | 0/0 | — | 3 |
 | `ee-no-pointing-at-other-option` | NONE | 0/0 | — | 1 |

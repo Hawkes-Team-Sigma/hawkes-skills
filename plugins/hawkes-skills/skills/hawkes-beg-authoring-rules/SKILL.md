@@ -4408,6 +4408,12 @@ chapter files — the only changes were TB7's three false warnings disappearing.
     rather than dropping the tag.
 - **Verify real data** against the cited source; values must match exactly.
   Source line italic (`<em>`) at the **bottom** of the stem.
+- **Source line format: the book's citation pattern** (Hala, 2026-12-03; there was no format rule before):
+  `Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`
+  With no person as author, the organization takes the author's place (`Source: Pew Research Center. "Title." ...`).
+  Dates as the book writes them (`17 Sep. 2018`); the access date in brackets with no word before it (`(28 Jan. 2019)`).
+  Book model (BEG3 Ch 1): `Source: Perrin, Andrew. "5 Facts About Americans and Video Games." 17 Sep. 2018. http://www.pewresearch.org/... (28 Jan. 2019).`
+  The same format is used in widgets (hawkes-interactive-html, walk-through item 12) and threads.
 - **The source appears ONCE, in the stem — never repeated in a tutor**
   (QB editors, 2026-08-05). It is already on screen in the question statement /
   `questionHeader`, so the Hint, Solution, GEE and SBS must not carry it again.

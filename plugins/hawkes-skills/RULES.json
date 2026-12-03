@@ -1387,7 +1387,8 @@
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
-   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md"
+   "hawkes-beg-authoring-rules/references/EXPRESSION_BUILDER_RULE.md",
+   "hawkes-qb-authoring/SKILL.md"
   ]
  },
  {

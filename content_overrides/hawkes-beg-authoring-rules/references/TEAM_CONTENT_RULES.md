@@ -53,7 +53,7 @@ The data must be ratio data: every data set is a named ratio variable (prices, c
 
 **A7. Real data is verified and cited.**
 
-Values match the cited source exactly. The source line is one short line, data source only, at the bottom of the stem, and it is not repeated in the tutor. Use random-sample data that meets the test’s conditions (for example, GSS 2024 uses the main sample only, not the oversample).
+Values match the cited source exactly. The source line sits at the bottom of the stem, follows the book's citation pattern, and is not repeated in the tutor: `Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).` With no person as author, the organization takes the author's place; dates as the book writes them (`17 Sep. 2018`), the access date in brackets (`(28 Jan. 2019)`). Use random-sample data that meets the test’s conditions (for example, GSS 2024 uses the main sample only, not the oversample).
 
 **A8. Neutral treatment of sensitive topics.**
 
