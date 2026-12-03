@@ -217,7 +217,8 @@ def ch5_program(tool, t, low, card, ch5):
         cells = {}
         for c, v in re.findall('in (B\\d+) type ⟦(%s)⟧' % NUM, t):
             cells[c] = v
-        for v, r in re.findall('⟦(%s)⟧ in row (\\d+)' % NUM, t):
+        # 'the sample size, ⟦61⟧ , in row 3' (BEG4 7.3 walk #47, 2026-12-03) as well as '⟦61⟧ in row 3'
+        for v, r in re.findall('⟦(%s)⟧ ?,? in row (\\d+)' % NUM, t):
             cells['B' + r] = v
         for r, v in re.findall('[Ii]n row (\\d+), the label is [^⟦;]*?and the value is ⟦(%s)⟧' % NUM, t):
             cells['B' + r] = v
@@ -352,7 +353,7 @@ def program(tool, t):
         cells = {}
         for c, v in re.findall('in (B\\d+) type ⟦(%s)⟧' % NUM, t):
             cells[c] = v
-        for v, r in re.findall('⟦(%s)⟧ in row (\\d+)' % NUM, t):
+        for v, r in re.findall('⟦(%s)⟧ ?,? in row (\\d+)' % NUM, t):   # also 'size, ⟦61⟧ , in row 3'
             cells['B' + r] = v
         forms = [(c, re.sub('[\\s⟦⟧]', '', f)) for c, f in re.findall(r'Click (B\d+) ,? type (.*?) and press Enter', t)]
         if not forms:   # Ch 6: 'In a cell, type ⟦=NORM.INV(..)⟧', 'In one cell ... In another cell, type ⟦..⟧'
