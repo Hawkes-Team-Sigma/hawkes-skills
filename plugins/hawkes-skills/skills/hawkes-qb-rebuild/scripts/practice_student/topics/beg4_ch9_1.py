@@ -244,7 +244,7 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch91_practical':
         lo, hi = _iv(s)
         if 'Does the fact' in pt:
-            rules = [(r'^No\. The interval shows that the means differ, but not whether', lo > 0),
+            rules = [(r'^No\. The interval shows that the population means differ, but not whether', lo > 0),
                      (r'^Yes\. The interval does not contain 0', F), (r'probability', F),
                      (r'shows that the two population means are equal', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
@@ -283,7 +283,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^The interval becomes narrower, and its width is multiplied by \(1 \d+\)', F),
                      (r'^The interval becomes wider', F), (r'^The width is unchanged', F)]
             return _judge(ch, _rules(rules), 'n times %s' % k)
-        rules = [(r'^For fixed sample sizes, a higher confidence level gives a wider interval', True),
+        rules = [(r'^A higher confidence level widens the interval unless the samples are made larger', True),
                  (r'^A higher confidence level gives a narrower interval', F),
                  (r'^The width depends only on the confidence level', F),
                  (r'more likely to contain the sample means', F)]
