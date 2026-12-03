@@ -213,7 +213,7 @@ def _failed(s):
         f.append('random')
     if re.search(r'couples|same patients|pairs of|each car once|before and after', s):
         f.append('independent')
-    if re.search(r'population standard deviations are not known', s):
+    if not re.search(r'give population standard deviations', s):
         f.append('sigma')
     ns = [int(x) for x in re.findall(r'sample has (\d+) values', s)]
     if not re.search(r'approximately normally distributed', s) and ns and min(ns) < 30:
@@ -236,9 +236,9 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^The two samples are the same size', F), (r'^The samples are too small', F),
                      (r'^The two population means are expected to differ', F)]
         else:
-            rules = [(r'^Whether each value in one sample is paired or matched', True),
-                     (r'^Whether the two sample means are close', F), (r'^Whether each sample has at least', F),
-                     (r'^Whether the two sample standard deviations are equal', F)]
+            rules = [(r'^Each value in one sample is paired or matched', True),
+                     (r'^The two sample means are close', F), (r'^Each sample has fewer than', F),
+                     (r'^The two sample standard deviations are equal', F)]
         return _judge(ch, _rules(rules), 'dependent samples')
 
     if t == 'ch91_practical':
@@ -256,7 +256,7 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^The difference is not of practical importance, because every plausible value', case == 'no'),
                  (r'^The difference is of practical importance, because every plausible value', case == 'yes'),
                  (r'^The interval cannot settle practical importance', case == 'cannot'),
-                 (r'does not contain 0 and so the means differ', F)]
+                 (r'because the interval does not contain 0\.$', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s), threshold %s' % (lo, hi, th))
 
     if t == 'ch91_width':
@@ -304,7 +304,7 @@ def check_choice(q, row, unit, spec, lab):
             return (_eq(Decimal(m.group(1)) / 100, cl) and m.group(2) == big and _eq(_num(m.group(3)), a)
                     and _eq(_num(m.group(4)), b) and m.group(5) == small
                     and m.group(6).startswith('there is sufficient evidence that the population mean for %s is greater' % big))
-        rules = [(r'^\S+(?: \S+)? is (\d+) %% confident that the population mean .+? for (.+?) is between (%s) and (%s) more than the population mean for (.+?), so (.*)$' % (NUM, NUM), key),
+        rules = [(r'^\S+(?: \S+)? is (\d+) %% confident that the population mean .+? for (.+?) is between (%s) and (%s) (?:[a-z -]+ )?more than the population mean for (.+?), so (.*)$' % (NUM, NUM), key),
                  (r'^There is a \d+ % probability', F), (r'of the individual differences', F),
                  (r'cannot be negative', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s) at %s' % (lo, hi, cl))
