@@ -274,6 +274,9 @@ def _mc_prop_ci(q, row, unit, spec, part, pt, st):
                   'the population proportion with the stated level, the interval computed from x and n; the lower endpoint is above 0'),
                  (r'^There is a \d+\s*% probability that exactly', F,
                   'a confidence level is not the probability for one interval, and the parameter is not known exactly (book 8.1/8.4)'),
+                 (r'^With \d+\s*%% confidence, between %s and %s of the \d+ patients in the study still had' % (PCT, PCT), F,
+                  'a confidence statement is about the population; the sample proportion is known exactly (%s%%), so '
+                  'confidence about the sample is the sample-for-population mistake (TH9 8.4 P4, Hala 2026-12-03)' % p_pct),
                  (r'^Between %s and %s of the (\d+) patients in the study still had' % (PCT, PCT),
                   lambda m: D(m.group(1)) == D(m.group(2)) == p_pct,
                   'the interval estimates the population; exactly %s%% of the %s patients in the sample had it' % (p_pct, n)),
