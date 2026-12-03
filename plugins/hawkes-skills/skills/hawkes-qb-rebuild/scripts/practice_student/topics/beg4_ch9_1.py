@@ -166,7 +166,7 @@ def quantities(q, row, spec):
 
 
 # --------------------------------------------------------------------------- per-version checks
-DEPENDENT = r'same (?:students|patients|drivers|items|runners|employees|individuals)|pairs of twins|married couples|each of \S+ cars|splits a field|same \S+ again|once while each \S+ holds|once without'
+DEPENDENT = r'same (?:students|patients|drivers|items|runners|employees|individuals)|pairs of twins|married couples|partner in each of|each of \S+ cars|splits a field|same \S+ again|once while each \S+ holds|once without'
 
 
 def check_version(q, row, spec):
@@ -234,7 +234,7 @@ def check_choice(q, row, unit, spec, lab):
         if 'Why does' in pt:
             rules = [(r'^The samples are dependent: ', bool(re.search(DEPENDENT, s))),
                      (r'samples are the same size', F), (r'samples are too small', F),
-                     (r'^The two population means are expected to differ', F)]
+                     (r'^The population standard deviations are not known, so', F)]
         else:
             rules = [(r'^Each value in one sample is paired with a particular value', True),
                      (r'^The two sample means are close', F), (r'^Each sample has fewer than', F),
@@ -314,7 +314,7 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^The samples are not simple random samples', one == 'random'),
                  (r'^The two samples are not independent', one == 'independent'),
                  (r'^The population standard deviations are not known', one == 'sigma'),
-                 (r'^The populations are not known to be normal, and the samples are too small', one == 'normal'),
+                 (r'^The populations are skewed, and the samples are small', one == 'normal'),
                  (r'^All of the requirements are met', not f)]
         return _judge(ch, _rules(rules), 'requirement broken: %s' % f)
 
@@ -337,7 +337,7 @@ def check_choice(q, row, unit, spec, lab):
         corr = next(iter(right)) if len(right) == 1 else None
         if t == 'ch91_sat' and 'requirements' in pt:
             big = v['n1'] >= 30 and v['n2'] >= 30
-            rules = [(r'^Yes\. The samples are random and independent, σ is known, and each sample has at least 30', big),
+            rules = [(r'^Yes\. The samples are random and independent, σ is given, and each sample has at least 30', big),
                      (r'^Yes\. The two samples have different sizes, so they are independent', F),
                      (r'^No\. SAT Math scores are not known to be normally distributed', not big),
                      (r'^No\. The standard deviations must be computed from the two samples', F)]
