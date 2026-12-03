@@ -119,6 +119,9 @@ design-check ──▶ author JSONs ──▶ GAISE map ──▶ build review �
    `references/GUIDE_RULES.md` §7 (separate readers, findings resolved, re-run clean).
    For a full independent review of a built thread (eleven reviewers + one merger, questions, guides and story),
    use hawkes-qb-multireview-walk in thread mode (Hala 2026-12-03, piloted on TH10).
+   That review is the only review: one fix batch follows, and the Learn walk after the upload only checks the
+   fixes, grading and display (hawkes-qb-rebuild "The live student walk"). No walk 1, 2, 3 before it, no new
+   items after it (TH9 went through five rounds, Hala 2026-12-03).
 5. **JSON approval.** Author signs off on the questions.
 6. **Objectives (rule 12).** Match each question's objective; mint a new one
    only if none fits — via `hawkes-qb-objectives` (never hand-pick a code).

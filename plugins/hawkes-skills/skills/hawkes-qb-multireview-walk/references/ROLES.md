@@ -108,6 +108,7 @@ a reasonable reading makes it defensible in ANY version, that is a finding. Look
 names the answer; a part answerable by length, wording or odd-one-out; the correct choice is the longest; a Hint
 that lets you pick without doing the step; feedback that hands over a number that leads to the answer; an earlier
 Solution or ShowPreviousStepAnswer revealing a later answer. Try answers that are wrong but graded right.
+Test each wrong choice against the data, not only against the misconception it stands for: a choice that describes the sample ("... of the 436 patients in the study ...") is checked against the sample value; if the sentence is literally true (TH9 8.4 P4: 184/436 = 42.2% lies in 37.6% to 46.8%), it is defensible and a MUST finding. Every review of TH9 missed this because the choice named a known mistake (Hala 2026-12-03).
 Memories: no-giveaway-steps, step-prompts-ask-only, hint-level-rule, walk-includes-student-review. TCR D1-D3.
 
 ## tags

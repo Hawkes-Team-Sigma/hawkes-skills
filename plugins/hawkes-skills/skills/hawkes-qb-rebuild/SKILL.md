@@ -715,6 +715,8 @@ QB after it is built. Upload each file once.
 
 ### 3. The live student walk (after Hala assigns the uploaded folder in Learn)
 
+**One review, one fix batch, one check (Hala 2026-12-03, BINDING).** The comprehensive review (the multi-reviewer walk, with its student read) happens ONCE. All its findings are fixed in ONE batch. The live Learn walk after that batch is the ONE check: it confirms the fixes landed, every key is credited, Explain Error shows, both routes get full credit and nothing is blank on screen. It does NOT redo the student read. Anything new it notices is written to the walk's findings file as logged, never brought to Hala as a decision and never a new fix round. Hala on TH9: "its supposed to be one comprehensive walk, a fix and one walk to make sure those issues are fixed not make up new issues". Brief the walk agent with this scope.
+
 Walk every question in Learn as a student, independent of the build: never read the writer
 JSON or the build script for an expected answer. For each question:
 
