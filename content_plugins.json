@@ -36,6 +36,9 @@
     ]
   },
   "not_published": [
-    "qb-dashboard-builder"
+    "qb-dashboard-builder",
+    "hawkes-widget-walk-lanes",
+    "hawkes-cyu-walk",
+    "hawkes-explore-walk"
   ]
 }

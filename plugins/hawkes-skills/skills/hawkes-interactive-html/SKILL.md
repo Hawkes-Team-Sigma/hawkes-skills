@@ -325,7 +325,7 @@ After the gates pass and before the widget is committed or shown to Hala, walk i
 
 **Real data (when the scenario uses it)**
 12. Each scenario says who is asking and why the answer matters, and the closing feedback says what the result means for that decision, without overstating it.
-    Real data are always cited on screen with a SHORT source line under the data or scenario, data source and year only, one line: `Source: General Social Survey, 2024.` Nothing else on that line (no publisher, sample notes or what-if notes; those go in the instructor guide). 11.4a shipped without a source, then with one that was too long (Hala, 2026-11-17).
+    Real data are always cited on screen with one source line under the data or scenario, in the book's citation pattern (Hala, 2026-12-03, replacing the 2026-11-17 "data source and year only" line): `Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).` With no person as author, the organization takes the author's place. Dates as the book writes them (`17 Sep. 2018`); the access date in brackets with no word before it (`(28 Jan. 2019)`). Book model: `Source: Perrin, Andrew. "5 Facts About Americans and Video Games." 17 Sep. 2018. http://www.pewresearch.org/... (28 Jan. 2019).` Sample notes and what-if notes still go in the instructor guide, not on the line. Invented data carry no source line and no "made-up" label.
 13. With fixed real data the generator cannot redraw, check that the table route and technology give the same rounded answer for every scenario (z to two places, p to four); drop or replace a scenario where they differ.
 
 **Clarity read (added 2026-11-17 from Explore 9.5 What Shapes the F-Distribution?; the fresh-eyes reader found all five)**
