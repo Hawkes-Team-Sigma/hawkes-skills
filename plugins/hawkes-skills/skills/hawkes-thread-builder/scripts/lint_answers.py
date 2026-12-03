@@ -7,12 +7,14 @@ Flags the nitpicks that otherwise bounce back in review:
   * GIVE-AWAY phrasing in hints, per-distractor EE, and step prompts (rule 5) —
     solutions are exempt (they are meant to state the answer).
   * OVER-LENGTH hints / EE that over-explain (rule 5).
+  * STEP PROMPTS that do more than ask (rule 5, TCR D3): over 40 words, a lead-in
+    ("Recall that ..."), or a run of 6+ words repeated from the stem.
 
     python lint_answers.py <thread_dir_or_file> [--max-hint 900] [--parity 2.2]
 
 Warnings only (exit 0) unless --strict (exit 1 if any finding).
 """
-import json, os, re, sys, glob, argparse
+import json, os, re, sys, glob, argparse, html as _html
 
 TAG = re.compile(r"<[^>]+>")
 WS = re.compile(r"\s+")
@@ -59,8 +61,10 @@ def lint_file(path, max_hint, parity_ratio, findings):
                 for g in GIVEAWAY:
                     if g.search(ee):
                         findings.append(f"{f} step{i}: distractor EE contains give-away '{g.pattern}' — rule 5")
-        # hint + step prompt give-aways / length
-        for field, label, cap in (("hint", "hint", max_hint), ("questionStatement", "step prompt", 10**9)):
+        # step prompt asks the question only (rule 5; TCR D3): no stem repeat, no lead-in, short
+        lint_prompt(f, i, d, s, findings)
+        # hint give-aways / length
+        for field, label, cap in (("hint", "hint", max_hint),):
             body = strip_header(s.get(field, "")) if field == "hint" else s.get(field, "")
             b = txt(body)
             for g in GIVEAWAY:
@@ -68,6 +72,43 @@ def lint_file(path, max_hint, parity_ratio, findings):
                     findings.append(f"{f} step{i}: {label} contains give-away '{g.pattern}' — rule 5")
             if len(b) > cap:
                 findings.append(f"{f} step{i}: {label} is {len(b)} chars (>{cap}) — may over-explain, rule 5")
+
+PROMPT_WORDS = 40          # a part question longer than this is checked by hand (rule 5)
+REPEAT_RUN = 6             # this many words in a row shared with the stem = a restatement
+LEAD_IN = re.compile(r"^(recall that|remember that|note that|the type of data determines)", re.I)
+_TOK = re.compile(r"@Expression\[\d+\]|@Variable\S*|[A-Za-z’']+|\d+(?:\.\d+)?")
+_EXEMPT = re.compile(r"using your answer to the previous part|round (?:your answers?|the endpoints) to", re.I)
+
+def _words(html):
+    h = re.sub(r"<svg.*?</svg>|<div[^>]*sr-only[^>]*>.*?</div>|<span class=\"sr-only\">.*?</span>", " ",
+               str(html or ""), flags=re.S)
+    return [w.lower() for w in _TOK.findall(_html.unescape(txt(h)))]
+
+def lint_prompt(f, i, d, s, findings):
+    """Rule 5 (THREAD_AUTHORING_RULES): step prompts are brief, non-redundant and give nothing away.
+    Added 2026-12-02 after TH9 shipped prompts that restated the stem and carried the deciding fact
+    while this linter reported nothing: the old check had no length cap on prompts at all."""
+    q = s.get("questionStatement") or ""
+    q = re.sub(r"<svg.*?</svg>|<div[^>]*sr-only[^>]*>.*?</div>|<span class=\"sr-only\">.*?</span>", " ", q, flags=re.S)
+    plain = _EXEMPT.sub(" ", _html.unescape(txt(q)))
+    w = _words(plain)
+    # values and quoted sentences are the object of the question, not extra telling: not counted
+    counted = [x for x in _words(re.sub(r"“.*?”|&ldquo;.*?&rdquo;", " ", plain))
+               if not x.startswith("@") and not x[0].isdigit()]
+    if len(counted) > PROMPT_WORDS:
+        findings.append(f"{f} step{i}: step prompt is {len(counted)} words (>{PROMPT_WORDS}) -- ask the question only; "
+                        "keep only a value the step needs (rule 5; TCR D3)")
+    if LEAD_IN.match(plain.strip()):
+        findings.append(f"{f} step{i}: step prompt opens with a lead-in ('{LEAD_IN.match(plain.strip()).group(0)}') "
+                        "-- ask the question only (rule 5)")
+    stem = " ".join(str(d.get(k) or "") for k in ("scenario", "questionHeader"))
+    sw = _words(stem)
+    runs = {tuple(sw[k:k + REPEAT_RUN]) for k in range(len(sw) - REPEAT_RUN + 1)}
+    for k in range(len(w) - REPEAT_RUN + 1):
+        if tuple(w[k:k + REPEAT_RUN]) in runs:
+            findings.append(f"{f} step{i}: step prompt repeats the stem ('{' '.join(w[k:k + REPEAT_RUN])} ...') "
+                            "-- the stem already says it (rule 5)")
+            break
 
 def main():
     ap = argparse.ArgumentParser()
