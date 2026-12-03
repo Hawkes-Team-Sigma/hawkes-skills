@@ -118,7 +118,9 @@ RULES = [
          source="Hala 2026-12-03 (no format rule before)",
          check=errs(V.check_source_line_form),
          wrong=[q("<small><em>Source: Coles et al., PNAS, 2026; data: osf.io/ae385.</em></small>"),
-                q("<small><em>Source: Pew Research Center, https://www.pewresearch.org/ (accessed 28 Jan. 2019).</em></small>")],
+                q("<small><em>Source: Pew Research Center, https://www.pewresearch.org/ (accessed 28 Jan. 2019).</em></small>"),
+                q("<small><em>Sources: Hochman et al. &ldquo;Survival After Invasive or Conservative Management of "
+                  "Stable Coronary Disease.&rdquo; 2023.</em></small>")],
          right=[q("<small><em>Source: Perrin, Andrew. &ldquo;5 Facts About Americans and Video Games.&rdquo; "
                   "17 Sep. 2018. http://www.pewresearch.org/ (28 Jan. 2019).</em></small>"),
                 q("<p>No source here.</p>")],

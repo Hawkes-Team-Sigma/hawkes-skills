@@ -7707,7 +7707,7 @@ def check_caption_centered(q, warnings):
             break
 
 
-_SRC_LINE = re.compile(r'Source:\s*(.*?)(?=</em>|</small>|</p>|</div>|$)', re.S)
+_SRC_LINE = re.compile(r'Sources?:\s*(.*?)(?=</em>|</small>|</p>|</div>|$)', re.S)   # "Sources:" too (TH9 review R12)
 _SRC_MON = r'(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)\.?'
 _SRC_ACCESS = re.compile(r'\(\s*\d{1,2}\s+' + _SRC_MON + r'\s+\d{4}\s*\)\.?\s*$')
 _SRC_TITLE = re.compile(r'(?:&ldquo;|“|")[^"”]+?(?:&rdquo;|”|")')
@@ -7719,7 +7719,7 @@ def check_source_line_form(q, warnings):
     With no person as author, the organization takes the author's place. Checks the two parts
     every such line has: a quoted title and the access date in brackets at the end."""
     for label, text in _iter_text_fields(q):
-        if not isinstance(text, str) or 'Source:' not in text:
+        if not isinstance(text, str) or not re.search(r'Sources?:', text):
             continue
         for m in _SRC_LINE.finditer(text):
             line = re.sub(r'<[^>]+>', '', m.group(1)).strip()
