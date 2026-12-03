@@ -356,7 +356,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^There is a \d+ % probability', F), (r'so every student', F), (r'too narrow to show a change', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
         has0 = lo < 0 < hi
-        rules = [(r'^The interval contains 0, so the data do not give evidence that the two population means differ', has0),
+        rules = [(r'^The interval contains 0, so the data do not give enough evidence that the two population means differ', has0),
                  (r'^Because \d+ > \d+, the population mean', not has0 and lo > 0 and False),
                  (r'^There is a \d+ % probability', F), (r'it proves that the two population means are equal', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
