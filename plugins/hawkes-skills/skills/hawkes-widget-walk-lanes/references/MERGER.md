@@ -24,7 +24,18 @@ It may re-run a check, but it does not walk the widget again from scratch.
 
    Write one combined fix. When no rule settles it, it goes to Hala.
 5. **Systemic items.** When the same problem appears in two or more widgets, or the consistency lane shows a pattern, propose one fix applied to every widget it reaches. List them by name, and say whether the audit tool should get a check for it (memory hawkes-tool-is-ours).
-6. **Improvements.** Separate from the fixes, list at most five proposals that would make the widget work better for students. Each one is backed by a lane's finding and a rule or JUDGMENT, and none is a redesign. Changing what students see needs Hala's yes (memory propose-before-design-changes).
+6. **Enhancements (Hala, 2026-12-03: "recommend ways to enhance and make it better if needed").** Fixes bring the widget up to the rules. This step asks a different question: what would make the widget teach better, read easier or work more smoothly, even where no rule is broken? Draw on:
+   - every lane's JUDGMENT items, "Dropped (no rule)" items and cross-lane notes. A dropped item is not a fix, but it can be a good idea.
+   - patterns the `consistency` lane found in better-built widgets of the same kind
+   - what the `design` and `student` lanes say about where a student would get lost or lose interest
+
+   Each enhancement gets:
+   - what to change
+   - why it helps students
+   - the lane IDs behind it
+   - its size: **small** (wording or one control), **medium** (a step or a panel) or **large** (a redesign of the flow)
+
+   Order them by benefit to students. Rate each Recommended or Optional. Write "None needed" when the widget already works well; never pad the list. An enhancement that would help every widget of a kind goes under the systemic items too. Nothing here is applied without Hala's yes (memory propose-before-design-changes).
 7. **Fix order.** MUST first. Then group by widget and by file region, so one batch of edits does it all.
 
 ## Output: `MERGED_FINDINGS.md`
@@ -42,7 +53,8 @@ Totals: <n> items: <m> MUST, <s> SHOULD, <t> NIT; <d> decisions for Hala; <x> dr
 | # | Lanes (IDs) | Widget | Step/Part | Build/Size | What the student sees | Rule | Fix (exact) | Severity |
 
 ## Systemic fixes (apply to every widget named)
-## Improvements proposed (need Hala's yes)
+## Enhancements recommended (need Hala's yes)
+| # | Widget(s) | Change | Why it helps students | Lanes | Size | Recommended / Optional |
 ## Decisions for Hala
 | # | Question | Options | Recommendation and why |
 ## Dropped

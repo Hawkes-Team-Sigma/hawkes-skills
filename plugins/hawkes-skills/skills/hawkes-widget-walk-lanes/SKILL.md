@@ -32,7 +32,7 @@ Every lane is an independent agent. Lanes never read each other's files.
 | 12 | `design` | The widget teaches what it is for. The interaction leads to the idea, every control has a purpose, there are no giveaways. |
 | 13 | `data` | Real data carry a book-style source line. Invented data have no label. Cases are recent and relatable, names are drawn by script, and every statistic is tied to a decision. |
 | 14 | `build` | Console errors, outside dependencies, file name, test hook, house invariants, no tech steps. |
-| 8 | `merger` | Runs after every lane has reported. It audits each finding against its rule, dedupes, resolves conflicts and proposes the fixes. |
+| 8 | `merger` | Runs after every lane has reported. It audits each finding against its rule, dedupes, resolves conflicts and proposes the fixes. It also recommends enhancements that would make the widget better, when there are any. |
 
 `references/LANES.md` gives each lane its job, the rule sources to load and what it checks.
 `references/MERGER.md` gives the merger's job.
@@ -66,6 +66,7 @@ Every lane is an independent agent. Lanes never read each other's files.
 8. **Report to Hala** in a few lines:
    - totals by severity
    - the conflicts and how they were resolved
+   - the enhancements recommended
    - the decisions that are hers
 
    Send `MERGED_FINDINGS.md`. Fix nothing until she approves (memory propose-before-design-changes).
