@@ -1,6 +1,7 @@
 """Build the shared walk material for a multi-reviewer walk of Hawkes QB writer JSONs (read-only on the questions).
 
   python prep_walk.py OUT_DIR WRITER.json|FOLDER|GLOB [more ...] [--qb-source C:\\...\\QB-source] [--no-shots]
+                    [--thread THREAD_FOLDER]
 
 OUT_DIR gets:
   questions/<file>            frozen copies + questions/SHA256.txt (the review is tied to these bytes)
@@ -13,6 +14,10 @@ OUT_DIR gets:
   preview/<name>_v1.html      version 1 only
   shots/<name>_v1.png/.txt    full-page screenshot of version 1 with Hint/Solution opened + its innerText
                               (innerText carries the assistive MathML twin: what a screen reader gets)
+  thread/                     --thread only: ORDER.md (lesson order), guides/*.txt (both guides as text, tables kept),
+                              the _build arc file(s) and GAISE map, dataset.md (workbook sheets; long record sheets
+                              cut to their first rows) and checks.txt (QB-source tools/check_thread_arc.py +
+                              hawkes-thread-builder validate_thread.py)
 
 Needs QB-source/tools/learn_viewer (writer_preview.py, build_learn_view.py) and, for shots, playwright + Chrome.
 Pilot: BEG4 7.1, 2026-12-03 (QB-source Claude outputs/QB_multireview_pilot_7_1_2026-12-03).
@@ -24,6 +29,7 @@ ap.add_argument("out")
 ap.add_argument("writer", nargs="+")
 ap.add_argument("--qb-source", default=os.environ.get("HAWKES_QB_SOURCE", r"C:\Users\hassaf\GitHub\QB-source"))
 ap.add_argument("--no-shots", action="store_true")
+ap.add_argument("--thread", help="thread folder (BEG4/json writer/Threads/THn): lesson order + thread material")
 a = ap.parse_args()
 
 sys.path.insert(0, os.path.join(a.qb_source, "tools", "learn_viewer"))
@@ -33,6 +39,15 @@ import build_learn_view  # noqa: E402
 files = [p for p in wp.expand(a.writer) if p.lower().endswith(".json")]
 if not files:
     sys.exit("No writer files found.")
+
+
+def lesson_key(path):
+    m = re.search(r"_(\d+)_(\d+)_TH\d+", os.path.basename(path))
+    return (int(m.group(1)), int(m.group(2))) if m else (999, 999)
+
+
+if a.thread:
+    files.sort(key=lesson_key)
 OUT = os.path.abspath(a.out)
 for sub in ("questions", "student_view", "preview", "shots", "_tmp"):
     os.makedirs(os.path.join(OUT, sub), exist_ok=True)
@@ -112,6 +127,73 @@ for p in files:
 open(os.path.join(OUT, "questions", "SHA256.txt"), "w").write("\n".join(shas) + "\n")
 open(os.path.join(OUT, "tags.md"), "w", encoding="utf-8").write("\n".join(tags) + "\n")
 shutil.rmtree(os.path.join(OUT, "_tmp"), ignore_errors=True)
+
+
+
+def docx_text(path):
+    """Paragraphs and table rows of a .docx as plain text (tables as | cells |)."""
+    import zipfile
+    x = zipfile.ZipFile(path).read("word/document.xml").decode("utf-8")
+    body = x[x.find("<w:body"):]
+    out = []
+    for m in re.finditer(r"<w:tbl>.*?</w:tbl>|<w:p[ >].*?</w:p>", body, flags=re.S):
+        blk = m.group(0)
+        if blk.startswith("<w:tbl>"):
+            for row in re.findall(r"<w:tr[ >].*?</w:tr>", blk, flags=re.S):
+                cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
+                         for c in re.findall(r"<w:tc>.*?</w:tc>", row, flags=re.S)]
+                out.append("| " + " | ".join(cells) + " |")
+        else:
+            t = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<w:(br|tab)/>", " ", blk))).strip()
+            if t:
+                out.append(t)
+    return "\n".join(out)
+
+
+if a.thread:
+    import subprocess
+    TD = os.path.abspath(a.thread)
+    TO = os.path.join(OUT, "thread")
+    os.makedirs(os.path.join(TO, "guides"), exist_ok=True)
+    n = re.search(r"TH(\d+)", os.path.basename(TD.rstrip("\\/")))
+    n = n.group(1) if n else ""
+    order = ["# Lesson order (read the questions in this order; Learn may show practice questions 4 onward in any order)", ""]
+    for i, f in enumerate(files, 1):
+        k = lesson_key(f)
+        d = json.load(open(f, encoding="utf-8"))
+        order.append("%d. %d.%d  %s  (%s; stage %s)" % (i, k[0], k[1], d.get("name", ""), os.path.basename(f), d.get("gaise", "")))
+    open(os.path.join(TO, "ORDER.md"), "w", encoding="utf-8").write("\n".join(order) + "\n")
+    for g in sorted(glob.glob(os.path.join(TD, "*.docx"))):
+        open(os.path.join(TO, "guides", os.path.splitext(os.path.basename(g))[0] + ".txt"), "w",
+             encoding="utf-8").write(docx_text(g))
+    for pat in ("*_ARC.md", "*arc*.json", "*gaise_map.json"):
+        for f in glob.glob(os.path.join(TD, "_build", pat)):
+            shutil.copy2(f, TO)
+    for f in glob.glob(os.path.join(TD, "*GAISE_Map.html")):
+        shutil.copy2(f, TO)
+    ds = []
+    for x in glob.glob(os.path.join(TD, "*Dataset.xlsx")):
+        import openpyxl
+        wb = openpyxl.load_workbook(x, data_only=False)
+        for ws in wb.worksheets:
+            limit = 25 if ws.max_row > 200 else ws.max_row
+            ds.append("## %s: sheet '%s' (%d rows%s)" % (os.path.basename(x), ws.title, ws.max_row,
+                                                        ", first %d shown" % limit if limit < ws.max_row else ""))
+            for row in ws.iter_rows(min_row=1, max_row=limit, values_only=True):
+                if any(v is not None for v in row):
+                    ds.append("| " + " | ".join("" if v is None else str(v) for v in row) + " |")
+            ds.append("")
+    open(os.path.join(TO, "dataset.md"), "w", encoding="utf-8").write("\n".join(ds) + "\n")
+    here = os.path.dirname(os.path.abspath(__file__))
+    checks = []
+    for cmd in ([sys.executable, os.path.join(a.qb_source, "tools", "check_thread_arc.py"), n],
+                [sys.executable, os.path.normpath(os.path.join(here, "..", "..", "hawkes-thread-builder", "scripts",
+                                                               "validate_thread.py")), TD]):
+        if os.path.exists(cmd[1]):
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=a.qb_source)
+            checks += ["$ " + os.path.basename(cmd[1]) + " " + cmd[2], r.stdout.strip(), r.stderr.strip()[-2000:], ""]
+    open(os.path.join(TO, "checks.txt"), "w", encoding="utf-8").write("\n".join(checks) + "\n")
+    print("thread material ->", TO)
 
 if not a.no_shots:
     from playwright.sync_api import sync_playwright

@@ -1,6 +1,6 @@
 ---
 name: hawkes-qb-multireview-walk
-description: "Review a set of Hawkes QB questions (a lesson or a chapter) with nine independent reviewers in one walk, then one merger who writes a single conflict-free fix list for one approval. Reviewers: student in an intro stats class, math (answers, hints, feedback, Solution), platform/accessibility/display, language and voice, statistics SME, grading on every version (content gate), book alignment, adversarial student, tags (objective, field, LOD checked against the student's run). Each reviewer first writes a checklist of every rule for its role, quoted. Use for: multi-agent review, multi-reviewer walk, independent reviewers, review this lesson with agents, SME review plus student review, check objective field and LOD, review all questions in 7.1. Not for threads (TH1-TH12: the thread review adds the story arc; see hawkes-thread-builder), not for learn-screen widgets (hawkes-cyu-walk / hawkes-explore-walk), and not a replacement for the live Learn walk."
+description: "Review a set of Hawkes QB questions (a lesson or a chapter) with nine independent reviewers in one walk, then one merger who writes a single conflict-free fix list for one approval. Reviewers: student in an intro stats class, math (answers, hints, feedback, Solution), platform/accessibility/display, language and voice, statistics SME, grading on every version (content gate), book alignment, adversarial student, tags (objective, field, LOD checked against the student's run). Each reviewer first writes a checklist of every rule for its role, quoted. Use for: multi-agent review, multi-reviewer walk, independent reviewers, review this lesson with agents, SME review plus student review, check objective field and LOD, review all questions in 7.1. Thread mode (TH1-TH12, Hala 2026-12-03) adds a story-arc reviewer and a guides reviewer and walks the questions in lesson order: review thread 4, multi-agent thread review, review TH4 with agents. Not for learn-screen widgets (hawkes-cyu-walk / hawkes-explore-walk), and not a replacement for the live Learn walk."
 ---
 
 # Hawkes QB multi-reviewer walk
@@ -16,7 +16,8 @@ Learn draws it and Try Similar are only tested live.
 ## Before you start
 - Check no other session is editing the same question files (list sessions; `git status` on the folder). If one is,
   review but do not fix until it is idle, and say so.
-- Scope = the question files Hala named (e.g. `BEG4/json writer/Chapter 7/BEG_4e_7_1_*.json`). Threads are out of scope.
+- Scope = the question files Hala named (e.g. `BEG4/json writer/Chapter 7/BEG_4e_7_1_*.json`), or a whole thread
+  folder in thread mode (below).
 - Running it is Workflow-scale (about 10 agents, ~2.5M subagent tokens and ~45 minutes for 12 questions). Hala asked
   for it by name when she asks for this walk; otherwise say the cost and ask.
 
@@ -63,6 +64,37 @@ items that change content Elite owns (they need Elite's concept read) and items 
 - Commit and push the question files (QB-source) and any tool change (hawkes-skills); put Hala's upload list
   ("<QB folder> | <QB question name>", one per line) on the clipboard and save it in the walk folder as well.
 
+## Thread mode (TH1-TH12)
+Piloted on TH10 (2026-12-03, QB-source `Claude outputs/TH10_multiagent_2026-12-03/`; fixes a847911f). A thread is
+one investigation told across lessons, so the review adds what a lesson walk cannot see.
+- **Scope:** the whole thread folder `BEG4/json writer/Threads/THn/` (every BEG_4e_*_THn.json, the two guides, the
+  dataset workbook, the GAISE map, `_build/`). Walk folder: `Claude outputs/THn_multireview_<date>/`.
+- **Step 1:**
+  ```
+  python scripts/prep_walk.py "<walk folder>" "<thread folder>" --thread "<thread folder>"
+  python scripts/decided_list.py "<walk folder>" "<thread folder>" --thread "<thread folder>"
+  ```
+  `--thread` orders the questions by lesson (1.1 before 10.1), and writes `thread/`: ORDER.md (lesson order), the
+  two guides as text, the arc file and GAISE map from `_build/`, the dataset workbook's sheets (summary sheets in
+  full, the record sheet's first rows) and `checks.txt` (QB-source `tools/check_thread_arc.py` and
+  hawkes-thread-builder `validate_thread.py` output). decided_list adds the guides' and builders' commit history and
+  every earlier `Claude outputs/THn_*` folder. **Put the thread's earlier review/decision file in the brief by
+  name** (TH10: `TH10_review_2026-12-02/TH10_findings.md`); in the pilot, lanes re-raised items it had settled.
+- **Step 2:** run workflow.js with `mode: "thread"` and `label: "BEG4 Thread 10 (TH10)"`. It adds two lanes, 11 in
+  all: **arc** (the story across lessons) and **guides** (Student and Instructor Guide, dataset workbook, GAISE map
+  against the questions). The student works the questions in lesson order and records where the story breaks.
+- **Learn shuffles practice questions 4 onward** (TH10, 2026-12-03). The review reads in lesson order. The student
+  also notes any question that does not stand on its own when met out of order (each must restate what it needs),
+  and the Student Guide asks students to work in lesson order.
+- **The live Learn walk** of the lesson the thread is assigned to (TH10: 10.5) is still the hawkes-qb-rebuild live
+  walk, run in the session's Chrome tab. In the pilot the student agent ran it and saved text and HTML of every page
+  (`walk/`); the lanes then checked what Learn served (phase B). Do it when Hala asks for a live walk; say the cost.
+- **Step 4 for threads:** fix in the thread's builders (`_build/build_thn_questions.py`, `thn_qb_core.py`,
+  `thn_tech.py`, `thn_guide_content.py`), never in the JSONs by hand; rebuild the questions, the guides (TH2
+  prototypes) and the workbook; `tools/check_thread_arc.py n` PASS and validator 0 errors on every question; a
+  question fix that changes a key, a wording the guides quote, or a number carries to both guides in the same commit.
+  Upload list: "BEG 4e Real Data Thread n | BEG 4e x.y.THn".
+
 ## What the pilot taught (keep)
 - Most dropped findings were decisions a reviewer had not seen -> DECIDED.md for every lane.
 - Voice and student overlapped most -> lane ownership table; wording rules belong to voice.
@@ -71,3 +103,7 @@ items that change content Elite owns (they need Elite's concept read) and items 
   "never longest" vs "half the versions") go to Hala as rule-source conflicts, fixed in the skills.
 - A figure-format change (numbers as MathML) silently blinded a gate calculator; the grading lane catches that, so
   keep it even when it finds no wrong key.
+- TH10: the four lanes were complementary and agreement across lanes was a strong signal; a merged sentence was
+  wrong for its question (intervals named in a lesson with none), so the merger checks each fix against the
+  question it lands in; the closer rule (7c) had been dropped as "no rule" in an earlier walk, so DECIDED.md is
+  checked against the rule sources, not only trusted.

@@ -1,4 +1,4 @@
-# The nine reviewers
+# The nine reviewers (eleven in thread mode: + arc, guides)
 
 Each reviewer works alone, on the same walk material, and stays in its lane. A problem in another lane goes under
 "Cross-lane notes" (one line), never as a finding. The lane that OWNS a rule is the only one that raises it.
@@ -18,6 +18,8 @@ Each reviewer works alone, on the same walk material, and stays in its lane. A p
 | Source line CONTENT: the cited source exists, supports every number and claim in the question | sme | — |
 | Objective, field, difficulty (LOD) | tags | — |
 | One reading, can it be done from the page, flow between parts, scenario makes sense, display oddities seen | student | — |
+| Thread mode: the story across lessons (shared opening, lesson order, hand-offs, scope, GAISE stages, the decision) | arc | student: cross-lane only |
+| Thread mode: the guides, the dataset workbook and the GAISE map against the questions | guides | — |
 
 Every lane: Explain Error is about 120 rendered characters at most, in the "Remember that X, not Y." form plus the
 closer "You may want to check your work and try again." (memory feedback-what-went-wrong-and-fix). Every proposed
@@ -117,3 +119,29 @@ LOD (difficulty): how it was set (memory lod-from-student-audit; QB-source tools
 beg4_toc.json), and whether it fits how the STUDENT reviewer actually did (its effort record is in your prompt). A
 mismatch is a finding for Hala with the stored level, its basis and number, the evidence and a proposed level. The
 only change you may propose on your own is "one level up for bundled skills". Never change LOD on judgment alone.
+
+## arc (thread mode only)
+Read the thread as one investigation, in lesson order (thread/ORDER.md), from the student_view files and
+thread/<arc file>. Check: the shared opening is the same in every question and states the data's scope exactly
+(rule 29); the opening holds the main scenario only (memory thread-context-and-table-rules); each question restates
+what it needs, so it works when Learn shows it out of order; each step builds on the one before and nothing
+contradicts an earlier lesson's result (a mode, a count, a conclusion); every GAISE stage is reached and each
+question's stage label fits what it asks (GAISE_ARC.md, GAISE_MAP.md, thread/checks.txt); the inference fits the data
+(a census thread has no inference, rule 26); the decision is reached and the thread closes by checking its own answer
+(rule 27); every added step belongs to the thread (rule 28); no step defines a term its lesson teaches (rule 32); the
+hook is real and cited (memory no-invented-hooks-in-threads). Report a story problem at the question where the student
+meets it.
+Skills: hawkes-thread-builder (SKILL.md, references/THREAD_AUTHORING_RULES.md, GAISE_ARC.md, GAISE_MAP.md,
+REVIEW_RUBRIC.md, CONDITIONS.md). Memories: thread-full-arc-first, thread-context-and-table-rules,
+no-invented-hooks-in-threads, cite-rules-not-other-threads, step-prompts-ask-only.
+
+## guides (thread mode only)
+Check the Student Thread Guide, the Instructor Guide (thread/guides/*.txt), the dataset workbook
+(thread/dataset.md) and the GAISE map against the questions: every key, number and quoted wording in the
+Instructor Guide matches the question it names (in every version the guide covers); step numbers and lesson numbers
+match after any insert (rule 31); the Student Guide gives no answers and its prompts are open, essay-style (rule 33);
+the lesson map and GAISE map match each question's lesson and stage; the workbook's summary tables give the same
+counts as the question tables; the reference list ("The data") and every source line use the book's citation
+pattern and agree with the stems; links work. Rules: hawkes-thread-builder references/GUIDE_RULES.md (all, §7
+instructor and student reads), PUBLISH_CHECKLIST.md, THREAD_AUTHORING_RULES.md 13, 31, 33, 34.
+Memories: gratitude-thread-idea (ratings never averaged), verify-before-claiming.

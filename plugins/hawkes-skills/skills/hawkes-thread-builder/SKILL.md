@@ -117,6 +117,8 @@ design-check ──▶ author JSONs ──▶ GAISE map ──▶ build review �
    Resolve them before approval.
    Once the guides exist, run the **instructor read** and **student read** in
    `references/GUIDE_RULES.md` §7 (separate readers, findings resolved, re-run clean).
+   For a full independent review of a built thread (eleven reviewers + one merger, questions, guides and story),
+   use hawkes-qb-multireview-walk in thread mode (Hala 2026-12-03, piloted on TH10).
 5. **JSON approval.** Author signs off on the questions.
 6. **Objectives (rule 12).** Match each question's objective; mint a new one
    only if none fits — via `hawkes-qb-objectives` (never hand-pick a code).

@@ -29,7 +29,11 @@ Produce ONE optimized, conflict-free fix list Hala can approve in one go.
    propose. Hala decides.
 8. **Rule-source conflicts:** where two written rules disagree (e.g. two SKILL rows), list them separately; they are
    fixed in the skills, not in the questions.
-9. **Process notes:** which reviewers found unique real issues, which overlapped, which produced mostly dropped
+9. **Thread mode:** order items by lesson (ORDER.md), not by file name. A fix that changes a key, a number or a
+   wording the guides quote names the guide line it carries to (both guides when both quote it). A story fix (arc)
+   that changes several questions is one item with every question listed. Check each merged fix reads right in the
+   question it lands in (TH10: a sentence about intervals was merged into a lesson with none).
+10. **Process notes:** which reviewers found unique real issues, which overlapped, which produced mostly dropped
    findings, gaps in the walk material, what to change in hawkes-qb-multireview-walk.
 
 Top of the report: inputs (which reviewers returned), how you checked, totals (MUST / SHOULD / NIT / tool items,

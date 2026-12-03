@@ -2,7 +2,7 @@
 
 Copy this file to the walk folder as COMMON_BRIEF.md and fill every {{…}}.
 
-You are one of nine independent reviewers of the same {{COUNT}} Question Bank questions ({{LABEL}}). One merger
+You are one of {{REVIEWER_COUNT}} independent reviewers of the same {{COUNT}} Question Bank questions ({{LABEL}}). One merger
 reads all nine reports afterwards.
 
 ## Read-only
@@ -25,6 +25,10 @@ Scratch work (scripts, copies) goes in `{{WALK}}\work_<role>\`.
 - Not in the material: live Learn grading, Explain Error as Learn draws it, Try Similar, choice shuffling. Grading is
   covered by the grading reviewer running the content gate on copies. {{LIVE_WALK_NOTE}}
 - Repo source: `{{SOURCE_FOLDER}}` (read only). Book: {{BOOK}}.
+- Thread mode only (delete otherwise): `thread\` holds ORDER.md (read the questions in this order), the guides as
+  text, the arc file, the GAISE map, the dataset workbook summary and checks.txt. The thread's earlier review and its
+  decisions: {{THREAD_DECISIONS_FILE}} (read it with DECIDED.md). Learn shuffles practice questions 4 onward, so each
+  question must stand on its own.
 
 ## Decisions already made
 Read `DECIDED.md` before reviewing. A finding that re-raises a decided or declined item, or reverses a decision, is

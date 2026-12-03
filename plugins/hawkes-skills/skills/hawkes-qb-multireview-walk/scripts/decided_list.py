@@ -1,11 +1,14 @@
 """Write DECIDED.md: everything already decided about the questions under review, for every reviewer and the merger.
 
   python decided_list.py OUT_DIR WRITER.json|FOLDER|GLOB [more ...] [--repo C:\\...\\QB-source] [--notes-glob "Claude outputs/BEG4_Ch7_*"]
+                       [--thread THREAD_FOLDER]
 
 In the 7.1 pilot most dropped findings were things a reviewer did not know had been decided. One shared list fixes that:
   1. every commit message that touched each question file (full text: they record Hala's and Elite's rulings),
   2. the settled rulings (hawkes-beg-authoring-rules/scripts/settled_rules.py output),
   3. earlier walk / gate / Elite-note folders for the same chapter (paths only; reviewers open what applies).
+With --thread (a THn folder): also the commit history of the guides, the workbook and the _build builders/arc, and
+every earlier "Claude outputs/THn_*" folder (TH10 pilot: lanes re-raised what TH10_review had settled).
 """
 import argparse, glob, os, subprocess, sys
 
@@ -14,6 +17,7 @@ ap.add_argument("out")
 ap.add_argument("writer", nargs="+")
 ap.add_argument("--repo", default=os.environ.get("HAWKES_QB_SOURCE", r"C:\Users\hassaf\GitHub\QB-source"))
 ap.add_argument("--notes-glob", action="append", default=[], help="folders of earlier walks/gates/notes, relative to --repo")
+ap.add_argument("--thread", help="thread folder (BEG4/json writer/Threads/THn)")
 a = ap.parse_args()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +37,25 @@ for f in files:
     log = subprocess.run(["git", "-C", a.repo, "log", "--follow", "--date=short", "--format=- %h %ad %s%n%b", "--", rel],
                          capture_output=True, text=True, encoding="utf-8").stdout.strip()
     out += ["## %s" % os.path.basename(f), log or "(no history)", ""]
+
+if a.thread:
+    import re
+    TD = os.path.abspath(a.thread)
+    th = re.search(r"TH\d+", os.path.basename(TD.rstrip("\\/")))
+    if th:
+        a.notes_glob.append("Claude outputs/%s_*" % th.group(0))
+    extra = sorted(glob.glob(os.path.join(TD, "*.docx")) + glob.glob(os.path.join(TD, "*.xlsx")) +
+                   glob.glob(os.path.join(TD, "_build", "*.py")) + glob.glob(os.path.join(TD, "_build", "*.md")))
+    out += ["## Thread guides, workbook and builders (commits not already listed above)", ""]
+    seen = set(re.findall(r"^- ([0-9a-f]{7,}) ", "\n".join(out), flags=re.M))
+    for f in extra:
+        rel = os.path.relpath(f, a.repo).replace("\\", "/")
+        log = subprocess.run(["git", "-C", a.repo, "log", "--date=short", "--format=- %h %ad %s", "--", rel],  # no --follow: builders are copied from other threads
+                             capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        new = [l for l in log.splitlines() if l.split(" ")[1] not in seen] if log else []
+        seen.update(l.split(" ")[1] for l in new)
+        if new:
+            out += ["### %s" % os.path.basename(f)] + new + [""]
 
 out += ["## Settled rulings (settled_rules.py)", ""]
 if os.path.exists(SETTLED):
