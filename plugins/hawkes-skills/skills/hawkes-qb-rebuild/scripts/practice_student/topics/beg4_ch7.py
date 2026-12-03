@@ -411,9 +411,11 @@ def _is_mean(quantity):
 def _graph(q, row, spec):
     raw = str(cell(q, row, spec, 'graph') or '')
     ticks = []
-    for t in re.findall(r'<tspan[^>]*>([^<]*)</tspan>', raw):
+    # tick labels are <tspan> text, or (since the figure-numbers-as-math change, QB-source f06fc2a9)
+    # MathML <mn> inside a <foreignObject>
+    for a, b in re.findall(r'<tspan[^>]*>([^<]*)</tspan>|<foreignObject[^>]*>.*?<mn>([^<]*)</mn>.*?</foreignObject>', raw, re.S):
         try:
-            ticks.append(D(t.strip()))
+            ticks.append(D((a or b).strip()))
         except Exception:
             pass
     if len(ticks) != 7:
@@ -559,13 +561,15 @@ def check_choice(q, row, unit, spec, lab):
         if mc == 'school':
             rules = [(r'^Use several years of scores, since a mean of (\d+) students. scores has a standard error of ([\d.,]+)',
                       lambda m: D(m.group(1)) == n and same(D(m.group(2)), se) and se > 0),
-                     (r'^Use several years of scores, since the mean score of a small school varies a lot from year to year',
+                     (r'^Use several years of scores, since the mean score of a small school varies (?:a lot|widely) from year to year',
                       n < 30 and se > 0),
-                     (r'^Reward the 50 largest increases', F), (r'^Reward only large schools', F)]
+                     (r'^Reward the 50 largest increases', F), (r'^Reward only large schools', F),
+                     (r'^Rank schools by their mean scores', F)]
         elif mc == 'tuna':
             rules = [(r'^Keep eating it, since the mean of (\d+) cans typically differs from ([\d.]+) ?ppm by only about ([\d.]+)',
                       lambda m: D(m.group(1)) == n and D(m.group(2)) == mu and same(D(m.group(3)), se)),
-                     (r'^Stop eating it', F), (r'^Switch to albacore', F)]
+                     (r'^Stop eating it', F), (r'^Switch to albacore', F),
+                     (r'^Keep eating it, since light tuna is a Best Choice', F)]
         else:
             return None
         return _judge(ch, _rules(rules), 'SE = %s' % r(se, 4))
