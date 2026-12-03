@@ -52,7 +52,12 @@ def graded(q, st, row):
                 continue
             m = refs or re.findall(r'\[([A-Z]+)\]', raw)
             v = (row[col(m[-1])] if m and col(m[-1]) < len(row) else '?') if m else raw
-            vals.append(('-' if raw.startswith('-') else '') + str(v))
+            # trailing zeros grade the same (2026-12-03): storing 0.2 as 0.20, as the stem's places ask
+            # (Elite 5.2.CQ6 rule, 7.1.CQ7), is not a grading change.
+            v = str(v).strip()
+            if re.fullmatch(r'-?\d+\.\d*', v):
+                v = v.rstrip('0').rstrip('.')
+            vals.append(('-' if raw.startswith('-') else '') + v)
         out[int(a.get('credit') or 0)].append(','.join(vals))
     return {k: sorted(v) for k, v in out.items()}
 
