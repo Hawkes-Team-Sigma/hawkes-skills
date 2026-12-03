@@ -112,6 +112,17 @@ RULES = [
          check=errs(V.check_caption_centered),
          wrong=[q("<table><caption>x</caption></table>")],
          right=[q('<table><caption style="text-align:center">x</caption></table>')], banned=[]),
+    dict(id="source-line-form",
+         rule="A source line follows the book's citation pattern: "
+              "Source: Last, First. \"Title.\" Publisher. Day Mon. Year. URL (access date).",
+         source="Hala 2026-12-03 (no format rule before)",
+         check=errs(V.check_source_line_form),
+         wrong=[q("<small><em>Source: Coles et al., PNAS, 2026; data: osf.io/ae385.</em></small>"),
+                q("<small><em>Source: Pew Research Center, https://www.pewresearch.org/ (accessed 28 Jan. 2019).</em></small>")],
+         right=[q("<small><em>Source: Perrin, Andrew. &ldquo;5 Facts About Americans and Video Games.&rdquo; "
+                  "17 Sep. 2018. http://www.pewresearch.org/ (28 Jan. 2019).</em></small>"),
+                q("<p>No source here.</p>")],
+         banned=[]),
 ]
 
 

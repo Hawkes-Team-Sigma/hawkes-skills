@@ -195,6 +195,9 @@ QB labels the steps itself and the two words together confuse students.
 For live/real-time data the `<small><em>Source: ...</em></small>` line belongs in
 the question statement / `questionHeader` **only**. Do not repeat it in the hint,
 solution, or explain-errors — the tutor already restates the scenario.
+The line follows the book's citation pattern (Hala 2026-12-03):
+`Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`
+(hawkes-beg-authoring-rules "Source line format").
 
 ### 15. Never reveal the answer in a hint or explain-error
 

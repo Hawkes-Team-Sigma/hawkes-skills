@@ -7707,6 +7707,36 @@ def check_caption_centered(q, warnings):
             break
 
 
+_SRC_LINE = re.compile(r'Source:\s*(.*?)(?=</em>|</small>|</p>|</div>|$)', re.S)
+_SRC_MON = r'(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)\.?'
+_SRC_ACCESS = re.compile(r'\(\s*\d{1,2}\s+' + _SRC_MON + r'\s+\d{4}\s*\)\.?\s*$')
+_SRC_TITLE = re.compile(r'(?:&ldquo;|“|")[^"”]+?(?:&rdquo;|”|")')
+
+
+def check_source_line_form(q, warnings):
+    """A real-data source line follows the book's citation pattern (Hala, 2026-12-03):
+    Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).
+    With no person as author, the organization takes the author's place. Checks the two parts
+    every such line has: a quoted title and the access date in brackets at the end."""
+    for label, text in _iter_text_fields(q):
+        if not isinstance(text, str) or 'Source:' not in text:
+            continue
+        for m in _SRC_LINE.finditer(text):
+            line = re.sub(r'<[^>]+>', '', m.group(1)).strip()
+            if not line:
+                continue
+            miss = []
+            if not _SRC_TITLE.search(line):
+                miss.append('the quoted title')
+            if not _SRC_ACCESS.search(line):
+                miss.append('the access date in brackets at the end, e.g. (28 Jan. 2019)')
+            if miss:
+                warnings.append(f"{label}: the source line lacks {' and '.join(miss)} -- write it in the book's "
+                                f"pattern: Source: Last, First. \"Title.\" Publisher. Day Mon. Year. URL (access date). "
+                                f"(Hala, 2026-12-03)")
+            break
+
+
 def check_normal_figure_description(q, warnings):
     """A normal-curve figure's description follows Elite's model (6.2.RD1, 2026-11-19): 'A bell-shaped
     normal distribution curve drawn on a horizontal x-axis using a mean of 26.2 minutes and a standard
@@ -8172,6 +8202,7 @@ def run_checks(data):
     check_shaded_region_visible(data, warnings)
     check_legend_clear_of_lines(data, warnings)
     check_caption_centered(data, warnings)
+    check_source_line_form(data, warnings)
     check_normal_figure_description(data, warnings)
 
     if data.get("_writerMode") not in ("nativeSynthesis", "multiStepMixed"):
