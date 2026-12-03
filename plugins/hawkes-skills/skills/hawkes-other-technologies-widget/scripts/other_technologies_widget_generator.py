@@ -290,6 +290,34 @@ HTML='''<!DOCTYPE html>
 <script>
 %s
 </script>
+<script>
+/* GT CMS auto-resize (GT note 2026-12-03; Embed block requested). Inside a frame:
+   natural page height, then GT's message with GT's measure. The 'hw-resize' /
+   hwExplorer messages above still serve the Finders. */
+(function () {
+  if (window.parent === window) return;
+  var st = document.createElement('style');
+  st.textContent = 'html,body{height:auto!important;min-height:0!important}';
+  document.head.appendChild(st);
+  var last = -1;
+  function sendHeight(force) {
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (!force && h === last) return;
+    last = h;
+    window.parent.postMessage({ type: 'widget:resize', height: h }, '*');
+  }
+  window.addEventListener('load', function () { sendHeight(true); });
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { sendHeight(false); }).observe(document.documentElement);
+  } else {
+    setInterval(function () { sendHeight(false); }, 500);
+  }
+  window.addEventListener('message', function (event) {
+    if (event.data && event.data.type === 'widget:request-height') sendHeight(true);
+  });
+  sendHeight(true);
+})();
+</script>
 </body>
 </html>
 '''%(CSS,SR_H2,PROMPT,chips,panels,SCRIPT)

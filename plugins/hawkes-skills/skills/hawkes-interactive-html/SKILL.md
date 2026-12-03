@@ -850,7 +850,34 @@ iframe and clip it. `window.self===window.top` answers the real question and nee
 no number.
 
 Keep the postMessage resize code — it makes the widget correct in a Custom-HTML
-iframe that listens — but it is not what makes the GT embed work.
+iframe that listens — but it is not what makes the GT embed work (the Embed block
+does not listen yet; see "GT auto-resize message" below).
+
+### GT auto-resize message (Dec 2026) — every widget sends it
+
+GT's note "Auto-resizing widgets in the HTML pattern" (2026-12-03): the GT page
+listens for `{type:'widget:resize', height}` and may send `{type:'widget:request-height'}`.
+GT built it for the **HTML pattern** only. Our widgets sit in **Embed Media**
+blocks (live link to the Azure site), which still use the Dimensions height (tested
+live 2026-12-03: widget reported 622, Embed frame stayed 480; the HTML pattern did
+resize, 164 -> 365 -> 164). Hala asked GT for the same listener in the Embed block, so
+**every widget carries the GT block now**, ready for when GT ships it.
+
+The block is the last `<script>` before `</body>` (`assets/skeleton.html` has it; the
+OT generator writes it). It is one shared text, kept by
+`hawkes-interactive-html/scripts/add_gt_autoresize.py`
+(idempotent; run it on any widget built without the block). Inside a frame only, it:
+- sets `html,body{height:auto!important;min-height:0!important}`. Inside a frame that
+  is sized to the content, `min-height:100vh` / `height:100%` mean "the frame", so the
+  page could grow but never shrink, and GT would read back its own frame height;
+- posts `widget:resize` with GT's measure, `Math.ceil(document.documentElement
+  .getBoundingClientRect().height)`, with **no padding** (the +12 our Finder message
+  adds would make a listening frame creep taller on every round), on load, on every
+  size change (ResizeObserver on `<html>`) and when GT sends `widget:request-height`.
+
+Keep the `hw-resize` / `hwExplorer` posts as they are: the Finders read those.
+Do not set the GT block's Dimensions height to anything special: it is the start
+height and the fallback, not a cap (GT caps at 20,000 px).
 
 ### Finder modal — the embedder must listen (Aug 2026)
 
