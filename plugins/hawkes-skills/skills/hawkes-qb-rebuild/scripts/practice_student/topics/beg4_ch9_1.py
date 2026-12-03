@@ -244,7 +244,7 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch91_practical':
         lo, hi = _iv(s)
         if 'Does the fact' in pt:
-            rules = [(r'^No\. The interval gives evidence that the population means differ, but not whether', lo > 0),
+            rules = [(r'^No\. The interval gives evidence that the population means differ, but it does not show whether', lo > 0),
                      (r'^Yes\. The interval does not contain 0', F), (r'probability', F),
                      (r'shows that the two population means are equal', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
