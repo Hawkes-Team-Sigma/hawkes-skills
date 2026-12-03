@@ -36,7 +36,13 @@ It may re-run a check, but it does not walk the widget again from scratch.
    - its size: **small** (wording or one control), **medium** (a step or a panel) or **large** (a redesign of the flow)
 
    Order them by benefit to students. Rate each Recommended or Optional. Write "None needed" when the widget already works well; never pad the list. An enhancement that would help every widget of a kind goes under the systemic items too. Nothing here is applied without Hala's yes (memory propose-before-design-changes).
-7. **Fix order.** MUST first. Then group by widget and by file region, so one batch of edits does it all.
+7. **Accessibility check (BINDING; Hala, 2026-12-03: "those rules come from the accessibility team so we need to make sure we are not in contradiction").** Accessibility rules are never overruled (hawkes-widget-accessibility, header). Before anything reaches Hala, check EVERY proposed change against them: each fix, each systemic fix, each enhancement and each option in "Decisions for Hala", whichever lane it came from.
+   - Load hawkes-widget-accessibility in full. If the accessibility team's own document ("Question Builder Accessibility Support", said to be archived at `_a11y_official/`) can be found, check against it too; if not, say so under Process notes.
+   - For each change, ask what it does to: the spoken twins and the hidden `&nbsp;` (rules 2, 32, 49, 87); focus and the status message (rules 5, 9, 13, 21, 52, 54, 62, 69); choice names, locks and keys (rules 7, 29 to 33, 53); words and number formats (rule 75); 320 px and 200% (rules 49, 74); contrast (Contrast section); maths or instructional content changed (rule 65: needs Hala's review).
+   - Fill the "A11y check" column: the rule numbers it touches and **OK**, **Adds** (the fix needs an extra accessibility part, written into the fix, e.g. a new spoken twin), **Ear test** (the rule itself says it is unconfirmed, or the change alters what is spoken: hold until NVDA on Hala's screen) or **Conflict** (the fix breaks a rule).
+   - A fix that conflicts is rewritten to fit the rule, or dropped with the rule quoted. It never goes to Hala as is. A change with no accessibility effect says "none (no markup, focus or speech change)".
+   - The accessibility lane's own findings get the check too: a rule can conflict with another rule (e.g. rule 69's clear against "heard complete").
+8. **Fix order.** MUST first. Then group by widget and by file region, so one batch of edits does it all.
 
 ## Output: `MERGED_FINDINGS.md`
 
@@ -50,13 +56,15 @@ Totals: <n> items: <m> MUST, <s> SHOULD, <t> NIT; <d> decisions for Hala; <x> dr
 | # | Conflict | Resolution (rule or decision quoted) |
 
 ## Fix list
-| # | Lanes (IDs) | Widget | Step/Part | Build/Size | What the student sees | Rule | Fix (exact) | Severity |
+| # | Lanes (IDs) | Widget | Step/Part | Build/Size | What the student sees | Rule | Fix (exact) | A11y check | Severity |
 
-## Systemic fixes (apply to every widget named)
+## Systemic fixes (apply to every widget named; each with its a11y check)
 ## Enhancements recommended (need Hala's yes)
-| # | Widget(s) | Change | Why it helps students | Lanes | Size | Recommended / Optional |
+| # | Widget(s) | Change | Why it helps students | Lanes | Size | A11y check | Recommended / Optional |
+## Accessibility check summary
+<rules source used (skill version; team document found or not); count OK / Adds / Ear test / Conflict; every Ear test and Conflict listed>
 ## Decisions for Hala
-| # | Question | Options | Recommendation and why |
+| # | Question | Options (each with its a11y check) | Recommendation and why |
 ## Dropped
 | Lane ID | Why (no rule / reverses <decision> / not reproduced / duplicate of #n) |
 ## Gates to run after the fixes
