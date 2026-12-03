@@ -233,7 +233,7 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch91_dependent':
         if 'Why does' in pt:
             rules = [(r'^The samples are dependent: ', bool(re.search(DEPENDENT, s))),
-                     (r'^The two samples are the same size', F), (r'^The samples are too small', F),
+                     (r'samples are the same size', F), (r'samples are too small', F),
                      (r'^The two population means are expected to differ', F)]
         else:
             rules = [(r'^Each value in one sample is paired with a particular value', True),
@@ -305,7 +305,7 @@ def check_choice(q, row, unit, spec, lab):
                     and m.group(6) == 'the population mean for %s is greater.' % big)
         rules = [(r'^\S+(?: \S+)? is (\d+) %% confident that the population mean .+? for (.+?) is between (%s) and (%s) (?:[a-z -]+ )?more than the population mean for (.+?), so (.*)$' % (NUM, NUM), key),
                  (r'^There is a \d+ % probability', F), (r'of the individual differences', F),
-                 (r'cannot be negative', F)]
+                 (r'cannot be negative', F), (r'order of subtraction is wrong', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s) at %s' % (lo, hi, cl))
 
     if t == 'ch91_requirement':
@@ -338,7 +338,7 @@ def check_choice(q, row, unit, spec, lab):
         if t == 'ch91_sat' and 'requirements' in pt:
             big = v['n1'] >= 30 and v['n2'] >= 30
             rules = [(r'^Yes\. The samples are random and independent, σ is known, and each sample has at least 30', big),
-                     (r'^No\. The two samples have different sizes', F),
+                     (r'^Yes\. The two samples have different sizes, so they are independent', F),
                      (r'^No\. SAT Math scores are not known to be normally distributed', not big),
                      (r'^No\. The standard deviations must be computed from the two samples', F)]
             return _judge(ch, _rules(rules), 'n %s, %s' % (v['n1'], v['n2']))
