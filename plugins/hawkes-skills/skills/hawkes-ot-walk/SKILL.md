@@ -72,7 +72,7 @@ Added (approved 2026-12-03):
    ```
    Every panel at 740, 375, 320 px and 200% zoom: sideways scroll, elements past the edge, notes not at the top, toggles and the shown view, video controls, console errors, Tab order, one screenshot per panel and size. Writes `walk/<ex>/display/display.md`; give each reviewer its rows for checks 7 and 14.
 6. **Run the existing checks** for the chapters and save their output under `walk/checks/`:
-   - `check_result_vs_picture.py chNN` (needs Tesseract; if it is not installed, say so; the reviewers read the pictures themselves)
+   - `check_result_vs_picture.py chNN` (Tesseract 5.4.0, UB-Mannheim build, installed per user in `%LOCALAPPDATA%\Programs\Tesseract-OCR` on 2026-12-03; the script finds it there or on PATH. A row means look at that picture; values the steps compute by hand and RStudio's @/e zeros are already allowed for. Desmos videos are not read.)
    - `check_alt_numbers.py chNN` (advisory: Result values with 3+ decimals that no alt of the panel shows)
    - `check_ot_drift.py chNN` (also checks notes at the top, toggle wrap, spoken minus/negative, JMP Tab, Minitab trigger, key-box forms, Welch "smaller of")
    - `check_ot_ff_sync.py`
