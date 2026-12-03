@@ -2017,6 +2017,11 @@ def check_prose_mathml(q, warnings):
     for label, text in _iter_text_fields(q):
         if label.startswith("variables["):
             continue
+        # A figure drawn in the field carries its numbers as <math> in a
+        # <foreignObject> (figure-numbers-math, 2026-12-03): that is the
+        # figure's house form, not prose. 2.2.TB7's figures sit in the stem.
+        text = re.sub(r'<foreignObject\b.*?</foreignObject\s*>', '', text,
+                      flags=re.S | re.I)
         for _ in re.finditer(r'<math[ >]', text):
             warnings.append(
                 f"{label}: hand-written <math> in prose — an equation belongs in "
