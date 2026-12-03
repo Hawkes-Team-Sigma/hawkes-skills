@@ -39,6 +39,10 @@ The main session runs your script and sends the screenshots and the values read.
 - Did each step leave the tool where the next step expects?
 - Is any step missing (a dialog that opens and is never mentioned, a default that must be changed)?
 - Does the final output match the Result line and the pictures, including decimals? A difference means the tool changed or the panel is wrong: MUST, with the version seen.
+- Does the tool's DEFAULT display show what the next step types or the Result quotes? Capture drivers format the screen (Minitab Table Options, SPSS Decimals, Excel column width and number format) that a student never sets unless a step says so (pilot 11.2.1: Minitab DF 28.92, SPSS crit 1.70, Excel B8 28.9173).
+- Hover-only or focus-dependent controls: name the trigger in the step (Minitab's table arrow appears on hover; JMP calculator results stay "." until Tab leaves the last field).
+
+Main-session checklist before Phase B (pilot 11.2.1): tell Hala before any desktop capture; close other Excel workbooks or open a separate instance (open_application brought her AutoSave workbook to the front); SPSS dialogs and the Viewer can open on her second monitor (switch_display) and an Error Reporting box can appear; R on Posit Cloud needs her sign-in, so plan it first; type into Excel cell by cell (a pasted tab/newline block fills a range).
 
 ## Where each tool's documentation lives (check 6)
 
@@ -47,12 +51,12 @@ Use the vendor's own pages. Record the URL and quote the line. If a page below h
 | Tool | Vendor documentation | Capture skill |
 |---|---|---|
 | Excel | support.microsoft.com function pages (e.g. "T.DIST.RT function"); Analysis ToolPak help | hawkes-tech-capture-excel |
-| Desmos | help.desmos.com (Stats tab, distributions, tests) | hawkes-tech-capture-desmos |
+| Desmos | help.desmos.com (Stats tab, distributions, tests); scripts read it through https://help.desmos.com/api/v2/help_center/en-us/articles/<id>.json. Playwright needs channel="msedge" to play the H.264 video | hawkes-tech-capture-desmos |
 | Minitab Web | support.minitab.com "Help and how-to" (methods and formulas pages per procedure); release notes: minitab.com/en-us/support/minitab/minitab-software-updates/ | hawkes-tech-capture-minitab |
-| R | R documentation of the function (`?t.test`, stat.ethz.ch / rdocumentation.org) | hawkes-tech-capture-r |
-| Rguroo | files.rguroo.com/guides (user guides, applets) | hawkes-tech-capture-rguroo |
+| R | R documentation of the function (`?t.test`, stat.ethz.ch / rdocumentation.org; CRAN refmans on search.r-project.org). Posit Cloud has no vendor page on package installs: check it live | hawkes-tech-capture-r |
+| Rguroo | files.rguroo.com/guides (user guides, applets); open over http, https fails (SSL). Rguroo 3.6 shows critical values without Details | hawkes-tech-capture-rguroo |
 | SPSS | ibm.com/docs/en/spss-statistics/<version> (fetchable; see the capture skill) | hawkes-tech-capture-spss |
-| JMP | jmp.com/support/help (JMP documentation library, the version installed) | hawkes-tech-capture-jmp |
+| JMP | jmp.com/support/help (JMP documentation library, the version installed); Sample Index calculators: the academic PDF the calculator's Help button opens (e.g. jmp.com/content/dam/jmp/documents/en/academic/documentation/Calculators_HT_2means.pdf) | hawkes-tech-capture-jmp |
 | Hawkes | our own tool: the evidence is a live run (no sign-in) | hawkes-tool-availability-note |
 
 ## Output (return as your final message; you cannot write files)

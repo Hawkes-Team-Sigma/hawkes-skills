@@ -2069,8 +2069,17 @@ Confidence level; R `conf.level`). Keep a picture only if it shows that level.
 For a ONE-TAILED test the printout is a one-sided bound, not an interval: left-tailed
 -> upper bound, right-tailed -> lower bound. Every such panel carries a Be aware! box
 above step 1 (`<div class="warn top">`), with the numbers on screen:
-"For this left-tailed test Minitab reports a one-sided 99% upper bound, not a
-confidence interval." Two-tailed tests print an ordinary interval and get no box. A tool
+"For this left-tailed test Minitab reports a one-sided 99% upper bound, 1.78, not a
+confidence interval." (The bound as the output prints it, minus sign twinned "negative ";
+Hala 2026-12-03, OT walk 11.2.1 D8.)
+
+WELCH df NOTE (Hala 2026-12-03; BEG4 says "Welch's df" and "conservative df"). Every
+panel whose tool uses Welch's df carries, at the top, with the tool's own numbers:
+"Be aware! <Tool> uses Welch's df, <df as shown>, so its critical value is <crit>.
+With the conservative df, the smaller of n1 - 1 and n2 - 1, df = 14 and the table value
+is t0.05 = 1.761. The test statistic, t ~ <t>, is less than both, so the conclusion is
+the same." (t0.05 as <var>t</var><sub aria-hidden="true">0.05</sub><span class="sr-only">
+sub 0.05</span>.) Order at the top: Hawkes availability note, df note, other notes. Two-tailed tests print an ordinary interval and get no box. A tool
 whose output shows no interval (Excel, SPSS with CITYPES=NONE, Rguroo with the CI
 methods unticked, Desmos with Confidence Interval folded) gets no box -- check the
 picture, do not assume. Chapter 10 has it on Minitab 10.2-10.5 and R 10.4.2/10.4.4.

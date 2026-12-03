@@ -183,8 +183,9 @@ system-ui used by the chips and the green tool-header badges.
 ```
 
 First element in the Hawkes panel's `.steps-col`, above the lead line. No border
-(the chip row above already separates it). Hawkes carries no `.shot`, so the note
-is the panel's first content.
+(the chip row above already separates it). The note is the panel's first content,
+above any Be aware! note (Ch 11 Hawkes panels carry pictures and a df note below it;
+OT walk 11.2.1, 2026-12-03).
 
 ### FF — Function Finder
 

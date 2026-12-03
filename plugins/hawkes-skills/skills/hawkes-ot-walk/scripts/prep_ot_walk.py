@@ -174,7 +174,7 @@ def main():
                                                    m.get("tool_version", "unknown"), m.get("source", "")))
         cur = manifest.get("current", {})
         if cur:
-            vers += ["", "Current tool versions (tool_versions.py, %s):" % manifest.get("current_checked", "?"), ""]
+            vers += ["", "Current tool versions (tool_manifest.py current, %s):" % manifest.get("current_checked", "?"), ""]
             vers += ["- %s: %s" % (TOOLS.get(t, t), v) for t, v in cur.items()]
         open(os.path.join(run, "walk", ex, "versions.md"), "w", encoding="utf-8").write("\n".join(vers) + "\n")
         index.append(" | ".join(row) + " |")
