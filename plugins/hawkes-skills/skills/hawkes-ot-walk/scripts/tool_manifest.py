@@ -8,6 +8,9 @@ The manifest lives beside the widgets:
     python tool_manifest.py current          # read the installed desktop tool versions
     python tool_manifest.py record TOOL VERSION EX [EX ...] [--source TEXT]
                                              # after a re-capture: these panels now show VERSION
+                                             # ORDER: commit the widget, run build, THEN record
+                                             # (build clears a record whose pictures changed
+                                             # after it; OT walk 11.2.2, 2026-12-03)
     python tool_manifest.py release TOOL VERSION DATE "what changed" [--affects REGEX]
                                              # log a vendor release (the monthly watch does this);
                                              # --affects = the procedures it changed, matched against
@@ -162,7 +165,7 @@ def cmd_record(m, args):
         rec = m["panels"].setdefault(key, {})
         rec.update({"tool_version": ver, "recorded": datetime.date.today().isoformat(),
                     "source": src or "capture run"})
-    print("recorded %s %s on %d panel(s); run build again after the widgets are rebuilt" % (tool, ver, len(exs)))
+    print("recorded %s %s on %d panel(s); record only after the widget is committed and build has run: build clears a record made before the pictures were committed" % (tool, ver, len(exs)))
     save(m)
 
 
