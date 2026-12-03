@@ -12,7 +12,7 @@ description: "Produce NEW Rguroo screenshots (filled Probability Calculator + sh
 > **(2) a test Hala has seen and approved** (a capture or probe of the live tool, shown to
 > her). A screenshot of the default view is NOT evidence of a limit: "SPSS reports the p-value
 > to three decimal places" shipped on 5 panels and 3 Finder cards from default-format captures,
-> and was wrong (Cell Properties > Cell Format > Decimals shows more). Text already in a panel,
+> and was wrong (the Pivot Table window's Cell Format tab > Decimals shows more). Text already in a panel,
 > a plan or an earlier session is not evidence either -- check it before copying it. When
 > there is no evidence, do not write the claim: say it is unverified and ask. A source list
 > under a note must actually support that note.

@@ -12,7 +12,7 @@ description: "Build the Other Technologies tab widget for a Hawkes GT Learn Scre
 > **(2) a test Hala has seen and approved** (a capture or probe of the live tool, shown to
 > her). A screenshot of the default view is NOT evidence of a limit: "SPSS reports the p-value
 > to three decimal places" shipped on 5 panels and 3 Finder cards from default-format captures,
-> and was wrong (Cell Properties > Cell Format > Decimals shows more). Text already in a panel,
+> and was wrong (the Pivot Table window's Cell Format tab > Decimals shows more). Text already in a panel,
 > a plan or an earlier session is not evidence either -- check it before copying it. When
 > there is no evidence, do not write the claim: say it is unverified and ask. A source list
 > under a note must actually support that note.
@@ -2070,8 +2070,13 @@ For a ONE-TAILED test the printout is a one-sided bound, not an interval: left-t
 -> upper bound, right-tailed -> lower bound. Every such panel carries a Be aware! box
 above step 1 (`<div class="warn top">`), with the numbers on screen:
 "For this left-tailed test Minitab reports a one-sided 99% upper bound, 1.78, not a
-confidence interval." (The bound as the output prints it, minus sign twinned "negative ";
-Hala 2026-12-03, OT walk 11.2.1 D8.)
+two-sided confidence interval." (The bound as the output prints it, minus sign twinned
+"negative "; Hala 2026-12-03, OT walk 11.2.1 D8 and 11.2.2 D2: "two-sided" in every bound
+note, Minitab and R alike, because R prints "99 percent confidence interval: NA 1.783035".)
+
+DESMOS ROUTE (BINDING, Hala 2026-12-03, OT walk 11.2.2): the panel uses Desmos's own menus
+(inference test, Export Diagram, Cumulative Probability), never a typed formula the menu can
+give. See hawkes-tech-capture-desmos "Menu first".
 
 WELCH df NOTE (Hala 2026-12-03; BEG4 says "Welch's df" and "conservative df"). Every
 panel whose tool uses Welch's df carries, at the top, with the tool's own numbers:

@@ -24,8 +24,8 @@ Minitab, Rguroo, TI-84 and the Hawkes tool need Hala's sign-in; use the capture 
 
 - **same / rounded**: the tool gives the card's value (the card may give it rounded, an "approximately" line).
 - **narrow / shows fewer places**: the tool shows fewer digits than the card. Cosmetic, but fix the card, or
-  add the tool's step to show more (SPSS Cell Properties).
-- **SPSS Frequencies** is read at SPSS's default display. When the card adds the Cell Properties step
+  add the tool's step to show more (SPSS: Pivot Table window > Cell Format tab > Decimals).
+- **SPSS Frequencies** is read at SPSS's default display. When the card adds the Cell Format decimals step
   (Decimals 6), 'spss shows fewer places' is expected; confirm the step once with `SpssClient`
   (set the cell's decimals, read the cell text).
 - **KEY**: the tool's value rounds to the answer key at the question's places. **KEY WRONG / WRONG** is a real defect.
@@ -38,7 +38,7 @@ Minitab, Rguroo, TI-84 and the Hawkes tool need Hala's sign-in; use the capture 
   log; a 4,999-row formula table hung under automation (make_jmp2 loops instead). Ask Hala to clear any JMP
   dialog first.
 - SPSS: the `stats.exe` GUI is not needed; `SpssClient` (in the GUI's Python) can set a pivot cell's
-  decimals, which is what Cell Properties does, to confirm a card step.
+  decimals, which is what the Cell Format tab's Decimals does, to confirm a card step.
 - Panels are parsed from the solution HTML (`panels.py`): the interval, critical-value, minimum-sample-size and
   raw-data descriptive cards of 8.5. A new card shape needs its parser added before its numbers can be trusted;
   a SKIP line in the output means a panel was not understood.

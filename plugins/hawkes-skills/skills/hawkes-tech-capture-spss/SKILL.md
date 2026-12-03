@@ -12,7 +12,12 @@ description: "Produce NEW SPSS screenshots (filled Compute Variable dialog + Dat
 > **(2) a test Hala has seen and approved** (a capture or probe of the live tool, shown to
 > her). A screenshot of the default view is NOT evidence of a limit: "SPSS reports the p-value
 > to three decimal places" shipped on 5 panels and 3 Finder cards from default-format captures,
-> and was wrong (Cell Properties > Cell Format > Decimals shows more). Text already in a panel,
+> and was wrong (the Pivot Table window's Cell Format tab > Decimals shows more).
+> SPSS 32.0.0.0 (134), live 2026-12-03 (OT walk 11.2.2): double-clicking an output table opens a
+> SEPARATE Pivot Table window (it may open on the other monitor). Neither its Format menu nor
+> its right-click menu has Cell Properties, and Edit > Options > Pivot Tables has no edit-mode
+> choice. Decimals is set on the side panel's Cell Format tab, with the cells selected
+> (Ctrl+click the second); it applies at once. Never write the old "Format > Cell Properties" route. Text already in a panel,
 > a plan or an earlier session is not evidence either -- check it before copying it. When
 > there is no evidence, do not write the claim: say it is unverified and ask. A source list
 > under a note must actually support that note.

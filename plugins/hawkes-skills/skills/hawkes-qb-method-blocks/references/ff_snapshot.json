@@ -3352,7 +3352,7 @@
       "cap": "SPSS Population Descriptives dialog"
      },
      {
-      "t": "Double-click the table, select the <b>Std. Deviation</b> and <b>Variance</b> cells, right-click, choose <b>Cell Properties</b>, and set <b>Decimals</b> to 4. <b>Std. Deviation</b> is <span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma</span>; the note below the table reads &ldquo;Standard Deviation and Variance use N, not N-1, in the denominator.&rdquo;",
+      "t": "Double-click the table to open it in the <b>Pivot Table</b> window, select the <b>Std. Deviation</b> and <b>Variance</b> cells (Ctrl+click the second one), and set <b>Decimals</b> to 4 on the <b>Cell Format</b> tab of the side panel. <b>Std. Deviation</b> is <span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma</span>; the note below the table reads &ldquo;Standard Deviation and Variance use N, not N-1, in the denominator.&rdquo;",
       "img": "img/spss/descriptive_statistics_one_varia_popd_out_decimals.png",
       "alt": "SPSS Descriptive Statistics table for x: N 12, Minimum 11.00, Maximum 60.00, Mean 34.4167, Std. Deviation 15.2122, Variance 231.4097; Valid N (listwise) 12. The note below reads: Standard Deviation and Variance use N, not N-1, in the denominator.",
       "cap": "SPSS Descriptive Statistics output"

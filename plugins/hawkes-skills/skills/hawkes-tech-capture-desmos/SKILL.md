@@ -12,7 +12,7 @@ description: "Produce NEW Desmos live-session recordings for Hawkes stats lesson
 > **(2) a test Hala has seen and approved** (a capture or probe of the live tool, shown to
 > her). A screenshot of the default view is NOT evidence of a limit: "SPSS reports the p-value
 > to three decimal places" shipped on 5 panels and 3 Finder cards from default-format captures,
-> and was wrong (Cell Properties > Cell Format > Decimals shows more). Text already in a panel,
+> and was wrong (the Pivot Table window's Cell Format tab > Decimals shows more). Text already in a panel,
 > a plan or an earlier session is not evidence either -- check it before copying it. When
 > there is no evidence, do not write the claim: say it is unverified and ask. A source list
 > under a note must actually support that note.
@@ -333,6 +333,20 @@ carries the answer rather than the area.
 Verified against the 29 recorded ch6/ch7 examples in `finder_desmos_live_curves2.csv`: every
 actions string, viewport bound and graph setting reproduces, with two viewport values differing
 only in the sixth significant figure.
+
+## Menu first: the tool's own procedure, never a typed formula (BINDING, Hala 2026-12-03)
+
+A Desmos panel uses Desmos's own menus: + > inference > the test, the three-dot menu's
+Export Diagram, and Cumulative Probability (Left/Right/Outer, Area/Bounds). Do not type a
+formula (a pooled standard error as the scale, a t expression on a new line) while the menu
+gives the value. Hala: "the tdist is inference menu not types its easier". The pooled
+two-sample t (11.2.2) is t-test > Left > Export Diagram, then the exported tdist(T_1.dof)
+edited to tdist(18) (driver: ArrowLeft + 6 Backspace + type 18); t_1 is the pooled t only
+because n1 = n2. Where no menu exists, a typed key box must be typed live first (next rule).
+
+**T4 (OT walk 11.2.2 DS-1):** never ship a key box with `^` or `/` followed by more text unless
+it was typed live, key by key, as the panel shows it: MathQuill traps what follows. The safe
+form uses `*` and nested parentheses: `sqrt(((10-1)*2.3*2.3+(10-1)*2.4*2.4)*(0.1+0.1)/(10+10-2))`.
 
 ## Hard-won typing rules — these apply to the GENERATOR too
 

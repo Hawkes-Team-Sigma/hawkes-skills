@@ -44,6 +44,11 @@ The main session runs your script and sends the screenshots and the values read.
 
 Main-session checklist before Phase B (pilot 11.2.1): tell Hala before any desktop capture; close other Excel workbooks or open a separate instance (open_application brought her AutoSave workbook to the front); SPSS dialogs and the Viewer can open on her second monitor (switch_display) and an Error Reporting box can appear; R on Posit Cloud needs her sign-in, so plan it first; type into Excel cell by cell (a pasted tab/newline block fills a range).
 
+Counting in Git Bash here: `sort` is blocked; count with Python (T7, OT walk 11.2.2).
+
+**Desmos, check 6 (Hala 2026-12-03):** a typed formula (a scale, a t expression) where the
+inference menu or Export Diagram gives the value is a MUST, and so is any fix that adds one.
+
 ## Where each tool's documentation lives (check 6)
 
 Use the vendor's own pages. Record the URL and quote the line. If a page below has moved, find the vendor's current page and write the new URL in your findings so this list can be updated.

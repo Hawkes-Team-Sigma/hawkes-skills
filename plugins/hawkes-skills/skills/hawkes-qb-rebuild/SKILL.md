@@ -699,7 +699,7 @@ the existing capture batch files for them.
 
 Report per tool: values that match, values the tool shows with more or fewer digits than the
 card (cosmetic, fix the card), and any value that rounds to a different answer (a real defect).
-BEG3 8.5 found: SPSS's variance printed to 3 places (the card needed a Cell Properties step),
+BEG3 8.5 found: SPSS's variance printed to 3 places (the card needed a decimals step: Pivot Table window > Cell Format tab > Decimals),
 JMP's display rules, two Desmos last digits.
 
 ### 2. The bulk upload

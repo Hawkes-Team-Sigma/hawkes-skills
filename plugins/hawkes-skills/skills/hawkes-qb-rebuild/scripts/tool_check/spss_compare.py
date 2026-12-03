@@ -3,7 +3,7 @@
     python spss_compare.py <writer files or folder>
 
 Compute Variable values are SPSS's full double, compared at the card's places. Frequencies values are what
-SPSS PRINTS (OMS text): 'spss shows fewer places' means the card needs the Cell Properties step
+SPSS PRINTS (OMS text): 'spss shows fewer places' means the card needs the Cell Format decimals step
 (hawkes-qb-tech-answers, "A tool's displayed decimals"), or the card's value is wrong.
 """
 import json

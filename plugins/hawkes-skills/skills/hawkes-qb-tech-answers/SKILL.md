@@ -530,8 +530,9 @@ the card, never in the key:
   standard deviation to the data variable's Decimals plus 3 (typed data defaults to 2, so
   .41662) and the variance to 3 places whatever the Decimals (.002 for 0.002020; Descriptives,
   Means and Explore print it the same). A card whose Result needs more ends with the 5.1 card's
-  step: "To see the decimals, double-click the table, select the **Variance** (or **Std.
-  Deviation**) cell, right-click, choose **Cell Properties**, and set **Decimals** to 6."
+  step: "To see the decimals, double-click the table to open it in the **Pivot Table** window,
+  select the **Variance** (or **Std. Deviation**) cell, and set **Decimals** to 6 on the **Cell
+  Format** tab of the side panel." (SPSS 32 has no Cell Properties; OT walk 11.2.2, 2026-12-03.)
 - **JMP Distribution (tested on 203 versions, 2026-11-16):** Summary Statistics shows 7 decimal
   places and the Confidence Intervals table 6, trailing zeros dropped (0.416619, 0.275458). A
   card's JMP Result uses those rules, not a count of significant figures.
