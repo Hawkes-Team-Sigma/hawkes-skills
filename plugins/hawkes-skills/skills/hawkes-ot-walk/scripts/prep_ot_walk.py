@@ -10,11 +10,13 @@ Writes, under RUN_FOLDER:
   walk/<ex>/<tool>/panel.md       what the student reads, in order: badge, Be aware notes,
                                   lead, steps (numbered, sub-steps lettered), Result line,
                                   data block, then every picture with its toggle label,
-                                  alt text and caption; plus the spoken (sr-only) twins
+                                  alt text and caption; the tool's Sources lines; plus the
+                                  spoken (sr-only) twins
   walk/<ex>/<tool>/img_<n>.png    every picture of the panel, decoded
   walk/<ex>/<tool>/panel.html     the panel's own HTML (pictures replaced by img_<n>.png)
   walk/<ex>/versions.md           the tool-version manifest rows for these panels
-                                  (tool_manifest.json, see build_manifest.py)
+                                  (tool_manifest.json); where the manifest says "unknown",
+                                  the version a capture/probe log of that chapter prints
   walk/INDEX.md                   list of examples x tools with picture counts
 
 Nothing in beg-evaluation is changed.
@@ -53,13 +55,62 @@ def text_of(el, spoken=False):
             sp.text = " [image: %s] " % (im.get("alt") or "NO ALT")
             sp.tail = im.tail
             im.getparent().replace(im, sp)
-        for b in el.xpath('.//li|.//p|.//div|.//button|.//h5|.//span[%s]' % has_class("cap")):
-            b.tail = " " + (b.tail or "")
+    # Block elements end with a space in BOTH modes, so a method heading and its first
+    # sub-step do not run together ("Rejection Region MethodIn ...", OT walk 11.2.1 T2).
+    for b in el.xpath('.//li|.//p|.//div|.//button|.//h5|.//ol|.//ul|.//span[%s]' % has_class("cap")):
+        b.tail = " " + (b.tail or "")
+        if b.tag in ("ol", "ul"):   # "<b>Rejection Region Method</b><ol>": space before the list too
+            prev = b.getprevious()
+            if prev is not None:
+                prev.tail = (prev.tail or "") + " "
+            else:
+                b.getparent().text = (b.getparent().text or "") + " "
     for k in el.xpath('.//kbd'):
         k.text = "[" + (k.text_content() or "") + "]"
         for c in list(k):
             k.remove(c)
     return re.sub(r"\s+", " ", el.text_content()).strip()
+
+
+def sources_for(doc, name):
+    """The widget's shared Sources block (details.qsrc, after the panels): this tool's lines."""
+    out = []
+    for li in doc.xpath('//details[%s]//li' % has_class("qsrc")):
+        b = li.xpath('./b')
+        if b and (b[0].text_content() or "").strip().startswith(name):
+            links = [a.get("href") for a in li.xpath('.//a') if a.get("href")]
+            out.append(text_of(li) + ("  \n   links: " + ", ".join(links) if links else ""))
+    return out
+
+
+LOG_HINTS = {   # tool -> (file-name keyword, version pattern); capture and probe logs in _build
+    "r": ("r_", r'R version (\d+\.\d+\.\d+)'),
+    "jmp": ("jmp", r'JMP[^\n]{0,30}?(\d{2}\.\d+\.\d+)'),
+    "sp": ("spss", r'(?:IBM SPSS Statistics|SPSS Statistics|SPSS)[^\n]{0,12}?(\d{2}\.\d+\.\d+[\.\d()]*)'),
+    "mt": ("minitab", r'Minitab[^\n]{0,20}?(\d{2}\.\d+\.\d+)'),
+    "xl": ("excel", r'(Version \d{4} \(Build [\d.]+\)|\d{4}-build-[\d.]+)'),
+}
+
+
+def log_version(k, ex):
+    """Newest version string a capture/probe log of this tool and chapter prints, or ''."""
+    if k not in LOG_HINTS:
+        return ""
+    key, pat = LOG_HINTS[k]
+    ch = "ch%02d" % int(ex.split(".")[0])
+    slug = "ex_" + ex.replace(".", "_")
+    best = (0, "")
+    for f in glob.glob(os.path.join(OT, "_build", "*")):
+        n = os.path.basename(f).lower()
+        if not (n.endswith((".txt", ".log")) and key in n) or os.path.getsize(f) > 5_000_000:
+            continue
+        t = open(f, encoding="utf-8", errors="replace").read()
+        if ch not in n and slug not in t:
+            continue
+        found = [g for m in re.finditer(pat, t) for g in m.groups() if g]
+        if found and os.path.getmtime(f) > best[0]:
+            best = (os.path.getmtime(f), "%s (%s)" % (", ".join(dict.fromkeys(found)), os.path.basename(f)))
+    return best[1]
 
 
 def find_widgets(args):
@@ -164,14 +215,21 @@ def main():
                                   "value; no frame extractor is installed)" % fn)
                         break
                 md.append("Video label: %s" % (v.get("aria-label") or v.get("title") or "(no label)"))
+            src = sources_for(doc, name)
+            md += ["", "## Sources (this tool's lines of the widget's Sources block)", ""]
+            md += ["- " + x for x in src] if src else ["(none for this tool)"]
             md += ["", "## Spoken text (what a screen reader reads, in order)", "", text_of(pan, spoken=True)]
             open(os.path.join(d, "panel.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
             open(os.path.join(d, "panel.html"), "w", encoding="utf-8").write(
                 lxml.html.tostring(pan, encoding="unicode"))
             row.append("%d pic%s" % (len(imgs), "s" if len(imgs) != 1 else "") + (" + video" if pan.xpath('.//video') else ""))
             m = manifest.get("panels", {}).get("%s|%s" % (ex, k), {})
-            vers.append("| %s | %s | %s | %s |" % (name, m.get("pictures_changed", "not in manifest"),
-                                                   m.get("tool_version", "unknown"), m.get("source", "")))
+            ver, srcv = m.get("tool_version", "unknown"), m.get("source", "")
+            if ver.startswith("unknown"):
+                hint = log_version(k, ex)
+                if hint:
+                    ver, srcv = hint.split(" (")[0] + " (capture log)", "log " + hint.split(" (", 1)[1].rstrip(")")
+            vers.append("| %s | %s | %s | %s |" % (name, m.get("pictures_changed", "not in manifest"), ver, srcv))
         cur = manifest.get("current", {})
         if cur:
             vers += ["", "Current tool versions (tool_manifest.py current, %s):" % manifest.get("current_checked", "?"), ""]

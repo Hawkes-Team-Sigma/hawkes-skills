@@ -65,17 +65,24 @@ Added (approved 2026-12-03):
    python "<skill>\scripts\prep_ot_walk.py" <run folder> 11.2.1 11.2.2
    ```
    (or a chapter: `ch11`). This writes `walk/<ex>/<tool>/panel.md` (steps, Result, data block, pictures with alt text, spoken text), the pictures and video, `versions.md`, and `widgets/SHA256.txt`.
-5. **Run the existing checks** for the chapters and save their output under `walk/checks/`:
+   `panel.md` also lists the tool's Sources lines; `versions.md` falls back to the newest `_build` capture log when the manifest has no version.
+5. **Display check** (main session, headless Edge, no screen needed):
+   ```powershell
+   python "<skill>\scripts\display_check.py" <run folder> 11.2.1 11.2.2
+   ```
+   Every panel at 740, 375, 320 px and 200% zoom: sideways scroll, elements past the edge, notes not at the top, toggles and the shown view, video controls, console errors, Tab order, one screenshot per panel and size. Writes `walk/<ex>/display/display.md`; give each reviewer its rows for checks 7 and 14.
+6. **Run the existing checks** for the chapters and save their output under `walk/checks/`:
    - `check_result_vs_picture.py chNN` (needs Tesseract; if it is not installed, say so; the reviewers read the pictures themselves)
-   - `check_ot_drift.py chNN`
+   - `check_alt_numbers.py chNN` (advisory: Result values with 3+ decimals that no alt of the panel shows)
+   - `check_ot_drift.py chNN` (also checks notes at the top, toggle wrap, spoken minus/negative, JMP Tab, Minitab trigger, key-box forms, Welch "smaller of")
    - `check_ot_ff_sync.py`
-6. **Write `COMMON_BRIEF.md`** from `references/COMMON_BRIEF_TEMPLATE.md`: consistency list at the top, the book example text, the decision sources, the stale list.
-7. **Phase A: all eight reviewers at once** (one message, Agent tool). Each gets the brief, its section of `REVIEWER.md`, its capture skill and the output format. Phase A covers everything that needs no screen or sign-in: checks 1-3, 5-14 from the material and sources, plus the live walk for Desmos and Hawkes (headless). Each reviewer ends Phase A with its **live-walk script**: the exact steps it wants run in the tool and what to read off the screen.
-8. **Phase B: the live walks that need the screen or a sign-in**, one tool at a time. Tell Hala first in plain words: which tools, that the screen is busy, roughly how long, and where she must sign in (memory gui-captures-need-the-screen). Run each reviewer's live-walk script (prefer the existing driver in `_build`; walk by hand in the browser pane or desktop only when no driver exists; memory no-guessing-tool-steps). Send each reviewer its results by SendMessage; it finishes check 4 and 11.
-9. **Save the returns.** Subagents cannot write findings files. Save each reviewer's checklist and findings as `checklist_<tool>.md` and `findings_<tool>.md`, word for word.
-10. **Merger** once all eight findings files exist (`references/MERGER.md`). Save its `MERGED_FINDINGS.md`.
-11. **Report to Hala** in a few lines: totals by severity, patterns across tools, the stale-screenshot list, the ideas, the decisions that are hers. Send `MERGED_FINDINGS.md`. Change nothing until she approves (memory propose-before-design-changes).
-12. **After approval:** one batch of fixes in the widget files (patch in place; never a full rebuild that reverts later wording, memory ot-picture-swap-not-rebuild), `check_ot_drift.py`, then one check of the fixed items only (memory review-rounds-cap). Re-captures: record the version with `tool_manifest.py record`, then `tool_manifest.py build`. A disproved tool claim is git-grepped and fixed in every copy the same day (memory minitab-22-6-welch-df).
+7. **Write `COMMON_BRIEF.md`** from `references/COMMON_BRIEF_TEMPLATE.md`: consistency list at the top, the book example text, the decision sources, the stale list.
+8. **Phase A: all eight reviewers at once** (one message, Agent tool). Each gets the brief, its section of `REVIEWER.md`, its capture skill and the output format. Phase A covers everything that needs no screen or sign-in: checks 1-3, 5-14 from the material and sources, plus the live walk for Desmos and Hawkes (headless). Each reviewer ends Phase A with its **live-walk script**: the exact steps it wants run in the tool and what to read off the screen.
+9. **Phase B: the live walks that need the screen or a sign-in**, one tool at a time. Tell Hala first in plain words: which tools, that the screen is busy, roughly how long, and where she must sign in (memory gui-captures-need-the-screen). Run each reviewer's live-walk script (prefer the existing driver in `_build`; walk by hand in the browser pane or desktop only when no driver exists; memory no-guessing-tool-steps). Send each reviewer its results by SendMessage; it finishes check 4 and 11.
+10. **Save the returns.** Subagents cannot write findings files. Save each reviewer's checklist and findings as `checklist_<tool>.md` and `findings_<tool>.md`, word for word.
+11. **Merger** once all eight findings files exist (`references/MERGER.md`). Save its `MERGED_FINDINGS.md`.
+12. **Report to Hala** in a few lines: totals by severity, patterns across tools, the stale-screenshot list, the ideas, the decisions that are hers. Send `MERGED_FINDINGS.md`. Change nothing until she approves (memory propose-before-design-changes).
+13. **After approval:** one batch of fixes in the widget files (patch in place; never a full rebuild that reverts later wording, memory ot-picture-swap-not-rebuild), `check_ot_drift.py`, then one check of the fixed items only (memory review-rounds-cap). Re-captures: record the version with `tool_manifest.py record`, then `tool_manifest.py build`. A disproved tool claim is git-grepped and fixed in every copy the same day (memory minitab-22-6-welch-df).
 
 ## Binding rules for every reviewer
 
