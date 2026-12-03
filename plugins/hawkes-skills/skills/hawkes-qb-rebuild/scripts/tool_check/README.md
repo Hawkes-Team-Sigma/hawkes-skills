@@ -100,3 +100,19 @@ Calculator cards as `Normal Distribution()`, Normal Quantile cards as the card's
 window itself is not driven.
 Regression (2026-11-24): Ch 7 dist / Desmos jobs and the Ch 8 ci_cards jobs are byte-identical to the
 previous scripts.
+
+## Stated-result cards (BEG4 thread TH9, 2026-12-03)
+
+Cards with no `Result:` line that state what the tool shows and then "Rounding to N decimal places gives ..."
+(`stated_of`): the per-step endpoints ("Lower endpoint: ... and press Enter : a ; Upper endpoint: ... : b") or
+the one read token before the rounding line. Only these cards go to the new `*_stated` parsers, so cards with a
+`Result:` line are read exactly as before. Shapes: one-proportion z interval, two-proportion z interval, pooled
+two-proportion z statistic. Excel "v in B1" cells and "In B6 type =..." formulas; R "Type ... and press Enter"
+(and "then z and press Enter"); SPSS Compute Variable chains in card order (read at the card's Decimals) and
+One-Sample Proportions on two weighted rows (Wald, OMS OXML); Desmos `zproptest(...)` read as
+`T.conf(level).lower/.upper` or `T.null(h).score` (the line Export Diagram adds); JMP Sample Index calculators
+(ConfidenceIntervalsForProportion, CITwoProportions, TestTwoSampleProportions) are not driven: each calculator's
+own formula, read from the shipped JMP 19 .jsl, is run with JMP's functions (shown at its Round(., 4) where the
+calculator rounds). R lines holding a vector (`a; b`) are now read in `compare`.
+Regression (2026-12-03): Ch 8 ci_jobs.json, ci_manual.json, ci_r.R and the Desmos files byte-identical
+(ci_jmp.jsl differs only in its output path line); Ch 8 compare on tool_run_2026-12-02 gives an identical ci_report.json.

@@ -77,6 +77,31 @@ def result_of(t):
     return nums_of(m.group(1)) if m else None
 
 
+def stated_of(t):
+    """Cards with no 'Result:' line that state what the tool shows and then 'Rounding to N decimal places
+    gives ...' (BEG4 thread TH9, 2026-12-03: one- and two-proportion z intervals, the pooled two-proportion z).
+    Returns (values, kind, cut): the stated values (per step, 'Lower endpoint: ... and press Enter : a ;
+    Upper endpoint: ... : b', or the one read token right before the rounding line), 'ci' or 'stat', and
+    where the read values start (the manual rows' inputs stop there). None when the card has neither."""
+    m = re.search(r'Rounding to \w+ decimal places gives ⟦', t)
+    if not m:
+        return None
+    pre = t[:m.start()]
+    lo = re.search(r'Lower endpoint:.*?and press Enter : ⟦([^⟧]*)⟧', pre)
+    hi = re.search(r'Upper endpoint:.*?and press Enter : ⟦([^⟧]*)⟧', pre)
+    if lo and hi:
+        toks, cut = [lo.group(1), hi.group(1)], lo.start(1)
+    else:
+        r = re.search(r':\s*⟦([^⟧]*)⟧\s*;?\s*$', pre)
+        if not r:
+            return None
+        toks, cut = [r.group(1)], r.start(1)
+    vals = [v for tk in toks for v in nums_of(re.sub(r'(?<![\d.])\.(\d)', r'0.\1', tk))]
+    if not vals:
+        return None
+    return vals, ('ci' if len(vals) == 2 else 'stat'), cut
+
+
 def quantity(t):
     """What the card's Result is: 'n', 'ci', 'z', 't'."""
     i = t.rfind('Result:')
@@ -326,12 +351,147 @@ def parse_jmp(t, data):
     return 'JMP card shape not recognised'
 
 
-def manual_inputs(tool, t):
+def manual_inputs(tool, t, cut=None):
     """TI-84, Minitab, Rguroo, Hawkes: the card's typed values in order (for the batch files / captures)."""
+    if cut is not None:
+        return [x for x in (typeable(v) for v in TOK.findall(t[:cut])) if x]
     return [x for x in (typeable(v) for v in TOK.findall(t[:t.rfind('Result:')] if 'Result:' in t else t)) if x]
 
 
 PARSE = dict(xl=parse_xl, r=parse_r, sp=parse_sp, ds=parse_ds, jmp=parse_jmp)
+
+
+# ---- stated-result cards (BEG4 TH9, 2026-12-03): proportion intervals and the pooled two-proportion z -------
+# Used only for cards that stated_of() reads (no 'Result:' line), so the Ch 8 jobs are untouched.
+
+def xl_stated(t, data):
+    """'in B1 type 147' or 'confidence level 0.95 in B1'; formulas 'Click B4 , type =...' or 'In B6 type =...',
+    typed in card order (the same cell may be retyped: 8.4 lower then upper endpoint in B4)."""
+    cells = dict(re.findall('in (B\\d+) type ⟦(%s)⟧' % NUM, t))
+    cells.update({c: v for v, c in re.findall('⟦(%s)⟧ in (B\\d+)' % NUM, t)})
+    forms = []
+    for c, f in re.findall(r'(?:[Cc]lick|[Ii]n) ([A-Z]\d+) ?,? type ⟦(=[^⟧]*)⟧', t):
+        f = typeable(f)
+        if not f:
+            return 'Excel formula not typeable'
+        forms.append((c, f))
+    if not forms:
+        return 'no Excel formula found'
+    need = set(re.findall(r'(?<![A-Z:])B\d+', ''.join(f for _, f in forms))) - {c for c, _ in forms}
+    if need - set(cells):
+        return 'cells %s have no value in the card' % sorted(need - set(cells))
+    return dict(cells=cells, formulas=forms, data=None,
+                cmd=['%s=%s' % kv for kv in sorted(cells.items())] + ['%s: %s' % cf for cf in forms])
+
+
+def r_stated(t, data):
+    """Every 'type <command> and press Enter' in order ('Type' too); '..., then z and press Enter' prints z."""
+    cmds = []
+    for m in re.finditer(r'[Tt]ype ⟦([^⟧]+)⟧ ,? ?and press Enter(?: , then (\w+) and press Enter)?', t):
+        c = typeable(m.group(1))
+        if not c:
+            return 'R command not typeable: %r' % m.group(1)
+        cmds.append(c)
+        if m.group(2):
+            cmds.append(m.group(2))
+    if not cmds:
+        return 'no R command found'
+    return dict(cmds=cmds, cmd=list(cmds))
+
+
+def sp_stated(t, data):
+    if 'One-Sample Proportions' in t:
+        rows = re.findall('⟦(\\d+)⟧ with ⟦(\\d+)⟧', t)
+        c = re.search('Coverage Level is ⟦(%s)⟧' % NUM, t)
+        if len(rows) != 2 or not c or 'tick Wald' not in t or 'Weight Cases' not in t:
+            return 'SPSS One-Sample Proportions card: rows, Coverage Level or Wald step not found'
+        return dict(prop1=rows, level=c.group(1),
+                    cmd=['outcome/wt rows %s; WEIGHT BY wt; PROPORTIONS /ONESAMPLE outcome CITYPES=WALD, %s%%'
+                         % (' '.join('%s:%s' % r for r in rows), c.group(1))])
+    # Compute Variable chain: each target computed in card order (p1, p2, ..., L, U)
+    found = []
+    for rx in (r'enter (\w+) as the Target Variable , and in Numeric Expression type ⟦([^⟧]*)⟧',
+               r'type (\w+) in Target Variable and ⟦([^⟧]*)⟧ in Numeric Expression',
+               r'Compute (\w+)(?: , [^;⟦]*?,)? with (?:⟦([^⟧]*)⟧|([\w.+\-*/()]+))',
+               r'and (\w+) with ⟦([^⟧]*)⟧'):
+        for m in re.finditer(rx, t):
+            found.append((m.start(), m.group(1), next(g for g in m.groups()[1:] if g is not None)))
+    chain = []
+    for _, name, e in sorted(found):
+        e2 = typeable(e)
+        if not e2:
+            return 'SPSS expression not typeable: %r' % e
+        chain.append((name, e2))
+    rd = re.search(r'Read (\w+)(?: and (\w+))? in Data View', t)
+    dec = re.search('Decimals is ⟦(\\d+)⟧', t)
+    if not chain or not rd:
+        return 'SPSS Compute card: no Compute steps or no Read step'
+    read = [x for x in rd.groups() if x]
+    if any(r not in [n for n, _ in chain] for r in read):
+        return 'SPSS Compute card: read variable never computed'
+    return dict(chain=chain, read=read, dec=int(dec.group(1)) if dec else None,
+                cmd=['%s = %s' % ne for ne in chain] + ['read %s' % ', '.join(read)])
+
+
+def ds_stated(t, data):
+    if 'z-test for proportions' not in t:
+        return 'Desmos card: not a z-test for proportions'
+    xs = re.findall('successes is ⟦(\\d+)⟧ and sample size is ⟦(\\d+)⟧', t)
+    if not xs:
+        return 'Desmos proportion card: successes / sample size not found'
+    line = r'T_{1}=\operatorname{zproptest}(%s)' % ','.join(v for p in xs for v in p)
+    cl = re.search('Confidence level is (?:already )?⟦(%s)⟧' % NUM, t)
+    nul = re.search('null hypothesis value is ⟦(%s)⟧' % NUM, t)
+    if cl and not nul:
+        return dict(lines=[line], level=cl.group(1), cmd=['zproptest(%s) (level %s)' % (','.join(v for p in xs for v in p), cl.group(1))],
+                    read=[r'T_{1}.\operatorname{conf}(%s).\operatorname{lower}' % cl.group(1),
+                          r'T_{1}.\operatorname{conf}(%s).\operatorname{upper}' % cl.group(1)])
+    if nul and 'Both' in t:
+        # 'Export Diagram' adds z_1 = T_1.null(h).score (desmos_live_shots.py export_diagram, 2026-11-03)
+        return dict(lines=[line], cmd=['zproptest(%s), null %s, Both: score' % (','.join(v for p in xs for v in p), nul.group(1))],
+                    read=[r'T_{1}.\operatorname{null}(%s).\operatorname{score}' % nul.group(1)])
+    return 'Desmos proportion card: neither a confidence level nor a two-tailed null value'
+
+
+def jmp_stated(t, data):
+    """The Sample Index calculators (ConfidenceIntervalsForProportion.jsl, CITwoProportions.jsl,
+    TestTwoSampleProportions.jsl) are dialogs no script fills; their own formulas (read from the shipped
+    scripts, JMP 19) are run with JMP's functions by automation, with the card's inputs."""
+    cl = re.search('Confidence Level is ⟦(%s)⟧' % NUM, t)
+    if 'ConfidenceIntervalsForProportion' in t:
+        m = re.search('Number of Successes is ⟦(\\d+)⟧ and Sample Size is ⟦(\\d+)⟧', t)
+        if not m or not cl or 'Normal Approximation' not in t:
+            return 'JMP one-proportion calculator: inputs not found'
+        x, n, c = m.group(1), m.group(2), cl.group(1)
+        return dict(jslv='q = Normal Quantile(1 - (1 - %s) / 2); p = %s / %s; se = Sqrt(p * (1 - p) / %s); '
+                         'res = Char(p - q * se, 30, 15) || ";" || Char(p + q * se, 30, 15);' % (c, x, n, n),
+                    shows_dp=None, cmd=['ConfidenceIntervalsForProportion formula: x %s n %s c %s' % (x, n, c)])
+    s = dict((k, (x, n)) for k, x, n in re.findall('Sample ⟦(\\d)⟧ Count is ⟦(\\d+)⟧ ,? ?(?:and )?Sample ⟦\\d⟧ Size is ⟦(\\d+)⟧', t))
+    if set(s) != {'1', '2'}:
+        return 'JMP two-proportion calculator: Sample 1 / Sample 2 counts not found'
+    (x1, n1), (x2, n2) = s['1'], s['2']
+    if 'CITwoProportions' in t:
+        if not cl:
+            return 'JMP CITwoProportions: no confidence level'
+        dp = re.search('Dec is ⟦(\\d+)⟧', t)
+        return dict(jslv='p1 = %s / %s; p2 = %s / %s; se = Sqrt(p1 * (1 - p1) / %s + p2 * (1 - p2) / %s); '
+                         'z = Normal Quantile(1 - (1 - %s) / 2); d = p2 - p1; '
+                         'res = Char(Max(-1, d - z * se), 30, 15) || ";" || Char(Min(1, d + z * se), 30, 15);'
+                         % (x1, n1, x2, n2, n1, n2, cl.group(1)),
+                    shows_dp=int(dp.group(1)) if dp else 4,
+                    cmd=['CITwoProportions formula (p2 - p1): %s/%s, %s/%s, c %s' % (x1, n1, x2, n2, cl.group(1))])
+    if 'TestTwoSampleProportions' in t:
+        h = re.search('Hypothesized Difference is ⟦(%s)⟧' % NUM, t)
+        if not h or 'Use Pooled Estimate' not in t:
+            return 'JMP TestTwoSampleProportions: hypothesized difference or pooled option not found'
+        return dict(jslv='p1 = %s / %s; p2 = %s / %s; pp = (%s + %s) / (%s + %s); '
+                         'noise = Sqrt(pp * (1 - pp) / %s + pp * (1 - pp) / %s); '
+                         'res = Char((p2 - p1 - %s) / noise, 30, 15);' % (x1, n1, x2, n2, x1, x2, n1, n2, n1, n2, h.group(1)),
+                    shows_dp=4, cmd=['TestTwoSampleProportions formula (pooled, p2 - p1 - %s): %s/%s, %s/%s' % (h.group(1), x1, n1, x2, n2)])
+    return 'JMP card shape not recognised'
+
+
+PARSE_STATED = dict(xl=xl_stated, r=r_stated, sp=sp_stated, ds=ds_stated, jmp=jmp_stated)
 
 
 def qname(name):
@@ -360,9 +520,21 @@ def make_jobs(files):
                     # braced thousands separators (4{,}874{,}900) are display only: the number is 4874900
                     t = DC.render(seg_, E, row).replace('{,}', '')
                     res = result_of(t)
+                    stated = None if res else stated_of(t)      # TH9 cards: no 'Result:' line (2026-12-03)
                     keys, dp = keys_of(st, row)
                     base = dict(q=name, question=qname(name), part=si + 1, block=blk, tool=tool, v=i + 1,
                                 card=res, kind=quantity(t), key=keys, dp=dp)
+                    if stated:
+                        base.update(card=stated[0], kind=stated[1])
+                        if tool in MANUAL:
+                            manual.append(dict(base, inputs=manual_inputs(tool, t, stated[2]), text=t[:1500]))
+                            continue
+                        p = PARSE_STATED[tool](t, data_of(q, row))
+                        if isinstance(p, str):
+                            sk.setdefault(p, []).append(i + 1)
+                            continue
+                        jobs.append(dict(base, **p))
+                        continue
                     if not res:
                         if tool in MANUAL:
                             manual.append(dict(base, inputs=manual_inputs(tool, t), status='no Result on card', text=t[:600]))
@@ -439,6 +611,8 @@ def write_jmp(jobs):
     for k, j in enumerate(x for x in jobs if x['tool'] == 'jmp'):
         if 'jsl' in j:
             js.append('v = Eval(Parse("%s")); out = out || "J%d " || Char(v, 30, 15) || "\\!N";' % (j['jsl'], k))
+        elif 'jslv' in j:
+            js.append('%s out = out || "J%d " || res || "\\!N";' % (j['jslv'], k))
         elif 'calc' in j:
             p, df = j['p'], j['df']
             fn = 't Quantile' if j['calc'] == 't' else 'ChiSquare Quantile'
@@ -556,6 +730,31 @@ def run_spss():
         res.append(dict(j, showns=[lo.group(1).replace(',', '') if lo else None, hi.group(1).replace(',', '') if hi else None],
                         fulls=[m.group(1) if m else None for m in full], data_format=spss.GetVariableFormat(0),
                         oms=txt[-1500:]))
+    for j in jobs:          # TH9 Compute Variable chains: each target in card order, then the read variables
+        if 'chain' not in j:
+            continue
+        spss.Submit(['NEW FILE.', 'DATA LIST FREE / v.', 'BEGIN DATA', '1', 'END DATA.'] +
+                    ['COMPUTE %s = %s.' % tuple(ne) for ne in j['chain']] + ['EXECUTE.'])
+        names = [spss.GetVariableName(i).lower() for i in range(spss.GetVariableCount())]
+        cur = spss.Cursor([names.index(r.lower()) for r in j['read']])
+        got = cur.fetchone()
+        cur.close()
+        res.append(dict(j, fulls=[repr(v) for v in got]))
+    for j in jobs:          # TH9 One-Sample Proportions (Wald) on two weighted rows, read via OMS
+        if 'prop1' not in j:
+            continue
+        outf = os.path.join(tempfile.gettempdir(), 'ci_spss_prop_%d.txt' % os.getpid())
+        outx = os.path.join(tempfile.gettempdir(), 'ci_spss_prop_%d.xml' % os.getpid())
+        spss.Submit(['NEW FILE.', 'DATA LIST FREE / outcome wt.', 'BEGIN DATA'] + ['%s %s' % tuple(r) for r in j['prop1']] +
+                    ['END DATA.', 'WEIGHT BY wt.',
+                     'OMS /SELECT TABLES /IF COMMANDS=["Proportions"] /DESTINATION FORMAT=TEXT OUTFILE="%s" /TAG="t".' % outf,
+                     'OMS /SELECT TABLES /IF COMMANDS=["Proportions"] /DESTINATION FORMAT=OXML OUTFILE="%s" /TAG="x".' % outx,
+                     'PROPORTIONS /ONESAMPLE outcome TESTVAL=0.5 TESTTYPES=NONE CITYPES=WALD /SUCCESS VALUE=LAST '
+                     '/CRITERIA CILEVEL=%s /MISSING SCOPE=ANALYSIS USERMISSING=EXCLUDE.' % j['level'],
+                     'OMSEND TAG=["t" "x"].', 'WEIGHT OFF.'])
+        txt = open(outf, encoding='utf-8', errors='replace').read()
+        xml = open(outx, encoding='utf-8', errors='replace').read()
+        res.append(dict(j, oms=txt[-3000:], oxml=xml[-20000:]))
     json.dump(res, open(os.path.join(OUT, 'ci_spss.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
     print('spss', len(res), 'jobs; new computed variable format', fmt)
 
@@ -627,7 +826,22 @@ def compare():
     p = os.path.join(OUT, 'ci_spss.json')
     if os.path.exists(p):
         for r in json.load(open(p, encoding='utf-8')):
-            if 'explore' in r:
+            if 'chain' in r:        # TH9 Compute chain: Data View at the card's Decimals (or F8.2)
+                f = [D(x) for x in r['fulls']]
+                dec = r['dec'] if r.get('dec') is not None else 2
+                out.append(row_out(r, 'sp', [str(x) for x in f], [str(qz(x, dec)) for x in f],
+                                   note='Compute chain; Data View %s at %d decimals' % (', '.join(r['read']), dec)))
+            elif 'prop1' in r:      # TH9 One-Sample Proportions: the Wald row's Lower / Upper (printed + OXML full)
+                cells = [re.search(r'<category text="%s"><cell[^>]*?number="([^"]+)" text="([^"]+)"' % b, r['oxml'])
+                         for b in ('Lower', 'Upper')]
+                if None in cells:
+                    out.append(dict(base(r, 'sp'), status='ERROR: Wald bounds not found'))
+                else:
+                    sh = [re.sub(r'^(-?)\.', r'\g<1>0.', m.group(2)) for m in cells]
+                    out.append(row_out(r, 'sp', [str(D(m.group(1))) for m in cells], sh,
+                                       note='One-Sample Proportions, Wald row: printed %s, full value from OMS OXML'
+                                            % ' / '.join(m.group(2) for m in cells)))
+            elif 'explore' in r:
                 sh, fu = r['showns'], r.get('fulls') or [None, None]
                 if None in sh or None in fu:
                     out.append(dict(base(r, 'sp'), status='ERROR: Explore bounds not found'))
@@ -661,9 +875,10 @@ def compare():
     if os.path.exists(p):
         got = {}
         for line in open(p, encoding='utf-8', errors='replace'):
-            m = re.match(r'P(\d+)_(\d+) (\S+) \| (.*)$', line.strip())
+            # a vector (TH9 9.4: c(lower, upper)) prints 'a; b': format() pads to a common width
+            m = re.match(r'P(\d+)_(\d+) (\S+(?:; *\S+)*) \| (.*)$', line.strip())
             if m:
-                got.setdefault(int(m.group(1)), {})[int(m.group(2))] = (m.group(3).split(';'), m.group(4).split())
+                got.setdefault(int(m.group(1)), {})[int(m.group(2))] = ([x.strip() for x in m.group(3).split(';')], m.group(4).split())
         for k, j in enumerate(x for x in jobs if x['tool'] == 'r'):
             g = got.get(k)
             if not g:
@@ -716,7 +931,13 @@ def compare():
             if g is None:
                 out.append(dict(base(j, 'jmp'), status='ERROR: no JMP output'))
                 continue
-            if 'jsl' in j or 'ss' in j:
+            if 'jslv' in j:         # TH9: the Sample Index calculator's own formula run with JMP's functions
+                vs = [str(D(x.strip())) for x in g.split(';')]
+                dpj = j.get('shows_dp')
+                out.append(row_out(j, 'jmp', vs, [str(qz(D(x), dpj)) for x in vs] if dpj is not None else None,
+                                   note='calculator formula from the shipped .jsl run by automation (window not driven)'
+                                        + ('; calculator shows Round(., %d)' % dpj if dpj is not None else '')))
+            elif 'jsl' in j or 'ss' in j:
                 v = D(g)
                 if 'ss' in j or re.search(r'Ceiling', j.get('jsl', '')):
                     full = str(ceil_(v)) if 'ss' in j else str(v)
