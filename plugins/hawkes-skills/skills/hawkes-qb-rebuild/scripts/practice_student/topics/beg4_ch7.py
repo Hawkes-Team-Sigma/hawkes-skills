@@ -476,8 +476,20 @@ def check_choice(q, row, unit, spec, lab):
         def n_is(m):
             return D(m.group(1)) == n
 
+        def one_normal(x):
+            pop = {'A': pa, 'B': pb}
+            return pop[x] == 'normal' and pop['B' if x == 'A' else 'A'] != 'normal'
+
         def reason(s):
-            rr = [(r'With n\s*=\s*(\d+)\s*,? the Central Limit Theorem makes both sampling distributions approximately normal',
+            # short key reasons (7.1.CQ3, 2026-12-03, so the key is not the longest choice)
+            rr = [(r'With n\s*=\s*(\d+)\s*,? the Central Limit Theorem applies to both\b',
+                   lambda m: n_is(m) and n >= 30 and both_non),
+                  (r'^Only District ([AB])\W+s population is normal, and n\s*=\s*(\d+) is less than 30',
+                   lambda m: one_normal(m.group(1)) and D(m.group(2)) == n and n < 30),
+                  (r'^District ([AB])\W+s population is normal, and n\s*=\s*(\d+) is at least 30',
+                   lambda m: one_normal(m.group(1)) and D(m.group(2)) == n and n >= 30),
+                  (r'^The sample size is less than 30', n < 30 and both_non),
+                  (r'With n\s*=\s*(\d+)\s*,? the Central Limit Theorem makes both sampling distributions approximately normal',
                    lambda m: n_is(m) and n >= 30 and both_non),
                   (r'District ([AB])\W+s population is normal(?:, so its sampling distribution of sample means is normal for '
                    r'any sample size)?; with n\s*=\s*(\d+)\s*,? the Central Limit Theorem makes District ([AB])\W+s approximately normal',
