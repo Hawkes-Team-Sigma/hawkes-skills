@@ -35,27 +35,56 @@ not a <text>, so a second run changes nothing.
     python svg_math_labels.py FILE.json ... --write
 """
 import argparse
+import html
 import json
 import re
 import sys
 
 MATH = '<math xmlns="http://www.w3.org/1998/Math/MathML">{}</math>'
 NUM = r"[−-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?|[−-]?\d+(?:\.\d+)?"
-YEAR = re.compile(r"(?:19|20)\d\d")
+
 OPS = {"=": "=", "≥": "&#8805;", "≤": "&#8804;", "<": "&lt;", ">": "&gt;",
        "&lt;": "&lt;", "&gt;": "&gt;", "≈": "&#8776;"}
 OP_RE = "|".join(re.escape(k) for k in sorted(OPS, key=len, reverse=True))
 TEXT = re.compile(r"<text([^>]*)>(.*?)</text>", re.S)
 
 
+# Numbers that stay plain text: a year (Hala 2026-11-24), a clock time, and an
+# ordinal (SKILL.md: "ordinals stay plain", 35th). Character references such as
+# &#8212; are decoded first, so their digits are never read as numbers.
+KEEP = re.compile(r"\b(?:19|20)\d\d\b(?![.,]\d)|\b\d{1,2}:\d\d\b|\b\d+(?:st|nd|rd|th)\b")
+
+
 def _plain(inner):
-    return re.sub(r"<[^>]+>", "", inner).strip()
+    return html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
 
 
 def has_number(inner):
     """True when a <text> label draws a number that must be Math."""
-    p = _plain(inner)
-    return bool(re.search(r"\d", p)) and not YEAR.fullmatch(p)
+    return bool(re.search(r"\d", KEEP.sub("", _plain(inner))))
+
+
+def _esc(s):
+    return html.escape(s, quote=False)
+
+
+def _words_math(inner):
+    """P(E or F), P(low carbon): single letters are <mi>, words are <mtext>."""
+    out, words = [], inner.split()
+    i = 0
+    while i < len(words):
+        if len(words[i]) == 1 and words[i].isalpha():
+            out.append("<mi>{}</mi>".format(words[i]))
+            i += 1
+            continue
+        j = i
+        while j < len(words) and not (len(words[j]) == 1 and words[j].isalpha()):
+            j += 1
+        t = " ".join(words[i:j])
+        t = ("&#160;" if i else "") + _esc(t) + ("&#160;" if j < len(words) else "")
+        out.append("<mtext>{}</mtext>".format(t))
+        i = j
+    return "".join(out)
 
 
 def mnum(s):
@@ -74,30 +103,28 @@ def to_math(inner):
          or re.fullmatch(r"([A-Za-z])(\d)", plain))            # V1, Q3
     if m:
         return MATH.format("<msub><mi>{}</mi><mn>{}</mn></msub>".format(*m.groups()))
-    if re.fullmatch(NUM, plain):
-        return MATH.format(mnum(plain))
-    m = re.fullmatch(r"(" + NUM + r")\s?%", plain)
-    if m:
-        return MATH.format(mnum(m.group(1)) + "<mo>%</mo>")
-    m = re.fullmatch(r"(?:(.*?[A-Za-z,:])\s+)?([A-Za-z])\s?(" + OP_RE + r")\s?(" + NUM + r")", plain)
-    if m and (m.group(1) is None or len(m.group(1)) > 1 or m.group(1).endswith(",")):
-        words, var, op, num = m.groups()
-        body = MATH.format("<mi>{}</mi><mo>{}</mo>{}".format(var, OPS[op], mnum(num)))
-        return (words + " " + body) if words else body
-    m = re.fullmatch(r"(.*?[A-Za-z])\s?(=)\s?(" + NUM + r")", plain)
-    if m:                                            # "mean = 123"
-        return "{} = {}".format(m.group(1), MATH.format(mnum(m.group(3))))
-    # words with numbers in them: each number (with a lone letter and a
-    # relation before it, "z = 0") becomes its own <math>
+    m = re.fullmatch(r"P\((.+?)\)\s?(" + OP_RE + r")\s?(" + NUM + r")", plain)
+    if m:                                            # P(E or F) = 0.62
+        return MATH.format("<mi>P</mi><mo>(</mo>{}<mo>)</mo><mo>{}</mo>{}".format(
+            _words_math(m.group(1)), OPS[m.group(2)], mnum(m.group(3))))
+    # Everything else: words stay text, and each number becomes its own
+    # <math>, taking with it a "$" before it, a "%" after it, and a lone
+    # letter with a relation before it ("z = 0", "x >= 3"). House forms:
+    # $ is <mtext>$</mtext> as the Builder stores \unit{$}\invistimes.
     out, last = [], 0
-    run = re.compile(r"(?:\b([A-Za-z])\s?(" + OP_RE + r")\s?)?(" + NUM + r")")
+    run = re.compile(KEEP.pattern + r"|(\$\s?)?(?:\b([A-Za-z])\s?(" + OP_RE
+                     + r")\s?)?(" + NUM + r")(\s?%)?")
     for n in run.finditer(plain):
-        out.append(plain[last:n.start()])
-        lead = ("<mi>{}</mi><mo>{}</mo>".format(n.group(1), OPS[n.group(2)])
-                if n.group(1) else "")
-        out.append(MATH.format(lead + mnum(n.group(3))))
+        if n.group(4) is None:                       # a year, time or ordinal
+            continue
+        out.append(_esc(plain[last:n.start()]))
+        body = ("<mtext>$</mtext>" if n.group(1) else "")
+        body += ("<mi>{}</mi><mo>{}</mo>".format(n.group(2), OPS[n.group(3)])
+                 if n.group(2) else "")
+        body += mnum(n.group(4)) + ("<mo>%</mo>" if n.group(5) else "")
+        out.append(MATH.format(body))
         last = n.end()
-    out.append(plain[last:])
+    out.append(_esc(plain[last:]))
     return "".join(out)
 
 
@@ -106,48 +133,82 @@ def _attr(a, name, default=None):
     return m.group(1) if m else default
 
 
-def _replace_text(m):
+def _css(svg):
+    """class -> {property: value} from the figure's own <style> (Illustrator
+    exports size and colour their labels by class, 2.4.CQ1_elite)."""
+    out = {}
+    for style in re.findall(r"<style[^>]*>(.*?)</style>", svg, re.S):
+        for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", style):
+            props = dict((k.strip(), v.strip()) for k, v in
+                         (d.split(":", 1) for d in body.split(";") if ":" in d))
+            for c in re.findall(r"\.([\w-]+)", sel):
+                out.setdefault(c, {}).update(props)
+    return out
+
+
+def _replace_text(m, css=None):
     a, inner = m.group(1), m.group(2)
     if "qbx-axislabel" in a:
         return m.group(0)
     content = to_math(inner)
     if content is None:
         return m.group(0)
-    x, y = float(_attr(a, "x", "0")), float(_attr(a, "y", "0"))
-    dy = re.match(r'\s*<tspan[^>]*\bdy="([\d.\-]+)"', inner)
+    cprops = {}
+    for c in (_attr(a, "class") or "").split():
+        cprops.update((css or {}).get(c, {}))
+    first = re.match(r"\s*<tspan([^>]*)>", inner)
+    tsp = first.group(1) if first else ""
+    x = float(_attr(a, "x") or _attr(tsp, "x") or "0")
+    y = float(_attr(a, "y") or _attr(tsp, "y") or "0")
+    dy = _attr(tsp, "dy")
     if dy:
-        y += float(dy.group(1))
-    fs = float(_attr(a, "font-size", "12"))
-    fill = _attr(a, "fill", "#222")
-    weight = "700" if _attr(a, "font-weight", "400") in ("bold", "700") else "400"
-    anchor = _attr(a, "text-anchor", "start")
-    w = 120 if anchor == "middle" else 200
+        y += float(dy)
+    fs = float(re.sub(r"px$", "", _attr(a, "font-size") or cprops.get("font-size", "12")))
+    fill = _attr(a, "fill") or cprops.get("fill", "#222")
+    fw = _attr(a, "font-weight") or cprops.get("font-weight", "400")
+    weight = "700" if fw in ("bold", "700") else "400"
+    anchor = _attr(a, "text-anchor") or cprops.get("text-anchor", "start")
+    # Words in the label keep the figure's font; only the <math> changes.
+    # Italic is NOT carried: the validator bans font-style:italic (markers
+    # and cards are upright), 2.4.TB21, 2026-12-03.
+    ff = (_attr(a, "font-family") or cprops.get("font-family", "")).replace('"', "'")
+    extra = "font-family:%s;" % ff if ff else ""
+    # Wide enough for the label (MathML serif runs ~0.62 em a character),
+    # never narrower than the 120/200 the Chapter 6 figures use: a
+    # foreignObject clips what overflows it.
+    est = int(len(_plain(inner)) * fs * 0.62) + 12
+    w = max(120 if anchor == "middle" else 200, est)
     left = {"middle": x - w / 2, "start": x, "end": x - w}[anchor]
     align = {"middle": "center", "start": "left", "end": "right"}[anchor]
     cls = ' class="%s"' % _attr(a, "class") if _attr(a, "class") else ""
     # Bold labels keep their size; plain numbers drop a pixel (MathML's serif
     # reads larger: FIGURE_STANDARD 5a). The div's top sits 0.8 em above the old
     # baseline so the number keeps the text's baseline and clears a tick mark.
-    return ('<foreignObject{cls} x="{x:.1f}" y="{y:.1f}" width="{w}" height="22">'
-            '<div xmlns="http://www.w3.org/1999/xhtml" '
-            'style="font-size:{fs:g}px;line-height:1;text-align:{al};width:{w}px;'
-            'color:{c};font-weight:{fw};white-space:nowrap;">{body}</div>'
-            '</foreignObject>').format(cls=cls, x=left, y=y - 0.8 * fs, w=w,
-                                       fs=fs if weight == "700" else fs - 1,
-                                       al=align, c=fill, fw=weight, body=content)
+    fo = ('<foreignObject{cls} x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h:g}">'
+          '<div xmlns="http://www.w3.org/1999/xhtml" '
+          'style="font-size:{fs:g}px;line-height:1;text-align:{al};width:{w}px;'
+          'color:{c};font-weight:{fw};{extra}white-space:nowrap;">{body}</div>'
+          '</foreignObject>').format(cls=cls, x=left, y=y - 0.8 * fs, w=w,
+                                     h=max(22, round(fs * 1.9)),
+                                     fs=fs if weight == "700" else fs - 1,
+                                     al=align, c=fill, fw=weight, extra=extra, body=content)
+    tr = _attr(a, "transform")                  # translate(...)/rotate(...) placing
+    return '<g transform="%s">%s</g>' % (tr, fo) if tr else fo
 
 
-def mathify(html):
-    """Every number label inside every <svg> of `html` becomes Math.
+def mathify(text):
+    """Every number label inside every <svg> of `text` becomes Math.
     Text outside the <svg> elements (the sr-only description) is untouched."""
-    return re.sub(r"<svg\b.*?</svg>",
-                  lambda s: TEXT.sub(_replace_text, s.group(0)), html, flags=re.S)
+    def one(s):
+        css = _css(s.group(0))
+        return TEXT.sub(lambda m: _replace_text(m, css), s.group(0))
+    return re.sub(r"<svg\b.*?</svg>", one, text, flags=re.S)
 
 
-def plain_number_labels(html):
-    """The plain-text number labels left in the figures of `html` (for checks)."""
+def plain_number_labels(text):
+    """The plain-text number labels left in the figures of `text` (for checks)."""
     found = []
-    for s in re.finditer(r"<svg\b.*?</svg>", html, re.S):
+    for s in re.finditer(r"<svg\b.*?</svg>", text, re.S):
         for t in TEXT.finditer(s.group(0)):
             if "qbx-axislabel" not in t.group(1) and has_number(t.group(2)):
                 found.append(_plain(t.group(2)))
