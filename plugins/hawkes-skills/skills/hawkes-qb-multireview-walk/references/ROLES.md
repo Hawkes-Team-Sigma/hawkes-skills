@@ -14,6 +14,8 @@ Each reviewer works alone, on the same walk material, and stays in its lane. A p
 | Statistics: method, conditions in every version, interpretation, realism of populations and numbers, real-data sources | sme | — |
 | Book method, notation, definitions in the book's words (TCR C1 wording of rules), section scope, TB matches its exercise | book | — |
 | Giveaways, defensible wrong choices, odd-one-out, longest-key, answers graded right that should not be | adversary | student may raise "I picked it / I could argue it" |
+| Source line FORM: the book's citation pattern `Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`, italic, bottom of the stem, once (never in a tutor) (hawkes-beg-authoring-rules "Source line format", Hala 2026-12-03) | platform | voice: cross-lane only |
+| Source line CONTENT: the cited source exists, supports every number and claim in the question | sme | — |
 | Objective, field, difficulty (LOD) | tags | — |
 | One reading, can it be done from the page, flow between parts, scenario makes sense, display oddities seen | student | — |
 
@@ -48,7 +50,9 @@ braced-comma-mtext, data-table-one-expression-per-cell.
 ## platform
 How it displays and how a screen reader reads it: every number built through the Expression Builder, no math typed
 as text, <var>/<em>, units form, separators and div spacing, tables (caption vs summary, headers, Copy Data),
-figures (FIGURE_STANDARD: label size, ids, alt text, numbers as math), Hint/Solution rendering, braced negatives,
+figures (FIGURE_STANDARD: label size, ids, alt text, numbers as math), the source line in the book's citation
+pattern (author or organization, "Title.", publisher, Day Mon. Year, URL, access date in brackets; italic, at the
+bottom of the stem, not in any tutor), Hint/Solution rendering, braced negatives,
 answer-order lock, text box size, the technology block (all nine tools or none, availability note). Use the
 screenshots and shots/*.txt (assistive MathML twin). Run validate_format_b.py on each questions/*.json and report
 only what a student would see or what blocks delivery. Run the speech scripts in hawkes-beg-authoring-rules/scripts/speech

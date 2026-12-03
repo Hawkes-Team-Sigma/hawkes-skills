@@ -772,6 +772,14 @@ different version:
   question being built now or a version added or replaced later. Questions already
   built are never changed to meet it: their versions stay as they are, and a fix
   to an existing question does not reopen its numbers.
+- **Source line (real data): the book's citation pattern** (Hala, 2026-12-03). One italic line at the bottom of
+  the stem, never repeated in a tutor:
+  `<em>Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).</em>`
+  With no person as author, the organization takes the author's place. Dates as the book writes them
+  (`17 Sep. 2018`), the access date in brackets with no word before it (`(28 Jan. 2019)`). Book model (BEG3 Ch 1):
+  `Source: Perrin, Andrew. "5 Facts About Americans and Video Games." 17 Sep. 2018. http://www.pewresearch.org/... (28 Jan. 2019).`
+  Full rule and its placement: hawkes-beg-authoring-rules, "Source line format". Citation coordinates stay plain
+  text (rule citation-label-plain).
 
 ## Graph architecture
 

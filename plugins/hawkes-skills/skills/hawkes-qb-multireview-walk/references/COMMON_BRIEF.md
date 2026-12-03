@@ -39,6 +39,8 @@ dropped. Hala's standing rules: memory folder `C:\Users\hassaf\.claude\projects\
 - Rule registry: `...\plugins\hawkes-skills\RULES.json` and `RULE_COVERAGE.md` (when two documents disagree, the
   registry names the winner; if it does not, report the conflict as a process note, not a finding).
 - Team rules: `C:\Users\hassaf\GitHub\hawkes-skills\content_overrides\hawkes-beg-authoring-rules\references\TEAM_CONTENT_RULES.md`
+- Citation format (no older rule; Hala 2026-12-03): `Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`
+  (hawkes-beg-authoring-rules "Source line format"). Applies to every real-data source line.
 - Book: BEG3 chapter PDFs `C:\Users\hassaf\Desktop\Book chapters\BEG3\` (`pdftotext -layout`); BEG4 changes in
   `C:\Users\hassaf\GitHub\beg-evaluation\BEG\BEG4\edition-map\`.
 
