@@ -213,7 +213,11 @@ def source_setup(data):
     """
     steps = data.get("steps") or []
     if len(steps) >= 2:
-        qh = data.get("questionHeader") or ""
+        # The source block never goes in a tutor (§8). Drop it whole BEFORE any
+        # paragraph split: several sources are separate paragraphs inside one
+        # <small> (TH9 1.3, 2026-12-03), and splitting first left one of them
+        # behind as a "setup paragraph" the tutor had rightly omitted.
+        qh = re.sub(r"(?is)(?:<br\s*/?>\s*)*<small>.*?</small>", "", data.get("questionHeader") or "")
         return qh if normalise(qh) else None
     if not steps:
         return None
