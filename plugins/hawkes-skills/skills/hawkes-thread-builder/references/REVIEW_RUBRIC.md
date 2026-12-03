@@ -31,9 +31,10 @@ separate reader that did not build the thread.
   is claimed only when the step asks students to do that work); CaseSort is in arc order.
 - **Thread consistency:** scenario wording identical across questions; later
   steps refer to earlier results generically ("Using your answer to the previous part", rule 19), never
-  restating the computed value; naming exact. **Exception (2026-10-02):** a step
-  that needs results from two or more earlier steps restates them, because "show
-  previous step answer" displays only the step immediately before (rule 19).
+  restating the computed value; naming exact. A step that needs two or more
+  earlier results names those parts ("Based on your answers to Parts 3 and 5") and
+  the Solution states the values (rule 19, Hala 2026-12-02; the old exception that
+  restated them in the stem is withdrawn).
 - **Data:** every figure verified against the cited source; access date recorded.
 
 ## Output

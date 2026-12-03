@@ -160,8 +160,8 @@ Full text: **`references/THREAD_AUTHORING_RULES.md`** (rules 0–33). In brief:
 
 - **TH7 additions (rules 15–22, 2026-10-02).** One measure per calculation step,
   each with a line-by-line worked solution; an identical shared opening with exact
-  definitions; the decision is a concrete action; a step that needs two earlier
-  results restates them; GAISE is the question's place in the thread; figures are
+  definitions; the decision is a concrete action; a step that needs earlier
+  results names the parts, not the values (rule 19, 2026-12-02); GAISE is the question's place in the thread; figures are
   accessible, centered SVGs; guides follow `GUIDE_RULES.md`. Guide steps are open,
   essay-style prompts even where the QB step is multiple choice (rule 33).
 - **TH7 GAISE remap (rules 23–31, 2026-10-13).** A GAISE map for every thread; open
