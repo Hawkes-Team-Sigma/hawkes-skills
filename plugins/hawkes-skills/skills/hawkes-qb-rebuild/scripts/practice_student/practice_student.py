@@ -89,9 +89,8 @@ def negative_zero(t):
     """A minus sign in front of a zero, not a subtraction of zero ("5 - 0 = 5" is fine)."""
     for m in NEGZERO.finditer(t):
         before = t[:m.start()].rstrip()
-        spaced = m.group(0)[1:2].isspace()
-        if spaced and before and (before[-1].isalnum() or before[-1] in ')]}'):
-            continue                   # a binary minus ("5 - 0"): zero is being subtracted
+        if before and (before[-1].isalnum() or before[-1] in ')]}'):
+            continue                   # a binary minus ("5 - 0", "\right)-0"): zero is being subtracted (TH9 review T3)
         return True
     return False
 

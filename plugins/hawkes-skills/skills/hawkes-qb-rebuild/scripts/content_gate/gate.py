@@ -168,7 +168,7 @@ def generic_checks(path):
                 v = r[col(m[-1])] if m else tb['value']
                 try:
                     x = float(str(v).replace('{,}', '').replace(',', ''))
-                    if tb['value'].startswith('-'): x = -x
+                    if m and tb['value'].startswith('-'): x = -x   # only a negated variable reference; a literal '-2.73' is already negative (TH9 review T2)
                     vals.append(float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-int(da)), ROUND_HALF_UP)) if da not in (None, '') else x)
                 except ValueError:
                     vals.append(str(v))
