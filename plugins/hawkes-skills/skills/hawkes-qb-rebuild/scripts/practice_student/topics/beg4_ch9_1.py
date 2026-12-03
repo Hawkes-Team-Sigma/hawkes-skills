@@ -256,7 +256,8 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^The difference is not of practical importance, because every plausible value', case == 'no'),
                  (r'^The difference is of practical importance, because every plausible value', case == 'yes'),
                  (r'^The interval cannot settle practical importance', case == 'cannot'),
-                 (r'because the interval does not contain 0\.$', F)]
+                 (r'because the interval does not contain (?:0|zero)\.$', F),
+                 (r'because the confidence level leaves a chance', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s), threshold %s' % (lo, hi, th))
 
     if t == 'ch91_width':
