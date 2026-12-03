@@ -22,6 +22,24 @@ Load these alongside it: `hawkes-qb-authoring`, `hawkes-beg-authoring-rules`
 (rules + validator), `hawkes-qb-objectives`, and, when a step has a lookup or a
 computed answer, `hawkes-qb-method-blocks` and `hawkes-qb-tech-answers`.
 
+## One chapter at once, closed for good (Hala, 2026-12-02, BINDING)
+
+Run ONE chapter (or lesson) at once, start to finish, then close it for good before the next
+starts. No rounds, no bouncing between chapters, and never call a chapter finished unless it is closed.
+On BEG4 the walks of Ch2/3/4/6 (2026-11-24 to 12-01) checked only changed text, the work moved on to
+Ch8, Ch9 and Ch5, and 126 questions came back; Hala: "you made it look like we scrapped a chapter
+and started a next", "why do you keep bouncing".
+
+A chapter is **closed** only when every question in it has: the gate PASS, one full Learn walk
+(every question, every screen, every key, with the student review), every finding fixed and
+re-walked, and a Practice mark. Hala's stops, per chapter:
+1. one upload of the whole chapter;
+2. ONE page with every finding of the walk and the review, before/after and the fix; one approval;
+3. one upload of the fixed questions (Claude re-walks only those);
+4. ONE window recording the review, sign-offs and Practice marks for the whole chapter.
+A later whole-book edit that touches a closed chapter re-opens it: say so, and close it again
+before anything else.
+
 ## The content gate (author, 2026-11-17, BINDING)
 
 Nothing is "fixed", "done" or "ready to upload" until the **content gate** passes for
