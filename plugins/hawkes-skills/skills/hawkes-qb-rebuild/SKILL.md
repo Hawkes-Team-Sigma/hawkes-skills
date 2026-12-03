@@ -30,9 +30,12 @@ On BEG4 the walks of Ch2/3/4/6 (2026-11-24 to 12-01) checked only changed text, 
 Ch8, Ch9 and Ch5, and 126 questions came back; Hala: "you made it look like we scrapped a chapter
 and started a next", "why do you keep bouncing".
 
-A chapter is **closed** only when every question in it has: the gate PASS, one full Learn walk
-(every question, every screen, every key, with the student review), every finding fixed and
-re-walked, and a Practice mark. Hala's stops, per chapter:
+A chapter is **closed** only when every question the rebuild changed in it has: the gate PASS, one
+full Learn walk (every screen: question, each wrong-answer feedback tried, Hint, Step-By-Step,
+Solution, every step's key, with the student review), every finding fixed and re-walked, and a
+Practice mark. Questions the rebuild did not change need nothing: never list them as open work (a raw
+`practice_status` count of a chapter folder mixes them in; count only the gate folder's changed files).
+A walk that checks only the changed text, or skips a screen, is not a walk. Hala's stops, per chapter:
 1. one upload of the whole chapter;
 2. ONE page with every finding of the walk and the review, before/after and the fix; one approval;
 3. one upload of the fixed questions (Claude re-walks only those);
