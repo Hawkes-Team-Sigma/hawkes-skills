@@ -210,6 +210,29 @@ def unit_slot_filled_elsewhere(q, groups, name, row):
     return all(any(filled(c) for c in cols if c != col) for cols in mine)
 
 
+SIGN_CELL = {'−', '-', '+', '&#x2212;', '&minus;'}
+
+
+def sign_column(q, name):
+    """A mixed-sign SIGN column is no gap when it is empty (2026-11-12 house form,
+    memory mixed-sign-z-sign-column): its cells are only a sign or empty, it is
+    never empty in every version, and the question uses it only as the <mo> before
+    a magnitude, <mo>@Variable.var[M]</mo><mn>@Variable.var[L]</mn>, where an
+    empty <mo> is silent. 4.2.CQ2 var[M] was reported as a gap (2026-12-03)."""
+    m = re.fullmatch(r'(\w+)\[([A-Z]+)\]', name)
+    if not m:
+        return False
+    vname, col = m.groups()
+    vals = [q.cell(vname, col, r) for r in range(q.nver)]
+    vals = [('' if v is None else str(v).strip()) for v in vals]
+    if not all(v in SIGN_CELL or v == '' for v in vals) or all(v == '' for v in vals):
+        return False
+    ref = re.escape('@Variable.%s[%s]' % (vname, col))
+    blob = json.dumps(q.d, ensure_ascii=False)
+    uses = re.findall(r'(<mo[^>]*>\s*)?' + ref, blob)
+    return bool(uses) and all(u for u in uses)
+
+
 def check_text(q, rep):
     top = [('stem', q.d.get('questionStatement')), ('header', q.d.get('questionHeader')),
            ('scenario', q.d.get('scenario'))]
@@ -233,6 +256,8 @@ def check_text(q, rep):
             t = q.render(raw, row, miss)
             for mm in miss:
                 if unit_slot_filled_elsewhere(q, units, mm, row):
+                    continue
+                if sign_column(q, mm):
                     continue
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
             # A reference typed inside a Set cell is not filled in by QB: the student sees the raw code
