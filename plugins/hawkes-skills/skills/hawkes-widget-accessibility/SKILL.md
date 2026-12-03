@@ -39,6 +39,7 @@ the retest fixes from drifting back:
 | `r62-part` | 62 | a part change (Next part, Back, a tab) that focuses the tab, not the part |
 | `r63-carry` | 63 | a "From Part a" line as its own paragraph outside the question |
 | `r64-note` | 64 | the closing line outside the feedback box, or `hwNoteInFb` defined after the script that calls it |
+| `r69-clear` | 69 | a CYU or Explore with a hidden status region and no `@hw-live-clear` script, so a status message stays in the page |
 | `ot-headings` | OT | an Other Technologies panel with an h2 title or h3 tool names (must be h4 and h5) |
 
 The helpers these rules use are in `assets/round5_helpers.js`; copy them, do not
@@ -1212,6 +1213,8 @@ change and a graph update: each message is heard once, complete, not cut off
 (rule 54), and true to the current state (counts, steps, results).
 
 *(2026-11-30, NVDA in Chrome.)* Clear a passing message about 3 seconds after setting it, or a student reading down the page meets it again (Explore 1.5). Leave text that mirrors a visible result (rule 40). The 3 seconds is not confirmed with a real voice: nobody has yet listened to check that a long message is not cut off.
+
+*(2026-12-03, NVDA 2026.1.1 in Chrome, CYU 7.1a.)* A 50-word Reset message was queued whole, nothing was spoken when it was cleared 3 s later, and reading down no longer met it; without the clear it was read again. (Silent voice: the log shows what NVDA queued, so a real-voice cut-off is still not literally heard.) Every BEG4 CYU and Explore now carries the shared `@hw-live-clear` script before `</body>`: a MutationObserver on each hidden status region clears its text 3 s after it last changed. A new widget copies that script; the audit's `r69-clear` check fails a widget without it. No hidden status region in BEG4 is the only spoken copy of a visible result (hidden slider readouts are spoken by the slider's `aria-valuetext`); a widget that ever needs one leaves that region out of the script, so rule 40 still holds.
 
 **70. Every graph has a written spec before it is built.** For each graph, write
 down: the controls and parameters that change it; their valid values and step
