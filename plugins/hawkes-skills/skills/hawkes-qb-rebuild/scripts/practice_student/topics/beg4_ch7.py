@@ -677,7 +677,8 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^Keep the line running, because if the machine were working correctly, this sample mean would not be unusual',
                       None if unusual is None else not unusual),
                      (r'^Stop the line, because any sample mean below the target', F),
-                     (r'^Keep the line running, because the sample mean is less than one standard deviation', F)]
+                     (r'^Keep the line running, because the sample mean is less than one standard deviation', F),
+                     (r'^Keep the line running, because the plant.s rule applies to single', F)]
         elif mc == 'boat':
             rules = [(r'^Lower the limit to fewer than (\d+) passengers, since nearly every trip', lambda m: D(m.group(1)) == n and tech > Decimal('0.95')),
                      (r'^Keep the limit at', F), (r'^Lower the limit only for trips', F)]
