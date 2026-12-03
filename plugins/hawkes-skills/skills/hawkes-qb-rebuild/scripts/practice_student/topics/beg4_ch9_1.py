@@ -236,7 +236,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^The two samples are the same size', F), (r'^The samples are too small', F),
                      (r'^The two population means are expected to differ', F)]
         else:
-            rules = [(r'^Each value in one sample is paired or matched', True),
+            rules = [(r'^Each value in one sample is paired with a particular value', True),
                      (r'^The two sample means are close', F), (r'^Each sample has fewer than', F),
                      (r'^The two sample standard deviations are equal', F)]
         return _judge(ch, _rules(rules), 'dependent samples')
@@ -244,7 +244,7 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch91_practical':
         lo, hi = _iv(s)
         if 'Does the fact' in pt:
-            rules = [(r'^No\. The interval shows that the two population means differ, but whether', lo > 0),
+            rules = [(r'^No\. The interval shows that the means differ, but not whether', lo > 0),
                      (r'^Yes\. The interval does not contain 0', F), (r'probability', F),
                      (r'shows that the two population means are equal', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
@@ -268,9 +268,8 @@ def check_choice(q, row, unit, spec, lab):
             verb = 'increases' if z1 > z0 else 'decreases'
 
             def key(m):
-                return (m.group(1) == way and m.group(2) == verb and _eq(_num(m.group(3)), z0)
-                        and _eq(_num(m.group(4)), z1))
-            rules = [(r'^The interval becomes (wider|narrower), because the critical value (increases|decreases) from (%s) to (%s) while the standard error stays the same' % (NUM, NUM), key),
+                return m.group(1) == way and m.group(2) == verb
+            rules = [(r'^The interval becomes (wider|narrower), because the critical value (increases|decreases) while the standard error stays the same', key),
                      (r'always gives a (?:more|less) precise estimate', F), (r'^The width is unchanged', F),
                      (r'cannot be determined without the values of the sample means', F)]
             return _judge(ch, _rules(rules), 'level %s to %s' % (c0, c1))
@@ -284,7 +283,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^The interval becomes narrower, and its width is multiplied by \(1 \d+\)', F),
                      (r'^The interval becomes wider', F), (r'^The width is unchanged', F)]
             return _judge(ch, _rules(rules), 'n times %s' % k)
-        rules = [(r'^For fixed sample sizes, a higher confidence level gives a wider, less precise interval', True),
+        rules = [(r'^For fixed sample sizes, a higher confidence level gives a wider interval', True),
                  (r'^A higher confidence level gives a narrower interval', F),
                  (r'^The width depends only on the confidence level', F),
                  (r'more likely to contain the sample means', F)]
@@ -303,7 +302,7 @@ def check_choice(q, row, unit, spec, lab):
         def key(m):
             return (_eq(Decimal(m.group(1)) / 100, cl) and m.group(2) == big and _eq(_num(m.group(3)), a)
                     and _eq(_num(m.group(4)), b) and m.group(5) == small
-                    and m.group(6).startswith('there is sufficient evidence that the population mean for %s is greater' % big))
+                    and m.group(6) == 'the population mean for %s is greater.' % big)
         rules = [(r'^\S+(?: \S+)? is (\d+) %% confident that the population mean .+? for (.+?) is between (%s) and (%s) (?:[a-z -]+ )?more than the population mean for (.+?), so (.*)$' % (NUM, NUM), key),
                  (r'^There is a \d+ % probability', F), (r'of the individual differences', F),
                  (r'cannot be negative', F)]
@@ -338,7 +337,7 @@ def check_choice(q, row, unit, spec, lab):
         corr = next(iter(right)) if len(right) == 1 else None
         if t == 'ch91_sat' and 'requirements' in pt:
             big = v['n1'] >= 30 and v['n2'] >= 30
-            rules = [(r'^Yes\. The samples are random and independent, the population standard deviation is known, and each sample has at least 30', big),
+            rules = [(r'^Yes\. The samples are random and independent, σ is known, and each sample has at least 30', big),
                      (r'^No\. The two samples have different sizes', F),
                      (r'^No\. SAT Math scores are not known to be normally distributed', not big),
                      (r'^No\. The standard deviations must be computed from the two samples', F)]
