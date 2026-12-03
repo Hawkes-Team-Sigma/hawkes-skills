@@ -9,7 +9,9 @@ FIELDS=('questionStatement','questionTemplate','questionHeader','hint','solution
         'explainError','stepByStep','instruction')
 
 _FIG_DESC_OPEN = re.compile(
-    r'(?is)(?:</svg\s*>|<img\b[^>]*>)\s*(?:<br\s*/?>\s*|&nbsp;\s*)*'
+    r'(?is)(?:</svg\s*>|<img\b[^>]*>)\s*(?:<br\s*/?>\s*|&nbsp;\s*|</div\s*>\s*)*'
+    # </div> allowed: svg_math_labels wraps the <svg> in its own div, so the description
+    # follows the wrapper's close tag (TH9 2.2 bar graph, 2026-12-03).
     r'(<div\b(?=[^>]*\bid\s*=)(?=[^>]*\bclass\s*=\s*"[^"]*\bsr-only\b)[^>]*>)')
 _DIV_TAG = re.compile(r'(?is)<div\b[^>]*>|</div\s*>')
 
@@ -116,6 +118,8 @@ EXEMPT=re.compile(r"""
  | \bTI-\d+\b | \bTI-\d+\s*Plus\b
  | \b[A-Z]{3,}-\d+\b                # a named designation, "COVID-19" (4.4.RD3)
  | \b\d:\d-Var\s+Stats\b | \b\d-Var\s+Stats\b | \bL\d\b   # TI menu item and list names
+ | \b(?:[0-9A-F]\s*[:,]\s*)?[12]-?\s*(?:Prop|Samp)\s*[ZTF]\s*(?:Test|Int)\b   # TI test names and their
+                                  # spoken twins, "2-PropZTest" / "6, 2 Prop Z Test" (TH9 2026-12-03)
  | \b(?:Steps|Parts)\s+\d+(?:\s*,\s*\d+)*(?:\s*,?\s*and\s+\d+)?\b   # "Steps 1, 2 and 4" (labels)
  | \b(?:Step|Row|Column|Chapter|Lesson|Part|Table|Figure)\s+\d+\b
  | \bValue\s+\d+\b(?=\s+(?:is\s+)?EXPR)   # a dialog's own NUMBERED FIELD LABEL, and only
