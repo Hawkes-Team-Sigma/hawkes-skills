@@ -40,6 +40,6 @@
     "hawkes-widget-walk-lanes",
     "hawkes-cyu-walk",
     "hawkes-explore-walk",
-    "hawkes-ot-walk"
+    "hawkes-ot-walk", "hawkes-qb-multireview-walk"
   ]
 }
