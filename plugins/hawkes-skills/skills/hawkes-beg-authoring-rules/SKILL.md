@@ -686,8 +686,9 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   2026-08-14). A whole number typed into prose — `3 students`, `a sample of 40` —
   is the same defect as a typed decimal, and it is the one people talk
   themselves out of because it "looks fine". An abbreviated unit goes through the builder too,
-  as `\unitapplication\unit{[unit]}`; a full name is plain text (§Units below). The only survivors are the documented exceptions: numerals baked
-  into an SVG figure's tick labels, and citation labels.
+  as `\unitapplication\unit{[unit]}`; a full name is plain text (§Units below). The only survivors are the documented exceptions: numbers drawn
+  on an SVG figure (they cannot use the Builder, so they are MathML in a
+  `<foreignObject>` instead, see the figure rules, 2026-12-03), and citation labels.
 - Variable columns hold **bare numbers only** (no `%`); add `%`, `=`, `( )` in
   the expression `value`.
 - **The percent sign is `\percent`, never `\%`** (QB editors, 2026-08-05). `\%` is
@@ -799,7 +800,7 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   text** — `years`, `age`, `days`, `students`, column labels — stay as normal text.
   **This lands hardest in the tables** that are part of the question: a static
   one-iteration data-table is where raw numeric `<td>`s slip through. See §4.
-- Exceptions: numbers baked inside an SVG figure (axis ticks); citation labels.
+- Exceptions: numbers drawn on an SVG figure (axis ticks; MathML in a `<foreignObject>`, not the Builder, 2026-12-03); citation labels.
 
   **Where "citation label" stops and "data" starts** (2026-08-25, Chapter 6
   sweep). A source line usually contains both, and they go opposite ways:
@@ -3311,6 +3312,29 @@ find).
     house panels, 460×256, 520×226, 440×200, 560×296). Each needs its own
     geometry constants; only the house one comes from `house_figure.py`. Do not
     assume the figure in front of you is a house panel.
+- **The numbers drawn on a figure are Math, not plain text.** *(Elite, BEG 4e
+  6.2.CQ2–CQ4 and 6.4.CQ2, CQ3, CQ6, RD1–RD3, 2026-08-12 to 09-02: "The
+  numerical values shown on the graph should be formatted using Math notation
+  rather than as plain text"; again on 7.1.CQ8, 2026-12-03. Made the default
+  2026-12-03, Hala: "Yes, update the rule".)* Every tick number, cut-off,
+  area value and `z = …` label on an axis, curve, bar or dot plot is
+  `<foreignObject>` → XHTML `<div>` → `<math>` (the form below,
+  FIGURE_STANDARD §5a). Only words stay plain text: the axis name
+  (`qbx-axislabel`), legend and category words, and a label that is only a
+  year (years are never math, Hala 2026-11-24). The `<title>` and the sr-only
+  description stay plain text.
+  - **How:** `scripts/svg_math_labels.py` converts every number label in a
+    figure (`mathify(svg)` in a build script; `python svg_math_labels.py
+    FILE.json --write` on a built file). `house_figure.py` already returns its
+    panels converted. Draw the figure with plain `<text>` first, check the
+    collisions on it, then convert as the last step.
+  - **Enforced:** `validate_format_b.py` reports a number drawn as plain
+    `<text>` in a figure as an ERROR (`check_figure_numbers_math`).
+  - **Why it was missed:** Chapter 6 was converted on 2026-10-28 (QB-source
+    `fix_ch6_figure_math_2026-10-28.py`, 1,161 labels), but this section still
+    said "plain `<text>` remains the default", the generator still drew text
+    and no check looked. Chapters 2–4 and 7.1.CQ8 shipped plain-text numbers
+    and Elite flagged 7.1.CQ8 again.
 - **A BARE `<math>` inside an `<svg>` draws nothing. Wrapped in a
   `<foreignObject>`, it renders — verified live in QB, 2026-09-02.**
   SVG is its own namespace; MathML is foreign content there and needs a
@@ -3352,9 +3376,9 @@ find).
   ```html
   <!-- WRONG — renders as "mean (z = )" -->
   <text …>mean (z = <math xmlns="…"><mn>0</mn></math>)</text>
-  <!-- RIGHT — plain text, still correct and still the default -->
+  <!-- RENDERS, but RETIRED 2026-12-03: a number in plain text (Elite: Math) -->
   <text …>mean (<tspan font-style="italic">z</tspan> = 0)</text>
-  <!-- ALSO RIGHT — when a reviewer asks for the numerals as maths -->
+  <!-- RIGHT — the house form for every number on a figure -->
   <foreignObject x="170" y="204" width="120" height="22">
     <div xmlns="http://www.w3.org/1999/xhtml"
          style="font-size:11px;line-height:1;text-align:center;width:120px;color:#222;">
@@ -3376,7 +3400,7 @@ find).
   |---|---|---|
   | `<title>` | **no** | words, or simple notation with `^`: `7x^3 + 5x + 3` |
   | sr-only description | **allowed** (plain text equally fine) | it is outside the `<svg>`, so MathML is valid |
-  | visible `<text>` in the `<svg>` | never `<math>` | `<text>`/`<tspan>`, tagged `svgMath` |
+  | visible `<text>` in the `<svg>` | never `<math>` | words only; a number is a `<foreignObject>` with MathML instead (2026-12-03, rule above) |
 
   The `<title>` still feeds the accessible name, so markup there is inert at best
   and swallows the value at worst — `mean (z = )` on CQ3 was exactly that. Write

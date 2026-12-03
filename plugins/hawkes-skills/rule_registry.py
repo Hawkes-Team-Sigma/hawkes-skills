@@ -565,6 +565,11 @@ TOPICS = [
      "A bare <math> inside an <svg> draws nothing; wrapped as foreignObject -> XHTML div "
      "-> math it renders (verified in QB 2026-09-02). Judge each <math>, not the whole <svg>",
      ["foreignobject", "mathml numerals"]),
+    ("figure-numbers-math",
+     "The numbers drawn on a figure are Math: <foreignObject> -> XHTML div -> <math>, never plain "
+     "<text>; words, the axis name and a lone year stay text (Elite 6.2/6.4 2026-08/09, 7.1.CQ8 "
+     "2026-12-03; default since 2026-12-03). Fixer: svg_math_labels.py",
+     ["drawn as plain text on a figure", "figure-numbers-math"]),
     ("table-highlight-single-lookup",
      "When Step 2 names ONE area, exactly one table row is highlighted -- table_highlight() "
      "defaults to both_tails=True and lights the mirror, whose cell holds 1-area",

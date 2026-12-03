@@ -169,8 +169,14 @@ data across more of the canvas, which is rule 2.
 
 ## 5a. MathML numerals on a figure (verified in QB, 2026-09-02)
 
-Plain `<text>` remains the default. Use this **only** when a reviewer asks for
-the figure's numbers "as maths rather than plain text" — it is a typographic
+**This is the default for every number on a figure** (2026-12-03, Hala: "Yes,
+update the rule"; Elite asked for it on Chapter 6 in 2026-08/09 and again on
+7.1.CQ8). Until then this section read "plain `<text>` remains the default; use
+this only when a reviewer asks", so only Chapter 6 was converted and later
+figures shipped plain numbers. Build with plain `<text>`, check collisions, then
+run `scripts/svg_math_labels.py` (`mathify(svg)`) as the last step;
+`validate_format_b.py` reports a plain-text number as an ERROR. Words (the axis
+name, legend words) and a year on its own stay plain text. It is a typographic
 change, not an accessibility one (the drawing sits inside `<g aria-hidden>`, so
 a screen reader never sees these labels either way; the sr-only description
 still carries the content).

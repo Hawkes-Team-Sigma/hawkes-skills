@@ -5043,8 +5043,8 @@ def check_house_conventions(data, errors, warnings):
                         f"{key}: {n} <math> element(s) inside an <svg> with no "
                         f"<foreignObject> — MathML does not render in the SVG "
                         f"namespace, so each one draws NOTHING. This is what "
-                        f'shipped as "mean (z = )" in 6.2.CQ3. Figure labels are '
-                        f"plain text in a <text> element.")
+                        f'shipped as "mean (z = )" in 6.2.CQ3. Wrap each one: '
+                        f"<foreignObject> -> <div> -> <math>.")
 
         # -- <title>/<desc> are PLAIN TEXT (Elite, 6.2.CQ3) ----------------
         # The accessible name is computed from text content, so markup here is
@@ -7031,6 +7031,36 @@ def check_var_not_expression(q, errors):
                     f"(Elite, 4.5.TB35, 2026-10-29)")
 
 
+# --- Elite, 6.2/6.4 (2026-08-12 to 09-02) and 7.1.CQ8 (2026-12-03) ----------
+# "The numerical values shown on the graph should be formatted using Math
+# notation rather than as plain text." Chapter 6 was converted on 2026-10-28,
+# but the skill still called plain <text> the default and nothing checked, so
+# later figures shipped plain numbers. Rule: SKILL.md "The numbers drawn on a
+# figure are Math"; fixer: svg_math_labels.py.
+
+def check_figure_numbers_math(q, errors):
+    """A number drawn on a figure is MathML in a <foreignObject>, never plain <text>."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from svg_math_labels import plain_number_labels
+    seen = set()
+    for label, text in _iter_text_fields(q):
+        if "<svg" not in text:
+            continue
+        found = plain_number_labels(text)
+        if not found:
+            continue
+        key = re.sub(r"\[\d+\]\[(\w+)\]\Z", r"[*][\1]", label)
+        if key in seen:
+            continue
+        seen.add(key)
+        sample = ", ".join(dict.fromkeys(found))[:80]
+        errors.append(
+            f"{key}: {len(found)} number(s) drawn as plain text on a figure "
+            f"({sample}) — numbers on a figure are Math: <foreignObject> -> "
+            f"<div> -> <math>. Run svg_math_labels.py FILE.json --write "
+            f"(Elite, 6.2/6.4 2026-08 and 7.1.CQ8 2026-12-03)")
+
+
 def check_fr_single_variable_plain(q, errors):
     """A free-response answer that is one variable is plain n, never <var>n</var>."""
     for label, step in _iter_steps(q):
@@ -8104,6 +8134,7 @@ def run_checks(data):
     check_parallel_calc_table(data, warnings)
     check_tech_list_name(data, warnings)
     check_var_not_expression(data, errors)
+    check_figure_numbers_math(data, errors)
     check_fr_single_variable_plain(data, errors)
     check_counting_notation(data, errors)
     check_formula_then_case(data, warnings)

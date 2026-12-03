@@ -56,6 +56,8 @@ WHAT IS DELIBERATELY NOT COPIED
 import math
 import re
 
+from svg_math_labels import mathify   # numbers on a figure are Math (Elite; 2026-12-03)
+
 # --- house canvas (shipped practice-page figure) ----------------------------
 CANVAS_W = 255.0
 CANVAS_H = 175.0
@@ -166,7 +168,7 @@ def _tick(x):
             f'stroke="{AXIS}" stroke-width="1"/>')
 
 
-def panel(cuts, shade, area, uid, title, desc, label_mean=None):
+def panel(cuts, shade, area, uid, title, desc, label_mean=None, math=True):
     """One 255x175 house panel on the standard normal scale.
 
     cuts   : one or two z values bounding the shaded region
@@ -229,7 +231,7 @@ def panel(cuts, shade, area, uid, title, desc, label_mean=None):
                      f'font-size="{FONT:g}" fill="{VALUE}">'
                      f'<tspan dy="{TSPAN_DY}">{area}</tspan></text>')
 
-    return (f'<svg viewBox="0 0 {CANVAS_W:g} {CANVAS_H:g}" '
+    svg = (f'<svg viewBox="0 0 {CANVAS_W:g} {CANVAS_H:g}" '
             f'width="{CANVAS_W:g}" height="{CANVAS_H:g}" '
             f'style="width:{CANVAS_W:g}px;max-width:100%;height:auto" '
             f'xmlns="http://www.w3.org/2000/svg" role="img" '
@@ -237,6 +239,8 @@ def panel(cuts, shade, area, uid, title, desc, label_mean=None):
             f'<title id="ch6Title{uid}">{title}</title>'
             f'<g aria-hidden="true">{"".join(g)}</g></svg>'
             f'<div class="sr-only" id="ch6Desc{uid}">{desc}</div>')
+    # math=False only for a layout check that reads the <text> labels.
+    return mathify(svg) if math else svg
 
 
 def fmt_raw(v):
@@ -249,7 +253,7 @@ def fmt_raw(v):
 
 
 def raw_panel(mu, sigma, cuts, shade, uid, title, desc,
-              area=None, label_mean=None):
+              area=None, label_mean=None, math=True):
     """A house panel on a RAW-SCORE scale (mean mu, sd sigma).
 
     Identical geometry to panel() -- same 255x175 canvas, same curve, same
@@ -302,7 +306,7 @@ def raw_panel(mu, sigma, cuts, shade, uid, title, desc,
                      f'font-size="{FONT:g}" fill="{VALUE}">'
                      f'<tspan dy="{TSPAN_DY}">{area}</tspan></text>')
 
-    return (f'<svg viewBox="0 0 {CANVAS_W:g} {CANVAS_H:g}" '
+    svg = (f'<svg viewBox="0 0 {CANVAS_W:g} {CANVAS_H:g}" '
             f'width="{CANVAS_W:g}" height="{CANVAS_H:g}" '
             f'style="width:{CANVAS_W:g}px;max-width:100%;height:auto" '
             f'xmlns="http://www.w3.org/2000/svg" role="img" '
@@ -310,6 +314,8 @@ def raw_panel(mu, sigma, cuts, shade, uid, title, desc,
             f'<title id="ch6Title{uid}">{title}</title>'
             f'<g aria-hidden="true">{"".join(g)}</g></svg>'
             f'<div class="sr-only" id="ch6Desc{uid}">{desc}</div>')
+    # math=False only for a layout check that reads the <text> labels.
+    return mathify(svg) if math else svg
 
 
 CURVE_DESC = ("A normal distribution curve drawn from " + MINUS + "4 to 4 "

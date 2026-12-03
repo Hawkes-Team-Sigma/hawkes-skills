@@ -989,7 +989,7 @@
   "id": "math-in-svg-wrapped",
   "statement": "A bare <math> inside an <svg> draws nothing; wrapped as foreignObject -> XHTML div -> math it renders (verified in QB 2026-09-02). Judge each <math>, not the whole <svg>",
   "enforced": "ERROR",
-  "error_checks": 1,
+  "error_checks": 2,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
@@ -998,6 +998,16 @@
    "hawkes-beg-authoring-rules/references/ACCESSIBILITY_MARKUP_STANDARDS.md",
    "hawkes-beg-authoring-rules/references/FIGURE_STANDARD.md"
   ]
+ },
+ {
+  "id": "figure-numbers-math",
+  "statement": "The numbers drawn on a figure are Math: <foreignObject> -> XHTML div -> <math>, never plain <text>; words, the axis name and a lone year stay text (Elite 6.2/6.4 2026-08/09, 7.1.CQ8 2026-12-03; default since 2026-12-03). Fixer: svg_math_labels.py",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
  },
  {
   "id": "table-highlight-single-lookup",
@@ -1815,7 +1825,7 @@
   "id": "expression-builder",
   "statement": "Every mathematical string goes through the Expression Builder",
   "enforced": "ERROR",
-  "error_checks": 11,
+  "error_checks": 12,
   "warn_checks": 19,
   "note_checks": 0,
   "reviewer_items": [
@@ -2025,7 +2035,7 @@
   "id": "div-spacing",
   "statement": "<br />&nbsp; before a panel <div>, single <br /> after",
   "enforced": "ERROR",
-  "error_checks": 1,
+  "error_checks": 3,
   "warn_checks": 10,
   "note_checks": 0,
   "reviewer_items": [

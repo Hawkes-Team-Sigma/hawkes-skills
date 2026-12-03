@@ -102,7 +102,7 @@ reviewer heard ("sub n C sub r"), reads it right. Check one on the live page.
 |---|---|---|
 | `<title>` | **No.** Plain text only. | Words, or simple notation with `^`: `7x^3 + 5x + 3` |
 | sr-only description | **Yes**, or plain text — either is fine | It sits *outside* the `<svg>`, so MathML is valid there |
-| visible text inside `<svg>` | Never `<math>` | `<text>`/`<tspan>`, tagged `svgMath` (see below) |
+| visible text inside `<svg>` | Never a bare `<math>` | words: `<text>`/`<tspan>`; numbers: `<foreignObject>` → `<div>` → `<math>` (Elite; the default since 2026-12-03, FIGURE_STANDARD §5a) |
 
 The CQ3 note ("plain text only") and the CQ4/5/6 note ("format the maths as Math
 expressions") were never in conflict — the first governs the **title**, the second

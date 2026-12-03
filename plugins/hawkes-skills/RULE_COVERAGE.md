@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 197 |
+| tracked rules | 198 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 98 |
 | ADVISORY only — a NOTE, deliberately not enforced | 7 |
-| not in any authoring doc | 35 |
-| not on the reviewer checklist | 120 |
-| validator checks total | 123 ERROR / 206 WARN |
+| not in any authoring doc | 36 |
+| not on the reviewer checklist | 121 |
+| validator checks total | 124 ERROR / 206 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -341,17 +341,18 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
 | `decimal-accuracy` | ERROR | 3/3 | 16a | 9 |
-| `div-spacing` | ERROR | 1/10 | 7 | 7 |
+| `div-spacing` | ERROR | 3/10 | 7 | 7 |
 | `dotted-names` | ERROR | 1/4 | 12c, 19h | 7 |
 | `ee-gee-wording` | ERROR | 2/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
 | `expr-refs-variable-only` | ERROR | 13/17 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
-| `expression-builder` | ERROR | 11/19 | 18a, 18, 12c, 14, 14a | 7 |
+| `expression-builder` | ERROR | 12/19 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-four-digit-no-comma` | ERROR | 1/0 | — | 0 |
 | `expression-mathml-required` | ERROR | 1/0 | — | 1 |
 | `figure-box-width` | ERROR | 1/0 | — | 1 |
+| `figure-numbers-math` | ERROR | 1/0 | — | 0 |
 | `formula-not-html-twin` | ERROR | 1/0 | 19r | 1 |
 | `fr-answer-mathml` | ERROR | 1/0 | — | 1 |
 | `fr-single-variable-plain` | ERROR | 1/0 | 19o | 2 |
@@ -365,7 +366,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `interval-bounds-built` | ERROR | 2/0 | 14b | 2 |
 | `latex-lt-not-tag` | ERROR | 1/0 | — | 1 |
 | `list-markup` | ERROR | 1/0 | 16 | 7 |
-| `math-in-svg-wrapped` | ERROR | 1/0 | — | 3 |
+| `math-in-svg-wrapped` | ERROR | 2/0 | — | 3 |
 | `mathml-cell-raw-lt` | ERROR | 1/0 | — | 1 |
 | `mtext-cell-no-latex` | ERROR | 1/0 | — | 1 |
 | `negative-braces` | ERROR | 1/7 | 12e, 19q | 4 |

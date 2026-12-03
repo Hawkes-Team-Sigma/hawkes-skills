@@ -365,7 +365,7 @@ stem is never behind a reveal.
 - An unknown cut-off is a bold italic `x`, never `?`. Tick labels name the quantity the text reasons about; no label gives the answer away. Labels look the same in the figure, the text and the description.
 - No label collides with another in any version, and figure values use the step's decimal places.
 - Every `<text>` carries both `font-size="N"` and `style="font-size:Npx"`; numbers use `font-family="'DejaVu Sans','Segoe UI',Arial,Helvetica,sans-serif"`.
-- No bare `<math>` inside an SVG (plain `<text>` is the default).
+- **Numbers on a figure are Math** (Elite): every tick number, cut-off and area value is `<foreignObject>` → `<div>` → `<math>`, made by `scripts/svg_math_labels.py` as the last build step (`house_figure.py` does it already). Words, the axis name and a year on its own stay plain text. Never a bare `<math>` inside an SVG: it draws nothing.
 - **The description says exactly what is shaded**: "the area to the left of it" only when the whole left tail is shaded; a strip from the mean to the marker is "the area between the mean and that marker"; a left tail is "below", never "beyond". Name only labels that sit on the axis ("a mean of 100 labeled at the top of a dashed line"). A figure that shows a computed value comes after the step that computes it.
 - **Accessible name**: the `<title>` is a short plain-text name and the description is an sr-only div, joined with `aria-describedby`. If the title only repeats the description, drop the title and point `aria-labelledby` at the description. The description gives each detail once, states the shading once, names every labelled value, and says negatives in words ("z = negative 1.50").
 
