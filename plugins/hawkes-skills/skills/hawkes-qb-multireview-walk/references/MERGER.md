@@ -1,0 +1,37 @@
+# The merger
+
+Produce ONE optimized, conflict-free fix list Hala can approve in one go.
+
+1. **Verify every finding yourself** against questions/*.json and student_view/*.txt. Drop findings that are false,
+   already decided (DECIDED.md), or have no written rule. Keep student/sme NO-RULE / JUDGMENT items, flagged as
+   decisions for Hala. List every drop with its reason.
+2. **Merge duplicates.** The same problem seen by several reviewers is one item listing every reviewer ID; agreement
+   across lanes raises confidence.
+3. **Find conflicts:** two fixes touching the same text, or a fix for one rule that breaks another reviewer's rule.
+   Check EVERY proposed fix against ALL nine checklists (length limits, closer form, <var>, units form, hint level,
+   book wording, answer-order lock). Resolve: the fix with a quoted written rule wins; when both have one, write ONE
+   fix that satisfies both if possible, otherwise make it a decision for Hala with both options. A fix you write
+   yourself must not create a new problem (e.g. a new wrong choice the stem contradicts, or one that repeats an
+   existing choice).
+4. Where several fixes touch the same part, write the final combined text once (exact before -> after).
+5. **Order:** MUST first, grouped by question then part. Each item: number, question, part, screen, versions,
+   before (quote), after (exact), rule(s) quoted, reviewers, severity, whether grading changes (math sign-off), and
+   for decisions your recommendation.
+6. **Enhancements (Hala, 2026-12-03: "recommend a final change on how to fix and enhance the question so it is
+   optimized").** Fixes bring the question up to the rules. This step asks what would make the question teach better,
+   read easier or test the objective more cleanly even where no rule is broken. Draw on every lane's JUDGMENT items,
+   "Dropped (no rule)" items and cross-lane notes (a dropped item is not a fix, but it can be a good idea), and on
+   the student's effort record (where a student got lost). Each enhancement: what to change, why it helps students,
+   the reviewer IDs behind it, size (small: wording or one choice; medium: a part or a scenario; large: a redesign),
+   and Recommended or Optional. Order by benefit to students; write "None needed" when the question already works
+   well; never pad. Nothing here is applied without Hala's yes (memory propose-before-design-changes).
+7. **LOD check:** per question, the stored level, its basis and number, the student's effort record, agree /
+   propose. Hala decides.
+8. **Rule-source conflicts:** where two written rules disagree (e.g. two SKILL rows), list them separately; they are
+   fixed in the skills, not in the questions.
+9. **Process notes:** which reviewers found unique real issues, which overlapped, which produced mostly dropped
+   findings, gaps in the walk material, what to change in hawkes-qb-multireview-walk.
+
+Top of the report: inputs (which reviewers returned), how you checked, totals (MUST / SHOULD / NIT / tool items,
+decisions for Hala, enhancements, drops, items that change grading), and the conflicts table.
+Write in plain words, short sentences, and no chatty AI language. The report goes to Hala as is.

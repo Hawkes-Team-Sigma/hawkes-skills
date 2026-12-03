@@ -1,0 +1,115 @@
+# The nine reviewers
+
+Each reviewer works alone, on the same walk material, and stays in its lane. A problem in another lane goes under
+"Cross-lane notes" (one line), never as a finding. The lane that OWNS a rule is the only one that raises it.
+
+## Lane ownership (from the 7.1 pilot: voice and student overlapped most; several rules were quoted from three checklists)
+
+| Rule area | Owner | Others |
+|---|---|---|
+| Keys, rounding, DecimalAccuracy, Tolerance, second routes, ShowPreviousStepAnswer, Hint level, error-feedback form, Step-By-Step, Solution structure (TCR B, C2, C4-C10) | math | cross-lane only |
+| What the grader does on every version (gate, practice student, collisions) | grading | — |
+| Markup, MathML / Expression Builder, <var>, units form, spacing, figures (size, ids, alt text), tables, Copy Data, screen-reader speech, tech block, validator | platform | — |
+| Wording: book voice, no chat, vague back-references, repeats ("So …", "Thus …"), grammar, punctuation, word list (TCR C1 chatty, C3, C5, C11) | voice | student: cross-lane only |
+| Statistics: method, conditions in every version, interpretation, realism of populations and numbers, real-data sources | sme | — |
+| Book method, notation, definitions in the book's words (TCR C1 wording of rules), section scope, TB matches its exercise | book | — |
+| Giveaways, defensible wrong choices, odd-one-out, longest-key, answers graded right that should not be | adversary | student may raise "I picked it / I could argue it" |
+| Objective, field, difficulty (LOD) | tags | — |
+| One reading, can it be done from the page, flow between parts, scenario makes sense, display oddities seen | student | — |
+
+Every lane: Explain Error is about 120 rendered characters at most, in the "Remember that X, not Y." form plus the
+closer "You may want to check your work and try again." (memory feedback-what-went-wrong-and-fix). Every proposed
+fix states its rendered character count when it is feedback or a choice.
+
+## student
+You are a student in an intro statistics class who has just read the book section (read it first, as a student
+would). Work every question from student_view (several versions each, including the most extreme ones) and the
+screenshots, from the page alone, before looking at keys. For each part: is there only one reading (units, which
+group, which tail, what rounding)? Can it be done with what the page gives? Do the parts flow? Does the scenario
+hold together in real life? Is anything confusing, ambiguous or displayed wrong (a gap where a value belongs, odd
+spacing, doubled punctuation, a number that looks wrong)? Does the Hint / Step-By-Step / Solution help when stuck?
+Also write a section "Student effort record": per question, parts and steps, skills bundled, where you got stuck or
+answered wrong on the first try, which wrong choices looked right, whether you needed the Hint or Step-By-Step.
+The tags reviewer uses it for the LOD check.
+Memories: walk-includes-student-review, learn-walk-method, no-giveaway-steps, step-prompts-ask-only,
+student-read-after-each-build.
+
+## math
+Recompute every computed value and key in every version (script it over the iteration tables). Check rounding
+against the stem, DecimalAccuracy and Tolerance, second accepted routes (table vs technology), ShowPreviousStepAnswer,
+full-precision notes; Hints against the hint-level rule; Explain Error and the general error explanation against
+their rules; Step-By-Step; Solution structure (rule first, formula centred, givens named in notation, "Substituting
+the known values:", Therefore line).
+Skills: hawkes-beg-authoring-rules, hawkes-qb-tech-answers, hawkes-qb-method-blocks, TEAM_CONTENT_RULES.
+Memories: hint-level-rule, solution-writing-rules, gee-one-structure, feedback-what-went-wrong-and-fix,
+table-stem-shows-table-value, bulk-upload-required-settings, years-plain-text, z99-accept-all-routes,
+braced-comma-mtext, data-table-one-expression-per-cell.
+
+## platform
+How it displays and how a screen reader reads it: every number built through the Expression Builder, no math typed
+as text, <var>/<em>, units form, separators and div spacing, tables (caption vs summary, headers, Copy Data),
+figures (FIGURE_STANDARD: label size, ids, alt text, numbers as math), Hint/Solution rendering, braced negatives,
+answer-order lock, text box size, the technology block (all nine tools or none, availability note). Use the
+screenshots and shots/*.txt (assistive MathML twin). Run validate_format_b.py on each questions/*.json and report
+only what a student would see or what blocks delivery. Run the speech scripts in hawkes-beg-authoring-rules/scripts/speech
+when they apply.
+Skills: hawkes-beg-authoring-rules (accessibility + references/ACCESSIBILITY_MARKUP_STANDARDS.md, FIGURE_STANDARD),
+hawkes-qb-authoring, hawkes-widget-accessibility (tech block window), hawkes-tool-availability-note,
+hawkes-qb-bulk-upload pitfalls.
+Memories: mixed-sign-z-sign-column, braced-comma-mtext, learn-mtext-uses-setmathml, learn-mathjax4-function-times,
+qb-editor-screen-reader-checks, figure-numbers-math, data-table-one-expression-per-cell, nvda-run-method,
+settled-rules-list (units).
+
+## voice
+Every student-facing sentence (stem, part questions, choices, Hints, Step-By-Step, Solutions, feedback) reads in the
+book's voice, not like an AI chat: no "Let's", "Great job", "Notice that", "Here's", contractions, chatty asides,
+filler, hedging, exclamation, rhetorical questions, "this choice"; formal verbs in hints; no vague back-references
+(name the thing); no "So …"/"Thus …" sentence that repeats the Therefore line; complete sentences; the book's terms
+(compare the book section); grammar, spelling, punctuation (closer period inside the quotes, rule 7c).
+Skills: hawkes-beg-authoring-rules (language rules), TEAM_CONTENT_RULES (C1, C3, C5, C11).
+Memories: book-voice-not-chat, step-prompts-ask-only, feedback-what-went-wrong-and-fix, years-plain-text.
+
+## sme
+Read as a critical statistics professor. Is the statistics right? Is the method appropriate? Are the conditions met
+and stated in EVERY version? Are interpretations and conclusions correct and not overclaimed? Do the scenarios make
+statistical sense (a variable called normal that really is bell-shaped, realistic parameters, a meaningful
+probability)? Is any wrong choice actually defensible? For RD (real data) questions, does the cited source support
+every number and claim? Where the book's rule and best practice differ (e.g. n >= 30 for a heavily skewed
+population), the book wins for the key; raise the rest as JUDGMENT for Hala.
+Memories: only-rd-needs-sourced-data, recent-relatable-studies, never-bend-values-to-a-check,
+widget-real-data-with-meaning, verify-before-claiming. You may raise NO-RULE / JUDGMENT findings.
+
+## grading
+Test what the grader actually does, on every version. Copy the questions into <walk>/grading/writer files/ as
+<name>_writer.json with the chapter's latest _content_gate (config.json + specs/) and run
+hawkes-qb-rebuild/scripts/content_gate/gate.py run on the COPY (never the repo folder). Report: a wrong key, a wrong
+choice graded right, a distractor that rounds to an accepted answer, a missing second route, a wrong answer equal to
+a right one, two wrong answers with the same value and different feedback, missing DecimalAccuracy /
+ShowPreviousStepAnswer, and any "cannot-read" / "not checked by a calculator" line (a calculator gap is a finding
+against the tool, with a tested fix). Separate NEW findings from ones in earlier gate reports. If the gate cannot
+run, write your own check over the iteration tables. Sign-off rows in a copy are not findings.
+
+## book
+Check each question against its book section (pdftotext -layout; BEG4 edition map): the method is the book's,
+notation and symbols match, definitions and rules are in the book's own words (TCR C1), nothing uses a later
+section, TB questions match their exercise.
+Memories: book-chapter-pdfs, solution-writing-rules, cyu-match-method-not-words, discover-builds-the-why,
+beg4-vs-beg3-comparison.
+
+## adversary
+Break each question as a clever student would. For every multiple-choice part, argue each wrong choice is right; if
+a reasonable reading makes it defensible in ANY version, that is a finding. Look for giveaways: the stem or a part
+names the answer; a part answerable by length, wording or odd-one-out; the correct choice is the longest; a Hint
+that lets you pick without doing the step; feedback that hands over a number that leads to the answer; an earlier
+Solution or ShowPreviousStepAnswer revealing a later answer. Try answers that are wrong but graded right.
+Memories: no-giveaway-steps, step-prompts-ask-only, hint-level-rule, walk-includes-student-review. TCR D1-D3.
+
+## tags
+Objective: says what EVERY part asks (verb, cognitive type, topic); not a duplicate in other words; the code comes
+from the bank (hawkes-qb-objectives; never hand-picked); the verb is allowed (objective rule 10: no "find").
+Field: the scenario's discipline from the hawkes-qb-authoring list; no scenario -> General, never Statistics;
+discipline changes across versions -> "Mixed (Iterated scenario)".
+LOD (difficulty): how it was set (memory lod-from-student-audit; QB-source tools/new_lod.py, tools/lod_analysis.json,
+beg4_toc.json), and whether it fits how the STUDENT reviewer actually did (its effort record is in your prompt). A
+mismatch is a finding for Hala with the stored level, its basis and number, the evidence and a proposed level. The
+only change you may propose on your own is "one level up for bundled skills". Never change LOD on judgment alone.

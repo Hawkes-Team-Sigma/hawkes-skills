@@ -1,0 +1,73 @@
+---
+name: hawkes-qb-multireview-walk
+description: "Review a set of Hawkes QB questions (a lesson or a chapter) with nine independent reviewers in one walk, then one merger who writes a single conflict-free fix list for one approval. Reviewers: student in an intro stats class, math (answers, hints, feedback, Solution), platform/accessibility/display, language and voice, statistics SME, grading on every version (content gate), book alignment, adversarial student, tags (objective, field, LOD checked against the student's run). Each reviewer first writes a checklist of every rule for its role, quoted. Use for: multi-agent review, multi-reviewer walk, independent reviewers, review this lesson with agents, SME review plus student review, check objective field and LOD, review all questions in 7.1. Not for threads (TH1-TH12: the thread review adds the story arc; see hawkes-thread-builder), not for learn-screen widgets (hawkes-cyu-walk / hawkes-explore-walk), and not a replacement for the live Learn walk."
+---
+
+# Hawkes QB multi-reviewer walk
+
+One walk, nine reviewers who never see each other's work, one merger, one approval. Built and piloted on BEG4
+lesson 7.1 (2026-12-03, Hala): 12 questions, 36 fix items, no wrong key, 1 MUST ("1 hours"), 12 decisions; every
+lane found something only it caught. Pilot folder: QB-source `Claude outputs/QB_multireview_pilot_7_1_2026-12-03/`.
+
+It REVIEWS. Fixing is done afterwards, under hawkes-qb-authoring + hawkes-beg-authoring-rules, after Hala approves.
+It does not replace the live Learn walk (hawkes-qb-rebuild "The live student walk"): real grading, Explain Error as
+Learn draws it and Try Similar are only tested live.
+
+## Before you start
+- Check no other session is editing the same question files (list sessions; `git status` on the folder). If one is,
+  review but do not fix until it is idle, and say so.
+- Scope = the question files Hala named (e.g. `BEG4/json writer/Chapter 7/BEG_4e_7_1_*.json`). Threads are out of scope.
+- Running it is Workflow-scale (about 10 agents, ~2.5M subagent tokens and ~45 minutes for 12 questions). Hala asked
+  for it by name when she asks for this walk; otherwise say the cost and ask.
+
+## Step 1: walk material (scripts, no agents)
+```
+python scripts/prep_walk.py "<walk folder>" "<question files or folder>"
+python scripts/decided_list.py "<walk folder>" "<question files or folder>" --notes-glob "Claude outputs/BEG4_Ch7_*"
+```
+Walk folder: QB-source `Claude outputs/<BOOK>_<lesson>_multireview_<date>/`. prep_walk writes frozen copies + SHA,
+tags.md, every version filled the way Learn fills it (with each choice's / wrong answer's Explain Error and the
+general error explanation), Learn-look previews, and a full-page screenshot of version 1 with Hint and Solution
+open. decided_list writes DECIDED.md (commit messages of every file, settled rulings, earlier walk/gate folders).
+Then copy `references/COMMON_BRIEF.md` to the walk folder and fill every {{…}}.
+
+## Step 2: run the review
+Run `scripts/workflow.js` with the Workflow tool (scriptPath) and args
+`{dir: <walk folder>, skill: <this skill folder>, label: "BEG4 lesson 7.1", count: 12, book: "BEG3 chapter 7 section 7.1 (BEG4 edition map 7.1)"}`.
+- Eight reviewers run in parallel; **tags runs after the student** and gets the student's effort record, so the LOD
+  check compares the stored level with how the student actually did (Hala 2026-12-03).
+- Roles, lane ownership and each role's rule sources: `references/ROLES.md`. Rules every lane follows: the common
+  brief (checklist first, every finding quotes a written rule, checked against DECIDED.md, one exact fix, stay in
+  lane, independent).
+- Reviewers RETURN their checklist and findings as text (subagents may be refused report-file writes; the pilot's
+  first merge ran on nothing because of that). The merger gets all of it in its prompt.
+- After the run: `python scripts/save_returns.py "<walk folder>" "<run transcript dir>/journal.jsonl"` saves
+  checklist_<role>.md, findings_<role>.md, MERGED_FINDINGS.md and merged_findings.json.
+- If a reviewer is missing, the log and the report say so; rerun with resumeFromRunId (finished agents come from cache).
+
+## Step 3: one page, one approval
+Show Hala the merged list in two parts: (A) items that follow a written rule, one line each, approved together;
+(B) decisions, each with the options and your recommendation; (C) enhancements (Recommended / Optional), which
+are never applied without Hala's yes. One "ok" approves A plus the recommendations in B. Name
+items that change content Elite owns (they need Elite's concept read) and items that change grading (math sign-off).
+
+## Step 4: fix, check, commit
+- Fix only what was approved, one script per question file that asserts each old text and keeps the file's JSON
+  form (indent, ensure_ascii, no trailing newline). Parallel agents per file are fine; no two touch one file.
+- Approved wording that breaks a written rule on the way in (an excluded objective verb, feedback over 120
+  characters) is adjusted minimally and reported.
+- Validator 0 errors on every file; the content gate on a copy (the grading reviewer's `grading/writer files`
+  setup) compared with the same gate on the HEAD copies: no new FAIL except sign-offs the change itself needs.
+  When a new choice text makes the practice student's calculator say "cannot-read-choice", teach the calculator the
+  new text (hawkes-qb-rebuild/scripts/practice_student/topics) and commit that in hawkes-skills.
+- Commit and push the question files (QB-source) and any tool change (hawkes-skills); put Hala's upload list
+  ("<QB folder> | <QB question name>", one per line) on the clipboard and save it in the walk folder as well.
+
+## What the pilot taught (keep)
+- Most dropped findings were decisions a reviewer had not seen -> DECIDED.md for every lane.
+- Voice and student overlapped most -> lane ownership table; wording rules belong to voice.
+- Several proposed feedback texts ran over the length limit -> every fix carries its character count.
+- Written rules that disagree (closer period inside vs outside the quote; GEE with or without values; correct option
+  "never longest" vs "half the versions") go to Hala as rule-source conflicts, fixed in the skills.
+- A figure-format change (numbers as MathML) silently blinded a gate calculator; the grading lane catches that, so
+  keep it even when it finds no wrong key.
