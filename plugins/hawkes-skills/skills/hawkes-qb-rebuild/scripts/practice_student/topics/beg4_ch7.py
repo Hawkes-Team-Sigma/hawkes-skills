@@ -745,10 +745,15 @@ def check_choice(q, row, unit, spec, lab):
         met = min(npv, nq) >= 10
         rules = [[(r'expected counts of successes and failures are large enough', True),
                   (r'only if the population distribution', F), (r'for any sample size', F),
-                  (r'only when the sample proportion equals', F)],
+                  (r'only when the sample proportion equals', F),
+                  (r'if the sample proportion is close to the true population proportion', F)],
                  [(r'^No, because one of the expected counts is less than 10', not met),
                   (r'^Yes, because both expected counts are at least 10', met),
-                  (r'sample size is greater than 30', F), (r'population distribution of .* is not normal', F)]]
+                  (r'sample size is greater than 30', F), (r'population distribution of .* is not normal', F),
+                  # 7.3 #4 (2026-12-03): a Yes with a true but beside-the-point reason is defensible where the
+                  # conditions are met, so it may stand only in the versions where they fail
+                  (r'^Yes, because the population distribution of .* does not need to be normal', met),
+                  (r'^No, because the sample is less than [\d.]+ ?%', F)]]
         return out + _judge(ch, _rules(rules[part]), 'np %s, n(1 - p) %s' % (npv, nq))
 
     if t == 'ch7_prop':
@@ -784,13 +789,19 @@ def _prop_choice(q, row, unit, spec, part, ch):
                      (r'because the sample is random and each', F), (r'large enough for the Central Limit Theorem', F),
                      (r'only one of the two quantities', F), (r'normal model is never appropriate', F),
                      (r'population is not normally distributed', F), (r'population proportion is not one-half', F),
-                     (r'too small a part of the whole population', F)]
+                     (r'too small a part of the whole population', F),
+                     (r'^Yes, because the sample is a random sample', F),
+                     (r'^No, because the sample is less than [\d.]+ ?% of the population', F)]
         elif part == 2:
-            rules = [(r'^The (binomial distribution|normal approximation), since the requirements in Part 2 are (not met|met)',
+            rules = [(r'^The (binomial distribution|normal approximation), since (?:the requirements in Part 2 are|'
+                      r'one of the requirements in Part 2 is) (not met|met)',
                       lambda m: (m.group(1) == 'normal approximation') == met and (m.group(2) == 'met') == met),
                      (r'^The normal approximation, since the sample is random', F),
                      (r'^The binomial distribution, since a normal model can be used only when the population is normal', F),
-                     (r'only after replacing the population proportion', F), (r'^Neither', F)]
+                     (r'only after replacing the population proportion', F), (r'^Neither', F),
+                     (r'normal approximation is used only when a requirement fails', F),
+                     (r'with the sample proportion in place of the population proportion', F),
+                     (r'^The normal approximation, after more .* are added to the sample', F)]
         else:
             return None
         return _judge(ch, _rules(rules), 'np %s, n(1 - p) %s' % (r(npv, 2), r(nq, 2)))
@@ -804,15 +815,19 @@ def _prop_choice(q, row, unit, spec, part, ch):
         pr = tail()
         rules = [(r'^Adopt the rule, since a county at the national rate would give a sample above ([\d.]+)% in fewer than 1 sample in 100',
                   lambda m: D(m.group(1)) == 100 * _cut(q, row, spec) and pr[0] < Decimal('0.01') and pr[1] < Decimal('0.01')),
-                 (r'^Lower the cut-off', F), (r'^Raise the cut-off', F), (r'^Decide without a sample', F)]
+                 (r'^Lower the cut-off', F), (r'^Raise the cut-off', F), (r'^Decide without a sample', F),
+                 (r'^Reject the rule, since a county at the national rate could still give', F)]
         return _judge(ch, _rules(rules), 'P = %s' % r4(pr[0]))
     if mc == 'within':
         m_ = v('margin')
         z = m_ / s
         w = (phi(z) - phi(-z), table_left(z) - table_left(-z))
-        rules = [(r'^About (\d+) samples in every 100 land within ([\d.]+) ?(%?) of the population proportion, and the other (\d+) miss by more',
+        rules = [(r'^About (\d+) samples in every 100 (?:land|are) within ([\d.]+) ?(%?) of the population proportion, '
+                  r'and the other (\d+) (?:miss|differ from it) by more',
                   lambda m: hundred(m.group(1), w) and D(m.group(1)) + D(m.group(4)) == 100
                   and D(m.group(2)) == (100 * m_ if m.group(3) else m_)),
+                 # 7.3 #40: the per-unit reading is wrong unless its rate happens to equal the population's (v28)
+                 (r'^About (\d+) out of every 100 .*, and the other (\d+)', lambda m: D(m.group(1)) == 100 * p),
                  (r'two probabilities are equal', r4(w[0]) == r4(1 - w[0])),
                  (r'each of those shows that the true proportion', F),
                  (r'larger sample would not change that rate', F)]
@@ -826,12 +841,16 @@ def _prop_choice(q, row, unit, spec, part, ch):
                      (r'chosen one at a time', F)]
         else:
             rules = [(r'^Keep .* since a sample below .* is not unusual', not unusual),
+                     (r'^Adjust .* since a sample below .* would be unusual if the claim were true', unusual),
                      (r'^Cut ', F if not unusual else None), (r'^Hold ', F), (r'^Rewrite the claim', F)]
         return _judge(ch, _rules(rules), 'P = %s' % r4(pr[0]))
     if mc == 'two_n':
         n2, cut = v('n2'), _cut(q, row, spec)
         rules = [(r'^The standard deviation of the sample proportion is smaller, so sample proportions are closer to ([\d.]+) ?% and fewer fall below ([\d.]+) ?%',
                   lambda m: n2 > n and cut < p and D(m.group(1)) == 100 * p and D(m.group(2)) == 100 * cut),
+                 (r'^The standard deviation of the sample proportion is smaller, so fewer samples fall below ([\d.]+) ?%',
+                  lambda m: n2 > n and cut < p and D(m.group(1)) == 100 * cut),
+                 (r'^A larger sample has more .* in it, so more of them', F),
                  (r'same chance of exceeding', F), (r'larger sample varies more', F), (r'raises the population proportion', F)]
         return _judge(ch, _rules(rules), 'n %s to %s, cut %s below p %s' % (n, n2, cut, p))
     return None
