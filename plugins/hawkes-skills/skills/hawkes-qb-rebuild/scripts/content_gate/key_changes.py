@@ -33,7 +33,11 @@ def graded(q, st, row):
         for a in st.get('answers') or []:
             t = a.get('text') or a.get('value') or ''
             out[int(a.get('credit') or 0)].append(filled(q, row, t))
-            # the form compared before 2026-11-30, kept beside it: a change either form sees is a change
+            # the form compared before 2026-11-30, kept beside it: a change either form sees is a change.
+            # An expression reference is read as the expression it names (2026-12-03): removing an unused
+            # expression renumbers the later ones, which changes no choice (7.1.CQ5/CQ8 looked "graded").
+            ex = {e.get('index'): str(e.get('value', '')) for e in q.get('expressions') or []}
+            t = re.sub(r'@Expression\[(\d+)\]', lambda m: '@E{%s}' % ex.get(int(m.group(1)), '?'), t)
             t = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: row[col(m.group(1))] if col(m.group(1)) < len(row) else '?', t)
             out[('raw', int(a.get('credit') or 0))].append(re.sub(r'<[^>]+>|&nbsp;|\s+', '', t)[:60])
         return {k: sorted(v) for k, v in out.items()}
