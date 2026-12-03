@@ -20,7 +20,8 @@ MATH_WARN = re.compile(r"remain in prose|typed as HTML|typed as letters|carries 
                        r"NUMERIC column used raw|operator sits in prose between expression|as plain text — a symbol|"
                        r"unit word '(?!degrees)|calculation line does not evaluate|the calculation ends .* if it is rounded|before a rounded value|before an exact value|between two exact forms")
 ARITY = {'mfrac': 2, 'msub': 2, 'msup': 2, 'msubsup': 3, 'mover': 2, 'munder': 2, 'munderover': 3, 'mroot': 2}
-NUM = re.compile(r'^\s*-?[\d,{}]+(\.\d+)?\s*%?\s*$')
+# a number needs a digit: a separator cell (',' between two expressions, 7.2.CQ3 2026-12-03) is not one
+NUM = re.compile(r'^\s*-?(?=[\d,{}]*\d)[\d,{}]+(\.\d+)?\s*%?\s*$')
 ONE = re.compile(r'^-?\d+(\.\d+)?$')
 VAR = re.compile(r'@Variable\.\w+\[([A-Z]+)\]')
 

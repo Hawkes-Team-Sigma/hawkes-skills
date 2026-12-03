@@ -619,7 +619,11 @@ def check_choice(q, row, unit, spec, lab):
                   lambda m: (m.group(1) == 'correct') == claim_ok and m.group(2) == side),
                  (r'based on the same population', F),
                  (r'cannot be judged unless', F if n >= 30 else None),
-                 (r'probabilities cannot be found for the mean', F)]
+                 (r'probabilities cannot be found for the mean', F),
+                 # 7.2.CQ1 choice 4 (2026-12-03 multi-review #1): the variability reason with a stated direction;
+                 # right only if both the direction and the verdict are right
+                 (r'^The claim is (correct|incorrect) because sample means vary less, so a sample mean is (more|less) likely than one',
+                  lambda m: (m.group(2) == 'more') == toward and (m.group(1) == 'correct') == claim_ok)]
         return _judge(ch, _rules(rules), 'x %s vs mean %s, %s tail, claim "%s"' % (x, mu, 'right' if right_tail else 'left', rel))
 
     if t == 'ch7_single_vs_mean_compare':
@@ -653,7 +657,8 @@ def check_choice(q, row, unit, spec, lab):
                         '%s vs %s (technology) / %s (table)' % (pk, r4(tech), r4(table))))
         rules = [(r'^In many random samples of ([\d,]+) .* about ([\d.]+) ?% of samples have a mean',
                   lambda m: D(m.group(1)) == n and D(m.group(2)) in (100 * r4(tech), 100 * r4(table))),
-                 (r'of all the individual', F), (r'in the sample that is taken', F), (r'^The probability that the mean', F)]
+                 (r'of all the individual', F), (r'in the sample that is taken', F), (r'^The probability that the mean', F),
+                 (r'% of the [\w\s-]+ in each sample have', F)]
         return out + _judge(ch, _rules(rules), 'P = %s' % r4(tech))
 
     if t == 'ch7_mean_tail':
@@ -680,6 +685,7 @@ def check_choice(q, row, unit, spec, lab):
             rules = [(r'^If each month.s births were a random sample of U\.S\. births, about ([\d.]+)% of months would have a mean below',
                       lambda m: D(m.group(1)) in (100 * r4(tech), 100 * r4(table))),
                      (r'of all the individual babies', F), (r'of the \d+ babies born at the hospital', F),
+                     (r'of the babies born each month would weigh', F),
                      (r'chance that the babies born at this hospital', F)]
         else:
             return None
@@ -694,7 +700,7 @@ def check_choice(q, row, unit, spec, lab):
             out.append(('ERROR', 'diff-cell', 'the distance quoted is not mu - x-bar.', '%s vs %s' % (v('diff'), mu - xb)))
         rules = [(r'^Yes; a sample mean varies by the standard error of the mean, so it should be compared with ([\d.,{}]+)',
                   lambda m: same(D(m.group(1)), se) and xb != mu),
-                 (r'^No;', F), (r'divided by the sample size, not by the square root', F),
+                 (r'^No;', F), (r'divided by the sample size, not by (?:the|its) square root', F),
                  (r'too small for the Central Limit Theorem', n < 30)]
         return out + _judge(ch, _rules(rules), 'SE = %s' % r(se, 4))
 
@@ -724,6 +730,7 @@ def check_choice(q, row, unit, spec, lab):
                  [(r'larger sample makes the standard error smaller,? (?:so )?less area lies to the right of (?:\$\s*)?([\d.,{}]+)',
                    lambda m: n2 > n1 and x > mu and D(m.group(1)) == x),
                   (r'standard error of the mean larger', F), (r'population standard deviation smaller', F),
+                  (r'makes each sample mean smaller', F),
                   (r'moves the mean of the sampling distribution', F)]]
         if part > 1:
             return None
