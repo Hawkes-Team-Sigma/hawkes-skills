@@ -14,7 +14,7 @@ This skill adds what is specific to CYUs. Pass each lane's add-on below in that 
 
 ## Scope and kinds
 
-A walk covers the CYUs Hala names: one CYU, a section or a chapter.
+**The unit is one lesson (Hala 2026-12-03: "run the widgets of one lesson at a time since they are basically using the same functions and methods").** A walk takes every CYU and every Explore of one lesson (section) together, run as ONE walk with one merger and one fix list: load both hawkes-cyu-walk and hawkes-explore-walk and give each lane both add-ons, the CYU add-on for the CYUs and the Explore add-on for the Explores. Lessons go one at a time, in the order Hala picks. Fixes that reach other lessons are still measured and fixed in the same batch (hawkes-widget-walk-lanes step 7b).
 
 Run the kind helper and record each CYU's kind in the brief:
 ```powershell

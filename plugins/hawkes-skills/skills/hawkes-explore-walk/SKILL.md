@@ -14,7 +14,9 @@ This skill adds what is specific to Explore widgets. Pass each lane's add-on bel
 
 ## Scope and types
 
-A walk covers the Explores Hala names. Record each widget's type in the brief. The type tag is the `hx-type` label, and `widget_kinds.py` lists every Explore by type.
+**The unit is one lesson (Hala 2026-12-03: "run the widgets of one lesson at a time since they are basically using the same functions and methods").** A walk takes every CYU and every Explore of one lesson (section) together, run as ONE walk with one merger and one fix list: load both hawkes-cyu-walk and hawkes-explore-walk and give each lane both add-ons, the CYU add-on for the CYUs and the Explore add-on for the Explores. Lessons go one at a time, in the order Hala picks. Fixes that reach other lessons are still measured and fixed in the same batch (hawkes-widget-walk-lanes step 7b).
+
+Record each Explore's type in the brief. The type tag is the `hx-type` label, and `widget_kinds.py` lists every Explore by type.
 
 | Type | Goal box | Ending | Model |
 |---|---|---|---|

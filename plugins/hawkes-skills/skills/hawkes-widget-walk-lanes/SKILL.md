@@ -41,7 +41,7 @@ Every lane is an independent agent. Lanes never read each other's files.
 
 **One walk, one list, one batch (BINDING; Hala 2026-12-03: "independent agents will run their check then report to one merger where it checks all findings and decides what to change and recommends changes and fix at once").** A walk ends with ONE fix list that covers every widget a finding reaches, not only the widgets named, and Hala answers it once. Everything she approves is fixed in one batch. Nothing is left over to be picked up later one item at a time: no "what's next" list of systemic items, no single follow-up proposals, no one-widget-at-a-time rounds. (7.1a, 2026-12-03: the walk's systemic items were left out of the batch; they were then taken one by one, a tool check was built alone, and it found 11 more widgets that were offered as one proposal each.)
 
-1. **Run folder.** Create `QB-source/Claude outputs/<BOOK>_<widget ids>_walk_<YYYY-MM-DD>/`.
+1. **Run folder.** One lesson per walk: every CYU and Explore of that lesson together (see the calling skill's Scope). Create `QB-source/Claude outputs/<BOOK>_<lesson>_widgets_walk_<YYYY-MM-DD>/`.
 2. **Check the skill copy.** Compare the repo's `plugin.json` version with the installed copy. If the installed copy is older, read the skills from the repo path (`C:\Users\hassaf\GitHub\hawkes-skills\plugins\hawkes-skills\skills\`).
 3. **Freeze the widgets.** Copy each widget into `widgets/`, write `SHA256.txt`, and record the `beg-evaluation` commit.
 4. **Capture the walk material** (see "Walk material" below):
