@@ -26,7 +26,9 @@ Runs only after all eight `findings_<tool>.md` are saved. It reads them, the che
    Each idea: what to change, the panels it touches, one line on why it helps students, reviewer IDs, size (small / medium / large), Recommended or Optional. Order by benefit. "None needed" when that is the truth; never pad. Nothing is applied without Hala's yes.
 8. **Fix order.** MUST first, then grouped by widget file, so one batch of edits does it all.
 
-**Second round (SKILL step 14).** When `NEW_FINDINGS.md` or sweep reviewers' returns exist after a fix batch, run the same job 1-8 on them together. Contradictions between sweep reviewers, or with an earlier approved fix, are settled by step 5. The output is again one recommended list for Hala, never a set of single items.
+9. **Reach before the final list (SKILL step 11b).** The draft says exactly what must be measured for each pattern: the grep, the check or the headless live run. The main session measures across every OT panel and copy and sends the lists back. In the final list, every pattern names each panel it reaches, with that panel's evidence and its exact fix, audited against the rule like any finding. Never "not measured", "probably" or "the others may". These items are part of this walk's one batch, not follow-ups. When the reach is too large for one batch, propose the split as a decision for Hala; never split on your own.
+10. **Earlier walks' logged items.** When the brief carries a previous walk's `NEW_FINDINGS.md`, audit each line like any finding and fold it into this walk's one list.
+11. **One answer from Hala.** The list must let her approve the whole walk at once: every fix, pattern, idea and decision, with a recommendation on each decision. Nothing is held back for a later round, and nothing in the report asks "what next".
 
 **Before the walk (T8, OT walk 11.2.2 P6):** after a pilot or an approved fix list, grep each
 per-file fix's OLD form across the chapter and list every file still carrying it, so a fix
