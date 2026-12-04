@@ -23,6 +23,10 @@ Topics
                          interval: inside -> consistent with the claim; outside -> not supported; never proved
   ch92_width       CQ5   width when the level changes (t changes, SE fixed) and when the sample sizes change
                          (SE and df both change, so t moves the same way as SE)
+  ch92_chick       RD1   pooled: margin of error (free response; t from the book table to 3 places or from
+                         technology), interval, decision (interval entirely above 0)
+  ch92_penguin     RD2   not pooled: requirements, margin of error (free response; conservative df, the
+                         smaller n - 1, and Welch's df kept or truncated are all right), decision
 """
 import re
 from decimal import Decimal
@@ -30,10 +34,65 @@ from decimal import Decimal
 from .beg4_poisson_normal import _judge
 from .beg4_ch8 import _choices, _rules, stem, _q
 from .beg4_ch9 import NUM, _num
-from .beg4_ch9_1 import _s, _part_text
+from .beg4_ch9_1 import _s, _part_text, _iv, _level, _eq
+from .beg4_ch8 import r, sqrt
 
-TOPIC_NAMES = ('ch92_pool', 'ch92_interpret', 'ch92_claim', 'ch92_width')
-FAMILY = {'b1': 'number in the first blank', 'b2': 'number in the second blank'}
+
+# --------------------------------------------------------------------------- RD1 / RD2: tables
+def _two_rows(s):
+    m = re.search(r'Sample standard deviation \|\s*([A-Za-z][^|]*?) \| (\d+) \| (%s) \| (%s) \|\s*([A-Za-z][^|]*?) '
+                  r'\| (\d+) \| (%s) \| (%s) \|' % (NUM, NUM, NUM, NUM), s)
+    cl = _level(s, r'uses a (\d+)\s*% confidence level')
+    if not m or cl is None:
+        return None
+    g = lambda i: Decimal(m.group(i))
+    return dict(g1=m.group(1).strip(), n1=int(m.group(2)), x1=_num(m.group(3)), s1=_num(m.group(4)),
+                g2=m.group(5).strip(), n2=int(m.group(6)), x2=_num(m.group(7)), s2=_num(m.group(8)), cl=cl)
+
+
+def _t(cl, df):
+    from scipy.stats import t as tdist
+    return Decimal(repr(float(tdist.ppf(1 - (1 - float(cl)) / 2, float(df)))))
+
+
+def _t_tab(cl, df):
+    return r(_t(cl, df), 3)
+
+
+def _routes92(v, pooled):
+    """{name: (kind, margin)}: every right route and each misconception, from the values on screen."""
+    n1, n2, s1, s2, cl = v['n1'], v['n2'], v['s1'], v['s2'], v['cl']
+    from statistics import NormalDist
+    z = Decimal(repr(NormalDist().inv_cdf(1 - (1 - float(cl)) / 2)))
+    if pooled:
+        df = n1 + n2 - 2
+        sp = sqrt(((n1 - 1) * s1 ** 2 + (n2 - 1) * s2 ** 2) / df)
+        q = sqrt(Decimal(1) / n1 + Decimal(1) / n2)
+        se = sp * q
+        return {'table': ('right', _t_tab(cl, df) * se), 'tech': ('right', _t(cl, df) * se),
+                'se': ('wrong', se), 'z': ('wrong', z * se),
+                'unweighted': ('wrong', _t(cl, df) * sqrt((s1 ** 2 + s2 ** 2) / 2) * q)}
+    v1, v2 = s1 ** 2 / n1, s2 ** 2 / n2
+    se = sqrt(v1 + v2)
+    dfc = min(n1, n2) - 1
+    dfw = (v1 + v2) ** 2 / (v1 ** 2 / (n1 - 1) + v2 ** 2 / (n2 - 1))
+    from scipy.stats import t as tdist
+    one = Decimal(repr(float(tdist.ppf(float(cl), dfc))))
+    return {'cons_table': ('right', _t_tab(cl, dfc) * se), 'cons_tech': ('right', _t(cl, dfc) * se),
+            'welch': ('right', _t(cl, dfw) * se), 'welch_trunc': ('right', _t(cl, int(dfw)) * se),
+            'se': ('wrong', se), 'nosquare': ('wrong', _t_tab(cl, dfc) * sqrt(s1 / n1 + s2 / n2)),
+            'onetail': ('wrong', one * se)}
+
+
+LABEL92 = {'table': 't from the table, df n1 + n2 - 2', 'tech': 't from technology, df n1 + n2 - 2',
+           'se': 'standard error only (no t)', 'z': 'z instead of t',
+           'unweighted': 'variances averaged without weighting by df',
+           'cons_table': 't from the table, df the smaller n - 1', 'cons_tech': 't from technology, df the smaller n - 1',
+           'welch': "t with Welch's df", 'welch_trunc': "t with Welch's df truncated (Excel)",
+           'nosquare': 'standard deviations not squared', 'onetail': 'one-tailed critical value'}
+
+TOPIC_NAMES = ('ch92_pool', 'ch92_interpret', 'ch92_claim', 'ch92_width', 'ch92_chick', 'ch92_penguin')
+FAMILY = {'b1': 'number in the first blank', 'b2': 'number in the second blank', 'me': 'margin of error'}
 F = False
 
 
@@ -43,6 +102,8 @@ def family_of_text(question, prefix):
         return 'b1'
     if re.search(r'second blank', t):
         return 'b2'
+    if re.search(r'margin of error', t, re.I):
+        return 'me'
     return None
 
 
@@ -64,6 +125,12 @@ def _blanks(lo, hi):
 
 
 def quantities(q, row, spec):
+    if spec['topic'] in ('ch92_chick', 'ch92_penguin'):
+        v = _two_rows(_s(q, row))
+        if not v:
+            return {}
+        R = _routes92(v, spec['topic'] == 'ch92_chick')
+        return dict(_q('me_' + k, 'me', kind, e, LABEL92[k]) for k, (kind, e) in R.items())
     if spec['topic'] != 'ch92_interpret':
         return {}
     iv = _interval(_s(q, row))
@@ -101,6 +168,23 @@ def check_version(q, row, spec):
         iv = _interval(_s(q, row))
         if not iv or iv[0] >= iv[1]:
             out.append(('ERROR', 'no-interval', 'stem', 'the calculator could not read an ordered interval.'))
+    if t in ('ch92_chick', 'ch92_penguin'):
+        v = _two_rows(_s(q, row))
+        if not v:
+            out.append(('ERROR', 'no-table', 'stem', 'the calculator could not read the two-row table or the level.'))
+            return out
+        pooled = t == 'ch92_chick'
+        if pooled and not re.search(r'population variances are equal', _s(q, row)):
+            out.append(('ERROR', 'not-pooled', 'stem', 'the stem does not state that the variances are equal.'))
+        if not pooled and not re.search(r'do not assume that the population variances are equal', _s(q, row)):
+            out.append(('ERROR', 'pooled', 'stem', 'the stem does not say to leave the variances unpooled.'))
+        if pooled and max(v['s1'], v['s2']) > 2 * min(v['s1'], v['s2']):
+            out.append(('ERROR', 'sd-ratio', 'stem', 'the larger sample SD is more than twice the smaller.'))
+        d = v['x1'] - v['x2']
+        R = _routes92(v, pooled)
+        for k, (kind, e) in R.items():
+            if kind == 'right' and not d - e > 0:
+                out.append(('ERROR', 'not-above-0', 'stem', 'the %s interval is not entirely above 0.' % k))
     if t == 'ch92_pool':
         v = _pool_facts(_s(q, row))
         if not v:
@@ -117,6 +201,46 @@ def check_choice(q, row, unit, spec, lab):
     ch = _choices(q, row, unit)
     s = _s(q, row)
     pt = _part_text(q, row, unit)
+    if t in ('ch92_chick', 'ch92_penguin'):
+        v = _two_rows(s)
+        if not v:
+            return [('ERROR', 'no-table', 'the calculator could not read the table.')]
+        pooled = t == 'ch92_chick'
+        d = v['x1'] - v['x2']
+        R = _routes92(v, pooled)
+        right = {(r(d - e, 2), r(d + e, 2)) for k, e in R.values() if k == 'right'}
+        if 'Which interval' in pt:
+            def truth(text):
+                iv = _iv(text)
+                return None if iv is None else iv in right
+            return _judge(ch, truth, 'interval %s' % sorted(right))
+        if 'requirements' in pt:
+            big = v['n1'] >= 30 and v['n2'] >= 30
+            rules = [(r'^Yes\. The samples are independent random samples, and each sample has at least 30', big),
+                     (r'^No\. The population standard deviations are unknown', F),
+                     (r'^No\. The two samples are the same size, so each', F),
+                     (r'^No\. Penguin measurements are not known to be normally distributed', not big)]
+            return _judge(ch, _rules(rules), 'n %s, %s' % (v['n1'], v['n2']))
+        above = all(lo > 0 for lo, _ in right)
+        if pooled:
+            if len(right) != 1:
+                return [('ERROR', 'routes-differ', 'the table and technology routes give different intervals.', str(right))]
+            lo, hi = next(iter(right))
+            pct = int(v['cl'] * 100)
+            f1, f2 = v['g1'].lower(), v['g2'].lower()
+
+            def key(m):
+                return (int(m.group(1)) == pct and m.group(2) == f1 and _eq(_num(m.group(3)), lo)
+                        and _eq(_num(m.group(4)), hi) and m.group(5) == f2 and lo > 0)
+            rules = [(r'^\S+(?: \S+)? can be (\d+) %% confident that the population mean six-week weight with the (.+?) supplement is between (%s) and (%s) grams greater than with the (.+?) supplement, which is evidence' % (NUM, NUM), key),
+                     (r'^There is a \d+ % probability', F), (r'so every chick', F),
+                     (r'^The samples are too small', F)]
+            return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
+        rules = [(r'^Every value in the interval is positive, so the data give evidence that the population mean', above),
+                 (r'^Every value in the interval is positive, so every male', F),
+                 (r'^The interval contains 0', not above and any(lo < 0 < hi for lo, hi in right)),
+                 (r'^There is a \d+ % probability', F)]
+        return _judge(ch, _rules(rules), 'intervals %s' % sorted(right))
     if t == 'ch92_width':
         m = re.search(r'sizes n 1 = (\d+) and n 2 = (\d+)', s)
         pool = 'are pooled' in s
