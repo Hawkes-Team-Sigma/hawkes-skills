@@ -48,6 +48,11 @@ Skills: hawkes-beg-authoring-rules, hawkes-qb-tech-answers, hawkes-qb-method-blo
 Memories: hint-level-rule, solution-writing-rules, gee-one-structure, feedback-what-went-wrong-and-fix,
 table-stem-shows-table-value, bulk-upload-required-settings, years-plain-text, z99-accept-all-routes,
 braced-comma-mtext, data-table-one-expression-per-cell.
+Technology block: every part where the student computes a value with technology carries the nine-tool block
+(hawkes-qb-tech-answers, hawkes-qb-method-blocks; all nine tools or none). TEAM_CONTENT_RULES B9 ("No technology
+instructions are needed; the only technology content is this note") is for Elite's builds only, never for ours: a
+missing block on our question is a finding, not a rule conflict (Hala 2026-12-04, BEG4 9.2 RD1/RD2: "add tech block
+when the student need to use it of course").
 
 ## platform
 How it displays and how a screen reader reads it: every number built through the Expression Builder, no math typed
