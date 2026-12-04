@@ -80,7 +80,8 @@ Every lane is an independent agent. Lanes never read each other's files.
    - the enhancements recommended
    - the decisions that are hers
 
-   Send `MERGED_FINDINGS.md`. It holds every widget fix, systemic fix, enhancement and decision, so she can approve the whole walk in one answer. Fix nothing until she approves (memory propose-before-design-changes).
+   Send `MERGED_FINDINGS.md`. It holds every widget fix, systemic fix, enhancement and decision, so she can approve the whole walk in one answer.
+   - **Her yes to the walk is the approval (BINDING; Hala 2026-12-04, lesson 2.3: "What i thought i approved 2.3 changes what is this?").** When Hala says yes to walking a lesson ("yes 2.3"), that yes covers fixing it: do not stop for a second approval. Go straight into step 9 with the merger's recommended option for every decision, and send `MERGED_FINDINGS.md` as the record with the report. Stop and ask first only for an item that reverses one of her own rulings or a recorded decision, or a problem outside every written rule. If she has not said yes to the lesson's walk itself (for example a walk started on someone else's request), report and wait as before (memory propose-before-design-changes).
 9. **After approval:** one batch of ALL approved items for this lesson: every widget fix, the approved enhancements and the tool checks.
    - **How (worked 2026-12-03, lesson 2.1):** one agent per widget file plus one agent for the tool files, all launched at once. Each edits only its own files, runs that file's gates and reports; none commits. The main session then runs the gates once over both widgets, commits by named files with a count check, pushes, and syncs.
    - **New tool checks are WARN** when they flag any widget outside this lesson, so CI's PASS/FAIL verdicts stay the same (run the harness over every widget before and after and compare). The widgets they flag are listed in `CODE_SWEEP_LIST.md` or `CARRY_FORWARD.md`, not fixed.
