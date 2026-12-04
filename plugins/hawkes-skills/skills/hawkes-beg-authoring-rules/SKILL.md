@@ -3904,8 +3904,15 @@ a validator check. One request was not adopted (the technology link, below).
   answer to two decimal places" means 10.00, 16.80 and 2.90 in the variable
   columns, distractors included, with or without "if necessary" (Elite,
   5.2.CQ6). A column used in a Solution follows (the endpoints 6.20 to 17.80);
-  quote the same digits in any answer-choice text that repeats them. NOTE
-  (`check_answer_decimals_stored`).
+  quote the same digits in any answer-choice text that repeats them. No
+  exception for a given the stem prints with fewer places (sigma = 0.4 used as
+  a distractor): the answer points to its own N-place copy column and the stem
+  keeps its column (7.1.CQ7 column Y; Elite flagged the 0.4 a second time,
+  2026-12-04). Literal answers and Step-By-Step answers too. Grading is not
+  affected (Learn matched 0.7 to a stored 0.70 and 2.50 to a stored 2.5,
+  2026-12-04); it is what Elite reads in the editor. ERROR since 2026-12-04
+  (`check_answer_decimals_stored`); scan a folder with
+  `QB-source/tools/scan_answer_decimals.py`.
 - **"1 - function(...)" is one expression.** See EXPRESSION_BUILDER_RULE.md
   "A technology formula is ONE expression" (Elite, 5.2.CQ7/CQ8). WARN
   (`check_one_minus_split`).

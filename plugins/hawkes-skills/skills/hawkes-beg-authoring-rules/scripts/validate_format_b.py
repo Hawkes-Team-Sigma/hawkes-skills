@@ -3385,38 +3385,63 @@ def check_gee_one_structure(q, warnings):
 _PLACES = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 
 
-def check_answer_decimals_stored(q, NOTES):
-    """'Round your answer to N decimal places' -> every answer and distractor in
-    a variable column is stored with N places (10.00, 2.50), 'if necessary'
-    included (Elite, 5.2.CQ6, 2026-11-06). ADVISORY: grading is unaffected."""
+def _col_index(col):
+    n = 0
+    for ch in col:
+        n = n * 26 + ord(ch) - 64
+    return n - 1
+
+
+def check_answer_decimals_stored(q, errors):
+    """'Round your answer to N decimal places' -> every answer and distractor is
+    stored with exactly N places (10.00, 2.50, 0.40), 'if necessary' included
+    (Elite, 5.2.CQ6, 2026-11-06). Covers variable columns in every version,
+    literal answers, and Step-By-Step sub-steps that carry their own rounding line.
+
+    ERROR since 2026-12-04 (Hala 'Yes, both'): as a NOTE it never blocked a
+    commit, and 7.1.CQ7 shipped a distractor 0.4 that Elite flagged a second time.
+    No exception for a given the stem prints with fewer places (sigma = 0.4): the
+    answer gets its own N-place column (CQ7 column Y), the stem keeps its column.
+    Grading is NOT affected (Learn matched 0.7 to a stored 0.70 and 2.50 to a stored
+    2.5, 2026-12-04); this is what Elite reads in the editor."""
     sets = {}
     for v in q.get("variables") or []:
         if isinstance(v, dict) and v.get("name"):
             sets[v["name"]] = v.get("set") or []
-    for si, st in enumerate(q.get("steps") or []):
-        if not isinstance(st, dict) or st.get("answerType") != "freeResponse":
+    num = re.compile(r"-?\d+(?:\.\d+)?")
+    for label, st in _iter_steps(q):
+        if st.get("answerType", "freeResponse") != "freeResponse":
             continue
         m = re.search(r"Round your answer to (\w+) decimal places?", st.get("questionStatement") or "")
         n = _PLACES.get(m.group(1).lower()) if m else None
         if not n:
             continue
-        short = set()
-        for a in st.get("answers") or []:
-            mm = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z])\]", (a.get("value") or "").strip()) \
-                if isinstance(a, dict) else None
-            if not mm or mm.group(1) not in sets:
+        for ai, a in enumerate(st.get("answers") or []):
+            if not isinstance(a, dict):
                 continue
-            ci = ord(mm.group(2)) - 65
-            for row in sets[mm.group(1)]:
-                cell = str(row[ci]).strip() if ci < len(row) else ""
-                if re.fullmatch(r"-?\d+(?:\.\d+)?", cell):
-                    if (len(cell.split(".")[1]) if "." in cell else 0) != n:
-                        short.add(mm.group(2))
-                        break
-        if short:
-            NOTES.append(f"steps[{si}]: answer column(s) {', '.join(sorted(short))} stored with fewer or more "
-                         f"places than the stem asks -- write {n} places, trailing zeros included "
-                         f"(advisory; Elite, 5.2.CQ6, 2026-11-06)")
+            val = (a.get("value") or "").strip()
+            mm = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z]+)\]", val)
+            bad = []
+            if mm and mm.group(1) in sets:
+                ci = _col_index(mm.group(2))
+                for vi, row in enumerate(sets[mm.group(1)]):
+                    cell = str(row[ci]).strip() if ci < len(row) else ""
+                    if num.fullmatch(cell) and (len(cell.split(".")[1]) if "." in cell else 0) != n:
+                        bad.append(f"v{vi + 1} {cell}")
+                where = f"column {mm.group(2)}"
+            elif num.fullmatch(val):
+                if (len(val.split(".")[1]) if "." in val else 0) != n:
+                    bad.append(val)
+                where = "literal"
+            else:
+                continue
+            if bad:
+                errors.append(
+                    f"{label}.answers[{ai}] ({where}): stored with other than the {n} decimal places "
+                    f"the stem asks, e.g. {', '.join(bad[:3])}{' ...' if len(bad) > 3 else ''} "
+                    f"({len(bad)} version(s)) -- write {n} places, trailing zeros included, distractors "
+                    f"too, 'if necessary' or not. If the column also feeds the stem or Solution, add "
+                    f"an N-place copy column for the answer (Elite, 5.2.CQ6; 7.1.CQ7 2026-12-04)")
 
 
 def check_ee_formula_inline(q, warnings):
@@ -8181,7 +8206,7 @@ def run_checks(data):
     check_one_minus_split(data, warnings)
     check_fr_closer_names_quantity(data, warnings)
     check_gee_one_structure(data, warnings)
-    check_answer_decimals_stored(data, NOTES)
+    check_answer_decimals_stored(data, errors)
 
     # --- BEG4 ch5-6 Elite notes and close review, 2026-11-18 ---
     check_mathml_cell_raw_lt(data, errors)
