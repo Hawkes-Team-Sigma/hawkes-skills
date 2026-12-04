@@ -44,7 +44,7 @@ Every lane is an independent agent. Lanes never read each other's files.
 **Two kinds of work, never mixed (BINDING; Hala 2026-12-03: "each agent must focus only in its lesson"; "same issue or same lesson?" -> by lesson for anything that needs judgment, by problem for pure code fixes).**
 - **Lesson walk** (this skill, steps 1-10): everything that needs judgment, meaning content, wording, distractors and misconceptions, the method against the book, display, accessibility and teaching. Every agent works on ONE lesson and its OWN check only: it never opens another lesson's widgets and never does another lane's check. The merger works on that lesson only. Lessons go one at a time.
 - **Code sweep** (section "Code sweeps" below): a pure code problem with the same fix in every widget, where nothing a student sees or hears changes and no content is judged (examples: the page shell, `meta.retries`, a helper function swapped for a correct one). One script finds every widget, applies the same fix and runs one check, as one item for Hala to approve. No agents.
-- When a lesson walk finds a problem that may also be in other lessons: if it is a pure code problem, it goes to the code sweep list; if it needs judgment, it goes to `CARRY_FORWARD.md` in the walks folder, and each later lesson's lanes check it in their own lesson. It is not chased into other lessons now.
+- When a lesson walk finds a problem that may also be in other lessons: if it is a pure code problem, it goes to the code sweep list (`CODE_SWEEP_LIST.md` in the same folder); if it needs judgment, it goes to `CARRY_FORWARD.md` in the walks folder `QB-source/Claude outputs/BEG4_widget_walks/`, and each later lesson's lanes check it in their own lesson. It is not chased into other lessons now.
 
 1. **Run folder.** One lesson per walk: every CYU and Explore of that lesson together (see the calling skill's Scope). Create `QB-source/Claude outputs/<BOOK>_<lesson>_widgets_walk_<YYYY-MM-DD>/`.
 2. **Check the skill copy.** Compare the repo's `plugin.json` version with the installed copy. If the installed copy is older, read the skills from the repo path (`C:\Users\hassaf\GitHub\hawkes-skills\plugins\hawkes-skills\skills\`).
@@ -60,6 +60,7 @@ Every lane is an independent agent. Lanes never read each other's files.
    - the book section text (`pdftotext -layout`)
    - the decision sources (git log of each widget, earlier walk folders, settled rules)
    - the consistency reference set from the calling skill
+   - every `CARRY_FORWARD.md` item (walks folder), as a list each lane checks in this lesson only; the merger marks the lesson in its "Checked in" column after the batch
 6. **Launch the lanes** with the Agent tool, in one message so they run in parallel, in two waves of about six to seven. Each prompt gives:
    - the common brief path
    - its lane's section of `LANES.md`
@@ -67,7 +68,7 @@ Every lane is an independent agent. Lanes never read each other's files.
    - the output format
 
    Lanes are read-only for the widget files.
-   - **Subagents can't write findings files** (the harness blocks it; TH10 and 7.1 pilots). Each lane returns its checklist and findings in its final message. The main session saves them as `checklist_<lane>.md` and `findings_<lane>.md`, word for word.
+   - **Subagents can't write findings files** (the harness blocks it; TH10 and 7.1 pilots). Each lane returns its checklist and findings in its final message. The main session saves them as `checklist_<lane>.md` and `findings_<lane>.md`, word for word, with `scripts/save_lane.py <run folder> <lane> <agent jsonl>`. The task `.output` file is empty; the report is in `C:\Users\hassaf\.claude\projects\<project>\<session id>\subagents\agent-<agent id>.jsonl`. The merger's list is saved the same way (`--merged`, `--draft` for the draft).
    - **The a11y lane needs Hala's screen for NVDA.** Before that run, tell Hala in plain words that the screen will be busy (memories gui-captures-need-the-screen, nvda-run-method). Without NVDA, the lane does the jsdom, browser and accessibility-tree checks and says NVDA was not run.
 7. **Launch the merger** once every `findings_<lane>.md` exists. It reads all of them and returns a draft `MERGED_FINDINGS.md`.
 7b. **Measure the reach inside the lesson (before anything goes to Hala).** For every item the draft says may reach more than one widget, the main session measures it across every widget OF THIS LESSON (harness, grep or script) and saves it in `reach/`. When the measurement needs a new audit check (memory hawkes-tool-is-ours), build it now and run it on this lesson's widgets; the tool change is part of this walk. Send the results back to the merger (SendMessage), which audits each finding against its rule, writes the exact fix per widget and returns the final `MERGED_FINDINGS.md`. No item may say "not measured" or "probably" about this lesson.
@@ -80,7 +81,10 @@ Every lane is an independent agent. Lanes never read each other's files.
    - the decisions that are hers
 
    Send `MERGED_FINDINGS.md`. It holds every widget fix, systemic fix, enhancement and decision, so she can approve the whole walk in one answer. Fix nothing until she approves (memory propose-before-design-changes).
-9. **After approval:** one batch of ALL approved items for this lesson: every widget fix, the approved enhancements and the tool checks. Items Hala declines are recorded as declined; they are not brought back as "next". Items that wait on an outside step (an NVDA ear test on Hala's screen, a GT capture) are named in the report with what they wait for. Then every gate, run once over every widget changed:
+9. **After approval:** one batch of ALL approved items for this lesson: every widget fix, the approved enhancements and the tool checks.
+   - **How (worked 2026-12-03, lesson 2.1):** one agent per widget file plus one agent for the tool files, all launched at once. Each edits only its own files, runs that file's gates and reports; none commits. The main session then runs the gates once over both widgets, commits by named files with a count check, pushes, and syncs.
+   - **New tool checks are WARN** when they flag any widget outside this lesson, so CI's PASS/FAIL verdicts stay the same (run the harness over every widget before and after and compare). The widgets they flag are listed in `CODE_SWEEP_LIST.md` or `CARRY_FORWARD.md`, not fixed.
+   - **NVDA ear tests** of the changed behaviours run after the push, on Hala's screen with her go-ahead. Runner to copy: `QB-source/Claude outputs/BEG4_2.1_widgets_walk_2026-12-03/nvda_2026-12-03/nv21.py` (memory nvda-run-method: `{SPACE}`, not " "; only focus visible buttons). Items Hala declines are recorded as declined; they are not brought back as "next". Items that wait on an outside step (an NVDA ear test on Hala's screen, a GT capture) are named in the report with what they wait for. Then every gate, run once over every widget changed:
    - `audit_a11y.py`
    - jsdom suites
    - `qa_browser_check.py`
@@ -88,7 +92,7 @@ Every lane is an independent agent. Lanes never read each other's files.
    - math harness
 
    Then one re-capture and a check of the fixed items only. One review per widget set, one batch of fixes, one check (memories review-rounds-cap, fix-all-findings-before-checks).
-10. **Close the walk.** Append "Applied" to `MERGED_FINDINGS.md`: what was fixed (commits), what Hala declined, what waits on an outside step. Then sync Content.Interactives once for every changed widget (memory content-interactives-sync).
+10. **Close the walk.** Append "Applied" to `MERGED_FINDINGS.md`: what was fixed (commits), what Hala declined, what waits on an outside step. Add the walk's Code sweep and Carry forward lines to the two files in the walks folder, and mark this lesson in the "Checked in" column of each carry-forward item its lanes checked. Then sync Content.Interactives once for every changed widget (memory content-interactives-sync).
 
 ## Code sweeps (pure code problems, all widgets, no agents)
 
