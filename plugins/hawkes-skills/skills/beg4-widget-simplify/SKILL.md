@@ -86,7 +86,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 - **Correct answer.** Show feedback for the correct answer only.
   - Don't list what each wrong option would have meant.
   - Start with `<b>Correct.</b>` and follow with a one- or two-sentence reason.
-- **Wrong answer.** Open with how close the student was: `<b>Almost there.</b>` (every step right, stopped short of the final answer), `<b>Close.</b>` (right method, one slip, such as reversing the subtraction in a z-score), or `<b>Not quite.</b>` (wrong approach, badly misapplied formula, or several errors). Naming the problem also works, for example "2 to 3 classes is too few." Full rule: **Question integrity**, rule 3, in hawkes-interactive-html.
+- **Wrong answer.** Open with how close the student was: `<b>Almost there.</b>` (every step right, stopped short of the final answer), `<b>Almost.</b>` (right method, one slip, such as reversing the subtraction in a z-score; never "Close."), or `<b>Not quite.</b>` (wrong approach, badly misapplied formula, or several errors). Naming the problem also works, for example "2 to 3 classes is too few." Full rule: **Question integrity**, rule 3, in hawkes-interactive-html.
   - Give the specific reason that choice fails.
   - Don't reveal the answer. Let students try again. This includes the correct value and the step that is the task (for example, the correct table row).
 - **Exception: Hala asks for "why the others are wrong."** For close-option items, the correct feedback may end with a short `Why not the others:` list, one line per option. The reference is 2.1 Step 3, number of classes.

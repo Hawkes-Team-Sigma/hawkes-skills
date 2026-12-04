@@ -132,8 +132,7 @@ Use `walk/<widget>/overflow.json` first, then confirm each item on the screensho
 **Load:**
 - memories:
   - book-voice-not-chat
-  - cite-rules-not-other-threads
-  - no-invented-hooks-in-threads
+  - thread-writing-rules (thread widgets only; it holds the old cite-rules-not-other-threads and no-invented-hooks-in-threads rules)
 - hawkes-interactive-html "Writing the choices"
 - the book section text, as the model
 
