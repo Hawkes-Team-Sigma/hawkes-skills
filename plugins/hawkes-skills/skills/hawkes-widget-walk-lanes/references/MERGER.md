@@ -23,7 +23,10 @@ It may re-run a check, but it does not walk the widget again from scratch.
    - then the consistency lane's majority pattern
 
    Write one combined fix. When no rule settles it, it goes to Hala.
-5. **Systemic items.** When the same problem appears in two or more widgets, or the consistency lane shows a pattern, propose one fix applied to every widget it reaches. List them by name, and say whether the audit tool should get a check for it (memory hawkes-tool-is-ours).
+5. **Systemic items.** When the same problem appears in two or more widgets, or the consistency lane shows a pattern, propose one fix applied to every widget it reaches. Say whether the audit tool needs a check for it (memory hawkes-tool-is-ours).
+   - In the draft, say exactly what must be measured to find every widget it reaches (the check, the script or the grep). The main session measures across every widget of the kind and sends the lists back (SKILL.md step 7b).
+   - In the final list, every systemic item names each widget it reaches, with that widget's evidence and its exact fix, audited against the rule like any lane finding. Never "not measured", "probably" or "other widgets may".
+   - These items are part of this walk's one batch, not follow-ups. When the reach is too large for one batch, propose the split as a decision for Hala; never split on your own.
 6. **Enhancements (Hala, 2026-12-03: "recommend ways to enhance and make it better if needed").** Fixes bring the widget up to the rules. This step asks a different question: what would make the widget teach better, read easier or work more smoothly, even where no rule is broken? Draw on:
    - every lane's JUDGMENT items, "Dropped (no rule)" items and cross-lane notes. A dropped item is not a fix, but it can be a good idea.
    - patterns the `consistency` lane found in better-built widgets of the same kind
@@ -42,7 +45,8 @@ It may re-run a check, but it does not walk the widget again from scratch.
    - Fill the "A11y check" column: the rule numbers it touches and **OK**, **Adds** (the fix needs an extra accessibility part, written into the fix, e.g. a new spoken twin), **Ear test** (the rule itself says it is unconfirmed, or the change alters what is spoken: hold until NVDA on Hala's screen) or **Conflict** (the fix breaks a rule).
    - A fix that conflicts is rewritten to fit the rule, or dropped with the rule quoted. It never goes to Hala as is. A change with no accessibility effect says "none (no markup, focus or speech change)".
    - The accessibility lane's own findings get the check too: a rule can conflict with another rule (e.g. rule 69's clear against "heard complete").
-8. **Fix order.** MUST first. Then group by widget and by file region, so one batch of edits does it all.
+8. **Fix order.** MUST first. Then group by widget and by file region, so one batch of edits does it all, the systemic fixes to other widgets included.
+9. **One answer from Hala.** The list must let her approve the whole walk at once: every widget fix, systemic fix, enhancement and decision, with a recommendation on each decision. Nothing is held back for a later round, and nothing in the report asks "what next".
 
 ## Output: `MERGED_FINDINGS.md`
 
@@ -59,6 +63,7 @@ Totals: <n> items: <m> MUST, <s> SHOULD, <t> NIT; <d> decisions for Hala; <x> dr
 | # | Lanes (IDs) | Widget | Step/Part | Build/Size | What the student sees | Rule | Fix (exact) | A11y check | Severity |
 
 ## Systemic fixes (apply to every widget named; each with its a11y check)
+| # | Problem | Measured by | Widgets reached (each with evidence) | Fix per widget (exact) | Tool check added | A11y check | Severity |
 ## Enhancements recommended (need Hala's yes)
 | # | Widget(s) | Change | Why it helps students | Lanes | Size | A11y check | Recommended / Optional |
 ## Accessibility check summary

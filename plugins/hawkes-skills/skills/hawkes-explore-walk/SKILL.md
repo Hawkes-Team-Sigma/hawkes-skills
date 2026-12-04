@@ -123,4 +123,4 @@ Run folder: `QB-source/Claude outputs/<BOOK>_Explore_<ids>_walk_<date>/`. It hol
 - the 13 `checklist_<lane>.md` files
 - `MERGED_FINDINGS.md`
 
-Report to Hala as `hawkes-widget-walk-lanes` step 8 describes. Fix nothing before her yes.
+Measure the reach of every systemic item across all widgets of the kind before the report (`hawkes-widget-walk-lanes` step 7b). Report to Hala once, as step 8 describes, with one list she can approve in one answer. Fix nothing before her yes; then fix every approved item in one batch, other widgets included (step 9).
