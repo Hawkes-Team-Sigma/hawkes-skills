@@ -92,6 +92,7 @@ Every lane is an independent agent. Lanes never read each other's files.
    - math harness
 
    Then one re-capture and a check of the fixed items only. One review per widget set, one batch of fixes, one check (memories review-rounds-cap, fix-all-findings-before-checks).
+   - **Hala's one answer covers the whole fix (BINDING; Hala 2026-12-04: "One decision on fix unless new issues come up").** When the check finds an approved item only partly met, or a measured gap left behind (a pie at 100.1%, a loose phrase, 12 px text, a guessing rate still high), fix it at once in the same batch and re-check. Never report it back to Hala as an "open point", "still open" or "known". Ask her only about a NEW issue: a regression the fixes caused or a problem no lane raised, and then send its fix in one question. What waits only on an outside step (NVDA on her screen, the VPN, a GT capture) is named as waiting, not as open. (Lesson 2.2, 2026-12-04: five measured leftovers were listed as open after "Yes all".)
 10. **Close the walk.** Append "Applied" to `MERGED_FINDINGS.md`: what was fixed (commits), what Hala declined, what waits on an outside step. Add the walk's Code sweep and Carry forward lines to the two files in the walks folder, and mark this lesson in the "Checked in" column of each carry-forward item its lanes checked. Then sync Content.Interactives once for every changed widget (memory content-interactives-sync).
 
 ## Code sweeps (pure code problems, all widgets, no agents)
