@@ -1498,6 +1498,13 @@ shot shows and the value the tool displays: `alt="Excel worksheet showing
 =AVERAGE(A1:A4) in cell B1 with the result 71.5."` The Desmos MP4 needs the same
 treatment (a text description adjacent to the video, since `alt` does not apply).
 
+**Alt text says "negative" (BINDING, Hala 2026-12-03, OT walk 11.1 D3; 11.2.2 round 2
+decision #2).** A negative number in an `alt` or a picture/video `aria-label` is written
+"negative 1.65074", never "-1.65074" or "&minus;1.65074": screen readers read a hyphen as
+"dash" or drop it. Ranges ("1-2") and names ("mu1 - mu2") keep their hyphen. Sweep script:
+QB-source `Claude outputs/OT_walk_11.1_2026-12-03/fixes/p17_alt_negative.py`;
+`check_ot_drift.py` flags any that come back.
+
 **Generator note — PATCHED 2026-08-20. The generator is now compliant.**
 `scripts/other_technologies_widget_generator.py` labels its own output:
 

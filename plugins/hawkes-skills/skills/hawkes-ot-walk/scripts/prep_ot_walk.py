@@ -77,7 +77,8 @@ def sources_for(doc, name):
     out = []
     for li in doc.xpath('//details[%s]//li' % has_class("qsrc")):
         b = li.xpath('./b')
-        if b and (b[0].text_content() or "").strip().startswith(name):
+        # the whole name, not a prefix: "R" must not pick up the Rguroo line (OT walk 11.1 T3)
+        if b and (b[0].text_content() or "").strip() == name:
             links = [a.get("href") for a in li.xpath('.//a') if a.get("href")]
             out.append(text_of(li) + ("  \n   links: " + ", ".join(links) if links else ""))
     return out
