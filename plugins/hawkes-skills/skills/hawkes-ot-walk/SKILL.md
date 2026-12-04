@@ -52,7 +52,8 @@ Added (approved 2026-12-03):
 
 ## Run it (main session)
 
-1. **Run folder.** `QB-source/Claude outputs/OT_walk_<examples or chapter>_<YYYY-MM-DD>/`.
+0. **One lesson per walk** (Hala 2026-12-03: "run the widgets of one lesson at a time since they are basically using the same functions and methods"). A walk covers every OT example of one lesson together (e.g. 11.2: 11.2.1 and 11.2.2), never one example alone. Each tool reviewer walks its tool across all of that lesson's examples. The same route, note or picture problem is found once and fixed in every example of the lesson in one batch, with no carry-over from one example's walk to the next (pattern P6, OT walk 11.2.2). One merger and one fix list per lesson.
+1. **Run folder.** `QB-source/Claude outputs/OT_walk_<lesson>_<YYYY-MM-DD>/` (e.g. `OT_walk_11.2_2026-12-04`).
 2. **Skill copy.** Compare the repo `plugin.json` version with the installed copy; read the skills from `C:\Users\hassaf\GitHub\hawkes-skills\plugins\hawkes-skills\skills\` if the cache is older.
 3. **Tool watch first** (`references/TOOL_WATCH.md`):
    ```powershell
@@ -64,7 +65,7 @@ Added (approved 2026-12-03):
    ```powershell
    python "<skill>\scripts\prep_ot_walk.py" <run folder> 11.2.1 11.2.2
    ```
-   (or a chapter: `ch11`). This writes `walk/<ex>/<tool>/panel.md` (steps, Result, data block, pictures with alt text, spoken text), the pictures and video, `versions.md`, and `widgets/SHA256.txt`.
+   (every example of the lesson; a chapter, `ch11`, only when Hala asks for one). This writes `walk/<ex>/<tool>/panel.md` (steps, Result, data block, pictures with alt text, spoken text), the pictures and video, `versions.md`, and `widgets/SHA256.txt`.
    `panel.md` also lists the tool's Sources lines; `versions.md` falls back to the newest `_build` capture log when the manifest has no version.
 5. **Display check** (main session, headless Edge, no screen needed):
    ```powershell
