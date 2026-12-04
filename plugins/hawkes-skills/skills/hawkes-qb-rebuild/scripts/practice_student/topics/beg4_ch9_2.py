@@ -89,7 +89,7 @@ def _pool_facts(s):
     n1, n2 = int(m.group(1)), int(m.group(2))
     s1, s2 = Decimal(sd.group(1)), Decimal(sd.group(2))
     # random assignment under the same conditions is what makes the only difference the factor compared
-    pool = bool(re.search(r'randomly assigns|randomly chooses some plants|fills bottles .* on the same filling line', s))
+    pool = bool(re.search(r'randomly assigns|randomly chooses some plants', s))
     return dict(n1=n1, n2=n2, s1=s1, s2=s2, pool=pool, df=(n1 + n2 - 2) if pool else min(n1, n2) - 1,
                 ratio=max(s1, s2) / min(s1, s2))
 
@@ -105,10 +105,8 @@ def check_version(q, row, spec):
         v = _pool_facts(_s(q, row))
         if not v:
             out.append(('ERROR', 'no-data', 'stem', 'the calculator could not read the sample sizes and standard deviations.'))
-        elif v['pool'] and not v['ratio'] >= Decimal('1.3'):
-            out.append(('WARN', 'no-trap', 'stem', 'a pooled version whose sample SDs are close: the SD misconception is not tested.', str(v['ratio'])))
-        elif not v['pool'] and not v['ratio'] <= Decimal('1.15'):
-            out.append(('WARN', 'no-trap', 'stem', 'an unpooled version whose sample SDs are far apart: the SD misconception is not tested.', str(v['ratio'])))
+        # The sample SDs point away from the key in 8 versions and agree with it in 4, so a student cannot
+        # learn to pick the opposite of what the SDs suggest (fresh review, Hala 2026-12-04). No per-version check.
     return out
 
 
@@ -165,7 +163,7 @@ def check_choice(q, row, unit, spec, lab):
         iv = _interval(s)
         if not iv:
             return [('ERROR', 'no-interval', 'the calculator could not read the interval.')]
-        if 'Another reader claims that the two population means are equal' in pt:
+        if 'claims that the two population means are equal' in pt:
             v = Decimal(0)
         else:
             m = re.search(r'claims that (.*?)\. Which statement', pt)
@@ -233,7 +231,7 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^The groups were randomly assigned and differ only in', v['pool']),
                  (r'^The groups were not randomly assigned and may differ in more than', not v['pool']),
                  (r'^The sample standard deviations are', F),
-                 (r'^The samples are independent, so', F),
-                 (r'^The population standard deviations are unknown, so', F)]
+                 (r'^The samples of .* (are independent|have different sizes), so', F),
+                 (r'^The population standard deviations for .* are unknown, so', F)]
         return _judge(ch, _rules(rules), 'pool %s' % v['pool'])
     return None
