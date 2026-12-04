@@ -22,7 +22,7 @@ Where a skill line and a newer memory disagree, the memory wins: for example, cy
 - use Reset or New values once
 
 **Load:**
-- hawkes-interactive-html "The student walk-through after every build" (items 1 to 19) and "Question integrity in generated CYUs"
+- hawkes-interactive-html "The student walk-through after every build" (items 1 to 19) and "Question integrity in generated CYUs" (which also covers Explore choice steps with generated values)
 - beg4-widget-simplify SKILL.md
 - the book section text
 - memories:

@@ -51,7 +51,7 @@ Give the `consistency` lane:
 
 **display:**
 - The card has no height floor and no blank space below the feedback (memory cyu-card-height-460).
-- Datum and the caption sit beside the tabs at 740 px and drop cleanly at about 380 px, with every tab showing its check.
+- Datum and the caption sit beside the tabs on wide screens (the widgets break at about 560 px) and drop cleanly at about 380 px, with every tab showing its check.
 - Choice blocks use the house CSS word for word.
 - The lock icon and the checks are legible.
 

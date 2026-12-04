@@ -107,6 +107,7 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
 - **Close options.** Keep options close enough that students must think.
   - Where the answer is a judgment rather than one exact number, use ranges, for example `2 to 3`, `5 to 7`, `10 to 12`, `20 to 25` classes, in ascending order.
   - Then tell students the exact value to carry forward.
+  - When the step has one answer the student carries forward, use exact numbers instead (Explore 2.1's number of classes since 3c031f243).
 - **Students do the work.** Never hand them a value they are meant to compute.
   - For example, class width is its own step, and the range sentence is filled in: Lowest value [ ], highest value [ ], range [ ] - [ ] = [ ], [ ] values in all.
 - **Distractor length.** Keep distractors about the same length as the correct answer. In an earlier version of 1.4 the correct answer was always the longest one.
@@ -201,7 +202,7 @@ sel.addEventListener('change', function(){ go(parseInt(sel.value, 10)); });
 |---|---|
 | Definitions box, question first | CYU 1.1a, 1.2a |
 | Correct-only feedback | CYU 1.3a |
-| Next part + Start over (its data set menu was requested for that widget; do not copy the menu to other CYUs) | CYU 2.1a |
+| Next part + Start over (its data set menu was removed in 4965b8f51; the data set sits on top) | CYU 2.1a |
 | Graph shown only with feedback | CYU 2.2a |
 | "Works too, faster way" (not wrong) | CYU 2.2b |
 | Multi-step, locked until correct, stats language | CYU 2.3a, 2.3b |
