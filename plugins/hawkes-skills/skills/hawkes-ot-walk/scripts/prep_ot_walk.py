@@ -136,7 +136,7 @@ def steps_md(ol, depth=0):
         li2 = lxml.html.fromstring(lxml.html.tostring(li, encoding="unicode", with_tail=False))
         for x in li2.xpath('./ol'):
             x.drop_tree()
-        mark = ("%d." % i) if depth == 0 else ("%s." % "abcdefghijklmnop"[i - 1])
+        mark = ("%d." % i) if depth == 0 else ("%s." % (chr(96 + i) if i <= 26 else "z%d" % (i - 26)))   # 11.4 panels have more than 16 sub-steps
         out.append("%s%s %s" % ("    " * depth, mark, text_of(li2)))
         for s in sub:
             out += steps_md(s, depth + 1)

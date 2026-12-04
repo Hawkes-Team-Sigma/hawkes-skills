@@ -50,7 +50,7 @@ Give the `consistency` lane:
 - The question and scenario come in the order the question needs (beg4-widget-simplify A-CYU 3).
 
 **display:**
-- The card has no height floor and no blank space below the feedback (memory cyu-card-height-460).
+- No `min-height` floor; the card fits each page, with no blank space below the feedback (memory cyu-card-height-460; the 460 px in its name is retired).
 - Datum and the caption sit beside the tabs on wide screens (the widgets break at about 560 px) and drop cleanly at about 380 px, with every tab showing its check.
 - Choice blocks use the house CSS word for word.
 - The lock icon and the checks are legible.
@@ -83,7 +83,7 @@ Give the `consistency` lane:
 **a11y:**
 - Focus lands on the feedback after a pick.
 - The feedback ends with "All N parts answered." only once.
-- Unlock messages: "Part c is now unlocked. 3 to go."
+- Unlock messages: "Part c is now unlocked. 3 parts remain."
 - Reset focuses Part a without a double read.
 - Locked tabs are announced.
 - New values is announced.

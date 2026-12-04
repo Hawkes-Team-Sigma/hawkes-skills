@@ -32,7 +32,7 @@ Where a skill line and a newer memory disagree, the memory wins: for example, cy
   - book-voice-not-chat
   - cyu-match-method-not-words
   - discover-builds-the-why
-  - verify-before-claiming
+  - evidence-rules and findings-need-rule-check
 
 **Check:**
 - Every sentence has one reading: units, which tail, which group, the rounding asked, what "this" refers to.
@@ -333,7 +333,7 @@ Report counts: "2,000 builds, 0 failures" or the failing seed.
   - no-made-up-labels
   - only-rd-needs-sourced-data
   - gss-main-sample-only
-  - verify-before-claiming
+  - evidence-rules and findings-need-rule-check
   - years-plain-text
 - hawkes-interactive-html walk-through items 12 and 13
 

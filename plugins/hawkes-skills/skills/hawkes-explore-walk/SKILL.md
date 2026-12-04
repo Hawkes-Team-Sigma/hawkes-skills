@@ -101,6 +101,7 @@ The distribution calculators (normal area, inverse normal, t) share one layout. 
 - Switch scenarios in the middle of a step.
 - Answer a step before running the action it asks about.
 - In Play, score points without understanding (guessing patterns, a repeated round).
+- Retake a part with one fixed setting and a fixed answer: it must take its setting from a small pool (hawkes-interactive-html, Question integrity 8, third bullet).
 
 **design:**
 - The type fits the goal (skill "The five types").
@@ -108,6 +109,7 @@ The distribution calculators (normal area, inverse normal, t) share one layout. 
 - Every step builds the idea from the example's method. No rule is offered as a choice. No look-up question whose answer sits in a readout (memory discover-builds-the-why).
 - Nothing answers a question before it is asked, including the figure (item 17).
 - An added step is named in the goal (skill "An added step changes the goal too").
+- A part with one fixed setting and a fixed answer (no Try another) takes its setting from a small pool in a fixed order that alternates the answers (hawkes-interactive-html, Question integrity 8, third bullet).
 
 **data:**
 - Scenario menus list real situations named by the situation, not the result.

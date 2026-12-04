@@ -416,7 +416,7 @@ Every CYU with three or more tabs, drill style or linked, has Datum, the puppet 
   - End: "Datum has the pretzel." (or "Datum is out in the park.", "Datum is free.") with **"Great job!" always on its own line underneath**. Build the end caption as two block-level spans rather than one string, so "Great job!" never wraps onto the line above it. The end caption is bold, `#15622f`. The status message says the same words once.
   - The number word comes from the part count, never typed in (6.2b shipped "All four parts" on a five-part CYU).
   - If the 14px caption runs taller than the picture beside the tabs, widen the caption box; never shrink the text. Check at 740px and about 380px.
-- **Screen readers:** the picture is `aria-hidden`: the tabs already say which parts are answered and the caption says how many are left, so a description would repeat them and interrupt feedback each time it changed. The caption changing is not announced on its own. The count is spoken once per part, inside the unlock message ("Part c is now unlocked. 3 to go.", accessibility rule 33), and finishing is announced once, with the completion note.
+- **Screen readers:** the picture is `aria-hidden`: the tabs already say which parts are answered and the caption says how many are left, so a description would repeat them and interrupt feedback each time it changed. The caption changing is not announced on its own. The count is spoken once per part, inside the unlock message ("Part c is now unlocked. 3 parts remain.", accessibility rule 33), and finishing is announced once, with the completion note.
 
 ## Widget types and figures (BINDING, Oct 2026)
 
