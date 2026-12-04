@@ -14,7 +14,7 @@ This skill adds what is specific to CYUs. Pass each lane's add-on below in that 
 
 ## Scope and kinds
 
-**The unit is one lesson (Hala 2026-12-03: "run the widgets of one lesson at a time since they are basically using the same functions and methods").** A walk takes every CYU and every Explore of one lesson (section) together, run as ONE walk with one merger and one fix list: load both hawkes-cyu-walk and hawkes-explore-walk and give each lane both add-ons, the CYU add-on for the CYUs and the Explore add-on for the Explores. Lessons go one at a time, in the order Hala picks. Fixes that reach other lessons are still measured and fixed in the same batch (hawkes-widget-walk-lanes step 7b).
+**The unit is one lesson (Hala 2026-12-03: "run the widgets of one lesson at a time since they are basically using the same functions and methods").** A walk takes every CYU and every Explore of one lesson (section) together, run as ONE walk with one merger and one fix list: load both hawkes-cyu-walk and hawkes-explore-walk and give each lane both add-ons, the CYU add-on for the CYUs and the Explore add-on for the Explores. Lessons go one at a time, in the order Hala picks. Each agent does its own check on that lesson only (Hala 2026-12-03: "each agent must focus only in its lesson"). A problem that may be in other lessons goes to the code sweep list or `CARRY_FORWARD.md` (hawkes-widget-walk-lanes, "Two kinds of work").
 
 Run the kind helper and record each CYU's kind in the brief:
 ```powershell
@@ -125,4 +125,4 @@ Run folder: `QB-source/Claude outputs/<BOOK>_CYU_<ids>_walk_<date>/`. It holds:
 - the 13 `checklist_<lane>.md` files
 - `MERGED_FINDINGS.md`
 
-Measure the reach of every systemic item across all widgets of the kind before the report (`hawkes-widget-walk-lanes` step 7b). Report to Hala once, as step 8 describes, with one list she can approve in one answer. Fix nothing before her yes; then fix every approved item in one batch, other widgets included (step 9).
+Measure the reach of every lesson-wide item across the lesson's widgets before the report (`hawkes-widget-walk-lanes` step 7b). Report to Hala once, as step 8 describes, with one list she can approve in one answer. Fix nothing before her yes; then fix every approved item of the lesson in one batch (step 9).
