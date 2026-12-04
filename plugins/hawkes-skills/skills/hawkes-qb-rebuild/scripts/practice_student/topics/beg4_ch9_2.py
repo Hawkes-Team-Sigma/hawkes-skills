@@ -25,8 +25,11 @@ Topics
                          (SE and df both change, so t moves the same way as SE)
   ch92_chick       RD1   pooled: margin of error (free response; t from the book table to 3 places or from
                          technology), interval, decision (interval entirely above 0)
-  ch92_penguin     RD2   not pooled: requirements, margin of error (free response; conservative df, the
-                         smaller n - 1, and Welch's df kept or truncated are all right), decision
+  ch92_penguin     RD2   not pooled, Chinstrap against Adelie or Gentoo penguins of one sex (independent
+                         samples; the male/female Chinstrap design was dropped, 2026-12-04, because those
+                         birds are breeding pairs): requirements, margin of error (free response; Welch's df
+                         kept, truncated or rounded, and the conservative df, the smaller n - 1, are all
+                         right), decision (interval entirely above 0, worded as plausible)
 """
 import re
 from decimal import Decimal
@@ -80,6 +83,9 @@ def _routes92(v, pooled):
     one = Decimal(repr(float(tdist.ppf(float(cl), dfc))))
     return {'cons_table': ('right', _t_tab(cl, dfc) * se), 'cons_tech': ('right', _t(cl, dfc) * se),
             'welch': ('right', _t(cl, dfw) * se), 'welch_trunc': ('right', _t(cl, int(dfw)) * se),
+            'welch_round': ('right', _t(cl, r(dfw, 0)) * se),
+            'pooled': ('wrong', _t(cl, n1 + n2 - 2) * sqrt(((n1 - 1) * s1 ** 2 + (n2 - 1) * s2 ** 2) / (n1 + n2 - 2))
+                       * sqrt(Decimal(1) / n1 + Decimal(1) / n2)),
             'se': ('wrong', se), 'nosquare': ('wrong', _t_tab(cl, dfc) * sqrt(s1 / n1 + s2 / n2)),
             'onetail': ('wrong', one * se)}
 
@@ -89,6 +95,7 @@ LABEL92 = {'table': 't from the table, df n1 + n2 - 2', 'tech': 't from technolo
            'unweighted': 'variances averaged without weighting by df',
            'cons_table': 't from the table, df the smaller n - 1', 'cons_tech': 't from technology, df the smaller n - 1',
            'welch': "t with Welch's df", 'welch_trunc': "t with Welch's df truncated (Excel)",
+           'welch_round': "t with Welch's df rounded", 'pooled': 'variances pooled although not assumed equal',
            'nosquare': 'standard deviations not squared', 'onetail': 'one-tailed critical value'}
 
 TOPIC_NAMES = ('ch92_pool', 'ch92_interpret', 'ch92_claim', 'ch92_width', 'ch92_chick', 'ch92_penguin')
@@ -178,6 +185,12 @@ def check_version(q, row, spec):
             out.append(('ERROR', 'not-pooled', 'stem', 'the stem does not state that the variances are equal.'))
         if not pooled and not re.search(r'do not assume that the population variances are equal', _s(q, row)):
             out.append(('ERROR', 'pooled', 'stem', 'the stem does not say to leave the variances unpooled.'))
+        if not pooled and (v['g1'] == v['g2'] or v['g1'] not in ('Adelie', 'Chinstrap', 'Gentoo')
+                           or v['g2'] not in ('Adelie', 'Chinstrap', 'Gentoo')):
+            out.append(('ERROR', 'not-independent', 'stem', 'the two rows are not two different penguin species '
+                        '(males and females of one species are breeding pairs, not independent samples).'))
+        if not pooled and v['x1'] <= v['x2']:
+            out.append(('ERROR', 'order', 'stem', 'population 1 is not the species with the larger sample mean.'))
         if pooled and max(v['s1'], v['s2']) > 2 * min(v['s1'], v['s2']):
             out.append(('ERROR', 'sd-ratio', 'stem', 'the larger sample SD is more than twice the smaller.'))
         d = v['x1'] - v['x2']
@@ -218,7 +231,6 @@ def check_choice(q, row, unit, spec, lab):
             big = v['n1'] >= 30 and v['n2'] >= 30
             rules = [(r'^Yes\. The samples are independent random samples, and each sample has at least 30', big),
                      (r'^No\. The population standard deviations are unknown', F),
-                     (r'^No\. The two samples are the same size, so each', F),
                      (r'^No\. Penguin measurements are not known to be normally distributed', not big)]
             return _judge(ch, _rules(rules), 'n %s, %s' % (v['n1'], v['n2']))
         above = all(lo > 0 for lo, _ in right)
@@ -236,8 +248,8 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^There is a \d+ % probability', F), (r'so every chick', F),
                      (r'^The samples are too small', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
-        rules = [(r'^Every value in the interval is positive, so the data give evidence that the population mean', above),
-                 (r'^Every value in the interval is positive, so every male', F),
+        rules = [(r'^Every value in the interval is positive, so it is plausible that the population mean', above),
+                 (r'^Every value in the interval is positive, so every \S+ \S+ penguin has a greater', F),
                  (r'^The interval contains 0', not above and any(lo < 0 < hi for lo, hi in right)),
                  (r'^There is a \d+ % probability', F)]
         return _judge(ch, _rules(rules), 'intervals %s' % sorted(right))
