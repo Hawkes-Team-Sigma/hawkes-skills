@@ -66,7 +66,8 @@ The goal is to make each widget simpler, so take things away. Hala stopped the c
    - Choosing it fills the boxes with the correct values, shows the worked solution under `<b>Answer.</b>`, locks the part, and reveals Next.
    - Never reveal the worked values automatically, for example on a second wrong try. The reference is CYU 5.1a, 5.2b and 5.4b.
    - Multiple-choice parts don't need the button, since students keep selecting until they find the answer.
-8. **Fixed-order pools.** Yes/No and which-distribution pools use a fixed order that mixes the answers. `Try another` steps through that order, and `Start over` appears at the end. The label is `Try another`, never `Next scenario`: some pools change only the numbers, with no new scenario (decided 2026-10-07). `Try another` stays hidden until the correct answer is chosen, as in CYU 6.1a, so a student can't skip a question. When it is used, keyboard focus moves to the first choice of the new question (decided 2026-10-09).
+8. **Fixed-order pools.** Yes/No and which-distribution pools use a fixed order that mixes the answers. `Try another` steps through that order, and `Start over` appears at the end, or the order wraps with `Try another` to a new random start (2.2a, 2.2c; lesson 2.2 walk H1, Hala 2026-12-04). The label is `Try another`, never `Next scenario`: some pools change only the numbers, with no new scenario (decided 2026-10-07). `Try another` stays hidden until the correct answer is chosen, as in CYU 6.1a, so a student can't skip a question. When it is used, keyboard focus moves to the first choice of the new question (decided 2026-10-09).
+9. **Feedback placement.** Feedback goes directly under the choices, as in Interactives (A.6). When figures appear with the feedback (CYU 2.2a's side-by-side graphs), the feedback comes first and the figures after it (lesson 2.2 walk, Hala 2026-12-04).
 
 ### B. Remove clutter
 

@@ -109,11 +109,12 @@ For a problem that is pure code and has the same fix in every widget (see "Two k
 - `walk/<widget>/a11y_tree.txt`: the accessibility tree at 780 px
 - `walk/<widget>/console.txt`: console errors and warnings, and failed requests
 - `walk/<widget>/overflow.json`: elements whose content is wider or taller than their box, and text under 14 px
+- `walk/<widget>/svg_text.json`: graph (SVG) text in rendered px at each width, at load, after each `<select>` option and after each choice is answered (three loads); `under_12` lists the states under 12 px (lesson 2.2 walk L2)
 - `walk/<widget>/builds.json`: 30 builds from the test hook (`__hwTest` or `__cyuTest`) when the widget has one
 
-The script captures the loaded state only. Lanes that need to walk steps (`student`, `load`, `display`, `a11y`, `adversary`, `design`) drive the widget themselves with Playwright from the frozen copy. They screenshot every step at 780 and 375 px, into `walk/<widget>/<lane>/`.
+Screenshots and text are of the loaded state only. Lanes that need to walk steps (`student`, `load`, `display`, `a11y`, `adversary`, `design`) drive the widget themselves with Playwright from the frozen copy. They screenshot every step at 780 and 375 px, into `walk/<widget>/<lane>/`.
 
-Math harness: `C:\Users\hassaf\GitHub\beg-evaluation\tools\math-audit\harness.mjs` against `CONTRACT.md` checks S1 to S12 and P1 to P6 (S12, added 2026-12-03: the answer's rank when the numeric choices are sorted by value). Save its output in `walk/math_harness.txt`.
+Math harness: `C:\Users\hassaf\GitHub\beg-evaluation\tools\math-audit\harness.mjs` against `CONTRACT.md` checks S1 to S15 and P1 to P7 (S12, added 2026-12-03: the answer's rank when the numeric choices are sorted by value, per question kind since 2026-12-04; S15 Yes/No verdict streaks and P7 axis top against the tallest bar, WARN, 2026-12-04). Save its output in `walk/math_harness.txt`.
 
 ## Binding rules for every lane (copied from the pilots)
 

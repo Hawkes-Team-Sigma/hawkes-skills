@@ -16,7 +16,7 @@ Run folder: `<path>`
 
 ## The walk material (same for every lane)
 - `walk\<widget>\<width>_load.png` and `.txt` (780, 620, 375, 320, and 200% zoom at 780)
-- `walk\<widget>\a11y_tree.txt`, `console.txt`, `overflow.json`, `builds.json`
+- `walk\<widget>\a11y_tree.txt`, `console.txt`, `overflow.json`, `svg_text.json`, `builds.json`
 - `walk\math_harness.txt`
 - the book section text: `book\<section>.txt` (pdftotext -layout), plus BEG4 edition-map notes
 

@@ -68,6 +68,7 @@ The distribution calculators (normal area, inverse normal, t) share one layout. 
 **voice:**
 - Book conclusion wording (item 10).
 - No idioms ("sit on", "drives", "a little").
+- Verdict words: "Correct." for a right answer, "Not quite." for a wrong one, as in the CYUs; never "Not a match." (lesson 2.2 walk H9, Hala 2026-12-04).
 
 **consistency:**
 - The same goal box heading for the type.

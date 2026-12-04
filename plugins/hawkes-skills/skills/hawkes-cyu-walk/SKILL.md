@@ -57,7 +57,7 @@ Give the `consistency` lane:
 
 **load:**
 - Each part shows only its question, its answer control and its feedback. Nothing from a later part shows early.
-- The completion note appears once, below the last feedback.
+- The completion note appears once, inside the last feedback box (accessibility rule 64; beg-evaluation 04386f7cf), not below it.
 
 **sme:**
 - Use `walk/<cyu>/builds.json` and the math harness. Every version's key is right.

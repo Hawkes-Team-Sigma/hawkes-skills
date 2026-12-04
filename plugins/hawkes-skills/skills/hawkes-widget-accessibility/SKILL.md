@@ -326,7 +326,8 @@ Round 2 (2026-10-06) settled the remaining cases:
 - **A part's summary** is read once, from focus. The status message says only
   "Part a complete." (the last part: "Part d complete. Great job!").
 - **The unlock message also says how many parts are left**, the count the
-  caption beside Datum shows: "Part c is now unlocked. 3 to go."
+  caption beside Datum shows: "Part c is now unlocked. 3 parts remain." ("1 part
+  remains." for one; corpus since beg-evaluation 66866c58f)
 - *(Replaced by rule 31, round 3: the group is named by its question, and nothing is announced on a tab switch.)*
 - **In a CYU the answer group is named "Answer choices"**
   (`aria-label="Answer choices"` on the `role="radiogroup"`), never
@@ -597,7 +598,7 @@ elFb.innerHTML = '<span class="sr-only">You selected ' + choiceName + '.&nbsp;</
 
 **33. The next part unlocks on the correct answer, and the part then locks.**
 - A correct answer unlocks the next part at once (not when Next part is
-  pressed), and the student hears once: "Part c is now unlocked. 3 to go."
+  pressed), and the student hears once: "Part c is now unlocked. 3 parts remain."
   (the count is the parts not yet answered correctly). *(Round 4: read at the
   end of the feedback, not from the status message; rule 52.)*
 - Once a part is answered correctly its choices lock: each option gets
@@ -961,8 +962,10 @@ Standard Normal Table". Rule 36's keyboard and highlight rules stand.*
 
 **52. In a CYU, the progress line is read at the end of the feedback.** Nothing
 is sent to the status message when an answer is picked, so nothing can be read
-before the result. The progress line ("Part c is now unlocked. 3 to go.", and on
-the last part "All five parts answered. Datum is free. Great job!") goes at the
+before the result. The progress line ("Part c is now unlocked. 3 parts remain.",
+and on the last part "Both parts answered." in a two-part CYU or "All five parts
+answered. Datum is free. Great job!" with more; corpus since beg-evaluation
+66866c58f) goes at the
 end of the feedback as hidden text, added before the feedback takes focus:
 ```js
 elFb.insertAdjacentHTML('beforeend', '<span class="sr-only">&nbsp;' + progress + '</span>');
