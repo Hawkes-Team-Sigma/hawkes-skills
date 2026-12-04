@@ -17,7 +17,7 @@ than", and no evidence of a difference. The confidence level is not a probabilit
 the interval is about mu1 - mu2, not individual values or the sample means.
 
 Topics
-  ch92_pool        CQ2   pool or not, its df (Part 1), and the reason (Part 2)
+  ch92_pool        CQ2   the reason (Part 1) and pool or not with its df (Part 2); parts swapped 2026-12-04
   ch92_interpret   CQ3   sentence frame (Part 1), the two blanks (free response), select all
   ch92_claim       CQ4   a claimed difference (Part 1) and the claim of equal means (Part 2) against the
                          interval: inside -> consistent with the claim; outside -> not supported; never proved
@@ -331,10 +331,10 @@ def check_choice(q, row, unit, spec, lab):
                 if m.group(1).startswith('There is'):
                     return False
                 txt = re.sub(r'\s+', ' ', m.group(2).replace('\u2009', ' '))
-                both = re.search(r'between _+ (?:[a-z ]+ )?(\w+) than and _+ (?:[a-z ]+ )?(\w+) than', txt)
+                both = re.search(r'between (?:_+|\(blank\)) (?:[a-z ]+ )?(\w+) than and (?:_+|\(blank\)) (?:[a-z ]+ )?(\w+) than', txt)
                 if both:
                     return case == 'C' and both.group(1) in NEG and both.group(2) in POS
-                one = re.search(r'between _+ and _+ (?:[a-z ]+ )?(\w+) than the mean', txt)
+                one = re.search(r'between (?:_+|\(blank\)) and (?:_+|\(blank\)) (?:[a-z ]+ )?(\w+) than the mean', txt)
                 if not one:
                     return None
                 return (case == 'A' and one.group(1) in POS) or (case == 'B' and one.group(1) in NEG)
@@ -366,6 +366,8 @@ def check_choice(q, row, unit, spec, lab):
             return _judge(ch, _rules(rules), 'pool %s, df %s' % (v['pool'], v['df']))
         rules = [(r'^The groups were randomly assigned and differ only in', v['pool']),
                  (r'^The groups were not randomly assigned and may differ in more than', not v['pool']),
+                 (r'^The populations differ only in', v['pool']),  # book terms (9.2 walk D2, 2026-12-04)
+                 (r'^The populations may differ in more than', not v['pool']),
                  (r'^The sample standard deviations are', F),
                  (r'^The samples of .* (are independent|have different sizes), so', F),
                  (r'^The population standard deviations for .* are unknown, so', F)]
