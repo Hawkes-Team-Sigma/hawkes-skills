@@ -72,7 +72,7 @@ Open every capture. Not a sample; every one. For each, read off the screen:
 - [ ] **A Minitab card that reads a Stat output table has the Table Options step before the
       read step** whenever its capture shows fewer than two more places than the answer
       ("In the output, click the arrow at the top-right of the <table> table,
-      choose Table Options, and under Column Options set Decimal places to Custom, N."), and
+      choose Table Options, and under Column Options set Decimal places to Custom, N and press Enter."), and
       its output picture shows the table at N places. Minitab picks a table's places from the
       data, so the default can show fewer places than the answer (8.5.4 showed 0.018 for
       0.0175; Hala 2026-11-21). Rule and wording: hawkes-qb-tech-answers.

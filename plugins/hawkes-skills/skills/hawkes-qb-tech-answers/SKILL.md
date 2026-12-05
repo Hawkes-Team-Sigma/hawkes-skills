@@ -509,9 +509,9 @@ the card, never in the key:
   by default, (326.5268, 551.1692) at Custom 4; 11.3.TH1's T-Value 8.08 by default), so one
   version's capture does not tell the default for another. 1/2 Proportions print 6 places. QB wording, as approved in 7.2.CQ5 / 8.5.CQ5: "In the output,
   click the arrow at the top-right of the <table> table and choose **Table Options**;" then
-  "Under **Column Options**, set **Decimal places** to **Custom**, N;". OT panels use one step:
+  "Under **Column Options**, set **Decimal places** to **Custom**, N, and press **Enter**;". OT panels use one step:
   "In the output, click the arrow at the top-right of the <table> table, choose **Table
-  Options**, and under **Column Options** set **Decimal places** to **Custom**, N." Name the
+  Options**, and under **Column Options** set **Decimal places** to **Custom**, N and press **Enter**." (The table keeps its old places until Enter: OT walk 11.6 F3, 2026-12-05.) Name the
   table when the output has more than one (Estimation for Difference, Test). Pick N = the
   key's places + 2, at least 4; the card's Result then shows the value at N places, and the
   build asserts it rounds to the key in EVERY version (6 was needed for the BEG3 8.5 intervals
