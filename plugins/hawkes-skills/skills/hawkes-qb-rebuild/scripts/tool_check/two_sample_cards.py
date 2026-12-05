@@ -79,6 +79,7 @@ def make_jobs(specs):
                     j['cells'] = [(c, clean(x)) for x, c in re.findall(r'⟦([^⟧]+)⟧ ?,? in (B\d+)', t)]
                     j['formulas'] = [(c, clean(x)) for c, x in re.findall(r'[Ii]n (B\d+) type ⟦(=[^⟧]+)⟧', t)]
                     j['card'] = card_values(t, ': ')
+                    j['widen'] = 'widen column' in t
                 elif tool == 'r':
                     j['cmds'] = [clean(x) for x in re.findall(r'[Tt]ype ⟦([^⟧]+)⟧', t)]
                     j['card'] = card_values(t, 'returns')
@@ -96,7 +97,7 @@ def make_jobs(specs):
                     m = re.search(r'read ((?:\w+ and )?\w+) in Data View', t)
                     j['read'] = m.group(1).split(' and ') if m else [comp[-1][0]]
                     j['decimals_step'] = 'Decimals' in t
-                    j['card'] = card_values(t, 'Data View:')
+                    j['card'] = card_values(t, ': ')
                 if not j['card'] or not all(NUM.match(x) for x in j['card']):
                     skips.append(dict(base, tool=tool, reason='card values not read: %r' % j['card']))
                     continue
@@ -205,7 +206,7 @@ def compare():
             fulls = j['fulls']
             same = len(fulls) == len(j['card']) and all(rnd(f, dp(c)) == c for f, c in zip(fulls, j['card']))
             note = ''
-            if tool == 'xl':
+            if tool == 'xl' and not j.get('widen'):
                 if any(s != c and s.rstrip('0') == c.rstrip('0') for s, c in zip(j['shown'], j['card'])):
                     note = 'Excel shows %s at default width (trailing zero)' % j['shown']
                 elif any(s != c for s, c in zip(j['shown'], j['card'])):
