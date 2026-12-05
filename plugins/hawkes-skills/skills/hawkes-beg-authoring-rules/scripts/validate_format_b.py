@@ -3245,8 +3245,11 @@ def check_wrong_choice_length(q, errors):
             if not ee:
                 continue
             worst = None
-            for v in _render_versions(ee, q):
-                t = _c10_visible(v, q)
+            # Expressions first, THEN each version's cells: a cell inside an expression's MathML
+            # (<mn>@Variable.VAR[H]</mn>) was counted as 16 literal characters (9.1 CQ2 "95%" read as
+            # 143 characters, Learn shows 115; 2026-12-05).
+            for v in _render_versions(_c10_visible(ee, q), q):
+                t = _c10_visible(v, q)          # a cell may carry its own inline <math> and tags
                 t = re.split(r"\s*You may want to check your work", t)[0].strip()
                 if len(t) > C10_MAX and (worst is None or len(t) > len(worst)):
                     worst = t
