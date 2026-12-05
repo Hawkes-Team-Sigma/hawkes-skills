@@ -24,7 +24,9 @@ Topics
   ch91_width               TB20  effect of the confidence level and of the sample sizes on the width
   ch91_side_interpret      CQ2, CQ3  interpret an interval entirely above or below 0
   ch91_requirement         CQ4   which requirement is not met (read from the scenario's words)
-  ch91_naep                RD1   margin of error (free response), interval, decision
+  ch91_naep                RD1   margin of error (free response), interval, decision (NAEP version, retired)
+  ch91_gre                 RD1   the same on the GRE rebuild (2026-12-05): computer science vs psychology,
+                                 sigma1 = 7 and sigma2 = 8 from ETS, interval entirely above 0
   ch91_sat                 RD2   requirements, interval, decision (interval contains 0)
 """
 import re
@@ -36,7 +38,7 @@ from .beg4_ch8 import _choices, _rules, stem, r, z_tab, z_tech, sqrt, _q
 from .beg4_ch9 import NUM, _num
 
 TOPIC_NAMES = ('ch91_point_estimate', 'ch91_dependent', 'ch91_practical', 'ch91_width',
-               'ch91_side_interpret', 'ch91_requirement', 'ch91_naep', 'ch91_sat')
+               'ch91_side_interpret', 'ch91_requirement', 'ch91_naep', 'ch91_sat', 'ch91_gre')
 FAMILY = {'xbar1': 'first sample mean', 'xbar2': 'second sample mean', 'pe': 'point estimate',
           'me': 'margin of error'}
 F = False
@@ -122,6 +124,21 @@ def naep(q, row):
     return dict(n1=n1, x1=x1, s1=s1, n2=n2, x2=x2, s2=s2, cl=cl, y1=m.group(1), y2=m.group(5))
 
 
+def gre(q, row):
+    s = _s(q, row)
+    m = re.search(r'Sample mean \| Computer science \| (\d+) \| (\d+(?:\.\d+)?) \| Psychology \| (\d+) \| (\d+(?:\.\d+)?) \|', s)
+    sd = re.search(r'standard deviation of (\d+) for test takers who intend to major in computer science and (\d+) for those', s)
+    cl = _level(s, r'uses a (\d+)\s*% confidence level')
+    if not (m and sd) or cl is None:
+        return None
+    return dict(n1=D(m.group(1)), x1=D(m.group(2)), n2=D(m.group(3)), x2=D(m.group(4)), s1=D(sd.group(1)),
+                s2=D(sd.group(2)), cl=cl)
+
+
+def _read(t, q, row):
+    return {'ch91_naep': naep, 'ch91_sat': sat, 'ch91_gre': gre}[t](q, row)
+
+
 def sat(q, row):
     s = _s(q, row)
     m = re.search(r'Sample mean \| (.+?) \| (\d+) \| (\d+) \| (.+?) \| (\d+) \| (\d+) \|', s)
@@ -139,7 +156,10 @@ def _routes(v, cl):
     one = Decimal(str(__import__('statistics').NormalDist().inv_cdf(float(cl))))
     return {'table': ('right', z_tab(float(cl)) * se), 'tech': ('right', z_tech(float(cl)) * se),
             'se': ('wrong', se), 'nosqrt': ('wrong', z_tab(float(cl)) * var), 'onetail': ('wrong', one * se),
-            'addsd': ('wrong', z_tab(float(cl)) * (v['s1'] / sqrt(v['n1']) + v['s2'] / sqrt(v['n2'])))}
+            'addsd': ('wrong', z_tab(float(cl)) * (v['s1'] / sqrt(v['n1']) + v['s2'] / sqrt(v['n2']))),
+            'onetail_tab': ('wrong', {Decimal('0.90'): D('1.28'), Decimal('0.95'): D('1.645'),
+                                      Decimal('0.99'): D('2.33')}.get(cl, one) * se),
+            'nosq': ('wrong', z_tab(float(cl)) * sqrt(v['s1'] / v['n1'] + v['s2'] / v['n2']))}
 
 
 def _intervals(v, cl, places=2):
@@ -148,7 +168,7 @@ def _intervals(v, cl, places=2):
     d = v['x1'] - v['x2']
     R = _routes(v, cl)
     right = {(r(d - e, places), r(d + e, places)) for k, e in R.values() if k == 'right'}
-    wrong = {(r(d - R[n][1], places), r(d + R[n][1], places)) for n in ('nosqrt', 'onetail', 'addsd')}
+    wrong = {(r(d - R[n][1], places), r(d + R[n][1], places)) for n in ('nosqrt', 'onetail', 'addsd', 'nosq', 'se')}
     wrong.add((r(-d - R['table'][1], places), r(-d + R['table'][1], places)))
     return right, wrong
 
@@ -157,13 +177,15 @@ def quantities(q, row, spec):
     t = spec['topic']
     if t == 'ch91_point_estimate':
         return _pe_quantities(q, row)
-    if t == 'ch91_naep':
-        v = naep(q, row)
+    if t in ('ch91_naep', 'ch91_gre'):
+        v = _read(t, q, row)
         if not v:
             return {}
         R = _routes(v, v['cl'])
         label = {'table': 'z from the table', 'tech': 'z from technology', 'se': 'standard error only (no z)',
-                 'nosqrt': 'no square root', 'onetail': 'one-tailed critical value'}
+                 'nosqrt': 'no square root', 'onetail': 'one-tailed critical value (technology)',
+                 'onetail_tab': 'one-tailed critical value (table)', 'addsd': 'standard errors added',
+                 'nosq': 'standard deviations not squared'}
         return dict(_q('me_' + k, 'me', kind, e, label[k]) for k, (kind, e) in R.items())
     return {}
 
@@ -192,10 +214,10 @@ def check_version(q, row, spec):
     elif t == 'ch91_requirement':
         if len(_failed(s)) != 1:
             out.append(('ERROR', 'requirements', 'stem', 'the scenario does not break exactly one requirement.', str(_failed(s))))
-    elif t == 'ch91_naep':
-        v = naep(q, row)
+    elif t in ('ch91_naep', 'ch91_gre'):
+        v = _read(t, q, row)
         if not v:
-            out.append(('ERROR', 'no-table', 'stem', 'the calculator could not read the NAEP table or the level.'))
+            out.append(('ERROR', 'no-table', 'stem', 'the calculator could not read the sample table, sigma or the level.'))
         else:
             right, _ = _intervals(v, v['cl'])
             if len(right) != 1:
@@ -323,15 +345,15 @@ def check_choice(q, row, unit, spec, lab):
                  (r'^All of the requirements are met', not f)]
         return _judge(ch, _rules(rules), 'requirement broken: %s' % f)
 
-    if t in ('ch91_naep', 'ch91_sat'):
-        v = naep(q, row) if t == 'ch91_naep' else sat(q, row)
+    if t in ('ch91_naep', 'ch91_sat', 'ch91_gre'):
+        v = _read(t, q, row)
         if not v:
             return [('ERROR', 'no-table', 'the calculator could not read the table.')]
-        cl = v['cl'] if t == 'ch91_naep' else _level(pt, r'Which interval is the (\d+)\s*% confidence interval')
+        cl = v['cl'] if t != 'ch91_sat' else _level(pt, r'Which interval is the (\d+)\s*% confidence interval')
         if cl is None:
             for _, u, _ in q.parts():
                 cl = cl or _level(_part_text(q, row, u), r'Which interval is the (\d+)\s*% confidence interval')
-        right, wrong = _intervals(v, cl, 2 if t == 'ch91_naep' else 0) if cl is not None else (set(), set())
+        right, wrong = _intervals(v, cl, 0 if t == 'ch91_sat' else 2) if cl is not None else (set(), set())
         if 'Which interval' in pt:
             def truth(text):
                 iv = _iv(text)
@@ -358,6 +380,17 @@ def check_choice(q, row, unit, spec, lab):
                         and lo > 0)
             rules = [(r'^The board can be (\d+) %% confident that the national mean score fell by between (%s) and (%s) points .* the entire interval is above 0, so the data give evidence of a decline' % (NUM, NUM), key),
                      (r'^There is a \d+ % probability', F), (r'so every student', F), (r'too narrow to show a change', F)]
+            return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
+        if t == 'ch91_gre':
+            pct = int(cl * 100)
+
+            def key(m):
+                return (int(m.group(1)) == pct and _eq(_num(m.group(2)), lo) and _eq(_num(m.group(3)), hi)
+                        and lo > 0)
+            rules = [(r'can be (\d+) %% confident that the population mean Quantitative Reasoning score is between (%s) and (%s) points higher for computer science than for psychology test takers, which is evidence for separate sessions' % (NUM, NUM), key),
+                     (r'^There is a \d+ % probability', F),
+                     (r'^\d+ % of computer science test takers score between', F),
+                     (r'^The two population standard deviations differ, so this interval cannot compare', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
         has0 = lo < 0 < hi
         rules = [(r'^The interval contains 0, so the data do not give enough evidence that the two population means differ', has0),
