@@ -42,6 +42,9 @@ Explain Error as Learn draws it and Try Similar are only tested live, so Step 5 
   and CQ alike; never a subset (9.1 left RD1 out and 9.2 left CQ1_elite out, so neither section could close). A
   thread is walked as one whole folder (thread mode below). If Hala names part of a section, say the walk covers
   the whole section and include the rest.
+- **Elite's questions are treated the same as ours (Hala 2026-12-05: "treat elite questions the same").** Every
+  lane reviews them, their findings go in the one list, and approved fixes are applied in the same batch. They are
+  not set aside as "Elite's content" or left for Elite to fix.
 - Running it is Workflow-scale (about 10 agents, ~2.5M subagent tokens and ~45 minutes for 12 questions). Hala asked
   for it by name when she asks for this walk; otherwise say the cost and ask.
 
