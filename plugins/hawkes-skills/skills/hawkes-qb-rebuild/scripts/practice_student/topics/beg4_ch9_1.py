@@ -127,7 +127,7 @@ def naep(q, row):
 def gre(q, row):
     s = _s(q, row)
     m = re.search(r'Sample mean \| Computer science \| (\d+) \| (\d+(?:\.\d+)?) \| Psychology \| (\d+) \| (\d+(?:\.\d+)?) \|', s)
-    sd = re.search(r'standard deviation of (\d+) for test takers who intend to major in computer science and (\d+) for those', s)
+    sd = re.search(r'standard deviation of (\d+) for (?:test takers|those) who intend to (?:major in|do graduate work in) computer science and (\d+) for those', s)
     cl = _level(s, r'uses a (\d+)\s*% confidence level')
     if not (m and sd) or cl is None:
         return None
@@ -387,7 +387,7 @@ def check_choice(q, row, unit, spec, lab):
             def key(m):
                 return (int(m.group(1)) == pct and _eq(_num(m.group(2)), lo) and _eq(_num(m.group(3)), hi)
                         and lo > 0)
-            rules = [(r'can be (\d+) %% confident that the population mean Quantitative Reasoning score is between (%s) and (%s) points higher for computer science than for psychology test takers, which is evidence for separate sessions' % (NUM, NUM), key),
+            rules = [(r'can be (\d+) %% confident that the population mean Quantitative Reasoning score is between (%s) and (%s) points higher for computer science than for psychology test takers, which is evidence that the population means differ' % (NUM, NUM), key),
                      (r'^There is a \d+ % probability', F),
                      (r'^\d+ % of computer science test takers score between', F),
                      (r'^The two population standard deviations differ, so this interval cannot compare', F)]
