@@ -190,6 +190,20 @@ from the spec keeps every tool on the same numbers.
 Add its dialog field names, its `function`/`distribution` values per region, and its
 direct-probability calculation for the verification. All three or none.
 
+## Web dialogs keep their ticks between runs (OT walk 10.2, 2026-12-05)
+
+Minitab web reopens a dialog as it was last left: a box ticked in one example is still ticked
+in the next. A step that says "Tick **Perform hypothesis test**" therefore UNticks it on the
+second example, and the Hypothesized mean box goes grey (live check L5,
+`QB-source/Claude outputs/OT_walk_10.2_2026-12-05/walk/10.2.1/mt/live/L5_after_tick_unticked.png`).
+Write every checkbox step as a state, never a toggle: "Make sure **Perform hypothesis test** is
+ticked", "make sure **Each cell's contribution to chi-square** is ticked". Captures in one
+session inherit the same state, so a spec row must set every box it needs, not assume the default.
+The check is `Other_Technologies/_build/ot_old_forms.py` ("mt tick kept box"): it flags
+"Tick <b>Perform hypothesis test</b>" and "tick <b>Each cell's contribution to chi-square</b>" in
+the OT panels, Finder, instructions pages and QB templates. Add a box to that pattern when a new
+step ticks one.
+
 ## Output decimal places: Table Options (author, 2026-11-15)
 
 Minitab web prints its output tables at a precision it picks from the data (1 Variance: the
