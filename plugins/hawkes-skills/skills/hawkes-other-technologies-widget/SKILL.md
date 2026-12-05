@@ -1715,6 +1715,34 @@ is delivered HTML on the same frame, so it is a gate here too, not a spot check.
   "Use `Details` to customize colours, text size, the legend and the title, or
   `Level Editor` to change one category at a time." Do not enumerate a tab's contents.
 
+## Excel summary values come as a Copy table (BINDING, Hala 2026-12-05)
+
+When the Excel panel puts the example's summary statistics in cells (labels in column A,
+values in column B), step 1 is a Copy table, never "In A1 type ... and in B1 type ..." for
+each value. Hala: "the cards for the same tool for the same chapter look different" (11.1.x
+had a Copy table, 11.2.x-11.5.x typed every value); "ok fix all" moved 30 panels in ch8,
+ch10 and ch11 to this form.
+
+- **The form is 11.1.1's Excel step 1**, copied exactly: `<li class="otdata-step">Copy the
+  table, click cell <b>A1</b> and paste (Ctrl+V). The labels fill <b>A1:An</b> and the
+  values <b>B1:Bn</b>.` then `<details class="rawdata otdata">` with "Open for the table",
+  "2 columns, tab separated, no headings.", the `copybtn` (`data-copycol="1"`,
+  `data-copy` lines `label&#9;value` joined by `&#10;`), a `table.tbl` with an sr-only
+  caption "Data to copy: labels and values", and a hidden `pre.rawvals`.
+- **A label with a spoken twin keeps it** in its table cell (aria-hidden shown text +
+  sr-only spoken text, no trailing `&nbsp;`); `data-copy` and `rawvals` carry the shown text.
+- **Same cells as before**, so the pictures still match. What the old step 1 said after the
+  values stays: a label-only cell (ch8 "In A5 type lower endpoint (mean)") and the
+  double-click sentence become the next step; a note about the values (11.4.2 "1843 is
+  44.8% of 4114 ...") stays in the Copy step.
+- **Formulas are still typed** (key box with spoken twin): the table carries only the given
+  values.
+- Raw data (one column of observations) keeps its own Copy block form (8.3.4,
+  `otdata-h` header); this rule is for label/value summaries.
+- Gate: `_build/check_ot_drift.py chNN` and `_build/check_same_tool_look.py chNN`
+  (0 "copy" rows). The patch script that did ch8/ch10/ch11:
+  `QB-source/Claude outputs/OT_walk_11.6_2026-12-05/fixes/apply_xl_copy_blocks.py`.
+
 ## Build rules
 
 - **Two checks, two surfaces — neither substitutes for the other.** The capture
