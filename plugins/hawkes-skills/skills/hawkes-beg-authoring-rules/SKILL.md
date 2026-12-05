@@ -1012,6 +1012,40 @@ further down this section.
 The tutor copy repeats the title paragraph with the same id (the §1a copy rule); the
 two ids name the same text, so either one gives the right name.
 
+**QB table Style Classes (Hala 2026-12-05).** The QB editor's Insert Table dialog has a
+Style Class list; each choice writes a class on `<table>`. Use the class that matches
+the table, never `basic` for a table that has its own class. Class names were read from
+Learn's stylesheet on 2026-12-05 (one class per menu entry; `magic-square` is in the CSS
+but not in the menu):
+
+| Style Class (menu) | `class=` | Use for |
+|---|---|---|
+| Anova | `anova` | ANOVA tables |
+| Bank Statement | `bank-statement` | bank statements (finance titles) |
+| Basic | `basic` | summary statistics, solution steps, any table with no class of its own |
+| Borda | `borda-table` | Borda count (voting titles) |
+| Checkbook Register | `checkbook-register` | checkbook registers |
+| Data | `data-table` | raw data, with Copy Data (rules above) |
+| Pairwise Comparison | `pairwise-comparison-table` | pairwise comparison (voting titles) |
+| Stem and Leaf | `stem-and-leaf` | stem-and-leaf plots |
+| Truth | `truth-table` | truth tables |
+| Voting | `voting-table` | preference schedules |
+
+**Stem-and-leaf plots** use `<table class="stem-and-leaf">`. Learn draws the vertical line
+between the stem column and the leaves and the rule under the header row; the caption is
+bold and keeps the plot's title and its key. Header row `<th scope="col">Stem</th><th
+scope="col">Leaves</th>`, each stem a `<th scope="row">`, all leaves of a row in ONE cell.
+- **A variable leaf cell holds the leaves with single spaces ("0 0 3 4 5") and its
+  expression is `\variable[VAR][X]` with MathML `<mn>@Variable.VAR[X]</mn>`.** Never
+  `<mtext>`, with or without `\text{…}`: Learn puts the cell's SetMathML in place of
+  `<mtext>@Variable`, and the Writer/QB editor builds that SetMathML as digits joined by
+  invisible times, so the row shows "00345" (BEG 4e 9.1.TB5, Learn walk 2026-12-05; a
+  bulk SetMathML `<mn>00345</mn>` reads "three hundred forty-five"). `<mn>` shows the
+  cell's text: tested in Learn's MathJax 4.1.0 on 2026-12-05, `<mn>0 0 0 0 1 2 2</mn>`
+  draws spaced and reads "0 0 0 0 1 2 2"; `<mn>` shows cell text as typed (memory
+  braced-comma-mtext).
+- After upload, check one version in Learn: leaves spaced, line beside the stems.
+
 **Baked variable-column tables need TWO columns.** When the table is baked into a
 variable column and injected with `@Variable.VAR[X]`, one injected string cannot
 serve both places — the stem needs the button, the tutor header must not have it.

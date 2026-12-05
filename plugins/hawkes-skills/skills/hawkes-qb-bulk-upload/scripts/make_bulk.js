@@ -144,7 +144,8 @@ function fillSetMathML(p) {
     if (/^[A-Za-z][A-Za-z '\-]*$/.test(v)) return null;
     // Numbers separated only by spaces (a stem-and-leaf row "2 4 4 5 5") are not a sum: joining them wrote
     // <mn>24455</mn> (BEG 4e 9.1.TB5, 151 cells, multi-reviewer walk 2026-12-05). Refuse, so the build stops;
-    // such a cell belongs in \text{\variable[..][C]}.
+    // such a cell belongs in <mn>@Variable.X[C]</mn> (Learn shows <mn> cell text as typed, spaces kept; the
+    // \text{} route still drew the leaves run together in Learn, 9.1.TB5 walk 2026-12-05).
     if (/\d\s+[\d.]/.test(v)) return null;
     if (/^[\d.+\-()\s]+$/.test(v) && /\d/.test(v)) {                         // a sum such as 3+(-2)+7
       const toks = v.replace(/\s+/g, '').match(/\d+(?:\.\d+)?|[+\-()]/g) || [];
