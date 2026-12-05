@@ -1,5 +1,5 @@
 {
- "count": 841,
+ "count": 844,
  "objectives": [
   {
    "objective": "Calculate the best point estimate for a population standard deviation given a data set",
@@ -497,6 +497,17 @@
    "source": "seed"
   },
   {
+   "objective": "Decide whether a confidence interval for the difference between two population means supports a claim about the difference",
+   "objectiveId": "CM-20-R-08",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine key differences between independent and dependent samples and their implications for variance estimation",
    "objectiveId": "CM-20-R-02",
    "unit": "CM",
@@ -635,7 +646,7 @@
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Independent Means",
    "cognitiveType": "Understanding",
-   "gaise": "Data Analysis",
+   "gaise": "Communicating Results",
    "questionType": "Understanding",
    "source": "seed"
   },
@@ -3764,6 +3775,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the minimum sample size for a confidence interval for a population mean and decide on an appropriate course of action based on the result",
+   "objectiveId": "EP-50-R-04",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Sample Size",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Gathering",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the minimum sample size for estimating a population proportion when no prior estimate is available, and explain why 0.5 is used",
    "objectiveId": "EP-50-R-03",
    "unit": "EP",
@@ -3890,6 +3912,17 @@
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Proportion",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Construct a confidence interval for a population mean and decide on an appropriate course of action based on the result",
+   "objectiveId": "EP-40-R-17",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Mean",
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
