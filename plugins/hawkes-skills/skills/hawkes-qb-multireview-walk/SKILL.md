@@ -1,6 +1,6 @@
 ---
 name: hawkes-qb-multireview-walk
-description: "Review a set of Hawkes QB questions (a lesson or a chapter) with nine independent reviewers in one walk, then one merger who writes a single conflict-free fix list for one approval. Reviewers: student in an intro stats class, math (answers, hints, feedback, Solution), platform/accessibility/display, language and voice, statistics SME, grading on every version (content gate), book alignment, adversarial student, tags (objective, field, LOD checked against the student's run). Each reviewer first writes a checklist of every rule for its role, quoted. Use for: multi-agent review, multi-reviewer walk, independent reviewers, review this lesson with agents, SME review plus student review, check objective field and LOD, review all questions in 7.1. Thread mode (TH1-TH12, Hala 2026-12-03) adds a story-arc reviewer and a guides reviewer and walks the questions in lesson order: review thread 4, multi-agent thread review, review TH4 with agents. Not for learn-screen widgets (hawkes-cyu-walk / hawkes-explore-walk), and not a replacement for the live Learn walk."
+description: "Review a set of Hawkes QB questions (a lesson or a chapter) with nine independent reviewers in one walk, then one merger who writes a single conflict-free fix list for one approval. Reviewers: student in an intro stats class, math (answers, hints, feedback, Solution), platform/accessibility/display, language and voice, statistics SME, grading on every version (content gate), book alignment, adversarial student, tags (objective, field, LOD checked against the student's run). Each reviewer first writes a checklist of every rule for its role, quoted. Use for: multi-agent review, multi-reviewer walk, independent reviewers, review this lesson with agents, SME review plus student review, check objective field and LOD, review all questions in 7.1. Thread mode (TH1-TH12, Hala 2026-12-03) adds a story-arc reviewer and a guides reviewer and walks the questions in lesson order: review thread 4, multi-agent thread review, review TH4 with agents. THE one check a question gets after its build and before Elite (Hala 2026-12-05): it includes the fix batch, the content gate, Hala's sign-offs and the Learn walk after upload, and its close is the Walk mark on the QB Writer page. Triggers also: run the walk, walk 9.3, mark the walk done. Not for learn-screen widgets (hawkes-cyu-walk / hawkes-explore-walk)."
 ---
 
 # Hawkes QB multi-reviewer walk
@@ -9,9 +9,30 @@ One walk, nine reviewers who never see each other's work, one merger, one approv
 lesson 7.1 (2026-12-03, Hala): 12 questions, 36 fix items, no wrong key, 1 MUST ("1 hours"), 12 decisions; every
 lane found something only it caught. Pilot folder: QB-source `Claude outputs/QB_multireview_pilot_7_1_2026-12-03/`.
 
-It REVIEWS. Fixing is done afterwards, under hawkes-qb-authoring + hawkes-beg-authoring-rules, after Hala approves.
-It does not replace the live Learn walk (hawkes-qb-rebuild "The live student walk"): real grading, Explain Error as
-Learn draws it and Try Similar are only tested live.
+## The process (Hala 2026-12-05, BINDING)
+The walk is the ONE check after a question is built and before Elite's check. It replaces the separate math,
+concept and Practice (Learn walk) marks: those checks still happen, inside the walk. Hala asks for it after the
+build; it runs in this order and closes with the Walk mark on the QB Writer page.
+1. **Specialist reviewers** (Step 2): each agent is loaded with its own rules (its checklist, quoted) and checks
+   only its own job; none sees another's work.
+2. **Merger** (Step 2): validates every finding against the written rules and the decisions (DECIDED.md), drops
+   what a rule or decision settles, resolves contradictions, and writes ONE list with an exact fix for each item.
+3. **One proposal, one approval** (Step 3): Hala approves; her decisions go into the walk's ledger at once.
+4. **All fixes at once** (Step 4): every approved item in one batch; gate, sign-off sheets, upload list.
+5. **Hala re-uploads; walk 2** (Step 5): the Learn walk checks every fix as students see it (grading, Explain
+   Error, display), and the merger checks anything new against the rules and the ledger before it is proposed,
+   WITH its fix, in one list. Approved fixes again go in at once, re-upload, recheck only those.
+6. **Close** (Step 6): the walk is added to `tools/walk_closures.json`; Hala records it; the tracker shows it.
+**The merger keeps the ledger so the walk does not drift.** DECIDED.md in the walk folder is the record of every
+rule applied and every decision Hala made in this walk (approved, declined, "leave it"). Each approval is appended
+to it the moment she gives it; every later check (walk 2, a recheck) reads it first. An item the ledger settles is
+never proposed again; an item that contradicts the ledger goes to Hala as that conflict, not as a new finding.
+**Gate status: once, at the close (Hala 2026-12-05: "I dont want to get the gate check every single message").**
+Run the gate as the steps need it, but do not report its table or step list in messages along the way. Hala sees
+the gate's result once, in the Step 6 close message. Before that, mention the gate only when it blocks the next step.
+
+Fixing is done under hawkes-qb-authoring + hawkes-beg-authoring-rules, after Hala approves. Real grading,
+Explain Error as Learn draws it and Try Similar are only tested live, so Step 5 is part of the walk.
 
 ## Before you start
 - Check no other session is editing the same question files (list sessions; `git status` on the folder). If one is,
@@ -56,7 +77,9 @@ Run `scripts/workflow.js` with the Workflow tool (scriptPath) and args
 ## Step 3: one page, one approval
 Show Hala the merged list in two parts: (A) items that follow a written rule, one line each, approved together;
 (B) decisions, each with the options and your recommendation; (C) enhancements (Recommended / Optional), which
-are never applied without Hala's yes. One "ok" approves A plus the recommendations in B. Name
+are never applied without Hala's yes. One "ok" approves A plus the recommendations in B. **Write her answer into the
+ledger at once:** append to the walk folder's DECIDED.md a dated "Hala <date>: '<her words>'" block listing each
+item with approved / declined / changed, and the rule each approved item follows. Name
 items that change content Elite owns (they need Elite's concept read) and items that change grading (math sign-off). Also name every question whose math or
 concept sign-off the batch will clear (any change to data, a key, an expression or an answer setting clears the
 math sign-off; any change to the stem, a part's question or a choice clears the concept one), so Hala knows the
@@ -79,6 +102,29 @@ sign-offs come back with the fixes.
   new text (hawkes-qb-rebuild/scripts/practice_student/topics) and commit that in hawkes-skills.
 - Commit and push the question files (QB-source) and any tool change (hawkes-skills); put Hala's upload list
   ("<QB folder> | <QB question name>", one per line) on the clipboard and save it in the walk folder as well.
+
+## Step 5: walk 2, after Hala re-uploads
+- Fresh Learn practice (exit without saving, start again; a practice keeps the versions it served). Walk every
+  question the batch changed: each fixed part, a wrong answer per changed feedback, the key credited, both routes
+  where there are two, and a screenshot of every changed part compared with the book's form (display rules in
+  Thread mode below apply to every walk).
+- Every new item goes through the merger's check first: the written rule it breaks, the ledger, the file history.
+  Settled items are logged as SETTLED with their rule; the rest go to Hala in ONE list, each with its fix. Approved
+  fixes go in at once (Step 4 rules), Hala re-uploads, and only those are rechecked.
+- Record the walk in the gate (`live_walk.json`) and the walk log, then commit.
+
+## Step 6: close and mark the tracker
+The walk is closed when every approved fix is on screen in Learn, the gate shows only steps that need a person
+outside the walk (Elite's concept reads), and nothing proposed is waiting. Then:
+- Add an entry to QB-source `tools/walk_closures.json` (lesson, walk folder, closed date, the closing commit,
+  a one-line summary, every question file walked) and commit it.
+- Tell Hala to double-click QB-source `tools/Record walks (double-click me).pyw`: she ticks the walk and presses
+  Save, which records the walk for each question (`tools/math_signoff.py walk --by Hala`, never by Claude) and
+  rebuilds the QB Writer page. Commit `math_signoff.json` and `index.html`, then deploy (beg-evaluation
+  `update.ps1`).
+- The page shows one Walk mark per question (done / changed since, walk it again / not walked), "walked k of n"
+  beside each lesson and chapter, and a "Needs walk" filter. Only a current Walk unlocks "Approved (needs sync)".
+  Any later edit to a question's student-facing content turns its mark to "walk it again".
 
 ## Thread mode (TH1-TH12)
 Piloted on TH10 (2026-12-03, QB-source `Claude outputs/TH10_multiagent_2026-12-03/`; fixes a847911f). A thread is

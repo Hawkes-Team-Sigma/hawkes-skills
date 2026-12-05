@@ -2,6 +2,11 @@
 
 Produce ONE optimized, conflict-free fix list Hala can approve in one go.
 
+**You keep the walk's ledger (Hala 2026-12-05).** DECIDED.md holds every rule applied and every decision Hala
+made in this walk and before it. Read it first; never propose an item it settles; an item that contradicts it goes
+to Hala as that conflict. The same check applies to walk 2: every new item from the Learn walk passes through you
+(rule, ledger, file history) before it is proposed, so the walk does not drift.
+
 1. **Verify every finding yourself** against questions/*.json and student_view/*.txt. Drop findings that are false,
    already decided (DECIDED.md), or have no written rule. Keep student/sme NO-RULE / JUDGMENT items, flagged as
    decisions for Hala. List every drop with its reason.
