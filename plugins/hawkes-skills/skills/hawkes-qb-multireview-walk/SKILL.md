@@ -118,10 +118,13 @@ The walk is closed when every approved fix is on screen in Learn, the gate shows
 outside the walk (Elite's concept reads), and nothing proposed is waiting. Then:
 - Add an entry to QB-source `tools/walk_closures.json` (lesson, walk folder, closed date, the closing commit,
   a one-line summary, every question file walked) and commit it.
-- Tell Hala to double-click QB-source `tools/Record walks (double-click me).pyw`: she ticks the walk and presses
-  Save, which records the walk for each question (`tools/math_signoff.py walk --by Hala`, never by Claude) and
-  rebuilds the QB Writer page. Commit `math_signoff.json` and `index.html`, then deploy (beg-evaluation
-  `update.ps1`).
+- **Ask in the session, with a button (Hala 2026-12-05: "show here in the session the button I need to click";
+  never point her to a file to open).** The close message ends with one question and a button ("Record the walk").
+  Her click is her approval: then run `tools/math_signoff.py walk <files> --by Hala --run "<walk folder>"
+  --date <closed> --as-of <close_commit> --note "approved by Hala in the Claude session"` for that walk only,
+  rebuild the page (`python build_library.py`), commit `math_signoff.json` and `index.html`, push, and deploy
+  (beg-evaluation `update.ps1`). Never record without her click. (`tools/Record walks (double-click me).pyw`
+  does the same for her outside a session.)
 - The page shows one Walk mark per question (done / changed since, walk it again / not walked), "walked k of n"
   beside each lesson and chapter, and a "Needs walk" filter. Only a current Walk unlocks "Approved (needs sync)".
   Any later edit to a question's student-facing content turns its mark to "walk it again".
