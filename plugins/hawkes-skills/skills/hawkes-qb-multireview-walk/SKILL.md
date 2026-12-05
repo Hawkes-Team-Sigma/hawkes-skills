@@ -47,18 +47,32 @@ Run `scripts/workflow.js` with the Workflow tool (scriptPath) and args
 - After the run: `python scripts/save_returns.py "<walk folder>" "<run transcript dir>/journal.jsonl"` saves
   checklist_<role>.md, findings_<role>.md, MERGED_FINDINGS.md and merged_findings.json.
 - If a reviewer is missing, the log and the report say so; rerun with resumeFromRunId (finished agents come from cache).
+- **Then `python scripts/check_merged.py "<walk folder>"` (BLOCKING, Hala 2026-12-05).** It counts every proposed
+  "Remember ..." text against the C10 limit (120). Exit 1 = the list is not ready: trim each failing text (the
+  shortest change that keeps its meaning), update MERGED_FINDINGS.md and merged_findings.json, rerun until it passes.
+  Hala never sees a list it fails. Why: 8.1 item 6 was shown at "(125)", approved and applied; MERGER.md already
+  said "check every fix against length limits".
 
 ## Step 3: one page, one approval
 Show Hala the merged list in two parts: (A) items that follow a written rule, one line each, approved together;
 (B) decisions, each with the options and your recommendation; (C) enhancements (Recommended / Optional), which
 are never applied without Hala's yes. One "ok" approves A plus the recommendations in B. Name
-items that change content Elite owns (they need Elite's concept read) and items that change grading (math sign-off).
+items that change content Elite owns (they need Elite's concept read) and items that change grading (math sign-off). Also name every question whose math or
+concept sign-off the batch will clear (any change to data, a key, an expression or an answer setting clears the
+math sign-off; any change to the stem, a part's question or a choice clears the concept one), so Hala knows the
+sign-offs come back with the fixes.
 
 ## Step 4: fix, check, commit
 - Fix only what was approved, one script per question file that asserts each old text and keeps the file's JSON
   form (indent, ensure_ascii, no trailing newline). Parallel agents per file are fine; no two touch one file.
 - Approved wording that breaks a written rule on the way in (an excluded objective verb, feedback over 120
   characters) is adjusted minimally and reported.
+- **Close everything the batch can close (Hala 2026-12-05: "why you keep open items?").** Before reporting: the
+  validator's C10 length check (`check_wrong_choice_length`, ERROR) passes on every file, including texts the walk
+  did not touch in the questions it fixed; every gate step the batch can make PASS is made PASS (tool check
+  refreshed, Question Changes rows written, fresh check run); every sign-off the batch cleared has its sheet
+  prepared (method, one version worked, key) for Hala to confirm. Only steps that need a person (sign-off
+  confirmation, Elite's concept reads, the Learn walk after upload) may be left, each named with what it needs.
 - Validator 0 errors on every file; the content gate on a copy (the grading reviewer's `grading/writer files`
   setup) compared with the same gate on the HEAD copies: no new FAIL except sign-offs the change itself needs.
   When a new choice text makes the practice student's calculator say "cannot-read-choice", teach the calculator the

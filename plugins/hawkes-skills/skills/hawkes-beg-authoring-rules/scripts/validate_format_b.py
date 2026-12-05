@@ -3209,6 +3209,52 @@ def check_wrong_choice_opener(q, warnings):
                                 f"with 'Remember that ...' (approved rule C10)")
 
 
+C10_MAX = 120
+
+
+def _c10_visible(text, q):
+    """The reminder as Learn draws it: sr-only twins dropped (not drawn), each @Expression as the
+    visible text of its MathML, tags removed, entities as one character."""
+    em = _expr_map(q)
+
+    def ex(m):
+        e = em.get(int(m.group(1))) or {}
+        t = re.sub(r"<[^>]+>", "", e.get("mathml") or "")
+        t = _html.unescape(t)
+        return re.sub(r"[\s\u2061\u2062\u2063]+", "", t)
+    t = re.sub(r'<span[^>]*class="[^"]*sr-only[^"]*"[^>]*>.*?</span>', "", text or "", flags=re.S)
+    t = re.sub(r"@Expression\[(\d+)\]", ex, t)
+    t = re.sub(r"<math\b.*?</math>", lambda m: re.sub(r"\s+", "", _html.unescape(re.sub(r"<[^>]+>", "", m.group(0)))), t, flags=re.S)
+    t = re.sub(r"<br\s*/?>", " ", t)
+    t = _html.unescape(re.sub(r"<[^>]+>", "", t))
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def check_wrong_choice_length(q, errors):
+    """C10 length (Hala 2026-12-05, BINDING): the "Remember that ..." sentence of a wrong-choice
+    explanation is at most 120 rendered characters (the closer "You may want to check your work and
+    try again." is not counted). Added after 8.1.CQ2_elite went live at 125: the merger counted it,
+    cited the limit and still recommended it, and nothing checked. Checked in every version."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or st.get("answerType") != "multipleChoice":
+            continue
+        for ai, a in enumerate(st.get("answers") or []):
+            if not isinstance(a, dict) or a.get("isCorrect"):
+                continue
+            ee = (a.get("explainError") or "").strip()
+            if not ee:
+                continue
+            worst = None
+            for v in _render_versions(ee, q):
+                t = _c10_visible(v, q)
+                t = re.split(r"\s*You may want to check your work", t)[0].strip()
+                if len(t) > C10_MAX and (worst is None or len(t) > len(worst)):
+                    worst = t
+            if worst:
+                errors.append(f"steps[{si}].answers[{ai}].EE: the reminder is {len(worst)} rendered characters, over "
+                              f"{C10_MAX} (rule C10 length): {worst[:60]!r}...")
+
+
 _FR_GEE_BANNED = ("It appears you", "The answer you submitted is incorrect")
 
 
@@ -8198,6 +8244,7 @@ def run_checks(data):
     check_hint_gives_solution_formula(data, warnings)
     check_correct_option_longest(data, warnings)
     check_wrong_choice_opener(data, warnings)
+    check_wrong_choice_length(data, errors)
     check_closing_line_both_answers(data, warnings)
     check_constant_column(data, warnings)
     check_bare_menu_arrow(data, warnings)
