@@ -1035,6 +1035,10 @@ but not in the menu):
 between the stem column and the leaves and the rule under the header row; the caption is
 bold and keeps the plot's title and its key. Header row `<th scope="col">Stem</th><th
 scope="col">Leaves</th>`, each stem a `<th scope="row">`, all leaves of a row in ONE cell.
+- **Leaves are aligned LEFT, beside the stem line: `<td style="text-align:left">`** (book form; the
+  row lengths show the shape). Learn's `stem-and-leaf` CSS centers every cell, so the style is needed
+  (Hala 2026-12-05, 9.1.TB5 in Learn: "that is not how stem and leaf look like ... it should be
+  aligned left").
 - **A variable leaf cell holds the leaves with single spaces ("0 0 3 4 5") and its
   expression is `\variable[VAR][X]` with MathML `<mn>@Variable.VAR[X]</mn>`.** Never
   `<mtext>`, with or without `\text{…}`: Learn puts the cell's SetMathML in place of
