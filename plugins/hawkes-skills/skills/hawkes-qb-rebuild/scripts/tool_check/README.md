@@ -116,3 +116,13 @@ own formula, read from the shipped JMP 19 .jsl, is run with JMP's functions (sho
 calculator rounds). R lines holding a vector (`a; b`) are now read in `compare`.
 Regression (2026-12-03): Ch 8 ci_jobs.json, ci_manual.json, ci_r.R and the Desmos files byte-identical
 (ci_jmp.jsl differs only in its output path line); Ch 8 compare on tool_run_2026-12-02 gives an identical ci_report.json.
+
+## Two-sample t cards (BEG4 9.2, 2026-12-05)
+
+`two_sample_cards.py` reads the cards ci_cards SKIPs as "card states no Result value": the pooled interval chain
+(Excel B1-B11, R x1/s1/n1 ... c(..), SPSS Compute chain sp2, E, L, U) and the Welch critical-t card
+(Excel T.INV.2T(1-B1,B2), R qt(..), SPSS IDF.T). `jobs <file>=<block>:<step>:cols:<c1,c2>` (tool's values round to
+these set columns) or `...:times:<c>` (tool's t times this column rounds to the step's technology key); then
+`excel`, `r`, `statisticspython3.bat two_sample_cards.py spss`, `compare`. It flags SPSS cards that state more
+places than Data View's F8.2 without a Decimals step, and Excel values wider than the default column.
+
