@@ -270,7 +270,7 @@ def parse_ds(t, data):
         e = typeable(d.group(1))
         if not e:
             return 'Desmos expression not typeable'
-        cl = re.search('set Confidence level to ⟦(%s)⟧' % NUM, t)
+        cl = re.search('(?:set Confidence level to|Confidence level is) ⟦(%s)⟧' % NUM, t)  # 'is' form: 8.1 fixes 2026-12-05
         if e.startswith(('ztest', 'ttest')):
             if not cl:
                 return 'Desmos test card: no confidence level'
@@ -280,7 +280,7 @@ def parse_ds(t, data):
                               r'T_{1}.\operatorname{conf}(%s).\operatorname{upper}' % cl.group(1)])
         return dict(lines=[], read=[latex(e)], cmd=[e])
     if 'ttest(N)' in t:
-        cl = re.search('set Confidence level to ⟦(%s)⟧' % NUM, t)
+        cl = re.search('(?:set Confidence level to|Confidence level is) ⟦(%s)⟧' % NUM, t)  # 'is' form: 8.1 fixes 2026-12-05
         if not data:
             return 'Desmos ttest card: no data table'
         if not cl:
