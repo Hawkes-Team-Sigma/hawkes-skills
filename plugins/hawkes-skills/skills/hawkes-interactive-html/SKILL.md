@@ -166,7 +166,7 @@ How:
 - Every distractor is still a real misconception. The pool needs enough of them to fill either side: aim for five or six candidates per part, not three. If a pool cannot reach a position, add another real misconception (one already used in a sibling part is fine). Never invent a value to fill a gap.
 - A "slip" distractor (the neighbouring table row, an off-by-one count) slips in a random direction, never always away from zero, or it sits on the same side of the answer every time.
 
-Verify: the team's audit checks the split across thousands of builds (contract check S4) and expects it to be even. **Never invent a distractor that isn't a real misconception just to even the split.** When a part's real misconceptions genuinely cannot fill every position evenly, record a waiver in the widget's test file saying why. A position at or near 0 % is a defect, not a waiver.
+Verify: the team's audit checks the split across thousands of builds (contract check S4) and expects it to be even. **Never invent a distractor that isn't a real misconception just to even the split.** When a part's real misconceptions genuinely cannot fill every position evenly, record a waiver in the widget's test file saying why. **The waiver wins when the book teaches the size check** that rules the position out (Example 6.2.3: "our answer should be a value less than 0.5000", so a positive z's left area is never among the two smallest): record it in the test file with the book's words (lesson 6.2 walk H1, Hala 2026-12-05). Otherwise a position at or near 0 % is a defect, not a waiver.
 
 ### 2. One part never gives away another, and a wrong method is never graded right
 
@@ -223,7 +223,7 @@ SVG text in a figure uses `font-family="HwLiningDigits, Georgia, serif"`.
 
 ### 6. A figure's description states the question, never the answer
 
-- The SVG is `aria-hidden="true"`, with an sr-only text description right after it (canvas figures follow accessibility rule 3 instead).
+- The SVG is named on itself: `role="img"` + `aria-labelledby` pointing at the description text, never an `aria-hidden` SVG beside a separate sr-only line, so a mouse click or a touch screen reader reads it (accessibility rule 3, round 6). Canvas figures follow the same rule.
 - The description says what is drawn -- the curve, its mean and standard deviation, the shaded region and its bounds -- using the same number format as the page.
 - It never includes the value the student is asked to find.
   - Exception: when the figure itself shows that value by design (2.2b's stacked bars show each total), accessibility rule 27 wins and the description keeps it, so a screen-reader student gets what a sighted student sees (lesson 2.2 walk C9, Hala 2026-12-04).
@@ -433,7 +433,7 @@ Every Explore the Concept widget has exactly one type, chosen by its **goal**, n
 | **Calculate** | 6. Incorporate software/apps to explore concepts and work with data | Use the widget as a calculator to find or calculate answers; there are no checked questions | calculator | 3.2 Coefficient of Variation |
 
 **Calculate (decided 2026-10-10).** A widget whose students only enter or change values and read the results is a calculator, not one of the other four types. Every type tag is a verb, so its tag is **Calculate**. It has **no goal sentence**: the box at the top is headed **How to Use This Tool** and holds only the short steps (as **How to Play** does for a game). It has no checked questions, no "What you found", no Datum send-off and no end button. A Scenario menu, when it has one, lists real situations named by the situation ("Clinic wait times"), never by the result ("Same SD, different CV"), each with a one-sentence description and question shown above the data, and the readout ends with that situation's answer. A calculator may open on its first situation, because it needs values to show. The calculators: 3.2 Coefficient of Variation, 4.3 Conditional Probability, 6.2 Normal Area, 6.3 Standardizing a Normal Distribution, 6.4 Inverse Normal, 8.2 t-Values and Areas. (5.4 Drawing Kings was moved to Discover on 2026-10-10: students answer checked questions in parts.)
-- **The distribution calculators look the same (decided 2026-10-10; model 6.2 Normal Area).** Normal area, inverse normal and t share one layout: the four region buttons stacked on the left (Left, Right, Between, Two tails), the curve on the right with only a thin edge at each cut value and its value under the axis (no tall vertical lines, no second comparison curve), then one row per value (a box, and a slider where the value can slide: df, the t- or z-value), an Area box that finds the cut value when an area is typed, and one result line at the bottom in the P( ) form. The first How to Use step names the buttons ("Choose where the area is: Left of z, Right of z, Between, or Two tails"), never "Pick a region". When a mean and standard deviation can be entered (6.4), the axis, the marker and the result change to x-values (axis from mu - 3 sigma to mu + 3 sigma, P(X < x) with z in brackets), so the picture always matches the numbers.
+- **The distribution calculators look the same (decided 2026-10-10; model 6.2 Normal Area).** Normal area, inverse normal and t share one layout: the four region buttons stacked on the left (Left, Right, Between, Two tails), the curve on the right with only a thin edge at each cut value and its value under the axis (no tall vertical lines, no second comparison curve), then one row per value (a box, and a slider where the value can slide: df, the t- or z-value), an Area box that finds the cut value when an area is typed (6.4 and 8.2 only; model 6.2 finds areas and has none), and one result line at the bottom in the P( ) form. The first How to Use step names the buttons ("Choose where the area is: Left of z, Right of z, Between, or Two tails"), never "Pick a region". When a mean and standard deviation can be entered (6.4), the axis, the marker and the result change to x-values (axis from mu - 3 sigma to mu + 3 sigma, P(X < x) with z in brackets), so the picture always matches the numbers.
 
 - **GAISE 2026 alignment and citations (BINDING, decided 2026-10-12; overrules the older rule that GAISE 3 is in every widget, that GAISE 6 is the CYUs, and that multivariable thinking is never claimed).** Every recommendation claimed for a widget, Explore or CYU, cites the 2026 GAISE College Report page for that recommendation. Source of truth, one page per recommendation (two-digit number): `https://asacollegegaise.org/recommendations/recommendation-01` to `-10`. The report's statements:
   1. Teach statistics and data science as iterative processes of gleaning insights from data to inform evidence-based decisions.
@@ -647,7 +647,7 @@ Start from `assets/skeleton.html` and fill it in. The skeleton already encodes t
 
       z = (x − μ)/σ
       = (54 − 60)/4
-      = −1.5
+      = −1.50
 
   Every line has the same indent, so the equals signs do not line up under one another. Do not line them up: that would need a math table, which accessibility rule 49 allows only inside the hidden visual math.
 

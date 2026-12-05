@@ -159,7 +159,7 @@ Each finding quotes the book's wording to use instead.
 **Load:**
 - hawkes-interactive-html: "Multi-part CYUs", "Controls", "Completion note", "Datum's goal", "Widget types and figures", "Title bar"
 - hawkes-widget-accessibility: the rule numbers for tabs, status messages and Reset
-- memories: ot-match-earlier-chapters (the same principle: copy built patterns)
+- memories: ot-house-rules (the same principle: copy built patterns)
 
 **Check:**
 - Same control names and positions (`Next part`, `Reset`, `New values for Part x`, `Show answer`, `Try another scenario`).
