@@ -3209,6 +3209,35 @@ def check_wrong_choice_opener(q, warnings):
                                 f"with 'Remember that ...' (approved rule C10)")
 
 
+_FR_GEE_BANNED = ("It appears you", "The answer you submitted is incorrect")
+
+
+def check_fr_gee_banned_opener(q, errors):
+    """ee-gee-wording (ERROR): a free-response general error explanation never carries
+    "It appears you ..." or "The answer you submitted is incorrect." in its BODY. The
+    header (before the first divider) restates the question and is not read. The
+    select-all opener belongs to multiple-choice steps only, so it is never lifted here.
+    Added 2026-12-05 (Hala, 9.2 walk): check_rubric.py enforced this, the validator did
+    not, and 9.2.CQ3's free-response GEE opening "It appears you made a mistake in one
+    of the following areas:" passed validation."""
+    sep = "<br />\n<br />\n"
+    for label, st in _iter_steps(q):
+        if not isinstance(st, dict) or st.get("answerType", "freeResponse") != "freeResponse":
+            continue
+        gee = st.get("explainError") or ""
+        if not gee.strip():
+            continue
+        body = gee.split(sep, 1)[1] if sep in gee else gee
+        for txt in _render_versions(body, q, limit=1):
+            plain = re.sub(r"\s+", " ", _strip_tags(txt).replace("&nbsp;", " "))
+            hit = next((b for b in _FR_GEE_BANNED if b in plain), None)
+            if hit:
+                errors.append(f"{label}.explainError: free-response general error explanation opens with "
+                              f"banned phrasing {hit!r} -- use the definition form or 'You may have made a "
+                              f"mistake in one of the following:' + <ol> (ee-gee-wording)")
+                break
+
+
 def check_closing_line_both_answers(q, warnings):
     """B8: with two accepted answers (technology and the table), the Therefore line gives both
     and says which is more accurate: "... is 0.1356 using technology, which is more accurate, or
@@ -8207,6 +8236,7 @@ def run_checks(data):
     check_fr_closer_names_quantity(data, warnings)
     check_gee_one_structure(data, warnings)
     check_answer_decimals_stored(data, errors)
+    check_fr_gee_banned_opener(data, errors)          # ee-gee-wording, 9.2 walk 2026-12-05
 
     # --- BEG4 ch5-6 Elite notes and close review, 2026-11-18 ---
     check_mathml_cell_raw_lt(data, errors)

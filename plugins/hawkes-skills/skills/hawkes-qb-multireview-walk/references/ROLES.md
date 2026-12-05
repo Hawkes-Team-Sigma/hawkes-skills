@@ -21,8 +21,9 @@ Each reviewer works alone, on the same walk material, and stays in its lane. A p
 | Thread mode: the story across lessons (shared opening, lesson order, hand-offs, scope, GAISE stages, the decision) | arc | student: cross-lane only |
 | Thread mode: the guides, the dataset workbook and the GAISE map against the questions | guides | — |
 
-Every lane: Explain Error is about 120 rendered characters at most, in the "Remember that X, not Y." form plus the
-closer "You may want to check your work and try again." (memory feedback-what-went-wrong-and-fix). Every proposed
+Every lane: the "Remember that X, not Y." sentence of an Explain Error is at most 120 rendered characters, plus the
+closer "You may want to check your work and try again." (written rule: hawkes-beg-authoring-rules C10, length
+clarified 2026-12-05; team content rules C10). Every proposed
 fix states its rendered character count when it is feedback or a choice.
 
 ## student

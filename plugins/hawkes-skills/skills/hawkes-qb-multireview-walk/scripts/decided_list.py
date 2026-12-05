@@ -73,9 +73,63 @@ else:
     out += ["(settled_rules.py not found at %s)" % SETTLED, ""]
 
 out += ["## Earlier walks, gates and notes for these questions", ""]
+note_paths = []
 for g in a.notes_glob:
     for p in sorted(glob.glob(os.path.join(a.repo, g))):
         out.append("- " + p)
+        note_paths.append(p)
+
+# 9.2 walk (2026-12-05): reviewers had to open review.json to see what a gate had settled, and re-argued the
+# earlier Learn walk's F items as if they were decisions. Copy both in, each marked for what it is.
+import json, re
+names = set()
+for f in files:
+    try:
+        n = json.load(open(f, encoding="utf-8")).get("name")
+        if n:
+            names.add(n)
+    except Exception:
+        pass
+settled, logged = [], []
+for p in note_paths:
+    roots = [p] if os.path.isdir(p) else []
+    for r in roots:
+        for rv in sorted(glob.glob(os.path.join(r, "**", "_content_gate", "review.json"), recursive=True)):
+            try:
+                ev = json.load(open(rv, encoding="utf-8"))
+            except Exception:
+                continue
+            for fd in ev.get("findings") or []:
+                if names and fd.get("question") not in names:
+                    continue
+                settled.append("- **%s** (%s by %s%s): %s  \n  source: %s" % (
+                    fd.get("question", "?"), fd.get("status", "?"), fd.get("approved_by", "?"),
+                    (", " + fd["approved_on"]) if fd.get("approved_on") else "", fd.get("text", ""), rv))
+    md = [p] if (os.path.isfile(p) and re.search(r"live_test.*\.md$", p)) else \
+        (sorted(glob.glob(os.path.join(p, "*live_test*.md"))) if os.path.isdir(p) else [])
+    for m in md:
+        txt = open(m, encoding="utf-8").read()
+        sec = re.split(r"^## Findings[^\n]*\n|^## Logged[^\n]*\n", txt, maxsplit=1, flags=re.M)
+        if len(sec) < 2:
+            continue
+        body = re.split(r"^## ", sec[1], maxsplit=1, flags=re.M)[0]
+        items, keep = [], False
+        for l in body.splitlines():                     # an item and its indented continuation lines
+            if l.startswith("- "):
+                keep = True
+            elif not l.startswith("  "):
+                keep = False
+            if keep:
+                items.append(l)
+        if items:
+            logged.append("### %s" % m)
+            logged += items + [""]
+out += ["", "## Settled by an earlier gate review (review.json findings, approved)", ""]
+out += settled or ["(none found in the notes folders)"]
+out += ["", "## Logged by an earlier Learn walk: LOGGED, NOT DECIDED",
+        "These were noted in a live walk and never brought to Hala as decisions (one review, one fix batch, one "
+        "check). A lane may raise one as a finding with its rule; it is not a settled item and not a reason to drop.", ""]
+out += logged or ["(none found in the notes folders)"]
 out += ["", "Also: Hala's standing rules in the memory folder (index MEMORY.md) and the tracker notes (settled-rules-list memory)."]
 
 os.makedirs(a.out, exist_ok=True)

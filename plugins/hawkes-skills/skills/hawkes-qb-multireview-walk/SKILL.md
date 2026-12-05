@@ -29,7 +29,9 @@ python scripts/decided_list.py "<walk folder>" "<question files or folder>" --no
 Walk folder: QB-source `Claude outputs/<BOOK>_<lesson>_multireview_<date>/`. prep_walk writes frozen copies + SHA,
 tags.md, every version filled the way Learn fills it (with each choice's / wrong answer's Explain Error and the
 general error explanation), Learn-look previews, and a full-page screenshot of version 1 with Hint and Solution
-open. decided_list writes DECIDED.md (commit messages of every file, settled rulings, earlier walk/gate folders).
+open. decided_list writes DECIDED.md (commit messages of every file, settled rulings, earlier walk/gate folders,
+the approved findings of every earlier gate review.json, and an earlier Learn walk's findings marked LOGGED, NOT
+DECIDED; 9.2 walk, 2026-12-05). Pass `--notes-glob` so it finds them (e.g. "Claude outputs/BEG4_9*2*").
 Then copy `references/COMMON_BRIEF.md` to the walk folder and fill every {{…}}.
 
 ## Step 2: run the review

@@ -152,6 +152,8 @@ The rule or definition first, then why it applies, then the formula centred, the
 
 Solutions do not recompute values the stem already gives, repeat the setup, walk through every wrong option, bring in outside facts, or add a “Thus, …” sentence that repeats the “Therefore” line.
 
+*Clarified 2026-12-05 (Hala, 9.2 walk):* a select-all step is the exception. Its Solution takes each choice in turn before concluding (rule select-all-one-gee), because every choice is a separate true-or-false decision.
+
 **C4. The closing line.** [2026-09-28, 2026-10-14]
 
 - Multiple choice: `Therefore, the correct answer is: "<option text>".` (colon after *is*, the option quoted exactly).
@@ -181,6 +183,8 @@ A short redirect, since each wrong choice has its own explanation.
 
 Start with “Remember that …” (or a close form) and end with “You may want to check your work and try again.” They never point at another choice.
 
+*Clarified 2026-12-05 (Hala, 9.2 walk):* the “Remember that …” sentence is at most 120 rendered characters (the closer is not counted). It names what went wrong and points to the fix: “Remember that X, not Y.”
+
 Exception: when the wrong answer is a correct step of the right method and the student has only not finished, the explanation says so and names the missing step. For example: “You’re on the right track! Don’t forget to write the answer as a percentage instead of a decimal.” or “You’re almost there; don’t forget to round to 2 decimal places.” Use this only when the answer is a correct step of the right method.
 
 When possible, add this common error as its own wrong answer: the value a student gets by forgetting the last step (the decimal when a percentage is asked, the unrounded value, the value before the final subtraction), with this feedback. This applies to free-response steps as well as multiple choice.
@@ -200,6 +204,8 @@ Say a category “adds the most to χ²”. Do not use the word “term” (not 
 **D1. Balanced choices.** [standing rule]
 
 All choices are about the same length; the correct answer is never the longest or most detailed. Every distractor is a plausible misconception a student could hold.
+
+*Clarified 2026-12-05 (Hala, 9.2 walk):* "never the longest" is measured as the validator's D1 check: the correct option is never **clearly** the longest, meaning 30% and 15 characters longer than the next longest choice, in half the versions or more. A correct option that is only a few characters longer is not a finding.
 
 **D2. Choices must be distinguishable.** [2026-10-06]
 

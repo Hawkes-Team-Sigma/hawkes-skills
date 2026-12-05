@@ -640,8 +640,10 @@ TOPICS = [
      "comparing it to another answer choice",
      ["never points at another answer choice"]),
     ("hint-question-specific-solution-follows",
-     "The Hint turns the concept into steps for THIS question (actual names, columns, "
-     "graphs) and the Solution walks the same steps in the same order",
+     "RETIRED 2026-12-05 (Hala, 9.2 walk): the Hint no longer turns the concept into steps for "
+     "THIS question. The BINDING 'Hint and Step-By-Step levels' rule (2026-11-20) wins: the Hint "
+     "body teaches in general form only, the Step-By-Step applies it. What still holds: the "
+     "Solution walks the method in the order the Hint names it",
      ["the solution follows the hint"]),
     ("solution-references-previous-part",
      "A Solution that uses a value from an earlier part says so: 'From Part 1, we know "
@@ -741,7 +743,7 @@ TOPICS = [
     ("ee-gee-wording",        "Per-answer EEs and FR GEEs open 'Remember that…' and never carry "
                               "'The answer you submitted is incorrect.' / 'It appears you…'; the "
                               "MC-step GEE filler body IS that sentence and is EXEMPT",
-     ["per-distractor ee", "safety-net sentence"]),
+     ["per-distractor ee", "safety-net sentence", "free-response general error explanation opens with"]),
     ("ee-redirect-separator", "A per-answer EE separates its closer with SEP_PARA (<br /><br />), "
                               "never the Header/Body divider — the writer turns the FIRST "
                               "<br />\\n<br />\\n into the divider, which would promote the diagnosis "

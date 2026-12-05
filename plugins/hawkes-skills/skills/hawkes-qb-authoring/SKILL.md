@@ -177,12 +177,16 @@ hand-pick a code:
 The code encodes topic / subtopic / cognitive type, so nothing else needs
 tagging for the objective.
 
-**2. Field (scenario discipline) — REQUIRED.** Set `"field"` to the discipline
-of the scenario: `Education`, `Business`, `Medicine / Pre-Med`, `Public Health`,
-`Finance`, `Engineering`, `Sports`, `Technology`, `Communications / Journalism`,
-`Environmental Science`, `Sociology`, `Biology`, `Political Science`,
-`Agriculture / Food Science`, `Nursing / Allied Health`, `Economics`,
-`Psychology`, `Criminal Justice / Criminology`, `Manufacturing`, etc.
+**2. Field (scenario discipline) — REQUIRED.** Set `"field"` to exactly one label
+of the controlled list in hawkes-beg-authoring-rules §9 ("Scenario fields"),
+verbatim; the list there wins (aligned 2026-12-05, 9.2 walk): `Business / Management`,
+`Economics`, `Finance`, `Psychology`, `Sociology`, `Political Science`, `Biology`,
+`Public Health`, `Nursing / Allied Health`, `Engineering`, `Computer Science`,
+`Data Science / Analytics`, `Technology`, `Education`, `Environmental Science`,
+`Agriculture / Food Science`, `Communications / Journalism`,
+`Criminal Justice / Criminology`, `Medicine / Pre-Med`, `General`,
+`Mixed (Iterated scenario)`, `Sports`. Never `Business` alone or `Manufacturing`
+(manufacturing and quality control go under `Engineering`).
 - An abstract concept question with no real-world scenario → `"field": "General"`.
 - A scenario that rotates disciplines per iteration → `"Mixed (Iterated scenario)"`.
 - Do **NOT** use `Statistics` — abstract items are `General`.

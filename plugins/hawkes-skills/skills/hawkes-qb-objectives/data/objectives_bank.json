@@ -1,5 +1,5 @@
 {
- "count": 836,
+ "count": 841,
  "objectives": [
   {
    "objective": "Calculate the best point estimate for a population standard deviation given a data set",
@@ -98,6 +98,17 @@
    "cognitiveType": "Understanding",
    "gaise": null,
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Analyze how the confidence level and the sample sizes affect the width of a confidence interval for the difference between two population means",
+   "objectiveId": "CM-20-R-07",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -596,11 +607,33 @@
    "source": "seed"
   },
   {
+   "objective": "Determine whether the samples in a scenario are independent, as required for a confidence interval for the difference between two population means",
+   "objectiveId": "CM-20-R-06",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Distinguish between statistical significance and practical importance using a confidence interval",
    "objectiveId": "CM-40-U-03",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Proportions",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Distinguish between statistical significance and practical importance using a confidence interval for the difference between two population means",
+   "objectiveId": "CM-20-U-16",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
@@ -838,7 +871,7 @@
    "source": "seed"
   },
   {
-   "objective": "Identify whether the conditions required to conduct an F-test for comparing two population variances are satisfied in a given scenario",
+   "objective": "Identify whether the requirements for constructing a confidence interval for the ratio of two population variances are met in a given scenario",
    "objectiveId": "CM-50-U-02",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
@@ -884,6 +917,17 @@
   {
    "objective": "Identify which aspects of the data influence a two‑sample t‑test and which do not",
    "objectiveId": "CM-20-U-14",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify which requirement for constructing a confidence interval for the difference between two population means (&sigma; known) is not met in a given scenario",
+   "objectiveId": "CM-20-U-17",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Independent Means",
@@ -3819,7 +3863,7 @@
    "source": "seed"
   },
   {
-   "objective": "Compare confidence intervals for two population standard deviations, and decide which process is more consistent",
+   "objective": "Compare confidence intervals for two population standard deviations, and decide which population is more consistent",
    "objectiveId": "EP-20-R-04",
    "unit": "EP",
    "topic": "Estimation: One Population",
@@ -4487,6 +4531,17 @@
    "cognitiveType": "Reasoning",
    "gaise": "Data Investigation",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Classify the shape of a distribution from its graph",
+   "objectiveId": "GD-50-U-03",
+   "unit": "GD",
+   "topic": "Graphical Displays of Data",
+   "subtopic": "Distribution Shape",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Investigation",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -5400,6 +5455,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the hypotheses and the Type I and Type II errors of a test and evaluate which error is more consequential in a real-world context",
+   "objectiveId": "HT-10-R-03",
+   "unit": "HT",
+   "topic": "Hypothesis Testing: One Population and Chi-Square",
+   "subtopic": "Hypothesis Testing Foundations",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -7801,6 +7867,28 @@
    "source": "seed"
   },
   {
+   "objective": "Determine how increasing the sample size changes the probability that a sample mean exceeds a given value and calculate the new probability",
+   "objectiveId": "SD-30-R-04",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Probabilities for Sample Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine how increasing the sample size changes the probability that a sample proportion exceeds a given value and calculate the new probability",
+   "objectiveId": "SD-40-R-03",
+   "unit": "SD",
+   "topic": "Sampling Distributions",
+   "subtopic": "Sampling Distribution of the Proportion",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine the shape of the sampling distribution of the sample mean for different population distributions using the Central Limit Theorem",
    "objectiveId": "SD-20-R-08",
    "unit": "SD",
@@ -7823,8 +7911,8 @@
    "source": "seed"
   },
   {
-   "objective": "Determine whether a quantity is described by the population distribution or the sampling distribution of the sample mean",
-   "objectiveId": "SD-10-R-02",
+   "objective": "Determine whether a quantity is described by the population distribution or the sampling distribution of the sample mean and calculate the mean and standard deviation of that distribution",
+   "objectiveId": "SD-10-R-05",
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Sampling Distribution of the Mean",
@@ -7840,17 +7928,6 @@
    "topic": "Sampling Distributions",
    "subtopic": "Sampling Distribution of the Proportion",
    "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
-   "objective": "Determine whether to use the z-score formula for an individual value or for a sample mean",
-   "objectiveId": "SD-30-U-04",
-   "unit": "SD",
-   "topic": "Sampling Distributions",
-   "subtopic": "Probabilities for Sample Means",
-   "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
    "source": "seed"
@@ -7878,14 +7955,14 @@
    "source": "seed"
   },
   {
-   "objective": "Evaluate a concern about a sample mean result and decide on an appropriate course of action",
-   "objectiveId": "SD-30-R-04",
+   "objective": "Distinguish between the z-score formula for an individual value and the z-score formula for a sample mean",
+   "objectiveId": "SD-30-U-04",
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Probabilities for Sample Means",
-   "cognitiveType": "Reasoning",
-   "gaise": "Communicating Results",
-   "questionType": "Reasoning",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -7897,28 +7974,6 @@
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
-   "objective": "Explain how increasing the sample size changes the probability that a sample mean exceeds a given value",
-   "objectiveId": "SD-30-R-06",
-   "unit": "SD",
-   "topic": "Sampling Distributions",
-   "subtopic": "Probabilities for Sample Means",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Explain how increasing the sample size changes the probability that a sample proportion exceeds a given value",
-   "objectiveId": "SD-40-R-03",
-   "unit": "SD",
-   "topic": "Sampling Distributions",
-   "subtopic": "Sampling Distribution of the Proportion",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -7955,8 +8010,8 @@
    "source": "seed"
   },
   {
-   "objective": "Interpret the center and spread of a sampling distribution of sample means from its graph",
-   "objectiveId": "SD-10-U-05",
+   "objective": "Interpret the center and spread of a sampling distribution of sample means from its graph and calculate the population standard deviation",
+   "objectiveId": "SD-10-U-06",
    "unit": "SD",
    "topic": "Sampling Distributions",
    "subtopic": "Sampling Distribution of the Mean",
@@ -7977,7 +8032,7 @@
    "source": "seed"
   },
   {
-   "objective": "Verify the conditions for a normal approximation to the sampling distribution of the sample proportion and determine the distribution to use when they fail",
+   "objective": "Verify the conditions for a normal approximation to the sampling distribution of the sample proportion and determine which distribution to use",
    "objectiveId": "SD-40-R-04",
    "unit": "SD",
    "topic": "Sampling Distributions",
@@ -8252,6 +8307,17 @@
    "source": "seed"
   },
   {
+   "objective": "Classify a graph as a time‑series graph or a cross‑sectional graph",
+   "objectiveId": "DS-60-U-01",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Time Series and Cross-Sectional Data",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Classify a statistical study and determine the conclusions it supports",
    "objectiveId": "DS-20-R-02",
    "unit": "DS",
@@ -8356,17 +8422,6 @@
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Data Types and Levels of Measurement",
-   "cognitiveType": "Understanding",
-   "gaise": "Data Gathering",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Classify a graph as a time‑series graph or a cross‑sectional graph",
-   "objectiveId": "DS-60-U-01",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Time Series and Cross-Sectional Data",
    "cognitiveType": "Understanding",
    "gaise": "Data Gathering",
    "questionType": "Understanding",

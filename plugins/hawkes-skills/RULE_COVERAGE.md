@@ -7,10 +7,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | tracked rules | 198 |
 | **not enforced at all** (manual review only) | **27** |
 | enforced as a WARNING only (never blocks) | 98 |
-| ADVISORY only — a NOTE, deliberately not enforced | 7 |
-| not in any authoring doc | 36 |
+| ADVISORY only — a NOTE, deliberately not enforced | 6 |
+| not in any authoring doc | 37 |
 | not on the reviewer checklist | 121 |
-| validator checks total | 124 ERROR / 207 WARN |
+| validator checks total | 126 ERROR / 207 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -60,8 +60,8 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **ee-no-pointing-at-other-option** — An Error Explanation says why the chosen option falls short without naming or comparing it to another answer choice  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
-- **hint-question-specific-solution-follows** — The Hint turns the concept into steps for THIS question (actual names, columns, graphs) and the Solution walks the same steps in the same order  
-  documented in: hawkes-beg-authoring-rules/SKILL.md  
+- **hint-question-specific-solution-follows** — RETIRED 2026-12-05 (Hala, 9.2 walk): the Hint no longer turns the concept into steps for THIS question. The BINDING 'Hint and Step-By-Step levels' rule (2026-11-20) wins: the Hint body teaches in general form only, the Step-By-Step applies it. What still holds: the Solution walks the method in the order the Hint names it  
+  documented in: **nowhere**  
   reviewer: **not checked**
 - **single-value-variable** — A variable holding a single value is typed into the Expression Builder instead; the variable is deleted. SCOPED 2026-09-18: NOT a column whose cells hold a whole baked TABLE. 3.3.TB6's two constant columns carry the data table itself, and typing them in moved 52 hand-written <math> cells out of the variable channel into six authored fields, where table-cell-expression fails them  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
@@ -214,7 +214,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `figure-label-consistency` | NONE | 0/0 | 20a | 1 |
 | `hawkes-availability-note` | NONE | 0/0 | — | 1 |
 | `hidden-description-preview` | NONE | 0/0 | 15b | 1 |
-| `hint-question-specific-solution-follows` | NONE | 0/0 | — | 1 |
+| `hint-question-specific-solution-follows` | NONE | 0/0 | — | 0 |
 | `hint-solution-same-words` | NONE | 0/0 | 10d | 1 |
 | `list-order-type` | NONE | 0/0 | 19l | 1 |
 | `no-repeat-restated-sentence` | NONE | 0/0 | 10c | 1 |
@@ -328,7 +328,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `wrong-choice-opener` | WARN | 0/1 | — | 0 |
 | `ztable-caption-structure` | WARN | 0/1 | — | 3 |
 | `answer-choice-count` | NOTE | 0/0 | — | 1 |
-| `answer-decimals-stored` | NOTE | 0/0 | — | 2 |
+| `answer-decimals-stored` | ERROR | 1/0 | — | 2 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 6/9 | 0, 7, 8, 13, 19q | 8 |
@@ -340,10 +340,10 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `counting-notation-braced` | ERROR | 1/0 | 19q | 1 |
 | `counting-notation-spoken` | ERROR | 1/0 | 19q | 1 |
 | `cv-ratio-data` | ERROR | 2/0 | 1 | 1 |
-| `decimal-accuracy` | ERROR | 3/3 | 16a | 9 |
+| `decimal-accuracy` | ERROR | 4/3 | 16a | 9 |
 | `div-spacing` | ERROR | 3/10 | 7 | 7 |
 | `dotted-names` | ERROR | 1/4 | 12c, 19h | 7 |
-| `ee-gee-wording` | ERROR | 2/1 | — | 5 |
+| `ee-gee-wording` | ERROR | 3/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
 | `expr-refs-variable-only` | ERROR | 13/17 | 12d, 14a, 14b, 14c, 14d | 9 |

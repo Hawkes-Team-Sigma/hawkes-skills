@@ -355,10 +355,10 @@
  {
   "id": "answer-decimals-stored",
   "statement": "When the stem says 'Round your answer to N decimal places', every answer and distractor is stored with N places, trailing zeros included (10.00), 'if necessary' or not (Elite, 5.2.CQ6, 2026-11-06). ADVISORY: grading is unaffected",
-  "enforced": "NOTE",
-  "error_checks": 0,
+  "enforced": "ERROR",
+  "error_checks": 1,
   "warn_checks": 0,
-  "note_checks": 1,
+  "note_checks": 0,
   "reviewer_items": [],
   "documented_in": [
    "hawkes-beg-authoring-rules/SKILL.md",
@@ -1126,15 +1126,13 @@
  },
  {
   "id": "hint-question-specific-solution-follows",
-  "statement": "The Hint turns the concept into steps for THIS question (actual names, columns, graphs) and the Solution walks the same steps in the same order",
+  "statement": "RETIRED 2026-12-05 (Hala, 9.2 walk): the Hint no longer turns the concept into steps for THIS question. The BINDING 'Hint and Step-By-Step levels' rule (2026-11-20) wins: the Hint body teaches in general form only, the Step-By-Step applies it. What still holds: the Solution walks the method in the order the Hint names it",
   "enforced": "NONE",
   "error_checks": 0,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
-  "documented_in": [
-   "hawkes-beg-authoring-rules/SKILL.md"
-  ]
+  "documented_in": []
  },
  {
   "id": "solution-references-previous-part",
@@ -1426,7 +1424,7 @@
   "id": "ee-gee-wording",
   "statement": "Per-answer EEs and FR GEEs open 'Remember that…' and never carry 'The answer you submitted is incorrect.' / 'It appears you…'; the MC-step GEE filler body IS that sentence and is EXEMPT",
   "enforced": "ERROR",
-  "error_checks": 2,
+  "error_checks": 3,
   "warn_checks": 1,
   "note_checks": 0,
   "reviewer_items": [],
@@ -2070,7 +2068,7 @@
   "id": "decimal-accuracy",
   "statement": "Stated rounding matches metadata.DecimalAccuracy",
   "enforced": "ERROR",
-  "error_checks": 3,
+  "error_checks": 4,
   "warn_checks": 3,
   "note_checks": 1,
   "reviewer_items": [

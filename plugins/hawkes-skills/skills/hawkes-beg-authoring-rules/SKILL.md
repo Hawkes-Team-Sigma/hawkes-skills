@@ -72,7 +72,11 @@ revised in that review and overrule older text here:
   ethnicities, not the same few reused; show men and women outside traditional
   gender roles (a woman who is the CEO, a man making lunch for his children).
 - **C10 (wrong-choice explanations):** "Remember that ..." and the closer, never
-  pointing at another choice. **Exception:** when the wrong answer is a correct
+  pointing at another choice. **Length (Hala 2026-12-05, from the 9.2 walk):** the
+  "Remember that ..." sentence is at most 120 rendered characters (the closer is not
+  counted), and it names what went wrong and points to the fix ("Remember that X,
+  not Y."). Count the characters as Learn draws them: maths as its spoken-free
+  visible text, entities as one character. **Exception:** when the wrong answer is a correct
   step of the right method and the student only has not finished, say so and
   name the missing step: "You're on the right track! Don't forget to write the
   answer as a percentage instead of a decimal." or "You're almost there; don't
@@ -4331,15 +4335,13 @@ Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
   command with no variable stays `<code>` plus a twin.
 - **After a Technology Instructions panel, one `<br />` before the next text**
   (Elite, 3.3.TB8, 2026-09-25) — not none (`</div></div>Therefore`), not two.
-- **The Hint is specific to the question, and the Solution follows the Hint.**
-  A Hint that restates the general concept (the GEE's job) was flagged on
-  2.2.TB5, TB7 and 2.4.TB19. Turn the concept into steps for THIS question —
-  start from the textbook definition, name the actual columns, bars or graphs
-  (TB7: *"use the actual graph names instead of 'one graph', 'the other
-  graph'"*), and end where the student can act. The Solution then walks the same
-  steps in the same order, so the student sees the Hint lead to the answer. A
-  per-iteration detail the Hint needs (a column name, a course) goes in its own
-  variable column.
+- **RETIRED 2026-12-05 (Hala, 9.2 walk): "The Hint is specific to the question."**
+  This bullet (2.2.TB5, TB7, 2.4.TB19, 2026-09) told the Hint to turn the concept
+  into steps for THIS question. The BINDING rule "Hint and Step-By-Step levels"
+  (Hala, 2026-11-20, near the top of this file) replaced it: the Hint body
+  teaches in general form only, and applying the idea to this question is the
+  Step-By-Step's job. Do not cite the old bullet in a review. What still holds
+  from it: the Solution walks the method in the order the Hint names it.
   **The Solution DERIVES what the Hint asks for; it never starts from the answer
   and checks it** (Elite, 3.2.CQ8, 2026-09-25). The Hint said *"find how many
   standard deviations the interval covers on each side of the mean"*; the
