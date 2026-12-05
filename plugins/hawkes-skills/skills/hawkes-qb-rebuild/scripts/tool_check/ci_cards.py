@@ -289,6 +289,14 @@ def parse_ds(t, data):
                     read=[r'T_{1}.\operatorname{conf}(%s).\operatorname{lower}' % cl.group(1),
                           r'T_{1}.\operatorname{conf}(%s).\operatorname{upper}' % cl.group(1)],
                     cmd=['N=[%d values]; ttest(N) (level %s)' % (len(data), cl.group(1))])
+    # menu route only (8.2 walk 2026-12-05 removed the typed line; desmos-menu-functions-only): t-distribution,
+    # Cumulative Probability, Inner region, COMPUTE Bounds, "Area is 0.98": the bounds are the
+    # (1 -/+ area)/2 quantiles; the card reads the upper one (the lower one with its sign changed)
+    m = re.search('t-distribution .*?degrees of freedom (?:is )?⟦(\d+)⟧ .*?Inner region.*?Area is ⟦(%s)⟧' % NUM, t)
+    if m and 'Bounds' in t:
+        df, a = m.group(1), m.group(2)
+        e = 'tdist(%s).inversecdf((1+%s)/2)' % (df, a)
+        return dict(lines=[], read=[latex(e)], cmd=['menu: t-distribution df %s, Inner, Bounds, area %s' % (df, a)])
     return 'Desmos card: no typed expression found'
 
 
@@ -311,10 +319,13 @@ def parse_jmp(t, data):
     if 'DistributionCalculator' in t:
         # "Set Distribution to t and DF to 9" or, since 2026-11-21, "Distribution is t and DF is 9"
         dist = re.search(r'(?:Set Distribution to|Distribution is) (t|Chi Square) and DF (?:to|is) ⟦(\d+)⟧', t)
-        p = re.search('Central probability and type ⟦(%s)⟧ in Probability' % NUM, t)
+        # "... Central probability and type 0.98 in Probability" or, since the 8.2 walk (2026-12-05),
+        # "choose Central probability ; Probability is 0.98"
+        p = re.search('Central probability (?:and type ⟦(%s)⟧ in Probability|; Probability is ⟦(%s)⟧)' % (NUM, NUM), t)
         if not dist or not p:
             return 'JMP Distribution Calculator: distribution, DF or probability not found'
-        out = dict(calc=dist.group(1), df=dist.group(2), p=p.group(1), cmd=['%s DF %s central %s' % (dist.group(1), dist.group(2), p.group(1))])
+        pv = p.group(1) or p.group(2)
+        out = dict(calc=dist.group(1), df=dist.group(2), p=pv, cmd=['%s DF %s central %s' % (dist.group(1), dist.group(2), pv)])
         if dist.group(1) == 'Chi Square':
             k = re.search('Divide ⟦\\(\\d+-1\\)\\([^⟧]*\\)=(%s)⟧' % NUM, t)
             v = re.search('⟦low=(%s)⟧ , ⟦high=(%s)⟧' % (NUM, NUM), t)
