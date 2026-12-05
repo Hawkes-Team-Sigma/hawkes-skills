@@ -68,7 +68,7 @@ def make_jobs(specs):
             base = dict(q=os.path.basename(f), part=int(step) + 1, block=blk, v=v, kind=kind,
                         key=[row[c] for c in cols] if kind == 'cols' else keys,
                         mult=float(row[cols[0]]) if kind == 'times' else None)
-            for tool in ('xl', 'r', 'sp'):
+            for tool in ('xl', 'r', 'sp', 'jmp', 'ds'):
                 seg = panel(st['solution'], blk, tool)
                 if seg is None:
                     skips.append(dict(base, tool=tool, reason='no panel'))
@@ -83,6 +83,33 @@ def make_jobs(specs):
                 elif tool == 'r':
                     j['cmds'] = [clean(x) for x in re.findall(r'[Tt]ype ⟦([^⟧]+)⟧', t)]
                     j['card'] = card_values(t, 'returns')
+                elif tool == 'jmp':
+                    # Sample Index calculators are dialogs no script fills: their own formulas (JMP 19 shipped
+                    # CITwoMeans.jsl, pooled branch; DistributionCalculator central probability) with the card's inputs.
+                    cl = re.search(r'(?:Confidence Level is|Probability:?|for Probability:?) ⟦([\d.]+)⟧', t) or \
+                        re.search(r'enter ⟦([\d.]+)⟧ for Probability', t)
+                    if 'CITwoMeans' in t:
+                        s = {}
+                        for k, lab, v in re.findall(r'Sample ⟦(\d)⟧ (Mean|Std\. Dev\.|Size) ⟦([\d.]+)⟧', t):
+                            s[(k, lab)] = v
+                        dec = re.search(r'Dec ⟦(\d+)⟧', t)
+                        pooled = 'Equal (Pool)' in t
+                        j['jsl'] = ('av1=%s; sd1=%s; n1=%s; av2=%s; sd2=%s; n2=%s; conf=%s; ' % (
+                            s[('1', 'Mean')], s[('1', 'Std. Dev.')], s[('1', 'Size')], s[('2', 'Mean')],
+                            s[('2', 'Std. Dev.')], s[('2', 'Size')], cl.group(1)) +
+                            ('df=n1+n2-2; noise=Sqrt(((n1-1)*sd1^2+(n2-1)*sd2^2)/df*(1/n1+1/n2)); ' if pooled else
+                             'noise=Sqrt(sd1^2/n1+sd2^2/n2); df=Round(noise^4/((sd1^2/n1)^2/(n1-1)+(sd2^2/n2)^2/(n2-1)),4); ') +
+                            'q=t Quantile(1-(1-conf)/2, df); res=Char(Round((av2-av1)-q*noise,4),30,15)||";"||'
+                            'Char(Round((av2-av1)+q*noise,4),30,15);')
+                        j['shows_dp'] = int(dec.group(1)) if dec else None
+                    else:
+                        df = re.search(r'DF is ⟦([\d.]+)⟧', t)
+                        j['jsl'] = 'res=Char(Round(t Quantile(1-(1-%s)/2, %s),4),30,15);' % (cl.group(1), df.group(1))
+                        j['shows_dp'] = 4
+                    j['card'] = card_values(t, ': ' if 'CITwoMeans' in t else 'reads')
+                elif tool == 'ds':
+                    j['text'] = t
+                    j['card'] = card_values(t, ': ' if 'click each bound' in t else 'reads')
                 else:
                     found = []
                     for p in (r'enter (\w+) as the Target Variable[^⟦]*⟦([^⟧]+)⟧', r'Target Variable (\w+)\b[^⟦]*⟦([^⟧]+)⟧',
@@ -186,6 +213,45 @@ def run_spss():
     print('spss', len(res), 'jobs')
 
 
+def run_jmp():
+    """JMP by automation (JMP open, no dialog): each job's calculator formula, one line per job."""
+    import time
+    import win32com.client as W
+    jobs = load('jmp')
+    target = os.path.join(OUT, 'two_sample_jmp_out.txt').replace('\\', '/')
+    if os.path.exists(target):
+        os.remove(target)
+    lines = ['Names Default To Here(1); out = "";']
+    for k, j in enumerate(jobs):
+        lines.append('Try(%s out = out || "J%d " || res || "\\!N", out = out || "J%d ERROR\\!N");' % (j['jsl'], k, k))
+    lines.append('Save Text File("%s", out);' % target)
+    src = os.path.join(OUT, 'two_sample_jmp.jsl')
+    open(src, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    app = W.Dispatch('JMP.Application')
+    app.RunJSLFile(src)
+    for _ in range(120):
+        if os.path.exists(target):
+            break
+        time.sleep(1)
+    got = {}
+    for ln in open(target, encoding='utf-8').read().splitlines():
+        m = re.match(r'J(\d+) (.*)', ln)
+        if m:
+            got[int(m.group(1))] = m.group(2)
+    res = [dict(j, fulls=[float(x) for x in got.get(k, '').split(';') if x.strip()]) for k, j in enumerate(jobs)]
+    json.dump(res, open(os.path.join(OUT, 'two_sample_jmp.json'), 'w', encoding='utf-8'), indent=0)
+    print('jmp', len(res), 'jobs;', sum(1 for r in res if not r['fulls']), 'errors')
+
+
+def take_desmos(path):
+    """Desmos runs in the browser pane (HelperExpression numericValue, tdist(df, shift, scale).inversecdf);
+    `path` holds [[job index, [values]], ...] as the javascript tool returned it."""
+    jobs = json.load(open(os.path.join(OUT, 'two_sample_jobs.json'), encoding='utf-8'))['jobs']
+    res = [dict(jobs[k], fulls=v) for k, v in json.load(open(path, encoding='utf-8'))]
+    json.dump(res, open(os.path.join(OUT, 'two_sample_desmos.json'), 'w', encoding='utf-8'), indent=0)
+    print('desmos', len(res), 'jobs')
+
+
 def dp(s):
     return len(s.split('.')[1]) if '.' in s else 0
 
@@ -196,9 +262,10 @@ def rnd(x, k):
 
 
 def compare():
-    names = dict(xl='Excel', r='R', sp='SPSS')
+    names = dict(xl='Excel', r='R', sp='SPSS', jmp='JMP', ds='Desmos')
     rows = []
-    for tool, fn in (('xl', 'two_sample_excel.json'), ('r', 'two_sample_r.json'), ('sp', 'two_sample_spss.json')):
+    for tool, fn in (('xl', 'two_sample_excel.json'), ('r', 'two_sample_r.json'), ('sp', 'two_sample_spss.json'),
+                     ('jmp', 'two_sample_jmp.json'), ('ds', 'two_sample_desmos.json')):
         p = os.path.join(OUT, fn)
         if not os.path.exists(p):
             continue
@@ -223,7 +290,9 @@ def compare():
                 key_txt = 'tool %s vs key %s' % (got, j['key'])
             else:
                 kd = dp(j['key'][0])
-                got = rnd(fulls[0] * j['mult'], kd)
+                # JMP and Desmos: the student multiplies the value the tool shows (the card's places)
+                t_used = float(rnd(fulls[0], dp(j['card'][0]))) if tool in ('jmp', 'ds') else fulls[0]
+                got = rnd(t_used * j['mult'], kd)
                 key_ok = got == j['key'][0]
                 key_txt = 'tool t x SE = %s, technology key %s (all 100%% keys %s)' % (got, j['key'][0], j['key'])
             rows.append(dict(question=j['q'], part=j['part'], tool=names[tool], version=j['v'],
@@ -245,5 +314,9 @@ if __name__ == '__main__':
         run_r()
     elif mode == 'spss':
         run_spss()
+    elif mode == 'jmp':
+        run_jmp()
+    elif mode == 'desmos':
+        take_desmos(sys.argv[2])
     elif mode == 'compare':
         compare()

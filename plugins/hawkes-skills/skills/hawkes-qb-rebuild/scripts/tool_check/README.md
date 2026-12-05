@@ -125,4 +125,9 @@ Regression (2026-12-03): Ch 8 ci_jobs.json, ci_manual.json, ci_r.R and the Desmo
 these set columns) or `...:times:<c>` (tool's t times this column rounds to the step's technology key); then
 `excel`, `r`, `statisticspython3.bat two_sample_cards.py spss`, `compare`. It flags SPSS cards that state more
 places than Data View's F8.2 without a Decimals step, and Excel values wider than the default column.
+JMP and Desmos (same day): `jmp` runs each card's calculator formula by automation (CITwoMeans.jsl pooled or
+Welch branch, Distribution Calculator central probability; both Round(., 4) as the calculators show);
+Desmos values come from the browser pane (`tdist(df[, shift, scale]).inversecdf(..)` as HelperExpressions),
+saved as [[job index, [values]], ...] and read with `desmos <file>`. For a critical t the key check multiplies the
+value the tool SHOWS (the card's places) by the standard error column, since that is what the student types.
 
