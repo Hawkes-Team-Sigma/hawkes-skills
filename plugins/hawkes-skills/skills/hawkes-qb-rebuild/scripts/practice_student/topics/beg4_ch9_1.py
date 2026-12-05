@@ -138,15 +138,18 @@ def _routes(v, cl):
     se = sqrt(var)
     one = Decimal(str(__import__('statistics').NormalDist().inv_cdf(float(cl))))
     return {'table': ('right', z_tab(float(cl)) * se), 'tech': ('right', z_tech(float(cl)) * se),
-            'se': ('wrong', se), 'nosqrt': ('wrong', z_tab(float(cl)) * var), 'onetail': ('wrong', one * se)}
+            'se': ('wrong', se), 'nosqrt': ('wrong', z_tab(float(cl)) * var), 'onetail': ('wrong', one * se),
+            'addsd': ('wrong', z_tab(float(cl)) * (v['s1'] / sqrt(v['n1']) + v['s2'] / sqrt(v['n2'])))}
 
 
-def _intervals(v, cl):
+def _intervals(v, cl, places=2):
+    # RD2 gives whole-number statistics, so its endpoints are whole numbers (book 9.1 rounding rule; 9.1
+    # multi-reviewer walk item 29, 2026-12-05); RD1 keeps 2 places.
     d = v['x1'] - v['x2']
     R = _routes(v, cl)
-    right = {(r(d - e, 2), r(d + e, 2)) for k, e in R.values() if k == 'right'}
-    wrong = {(r(d - R[n][1], 2), r(d + R[n][1], 2)) for n in ('nosqrt', 'onetail')}
-    wrong.add((r(-d - R['table'][1], 2), r(-d + R['table'][1], 2)))
+    right = {(r(d - e, places), r(d + e, places)) for k, e in R.values() if k == 'right'}
+    wrong = {(r(d - R[n][1], places), r(d + R[n][1], places)) for n in ('nosqrt', 'onetail', 'addsd')}
+    wrong.add((r(-d - R['table'][1], places), r(-d + R['table'][1], places)))
     return right, wrong
 
 
@@ -233,8 +236,9 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch91_dependent':
         if 'Why does' in pt:
             rules = [(r'^The samples are dependent: ', bool(re.search(DEPENDENT, s))),
-                     (r'samples are the same size', F), (r'samples are too small', F),
-                     (r'^The population standard deviations are not known, so', F)]
+                     (r'samples are the same size|so they are independent and the method applies', F),
+                     (r'samples are too small', F),
+                     (r'^The population standard deviations (?:are not known, so|come from earlier studies)', F)]
         else:
             rules = [(r'^Each value in one sample is paired with a particular value', True),
                      (r'^The two sample means are close', F), (r'^Each sample has fewer than', F),
@@ -261,7 +265,7 @@ def check_choice(q, row, unit, spec, lab):
         return _judge(ch, _rules(rules), 'interval (%s, %s), threshold %s' % (lo, hi, th))
 
     if t == 'ch91_width':
-        c0 = _level(s, r'construct a (\d+)\s*% confidence interval')
+        c0 = _level(s, r'constructs? a (\d+)\s*% confidence interval')
         if 'What happens to the width' in pt and 'sample sizes are not changed' in pt:
             c1 = _level(pt, r'(?:raised|lowered) to (\d+)\s*%')
             z0, z1 = z_tab(float(c0)), z_tab(float(c1))
@@ -270,8 +274,8 @@ def check_choice(q, row, unit, spec, lab):
 
             def key(m):
                 return m.group(1) == way and m.group(2) == verb
-            rules = [(r'^The interval becomes (wider|narrower), because the critical value (increases|decreases) while the standard error stays the same', key),
-                     (r'always gives a (?:more|less) precise estimate', F), (r'^The width is unchanged', F),
+            rules = [(r'^The interval becomes (wider|narrower), because the critical value (increases|decreases) while (?:the standard error|sqrt\(\(σ 1 2 n 1\) \+ \(σ 2 2 n 2\)\)) stays the same', key),
+                     (r'(?:always )?gives a (?:more|less) precise estimate', F), (r'^The width is unchanged', F),
                      (r'cannot be determined without the values of the sample means', F)]
             return _judge(ch, _rules(rules), 'level %s to %s' % (c0, c1))
         if 'What happens to the width' in pt:
@@ -305,7 +309,7 @@ def check_choice(q, row, unit, spec, lab):
                     and _eq(_num(m.group(4)), b) and m.group(5) == small
                     and m.group(6) == 'the population mean for %s is greater.' % big)
         rules = [(r'^\S+(?: \S+)? is (\d+) %% confident that the population mean .+? for (.+?) is between (%s) and (%s) (?:[a-z -]+ )?more than the population mean for (.+?), so (.*)$' % (NUM, NUM), key),
-                 (r'^There is a \d+ % probability', F), (r'of the individual differences', F),
+                 (r'^There is a \d+ % probability', F), (r'of the individual differences|differences between individual', F),
                  (r'cannot be negative', F), (r'order of subtraction is wrong', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s) at %s' % (lo, hi, cl))
 
@@ -327,7 +331,7 @@ def check_choice(q, row, unit, spec, lab):
         if cl is None:
             for _, u, _ in q.parts():
                 cl = cl or _level(_part_text(q, row, u), r'Which interval is the (\d+)\s*% confidence interval')
-        right, wrong = _intervals(v, cl) if cl is not None else (set(), set())
+        right, wrong = _intervals(v, cl, 2 if t == 'ch91_naep' else 0) if cl is not None else (set(), set())
         if 'Which interval' in pt:
             def truth(text):
                 iv = _iv(text)
@@ -358,6 +362,6 @@ def check_choice(q, row, unit, spec, lab):
         has0 = lo < 0 < hi
         rules = [(r'^The interval contains 0, so the data do not give enough evidence that the two population means differ', has0),
                  (r'^Because \d+ > \d+, the population mean', not has0 and lo > 0 and False),
-                 (r'^There is a \d+ % probability', F), (r'it proves that the two population means are equal', F)]
+                 (r'^There is a \d+ % probability', F), (r'it (?:proves|shows) that the two population means are equal', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
     return None

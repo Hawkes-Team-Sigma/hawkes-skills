@@ -142,6 +142,10 @@ function fillSetMathML(p) {
     // read letter by letter) even with an <mtext> SetMathML (ATU 7.4.Bonus3, 2026-11-18). Keep word cells in
     // prose (@Variable outside any expression) and give number versions inline MathML in the cell.
     if (/^[A-Za-z][A-Za-z '\-]*$/.test(v)) return null;
+    // Numbers separated only by spaces (a stem-and-leaf row "2 4 4 5 5") are not a sum: joining them wrote
+    // <mn>24455</mn> (BEG 4e 9.1.TB5, 151 cells, multi-reviewer walk 2026-12-05). Refuse, so the build stops;
+    // such a cell belongs in \text{\variable[..][C]}.
+    if (/\d\s+[\d.]/.test(v)) return null;
     if (/^[\d.+\-()\s]+$/.test(v) && /\d/.test(v)) {                         // a sum such as 3+(-2)+7
       const toks = v.replace(/\s+/g, '').match(/\d+(?:\.\d+)?|[+\-()]/g) || [];
       if (toks.join('') !== v.replace(/\s+/g, '')) return null;
