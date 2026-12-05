@@ -72,6 +72,8 @@ ALLOW = [
     re.compile(r'\bP\(Success\)'),                       # JMP field
     re.compile(r'\(lambda\)|lambda='),                   # Rguroo label; R argument
     re.compile(r'\bTI-8[34]\b|\b1-Var Stats\b|\b2nd\b'),  # keystrokes and tool names
+    # Minitab/JMP menu items: "Stat > Basic Statistics > 1-Sample Z" (8.1.RD2, TB17-24, 2026-12-05)
+    re.compile(r'\b[12]-(?:Sample|Proportions?|Variances?)\b'),
     re.compile(r'\b(?:row|column|col|cell|step|part|chapter|lesson|Table|Value)\s+\w+',
                re.I),
     re.compile(r'\b[A-L]\d{1,3}\b'),                     # A1, B4, C2, L1

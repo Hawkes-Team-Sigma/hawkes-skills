@@ -222,6 +222,15 @@ def family_of_text(question, prefix):
 
 # --- shared routes ---------------------------------------------------------------------------
 
+# Technology-route twins of the listed mistakes must carry their own feedback (8.1 walk GRADING-2, 2026-12-05;
+# as variance_ci does): a twin that reaches only the general feedback is reported by the practice student.
+TWIN_FB = {'ci_nsqrt_tech', 'ci_nodiv_tech', 'me_nsqrt_tech', 'me_nodiv_tech', 'n_down_tech', 'n_nosq_tech', 'n_alpha_tech'}
+
+
+def _fb_twins(items):
+    return [(nm, dict(it, feedback_expected=True) if nm in TWIN_FB else it) for nm, it in items]
+
+
 def ci_routes(xb, sd, n, crits, extra_wrong=()):
     """crits: [(name, value, label)] right critical values. Wrong: no critical value, n for sqrt(n), not
     divided by sqrt(n), endpoints swapped, plus extra_wrong [(name, value, label)] critical-value mistakes."""
@@ -242,7 +251,7 @@ def ci_routes(xb, sd, n, crits, extra_wrong=()):
         e = c * se
         out += [_q('ci_' + nm, 'ci', 'wrong', (xb - e, xb + e), lab),
                 _q('me_' + nm, 'me', 'wrong', e, lab)]
-    return out
+    return _fb_twins(out)
 
 
 def z_crits(cl):
@@ -287,7 +296,7 @@ def n_mean_routes(sigma, E, cl):
                 _q('n_esq_' + nm, 'n', 'wrong', ceil(z ** 2 * sigma / E ** 2), 'sigma not squared (%s)' % lab)]
     for nm, z, lab in z_alpha_wrong(cl):
         out.append(_q('n_' + nm, 'n', 'wrong', ceil((z * sigma / E) ** 2), lab))
-    return out
+    return _fb_twins(out)
 
 
 def n_prop_routes(cl, E, p=Decimal('0.5')):
@@ -610,7 +619,8 @@ def check_choice(q, row, unit, spec, lab):
         if part == 0:
             rules = [(r'^If many samples of this size were taken, about ([\d.]+) % of the resulting intervals would contain the population mean',
                       lambda m: D(m.group(1)) == cl),
-                     (r'^There is a [\d.]+ % probability that the population mean', F),
+                     # 8.1.CQ6 choice 2 of 2026-12-05 (8.1 walk #12): no interval numbers in the wrong choice
+                     (r'^There is a [\d.]+ % probability that (?:the population mean|this interval contains the population mean)', F),
                      (r'^About [\d.]+ % of all .* (?:have values|use|set out|buy|throw out) between', F),
                      (r'% of the sample means would be between', F)]
         else:
@@ -657,7 +667,9 @@ def check_choice(q, row, unit, spec, lab):
             rules = [(r'^We are ([\d.]+) % confident that the true population mean .* between \$ ([\d.,]+) and \$ ([\d.,]+)', ends),
                      (r'^There is a [\d.]+ % probability', F),
                      (r'^[\d.]+ % of all', F),
-                     (r'confident that the sample mean', F)]
+                     (r'confident that the sample mean', F),
+                     # 8.1.TB17-24 Part 3 choice 4 of 2026-12-05 (8.1 walk #1): confidence put on the point estimate
+                     (r'^We are [\d.]+ % confident that the true population mean (?:(?!between).)* is \$ ?[\d.,]+ per', F)]
             return _judge(ch, _rules(rules), 'interval %s' % sorted(shown))
         return None
     if t == 'ch8_change_claim':
@@ -668,7 +680,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r"^Yes, because the entire interval is above last \w+'s mean", above),
                      (r'^Yes, because most of the interval is above', F),
                      (r'^Yes, because the center of the interval is above', F),
-                     (r'^Yes, because the upper endpoint is above', F),
+                     (r'^Yes, because (?:only )?the upper endpoint is above', F),   # 'only': 8.1.TB31 2026-12-05 (8.1 walk #2)
                      (r'^No, because a confidence interval is only an estimate', F),
                      (r'sample mean could differ from the population mean', F)]
         else:
@@ -682,6 +694,7 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^The standard deviation of the sampling distribution of sample means is \( ?σ sqrt\( ?n ?\) ?\)', True),
                  (r'^The sample standard deviation, s, is', F),
                  (r'is normal, so σ replaces', F),
+                 (r'^The mean of the sampling distribution of sample means is', F),   # 8.1.TB32 choice 3 of 2026-12-05 (#29)
                  (r'^The standard deviation of the sampling distribution of sample means is \( ?σ n ?\)', F)]
         return _judge(ch, _rules(rules), 'CLT: sigma_x-bar = sigma / sqrt(n)')
 

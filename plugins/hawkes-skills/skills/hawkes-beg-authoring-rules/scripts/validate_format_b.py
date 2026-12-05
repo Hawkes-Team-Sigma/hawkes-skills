@@ -8020,7 +8020,9 @@ _CARD_FIELD = (r'Value(?:\s*\d)?|Mean(?:\s*\(lambda\))?|Std\.\s*Dev\.|Standard d
                r'(?:lower|upper) endpoint|critical value|Population [Ss]ize(?:\s*\(\s*N\s*\))?|'
                r'Event count in population\s*\(\s*M\s*\)|Sample [Ss]ize(?:\s*\(\s*n\s*\))?|Sample Mean|'
                r'Sample Average|Pop\.\s*S\.d\.|Population Standard Deviation|x value|Lower x value|Upper x value|'
-               r'Area in the left tail|Probability|Lambda|Trials|Successes')
+               r'Area in the left tail|Probability|Lambda|Trials|Successes|'
+               # TI-84 fields whose keys are kbd twins (8.1 walk PLATFORM-4, 2026-12-05)
+               r'area(?<!the area)(?<!with area)|C[- ]Level|mu|sigma')   # 'type the area 0.95', 'the z-score with area 0.95' are not fields
 _CARD_LABEL_RUN = re.compile(
     r'(?:(?:^|\b)(?:enter|set|input|type|fill in|and|with|choose|read)|[,;:])\s+(?:the\s+)?(?:%s)\s*$' % _CARD_FIELD,
     re.I)
@@ -8043,7 +8045,9 @@ def card_label_runs(text):
     for m in re.finditer(r'@Expression\[\d+\]|@Variable\.[A-Za-z0-9_]+\[[A-Z]+\]', text):
         if not any(a <= m.start() < b for a, b in spans):
             continue
-        pre = _plain(text[max(0, m.start() - 600):m.start()]).replace(' ', ' ')
+        # read a key with a spoken twin once: drop the aria-hidden copy, keep the sr-only words
+        raw = re.sub(r'<span aria-hidden="true">(?:(?!</span>).)*</span>', '', text[max(0, m.start() - 600):m.start()], flags=re.S)
+        pre = _plain(raw).replace(' ', ' ')
         pre = re.sub(r'\s+', ' ', pre)
         if re.search(r'variable with mean\s*$', pre, re.I):
             continue
