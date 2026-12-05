@@ -382,6 +382,11 @@ Rguroo Ch10 datasets`. The author only signs in. Scripts: `make_ch10_rguroo.py` 
   BN0 Chi-Square. Untick every Confidence Interval method. One report table holds the
   statistic, the critical value(s) at alpha and the P-Value, so one output picture
   serves both methods (cut above the P-value graph).
+- **Critical values show without Details (Rguroo 3.6, OT walk 11.2.1 F39, 2026-12-03).**
+  The vendor guide (files.rguroo.com/guides) says the critical values need a Details click;
+  in Rguroo 3.6 the report shows them by default (live: Obs t Stat 1.26561, DF 28.9173 and the
+  5% critical value with no Details click, `QB-source/Claude outputs/OT_walk_11.2.1_2026-12-03/
+  walk/11.2.1/rg/live/`). Steps never add a Details click; recheck this when Rguroo updates.
 - **10.6-10.7**: Goodness of Fit (I1, I30 Factor, I31 Frequency, B75, RC9; level table
   grid `isc_ChiSquareTab_<n>_<m>`, column `ExpProbability`; blank = 1/k) and
   Contingency Table (I1, RD9, RE0, RE1, B84, RE4) on datasets. No critical value in a
