@@ -117,7 +117,10 @@ sign-offs come back with the fixes.
 - Every new item goes through the merger's check first: the written rule it breaks, the ledger, the file history.
   Settled items are logged as SETTLED with their rule; the rest go to Hala in ONE list, each with its fix. Approved
   fixes go in at once (Step 4 rules), Hala re-uploads, and only those are rechecked.
-- Record the walk in the gate (`live_walk.json`) and the walk log, then commit.
+- Record the walk in the gate (`live_walk.json`) and the walk log, then rerun the gate on the gate copy:
+  `python <hawkes-qb-rebuild>/scripts/content_gate/gate.py run "<walk folder>/fixes/gate_after/writer files"`
+  (`run`, not `status`: `status` reads the old report and marks it STALE). Its "Learn walk after the upload" row must
+  read PASS. Then commit.
 
 ## Step 6: close and mark the tracker
 **No outstanding items (Hala 2026-12-05: "I already said no outstanding items").** The walk is closed only when
@@ -131,9 +134,17 @@ changed after its walk is not a leftover to report: walk it, fix it, recheck it,
   Her click is her approval: then run `tools/math_signoff.py walk <files> --by Hala --run "<walk folder>"
   --date <closed> --as-of <close_commit> --note "approved by Hala in the Claude session"` for that walk only,
   rebuild the page (`python build_library.py`), commit `math_signoff.json` and `index.html`, push, and deploy
-  (beg-evaluation `update.ps1`). Never record without her click. (`tools/Record walks (double-click me).pyw`
+  (beg-evaluation `update.ps1`). **When beg-evaluation's `git status` shows other changes** (another session's
+  work), do not run `update.ps1`: it commits everything. Move only the qb-writer pointer:
+  `git -C qb-writer checkout main && git -C qb-writer pull --ff-only origin main`, then
+  `git add qb-writer && git commit -m "..." -- qb-writer && git push`, and check `git ls-tree HEAD qb-writer`
+  shows the new QB-source commit (2026-12-05, 9.1.RD1 close). Never record without her click. (`tools/Record walks (double-click me).pyw`
   does the same for her outside a session.)
 - The walk_closures.json entry lists EVERY question file of the section (check with a glob before adding it).
+  **Finish walk** (only the questions changed after the section's walk or never walked, e.g. 7.2/9.2 finish and
+  9.1.RD1, 2026-12-05): the entry lists only the files that walk covered; the section's earlier entry covers the
+  rest. Before closing, check every file of the section reads `ok` with `math_signoff.walk_status` once the new
+  walk is recorded.
 - The page shows a check mark beside each question ONLY when its whole section is walked and approved and no
   question in it changed since (Hala 2026-12-05: "just a check mark next to each question", "once the whole
   section walked and approved"). Until then no question of the section has a mark, and none can be set to
