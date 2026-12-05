@@ -24,6 +24,26 @@
   ]
  },
  {
+  "id": "c10-length",
+  "statement": "A wrong choice's explanation, everything before the closer, is at most 120 rendered characters: one 'Remember that X, not Y.' sentence (TCR C10, clarified 2026-12-05)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "two-route-twins",
+  "statement": "When the table and technology routes are both accepted, every listed mistake is stored from both routes with the same feedback, also when both routes give the same key (tech-answers, 2026-11-16; 9.2.RD1 v6/v8, 2026-12-05)",
+  "enforced": "NONE",
+  "error_checks": 0,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
   "id": "card-label-not-into-value",
   "statement": "In every technology card a field label never runs straight into its value: 'Mean is 216', 'Value 1 is 7 and Value 2 is 9' (Elite, 6.3.CQ6/CQ7, 2026-11-23)",
   "enforced": "ERROR",

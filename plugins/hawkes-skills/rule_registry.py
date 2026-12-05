@@ -130,6 +130,16 @@ TOPICS = [
      "@Variable -- prose and screen-reader captions included; lookup-table cells are exempt "
      "(Elite, 6.3.CQ3, 2026-11-22)",
      ["but sits in", "check_text_variable_number"]),
+    # --- Added 2026-12-05 (finish walk 7.2/9.2, R4): written rules with no registry entry.
+    ("c10-length",
+     "A wrong choice's explanation, everything before the closer, is at most 120 rendered characters: "
+     "one 'Remember that X, not Y.' sentence (TCR C10, clarified 2026-12-05)",
+     ["rule C10 length"]),
+    ("two-route-twins",
+     "When the table and technology routes are both accepted, every listed mistake is stored from both "
+     "routes with the same feedback, also when both routes give the same key (tech-answers, 2026-11-16; "
+     "9.2.RD1 v6/v8, 2026-12-05)",
+     ["gets only the general feedback"]),
     ("card-label-not-into-value",
      "In every technology card a field label never runs straight into its value: 'Mean is 216', "
      "'Value 1 is 7 and Value 2 is 9' (Elite, 6.3.CQ6/CQ7, 2026-11-23)",

@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 198 |
-| **not enforced at all** (manual review only) | **27** |
+| tracked rules | 200 |
+| **not enforced at all** (manual review only) | **28** |
 | enforced as a WARNING only (never blocks) | 98 |
 | ADVISORY only — a NOTE, deliberately not enforced | 6 |
-| not in any authoring doc | 37 |
-| not on the reviewer checklist | 121 |
-| validator checks total | 126 ERROR / 207 WARN |
+| not in any authoring doc | 39 |
+| not on the reviewer checklist | 123 |
+| validator checks total | 127 ERROR / 207 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **two-route-twins** — When the table and technology routes are both accepted, every listed mistake is stored from both routes with the same feedback, also when both routes give the same key (tech-answers, 2026-11-16; 9.2.RD1 v6/v8, 2026-12-05)  
+  documented in: **nowhere**  
+  reviewer: **not checked**
 - **decision-cutoff-in-stem** — A judgment step whose answer turns on a cutoff ('safe to ignore', 'a good chance', 'unlikely') states the cutoff in the stem and every opener; the Solution runs rule, earlier value, centred comparison, conclusion (Hala, 5.2.CQ8, 2026-11-06). NOT ENFORCED: needs a reader  
   documented in: hawkes-beg-authoring-rules/SKILL.md  
   reviewer: **not checked**
@@ -229,6 +232,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `svg-font-size-inline` | NONE | 0/0 | — | 1 |
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-command-twin-when-static` | NONE | 0/0 | 6 | 5 |
+| `two-route-twins` | NONE | 0/0 | — | 0 |
 | `abbrev-minorm` | WARN | 0/1 | 19e | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c, 19t | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
@@ -333,6 +337,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 6/9 | 0, 7, 8, 13, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
+| `c10-length` | ERROR | 1/0 | — | 0 |
 | `card-label-not-into-value` | ERROR | 1/0 | — | 1 |
 | `cell-braced-comma` | ERROR | 2/0 | — | 0 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |

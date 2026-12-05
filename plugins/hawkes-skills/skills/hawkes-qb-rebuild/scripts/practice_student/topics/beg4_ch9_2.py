@@ -73,8 +73,9 @@ def _routes92(v, pooled):
         q = sqrt(Decimal(1) / n1 + Decimal(1) / n2)
         se = sp * q
         return {'table': ('right', _t_tab(cl, df) * se), 'tech': ('right', _t(cl, df) * se),
-                'se': ('wrong', se), 'z': ('wrong', z * se),
-                'unweighted': ('wrong', _t(cl, df) * sqrt((s1 ** 2 + s2 ** 2) / 2) * q)}
+                'se': ('wrong', se), 'z': ('wrong', z * se), 'z_tab': ('wrong', r(z, 3) * se),
+                'unweighted': ('wrong', _t(cl, df) * sqrt((s1 ** 2 + s2 ** 2) / 2) * q),
+                'unweighted_tab': ('wrong', _t_tab(cl, df) * sqrt((s1 ** 2 + s2 ** 2) / 2) * q)}
     v1, v2 = s1 ** 2 / n1, s2 ** 2 / n2
     se = sqrt(v1 + v2)
     dfc = min(n1, n2) - 1
@@ -91,8 +92,10 @@ def _routes92(v, pooled):
 
 
 LABEL92 = {'table': 't from the table, df n1 + n2 - 2', 'tech': 't from technology, df n1 + n2 - 2',
-           'se': 'standard error only (no t)', 'z': 'z instead of t',
-           'unweighted': 'variances averaged without weighting by df',
+           'se': 'standard error only (no t)', 'z': 'z instead of t (technology z)',
+           'z_tab': 'z instead of t (table z)',
+           'unweighted': 'variances averaged without weighting by df (technology t)',
+           'unweighted_tab': 'variances averaged without weighting by df (table t)',
            'cons_table': 't from the table, df the smaller n - 1', 'cons_tech': 't from technology, df the smaller n - 1',
            'welch': "t with Welch's df", 'welch_trunc': "t with Welch's df truncated (Excel)",
            'welch_round': "t with Welch's df rounded", 'pooled': 'variances pooled although not assumed equal',
@@ -137,7 +140,10 @@ def quantities(q, row, spec):
         if not v:
             return {}
         R = _routes92(v, spec['topic'] == 'ch92_chick')
-        return dict(_q('me_' + k, 'me', kind, e, LABEL92[k]) for k, (kind, e) in R.items())
+        # each listed mistake has a feedback; a mistake that gets only the general feedback is a
+        # missing technology-route twin (tech-answers twin rule; 9.2.RD1 v6/v8, finish walk 2026-12-05)
+        return {nm: (dict(it, feedback_expected=True) if it['kind'] == 'wrong' else it)
+                for nm, it in (_q('me_' + k, 'me', kind, e, LABEL92[k]) for k, (kind, e) in R.items())}
     if spec['topic'] != 'ch92_interpret':
         return {}
     iv = _interval(_s(q, row))
@@ -246,6 +252,7 @@ def check_choice(q, row, unit, spec, lab):
                         and _eq(_num(m.group(4)), hi) and m.group(5) == f2 and lo > 0)
             rules = [(r'^\S+(?: \S+)? can be (\d+) %% confident that the population mean six-week weight with the (.+?) supplement is between (%s) and (%s) grams greater than with the (.+?) supplement, which is evidence' % (NUM, NUM), key),
                      (r'^There is a \d+ % probability', F), (r'so every chick', F),
+                     (r'^\d+ % of the chicks given the .+? supplement weigh between', F),  # finish walk 2026-12-05
                      (r'^The samples are too small', F)]
             return _judge(ch, _rules(rules), 'interval (%s, %s)' % (lo, hi))
         rules = [(r'^Every value in the interval is positive, so it is plausible that the population mean', above),

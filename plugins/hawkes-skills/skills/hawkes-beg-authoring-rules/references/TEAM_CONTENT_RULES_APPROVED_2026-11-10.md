@@ -185,6 +185,8 @@ Start with “Remember that …” (or a close form) and end with “You may wan
 
 *Clarified 2026-12-05 (Hala, 9.2 walk):* the “Remember that …” sentence is at most 120 rendered characters (the closer is not counted). It names what went wrong and points to the fix: “Remember that X, not Y.”
 
+*Clarified 2026-12-05 (Hala, finish walk 7.2/9.2):* the 120 counts everything before the closer, not only the first sentence, so the explanation is that one sentence. A second sentence (a caution, a hint at the scenario) makes it fail the validator (C10 is an ERROR) even when each sentence is short.
+
 Exception: when the wrong answer is a correct step of the right method and the student has only not finished, the explanation says so and names the missing step. For example: “You’re on the right track! Don’t forget to write the answer as a percentage instead of a decimal.” or “You’re almost there; don’t forget to round to 2 decimal places.” Use this only when the answer is a correct step of the right method.
 
 When possible, add this common error as its own wrong answer: the value a student gets by forgetting the last step (the decimal when a percentage is asked, the unrounded value, the value before the final subtraction), with this feedback. This applies to free-response steps as well as multiple choice.
@@ -639,7 +641,7 @@ The first decision is design: independent samples or dependent (paired) samples.
 - σ₁ and σ₂ unknown
 - each population approximately normal, or both n ≥ 30
 - for small samples, graph each sample for skew and outliers
-- use the pooled method (which needs σ₁ = σ₂) when the variances are known to be equal, and the unpooled method when they are unknown or cannot be called equal
+- use the pooled method when the population variances, although unknown, can reasonably be assumed equal (the only difference between the two populations is the factor compared); otherwise, or when unsure, use the unpooled method (clarified 2026-12-05, finish walk SME: the book pools when the variances are unknown but can be assumed equal)
 - for the unpooled degrees of freedom, accept both the rule of thumb (the smaller of n₁ − 1 and n₂ − 1) and Satterthwaite’s approximation
 
 ### 9.3 Comparing Two Population Means (σ Unknown, Dependent Samples)

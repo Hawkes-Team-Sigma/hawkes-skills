@@ -558,6 +558,11 @@ routes, with the same feedback:
 - Where both routes give the same numbers at the question's decimals, or the twin would equal a
   correct box or another listed mistake (a different feedback), the twin slot repeats the
   mistake. The validator does not flag two equal wrong answers.
+- **This applies whenever both routes are accepted, also when they give the same key**
+  (clarified 2026-12-05, 9.2.RD1 finish walk). The key can agree while a mistake does not: in
+  9.2.RD1 the pooled key was the same from the table t and technology's t, but the averaged-
+  variance mistake gave 47.45 / 47.44 (v6) and the z mistake 59.87 / 59.86 (v8). Compute every
+  mistake from both routes in every version; add the twin column wherever they differ.
 
 **Why:** in the BEG3 8.5 live test (2026-11-16) a student who forgot the square root after
 reading the table got only the general feedback, because the stored mistake held the
