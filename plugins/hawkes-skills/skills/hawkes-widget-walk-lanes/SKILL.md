@@ -110,13 +110,16 @@ For a problem that is pure code and has the same fix in every widget (see "Two k
 - `walk/<widget>/<width>_load.png` and `.txt`: the screenshot, and the visible text including hidden screen-reader text
 - `walk/<widget>/a11y_tree.txt`: the accessibility tree at 780 px
 - `walk/<widget>/console.txt`: console errors and warnings, and failed requests
-- `walk/<widget>/overflow.json`: elements whose content is wider or taller than their box, and text under 14 px
+- `walk/<widget>/overflow.json`: elements whose content is wider or taller than their box, and text under 14 px at load (`small_text`, now with `::before`/`::after` text such as `counter()` step numbers, and visible `aria-hidden` twins marked `aria_hidden`), plus `hidden_small_text`: text under 14 px in parts not shown at load, such as a payoff (lesson 6.1 walk T5)
+- `walk/<widget>/small_text_states.json`: text under 14 px that appears only after interaction, per width and state: each `<select>` option, each choice answered, and a forward walk (Show answer / Continue / Next / Try another / Check, else the next choice, else "1" typed in empty boxes; never Start over; up to 25 clicks). The load scan missed Explore 6.1's step circles (12 px, `::before`), `.payh` (12.5 px, finished state) and CYU 6.1a's N/A (12.88 px, after an answer) (lesson 6.1 walk T5). `--small-text-only` runs just these scans at 780 and 320 px over a whole folder, for a gate run
 - `walk/<widget>/svg_text.json`: graph (SVG) text in rendered px at each width, at load, after each `<select>` option and after each choice is answered (three loads); `under_12` lists the states under 12 px (lesson 2.2 walk L2)
 - `walk/<widget>/builds.json`: 30 builds from the test hook (`__hwTest` or `__cyuTest`) when the widget has one
 
 Screenshots and text are of the loaded state only. Lanes that need to walk steps (`student`, `load`, `display`, `a11y`, `adversary`, `design`) drive the widget themselves with Playwright from the frozen copy. They screenshot every step at 780 and 375 px, into `walk/<widget>/<lane>/`.
 
-Math harness: `C:\Users\hassaf\GitHub\beg-evaluation\tools\math-audit\harness.mjs` against `CONTRACT.md` checks S1 to S15 and P1 to P7 (S12, added 2026-12-03: the answer's rank when the numeric choices are sorted by value, per question kind since 2026-12-04; S15 Yes/No verdict streaks and P7 axis top against the tallest bar, WARN, 2026-12-04). Save its output in `walk/math_harness.txt`.
+Math harness: `C:\Users\hassaf\GitHub\beg-evaluation\tools\math-audit\harness.mjs` against `CONTRACT.md` checks S1 to S18 and P1 to P7 (S12, added 2026-12-03: the answer's rank when the numeric choices are sorted by value, per question kind since 2026-12-04; S15 Yes/No verdict streaks and P7 axis top against the tallest bar, WARN, 2026-12-04; S15 across Start over, through the hook's optional `next()` or a modelled random restart of a fixed cycle, and S18, a word or phrase that predicts a Yes/No key, WARN, lesson 6.1 walk T3/T4, 2026-12-05). Save its output in `walk/math_harness.txt`.
+
+`check_contrast.py` (hawkes-interactive-html) resolves `var(--x)` and `var(--x, fallback)` colours from the file's own declarations since the lesson 6.1 walk (T1): Explore 6.1's tabs (4.46:1) and `.payh` (4.49:1) were set through `var(--accent)` and passed unseen. A finding that exists only through a `var()` prints as `WARN  var` and does not fail the run.
 
 ## Binding rules for every lane (copied from the pilots)
 

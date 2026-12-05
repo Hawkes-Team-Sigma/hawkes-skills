@@ -734,6 +734,12 @@ Two things learned doing it:
 - **Re-run `check_contrast.py` after the bump, not before.** Nothing about the
   ratios changes, but a colour that was only ever used at 12px in a corner is
   suddenly body text, and it is worth confirming which surface it lands on.
+- **`check_contrast.py` reads `var(--x)` colours (lesson 6.1 walk T1,
+  2026-12-05).** It resolves each custom property from the file's own
+  declarations (`:root`, the `#hw-*` wrapper, the rule itself; chains and
+  `var(--x, fallback)` followed). A finding that exists only through a `var()`
+  prints as `WARN  var` and does not fail the run. Explore 6.1's tabs
+  (`color:var(--accent)` = `#0E7C90` on `#f2f5f8`, 4.46:1) were passed before.
 
 ### Writing the choices (what the 1.2 review cost)
 

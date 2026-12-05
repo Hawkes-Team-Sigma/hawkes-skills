@@ -9,6 +9,15 @@ reported as CHECK lines for a human call - the script cannot tell a meaningful
 axis from a decorative gridline, and false alarms there just teach people to
 ignore the tool.
 
+CSS custom properties (lesson 6.1 walk T1, 2026-12-05): a colour written as
+var(--accent) or var(--accent, #0E7C90) is resolved from the file's own
+declarations (:root, the #hw-* wrapper, or the rule itself; a chain such as
+--accent: var(--teal) is followed) and checked like a written hex. Explore 6.1's
+tabs (#0E7C90 on #f2f5f8, 4.46:1) and .payh (4.49:1 on #eef7f9) were passed
+before because the colour was a var(). A finding that exists only because a
+var() was resolved prints as "WARN  var" and does not fail the run: it reaches
+widgets outside lesson 6.1, which are fixed in their own lesson walks.
+
 Usage:
     python check_contrast.py Example_6.1.1_explorer.html [more.html ...]
     python check_contrast.py --dir path/to/widgets
@@ -51,17 +60,123 @@ def _large(body):
     return px >= 24 or (px >= 18.66 and bold)
 
 
+RULE_RE = re.compile(r'([^{}]{1,160}?)\{([^{}]{0,800}?)\}', re.S)
+VAR_RE = re.compile(r'var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*?|[^()]*\([^()]*\)[^()]*?))?\s*\)')
+HEX_RE = re.compile(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b')
+
+
+def _clean_sel(sel):
+    """The selector text before '{', without a leading comment or tag."""
+    sel = sel.strip()
+    if '*/' in sel:
+        sel = sel[sel.rfind('*/') + 2:]
+    if '<' in sel:
+        sel = sel[sel.rfind('>') + 1:]
+    return sel.strip()
+
+
+def _custom_props(src):
+    """name -> [(selector, raw value)] for every --name: value in a CSS rule
+    (inline style="--dx:..." attributes are animation offsets, not colours)."""
+    props = {}
+    for m in RULE_RE.finditer(src):
+        sel = _clean_sel(m.group(1))
+        for d in re.finditer(r'(?:^|[;{\s])(--[\w-]+)\s*:\s*([^;{}]+)', m.group(2)):
+            props.setdefault(d.group(1), []).append((sel, d.group(2).strip()))
+    return props
+
+
+def _scope_pick(decls, sel):
+    """The declaration that applies to a rule with selector `sel`: one that is
+    the same everywhere; else the rule's own, a wrapper the selector starts
+    with (#hw-explore for '#hw-explore .tabs button'), :root/html/body; else
+    the last one written (it wins in the cascade for the same element)."""
+    vals = {v for _, v in decls}
+    if len(vals) == 1:
+        return decls[0][1]
+    own = [v for s, v in decls if s == sel]
+    if own:
+        return own[-1]
+    first = sel.split(',')[0].strip()
+    pref = [(len(s), v) for s, v in decls if s and first.startswith(s.split(',')[0].strip())]
+    if pref:
+        return max(pref)[1]
+    root = [v for s, v in decls if re.search(r':root|\bhtml\b|\bbody\b', s)]
+    return root[-1] if root else decls[-1][1]
+
+
+def _resolve(text, sel, props, depth=0):
+    """Replace every var(--x[, fallback]) in `text` with its value, following
+    chains up to 6 deep. An unresolved var keeps its fallback or is left as is."""
+    if depth > 6 or 'var(' not in text:
+        return text
+
+    def sub(m):
+        name, fb = m.group(1), m.group(2)
+        if name in props:
+            return _resolve(_scope_pick(props[name], sel), sel, props, depth + 1)
+        if fb:
+            return _resolve(fb.strip(), sel, props, depth + 1)
+        return m.group(0)
+    return VAR_RE.sub(sub, text)
+
+
+def _rule_findings(sel, body, surfaces):
+    fails, notes = [], []
+    bgs = re.findall(r'background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,6})', body)
+    bg = bgs[-1] if bgs else '#ffffff'
+    floor = 3.0 if (_large(body) or GRAPHIC_SEL.search(sel)) else 4.5
+    for fg in re.findall(r'(?:^|[;\s])color\s*:\s*(#[0-9a-fA-F]{3,6})', body):
+        # white/near-white text with no background declared IN THIS RULE always
+        # means a coloured parent (title band, chip, button). Assuming #fff
+        # behind it produces a 1:1 phantom failure, so defer to the eye.
+        if not bgs and _lum(fg) > 0.75:
+            continue
+        r = ratio(fg, bg)
+        if r < floor:
+            kind = 'graphic' if GRAPHIC_SEL.search(sel) else 'text'
+            fails.append((sel[-52:], fg, bg, round(r, 2), floor, kind))
+        elif not bgs:
+            # passed on assumed white - warn only if a plausible LIGHT surface
+            # would fail. dark badges/borders are not inherited body surfaces,
+            # so comparing prose against them is noise.
+            for s2 in sorted(surfaces):
+                if _lum(s2) < 0.5 or s2.lower() in ('#fff', '#ffffff'):
+                    continue
+                if ratio(fg, s2) < floor:
+                    notes.append((sel[-52:], fg, s2, round(ratio(fg, s2), 2)))
+                    break
+    return fails, notes
+
+
 def check(path):
     src = open(path, encoding='utf-8', errors='replace').read()
     fails, notes, gfx = [], [], []
+    vfails, vnotes = [], []          # found only once var() is resolved (WARN)
+    props = _custom_props(src)
 
     # page/card background candidates, for resolving inherited surfaces
     surfaces = set(re.findall(r'background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,6})', src))
+    vsurfaces = set(surfaces)
+    if props:
+        for m in RULE_RE.finditer(src):
+            body = m.group(2)
+            if 'var(' in body:
+                vsurfaces |= set(re.findall(r'background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,6})',
+                                            _resolve(body, _clean_sel(m.group(1)), props)))
 
-    for m in re.finditer(r'([^{}]{1,160}?)\{([^{}]{0,800}?)\}', src, re.S):
+    for m in RULE_RE.finditer(src):
         sel, body = m.group(1).strip(), m.group(2)
         if EXEMPT_SEL.search(sel):
             continue
+        if props and 'var(' in body:
+            # the same rule with every var() written out; what it adds is WARN
+            rbody = _resolve(body, _clean_sel(sel), props)
+            f0, n0 = _rule_findings(sel, body, surfaces)
+            f1, n1 = _rule_findings(sel, rbody, vsurfaces)
+            vfails += [f for f in f1 if f not in f0]
+            seen0 = {(n[0], n[1]) for n in n0}
+            vnotes += [n for n in n1 if (n[0], n[1]) not in seen0]
         bgs = re.findall(r'background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,6})', body)
         bg = bgs[-1] if bgs else '#ffffff'
         floor = 3.0 if (_large(body) or GRAPHIC_SEL.search(sel)) else 4.5
@@ -100,7 +215,7 @@ def check(path):
             gfx.append((prop, fg, round(r, 2)))
 
     retired = sorted({c for c in RETIRED if re.search(re.escape(c) + r'\b', src, re.I)})
-    return fails, notes, retired, sorted(set(gfx))
+    return fails, notes, retired, sorted(set(gfx)), sorted(set(vfails)), sorted(set(vnotes))
 
 
 def main():
@@ -116,8 +231,8 @@ def main():
 
     bad = 0
     for p in paths:
-        fails, notes, retired, gfx = check(p)
-        if not (fails or notes or retired or gfx):
+        fails, notes, retired, gfx, vfails, vnotes = check(p)
+        if not (fails or notes or retired or gfx or vfails or vnotes):
             print(f'PASS  {os.path.basename(p)}')
             continue
         print(f'\n=== {os.path.basename(p)} ===')
@@ -129,6 +244,12 @@ def main():
             print(f'  FAIL  retired grey {c} present -> replace with {RETIRED[c]}  (standards sec 7)')
         for sel, fg, s2, r in sorted(set(notes)):
             print(f'  WARN  {fg} is fine on white but {r}:1 on {s2} - confirm which surface it lands on  {sel}')
+        # found once var(--x) is resolved (lesson 6.1 walk T1): WARN, never a FAIL
+        for sel, fg, bg, r, floor, kind in vfails:
+            print(f'  WARN  var  {fg} on {bg}  {r}:1  (needs {floor}:1, {kind}; colour set through var(--...))  {sel}')
+        for sel, fg, s2, r in vnotes:
+            print(f'  WARN  var  {fg} is fine on white but {r}:1 on {s2} - confirm which surface it lands on '
+                  f'(colour set through var(--...))  {sel}')
         for prop, fg, r in gfx:
             print(f'  CHECK {prop}={fg} is {r}:1 on white - if this draws an axis, a '
                   f'meaningful gridline or a control border it needs 3:1; if it is a '

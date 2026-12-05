@@ -9,6 +9,16 @@ For each .html widget it saves, under <walk>/<widget stem>/:
     a11y_tree.txt             ARIA snapshot (roles, names, states) at 780 px
     console.txt               console errors/warnings, page errors, failed requests
     overflow.json             boxes whose content overflows, and text under 14 px, per width
+                              ("small_text": shown at load, including ::before/::after
+                              text such as counter() step numbers and visible
+                              aria-hidden twins, marked; "hidden_small_text": text in
+                              parts not shown at load, such as a payoff; lesson 6.1 walk T5)
+    small_text_states.json    text under 14 px that appears only after interaction, per
+                              width and state: each <select> option, each choice
+                              answered, and a forward walk (Show answer / Continue /
+                              Next / Try another / Check, else the next choice, else
+                              "1" typed in empty boxes; never Start over), up to 25
+                              clicks (lesson 6.1 walk T5)
     svg_text.json             graph (SVG) text in rendered px, per width and state: load,
                               each option of every <select> (an Explore's graph
                               preview) and each choice answered; "under_12" lists the
@@ -17,6 +27,11 @@ For each .html widget it saves, under <walk>/<widget stem>/:
     builds.json               N builds from the test hook (__hwTest or __cyuTest), if present
 
 Screenshots and text are of the loaded state; lanes walk the steps themselves.
+
+    python capture_walk.py <folder> <out> --small-text-only
+        only the small-text scans (load, hidden at load, after interaction) at
+        780 and 320 px, into <out>/<widget>/small_text_states.json; searches
+        subfolders, skips _folders and Finder pages (a gate run over a book)
 """
 import argparse
 import json
@@ -30,7 +45,7 @@ HEIGHT = 900
 
 OVERFLOW_JS = r"""
 () => {
-  const out = {overflow: [], small_text: [], page_scroll_x: document.documentElement.scrollWidth > window.innerWidth};
+  const out = {overflow: [], small_text: [], hidden_small_text: [], page_scroll_x: document.documentElement.scrollWidth > window.innerWidth};
   const desc = el => {
     let s = el.tagName.toLowerCase();
     if (el.id) s += '#' + el.id;
@@ -38,11 +53,23 @@ OVERFLOW_JS = r"""
     return s;
   };
   const seen = new Set();
+  const hseen = new Set();
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     const r = el.getBoundingClientRect();
-    if (r.width === 0 || r.height === 0) continue;
+    if (cs.display === 'none' || cs.visibility === 'hidden' || r.width === 0 || r.height === 0) {
+      // Not shown yet (a payoff, a later part, feedback): its text size is
+      // already set, so text under 14 px is listed for the states no walk
+      // reaches (lesson 6.1 walk T5: Explore 6.1's .payh, 12.5 px, shows only
+      // when the last part is done). sr-only text and scripts are left out.
+      if (!el.closest('.sr-only, .visually-hidden, script, style, template, noscript, svg') &&
+          [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) {
+        const fs = parseFloat(cs.fontSize), key = desc(el) + fs;
+        if (fs < 14 && !hseen.has(key)) { hseen.add(key);
+          out.hidden_small_text.push({el: desc(el), font_px: fs, text: el.textContent.trim().slice(0, 60)}); }
+      }
+      continue;
+    }
     const srOnly = (el.className && String(el.className).includes('sr-only')) || (r.width <= 1 && r.height <= 1);
     if (srOnly) continue;
     const clipsX = el.scrollWidth > el.clientWidth + 1 && ['hidden', 'clip'].includes(cs.overflowX);
@@ -60,7 +87,30 @@ OVERFLOW_JS = r"""
       const key = desc(el) + fs;
       if (fs < 14 && !seen.has(key) && el.closest('svg') === null) {
         seen.add(key);
-        out.small_text.push({el: desc(el), font_px: fs, text: el.textContent.trim().slice(0, 60)});
+        const item = {el: desc(el), font_px: fs, text: el.textContent.trim().slice(0, 60)};
+        // a visible aria-hidden twin (the spoken word is in an sr-only twin) is
+        // still text a student reads: kept, and marked (lesson 6.1 walk T5)
+        if (el.closest('[aria-hidden="true"]')) item.aria_hidden = true;
+        out.small_text.push(item);
+      }
+    }
+    // ::before / ::after text (lesson 6.1 walk T5): step numbers drawn with
+    // content: counter(...), check marks and labels written in CSS have no
+    // text node, so the scan above never saw Explore 6.1's 12 px step circles.
+    if (el.closest('svg') === null) {
+      for (const pseudo of ['::before', '::after']) {
+        const ps = getComputedStyle(el, pseudo);
+        const c = ps.content;
+        if (!c || c === 'none' || c === 'normal' || ps.display === 'none' || ps.visibility === 'hidden') continue;
+        const shown = c.replace(/\s*\/\s*(".*?"|'.*?')\s*$/, '');           // drop the alt text after "/"
+        const isText = /counter|attr\(/.test(shown) || /["'][^"']*\S[^"']*["']/.test(shown);
+        if (!isText) continue;
+        const fs = parseFloat(ps.fontSize);
+        const key = desc(el) + pseudo + fs;
+        if (fs < 14 && !seen.has(key)) {
+          seen.add(key);
+          out.small_text.push({el: desc(el) + pseudo, font_px: fs, text: shown.slice(0, 60), pseudo: true});
+        }
       }
     }
   }
@@ -102,10 +152,12 @@ SVG_TEXT_JS = r"""
 # The states the graphs show in: load, each <select> option, each choice
 # answered (the page is reloaded before each choice by the caller).
 SVG_STATES_JS = r"""
-async ([MEASURE, CHOICE]) => { const measure = eval(MEASURE), res = {};
+async ([MEASURE, CHOICE, SMALL]) => { const measure = eval(MEASURE), small = eval(SMALL), res = {}, html = {};
   const pause = () => new Promise(r => setTimeout(r, 400));
+  // graph text, and (lesson 6.1 walk T5) HTML text under 14 px in the same state
   const take = (state) => { const a = measure(); if (a.length) res[state] = { min_px: Math.min(...a.map(x => x.px)),
-    small: a.filter(x => x.px < 14).slice(0, 12) }; };
+    small: a.filter(x => x.px < 14).slice(0, 12) };
+    const h = small().small_text; if (h.length) html[state] = h; };
   if (CHOICE < 0) {
     take('load');
     for (const sel of [...document.querySelectorAll('select')].slice(0, 4)) {
@@ -115,13 +167,54 @@ async ([MEASURE, CHOICE]) => { const measure = eval(MEASURE), res = {};
         await pause(); take('preview ' + (sel.id ? '#' + sel.id : 'select') + ' = ' + o.textContent.trim().slice(0, 30));
       }
     }
-    return { states: res, choices: [...document.querySelectorAll('[role=radio],button.choice')].filter(e => !e.closest('[hidden]')).length };
+    return { states: res, html, choices: [...document.querySelectorAll('[role=radio],button.choice')].filter(e => !e.closest('[hidden]')).length };
   }
   const c = [...document.querySelectorAll('[role=radio],button.choice')].filter(e => !e.closest('[hidden]'))[CHOICE];
   if (c && !c.disabled && c.getAttribute('aria-disabled') !== 'true') {
     c.click(); await pause(); take('answered: ' + (c.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30));
   }
-  return { states: res }; }
+  return { states: res, html }; }
+"""
+
+# Lesson 6.1 walk T5: walk forward through a widget the way a student who
+# gives up would, so the states after load (feedback, the next part, the
+# finished payoff) get the small-text scan too. Each round clicks the first
+# visible, enabled Show answer / Continue / Next / Try another / Check button,
+# or else the first unanswered choice; never Start over or Reset. At most
+# ROUNDS clicks; the scan runs after each.
+FORWARD_JS = r"""
+async ([SMALL, ROUNDS]) => { const small = eval(SMALL), html = {};
+  const pause = () => new Promise(r => setTimeout(r, 350));
+  const vis = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && !e.closest('[hidden]'); };
+  const live = e => vis(e) && !e.disabled && e.getAttribute('aria-disabled') !== 'true';
+  const label = e => (e.textContent || '').trim().replace(/\s+/g, ' ');
+  const FWD = /^(show (the )?answer|continue|next|try another|check)/i, STOP = /start over|reset|again from/i;
+  const tried = new Set();
+  for (let k = 0; k < ROUNDS; k++) {
+    let t = [...document.querySelectorAll('button, [role=button]')].find(e => live(e) && FWD.test(label(e)) && !STOP.test(label(e)));
+    if (!t) t = [...document.querySelectorAll('[role=radio],button.choice')].find(e => live(e) && !tried.has(e) &&
+      e.getAttribute('aria-checked') !== 'true');
+    if (!t) {
+      // a typed or drawing step: type 1 in each empty box (a wrong value
+      // usually brings up the feedback and its Show answer button)
+      const boxes = [...document.querySelectorAll('input[type=number], input[type=text], input:not([type])')]
+        .filter(e => live(e) && !e.readOnly && e.value === '' && !tried.has(e));
+      if (!boxes.length) break;
+      for (const e of boxes) { tried.add(e); e.value = '1';
+        for (const ev of ['input', 'change']) e.dispatchEvent(new Event(ev, { bubbles: true })); }
+      await pause();
+      const h = small().small_text;
+      if (h.length) html['forward ' + (k + 1) + ': typed 1 in ' + boxes.length + ' box(es)'] = h;
+      continue;
+    }
+    tried.add(t);
+    try { t.click(); } catch (e) { break; }
+    await pause();
+    const h = small().small_text;
+    if (h.length) html['forward ' + (k + 1) + ': ' + label(t).slice(0, 30)] = h;
+  }
+  return html; }
 """
 
 INNER_TEXT_JS = r"""
@@ -136,35 +229,85 @@ INNER_TEXT_JS = r"""
 """
 
 
-def svg_states(page, url, max_choices=6, loads=3):
+def _merge_html(into, got, load_keys):
+    """Keep, per state, the small-text items not already in the load scan."""
+    for st, items in got.items():
+        new = [x for x in items if (x["el"], x["font_px"]) not in load_keys]
+        if not new:
+            continue
+        have = {(x["el"], x["font_px"]) for x in into.get(st, [])}
+        into.setdefault(st, []).extend(x for x in new if (x["el"], x["font_px"]) not in have)
+
+
+def svg_states(page, url, max_choices=6, loads=3, rounds=25):
     """Graph text in every state at this width: load and the <select>
     previews on this page, then each choice answered on a fresh load (an
     answer can lock the question), on `loads` loads, since a randomized
     widget draws another scenario each time (2.2a was under 12 px in 2 of 4).
-    Returns {state: {min_px, small}}, keeping the smallest per state."""
+    Returns ({state: {min_px, small}}, {state: [HTML text under 14 px]}): the
+    graph states keep the smallest per state; the HTML states (lesson 6.1
+    walk T5) list only text under 14 px that the load scan did not already
+    list, including a forward walk on one more fresh load (FORWARD_JS)."""
     try:
-        first = page.evaluate(SVG_STATES_JS, [SVG_TEXT_JS, -1])
+        load_items = page.evaluate(OVERFLOW_JS)["small_text"]
+        first = page.evaluate(SVG_STATES_JS, [SVG_TEXT_JS, -1, OVERFLOW_JS])
     except Exception as e:  # noqa: BLE001
-        return {"error": {"min_px": 99, "small": [str(e)[:120]]}}
-    states = dict(first["states"])
+        return {"error": {"min_px": 99, "small": [str(e)[:120]]}}, {}
+    load_keys = {(x["el"], x["font_px"]) for x in load_items}
+    states, html = dict(first["states"]), {}
+    _merge_html(html, first.get("html", {}), load_keys)
     for _ in range(loads):
         for i in range(min(first.get("choices", 0), max_choices)):
             try:
                 page.goto(url, wait_until="load")
                 page.wait_for_timeout(800)
-                got = page.evaluate(SVG_STATES_JS, [SVG_TEXT_JS, i])["states"]
+                got = page.evaluate(SVG_STATES_JS, [SVG_TEXT_JS, i, OVERFLOW_JS])
             except Exception:  # noqa: BLE001
-                return states
-            for k, v in got.items():
+                return states, html
+            for k, v in got["states"].items():
                 if k not in states or v["min_px"] < states[k]["min_px"]:
                     states[k] = v
-    return states
+            _merge_html(html, got.get("html", {}), load_keys)
+    try:
+        page.goto(url, wait_until="load")
+        page.wait_for_timeout(800)
+        _merge_html(html, page.evaluate(FORWARD_JS, [OVERFLOW_JS, rounds]), load_keys)
+    except Exception:  # noqa: BLE001
+        pass
+    return states, html
+
+
+def capture_small_text(page_factory, html: Path, out_dir: Path, widths=(780, 320)):
+    """--small-text-only: the load scan and the interacted states' scan
+    (lesson 6.1 walk T5), with no screenshots, text, tree, builds or graph
+    text. One choice load each; for a gate run over a whole book."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    url = html.resolve().as_uri()
+    res = {}
+    for w in widths:
+        ctx, page = page_factory(w, HEIGHT, 1)
+        try:
+            page.goto(url, wait_until="load")
+            page.wait_for_timeout(1500)
+            o = page.evaluate(OVERFLOW_JS)
+            load, hidden = o["small_text"], o["hidden_small_text"]
+            _, st = svg_states(page, url, loads=1)
+        except Exception as e:  # noqa: BLE001
+            load, hidden, st = [], [], {"error": [{"el": "-", "font_px": 0, "text": str(e)[:120]}]}
+        ctx.close()
+        res[str(w)] = {"load": load, "states": st, "hidden_at_load": hidden}
+    (out_dir / "small_text_states.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    n_load = sum(len(v["load"]) for v in res.values())
+    n_states = sum(len(x) for v in res.values() for x in v["states"].values())
+    n_hidden = sum(len(v["hidden_at_load"]) for v in res.values())
+    return (f"{html.name}: {n_load} small-text items at load, {n_states} more after interaction, "
+            f"{n_hidden} in parts hidden at load")
 
 
 def capture(page_factory, html: Path, out_dir: Path, n_builds: int):
     out_dir.mkdir(parents=True, exist_ok=True)
     url = html.resolve().as_uri()
-    console, overflow, svg_text = [], {}, {}
+    console, overflow, svg_text, html_states = [], {}, {}, {}
     for w in WIDTHS + ["780z200"]:
         zoom = w == "780z200"
         width = 390 if zoom else w  # 780 px at 200% zoom = 390 CSS px viewport, scale 2
@@ -188,16 +331,21 @@ def capture(page_factory, html: Path, out_dir: Path, n_builds: int):
                 json.dumps(builds if builds is not None else {"hook": "none (fixed content or no test hook)"}, indent=1),
                 encoding="utf-8")
         if not zoom:  # last: it reloads the page and answers choices
-            svg_text[str(w)] = svg_states(page, url)
+            svg_text[str(w)], html_states[str(w)] = svg_states(page, url)
         ctx.close()
     (out_dir / "console.txt").write_text("\n".join(console) or "no errors, warnings or failed requests", encoding="utf-8")
     (out_dir / "overflow.json").write_text(json.dumps(overflow, indent=1), encoding="utf-8")
     under = {w: sorted(k for k, v in st.items() if v["min_px"] < 12) for w, st in svg_text.items()}
     (out_dir / "svg_text.json").write_text(json.dumps({"under_12": under, "states": svg_text}, indent=1),
                                            encoding="utf-8")
+    (out_dir / "small_text_states.json").write_text(json.dumps(html_states, indent=1, ensure_ascii=False),
+                                                    encoding="utf-8")
     n_over = sum(len(v["overflow"]) for v in overflow.values())
     n_small = sum(len(v["small_text"]) for v in overflow.values())
+    n_after = sum(len(x) for st in html_states.values() for x in st.values())
+    n_hidden = sum(len(v.get("hidden_small_text", [])) for v in overflow.values())
     return (f"{html.name}: {len(console)} console lines, {n_over} overflow boxes, {n_small} small-text items, "
+            f"{n_after} more small-text items after interaction, {n_hidden} in parts hidden at load, "
             f"graph text under 12 px at 320 px in {len(under.get('320', []))} state(s)")
 
 
@@ -206,10 +354,16 @@ def main():
     ap.add_argument("widgets")
     ap.add_argument("walk")
     ap.add_argument("--builds", type=int, default=30)
+    ap.add_argument("--small-text-only", action="store_true",
+                    help="only the small-text scan at load and after interaction, at 780 and 320 px "
+                         "(gate runs over many widgets; lesson 6.1 walk T5)")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     src = Path(a.widgets)
-    files = [src] if src.is_file() else sorted(src.glob("*.html"))
+    files = [src] if src.is_file() else sorted(src.rglob("*.html") if a.small_text_only else src.glob("*.html"))
+    if a.small_text_only:
+        files = [f for f in files if not any(p.startswith("_") for p in f.parts) and "Finder" not in f.name
+                 and "Instructor_Guide" not in f.name]
     if not files:
         sys.exit(f"no .html widgets in {src}")
     with sync_playwright() as p:
@@ -220,7 +374,10 @@ def main():
             return ctx, ctx.new_page()
 
         for f in files:
-            print(capture(factory, f, Path(a.walk) / f.stem, a.builds))
+            if a.small_text_only:
+                print(capture_small_text(factory, f, Path(a.walk) / f.stem), flush=True)
+            else:
+                print(capture(factory, f, Path(a.walk) / f.stem, a.builds))
         browser.close()
 
 
