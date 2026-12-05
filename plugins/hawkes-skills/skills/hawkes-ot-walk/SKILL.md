@@ -49,6 +49,7 @@ Added (approved 2026-12-03):
 12. **House style.** Key box for typed text and finishing buttons, menu path in one bold run, one action per sub-step, method sub-steps lettered, "Result:" line, no comparison with other tools (memory ot-no-tool-comparisons), the Hawkes availability note.
 13. **Same route everywhere.** The menu path and controls match the Function Finder card and the QB tech blocks for the same method (`check_ot_ff_sync.py`; procedure, not wording).
 14. **Display.** The panel fits the GT frame (740 px) and works at 375 and 320 px and at 200% zoom.
+15. **Same tool, same chapter, same look** (Hala 2026-12-05). The panel is built like the other panels of the same tool in the chapter and in chapters with the same functions (ch8-ch11 for inference): the same data step (a summary Copy block where a sibling has one, not typed labels), the same top-note wording for the same tool behaviour, the same route and step order for the same method. `check_same_tool_look.py chNN` lists the outliers; the reviewer reads its own tool's rows.
 
 ## Run it (main session)
 
@@ -76,7 +77,9 @@ Added (approved 2026-12-03):
    - `check_result_vs_picture.py chNN` (Tesseract 5.4.0, UB-Mannheim build, installed per user in `%LOCALAPPDATA%\Programs\Tesseract-OCR` on 2026-12-03; the script finds it there or on PATH. A row means look at that picture; values the steps compute by hand and RStudio's @/e zeros are already allowed for. Desmos videos are not read.)
    - `check_alt_numbers.py chNN` (advisory: Result values with 3+ decimals that no alt of the panel shows)
    - `check_ot_drift.py chNN` (also checks notes at the top, toggle wrap, spoken minus/negative, JMP Tab, Minitab trigger, key-box forms, Welch "smaller of")
-   - `check_ot_ff_sync.py`
+   - `check_ot_ff_sync.py` and `check_ot_ff_sync.py --sc` (each Finder row's route summary against its Steps card)
+   - `check_same_tool_look.py chNN` (check 15: same tool, same chapter, same look)
+   - `ot_old_forms.py` (every approved old form, over OT, Finder, QB templates, INSTR pages and writer JSONs), `check_driver_actions.py chNN` (a driver sets what no step names), `check_alt_numbers.py --ocr chNN` (each picture's printed numbers against its alt), `check_instr_age.py` (INSTR pages that lag the Finder)
 7. **Write `COMMON_BRIEF.md`** from `references/COMMON_BRIEF_TEMPLATE.md`: consistency list at the top, the book example text, the decision sources, the stale list.
 8. **Phase A: all eight reviewers at once** (one message, Agent tool). Each gets the brief, its section of `REVIEWER.md`, its capture skill and the output format. Phase A covers everything that needs no screen or sign-in: checks 1-3, 5-14 from the material and sources, plus the live walk for Desmos and Hawkes (headless). Each reviewer ends Phase A with its **live-walk script**: the exact steps it wants run in the tool and what to read off the screen.
 9. **Phase B: the live walks that need the screen or a sign-in**, one tool at a time. Tell Hala first in plain words: which tools, that the screen is busy, roughly how long, and where she must sign in (memory gui-captures-need-the-screen). Run each reviewer's live-walk script (prefer the existing driver in `_build`; walk by hand in the browser pane or desktop only when no driver exists; memory no-guessing-tool-steps). Send each reviewer its results by SendMessage; it finishes check 4 and 11.

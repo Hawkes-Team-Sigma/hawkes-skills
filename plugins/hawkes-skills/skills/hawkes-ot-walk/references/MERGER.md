@@ -16,6 +16,7 @@ Runs only after all eight `findings_<tool>.md` are saved. It reads them, the che
    - the same missing top note, or the same note worded differently
    - the same picture problem (crop, stale look, unreadable values)
    - alt text or spoken text that fails the same way
+   - check 15: one tool's panels in a chapter (and in chapters with the same functions) that do the same job differently (data step, top note, route); the fix is the majority or newest approved form, applied to every outlier by name
    Each pattern gets one fix applied to every panel it reaches, listed by name, and a line saying whether a check script should catch it from now on (`check_ot_drift.py` or a new check; memory hawkes-tool-is-ours).
 5. **Conflicts.** Two fixes touching the same text, or contradicting each other: written rule, then newest decision, then the majority form across the eight panels. One combined fix. No rule settles it → Hala.
 6. **Stale screenshots.** One list: every panel the reviewers or the manifest flagged as older than a tool change that touches it, with what the live walk showed (confirmed same / differs / not walked). "Differs" is a MUST: re-capture, then git-grep the old claim in beg-evaluation, QB-source and hawkes-skills (OT, Function Finder, QB tech blocks, instructor guides) and list every copy (memory minitab-22-6-welch-df).
