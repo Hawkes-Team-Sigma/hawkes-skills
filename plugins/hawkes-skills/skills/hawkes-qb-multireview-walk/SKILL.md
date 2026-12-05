@@ -37,8 +37,11 @@ Explain Error as Learn draws it and Try Similar are only tested live, so Step 5 
 ## Before you start
 - Check no other session is editing the same question files (list sessions; `git status` on the folder). If one is,
   review but do not fix until it is idle, and say so.
-- Scope = the question files Hala named (e.g. `BEG4/json writer/Chapter 7/BEG_4e_7_1_*.json`), or a whole thread
-  folder in thread mode (below).
+- **Scope = the WHOLE section, every question in it, walked at once (Hala 2026-12-05: "each section must be
+  completed").** All of `BEG4/json writer/Chapter N/BEG_4e_N_M_*.json`: new questions, Elite's (`_elite`), RD, TB
+  and CQ alike; never a subset (9.1 left RD1 out and 9.2 left CQ1_elite out, so neither section could close). A
+  thread is walked as one whole folder (thread mode below). If Hala names part of a section, say the walk covers
+  the whole section and include the rest.
 - Running it is Workflow-scale (about 10 agents, ~2.5M subagent tokens and ~45 minutes for 12 questions). Hala asked
   for it by name when she asks for this walk; otherwise say the cost and ask.
 
@@ -114,8 +117,10 @@ sign-offs come back with the fixes.
 - Record the walk in the gate (`live_walk.json`) and the walk log, then commit.
 
 ## Step 6: close and mark the tracker
-The walk is closed when every approved fix is on screen in Learn, the gate shows only steps that need a person
-outside the walk (Elite's concept reads), and nothing proposed is waiting. Then:
+**No outstanding items (Hala 2026-12-05: "I already said no outstanding items").** The walk is closed only when
+EVERY question in the section is walked, every approved fix is on screen in Learn, and nothing proposed is
+waiting; the only step left may be Elite's concept read. A question not reached, a fix not landed, or a question
+changed after its walk is not a leftover to report: walk it, fix it, recheck it, then close. Then:
 - Add an entry to QB-source `tools/walk_closures.json` (lesson, walk folder, closed date, the closing commit,
   a one-line summary, every question file walked) and commit it.
 - **Ask in the session, with a button (Hala 2026-12-05: "show here in the session the button I need to click";
@@ -125,9 +130,11 @@ outside the walk (Elite's concept reads), and nothing proposed is waiting. Then:
   rebuild the page (`python build_library.py`), commit `math_signoff.json` and `index.html`, push, and deploy
   (beg-evaluation `update.ps1`). Never record without her click. (`tools/Record walks (double-click me).pyw`
   does the same for her outside a session.)
-- The page shows one Walk mark per question (done / changed since, walk it again / not walked), "walked k of n"
-  beside each lesson and chapter, and a "Needs walk" filter. Only a current Walk unlocks "Approved (needs sync)".
-  Any later edit to a question's student-facing content turns its mark to "walk it again".
+- The walk_closures.json entry lists EVERY question file of the section (check with a glob before adding it).
+- The page shows a check mark beside each question ONLY when its whole section is walked and approved and no
+  question in it changed since (Hala 2026-12-05: "just a check mark next to each question", "once the whole
+  section walked and approved"). Until then no question of the section has a mark, and none can be set to
+  "Approved (needs sync)". A later edit to any question removes the section's marks until it is walked again.
 
 ## Thread mode (TH1-TH12)
 Piloted on TH10 (2026-12-03, QB-source `Claude outputs/TH10_multiagent_2026-12-03/`; fixes a847911f). A thread is
