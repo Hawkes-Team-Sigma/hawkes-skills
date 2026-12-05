@@ -711,19 +711,41 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^They provide a (larger|smaller) margin of error to (?:capture|contain) (more|less) of the distribution since the estimate of the population standard deviation is (less|more) reliable',
                   lambda m: larger and m.groups() == ('larger', 'more', 'less')),
                  (r'^The estimate for the population standard deviation becomes (more|less) reliable, allowing a (smaller|larger) margin of error',
-                  lambda m: smaller and m.groups() == ('more', 'smaller'))]
+                  lambda m: smaller and m.groups() == ('more', 'smaller')),
+                 # 8.2.CQ2 Part 1 wording of 2026-12-05 (8.2 walk): fewer df -> s is a less reliable estimate of sigma,
+                 # so the critical value and E are larger at the same level; the center of every t-distribution is 0;
+                 # the level of confidence is the student's choice, not set by the df
+                 (r'^They give a (larger|smaller) margin of error for the same level of confidence, since the estimate of the population standard deviation is (less|more) reliable',
+                  lambda m: larger and m.groups() == ('larger', 'less')),
+                 (r'center of the t-distribution moves (?:farther from|closer to) 0', F),
+                 (r'degrees of freedom call for a (?:higher|lower) level of confidence', F),
+                 (r'^The level of confidence becomes (?:lower|higher) with (?:more|fewer) degrees of freedom', F)]
         return _judge(ch, _rules(rules), 'fewer df' if larger else 'more df')
     if t == 'ch8_t_vs_z_df':
-        rules = [[(r'^It decreases and gets closer to the critical z-value', True), (r'^It increases', F),
-                  (r'closer to 0', F), (r'until 30 degrees of freedom', F)],
-                 [(r's estimates σ more reliably, so the tails get thinner and the curve approaches the standard normal', True),
-                  (r'level of confidence increases', F), (r'tails get fatter|t-distribution has more area in its tails', F), (r'sample mean gets closer', F)]]
-        return _judge(ch, _rules(rules[part]), 't falls toward z as df grows')
+        # 8.2.TB29 (was CQ3; 8.2 walk 2026-12-05): Part 1 is judged from the version's own df list, the table t
+        # for each df and the critical z at the stem's level (falling = every t smaller than the one before
+        # and still above z; the t at 30 df is never z)
+        cl = level(v('cl'))
+        sid = spec.get('set') or next(iter(q.sets))
+        dfs = [int(num(q.cell(sid, k, row))) for k in spec['dfs']]
+        tvs = [t_tab(df, (1 - cl) / 2) for df in dfs]
+        zv = z_tab(cl)
+        falls = all(a > b for a, b in zip(tvs, tvs[1:])) and all(x > zv for x in tvs)
+        rises = all(a < b for a, b in zip(tvs, tvs[1:]))
+        t30 = t_tab(30, (1 - cl) / 2)
+        rules = [[(r'^It decreases and (?:gets closer to|approaches) the critical z-value', falls), (r'^It increases', rises),
+                  (r'closer to 0|approaches 0', F), (r'until 30 degrees of freedom', t30 == zv)],
+                 [(r's estimates σ more reliably, so the tails (?:get|become) thinner and the curve approaches the standard normal', True),
+                  (r'level of confidence increases', F),
+                  # the tail area alpha is 1 - c, fixed by the level of confidence, not by the df
+                  (r'area in the two tails, α, decreases', F),
+                  (r'tails get fatter|t-distribution has more area in its tails', F), (r'sample mean gets closer', F)]]
+        return _judge(ch, _rules(rules[part]), 'df %s: t %s, z %s' % (', '.join(map(str, dfs)), ', '.join(map(str, tvs)), zv))
     if t == 'ch8_t_vs_z_small':
         cl, n = v('cl'), v('n')
         tv, zv = t_tab(int(n) - 1, (1 - level(cl)) / 2), z_tab(level(cl))
         if part == 0:
-            rules = [(r'^The critical t-value is larger, because the t-distribution.s (?:fatter tails account|extra area in the tails accounts) for estimating σ with s', tv > zv),
+            rules = [(r'^The critical t-value is larger, because (?:the t-distribution.s|its) (?:fatter tails account|extra area in the tails accounts) for estimating σ with s', tv > zv),
                      (r'^The critical t-value is smaller', F), (r'only used when the sample size is less than 30', F),
                      (r'higher level of confidence than a z-interval', F)]
         else:
@@ -735,21 +757,33 @@ def check_choice(q, row, unit, spec, lab):
         d = data_values(q, row, spec)
         n, cl = len(d), level(v('cl'))
         tv, zv = t_tab(n - 1, (1 - cl) / 2), z_tab(cl)
+        sigma_unknown = bool(re.search(r'standard deviation, σ, is unknown', _clean(stem(q, row))))
         if spec.get('mc') == 'sleep':
             pct = r(100 * (tv / zv - 1), 0)
             rules = [(r'^It is too narrow; with only (\d+) patients, the critical t-value makes the interval about (\d+) % wider',
                       lambda m: D(m.group(1)) == n and D(m.group(2)) == pct and tv > zv),
                      (r'^It is correct; the critical z-value is fine', F), (r'^It is too wide', F),
+                     # 8.2.RD1 Part 3 choice 2 of 2026-12-05 (8.2 walk): normal values do not make z right when the
+                     # stem says sigma is unknown (the book: sigma unknown -> t)
+                     (r'^It is correct; the critical z-value can be used because the values are approximately normally distributed',
+                      not sigma_unknown),
                      (r'changes only the center', F)]
             return _judge(ch, _rules(rules), 't %s vs z %s: %s%% wider' % (tv, zv, pct))
         if spec.get('mc') == 'chicks':
             n2 = v('n2')
-            rules = [(r'^Raise (\d+) chicks; a smaller critical value and a smaller standard error(?: of the mean)? give a narrower interval',
-                      lambda m: D(m.group(1)) == max(n, n2)),
-                     (r'^Raise \d+ chicks; the critical value is the same', F),
-                     (r'^Raise \d+ chicks; the sample size does not affect the width', F),
-                     (r'^Raise \d+ chicks; a larger sample gives a larger critical value', F),
-                     (r'critical value equals the critical z-value', F)]
+            big, small = max(n, n2), min(n, n2)
+            t_big, t_small = t_tab(int(big) - 1, (1 - cl) / 2), t_tab(int(small) - 1, (1 - cl) / 2)
+            R = r'^(?:Raise|Repeat the trial with) '
+            rules = [(R + r'(\d+) chicks; a smaller critical value and a smaller standard error(?: of the mean)? give a narrower interval',
+                      lambda m: D(m.group(1)) == big and t_big < t_small),
+                     # 8.2.RD2 Part 3 wording of 2026-12-05 (8.2 walk): the larger plan has the smaller t (more df)
+                     # and the smaller s / sqrt(n)
+                     (R + r'(\d+) chicks; the critical value and the standard error(?: of the mean)? are both smaller',
+                      lambda m: D(m.group(1)) == big and t_big < t_small),
+                     (R + r'\d+ chicks; the critical value is the same', F),
+                     (R + r'\d+ chicks; the sample size does not affect the width', F),
+                     (R + r'\d+ chicks; a larger sample gives a larger critical value', F),
+                     (r'critical value (?:equals|would (?:then )?equal) the critical z-value', t_big == zv)]
             return _judge(ch, _rules(rules), '%s or %s chicks' % (n, n2))
         return None
     if t == 'ch8_t_table':
@@ -785,7 +819,15 @@ def check_choice(q, row, unit, spec, lab):
                       ok and not known),
                      (r'^The population standard deviation is known, and the population is normally distributed or the sample is sufficiently large',
                       ok and known),
-                     (r'whatever the shape of the population', F)]
+                     (r'whatever the shape of the population', F),
+                     # 8.2.TB30 Part 2 choices of 2026-12-05 (8.2 walk): each names one condition as if it settled the
+                     # choice alone; the book's rule needs sigma (known or not) AND (normal or n >= 30), so each is false
+                     (r'^The population is not normally distributed, so neither distribution can be used whatever the sample size', F),
+                     (r'^The population standard deviation is (?:known|unknown), so the .* is used whatever the shape and the sample size', F),
+                     (r'^The sample is large, so the standard normal distribution is used whatever the population standard deviation', F),
+                     (r'^The population is normally distributed, so the standard normal distribution is used whatever the population standard deviation', F),
+                     # a skewed population is not why t is used (t is used because sigma is unknown)
+                     (r'^The population is skewed, so the Student.s t-distribution is used', F)]
         return _judge(ch, _rules(rules), 'n %s, sigma %s, %s' % (n, 'known' if known else 'unknown', 'normal' if normal else 'not normal'))
 
     # ---------------- 8.3 ----------------
