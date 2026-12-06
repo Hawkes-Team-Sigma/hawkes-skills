@@ -1,6 +1,6 @@
 # Rguroo routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). walked 10, built, not walked 38, FF only 41, gap 5, not in Rguroo 0. OT Rguroo panels walked: 14 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 10, built, not walked 40, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 14 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -9,8 +9,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Operation | BEG4 ch | Routes | OT (walked) | QB | Status |
 |---|---|---|---|---|---|
 | Choropleth Map (County) | 2 | - | 0 (0) | 0 | gap: no Rguroo card in the Function Finder |
-| Time Series Plot | 2 | Level Editor, Line Plot, Scatterplot | 1 (0) | 0 | gap: no quoted Rguroo source for Line Plot |
-| Distinguishable Permutations | 4 | - | 0 (0) | 0 | gap: no Rguroo card in the Function Finder |
 | Runs Test for Randomness | - | - | 0 (0) | 0 | gap: no Rguroo card in the Function Finder |
 | q Critical Value (Tukey) | - | - | 0 (0) | 0 | gap: no Rguroo card in the Function Finder |
 | Dot Plot | 2 | Dotplot | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
@@ -62,10 +60,12 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Side-by-Side Bar Chart | 2 | Barplot, Level Editor | 4 (0) | 0 | built, not walked: no OT panel walked yet |
 | Stacked Bar Chart | 2 | Barplot, Level Editor | 4 (0) | 0 | built, not walked: no OT panel walked yet |
 | Stem-and-Leaf Plot | 2 | Stem-and-Leaf | 3 (0) | 0 | built, not walked: no OT panel walked yet |
+| Time Series Plot | 2 | Level Editor, Scatterplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Box Plot | 3 | Boxplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Import Dataset, Numerical Summaries, Summary Statistic | 17 (0) | 9 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (0) | 9 | built, not walked: no OT panel walked yet |
 | Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (0) | 8 | built, not walked: no OT panel walked yet |
+| Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (0) | 8 | built, not walked: no OT panel walked yet |
 | Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (0) | 8 | built, not walked: no OT panel walked yet |
 | Permutation  (nPr) | 4 | Scientific Calculator (Desmos), nPr | 20 (0) | 8 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Discrete: Binomial, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
@@ -103,11 +103,10 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Two-Sample t-Test (paired) | 11 | Create New Dataset, Import Dataset, Mean Inference > One & Two Population | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Two-Sample z-Test (means) | 11 | Create New Dataset, Import Dataset, Mean Inference > One & Two Population | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 
-## Routes with no quoted Rguroo source (1)
+## Routes with no quoted Rguroo source (0)
 
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
-- Line Plot (wanted rguroo_line_plot; OT 0, QB 0, FF 1)
 
 ## Names not in the catalog
 
@@ -119,7 +118,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 
 | Route | Kind | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| ! | typed | 7 | 0 | 1 | rguroo_applets, desmos_counting |
+| ! | typed | 7 | 0 | 2 | rguroo_applets, desmos_counting |
 | ANOVA | analytics | 1 | 0 | 4 | rguroo_anova |
 | Art of Stat > Explore Quantitative Data | applet | 6 | 1 | 0 | rguroo_aos_explore |
 | Art of Stat > Find Sample Size | applet | 3 | 2 | 1 | rguroo_applets_samplesize |
@@ -139,7 +138,6 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Histogram | plot | 2 | 0 | 1 | rguroo_numerical_plots |
 | Import Dataset | data | 21 | 14 | 9 | rguroo_import |
 | Level Editor | data | 8 | 0 | 8 | rguroo_level_editor |
-| Line Plot | plot | 0 | 0 | 1 | **no** |
 | Linear Regression > Simple & Multiple Regression | analytics | 0 | 0 | 8 | rguroo_linear_regression |
 | Linear Regression > Simple Regression | analytics | 0 | 2 | 2 | rguroo_simple_regression |
 | Mean Inference > One & Two Population | analytics | 16 | 7 | 6 | rguroo_two_mean_ci, rguroo_two_mean_ci_data, rguroo_two_mean_test_hyp_value, rguroo_paired_needs_data |
@@ -157,7 +155,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | R code (Transform) | typed | 1 | 0 | 3 | rguroo_transform |
 | Random Selection | probability | 1 | 0 | 1 | rguroo_random_selection |
 | Scatterplot | plot | 1 | 0 | 6 | rguroo_numerical_plots |
-| Scientific Calculator (Desmos) | applet | 20 | 8 | 3 | rguroo_applets |
+| Scientific Calculator (Desmos) | applet | 20 | 8 | 4 | rguroo_applets |
 | Sort | data | 0 | 2 | 1 | rguroo_sort |
 | Stem-and-Leaf | plot | 3 | 0 | 1 | rguroo_stemleaf |
 | Subset | data | 0 | 2 | 1 | rguroo_subset |

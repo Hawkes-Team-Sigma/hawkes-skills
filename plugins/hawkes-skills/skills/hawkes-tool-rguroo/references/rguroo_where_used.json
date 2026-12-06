@@ -28,6 +28,7 @@
    ],
    "qb": [],
    "ff": [
+    "Distinguishable Permutations",
     "Factorial  (n!)"
    ],
    "ot_walk": {
@@ -802,21 +803,6 @@
     "rguroo_level_editor"
    ],
    "wanted_keys": []
-  },
-  "Line Plot": {
-   "kind": "plot",
-   "generic": false,
-   "ot": [],
-   "qb": [],
-   "ff": [
-    "Time Series Plot"
-   ],
-   "ot_walk": {},
-   "rguroo_help": [],
-   "tool_docs_keys": [],
-   "wanted_keys": [
-    "rguroo_line_plot"
-   ]
   },
   "Linear Regression > Simple & Multiple Regression": {
    "kind": "analytics",
@@ -1613,6 +1599,7 @@
    ],
    "ff": [
     "Combination  (nCr)",
+    "Distinguishable Permutations",
     "Factorial  (n!)",
     "Permutation  (nPr)"
    ],

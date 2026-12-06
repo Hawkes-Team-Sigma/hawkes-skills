@@ -8,6 +8,14 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-06: rows for the three missing operations (Hala "Yes, all")
+- "Functions and differences by section": new 8.2 row t-Probability (cdf) (Probability Calculator >
+  Continuous, Student t, Values ⇒ Probability); 10.5 card cell adds Chi-Square Left-/Right-Tailed
+  Probability (cdf); 12.3 card cell adds Confidence Intervals for Slope & y-Intercept, and both 12.3
+  tool cells name Simple Regression or Simple & Multiple Regression (QB uses the first, the Function
+  Finder the second; both are in the User's Guide). 4.5, 4.6 cell adds Distinguishable Permutations
+  (new Function Finder card the same day). PDF reprinted. Audit after: 0 findings; snapshot accepted.
+
 ## 2026-12-06: audit baseline (no edit)
 - First `audit_rguroo_guide.py` run: three operations with a Rguroo card have no row in "Functions and
   differences by section" (t-Probability (cdf), ch 8; Chi-Square Left-/Right-Tailed Probability, ch 10;

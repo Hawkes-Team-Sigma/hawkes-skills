@@ -81,7 +81,9 @@
    "key_routes": [
     "Tabulation > Categorical"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/tabulating-categorical-and-numerical-data.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -114,7 +116,9 @@
    "key_routes": [
     "Tabulation > Numerical (Binning)"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/tabulating-categorical-and-numerical-data.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -222,7 +226,9 @@
    "key_routes": [
     "Dotplot"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html#dotplot"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -481,7 +487,9 @@
     "Numerical Summaries",
     "Summary Statistic"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#numericalSummary"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "3.1.1",
@@ -565,7 +573,10 @@
     "Numerical Summaries",
     "Tabulation > Numerical (Binning)"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#numericalSummary",
+    "http://files.rguroo.com/guides/tabulating-categorical-and-numerical-data.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "3.1.1",
@@ -648,7 +659,9 @@
    "key_routes": [
     "Boxplot"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html#boxplot"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "3.3.6"
@@ -944,18 +957,82 @@
     4
    ],
    "other_books": {},
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
+   "ff_cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "!",
+    "Scientific Calculator (Desmos)"
+   ],
+   "key_routes": [
+    "!",
+    "Scientific Calculator (Desmos)"
+   ],
+   "sources": [
+    "https://files.rguroo.com/guides/applets.html",
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
    "typed_inference": [],
-   "ot_examples": [],
-   "qb_files": [],
-   "ot_versions": [],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
    "ot_walked": [],
-   "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Rguroo card in the Function Finder"
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Binomial Distribution",
@@ -985,7 +1062,9 @@
     "Discrete: Binomial",
     "Probability Calculator > Discrete"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "5.2.2",
@@ -1078,7 +1157,9 @@
     "Discrete: Poisson",
     "Probability Calculator > Discrete"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "5.2.2",
@@ -1170,7 +1251,9 @@
     "Discrete: Hypergeometric",
     "Probability Calculator > Discrete"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "5.2.2",
@@ -1406,7 +1489,9 @@
     "Probability => Values (inverse)",
     "Probability Calculator > Continuous"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "6.2.10a",
@@ -1510,7 +1595,9 @@
     "Probability => Values (inverse)",
     "Probability Calculator > Continuous"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.2.2",
@@ -1564,7 +1651,9 @@
    "key_routes": [
     "Mean Inference > One Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/mean-inference.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.1.6",
@@ -1613,7 +1702,9 @@
    "key_routes": [
     "Mean Inference > One Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/mean-inference.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.1.6",
@@ -1661,7 +1752,9 @@
    "key_routes": [
     "Proportion Inference > One Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/proportion-inference.html#test-of-hypothesis-for-a-single-population-proportion"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.4.4",
@@ -2278,7 +2371,9 @@
     "Continuous: Chi-Square",
     "Probability Calculator > Continuous"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -2739,7 +2834,9 @@
    "key_routes": [
     "Scatterplot"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -2772,7 +2869,9 @@
    "key_routes": [
     "Scatterplot"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -2805,7 +2904,9 @@
    "key_routes": [
     "Linear Regression > Simple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/SimpleRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [
@@ -2841,7 +2942,9 @@
    "key_routes": [
     "Linear Regression > Simple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/SimpleRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [
@@ -2877,7 +2980,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -2910,7 +3015,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -2941,7 +3048,9 @@
    "key_routes": [
     "ANOVA"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/analysis-of-variance-anova.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -2972,7 +3081,9 @@
    "key_routes": [
     "ANOVA"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/analysis-of-variance-anova.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3005,7 +3116,9 @@
    "key_routes": [
     "ANOVA"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/analysis-of-variance-anova.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3090,7 +3203,9 @@
    "key_routes": [
     "Subset"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/functions-for-data-manipulation.html#subsetting-filtering-data"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3121,7 +3236,9 @@
    "key_routes": [
     "Sort"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/functions-for-data-manipulation.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3152,7 +3269,9 @@
    "key_routes": [
     "Numerical Summaries"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#numericalSummary"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3185,7 +3304,9 @@
    "key_routes": [
     "Summary Statistic"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#summaryStat"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3274,7 +3395,9 @@
     "Continuous: F",
     "Probability Calculator > Continuous"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "11.6.2"
@@ -3313,7 +3436,9 @@
    "key_routes": [
     "Scatterplot"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3344,7 +3469,9 @@
    "key_routes": [
     "Mean Inference > One Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/mean-inference.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3469,14 +3596,14 @@
    ],
    "routes": [
     "Level Editor",
-    "Line Plot",
     "Scatterplot"
    ],
    "key_routes": [
-    "Line Plot",
     "Scatterplot"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "2.3.8"
@@ -3489,8 +3616,8 @@
    "ot_not_walked": [
     "2.3.8"
    ],
-   "status": "gap",
-   "why": "no quoted Rguroo source for Line Plot"
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Kruskal-Wallis Test",
@@ -3513,7 +3640,9 @@
    "key_routes": [
     "Non-Parametric ANOVA"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/nonparametric-analysis-of-variance-nonparametric-anova.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3571,7 +3700,9 @@
     "Median Inference > One Population",
     "Median Inference > Two Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/median-inference-nonparametric-tests-and-confidence-intrevals.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3605,7 +3736,10 @@
     "Scatterplot",
     "Transform"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html",
+    "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3636,7 +3770,9 @@
    "key_routes": [
     "Median Inference > Two Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/median-inference-nonparametric-tests-and-confidence-intrevals.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3667,7 +3803,9 @@
    "key_routes": [
     "Median Inference > Two Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/median-inference-nonparametric-tests-and-confidence-intrevals.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3700,7 +3838,9 @@
     "Continuous: Normal",
     "Probability Calculator > Continuous"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3731,7 +3871,9 @@
    "key_routes": [
     "Mean Inference > One Population"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/mean-inference.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3789,7 +3931,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3822,7 +3966,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3853,7 +3999,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3884,7 +4032,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3915,7 +4065,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3948,7 +4100,9 @@
    "key_routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3983,7 +4137,9 @@
     "Continuous: Student t",
     "Probability Calculator > Continuous"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.2.2",
@@ -4032,7 +4188,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4060,7 +4218,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4088,7 +4248,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4116,7 +4278,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4144,7 +4308,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4172,7 +4338,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4200,7 +4368,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4228,7 +4398,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4256,7 +4428,9 @@
    "key_routes": [
     "Time Series"
    ],
-   "sources": [],
+   "sources": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4285,7 +4459,9 @@
    "key_routes": [
     "Transform"
    ],
-   "sources": [],
+   "sources": [
+    "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],

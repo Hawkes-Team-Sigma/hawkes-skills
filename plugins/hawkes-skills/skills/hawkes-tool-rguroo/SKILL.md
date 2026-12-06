@@ -31,7 +31,7 @@ web app (rguroo.com) that needs an account; the version in use is in `tool_manif
 | `references/rguroo_quirks.md` | Hand-kept facts with their evidence | by hand, evidence first |
 | `scripts/rguroo_impact.py` | "This change touches these places": by route, by part of a route name ("Variance Inference", "Binomial"), by kind, or from release or news text; OT panels with their walk state, QB, FF and the guide rows | - |
 | `scripts/audit_rguroo_guide.py` | Audit of the Rguroo instructor guide against the route list (7 checks); `--accept` saves the route state an approved guide update reflects | - |
-| `references/guide_snapshot.json` | Route state at the last approved guide update (not made yet) | `audit_rguroo_guide.py --accept` |
+| `references/guide_snapshot.json` | Route state at the last approved guide update (first saved 2026-12-06) | `audit_rguroo_guide.py --accept` |
 | `references/guide_changes.md` | Internal production log of every guide edit | by hand, every guide edit |
 
 Never hand-edit the three generated files. Rerun the builder after any OT, QB or FF change that
@@ -97,8 +97,9 @@ close reruns the builder (hawkes-ot-walk step 16).
    place that uses it for Hala. In an OT walk this is the step-11b reach: OT panels and FF cards in
    the same batch, QB files in "Logged for QB". Outside a walk, fix none without her OK.
 5. **Sources line on the Finder card.** A Function Finder Rguroo card names the guide page behind its
-   route in `SOURCES["rg|<card>"]` (72 of 106 cards had none on 2026-12-06: proposed to Hala with the
-   expert's first findings).
+   route in `SOURCES["rg|<card>"]`. Since 2026-12-06 (Hala "Yes, all") every card has one except the
+   two variance interval cards, whose only evidence is a capture (no guide chapter). A new card gets
+   its line when it is added.
 
 ## The Rguroo instructor guide
 
