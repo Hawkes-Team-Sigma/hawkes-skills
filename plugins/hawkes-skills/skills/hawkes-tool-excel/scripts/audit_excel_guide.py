@@ -116,6 +116,11 @@ def main():
                           if c.strip() and not c.lower().startswith('one card')
                           and not any(norm(c) == k or k.startswith(norm(c)) for k in ff_cards)})
     taught = {k for k, v in where.items() if v['ot'] or v['qb'] or v['ff']}
+    # the Finder row's Excel syntax line (DATA syn.xl, e.g. =SLOPE(y, x)) also teaches a function
+    ff = open(os.path.join(G, 'beg-evaluation/stat-tools/BEG_Function_Finder.html'), encoding='utf-8').read()
+    m = re.search(r'var\s+DATA\s*=\s*', ff)
+    for op in json.JSONDecoder().raw_decode(ff, m.end())[0]:
+        taught |= set(re.findall(r'([A-Z][A-Z0-9.]*)\(', (op.get('syn') or {}).get('xl') or ''))
     stale_fns = []
     for r in rows:
         for f in re.findall(r'\b[A-Z][A-Z0-9]*(?:\.[A-Z0-9]+)*\b', r['excel']):
