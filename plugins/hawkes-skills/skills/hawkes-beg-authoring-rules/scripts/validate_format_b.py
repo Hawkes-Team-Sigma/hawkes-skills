@@ -3879,7 +3879,9 @@ def check_expression_mathml(q, errors, warnings):
         # "<math>{<mtext>@Variable...</mtext>}</math>")
         m = str(e.get("mathml") or "")
         if m.strip():
-            text = _html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"@Variable\.\w+\[[A-Z]+\]", " ", m)))
+            # a brace that is its own <mo> is a real set bracket, not LaTeX (BEG 4e 4.1.CQ6, Ch4 walk 2026-12-05)
+            m_chk = re.sub(r"<mo\b[^>]*>\s*[{}]\s*</mo>", " ", m)
+            text = _html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"@Variable\.\w+\[[A-Z]+\]", " ", m_chk)))
             if not re.search(r"<m(i|n|o|text|row|frac|sup|sub|sqrt|over|under|style|space|table)\b", m) and re.sub(r"\s", "", text):
                 bad = text.strip()
             else:
