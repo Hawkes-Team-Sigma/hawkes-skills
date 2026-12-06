@@ -6,6 +6,10 @@
 OUT_DIR gets:
   questions/<file>            frozen copies + questions/SHA256.txt (the review is tied to these bytes)
   tags.md                     name, objectiveId, objective, field, difficulty, versions, parts per question
+  prep_checks.md              walk_history.py (BEG4 Ch2 walk T-8, 2026-12-05): files whose git history has a revert or
+                              deletion and a later return, or whose last content commit carries no approval (2.2.TB8
+                              came back through "Tidy the project"); general error explanations with "The answer you
+                              submitted is incorrect." before a list or a table (CW6). The merger lists each one.
   student_view/<name>.txt     EVERY version filled the way Learn's server fills it: stem, part question, answer
                               control, key, each choice / free-response wrong answer WITH its Explain Error,
                               the general error explanation, Hint, Step-By-Step, Solution
@@ -126,6 +130,11 @@ for p in files:
     print("prepared", name, rows, "versions")
 open(os.path.join(OUT, "questions", "SHA256.txt"), "w").write("\n".join(shas) + "\n")
 open(os.path.join(OUT, "tags.md"), "w", encoding="utf-8").write("\n".join(tags) + "\n")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import walk_history  # noqa: E402
+chk, n_hist, n_gee = walk_history.report(files, a.qb_source)
+open(os.path.join(OUT, "prep_checks.md"), "w", encoding="utf-8").write("\n".join(chk) + "\n")
+print("prep checks: %d history line(s), %d GEE filler line(s) -> prep_checks.md" % (n_hist, n_gee))
 shutil.rmtree(os.path.join(OUT, "_tmp"), ignore_errors=True)
 
 

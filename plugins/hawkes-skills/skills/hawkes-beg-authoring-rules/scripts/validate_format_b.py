@@ -2620,6 +2620,8 @@ def check_table_spacing(q, warnings):
             # a Copy Data table's title paragraph is part of the table block
             # (Hala, 2026-11-12): the spacer goes before the title
             pre = re.sub(r'<p id="qbx-[^"]*-title"[^>]*>.*?</p>\s*$', '', pre, flags=re.S).rstrip()
+            # '<br />', a line break, '&nbsp;' is the same spacer (BEG4 Ch2 walk T-4)
+            pre = re.sub(r"<br\s*/?>\s*&nbsp;$", "<br />&nbsp;", pre)
             if pre and not pre.endswith("<br />&nbsp;") and not re.search(r'<div[^>]*>\s*$', pre):
                 warnings.append(f"{label}: no '<br />&nbsp;' before <table> -- a table is spaced like a "
                                 f"centred <div> (Elite, 5.2.RD1, 2026-11-09)")
@@ -3227,6 +3229,7 @@ def _c10_visible(text, q):
     t = re.sub(r"<math\b.*?</math>", lambda m: re.sub(r"\s+", "", _html.unescape(re.sub(r"<[^>]+>", "", m.group(0)))), t, flags=re.S)
     t = re.sub(r"<br\s*/?>", " ", t)
     t = _html.unescape(re.sub(r"<[^>]+>", "", t))
+    t = t.replace("{,}", ",")          # a braced thousands comma draws as one comma (BEG4 Ch2 walk T-2)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -3522,7 +3525,8 @@ def check_answer_decimals_stored(q, errors):
     for label, st in _iter_steps(q):
         if st.get("answerType", "freeResponse") != "freeResponse":
             continue
-        m = re.search(r"Round your answers? to (\w+) decimal places?", st.get("questionStatement") or "")
+        # "rounded to one decimal place" too (BEG4 Ch2 walk T-7: 2.4.CQ1, 2.1.RD2 Part 1)
+        m = re.search(r"[Rr]ound(?:ed)?(?: your answers?)? to (\w+) decimal places?", st.get("questionStatement") or "")
         n = _PLACES.get(m.group(1).lower()) if m else None
         if not n:
             continue
@@ -3940,7 +3944,8 @@ _CV_INTERVAL = re.compile(
 # a QB graph is wrapped in <p class="qml_graph ..."> or, as QB itself saves one in an answer
 # choice, <span class="qml_graph ..."> (DIS 3e 3.5.5; BEG3 2.3 graph choices, 2026-11-19)
 # a picture (<img aria-describedby> + its sr-only description) is one figure too (BEG 3e 2.3.8, 2026-11-19)
-_FIGURE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<svg\b|<(?:p|span) class="[^"]*\bqml_graph\b|<img\b[^>]*\baria-describedby=)')
+# a figure may sit in a <p class="text-center"> as well as a <div> (BEG4 Ch2 walk T-3: 2.4.CQ2 D-F, 2.4.CQ3 A)
+_FIGURE_CELL = re.compile(r'(?:<(?:div|p)\b[^>]*>\s*)*(?:<svg\b|<(?:p|span) class="[^"]*\bqml_graph\b|<img\b[^>]*\baria-describedby=)')
 # a whole lookup-table excerpt (the highlighted t/z table, "qbx-tthl") is one object too:
 # its caption and screen-reader description repeat because they belong to the table
 # (author, 2026-11-06, BEG3 9.2 critical-value excerpts)

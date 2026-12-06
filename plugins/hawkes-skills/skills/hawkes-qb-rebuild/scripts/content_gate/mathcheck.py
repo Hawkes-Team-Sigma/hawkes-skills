@@ -86,6 +86,9 @@ def numbers_in_prose(q):
                 # already exempt (a digit after a letter), so drop its spelled-out twin (6.2.CQ8 v4, Ch6 walk 2026-12-05)
                 t = re.sub(r'(<span aria-hidden="true">\s*[A-Z][A-Za-z]*\d[\d.]*\s*</span>)\s*<span class="sr-only">[^<]*</span>',
                            r'\1', t)
+                # a source line in a cell (real-data versions only, 2.2.TB5 column M, BEG4 Ch2 walk 2026-12-05):
+                # its dates and report numbers are citation text, like a fixed source line, never a quantity
+                t = re.sub(r'Source:.*?(?=</small>|</em>|</p>|$)', ' ', t, flags=re.S)
                 # a <style> block is CSS (nth-child(10)), never shown as text
                 t = re.sub(r'(\d)<sup>(st|nd|rd|th)</sup>', r'\1\2', t)   # 5<sup>th</sup> is an ordinal too
                 t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'

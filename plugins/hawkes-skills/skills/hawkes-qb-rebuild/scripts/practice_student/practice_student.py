@@ -255,6 +255,21 @@ def sign_column(q, name):
     return bool(uses) and all(u for u in uses)
 
 
+def source_column(q, name):
+    """A real-data SOURCE column is no gap when it is empty in the invented versions
+    (BEG4 Ch2 walk, 2.2.TB5 A24, Hala 'Yes, plus all C' 2026-12-05; memory no-made-up-labels:
+    only real data get a source line). Every filled cell is a source line, at least one
+    version is filled and at least one is empty."""
+    m = re.fullmatch(r'(\w+)\[([A-Z]+)\]', name)
+    if not m:
+        return False
+    vname, col = m.groups()
+    vals = [q.cell(vname, col, r) for r in range(q.nver)]
+    vals = [('' if v is None else str(v).strip()) for v in vals]
+    filled = [v for v in vals if v]
+    return bool(filled) and len(filled) < len(vals) and all(re.search(r'Source:', v) for v in filled)
+
+
 def check_text(q, rep):
     top = [('stem', q.d.get('questionStatement')), ('header', q.d.get('questionHeader')),
            ('scenario', q.d.get('scenario'))]
@@ -280,6 +295,8 @@ def check_text(q, rep):
                 if unit_slot_filled_elsewhere(q, units, mm, row):
                     continue
                 if sign_column(q, mm):
+                    continue
+                if source_column(q, mm):
                     continue
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
             # A reference typed inside a Set cell is not filled in by QB: the student sees the raw code

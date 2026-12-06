@@ -25,7 +25,7 @@ Spec {"topic": name, ...column letters}:
   ch2_quakes {}      2.1.RD2          ch2_obesity {}   2.1.RD3
   ch2_rel_vs_raw     {"c", "d", "table"}               2.1.TB27
   ch2_ungrouped      {}                                2.1.TB29 (the cut-offs, 10 and 40 values, are CONCEPT)
-  ch2_midpoint       {"n", "mid", "mean", "lo", "hi", "table"}   2.1.TB30
+  ch2_midpoint       {"n", "mid", ("mean",) "lo", "hi", "table"} 2.1.TB30
   ch2_display        {"text"}                          2.2.CQ1 CONCEPT
   ch2_display_rd     {"table", "year"}                 2.2.RD1 CONCEPT
   ch2_delay          {"table", "fig", "sol"}           2.2.RD2 (Part 1 CONCEPT)
@@ -41,6 +41,10 @@ Spec {"topic": name, ...column letters}:
   ch2_infographic    {"fig", "gal", "u1", "u2", "u3"}  2.4.TB19 (Part 3 CONCEPT)
   ch2_dashboard      {"fig", ...}                      2.4.TB21 (Part 3 CONCEPT)
   ch2_static_dynamic {} 2.4.TB26 CONCEPT     ch2_crowded {"fig", "n", "goal"} 2.4.TB27 CONCEPT
+  ch2_wordcloud      {"fig"}                           2.2.TB1-2 (unique largest type; description = figure)
+  ch2_display_benefit {}                              2.3.CQ1_elite CONCEPT (statement -> display)
+  ch2_best_misleading {"graphs": [3 letters]}         2.4.CQ2_elite (graph faults read from the QB graph XML)
+  2.1 RD1/TB25/TB26/TB28: see beg4_ch2_1_extra.py (ch2_relfreq_meaning, ch2_valid_pct, ch2_round_up, ch2_cumulative)
 """
 import base64
 import html as _html
@@ -48,7 +52,7 @@ import math
 import re
 from decimal import Decimal, ROUND_CEILING
 
-from qrender import settings, accepts, boxes, round_half_up
+from qrender import settings, accepts, boxes, round_half_up, mathml_to_text
 from .gate_common import D, cell, render_safe, numbers
 from .beg4_poisson_normal import _judge, _part
 from .beg4_ch7 import _q, _choices, _rules, _clean
@@ -58,7 +62,7 @@ TOPIC_NAMES = ('ch2_class_goal', 'ch2_quakes', 'ch2_obesity', 'ch2_rel_vs_raw', 
                'ch2_display', 'ch2_display_rd', 'ch2_delay', 'ch2_pareto_valid', 'ch2_pareto_order', 'ch2_courses',
                'ch2_pets', 'ch2_pie', 'ch2_conclude', 'ch2_time_display', 'ch2_pictograph', 'ch2_multi_response',
                'ch2_axis_range', 'ch2_date_order', 'ch2_infographic', 'ch2_dashboard', 'ch2_static_dynamic',
-               'ch2_crowded')
+               'ch2_crowded', 'ch2_display_benefit', 'ch2_wordcloud', 'ch2_best_misleading')
 FAMILY = {'rf': 'relative frequency of the lowest class', 'cw': 'class width', 'cnt': 'count in the first class',
           'enrol': 'enrollment asked for', 'share': 'percentage a wedge represents', 'inc': 'percentage increase',
           'two': 'two percentages combined', 'gal': 'gallons for one use', 'dollars': 'dollars from one category'}
@@ -99,9 +103,30 @@ def imgs(h):
 
 
 def stexts(svg):
-    """[(x, y, text)] of every text of a picture, in order."""
-    return [(float(_attrs(a).get('x', 0) or 0), float(_attrs(a).get('y', 0) or 0),
-             _clean(_html.unescape(re.sub(r'<[^>]+>', '', b)))) for a, b in re.findall(r'<text\b([^>]*)>(.*?)</text>', svg, re.S)]
+    """[(x, y, text)] of every text of a picture, in order. GRADING-WALK PATCH 2026-12-05: a label that
+    svg_math_labels.py turned into <foreignObject><div><math> is read too, at the anchor and baseline the
+    converter started from (x from text-align, y = top + 0.8 em of the original size; dy folded in).
+    A braced comma {,} in a converted number is dropped (2.2 walk)."""
+    out = []
+    for m in re.finditer(r'<text\b([^>]*)>(.*?)</text>|<foreignObject\b([^>]*)>(.*?)</foreignObject>', svg, re.S):
+        if m.group(1) is not None:
+            a, b = m.group(1), m.group(2)
+            out.append((float(_attrs(a).get('x', 0) or 0), float(_attrs(a).get('y', 0) or 0),
+                        _clean(_html.unescape(re.sub(r'<[^>]+>', '', b)))))
+        else:
+            a, b = _attrs(m.group(3)), re.sub(r'\{,\}', '', m.group(4))
+            sm = re.search(r'style="([^"]*)"', b)
+            st = sm.group(1) if sm else ''
+            fm = re.search(r'font-size:([\d.]+)px', st)
+            fs = float(fm.group(1)) if fm else 12.0
+            fs0 = fs if 'font-weight:700' in st else fs + 1
+            am = re.search(r'text-align:(\w+)', st)
+            al = am.group(1) if am else 'left'
+            x, w = float(a.get('x', 0) or 0), float(a.get('width', 0) or 0)
+            x = {'center': x + w / 2, 'right': x + w}.get(al, x)
+            y = float(a.get('y', 0) or 0) + 0.8 * fs0
+            out.append((x, y, _clean(_html.unescape(re.sub(r'<[^>]+>', '', b)))))
+    return out
 
 
 def rects(svg):
@@ -162,8 +187,20 @@ def stem(q, row):
     return rendered(q, (q.d.get('questionHeader') or '') + ' ' + (q.steps[0].get('questionTemplate') or ''), row)
 
 
+def _frac_text(q, i, row):
+    """An expression as text with a / between a fraction's numerator and denominator (the shared reader
+    joins <mfrac><mn>21.7</mn><mn>6</mn></mfrac> into "21.76"; 2.1.RD3 Solution, Ch2 walk 2026-12-05)."""
+    e = q.expr.get(i)
+    if not e or not e.get('mathml'):
+        return '@Expression[%d]' % i
+    m = re.sub(r'<mfrac>(.*?)</mfrac>', lambda f: '<mfrac>' + re.sub(r'</(mn|mrow|mi)>\s*<(mn|mrow|mi)\b', r'</\1><mo>/</mo><\2', f.group(1), count=1) + '</mfrac>',
+               e['mathml'], flags=re.S)
+    return mathml_to_text(q._sub_vars(m, row, []))
+
+
 def sol(q, row, part=0):
-    return rendered(q, q.steps[part].get('solution'), row)
+    s = re.sub(r'@Expression\[(\d+)\]', lambda m: ' ' + _frac_text(q, int(m.group(1)), row) + ' ', str(q.steps[part].get('solution') or ''))
+    return rendered(q, s, row)
 
 
 def nums(s):
@@ -280,6 +317,8 @@ def picto(q, row, spec):
     the second enlarged by one scale factor (so its area is the factor squared)."""
     s = svgs(cell(q, row, spec, 'fig'))[0]
     t = [plain(x) for x in re.findall(r'<tspan[^>]*>(.*?)</tspan>', s)]
+    # GRADING-WALK PATCH 2026-12-05: amounts converted to <foreignObject><math> by svg_math_labels.py
+    t += [re.sub(r'\s+', ' ', plain(x)).strip().replace('$ ', '$') for x in re.findall(r'<foreignObject\b[^>]*>(.*?)</foreignObject>', s, re.S)]
     money = [D(m.group(1)) for m in (re.search(r'\$([\d.]+) million', x) for x in t) if m]
     years = [x for x in t if re.fullmatch(r'\d{4}', x)]
     P = re.findall(r'<path\b[^>]* d="([^"]*)"', s)
@@ -296,8 +335,8 @@ def pct_bars(q, row, spec):
     for x, y, t in TX:
         m = re.fullmatch(r'(\d+)%', t)
         if m:
-            name = [u for a, b, u in TX if b == y and a < 60 and len(u) > 1][0]
-            r = [r for r in R if abs(r[1] + r[3] / 2 - y) < 1][0]
+            name = [u for a, b, u in sorted(TX, key=lambda t: abs(t[1] - y)) if abs(b - y) < 6 and a < 60 and len(u) > 1][0]
+            r = sorted(R, key=lambda r: abs(r[1] + r[3] / 2 - y))[0]
             out[name.lower()] = (int(m.group(1)), r[2], r[0], r[4])
     g = [m.group(1) for m in (re.search(r'about ([\d,]+) gallons', t) for _, _, t in TX) if m]
     return out, D(g[0])
@@ -459,10 +498,11 @@ NEEDED = {'ch2_courses': [('en_total', 'enrol'), ('en_diff', 'enrol'), ('en_fr',
 
 # what a 0% answer's own feedback says went wrong -> the quantity the stored value must be (first match wins)
 FEEDBACK = {
-    'ch2_quakes': [('not the count of another class', r'rf_c\d'), ('not everything outside', 'rf_comp'), ('not the count itself', 'rf_f'),
+    'ch2_quakes': [('not the count of another class|count of the class named, not another class', r'rf_c\d'), ('not everything outside', 'rf_comp'), ('not the count itself', 'rf_f'),
                    ('instead of a decimal', 'rf_dec')],
-    'ch2_obesity': [('never to the nearest', 'cw_near'), ('range is only the first step', 'cw_range'),
-                    ('rounded up to the precision of the data', 'cw_whole'),
+    'ch2_obesity': [('never to the nearest|always rounded up, not down', 'cw_near'),
+                    ('range is only the first step|divide the range by the number of classes', 'cw_range'),
+                    ('rounded up to the precision of the data|round up to one decimal place, not to a whole number', 'cw_whole'),
                     ('ends just below where the second class begins', 'cnt_limit|cnt_next'),
                     ('smallest value, so that value is counted', 'cnt_open')],
     'ch2_courses': [('this is the difference between', 'en_diff'), ('this is the freshman (?:bar only|class in the same)', 'en_fr'),
@@ -470,15 +510,20 @@ FEEDBACK = {
                     (r'number of freshmen in .* not the difference', 'en_fr'),
                     (r'number of sophomores in .* not the difference', 'en_so'),
                     (r'this is the (?:freshman|sophomore) class in (.+?), not', 'en_o_%s')],
-    'ch2_pie': [('belongs to a different category', r'sh_c\d'), ('a frequency is a count', 'sh_f'),
-                ('other categories combined', 'sh_other'), ('what is left over', 'sh_left')],
-    'ch2_pictograph': [('you must multiply by 100, not by 10', 'inc_10'), ('not by adding the old amount and the new', 'inc_sum'),
-                       ('amount increased is not the percentage increase', 'inc_d')],
-    'ch2_infographic': [('share of everything else', 'two_c'), ('asks for two categories together', 'two_a'),
-                        ('not a count of gallons', 'gal_p'), ('multiplying by the percentage instead', 'gal_x'),
+    'ch2_pie': [('belongs to a different category|category, not another category', r'sh_c\d'),
+                ('a frequency is a count|not the frequency alone', 'sh_f'),
+                ('other categories combined|total of all frequencies, not of the other categories', 'sh_other'),
+                ('what is left over|not the share left after removing it', 'sh_left'), ('as a percentage instead of a decimal', 'sh_dec')],
+    'ch2_pictograph': [('you must multiply by 100, not by 10|percentage multiplies by 100, not by 10', 'inc_10'), ('not by adding the old amount and the new', 'inc_sum'), ('not new plus old', 'inc_sum'),
+                       ('amount increased is not the percent(?:age)? increase', 'inc_d')],
+    'ch2_infographic': [('share of everything else|share of the other categories, not of the two named', 'two_c'),
+                        ('asks for two categories together', 'two_a'), ('alone, not of the two categories together', 'two_a|two_b'),
+                        ('not a count of gallons|not a number of gallons', 'gal_p'),
+                        ('multiplying by the percentage instead|used as a decimal, not as a whole number', 'gal_x'),
                         ('uses the share of', 'gal_d')],
-    'ch2_dashboard': [('applies it to the weekly average', 'dol_avg'), ('write the percentage as a decimal', 'dol_x'),
-                      ("applies it to yesterday's total", 'dol_yes')],
+    'ch2_dashboard': [('applies it to the weekly average|not to the weekly average', 'dol_avg'),
+                      ('write the percentage as a decimal|used as a decimal, not as a whole number', 'dol_x'),
+                      ("applies it to yesterday's total|not to yesterday's total", 'dol_yes'), ('not to the same day last week', 'dol_last')],
 }
 
 
@@ -486,6 +531,8 @@ def stored_wrong_findings(q, row, spec):
     """Each 0% answer must be a named mistake of its screen, and the one its own feedback names; a value quoted
     in the feedback must be that answer."""
     Q, out = quantities(q, row, spec), []
+    if spec['topic'] == 'ch2_best_misleading':        # letter answers: graded in best_version
+        return out
     for lab, u, _ in q.parts():
         if u.get('answerType') != 'freeResponse':
             continue
@@ -514,7 +561,10 @@ def stored_wrong_findings(q, row, spec):
             elif not any(re.fullmatch(want, h) for h in hit):
                 out.append(err('feedback-mismatch', lab, 'wrong answer %d is %s, but its feedback names another mistake.'
                                % (i + 1, Q[hit[0]]['label']), '%s: %s' % (v, fb[:90])))
-            if spec['topic'] in ('ch2_pie', 'ch2_dashboard', 'ch2_infographic') and v not in nums(fb):
+            # a value quoted in the feedback must be this answer's; the C10 "Remember that X, not Y." texts of the
+            # 2026-12-05 walk may quote none (the formula's 100 is not a quoted value)
+            quoted = [x for x in nums(fb) if x != 100]
+            if spec['topic'] in ('ch2_pie', 'ch2_dashboard', 'ch2_infographic') and quoted and v not in quoted:
                 out.append(err('feedback-mismatch', lab, 'the feedback of wrong answer %d does not show that answer\'s value.'
                                % (i + 1), '%s: %s' % (v, fb[:90])))
     return out
@@ -563,15 +613,19 @@ METRIC_FOR = {  # 2.4.TB21 Part 3: the need the stem states -> the metric that r
     'turns visits into sales': 'conversion rate', 'how loyal the store': 'repeat-buyer rate',
     'one book or several at a time': 'items per order', 'give up before paying': 'abandoned-cart rate',
     'which book customers wanted most': 'top-selling title', 'hours of the day are busiest': 'hourly sales trend',
-    'send their purchases back': 'refund rate', 'how happy buyers are': 'average star rating'}
-GOAL = {  # 2.4.TB27: the decision -> (metrics that track it or warn about it, metrics that do not)
+    'send their purchases back': 'refund rate', 'how happy buyers are': 'average star rating',
+    # needs reworded in the 2026-12-05 walk
+    'times of day bring in the most money': 'hourly sales trend', 'completed sale is later reversed': 'refund rate',
+    'how satisfied customers are': 'average star rating'}
+GOAL = {  # 2.4.TB27: the decision -> (metrics that track it or warn about it, metrics that do not); CONCEPT
+         # (portal logins, evening waitlist, out of stock: choices of the 2026-12-05 walk)
     'free shipping on larger orders': ('shipping cost|average order|cart abandonment', 'reviews left|support tickets|average rating'),
-    'extra afternoon appointment slot': ('appointments|no-shows|average wait', 'claims denied|claims filed|satisfaction'),
-    'second evening class': ('classes held|class fill|peak hour', 'cafe sales|renewals due|average visit'),
+    'extra afternoon appointment slot': ('appointments|no-shows|average wait', 'claims denied|claims filed|satisfaction|portal logins'),
+    'second evening class': ('classes held|evening waitlist|class fill|peak hour', 'cafe sales|renewals due|average visit'),
     'how many pastries to order': ('pastries sold|waste items|transactions', 'refunds|rating|staff on shift'),
     'buy a second truck': ('crews out|miles driven|jobs done', 'rating|callbacks|invoices sent'),
     'saturday branch hours': ('branch visits|appointments|lobby wait', 'fraud alerts|loans approved|cards issued'),
-    'second pharmacist': ('scripts filled|waiting|average wait', 'returns|rating|front-shop sales'),
+    'second pharmacist': ('scripts filled|waiting|average wait', 'returns|rating|front-shop sales|out of stock'),
     'expand the rental program': ('rentals out|returns due|repairs open', 'new members|average ticket|low stock')}
 
 
@@ -598,7 +652,8 @@ def quakes_version(q, row, spec):
     if not all(a > b for a, b in zip(f, f[1:])):
         out.append(err('solution-line', 'Part 2 solution', 'the counts do not fall steadily.', f))
     w = {b[0] - a[0] for a, b in zip(c, c[1:])}
-    if len(w) != 1 or any(a[1] + Decimal('0.01') != b[0] for a, b in zip(c, c[1:])):
+    u = Decimal(1).scaleb(c[0][0].as_tuple().exponent)          # one unit of the limits' precision (0.1 since the 2026-12-05 walk)
+    if len(w) != 1 or any(a[1] + u != b[0] for a, b in zip(c, c[1:])):
         out.append(err('classes', 'table', 'the classes are unequal, overlap or leave a gap.', w))
     return out
 
@@ -651,10 +706,10 @@ def midpoint_version(q, row, spec):
         out.append(err('n-cell', 'stem', 'the count shown is not the table\'s total.', '%s vs %s' % (g('n'), n)))
     if (g('lo'), g('hi')) != (R[0][0], R[-1][0]):
         out.append(err('limits', 'stem', 'the class limits are not the first and last values of the table.', g('lo')))
-    if round_half_up(m, 2) != g('mean'):
+    if 'mean' in spec and round_half_up(m, 2) != g('mean'):     # the mean column left the file in the 2026-12-05 walk
         out.append(err('solution-line', 'Part 1 solution', 'the mean shown is not the mean of the table.', '%s vs %s' % (g('mean'), m)))
-    if g('mean') >= g('mid'):
-        out.append(err('solution-line', 'Part 1 solution', 'the midpoint does not overstate the mean.', g('mean')))
+    if m >= g('mid'):
+        out.append(err('solution-line', 'Part 1 solution', 'the midpoint does not overstate the mean of the table.', round_half_up(m, 2)))
     return out
 
 
@@ -704,7 +759,7 @@ def valid_version(q, row, spec):
         out.append(err('tie', 'table', 'two categories have the same value, so the Pareto order is not unique.'))
     if o is not None and ('ordinal data' in s or 'nominal data, which' in s) and ('represent ordinal' in s) != o:
         out.append(err('solution-line', 'Part 1 solution', 'the Solution names the other level of measurement.'))
-    m = re.search(r'bars would run (.+?), (?:which|and no(?:thing| information))', s)
+    m = re.search(r'bars would (?:run|be) (.+?), (?:which|and no(?:thing| information))', s)
     if m:
         if m.group(1) != ', '.join(by):
             out.append(err('solution-line', 'Part 1 solution', 'the order of the bars is not by frequency.', m.group(1)))
@@ -729,7 +784,10 @@ def order_version(q, row, spec):
     P = pairs_of(q, row, spec)
     val, names = dict(P), [n for n, _ in P]
     vals = sorted(val.values(), reverse=True)
-    m = re.search(r'gives (.+?), so', ctext(q, row, spec, 'sol'))
+    st = ctext(q, row, spec, 'sol') if spec.get('sol') else ''
+    if 'gives' not in st:                     # since the 2026-12-05 walk the Solution itself holds the ordered counts
+        st = sol(q, row, 0)
+    m = re.search(r'gives (.+?),? so', st)
     if not m or nums(m.group(1)) != vals:
         out.append(err('solution-line', 'Part 1 solution', 'the ordered counts are not the table\'s.', m.group(1) if m else ''))
     if len(set(vals)) < len(vals):
@@ -742,10 +800,12 @@ def order_version(q, row, spec):
         ok = False
         key = sorted(names, key=val.get, reverse=True)
         off = [i for i in range(len(key)) if i < len(L) and L[i] != key[i]]
-        if 'not in the order the table happens to list them' in f:
+        if re.search('not in the order the table (?:happens to list|lists) them', f):
             ok = L == names and L != key
         elif 'down to the smallest, not upward' in f:
             ok = L == key[::-1]
+        elif 'at least as tall as the bar after it' in f:              # 2026-12-05 walk wording: one neighbouring pair swapped
+            ok = sorted(L) == sorted(key) and len(off) == 2 and off[1] == off[0] + 1
         elif 'two neighboring bars do not follow' in f:
             ok = sorted(L) == sorted(key) and len(off) == 2 and off[1] == off[0] + 1 and len(key) == {'three': 3, 'four': 4}.get((re.search(r'of the (\w+) bars', f) or [0, ''])[1])
         if not ok:
@@ -860,9 +920,12 @@ def conclude_version(q, row, spec):
         if (a.get('credit') or 0) >= 100:
             continue
         c, f = plain(fill(q, a.get('text') or '', row)), plain(fill(q, a.get('explainError') or '', row))
-        need = ('reason why the percentages are %s' % ('low' if low else 'high') if 'because' in c else
-                'actually shows percentages' if c.startswith('The number') else 'predict what will happen' if ' will ' in c else '\0')
-        if need not in f:
+        # old wording | the C10 wording of the 2026-12-05 walk ("Remember that X, not Y.")
+        hl = 'low' if low else 'high'
+        need = ('reason why the percentages are %s|not the reasons the percentages are %s' % (hl, hl) if 'because' in c else
+                'actually shows percentages|shown as a percentage, not as a count' if c.startswith('The number') else
+                'predict what will happen|not what will happen' if ' will ' in c else '\0')
+        if not re.search(need, f):
             out.append(err('feedback-mismatch', 'Part 1', 'the feedback does not describe this choice\'s mistake.', c))
         m = re.search(r'(less|more) than (\d+) from (\w+) to (\w+)', c)
         if m and not (all((x < D(m.group(2))) if m.group(1) == 'less' else (x > D(m.group(2))) for x in v) and
@@ -905,12 +968,17 @@ def picto_version(q, row, spec):
     big = pct > 100
     for k, v in (('more', 'more than' if big else 'less than'), ('doub', 'more than doubled' if big else 'did not quite double'),
                  ('size', 'smaller' if area < b / a else 'larger'), ('ver', 'understates' if area < b / a else 'exaggerates')):
-        if g(k) != v:
+        if k in spec and g(k) != v:            # 'more' and 'size' columns left the file in the 2026-12-05 walk
             out.append(err('solution-line', 'Part 2 solution', 'the words of the Solution do not match this version.', '%s, not %s' % (g(k), v)))
     for x in q.steps[1]['answers']:
         f, c = plain(fill(q, x.get('explainError') or '', row)), plain(fill(q, x.get('text') or '', row))
-        if (x.get('credit') or 0) < 100 and c.startswith('No.') and ('change claimed for the %s fund does not match the percentage from Part 1' % ('scholarship' if 'scholarship' in c else 'donation') not in f or ('more than doubled' in c) == big):
-            out.append(err('feedback-mismatch', 'Part 2', 'the feedback says more / less wrongly.', f[:100]))
+        if (x.get('credit') or 0) < 100 and c.startswith('No.'):
+            if 'but the' in c:   # 2.4-B1 (2026-12-05): the wrong "No." states the Part 1 fact and misreads the areas
+                if ('more than doubled' in c) != big or 'compared by their areas' not in f:
+                    out.append(err('feedback-mismatch', 'Part 2', 'the wrong "No." choice does not state the Part 1 fact, or its feedback is not about the areas.', f[:100]))
+            elif ('change claimed for the %s fund does not match the percentage from Part 1' % ('scholarship' if 'scholarship' in c else 'donation') not in f
+                  or ('more than doubled' in c) == big):
+                out.append(err('feedback-mismatch', 'Part 2', 'the feedback says more / less wrongly.', f[:100]))
     if D(g('ratio')) == 2:
         out.append(('NOTE', 'shown-2.0', 'Part 2 solution', 'the growth shown as 2.0 stands beside "more than doubled" or "did not quite double".',
                     '%.3f' % (b / a)))
@@ -987,9 +1055,9 @@ def dash_version(q, row, spec):
     d = dash(q, row, spec)
     g = lambda k: ctext(q, row, spec, k)
     for k in ('today', 'yest', 'avg', 'last', 'pct'):
-        if D(g(k)) != d[k]:
+        if k in spec and D(g(k)) != d[k]:      # avg and last columns left the file in the 2026-12-05 walk
             out.append(err('figure-vs-cells', 'dashboard', 'a card is not the value the text uses.', '%s %s' % (k, d[k])))
-    if g('cat') != d['cat']:
+    if g('cat') not in (d['cat'], d['cat'] + 's', d['cat'] + ' books'):
         out.append(err('figure-vs-cells', 'dashboard', 'the category is not the figure\'s.', d['cat']))
     t = desc(cell(q, row, spec, 'fig')).replace(',', '')
     for w in ("Today's sales %s dollars" % d['today'], "Yesterday's sales %s dollars" % d['yest'], 'Weekly average %s dollars' % d['avg'],
@@ -1002,7 +1070,9 @@ def dash_version(q, row, spec):
     if len(d['cards']) != 6:
         out.append(err('figure', 'dashboard', 'the dashboard does not show six cards.', len(d['cards'])))
     s1, s2 = sol(q, row, 0), sol(q, row, 1)
-    if 'larger total belongs to %s' % ('today' if d['today'] > d['yest'] else 'yesterday') not in s1:
+    sub = re.search(r'\$?(\d+) ?- ?\$?(\d+) ?= ?\$?(\d+)', s1)        # 2026-12-05 Solution: larger - smaller = gap
+    if not ('larger total belongs to %s' % ('today' if d['today'] > d['yest'] else 'yesterday') in s1 or
+            (sub and (D(sub.group(1)), D(sub.group(2))) == (max(d['today'], d['yest']), min(d['today'], d['yest'])))):
         out.append(err('solution-line', 'Part 1 solution', 'the larger day is wrong.'))
     out += missing('Part 1 solution', s1, [d['today'], d['yest'], d['avg'], abs(d['today'] - d['yest'])])
     v = d['today'] * d['pct'] / 100
@@ -1010,16 +1080,17 @@ def dash_version(q, row, spec):
     if g('sign') != ('=' if exact else '≈') or ('approximately' in g('concl')) == exact:
         out.append(err('sign', 'Part 2 solution', 'the = / ≈ sign or the word "approximately" is wrong for this version.', v))
     out += missing('Part 2 solution', s2, [d['today'], d['pct'], d['pct'] / 100, round_half_up(v, 0)])
-    gap = {'weekly average instead': abs(d['today'] - d['avg']), 'same day last week': abs(d['today'] - d['last']),
-           'smaller total is the one that is behind': abs(d['today'] - d['yest'])}
+    gap = {'weekly average instead|between today and the weekly average': abs(d['today'] - d['avg']),
+           'same day last week': abs(d['today'] - d['last']),
+           'smaller (?:sales )?total is the one that is behind': abs(d['today'] - d['yest'])}
     for a in q.steps[0]['answers']:
         c, f = plain(fill(q, a.get('text') or '', row)), plain(fill(q, a.get('explainError') or '', row))
-        k = [x for n, x in gap.items() if n in f]
+        k = [x for n, x in gap.items() if re.search(n, f)]
         if (a.get('credit') or 0) < 100 and (len(k) != 1 or k[0] not in nums(c)):
             out.append(err('feedback-mismatch', 'Part 1', 'the choice\'s amount is not the gap its feedback names.', c))
     for a in q.steps[2]['answers']:
         c, f = plain(fill(q, a.get('text') or '', row)), plain(fill(q, a.get('explainError') or '', row))
-        if (a.get('credit') or 0) < 100 and not (c in f and ('not ' + g('need')) in f):
+        if (a.get('credit') or 0) < 100 and not (c in f and (('not ' + g('need')) in f or 'not the need asked about' in f)):
             out.append(err('feedback-mismatch', 'Part 3', 'the feedback does not name this choice and the need.', c))
     return out
 
@@ -1028,8 +1099,13 @@ def crowded_version(q, row, spec):
     out = []
     h = str(cell(q, row, spec, 'fig'))
     v, _ = cards(svgs(h)[0])
-    if len(v) != int(ctext(q, row, spec, 'n')):
+    if 'n' in spec and len(v) != int(ctext(q, row, spec, 'n')):   # the count column left the file in the 2026-12-05 walk
         out.append(err('count', 'figure', 'the number of cards is not the number in the stem.', len(v)))
+    # the stem's "shows N metrics" and the header's "N metrics" label must both be the number of cards
+    said_n = [int(m) for m in re.findall(r'(\d+) metrics', stem(q, row))] + \
+             [int(m) for _, _, t in stexts(svgs(h)[0]) for m in re.findall(r'^(\d+) metrics$', t)]
+    if any(k != len(v) for k in said_n):
+        out.append(err('count', 'figure', 'the number of metrics in the stem or the header is not the number of cards.', (said_n, len(v))))
     for s, _ in _choices(q, row, q.steps[0]):
         if s.lower() not in v:
             out.append(err('choice-not-on-figure', 'Part 1', 'a choice is not a card on the dashboard.', s))
@@ -1076,12 +1152,142 @@ def display_version(q, row, spec):
     return out
 
 
+def benefit_version(q, row, spec):
+    """Each wrong choice's feedback names its own display (2.3.CQ1_elite)."""
+    out = []
+    names = ('histogram', 'stem-and-leaf plot', 'dot plot', 'choropleth map', 'line graph')
+    for a in q.steps[0]['answers']:
+        if (a.get('credit') or 0) >= 100:
+            continue
+        c, f = (plain(fill(q, a.get(k) or '', row)).lower() for k in ('text', 'explainError'))
+        c = c.strip().rstrip('.')
+        f = f.replace('line graphs', 'line graph').replace('dot plots', 'dot plot').replace('stem-and-leaf plots', 'stem-and-leaf plot')
+        named = [n for n in names if n in f]
+        if c not in named:
+            out.append(err('feedback-mismatch', 'Part 1', 'the feedback does not name this choice.', '%s: %s' % (c, f[:90])))
+    return out
+
+
+def cloud_sizes(svg, h=''):
+    """{term: type size} of a word cloud, from the font-size of each text. The title the description names
+    ('titled "X"', printed in the picture since the 2026-12-05 walk) is not a term."""
+    out = {}
+    t = re.search(r'titled [“"]([^”"]+)[”"]', desc(h) if h else '')
+    for a, b in re.findall(r'<text\b([^>]*)>(.*?)</text>', svg, re.S):
+        fs = re.search(r'font-size="([\d.]+)"', a)
+        w = _clean(_html.unescape(re.sub(r'<[^>]+>', '', b))).lower()
+        if t and w == t.group(1).lower():
+            continue
+        out[w] = D(fs.group(1)) if fs else None
+    return out
+
+
+def cloud_version(q, row, spec):
+    h = str(cell(q, row, spec, 'fig'))
+    W = cloud_sizes(svgs(h)[0], h)
+    out = []
+    top = max(W.values())
+    if list(W.values()).count(top) != 1:
+        out.append(err('tie', 'figure', 'two terms share the largest type, so the most frequent term is not unique.'))
+    want = '; '.join('%s, %s point' % (w, v) for w, v in W.items())
+    got = re.sub(r';\s*', '; ', desc(h).lower())
+    if want not in got:
+        out.append(err('figure-vs-description', 'figure', 'the description is not the word cloud.', got[-150:]))
+    return out
+
+
+def _qml_cd(h, tag):
+    return [x.strip() for x in re.findall(r'<%s>\s*<script type="text"><!\[CDATA\[(.*?)\]\]' % tag, h, re.S)]
+
+
+def qml_graph(h):
+    """A QB graph (qml_graph XML) as the student sees it: title, axis captions, axis ends, plotted values."""
+    h = str(h)
+    return {'title': ''.join(_qml_cd(h, 'chartcaption')),
+            'axes': _qml_cd(h, 'axiscaption'),
+            'min': [float(x) for x in re.findall(r'<minvalue>([-\d.]+)<', h)],
+            'max': [float(x) for x in re.findall(r'<maxvalue>([-\d.]+)<', h)],
+            'vals': [float(x) for x in re.findall(r'<value>([-\d.]+)</value>', h)],
+            'bar': 'bargraph' in h}
+
+
+def graph_faults(g, pct=None):
+    """The display rules the question's Hint lists: a title, both axes labelled, a bar graph, and a y-axis
+    scale that fits the data (0% to 100% for a percent axis, BEG3 2.3 Exercise 7; otherwise from 0 to less
+    than twice the largest value). pct: the three graphs show the same data, so a graph with its axis labels
+    removed is still a percent graph when another one says so."""
+    f = []
+    if not g['title']:
+        f.append('no title')
+    if len([a for a in g['axes'] if a]) < 2:
+        f.append('axis label missing')
+    if not g['bar']:
+        f.append('not a bar graph')
+    if g['vals'] and g['max'] and g['min']:
+        top, lo, hi = max(g['vals']), min(g['min']), max(g['max'])
+        if pct is None:
+            pct = any('%' in a or 'percent' in a.lower() for a in g['axes'])
+        if lo > 0:
+            f.append('y-axis starts at %g' % lo)
+        if (pct and hi != 100) or (not pct and hi >= 2 * top):
+            f.append('y-axis to %g for a largest value of %g' % (hi, top))
+    return f
+
+
+def best_misleading(q, row, spec):
+    """{letter: faults} for the three graphs and (best, most misleading), each None when not unique."""
+    L = 'ABC'
+    Gr = {l: qml_graph(cell(q, row, {'g': c}, 'g')) for l, c in zip(L, spec['graphs'])}
+    pct = any('%' in a or 'percent' in a.lower() for g in Gr.values() for a in g['axes'])
+    G = {l: graph_faults(g, pct) for l, g in Gr.items()}
+    best = [l for l in L if not G[l]]
+    most = max(len(v) for v in G.values())
+    worst = [l for l in L if len(G[l]) == most]
+    return G, (best[0] if len(best) == 1 else None), (worst[0] if len(worst) == 1 and most else None)
+
+
+def covers(q, unit, spec):
+    """A screen this file grades itself, version by version, in check_version (letters, not numbers)."""
+    if spec['topic'] == 'ch2_best_misleading' and unit.get('answerType') == 'freeResponse':
+        return 'the best and most misleading graphs, judged from the graphs (check_version)'
+    return None
+
+
+def best_version(q, row, spec):
+    G, b, w = best_misleading(q, row, spec)
+    out = []
+    if b is None:
+        out.append(err('no-unique-best', 'figure', 'not exactly one graph follows every rule.', G))
+    if w is None:
+        out.append(err('no-unique-worst', 'figure', 'no single graph breaks the most rules.', G))
+    if b is None or w is None:
+        return out
+    for lab, unit, _ in q.parts():
+        if unit.get('answerType') != 'freeResponse':
+            continue
+        seen = {}
+        for i, a in enumerate(unit.get('answers') or []):
+            got = tuple(plain(fill(q, str(v or ''), row)).strip().upper() for v in boxes(a))
+            right = got == (b, w)
+            cr = a.get('credit') or 0
+            if cr >= 100 and not right:
+                out.append(err('key-false', lab, 'a 100% answer is not (best, most misleading) read from the graphs.',
+                               '%s vs %s%s; faults %s' % (got, b, w, G)))
+            if cr < 100 and right:
+                out.append(err('right-graded-wrong', lab, 'a 0% answer is the right pair.', '%s answer %d' % (got, i + 1)))
+            if got in seen:
+                out.append(err('duplicate-answer', lab, 'two stored answers are the same pair.', '%s answers %d and %d' % (got, seen[got], i + 1)))
+            seen.setdefault(got, i + 1)
+    return out
+
+
 VERSION = {'ch2_display': display_version, 'ch2_quakes': quakes_version, 'ch2_obesity': obesity_version, 'ch2_rel_vs_raw': rel_version, 'ch2_midpoint': midpoint_version,
            'ch2_display_rd': rd1_version, 'ch2_delay': delay_version, 'ch2_pareto_valid': valid_version, 'ch2_pareto_order': order_version,
            'ch2_courses': courses_version, 'ch2_pets': pets_version, 'ch2_pie': pie_version, 'ch2_conclude': conclude_version,
            'ch2_time_display': time_version, 'ch2_pictograph': picto_version, 'ch2_multi_response': multi_version,
            'ch2_axis_range': axis_version, 'ch2_date_order': date_version, 'ch2_infographic': info_version,
-           'ch2_dashboard': dash_version, 'ch2_crowded': crowded_version}
+           'ch2_dashboard': dash_version, 'ch2_crowded': crowded_version, 'ch2_display_benefit': benefit_version,
+           'ch2_wordcloud': cloud_version, 'ch2_best_misleading': best_version}
 
 
 # --- multiple choice ------------------------------------------------------------------------------
@@ -1093,21 +1299,44 @@ def check_choice(q, row, unit, spec, lab):
     J = lambda truth, what: _judge(ch, truth, what)
     unread = lambda msg, ex='': [('ERROR', 'cannot-read-data', msg, str(ex))]
 
+    if t == 'ch2_wordcloud':
+        h = str(cell(q, row, spec, 'fig'))
+        W = cloud_sizes(svgs(h)[0], h)
+        top = max(W.values())
+        return J(lambda s: None if s.lower() not in W else W[s.lower()] == top, 'largest type: %s' % top)
+
+    if t == 'ch2_display_benefit':
+        st = stem(q, row).lower()
+        rules = [('bar graph' in st and 'relative frequenc' in st, 'histogram'),
+                 ('retains the original data' in st and 'groups certain data points' in st and 'on its side' in st, 'stem-and-leaf plot'),
+                 ('retains the original data' in st and 'does not group' in st and 'number line' in st, 'dot plot'),
+                 ('shades of color' in st and 'geographic' in st, 'choropleth map'),
+                 ('over time' in st, 'line graph')]
+        k = [d for ok, d in rules if ok]
+        if len(k) != 1:
+            return unread('the statement was not understood.', st[-160:])
+        return J(lambda c: c.strip().rstrip('.').lower() == k[0], 'the statement describes a %s' % k[0])
+
     if t == 'ch2_class_goal':
         g = ctext(q, row, spec, 'goal').lower()
-        few, many = 'generational trends' in g, bool(re.search('incremental|finely tuned', g))
+        few = bool(re.search('generational trends|broad differences between life stages', g))
+        many = bool(re.search('incremental|finely tuned|from one age group to the next', g))
         if few == many:
             return unread('the goal was not understood.', g)
 
         def truth(s):
+            if re.search(r'does not depend on the goal', s):
+                return False                                   # CONCEPT: the goal sets the number of classes
             m = re.search(r'(\d+) (?:or|to) (\d+) age classes', s)
-            return None if not m else (int(m.group(2)) <= 4) if few else (int(m.group(1)) >= 8)
+            # broad life stages: 3 or 4 classes (1 or 2 leave nothing to compare, 2.1-B5 2026-12-05); fine detail: 8 or more
+            return None if not m else (3 <= int(m.group(1)) and int(m.group(2)) <= 4) if few else (int(m.group(1)) >= 8)
         return J(truth, 'broad life stages need few classes, fine detail needs many')
 
     if t == 'ch2_quakes':
         f = [c[2] for c in quake_classes(q, row)]
         return J(_rules([('near the low end', D(f[0]) / sum(f) > Decimal('0.5')), ('spread out evenly', max(f) < 1.5 * min(f)),
                          ('strongest .* most common', f[-1] == max(f)),
+                         ('middle class of the range holds the most', len(f) % 2 == 1 and f[len(f) // 2] == max(f) and f.count(max(f)) == 1),
                          ('symmetric', all(abs(a - b) <= 0.2 * max(a, b) for a, b in zip(f, f[::-1])))]), 'class counts %s' % f)
 
     if t == 'ch2_obesity':
@@ -1120,7 +1349,7 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch2_rel_vs_raw':
         _, a, b = two_col(q, row, spec)
         return J(_rules([(r'^Are .* more common', sum(a) != sum(b)),
-                         (r'more .* in the second class than in the fourth', len(a) < 4 or a[1] == a[3]), (r'^How many .* in all', F),
+                         (r'more .* in the second class than in the fourth', len(a) < 4 or a[1] == a[3]), (r'^How many .* in all', F), (r'^Did .* record more .* in all than', F),
                          (r'^Which class holds the most', a.count(max(a)) > 1)]), 'totals %d and %d' % (sum(a), sum(b)))
 
     if t == 'ch2_ungrouped':
@@ -1236,7 +1465,7 @@ def check_choice(q, row, unit, spec, lab):
                 return False                                   # CONCEPT: past values show no cause and no future
             if s.startswith('The number of'):
                 return False if '(%)' in g['axis'] else None   # percentages give no counts
-            m = re.search('overwhelming majority of .*? (%s|%s)$' % (neg, pos), s)
+            m = re.search('(?:overwhelming majority of|and most) .*? (%s|%s)$' % (neg, pos), s)   # 'and most': 2026-12-05 key
             if not m:
                 return None
             if re.fullmatch(neg, m.group(1)):
@@ -1258,13 +1487,19 @@ def check_choice(q, row, unit, spec, lab):
                           lambda m: r > 2 and area < r and m.group(1) == y2),
                          (r"did not quite double, but the graphic for (\d{4}) has an area considerably more than double",
                           lambda m: r < 2 and area > Decimal('2.5') and m.group(1) == y2),
-                         (r'^Yes\. The area .* proportionally', abs(area - r) / r < Decimal('0.05'))]),
+                         (r'^Yes\. The area .* proportionally', abs(area - r) / r < Decimal('0.05')),
+                         # 2.4-B1 (2026-12-05): both "No." choices state the Part 1 fact and differ on the area
+                         (r'^No\. The \w+ fund (more than doubled|did not quite double), but the (\d{4}) graphic has less than double the area',
+                          lambda m: (m.group(1) == 'more than doubled') == (r > 2) and area < 2 and area < r and m.group(2) == y2),
+                         (r'^No\. The \w+ fund (more than doubled|did not quite double), but the (\d{4}) graphic has far more than double the area',
+                          lambda m: (m.group(1) == 'more than doubled') == (r > 2) and area > Decimal('2.5') and area > r and m.group(2) == y2)]),
                  'growth %.2f times, area %.2f times' % (r, area))
 
     if t == 'ch2_multi_response':
         tot = sum(td_values(fill(q, unit.get('questionTemplate'), row)))
         multi = tot > 101 and 'check every' in stem(q, row)
-        return J(_rules([('^A bar graph, because a developer can be counted in more than one', multi), ('^A pie chart', not multi),
+        return J(_rules([('^A bar graph, because (?:a developer can be counted in more than one|each language is a separate category and the shares do not form one whole)', multi),
+                         ('^A pie chart', not multi),
                          ('^A histogram', F), ('^A line graph', F)]), 'the percentages add to %s' % tot)
 
     if t == 'ch2_axis_range':
@@ -1273,19 +1508,21 @@ def check_choice(q, row, unit, spec, lab):
         f1, f2 = use(A1), use(A2)
         return J(_rules([('^Chart 2, because its y-axis is matched to the actual range', f2 > 0.5 and f1 < 0.1),
                          ('^Chart 2, because it uses fewer data points', len(A2[2]) < len(A1[2])),
+                         ('^Chart 2, because it shows the temperature rising by the same amount every year', F),     # CONCEPT: the yearly changes differ
                          ('^Chart 1, because (its wider|a wider range)', f1 > 0.5)]),
                  'the data fill %.0f%% and %.0f%% of the axes' % (100 * f1, 100 * f2))
 
     if t == 'ch2_date_order':
         (d1, _, _), (d2, _, _) = date_figs(q)
-        return J(_rules([('^Chart 2, because the dates on the x-axis are in chronological order', d2 == sorted(d2) and d1 != sorted(d1)),
+        return J(_rules([('^Chart 2, because (?:the|its) dates on the x-axis are in (?:chronological|calendar) order', d2 == sorted(d2) and d1 != sorted(d1)),
+                         ('^Chart 2, because it shows the daily counts rising steadily', F),                         # CONCEPT: the order is the point, not a trend
                          ('^Chart 2, because it includes fewer days', len(d2) < len(d1)),
                          ('^Chart 1, because (sorting|the bars are easier)', d1 == sorted(d1))]), 'dates %s / %s' % (d1[:3], d2[:3]))
 
     if t == 'ch2_infographic':
         B, _ = pct_bars(q, row, spec)
         ok = len({v[2] for v in B.values()}) == 1 and proportional([(v[1], v[0]) for v in B.values()])
-        return J(_rules([('share one baseline, so their lengths', ok), ('badge beside each label', F), ('filled with a different color', F),
+        return J(_rules([('share one baseline, so their lengths|start at one shared baseline and use one common scale', ok), ('badge beside each label', F), ('filled with a different color', F),
                          ('daily total is printed', F)]), 'lengths on one baseline carry the sizes')
 
     if t == 'ch2_dashboard' and part == 0:

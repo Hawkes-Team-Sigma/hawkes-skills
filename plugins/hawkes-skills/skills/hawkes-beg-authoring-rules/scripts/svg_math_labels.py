@@ -22,7 +22,16 @@ SVG <text> draws NOTHING (the 6.2.CQ3 "mean (z = )" defect).
 
 Left as they are: labels with no digit (the axis letter, legend words), the
 class="qbx-axislabel" axis name, and a label that is only a year (1900-2099):
-years are plain text (Hala 2026-11-24).
+years are plain text (Hala 2026-11-24). A year-like number that sits on top of a
+bar is a COUNT, not a year, and becomes Math (2.2.RD2's 2,191 delays, BEG4 Ch2
+walk 2.2-T4, Hala 2026-12-05).
+
+COLOUR (BEG4 Ch2 walk 2.4-T6, Hala 2026-12-05): Learn draws a <math> in the page's
+text colour, not the colour of the div around it, so a light label on a dark fill
+(white "220 gallons" on 2.4.TB19's callout, the 2.4.TB27 header) came out dark on
+dark. A light label (luminance over 0.5, so it sits on a dark fill) keeps its
+colour with <mstyle mathcolor="..."> inside the <math>. colour_unstyled() lists converted
+labels that still lack it (--check-color).
 
 History: this is fix_ch6_figure_math_2026-10-28.py (QB-source, 1,161 labels in
 Chapter 6) made general. Chapter 6 was fixed, but the rule was not written into
@@ -53,15 +62,34 @@ TEXT = re.compile(r"<text([^>]*)>(.*?)</text>", re.S)
 # ordinal (SKILL.md: "ordinals stay plain", 35th). Character references such as
 # &#8212; are decoded first, so their digits are never read as numbers.
 KEEP = re.compile(r"\b(?:19|20)\d\d\b(?![.,]\d)|\b\d{1,2}:\d\d\b|\b\d+(?:st|nd|rd|th)\b")
+# the same without the year: a count printed on a bar (2.2.RD2, 2026-12-05)
+KEEP_NO_YEAR = re.compile(r"\b\d{1,2}:\d\d\b|\b\d+(?:st|nd|rd|th)\b")
+YEAR_ONLY = re.compile(r"(?:19|20)\d\d")
+NAMED = {"white": "#ffffff", "black": "#000000"}
+
+
+def is_light(colour):
+    """True for a light text colour (relative luminance over 0.5): a label drawn on a dark fill.
+    Only these need mathcolor: a dark or grey label drawn in the page's dark text colour stays legible."""
+    c = NAMED.get((colour or "").strip().lower(), (colour or "").strip().lower())
+    m = re.fullmatch(r"#([0-9a-f]{3}|[0-9a-f]{6})", c)
+    if not m:
+        return False
+    h = m.group(1)
+    if len(h) == 3:
+        h = "".join(ch * 2 for ch in h)
+    lin = [(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4) for v in (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] > 0.5
 
 
 def _plain(inner):
     return html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
 
 
-def has_number(inner):
-    """True when a <text> label draws a number that must be Math."""
-    return bool(re.search(r"\d", KEEP.sub("", _plain(inner))))
+def has_number(inner, years=True):
+    """True when a <text> label draws a number that must be Math. years=False: a
+    year-like number counts too (the label sits on a bar, so it is a count)."""
+    return bool(re.search(r"\d", (KEEP if years else KEEP_NO_YEAR).sub("", _plain(inner))))
 
 
 def _esc(s):
@@ -94,9 +122,10 @@ def mnum(s):
     return "<mn>{}</mn>".format(s)
 
 
-def to_math(inner):
-    """The label's content as XHTML with MathML, or None to leave it alone."""
-    if not has_number(inner):
+def to_math(inner, years=True):
+    """The label's content as XHTML with MathML, or None to leave it alone.
+    years=False: a year-like number is a count (the label sits on a bar)."""
+    if not has_number(inner, years):
         return None
     plain = _plain(inner)
     m = (re.fullmatch(r"([A-Za-z])<tspan[^>]*>(\d+)</tspan>", inner.strip())
@@ -112,7 +141,7 @@ def to_math(inner):
     # letter with a relation before it ("z = 0", "x >= 3"). House forms:
     # $ is <mtext>$</mtext> as the Builder stores \unit{$}\invistimes.
     out, last = [], 0
-    run = re.compile(KEEP.pattern + r"|(\$\s?)?(?:\b([A-Za-z])\s?(" + OP_RE
+    run = re.compile((KEEP if years else KEEP_NO_YEAR).pattern + r"|(\$\s?)?(?:\b([A-Za-z])\s?(" + OP_RE
                      + r")\s?)?(" + NUM + r")(\s?%)?")
     for n in run.finditer(plain):
         if n.group(4) is None:                       # a year, time or ordinal
@@ -146,11 +175,51 @@ def _css(svg):
     return out
 
 
-def _replace_text(m, css=None):
+def _bars(svg):
+    """(left, top, width) of every bar-like <rect> of a figure: narrower than half the
+    canvas and taller than it is wide or filled (not the background, not a legend square)."""
+    out = []
+    for a in re.findall(r"<rect\b([^>]*)>", svg):
+        try:
+            x, y = float(_attr(a, "x", "0")), float(_attr(a, "y", "0"))
+            w, h = float(_attr(a, "width", "0")), float(_attr(a, "height", "0"))
+        except ValueError:
+            continue
+        if 4 < w < 200 and h > 4 and not (w == h and w < 16):
+            out.append((x, y, w))
+    return out
+
+
+def on_bar(a, inner, bars):
+    """True when a year-like label sits just above a bar and over it: a count printed
+    on the bar (2.2.RD2), not a year on the category axis."""
+    if not bars or not YEAR_ONLY.fullmatch(_plain(inner).replace(",", "")):
+        return False
+    first = re.match(r"\s*<tspan([^>]*)>", inner)
+    tsp = first.group(1) if first else ""
+    try:
+        x = float(_attr(a, "x") or _attr(tsp, "x") or "0")
+        y = float(_attr(a, "y") or _attr(tsp, "y") or "0") + float(_attr(tsp, "dy") or 0)
+    except ValueError:
+        return False
+    return any(bx - 2 <= x <= bx + bw + 2 and -2 <= by - y <= 14 for bx, by, bw in bars)
+
+
+def _mathcolor(body, colour):
+    """Every <math> of a light label keeps its colour (Learn draws math in the page's text
+    colour, so light-on-dark came out dark on dark: 2.4.TB19/TB27, 2026-12-05)."""
+    if not is_light(colour):
+        return body
+    return re.sub(r'(<math\b[^>]*>)(?!<mstyle mathcolor)(.*?)(</math>)',
+                  lambda m: '%s<mstyle mathcolor="%s">%s</mstyle>%s' % (m.group(1), colour, m.group(2), m.group(3)),
+                  body, flags=re.S)
+
+
+def _replace_text(m, css=None, bars=None):
     a, inner = m.group(1), m.group(2)
     if "qbx-axislabel" in a:
         return m.group(0)
-    content = to_math(inner)
+    content = to_math(inner, years=not on_bar(a, inner, bars))
     if content is None:
         return m.group(0)
     cprops = {}
@@ -167,6 +236,7 @@ def _replace_text(m, css=None):
     fill = _attr(a, "fill") or cprops.get("fill", "#222")
     fw = _attr(a, "font-weight") or cprops.get("font-weight", "400")
     weight = "700" if fw in ("bold", "700") else "400"
+    content = _mathcolor(content, fill)
     anchor = _attr(a, "text-anchor") or cprops.get("text-anchor", "start")
     # Words in the label keep the figure's font; only the <math> changes.
     # Italic is NOT carried: the validator bans font-style:italic (markers
@@ -200,19 +270,50 @@ def mathify(text):
     """Every number label inside every <svg> of `text` becomes Math.
     Text outside the <svg> elements (the sr-only description) is untouched."""
     def one(s):
-        css = _css(s.group(0))
-        return TEXT.sub(lambda m: _replace_text(m, css), s.group(0))
+        css, bars = _css(s.group(0)), _bars(s.group(0))
+        return TEXT.sub(lambda m: _replace_text(m, css, bars), s.group(0))
     return re.sub(r"<svg\b.*?</svg>", one, text, flags=re.S)
 
 
 def plain_number_labels(text):
-    """The plain-text number labels left in the figures of `text` (for checks)."""
+    """The plain-text number labels left in the figures of `text` (for checks). A year-like
+    number on top of a bar is a count and is listed (2.2.RD2, 2026-12-05)."""
     found = []
     for s in re.finditer(r"<svg\b.*?</svg>", text, re.S):
+        bars = _bars(s.group(0))
         for t in TEXT.finditer(s.group(0)):
-            if "qbx-axislabel" not in t.group(1) and has_number(t.group(2)):
+            if "qbx-axislabel" not in t.group(1) and has_number(t.group(2), years=not on_bar(t.group(1), t.group(2), bars)):
                 found.append(_plain(t.group(2)))
     return found
+
+
+FO_LABEL = re.compile(r'<foreignObject\b[^>]*>\s*<div\b[^>]*style="([^"]*)"[^>]*>(.*?)</div>\s*</foreignObject>', re.S)
+
+
+def colour_unstyled(text):
+    """Converted labels (foreignObject > div > math) in a light colour whose <math> has no
+    mathcolor: Learn draws them in the page's dark text colour, on their dark fill (2.4-T6)."""
+    found = []
+    for s in re.finditer(r"<svg\b.*?</svg>", text, re.S):
+        for m in FO_LABEL.finditer(s.group(0)):
+            c = re.search(r"(?:^|;)\s*color:\s*([^;]+)", m.group(1))
+            colour = c.group(1).strip() if c else ""
+            if not is_light(colour) or "<math" not in m.group(2):
+                continue
+            if re.search(r"<math\b[^>]*>(?!<mstyle mathcolor)", m.group(2)):
+                found.append((colour, _plain(m.group(2))))
+    return found
+
+
+def add_mathcolor(text):
+    """colour_unstyled() fixed: every such <math> gets <mstyle mathcolor> (idempotent)."""
+    def fo(m):
+        c = re.search(r"(?:^|;)\s*color:\s*([^;]+)", m.group(1))
+        return m.group(0).replace(m.group(2), _mathcolor(m.group(2), c.group(1).strip() if c else ""))
+
+    def one(s):
+        return FO_LABEL.sub(fo, s.group(0))
+    return re.sub(r"<svg\b.*?</svg>", one, text, flags=re.S)
 
 
 def _fix_file(path, write):
@@ -230,8 +331,9 @@ def _fix_file(path, write):
             for i, v in enumerate(o):
                 o[i] = walk(v)
         elif isinstance(o, str) and "<svg" in o:
-            new = mathify(o)
-            n += len(plain_number_labels(o)) - len(plain_number_labels(new))
+            new = add_mathcolor(mathify(o))
+            n += (len(plain_number_labels(o)) - len(plain_number_labels(new))
+                  + len(colour_unstyled(mathify(o))) - len(colour_unstyled(new)))
             return new
         return o
 
@@ -252,8 +354,29 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="+")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--check-color", action="store_true",
+                    help="only list converted labels in a non-default colour without mathcolor")
     a = ap.parse_args()
     total = 0
+    if a.check_color:
+        for p in a.files:
+            hits = []
+
+            def walk(o):
+                if isinstance(o, dict):
+                    for v in o.values():
+                        walk(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        walk(v)
+                elif isinstance(o, str) and "<svg" in o:
+                    hits.extend(colour_unstyled(o))
+            walk(json.load(open(p, encoding="utf-8")))
+            if hits:
+                print("{}: {} label(s) without mathcolor, e.g. {}".format(p, len(hits), hits[0]))
+            total += len(hits)
+        print("{} label(s) without mathcolor".format(total))
+        return 1 if total else 0
     for p in a.files:
         n = _fix_file(p, a.write)
         if n:
