@@ -8,9 +8,7 @@
   "functions_not_in_catalog": {
    "ff": {},
    "ot": {},
-   "qb": {
-    "SQRT": 2
-   }
+   "qb": {}
   },
   "about": "Written by hawkes-tool-r/scripts/build_r_routes.py; do not hand-edit. Hand-kept facts go in references/r_quirks.md."
  },
@@ -852,17 +850,57 @@
     4
    ],
    "other_books": {},
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
-   "ot_examples": [],
-   "qb_files": [],
-   "ot_versions": [],
+   "ff_cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "factorial"
+   ],
+   "key_routes": [
+    "factorial"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html"
+   ],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
    "ot_walked": [],
-   "ot_not_walked": [],
-   "status": "gap",
-   "why": "no R card in the Function Finder"
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Binomial Distribution",
@@ -3171,16 +3209,32 @@
    "ff_cards": [
     "F-Probability (cdf)"
    ],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
-   "ot_examples": [],
+   "routes": [
+    "pf"
+   ],
+   "key_routes": [
+    "pf"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Fdist.html"
+   ],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3"
+   ],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no catalog function in the card's code and no source"
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Multivariate Graphs",

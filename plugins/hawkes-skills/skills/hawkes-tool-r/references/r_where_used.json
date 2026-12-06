@@ -8,9 +8,7 @@
   "functions_not_in_catalog": {
    "ff": {},
    "ot": {},
-   "qb": {
-    "SQRT": 2
-   }
+   "qb": {}
   },
   "about": "Written by hawkes-tool-r/scripts/build_r_routes.py; do not hand-edit. Hand-kept facts go in references/r_quirks.md."
  },
@@ -1046,6 +1044,7 @@
     "BEG_4e_4_5_TB58"
    ],
    "ff": [
+    "Distinguishable Permutations",
     "Factorial  (n!)",
     "Permutation  (nPr)"
    ],
@@ -1729,6 +1728,7 @@
    ],
    "qb": [],
    "ff": [
+    "F-Probability (cdf)",
     "Two-Sample F-Test (variances)"
    ],
    "ot_walk": {
@@ -2722,6 +2722,7 @@
     "9.5.3"
    ],
    "qb": [
+    "BEG_4e_11_2_TH5",
     "BEG_4e_11_4_TH10",
     "BEG_4e_11_4_TH9",
     "BEG_4e_3_2_CQ1_elite",

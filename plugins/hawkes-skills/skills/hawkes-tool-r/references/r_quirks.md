@@ -5,7 +5,7 @@ CRAN page), a manifest release, or a test Hala approved. No fact goes here from 
 
 | Fact | What it changes for us | Evidence |
 |---|---|---|
-| R is case sensitive: `SQRT` is not `sqrt`, `T.test` is not `t.test`. A capitalised function name stops with "could not find function". | Every typed R line is checked letter for letter. Excel habits (SQRT, SUM) are the usual slip: BEG4 TH5 (`BEG_4e_11_2_TH5.json`) types `SQRT(...)` (found 2026-12-06, logged for Hala). | `r_case_sensitive` |
+| R is case sensitive: `SQRT` is not `sqrt`, `T.test` is not `t.test`. A capitalised function name stops with "could not find function". | Every typed R line is checked letter for letter. Excel habits (SQRT, SUM) are the usual slip: BEG4 TH5 (`BEG_4e_11_2_TH5.json`) typed `SQRT(...)`, fixed to `sqrt` 2026-12-06 (Hala "Yes, all four"). | `r_case_sensitive` |
 | `sd()` and `var()` use the denominator n - 1 (sample statistics). | Matches the textbook's sample standard deviation; a population standard deviation needs a typed formula. | `r_sd`, `r_help_cor` (var) |
 | `quantile()` uses type 7 by default; type 6 is the one Minitab and SPSS use. | Quartiles, IQR and percentiles from `quantile()` can differ from Minitab and SPSS on the same data (5 OT panels, 3 QB files, 2 FF cards use it): check the `type` a card uses against the answer it is graded on. | `r_quantile_types` |
 | `fivenum()` returns Tukey's hinges, not the `quantile()` quartiles. | A five-number summary from `fivenum()` can differ from `summary()` / `quantile()` on the same data. | `r_fivenum_tukey` |

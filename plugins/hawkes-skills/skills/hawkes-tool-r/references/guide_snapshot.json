@@ -1,0 +1,655 @@
+{
+ "accepted": "2026-12-06",
+ "operations": {
+  "Random Samples": {
+   "cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    "sample"
+   ],
+   "status": "walked"
+  },
+  "Qualitative Frequency Distribution": {
+   "cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "prop.table",
+    "table"
+   ],
+   "status": "FF only"
+  },
+  "Quantitative Frequency Distribution": {
+   "cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "cut",
+    "prop.table",
+    "table"
+   ],
+   "status": "FF only"
+  },
+  "Bar Charts": {
+   "cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "barplot"
+   ],
+   "status": "built, not walked"
+  },
+  "Choropleth Map (County)": {
+   "cards": [
+    "Choropleth Map (County)"
+   ],
+   "routes": [
+    "choroplethr::county_choropleth"
+   ],
+   "status": "FF only"
+  },
+  "Dot Plot": {
+   "cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "stripchart"
+   ],
+   "status": "FF only"
+  },
+  "Histogram": {
+   "cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "hist"
+   ],
+   "status": "built, not walked"
+  },
+  "Line Graph": {
+   "cards": [
+    "Line Graph"
+   ],
+   "routes": [
+    "plot"
+   ],
+   "status": "built, not walked"
+  },
+  "Pareto Chart": {
+   "cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "barplot",
+    "cumsum",
+    "lines",
+    "table"
+   ],
+   "status": "built, not walked"
+  },
+  "Pie Chart": {
+   "cards": [
+    "Pie Chart"
+   ],
+   "routes": [
+    "pie",
+    "table"
+   ],
+   "status": "built, not walked"
+  },
+  "Stem-and-Leaf Plot": {
+   "cards": [
+    "Stem-and-Leaf Plot"
+   ],
+   "routes": [
+    "stem"
+   ],
+   "status": "built, not walked"
+  },
+  "Descriptive Statistics: One Variable": {
+   "cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "IQR",
+    "mosaic::favstats",
+    "fivenum",
+    "quantile",
+    "sd",
+    "table",
+    "var"
+   ],
+   "status": "built, not walked"
+  },
+  "Percentile": {
+   "cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [
+    "ecdf",
+    "quantile"
+   ],
+   "status": "built, not walked"
+  },
+  "Box Plot": {
+   "cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "boxplot",
+    "bxp"
+   ],
+   "status": "built, not walked"
+  },
+  "Combination  (nCr)": {
+   "cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "choose"
+   ],
+   "status": "built, not walked"
+  },
+  "Factorial  (n!)": {
+   "cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "factorial"
+   ],
+   "status": "built, not walked"
+  },
+  "Permutation  (nPr)": {
+   "cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "factorial"
+   ],
+   "status": "built, not walked"
+  },
+  "Distinguishable Permutations": {
+   "cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "factorial"
+   ],
+   "status": "built, not walked"
+  },
+  "Binomial Distribution": {
+   "cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "dbinom",
+    "pbinom"
+   ],
+   "status": "built, not walked"
+  },
+  "Poisson Distribution": {
+   "cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "dpois",
+    "ppois"
+   ],
+   "status": "built, not walked"
+  },
+  "Hypergeometric Distribution": {
+   "cards": [
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "dhyper",
+    "phyper"
+   ],
+   "status": "built, not walked"
+  },
+  "Normal Probability": {
+   "cards": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    "pnorm"
+   ],
+   "status": "built, not walked"
+  },
+  "Inverse Normal": {
+   "cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    "qnorm"
+   ],
+   "status": "built, not walked"
+  },
+  "Inverse t  (t critical value)": {
+   "cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    "qt"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Interval (mean, sigma known)": {
+   "cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "mean",
+    "qnorm",
+    "sd"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Interval (mean, sigma unknown)": {
+   "cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "qt",
+    "t.test"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Proportion": {
+   "cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "qnorm"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Standard Deviation": {
+   "cards": [
+    "Confidence Interval: Standard Deviation"
+   ],
+   "routes": [
+    "qchisq",
+    "var"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Variance": {
+   "cards": [
+    "Confidence Interval: Variance"
+   ],
+   "routes": [
+    "qchisq",
+    "var"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Interval (means)": {
+   "cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "mean",
+    "BSDA::zsum.test"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (independent)": {
+   "cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "diff",
+    "mean",
+    "qt",
+    "sd",
+    "t.test"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (paired)": {
+   "cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "mean",
+    "sd",
+    "t.test"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample Proportions z-Interval": {
+   "cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "qnorm"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Test (mean, sigma known)": {
+   "cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "mean",
+    "pnorm",
+    "qnorm"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Test (mean, sigma unknown)": {
+   "cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "mean",
+    "pt",
+    "qt",
+    "sd",
+    "t.test"
+   ],
+   "status": "built, not walked"
+  },
+  "One-Proportion z-Test": {
+   "cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "prop.test",
+    "qnorm"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for a Variance / Standard Deviation": {
+   "cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "pchisq",
+    "qchisq",
+    "sd"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Critical Value": {
+   "cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [
+    "qchisq"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Probability": {
+   "cards": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "routes": [
+    "pchisq"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for Goodness of Fit": {
+   "cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "chisq.test",
+    "qchisq",
+    "table"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for Association": {
+   "cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "chisq.test",
+    "colSums",
+    "outer",
+    "qchisq",
+    "rowSums",
+    "table"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Test (means)": {
+   "cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "qnorm",
+    "BSDA::z.test",
+    "BSDA::zsum.test"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (independent)": {
+   "cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "qt",
+    "t.test",
+    "BSDA::tsum.test"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (paired)": {
+   "cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "qt",
+    "t.test"
+   ],
+   "status": "walked"
+  },
+  "Two-Proportion z-Test": {
+   "cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "prop.test"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample F-Test (variances)": {
+   "cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "pf",
+    "qf",
+    "var.test"
+   ],
+   "status": "walked"
+  },
+  "ANOVA (One-Way)": {
+   "cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [
+    "aov",
+    "qf"
+   ],
+   "status": "walked"
+  },
+  "Scatterplot": {
+   "cards": [
+    "Scatterplot"
+   ],
+   "routes": [
+    "plot"
+   ],
+   "status": "FF only"
+  },
+  "Correlation Coefficient  r": {
+   "cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "cor"
+   ],
+   "status": "built, not walked"
+  },
+  "Coefficient of Determination  r²": {
+   "cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "lm"
+   ],
+   "status": "built, not walked"
+  },
+  "Simple Linear Regression": {
+   "cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "fitted",
+    "lines",
+    "lm",
+    "plot"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Intervals for Slope & y-Intercept": {
+   "cards": [
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "routes": [
+    "confint",
+    "lm"
+   ],
+   "status": "built, not walked"
+  },
+  "Multiple Regression": {
+   "cards": [
+    "Multiple Regression"
+   ],
+   "routes": [
+    "lm"
+   ],
+   "status": "built, not walked"
+  },
+  "Minimum Sample Size": {
+   "cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    "pchisq",
+    "qnorm"
+   ],
+   "status": "built, not walked"
+  },
+  "Discrete Random Variable": {
+   "cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "F Critical Value": {
+   "cards": [
+    "F Critical Value"
+   ],
+   "routes": [
+    "qf"
+   ],
+   "status": "walked"
+  },
+  "F-Probability (cdf)": {
+   "cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [
+    "pf"
+   ],
+   "status": "walked"
+  },
+  "Side-by-Side Bar Chart": {
+   "cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [
+    "barplot",
+    "table"
+   ],
+   "status": "built, not walked"
+  },
+  "Stacked Bar Chart": {
+   "cards": [
+    "Stacked Bar Chart"
+   ],
+   "routes": [
+    "barplot",
+    "table"
+   ],
+   "status": "built, not walked"
+  },
+  "Time Series Plot": {
+   "cards": [
+    "Time Series Plot"
+   ],
+   "routes": [
+    "plot",
+    "ts"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval for Slope": {
+   "cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "confint",
+    "lm"
+   ],
+   "status": "built, not walked"
+  },
+  "Hypothesis Test for Slope": {
+   "cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "lm"
+   ],
+   "status": "built, not walked"
+  },
+  "Regression Prediction Intervals": {
+   "cards": [
+    "Regression Prediction Intervals"
+   ],
+   "routes": [
+    "predict"
+   ],
+   "status": "FF only"
+  },
+  "t-Probability (cdf)": {
+   "cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    "pt"
+   ],
+   "status": "FF only"
+  }
+ }
+}

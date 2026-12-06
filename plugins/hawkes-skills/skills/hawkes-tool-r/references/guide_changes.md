@@ -8,6 +8,15 @@ section is R's history only: the version the steps and screenshots were first ma
 that made us change steps, results or grading. Earlier R entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-06: rows for Chi-Square probability, Slope & y-Intercept, Distinguishable Permutations
+- Hala: "Yes, all four" (R expert findings). "Functions and differences by section": 10.5 card cell adds
+  Chi-Square Left-Tailed Probability (cdf); Chi-Square Right-Tailed Probability (cdf), differences cell
+  adds "pchisq() gives the area to the left; lower.tail = FALSE gives the area to the right."
+  (`r_pchisq_lower_tail`); 12.3 card cell adds Confidence Intervals for Slope & y-Intercept; 4.5, 4.6 card
+  cell adds Distinguishable Permutations (the new Finder R card, same batch). Sources: added
+  Chisquare: The (non-central) Chi-Squared Distribution, the page behind the new 10.5 sentence. PDF
+  reprinted (Edge headless). No "Changes and updates" row: our own edit, not an R release.
+
 ## 2026-12-06: audit baseline (no edit)
 - First `audit_r_guide.py` run: two operations with an R card have no row in "Functions and
   differences by section" (Chi-Square Left-/Right-Tailed Probability, pchisq, ch 10; Confidence

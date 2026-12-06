@@ -26,7 +26,7 @@ R itself.
 | `references/r_quirks.md` | Hand-kept facts with their evidence | by hand, evidence first |
 | `scripts/r_impact.py` | "This change touches these places": by function, by package (`BSDA`), or from release-note text; OT panels with their walk state, QB, FF and the instructor guide rows | - |
 | `scripts/audit_r_guide.py` | Audit of the R instructor guide against the route list (7 checks); `--accept` saves the route state an approved guide update reflects | - |
-| `references/guide_snapshot.json` | Route state at the last approved guide update (not made yet) | `audit_r_guide.py --accept` |
+| `references/guide_snapshot.json` | Route state at the last approved guide update  | `audit_r_guide.py --accept` |
 | `references/guide_changes.md` | Internal production log of every guide edit | by hand, every guide edit |
 
 Never hand-edit the three generated files. Rerun the builder after any OT, QB or FF change that

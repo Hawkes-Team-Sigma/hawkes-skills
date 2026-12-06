@@ -1,6 +1,6 @@
 # R routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). walked 8, built, not walked 46, FF only 38, gap 2, not in R 0. OT R panels walked: 14 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 9, built, not walked 47, FF only 38, gap 0, not in R 0. OT R panels walked: 14 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -8,8 +8,6 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 
 | Operation | BEG4 ch | Functions | OT (walked) | QB | Status |
 |---|---|---|---|---|---|
-| Distinguishable Permutations | 4 | - | 0 (0) | 0 | gap: no R card in the Function Finder |
-| F-Probability (cdf) | 11 | - | 0 (0) | 0 | gap: no catalog function in the card's code and no source |
 | Choropleth Map (County) | 2 | choroplethr::county_choropleth, install.packages, library, read.csv | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Dot Plot | 2 | c, stripchart | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Qualitative Frequency Distribution | 2 | c, factor, prop.table, table | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
@@ -61,6 +59,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, min, quantile, sd, sqrt, sum, summary, table, var | 11 (0) | 5 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | c, ecdf, quantile | 6 (0) | 3 | built, not walked: no OT panel walked yet |
 | Combination  (nCr) | 4 | choose | 8 (0) | 5 | built, not walked: no OT panel walked yet |
+| Distinguishable Permutations | 4 | factorial | 12 (0) | 3 | built, not walked: no OT panel walked yet |
 | Factorial  (n!) | 4 | factorial | 12 (0) | 3 | built, not walked: no OT panel walked yet |
 | Permutation  (nPr) | 4 | Arithmetic, factorial | 12 (0) | 3 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Arithmetic, dbinom, pbinom | 6 (0) | 7 | built, not walked: no OT panel walked yet |
@@ -97,6 +96,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Random Samples | 1 | sample | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | aov, c, factor, qf, rep, summary | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| F-Probability (cdf) | 11 | pf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Two-Proportion z-Test | 11 | Arithmetic, c, length, prop.test, sqrt, sum | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Two-Sample F-Test (variances) | 11 | Arithmetic, pf, qf, var.test | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Two-Sample t-Test (independent) | 11 | install.packages, qt, t.test, BSDA::tsum.test | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
@@ -130,7 +130,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 
 - FF: none
 - OT: none
-- QB: SQRT (2)
+- QB: none
 
 ## Where used
 
@@ -166,7 +166,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | dpois | stats/Poisson | 4 | 4 | 2 | yes |
 | ecdf | stats/ecdf | 1 | 0 | 1 | yes |
 | factor | base/factor | 1 | 0 | 12 | yes |
-| factorial | base/Special | 12 | 3 | 2 | yes |
+| factorial | base/Special | 12 | 3 | 3 | yes |
 | mosaic::favstats | mosaic/fav_stats | 0 | 0 | 1 | yes |
 | filter | stats/filter | 0 | 2 | 3 | yes |
 | fitted | stats/fitted.values | 0 | 0 | 7 | yes |
@@ -194,7 +194,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | paste0 | base/paste | 1 | 0 | 0 | **no** |
 | pbinom | stats/Binomial | 3 | 5 | 2 | yes |
 | pchisq | stats/Chisquare | 4 | 0 | 4 | yes |
-| pf | stats/Fdist | 3 | 0 | 1 | yes |
+| pf | stats/Fdist | 3 | 0 | 2 | yes |
 | phyper | stats/Hypergeometric | 2 | 0 | 2 | yes |
 | pie | graphics/pie | 1 | 0 | 1 | yes |
 | plot | graphics/plot.default | 1 | 0 | 8 | yes |
@@ -225,7 +225,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | seq | base/seq | 2 | 0 | 3 | **no** |
 | shapiro.test | stats/shapiro.test | 0 | 0 | 1 | yes |
 | sort | base/sort | 1 | 2 | 3 | **no** |
-| sqrt | base/MathFun | 36 | 28 | 17 | yes |
+| sqrt | base/MathFun | 36 | 29 | 17 | yes |
 | stem | graphics/stem | 3 | 0 | 1 | yes |
 | stripchart | graphics/stripchart | 1 | 0 | 1 | yes |
 | subset | base/subset | 0 | 0 | 1 | yes |
