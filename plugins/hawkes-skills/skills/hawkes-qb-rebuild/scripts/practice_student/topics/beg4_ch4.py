@@ -2576,10 +2576,11 @@ VERSION.update({'ch4_arrange': v_arrange})
 for _k, _more in {
         'p1': [('not a drug paired with itself', 'p1_self'), ('not each drug on its own', 'p1_one')],
         'p2': [('gives the same pair, not a second', 'p2_perm'), ('not a drug paired with itself', 'p2_self')],
-        'd1': [('in a different order are the same combination', 'd1_perm')],
+        'd1': [('in a different order are the same combination', 'd1_perm'), ('including unassigned ones', 'd1_assigned')],  # 4.6.RD2 after the Ch4 fresh review
         'd2': [('set by its share of the combinations, not by an equal chance', 'd2_teams')],
         's1': [('also sets the playing order, not only which symphonies are chosen', 's1_noorder'),
-               ('equal number from each composer, not any symphonies at all', 's1_any')],
+               ('equal number from each composer, not any symphonies at all', 's1_any'),
+               ('has to hold an equal number from each composer', 's1_any')],  # 4.6.TB13 after the Ch4 fresh review
         'o1': [('not the sections of one size', 'mid'), ('not only the largest sections', 'big')],
         'o2': [('not of the smallest size', 'small'), ('not of the largest size', 'large')]}.items():
     FEEDBACK[_k] = FEEDBACK[_k] + _more
