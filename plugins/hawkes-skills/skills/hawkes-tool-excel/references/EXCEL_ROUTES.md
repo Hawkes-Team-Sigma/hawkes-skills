@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, gap 0. OT Excel panels walked: 14 of 172. QB books scanned: BEG4 (110 files with an Excel card). Excel now: 16.0.20625.20174.
+Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, gap 0. OT Excel panels walked: 14 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20174.
 
 ## Operations
 
@@ -53,7 +53,7 @@ Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, g
 | Stem-and-Leaf Plot | 2 | MOD, TEXTJOIN, Menu: Sort | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Time Series Plot | 2 | Chart: Line | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Box Plot | 3 | Chart: Box and Whisker | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (0) | 7 | built, not walked: no OT panel walked yet |
+| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (0) | 5 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Combination  (nCr) | 4 | COMBIN | 8 (0) | 5 | built, not walked: no OT panel walked yet |
 | Distinguishable Permutations | 4 | MULTINOMIAL | 2 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -61,14 +61,14 @@ Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, g
 | Permutation  (nPr) | 4 | PERMUT | 5 (0) | 2 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | BINOM.DIST | 6 (0) | 1 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 (0) | 0 | built, not walked: no OT panel walked yet |
-| Poisson Distribution | 5 | POISSON.DIST | 7 (0) | 1 | built, not walked: no OT panel walked yet |
+| Poisson Distribution | 5 | POISSON.DIST | 7 (0) | 0 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | NORM.INV, NORM.S.INV | 7 (0) | 0 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | CONFIDENCE.NORM, SQRT | 3 (0) | 2 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 12 (0) | 0 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 12 (0) | 0 | built, not walked: no OT panel walked yet |
+| Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 4 (0) | 0 | built, not walked: no OT panel walked yet |
+| Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 4 (0) | 0 | built, not walked: no OT panel walked yet |
 | Inverse t  (t critical value) | 8 | T.INV, T.INV.2T | 5 (0) | 5 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | CHISQ.DIST.RT, FILTER, LET, MIN, NORM.S.INV, ROUNDUP, SEQUENCE | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| t-Interval (mean, sigma unknown) | 8 | AVERAGE, CONFIDENCE.T, COUNT, STDEV.S, ToolPak: Descriptive Statistics | 2 (0) | 3 | built, not walked: no OT panel walked yet |
+| t-Interval (mean, sigma unknown) | 8 | AVERAGE, CONFIDENCE.T, COUNT, STDEV.S, ToolPak: Descriptive Statistics | 2 (0) | 1 | built, not walked: no OT panel walked yet |
 | z-Interval (mean, sigma known) | 8 | CONFIDENCE.NORM | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 5 (0) | 3 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 3 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -79,9 +79,9 @@ Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, g
 | Chi-Square Test for Association | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNTIFS, ROWS, SUM, SUMPRODUCT | 6 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Goodness of Fit | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COUNT, COUNTA, COUNTIF, SUM, SUMPRODUCT | 6 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for a Variance / Standard Deviation | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, COUNT, STDEV.S | 7 (0) | 2 | built, not walked: no OT panel walked yet |
-| One-Proportion z-Test | 10 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 6 (0) | 1 | built, not walked: no OT panel walked yet |
+| One-Proportion z-Test | 10 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | t-Test (mean, sigma unknown) | 10 | ABS, AVERAGE, COUNT, SQRT, STDEV.S, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| z-Test (mean, sigma known) | 10 | ABS, AVERAGE, COUNT, MIN, NORM.S.DIST, NORM.S.INV, SQRT, Z.TEST | 6 (0) | 1 | built, not walked: no OT panel walked yet |
+| z-Test (mean, sigma known) | 10 | ABS, AVERAGE, COUNT, MIN, NORM.S.DIST, NORM.S.INV, SQRT, Z.TEST | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | Coefficient of Determination  r² | 12 | RSQ | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Interval for Slope | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
@@ -91,7 +91,7 @@ Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, g
 | Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Simple Linear Regression | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | RANDARRAY, RANDBETWEEN, SEQUENCE, SORTBY, TAKE | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 35 (5) | 3 | walked: walked in 5 of 35 OT panels |
+| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 35 (5) | 1 | walked: walked in 5 of 35 OT panels |
 | F Critical Value | 9,11 | F.INV.RT | 5 (2) | 0 | walked: walked in 2 of 5 OT panels |
 | ANOVA (One-Way) | 11 | ToolPak: Anova: Single Factor | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | F.DIST | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
@@ -109,19 +109,19 @@ Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, g
 | Route | OT | QB | FF | Microsoft |
 |---|---|---|---|---|
 | ABS | 1 | 0 | 14 | yes |
-| AVERAGE | 8 | 6 | 12 | yes |
+| AVERAGE | 8 | 4 | 12 | yes |
 | BETA.DIST | 1 | 0 | 1 | yes |
 | BETA.INV | 1 | 1 | 1 | yes |
 | BINOM.DIST | 6 | 1 | 4 | yes |
 | CHISQ.DIST | 2 | 0 | 2 | yes |
 | CHISQ.DIST.RT | 2 | 0 | 5 | yes |
 | CHISQ.INV | 2 | 0 | 2 | yes |
-| CHISQ.INV.RT | 18 | 2 | 6 | yes |
+| CHISQ.INV.RT | 10 | 2 | 6 | yes |
 | CHISQ.TEST | 4 | 1 | 2 | yes |
 | COLUMNS | 2 | 1 | 1 | yes |
 | COMBIN | 8 | 5 | 1 | yes |
 | CONFIDENCE.NORM | 3 | 2 | 2 | yes |
-| CONFIDENCE.T | 4 | 3 | 2 | yes |
+| CONFIDENCE.T | 4 | 1 | 2 | yes |
 | CORREL | 0 | 1 | 1 | yes |
 | COUNT | 5 | 0 | 11 | yes |
 | COUNTA | 0 | 0 | 3 | yes |
@@ -160,14 +160,14 @@ Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, g
 | Menu: PivotTable | 0 | 0 | 2 | yes |
 | Menu: Sort | 4 | 2 | 5 | yes |
 | Menu: Trendline | 0 | 0 | 5 | yes |
-| NORM.DIST | 17 | 1 | 4 | yes |
-| NORM.INV | 2 | 1 | 2 | yes |
-| NORM.S.DIST | 17 | 2 | 7 | yes |
+| NORM.DIST | 17 | 0 | 4 | yes |
+| NORM.INV | 2 | 0 | 2 | yes |
+| NORM.S.DIST | 17 | 0 | 7 | yes |
 | NORM.S.INV | 24 | 6 | 10 | yes |
 | PERCENTILE.EXC | 1 | 0 | 1 | yes |
 | PERCENTRANK.INC | 1 | 0 | 1 | yes |
 | PERMUT | 5 | 2 | 1 | yes |
-| POISSON.DIST | 7 | 1 | 4 | yes |
+| POISSON.DIST | 7 | 0 | 4 | yes |
 | QUARTILE.EXC | 5 | 1 | 1 | yes |
 | QUARTILE.INC | 0 | 0 | 1 | yes |
 | RANDARRAY | 1 | 0 | 1 | yes |
@@ -181,10 +181,10 @@ Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, g
 | SEQUENCE | 2 | 0 | 2 | yes |
 | SMALL | 1 | 0 | 1 | yes |
 | SORTBY | 1 | 0 | 1 | yes |
-| SQRT | 45 | 6 | 21 | yes |
+| SQRT | 41 | 6 | 21 | yes |
 | STANDARDIZE | 1 | 0 | 1 | yes |
 | STDEV.P | 1 | 2 | 1 | yes |
-| STDEV.S | 3 | 4 | 5 | yes |
+| STDEV.S | 3 | 2 | 5 | yes |
 | SUBTOTAL | 0 | 2 | 1 | yes |
 | SUM | 8 | 3 | 12 | yes |
 | SUMPRODUCT | 4 | 3 | 7 | yes |

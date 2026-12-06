@@ -58,7 +58,7 @@ NORM.S.INV in a ch11 test panel says nothing about the ch8 sample-size panels.
   only from shared helpers (ABS, AVERAGE, SUM ...) are also FF only, because a helper cannot show
   which operation a panel teaches.
 
-The chapter OT walks are the check for the 172 Excel panels (Hala 2026-12-06): no separate Excel
+The chapter OT walks are the check for the 164 Excel panels (Hala 2026-12-06): no separate Excel
 sweep. Each walk's close reruns the builder (hawkes-ot-walk step 16), so "walked" fills in chapter
 by chapter. Never present "built, not walked" as checked.
 - **gap**: no Excel card in the Function Finder, or a route in it has no Microsoft source.

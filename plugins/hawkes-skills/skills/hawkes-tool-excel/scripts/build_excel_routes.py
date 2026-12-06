@@ -205,8 +205,8 @@ def main():
                     recorded[f] = (w.get('id'), h, rec.get('at', ''))
     ot_walk = {}  # example -> 'walked' / 'changed since walk' / 'not walked'
     for d, _, fs in os.walk(OT):
-        if '_build' in d:
-            continue
+        if any(seg.startswith('_') for seg in os.path.relpath(d, OT).split(os.sep)):
+            continue  # _build and _superseded_* copies
         for f in fs:
             if not (f.startswith('Example_') and f.endswith('.html')):
                 continue
@@ -234,8 +234,9 @@ def main():
         root = os.path.join(G, 'QB-source', book.strip(), 'json writer')
         for d, _, fs in os.walk(root):
             for f in fs:
-                if not f.endswith('.json'):
-                    continue
+                if not f.endswith('.json') or 'superseded' in f or any(
+                        seg.startswith('_') for seg in os.path.relpath(d, root).split(os.sep)):
+                    continue  # _archive, _superseded, _to_delete copies
                 s = read(os.path.join(d, f))
                 whole['qb'][os.path.splitext(f)[0]] = plain(s)
                 cards = [m.start() for m in re.finditer(r'>Excel &middot;', s)]

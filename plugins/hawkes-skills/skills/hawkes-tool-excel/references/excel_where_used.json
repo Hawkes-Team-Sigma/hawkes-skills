@@ -56,8 +56,6 @@
    "qb": [
     "BEG_4e_3_1_TH6",
     "BEG_4e_3_2_CQ1_elite",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
     "BEG_4e_3_2_TH6",
     "BEG_4e_8_3_RD1"
    ],
@@ -95,8 +93,7 @@
      "BEG_4e_3_1_RD1",
      "BEG_4e_8_3_TH1",
      "BEG_4e_9_2_TH1",
-     "BEG_4e_9_3_TH1",
-     "th1_dataset_spec"
+     "BEG_4e_9_3_TH1"
     ],
     "ff": [
      "xl | Subset Calculations"
@@ -253,17 +250,9 @@
     "10.7.1",
     "10.7.2",
     "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
     "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
     "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b"
+    "8.5.5"
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
@@ -285,17 +274,9 @@
     "10.7.1": "not walked",
     "10.7.2": "not walked",
     "8.5.2": "not walked",
-    "8.5.2a": "not walked",
-    "8.5.2b": "not walked",
     "8.5.3": "not walked",
-    "8.5.3a": "not walked",
-    "8.5.3b": "not walked",
     "8.5.4": "not walked",
-    "8.5.4a": "not walked",
-    "8.5.4b": "not walked",
-    "8.5.5": "not walked",
-    "8.5.5a": "not walked",
-    "8.5.5b": "not walked"
+    "8.5.5": "not walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
@@ -435,8 +416,6 @@
     "9.3.4"
    ],
    "qb": [
-    "BEG_4e_8_1_TH4",
-    "BEG_4e_8_1_TH4a",
     "BEG_4e_8_3_RD1"
    ],
    "ff": [
@@ -477,11 +456,7 @@
     "https://support.microsoft.com/en-us/excel/functions/correl-function"
    ],
    "tool_docs_key": "excel_correl",
-   "mentioned_only": {
-    "qb": [
-     "BEG_4e_12_2_RD1_writer"
-    ]
-   }
+   "mentioned_only": {}
   },
   "COUNT": {
    "ot": [
@@ -519,9 +494,7 @@
    "mentioned_only": {
     "qb": [
      "BEG_4e_8_3_RD1",
-     "BEG_4e_8_3_TH1",
-     "TH3.dataset",
-     "th1_dataset_spec"
+     "BEG_4e_8_3_TH1"
     ],
     "ff": [
      "sp | Weighted Mean",
@@ -1007,9 +980,6 @@
    ],
    "tool_docs_key": "excel_max",
    "mentioned_only": {
-    "qb": [
-     "th1_dataset_spec"
-    ],
     "ff": [
      "xl | Subset Calculations"
     ]
@@ -1068,9 +1038,6 @@
    ],
    "tool_docs_key": "excel_min",
    "mentioned_only": {
-    "qb": [
-     "th1_dataset_spec"
-    ],
     "ff": [
      "sp | Minimum Sample Size",
      "xl | Subset Calculations"
@@ -1281,9 +1248,7 @@
     "7.3.3",
     "7.3.4"
    ],
-   "qb": [
-    "BEG_4e_7_3_TB7_builder_reference"
-   ],
+   "qb": [],
    "ff": [
     "Normal Probability (cdf)",
     "Normal Probability: Binomial Approximation",
@@ -1347,9 +1312,7 @@
     "6.4.6",
     "6.4.7"
    ],
-   "qb": [
-    "BEG_4e_10_4_TH3"
-   ],
+   "qb": [],
    "ff": [
     "Inverse Normal",
     "Normal Probability Plot"
@@ -1392,10 +1355,7 @@
     "6.2.10e",
     "6.2.10f"
    ],
-   "qb": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2"
-   ],
+   "qb": [],
    "ff": [
     "Normal Probability (cdf)",
     "One-Proportion z-Test",
@@ -1602,9 +1562,7 @@
     "5.3.6",
     "5.3.7"
    ],
-   "qb": [
-    "BEG_4e_5_3_TH4a"
-   ],
+   "qb": [],
    "ff": [
     "Poisson Probability  P(X = x)",
     "Poisson Probability  P(X > x) and P(X ≥ x)",
@@ -1633,8 +1591,7 @@
      "BEG_4e_5_3_TB13-14",
      "BEG_4e_5_3_TB15-16",
      "BEG_4e_5_3_TB7-10",
-     "BEG_4e_5_3_TH4",
-     "BEG_4e_5_3_TH4c"
+     "BEG_4e_5_3_TH4"
     ]
    }
   },
@@ -1929,11 +1886,7 @@
     "8.4.4",
     "8.4.6c",
     "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
     "8.5.5",
-    "8.5.5a",
-    "8.5.5b",
     "9.1.1",
     "9.1.2",
     "9.1.3",
@@ -2007,11 +1960,7 @@
     "8.4.4": "not walked",
     "8.4.6c": "not walked",
     "8.5.3": "not walked",
-    "8.5.3a": "not walked",
-    "8.5.3b": "not walked",
     "8.5.5": "not walked",
-    "8.5.5a": "not walked",
-    "8.5.5b": "not walked",
     "9.1.1": "not walked",
     "9.1.2": "not walked",
     "9.1.3": "not walked",
@@ -2046,7 +1995,6 @@
      "BEG_4e_7_3_TB10",
      "BEG_4e_7_3_TB12",
      "BEG_4e_7_3_TB7",
-     "BEG_4e_7_3_TB7_builder_reference",
      "BEG_4e_7_3_TB8",
      "BEG_4e_7_3_TB9",
      "BEG_4e_8_1_RD2",
@@ -2057,8 +2005,7 @@
      "BEG_4e_8_5_RD1",
      "BEG_4e_9_2_RD1",
      "BEG_4e_9_2_TH1",
-     "BEG_4e_9_4_TH9",
-     "th1_dataset_spec"
+     "BEG_4e_9_4_TH9"
     ],
     "ff": [
      "mt | Discrete Random Variable",
@@ -2124,8 +2071,6 @@
    ],
    "qb": [
     "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
     "BEG_4e_8_3_RD1"
    ],
    "ff": [
@@ -2226,8 +2171,7 @@
      "BEG_4e_3_3_TB5,7,9",
      "BEG_4e_3_3_TB8",
      "BEG_4e_5_1_CQ2_elite",
-     "BEG_4e_5_1_RD2",
-     "TH3.dataset"
+     "BEG_4e_5_1_RD2"
     ],
     "ff": [
      "mt | Discrete Random Variable",

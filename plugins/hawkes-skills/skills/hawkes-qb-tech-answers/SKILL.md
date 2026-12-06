@@ -28,6 +28,10 @@ bundled references -- read them, don't reconstruct from memory.
 where else it is used). Use that route; if the operation has no row or is `gap`, stop and source it
 there first.
 
+**Minitab:** the same from `hawkes-tool-minitab` (`references/minitab_routes.json`): the dialog and
+form of input the Function Finder card and OT panels use, with Web App menu names (never the desktop
+"Calc > Probability Distributions > Normal" form).
+
 ## The rule (non-negotiable)
 
 For EVERY question whose answer is produced by one of the 55 functions:

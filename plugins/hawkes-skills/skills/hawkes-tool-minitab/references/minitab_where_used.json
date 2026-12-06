@@ -1,0 +1,1859 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "minitab_version_now": "web-2026-12-05",
+  "ot_panels_no_route": [],
+  "qb_files_no_route": [],
+  "about": "Written by hawkes-tool-minitab/scripts/build_minitab_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/minitab_quirks.md."
+ },
+ "routes": {
+  "Calc > Calculator": {
+   "ot": [
+    "3.1.3a",
+    "3.1.3b",
+    "3.2.3",
+    "3.3.1",
+    "3.3.2",
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b",
+    "5.1.3",
+    "5.1.4",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.3.1",
+    "9.3.2",
+    "9.4.1",
+    "9.5.1"
+   ],
+   "qb": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TB8",
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
+   "ff": [
+    "Combination  (nCr)",
+    "Discrete Random Variable",
+    "Factorial  (n!)",
+    "Minimum Sample Size",
+    "Percentile: Rank of a Data Value",
+    "Percentile: Value at a Given Percentile",
+    "Permutation  (nPr)",
+    "Standard Score (z-Score)",
+    "Weighted Mean"
+   ],
+   "ff_desktop": [
+    "Combination  (nCr)",
+    "Factorial  (n!)",
+    "Grouped Data",
+    "Permutation  (nPr)",
+    "Standard Score (z-Score)",
+    "Weighted Mean"
+   ],
+   "ot_walk": {
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "3.2.3": "not walked",
+    "3.3.1": "not walked",
+    "3.3.2": "not walked",
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.5a": "not walked",
+    "4.5.5b": "not walked",
+    "4.5.6": "not walked",
+    "4.5.7": "not walked",
+    "4.5.8": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "9.1.1": "not walked",
+    "9.3.1": "not walked",
+    "9.3.2": "not walked",
+    "9.4.1": "not walked",
+    "9.5.1": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/ceiling-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/combinations-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/factorial-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/permutations-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/square-root-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/mean-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/n-missing-n-nonmissing-and-n-total-functions/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/percentile-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/sum-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calc_mean",
+    "minitab_calc_n",
+    "minitab_calc_percentile",
+    "minitab_calc_sqrt",
+    "minitab_calc_sum",
+    "minitab_calculator_formula",
+    "minitab_ceiling",
+    "minitab_combinations",
+    "minitab_factorial",
+    "minitab_permutations",
+    "minitab_weighted_mean"
+   ]
+  },
+  "Calc > Make Patterned Data > Arbitrary Set of Numbers": {
+   "ot": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "9.1.2",
+    "9.1.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/make-patterned-data/create-an-arbitrary-set-of-numbers/"
+   ],
+   "tool_docs_keys": [
+    "minitab_patterned_arbitrary"
+   ]
+  },
+  "Calc > Make Patterned Data > Simple Set of Numbers": {
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/make-patterned-data/create-a-simple-set-of-numbers/"
+   ],
+   "tool_docs_keys": [
+    "minitab_patterned_simple"
+   ]
+  },
+  "Calc > Probability Distributions > <distribution> (desktop form)": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Inverse t  (t critical value)"
+   ],
+   "ff_desktop": [
+    "Binomial Probability Distribution (table)",
+    "Inverse Normal",
+    "Inverse t  (t critical value)",
+    "Normal Probability (cdf)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-cumulative-distribution-function-cdf/"
+   ],
+   "tool_docs_keys": [
+    "minitab_cdf"
+   ]
+  },
+  "Calc > Probability Distributions > Cumulative Distribution Function": {
+   "ot": [
+    "5.2.5",
+    "5.2.6",
+    "5.2.7",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7",
+    "5.4.4",
+    "5.4.5",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TH4",
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "ff": [
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "F-Probability (cdf)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked",
+    "5.4.4": "not walked",
+    "5.4.5": "not walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-cumulative-distribution-function-cdf/"
+   ],
+   "tool_docs_keys": [
+    "minitab_cdf",
+    "minitab_web_normal_dialog"
+   ]
+  },
+  "Calc > Probability Distributions > Inverse Cumulative Distribution Function": {
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.5.1"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Chi-Square Critical Value",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "F Critical Value",
+    "Inverse Normal",
+    "Minimum Sample Size",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Test (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "11.6.2": "walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "9.1.1": "not walked",
+    "9.5.1": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-inverse-cumulative-distribution-function-icdf/"
+   ],
+   "tool_docs_keys": [
+    "minitab_icdf",
+    "minitab_web_normal_dialog"
+   ]
+  },
+  "Calc > Probability Distributions > Probability Density Function": {
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.4.2",
+    "5.4.3"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4",
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability Distribution (table)",
+    "Hypergeometric Probability  P(X = x)",
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.4.2": "not walked",
+    "5.4.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-probability-density-function-pdf/"
+   ],
+   "tool_docs_keys": [
+    "minitab_pdf"
+   ]
+  },
+  "Calc > Random Data": {
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/how-to/random-data-and-set-base/generate-the-data/sample-data-from-columns/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/distributions/integer-distribution/"
+   ],
+   "tool_docs_keys": [
+    "minitab_integer_dist",
+    "minitab_sample_columns"
+   ]
+  },
+  "Calc > Sample From Columns": {
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/how-to/random-data-and-set-base/generate-the-data/sample-data-from-columns/"
+   ],
+   "tool_docs_keys": [
+    "minitab_sample_columns"
+   ]
+  },
+  "Calc > Standardize": {
+   "ot": [
+    "3.3.10"
+   ],
+   "qb": [],
+   "ff": [
+    "Standard Score (z-Score)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.3.10": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/standardize/standardize-columns-of-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_standardize"
+   ]
+  },
+  "Calc: CEIL": {
+   "ot": [
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/ceiling-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_ceiling"
+   ]
+  },
+  "Calc: COMBINATIONS": {
+   "ot": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2"
+   ],
+   "ff": [
+    "Combination  (nCr)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "4.5.5b": "not walked",
+    "4.5.7": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/combinations-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_combinations"
+   ]
+  },
+  "Calc: FACTORIAL": {
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "qb": [
+    "BEG_4e_4_5_TB58"
+   ],
+   "ff": [
+    "Factorial  (n!)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/factorial-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_factorial"
+   ]
+  },
+  "Calc: MEAN": {
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6"
+   ],
+   "ff": [],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/mean-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calc_mean"
+   ]
+  },
+  "Calc: N": {
+   "ot": [
+    "3.2.3"
+   ],
+   "qb": [
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6"
+   ],
+   "ff": [
+    "Percentile: Rank of a Data Value"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.2.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/n-missing-n-nonmissing-and-n-total-functions/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calc_n"
+   ]
+  },
+  "Calc: PERCENTILE": {
+   "ot": [
+    "3.3.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Value at a Given Percentile"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.3.1": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/percentile-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calc_percentile"
+   ]
+  },
+  "Calc: PERMUTATIONS": {
+   "ot": [
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1"
+   ],
+   "ff": [
+    "Permutation  (nPr)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "4.5.5a": "not walked",
+    "4.5.6": "not walked",
+    "4.5.8": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/permutations-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_permutations"
+   ]
+  },
+  "Calc: SQRT": {
+   "ot": [
+    "3.2.3",
+    "5.1.4",
+    "9.1.1"
+   ],
+   "qb": [
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Discrete Random Variable"
+   ],
+   "ff_desktop": [
+    "Grouped Data"
+   ],
+   "ot_walk": {
+    "3.2.3": "not walked",
+    "5.1.4": "not walked",
+    "9.1.1": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/square-root-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calc_sqrt"
+   ]
+  },
+  "Calc: STDEV": {
+   "ot": [
+    "3.2.3"
+   ],
+   "qb": [
+    "BEG_4e_3_2_TH6"
+   ],
+   "ff": [],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.2.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calculator_formula",
+    "minitab_weighted_mean"
+   ]
+  },
+  "Calc: SUM": {
+   "ot": [
+    "3.1.3a",
+    "3.1.3b",
+    "3.3.2",
+    "5.1.3",
+    "5.1.4"
+   ],
+   "qb": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Discrete Random Variable",
+    "Percentile: Rank of a Data Value",
+    "Weighted Mean"
+   ],
+   "ff_desktop": [
+    "Grouped Data",
+    "Weighted Mean"
+   ],
+   "ot_walk": {
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "3.3.2": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/sum-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calc_sum"
+   ]
+  },
+  "Command line: Let": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Sign Test",
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [],
+   "tool_docs_keys": []
+  },
+  "Graph > Bar Chart": {
+   "ot": [
+    "2.2.3",
+    "2.2.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Pareto Chart"
+   ],
+   "ff_desktop": [
+    "Bar Charts",
+    "Pareto Chart"
+   ],
+   "ot_walk": {
+    "2.2.3": "not walked",
+    "2.2.4": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/bar-chart/create-the-graph/bar-chart-of-a-two-way-table-cluster/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/bar-chart/create-the-graph/bar-chart-of-a-two-way-table-stack/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/bar-chart/create-the-graph/select-a-bar-chart/"
+   ],
+   "tool_docs_keys": [
+    "minitab_bar_cluster",
+    "minitab_bar_select",
+    "minitab_bar_stack"
+   ]
+  },
+  "Graph > Boxplot": {
+   "ot": [
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.3.6": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/boxplot/create-the-graph/select-a-boxplot/"
+   ],
+   "tool_docs_keys": [
+    "minitab_boxplot_raw"
+   ]
+  },
+  "Graph > Graph Builder": {
+   "ot": [
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "3.1.8b",
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot",
+    "Dot Plot",
+    "Pareto Chart",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "3.1.8b": "not walked",
+    "3.3.6": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+   ],
+   "tool_docs_keys": [
+    "minitab_graph_builder"
+   ]
+  },
+  "Graph > Graph Builder: Bar Chart": {
+   "ot": [
+    "2.2.5",
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "2.2.5": "not walked",
+    "2.2.6": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+   ],
+   "tool_docs_keys": [
+    "minitab_graph_builder"
+   ]
+  },
+  "Graph > Graph Builder: Boxplot": {
+   "ot": [
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.3.6": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+   ],
+   "tool_docs_keys": [
+    "minitab_graph_builder"
+   ]
+  },
+  "Graph > Graph Builder: Pareto Chart": {
+   "ot": [
+    "2.2.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Pareto Chart"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "2.2.4": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+   ],
+   "tool_docs_keys": [
+    "minitab_graph_builder"
+   ]
+  },
+  "Graph > Histogram": {
+   "ot": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Histogram"
+   ],
+   "ff_desktop": [
+    "Histogram"
+   ],
+   "ot_walk": {
+    "2.3.1": "not walked",
+    "2.3.2": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/frequency/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/y-scale-type/"
+   ],
+   "tool_docs_keys": [
+    "minitab_freq_columns",
+    "minitab_yscale_type"
+   ]
+  },
+  "Graph > Pie Chart": {
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Pie Chart"
+   ],
+   "ff_desktop": [
+    "Pie Chart"
+   ],
+   "ot_walk": {
+    "2.2.2": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/pie-chart/create-a-pie-chart/"
+   ],
+   "tool_docs_keys": [
+    "minitab_pie"
+   ]
+  },
+  "Graph > Probability Distribution Plot": {
+   "ot": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "Inverse t  (t critical value)",
+    "t-Probability (cdf)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-distribution-plot/create-the-graph/select-a-probability-distribution-plot/"
+   ],
+   "tool_docs_keys": [
+    "minitab_prob_dist_plot"
+   ]
+  },
+  "Graph > Probability Plot": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Normal Probability Plot"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-plot/create-the-graph/select-a-probability-plot/"
+   ],
+   "tool_docs_keys": [
+    "minitab_probability_plot"
+   ]
+  },
+  "Graph > Scatterplot": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Scatterplot"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/scatterplot/create-the-graph/select-a-scatterplot/"
+   ],
+   "tool_docs_keys": [
+    "minitab_scatterplot"
+   ]
+  },
+  "Graph > Stem-and-Leaf": {
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Stem-and-Leaf Plot"
+   ],
+   "ff_desktop": [
+    "Stem-and-Leaf Plot"
+   ],
+   "ot_walk": {
+    "2.3.3": "not walked",
+    "2.3.4": "not walked",
+    "2.3.5": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/stem-and-leaf-plot/create-a-stem-and-leaf-plot/"
+   ],
+   "tool_docs_keys": [
+    "minitab_stemleaf"
+   ]
+  },
+  "Graph > Time Series Plot": {
+   "ot": [
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Line Graph",
+    "Time Series Plot"
+   ],
+   "ff_desktop": [
+    "Line Graph",
+    "Time Series Plot"
+   ],
+   "ot_walk": {
+    "2.3.8": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/time-series-plot/create-the-graph/simple-time-series-plot/"
+   ],
+   "tool_docs_keys": [
+    "minitab_timeseries"
+   ]
+  },
+  "Macro: TwoZTest.mac": {
+   "ot": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "9.1.2",
+    "9.1.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/data-input-and-output/run-scripts/run-script-in-web-app/",
+    "https://support.minitab.com/en-us/minitab/macro-library/macro-files/educational-macros/twoztest/"
+   ],
+   "tool_docs_keys": [
+    "minitab_twoztest_macro",
+    "minitab_web_run_script"
+   ]
+  },
+  "Stat > ANOVA > General Linear Model": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "ANOVA (Two-Way)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/anova/how-to/fit-general-linear-model/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_glm"
+   ]
+  },
+  "Stat > ANOVA > One-Way": {
+   "ot": [
+    "11.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Fisher's LSD",
+    "Tukey's HSD"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "11.6.2": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": []
+  },
+  "Stat > Basic Statistics > 1 Proportion": {
+   "ot": [
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb": [
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "One-Proportion z-Test"
+   ],
+   "ff_desktop": [
+    "Confidence Interval: Proportion"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-proportion/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-proportion/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_1prop",
+    "minitab_1prop_options"
+   ]
+  },
+  "Stat > Basic Statistics > 1 Variance": {
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb": [
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "ff_desktop": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_1var",
+    "minitab_1var_formulas",
+    "minitab_1var_options"
+   ]
+  },
+  "Stat > Basic Statistics > 1-Sample Z": {
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "8.1.6"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24"
+   ],
+   "ff": [
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ff_desktop": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "8.1.6": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-sample-z/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-sample-z/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_1sample_z",
+    "minitab_1sample_z_options"
+   ]
+  },
+  "Stat > Basic Statistics > 1-Sample t": {
+   "ot": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "8.3.3",
+    "8.3.4"
+   ],
+   "qb": [
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
+   "ff": [
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ff_desktop": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "8.3.3": "not walked",
+    "8.3.4": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-sample-t/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-sample-t/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_1sample_t",
+    "minitab_1sample_t_options"
+   ]
+  },
+  "Stat > Basic Statistics > 2 Proportions": {
+   "ot": [
+    "11.4.1",
+    "11.4.2",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval"
+   ],
+   "ff_desktop": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "ot_walk": {
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-proportions/interpret-the-results/all-statistics/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-proportions/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-proportions/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_2prop_data",
+    "minitab_2prop_event",
+    "minitab_2prop_options"
+   ]
+  },
+  "Stat > Basic Statistics > 2 Variances": {
+   "ot": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-variances/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-variances/perform-the-analysis/select-the-analysis-options",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-variances/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_2var_data",
+    "minitab_2var_options"
+   ]
+  },
+  "Stat > Basic Statistics > 2-Sample t": {
+   "ot": [
+    "11.2.1",
+    "11.2.2",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-sample-t/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-sample-t/perform-the-analysis/select-the-analysis-options/",
+    "https://support.minitab.com/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-sample-t/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-sample-t/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_2sample_t_data",
+    "minitab_2sample_t_df"
+   ]
+  },
+  "Stat > Basic Statistics > Correlation": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Spearman Rank Correlation"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/correlation/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_correlation_options"
+   ]
+  },
+  "Stat > Basic Statistics > Display Descriptive Statistics": {
+   "ot": [
+    "3.1.1",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8",
+    "9.3.2"
+   ],
+   "qb": [
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_3_TH6"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ff_desktop": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.1.1": "not walked",
+    "3.1.5a": "not walked",
+    "3.1.5b": "not walked",
+    "3.1.6": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.2.2": "not walked",
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked",
+    "3.3.8": "not walked",
+    "9.3.2": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_descriptives_formulas",
+    "minitab_display_descriptives"
+   ]
+  },
+  "Stat > Basic Statistics > Normality Test": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Test for Normality"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/normality-test/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_normality_test"
+   ]
+  },
+  "Stat > Basic Statistics > Paired t": {
+   "ot": [
+    "11.3.2",
+    "11.3.3",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_11_3_TH1",
+    "BEG_4e_9_3_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (paired)"
+   ],
+   "ff_desktop": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "ot_walk": {
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/paired-t/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/paired-t/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/paired-t/perform-the-analysis/select-the-analysis-options/"
+   ],
+   "tool_docs_keys": [
+    "minitab_paired_t_data",
+    "minitab_paired_t_formulas"
+   ]
+  },
+  "Stat > Nonparametrics > 1-Sample Sign": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Sign Test"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/nonparametrics/how-to/1-sample-sign/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_1sample_sign"
+   ]
+  },
+  "Stat > Nonparametrics > 1-Sample Wilcoxon": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/nonparametrics/how-to/1-sample-wilcoxon/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_1sample_wilcoxon"
+   ]
+  },
+  "Stat > Nonparametrics > Kruskal-Wallis": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Kruskal-Wallis Test"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/nonparametrics/how-to/kruskal-wallis-test/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_kruskal_wallis"
+   ]
+  },
+  "Stat > Nonparametrics > Mann-Whitney": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Wilcoxon Rank-Sum Test"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/nonparametrics/how-to/mann-whitney-test/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_mann_whitney"
+   ]
+  },
+  "Stat > Nonparametrics > Runs Test": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Runs Test for Randomness"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/nonparametrics/how-to/runs-test/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_runs_test"
+   ]
+  },
+  "Stat > Power and Sample Size > Sample Size for Estimation": {
+   "ot": [
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.6"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD1"
+   ],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ff_desktop": [
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.1.8": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "8.5.6": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/minitab/help-and-how-to/statistics/power-and-sample-size/how-to/sample-size/sample-size-for-estimation/methods-and-formulas/methods-and-formulas",
+    "https://support.minitab.com/minitab/help-and-how-to/statistics/power-and-sample-size/how-to/sample-size/sample-size-for-estimation/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_ss_estimation",
+    "minitab_ss_methods"
+   ]
+  },
+  "Stat > Regression > Fit Regression Model": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Confidence Intervals for Slope & y-Intercept",
+    "Multiple Regression",
+    "Simple Linear Regression"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_fit_regression"
+   ]
+  },
+  "Stat > Regression > Fitted Line Plot": {
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ff": [
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Simple Linear Regression"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fitted-line-plot/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_fitted_line_plot"
+   ]
+  },
+  "Stat > Regression > Predict": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Regression Prediction Intervals"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/using-fitted-models/how-to/predict/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_predict"
+   ]
+  },
+  "Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable)": {
+   "ot": [
+    "10.6.1",
+    "10.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/chi-square-goodness-of-fit-test/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_chisq_gof"
+   ]
+  },
+  "Stat > Tables > Chi-Square Test for Association": {
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH5"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/chi-square-test-for-association/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/chi-square-test-for-association/perform-the-analysis/select-the-statistics-to-display/"
+   ],
+   "tool_docs_keys": [
+    "minitab_chisq_assoc",
+    "minitab_chisq_assoc_stats"
+   ]
+  },
+  "Stat > Tables > Descriptive Statistics": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Grouped Data"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/descriptive-statistics/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_tables_frequencies"
+   ]
+  },
+  "Stat > Tables > Tally Individual Variables": {
+   "ot": [
+    "3.3.2"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ff": [
+    "Percentile: Rank of a Data Value"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.3.2": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/tally-individual-variables/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_tally"
+   ]
+  },
+  "Stat > Time Series > Moving Average": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Simple Moving Average"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/time-series/how-to/moving-average/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_moving_average"
+   ]
+  },
+  "Stat > Time Series > Single Exp Smoothing": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Simple Exponential Smoothing"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {},
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/time-series/how-to/single-exponential-smoothing/perform-the-analysis/enter-your-data/"
+   ],
+   "tool_docs_keys": [
+    "minitab_single_exp_smoothing"
+   ]
+  }
+ }
+}

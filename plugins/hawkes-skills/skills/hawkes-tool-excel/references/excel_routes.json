@@ -567,8 +567,6 @@
     "BEG_4e_3_1_TH6",
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
     "BEG_4e_3_2_TH6",
     "BEG_4e_3_3_TH6"
    ],
@@ -991,9 +989,7 @@
     "5.3.6",
     "5.3.7"
    ],
-   "qb_files": [
-    "BEG_4e_5_3_TH4a"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -1152,9 +1148,7 @@
     "7.3.4"
    ],
    "qb_files": [
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2",
-    "BEG_4e_7_3_TB7_builder_reference"
+    "BEG_4e_11_4_TH10"
    ],
    "ot_versions": [
     "16.0.20625.20174",
@@ -1411,8 +1405,6 @@
     "8.3.4"
    ],
    "qb_files": [
-    "BEG_4e_8_1_TH4",
-    "BEG_4e_8_1_TH4a",
     "BEG_4e_8_3_RD1"
    ],
    "ot_versions": [
@@ -1512,17 +1504,9 @@
    ],
    "ot_examples": [
     "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
     "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
     "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b"
+    "8.5.5"
    ],
    "qb_files": [],
    "ot_versions": [
@@ -1531,17 +1515,9 @@
    "ot_walked": [],
    "ot_not_walked": [
     "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
     "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
     "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b"
+    "8.5.5"
    ],
    "status": "built, not walked",
    "why": "no OT panel walked yet"
@@ -1580,17 +1556,9 @@
    ],
    "ot_examples": [
     "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
     "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
     "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b"
+    "8.5.5"
    ],
    "qb_files": [],
    "ot_versions": [
@@ -1599,17 +1567,9 @@
    "ot_walked": [],
    "ot_not_walked": [
     "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
     "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
     "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b"
+    "8.5.5"
    ],
    "status": "built, not walked",
    "why": "no OT panel walked yet"
@@ -1882,9 +1842,7 @@
     "10.4.3",
     "10.4.4"
    ],
-   "qb_files": [
-    "BEG_4e_10_4_TH3"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "16.0.20625.20174",
     "unknown (before manifest)"
@@ -2014,9 +1972,7 @@
     "10.4.3",
     "10.4.4"
    ],
-   "qb_files": [
-    "BEG_4e_10_4_TH3"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "16.0.20625.20174",
     "unknown (before manifest)"

@@ -1,0 +1,26 @@
+# Minitab instructor guide: production log (internal)
+
+Every edit to `beg-evaluation/stat-tools/instructor-guides/BEG4_Minitab_Instructor_Guide.html` (+ PDF),
+newest first: date, commit, what changed, why, Hala's approval. This log never goes in the guide (Hala
+2026-12-06: "production notes stays in the skill internal"). The guide's own "Changes and updates"
+section is Minitab's history only: the version the steps and screenshots were first made with
+(Minitab 22.5, July 2026), then one row per release that made us change steps, results or grading.
+Entries before 2026-12-06 moved here from `hawkes-ot-walk/references/guide_changes.md`.
+
+## 2026-12-06: start rows = version current at the first screenshots
+- Hala: "well its not hard to know", "the screenshot has date and the releases has dates too". Minitab
+  unchanged by this pass (22.5 July 2026, 22.6 October 2026); first Minitab screenshots 2026-07-04.
+
+## 2026-12-06: Minitab guide rows = 22.5 start + 22.6 update
+- Hala: "for minitab the initial one was before 22.6 and after 22.5 we changes the df for welch's",
+  "so all screenshot were made before", "then we changed the welche's OT, FF and QB after 22.6 release".
+- Rows (newest first): "October 2026 | 9.2, 11.2 | Minitab 22.6 keeps the decimals of Welch's degrees
+  of freedom in 2-Sample t with variances not pooled. Steps and results updated; versions before 22.6
+  drop the decimals, so results can differ slightly." and "July 2026 | All | Minitab 22.5: the version
+  the steps and screenshots in this guide were first made with." July 2026 = first Minitab captures
+  (beg-evaluation 1a2c2a884, 2026-07-04); 22.6.0 released 2026-10-21 (tool_manifest). PDF regenerated.
+
+## 2026-12-06: Changes and updates section added
+- Hala: "do the same for the other tools' guides" (after the Excel guide's version row). Section before
+  Sources, in Contents; intro "Minitab updates and changes in Hawkes support that affect results, steps
+  or grading, newest first." PDF regenerated.
