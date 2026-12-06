@@ -1,0 +1,4330 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "spss_version_now": "32.0.0.0.0",
+  "ot_panels_no_route": [],
+  "qb_files_no_route": [],
+  "ot_panels_typed_inference": [],
+  "functions_not_in_catalog": {
+   "ff": {
+    "Independent": 7,
+    "Variable": 2,
+    "CILEVEL": 1,
+    "IN": 1,
+    "trials": 1,
+    "success": 1
+   },
+   "ot": {
+    "CILEVEL": 1,
+    "IN": 1
+   },
+   "qb": {
+    "Variable": 3
+   }
+  },
+  "about": "Written by hawkes-tool-spss/scripts/build_spss_routes.py; do not hand-edit. Hand-kept facts go in references/spss_quirks.md."
+ },
+ "operations": [
+  {
+   "operation": "Random Samples",
+   "topic": "Sampling",
+   "beg4_chapters": [
+    1
+   ],
+   "other_books": {
+    "DIS4": [
+     "9.1"
+    ],
+    "DBS2": [
+     "8.1"
+    ]
+   },
+   "ff_cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    "Data > Select Cases > Random sample",
+    "Function: RV.UNIFORM",
+    "Function: TRUNC",
+    "Transform > Compute Variable",
+    "Transform > Random Number Generators"
+   ],
+   "key_routes": [
+    "Data > Select Cases > Random sample",
+    "Function: RV.UNIFORM",
+    "Transform > Random Number Generators"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_sub/statistics_mainhelp_ddita/spss/base/idh_comp.html",
+    "https://www.ibm.com/docs/en/SSLVMB_sub/statistics_reference_project_ddita/spss/base/syn_set_rng_seed_mtindex.html",
+    "https://www.ibm.com/docs/en/SSLVMB_sub/statistics_reference_project_ddita/spss/base/syn_transformation_expressions_arithmetic_functions.html",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=cases-select-random-sample",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-random-variable"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "1.3.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "32.0.0.0"
+   ],
+   "ot_walked": [
+    "1.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
+  },
+  {
+   "operation": "Qualitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.1",
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Frequencies",
+    "Edit > Paste with Variable Names"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Frequencies"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Quantitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.3"
+    ]
+   },
+   "ff_cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Frequencies",
+    "Edit > Paste with Variable Names",
+    "Transform > Visual Binning"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Frequencies",
+    "Transform > Visual Binning"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Bar Charts",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "Graphs > Bar > Simple"
+   ],
+   "key_routes": [
+    "Graphs > Bar > Simple"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.2.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Choropleth Map (County)",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "gap",
+   "why": "no SPSS card in the Function Finder"
+  },
+  {
+   "operation": "Dot Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "key_routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Histogram",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "Graphs > Chart Builder",
+    "Graphs > Histogram"
+   ],
+   "key_routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Histogram"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_24.0.0/spss/base/chart_creation_histograms.html",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Line Graph",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Line Graph"
+   ],
+   "routes": [
+    "Graphs > Line > Simple"
+   ],
+   "key_routes": [
+    "Graphs > Line > Simple"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_24.0.0/spss/base/syn_graph.html"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.3.8"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Pareto Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "Analyze > Quality Control > Pareto Charts",
+    "Edit > Paste with Variable Names"
+   ],
+   "key_routes": [
+    "Analyze > Quality Control > Pareto Charts"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/saas?topic=charts-pareto"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.2.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Pie Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Pie Chart"
+   ],
+   "routes": [
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "Graphs > Pie"
+   ],
+   "key_routes": [
+    "Graphs > Pie"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_pie_groups.html",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.2.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Stem-and-Leaf Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Stem-and-Leaf Plot"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Explore",
+    "Edit > Paste with Variable Names"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Explore"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_25.0.0/pdf/en/IBM_SPSS_Statistics_Base.pdf",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-examine"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Descriptive Statistics: One Variable",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.1",
+     "4.2"
+    ],
+    "DBS2": [
+     "4.1",
+     "4.2"
+    ]
+   },
+   "ff_cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Analyze > Descriptive Statistics > Explore",
+    "Analyze > Descriptive Statistics > Frequencies",
+    "Analyze > Descriptive Statistics > Population Descriptives",
+    "Pivot table > Cell Format decimals"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Analyze > Descriptive Statistics > Explore",
+    "Analyze > Descriptive Statistics > Frequencies",
+    "Analyze > Descriptive Statistics > Population Descriptives"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.2.3",
+    "3.3.2",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8"
+   ],
+   "qb_files": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TH6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.2.3",
+    "3.3.2",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Percentile",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Frequencies",
+    "Analyze > Descriptive Statistics > Percentiles"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Frequencies",
+    "Analyze > Descriptive Statistics > Percentiles"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.3.1",
+    "3.3.2"
+   ],
+   "qb_files": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_RD1_v1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.3.1",
+    "3.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Box Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "Edit > Paste with Variable Names",
+    "Graphs > Chart Builder",
+    "Graphs > Chart Builder > Boxplot"
+   ],
+   "key_routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Chart Builder > Boxplot"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "3.1.8b",
+    "3.3.6"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.1.8b",
+    "3.3.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Combination  (nCr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "Function: EXP",
+    "Function: LNGAMMA",
+    "Function: RND",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: EXP",
+    "Function: LNGAMMA"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Factorial  (n!)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "Function: EXP",
+    "Function: LNGAMMA",
+    "Function: RND",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: EXP",
+    "Function: LNGAMMA"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Permutation  (nPr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "Function: EXP",
+    "Function: LNGAMMA",
+    "Function: RND",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: EXP",
+    "Function: LNGAMMA"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Distinguishable Permutations",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {},
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "gap",
+   "why": "no SPSS card in the Function Finder"
+  },
+  {
+   "operation": "Binomial Distribution",
+   "topic": "Binomial",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.4"
+    ],
+    "DBS2": [
+     "6.4"
+    ]
+   },
+   "ff_cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "Function: CDF.BINOM",
+    "Function: PDF.BINOM",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: CDF.BINOM",
+    "Function: PDF.BINOM"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Poisson Distribution",
+   "topic": "Poisson",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.5"
+    ],
+    "DBS2": [
+     "6.5"
+    ]
+   },
+   "ff_cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "Function: CDF.POISSON",
+    "Function: MEAN",
+    "Function: PDF.POISSON",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: CDF.POISSON",
+    "Function: MEAN",
+    "Function: PDF.POISSON"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Hypergeometric Distribution",
+   "topic": "Hypergeometric",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.6"
+    ],
+    "DBS2": [
+     "6.6"
+    ]
+   },
+   "ff_cards": [
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "Function: CDF.HYPER",
+    "Function: PDF.HYPER",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: CDF.HYPER",
+    "Function: PDF.HYPER"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb_files": [
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Normal Probability",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6,
+    7,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.3",
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: CDF.NORMAL",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: CDF.NORMAL"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=compute-overview-command",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3"
+   ],
+   "ot_not_walked": [
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "status": "walked",
+   "why": "walked in 3 of 26 OT panels"
+  },
+  {
+   "operation": "Inverse Normal",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: IDF.NORMAL",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.NORMAL"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7"
+   ],
+   "qb_files": [
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Inverse t  (t critical value)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    "Function: IDF.T",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.T"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6"
+   ],
+   "qb_files": [
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "z-Interval (mean, sigma known)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "Function: IDF.NORMAL",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.NORMAL"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "t-Interval (mean, sigma unknown)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Explore",
+    "File > New > Syntax",
+    "Syntax: DESCRIPTIVES",
+    "Syntax: MATRIX DATA",
+    "Syntax: ONEWAY"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Explore",
+    "Syntax: DESCRIPTIVES",
+    "Syntax: MATRIX DATA",
+    "Syntax: ONEWAY"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "8.3.3",
+    "8.3.4",
+    "8.5.6"
+   ],
+   "qb_files": [
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.3.3",
+    "8.3.4",
+    "8.5.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Confidence Interval: Proportion",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.4"
+    ],
+    "DBS2": [
+     "9.3"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > One-Sample Proportions",
+    "Data > Weight Cases"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > One-Sample Proportions"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb_files": [
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Confidence Interval: Standard Deviation",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Standard Deviation"
+   ],
+   "routes": [
+    "Function: IDF.CHISQ",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.CHISQ"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb_files": [
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Confidence Interval: Variance",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Variance"
+   ],
+   "routes": [
+    "Function: IDF.CHISQ",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.CHISQ"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb_files": [
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample z-Interval (means)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "File > New > Data",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Descriptives"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/cd?topic=descriptives-options"
+   ],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Two-Sample t-Interval (independent)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples T Test",
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
+    "Extensions > Extension Hub",
+    "Pivot table > Cell Format decimals"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples T Test",
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test"
+   ],
+   "sources": [
+    "https://github.com/IBMPredictiveAnalytics/SPSSINC_SUMMARY_TTEST",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "9.1.2",
+    "9.1.3",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb_files": [
+    "BEG_4e_9_2_TH1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.1.2",
+    "9.1.3",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample t-Interval (paired)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > Paired-Samples T Test"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > Paired-Samples T Test"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=test-paired-samples-t-options",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-paired-samples-t-test"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_9_3_TH1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample Proportions z-Interval",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
+    "File > New > Data",
+    "Function: IDF.NORMAL",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
+    "Function: IDF.NORMAL"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=compute-overview-command",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "z-Test (mean, sigma known)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.2"
+    ],
+    "DBS2": [
+     "10.2"
+    ]
+   },
+   "ff_cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "Data > Aggregate",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: ABS",
+    "Function: CDF.NORMAL",
+    "Function: IDF.NORMAL",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Data > Aggregate",
+    "Function: CDF.NORMAL",
+    "Function: IDF.NORMAL"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/pdf/IBM_SPSS_Statistics_Core_System_User_Guide.pdf",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "t-Test (mean, sigma unknown)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.3"
+    ],
+    "DBS2": [
+     "10.3"
+    ]
+   },
+   "ff_cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > One-Sample T Test",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: ABS",
+    "Function: CDF.T",
+    "Function: IDF.T",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > One-Sample T Test",
+    "Function: CDF.T",
+    "Function: IDF.T"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/pdf/IBM_SPSS_Statistics_Base.pdf",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "One-Proportion z-Test",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.5"
+    ],
+    "DBS2": [
+     "10.5"
+    ]
+   },
+   "ff_cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > One-Sample Proportions",
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: IDF.NORMAL",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > One-Sample Proportions",
+    "Function: IDF.NORMAL"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-one-sample-tests",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Test for a Variance / Standard Deviation",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {},
+   "ff_cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "Data > Aggregate",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: CDF.CHISQ",
+    "Function: IDF.CHISQ",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Data > Aggregate",
+    "Function: CDF.CHISQ",
+    "Function: IDF.CHISQ"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/pdf/IBM_SPSS_Statistics_Core_System_User_Guide.pdf",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Critical Value",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: IDF.CHISQ",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.CHISQ"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Probability",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: CDF.CHISQ",
+    "Function: SIG.CHISQ",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: CDF.CHISQ",
+    "Function: SIG.CHISQ"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Test for Goodness of Fit",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.2"
+    ],
+    "DBS2": [
+     "16.2"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square",
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: IDF.CHISQ",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square",
+    "Function: IDF.CHISQ"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=test-chi-square-expected-range-expected-values",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Test for Association",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.3"
+    ],
+    "DBS2": [
+     "16.3"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Crosstabs",
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: IDF.CHISQ",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Crosstabs",
+    "Function: IDF.CHISQ"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=crosstabs-statistics",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample z-Test (means)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: ABS",
+    "Function: CDF.NORMAL",
+    "Function: IDF.NORMAL",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Function: CDF.NORMAL",
+    "Function: IDF.NORMAL"
+   ],
+   "sources": [
+    "https://github.com/IBMPredictiveAnalytics/SPSSINC_SUMMARY_TTEST",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=extensions-extension-hub",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
+  },
+  {
+   "operation": "Two-Sample t-Test (independent)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples T Test",
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
+    "Extensions > Extension Hub",
+    "File > New > Data",
+    "Function: IDF.T",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples T Test",
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
+    "Function: IDF.T"
+   ],
+   "sources": [
+    "https://github.com/IBMPredictiveAnalytics/SPSSINC_SUMMARY_TTEST",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_2_TH5"
+   ],
+   "ot_versions": [
+    "32.0.0.0.0",
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "Two-Sample t-Test (paired)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > One-Sample T Test",
+    "Analyze > Compare Means and Proportions > Paired-Samples T Test",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: IDF.T",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > One-Sample T Test",
+    "Analyze > Compare Means and Proportions > Paired-Samples T Test",
+    "Function: IDF.T"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/pdf/IBM_SPSS_Statistics_Base.pdf",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-paired-samples-t-test",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_3_TH1"
+   ],
+   "ot_versions": [
+    "32.0.0.0.0",
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "Two-Proportion z-Test",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: IDF.NORMAL",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
+    "Function: IDF.NORMAL"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-independent-samples",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-independent-samples-tests",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
+  },
+  {
+   "operation": "Two-Sample F-Test (variances)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "11.5"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: CDF.F",
+    "Function: IDF.F",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Function: CDF.F",
+    "Function: IDF.F"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables",
+    "https://www.ibm.com/docs/en/spss-statistics/cd?topic=descriptives-options"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "ANOVA (One-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "15.1"
+    ],
+    "DBS2": [
+     "12.1"
+    ]
+   },
+   "ff_cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > One-Way ANOVA",
+    "File > New > Data",
+    "Function: IDF.F",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > One-Way ANOVA",
+    "Function: IDF.F"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=features-one-way-anova",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "Scatterplot",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Scatterplot"
+   ],
+   "routes": [
+    "Graphs > Scatter/Dot"
+   ],
+   "key_routes": [
+    "Graphs > Scatter/Dot"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Correlation Coefficient  r",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Coefficient of Determination  r²",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.3"
+    ],
+    "DBS2": [
+     "13.3"
+    ]
+   },
+   "ff_cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Simple Linear Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.2"
+    ],
+    "DBS2": [
+     "13.1"
+    ]
+   },
+   "ff_cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Confidence Intervals for Slope & y-Intercept",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Multiple Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "14.1"
+    ],
+    "DBS2": [
+     "14.1"
+    ]
+   },
+   "ff_cards": [
+    "Multiple Regression"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Fisher's LSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "Fisher's LSD"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > One-Way ANOVA"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > One-Way ANOVA"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Tukey's HSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "Tukey's HSD"
+   ],
+   "routes": [
+    "Analyze > Compare Means and Proportions > One-Way ANOVA"
+   ],
+   "key_routes": [
+    "Analyze > Compare Means and Proportions > One-Way ANOVA"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "ANOVA (Two-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.3",
+     "15.4"
+    ],
+    "DBS2": [
+     "12.5",
+     "12.6"
+    ]
+   },
+   "ff_cards": [
+    "ANOVA (Two-Way)"
+   ],
+   "routes": [
+    "Analyze > General Linear Model > Univariate"
+   ],
+   "key_routes": [
+    "Analyze > General Linear Model > Univariate"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Minimum Sample Size",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    "File > New > Data",
+    "File > New > Syntax",
+    "Function: IDF.NORMAL",
+    "Function: SIG.CHISQ",
+    "Syntax: COMPUTE",
+    "Syntax: DESCRIPTIVES",
+    "Syntax: INPUT PROGRAM",
+    "Syntax: LOOP",
+    "Syntax: SELECT IF",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.NORMAL",
+    "Function: SIG.CHISQ",
+    "Syntax: DESCRIPTIVES",
+    "Syntax: INPUT PROGRAM",
+    "Syntax: LOOP",
+    "Syntax: SELECT IF"
+   ],
+   "sources": [
+    "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "8.1.6",
+    "8.1.8",
+    "8.3.3",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.6"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.6",
+    "8.1.8",
+    "8.3.3",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Filtering Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Filtering Data"
+   ],
+   "routes": [
+    "Data > Select Cases"
+   ],
+   "key_routes": [
+    "Data > Select Cases"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Sorting Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Sorting Data"
+   ],
+   "routes": [
+    "Data > Sort Cases"
+   ],
+   "key_routes": [
+    "Data > Sort Cases"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Subset Calculations",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Subset Calculations"
+   ],
+   "routes": [
+    "Data > Split File"
+   ],
+   "key_routes": [
+    "Data > Split File"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Discrete Random Variable",
+   "topic": "Probability",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.2"
+    ],
+    "DBS2": [
+     "6.2"
+    ]
+   },
+   "ff_cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Population Descriptives",
+    "Data > Weight Cases"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Population Descriptives"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "5.1.3",
+    "5.1.4"
+   ],
+   "qb_files": [
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.1.3",
+    "5.1.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "F Critical Value",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    9,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [
+    "F Critical Value"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: IDF.F",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.F"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=compute-overview-command",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "ot_not_walked": [
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "status": "walked",
+   "why": "walked in 4 of 7 OT panels"
+  },
+  {
+   "operation": "F-Probability (cdf)",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: CDF.F",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: CDF.F"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
+  },
+  {
+   "operation": "Multivariate Graphs",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "5.5"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Multivariate Graphs"
+   ],
+   "routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "key_routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Normal Probability Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Plot"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Explore"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Explore"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Side-by-Side Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [
+    "Data > Weight Cases",
+    "Graphs > Bar > Clustered"
+   ],
+   "key_routes": [
+    "Graphs > Bar > Clustered"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_clustered_vars.html",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.2.5"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Stacked Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Stacked Bar Chart"
+   ],
+   "routes": [
+    "Data > Weight Cases",
+    "Graphs > Bar > Stacked"
+   ],
+   "key_routes": [
+    "Graphs > Bar > Stacked"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_stacked_groups.html",
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.2.6"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Time Series Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "2.5"
+    ],
+    "DBS2": [
+     "2.4"
+    ]
+   },
+   "ff_cards": [
+    "Time Series Plot"
+   ],
+   "routes": [
+    "Edit > Paste with Variable Names",
+    "Graphs > Line > Simple"
+   ],
+   "key_routes": [
+    "Graphs > Line > Simple"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [
+    "2.3.8"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Kruskal-Wallis Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.6"
+    ],
+    "DBS2": [
+     "17.6"
+    ]
+   },
+   "ff_cards": [
+    "Kruskal-Wallis Test"
+   ],
+   "routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples"
+   ],
+   "key_routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Runs Test for Randomness",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.5"
+    ],
+    "DBS2": [
+     "17.5"
+    ]
+   },
+   "ff_cards": [
+    "Runs Test for Randomness"
+   ],
+   "routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > Runs"
+   ],
+   "key_routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > Runs"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Sign Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.1"
+    ],
+    "DBS2": [
+     "17.1"
+    ]
+   },
+   "ff_cards": [
+    "Sign Test"
+   ],
+   "routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples",
+    "Edit > Paste with Variable Names"
+   ],
+   "key_routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Spearman Rank Correlation",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.4"
+    ],
+    "DBS2": [
+     "17.4"
+    ]
+   },
+   "ff_cards": [
+    "Spearman Rank Correlation"
+   ],
+   "routes": [
+    "Analyze > Correlate > Bivariate"
+   ],
+   "key_routes": [
+    "Analyze > Correlate > Bivariate"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Wilcoxon Rank-Sum Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.3"
+    ],
+    "DBS2": [
+     "17.3"
+    ]
+   },
+   "ff_cards": [
+    "Wilcoxon Rank-Sum Test"
+   ],
+   "routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples"
+   ],
+   "key_routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Wilcoxon Signed-Rank Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.2"
+    ],
+    "DBS2": [
+     "17.2"
+    ]
+   },
+   "ff_cards": [
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples",
+    "Edit > Paste with Variable Names"
+   ],
+   "key_routes": [
+    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Normal Probability Graph",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.2"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Graph"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Q-Q Plots",
+    "Edit > Paste with Variable Names"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Q-Q Plots"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Test for Normality",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Test for Normality"
+   ],
+   "routes": [
+    "Analyze > Descriptive Statistics > Explore",
+    "Edit > Paste with Variable Names"
+   ],
+   "key_routes": [
+    "Analyze > Descriptive Statistics > Explore"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "q Critical Value (Tukey)",
+   "topic": "q-distribution",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "q Critical Value (Tukey)"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: IDF.SRANGE",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.SRANGE"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Confidence Interval for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Hypothesis Test for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Fitted Line Plot with Confidence Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Fitted Line Plot with Confidence Interval"
+   ],
+   "routes": [
+    "Edit > Paste with Variable Names",
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "key_routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Fitted Line Plot with Prediction Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Fitted Line Plot with Prediction Interval"
+   ],
+   "routes": [
+    "Edit > Paste with Variable Names",
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "key_routes": [
+    "Graphs > Chart Builder",
+    "Graphs > Scatter/Dot"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Multiple Regression with Qualitative Variables",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "14.5"
+    ],
+    "DBS2": [
+     "14.5"
+    ]
+   },
+   "ff_cards": [
+    "Multiple Regression with Qualitative Variables"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear",
+    "Transform > Create Dummy Variables"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear",
+    "Transform > Create Dummy Variables"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Regression Prediction Intervals",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Regression Prediction Intervals"
+   ],
+   "routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "key_routes": [
+    "Analyze > Regression > Linear"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "t-Probability (cdf)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: CDF.T",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: CDF.T"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Holt-Winters Seasonal Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.5"
+    ]
+   },
+   "ff_cards": [
+    "Holt-Winters Seasonal Smoothing"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Adjusted Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [
+    "Adjusted Exponential Smoothing"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Forecasting Errors",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Forecasting Errors"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Mean Absolute Percentage Error (MAPE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Absolute Percentage Error (MAPE)"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Mean Absolute Deviation (MAD)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Absolute Deviation (MAD)"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Moving Average Plot",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Moving Average Plot"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Sequence Charts",
+    "Edit > Paste with Variable Names",
+    "Transform > Create Time Series"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Sequence Charts",
+    "Transform > Create Time Series"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Mean Squared Error (MSE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Squared Error (MSE)"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Simple Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [
+    "Simple Exponential Smoothing"
+   ],
+   "routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "key_routes": [
+    "Analyze > Forecasting > Create Traditional Models",
+    "Data > Define Date and Time"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Simple Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Simple Moving Average"
+   ],
+   "routes": [
+    "Edit > Paste with Variable Names",
+    "Transform > Create Time Series"
+   ],
+   "key_routes": [
+    "Transform > Create Time Series"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Weighted Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Weighted Moving Average"
+   ],
+   "routes": [
+    "Edit > Paste with Variable Names",
+    "Function: LAG",
+    "Transform > Compute Variable",
+    "Transform > Create Time Series"
+   ],
+   "key_routes": [
+    "Function: LAG",
+    "Transform > Create Time Series"
+   ],
+   "sources": [],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  }
+ ]
+}

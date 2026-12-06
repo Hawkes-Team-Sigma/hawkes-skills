@@ -1,0 +1,3182 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "spss_version_now": "32.0.0.0.0",
+  "ot_panels_no_route": [],
+  "qb_files_no_route": [],
+  "ot_panels_typed_inference": [],
+  "functions_not_in_catalog": {
+   "ff": {
+    "Independent": 7,
+    "Variable": 2,
+    "CILEVEL": 1,
+    "IN": 1,
+    "trials": 1,
+    "success": 1
+   },
+   "ot": {
+    "CILEVEL": 1,
+    "IN": 1
+   },
+   "qb": {
+    "Variable": 3
+   }
+  },
+  "about": "Written by hawkes-tool-spss/scripts/build_spss_routes.py; do not hand-edit. Hand-kept facts go in references/spss_quirks.md."
+ },
+ "routes": {
+  "Analyze > Compare Means and Proportions > Independent-Samples Proportions": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval"
+   ],
+   "ot_walk": {
+    "11.4.1": "walked",
+    "11.4.2": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-independent-samples"
+   ],
+   "tool_docs_keys": [
+    "spss_independent_proportions"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Compare Means and Proportions > Independent-Samples T Test": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "9.1.2",
+    "9.1.3",
+    "9.2.1"
+   ],
+   "qb": [
+    "BEG_4e_9_2_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "9.1.2": "not walked",
+    "9.1.3": "not walked",
+    "9.2.1": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test"
+   ],
+   "tool_docs_keys": [
+    "spss_independent_samples_t"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Compare Means and Proportions > One-Sample Proportions": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb": [
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "One-Proportion z-Test"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-one-sample-confidence-intervals",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-one-sample-tests"
+   ],
+   "tool_docs_keys": [
+    "spss_one_sample_proportions_ci",
+    "spss_one_sample_proportions_tests"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Compare Means and Proportions > One-Sample T Test": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "11.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Test (paired)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "11.3.2": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/pdf/IBM_SPSS_Statistics_Base.pdf"
+   ],
+   "tool_docs_keys": [
+    "spss_one_sample_t"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Compare Means and Proportions > One-Way ANOVA": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "11.6.2",
+    "8.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Fisher's LSD",
+    "Tukey's HSD"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked",
+    "8.3.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=features-one-way-anova"
+   ],
+   "tool_docs_keys": [
+    "spss_oneway_anova",
+    "spss_oneway_matrix_input"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Compare Means and Proportions > Paired-Samples T Test": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "11.3.2",
+    "11.3.3",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_11_3_TH1",
+    "BEG_4e_9_3_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (paired)"
+   ],
+   "ot_walk": {
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=test-paired-samples-t-options",
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=test-pairs-subcommand-t-command",
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=tests-paired-samples-t-test"
+   ],
+   "tool_docs_keys": [
+    "spss_paired_samples_t",
+    "spss_paired_samples_ci_level",
+    "spss_t_test_pairs"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "11.2.1",
+    "11.2.2",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked"
+   },
+   "ibm_help": [
+    "https://github.com/IBMPredictiveAnalytics/SPSSINC_SUMMARY_TTEST"
+   ],
+   "tool_docs_keys": [
+    "spss_summary_t_test_ext",
+    "spss_summary_t_hartley"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Correlate > Bivariate": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Spearman Rank Correlation"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=features-bivariate-correlations"
+   ],
+   "tool_docs_keys": [
+    "spss_bivariate"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Descriptive Statistics > Crosstabs": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH5"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=crosstabs-statistics"
+   ],
+   "tool_docs_keys": [
+    "spss_crosstabs_statistics"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Descriptive Statistics > Descriptives": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_TB26"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Grouped Data",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/cd?topic=descriptives-options"
+   ],
+   "tool_docs_keys": [
+    "spss_descriptives_sd"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Descriptive Statistics > Explore": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8",
+    "8.3.4"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TH6",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Normal Probability Plot",
+    "Stem-and-Leaf Plot",
+    "Test for Normality",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "2.3.3": "not walked",
+    "2.3.4": "not walked",
+    "2.3.5": "not walked",
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked",
+    "3.3.8": "not walked",
+    "8.3.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_25.0.0/pdf/en/IBM_SPSS_Statistics_Base.pdf",
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=reference-examine",
+    "record: spss_explore_percentile_rows"
+   ],
+   "tool_docs_keys": [
+    "spss_explore_stemleaf",
+    "spss_stemleaf_nocontrol",
+    "spss_explore_percentile_rows"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Descriptive Statistics > Frequencies": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.3.2"
+   ],
+   "qb": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_RD1_v1"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Percentile: Rank of a Data Value",
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution",
+    "Weighted Mean"
+   ],
+   "ot_walk": {
+    "3.1.1": "not walked",
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "3.1.5a": "not walked",
+    "3.1.5b": "not walked",
+    "3.1.6": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.2.2": "not walked",
+    "3.3.2": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=frequencies-statistics"
+   ],
+   "tool_docs_keys": [
+    "spss_frequencies_mode"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Descriptive Statistics > Percentiles": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "3.3.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Value at a Given Percentile"
+   ],
+   "ot_walk": {
+    "3.3.1": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=features-percentiles"
+   ],
+   "tool_docs_keys": [
+    "spss_percentiles"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Descriptive Statistics > Population Descriptives": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "3.2.3",
+    "5.1.3",
+    "5.1.4"
+   ],
+   "qb": [
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Discrete Random Variable"
+   ],
+   "ot_walk": {
+    "3.2.3": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=statistics-base-features"
+   ],
+   "tool_docs_keys": [
+    "spss_population_descriptives"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Descriptive Statistics > Q-Q Plots": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Normal Probability Graph"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=features-q-q-plot"
+   ],
+   "tool_docs_keys": [
+    "spss_qq_plots"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Forecasting > Create Traditional Models": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Adjusted Exponential Smoothing",
+    "Forecasting Errors",
+    "Holt-Winters Seasonal Smoothing",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Simple Exponential Smoothing"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=forecasting-time-series-modeler"
+   ],
+   "tool_docs_keys": [
+    "spss_forecasting_traditional"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Forecasting > Sequence Charts": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Moving Average Plot"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=charts-sequence"
+   ],
+   "tool_docs_keys": [
+    "spss_sequence_charts"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > General Linear Model > Univariate": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "ANOVA (Two-Way)"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=features-glm-univariate-analysis"
+   ],
+   "tool_docs_keys": [
+    "spss_glm_univariate"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Wilcoxon Rank-Sum Test"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-two-independent-samples"
+   ],
+   "tool_docs_keys": [
+    "spss_two_independent_np"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Sign Test",
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-two-related-samples"
+   ],
+   "tool_docs_keys": [
+    "spss_two_related_np"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "10.6.1",
+    "10.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=test-chi-square-expected-range-expected-values"
+   ],
+   "tool_docs_keys": [
+    "spss_chisquare_legacy"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Kruskal-Wallis Test"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-several-independent-samples"
+   ],
+   "tool_docs_keys": [
+    "spss_k_independent_np"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Nonparametric Tests > Legacy Dialogs > Runs": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Runs Test for Randomness"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-runs-test"
+   ],
+   "tool_docs_keys": [
+    "spss_runs"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Quality Control > Pareto Charts": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [
+    "2.2.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Pareto Chart"
+   ],
+   "ot_walk": {
+    "2.2.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/saas?topic=charts-pareto"
+   ],
+   "tool_docs_keys": [
+    "spss_pareto"
+   ],
+   "wanted_keys": []
+  },
+  "Analyze > Regression > Linear": {
+   "kind": "analyze",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ff": [
+    "Coefficient of Determination  r²",
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Correlation Coefficient  r",
+    "Hypothesis Test for Slope",
+    "Multiple Regression",
+    "Multiple Regression with Qualitative Variables",
+    "Regression Prediction Intervals",
+    "Simple Linear Regression"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=features-linear-regression"
+   ],
+   "tool_docs_keys": [
+    "spss_linear_regression"
+   ],
+   "wanted_keys": []
+  },
+  "Data > Aggregate": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/pdf/IBM_SPSS_Statistics_Core_System_User_Guide.pdf"
+   ],
+   "tool_docs_keys": [
+    "spss_aggregate"
+   ],
+   "wanted_keys": []
+  },
+  "Data > Define Date and Time": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Adjusted Exponential Smoothing",
+    "Forecasting Errors",
+    "Holt-Winters Seasonal Smoothing",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Simple Exponential Smoothing"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-define-dates"
+   ],
+   "tool_docs_keys": [
+    "spss_define_dates"
+   ],
+   "wanted_keys": []
+  },
+  "Data > Select Cases": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ff": [
+    "Filtering Data"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-select-cases"
+   ],
+   "tool_docs_keys": [
+    "spss_select_cases"
+   ],
+   "wanted_keys": []
+  },
+  "Data > Select Cases > Random sample": {
+   "kind": "data",
+   "generic": false,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=cases-select-random-sample"
+   ],
+   "tool_docs_keys": [
+    "spss_select_random"
+   ],
+   "wanted_keys": []
+  },
+  "Data > Sort Cases": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ff": [
+    "Sorting Data"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-sort-cases"
+   ],
+   "tool_docs_keys": [
+    "spss_sort_cases"
+   ],
+   "wanted_keys": []
+  },
+  "Data > Split File": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Subset Calculations"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-split-file"
+   ],
+   "tool_docs_keys": [
+    "spss_split_file"
+   ],
+   "wanted_keys": []
+  },
+  "Data > Weight Cases": {
+   "kind": "data",
+   "generic": true,
+   "ot": [
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.4.1",
+    "11.4.2",
+    "2.2.2",
+    "2.2.3",
+    "2.2.5",
+    "2.2.6",
+    "2.3.1",
+    "2.3.2",
+    "3.1.3a",
+    "3.1.3b",
+    "5.1.3",
+    "5.1.4",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH5",
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ff": [
+    "Bar Charts",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Confidence Interval: Proportion",
+    "Discrete Random Variable",
+    "Grouped Data",
+    "Histogram",
+    "One-Proportion z-Test",
+    "Pie Chart",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart",
+    "Two-Proportion z-Test",
+    "Weighted Mean"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "2.2.2": "not walked",
+    "2.2.3": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked",
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
+   ],
+   "tool_docs_keys": [
+    "spss_weight_cases"
+   ],
+   "wanted_keys": []
+  },
+  "Edit > Paste with Variable Names": {
+   "kind": "file",
+   "generic": true,
+   "ot": [
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "11.6.2",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.1",
+    "2.3.2",
+    "2.3.8",
+    "9.2.1",
+    "9.3.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Box Plot",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Histogram",
+    "Moving Average Plot",
+    "Normal Probability Graph",
+    "One-Proportion z-Test",
+    "Pareto Chart",
+    "Pie Chart",
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution",
+    "Sign Test",
+    "Simple Moving Average",
+    "Standard Score (z-Score)",
+    "Stem-and-Leaf Plot",
+    "Test for Normality",
+    "Time Series Plot",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Test (means)",
+    "Weighted Moving Average",
+    "Wilcoxon Signed-Rank Test",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "11.6.2": "walked",
+    "2.2.2": "not walked",
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked",
+    "2.3.8": "not walked",
+    "9.2.1": "not walked",
+    "9.3.1": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "ibm_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Extensions > Extension Hub": {
+   "kind": "file",
+   "generic": true,
+   "ot": [
+    "11.2.1",
+    "11.2.2",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=extensions-extension-hub"
+   ],
+   "tool_docs_keys": [
+    "spss_extension_hub_search"
+   ],
+   "wanted_keys": []
+  },
+  "File > New > Data": {
+   "kind": "file",
+   "generic": true,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.1",
+    "2.3.2",
+    "2.3.8",
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7",
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5",
+    "8.1.6",
+    "8.1.8",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.2.1",
+    "9.3.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4",
+    "9.4.1",
+    "9.4.2",
+    "9.4.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_4_CQ7",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "F Critical Value",
+    "F-Probability (cdf)",
+    "Inverse Normal",
+    "Minimum Sample Size",
+    "Normal Probability (cdf)",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)",
+    "q Critical Value (Tukey)",
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "11.6.2": "walked",
+    "2.2.2": "not walked",
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked",
+    "2.3.8": "not walked",
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked",
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked",
+    "5.4.2": "not walked",
+    "5.4.3": "not walked",
+    "5.4.4": "not walked",
+    "5.4.5": "not walked",
+    "8.1.6": "not walked",
+    "8.1.8": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked",
+    "9.1.1": "not walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked",
+    "9.2.1": "not walked",
+    "9.3.1": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked",
+    "9.4.1": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "ibm_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "File > New > Syntax": {
+   "kind": "file",
+   "generic": true,
+   "ot": [
+    "8.3.3",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "8.3.3": "not walked",
+    "8.5.6": "not walked"
+   },
+   "ibm_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Function: ABS": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "10.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample z-Test (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.3.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "tool_docs_keys": [
+    "spss_arithmetic_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: CDF.BINOM": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5"
+   ],
+   "ff": [
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_cdf_functions",
+    "spss_cdf_normal"
+   ],
+   "wanted_keys": []
+  },
+  "Function: CDF.CHISQ": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_cdf_functions",
+    "spss_cdf_normal"
+   ],
+   "wanted_keys": []
+  },
+  "Function: CDF.F": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "F-Probability (cdf)",
+    "Two-Sample F-Test (variances)"
+   ],
+   "ot_walk": {
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_cdf_functions",
+    "spss_cdf_normal"
+   ],
+   "wanted_keys": []
+  },
+  "Function: CDF.HYPER": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "5.4.4": "not walked",
+    "5.4.5": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_cdf_functions",
+    "spss_cdf_normal"
+   ],
+   "wanted_keys": []
+  },
+  "Function: CDF.NORMAL": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb": [
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "ff": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Two-Sample z-Test (means)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_cdf_functions",
+    "spss_cdf_normal"
+   ],
+   "wanted_keys": []
+  },
+  "Function: CDF.POISSON": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_cdf_functions",
+    "spss_cdf_normal"
+   ],
+   "wanted_keys": []
+  },
+  "Function: CDF.T": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_cdf_functions",
+    "spss_cdf_normal"
+   ],
+   "wanted_keys": []
+  },
+  "Function: EXP": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ff": [
+    "Combination  (nCr)",
+    "Factorial  (n!)",
+    "Permutation  (nPr)"
+   ],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.5a": "not walked",
+    "4.5.5b": "not walked",
+    "4.5.6": "not walked",
+    "4.5.7": "not walked",
+    "4.5.8": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "tool_docs_keys": [
+    "spss_arithmetic_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: IDF.CHISQ": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ff": [
+    "Chi-Square Critical Value",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_idf_functions",
+    "spss_idf_normal",
+    "spss_idf_t",
+    "spss_idf_f"
+   ],
+   "wanted_keys": []
+  },
+  "Function: IDF.F": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "F Critical Value",
+    "Two-Sample F-Test (variances)"
+   ],
+   "ot_walk": {
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "11.6.2": "walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_idf_functions",
+    "spss_idf_normal",
+    "spss_idf_t",
+    "spss_idf_f"
+   ],
+   "wanted_keys": []
+  },
+  "Function: IDF.NORMAL": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "8.1.6",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Inverse Normal",
+    "Minimum Sample Size",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample z-Test (means)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "8.1.6": "not walked",
+    "8.1.8": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "9.1.1": "not walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_idf_functions",
+    "spss_idf_normal",
+    "spss_idf_t",
+    "spss_idf_f"
+   ],
+   "wanted_keys": []
+  },
+  "Function: IDF.SRANGE": {
+   "kind": "function",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "q Critical Value (Tukey)"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_idf_functions",
+    "spss_idf_normal",
+    "spss_idf_t",
+    "spss_idf_f"
+   ],
+   "wanted_keys": []
+  },
+  "Function: IDF.T": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "Inverse t  (t critical value)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "tool_docs_keys": [
+    "spss_idf_functions",
+    "spss_idf_normal",
+    "spss_idf_t",
+    "spss_idf_f"
+   ],
+   "wanted_keys": []
+  },
+  "Function: LAG": {
+   "kind": "function",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Weighted Moving Average"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-lag-function"
+   ],
+   "tool_docs_keys": [
+    "spss_lag"
+   ],
+   "wanted_keys": []
+  },
+  "Function: LNGAMMA": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ff": [
+    "Combination  (nCr)",
+    "Factorial  (n!)",
+    "Permutation  (nPr)"
+   ],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.5a": "not walked",
+    "4.5.5b": "not walked",
+    "4.5.6": "not walked",
+    "4.5.7": "not walked",
+    "4.5.8": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "tool_docs_keys": [
+    "spss_arithmetic_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: MEAN": {
+   "kind": "function",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-statistical-functions"
+   ],
+   "tool_docs_keys": [
+    "spss_statistical_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: PDF.BINOM": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ3"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-probability-density"
+   ],
+   "tool_docs_keys": [
+    "spss_pdf_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: PDF.HYPER": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.4.2",
+    "5.4.3"
+   ],
+   "qb": [
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ff": [
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "ot_walk": {
+    "5.4.2": "not walked",
+    "5.4.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-probability-density"
+   ],
+   "tool_docs_keys": [
+    "spss_pdf_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: PDF.POISSON": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4"
+   ],
+   "qb": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-probability-density"
+   ],
+   "tool_docs_keys": [
+    "spss_pdf_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: RND": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.2a",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ff": [
+    "Combination  (nCr)",
+    "Factorial  (n!)",
+    "Permutation  (nPr)"
+   ],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.5a": "not walked",
+    "4.5.5b": "not walked",
+    "4.5.6": "not walked",
+    "4.5.7": "not walked",
+    "4.5.8": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "tool_docs_keys": [
+    "spss_arithmetic_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: RV.UNIFORM": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=functions-random-variable"
+   ],
+   "tool_docs_keys": [
+    "spss_rv_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: SIG.CHISQ": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "ibm_help": [
+    "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf"
+   ],
+   "tool_docs_keys": [
+    "spss_sig_chisq"
+   ],
+   "wanted_keys": [
+    "spss_sig_functions"
+   ]
+  },
+  "Function: SQRT": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "6.5.3",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.1.6",
+    "8.5.3",
+    "8.5.5",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval: Standard Deviation",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample z-Test (means)",
+    "z-Interval (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "6.5.3": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.1.6": "not walked",
+    "8.5.3": "not walked",
+    "8.5.5": "not walked",
+    "9.1.1": "not walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked",
+    "9.5.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "tool_docs_keys": [
+    "spss_arithmetic_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Function: TRUNC": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_sub/statistics_reference_project_ddita/spss/base/syn_transformation_expressions_arithmetic_functions.html",
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+   ],
+   "tool_docs_keys": [
+    "spss_trunc",
+    "spss_arithmetic_functions"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Bar > Clustered": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.2.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Side-by-Side Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.5": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_clustered_vars.html"
+   ],
+   "tool_docs_keys": [
+    "spss_bar_clustered"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Bar > Simple": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.2.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts"
+   ],
+   "ot_walk": {
+    "2.2.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_bar_simple"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Bar > Stacked": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Stacked Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.6": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_stacked_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_bar_stacked"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Chart Builder": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.3.2",
+    "3.1.8b",
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot",
+    "Dot Plot",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Histogram",
+    "Multivariate Graphs"
+   ],
+   "ot_walk": {
+    "2.3.2": "not walked",
+    "3.1.8b": "not walked",
+    "3.3.6": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_24.0.0/spss/base/chart_creation_histograms.html"
+   ],
+   "tool_docs_keys": [
+    "spss_chartbuilder_percent"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Chart Builder > Boxplot": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "ot_walk": {
+    "3.3.6": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/cd?topic=functions-binquantileletter-function-gpl"
+   ],
+   "tool_docs_keys": [
+    "spss_boxplot_raw"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Histogram": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.3.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Histogram"
+   ],
+   "ot_walk": {
+    "2.3.1": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=charts-histograms"
+   ],
+   "tool_docs_keys": [
+    "spss_histogram"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Line > Simple": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Line Graph",
+    "Time Series Plot"
+   ],
+   "ot_walk": {
+    "2.3.8": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_line_simple"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Pie": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Pie Chart"
+   ],
+   "ot_walk": {
+    "2.2.2": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_pie_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_pie_groups"
+   ],
+   "wanted_keys": []
+  },
+  "Graphs > Scatter/Dot": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Dot Plot",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Multivariate Graphs",
+    "Scatterplot"
+   ],
+   "ot_walk": {
+    "3.1.8b": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=types-scatterplots-dot-plots"
+   ],
+   "tool_docs_keys": [
+    "spss_dot_plot"
+   ],
+   "wanted_keys": []
+  },
+  "Pivot table > Cell Format decimals": {
+   "kind": "output",
+   "generic": true,
+   "ot": [
+    "10.4.2",
+    "10.4.4",
+    "10.6.1",
+    "10.6.2",
+    "10.7.2",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "11.6.2",
+    "3.2.3",
+    "5.1.4",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Two-Sample t-Interval (independent)"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.4": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.2": "not walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "11.6.2": "walked",
+    "3.2.3": "not walked",
+    "5.1.4": "not walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=properties-cell-format-value",
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=tables-cell-properties"
+   ],
+   "tool_docs_keys": [
+    "spss_cell_properties",
+    "spss_format_value"
+   ],
+   "wanted_keys": []
+  },
+  "Syntax: COMPUTE": {
+   "kind": "syntax",
+   "generic": true,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "tool_docs_keys": [
+    "spss_compute"
+   ],
+   "wanted_keys": []
+  },
+  "Syntax: DESCRIPTIVES": {
+   "kind": "syntax",
+   "generic": false,
+   "ot": [
+    "8.3.3",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "8.3.3": "not walked",
+    "8.5.6": "not walked"
+   },
+   "ibm_help": [
+    "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf"
+   ],
+   "tool_docs_keys": [
+    "spss_sig_chisq"
+   ],
+   "wanted_keys": []
+  },
+  "Syntax: INPUT PROGRAM": {
+   "kind": "syntax",
+   "generic": false,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "ibm_help": [
+    "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf"
+   ],
+   "tool_docs_keys": [
+    "spss_sig_chisq"
+   ],
+   "wanted_keys": []
+  },
+  "Syntax: LOOP": {
+   "kind": "syntax",
+   "generic": false,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "ibm_help": [
+    "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf"
+   ],
+   "tool_docs_keys": [
+    "spss_sig_chisq"
+   ],
+   "wanted_keys": []
+  },
+  "Syntax: MATRIX DATA": {
+   "kind": "syntax",
+   "generic": false,
+   "ot": [
+    "8.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "8.3.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway"
+   ],
+   "tool_docs_keys": [
+    "spss_oneway_matrix_input"
+   ],
+   "wanted_keys": []
+  },
+  "Syntax: ONEWAY": {
+   "kind": "syntax",
+   "generic": false,
+   "ot": [
+    "8.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "8.3.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway"
+   ],
+   "tool_docs_keys": [
+    "spss_oneway_matrix_input"
+   ],
+   "wanted_keys": []
+  },
+  "Syntax: SELECT IF": {
+   "kind": "syntax",
+   "generic": false,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "ibm_help": [
+    "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf"
+   ],
+   "tool_docs_keys": [
+    "spss_sig_chisq"
+   ],
+   "wanted_keys": []
+  },
+  "Transform > Compute Variable": {
+   "kind": "transform",
+   "generic": true,
+   "ot": [
+    "1.3.3",
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "3.3.10",
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b",
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7",
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.1.6",
+    "8.1.8",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.3.1",
+    "9.4.1",
+    "9.4.2",
+    "9.4.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6",
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4",
+    "BEG_4e_5_4_CQ7",
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Combination  (nCr)",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "F Critical Value",
+    "F-Probability (cdf)",
+    "Factorial  (n!)",
+    "Hypergeometric Probability  P(X = x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Inverse Normal",
+    "Inverse t  (t critical value)",
+    "Minimum Sample Size",
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "One-Proportion z-Test",
+    "Permutation  (nPr)",
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Random Samples",
+    "Standard Score (z-Score)",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)",
+    "Weighted Moving Average",
+    "q Critical Value (Tukey)",
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked",
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "11.6.2": "walked",
+    "3.3.10": "not walked",
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.5a": "not walked",
+    "4.5.5b": "not walked",
+    "4.5.6": "not walked",
+    "4.5.7": "not walked",
+    "4.5.8": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked",
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked",
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked",
+    "5.4.2": "not walked",
+    "5.4.3": "not walked",
+    "5.4.4": "not walked",
+    "5.4.5": "not walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.1.6": "not walked",
+    "8.1.8": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked",
+    "9.1.1": "not walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked",
+    "9.3.1": "not walked",
+    "9.4.1": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
+   ],
+   "tool_docs_keys": [
+    "spss_compute"
+   ],
+   "wanted_keys": []
+  },
+  "Transform > Create Dummy Variables": {
+   "kind": "transform",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Multiple Regression with Qualitative Variables"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://github.com/IBMPredictiveAnalytics/SPSSINC_CREATE_DUMMIES"
+   ],
+   "tool_docs_keys": [
+    "spss_dummy_variables"
+   ],
+   "wanted_keys": []
+  },
+  "Transform > Create Time Series": {
+   "kind": "transform",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Moving Average Plot",
+    "Simple Moving Average",
+    "Weighted Moving Average"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-create-time-series"
+   ],
+   "tool_docs_keys": [
+    "spss_create_time_series"
+   ],
+   "wanted_keys": []
+  },
+  "Transform > Random Number Generators": {
+   "kind": "transform",
+   "generic": false,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_sub/statistics_reference_project_ddita/spss/base/syn_set_rng_seed_mtindex.html"
+   ],
+   "tool_docs_keys": [
+    "spss_set_seed"
+   ],
+   "wanted_keys": []
+  },
+  "Transform > Visual Binning": {
+   "kind": "transform",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Quantitative Frequency Distribution"
+   ],
+   "ot_walk": {},
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=binning-bin-variables"
+   ],
+   "tool_docs_keys": [
+    "spss_visual_binning"
+   ],
+   "wanted_keys": []
+  }
+ }
+}

@@ -1,0 +1,16 @@
+# SPSS instructor guide: production log (internal)
+
+Every edit to `beg-evaluation/stat-tools/instructor-guides/BEG4_SPSS_Instructor_Guide.html` (+ PDF),
+newest first: date, commit, what changed, why, Hala's approval. This log never goes in the guide (Hala
+2026-12-06: "production notes stays in the skill internal"). The guide's own "Changes and updates"
+section is SPSS's history only: "July 2026 | All | IBM SPSS Statistics 32.0.0.0: the version the steps
+and screenshots in this guide were first made with.", then one row per SPSS change that made us change
+steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
+(the shared log for tools without an expert skill).
+
+## 2026-12-06: audit baseline (no edit)
+- First `audit_spss_guide.py` run: three operations with an SPSS card have no row in "Functions and
+  differences by section" (t-Probability (cdf), ch 8; Chi-Square Left-/Right-Tailed Probability (cdf),
+  ch 10; Confidence Intervals for Slope & y-Intercept, ch 12). Sources: all 16 IBM links now quoted in
+  tool_docs.py (two added the same day). Proposed to Hala with the SPSS expert findings; nothing
+  applied. No snapshot yet: `--accept` after the first approved update.

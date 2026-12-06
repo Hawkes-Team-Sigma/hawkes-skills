@@ -44,6 +44,10 @@ a typed formula the menu can do (Hala 2026-12-03); quirks in `references/desmos_
 route list names for the operation (Probability Calculator > Continuous or Discrete with the
 distribution, Mean / Proportion / Variance Inference, ...); quirks in `references/rguroo_quirks.md`.
 
+**SPSS:** the same from `hawkes-tool-spss` (`references/spss_routes.json`): the menu path or the
+Compute Variable function the route list names for the operation (Analyze > Compare Means and
+Proportions > ..., CDF.NORMAL / IDF.T / PDF.BINOM ...); quirks in `references/spss_quirks.md`.
+
 ## The rule (non-negotiable)
 
 For EVERY question whose answer is produced by one of the 55 functions:
