@@ -59,7 +59,7 @@ TOPIC_NAMES = (
     'ch8_n_prop', 'ch8_prop_ci_pct', 'ch8_sd_ci',
     # multiple choice only
     'ch8_width_n', 'ch8_width_cl', 'ch8_ci_interpret', 'ch8_sigma_compare', 'ch8_plan_narrower',
-    'ch8_cl_meaning', 'ch8_change_claim', 'ch8_t_tails', 'ch8_t_crit_df', 'ch8_t_vs_z_df', 'ch8_t_vs_z_small',
+    'ch8_cl_meaning', 'ch8_change_claim', 'ch8_t_tails', 'ch8_t_crit_df', 'ch8_t_vs_z_df', 'ch8_t_vs_z_small', 'ch8_t_tails_prob',
     'ch8_t_table', 'ch8_which_dist', 'ch8_df_free', 'ch8_df_free2', 'ch8_t_cond_shape', 'ch8_t_cond_sample',
     'ch8_summary_error', 'ch8_two_intervals', 'ch8_reports', 'ch8_prop_point_conf', 'ch8_prop_majority',
     'ch8_n_formula', 'ch8_prop_conditions', 'ch8_s2_small_n', 'ch8_var_ci_why', 'ch8_df_count',
@@ -180,8 +180,17 @@ def data_values(q, row, spec):
     spec 'data' is a Set column holding the table HTML, or "stem": the data table in the question statement,
     built one expression per cell (house rule, BEG3 8.5.PCN10 2026-11-16), each cell rendered for this version."""
     if spec.get('data') == 'stem':
-        m = re.search(r'<table[^>]*class="[^"]*\bdata-table\b[^"]*"[^>]*>.*?<tbody>(.*?)</tbody>',
-                      q.d.get('questionStatement') or '', re.S)
+        st = q.d.get('questionStatement') or ''
+        m = re.search(r'<table[^>]*class="[^"]*\bdata-table\b[^"]*"[^>]*>.*?<tbody>(.*?)</tbody>', st, re.S)
+        if spec.get('group'):
+            # two data tables in the stem (8.2.RD2 calves, E3 2026-12-05): the version's group (a Set cell)
+            # picks the table whose title names it
+            g = str(txt(q, row, spec, 'group')).strip().lower()
+            tabs = re.findall(r'<p id="qbx-(\w+)-title"[^>]*>(.*?)</p>\s*<table[^>]*>.*?<tbody>(.*?)</tbody>', st, re.S)
+            hit = [b for _, title, b in tabs if re.search(r'\b%s\b' % re.escape(g), re.sub(r'<[^>]+>', '', title).lower())]
+            if len(hit) != 1:
+                return []
+            m = re.match(r'(.*)', hit[0], re.S)
         out = []
         for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', m.group(1) if m else '', re.S):
             tds = re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)
@@ -773,19 +782,40 @@ def check_choice(q, row, unit, spec, lab):
             n2 = v('n2')
             big, small = max(n, n2), min(n, n2)
             t_big, t_small = t_tab(int(big) - 1, (1 - cl) / 2), t_tab(int(small) - 1, (1 - cl) / 2)
-            R = r'^(?:Raise|Repeat the trial with) '
-            rules = [(R + r'(\d+) chicks; a smaller critical value and a smaller standard error(?: of the mean)? give a narrower interval',
+            R = r'^(?:Raise|Repeat the (?:trial|study) with) '
+            rules = [(R + r'(\d+) (?:chicks|calves); a smaller critical value and a smaller standard error(?: of the mean)? give a narrower interval',
                       lambda m: D(m.group(1)) == big and t_big < t_small),
                      # 8.2.RD2 Part 3 wording of 2026-12-05 (8.2 walk): the larger plan has the smaller t (more df)
                      # and the smaller s / sqrt(n)
-                     (R + r'(\d+) chicks; the critical value and the standard error(?: of the mean)? are both smaller',
+                     (R + r'(\d+) (?:chicks|calves); the critical value and the standard error(?: of the mean)? are both smaller',
                       lambda m: D(m.group(1)) == big and t_big < t_small),
-                     (R + r'\d+ chicks; the critical value is the same', F),
-                     (R + r'\d+ chicks; the sample size does not affect the width', F),
-                     (R + r'\d+ chicks; a larger sample gives a larger critical value', F),
+                     (R + r'\d+ (?:chicks|calves); the critical value is the same', F),
+                     (R + r'\d+ (?:chicks|calves); the sample size does not affect the width', F),
+                     (R + r'\d+ (?:chicks|calves); a larger sample gives a larger critical value', F),
                      (r'critical value (?:equals|would (?:then )?equal) the critical z-value', t_big == zv)]
-            return _judge(ch, _rules(rules), '%s or %s chicks' % (n, n2))
+            return _judge(ch, _rules(rules), 'n %s or %s (df %s: t %s; df %s: t %s)' % (small, big, int(small) - 1, t_small, int(big) - 1, t_big))
         return None
+    if t == 'ch8_t_tails_prob':
+        # 8.2.TB28 (E4, 2026-12-05; BEG4 Exercise 28): P(|T| > c) with the version's df against P(|Z| > c),
+        # and how P(|T| > c) moves as the df grow (checked over df .. df + 500, limit P(|Z| > c))
+        df, c = int(v('df')), float(v('c'))
+        pt = lambda k: 2 * stats.t.sf(c, k)
+        pz = 2 * stats.norm.sf(c)
+        seq = [pt(k) for k in range(df, df + 501)]
+        falls = all(a > b for a, b in zip(seq, seq[1:])) and seq[-1] > pz and seq[-1] - pz < 1e-3
+        rises = all(a < b for a, b in zip(seq, seq[1:]))
+        if part == 0:
+            rules = [(r'^It is larger under the t-distribution, because the t-distribution has more area in its tails', pt(df) > pz),
+                     # smaller under t: false in the data; the reason (larger critical values) argues the other way
+                     (r'^It is smaller under the t-distribution', pt(df) < pz and False),
+                     (r'^It is the same, because both distributions are symmetric', abs(pt(df) - pz) < 1e-12),
+                     (r'^It is larger under the standard normal distribution', pz > pt(df))]
+        else:
+            rules = [(r'^It decreases and approaches the probability under the standard normal distribution', falls),
+                     (r'^It increases', rises),
+                     (r'^It stays the same', F),
+                     (r'^It decreases and approaches 0', falls and pz < 1e-12)]
+        return _judge(ch, _rules(rules), 'df %d, c %s: P(|T|>c) %.4f, P(|Z|>c) %.4f' % (df, c, pt(df), pz))
     if t == 'ch8_t_table':
         df1, df2 = v('df1'), v('df2')
         cl = 100 * (1 - v('area2'))
