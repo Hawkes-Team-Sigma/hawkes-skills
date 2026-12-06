@@ -361,7 +361,7 @@ def var_parts(d):
 def life_facts(q, row):
     t = ask(q, row)
     prem = N1(r'for \$ ?(\d+) per month', t)
-    a = re.search(r'In (\w+), where the CDC reports a death rate of (\d+(?:\.\d+)?) deaths per ([\d,]+) residents.*?offers a \$ ?([\d,]+) policy', t)
+    a = re.search(r'In (\w+), where the CDC reports a (?:\d{4} )?death rate of (\d+(?:\.\d+)?) deaths per ([\d,]+) residents.*?offers a \$ ?([\d,]+) policy', t)
     b = re.search(r'In (\w+), where the death rate is lower at (\d+(?:\.\d+)?) per ([\d,]+), the company can offer a larger \$ ?([\d,]+) policy', t)
     n = N1(r'sells ([\d,]+) policies in each state', t)
     if not (prem and a and b and n):
@@ -443,9 +443,14 @@ def pmf_facts(q, row):
     h = head(q, row)
     p = pct(h, r'each unit passes final inspection independently with a probability of (\d+)%')
     n = N1(r'tests a batch of (\d+) units, and X is the number of units in the batch that pass inspection', h, int)
+    if p is None or n is None:
+        # "each prototype circuit board passes an accelerated stress test independently with a probability of 30%. An
+        # engineer tests a batch of 6 boards, and X is the number of boards in the batch that pass the test." (Ch5 walk A13)
+        p = pct(h, r'each [\w -]+? passes [\w -]+? independently with a probability of (\d+)%')
+        n = N1(r'tests a batch of (\d+) (\w+), and X is the number of \2 in the batch that pass', h, int)
     x = N1(r'find P\(X=(\d+)\)', txt(q, q.steps[0].get('questionStatement'), row).replace(' ', ''), int)
     if x is None:
-        x = N1(r'findP\(X=(\d+)\)', txt(q, q.steps[0].get('questionStatement'), row).replace(' ', ''), int)
+        x = N1(r'(?:find|Enter)P\(X=(\d+)\)', txt(q, q.steps[0].get('questionStatement'), row).replace(' ', ''), int)
     return (n, p, x) if None not in (n, p, x) else None
 
 
@@ -482,9 +487,9 @@ def quantities(q, row, spec):
         if d:
             E = ev(d)
             put(Q, 'ev', 'ev', 'right', E, 'sum of x P(X = x) from the table')
-            put(Q, 'ev_one', 'ev', 'wrong', sum(p for _, p in d), 'the probabilities added', r'add to the same total')
+            put(Q, 'ev_one', 'ev', 'wrong', sum(p for _, p in d), 'the probabilities added', r'add to the same total|is the sum of the probabilities, not')
             put(Q, 'ev_avg', 'ev', 'wrong', E / len(d), 'the sum of the products divided by the number of values',
-                r'not found by dividing by the number of values')
+                r'not found by dividing by the number of values|not that sum divided by %d' % len(d))
             put(Q, 'ev_add', 'ev', 'wrong', sum((x + p for x, p in d), Decimal(0)), 'each value added to its probability',
                 r'multiplied by its probability, not added')
             put(Q, 'ev_plain', 'ev', 'wrong', sum(x for x, _ in d) / len(d), 'the plain mean of the values',
@@ -494,7 +499,7 @@ def quantities(q, row, spec):
         if f:
             (m1, s1, v1), (m2, s2, v2) = var_parts(f[0]), var_parts(f[1])
             put(Q, 'sd2', 'sd2', 'right', (v1.sqrt(), v2.sqrt()), 'sqrt(sum x^2 P - mu^2) for each investment')
-            put(Q, 'sd2_var', 'sd2', 'wrong', (v1, v2), 'the variances', r'formula gives the variance')
+            put(Q, 'sd2_var', 'sd2', 'wrong', (v1, v2), 'the variances', r'formula gives the variance|take the square root of the variance')
             put(Q, 'sd2_nomu', 'sd2', 'wrong', (s1.sqrt(), s2.sqrt()), 'mu^2 not subtracted', r'subtracts the square of the mean from the sum')
             put(Q, 'sd2_mu', 'sd2', 'wrong', ((s1 - m1).sqrt(), (s2 - m2).sqrt()), 'mu subtracted, not mu^2', r'square of the mean, not the mean itself')
     elif t == 'ch5_life':
@@ -509,30 +514,31 @@ def quantities(q, row, spec):
         if f:
             n, c, _ = f
             put(Q, 'bmean', 'bmean', 'right', Fraction(n, c), 'np with p = 1 / choices')
-            put(Q, 'bm_nc', 'bmean', 'wrong', n * c, 'questions times choices', r'not from the number of questions and the number of answer choices')
-            put(Q, 'bm_p', 'bmean', 'wrong', Fraction(1, c), 'p alone', r'probability of success on a single question is not itself')
+            put(Q, 'bm_nc', 'bmean', 'wrong', n * c, 'questions times choices', r'not from the number of questions and the number of answer choices|not by the number of answer choices')
+            put(Q, 'bm_p', 'bmean', 'wrong', Fraction(1, c), 'p alone', r'probability of success on a single question is not itself|multiply the probability of a correct guess by the number of questions')
             put(Q, 'bm_add', 'bmean', 'wrong', n + Fraction(1, c), 'n + p', r'multiplied, not added')
     elif t == 'ch5_binom_pmf':
         f = pmf_facts(q, row)
         if f:
             n, p, x = f
             put(Q, 'bpmf', 'bpmf', 'right', bpmf(n, x, p), 'nCx p^x (1 - p)^(n - x)')
-            put(Q, 'bpmf_lo', 'bpmf', 'wrong', bpmf(n, x - 1, p), 'P(X = x - 1)', r'count one unit away')
-            put(Q, 'bpmf_hi', 'bpmf', 'wrong', bpmf(n, x + 1, p), 'P(X = x + 1)', r'count one unit away')
-            put(Q, 'bpmf_nofail', 'bpmf', 'wrong', C(n, x) * Fraction(p) ** x, 'nCx p^x, the failures left out', r'leaves the failing units out')
+            put(Q, 'bpmf_lo', 'bpmf', 'wrong', bpmf(n, x - 1, p), 'P(X = x - 1)', r'count one unit away|not one more or one fewer')
+            put(Q, 'bpmf_hi', 'bpmf', 'wrong', bpmf(n, x + 1, p), 'P(X = x + 1)', r'count one unit away|not one more or one fewer')
+            put(Q, 'bpmf_nofail', 'bpmf', 'wrong', C(n, x) * Fraction(p) ** x, 'nCx p^x, the failures left out',
+                r'leaves the failing units out|forget to multiply by \(1-p\)n-x for the \w+ that fail')
     elif t == 'ch5_binom_usual':
         f = usual_facts(q, row)
         if f:
             n, p, _ = f
             mu, var = n * p, n * p * (1 - p)
             put(Q, 'bmean', 'bmean', 'right', mu, 'np')
-            put(Q, 'bm_n', 'bmean', 'wrong', n, 'n alone', r'number of adults screened is not the mean')
+            put(Q, 'bm_n', 'bmean', 'wrong', n, 'n alone', r'number of adults screened is not the mean|not the number screened alone')
             put(Q, 'bm_q', 'bmean', 'wrong', n * (1 - p), 'n(1 - p)', r'not the probability of a negative one')
-            put(Q, 'bm_pct', 'bmean', 'wrong', n * p * 100, 'n times the percent', r'written as a decimal before it is multiplied')
+            put(Q, 'bm_pct', 'bmean', 'wrong', n * p * 100, 'n times the percent', r'written as a decimal before it is multiplied|is written as [\d.]+ before multiplying')
             put(Q, 'bsd', 'bsd', 'right', fr(var).sqrt(), 'sqrt(np(1 - p))')
-            put(Q, 'bsd_var', 'bsd', 'wrong', var, 'the variance', r'stops at the variance')
-            put(Q, 'bsd_np', 'bsd', 'wrong', fr(mu).sqrt(), 'sqrt(np), 1 - p left out', r'how often a negative test occurs as well')
-            put(Q, 'bsd_pq', 'bsd', 'wrong', fr(p * (1 - p)).sqrt(), 'sqrt(p(1 - p)), n left out', r'leaves the number of screenings out')
+            put(Q, 'bsd_var', 'bsd', 'wrong', var, 'the variance', r'stops at the variance|take the square root of the variance')
+            put(Q, 'bsd_np', 'bsd', 'wrong', fr(mu).sqrt(), 'sqrt(np), 1 - p left out', r'how often a negative test occurs as well|multiplies np by \(1-p\), not np alone')
+            put(Q, 'bsd_pq', 'bsd', 'wrong', fr(p * (1 - p)).sqrt(), 'sqrt(p(1 - p)), n left out', r'leaves the number of screenings out|includes the number screened n, not only p\(1-p\)')
     elif t == 'ch5_binom_tail':
         f = tail_facts(q, row)
         if f and f[1] is not None:
@@ -541,31 +547,39 @@ def quantities(q, row, spec):
             put(Q, 'tail', 'tail', 'right', v, 'P(X %s %d) by technology' % ('>' if e == 'gt' else '>=', k))
             put(Q, 'tail_tbl', 'tail', 'right', 1 - R(bcdf(n, k if e == 'gt' else k - 1, p), 4), '1 minus the 4-place table value')
             if e == 'gt':
-                ws = [('ge', r'does not belong in the count|includes the case of exactly'), ('eq', r'means two or more, not exactly'),
-                      ('le', r'this is the probability (?:that the (?:flight|day) is not|of at most)')]
-                put(Q, 'w_all', 'tail', 'wrong', bpmf(n, n, p), 'P(X = n), every trial a success', r'not only when every')
+                # the second form of each is the Ch5 walk wording (A27-A44, 2026-12-05)
+                ws = [('ge', r'does not belong in the count|includes the case of exactly|not \d+ or more|two or more, not one or more'),
+                      ('eq', r'means two or more, not exactly|not exactly (?:one|\d+)\b'),
+                      ('le', r'this is the probability (?:that the (?:flight|day) is not|of at most)|forget to subtract the cumulative probability from 1')]
+                put(Q, 'w_all', 'tail', 'wrong', bpmf(n, n, p), 'P(X = n), every trial a success', r'not only when every|not all \d+ booked')
             else:
-                ws = [('gt', r'must be included and not excluded'), ('eq', r'not exactly the passing mark|not for that exact number alone'),
-                      ('lt', r'this is the probability (?:of failing|of fewer)')]
+                ws = [('gt', r'must be included and not excluded|includes (?:a score of )?exactly \d+'),
+                      ('eq', r'not exactly the passing mark|not for that exact number alone|not exactly \d+'),
+                      ('lt', r'this is the probability (?:of failing|of fewer)|forget to subtract the cumulative probability from 1')]
             for name, fb in ws:
                 put(Q, 'w_' + name, 'tail', 'wrong', tail_value(n, p, k, name), 'P(X %s %d)' % (name, k), fb)
                 if name in ('ge', 'gt', 'le', 'lt'):
                     tv = {'ge': 1 - R(bcdf(n, k - 1, p), 4), 'gt': 1 - R(bcdf(n, k, p), 4), 'le': R(bcdf(n, k, p), 4), 'lt': R(bcdf(n, k - 1, p), 4)}[name]
                     put(Q, 'w_%s_tbl' % name, 'tail', 'wrong', tv, 'P(X %s %d) from the table' % (name, k), fb)
+                if name == 'eq':
+                    # P(X = k) as two 4-place cumulative table values subtracted (Ch5 walk A63, 2026-12-05): the table twin
+                    put(Q, 'w_eq_tbl', 'tail', 'wrong', R(bcdf(n, k, p), 4) - R(bcdf(n, k - 1, p), 4), 'P(X = %d) from the table' % k, fb)
     elif t == 'ch5_binom_zero':
         f = zero_facts(q, row)
         if f:
             n, p, _, _ = f
             put(Q, 'p0', 'p0', 'right', (1 - p) ** n, '(1 - p)^n')
-            put(Q, 'p0_c', 'p0', 'wrong', 1 - (1 - p) ** n, 'P(X >= 1)', r'at least one defective')
-            put(Q, 'p0_1', 'p0', 'wrong', bpmf(n, 1, p), 'P(X = 1)', r'not exactly one')
-            put(Q, 'p0_q', 'p0', 'wrong', 1 - p, '1 - p, one bulb only', r'applies once for each')
+            put(Q, 'p0_c', 'p0', 'wrong', 1 - (1 - p) ** n, 'P(X >= 1)', r'at least one defective|probability of at least one')
+            put(Q, 'p0_1', 'p0', 'wrong', bpmf(n, 1, p), 'P(X = 1)', r'not exactly one|probability of exactly one')
+            # P(X = 1) from two 4-place cumulative table values (Ch5 walk A63, 2026-12-05)
+            put(Q, 'p0_1_tbl', 'p0', 'wrong', R(bcdf(n, 1, p), 4) - R(bcdf(n, 0, p), 4), 'P(X = 1) from the cumulative table', r'not exactly one|probability of exactly one')
+            put(Q, 'p0_q', 'p0', 'wrong', 1 - p, '1 - p, one bulb only', r'applies once for each|to the power n')
     elif t == 'ch5_hyper_params':
         f = hyper_words(q, row)
         if f:
             N, n, k = f
             put(Q, 'Nnk', 'Nnk', 'right', (N, n, k), '(N, n, k) from the words')
-            put(Q, 'Nkn', 'Nnk', 'wrong', (N, k, n), 'n and k switched', r'have been switched')
+            put(Q, 'Nkn', 'Nnk', 'wrong', (N, k, n), 'n and k switched', r'have been switched|not the other way around')
             put(Q, 'nNk', 'Nnk', 'wrong', (n, N, k), 'N and n switched', r'not the number selected in the sample')
             put(Q, 'knN', 'Nnk', 'wrong', (k, n, N), 'N and k switched', r'not the number of successes in it')
     elif t == 'ch5_hyper_binom':
@@ -573,22 +587,23 @@ def quantities(q, row, spec):
         if f:
             N, k, n, x = f['N'], f['k'], f['n'], f['x']
             put(Q, 'hyp', 'hyp', 'right', hpmf(N, k, n, x), 'kCx (N-k)C(n-x) / NCn')
-            put(Q, 'hyp_b', 'hyp', 'wrong', bpmf(n, x, Fraction(k, N)), 'the binomial with p = k/N', r'same chance of a defect')
-            put(Q, 'hyp_le', 'hyp', 'wrong', hcdf(N, k, n, x), 'P(X <= x)', r'up to and including')
-            put(Q, 'hyp_ge', 'hyp', 'wrong', 1 - hcdf(N, k, n, x - 1), 'P(X >= x)', r'upward')
+            put(Q, 'hyp_b', 'hyp', 'wrong', bpmf(n, x, Fraction(k, N)), 'the binomial with p = k/N', r'same chance of a defect|binomial value assumes independent draws')
+            # the second form of each is the Ch5 walk wording (2026-12-05)
+            put(Q, 'hyp_le', 'hyp', 'wrong', hcdf(N, k, n, x), 'P(X <= x)', r'up to and including|P\(X≤%d\) is cumulative' % x)
+            put(Q, 'hyp_ge', 'hyp', 'wrong', 1 - hcdf(N, k, n, x - 1), 'P(X >= x)', r'upward|P\(X≥%d\) adds every count from %d up' % (x, x))
     elif t == 'ch5_walleye':
         f = walleye_facts(q, row)
         if f:
             k, n, x, share = f['k'], f['n'], f['x'], f['share']
             Nh = Fraction(n * k, x)
             put(Q, 'Nest', 'Nest', 'right', Nh, 'n k / x')
-            put(Q, 'Nest_inv', 'Nest', 'wrong', Fraction(k * x, n), 'k x / n', r'belongs in the denominator')
-            put(Q, 'Nest_sum', 'Nest', 'wrong', k + n - x, 'k + n - x', r'not an overlapping-groups problem')
+            put(Q, 'Nest_inv', 'Nest', 'wrong', Fraction(k * x, n), 'k x / n', r'belongs in the denominator|go in the denominator')
+            put(Q, 'Nest_sum', 'Nest', 'wrong', k + n - x, 'k + n - x', r'not an overlapping-groups problem|not from adding the counts')
             put(Q, 'quota', 'quota', 'right', share * Nh, 'the share of the unrounded estimate')
             put(Q, 'quota_r', 'quota', 'right', share * Fraction(R(Nh, 0)), 'the share of the rounded estimate')
             put(Q, 'quota_n', 'quota', 'wrong', share * n, 'the share of the catch', r'not of the fish caught in the sample')
-            put(Q, 'quota_rest', 'quota', 'wrong', (1 - share) * Fraction(R(Nh, 0)), 'the remaining share of the rounded estimate', r'not the remaining share')
-            put(Q, 'quota_rest_u', 'quota', 'wrong', (1 - share) * Nh, 'the remaining share of the unrounded estimate', r'not the remaining share')
+            put(Q, 'quota_rest', 'quota', 'wrong', (1 - share) * Fraction(R(Nh, 0)), 'the remaining share of the rounded estimate', r'not the remaining share|not the remaining \d+%')
+            put(Q, 'quota_rest_u', 'quota', 'wrong', (1 - share) * Nh, 'the remaining share of the unrounded estimate', r'not the remaining share|not the remaining \d+%')
     elif t == 'ch5_walleye2':
         f = walleye2_facts(q, row)
         if f:
@@ -597,15 +612,15 @@ def quantities(q, row, spec):
             var = lambda n, k, N: Fraction(n * k * (N - k) * (N - n), N * N * (N - 1))
             put(Q, 'means2', 'means2', 'right', (mu(n1, k1, N1_), mu(n2, k2, N2_)), 'n k / N for each survey')
             put(Q, 'm_untag', 'means2', 'wrong', (Fraction(n1 * (N1_ - k1), N1_), Fraction(n2 * (N2_ - k2), N2_)), 'the untagged fraction', r'not the fraction that is untagged')
-            put(Q, 'm_frac', 'means2', 'wrong', (Fraction(k1, N1_), Fraction(k2, N2_)), 'k / N, n left out', r'multiplied by the sample size')
-            put(Q, 'm_swapN', 'means2', 'wrong', (mu(n1, k1, N2_), mu(n2, k2, N1_)), 'each survey with the other estimate', r"own estimate as its population size")
+            put(Q, 'm_frac', 'means2', 'wrong', (Fraction(k1, N1_), Fraction(k2, N2_)), 'k / N, n left out', r'multiplied by the sample size|not the tagged fraction alone')
+            put(Q, 'm_swapN', 'means2', 'wrong', (mu(n1, k1, N2_), mu(n2, k2, N1_)), 'each survey with the other estimate', r"own estimate as its population size|uses its own estimate as N, not the other survey's estimate")
             sd = lambda n, k, N: fr(var(n, k, N)).sqrt()
             put(Q, 'sds2', 'sds2', 'right', (sd(n1, k1, N1_), sd(n2, k2, N2_)), 'sqrt(n k (N - k)(N - n) / (N^2 (N - 1)))')
             bsd_ = lambda n, k, N: fr(n * Fraction(k, N) * (1 - Fraction(k, N))).sqrt()
-            put(Q, 's_binom', 'sds2', 'wrong', (bsd_(n1, k1, N1_), bsd_(n2, k2, N2_)), 'the binomial SD, no correction factor', r'correction factor')
-            put(Q, 's_var', 'sds2', 'wrong', (fr(var(n1, k1, N1_)), fr(var(n2, k2, N2_))), 'the variances', r'formula gives the variance')
+            put(Q, 's_binom', 'sds2', 'wrong', (bsd_(n1, k1, N1_), bsd_(n2, k2, N2_)), 'the binomial SD, no correction factor', r'correction factor|includes the factor N-n, not the binomial variance alone')
+            put(Q, 's_var', 'sds2', 'wrong', (fr(var(n1, k1, N1_)), fr(var(n2, k2, N2_))), 'the variances', r'formula gives the variance|take the square root of the variance')
             nok = lambda n, k, N: fr(Fraction(n * k * (N - n), N * (N - 1))).sqrt()
-            put(Q, 's_noNk', 'sds2', 'wrong', (nok(n1, k1, N1_), nok(n2, k2, N2_)), 'the factor (N - k)/N left out', r'not tagged, N-k')
+            put(Q, 's_noNk', 'sds2', 'wrong', (nok(n1, k1, N1_), nok(n2, k2, N2_)), 'the factor (N - k)/N left out', r'not tagged, N-k|includes the untagged count N-k')
     for fam in NEEDED.get(t, ()):
         if not any(i['family'] == fam and i['kind'] == 'right' for i in Q.values()):
             put(Q, fam, fam, 'right', UNREAD, 'the answer (the stem, table or figure could not be read)')
@@ -639,7 +654,8 @@ def hb_facts(q, row):
     N, k, n, x = map(int, m.groups())
     # the fraction is read from the safe rendering, which keeps numerator and denominator apart
     hs = _clean(render_safe(q, q.d.get('questionHeader') or '', row))
-    pb = re.search(r'p ?= ?\( ?(\d+) ?/? ?(\d+) ?\) ?= ?(\d+(?:\.\d+)?) ?, obtaining a probability of about (\d+(?:\.\d+)?)', hs)
+    pb = re.search(r'p ?= ?\( ?(\d+) ?/? ?(\d+) ?\) ?= ?(\d+(?:\.\d+)?) ?, obtaining a probability of about (\d+(?:\.\d+)?)', hs) or \
+        re.search(r'p ?= ?\( ?(\d+) ?/? ?(\d+) ?\) ?= ?(\d+(?:\.\d+)?) ?\.? She obtains a probability of about (\d+(?:\.\d+)?)', hs)   # Ch5 walk
     return {'N': N, 'k': k, 'n': n, 'x': x, 'pb': pb}
 
 
@@ -656,7 +672,8 @@ def walleye_facts(q, row):
 def walleye2_facts(q, row):
     h = head(q, row)
     a = re.search(r'(\d+) walleye were tagged and released; a later catch of (\d+) walleye contained (\d+) tagged fish, giving an estimate of about ([\d,]+) walleye', h)
-    b = re.search(r'By the end of the spring survey, (\d+) walleye carried tags\. In a summer gill-net survey, (\d+) walleye were caught, and only (\d+) of them were tagged\. From these counts the survey team reported an estimate of about ([\d,]+) walleye', h)
+    # ", because the 30 untagged walleye in that last catch were tagged too" since the Ch5 walk (2026-12-05)
+    b = re.search(r'By the end of the spring survey, (\d+) walleye carried tags(?:, because [^.]*)?\. In a summer gill-net survey, (\d+) walleye were caught, and only (\d+) of them were tagged\. From these counts the survey team reported an estimate of about ([\d,]+) walleye', h)
     if not (a and b):
         return None
     g = lambda s: int(s.replace(',', ''))
@@ -841,12 +858,13 @@ def card_params(q, row, i, n=None, p=None, ks=(), bounds=(), lam=None):
     return [err('card-input', 'Part %d technology cards' % (i + 1), 'a card types an input that is not this version\'s.', '; '.join(bad[:5]))] if bad else []
 
 
-def cum_tables(q, row, i):
-    """Cumulative binomial table excerpts of Part i's Solution: [(n, [p...], {x: [cells]}, caption)]."""
+def cum_tables(q, row, i, kind='Cumulative binomial'):
+    """Cumulative binomial table excerpts of Part i's Solution: [(n, [p...], {x: [cells]}, caption)].
+    kind='Binomial probabilities, P(X=x)': the excerpts of the standard binomial table (Table D) instead."""
     out = []
     for t in tables(q, q.steps[i].get('solution'), row):
         n = N1(r'for n ?= ?(\d+)', t['caption'], int)
-        if n is None or 'Cumulative binomial' not in t['caption']:
+        if n is None or kind not in t['caption'].replace('P(X = x)', 'P(X=x)'):
             continue
         rows = t['rows']
         ps = [Fraction(c) for c in rows[0][1:]]
@@ -855,30 +873,34 @@ def cum_tables(q, row, i):
     return out
 
 
-def check_cum_tables(q, row, i, want=None):
-    """Every cell = P(X <= x) for its n and p to 4 places; the highlighted cell is the one the Solution uses."""
+def check_cum_tables(q, row, i, want=None, pmf=False):
+    """Every cell = P(X <= x) for its n and p to 4 places; the highlighted cell is the one the Solution uses.
+    pmf=True: the standard binomial table (Table D), every cell P(X = x) (5.2.CQ10 since the Ch5 walk B4, 2026-12-05)."""
     out = []
-    T_ = cum_tables(q, row, i)
+    T_ = cum_tables(q, row, i, 'Binomial probabilities, P(X=x)' if pmf else 'Cumulative binomial')
+    F_ = bpmf if pmf else bcdf
+    what = 'P(X = x)' if pmf else 'P(X <= x)'
     if not T_:
-        return [err('table', 'Part %d solution' % (i + 1), 'no cumulative binomial table excerpt was found.')]
+        return [err('table', 'Part %d solution' % (i + 1), 'no %s table excerpt was found.' % ('binomial probability' if pmf else 'cumulative binomial'))]
     for n, ps, body_, cap in T_:
         bad = []
         for x, cells in body_.items():
             for p, c in zip(ps, cells):
-                if R(bcdf(n, x, p), 4) != c:
-                    bad.append('x=%d p=%s: %s, not %s' % (x, fr(p), c, R(bcdf(n, x, p), 4)))
+                if R(F_(n, x, p), 4) != c:
+                    bad.append('x=%d p=%s: %s, not %s' % (x, fr(p), c, R(F_(n, x, p), 4)))
         if sorted(body_) != list(range(0, n + 1)):
             bad.append('rows %s, not 0 to %d' % (sorted(body_)[:3] + ['...'] + sorted(body_)[-2:], n))
         if bad:
-            out.append(err('table', 'Part %d solution' % (i + 1), 'a cell of the cumulative binomial table is not P(X <= x) to four places.', '; '.join(bad[:4])))
+            out.append(err('table', 'Part %d solution' % (i + 1), 'a cell of the %s table is not %s to four places.'
+                           % ('binomial probability' if pmf else 'cumulative binomial', what), '; '.join(bad[:4])))
         # "row x=1" / "column p=0.50" when the caption holds an expression (2026-12-02), "x = 1" in plain text before
         h = re.search(r'Highlighted: row x ?= ?(\d+), column p ?= ?(\d+(?:\.\d+)?), value (\d+(?:\.\d+)?)', cap)
         if 'Highlighted' in cap and not h:
             out.append(err('table', 'Part %d solution' % (i + 1), 'the caption of the table excerpt was not understood.', cap[-90:]))
         if want and h:
             k, p = want
-            if (int(h.group(1)), Fraction(h.group(2))) != (k, Fraction(p)) or D(h.group(3)) != R(bcdf(n, k, p), 4):
-                out.append(err('table', 'Part %d solution' % (i + 1), 'the highlighted cell is not P(X <= %d) for p = %s.' % (k, fr(p)), cap[-90:]))
+            if (int(h.group(1)), Fraction(h.group(2))) != (k, Fraction(p)) or D(h.group(3)) != R(F_(n, k, p), 4):
+                out.append(err('table', 'Part %d solution' % (i + 1), 'the highlighted cell is not %s for x = %d, p = %s.' % (what, k, fr(p)), cap[-90:]))
     return out
 
 
@@ -921,11 +943,18 @@ def c_ev_table(q, row, unit, i, j):
     E = ev(d)
     if i == 0 and j == 0:
         def truth(s):
-            m = re.search(r'x\s?i\s?([⋅+\-−÷])\s?P', s.replace(' ', ' '))
+            s = s.replace(' ', ' ')
+            if re.search(r'∑\s?P\s?\(X\s?=\s?x\s?i\)\s*$', s):
+                # "E(X) = μ = ∑P(X = xi)" (Ch5 walk A11, 2026-12-05): the probabilities alone, which add to 1
+                return sum((p for _, p in d), Decimal(0)) == E
+            m = re.search(r'x\s?i\s?([⋅+\-−÷])\s?P', s)
             if not m:
                 return None
             op = {'⋅': lambda x, p: x * p, '+': lambda x, p: x + p, '-': lambda x, p: x - p, '−': lambda x, p: x - p, '÷': lambda x, p: x / p}[m.group(1)]
-            return sum((op(x, p) for x, p in d), Decimal(0)) == E and m.group(1) == '⋅'
+            v = sum((op(x, p) for x, p in d), Decimal(0))
+            if re.search(r'\)\s?\]\s?/\s?n\s*$', s):
+                v = v / len(d)          # "∑[xi ⋅ P(X = xi)] / n": the sum divided by the number of values
+            return v == E and m.group(1) == '⋅'
         return J(q, row, unit, truth, 'each formula evaluated on the table, E(X) = %s' % E)
     if i == 1:
         return J(q, row, unit, rules([(r'^Over many days, the average number .* will approach the expected value', T),     # CONCEPT
@@ -965,7 +994,23 @@ def c_ev_claims(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^On average, an? .* has about (\d+(?:\.\d+)?) ', lambda m: D(m.group(1)) == E == Es),   # CONCEPT reading
                                   (r' has exactly (\d+(?:\.\d+)?) ', lambda m: False if E != int(E) else None),
                                   (r'most common number of .* is (\d+(?:\.\d+)?)', lambda m: max(d, key=lambda r: r[1])[0] == D(m.group(1))),
-                                  (r'^Half of all .* have fewer than (\d+(?:\.\d+)?)', lambda m: below == Decimal('0.5'))]), 'E(X) = %s' % E)
+                                  (r'^Half of all .* have fewer than (\d+(?:\.\d+)?)', lambda m: below == Decimal('0.5')),
+                                  # "The median number of ... is 0.125." (Ch5 walk B2, 2026-12-05): the median of the table
+                                  (r'^The median number of .* is (-?\d+(?:\.\d+)?)\.?$', lambda m: median(d) == D(m.group(1)))]), 'E(X) = %s' % E)
+
+
+def median(d):
+    """The median of a discrete distribution: the smallest x whose cumulative probability reaches 0.5
+    (the midpoint of two values when it is exactly 0.5 there)."""
+    c = Decimal(0)
+    xs = sorted(d)
+    for k, (x, p) in enumerate(xs):
+        c += p
+        if c == Decimal('0.5') and k + 1 < len(xs):
+            return (x + xs[k + 1][0]) / 2
+        if c >= Decimal('0.5'):
+            return x
+    return None
 
 
 def c_ev_game(q, row, unit, i, j):
@@ -1006,6 +1051,8 @@ def c_suppliers(q, row, unit, i, j):
 def plan_facts(q, row):
     t = txt(q, q.steps[0].get('questionStatement'), row)
     price = N1(r'is offered a \$ ?(\d[\d,]*(?:\.\d+)?) protection plan', t)
+    if price is None:   # "is offered a protection plan for $170" since the Ch5 walk (2026-12-05)
+        price = N1(r'is offered a protection plan for \$ ?(\d[\d,]*(?:\.\d+)?)', t)
     rate = N1(r'about (\d+(?:\.\d+)?)% of these products need a covered repair during the plan, and such a repair', t)
     cost = N1(r'need a covered repair during the plan, and such a repair would cost about \$ ?(\d[\d,]*(?:\.\d+)?)', t)
     return (price, rate / 100, cost) if None not in (price, rate, cost) else None
@@ -1020,7 +1067,9 @@ def c_plan(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^No; on average the plan pays back less than it costs', E < price),
                                   (r'^Yes; a \$ ?[\d,]+ repair would cost far more', False),             # CONCEPT: compares a cost, not the expectation
                                   (r'^Yes; the plan removes all chance', False),                           # CONCEPT
-                                  (r'^No; the product will never need a repair', p == 0)]), 'expected payout %s vs %s' % (E, price))
+                                  (r'^No; the product will never need a repair', p == 0),
+                                  (r'^Yes; on average the plan pays back more than it costs', E > price),
+                                  (r'^No; the plan costs more than one repair would', price > cost)]), 'expected payout %s vs %s' % (E, price))
 
 
 def c_returns(q, row, unit, i, j):
@@ -1064,10 +1113,14 @@ def c_guess(q, row, unit, i, j):
         return J(q, row, unit, rules([(r'long-run average number of correct guesses over many quizzes', T),       # CONCEPT
                                       (r'exact number of questions', F), (r'maximum number', mu == n), (r'total number of possible answer patterns', F)]),
                  'CONCEPT: the mean is a long-run average')
-    return J(q, row, unit, rules([(r'is about equal to what.s expected', s == mu), (r'is higher than expected', s > mu),
-                                  (r'is below what is expected', s < mu),
-                                  (r'exactly one standard deviation above the mean', abs(float(s - mu) - sd) < 1e-9)]),
-             'score %d vs mean %s' % (s, fr(mu)))
+    # a score is about what guessing gives inside mu +- 2 sigma, higher or below outside it (Ch5 walk B1, 2026-12-05: the
+    # counts were re-picked so every other version has |z| >= 2; before, any score above or below the mean was keyed so)
+    z = float(s - mu) / sd
+    return J(q, row, unit, rules([(r'is about equal to what(?:.s| is) expected', abs(z) < 2), (r'is higher than expected', z >= 2),
+                                  (r'is below what is expected', z <= -2),
+                                  (r'exactly one standard deviation above the mean', abs(float(s - mu) - sd) < 1e-9),
+                                  (r'shows the expected value was found wrong', F)]),     # CONCEPT: E(X) is a long-term average
+             'score %d vs mean %s, z = %.2f' % (s, fr(mu), z))
 
 
 def c_who(q, row, unit, i, j):
@@ -1077,7 +1130,9 @@ def c_who(q, row, unit, i, j):
     two = re.search(r'redefine the outcomes as a success and a failure', t) is not None
     return J(q, row, unit, rules([(r'can reclassify the outcomes as two instead of three', two and srs and fixed),       # CONCEPT
                                   (r'trials are not independent', not srs), (r'no fixed number of trials', not fixed),
-                                  (r'probability of success is not the same', False)]), 'CONCEPT: two outcomes by reclassifying')
+                                  (r'probability of success is not the same', False),
+                                  (r'correct, but only if the probability of success is exactly 0\.5', False)]),   # CONCEPT: any fixed p
+                 'CONCEPT: two outcomes by reclassifying')
 
 
 def c_pmf(q, row, unit, i, j):
@@ -1090,7 +1145,8 @@ def c_pmf(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^No\. Exactly \d+ passing \w+ has probability only about (\d+(?:\.\d+)?), which is less than one-half', lambda m: D(m.group(1)) == P4 and P < Fraction(1, 2)),
                                   (r'^Yes\. Because exactly \d+ is the most likely value, it occurs in more than half', P > Fraction(1, 2)),
                                   (r'^Yes\. A probability of about (\d+(?:\.\d+)?) is high enough', lambda m: P > Fraction(9, 10)),
-                                  (r'^No, but only because exactly \d+ passing \w+ can never actually occur', P == 0)]), 'P = %s' % P4)
+                                  (r'^No, but only because exactly \d+ passing \w+ can never actually occur', P == 0),
+                                  (r'^Yes\. P\(X ?≤ ?\d+\) is more than one-half, so most batches', F)]), 'P = %s' % P4)   # CONCEPT: P(X <= x) is not P(X = x)
 
 
 def c_binterp(q, row, unit, i, j):
@@ -1118,7 +1174,9 @@ def c_center(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^(\w+)\'s distribution is centered on a higher number of made shots, because a larger probability', lambda m: m.group(1) == hi),
                                   (r'^(\w+)\'s distribution is centered on a higher number of made shots, because a smaller probability', F),
                                   (r'^(\w+)\'s distribution is centered on a lower number of made shots', lambda m: hi is not None and m.group(1) != hi and False),
-                                  (r'^Both distributions are centered on the same number', pa == pb)]), 'means %s vs %s' % (n * pa / 100, n * pb / 100))
+                                  (r'^Both distributions are centered on the same number', pa == pb),
+                                  (r'^Both distributions are centered on half of the (\d+) shots', lambda m: pa == pb == 50 and int(m.group(1)) == n)]),
+             'means %s vs %s' % (n * pa / 100, n * pb / 100))
 
 
 def usual_bounds(q, row):
@@ -1140,8 +1198,14 @@ def c_usual(q, row, unit, i, j):
 
     def bounds_ok(m):
         return D(m.group(1)) == lo and D(m.group(2)) == hi
+    ein = b[6][0] <= s <= b[6][1]
     return J(q, row, unit, rules([(r'is usual, because it lies within the interval from (\d+(?:\.\d+)?) to (\d+(?:\.\d+)?)', lambda m: inside and bounds_ok(m)),
                                   (r'is unusual, because it lies outside the interval from (\d+(?:\.\d+)?) to (\d+(?:\.\d+)?)', lambda m: (not inside) and bounds_ok(m)),
+                                  # the choices name the rule, not the endpoints, since the Ch5 walk (A1, 2026-12-05)
+                                  (r'is usual, because it lies within μ ?± ?2 ?σ\.?$', ein),
+                                  (r'is unusual, because it lies outside μ ?± ?2 ?σ\.?$', not ein),
+                                  (r'is unusual, because it does not equal the mean', F),      # CONCEPT: usual is a range, not the mean
+                                  (r'is usual, because it lies within μ ?± ?3 ?σ', F),          # CONCEPT: the rule given is mu +- 2 sigma
                                   (r'cannot be judged without first finding the exact probability', F),
                                   (r'is impossible, because X can only equal the mean', F)]), '%s to %s, count %d' % (lo, hi, s))
 
@@ -1158,17 +1222,21 @@ def c_tail(q, row, unit, i, j):
         rs = [(r'^No\. Overbooking has probability only about (\d+(?:\.\d+)?), so it occurs on a small share', lambda m: ab(m) and P < th),
               (r'^Yes\. (?:Passengers|Patients) are very likely to show up, so most (?:flights|days) end up overbooked', P > th),
               (r'^Yes\. A chance of about (\d+(?:\.\d+)?) is high enough to expect overbooking on nearly every (?:flight|day)', lambda m: P > Fraction(9, 10)),
-              (r'^No\. An overbooking situation can never actually occur', P == 0)]
+              (r'^No\. An overbooking situation can never actually occur', P == 0),
+              (r'^Yes\. The clinic books more patients than it has slots, so most days more patients than slots show up', P > th),
+              (r'^No\. Overbooking happens only on the days when every booked patient shows up', F)]    # CONCEPT: X > slots, not X = n
     elif kind == 'negligible':
         rs = [(r'^No\. A probability of about (\d+(?:\.\d+)?) is not negligible', lambda m: ab(m) and P >= th),
               (r'^Yes\. A single (?:phone rarely fails|seed rarely fails to sprout), so more than one almost never does', P < th),
               (r'^Yes\. A probability of about (\d+(?:\.\d+)?) is small enough to treat as zero', lambda m: P < th),
-              (r'^No\. More than one (?:phone|seed) is certain to fail', P == 1)]
+              (r'^No\. More than one (?:phone|seed) is certain to fail', P == 1),
+              (r'^Yes\. A probability of about (\d+(?:\.\d+)?) is greater than (\d+(?:\.\d+)?), so .* is safe to ignore', F)]   # CONCEPT: the comparison reversed
     elif kind == 'good':
         rs = [(r'^No\. The probability of passing by guessing is only about (\d+(?:\.\d+)?)', lambda m: ab(m) and P < th),
               (r'^Yes\. Guessing each question gives a good chance', P >= th),
               (r'^Yes\. A chance of about (\d+(?:\.\d+)?) makes passing roughly even', lambda m: abs(P - Fraction(1, 2)) < Fraction(1, 20)),
-              (r'^No\. Passing by guessing is impossible', P == 0)]
+              (r'^No\. Passing by guessing is impossible', P == 0),
+              (r'^Yes\. Passing needs only about half of the questions correct, so the chance of passing is about 0\.5', abs(P - Fraction(1, 2)) < Fraction(1, 20))]
     else:
         rs = [(r'^Unlikely for a fair coin, so it is evidence the coin may be biased', P < th),
               (r'^Common for a fair coin', P >= th),
@@ -1198,6 +1266,10 @@ def rd1_facts(q, row):
     if not (n and p and T_):
         return None
     rows = T_[0]['rows']
+    if rows and len(rows[0]) == 2 and rows[0][0] == 'x' and not re.match(r'^\d+$', rows[0][1]):
+        # vertical table (5.2.RD1 since the Ch5 walk, 2026-12-05): header row "x | Probability", one row per x
+        body = [r for r in rows[1:] if len(r) >= 2]
+        return n, Fraction(p), [int(r[0]) for r in body], [Decimal(r[1]) for r in body]
     xs = [int(c) for c in rows[0][1:]] if rows and rows[0][0] == 'x' else None
     ps = [Decimal(c) for c in rows[1][1:]] if len(rows) > 1 else None
     return n, Fraction(p), xs, ps
@@ -1244,15 +1316,24 @@ def c_kickers(q, row, unit, i, j):
         return J(q, row, unit, rules([(r'stays closer to the mean, so it is more predictable', T), (r'makes more field goals on average', F),
                                       (r'attempts more field goals', F), (r'less predictable', F)]), 'CONCEPT: a smaller SD means less spread')
     sds = {r[0]: fr(r[1] * r[2] * (1 - r[2])).sqrt() for r in K}
+    shown = {r[0]: r[4] for r in K}
     lo = min(sds, key=sds.get)
+    hi = max(sds, key=sds.get)
+    # the Ch5 walk choices (B7 Option 1, 2026-12-05): a name and its reason; the SD quoted must be that kicker's table value
     return J(q, row, unit, rules([(r'^(.+) is more consistent\.?$', lambda m: m.group(1) == lo),
+                                  (r'^(.+), because his standard deviation of (\d+(?:\.\d+)?) is the smaller one\.?$',
+                                   lambda m: m.group(1) == lo and shown.get(m.group(1)) == D(m.group(2)) and lo != hi),
+                                  (r'^(.+), because his standard deviation of (\d+(?:\.\d+)?) is the larger one\.?$', F),   # CONCEPT: larger SD, more spread
+                                  (r'^Equally consistent, because both kickers have the same mean', len(set(sds.values())) == 1),   # CONCEPT: SD, not mean
+                                  (r'^(.+), because he attempts more field goals', F),                  # CONCEPT: attempts are not spread
                                   (r'equally consistent', len(set(sds.values())) == 1), (r'cannot be determined', F)]), 'smaller SD: %s' % lo)
 
 
 def exact_facts(q, row):
     t = txt(q, q.steps[0].get('questionStatement'), row)
     p = pct(t, r'has a closing rate of (\d+)%')
-    m = re.search(r'expect to close exactly (\d+) out of every (\d+) sales calls', t)
+    m = re.search(r'expect to close exactly (\d+) out of every (\d+) sales calls', t) or \
+        re.search(r'claims that, because of this rate, exactly (\d+) out of every (\d+) sales calls should close', t)   # Ch5 walk, 2026-12-05
     return (int(m.group(2)), p, int(m.group(1))) if p and m else None
 
 
@@ -1262,7 +1343,7 @@ def c_exact(q, row, unit, i, j):
         return [('ERROR', 'cannot-read-data', 'the stem could not be read.')]
     n, p, x = f
     P = R(bpmf(n, x, p) * 100, 2)
-    return J(q, row, unit, rules([(r'^The representative is incorrect\. μ ?= ?np ?= ?(\d+) is only a long-run average, so the chance of closing exactly (\d+) in one set of (\d+) calls is just (\d+(?:\.\d+)?)%',
+    return J(q, row, unit, rules([(r'^The representative is incorrect\. μ ?= ?np ?= ?(\d+) is only a long-run average, so the chance of closing exactly (\d+) in one set of (\d+) calls is (?:just )?(\d+(?:\.\d+)?)%',
                                    lambda m: (D(m.group(1)), int(m.group(2)), int(m.group(3)), D(m.group(4))) == (fr(n * p), x, n, P) and fr(n * p) == x),
                                   (r'^The representative is correct\. Because the expected value', bpmf(n, x, p) == 1),
                                   (r'^The representative is correct, because', bpmf(n, x, p) == 1)]), 'P(X = %d) = %s%%' % (x, P))
@@ -1280,7 +1361,8 @@ def c_zd(q, row, unit, i, j):
     if not f:
         return [('ERROR', 'cannot-read-data', 'the stem could not be read.')]
     return J(q, row, unit, rules([(r'^No\. A high probability of zero defects only means a small sample', T),             # CONCEPT
-                                  (r'^Yes\.', F), (r'^No, because a high probability of zero defects means the defect rate .* must actually be high', F)]),
+                                  (r'^Yes\.', F), (r'^No, because a high probability of zero defects means the defect rate .* must actually be high', F),
+                                  (r'^No, because a sample of only \d+ items is too small for any binomial probability', F)]),   # CONCEPT (Ch5 walk B10)
              'CONCEPT: P(X = 0) high does not mean no defects')
 
 
@@ -1291,7 +1373,7 @@ def c_poisson_is(q, row, unit, i, j):
     # CONCEPT: a count of separate events over a fixed interval of time, with no fixed number of trials, no stopping
     # event, no condition and no fixed schedule, is Poisson
     no = re.search(r'\b(?:time|proportion|percentage|out of|until|given they|every \d+ orders|runs out|breaks down)\b', s, re.I)
-    yes = re.match(r'^You count the number of .* (?:hour|minute|period|interval|window|day)\b', s)
+    yes = re.match(r'^You (?:count|record) the number of .* (?:hour|minute|period|interval|window|day)\b', s)   # "record": Ch5 walk
     kind = 'no' if no else 'yes' if yes else None
     if kind is None:
         return [('ERROR', 'cannot-read-scenario', 'the calculator could not classify the scenario.', s)]
@@ -1301,15 +1383,22 @@ def c_poisson_is(q, row, unit, i, j):
 def lambda_facts(q, row):
     h = head(q, row)
     m = re.search(r'receives an average of (\d+(?:\.\d+)?) calls per ([\w ]+?)\. Let X', h)
-    if not m:
-        return None
+    if m:
+        lam_, unitw = m.group(1), m.group(2)
+    else:
+        # "Let X be the number of calls a call center receives in one hour. X follows a Poisson distribution with λ = 3."
+        # (Ch5 walk, 2026-12-05)
+        m = re.search(r'Let X be the number of calls an? [\w ]+? receives in ([\w ]+?)\. X follows a Poisson distribution with λ ?= ?(\d+(?:\.\d+)?)', h)
+        if not m:
+            return None
+        lam_, unitw = m.group(2), m.group(1)
     p2 = txt(q, q.steps[1].get('questionStatement'), row)
     w = re.search(r'observed calls over ([\w ]+?), what would happen', p2)
-    a, b = minutes(m.group(2)), minutes(w.group(1)) if w else None
+    a, b = minutes(unitw), minutes(w.group(1)) if w else None
     if not a or not b:
         return None
-    lam = D(m.group(1))
-    return lam, lam * Decimal(b) / Decimal(a), m.group(2), Fraction(b, a)
+    lam = D(lam_)
+    return lam, lam * Decimal(b) / Decimal(a), unitw, Fraction(b, a)
 
 
 def c_lambda(q, row, unit, i, j):
@@ -1326,7 +1415,12 @@ def c_lambda(q, row, unit, i, j):
         return J(q, row, unit, rules([(r'^The new λ would stay (\d+(?:\.\d+)?)', lambda m: D(m.group(1)) == new),
                                       (r'^The new λ would be (\d+(?:\.\d+)?), since the expected number of calls is proportional to time, and probabilities would shift toward fewer', lambda m: D(m.group(1)) == new and new < lam),
                                       (r'^The new λ would double to (\d+(?:\.\d+)?)', lambda m: D(m.group(1)) == new),
-                                      (r'^The probabilities would not change at all', new == lam)]), 'new lambda %s' % new)
+                                      (r'^The probabilities would not change at all', new == lam),
+                                      # the Ch5 walk choices (2026-12-05)
+                                      (r'^The new λ would be (\d+(?:\.\d+)?), and the probabilities would shift toward fewer', lambda m: D(m.group(1)) == new and new < lam),
+                                      (r'^The new λ would be (\d+(?:\.\d+)?), and the probabilities would shift toward more', lambda m: D(m.group(1)) == new and new > lam),
+                                      (r'^The new λ would be (\d+(?:\.\d+)?), but the probabilities would not change', lambda m: D(m.group(1)) == new == lam)]),
+                     'new lambda %s' % new)
 
     def truth(s):
         s = s.replace(' ', '')
@@ -1378,12 +1472,18 @@ def ps_facts(q, row):
     return rate, rate * mins / per
 
 
+def ps_places(q, row):
+    """The places sigma is rounded to: one since the Ch5 walk (B3, 2026-12-05, the Solution's sigma line), two before."""
+    m = re.search(r'σ=sqrt\(λ\)=sqrt\([\d.]+\)≈\d+\.(\d+)', flat(q, row, 0))
+    return 1 if m and len(m.group(1)) == 1 else 2
+
+
 def c_pscale(q, row, unit, i, j):
     f = ps_facts(q, row)
     if not f:
         return [('ERROR', 'cannot-read-data', 'the rate or the period could not be read.')]
     rate, lam = f
-    sd = R(lam.sqrt(), 2)
+    sd = R(lam.sqrt(), ps_places(q, row))
 
     def truth(s):
         m = re.match(r'^The mean is (\d+(?:\.\d+)?) and the standard deviation is (about )?(\d+(?:\.\d+)?)\.?$', s)
@@ -1452,7 +1552,9 @@ def c_hurr(q, row, unit, i, j):
     P = 1 - pcdf(lam, k - 1)
     pc = R(P * 100, 0)
     if i == 0:
-        return J(q, row, unit, lambda s: D(s.rstrip('%')) == pc if re.fullmatch(r'[\d.]+%', s) else None, 'P(X >= %d) = %s%%' % (k, pc))
+        # a whole percent before the Ch5 walk, four decimal places since (B1, 2026-12-05)
+        return J(q, row, unit, lambda s: (D(s.rstrip('%')) == pc if s.endswith('%') else D(s) == R(P, 4)) if re.fullmatch(r'[\d.]+%?', s) else None,
+                 'P(X >= %d) = %s%% = %s' % (k, pc, R(P, 4)))
     return J(q, row, unit, rules([(r'^No\. At about (\d+)% a year it happens several times in a generation', lambda m: D(m.group(1)) == pc and P * 20 >= 2),
                                   (r'^Yes\. A probability near (\d+)% means such a year comes about once in a generation', lambda m: abs(P * 25 - 1) < Decimal('0.5')),
                                   (r'^Yes\. Because the mean', F),
@@ -1474,7 +1576,9 @@ def c_goals(q, row, unit, i, j):
     P = ppmf(lam, 0)
     pc = R(P * 100, 1)
     if i == 0:
-        return J(q, row, unit, lambda s: D(s.rstrip('%')) == pc if re.fullmatch(r'[\d.]+%', s) else (False if re.fullmatch(r'[\d.]+', s) else None), 'P(X = 0) = %s%%' % pc)
+        # a percent to one place before the Ch5 walk, four decimal places since (B1, 2026-12-05); the mean 2.93 is not a probability
+        return J(q, row, unit, lambda s: D(s.rstrip('%')) == pc if re.fullmatch(r'[\d.]+%', s) else (D(s) == R(P, 4) if re.fullmatch(r'[\d.]+', s) else None),
+                 'P(X = 0) = %s%% = %s' % (pc, R(P, 4)))
     cnt = m * P
     t2 = txt(q, q.steps[1].get('questionStatement'), row)
     th = re.search(r'Treat a result as a freak only if it is expected less than once in a (\d+)-match season', t2)
@@ -1484,7 +1588,8 @@ def c_goals(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^The claim overstates it\. A 0–0 is uncommon, but it still happens many times a season', cnt > 5),
                                   (r'^The claim is correct\. A 0–0 is almost impossible', cnt < 1),
                                   (r'^The claim is beside the point', F),
-                                  (r'^The claim is correct\. Since about (\d+(?:\.\d+)?)% is a small percentage', lambda m_: cnt < 1)]), '%.1f expected 0-0 matches' % cnt)
+                                  (r'^The claim is correct\. Since about (\d+(?:\.\d+)?)% is a small percentage', lambda m_: cnt < 1),
+                                  (r'^The claim is correct\. Since (\d+(?:\.\d+)?) is a small probability', lambda m_: cnt < 1)]), '%.1f expected 0-0 matches' % cnt)
 
 
 # 5.4
@@ -1495,7 +1600,13 @@ def c_hyper_why(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^This is hypergeometric because each draw changes the probability of success', wr and alt == 'binomial'),     # CONCEPT
                                   (r'^This is hypergeometric because it counts items drawn from a finite group, not events in an interval', wr and alt == 'Poisson'),
                                   (r'^This is hypergeometric because it counts items drawn without replacement, not a continuous measurement', wr and alt == 'normal'),
-                                  (r'^This is hypergeometric because \w+ distributions (?:require|cannot)', F)]), 'CONCEPT: without replacement vs %s' % alt)
+                                  (r'^This is hypergeometric because \w+ distributions (?:require|cannot)', F),
+                                  # the Ch5 walk choices (2026-12-05): each names a false reason
+                                  (r'^This is hypergeometric because the probability of success stays the same on every draw', F),   # CONCEPT: a binomial trait
+                                  (r'^This is hypergeometric because each item can fall into more than two categories', F),           # CONCEPT: two types here
+                                  (r'^This is hypergeometric because the sample is too small for a \w+ model', F),                    # CONCEPT: no size rule
+                                  (r'^This is hypergeometric because the items occur at a constant average rate', F)]),               # CONCEPT: a Poisson trait
+             'CONCEPT: without replacement vs %s' % alt)
 
 
 def hi_facts(q, row):
@@ -1515,6 +1626,9 @@ def c_hinterp(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^In about (\d+)% of such samples, exactly (\d+) of the selected', lambda m: D(m.group(1)) == P == st and int(m.group(2)) == x),
                                   (r'^In about (\d+)% of such samples, at least (\d+) of the selected', lambda m: D(m.group(1)) == ge),
                                   (r'^About (\d+)% of all (\d+) ', lambda m: D(m.group(1)) == R(Fraction(k * 100, N), 0)),
+                                  # Ch5 walk (2026-12-05): "About 40% of the 10 defective phone chargers in the batch would be selected."
+                                  # On average n/N of the k items are selected
+                                  (r'^About (\d+)% of the (\d+) [\w -]+? in the [\w -]+? would be selected', lambda m: int(m.group(2)) == k and D(m.group(1)) == R(Fraction(n * 100, N), 0)),
                                   (r'^Exactly (\d+) of the (\d+) selected', lambda m: hpmf(N, k, n, int(m.group(1))) == 1)]), 'P(X = %d) = %s%%' % (x, P))
 
 
@@ -1570,6 +1684,8 @@ def c_htail(q, row, unit, i, j):
         a = re.match(r'^She would be (over|under)estimating it, but the difference is always too small to matter', s)
         if a:
             return False if gap > Fraction(1, 100) else None
+        if re.match(r'^She would be misjudging it, but whether too high or too low depends only on the sample size', s):
+            return False if direction else None        # the grid's direction holds for every sample size (Ch5 walk choice)
         return None
     return J(q, row, unit, truth, '%s event: binomial %sestimates (grid)' % ('high' if high else 'typical', direction))
 
@@ -1579,6 +1695,9 @@ def c_walleye(q, row, unit, i, j):
     t = txt(q, q.steps[2].get('questionStatement'), row)
     off = N1(r'off by as much as (\d+) fish', t, int)
     low = N1(r'could be as low as about (\d+)', t, int)
+    rng = N1(r'gives a range of (\d+) fish on either side of the estimate', t, int)     # Ch5 walk A37 (2026-12-05)
+    if f and off is None and low is None and rng is not None:
+        off, low = rng, int(R(Fraction(f["n"] * f["k"], f["x"]), 0)) - rng
     if not f or off is None or low is None:
         return [('ERROR', 'cannot-read-data', 'the estimate or its range could not be read.')]
     Nh = R(Fraction(f['n'] * f['k'], f['x']), 0)
@@ -1590,7 +1709,9 @@ def c_walleye(q, row, unit, i, j):
     return J(q, row, unit, rules([(r'^About (\d+) fish, because the limit should use the low end of the estimate', lambda m: ok_low and val(m) == R(share * low, 0)),
                                   (r'^About (\d+) fish, because the limit should use the high end', F),
                                   (r'^About (\d+) fish, because that is (\d+)% of the estimated population', F),            # CONCEPT: not the safest
-                                  (r'^About (\d+) fish, because that is the size of the estimated population', F)]), 'low end %s, 35%% = %s' % (low, R(share * low, 0)))
+                                  (r'^About (\d+) fish, because that is the size of the estimated population', F),
+                                  (r'^About (\d+) fish, because the limit of (\d+) should be lowered by (\d+) fish', F)]),      # CONCEPT: the range is the estimate's
+             'low end %s, 35%% = %s' % (low, R(share * low, 0)))
 
 
 def c_walleye2(q, row, unit, i, j):
@@ -1605,6 +1726,7 @@ def c_walleye2(q, row, unit, i, j):
         cv.append(sd / fr(mu))
     return J(q, row, unit, rules([(r'^The spring estimate, because its coefficient of variation is much smaller', cv[0] * 3 < cv[1]),
                                   (r'^The summer estimate, because it sampled a deeper part', F),
+                                  (r'^The summer estimate, because its coefficient of variation is much smaller', cv[1] * 3 < cv[0]),
                                   (r'^The summer estimate, because its recapture count has a smaller standard deviation', F),        # CONCEPT
                                   (r'^The spring estimate, because more fish were tagged', k1 > k2 and None)]), 'CV %.3f vs %.3f' % (cv[0], cv[1]))
 
@@ -1700,7 +1822,8 @@ def v_suppliers(q, row, spec):
     s = sol(q, row).replace(' ', '')
     for name, d, E in (('A', f[0], EA), ('B', f[1], EB)):
         line = '+'.join('%s(%s)' % (x, p) for x, p in d) + '=%s' % R(E, 2)
-        if line not in s:
+        dot = '+'.join('%s⋅%s' % (x, p) for x, p in d) + '=%s' % R(E, 2)      # "1⋅0.60+2⋅0.30" since the Ch5 walk (2026-12-05)
+        if line not in s and dot not in s:
             out.append(err('solution-line', 'Part 1 solution', 'the expected value of Supplier %s is missing or wrong.' % name, line))
     return out
 
@@ -1738,8 +1861,13 @@ def v_returns(q, row, spec):
         if got != want_rows:
             out.append(err('table', 'Part 1 solution', 'a row of a calculation table is not x, P, xP, x^2 P.', '%s vs %s' % (got[:2], want_rows[:2])))
         m, s2, v = var_parts(d)
-        out += lines(q, row, 0, ['=%s-(%.1f)2=%s' % (s_(s2), m, s_(v)), 'σ=sqrt(%s)≈%s%%' % (s_(v), R(v.sqrt(), 1)),
-                                 'P(X=xi)=%s%%σ2' % ('%.1f' % m if m == int(m) else s_(m))])
+        # "P(X=xi)=7.5%σ2", and "μ=E(XG)=∑[xi⋅P(XG=xi)]=7.5%σ2" since the Ch5 walk (2026-12-05): the variable may be
+        # named after the investment
+        f0 = flat(q, row, 0)
+        mm = '%.1f' % m if m == int(m) else s_(m)
+        if not re.search(r'P\(X\w?=xi\)\]?=%s%%σ2' % re.escape(mm), f0):
+            out.append(err('solution-line', 'Part 1 solution', 'a line of the Solution is missing or wrong.', 'P(X=xi)]=%s%%σ2' % mm))
+        out += lines(q, row, 0, ['=%s-(%.1f)2=%s' % (s_(s2), m, s_(v)), 'σ=sqrt(%s)≈%s%%' % (s_(v), R(v.sqrt(), 1))])
     sg, sb = (R(var_parts(d)[2].sqrt(), 1) for d in f)
     out += lines(q, row, 0, ['isabout%s%%forgoldandabout%s%%forthebonds' % (sg, sb)]) + lines(q, row, 1, ['isabout%s%%forgoldandabout%s%%forthebonds' % (sg, sb)])
     return out
@@ -1751,6 +1879,17 @@ def v_life(q, row, spec):
         return unread('the policies', ask(q, row)[:200])
     out = need(q, row, 0, [12 * f['prem'], f['pa'], f['pb'], R(f['ga'], 2), R(f['gb'], 2), R(f['ga'] * f['n'], 0), R(f['gb'] * f['n'], 0)])
     c = lambda x: '{:,}'.format(int(x)) if x == int(x) else str(x)
+    yr = 12 * f['prem']
+    if 'premium=12⋅$' in flat(q, row, 0):
+        # the book's two-outcome table for each state (Ch5 walk B9 Option 1, 2026-12-05): gain x = premium - payout or
+        # premium, E = (premium - payout) P(dies) + premium P(survives), then the profit for n policies
+        want = ['(%s%s)=%s' % (f['ra'], f['per'], s_(f['pa'])), '(%s%s)=%s' % (f['rb'], f['per'], s_(f['pb'])),
+                'premium=12⋅$%s=$%s' % (f['prem'], yr), '$%s>$%s' % tuple(sorted([str(R(f['ga'], 2)), str(R(f['gb'], 2))], key=D, reverse=True))]
+        for st, pay, pd, g in (('M', f['payA'], f['pa'], f['ga']), ('C', f['payB'], f['pb'], f['gb'])):
+            want += ['=(%s)⋅%s+%s⋅%s=$%s' % (c(yr - pay), s_(pd), yr, s_(1 - pd), R(g, 2)),
+                     '=%s⋅$%s=$%s' % (c(f['n']), R(g, 2), c(R(g * f['n'], 0))),
+                     'percustomeris$%s,andthetotalexpectedprofitfrom%scustomersis$%s' % (R(g, 2), c(f['n']), c(R(g * f['n'], 0)))]
+        return out + lines(q, row, 0, want)
     return out + lines(q, row, 0, ['(%s%s)=%s' % (f['ra'], f['per'], s_(f['pa'])), '(%s%s)=%s' % (f['rb'], f['per'], s_(f['pb'])),
                                    'premium=12($%s)=$%s' % (f['prem'], 12 * f['prem']),
                                    '=$%s-$%s(%s)=$%s' % (12 * f['prem'], c(f['payA']), s_(f['pa']), R(f['ga'], 2)),
@@ -1796,8 +1935,12 @@ def v_pmf(q, row, spec):
             out.append(err('table', 'Part 1 solution', 'the distribution table is not P(X = x) for x = 0 to n, to four places.', '%s vs %s' % (got[:3], want[:3])))
     P = probs[x]
     out += need(q, row, 0, [n, x, R(P, 4), C(n, x)]) + need(q, row, 1, [R(P, 4)])
-    out += lines(q, row, 0, ['(n=%d,p=%s)' % (n, s_(p)), 'P(X=%d)=%d⋅%s%d⋅%s%d%s%s' % (x, C(n, x), s_(p), x, s_(1 - p), n - x,
-                                                                                  '=' if R(P, 4) == fr(P) else '≈', R(P, 4))])
+    sign = '=' if R(P, 4) == fr(P) else '≈'
+    old_line = 'P(X=%d)=%d⋅%s%d⋅%s%d%s%s' % (x, C(n, x), s_(p), x, s_(1 - p), n - x, sign, R(P, 4))
+    # the worked line with the p^x and (1-p)^(n-x) values (Ch5 walk A15, 2026-12-05)
+    new_line = 'P(X=%d)=%dC%d⋅(%s)%d⋅(1-%s)%d=%d⋅%s⋅%s%s%s' % (x, n, x, s_(p), x, s_(p), n - x, C(n, x), s_(Fraction(p) ** x),
+                                                           s_(Fraction(1 - p) ** (n - x)), sign, R(P, 4))
+    out += lines(q, row, 0, ['(n=%d,p=%s)' % (n, s_(p)), new_line if new_line.replace(' ', '') in flat(q, row, 0) else old_line])
     out += card_numbers(q, row, 0, [fr(p), n, x], [P]) + card_params(q, row, 0, n, p, {x}, {x})
     return out
 
@@ -1826,11 +1969,25 @@ def v_usual(q, row, spec):
     n, p, s, mu, sd, (lo, hi), (elo, ehi) = b
     out = need(q, row, 0, [n, fr(p), R(mu, 2)]) + need(q, row, 1, [R(mu, 2), R(sd, 2), fr(n * p * (1 - p))]) + need(q, row, 2, [lo, hi, s])
     sdr, m2 = R(sd, 2), R(mu, 2)
+    full = 'atfullprecision' in flat(q, row, 2)
+    if full:
+        # the endpoints from sigma at full precision (Ch5 walk A1, 2026-12-05): mu - 2(sigma to six places), to two places
+        sd6 = R(sd, 6)
+        lo, hi = R(m2 - 2 * sd6, 2), R(m2 + 2 * sd6, 2)
+        out = need(q, row, 0, [n, fr(p), R(mu, 2)]) + need(q, row, 1, [R(mu, 2), R(sd, 2), fr(n * p * (1 - p))]) + need(q, row, 2, [lo, hi, s, sd6])
     lt = lambda a, b: '≤' if a <= b else '>'
     cmp_ = ('%s≤%d≤%s' % (lo, s, hi)) if lo <= s <= hi else ('%d<%s' % (s, lo) if s < lo else '%s<%d' % (hi, s))
     out += lines(q, row, 0, ['μ=np=%d⋅%s=%s' % (n, s_(p), m2)])
     out += lines(q, row, 1, ['sqrt(%s(1-%s))=sqrt(%s)%s%s' % (m2, s_(p), s_(n * p * (1 - p)), '=' if sdr == sd else '≈', sdr)])
-    out += lines(q, row, 2, ['μ-2σ=%s-2(%s)=%s' % (m2, sdr, lo), 'μ+2σ=%s+2(%s)=%s' % (m2, sdr, hi), cmp_])
+    if full:
+        f2 = flat(q, row, 2)
+        for sg, e in (('-', lo), ('+', hi)):
+            pat = r'μ\%s2σ[=≈]%s\%s2\(%s\)[=≈]%s' % (sg, re.escape(str(m2)), sg, re.escape(s_(sd6) if sd6 == sd else str(sd6)), re.escape(str(e)))
+            if not re.search(pat, f2):
+                out.append(err('solution-line', 'Part 3 solution', 'a line of the Solution is missing or wrong.', 'μ%s2σ≈%s%s2(%s)≈%s' % (sg, m2, sg, sd6, e)))
+        out += lines(q, row, 2, [cmp_])
+    else:
+        out += lines(q, row, 2, ['μ-2σ=%s-2(%s)=%s' % (m2, sdr, lo), 'μ+2σ=%s+2(%s)=%s' % (m2, sdr, hi), cmp_])
     end = sol(q, row, 1)
     if ('approximately %s' % sdr in end) == (sdr == sd):
         out.append(err('solution-line', 'Part 2 solution', 'the closing sentence says "approximately" for an exact value, or leaves it out for a rounded one.', end[-80:]))
@@ -1873,11 +2030,21 @@ def v_zero(q, row, spec):
     n, p, n2, p2 = f
     a, b = (1 - p) ** n, (1 - p2) ** n2
     out = []
-    T_ = [t for t in cum_tables(q, row, 0)] + [t for t in cum_tables(q, row, 1)]
-    out += check_cum_tables(q, row, 0, (0, p)) + check_cum_tables(q, row, 1, (0, p2))
+    # the standard binomial table (Table D) since the Ch5 walk (B4, 2026-12-05), the cumulative table before
+    pmf = bool(cum_tables(q, row, 0, 'Binomial probabilities, P(X=x)'))
+    out += check_cum_tables(q, row, 0, (0, p), pmf) + check_cum_tables(q, row, 1, (0, p2), pmf)
     out += need(q, row, 0, [n, fr(1 - p), R(a, 4)]) + need(q, row, 1, [n2, fr(1 - p2), R(b, 4)])
     out += card_numbers(q, row, 0, [fr(p), fr(1 - p), n, 0], [a]) + card_numbers(q, row, 1, [fr(p2), fr(1 - p2), n2, 0], [b])
     out += card_params(q, row, 0, n, p, {0}, {0}) + card_params(q, row, 1, n2, p2, {0}, {0})
+    if 'P(Y=0)' in flat(q, row, 1):
+        # A39 (Ch5 walk, 2026-12-05): 1 - p as written (0.9, not 0.9000), Y for the new supplier, then the two compared
+        sg = lambda u, v: '>' if u > v else '<' if u < v else '='
+        out += lines(q, row, 0, ['P(X=0)=(1-%s)%d=(%s)%d%s%s' % (s_(p), n, s_(1 - p), n, '=' if R(a, 4) == fr(a) else '≈', R(a, 4))])
+        out += lines(q, row, 1, ['P(Y=0)=(1-%s)%d=(%s)%d%s%s' % (s_(p2), n2, s_(1 - p2), n2, '=' if R(b, 4) == fr(b) else '≈', R(b, 4))])
+        cmp_ = 'Comparingthetwoprobabilities:%s%s%s' % (R(b, 4), sg(R(b, 4), R(a, 4)), R(a, 4))     # after the cards
+        if cmp_ not in sol(q, row, 1).replace(' ', ''):
+            out.append(err('solution-line', 'Part 2 solution', 'a line of the Solution is missing or wrong.', cmp_))
+        return out
     out += lines(q, row, 0, ['P(X=0)=(1-%s)%d=(%.4f)%d≈%s' % (s_(p), n, 1 - p, n, R(a, 4))])
     out += lines(q, row, 1, ['P(X=0)=(1-%s)%d=(%.4f)%d≈%s' % (s_(p2), n2, 1 - p2, n2, R(b, 4))])
     return out
@@ -1892,6 +2059,10 @@ def v_btable(q, row, spec):
     if xs != list(range(n + 1)) or ps != [R(bpmf(n, k, p), 4) for k in range(n + 1)]:
         out.append(err('table', 'stem table', 'the table is not P(X = x) for x = 0 to n, to four places.', '%s / %s' % (ps, [str(R(bpmf(n, k, p), 4)) for k in range(n + 1)])))
     cap = tables(q, q.d.get('questionHeader') or '', row)[0]['caption']
+    if not cap:
+        # the title is a centred <p> above the table (Copy Data form, Ch5 walk A49, 2026-12-05)
+        m = re.search(r'(Binomial distribution for .*?) x \| Probability', head(q, row))
+        cap = m.group(1) if m else ''
     if not re.search(r'among %d \w+, with a %s probability' % (n, re.escape(s_(p) if len(s_(p)) > 3 else '%.2f' % float(p))), cap):
         out.append(err('table', 'stem table', 'the table title does not give the n and p of the stem.', cap))
     mode = xs[ps.index(max(ps))] if ps else None
@@ -1911,6 +2082,14 @@ def v_kickers(q, row, spec):
     if K[0][3] != K[1][3]:
         out.append(err('stem-data', 'Solution', 'the two means differ, but the Solution says they are the same.', (K[0][3], K[1][3])))
     lo, hi = sorted(K, key=lambda r: r[4])
+    if 'Comparingthetwostandarddeviations:' in sol(q, row, 0).replace(' ', ''):
+        # Ch5 walk A2 (2026-12-05): the sentence without the values, then the centred comparison
+        out += lines(q, row, 0, ['the same mean of %s made' % K[0][3], 'From the table, %s has the smaller standard deviation and %s the larger.' % (lo[0], hi[0])])
+        pat = r'Comparingthetwostandarddeviations:σ%s[=≈]%s<%s[=≈]σ%s' % tuple(re.escape(str(x).replace(' ', '')) for x in (lo[0], lo[4], hi[4], hi[0]))
+        if not re.search(pat, sol(q, row, 0).replace(' ', '')):
+            out.append(err('solution-line', 'Part 1 solution', 'the comparison of the two standard deviations is missing or wrong.',
+                           'σ%s≈%s<%s≈σ%s' % (lo[0], lo[4], hi[4], hi[0])))
+        return out
     out += lines(q, row, 0, ['the same mean of %s made' % K[0][3], '%s has the smaller standard deviation (%s) and %s the larger (%s)' % (lo[0], lo[4], hi[0], hi[4])])
     return out
 
@@ -1961,7 +2140,8 @@ def v_lambda(q, row, spec):
     if not f:
         return unread('the rate', head(q, row)[:200])
     lam, new, _, ratio = f
-    return need(q, row, 1, [lam, new]) + need(q, row, 2, [new]) + lines(q, row, 1, ['newλ=%s×(%d%d)=%s' % (s_(lam), ratio.numerator, ratio.denominator, s_(new))])
+    mul = '⋅' if 'newλ=%s⋅(' % s_(lam) in flat(q, row, 1) else '×'      # the book's dot since the Ch5 walk (2026-12-05)
+    return need(q, row, 1, [lam, new]) + need(q, row, 2, [new]) + lines(q, row, 1, ['newλ=%s%s(%d%d)=%s' % (s_(lam), mul, ratio.numerator, ratio.denominator, s_(new))])
 
 
 def v_pinterp(q, row, spec):
@@ -1975,6 +2155,9 @@ def v_pinterp(q, row, spec):
         out.append(err('stem-data', 'stem', 'the P(X = x) stated has %d decimal places, not four (or the older three).' % dp, str(st)))
     elif R(ppmf(lam, x), dp) != st:
         out.append(err('stem-data', 'stem', 'the P(X = x) stated is not the Poisson value.', '%s vs %s' % (st, R(ppmf(lam, x), dp))))
+    if flat(q, row, 0).startswith('ForaPoissonrandomvariableX,theprobabilityofobtaining'):
+        # the book's definition opens the Solution and the "average is lambda" sentence is gone (Ch5 walk A14, 2026-12-05)
+        return out + need(q, row, 0, [x, st])
     return out + need(q, row, 0, [x, st, lam])
 
 
@@ -1985,8 +2168,9 @@ def v_pscale(q, row, spec):
     rate, lam = f
     mins = N1(r'randomly selected (\d+)-minute period', ask(q, row), int)
     per = 60 if 'per hour' in ask(q, row) else 1
-    return need(q, row, 0, [rate, lam, R(lam.sqrt(), 2)]) + lines(q, row, 0, [
-        'λ=%s⋅(%d÷%d)=%s' % (s_(rate), mins, per, s_(lam)), 'σ=sqrt(λ)=sqrt(%s)%s%s' % (s_(lam), '=' if R(lam.sqrt(), 2) == lam.sqrt() else '≈', R(lam.sqrt(), 2))])
+    dp = ps_places(q, row)
+    return need(q, row, 0, [rate, lam, R(lam.sqrt(), dp)]) + lines(q, row, 0, [
+        'λ=%s⋅(%d÷%d)=%s' % (s_(rate), mins, per, s_(lam)), 'σ=sqrt(λ)=sqrt(%s)%s%s' % (s_(lam), '=' if R(lam.sqrt(), dp) == lam.sqrt() else '≈', R(lam.sqrt(), dp))])
 
 
 def v_patleast(q, row, spec):
@@ -1997,6 +2181,9 @@ def v_patleast(q, row, spec):
     out = []
     if R(1 - ppmf(lam, 0), 4) != st:
         out.append(err('stem-data', 'stem', 'the P(X >= 1) stated is not 1 - e^(-lambda).', '%s vs %s' % (st, R(1 - ppmf(lam, 0), 4))))
+    if flat(q, row, 0).startswith('ForaPoissonrandomvariableX,theprobabilityofobtaining'):
+        # the book's definition opens the Solution and the "average is lambda" sentence is gone (Ch5 walk A20, 2026-12-05)
+        return out + need(q, row, 0, [st, R(ppmf(lam, 0), 4)])
     return out + need(q, row, 0, [st, R(ppmf(lam, 0), 4), lam])
 
 
@@ -2040,7 +2227,12 @@ def v_hurr(q, row, spec):
     out += card_numbers(q, row, 0, [lam, k, k - 1], [P, pcdf(lam, k - 1)]) + card_params(q, row, 0, ks={k, k - 1}, lam=lam)
     s2 = sol(q, row, 1)
     a, b = R(20 * P, 0), R(30 * P, 0)
-    if 'roughly 20 to 30 years' not in s2 or 'about %s to %s such years' % (a, b) not in s2:
+    g = N1(r'Take a generation to be (\d+) years', txt(q, q.steps[1].get('questionStatement'), row), int)
+    if g:
+        # the generation is given in the question since the Ch5 walk (B2 Option 1, 2026-12-05): g P(X >= k), then compared with 1
+        e = R(g * R(P, 4), 0)
+        out += lines(q, row, 1, ['%d⋅%s≈%s' % (g, R(P, 4), e), '%s%s1' % (e, '>' if e > 1 else '<' if e < 1 else '=')])
+    elif 'roughly 20 to 30 years' not in s2 or 'about %s to %s such years' % (a, b) not in s2:
         out.append(err('solution-line', 'Part 2 solution', 'the number of such years in a generation is wrong.', '%s to %s' % (a, b)))
     # the table excerpt (Table panel): every row is the Poisson P(X = x) to four places; its sum and the complement
     tab = [t for t in tables(q, q.steps[0].get('solution'), row) if t['rows'] and t['rows'][0][0] == 'x']
@@ -2051,6 +2243,11 @@ def v_hurr(q, row, spec):
     tp = ''.join(txt(q, h_, row) for tl, h_ in panels(q, 0) if tl == 'table').replace(' ', '')
     rs = [R(ppmf(lam, x), 4) for x in range(k)]
     for w in ('P(X≤%d)=%s=%s' % (k - 1, '+'.join(map(str, rs)), sum(rs)), 'P(X≥%d)=1-%s=%s≈%s%%' % (k, sum(rs), 1 - sum(rs), R((1 - sum(rs)) * 100, 0))):
+        if w.endswith('%') and w not in tp:
+            w = w[:w.rfind('≈')]          # four places, no percent, since the Ch5 walk (B1, 2026-12-05)
+            if not re.search(re.escape(w) + r'(?![\d%≈])', tp):
+                out.append(err('solution-line', 'Part 1 table panel', 'a line of the table route is missing or wrong.', w))
+            continue
         if w not in tp:
             out.append(err('solution-line', 'Part 1 table panel', 'a line of the table route is missing or wrong.', w))
     if 'x=0throughx=%d' % (k - 1) not in tp:
@@ -2070,11 +2267,14 @@ def v_goals(q, row, spec):
     if not g or R(Fraction(g, m), 2) != lam:
         out.append(err('stem-data', 'stem', 'the mean is not goals / matches.', (g, m, lam)))
     P = ppmf(lam, 0)
-    out += need(q, row, 0, [lam, R(P, 4)]) + need(q, row, 1, [m, R(P, 3), R(m * R(P, 3), 0)])
+    new = 'FromPart1,P(X=0)≈' in flat(q, row, 1)        # four places carried into Part 2 since the Ch5 walk (B1, 2026-12-05)
+    dp = 4 if new else 3
+    out += need(q, row, 0, [lam, R(P, 4)]) + need(q, row, 1, [m, R(P, dp), R(m * R(P, dp), 0)])
     out += card_numbers(q, row, 0, [lam, 0], [P]) + card_params(q, row, 0, ks={0}, lam=lam)
-    c = R(m * R(P, 3), 0)
+    c = R(m * R(P, dp), 0)
     out += lines(q, row, 0, ['P(X=0)=(e-%s%s00!)=e-%s≈%s' % (lam, lam, lam, R(P, 4)), 'sox=0andthemeanis%s' % lam])
-    out += lines(q, row, 1, ['P(X=0)isabout%s%%' % R(P * 100, 1), '%d⋅%s≈%s' % (m, R(P, 3), c), '%s%s1' % (c, '>' if c > 1 else '<'), 'expectedabout%stimes' % c])
+    out += lines(q, row, 1, ['FromPart1,P(X=0)≈%s' % R(P, 4) if new else 'P(X=0)isabout%s%%' % R(P * 100, 1), '%d⋅%s≈%s' % (m, R(P, dp), c),
+                             '%s%s1' % (c, '>' if c > 1 else '<'), 'expectedabout%stimes' % c])
     return out
 
 
@@ -2116,6 +2316,9 @@ def v_walleye(q, row, spec):
     N0 = R(Nh, 0)
     t3 = txt(q, q.steps[2].get('questionStatement'), row)
     low = N1(r'could be as low as about (\d+)', t3, int)
+    rng = N1(r'gives a range of (\d+) fish on either side of the estimate', t3, int)     # Ch5 walk A37 (2026-12-05)
+    if low is None and rng is not None:
+        low = int(N0) - rng
     out = (need(q, row, 0, [k, n, x, R(Nh, 6), N0]) + need(q, row, 1, [fr(sh), R(Nh, 6), R(sh * Nh, 2), R(sh * Nh, 0), R(sh * Fraction(N0), 1)]))
     out += lines(q, row, 0, ['%d⋅(%dN)=%d' % (n, k, x), 'N=(%d⋅%d%d)≈%s≈%s' % (k, n, x, R(Nh, 6), N0)])
     out += lines(q, row, 1, ['%s⋅%s≈%s≈%s' % (s_(sh), R(Nh, 6), R(sh * Nh, 2), R(sh * Nh, 0)),
@@ -2151,7 +2354,8 @@ def v_walleye2(q, row, spec):
         if '≈%sσ=sqrt(%s)≈%s' % (var, var, sd) not in s2:
             out.append(err('solution-line', 'Part 2 solution', 'the variance line of a survey is missing or wrong.', '%s, sqrt %s' % (var, sd)))
         cv = R(sd / mu * 100, 0)
-        if not any('CV=(%s%s)≈%s%%' % (sd, m_, cv) in s3 for m_ in (mu, s_(mu))):
+        # "CV=((4.3106.0))⋅100%≈4%" (the book's CV formula with its 100%) since the Ch5 walk (2026-12-05)
+        if not any(w % (sd, m_, cv) in s3 for m_ in (mu, s_(mu)) for w in ('CV=(%s%s)≈%s%%', 'CV=((%s%s))⋅100%%≈%s%%')):
             out.append(err('solution-line', 'Part 3 solution', 'a coefficient of variation line is missing or wrong.', '%s/%s ≈ %s%%' % (sd, mu, cv)))
     out += lines(q, row, 0, ['thespringmeanis%sandthesummermeanis%s' % (want[0], want[3])])
     out += lines(q, row, 1, ['thespringstandarddeviationis%sandthesummerstandarddeviationis%s' % (want[2], want[5])])

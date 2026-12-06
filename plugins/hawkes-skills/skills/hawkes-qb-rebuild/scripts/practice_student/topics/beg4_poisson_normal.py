@@ -170,8 +170,10 @@ def check_choice(q, row, unit, spec, lab):
         return out + _judge(ch, truth, 'the value is P(X = 0)')
     if t == 'poisson_requirement':
         sc = cell(q, row, spec, 'scenario').lower()
-        kinds = {'indep': r'shift|trigger|cascade|flock|group|infect|burst|cluster|more likely',
-                 'rate': r'busier|peak|pile|fall away|crowd|summer|winter|rush|lunchtime|overnight',
+        # "one goal often makes several more goals likely", "many more tickets arrive on Monday than on Friday": 5.3.CQ8
+        # since the BEG4 Ch5 walk (2026-12-05)
+        kinds = {'indep': r'shift|trigger|cascade|flock|group|infect|burst|cluster|more likely|makes several more',
+                 'rate': r'busier|peak|pile|fall away|crowd|summer|winter|rush|lunchtime|overnight|more \w+ arrive on \w+ than on',
                  'count': r'length of time|depth|measured|anywhere in a range'}
         hit = [k for k, pat in kinds.items() if re.search(pat, sc)]
         if len(hit) != 1:
