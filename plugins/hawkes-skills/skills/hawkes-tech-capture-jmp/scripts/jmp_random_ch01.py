@@ -65,14 +65,20 @@ Try( FindWin( "Subset" ) << Close Window );
 Try( Close All( Data Tables, No Save ) );
 
 // ---------------- Method 1: Random Integer formula, with replacement
-dt1 = New Table( "Random IDs", Add Rows( %(n)d ) );
-dt1 << New Column( "Store ID", Numeric, Continuous,
-	Formula( Random Integer( %(lo)d, %(hi)d ) ) );
-Try( dt1 << Delete Columns( "Column 1" ) );
+// OT walk 1.3 F19 (Hala 2026-12-05): the student's own route and names. File > New > Data
+// Table gives "Untitled N" with Column 1; Rows > Add Rows n; Column Info renames Column 1 to
+// Store ID and gives it the formula. No column format: the steps set none.
+dt1 = New Table();
+dt1 << Add Rows( %(n)d );
+c1 = Column( dt1, 1 );
+c1 << Set Name( "Store ID" );
+c1 << Set Formula( Random Integer( %(lo)d, %(hi)d ) );
+c1 << Eval Formula;
+t1 = dt1 << Get Name;
 Wait( 1 );
-Try( FindWin( "Random IDs" ) << Size Window( 760, 330 ) );
+Try( FindWin( t1 ) << Size Window( 760, 330 ) );
 Wait( 1 );
-s1 = SaveShot( FindWin( "Random IDs" ), "%(out)s_m1_table.png" );
+s1 = SaveShot( FindWin( t1 ), "%(out)s_m1_table.png" );
 v1 = Column( dt1, "Store ID" ) << Get Values;
 Column( dt1, "Store ID" ) << Set Selected( 1 );
 Main Menu( "Column Info" );
@@ -82,10 +88,10 @@ Try( FindWin( "Store ID" ) << Close Window );
 lg ||= "m1 " || Char( s1 ) || " " || Char( s2 ) || " " || Char( v1 ) || "\\!n";
 
 // ---------------- Method 2: Subset, Random - sample size, without replacement
-dt2 = New Table( "Stores", Add Rows( %(hi)d ),
-	New Column( "Store ID", Numeric, Continuous,
-		Set Values( %(lo)d :: %(hi)d ) ) );
-Try( dt2 << Delete Columns( "Column 1" ) );
+// M2: File > New > Data Table, the IDs pasted into Column 1 (the panel keeps that name).
+dt2 = New Table();
+dt2 << Add Rows( %(hi)d );
+Column( dt2, 1 ) << Set Values( %(lo)d :: %(hi)d );
 Current Data Table( dt2 );
 dt2 << Bring Window To Front;
 Wait( 1 );
@@ -103,12 +109,14 @@ bb = w << XPath( "//ButtonBox" );
 For( i = 1, i <= N Items( bb ), i++,
 	If( (bb[i] << Get Button Name) == "OK", bb[i] << Click; Break() ) );
 Wait( 3 );
-dt3 = Data Table( "Subset of Stores" );
-v2 = Column( dt3, "Store ID" ) << Get Values;
-Try( FindWin( "Subset of Stores" ) << Size Window( 760, 330 ) );
+dt3 = Current Data Table();
+t3 = dt3 << Get Name;
+v2 = Column( dt3, 1 ) << Get Values;
+Try( FindWin( t3 ) << Size Window( 760, 330 ) );
 Wait( 1 );
-s4 = SaveShot( FindWin( "Subset of Stores" ), "%(out)s_m2_output.png" );
+s4 = SaveShot( FindWin( t3 ), "%(out)s_m2_output.png" );
 lg ||= "m2 " || Char( s3 ) || " " || Char( s4 ) || " " || Char( v2 ) || "\\!n";
+lg ||= "names " || t1 || " | " || (dt2 << Get Name) || " | " || t3 || " | " || (Column( dt3, 1 ) << Get Name) || "\\!n";
 Save Text File( "%(vals)s", lg );
 Save Text File( "%(done)s", "done" );
 """ % dict(n=N, lo=LO, hi=HI, out=out, vals=fwd(VALS), done=fwd(DONE))

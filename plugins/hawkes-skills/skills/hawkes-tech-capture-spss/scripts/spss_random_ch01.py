@@ -93,10 +93,10 @@ def shoot_window(w, path):
 
 
 def grid_crop(desk, path):
-    """Data Editor rows 1-10: the rig's output_crop framing, two rows taller."""
+    """Data Editor rows 1-10 on the Data View tab, menus and toolbar above (y = 0)."""
     h = S.find_data_hwnd(desk)
-    S.ensure_data_view(h)
-    S.set_foreground(h)
+    if not S.ensure_data_view(h):
+        raise RuntimeError("Data View tab did not come to the front")
     # Park the mouse in the screen's far corner, or a toolbar tooltip lands in the picture.
     try:
         import ctypes
@@ -106,9 +106,12 @@ def grid_crop(desk, path):
         pass
     time.sleep(0.9)
     full = S.capture_printwindow(h)
-    base = S.output_crop(full)
-    box = full.getbbox()
-    # output_crop returns rows 1-8; find its top again and extend by two rows (~48 px).
+    box = S.find_tab(full)
+    if box is None or not S.tab_selected(full, box):
+        full.save(path[:-4] + "_full.png")
+        raise RuntimeError("frame is not on Data View")
+    full = S.trim_black(full)
+    full.save(path[:-4] + "_full.png")
     g = full.convert("L"); px = g.load(); w, hh = g.size
     xs = range(160, w - 10)
     top = None
@@ -116,14 +119,53 @@ def grid_crop(desk, path):
         if sum(1 for x in xs if px[x, y] < 215) > 0.9 * len(xs):
             top = max(0, y - 75); break
     if top is None:
-        img = base
+        img = S.output_crop(full)
     else:
         # Like the Excel picture (author, 2026-10-29): the Data Editor's menus and toolbar
         # above the grid, several columns wide, ending at row 10.
-        full.save(path[:-4] + "_full.png")
         img = full.crop((0, 0, min(full.width, 720), top + (S.OUTPUT_BOX[3] - S.OUTPUT_BOX[1]) + 48))   # 31: no title bar
     img.save(path)
     return img
+
+
+def clear_launch_windows(desk, timeout=90):
+    """Until the Syntax/Workbook window is up: cancel Error Reporting Service and Session
+    Management (restore points) and close the Welcome window; all three block the run."""
+    end = time.time() + timeout
+    found_at = None
+    while time.time() < end:
+        sc.dismiss_stray_dialogs(desk)
+        try:
+            if list(desk.windows(title_re=sc.HOST_RE, top_level_only=True)):
+                if found_at is None:
+                    found_at = time.time()
+                elif time.time() - found_at > 8:
+                    return
+        except Exception:
+            pass
+        time.sleep(1.5)
+
+
+def load_data(desk, host, tries=3):
+    """Paste and run the data syntax, then prove it ran: SPSS writes the 325 IDs to a CSV.
+    When it did not (a launch window took the paste), clear the windows and paste again."""
+    csv0 = os.path.join(sc.SPS_DIR, "ch01_cap_m0.csv")
+    for t in range(tries):
+        if os.path.exists(csv0):
+            os.remove(csv0)
+        sc.run_syntax_paste(host, DATA + "SAVE TRANSLATE OUTFILE='%s' /TYPE=CSV /FIELDNAMES /REPLACE.\n" % csv0)
+        for _ in range(20):
+            if os.path.exists(csv0):
+                break
+            time.sleep(1)
+        time.sleep(0.8)
+        if os.path.exists(csv0) and len(open(csv0).read().split()) == HI + 1:
+            print("       data loaded (325 IDs)")
+            return
+        print("       data not loaded yet (try %d); clearing windows and pasting again" % (t + 1))
+        clear_launch_windows(desk, timeout=20)
+        host = sc.find_win(desk, sc.HOST_RE, timeout=30)
+    raise RuntimeError("the 325 IDs did not load")
 
 
 def read_csv(path, col):
@@ -143,21 +185,21 @@ def main():
             os.remove(f)
     seed = os.path.join(sc.SPS_DIR, "ch01_cap_seed.sps")
     open(seed, "w").write(DATA)
-    sc.kill_all_spss()
     from pywinauto.application import Application
     from pywinauto import Desktop
+    desk = Desktop(backend="uia")
+    sc.kill_all_spss()          # asks SPSS to exit first
     app = Application(backend="uia")
     app.start('"%s" "%s"' % (sc.find_exe(None), seed), timeout=120)
     pid = app.process
     time.sleep(sc._launch_wait() + 4)
-    desk = Desktop(backend="uia")
-    sc.dismiss_stray_dialogs(desk)
+    clear_launch_windows(desk)
     host = sc.find_win(desk, sc.HOST_RE, timeout=90)
     log, bad = [], 0
 
     # ---------------- Method 1: Compute Variable, with replacement
     try:
-        sc.run_syntax_paste(host, DATA)
+        load_data(desk, host)
         time.sleep(1.5)
         dlg = S.open_compute_dialog(desk, pid)
         S.fill_fields(S.get_hwnd(dlg), "Pick", EXPR)
@@ -215,6 +257,7 @@ def main():
         print("m2 FAILED (pictures NOT kept): %s" % e)
 
     json.dump(log, open(LOG, "w"), indent=1)
+    sc.exit_spss_gently()            # the next run then starts without the crash windows
     return 1 if bad else 0
 
 
