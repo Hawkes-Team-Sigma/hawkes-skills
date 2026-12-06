@@ -270,6 +270,46 @@ def source_column(q, name):
     return bool(filled) and len(filled) < len(vals) and all(re.search(r'Source:', v) for v in filled)
 
 
+def alt_route_column(q, name):
+    """A second-route clause column is no gap when it is empty in the versions where the two routes agree
+    (4.2.RD1 var[W], BEG4 Ch4 walk, Hala 2026-12-05): every filled cell starts ", or " and names the other
+    route's value; some versions are filled and some empty; the question accepts a second answer at credit 100
+    (isCorrect false), and a version is empty exactly when that answer equals the key, so the empty clause hides
+    nothing. (5.3.TB11/TB12 column K is never empty and needs no exemption.)"""
+    m = re.fullmatch(r'(\w+)\[([A-Z]+)\]', name)
+    if not m:
+        return False
+    vname, col = m.groups()
+    vals = [q.cell(vname, col, r) for r in range(q.nver)]
+    vals = [('' if v is None else str(v)) for v in vals]
+    filled = [v for v in vals if v.strip()]
+    if not filled or len(filled) == len(vals) or not all(v.startswith(', or ') for v in filled):
+        return False
+    ref = lambda a: re.fullmatch(r'\\variable\[(\w+)\]\[([A-Z]+)\]', (a.get('value') or '').strip())
+    num = lambda x: re.sub(r'<[^>]+>', '', str(x or '')).strip()
+    for st in q.d.get('steps', []):
+        ans = st.get('answers') or []
+        key = [ref(a) for a in ans if a.get('isCorrect')]
+        alt = [ref(a) for a in ans if not a.get('isCorrect') and a.get('credit') == 100]
+        if len(key) != 1 or not key[0] or not alt or not all(alt):
+            continue
+        ok = True
+        for r, v in enumerate(vals):
+            k = num(q.cell(*key[0].groups(), r))
+            a = [num(q.cell(*x.groups(), r)) for x in alt]
+            try:
+                same = all(Decimal(k) == Decimal(y) for y in a)
+            except Exception:
+                ok = False
+                break
+            if same != (not v.strip()) or (v.strip() and not any(y in v for y in a)):
+                ok = False
+                break
+        if ok:
+            return True
+    return False
+
+
 def check_text(q, rep):
     top = [('stem', q.d.get('questionStatement')), ('header', q.d.get('questionHeader')),
            ('scenario', q.d.get('scenario'))]
@@ -297,6 +337,8 @@ def check_text(q, rep):
                 if sign_column(q, mm):
                     continue
                 if source_column(q, mm):
+                    continue
+                if alt_route_column(q, mm):
                     continue
                 rep.add('ERROR', 'unfilled', place, f'{mm} has no value, so the student sees a gap.', row)
             # A reference typed inside a Set cell is not filled in by QB: the student sees the raw code

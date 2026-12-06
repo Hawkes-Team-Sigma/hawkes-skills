@@ -446,11 +446,15 @@ def energy_facts(q, row, spec):
 def pallet_facts(q, row):
     t = ask(q, row, 0)
     m = re.search(r'defect rate of about (\d+) ?%, so a pallet of (\d+) modules contains about (\d+) defective', t)
+    # 2026-12-05 rebuild (Hala approved): the Kiwa PI Berlin rate is context only, and the pallet is given outright,
+    # "Suppose this pallet of 20 modules contains exactly 2 defective ones"; the rate is then None (not tied to the pallet)
+    m2 = re.search(r'this pallet of (\d+) modules contains exactly (\d+) defective', t)
     k = re.search(r'randomly tests (\d+) of the (\d+) modules', t)
     th = re.search(r'is at least (0\.\d+); otherwise,? the pallet is returned', ask(q, row, 1))
-    if not (m and k and th):
+    if not ((m or m2) and k and th):
         return None
-    return tuple(int(x) for x in m.groups()) + tuple(int(x) for x in k.groups()) + (Fraction(th.group(1)),)
+    head = tuple(int(x) for x in m.groups()) if m else (None,) + tuple(int(x) for x in m2.groups())
+    return head + tuple(int(x) for x in k.groups()) + (Fraction(th.group(1)),)
 
 
 def bayes_rows(q, row, spec):
@@ -1406,7 +1410,11 @@ def v_deck(q, row, spec):
 def v_energy(q, row, spec):
     P, two = energy_facts(q, row, spec)
     out = []
-    if sum(P.values()) != 1 or set(P) != set(RENEW + FOSSIL + ('nuclear',)):
+    # Real data (Ember 2024) rounded to the table's places: the shares may miss 1 by at most half a unit in the last
+    # place per share (4.2.RD1, 2026-12-05 rebuild, Hala approved; the question notes the rounding and accepts both routes)
+    dp = max([-v.as_tuple().exponent for v in P.values()] or [0])
+    slack = Decimal(len(P)) * Decimal(5).scaleb(-dp - 1) if q.d.get('realData') else Decimal(0)
+    if abs(sum(P.values()) - 1) > slack or set(P) != set(RENEW + FOSSIL + ('nuclear',)):
         out.append(err('table', 'table', 'the shares do not add to 1, or a source is missing.', sum(P.values())))
     if not two or len(out) and set(P) != set(RENEW + FOSSIL + ('nuclear',)):
         return out + unread('the two sources')
@@ -1424,8 +1432,20 @@ def v_energy(q, row, spec):
         if 'P(%s)=%s' % (k, v) not in s0 and 'P(%s),is%s' % (k, v) not in s0:
             out.append(err('solution-line', 'Part 1 solution', 'a line of the calculation is missing or wrong.', 'P(%s) = %s' % (k, v)))
     out += lines(q, row, 0, ['%s+%s=%s' % (a, b, f4(a + b))])
+    # the Complement Rule route gives 1 - fossil, which differs from the added shares when the rounded shares do not
+    # add to 1; both are accepted (the second at credit 100), and the Solution's closing names the other value
+    comp = 1 - fos
     out += lines(q, row, 1, ['+'.join(str(P[x]) for x in ('nuclear', 'hydro', 'wind', 'solar', bio)) + '=%s' % f4(low),
-                             '1-%s=%s' % (f4(fos), f4(low))])
+                             '1-%s=%s' % (f4(fos), f4(comp))])
+    if f4(comp) != f4(low):
+        if not q.d.get('realData'):
+            out.append(err('table', 'table', 'the two routes differ but the table is not rounded real data.', (f4(low), f4(comp))))
+        alt = [a for a in q.steps[1]['answers'] if not a.get('isCorrect') and a.get('credit') == 100]
+        if not alt or not any(D(txt(q, '@Variable.%s[%s]' % m.groups(), row)) == D(f4(comp))
+                              for a in alt for m in [re.search(r'\\variable\[(\w+)\]\[([A-Z]+)\]', a.get('value') or '')] if m):
+            out.append(err('grading', 'Part 2', 'the Complement Rule answer is not accepted at credit 100.', f4(comp)))
+        if 'or%susingtheComplementRule' % f4(comp) not in compact(q, row, 1):
+            out.append(err('solution-line', 'Part 2 solution', 'the closing does not give the Complement Rule value.', f4(comp)))
     s3, side = sol(q, row, 2), 'more' if low > Decimal('0.5') else 'less'
     r3 = re.sub(r'\s', '', _clean(render_safe(q, q.steps[2]['solution'], row)))
     if not any('%s%s0.50' % (x, '>' if side == 'more' else '<') in r3 for x in (low, f4(low))):
@@ -1485,7 +1505,7 @@ def v_pallet(q, row, spec):
         return unread('the pallet', ask(q, row)[:200])
     rate, n, d, k, n2, th = f
     out = []
-    if n2 != n or rate * n != 100 * d or k != 2:
+    if n2 != n or (rate is not None and rate * n != 100 * d) or k != 2:
         out.append(err('stem-data', 'stem', 'the defect rate, the pallet and the defective count do not agree.', f))
     g, p = n - d, Fraction(Pm(n - d, k), Pm(n, k))
     s2 = sol(q, row, 1)
@@ -2035,8 +2055,12 @@ def c_freq_table(q, row, unit, spec, lab):
         return [('ERROR', 'cannot-read-data', 'the table was not read.')]
     rows, n, c = f
     pct = Fraction(100 * rows[c], n)
+    # "about N%": N is the percent rounded to a whole number (the 712-candy table of 2026-12-05 gives 18.68% -> 19%;
+    # the earlier table gave whole percents exactly)
+    whole = round_half_up(fr(pct), 0)
     return _judge(_choices(q, row, unit), _rules([
-        (r'there is about an? (\d+)% chance that it is (\w+)\.$', lambda m: Fraction(int(m.group(1))) == pct and m.group(2) == c),
+        (r'there is about an? (\d+)% chance that it is (\w+)\.$', lambda m: D(m.group(1)) == whole and m.group(2) == c),
+        (r'has about an? (\d+)% chance of being (\w+)\.$', lambda m: D(m.group(1)) == whole and m.group(2) == c),
         (r'contains exactly', F), (r'will definitely be', F), (r'the number counted', F)]), 'P(E) = %s' % fr(pct / 100))
 
 
@@ -2345,13 +2369,19 @@ def groups_facts(q, row):
     """4.4.DIS1 (three parties) and DIS3 (online / face-to-face): (prior of the group asked, its rate, P(B))."""
     t = ask(q, row, 0)
     p = pcts(t)
-    m = re.search(r'probability that this person is an? (\w+)\?', t)
-    if m and len(p) >= 6 and re.search(r'are Republicans, .+ are Democrats and .+ are Independents', t):
+    m = re.search(r'probability that this (?:person|voter) is an? (\w+)\?', t)
+    # 2026-12-05 rebuild (Hala approved): "29% are registered Republicans, 60% are registered Democrats and 11% are
+    # registered as independents (no party)" and "... of the Republicans, ... of the Democrats and ... of the independents"
+    three = (re.search(r'are Republicans, .+ are Democrats and .+ are Independents', t)
+             or re.search(r'are registered Republicans, .+ are registered Democrats and .+ are registered as independents\b.*?'
+                          r'of the Republicans, .+ of the Democrats and .+ of the independents', t))
+    if m and len(p) >= 6 and three:
         share = dict(zip(('Republican', 'Democrat', 'Independent'), p[:3]))
         rate = dict(zip(('Republican', 'Democrat', 'Independent'), p[3:6]))
-        if m.group(1) not in share:
+        g = m.group(1).capitalize()
+        if g not in share or sum(share.values()) != 1:
             return None
-        return share[m.group(1)], rate[m.group(1)], sum(share[k] * rate[k] for k in share)
+        return share[g], rate[g], sum(share[k] * rate[k] for k in share)
     m = re.search(r'(\d+) out of every (\d+) students? ha(?:s|ve) failed the online class and (\d+) out of every (\d+) students? ha(?:s|ve) failed the face-to-face', t)
     if m and len(p) >= 2 and 'took the class online?' in t:
         fo, fc = Fraction(int(m.group(1)), int(m.group(2))), Fraction(int(m.group(3)), int(m.group(4)))
@@ -2389,7 +2419,7 @@ FEEDBACK_T['ch4_bayes_pct'] = FEEDBACK_T['ch4_bayes_groups'] = FEEDBACK_T['ch4_b
     ('the reported percentage describes the applicants who would not', 'pna_as')]}
 SBS_EXTRA.update({'P(A)': 'pa', 'P(D∁)': 'pac', 'P(D|C)': 'post'})
 FAM_EXTRA += [(r'what is p ?\(d∁\)', 'pac'), (r'calculate p ?\(d.c\)', 'post'), (r'what is p ?\(a\) ?\?', 'pa'),
-              (r'what is the probability that (?:this person is an?|it is defective|a student who failed|the person actually|'
+              (r'what is the probability that (?:this (?:person|voter) is an?|it is defective|a student who failed|the person actually|'
                r'the (?:applicant|passenger|email|patient|day|widget)\b)', 'post'),
               (r'given that an item is completely inspected', 'post'), (r'probability that the person actually does have cancer', 'post')]
 NEEDED.update({'ch4_bayes_pct': ['post'], 'ch4_bayes_groups': ['post']})

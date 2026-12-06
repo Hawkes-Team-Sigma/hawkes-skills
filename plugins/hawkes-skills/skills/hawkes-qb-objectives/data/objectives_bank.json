@@ -1,5 +1,5 @@
 {
- "count": 848,
+ "count": 856,
  "objectives": [
   {
    "objective": "Calculate the best point estimate for a population standard deviation given a data set",
@@ -7020,6 +7020,17 @@
    "source": "seed"
   },
   {
+   "objective": "Apply the addition rule for mutually exclusive events and determine an appropriate decision and the expected number of outcomes",
+   "objectiveId": "PR-20-R-08",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Probability Rules",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Apply the addition rule for mutually exclusive events and determine an appropriate decision based on the result",
    "objectiveId": "PR-20-R-06",
    "unit": "PR",
@@ -7047,6 +7058,39 @@
    "unit": "PR",
    "topic": "Probability",
    "subtopic": "Probability Rules",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Apply the conditional probability formula and determine an appropriate decision based on the result",
+   "objectiveId": "PR-30-R-02",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Conditional Probability",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Apply the multiplication rule for dependent events and determine an appropriate decision based on the result",
+   "objectiveId": "PR-40-R-02",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Independent Events",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Apply the multiplication rule for independent events and determine an appropriate decision based on the result",
+   "objectiveId": "PR-40-R-01",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Independent Events",
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
@@ -7306,6 +7350,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the number of ordered arrangements formed after selecting items from distinct groups, and the probability that a random selection meets a condition",
+   "objectiveId": "PR-55-A-07",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the number of outcomes in the complement of an event",
    "objectiveId": "PR-20-A-04",
    "unit": "PR",
@@ -7350,6 +7405,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the number of possible selections when the selection size varies over a stated range, and the probability that a random selection has a given size",
+   "objectiveId": "PR-55-A-08",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Combining Probability and Counting",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the number of possible selections when the selection size varies over a stated range, by summing the admissible cases",
    "objectiveId": "PR-55-A-06",
    "unit": "PR",
@@ -7380,6 +7446,17 @@
    "cognitiveType": "Application",
    "gaise": "Data Analysis",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Classify two events as independent or dependent and identify the multiplication rule that applies",
+   "objectiveId": "PR-40-U-03",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Independent Events",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
    "source": "seed"
   },
   {
@@ -7531,6 +7608,17 @@
    "unit": "PR",
    "topic": "Probability",
    "subtopic": "Bayes' Theorem",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Distinguish between a permutation and a combination",
+   "objectiveId": "PR-50-U-03",
+   "unit": "PR",
+   "topic": "Probability",
+   "subtopic": "Counting Techniques",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
