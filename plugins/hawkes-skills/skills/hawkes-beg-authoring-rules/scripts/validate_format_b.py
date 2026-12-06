@@ -5029,7 +5029,10 @@ def check_house_conventions(data, errors, warnings):
             for st in data.get("steps", []) or []:
                 if isinstance(st, dict):
                     stem += " " + _strip_tags(str(st.get("statement") or ""))
-            if ROUND_ANY.search(stem) and ROUND_ANY.search(_strip_tags(text)):
+            # a sentence that describes the data ("Shares are rounded to three decimal
+            # places.") is not an instruction for the answer (BEG 4e 4.2.RD1, Ch4 walk 2026-12-05)
+            data_note = re.compile(r"[^.]*\b(?:are|were|is|was|have been|has been)\s+rounded\b[^.]*\.?", re.I)
+            if ROUND_ANY.search(data_note.sub(" ", stem)) and ROUND_ANY.search(data_note.sub(" ", _strip_tags(text))):
                 warnings.append(f"{label}: rounding instruction repeated in a "
                                 f"tutor field — the question already states the "
                                 f"decimal places. Drop it here; when the accuracy "
