@@ -27,6 +27,12 @@ Select Cases keeps the file order, so StoreSample lists its 10 IDs smallest to l
 
 WRITES spss_shots/ex_1_3_3_m1_dialog.png, _m1_output.png, _m2_sample.png,
 _m2_dialog.png, _m2_output.png and spss_random_ch01_log.json.
+
+OT WALK 1.3 (Hala "Yes, apply all", 2026-12-05): the driver follows the panel. No FORMATS
+(F3.0) on StoreID or Pick (F16: no step sets the decimals); SET SEED=RANDOM after the data,
+the syntax of the panel's set-up step Transform > Random Number Generators > Set Starting
+Point > Random (D1 = E; every session otherwise starts at seed 2,000,000); Method 2 runs on
+the same file, with no second data load (F14); the grid crop keeps the top rows (y = 0).
 """
 import csv
 import json
@@ -54,8 +60,8 @@ END CASE.
 END LOOP.
 END FILE.
 END INPUT PROGRAM.
-FORMATS StoreID (F3.0).
 EXECUTE.
+SET SEED=RANDOM.
 """
 
 
@@ -115,7 +121,7 @@ def grid_crop(desk, path):
         # Like the Excel picture (author, 2026-10-29): the Data Editor's menus and toolbar
         # above the grid, several columns wide, ending at row 10.
         full.save(path[:-4] + "_full.png")
-        img = full.crop((0, 31, min(full.width, 720), top + (S.OUTPUT_BOX[3] - S.OUTPUT_BOX[1]) + 48))   # 31: no title bar
+        img = full.crop((0, 0, min(full.width, 720), top + (S.OUTPUT_BOX[3] - S.OUTPUT_BOX[1]) + 48))   # 31: no title bar
     img.save(path)
     return img
 
@@ -159,7 +165,7 @@ def main():
             raise RuntimeError("Compute dialog expression box is empty")
         shoot_window(dlg, os.path.join(OUT, SLUG + "_m1_dialog.png"))
         S.set_foreground(S.get_hwnd(dlg)); keys("{ESC}")
-        sc.run_syntax_paste(host, "COMPUTE Pick = %s.\nFORMATS Pick (F3.0).\nEXECUTE.\n"
+        sc.run_syntax_paste(host, "COMPUTE Pick = %s.\nEXECUTE.\n"
                             "SAVE TRANSLATE OUTFILE='%s' /TYPE=CSV /FIELDNAMES /REPLACE.\n"
                             % (EXPR, CSV1))
         picks = read_csv(CSV1, "Pick")
@@ -179,8 +185,7 @@ def main():
 
     # ---------------- Method 2: Select Cases, without replacement
     try:
-        sc.run_syntax_paste(host, DATA)
-        time.sleep(1.5)
+        # OT walk 1.3 F14: Method 2 runs on the same file (the panel loads the IDs once)
         h = S.find_data_hwnd(desk)
         S.set_foreground(h); time.sleep(0.5)
         keys("%d", 0.6); keys("s", 1.5)

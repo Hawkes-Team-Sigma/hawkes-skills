@@ -93,6 +93,27 @@ LOG_HINTS = {   # tool -> (file-name keyword, version pattern); capture and prob
 }
 
 
+PIC_HINTS = {"r": r"\bR (\d+\.\d+\.\d+)\b"}   # the RStudio console header ("R 4.6.2 . ~/")
+
+
+def picture_version(k, pan):
+    """OT walk 1.3 I5 (2026-12-05): the version printed in the panel's own pictures, read from the
+    OCR text check_result_vs_picture.py already cached (.ocr_cache.json); runs no OCR itself."""
+    if k not in PIC_HINTS:
+        return ""
+    try:
+        cache = json.load(open(os.path.join(OT, "_build", ".ocr_cache.json"), encoding="utf-8"))
+    except Exception:
+        return ""
+    found = []
+    for img in pan.xpath('.//img'):
+        m = re.match(r"data:image/\w+;base64,(.*)", img.get("src", ""), re.S)
+        if m:
+            t = cache.get(hashlib.sha1(base64.b64decode(m.group(1))).hexdigest(), "")
+            found += re.findall(PIC_HINTS[k], t)
+    return ", ".join(dict.fromkeys(found))
+
+
 def log_version(k, ex):
     """Newest version string a capture/probe log of this tool and chapter prints, or ''."""
     if k not in LOG_HINTS:
@@ -226,6 +247,8 @@ def main():
             row.append("%d pic%s" % (len(imgs), "s" if len(imgs) != 1 else "") + (" + video" if pan.xpath('.//video') else ""))
             m = manifest.get("panels", {}).get("%s|%s" % (ex, k), {})
             ver, srcv = m.get("tool_version", "unknown"), m.get("source", "")
+            if ver.startswith("unknown") and picture_version(k, pan):
+                ver, srcv = picture_version(k, pan) + " (picture header)", "OCR cache"
             if ver.startswith("unknown"):
                 hint = log_version(k, ex)
                 if hint:

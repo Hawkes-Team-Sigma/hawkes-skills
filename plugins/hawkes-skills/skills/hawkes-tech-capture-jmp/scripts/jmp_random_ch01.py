@@ -66,7 +66,7 @@ Try( Close All( Data Tables, No Save ) );
 
 // ---------------- Method 1: Random Integer formula, with replacement
 dt1 = New Table( "Random IDs", Add Rows( %(n)d ) );
-dt1 << New Column( "Store ID", Numeric, Continuous, Format( "Fixed Dec", 5, 0 ),
+dt1 << New Column( "Store ID", Numeric, Continuous,
 	Formula( Random Integer( %(lo)d, %(hi)d ) ) );
 Try( dt1 << Delete Columns( "Column 1" ) );
 Wait( 1 );
@@ -83,7 +83,7 @@ lg ||= "m1 " || Char( s1 ) || " " || Char( s2 ) || " " || Char( v1 ) || "\\!n";
 
 // ---------------- Method 2: Subset, Random - sample size, without replacement
 dt2 = New Table( "Stores", Add Rows( %(hi)d ),
-	New Column( "Store ID", Numeric, Continuous, Format( "Fixed Dec", 5, 0 ),
+	New Column( "Store ID", Numeric, Continuous,
 		Set Values( %(lo)d :: %(hi)d ) ) );
 Try( dt2 << Delete Columns( "Column 1" ) );
 Current Data Table( dt2 );
