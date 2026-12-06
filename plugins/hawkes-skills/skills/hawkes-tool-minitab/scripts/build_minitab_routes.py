@@ -18,7 +18,7 @@ for the status.
 
 Writes:
   references/minitab_routes.json      one row per FF operation, status walked / built, not walked /
-                                      FF only / gap
+                                      FF only / gap / not in Minitab (sourced absence, ABSENT)
   references/minitab_where_used.json  route -> every OT panel, QB file, FF card
   references/MINITAB_ROUTES.md        the same, readable
 
@@ -56,6 +56,8 @@ CATALOG = {
     'Calc > Make Patterned Data > Arbitrary Set of Numbers':
         (['Make Patterned Data', 'Arbitrary Set'], ['create-an-arbitrary-set-of-numbers']),
     'Calc > Sample From Columns': (['Calc', 'Sample From Columns'], ['sample-data-from-columns']),
+    # Data
+    'Data > Recode > To Text': (['Recode', 'To Text'], ['recode-to-text-values', 'example-of-recoding-ranges-of-numbers']),
     # Stat > Basic Statistics
     'Stat > Basic Statistics > Display Descriptive Statistics':
         (['Basic Statistics', 'Display Descriptive Statistics'], ['display-descriptive-statistics']),
@@ -123,6 +125,9 @@ CALC_FUNCS = {'FACTORIAL': 'factorial-function', 'COMBINATIONS': 'combinations-f
 GENERIC = {'Calc > Calculator', 'Calc > Make Patterned Data > Arbitrary Set of Numbers',
            'Calc > Make Patterned Data > Simple Set of Numbers', 'Calc: SQRT', 'Calc: SUM', 'Calc: ROUND',
            'Calc: COUNT', 'Calc: N', 'Calc: ABSOLUTE'}
+# Operations Minitab has no route for, with the tool_docs key that sources the absence. They get
+# status 'not in Minitab' (no card is right), never 'gap'.
+ABSENT = {'Choropleth Map (County)': 'minitab_graphs_list'}
 # tool_docs entries with no URL whose evidence is our own capture driver: route -> key
 CAPTURE = {'Calc > Probability Distributions > Cumulative Distribution Function': 'minitab_web_normal_dialog',
            'Calc > Probability Distributions > Inverse Cumulative Distribution Function': 'minitab_web_normal_dialog'}
@@ -356,7 +361,9 @@ def main():
         unsourced = [r for r in routes if not src_of(r)[0] and not src_of(r)[1]]
         card_srcs = sorted({l.get('u') or l.get('l') for c in cards for l in mt_src.get(c, [])} |
                            {l.get('u') or l.get('l') for l in mt_src.get(op['n'], [])})
-        if not cards:
+        if not cards and op['n'] in ABSENT:
+            status, why = 'not in Minitab', 'Minitab has no route for it (source: %s)' % ABSENT[op['n']]
+        elif not cards:
             status, why = 'gap', 'no Minitab card in the Function Finder'
         elif not routes and card_srcs:
             status, why = 'FF only', 'no Minitab dialog matched; the card gives another route (sourced)'
@@ -410,14 +417,14 @@ def main():
 
     st = collections.Counter(r['status'] for r in rows)
     L = ['# Minitab routes (built %s)' % meta['built'], '',
-         'Operations: %d (Function Finder). walked %d, built, not walked %d, FF only %d, gap %d. OT Minitab panels walked: %d of %d. QB books scanned: %s (%d files with a Minitab card). Minitab now: %s.' % (
-             len(rows), st['walked'], st['built, not walked'], st['FF only'], st['gap'],
+         'Operations: %d (Function Finder). walked %d, built, not walked %d, FF only %d, gap %d, not in Minitab %d. OT Minitab panels walked: %d of %d. QB books scanned: %s (%d files with a Minitab card). Minitab now: %s.' % (
+             len(rows), st['walked'], st['built, not walked'], st['FF only'], st['gap'], st['not in Minitab'],
              sum(1 for e in ot_version if ot_walk.get(e) == 'walked'), len(ot_version),
              a.qb_books, qb_files, meta['minitab_version_now']), '',
          'Panels and QB files where no route was recognised (check the catalog): OT %s; QB %s.' % (
              ', '.join(sorted(ot_noroute)) or 'none', ', '.join(sorted(qb_noroute)) or 'none'), '',
          '## Operations', '', '| Operation | BEG4 ch | Routes | OT (walked) | QB | Status |', '|---|---|---|---|---|---|']
-    order = {'gap': 0, 'FF only': 1, 'built, not walked': 2, 'walked': 3}
+    order = {'gap': 0, 'FF only': 1, 'built, not walked': 2, 'walked': 3, 'not in Minitab': 4}
     for r in sorted(rows, key=lambda r: (order[r['status']], r['beg4_chapters'] or [99], r['operation'])):
         L.append('| %s | %s | %s | %d (%d) | %d | %s%s |' % (
             r['operation'].replace('|', '/'), ','.join(map(str, r['beg4_chapters'])) or '-',

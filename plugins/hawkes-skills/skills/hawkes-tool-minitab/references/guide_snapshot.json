@@ -11,6 +11,25 @@
    ],
    "status": "walked"
   },
+  "Qualitative Frequency Distribution": {
+   "cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "Stat > Tables > Tally Individual Variables"
+   ],
+   "status": "FF only"
+  },
+  "Quantitative Frequency Distribution": {
+   "cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "Data > Recode > To Text",
+    "Stat > Tables > Tally Individual Variables"
+   ],
+   "status": "FF only"
+  },
   "Bar Charts": {
    "cards": [
     "Bar Charts"
@@ -134,6 +153,15 @@
    ],
    "status": "built, not walked"
   },
+  "Distinguishable Permutations": {
+   "cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "Calc: FACTORIAL"
+   ],
+   "status": "built, not walked"
+  },
   "Binomial Distribution": {
    "cards": [
     "Binomial Probability  P(X = x)",
@@ -198,7 +226,7 @@
     "Inverse t  (t critical value)"
    ],
    "routes": [
-    "Calc > Probability Distributions > <distribution> (desktop form)",
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
     "Graph > Probability Distribution Plot"
    ],
    "status": "built, not walked"
@@ -432,6 +460,24 @@
    ],
    "status": "FF only"
   },
+  "Correlation Coefficient  r": {
+   "cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > Correlation"
+   ],
+   "status": "FF only"
+  },
+  "Coefficient of Determination  r²": {
+   "cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "status": "FF only"
+  },
   "Simple Linear Regression": {
    "cards": [
     "Simple Linear Regression"
@@ -524,6 +570,24 @@
     "Graph > Time Series Plot"
    ],
    "status": "built, not walked"
+  },
+  "Confidence Interval for Slope": {
+   "cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "status": "FF only"
+  },
+  "Hypothesis Test for Slope": {
+   "cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "status": "FF only"
   },
   "Regression Prediction Intervals": {
    "cards": [

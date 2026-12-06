@@ -71,13 +71,16 @@
    "ff": [
     "Combination  (nCr)",
     "Discrete Random Variable",
+    "Distinguishable Permutations",
     "Factorial  (n!)",
     "Minimum Sample Size",
     "Percentile: Rank of a Data Value",
     "Percentile: Value at a Given Percentile",
     "Permutation  (nPr)",
+    "Sign Test",
     "Standard Score (z-Score)",
-    "Weighted Mean"
+    "Weighted Mean",
+    "Wilcoxon Signed-Rank Test"
    ],
    "ff_desktop": [
     "Combination  (nCr)",
@@ -199,9 +202,7 @@
   "Calc > Probability Distributions > <distribution> (desktop form)": {
    "ot": [],
    "qb": [],
-   "ff": [
-    "Inverse t  (t critical value)"
-   ],
+   "ff": [],
    "ff_desktop": [
     "Binomial Probability Distribution (table)",
     "Inverse Normal",
@@ -412,6 +413,7 @@
     "Chi-Square Test for a Variance / Standard Deviation",
     "F Critical Value",
     "Inverse Normal",
+    "Inverse t  (t critical value)",
     "Minimum Sample Size",
     "One-Proportion z-Test",
     "Two-Proportion z-Test",
@@ -651,6 +653,7 @@
     "BEG_4e_4_5_TB58"
    ],
    "ff": [
+    "Distinguishable Permutations",
     "Factorial  (n!)"
    ],
    "ff_desktop": [],
@@ -843,17 +846,22 @@
     "minitab_calc_sum"
    ]
   },
-  "Command line: Let": {
+  "Data > Recode > To Text": {
    "ot": [],
    "qb": [],
    "ff": [
-    "Sign Test",
-    "Wilcoxon Signed-Rank Test"
+    "Quantitative Frequency Distribution"
    ],
    "ff_desktop": [],
    "ot_walk": {},
-   "minitab_support": [],
-   "tool_docs_keys": []
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/manipulate-data-in-worksheets-columns-and-rows/how-to/recode-values/example-of-recoding-ranges-of-numbers/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/manipulate-data-in-worksheets-columns-and-rows/how-to/recode-values/recode-to-text-values/"
+   ],
+   "tool_docs_keys": [
+    "minitab_recode_ranges_example",
+    "minitab_recode_text"
+   ]
   },
   "Graph > Bar Chart": {
    "ot": [
@@ -1472,15 +1480,18 @@
    "ot": [],
    "qb": [],
    "ff": [
+    "Correlation Coefficient  r",
     "Spearman Rank Correlation"
    ],
    "ff_desktop": [],
    "ot_walk": {},
    "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/correlation/interpret-the-results/key-results/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/correlation/perform-the-analysis/select-the-analysis-options/"
    ],
    "tool_docs_keys": [
-    "minitab_correlation_options"
+    "minitab_correlation_options",
+    "minitab_correlation_results"
    ]
   },
   "Stat > Basic Statistics > Display Descriptive Statistics": {
@@ -1695,17 +1706,26 @@
    "ot": [],
    "qb": [],
    "ff": [
+    "Coefficient of Determination  r²",
+    "Confidence Interval for Slope",
     "Confidence Intervals for Slope & y-Intercept",
+    "Hypothesis Test for Slope",
     "Multiple Regression",
     "Simple Linear Regression"
    ],
    "ff_desktop": [],
    "ot_walk": {},
    "minitab_support": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/interpret-the-results/all-statistics-and-graphs/coefficients-table/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/interpret-the-results/all-statistics-and-graphs/model-summary-table/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/select-the-results-to-display/"
    ],
    "tool_docs_keys": [
-    "minitab_fit_regression"
+    "minitab_fit_regression",
+    "minitab_reg_coefficients",
+    "minitab_reg_model_summary",
+    "minitab_reg_results"
    ]
   },
   "Stat > Regression > Fitted Line Plot": {
@@ -1812,17 +1832,21 @@
     "BEG_4e_3_3_TB8"
    ],
    "ff": [
-    "Percentile: Rank of a Data Value"
+    "Percentile: Rank of a Data Value",
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution"
    ],
    "ff_desktop": [],
    "ot_walk": {
     "3.3.2": "not walked"
    },
    "minitab_support": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/tally-individual-variables/perform-the-analysis/enter-your-data/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/tally-individual-variables/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/tally-individual-variables/perform-the-analysis/select-the-statistics-to-display/"
    ],
    "tool_docs_keys": [
-    "minitab_tally"
+    "minitab_tally",
+    "minitab_tally_statistics"
    ]
   },
   "Stat > Time Series > Moving Average": {

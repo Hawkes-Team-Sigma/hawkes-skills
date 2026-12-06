@@ -22,7 +22,7 @@ the old www2 pages (memory minitab-desktop-legacy); they are listed apart and ne
 
 | File | What it is | Who writes it |
 |---|---|---|
-| `references/minitab_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, `routes` (web or single-version steps), `desktop_routes`, the routes that identify it (`key_routes`), sources, OT examples, QB files, OT Minitab version, `status` (walked / built, not walked / FF only / gap) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_minitab_routes.py` |
+| `references/minitab_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, `routes` (web or single-version steps), `desktop_routes`, the routes that identify it (`key_routes`), sources, OT examples, QB files, OT Minitab version, `status` (walked / built, not walked / FF only / gap / not in Minitab: a sourced absence, `ABSENT` in the builder) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_minitab_routes.py` |
 | `references/minitab_where_used.json` | Route -> every OT panel, QB file and FF card (web and desktop) that uses it, the OT walk state of each panel, Minitab Support URLs, `tool_docs` keys | same script |
 | `references/MINITAB_ROUTES.md` | Both of the above, readable, plus "Web steps that use the desktop menu form" | same script |
 | `references/minitab_quirks.md` | Hand-kept facts with their evidence (Welch df decimals, web vs desktop menus, quartiles, TwoZTest.mac) | by hand, evidence first |
@@ -70,6 +70,7 @@ Only the OT panels and QB files of the operation's own BEG4 chapters (FF `ch`) c
   yet (Ch 12 and DIS/DBS-only operations start here). Rows built only from shared helpers
   (Calculator, Make Patterned Data, SUM, SQRT ...) are also FF only.
 - **gap**: no Minitab card in the Function Finder, or a route in it has no Minitab source.
+- **not in Minitab**: Minitab has no route for the operation and a quoted source says so (Choropleth Map: `minitab_graphs_list`). Listed in `ABSENT` in the builder; no card is the right answer.
 
 The chapter OT walks are the check for the 164 Minitab panels (as for Excel, Hala 2026-12-06): no
 separate Minitab sweep. Each walk's close reruns the builder (hawkes-ot-walk step 16).

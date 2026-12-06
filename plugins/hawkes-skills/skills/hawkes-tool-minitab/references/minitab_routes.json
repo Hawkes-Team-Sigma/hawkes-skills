@@ -69,18 +69,26 @@
      "3.2"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "Stat > Tables > Tally Individual Variables"
+   ],
    "desktop_routes": [],
-   "key_routes": [],
-   "sources": [],
+   "key_routes": [
+    "Stat > Tables > Tally Individual Variables"
+   ],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/tally-individual-variables/perform-the-analysis/select-the-statistics-to-display/"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Quantitative Frequency Distribution",
@@ -96,18 +104,30 @@
      "3.3"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "Data > Recode > To Text",
+    "Stat > Tables > Tally Individual Variables"
+   ],
    "desktop_routes": [],
-   "key_routes": [],
-   "sources": [],
+   "key_routes": [
+    "Data > Recode > To Text",
+    "Stat > Tables > Tally Individual Variables"
+   ],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/manipulate-data-in-worksheets-columns-and-rows/how-to/recode-values/example-of-recoding-ranges-of-numbers/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/manipulate-data-in-worksheets-columns-and-rows/how-to/recode-values/recode-to-text-values/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/tally-individual-variables/perform-the-analysis/select-the-statistics-to-display/"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Bar Charts",
@@ -178,8 +198,8 @@
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "status": "not in Minitab",
+   "why": "Minitab has no route for it (source: minitab_graphs_list)"
   },
   {
    "operation": "Dot Plot",
@@ -804,18 +824,47 @@
     4
    ],
    "other_books": {},
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "Calc > Calculator",
+    "Calc: FACTORIAL"
+   ],
    "desktop_routes": [],
-   "key_routes": [],
-   "sources": [],
-   "ot_examples": [],
-   "qb_files": [],
-   "ot_versions": [],
+   "key_routes": [
+    "Calc: FACTORIAL"
+   ],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/factorial-function/"
+   ],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_TB58"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
    "ot_walked": [],
-   "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Binomial Distribution",
@@ -1297,14 +1346,14 @@
     "Inverse t  (t critical value)"
    ],
    "routes": [
-    "Calc > Probability Distributions > <distribution> (desktop form)",
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
     "Graph > Probability Distribution Plot"
    ],
    "desktop_routes": [
     "Calc > Probability Distributions > <distribution> (desktop form)"
    ],
    "key_routes": [
-    "Calc > Probability Distributions > <distribution> (desktop form)",
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
     "Graph > Probability Distribution Plot"
    ],
    "sources": [],
@@ -1313,14 +1362,18 @@
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6"
+    "8.2.6",
+    "8.4.5",
+    "8.4.6a"
    ],
    "qb_files": [
+    "BEG_4e_8_1_TB5-8",
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH5"
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -1331,7 +1384,9 @@
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6"
+    "8.2.6",
+    "8.4.5",
+    "8.4.6a"
    ],
    "status": "built, not walked",
    "why": "no OT panel walked yet"
@@ -2810,18 +2865,27 @@
      "4.7"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > Correlation"
+   ],
    "desktop_routes": [],
-   "key_routes": [],
-   "sources": [],
+   "key_routes": [
+    "Stat > Basic Statistics > Correlation"
+   ],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/correlation/interpret-the-results/key-results/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/correlation/perform-the-analysis/select-the-analysis-options/"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Coefficient of Determination  r²",
@@ -2837,18 +2901,27 @@
      "13.3"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
    "desktop_routes": [],
-   "key_routes": [],
-   "sources": [],
+   "key_routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/interpret-the-results/all-statistics-and-graphs/model-summary-table/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Simple Linear Regression",
@@ -3599,12 +3672,11 @@
     "Sign Test"
    ],
    "routes": [
-    "Command line: Let",
+    "Calc > Calculator",
     "Stat > Nonparametrics > 1-Sample Sign"
    ],
    "desktop_routes": [],
    "key_routes": [
-    "Command line: Let",
     "Stat > Nonparametrics > 1-Sample Sign"
    ],
    "sources": [],
@@ -3613,8 +3685,8 @@
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab source for Command line: Let"
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Spearman Rank Correlation",
@@ -3694,12 +3766,11 @@
     "Wilcoxon Signed-Rank Test"
    ],
    "routes": [
-    "Command line: Let",
+    "Calc > Calculator",
     "Stat > Nonparametrics > 1-Sample Wilcoxon"
    ],
    "desktop_routes": [],
    "key_routes": [
-    "Command line: Let",
     "Stat > Nonparametrics > 1-Sample Wilcoxon"
    ],
    "sources": [],
@@ -3708,8 +3779,8 @@
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab source for Command line: Let"
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Normal Probability Graph",
@@ -3806,18 +3877,28 @@
      "13.5"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
    "desktop_routes": [],
-   "key_routes": [],
-   "sources": [],
+   "key_routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/interpret-the-results/all-statistics-and-graphs/coefficients-table/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/select-the-results-to-display/"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Hypothesis Test for Slope",
@@ -3833,18 +3914,27 @@
      "13.5"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
    "desktop_routes": [],
-   "key_routes": [],
-   "sources": [],
+   "key_routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/interpret-the-results/all-statistics-and-graphs/coefficients-table/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Minitab card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Fitted Line Plot with Confidence Interval",

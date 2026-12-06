@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). walked 8, built, not walked 41, FF only 21, gap 24. OT Minitab panels walked: 14 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-05.
+Operations: 94 (Function Finder). walked 8, built, not walked 42, FF only 29, gap 14, not in Minitab 1. OT Minitab panels walked: 14 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-05.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB none.
 
@@ -8,14 +8,6 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 
 | Operation | BEG4 ch | Routes | OT (walked) | QB | Status |
 |---|---|---|---|---|---|
-| Choropleth Map (County) | 2 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Qualitative Frequency Distribution | 2 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Quantitative Frequency Distribution | 2 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Distinguishable Permutations | 4 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Coefficient of Determination  r² | 12 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Confidence Interval for Slope | 12 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Correlation Coefficient  r | 12 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Hypothesis Test for Slope | 12 | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
 | Adjusted Exponential Smoothing | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
 | Filtering Data | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
 | Forecasting Errors | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
@@ -27,15 +19,19 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Multiple Regression with Qualitative Variables | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
 | Multivariate Graphs | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
 | Normal Probability Graph | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Sign Test | - | Command line: Let; Stat > Nonparametrics > 1-Sample Sign | 0 (0) | 0 | gap: no Minitab source for Command line: Let |
 | Sorting Data | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
 | Subset Calculations | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
-| Wilcoxon Signed-Rank Test | - | Command line: Let; Stat > Nonparametrics > 1-Sample Wilcoxon | 0 (0) | 0 | gap: no Minitab source for Command line: Let |
 | q Critical Value (Tukey) | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
+| Qualitative Frequency Distribution | 2 | Stat > Tables > Tally Individual Variables | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Quantitative Frequency Distribution | 2 | Data > Recode > To Text; Stat > Tables > Tally Individual Variables | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Discrete Random Variable | 5 | Calc > Calculator; Calc: SQRT; Calc: SUM | 0 (0) | 0 | FF only: only shared helper routes (Calc > Calculator, Calc: SQRT, Calc: SUM); OT/QB use not matched |
 | Chi-Square Probability | 10 | Calc > Probability Distributions > Cumulative Distribution Function | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | F-Probability (cdf) | 11 | Calc > Probability Distributions > Cumulative Distribution Function | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Coefficient of Determination  r² | 12 | Stat > Regression > Fit Regression Model | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Confidence Interval for Slope | 12 | Stat > Regression > Fit Regression Model | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Confidence Intervals for Slope & y-Intercept | 12 | Stat > Regression > Fit Regression Model | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Correlation Coefficient  r | 12 | Stat > Basic Statistics > Correlation | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Hypothesis Test for Slope | 12 | Stat > Regression > Fit Regression Model | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Multiple Regression | 12 | Stat > Regression > Fit Regression Model | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Regression Prediction Intervals | 12 | Stat > Regression > Predict | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Scatterplot | 12 | Graph > Scatterplot | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
@@ -46,6 +42,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Kruskal-Wallis Test | - | Stat > Nonparametrics > Kruskal-Wallis | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Normal Probability Plot | - | Graph > Probability Plot | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Runs Test for Randomness | - | Stat > Nonparametrics > Runs Test | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Sign Test | - | Calc > Calculator; Stat > Nonparametrics > 1-Sample Sign | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Simple Exponential Smoothing | - | Stat > Time Series > Single Exp Smoothing | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Simple Moving Average | - | Stat > Time Series > Moving Average | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Spearman Rank Correlation | - | Stat > Basic Statistics > Correlation | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
@@ -53,6 +50,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Tukey's HSD | - | Stat > ANOVA > One-Way | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Weighted Moving Average | - | Calc > Calculator; Calc: SUM | 0 (0) | 0 | FF only: only shared helper routes (Calc > Calculator, Calc: SUM); OT/QB use not matched |
 | Wilcoxon Rank-Sum Test | - | Stat > Nonparametrics > Mann-Whitney | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Wilcoxon Signed-Rank Test | - | Calc > Calculator; Stat > Nonparametrics > 1-Sample Wilcoxon | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Bar Charts | 2 | Graph > Bar Chart | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Dot Plot | 2 | Graph > Graph Builder | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Histogram | 2 | Graph > Histogram | 2 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -67,6 +65,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (0) | 5 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Stat > Tables > Tally Individual Variables | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (0) | 3 | built, not walked: no OT panel walked yet |
+| Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (0) | 1 | built, not walked: no OT panel walked yet |
 | Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (0) | 1 | built, not walked: no OT panel walked yet |
 | Permutation  (nPr) | 4 | Calc > Calculator; Calc: PERMUTATIONS | 5 (0) | 1 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (0) | 16 | built, not walked: no OT panel walked yet |
@@ -77,7 +76,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Confidence Interval: Proportion | 8 | Stat > Basic Statistics > 1 Proportion | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > <distribution> (desktop form); Graph > Probability Distribution Plot | 5 (0) | 5 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (0) | 7 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | Calc > Calculator; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Calc: CEIL; Stat > Power and Sample Size > Sample Size for Estimation | 4 (0) | 3 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | Stat > Basic Statistics > 1-Sample t | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (0) | 5 | built, not walked: no OT panel walked yet |
@@ -102,16 +101,16 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Two-Sample t-Test (independent) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2-Sample t | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Two-Sample t-Test (paired) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > Paired t | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Two-Sample z-Test (means) | 11 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Macro: TwoZTest.mac | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
+| Choropleth Map (County) | 2 | - | 0 (0) | 0 | not in Minitab: Minitab has no route for it (source: minitab_graphs_list) |
 
-## Routes with no Minitab source (1)
+## Routes with no Minitab source (0)
 
-- Command line: Let (OT 0, QB 0, FF 2)
 
 ## Web steps that use the desktop menu form
 
 Minitab Web App has Calc > Probability Distributions > Cumulative Distribution Function / Inverse Cumulative Distribution Function / Probability Density Function (capture evidence `minitab_web_normal_dialog`); "Calc > Probability Distributions > Normal (t, Binomial ...)" is the desktop menu. Check these against the web app before the next walk of their chapter:
 
-- FF web cards: Inverse t  (t critical value)
+- FF web cards: none
 - OT panels: none
 - QB files: none
 
@@ -119,19 +118,19 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 
 | Route | OT | QB | FF (web) | FF desktop | Source |
 |---|---|---|---|---|---|
-| Calc > Calculator | 34 | 21 | 9 | 6 | yes |
+| Calc > Calculator | 34 | 21 | 12 | 6 | yes |
 | Calc > Make Patterned Data > Arbitrary Set of Numbers | 5 | 0 | 2 | 0 | yes |
 | Calc > Make Patterned Data > Simple Set of Numbers | 1 | 0 | 1 | 0 | yes |
-| Calc > Probability Distributions > <distribution> (desktop form) | 0 | 0 | 1 | 5 | yes |
+| Calc > Probability Distributions > <distribution> (desktop form) | 0 | 0 | 0 | 5 | yes |
 | Calc > Probability Distributions > Cumulative Distribution Function | 31 | 34 | 13 | 0 | yes |
-| Calc > Probability Distributions > Inverse Cumulative Distribution Function | 40 | 15 | 16 | 0 | yes |
+| Calc > Probability Distributions > Inverse Cumulative Distribution Function | 40 | 15 | 17 | 0 | yes |
 | Calc > Probability Distributions > Probability Density Function | 9 | 7 | 5 | 0 | yes |
 | Calc > Random Data | 1 | 0 | 1 | 0 | yes |
 | Calc > Sample From Columns | 1 | 0 | 1 | 0 | yes |
 | Calc > Standardize | 1 | 0 | 1 | 0 | yes |
 | Calc: CEIL | 2 | 0 | 1 | 0 | yes |
 | Calc: COMBINATIONS | 8 | 3 | 1 | 0 | yes |
-| Calc: FACTORIAL | 7 | 1 | 1 | 0 | yes |
+| Calc: FACTORIAL | 7 | 1 | 2 | 0 | yes |
 | Calc: MEAN | 0 | 2 | 0 | 0 | yes |
 | Calc: N | 1 | 2 | 1 | 0 | yes |
 | Calc: PERCENTILE | 1 | 0 | 1 | 0 | yes |
@@ -139,7 +138,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Calc: SQRT | 3 | 3 | 1 | 1 | yes |
 | Calc: STDEV | 1 | 1 | 0 | 0 | yes |
 | Calc: SUM | 5 | 5 | 3 | 2 | yes |
-| Command line: Let | 0 | 0 | 2 | 0 | **no** |
+| Data > Recode > To Text | 0 | 0 | 1 | 0 | yes |
 | Graph > Bar Chart | 2 | 0 | 2 | 2 | yes |
 | Graph > Boxplot | 1 | 0 | 1 | 0 | yes |
 | Graph > Graph Builder | 5 | 0 | 5 | 0 | yes |
@@ -163,7 +162,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Stat > Basic Statistics > 2 Proportions | 4 | 3 | 2 | 1 | yes |
 | Stat > Basic Statistics > 2 Variances | 5 | 0 | 1 | 0 | yes |
 | Stat > Basic Statistics > 2-Sample t | 5 | 3 | 2 | 0 | yes |
-| Stat > Basic Statistics > Correlation | 0 | 0 | 1 | 0 | yes |
+| Stat > Basic Statistics > Correlation | 0 | 0 | 2 | 0 | yes |
 | Stat > Basic Statistics > Display Descriptive Statistics | 13 | 5 | 1 | 1 | yes |
 | Stat > Basic Statistics > Normality Test | 0 | 0 | 1 | 0 | yes |
 | Stat > Basic Statistics > Paired t | 4 | 2 | 2 | 1 | yes |
@@ -173,12 +172,12 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Stat > Nonparametrics > Mann-Whitney | 0 | 0 | 1 | 0 | yes |
 | Stat > Nonparametrics > Runs Test | 0 | 0 | 1 | 0 | yes |
 | Stat > Power and Sample Size > Sample Size for Estimation | 4 | 1 | 1 | 1 | yes |
-| Stat > Regression > Fit Regression Model | 0 | 0 | 3 | 0 | yes |
+| Stat > Regression > Fit Regression Model | 0 | 0 | 6 | 0 | yes |
 | Stat > Regression > Fitted Line Plot | 0 | 1 | 3 | 0 | yes |
 | Stat > Regression > Predict | 0 | 0 | 1 | 0 | yes |
 | Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable) | 2 | 0 | 1 | 0 | yes |
 | Stat > Tables > Chi-Square Test for Association | 2 | 1 | 1 | 0 | yes |
 | Stat > Tables > Descriptive Statistics | 0 | 0 | 1 | 0 | yes |
-| Stat > Tables > Tally Individual Variables | 1 | 2 | 1 | 0 | yes |
+| Stat > Tables > Tally Individual Variables | 1 | 2 | 3 | 0 | yes |
 | Stat > Time Series > Moving Average | 0 | 0 | 1 | 0 | yes |
 | Stat > Time Series > Single Exp Smoothing | 0 | 0 | 1 | 0 | yes |

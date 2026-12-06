@@ -7,6 +7,21 @@ section is Minitab's history only: the version the steps and screenshots were fi
 (Minitab 22.5, July 2026), then one row per release that made us change steps, results or grading.
 Entries before 2026-12-06 moved here from `hawkes-ot-walk/references/guide_changes.md`.
 
+## 2026-12-06: rows for the seven new Finder cards
+- Hala: "Yes, all" (Minitab finish-up package). New rows in "Functions and differences by section":
+  2.1 Qualitative Frequency Distribution (Stat > Tables > Tally Individual Variables; Percent is the
+  relative frequency as a percent, `minitab_tally_statistics`), 2.1 Quantitative Frequency
+  Distribution (Data > Recode > To Text; Tally; Lower endpoint only, `minitab_recode_ranges_example`),
+  4.5 Distinguishable Permutations (Calculator: FACTORIAL), 12.1 Correlation Coefficient r;
+  Coefficient of Determination r² (Correlation; Fit Regression Model; R-sq is a percent,
+  `minitab_reg_model_summary`), 12.3 Confidence Interval for Slope; Hypothesis Test for Slope (Fit
+  Regression Model; Expanded tables for the CI, `minitab_reg_results`). Same pass in the Finder: Inverse t
+  web Method 2 moved to Inverse Cumulative Distribution Function (the desktop Calc > Probability
+  Distributions > t form was wrong for the web app, capture `binom_cdf_s1_menu.png`); Sign Test and
+  Wilcoxon differences now by Calc > Calculator instead of the LET command. No Choropleth row: Minitab
+  has no map (`minitab_graphs_list`). No "Changes and updates" row (our production edit). PDF
+  reprinted; audit 0 findings; snapshot accepted. Capture run for the new cards still to do.
+
 ## 2026-12-06: first audit fix list (7 fixes)
 - Hala: "Yes, apply all" (fix list from `audit_minitab_guide.py`, 7 findings). "Functions and
   differences by section": new rows 3.3 Box Plot (Graph > Boxplot; Graph > Graph Builder; raw data
