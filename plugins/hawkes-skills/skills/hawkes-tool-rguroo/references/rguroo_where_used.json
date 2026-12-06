@@ -1,0 +1,2016 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "rguroo_version_now": "3.6",
+  "ot_panels_no_route": [],
+  "qb_files_no_route": [],
+  "ot_panels_typed_inference": [],
+  "functions_not_in_catalog": {
+   "ff": {},
+   "ot": {},
+   "qb": {}
+  },
+  "about": "Written by hawkes-tool-rguroo/scripts/build_rguroo_routes.py; do not hand-edit. Hand-kept facts go in references/rguroo_quirks.md."
+ },
+ "routes": {
+  "!": {
+   "kind": "typed",
+   "generic": false,
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "qb": [],
+   "ff": [
+    "Factorial  (n!)"
+   ],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked"
+   },
+   "rguroo_help": [
+    "https://files.rguroo.com/guides/applets.html",
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "rguroo_applets",
+    "desmos_counting"
+   ],
+   "wanted_keys": []
+  },
+  "ANOVA": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "11.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "ANOVA (Two-Way)",
+    "Fisher's LSD",
+    "Tukey's HSD"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/analysis-of-variance-anova.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_anova"
+   ],
+   "wanted_keys": []
+  },
+  "Art of Stat > Explore Quantitative Data": {
+   "kind": "applet",
+   "generic": false,
+   "ot": [
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.6",
+    "3.3.8"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TH6"
+   ],
+   "ff": [],
+   "ot_walk": {
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked",
+    "3.3.6": "not walked",
+    "3.3.8": "not walked"
+   },
+   "rguroo_help": [
+    "record: rguroo_aos_explore"
+   ],
+   "tool_docs_keys": [
+    "rguroo_aos_explore"
+   ],
+   "wanted_keys": []
+  },
+  "Art of Stat > Find Sample Size": {
+   "kind": "applet",
+   "generic": false,
+   "ot": [
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3"
+   ],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.1.8": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked"
+   },
+   "rguroo_help": [
+    "https://files.rguroo.com/guides/applets.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_applets_samplesize"
+   ],
+   "wanted_keys": []
+  },
+  "Barplot": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Pareto Chart",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/plots-for-qualitative-data.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_qualitative"
+   ],
+   "wanted_keys": []
+  },
+  "Boxplot": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "ot_walk": {
+    "3.3.6": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html#boxplot"
+   ],
+   "tool_docs_keys": [
+    "rguroo_boxplot_raw"
+   ],
+   "wanted_keys": []
+  },
+  "Contingency Table": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/analysis-of-contingency-tables.html#tests-of-independence-and-mosaic-plot"
+   ],
+   "tool_docs_keys": [
+    "rguroo_contingency"
+   ],
+   "wanted_keys": []
+  },
+  "Continuous: Chi-Square": {
+   "kind": "distribution",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_prob_calc"
+   ],
+   "wanted_keys": []
+  },
+  "Continuous: F": {
+   "kind": "distribution",
+   "generic": false,
+   "ot": [
+    "11.6.2",
+    "9.5.1"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "F Critical Value",
+    "F-Probability (cdf)"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked",
+    "9.5.1": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_prob_calc"
+   ],
+   "wanted_keys": []
+  },
+  "Continuous: Normal": {
+   "kind": "distribution",
+   "generic": false,
+   "ot": [
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb": [
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_9_1_RD1"
+   ],
+   "ff": [
+    "Inverse Normal",
+    "Normal Probability (cdf)",
+    "Normal Probability Graph",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion"
+   ],
+   "ot_walk": {
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_prob_calc"
+   ],
+   "wanted_keys": []
+  },
+  "Continuous: Student t": {
+   "kind": "distribution",
+   "generic": false,
+   "ot": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "Inverse t  (t critical value)",
+    "t-Probability (cdf)"
+   ],
+   "ot_walk": {
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_prob_calc"
+   ],
+   "wanted_keys": []
+  },
+  "Create New Dataset": {
+   "kind": "data",
+   "generic": true,
+   "ot": [
+    "1.3.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.3.2",
+    "11.3.3",
+    "11.6.2",
+    "3.1.3a",
+    "3.1.3b",
+    "5.1.3",
+    "5.1.4",
+    "8.3.4",
+    "9.2.1",
+    "9.3.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "One-Proportion z-Test",
+    "Random Samples",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Test (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.6.2": "walked",
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
+    "8.3.4": "not walked",
+    "9.2.1": "not walked",
+    "9.3.1": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/rguroo-dataset-editor.html",
+    "http://files.rguroo.com/guides/rguroo-dataset-editor.html#creatingNewDatasets"
+   ],
+   "tool_docs_keys": [
+    "rguroo_new_dataset",
+    "rguroo_create_dataset"
+   ],
+   "wanted_keys": []
+  },
+  "Discrete: Binomial": {
+   "kind": "distribution",
+   "generic": false,
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_probability_calculator"
+   ],
+   "wanted_keys": [
+    "rguroo_discrete_calc"
+   ]
+  },
+  "Discrete: Hypergeometric": {
+   "kind": "distribution",
+   "generic": false,
+   "ot": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb": [
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ff": [
+    "Hypergeometric Probability  P(X = x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "5.4.2": "not walked",
+    "5.4.3": "not walked",
+    "5.4.4": "not walked",
+    "5.4.5": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_probability_calculator"
+   ],
+   "wanted_keys": [
+    "rguroo_discrete_calc"
+   ]
+  },
+  "Discrete: Poisson": {
+   "kind": "distribution",
+   "generic": false,
+   "ot": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_probability_calculator"
+   ],
+   "wanted_keys": [
+    "rguroo_discrete_calc"
+   ]
+  },
+  "Dotplot": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Dot Plot"
+   ],
+   "ot_walk": {
+    "3.1.8b": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html#dotplot"
+   ],
+   "tool_docs_keys": [
+    "rguroo_dotplot"
+   ],
+   "wanted_keys": []
+  },
+  "Goodness of Fit": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "10.6.1",
+    "10.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/goodness-of-fit-test.html#using-a-dataset"
+   ],
+   "tool_docs_keys": [
+    "rguroo_gof"
+   ],
+   "wanted_keys": []
+  },
+  "Histogram": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Histogram"
+   ],
+   "ot_walk": {
+    "2.3.1": "not walked",
+    "2.3.2": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_numerical_plots"
+   ],
+   "wanted_keys": []
+  },
+  "Import Dataset": {
+   "kind": "data",
+   "generic": true,
+   "ot": [
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.3.2",
+    "11.3.3",
+    "11.6.2",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.6",
+    "3.3.8",
+    "5.1.3",
+    "5.1.4",
+    "8.3.4",
+    "9.2.1",
+    "9.3.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TB8",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Descriptive Statistics: One Variable",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Test (means)",
+    "Weighted Mean",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.6.2": "walked",
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked",
+    "3.3.6": "not walked",
+    "3.3.8": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
+    "8.3.4": "not walked",
+    "9.2.1": "not walked",
+    "9.3.1": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/importing-datasets.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_import"
+   ],
+   "wanted_keys": []
+  },
+  "Level Editor": {
+   "kind": "data",
+   "generic": true,
+   "ot": [
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.1",
+    "2.3.2",
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Histogram",
+    "Line Graph",
+    "Pareto Chart",
+    "Pie Chart",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart",
+    "Time Series Plot"
+   ],
+   "ot_walk": {
+    "2.2.2": "not walked",
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked",
+    "2.3.8": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/plots-for-qualitative-data.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_level_editor"
+   ],
+   "wanted_keys": []
+  },
+  "Line Plot": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Time Series Plot"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": [
+    "rguroo_line_plot"
+   ]
+  },
+  "Linear Regression > Simple & Multiple Regression": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Hypothesis Test for Slope",
+    "Multiple Regression",
+    "Multiple Regression with Qualitative Variables",
+    "Regression Prediction Intervals"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/LinearRegression.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_linear_regression"
+   ],
+   "wanted_keys": []
+  },
+  "Linear Regression > Simple Regression": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ff": [
+    "Coefficient of Determination  r²",
+    "Simple Linear Regression"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/SimpleRegression.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_simple_regression"
+   ],
+   "wanted_keys": []
+  },
+  "Mean Inference > One & Two Population": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_3_TH1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)"
+   ],
+   "ot_walk": {
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "9.1.1": "not walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/mean-inference.html",
+    "http://files.rguroo.com/guides/mean-inference.html#confidence-interval-for-difference-of-two-population-means-paired-data",
+    "http://files.rguroo.com/guides/mean-inference.html#using-raw-data-3",
+    "http://files.rguroo.com/guides/mean-inference.html#using-summary-statistics-3"
+   ],
+   "tool_docs_keys": [
+    "rguroo_two_mean_ci",
+    "rguroo_two_mean_ci_data",
+    "rguroo_two_mean_test_hyp_value",
+    "rguroo_paired_needs_data"
+   ],
+   "wanted_keys": []
+  },
+  "Mean Inference > One Population": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "8.1.6",
+    "8.3.3",
+    "8.3.4"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
+   "ff": [
+    "Normal Probability Plot",
+    "Test for Normality",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "8.1.6": "not walked",
+    "8.3.3": "not walked",
+    "8.3.4": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/mean-inference.html",
+    "http://files.rguroo.com/guides/mean-inference.html#using-summary-statistics-4"
+   ],
+   "tool_docs_keys": [
+    "rguroo_mean_ci",
+    "rguroo_mean_ht"
+   ],
+   "wanted_keys": []
+  },
+  "Median Inference > One Population": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Sign Test"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/median-inference-nonparametric-tests-and-confidence-intrevals.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_median"
+   ],
+   "wanted_keys": []
+  },
+  "Median Inference > Two Population": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Sign Test",
+    "Wilcoxon Rank-Sum Test",
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/median-inference-nonparametric-tests-and-confidence-intrevals.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_median_two"
+   ],
+   "wanted_keys": []
+  },
+  "Non-Parametric ANOVA": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Kruskal-Wallis Test"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/nonparametric-analysis-of-variance-nonparametric-anova.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_np_anova"
+   ],
+   "wanted_keys": []
+  },
+  "Numerical Summaries": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.2.3",
+    "3.3.1",
+    "3.3.10",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8",
+    "5.1.3",
+    "5.1.4"
+   ],
+   "qb": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TH6",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Grouped Data",
+    "Percentile: Value at a Given Percentile",
+    "Subset Calculations",
+    "Weighted Mean"
+   ],
+   "ot_walk": {
+    "3.1.1": "not walked",
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "3.1.5a": "not walked",
+    "3.1.5b": "not walked",
+    "3.1.6": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.2.2": "not walked",
+    "3.2.3": "not walked",
+    "3.3.1": "not walked",
+    "3.3.10": "not walked",
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked",
+    "3.3.8": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#numericalSummary",
+    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#summaryStat"
+   ],
+   "tool_docs_keys": [
+    "rguroo_numerical_summaries",
+    "rguroo_summary_stat"
+   ],
+   "wanted_keys": []
+  },
+  "Pie Chart": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Pie Chart"
+   ],
+   "ot_walk": {
+    "2.2.2": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/plots-for-qualitative-data.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_pie"
+   ],
+   "wanted_keys": []
+  },
+  "Probability => Values (inverse)": {
+   "kind": "probability",
+   "generic": false,
+   "ot": [
+    "11.6.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "9.5.1"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Chi-Square Critical Value",
+    "F Critical Value",
+    "Inverse Normal",
+    "Inverse t  (t critical value)"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "9.5.1": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_inverse"
+   ],
+   "wanted_keys": []
+  },
+  "Probability Calculator > Continuous": {
+   "kind": "probability",
+   "generic": false,
+   "ot": [
+    "11.6.2",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "9.5.1"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "F Critical Value",
+    "F-Probability (cdf)",
+    "Inverse Normal",
+    "Inverse t  (t critical value)",
+    "Normal Probability (cdf)",
+    "Normal Probability Graph",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "t-Probability (cdf)"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "9.5.1": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_prob_calc",
+    "rguroo_probability_calculator"
+   ],
+   "wanted_keys": []
+  },
+  "Probability Calculator > Discrete": {
+   "kind": "probability",
+   "generic": false,
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7",
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4",
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Hypergeometric Probability  P(X = x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked",
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked",
+    "5.4.2": "not walked",
+    "5.4.3": "not walked",
+    "5.4.4": "not walked",
+    "5.4.5": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/probability-calculator.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_probability_calculator"
+   ],
+   "wanted_keys": [
+    "rguroo_discrete_calc"
+   ]
+  },
+  "Proportion Inference > One Population": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "8.4.4",
+    "8.4.6c",
+    "9.4.1"
+   ],
+   "qb": [
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "One-Proportion z-Test"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked",
+    "9.4.1": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/proportion-inference.html#test-of-hypothesis-for-a-single-population-proportion",
+    "http://files.rguroo.com/guides/proportion-inference.html#with-summary-statistics"
+   ],
+   "tool_docs_keys": [
+    "rguroo_one_prop_ci",
+    "rguroo_prop_ht"
+   ],
+   "wanted_keys": []
+  },
+  "Proportion Inference > Two Populations": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "11.4.1",
+    "11.4.2",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval"
+   ],
+   "ot_walk": {
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/proportion-inference.html#with-summary-statistics-1"
+   ],
+   "tool_docs_keys": [
+    "rguroo_two_prop_ci"
+   ],
+   "wanted_keys": []
+  },
+  "R code (Transform)": {
+   "kind": "typed",
+   "generic": true,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size",
+    "Spearman Rank Correlation",
+    "Weighted Moving Average"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "rguroo_help": [
+    "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_transform"
+   ],
+   "wanted_keys": []
+  },
+  "Random Selection": {
+   "kind": "probability",
+   "generic": false,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/random-selection-from-a-dataset.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_random_selection"
+   ],
+   "wanted_keys": []
+  },
+  "Scatterplot": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Correlation Coefficient  r",
+    "Line Graph",
+    "Multivariate Graphs",
+    "Scatterplot",
+    "Spearman Rank Correlation",
+    "Time Series Plot"
+   ],
+   "ot_walk": {
+    "2.3.8": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_numerical_plots"
+   ],
+   "wanted_keys": [
+    "rguroo_scatterplot"
+   ]
+  },
+  "Scientific Calculator (Desmos)": {
+   "kind": "applet",
+   "generic": false,
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ff": [
+    "Combination  (nCr)",
+    "Factorial  (n!)",
+    "Permutation  (nPr)"
+   ],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.5a": "not walked",
+    "4.5.5b": "not walked",
+    "4.5.6": "not walked",
+    "4.5.7": "not walked",
+    "4.5.8": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked"
+   },
+   "rguroo_help": [
+    "https://files.rguroo.com/guides/applets.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_applets"
+   ],
+   "wanted_keys": []
+  },
+  "Sort": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ff": [
+    "Sorting Data"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/functions-for-data-manipulation.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_sort"
+   ],
+   "wanted_keys": []
+  },
+  "Stem-and-Leaf": {
+   "kind": "plot",
+   "generic": false,
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Stem-and-Leaf Plot"
+   ],
+   "ot_walk": {
+    "2.3.3": "not walked",
+    "2.3.4": "not walked",
+    "2.3.5": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/latest_userguide.pdf"
+   ],
+   "tool_docs_keys": [
+    "rguroo_stemleaf"
+   ],
+   "wanted_keys": []
+  },
+  "Subset": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ff": [
+    "Filtering Data"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/functions-for-data-manipulation.html#subsetting-filtering-data"
+   ],
+   "tool_docs_keys": [
+    "rguroo_subset"
+   ],
+   "wanted_keys": []
+  },
+  "Summary Statistic": {
+   "kind": "data",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Discrete Random Variable"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#summaryStat"
+   ],
+   "tool_docs_keys": [
+    "rguroo_summary_stat"
+   ],
+   "wanted_keys": []
+  },
+  "Tabulation > Categorical": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Qualitative Frequency Distribution"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/tabulating-categorical-and-numerical-data.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_tabulation"
+   ],
+   "wanted_keys": []
+  },
+  "Tabulation > Numerical (Binning)": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "3.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Rank of a Data Value",
+    "Quantitative Frequency Distribution"
+   ],
+   "ot_walk": {
+    "3.3.2": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/tabulating-categorical-and-numerical-data.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_binning"
+   ],
+   "wanted_keys": []
+  },
+  "Time Series": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Adjusted Exponential Smoothing",
+    "Forecasting Errors",
+    "Holt-Winters Seasonal Smoothing",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Moving Average Plot",
+    "Simple Exponential Smoothing",
+    "Simple Moving Average"
+   ],
+   "ot_walk": {},
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/time-series-analysis.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_time_series"
+   ],
+   "wanted_keys": []
+  },
+  "Transform": {
+   "kind": "data",
+   "generic": false,
+   "ot": [
+    "3.3.10",
+    "8.5.6",
+    "9.3.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size",
+    "Spearman Rank Correlation",
+    "Standard Score (z-Score)",
+    "Weighted Moving Average"
+   ],
+   "ot_walk": {
+    "3.3.10": "not walked",
+    "8.5.6": "not walked",
+    "9.3.1": "not walked"
+   },
+   "rguroo_help": [
+    "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_transform"
+   ],
+   "wanted_keys": []
+  },
+  "Variance Inference > One Population": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb": [
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked"
+   },
+   "rguroo_help": [
+    "record: rguroo_one_var"
+   ],
+   "tool_docs_keys": [
+    "rguroo_one_var"
+   ],
+   "wanted_keys": []
+  },
+  "Variance Inference > Two Population": {
+   "kind": "analytics",
+   "generic": false,
+   "ot": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "ot_walk": {
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "rguroo_help": [
+    "http://files.rguroo.com/guides/mean-inference.html"
+   ],
+   "tool_docs_keys": [
+    "rguroo_two_var"
+   ],
+   "wanted_keys": []
+  },
+  "nCr": {
+   "kind": "typed",
+   "generic": false,
+   "ot": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ff": [
+    "Combination  (nCr)"
+   ],
+   "ot_walk": {
+    "4.5.5b": "not walked",
+    "4.5.7": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked"
+   },
+   "rguroo_help": [
+    "https://files.rguroo.com/guides/applets.html",
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "rguroo_applets",
+    "desmos_counting"
+   ],
+   "wanted_keys": []
+  },
+  "nPr": {
+   "kind": "typed",
+   "generic": false,
+   "ot": [
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2"
+   ],
+   "ff": [
+    "Permutation  (nPr)"
+   ],
+   "ot_walk": {
+    "4.5.5a": "not walked",
+    "4.5.6": "not walked",
+    "4.5.8": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked"
+   },
+   "rguroo_help": [
+    "https://files.rguroo.com/guides/applets.html",
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "rguroo_applets",
+    "desmos_counting"
+   ],
+   "wanted_keys": []
+  },
+  "sqrt": {
+   "kind": "typed",
+   "generic": true,
+   "ot": [
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb": [
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "ff": [],
+   "ot_walk": {
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked"
+   },
+   "rguroo_help": [
+    "record: rguroo_formula_field"
+   ],
+   "tool_docs_keys": [
+    "rguroo_formula_field"
+   ],
+   "wanted_keys": []
+  }
+ }
+}

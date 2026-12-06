@@ -40,6 +40,10 @@ sensitive: `sqrt`, never `SQRT`; quirks in `references/r_quirks.md`).
 (+ > inference > Probability Distribution or the test, Cumulative Probability, Export Diagram), never
 a typed formula the menu can do (Hala 2026-12-03); quirks in `references/desmos_quirks.md`.
 
+**Rguroo:** the same from `hawkes-tool-rguroo` (`references/rguroo_routes.json`): the dialog the
+route list names for the operation (Probability Calculator > Continuous or Discrete with the
+distribution, Mean / Proportion / Variance Inference, ...); quirks in `references/rguroo_quirks.md`.
+
 ## The rule (non-negotiable)
 
 For EVERY question whose answer is produced by one of the 55 functions:
