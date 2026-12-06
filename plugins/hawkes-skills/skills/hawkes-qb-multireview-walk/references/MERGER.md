@@ -17,8 +17,8 @@ to Hala as that conflict. The same check applies to walk 2: every new item from 
    book wording, answer-order lock). Resolve: the fix with a quoted written rule wins; when both have one, write ONE
    fix that satisfies both if possible, otherwise make it a decision for Hala with both options. A fix you write
    yourself must not create a new problem (e.g. a new wrong choice the stem contradicts, or one that repeats an
-   existing choice). Every "Remember ..." text you propose is counted by scripts/check_merged.py (C10: at most 120
-   characters); a list it fails is sent back to be trimmed before Hala sees it. Writing the count "(125)" beside
+   existing choice). Every "Remember ..." Explain Error text you propose is counted by scripts/check_merged.py (C10: at most
+   120 characters, the whole quote; name "Explain Error" in the screen or write "EE" before the quote); a list it fails is sent back to be trimmed before Hala sees it. Writing the count "(125)" beside
    a text does not make it pass (8.1 item 6, 2026-12-05).
 4. Where several fixes touch the same part, write the final combined text once (exact before -> after).
 5. **Order:** MUST first, grouped by question then part. Each item: number, question, part, screen, versions,

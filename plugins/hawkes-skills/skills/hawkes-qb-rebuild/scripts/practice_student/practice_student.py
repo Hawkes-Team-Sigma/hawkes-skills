@@ -210,6 +210,7 @@ def unit_slot_filled_elsewhere(q, groups, name, row):
 
 
 SIGN_CELL = {'−', '-', '+', '&#x2212;', '&minus;'}
+SIGN_WORD = {'negative'}
 
 
 def sign_column(q, name):
@@ -224,10 +225,16 @@ def sign_column(q, name):
     vname, col = m.groups()
     vals = [q.cell(vname, col, r) for r in range(q.nver)]
     vals = [('' if v is None else str(v).strip()) for v in vals]
-    if not all(v in SIGN_CELL or v == '' for v in vals) or all(v == '' for v in vals):
-        return False
     ref = re.escape('@Variable.%s[%s]' % (vname, col))
     blob = json.dumps(q.d, ensure_ascii=False)
+    # the sign as a WORD (" negative" or empty) for a screen-reader caption, 'z =@Variable.VAR[AK] @Expression[31]'
+    # (6.2.RD1 walk A35, Hala 2026-12-05): empty is silent for a positive value. Only that word, never every
+    # version empty, and used only right before a magnitude expression.
+    if all(v in SIGN_WORD or v == '' for v in vals) and any(vals) and not all(vals):
+        uses = re.findall(ref + r'(\s*@Expression\[\d+\])?', blob)
+        return bool(uses) and all(u for u in uses)
+    if not all(v in SIGN_CELL or v == '' for v in vals) or all(v == '' for v in vals):
+        return False
     uses = re.findall(r'(<mo[^>]*>\s*)?' + ref, blob)
     return bool(uses) and all(u for u in uses)
 

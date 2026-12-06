@@ -75,7 +75,8 @@ Run `scripts/workflow.js` with the Workflow tool (scriptPath) and args
   checklist_<role>.md, findings_<role>.md, MERGED_FINDINGS.md and merged_findings.json.
 - If a reviewer is missing, the log and the report say so; rerun with resumeFromRunId (finished agents come from cache).
 - **Then `python scripts/check_merged.py "<walk folder>"` (BLOCKING, Hala 2026-12-05).** It counts every proposed
-  "Remember ..." text against the C10 limit (120). Exit 1 = the list is not ready: trim each failing text (the
+  "Remember ..." Explain Error text, whole quote, against the C10 limit (120); a Hint that starts "Recall" is not
+  counted (Ch6 walk 2026-12-05). Label each feedback quote "EE" or put "Explain Error" in the item's screen. Exit 1 = the list is not ready: trim each failing text (the
   shortest change that keeps its meaning), update MERGED_FINDINGS.md and merged_findings.json, rerun until it passes.
   Hala never sees a list it fails. Why: 8.1 item 6 was shown at "(125)", approved and applied; MERGER.md already
   said "check every fix against length limits".

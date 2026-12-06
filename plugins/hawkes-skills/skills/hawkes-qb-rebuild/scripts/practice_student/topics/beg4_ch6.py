@@ -57,6 +57,15 @@ Added 2026-11-30 (the other 21 questions of the gate folder; 6.2.CQ9 uses beg4_p
   ch6_continuity    {"n","p","k"}                          6.5.CQ3
   ch6_poultry       {}                                     6.5.RD2   n, p and ranges read from the table
   ch6_dairy         {}                                     6.5.RD3   the same; the condition fails in at least one region
+Added 2026-12-05 (Chapter 6 walk, Hala 'Yes, all'): 6.2.CQ2 uses ch6_probs (z_pair, left_lo, left_hi Step-By-Step
+screens); 6.3.CQ3, RD2 use ch6_prob_interp (decisions 'patients', 'alerts'; RD2 "places": 3); 6.3.CQ8 (the old
+6.2.CQ9) keeps beg4_poisson_normal's normalcdf_error; 6.4.RD5 "mu","sd","cut" and RD6 "clo","chi" check the stored
+corrected values; Part 2 decisions read the cutoff stated in Part 2.
+  ch6_cc_critique   {}                                     6.5.CQ4   continuity correction left out of the student work
+  ch6_why_fails     {}                                     6.5.CQ5   np (or n(1 - p)) below 10
+  ch6_fit_compare   {}                                     6.5.CQ6   the team with both np and n(1 - p) at least 10
+  ch6_minsize       {}                                     6.5.CQ7   max(ceil(10 / p), ceil(10 / (1 - p)))
+  ch6_hepb          {}                                     6.5.RD1   age-group table, as ch6_dairy
 Replaces beg4_poisson_normal's z_rounding and binom_normal for these files: since 2026-11-18 the 6.2.CQ10 cells
 moved (a context column was added, the z cells hold the size of z) and 6.5.CQ2's key became the technology
 value (Hala, 7723694e: key from the unrounded sigma).
@@ -75,7 +84,8 @@ TOPIC_NAMES = ('ch6_probs', 'ch6_param_claim', 'ch6_two_curves', 'ch6_continuous
                'ch6_cutoff', 'ch6_sd_cutoff', 'ch6_percentile_sym', 'ch6_central_change', 'ch6_z_not_converted',
                'ch6_central_one_tail', 'ch6_binom_normal', 'ch6_three_centers')
 FAMILY = {'p_gt': 'probability of more than a value', 'p_lt': 'probability of less than a value',
-          'p_between': 'probability between two values'}
+          'p_between': 'probability between two values', 'z_pair': 'two z-scores',
+          'left_lo': 'area to the left of the lower z-score', 'left_hi': 'area to the left of the upper z-score'}
 F = False
 
 
@@ -191,7 +201,17 @@ def quantities(q, row, spec):
                 _q('bt_upper', 'p_between', 'wrong', a2, 'the area below the upper bound only'),
                 _q('bt_lower', 'p_between', 'wrong', a1, 'the area below the lower bound only'),
                 _q('bt_sum', 'p_between', 'wrong', a1 + a2, 'the two table areas added'),
-                _q('bt_outside', 'p_between', 'wrong', 1 - (a2 - a1), 'the area outside the interval')]
+                _q('bt_outside', 'p_between', 'wrong', 1 - (a2 - a1), 'the area outside the interval'),
+                # 6.2 walk T1 (Hala 2026-12-05): the Step-By-Step screens of a between question (6.2.CQ2): the two
+                # z-values, then each table area
+                _q('bt_zpair', 'z_pair', 'right', (r2(z1), r2(z2)), 'z1 and z2 to 2 places'),
+                _q('bt_zpair_swap', 'z_pair', 'wrong', (r2(z2), r2(z1)), 'z1 and z2 swapped'),
+                _q('bt_left_lo', 'left_lo', 'right', a1, 'the table area to the left of z1'),
+                _q('bt_left_lo_tech', 'left_lo', 'right', phi(z1), 'the area to the left of z1 by technology'),
+                _q('bt_left_lo_c', 'left_lo', 'wrong', 1 - a1, 'the area to the right of z1'),
+                _q('bt_left_hi', 'left_hi', 'right', a2, 'the table area to the left of z2'),
+                _q('bt_left_hi_tech', 'left_hi', 'right', phi(z2), 'the area to the left of z2 by technology'),
+                _q('bt_left_hi_c', 'left_hi', 'wrong', 1 - a2, 'the area to the right of z2')]
     return dict(out)
 
 
@@ -406,7 +426,9 @@ def check_choice(q, row, unit, spec, lab):
             out.append(('ERROR', 'class-prob', 'the probability quoted for the value is not the probability of its class.',
                         '%s vs %s' % (p, hit[0])))
         rules = [(r'is a continuous random variable; individual probabilities cannot be gleaned .*P\(X\s*=\s*x\)\s*,? is zero', True),
-                 (r'narrower widths', F), (r'decimal places', F), (r'^There is no error', F)]
+                 (r'narrower widths', F), (r'decimal places', F), (r'^There is no error', F),
+                 # Ch6 walk 2026-12-05: P(X = x) is zero however narrow the class, so this claim is false
+                 (r'could be gleaned from a table if each class were narrow enough', F)]
         return out + _judge(ch, _rules(rules), 'continuous variable, P(X = %s) = 0' % x)
 
     if t == 'ch6_area_compare':
@@ -470,7 +492,8 @@ def check_choice(q, row, unit, spec, lab):
             return out + _judge(ch, truth, 'z %s rounded to %s' % (z2, zr))
 
         def truth(s):
-            return _rules([(r'understated', pr < p), (r'overstated', pr > p), (r'no real effect', pr == p),
+            # 'no effect, because the table gives the same area for both z-scores' (Ch6 walk 2026-12-05)
+            return _rules([(r'understated', pr < p), (r'overstated', pr > p), (r'no (?:real )?effect', pr == p),
                            (r'stays correct', pr == p)])(s)
         return out + _judge(ch, truth, 'rounded %s vs correct %s' % (pr, p))
 
@@ -549,6 +572,15 @@ def check_choice(q, row, unit, spec, lab):
             if m:
                 return risky and D(m.group(1)) == pct
             m = re.search(r'^Use this fund for the two-year goal, since a chance of ([\d.]+)% is low enough', s)
+            if m:
+                return (not risky) and D(m.group(1)) == pct
+            # Ch6 walk B1 (Hala 2026-12-05): the share of years with a gain (above 0 %), and the share below x quoted
+            # as a percent (the decimal read as a percent is a wrong share)
+            m = re.search(r'^Use this fund for the two-year goal, since ([\d.]+)\s*% is the chance of a gain', s)
+            if m:
+                gain = {r((1 - table_left(-mu / sd)) * 100, 1), r((1 - phi(-mu / sd)) * 100, 1)}
+                return (not risky) and D(m.group(1)) in gain
+            m = re.search(r'^Use this fund for the two-year goal: only about ([\d.]+)\s*% of years finish below', s)
             if m:
                 return (not risky) and D(m.group(1)) == pct
             return _rules([(r'^Use this fund freely', F), (r'^Wait and decide later', F)])(s)
@@ -634,7 +666,9 @@ def check_choice(q, row, unit, spec, lab):
                   (r'lower boundary moves while the upper boundary stays fixed', F), (r'boundaries do not change', F)],
                  [(r'^Fewer bottles are pulled, so inspection costs go down', wider),
                   (r'^More bottles are pulled, so inspection costs go up', not wider),
-                  (r'number pulled does not change', F), (r'Every bottle is now pulled', F)]]
+                  (r'number pulled does not change', F), (r'Every bottle is now pulled', F),
+                  # a central band below 100 % always leaves bottles outside it (Ch6 walk 2026-12-05)
+                  (r'^No bottles are pulled', new >= 100)]]
         return out + _judge(ch, _rules(rules[part]), 'central %s%% -> %s%%' % (old, new))
 
     if t == 'ch6_z_not_converted':
@@ -646,6 +680,14 @@ def check_choice(q, row, unit, spec, lab):
         m = re.search(r'cutoff temperature is\s*(-)?\s*([\d.]+)', stem)
         if not m or D(m.group(2)) != abs(z):
             out.append(('ERROR', 'student-work', 'the quoted cutoff is not the unconverted z-score.', m.group(0) if m else stem[-80:]))
+        if 'cut' in spec:   # 6.4 walk T1 (Hala 2026-12-05): the corrected cutoff the Solution shows
+            mu, sd = v('mu'), v('sd')
+            right = r(mu + z * sd, 2)
+            if v('cut') != right:
+                out.append(('ERROR', 'cells', 'the stored correct cutoff does not follow from the table z, the mean and sigma.', '%s vs %s' % (v('cut'), right)))
+            tech = r(mu + tech_inv(pct / 100) * sd, 2)
+            if tech != right:
+                out.append(('WARN', 'table-tech', 'the table and technology cutoffs round to different values.', '%s vs %s' % (right, tech)))
         rules = [(r'still needs to be converted to a temperature', True), (r'^There is no error', F),
                  (r'area should be reported as the cutoff', F), (r'should be positive before it is used', F)]
         return out + _judge(ch, _rules(rules), 'z = %s left unconverted' % z)
@@ -658,6 +700,14 @@ def check_choice(q, row, unit, spec, lab):
             out.append(('ERROR', 'z-value', 'the student z-score is not the table z with the whole central area to its left.', '%s vs %s' % (zs, z_used)))
         if 'lo' in spec and (v('lo') != r(mu - zs * sd, 2) or v('hi') != r(mu + zs * sd, 2)):
             out.append(('ERROR', 'range', 'the student range is not mu -/+ z sigma.', '%s %s' % (v('lo'), v('hi'))))
+        if 'clo' in spec:   # 6.4 walk T1 (Hala 2026-12-05): the correct range the Solution shows
+            want = (r(mu - z_right * sd, 2), r(mu + z_right * sd, 2))
+            if (v('clo'), v('chi')) != want:
+                out.append(('ERROR', 'cells', 'the stored correct range is not mu -/+ z sigma with the table z.', '%s %s vs %s' % (v('clo'), v('chi'), want)))
+            zt = tech_inv((1 + pct / 100) / 2)
+            tech = (r(mu - zt * sd, 2), r(mu + zt * sd, 2))
+            if tech != want:
+                out.append(('WARN', 'table-tech', 'the table and technology ranges round to different values.', '%s vs %s' % (want, tech)))
         rules = [(r'leftover area must be split between two tails, so the z-score is too small', zs < z_right),
                  (r'^There is no error', zs == z_right), (r'mean should be excluded', F),
                  (r'standard deviation should be doubled', F)]
@@ -742,11 +792,12 @@ def _cutoff(q, row, spec, unit, part, ch):
     act = {'above': spec['act_above'], 'below': spec['act_below']}
 
     def truth(s):
-        mm = re.match(r'^(\w+(?: on)?) this .*?, since the converted [\w -]+ is (above|at or below|below) the cutoff', s)
+        # 'Do not sign this recruit' (6.4.CQ3, Ch6 walk 2026-12-05) beside 'Pass on this ...'
+        mm = re.match(r'^((?:Do not )?\w+(?: on)?) this .*?, since the converted [\w -]+ is (above|at or below|below) the cutoff', s)
         if mm:
             said = 'above' if mm.group(2) == 'above' else 'below'
             return said == side and re.fullmatch(act[said], mm.group(1)) is not None
-        return _rules([(r'every (?:order|applicant|patient)', F), (r'^Compare the z-score', F),
+        return _rules([(r'every (?:order|applicant|patient|recruit)', F), (r'^Compare the z-score', F),
                        (r'cannot be decided from a z-score alone', F)])(s)
     return out + _judge(ch, truth, 'x = %s is %s the cutoff %s' % (r(xq, 3), side, key))
 
@@ -850,6 +901,10 @@ def _three(q, row, spec, ch):
             m = re.match(r"^Patients' responses to (.+?) (vary more widely|are more consistent) than their responses to the other two drugs", s)
             if m:
                 return m.group(1) == names[0] and wid == ('higher' if 'widely' in m.group(2) else 'lower')
+            # Ch6 walk 2026-12-05: 'are less consistent' (the wider curve) replaces 'vary more widely'
+            m = re.match(r"^Patients' responses to (.+?) are (less|more) consistent than their responses to the other two drugs", s)
+            if m:
+                return m.group(1) == names[0] and wid == ('higher' if m.group(2) == 'less' else 'lower')
             m = re.match(r'^(.+?) lowers blood pressure by a (greater|smaller) average amount than the other two drugs', s)
             if m:
                 return m.group(1) == names[0] and pos == ('higher' if m.group(2) == 'greater' else 'lower')
@@ -936,6 +991,10 @@ def _shaded_area(q, row, spec, unit, ch):
     out = []
     marks = [D(v) for v in re.findall(r'<mn>([\d.]+)</mn>', svg)]
     desc = re.search(r'A normal curve with mean ([\d.]+); the region to the (right|left) of ([\d.]+) is shaded', svg)
+    if not desc:
+        # Elite's description form (6.1 walk A26, Hala 2026-12-05): 'A dashed vertical line marks the mean at 520 ...
+        # The area under the curve to the right of 630 is shaded light blue.'
+        desc = re.search(r'marks the mean at ([\d.]+)\b.*?The area under the curve to the (right|left) of ([\d.]+) is shaded', svg, re.S)
     x = val(q, row, spec, 'x')
     if not desc or len(marks) != 2 or D(desc.group(1)) != marks[0] or D(desc.group(3)) != marks[1] or marks[1] != x \
             or (desc.group(2) == 'right') != right:
@@ -968,7 +1027,10 @@ def _z_reading(q, row, spec, unit, ch):
     z = D(m.group(2)) * (-1 if m.group(1) else 1)
     out = []
     # a name cell may hold inline math ('<math><mn>40</mn></math>-yard dash time'): compare what is shown
-    subj, what, unit_w = (_clean(re.sub(r'<[^>]+>', '', str(cell(q, row, spec, k) or ''))) for k in ('who', 'what', 'unit'))
+    # a name in the house screen-reader form (<span aria-hidden>VO2</span><span class="sr-only">V O 2</span>)
+    # reads as the visible text, as the rendered choice shows it (6.2.CQ3 v3, Ch6 walk 2026-12-05)
+    subj, what, unit_w = (_clean(re.sub(r'<[^>]+>', '', re.sub(r'<span class="sr-only">.*?</span>', '', str(cell(q, row, spec, k) or ''))))
+                          for k in ('who', 'what', 'unit'))
     if abs(z) != val(q, row, spec, 'size') or z == 0 or r2(z) != z:
         out.append(('ERROR', 'z-cells', 'the z-score shown is not the one in the cells, is zero, or is not to 2 places.', str(z)))
     side = 'above' if z > 0 else 'below'
@@ -1022,7 +1084,8 @@ def _left_for_right(q, row, spec, unit, part, ch):
     if not m:
         return [('ERROR', 'cannot-read-work', 'the calculator could not read the z-score and the reported area in the stem.', stem[-200:])]
     zs, rep = D(m.group(2)) * (-1 if m.group(1) else 1), D(m.group(3))
-    if not re.search(r'above the safety limit of', stem) or not all(_has(stem, n) for n in (mu, sd, x)):
+    # 'above a screening limit of' since the Ch6 walk (2026-12-05)
+    if not re.search(r'above (?:the safety|a screening) limit of', stem) or not all(_has(stem, n) for n in (mu, sd, x)):
         out.append(('ERROR', 'stem-cells', 'the stem does not ask for the area above the limit with these numbers.', stem[:160]))
     if zs != r2(z) or r2(z) != z:
         out.append(('ERROR', 'z-cells', 'the z-score in the stem is not (x - mu) / sigma at 2 places.', '%s vs %s' % (zs, z)))
@@ -1037,6 +1100,8 @@ def _left_for_right(q, row, spec, unit, part, ch):
         rules = [(r'table value is the area to the left of z, not the area to the right', rep == left != right),
                  (r'^The calculation is correct', correct),
                  (r'negative z-score cannot be used', F),
+                 # z = (x - mu) / sigma (BEG3 6.2): dividing by the variance is never the fix (Ch6 walk 2026-12-05)
+                 (r'should have been divided by the variance', F),
                  (r'subtracted from one-half', abs(HALF - rep) in (right, rtech))]
         return out + _judge(ch, _rules(rules), 'reported %s, left %s, right %s' % (rep, left, right))
     rules = [(r'^The share over the limit is understated', rep < right and not correct), (r'makes no real difference', correct),
@@ -1067,20 +1132,27 @@ def _prob_interp(q, row, spec, unit, part, ch):
         else:
             mist['the area left of the mean'] = (HALF, HALF)
         ask = ('greater' if side == 'right' else 'less') + r' than (\d+(?:\.\d+)?)'
+    tab_full = tab
+    # 6.3 walk T1 (Hala 2026-12-05): a question may show its areas to fewer than 4 places (6.3.RD2: 3)
+    places = int(spec.get('places', 4))
+    rp = (lambda x: D(x).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
+    if places != 4:
+        tab, mist = rp(tab), {n: (rp(t), e) for n, (t, e) in mist.items()}
     out = []
     p1 = _text(q, row, q.steps[0].get('questionStatement'))
     m = re.search(r'Find the probability that .*? is ' + ask, p1)
     if not m or tuple(D(g) for g in m.groups()) != want:
         out.append(('ERROR', 'stem-cells', 'Part 1 does not ask for the probability the cells give.', p1[-140:]))
-    m = re.search(r'with a mean of (\d+(?:\.\d+)?)\b.*?standard deviation of (\d+(?:\.\d+)?)', _whole(q, row))
+    # 6.3.RD2: 'RHR has a mean of 65.5 bpm and a standard deviation of 7.7 bpm'
+    m = re.search(r'(?:with|has) a mean of (\d+(?:\.\d+)?)\b.*?standard deviation of (\d+(?:\.\d+)?)', _whole(q, row))
     if not m or (D(m.group(1)), D(m.group(2))) != (mu, sd):
         out.append(('ERROR', 'stem-cells', 'the mean or standard deviation in the stem is not the one in the cells.', m.group(0)[-80:] if m else ''))
     if 'hours' in spec and v('hours') * 60 + v('minutes') != want[0]:
         out.append(('ERROR', 'hours-minutes', 'the hours and minutes do not give the boundary.', ''))
-    tech4 = r4(tech)
+    tech4 = r4(tech) if places == 4 else rp(tech)
     if tech4 != tab:
-        out.append(('WARN', 'table-tech', 'the table and technology probabilities differ at 4 places.', '%s vs %s' % (tab, tech4)))
-    pcts = {r(tab * 100, 1), r(tech * 100, 1)}
+        out.append(('WARN', 'table-tech', 'the table and technology probabilities differ at %d places.' % places, '%s vs %s' % (tab, tech4)))
+    pcts = {r(tab_full * 100, 1), r(tech * 100, 1)}
     if len(pcts) > 1:
         out.append(('WARN', 'table-tech-percent', 'the percent from the table area and from the unrounded technology area differ.', str(sorted(pcts))))
     if part == 0:
@@ -1101,7 +1173,7 @@ def _prob_interp(q, row, spec, unit, part, ch):
                 out.append(('ERROR', 'distractor-unexplained', 'a distractor matches no known mistake (%s).' % ', '.join(sorted(mist)), s))
                 continue
             e = mist[hit[0]][1]
-            if r4(e) != a:
+            if (r4(e) if places == 4 else rp(e)) != a:
                 out.append(('WARN', 'distractor-table-tech', 'a distractor differs by technology at 4 places (%s).' % hit[0], '%s vs %s' % (a, r4(e))))
             elif r(e * 100, 1) != pc:
                 out.append(('WARN', 'distractor-percent', 'the percent of a distractor differs by technology (%s).' % hit[0], '%s vs %s' % (pc, r(e * 100, 1))))
@@ -1118,7 +1190,71 @@ def _prob_interp(q, row, spec, unit, part, ch):
     # the decision choices: the percent and the facts they state are judged; whether a share is "small" is a reading
     def pc(m):
         return D(m.group(1)) in pcts
-    rules = {
+    # Ch6 walk B1 (Hala 2026-12-05): Part 2 states its cutoff ("only if fewer than 10 % of orders ..."); each choice is
+    # judged on the action the cutoff gives, the share it quotes (the event, or its complement where it says so)
+    # and the limit it names
+    p2 = _text(q, row, (unit or {}).get('questionStatement'))
+    ml = re.search(r'([\d.]+)\s*%', p2)
+    L = D(ml.group(1)) if ml else None
+    comp = {r((1 - tab_full) * 100, 1), r((1 - tech) * 100, 1)}
+    share = r(tab_full * 100, 1)
+
+    def below_limit():
+        return L is not None and all(x < L for x in pcts)
+
+    def above_limit():
+        return L is not None and all(x > L for x in pcts)
+
+    def is_pc(g):
+        return D(g) in pcts
+
+    def is_comp(g):
+        return D(g) in comp
+
+    def lim(g):
+        return L is not None and D(g) == L
+    if side == 'between':
+        lo_pcts = {r(table_left(z1) * 100, 1), r(phi(z1) * 100, 1)}
+    new = {
+        'orders': [(r'^Run it: about ([\d.]+)\s*% of orders would be refunded, (?:far )?below \D*?([\d.]+)\s*% limit',
+                    lambda m: is_pc(m.group(1)) and lim(m.group(2)) and below_limit()),
+                   (r'^Cancel it: about ([\d.]+)\s*% of orders would arrive on time', lambda m: is_comp(m.group(1)) and not below_limit()),
+                   (r'no order would ever be refunded', tab_full == 0)],
+        'sessions': [(r'^Fund the upgrade: about ([\d.]+)\s*% of sessions take longer than (\d+(?:\.\d+)?) seconds, above the ([\d.]+)\s*% limit',
+                      lambda m: is_pc(m.group(1)) and D(m.group(2)) == want[0] and lim(m.group(3)) and above_limit()),
+                     (r'^Skip the upgrade: about ([\d.]+)\s*% of sessions load within', lambda m: is_comp(m.group(1)) and not above_limit()),
+                     (r'^Skip the upgrade: only about ([\d.]+)\s*% of sessions take longer than (\d+(?:\.\d+)?) seconds, below ([\d.]+)\s*%',
+                      lambda m: is_pc(m.group(1)) and lim(m.group(3)) and not above_limit()),
+                     # the stem says many users abandon, not all: "will surely abandon" is never supported
+                     (r'users will surely abandon', F)],
+        # no cutoff stated: "most could benefit" is the in-range share below one half
+        'students': [(r'^Skip the campaign: about ([\d.]+)\s*% of students sleep outside the recommended range, so most are fine',
+                      lambda m: is_comp(m.group(1)) and tab_full > HALF),
+                     (r'^Launch it: about ([\d.]+)\s*% of students sleep less than ([\d.]+) hours',
+                      lambda m: side == 'between' and D(m.group(2)) == want[0] and D(m.group(1)) in lo_pcts and tab_full < HALF)],
+        'runners': [(r'^Advise more training: only about ([\d.]+)\s*% of these runners beat the standard, below ([\d.]+)\s*%',
+                     lambda m: is_pc(m.group(1)) and lim(m.group(2)) and below_limit()),
+                    (r'^Advise them to register now: about ([\d.]+)\s*% of these runners finish slower than the standard',
+                     lambda m: is_comp(m.group(1)) and not below_limit()),
+                    (r'no runner in this group can beat the standard', tab_full == 0)],
+        # 6.3.CQ3 (6.3 walk T1): the share is planned for; only the in-range share is the counseling share
+        'patients': [(r'^Plan counseling for about ([\d.]+)\s*% of patients, the share expected in the Elevated range', lambda m: is_pc(m.group(1))),
+                     # Part 2 says the program is only for readings in the Elevated range
+                     (r'^Plan counseling for about ([\d.]+)\s*% of patients, the share expected above the Elevated range',
+                      F if 'only for patients whose readings are in the Elevated range' in p2 else None),
+                     # the stem gives no number of patients, so a count of patients cannot follow from the probability
+                     (r'^Plan counseling for about [\d.]+ patients, the number expected', F)],
+        # 6.3.RD2 (6.3 walk T1): healthy users above the threshold get a false alert
+        'alerts': [(r'^Keep the threshold: (?:only )?about ([\d.]+)\s*% of healthy users get a false alert, below the ([\d.]+)\s*% limit',
+                    lambda m: is_pc(m.group(1)) and lim(m.group(2)) and below_limit()),
+                   (r'^Raise the threshold: about ([\d.]+)\s*% of healthy users fall below (\d+(?:\.\d+)?) bpm',
+                    lambda m: is_comp(m.group(1)) and D(m.group(2)) == want[0] and not below_limit()),
+                   # the stem is about healthy adults: no share of them "must be unhealthy"
+                   (r'must be unhealthy', F)],
+    }.get(spec['decision'], [])
+    if L is None and spec['decision'] in ('orders', 'sessions', 'runners', 'alerts') and any(re.search(p, s) for p, _ in new for s, _k in ch):
+        out.append(('ERROR', 'cannot-read-limit', 'the calculator could not read the cutoff in Part 2.', p2[-120:]))
+    rules = new + {
         'orders': [(r'^Run it: only about ([\d.]+)\s*% of orders would be refunded', lambda m: pc(m) and tab < HALF),
                    (r'more than half of all orders would arrive late', tab > HALF),
                    (r'no order can take longer than', F), (r'cannot be found without tracking every order', F)],
@@ -1136,7 +1272,7 @@ def _prob_interp(q, row, spec, unit, part, ch):
                     (r'most club runners already beat the qualifying time', tab > HALF),
                     (r'qualifying is impossible when the mean is above', F),
                     (r'qualifying share needs every runner.s actual time', F)],
-    }[spec['decision']]
+    }.get(spec['decision'], [])
     return out + _judge(ch, _rules(rules), 'P = %s' % tab)
 
 
@@ -1199,7 +1335,8 @@ def _normal_ok(q, row, spec, unit, ch):
     np_, nq = n * p, n * (1 - p)
     ok = np_ >= 10 and nq >= 10
     out = []
-    mh = re.search(r"([A-Z]\w+) claims they can't use a normal distribution", stem)
+    # 'claims that a normal distribution cannot be used' since the Ch6 walk (2026-12-05)
+    mh = re.search(r"([A-Z]\w+) claims (?:they can't use a normal distribution|that a normal distribution cannot be used)", stem)
     mi = re.search(r'([A-Z]\w+) says that the approximation is allowed', stem)
     if not mh or not mi:
         return [('ERROR', 'cannot-read-claims', 'the calculator could not read who claims what.', stem[:160])]
@@ -1213,12 +1350,13 @@ def _normal_ok(q, row, spec, unit, ch):
         if s != ('≥' if w >= 10 else '<'):
             out.append(('ERROR', 'sign-cell', 'the comparison with 10 is the wrong way round.', '%s %s 10' % (w, s)))
     rule = [(r'^the sample size is large enough to balance out the low probability', True, p < HALF),
-            (r"^the small probability isn't coupled with a large enough sample size", False, p < HALF),
+            (r"^the small probability (?:isn't|is not) coupled with a large enough sample size", False, p < HALF),
             (r'^the sample is too small to offset a success rate this far from 50\s*%', False, p != HALF),
             (r'^the sample is too small even with the symmetry that a success rate of 50\s*% guarantees', False, p == HALF),
             (r'^the success rate of 50\s*% guarantees perfect symmetry, which allows', True, p == HALF),
             (r'^the probability of success coupled with this sample size allows', True, True),
-            (r'^the sample is not quite large enough', False, True)]
+            (r'^the sample is large enough for this probability of success', True, True),
+            (r'^the sample is not (?:quite )?large enough', False, True)]   # 'not quite' dropped in the Ch6 walk
 
     def truth(s):
         m = re.match(r'^(\w+); (.+)$', s)
@@ -1255,14 +1393,38 @@ def _continuity(q, row, spec, unit, ch):
         if mi:
             return rel == '≥' and x == b and D(mi.group(1)) == k
         return F if re.match(r'so that the boundary lies above|since no continuity correction|since the tail runs the other way', why) else None
-    return out + _judge(ch, truth, 'P(X >= %s)' % b)
+
+    def area_truth(s):
+        # the area form (Ch6 walk 2026-12-05): 'The area to the right of 45.5, so that the value 46 is included.'
+        m = re.match(r'^The area to the (right|left) of (\d+(?:\.\d+)?)\s*[,.]\s*(.*)$', s)
+        if m:
+            side, x, why = m.group(1), D(m.group(2)), m.group(3)
+            mi = re.match(r'so that the value (\d+) is included', why)
+            if mi:
+                return side == 'right' and x == b and D(mi.group(1)) == k
+            if re.match(r'so that the boundary lies above (\d+)', why):
+                return side == 'right' and x == b and b > k     # the boundary k - 0.5 lies below k
+            if re.match(r'since .*? is a left tail', why):
+                return side == 'left' and False                 # "at least" (checked in the stem) is a right tail
+            return None
+        m = re.match(r'^The area between (\d+(?:\.\d+)?) and (\d+(?:\.\d+)?), so that only the value (\d+) is included', s)
+        if m:
+            # that area is P(X = k); the stem asks for P(X >= k), which also holds every count above k
+            return (D(m.group(1)), D(m.group(2))) == (b, k + HALF) and k >= n
+        return truth(s)
+    return out + _judge(ch, area_truth, 'P(X >= %s)' % b)
 
 
 def _exact_interval(x, n):
     """The exact binomial 95% range, as percents (bisection on the two tails)."""
     def tail(p, lo):
         ks = range(x, n + 1) if lo else range(0, x + 1)
-        return sum(math.comb(n, k) * p ** k * (1 - p) ** (n - k) for k in ks)
+        # in logs: math.comb(1603, k) is too large for a float (6.5.RD1, n = 1603)
+        if p <= 0 or p >= 1:
+            return float(any(k == (0 if p <= 0 else n) for k in ks))
+        c = math.lgamma(n + 1)
+        return sum(math.exp(c - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * math.log(p) + (n - k) * math.log(1 - p))
+                   for k in ks)
 
     def solve(lo):
         a, b = 0.0, 1.0
@@ -1300,7 +1462,8 @@ def _poultry(q, row, spec, unit, part, ch):
         out.append(('ERROR', 'groups-differ', 'the groups do not all pass or all fail the same condition.', str(G)))
     what = '; '.join('np %s, n(1 - p) %s' % g[:2] for g in G)
     if part == 0:
-        indep = 'sampled independently' in stem and 'either seropositive or seronegative' in stem
+        # 6.5 walk B1 (Hala 2026-12-05): 'The researchers treated the flocks as independent' replaces 'sampled independently'
+        indep = ('sampled independently' in stem or 'treated the flocks as independent' in stem) and 'either seropositive or seronegative' in stem
         rules = [(r'^The n\s*\(\s*1\s*[-−]\s*p\s*\)\s*≥\s*10 condition, because the expected number of seronegative flocks is below 10', nq_bad),
                  (r'^The n\s*p\s*≥\s*10 condition, because the expected number of seropositive flocks is below 10', np_bad),
                  (r'^The independence condition', F if indep else None),
@@ -1350,18 +1513,178 @@ def _dairy(q, row, spec, unit, part, ch):
     return out + _judge(ch, _rules(rules), what)
 
 
+# --- 6.5 walk A37 (Hala 2026-12-05 'Yes, all'): CQ4-CQ7 and RD1 -------------------------------------
+
+MINUS = r'\s*[-−]\s*'
+
+
+def _cc_critique(q, row, spec, unit, ch):
+    """6.5.CQ4: the student's work for P(X >= k) as shown in the stem; the continuity correction is checked
+    against the student's own boundary, mu = np and sigma = sqrt(np(1 - p)) against n and p."""
+    stem = _whole(q, row, unit)
+    m = re.search(r'p\s*=\s*([\d.]+)\s*\.\s.*?\bn\s*=\s*(\d+)\b.*?P\s*\(\s*X\s*≥\s*(\d+)\s*\).*?μ\s*=\s*([\d.]+).*?'
+                  r'σ\s*([=≈])\s*([\d.]+)\s*\.\s*So z\s*=\s*\(\s*([\d.]+)' + MINUS + r'([\d.]+)\s*\)\s*÷\s*([\d.]+)\s*([=≈])\s*([\d.]+)', stem, re.S)
+    if not m:
+        return [('ERROR', 'cannot-read-work', 'the calculator could not read the student work in the stem.', stem[:200])]
+    p, n, k, mu_s, sd_eq, sd_s, kk, mu2, sd2, _, z_s = m.groups()
+    p, n, k, mu_s, sd_s, kk, mu2, sd2, z_s = D(p), int(n), int(k), D(mu_s), D(sd_s), D(kk), D(mu2), D(sd2), D(z_s)
+    mu, var = n * p, n * p * (1 - p)
+    sd = var.sqrt()
+    out = []
+    if mu * 1 < 10 or n * (1 - p) < 10:
+        out.append(('ERROR', 'conditions', 'np or n(1 - p) is below 10, but the stem says the approximation is appropriate.', '%s %s' % (mu, n * (1 - p))))
+    if mu_s != mu or mu2 != mu_s or sd2 != sd_s or r2(sd) != r2(sd_s) or (sd_eq == '=' and sd_s != sd):
+        out.append(('ERROR', 'student-work', 'the mean or standard deviation in the work does not follow from n and p.', m.group(0)[-120:]))
+    if r2((kk - mu2) / sd2) != z_s:
+        out.append(('ERROR', 'student-work', 'the z-score in the work does not follow from the numbers shown.', m.group(0)[-80:]))
+    b = k - HALF                      # the corrected boundary for P(X >= k)
+
+    def truth(s):
+        if re.match(r'^The continuity correction was omitted', s):
+            return kk == k            # the work starts from k, not k - 0.5
+        if re.match(r'^The standard deviation should be n\s*p\s*\(\s*1' + MINUS + r'p\s*\), without the square root', s):
+            return F                  # sigma = sqrt(np(1 - p)) (BEG3 6.5)
+        mm = re.match(r'^The boundary should be raised above (\d+)', s)
+        if mm:
+            return D(mm.group(1)) == k and b > k
+        if re.match(r'^There is no error', s):
+            return kk == b and sd_s == r2(sd)
+        return None
+    return out + _judge(ch, truth, 'student boundary %s, corrected %s' % (kk, b))
+
+
+def _why_fails(q, row, spec, unit, ch):
+    """6.5.CQ5: why the approximation is a poor choice: the expected count below 10 (BEG3 6.5)."""
+    stem = _whole(q, row, unit)
+    m = re.search(r'p\s*=\s*([\d.]+)\s*\(\s*([\d.]+)\s*%\s*\)\s*\.\s.*?\bn\s*=\s*(\d+)\b', stem, re.S)
+    if not m:
+        return [('ERROR', 'cannot-read-stem', 'the calculator could not read n and p in the stem.', stem[:200])]
+    p, pc, n = D(m.group(1)), D(m.group(2)), int(m.group(3))
+    np_, nq = n * p, n * (1 - p)
+    out = []
+    if pc != p * 100:
+        out.append(('ERROR', 'stem-cells', 'the percent in the stem is not p.', m.group(0)))
+    if np_ >= 10 and nq >= 10:
+        out.append(('ERROR', 'conditions', 'both np and n(1 - p) are at least 10, so the approximation does not fail.', '%s %s' % (np_, nq)))
+
+    def truth(s):
+        mm = re.match(r'^Because n\s*p\s*=\s*([\d.]+) is less than 10, leaving the binomial right-skewed', s)
+        if mm:
+            return D(mm.group(1)) == np_ and np_ < 10 and p < HALF
+        mm = re.match(r'^Because n\s*\(\s*1' + MINUS + r'p\s*\)\s*=\s*([\d.]+) is less than 10, leaving the binomial left-skewed', s)
+        if mm:
+            return D(mm.group(1)) == nq and nq < 10 and p > HALF
+        mm = re.match(r'^Because the variance n\s*p\s*\(\s*1' + MINUS + r'p\s*\)\s*=\s*([\d.]+) is less than 10', s)
+        if mm:
+            if D(mm.group(1)) != np_ * (1 - p):
+                out.append(('ERROR', 'distractor-value', 'the variance quoted is not np(1 - p).', s))
+            return F                  # the conditions are on np and n(1 - p), not on the variance
+        # the book's condition is np >= 10 and n(1 - p) >= 10: no sample-size floor of 30, no need for p = 0.5
+        return _rules([(r'needs a sample of at least 30', F), (r'is not exactly 0\.5, so a normal curve can never be used', F)])(s)
+    return out + _judge(ch, truth, 'np = %s, n(1 - p) = %s' % (np_, nq))
+
+
+def _fit_compare(q, row, spec, unit, ch):
+    """6.5.CQ6: the team whose np and n(1 - p) are both at least 10."""
+    stem = _whole(q, row, unit)
+    m = re.search(r'Team A\b.*?\bn\s*=\s*(\d+)\b.*?\bp\s*=\s*([\d.]+)\s*\.\s.*?Team B\b.*?\bn\s*=\s*(\d+)\b.*?\bp\s*=\s*([\d.]+)', stem, re.S)
+    if not m:
+        return [('ERROR', 'cannot-read-stem', 'the calculator could not read the two teams in the stem.', stem[:200])]
+    team = {'A': (int(m.group(1)), D(m.group(2).rstrip('.'))), 'B': (int(m.group(3)), D(m.group(4).rstrip('.')))}
+    ok = {t: n * p >= 10 and n * (1 - p) >= 10 for t, (n, p) in team.items()}
+    out = []
+    if ok['A'] == ok['B']:
+        out.append(('ERROR', 'setup', 'both teams pass or both fail the np and n(1 - p) condition.', str(team)))
+
+    def truth(s):
+        mm = re.match(r'^Team (A|B), because only its n\s*p and n\s*\(\s*1' + MINUS + r'p\s*\) are both at least 10', s)
+        if mm:
+            other = 'B' if mm.group(1) == 'A' else 'A'
+            return ok[mm.group(1)] and not ok[other]
+        # n alone, p near 0 and "binomial" are not the book's condition
+        return _rules([(r'^Team (?:A|B), because it contacts more customers, and a larger n alone', F),
+                       (r'^Team (?:A|B), because its p is closer to 0', F),
+                       (r'^Both equally well, because each team', F)])(s)
+    return out + _judge(ch, truth, 'A %s, B %s' % (ok['A'], ok['B']))
+
+
+def _minsize(q, row, spec, unit, ch):
+    """6.5.CQ7: the smallest n with np >= 10 and n(1 - p) >= 10; Sarah solved only np >= 10."""
+    stem = _whole(q, row, unit)
+    mp = re.search(r'knows that ([\d.]+)\s*% of', stem)
+    mn = re.search(r'plans to use a sample of (\d+)', stem)
+    if not mp or not mn:
+        return [('ERROR', 'cannot-read-stem', 'the calculator could not read the percent and the planned sample in the stem.', stem[:200])]
+    p, plan = D(mp.group(1)) / 100, int(mn.group(1))
+    need_p, need_q = math.ceil(10 / p), math.ceil(10 / (1 - p))
+    nmin = max(need_p, need_q)
+    out = []
+    if plan != need_p:
+        out.append(('ERROR', 'student-work', 'the planned sample is not the smallest n with np >= 10.', '%s vs %s' % (plan, need_p)))
+
+    def truth(s):
+        mm = re.match(r'^No; the minimum sample size is (\d+)', s)
+        if mm:
+            return int(mm.group(1)) == nmin and plan != nmin
+        mm = re.match(r'^Yes; her sample size of (\d+) is correct', s)
+        if mm:
+            return int(mm.group(1)) == plan == nmin
+        return None
+    return out + _judge(ch, truth, 'minimum n %s (np: %s, n(1 - p): %s)' % (nmin, need_p, need_q))
+
+
+def _hepb(q, row, spec, unit, part, ch):
+    """6.5.RD1: each age group's n and p read from the table; the condition fails in at least one group."""
+    stem = _whole(q, row)
+    rows = re.findall(r'(\d+\s*[–-]\s*\d+|\d+ and older) \| (\d+) \| ([\d.]+)\s*% \| ([\d.]+)\s*%\s*[–-]\s*([\d.]+)\s*%', stem)
+    if len(rows) != 3:
+        return [('ERROR', 'cannot-read-table', 'the calculator could not read the three rows of the table in the stem.', stem[-300:])]
+    out, G = [], []
+    for name, n, p, lo, hi in rows:
+        n, ph = int(n), D(p) / 100
+        x = int(r(n * ph, 0))
+        e = Decimal(x) / n
+        if r(e * 100, 1) != D(p):
+            out.append(('ERROR', 'proportion', 'no whole number of people gives the proportion shown.', '%s: %s%% of %d' % (name, p, n)))
+        m95 = Decimal('1.959964') * (e * (1 - e) / n).sqrt()
+        raw = ((e - m95) * 100, (e + m95) * 100)
+        if (max(r(raw[0], 1), Decimal(0)), min(r(raw[1], 1), Decimal(100))) != (D(lo), D(hi)):
+            out.append(('ERROR', 'range', 'the reported range is not p +/- 1.96 sqrt(p(1 - p)/n), kept between 0% and 100%.',
+                        '%s: %s-%s vs %.2f-%.2f' % (name, lo, hi, *raw)))
+        ex = _exact_interval(x, n)
+        G.append((n * ph, n * (1 - ph), float(raw[1] - raw[0]), ex[1] - ex[0]))
+    np_bad, nq_bad = any(g[0] < 10 for g in G), any(g[1] < 10 for g in G)
+    what = '; '.join('np %s, n(1 - p) %s' % g[:2] for g in G)
+    if part == 0:
+        indep = 'tested independently' in stem and 'either positive or negative' in stem
+        rules = [(r'^The n\s*p\s*≥\s*10 condition, because the expected number of successes', np_bad),
+                 (r'^The n\s*\(\s*1\s*[-−]\s*p\s*\)\s*≥\s*10 condition, because the expected number of failures', nq_bad),
+                 (r'^The independence condition', F if indep else None),
+                 # n is fixed in each group (the number tested); different group sizes do not break it
+                 (r'^The fixed-number-of-trials condition', F)]
+        return out + _judge(ch, _rules(rules), what)
+    bad = [g for g in G if g[0] < 10 or g[1] < 10]
+    rules = [(r'^The reported range is unreliable, so the exact binomial distribution should be used', bool(bad)),
+             (r'^The range is only slightly too wide', bool(bad) and all(w > e for _, _, w, e in bad)),
+             (r'^There is no real consequence', not bad),
+             (r'^Only the point estimate is affected', F)]
+    return out + _judge(ch, _rules(rules), what)
+
+
 def _added(q, row, spec, unit, part):
     t = spec['topic']
     ch = [(re.sub(r'(?<=\d) (?=[.,])', '', _clean(BLANKS.sub(' ', s))), k) for s, k in _choices(q, row, unit, True)]
     if t in ('ch6_three_curves', 'ch6_two_drugs'):
         return (_three if t == 'ch6_three_curves' else _two_drugs)(q, row, spec, ch)
-    if t in ('ch6_z_order', 'ch6_left_for_right', 'ch6_prob_interp', 'ch6_poultry', 'ch6_dairy'):
+    if t in ('ch6_z_order', 'ch6_left_for_right', 'ch6_prob_interp', 'ch6_poultry', 'ch6_dairy', 'ch6_hepb'):
         return {'ch6_z_order': _z_order, 'ch6_left_for_right': _left_for_right, 'ch6_prob_interp': _prob_interp,
-                'ch6_poultry': _poultry, 'ch6_dairy': _dairy}[t](q, row, spec, unit, part, ch)
+                'ch6_poultry': _poultry, 'ch6_dairy': _dairy, 'ch6_hepb': _hepb}[t](q, row, spec, unit, part, ch)
     return {'ch6_shaded_area': _shaded_area, 'ch6_z_reading': _z_reading, 'ch6_tail_error': _tail_error,
-            'ch6_normal_ok': _normal_ok, 'ch6_continuity': _continuity}[t](q, row, spec, unit, ch)
+            'ch6_normal_ok': _normal_ok, 'ch6_continuity': _continuity, 'ch6_cc_critique': _cc_critique,
+            'ch6_why_fails': _why_fails, 'ch6_fit_compare': _fit_compare, 'ch6_minsize': _minsize}[t](q, row, spec, unit, ch)
 
 
 ADDED = ('ch6_three_curves', 'ch6_two_drugs', 'ch6_shaded_area', 'ch6_z_reading', 'ch6_z_order', 'ch6_left_for_right',
-         'ch6_prob_interp', 'ch6_tail_error', 'ch6_normal_ok', 'ch6_continuity', 'ch6_poultry', 'ch6_dairy')
+         'ch6_prob_interp', 'ch6_tail_error', 'ch6_normal_ok', 'ch6_continuity', 'ch6_poultry', 'ch6_dairy',
+         'ch6_cc_critique', 'ch6_why_fails', 'ch6_fit_compare', 'ch6_minsize', 'ch6_hepb')
 TOPIC_NAMES = TOPIC_NAMES + ADDED

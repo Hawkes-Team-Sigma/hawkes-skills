@@ -81,6 +81,11 @@ def numbers_in_prose(q):
                 # a picture (<img aria-describedby=..>) followed by its description counts too (DIS 4e 3.4.8)
                 t = re.sub(r'(</svg>|</graph>|</span>|<img\b[^>]*>)\s*<div\b(?=[^>]*\bid="[^"]+")(?=[^>]*\bclass="[^"]*sr-only[^"]*")[^>]*>.*?</div>',
                            r'\1', str(v), flags=re.S)
+                # a name with a number in it in the house spoken form, <span aria-hidden="true">PM2.5</span>
+                # <span class="sr-only">P M 2.5</span> (like CO2 "C O 2"): a name, not a quantity; the shown copy is
+                # already exempt (a digit after a letter), so drop its spelled-out twin (6.2.CQ8 v4, Ch6 walk 2026-12-05)
+                t = re.sub(r'(<span aria-hidden="true">\s*[A-Z][A-Za-z]*\d[\d.]*\s*</span>)\s*<span class="sr-only">[^<]*</span>',
+                           r'\1', t)
                 # a <style> block is CSS (nth-child(10)), never shown as text
                 t = re.sub(r'(\d)<sup>(st|nd|rd|th)</sup>', r'\1\2', t)   # 5<sup>th</sup> is an ordinal too
                 t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'

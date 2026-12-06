@@ -136,6 +136,8 @@ def generic_checks(path):
     V = (q.get('variables') or [{}])[0] or {}; S = V.get('set') or [[]]
     col = lambda c: sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(c))) - 1
     exprs = {e['index'] for e in q.get('expressions') or []}
+    exval = {int(e['index']): e.get('value') or '' for e in q.get('expressions') or []
+             if str(e.get('index', '')).lstrip('-').isdigit()}
     blob = json.dumps([q.get('questionHeader'), q.get('questionStatement'), q['steps']])
     for m in set(re.findall(r'@Expression\[(\d+)\]', blob)):
         if int(m) not in exprs:
@@ -184,6 +186,11 @@ def generic_checks(path):
                 # compare the feedback this version shows: a feedback sentence held in a cell is filled in
                 # (8.5.CQ5, 2026-11-21: version 6 repeats a wrong pair and gets that pair's feedback from cell DP)
                 fb = re.sub(r'@Variable\.(?:VAR|var)\[([A-Z]+)\]', lambda m: str(r[col(m.group(1))]), fb)
+                # and so is an expression: the table and technology twins of one mistake show their own cells
+                # (@Expression[141] = BD, [142] = BE); equal cells read the same (6.3.TB5, Ch6 walk 2026-12-05)
+                fb = re.sub(r'@Expression\[(-?\d+)\]', lambda m: re.sub(
+                    r'\\variable\[\w+\]\[([A-Z]+)\]', lambda c: str(r[col(c.group(1))]) if col(c.group(1)) < len(r) else c.group(0),
+                    exval.get(int(m.group(1)), m.group(0))), fb)
                 if v in right:
                     coll[str(v)].append(vi + 1)
                 if v in seen and seen[v] != fb:
@@ -236,8 +243,12 @@ def run(folder, specs_dir, exc_path, base_override=None):
                   'answer screens not checked by a calculator: %s' % (', '.join(unchecked) or 'all (no topic spec)'))
         # 3 validator
         r = subprocess.run([sys.executable, VALIDATOR, p], capture_output=True, text=True, encoding='utf-8', errors='replace')
-        if 'Traceback (most recent call last)' in (r.stderr or ''):   # a crash is not a pass (2026-12-01)
-            judge('validator', 'ERROR', 'validator-crash', 'validator', 'the validator crashed, nothing was checked: ' + r.stderr.strip()[-200:])
+        # a crash is not a pass (2026-12-01); nor is a validator that is missing or cannot be opened
+        # (6.3 walk T2, Hala 2026-12-05: python prints "can't open file" and exits 2 with no ERROR lines)
+        err = r.stderr or ''
+        if not os.path.isfile(VALIDATOR) or 'Traceback (most recent call last)' in err or "can't open file" in err:
+            judge('validator', 'ERROR', 'validator-crash', 'validator',
+                  'the validator crashed or could not be opened, nothing was checked: ' + (err.strip()[-200:] or VALIDATOR))
         import mathcheck
         for line in r.stdout.splitlines():
             m = re.match(r'ERROR\s+([^:]+):\s*(.*)', line)
