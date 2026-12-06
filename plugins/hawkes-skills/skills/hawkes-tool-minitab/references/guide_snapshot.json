@@ -1,0 +1,547 @@
+{
+ "accepted": "2026-12-06",
+ "operations": {
+  "Random Samples": {
+   "cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    "Calc > Random Data",
+    "Calc > Sample From Columns"
+   ],
+   "status": "walked"
+  },
+  "Bar Charts": {
+   "cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "Graph > Bar Chart"
+   ],
+   "status": "built, not walked"
+  },
+  "Dot Plot": {
+   "cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "Graph > Graph Builder"
+   ],
+   "status": "built, not walked"
+  },
+  "Histogram": {
+   "cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "Graph > Histogram"
+   ],
+   "status": "built, not walked"
+  },
+  "Line Graph": {
+   "cards": [
+    "Line Graph"
+   ],
+   "routes": [
+    "Graph > Time Series Plot"
+   ],
+   "status": "built, not walked"
+  },
+  "Pareto Chart": {
+   "cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "Graph > Bar Chart",
+    "Graph > Graph Builder",
+    "Graph > Graph Builder: Pareto Chart"
+   ],
+   "status": "built, not walked"
+  },
+  "Pie Chart": {
+   "cards": [
+    "Pie Chart"
+   ],
+   "routes": [
+    "Graph > Pie Chart"
+   ],
+   "status": "built, not walked"
+  },
+  "Stem-and-Leaf Plot": {
+   "cards": [
+    "Stem-and-Leaf Plot"
+   ],
+   "routes": [
+    "Graph > Stem-and-Leaf"
+   ],
+   "status": "built, not walked"
+  },
+  "Descriptive Statistics: One Variable": {
+   "cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > Display Descriptive Statistics"
+   ],
+   "status": "built, not walked"
+  },
+  "Percentile": {
+   "cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [
+    "Calc: PERCENTILE",
+    "Stat > Tables > Tally Individual Variables"
+   ],
+   "status": "built, not walked"
+  },
+  "Box Plot": {
+   "cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "Graph > Boxplot",
+    "Graph > Graph Builder",
+    "Graph > Graph Builder: Boxplot"
+   ],
+   "status": "built, not walked"
+  },
+  "Combination  (nCr)": {
+   "cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "Calc: COMBINATIONS"
+   ],
+   "status": "built, not walked"
+  },
+  "Factorial  (n!)": {
+   "cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "Calc: FACTORIAL"
+   ],
+   "status": "built, not walked"
+  },
+  "Permutation  (nPr)": {
+   "cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "Calc: PERMUTATIONS"
+   ],
+   "status": "built, not walked"
+  },
+  "Binomial Distribution": {
+   "cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Cumulative Distribution Function",
+    "Calc > Probability Distributions > Probability Density Function"
+   ],
+   "status": "built, not walked"
+  },
+  "Poisson Distribution": {
+   "cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Cumulative Distribution Function",
+    "Calc > Probability Distributions > Probability Density Function"
+   ],
+   "status": "built, not walked"
+  },
+  "Hypergeometric Distribution": {
+   "cards": [
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Cumulative Distribution Function",
+    "Calc > Probability Distributions > Probability Density Function"
+   ],
+   "status": "built, not walked"
+  },
+  "Normal Probability": {
+   "cards": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Cumulative Distribution Function"
+   ],
+   "status": "built, not walked"
+  },
+  "Inverse Normal": {
+   "cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function"
+   ],
+   "status": "built, not walked"
+  },
+  "Inverse t  (t critical value)": {
+   "cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > <distribution> (desktop form)",
+    "Graph > Probability Distribution Plot"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Interval (mean, sigma known)": {
+   "cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > 1-Sample Z"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Interval (mean, sigma unknown)": {
+   "cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > 1-Sample t"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Proportion": {
+   "cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > 1 Proportion"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Standard Deviation": {
+   "cards": [
+    "Confidence Interval: Standard Deviation"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > 1 Variance"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Variance": {
+   "cards": [
+    "Confidence Interval: Variance"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > 1 Variance"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Interval (means)": {
+   "cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "Macro: TwoZTest.mac"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (independent)": {
+   "cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > 2-Sample t"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (paired)": {
+   "cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > Paired t"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample Proportions z-Interval": {
+   "cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "Stat > Basic Statistics > 2 Proportions"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Test (mean, sigma known)": {
+   "cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > 1-Sample Z"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Test (mean, sigma unknown)": {
+   "cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > 1-Sample t"
+   ],
+   "status": "built, not walked"
+  },
+  "One-Proportion z-Test": {
+   "cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > 1 Proportion"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for a Variance / Standard Deviation": {
+   "cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > 1 Variance"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Critical Value": {
+   "cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Probability": {
+   "cards": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Cumulative Distribution Function"
+   ],
+   "status": "FF only"
+  },
+  "Chi-Square Test for Goodness of Fit": {
+   "cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable)"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for Association": {
+   "cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Tables > Chi-Square Test for Association"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Test (means)": {
+   "cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Macro: TwoZTest.mac"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (independent)": {
+   "cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > 2-Sample t"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (paired)": {
+   "cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > Paired t"
+   ],
+   "status": "walked"
+  },
+  "Two-Proportion z-Test": {
+   "cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > 2 Proportions"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample F-Test (variances)": {
+   "cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > Basic Statistics > 2 Variances"
+   ],
+   "status": "walked"
+  },
+  "ANOVA (One-Way)": {
+   "cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Stat > ANOVA > One-Way"
+   ],
+   "status": "walked"
+  },
+  "Scatterplot": {
+   "cards": [
+    "Scatterplot"
+   ],
+   "routes": [
+    "Graph > Scatterplot"
+   ],
+   "status": "FF only"
+  },
+  "Simple Linear Regression": {
+   "cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model",
+    "Stat > Regression > Fitted Line Plot"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Intervals for Slope & y-Intercept": {
+   "cards": [
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "status": "FF only"
+  },
+  "Multiple Regression": {
+   "cards": [
+    "Multiple Regression"
+   ],
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "status": "FF only"
+  },
+  "Minimum Sample Size": {
+   "cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
+    "Calc: CEIL",
+    "Stat > Power and Sample Size > Sample Size for Estimation"
+   ],
+   "status": "built, not walked"
+  },
+  "Discrete Random Variable": {
+   "cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "F Critical Value": {
+   "cards": [
+    "F Critical Value"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Inverse Cumulative Distribution Function"
+   ],
+   "status": "walked"
+  },
+  "F-Probability (cdf)": {
+   "cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [
+    "Calc > Probability Distributions > Cumulative Distribution Function"
+   ],
+   "status": "FF only"
+  },
+  "Side-by-Side Bar Chart": {
+   "cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [
+    "Graph > Graph Builder",
+    "Graph > Graph Builder: Bar Chart"
+   ],
+   "status": "built, not walked"
+  },
+  "Stacked Bar Chart": {
+   "cards": [
+    "Stacked Bar Chart"
+   ],
+   "routes": [
+    "Graph > Graph Builder",
+    "Graph > Graph Builder: Bar Chart"
+   ],
+   "status": "built, not walked"
+  },
+  "Time Series Plot": {
+   "cards": [
+    "Time Series Plot"
+   ],
+   "routes": [
+    "Graph > Time Series Plot"
+   ],
+   "status": "built, not walked"
+  },
+  "Regression Prediction Intervals": {
+   "cards": [
+    "Regression Prediction Intervals"
+   ],
+   "routes": [
+    "Stat > Regression > Predict"
+   ],
+   "status": "FF only"
+  },
+  "t-Probability (cdf)": {
+   "cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    "Graph > Probability Distribution Plot"
+   ],
+   "status": "built, not walked"
+  }
+ }
+}

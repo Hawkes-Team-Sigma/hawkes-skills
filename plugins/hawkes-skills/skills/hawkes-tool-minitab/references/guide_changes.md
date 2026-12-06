@@ -7,6 +7,19 @@ section is Minitab's history only: the version the steps and screenshots were fi
 (Minitab 22.5, July 2026), then one row per release that made us change steps, results or grading.
 Entries before 2026-12-06 moved here from `hawkes-ot-walk/references/guide_changes.md`.
 
+## 2026-12-06: first audit fix list (7 fixes)
+- Hala: "Yes, apply all" (fix list from `audit_minitab_guide.py`, 7 findings). "Functions and
+  differences by section": new rows 3.3 Box Plot (Graph > Boxplot; Graph > Graph Builder; raw data
+  only, `minitab_boxplot_raw`), 8.2 t-Probability (cdf) (Probability Distribution Plot), 10.5
+  Chi-Square Left/Right-Tailed Probability (Cumulative Distribution Function), 10.5, 10.7 Chi-Square
+  Critical Value (Inverse Cumulative Distribution Function), 11.5 F-Probability (cdf), 12.3
+  Confidence Intervals for Slope & y-Intercept (Fit Regression Model, Expanded tables); 2.2, 2.3
+  Pareto cell "Stat > Quality Tools > Pareto Chart" -> "Graph > Graph Builder: Pareto Chart" (what
+  FF and OT teach). Each row's route and note from its Finder card's web steps. A quartile note on
+  Box Plot left out: Minitab's quartile method is sourced for Display Descriptive Statistics only.
+  No "Changes and updates" row (our production edit). PDF reprinted; audit 0 findings; snapshot
+  accepted.
+
 ## 2026-12-06: start rows = version current at the first screenshots
 - Hala: "well its not hard to know", "the screenshot has date and the releases has dates too". Minitab
   unchanged by this pass (22.5 July 2026, 22.6 October 2026); first Minitab screenshots 2026-07-04.
