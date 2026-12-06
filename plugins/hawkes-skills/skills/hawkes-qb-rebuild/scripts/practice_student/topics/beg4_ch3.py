@@ -1368,6 +1368,8 @@ def _spread_rules(q, row, unit, ch, text):
         rules = [(r"^\w+ ([AB])'s .* vary more than \w+ ([AB])'s", lambda mm: mm.group(1) == more and mm.group(2) != more),
                  (r"^\w+ ([AB])'s .* vary less than \w+ ([AB])'s", lambda mm: mm.group(1) != more and mm.group(2) == more),
                  (r'performed better', F), (r'higher on average', F),
+                 # fresh-review round A1 (Hala 2026-12-05): choice 2 claims a different center; the means are equal
+                 (r'^\w+ [AB] had (?:shorter|higher|larger|lower|longer) .+ on average', F),
                  (r"^More of \w+ ([AB])'s .* fell close to the mean", lambda mm: mm.group(1) != more)]
         return _judge(ch, _rules(rules), 'sd %s' % sd)
     return [('ERROR', 'cannot-read-question', 'the calculator does not know this question.', text[:200])]
