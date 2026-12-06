@@ -896,7 +896,7 @@ def pie_version(q, row, spec):
 
 
 SCENARIO = {'patients': ('Patient Satisfaction (%)', 'Hospital'), 'employees': ('Employee Attendance (%)', 'Attendance'),
-            'flights': ('On-time Arrival Rate (%)', 'Airline'), 'orders': ('On-time Service Rate (%)', 'Restaurant'),
+            'flights': ('Arrivals on Time (%)', 'Airline'), 'orders': ('Orders Served on Time (%)', 'Restaurant'),
             'customers': ('Customer Retention (%)', 'Retention')}
 
 
