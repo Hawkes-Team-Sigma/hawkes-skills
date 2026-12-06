@@ -595,6 +595,24 @@ this machine from the script itself (no Ctrl+R). `--no-run` re-checks the last r
 - Force-closing JMP (`taskkill`) was refused by the session's safety check; scripts close
   their own leftover windows at the start instead.
 
+**OT walk 1.3 (Hala 2026-12-05).** Live checks A2, B1 and B2/B3 are recorded in
+`QB-source/Claude outputs/OT_walk_1.3_2026-12-05/` (`reach/`, `walk/1.3.3/`).
+- **The student's route and names (F19):** File > New > Data Table gives "Untitled" with
+  Column 1; the driver uses `New Table()` with no name, `Add Rows`, and renames Column 1 to
+  Store ID. Method 2 sets Column 1 to 1..325 (`Set Values`) and keeps that name, so the
+  pictures show "Untitled", "Subset of Untitled 2" and "Column 1". No Fixed Dec format.
+- **No fixed seed (W1):** three fresh launches the same evening drew three different Method 1
+  samples, so JMP gets no seed step (unlike SPSS, which starts at 2,000,000).
+- **JMP 19 crashes when another program reads its windows.** Five crash records of
+  2026-12-05 (`%TEMP%/JMPCrashReports/19/*.jer`) all fault in RPCRT4.dll with
+  UIAutomationCore.dll loaded, at times when a UI Automation script (the SPSS driver's window
+  search) was running with JMP open. Run JMP alone: close SPSS first; the Ch01 batch file runs
+  SPSS before JMP and closes it.
+- **After a crash, JMP opens a "JMP quit unexpectedly / Send Report to JMP" window** that blocks
+  the script after its first picture. Click Cancel (do not send) and close JMP before a run.
+- Ch01 pictures go into the widget with `swap_ch01_pictures.py`, never `build_ch01_otech.py`
+  (superseded: it re-made the widget and undid the walk's fixes).
+
 ## Hypothesis tests (BEG4 ch10, 2026-11-03)
 
 Runner `Capture JMP Ch10 (double-click me).bat`; generator `make_ch10_jmp.py` (its

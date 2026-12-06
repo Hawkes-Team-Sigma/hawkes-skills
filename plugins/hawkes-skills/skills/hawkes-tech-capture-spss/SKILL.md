@@ -373,6 +373,21 @@ SPSS is the most fragile of the drivers. These rules each came from a shipped-wr
 5. **No UIA.** Screenshot by window handle. SPSS's UIA throws `COMError -2147220991`, and
    the dialog fields are Java-painted, so pywinauto cannot address them as controls. That
    is *why* the accelerators above matter — it does not mean "use coordinates".
+6. **Prove the tab, every time (2026-12-05, OT walk 1.3).** Ctrl+T did not switch SPSS 32 off
+   Variable View, a dataset made by Select Cases opens on **Overview**, and the old dark-strip
+   Variable View guess misread a frame with a black margin. `spss_shots_capture.ensure_data_view`
+   now reads the tab strip with Tesseract (`find_tab`, `tab_selected`: the selected tab's fill
+   is grey 198, the others 244), clicks the Data View label and reads the frame again; a frame
+   still on another tab is refused.
+7. **Never force-close SPSS unless it will not exit.** After a `taskkill` the next launch opens
+   Error Reporting Service, then Session Management (restore points), then Welcome, and each
+   takes the syntax paste: the data never loads and Compute Variable "cannot open".
+   `spss_capture.kill_all_spss` asks SPSS to exit first (`exit_spss_gently`: the save questions
+   open INSIDE the window in UIA's tree), and `dismiss_stray_dialogs` clears all three windows.
+   A driver proves its data loaded (SPSS writes the rows to a CSV) before the first dialog.
+8. **JMP open at the same time crashes JMP.** The window search above uses UI Automation, and
+   JMP 19 crashes when another program reads its windows (crash records 2026-12-05). Run SPSS
+   drivers with JMP closed.
 
 A missing image is fine — the panel falls back to instructions-only. A wrong image is not.
 
