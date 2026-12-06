@@ -8,6 +8,11 @@ a tool's entries move to its expert skill when one exists. This log never goes i
 section is the tool's history: the version the steps were first made with, then one row per
 release that made us change steps, results or grading (TOOL_WATCH layer 2 step 6).
 
+
+## 2026-12-06: start rows keep today's version (decision)
+- Hala chose "Keep current version": the Desmos, Hawkes, JMP, R, Rguroo, SPSS and TI-84 guide's start row stays "December 2026 | All |
+  <version on record>". Their first screenshots (from June 2026) mostly have no recorded version, so
+  no older version is named. No guide edit.
 ## 2026-12-06: Minitab guide rows = 22.5 start + 22.6 update
 - Hala: "for minitab the initial one was before 22.6 and after 22.5 we changes the df for welch's",
   "so all screenshot were made before", "then we changed the welche's OT, FF and QB after 22.6 release".

@@ -6,6 +6,11 @@ newest first: date, commit, what changed, why, Hala's approval. This log never g
 updates" section lists the Excel version the steps were first made with, then one row per Excel
 release that made us change steps, results or grading (model: Minitab 22.5 -> 22.6).
 
+
+## 2026-12-06: start rows keep today's version (decision)
+- Hala chose "Keep current version": the Excel guide's start row stays "December 2026 | All |
+  <version on record>". Their first screenshots (from June 2026) mostly have no recorded version, so
+  no older version is named. No guide edit.
 ## 2026-12-06: version row
 - First Changes and updates row: "December 2026 | All | Microsoft 365 Excel, Version 2611 (Build
   16.0.20625.20174): the version the steps and results in this guide are written for." Hala: "the
