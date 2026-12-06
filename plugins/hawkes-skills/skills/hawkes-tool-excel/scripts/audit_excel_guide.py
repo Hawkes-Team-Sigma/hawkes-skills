@@ -36,7 +36,8 @@ def norm(card):
 def guide_rows(g):
     """Rows of 'Functions and differences by section': (chapter heading, section, card, excel, diff)."""
     i = g.find('id="functions-and-differences-by-section"')
-    j = g.find('id="sources"', i)
+    ends = [k for k in (g.find('id="changes-and-updates"', i), g.find('id="sources"', i)) if k > 0]
+    j = min(ends) if ends else len(g)
     part = g[i:j]
     rows, chap = [], None
     for m in re.finditer(r'<h3[^>]*>(.*?)</h3>|<tr>(.*?)</tr>', part, re.S):

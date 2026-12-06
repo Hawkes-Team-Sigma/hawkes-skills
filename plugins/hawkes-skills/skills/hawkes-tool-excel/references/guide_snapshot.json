@@ -1,0 +1,683 @@
+{
+ "accepted": "2026-12-06",
+ "operations": {
+  "Random Samples": {
+   "cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    "RANDARRAY",
+    "RANDBETWEEN",
+    "SEQUENCE",
+    "SORTBY",
+    "TAKE"
+   ],
+   "status": "walked"
+  },
+  "Qualitative Frequency Distribution": {
+   "cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "Menu: PivotTable"
+   ],
+   "status": "FF only"
+  },
+  "Quantitative Frequency Distribution": {
+   "cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "Menu: PivotTable"
+   ],
+   "status": "FF only"
+  },
+  "Bar Charts": {
+   "cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "Chart: Clustered Column"
+   ],
+   "status": "built, not walked"
+  },
+  "Choropleth Map (County)": {
+   "cards": [
+    "Choropleth Map (County)"
+   ],
+   "routes": [
+    "Menu: Map chart"
+   ],
+   "status": "FF only"
+  },
+  "Dot Plot": {
+   "cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "Chart: Scatter",
+    "Menu: Sort"
+   ],
+   "status": "built, not walked"
+  },
+  "Histogram": {
+   "cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "ToolPak: Histogram",
+    "Chart: Clustered Column",
+    "Chart: Histogram"
+   ],
+   "status": "built, not walked"
+  },
+  "Line Graph": {
+   "cards": [
+    "Line Graph"
+   ],
+   "routes": [
+    "Chart: Line"
+   ],
+   "status": "built, not walked"
+  },
+  "Pareto Chart": {
+   "cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "Chart: Pareto"
+   ],
+   "status": "built, not walked"
+  },
+  "Pie Chart": {
+   "cards": [
+    "Pie Chart"
+   ],
+   "routes": [
+    "Chart: Pie"
+   ],
+   "status": "built, not walked"
+  },
+  "Stem-and-Leaf Plot": {
+   "cards": [
+    "Stem-and-Leaf Plot"
+   ],
+   "routes": [
+    "TEXTJOIN",
+    "Menu: Sort"
+   ],
+   "status": "built, not walked"
+  },
+  "Descriptive Statistics: One Variable": {
+   "cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "MEDIAN",
+    "MODE.MULT",
+    "MODE.SNGL",
+    "QUARTILE.EXC",
+    "QUARTILE.INC",
+    "STDEV.P",
+    "STDEV.S",
+    "VAR.P",
+    "VAR.S",
+    "ToolPak: Descriptive Statistics"
+   ],
+   "status": "built, not walked"
+  },
+  "Percentile": {
+   "cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [
+    "PERCENTILE.EXC",
+    "PERCENTRANK.INC",
+    "SMALL"
+   ],
+   "status": "built, not walked"
+  },
+  "Box Plot": {
+   "cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "Chart: Box and Whisker"
+   ],
+   "status": "built, not walked"
+  },
+  "Combination  (nCr)": {
+   "cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "COMBIN"
+   ],
+   "status": "built, not walked"
+  },
+  "Factorial  (n!)": {
+   "cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "FACT"
+   ],
+   "status": "built, not walked"
+  },
+  "Permutation  (nPr)": {
+   "cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "PERMUT"
+   ],
+   "status": "built, not walked"
+  },
+  "Distinguishable Permutations": {
+   "cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "MULTINOMIAL"
+   ],
+   "status": "built, not walked"
+  },
+  "Binomial Distribution": {
+   "cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "BINOM.DIST"
+   ],
+   "status": "built, not walked"
+  },
+  "Poisson Distribution": {
+   "cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "POISSON.DIST"
+   ],
+   "status": "built, not walked"
+  },
+  "Hypergeometric Distribution": {
+   "cards": [
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "HYPGEOM.DIST"
+   ],
+   "status": "built, not walked"
+  },
+  "Normal Probability": {
+   "cards": [
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    "NORM.DIST",
+    "NORM.INV",
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "Chart: Line",
+    "Chart: Scatter",
+    "Menu: Sort",
+    "Menu: Trendline"
+   ],
+   "status": "walked"
+  },
+  "Inverse Normal": {
+   "cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    "NORM.INV",
+    "NORM.S.INV"
+   ],
+   "status": "built, not walked"
+  },
+  "Inverse t  (t critical value)": {
+   "cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    "T.INV",
+    "T.INV.2T"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Interval (mean, sigma known)": {
+   "cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "CONFIDENCE.NORM"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Interval (mean, sigma unknown)": {
+   "cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "CONFIDENCE.T",
+    "STDEV.S",
+    "ToolPak: Descriptive Statistics"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Proportion": {
+   "cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "CONFIDENCE.NORM"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Standard Deviation": {
+   "cards": [
+    "Confidence Interval: Standard Deviation"
+   ],
+   "routes": [
+    "CHISQ.INV.RT",
+    "VAR.S"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Variance": {
+   "cards": [
+    "Confidence Interval: Variance"
+   ],
+   "routes": [
+    "CHISQ.INV.RT",
+    "VAR.S"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Interval (means)": {
+   "cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "NORM.S.INV"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (independent)": {
+   "cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "T.INV.2T",
+    "ToolPak: t-Test: Two-Sample Assuming Equal Variances",
+    "ToolPak: t-Test: Two-Sample Assuming Unequal Variances"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (paired)": {
+   "cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "CONFIDENCE.T",
+    "STDEV.S"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample Proportions z-Interval": {
+   "cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "NORM.S.INV"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Test (mean, sigma known)": {
+   "cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "Z.TEST"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Test (mean, sigma unknown)": {
+   "cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "STDEV.S",
+    "T.DIST",
+    "T.DIST.2T",
+    "T.DIST.RT",
+    "T.INV",
+    "T.INV.2T"
+   ],
+   "status": "built, not walked"
+  },
+  "One-Proportion z-Test": {
+   "cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for a Variance / Standard Deviation": {
+   "cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "CHISQ.DIST",
+    "CHISQ.DIST.RT",
+    "CHISQ.INV",
+    "CHISQ.INV.RT",
+    "STDEV.S"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Critical Value": {
+   "cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [
+    "CHISQ.INV",
+    "CHISQ.INV.RT"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Probability": {
+   "cards": [
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "CHISQ.DIST",
+    "CHISQ.DIST.RT",
+    "CHISQ.INV",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COLUMNS",
+    "ROWS",
+    "STDEV.S"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for Goodness of Fit": {
+   "cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "CHISQ.DIST.RT",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for Association": {
+   "cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "CHISQ.DIST.RT",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COLUMNS",
+    "ROWS"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Test (means)": {
+   "cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "ToolPak: z-Test: Two Sample for Means"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (independent)": {
+   "cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "BETA.DIST",
+    "BETA.INV",
+    "T.DIST",
+    "T.DIST.2T",
+    "T.DIST.RT",
+    "T.INV",
+    "T.INV.2T",
+    "ToolPak: t-Test: Two-Sample Assuming Equal Variances",
+    "ToolPak: t-Test: Two-Sample Assuming Unequal Variances"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (paired)": {
+   "cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "ToolPak: t-Test: Paired Two Sample for Means"
+   ],
+   "status": "walked"
+  },
+  "Two-Proportion z-Test": {
+   "cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample F-Test (variances)": {
+   "cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "F.DIST",
+    "F.DIST.RT",
+    "F.INV",
+    "F.INV.RT",
+    "ToolPak: F-Test Two-Sample for Variances"
+   ],
+   "status": "walked"
+  },
+  "ANOVA (One-Way)": {
+   "cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [
+    "ToolPak: Anova: Single Factor"
+   ],
+   "status": "walked"
+  },
+  "Scatterplot": {
+   "cards": [
+    "Scatterplot"
+   ],
+   "routes": [
+    "Chart: Scatter"
+   ],
+   "status": "FF only"
+  },
+  "Correlation Coefficient  r": {
+   "cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "CORREL"
+   ],
+   "status": "built, not walked"
+  },
+  "Coefficient of Determination  r²": {
+   "cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "RSQ"
+   ],
+   "status": "built, not walked"
+  },
+  "Simple Linear Regression": {
+   "cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "ToolPak: Regression"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Intervals for Slope & y-Intercept": {
+   "cards": [
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "routes": [
+    "ToolPak: Regression"
+   ],
+   "status": "built, not walked"
+  },
+  "Multiple Regression": {
+   "cards": [
+    "Multiple Regression with Qualitative Variables",
+    "Multiple Regression"
+   ],
+   "routes": [
+    "ToolPak: Regression"
+   ],
+   "status": "built, not walked"
+  },
+  "Minimum Sample Size": {
+   "cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    "CHISQ.DIST.RT",
+    "FILTER",
+    "LET",
+    "NORM.S.INV",
+    "SEQUENCE"
+   ],
+   "status": "built, not walked"
+  },
+  "Discrete Random Variable": {
+   "cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "F Critical Value": {
+   "cards": [
+    "F Critical Value"
+   ],
+   "routes": [
+    "F.INV.RT"
+   ],
+   "status": "walked"
+  },
+  "F-Probability (cdf)": {
+   "cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [
+    "F.DIST"
+   ],
+   "status": "walked"
+  },
+  "Side-by-Side Bar Chart": {
+   "cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [
+    "Chart: Clustered Column"
+   ],
+   "status": "built, not walked"
+  },
+  "Stacked Bar Chart": {
+   "cards": [
+    "Stacked Bar Chart"
+   ],
+   "routes": [
+    "Chart: Stacked Column"
+   ],
+   "status": "built, not walked"
+  },
+  "Time Series Plot": {
+   "cards": [
+    "Time Series Plot"
+   ],
+   "routes": [
+    "Chart: Line"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval for Slope": {
+   "cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "ToolPak: Regression"
+   ],
+   "status": "built, not walked"
+  },
+  "Hypothesis Test for Slope": {
+   "cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "ToolPak: Regression",
+    "Formula: typed arithmetic"
+   ],
+   "status": "built, not walked"
+  },
+  "Regression Prediction Intervals": {
+   "cards": [
+    "Regression Prediction Intervals"
+   ],
+   "routes": [
+    "DEVSQ",
+    "T.INV.2T",
+    "ToolPak: Regression"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Probability (cdf)": {
+   "cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    "T.DIST",
+    "T.DIST.RT"
+   ],
+   "status": "FF only"
+  }
+ }
+}
