@@ -8,6 +8,13 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-06: rows for the three missing operations (Hala "Yes, all")
+- "Functions and differences by section": new 8.2 row t-Probability (cdf) (Transform > Compute Variable,
+  CDF.T); 10.5 card cell adds Chi-Square Left-/Right-Tailed Probability (cdf) and the tool cell adds
+  SIG.CHISQ; 12.3 card cell adds Confidence Intervals for Slope & y-Intercept; 4.5, 4.6 cell adds
+  Distinguishable Permutations (new Function Finder card the same day, on the 4.5.10 widget frames).
+  PDF reprinted. Audit after: 0 findings; snapshot accepted.
+
 ## 2026-12-06: audit baseline (no edit)
 - First `audit_spss_guide.py` run: three operations with an SPSS card have no row in "Functions and
   differences by section" (t-Probability (cdf), ch 8; Chi-Square Left-/Right-Tailed Probability (cdf),

@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). walked 10, built, not walked 47, FF only 35, gap 2, not in SPSS 0. OT SPSS panels walked: 14 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 35, gap 1, not in SPSS 0. OT SPSS panels walked: 14 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -9,7 +9,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Operation | BEG4 ch | Routes | OT (walked) | QB | Status |
 |---|---|---|---|---|---|
 | Choropleth Map (County) | 2 | - | 0 (0) | 0 | gap: no SPSS card in the Function Finder |
-| Distinguishable Permutations | 4 | - | 0 (0) | 0 | gap: no SPSS card in the Function Finder |
 | Qualitative Frequency Distribution | 2 | Analyze > Descriptive Statistics > Frequencies, Edit > Paste with Variable Names | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Quantitative Frequency Distribution | 2 | Analyze > Descriptive Statistics > Frequencies, Edit > Paste with Variable Names, Transform > Visual Binning | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | t-Probability (cdf) | 8 | File > New > Data, Function: CDF.T, Transform > Compute Variable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
@@ -59,6 +58,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (0) | 9 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (0) | 4 | built, not walked: no OT panel walked yet |
 | Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (0) | 8 | built, not walked: no OT panel walked yet |
+| Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (0) | 8 | built, not walked: no OT panel walked yet |
 | Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (0) | 8 | built, not walked: no OT panel walked yet |
 | Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (0) | 8 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Function: CDF.BINOM, Function: PDF.BINOM, Transform > Compute Variable | 6 (0) | 7 | built, not walked: no OT panel walked yet |
@@ -165,19 +165,19 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: CDF.NORMAL | function | 29 | 22 | 6 | spss_cdf_functions, spss_cdf_normal |
 | Function: CDF.POISSON | function | 3 | 6 | 2 | spss_cdf_functions, spss_cdf_normal |
 | Function: CDF.T | function | 3 | 0 | 2 | spss_cdf_functions, spss_cdf_normal |
-| Function: EXP | function | 20 | 8 | 3 | spss_arithmetic_functions |
+| Function: EXP | function | 20 | 8 | 4 | spss_arithmetic_functions |
 | Function: IDF.CHISQ | function | 11 | 3 | 6 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.F | function | 7 | 0 | 3 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.NORMAL | function | 27 | 19 | 8 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.SRANGE | function | 0 | 0 | 1 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.T | function | 12 | 8 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: LAG | function | 0 | 0 | 1 | spss_lag |
-| Function: LNGAMMA | function | 20 | 8 | 3 | spss_arithmetic_functions |
+| Function: LNGAMMA | function | 20 | 8 | 4 | spss_arithmetic_functions |
 | Function: MEAN | function | 0 | 0 | 1 | spss_statistical_functions |
 | Function: PDF.BINOM | function | 3 | 2 | 2 | spss_pdf_functions |
 | Function: PDF.HYPER | function | 2 | 1 | 1 | spss_pdf_functions |
 | Function: PDF.POISSON | function | 4 | 4 | 2 | spss_pdf_functions |
-| Function: RND | function | 18 | 8 | 3 | spss_arithmetic_functions |
+| Function: RND | function | 18 | 8 | 4 | spss_arithmetic_functions |
 | Function: RV.UNIFORM | function | 1 | 0 | 1 | spss_rv_functions |
 | Function: SIG.CHISQ | function | 1 | 0 | 2 | spss_sig_chisq |
 | Function: SQRT | function | 30 | 24 | 7 | spss_arithmetic_functions |
@@ -199,7 +199,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Syntax: MATRIX DATA | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: ONEWAY | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: SELECT IF | syntax | 1 | 0 | 1 | spss_sig_chisq |
-| Transform > Compute Variable | transform | 121 | 78 | 48 | spss_compute |
+| Transform > Compute Variable | transform | 121 | 78 | 49 | spss_compute |
 | Transform > Create Dummy Variables | transform | 0 | 0 | 1 | spss_dummy_variables |
 | Transform > Create Time Series | transform | 0 | 0 | 3 | spss_create_time_series |
 | Transform > Random Number Generators | transform | 1 | 0 | 1 | spss_set_seed |

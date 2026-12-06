@@ -28,7 +28,7 @@ program installed on the capture machine; the version in use is in `tool_manifes
 | `references/spss_quirks.md` | Hand-kept facts with their evidence | by hand, evidence first |
 | `scripts/spss_impact.py` | "This change touches these places": by route, by part of a route name or function ("Legacy Dialogs", "CDF.BINOM"), by kind, or from release-note text; OT panels with their walk state, QB, FF and the guide rows | - |
 | `scripts/audit_spss_guide.py` | Audit of the SPSS instructor guide against the route list (7 checks); `--accept` saves the route state an approved guide update reflects | - |
-| `references/guide_snapshot.json` | Route state at the last approved guide update (not made yet) | `audit_spss_guide.py --accept` |
+| `references/guide_snapshot.json` | Route state at the last approved guide update (first saved 2026-12-06) | `audit_spss_guide.py --accept` |
 | `references/guide_changes.md` | Internal production log of every guide edit | by hand, every guide edit |
 
 Never hand-edit the three generated files. Rerun the builder after any OT, QB or FF change that
@@ -93,8 +93,9 @@ reruns the builder (hawkes-ot-walk step 16).
    place that uses it for Hala. In an OT walk this is the step-11b reach: OT panels and FF cards in the
    same batch, QB files in "Logged for QB". Outside a walk, fix none without her OK.
 5. **Sources line on the Finder card.** A Function Finder SPSS card names the IBM page behind its
-   route in `SOURCES["sp|<card>"]` (74 of 108 cards had none on 2026-12-06: proposed to Hala with the
-   expert's first findings; every one of them can be sourced from the route list).
+   route in `SOURCES["sp|<card>"]`. Since 2026-12-06 (Hala "Yes, all") every card has one, taken from
+   the route list (identifying routes first, one link per IBM topic). A new card gets its line when it
+   is added.
 
 ## The SPSS instructor guide
 

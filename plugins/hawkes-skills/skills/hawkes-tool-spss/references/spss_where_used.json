@@ -1565,6 +1565,7 @@
    ],
    "ff": [
     "Combination  (nCr)",
+    "Distinguishable Permutations",
     "Factorial  (n!)",
     "Permutation  (nPr)"
    ],
@@ -1924,6 +1925,7 @@
    ],
    "ff": [
     "Combination  (nCr)",
+    "Distinguishable Permutations",
     "Factorial  (n!)",
     "Permutation  (nPr)"
    ],
@@ -2096,6 +2098,7 @@
    ],
    "ff": [
     "Combination  (nCr)",
+    "Distinguishable Permutations",
     "Factorial  (n!)",
     "Permutation  (nPr)"
    ],
@@ -2938,6 +2941,7 @@
     "Combination  (nCr)",
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance",
+    "Distinguishable Permutations",
     "F Critical Value",
     "F-Probability (cdf)",
     "Factorial  (n!)",
