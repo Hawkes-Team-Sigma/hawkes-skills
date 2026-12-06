@@ -72,7 +72,8 @@ def report(names, w, r):
                   e + ('' if v.get('ot_walk', {}).get(e) == 'walked' else ' (%s)' % v.get('ot_walk', {}).get(e, 'not walked'))
                   for e in v['ot']) or '-'),
               '- QB files (%d): %s' % (len(v['qb']), ', '.join(v['qb']) or '-'),
-              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-')]
+              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-'),
+              '- Tech-block templates (%d): %s' % (len(v.get('tpl', [])), ', '.join(v.get('tpl', [])) or '-')]
         g_hits = [g['section'] for g in GUIDE_ROWS if guide_words and guide_words(n, g['tool'] + ' ' + g['diff'])]
         if g_hits:
             L.append('- SPSS instructor guide, "Functions and differences by section": ' + ', '.join(g_hits))

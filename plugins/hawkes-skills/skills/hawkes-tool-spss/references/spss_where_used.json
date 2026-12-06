@@ -48,7 +48,11 @@
    "tool_docs_keys": [
     "spss_independent_proportions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.4_two_proportion_z_test_ff",
+    "9.4_two_proportion_interval_ff"
+   ]
   },
   "Analyze > Compare Means and Proportions > Independent-Samples T Test": {
    "kind": "analyze",
@@ -76,7 +80,12 @@
    "tool_docs_keys": [
     "spss_independent_samples_t"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.2_two_sample_t_test_ff",
+    "9.2_pooled_raw_interval",
+    "9.2_welch_interval_ff"
+   ]
   },
   "Analyze > Compare Means and Proportions > One-Sample Proportions": {
    "kind": "analyze",
@@ -111,7 +120,11 @@
     "spss_one_sample_proportions_ci",
     "spss_one_sample_proportions_tests"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.4_one_proportion_z_test_ff",
+    "8.4_proportion_interval"
+   ]
   },
   "Analyze > Compare Means and Proportions > One-Sample T Test": {
    "kind": "analyze",
@@ -133,7 +146,11 @@
    "tool_docs_keys": [
     "spss_one_sample_t"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.3_paired_test_statistic"
+   ]
   },
   "Analyze > Compare Means and Proportions > One-Way ANOVA": {
    "kind": "analyze",
@@ -160,7 +177,10 @@
     "spss_oneway_anova",
     "spss_oneway_matrix_input"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "Analyze > Compare Means and Proportions > Paired-Samples T Test": {
    "kind": "analyze",
@@ -197,7 +217,12 @@
     "spss_paired_samples_ci_level",
     "spss_t_test_pairs"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.3_paired_test_statistic",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test": {
    "kind": "analyze",
@@ -226,7 +251,8 @@
     "spss_summary_t_test_ext",
     "spss_summary_t_hartley"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Correlate > Bivariate": {
    "kind": "analyze",
@@ -243,7 +269,8 @@
    "tool_docs_keys": [
     "spss_bivariate"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Descriptive Statistics > Crosstabs": {
    "kind": "analyze",
@@ -268,7 +295,10 @@
    "tool_docs_keys": [
     "spss_crosstabs_statistics"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "Analyze > Descriptive Statistics > Descriptives": {
    "kind": "analyze",
@@ -292,7 +322,8 @@
    "tool_docs_keys": [
     "spss_descriptives_sd"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Descriptive Statistics > Explore": {
    "kind": "analyze",
@@ -341,7 +372,11 @@
     "spss_stemleaf_nocontrol",
     "spss_explore_percentile_rows"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_quartiles_ot",
+    "8.3_t_interval_raw"
+   ]
   },
   "Analyze > Descriptive Statistics > Frequencies": {
    "kind": "analyze",
@@ -389,7 +424,15 @@
    "tool_docs_keys": [
     "spss_frequencies_mode"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "2.1_frequency_distribution_ff",
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "3.3_percentile_rank_ot"
+   ]
   },
   "Analyze > Descriptive Statistics > Percentiles": {
    "kind": "analyze",
@@ -410,7 +453,10 @@
    "tool_docs_keys": [
     "spss_percentiles"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_value_ot"
+   ]
   },
   "Analyze > Descriptive Statistics > Population Descriptives": {
    "kind": "analyze",
@@ -441,7 +487,11 @@
    "tool_docs_keys": [
     "spss_population_descriptives"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot"
+   ]
   },
   "Analyze > Descriptive Statistics > Q-Q Plots": {
    "kind": "analyze",
@@ -458,7 +508,8 @@
    "tool_docs_keys": [
     "spss_qq_plots"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Forecasting > Create Traditional Models": {
    "kind": "analyze",
@@ -481,7 +532,8 @@
    "tool_docs_keys": [
     "spss_forecasting_traditional"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Forecasting > Sequence Charts": {
    "kind": "analyze",
@@ -498,7 +550,8 @@
    "tool_docs_keys": [
     "spss_sequence_charts"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > General Linear Model > Univariate": {
    "kind": "analyze",
@@ -515,7 +568,8 @@
    "tool_docs_keys": [
     "spss_glm_univariate"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples": {
    "kind": "analyze",
@@ -532,7 +586,8 @@
    "tool_docs_keys": [
     "spss_two_independent_np"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples": {
    "kind": "analyze",
@@ -550,7 +605,8 @@
    "tool_docs_keys": [
     "spss_two_related_np"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square": {
    "kind": "analyze",
@@ -573,7 +629,10 @@
    "tool_docs_keys": [
     "spss_chisquare_legacy"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.6_goodness_of_fit_ff"
+   ]
   },
   "Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples": {
    "kind": "analyze",
@@ -590,7 +649,8 @@
    "tool_docs_keys": [
     "spss_k_independent_np"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Nonparametric Tests > Legacy Dialogs > Runs": {
    "kind": "analyze",
@@ -607,7 +667,8 @@
    "tool_docs_keys": [
     "spss_runs"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Quality Control > Pareto Charts": {
    "kind": "analyze",
@@ -628,7 +689,8 @@
    "tool_docs_keys": [
     "spss_pareto"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Analyze > Regression > Linear": {
    "kind": "analyze",
@@ -656,7 +718,16 @@
    "tool_docs_keys": [
     "spss_linear_regression"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.1_correlation_ff",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff"
+   ]
   },
   "Data > Aggregate": {
    "kind": "data",
@@ -674,7 +745,8 @@
    "tool_docs_keys": [
     "spss_aggregate"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Data > Define Date and Time": {
    "kind": "data",
@@ -697,7 +769,8 @@
    "tool_docs_keys": [
     "spss_define_dates"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Data > Select Cases": {
    "kind": "data",
@@ -717,7 +790,8 @@
    "tool_docs_keys": [
     "spss_select_cases"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Data > Select Cases > Random sample": {
    "kind": "data",
@@ -738,7 +812,8 @@
    "tool_docs_keys": [
     "spss_select_random"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Data > Sort Cases": {
    "kind": "data",
@@ -758,7 +833,8 @@
    "tool_docs_keys": [
     "spss_sort_cases"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Data > Split File": {
    "kind": "data",
@@ -775,7 +851,8 @@
    "tool_docs_keys": [
     "spss_split_file"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Data > Weight Cases": {
    "kind": "data",
@@ -857,7 +934,12 @@
    "tool_docs_keys": [
     "spss_weight_cases"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot",
+    "8.4_proportion_interval"
+   ]
   },
   "Edit > Paste with Variable Names": {
    "kind": "file",
@@ -950,7 +1032,8 @@
    },
    "ibm_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Extensions > Extension Hub": {
    "kind": "file",
@@ -978,7 +1061,8 @@
    "tool_docs_keys": [
     "spss_extension_hub_search"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "File > New > Data": {
    "kind": "file",
@@ -1203,7 +1287,26 @@
    },
    "ibm_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "10.5_chi_square_right_tail_ff",
+    "11.6_anova_ff",
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_equal_ot",
+    "5.2_binomial_more_than_ot",
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot",
+    "5.4_hypergeometric_ot",
+    "8.1_min_sample_size_mean_ot",
+    "8.2_t_probability_ff",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_two_z_interval_ot",
+    "9.5_f_critical_ff"
+   ]
   },
   "File > New > Syntax": {
    "kind": "file",
@@ -1223,7 +1326,10 @@
    },
    "ibm_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Function: ABS": {
    "kind": "function",
@@ -1246,7 +1352,8 @@
    "tool_docs_keys": [
     "spss_arithmetic_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: CDF.BINOM": {
    "kind": "function",
@@ -1279,7 +1386,12 @@
     "spss_cdf_functions",
     "spss_cdf_normal"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_more_than_ot"
+   ]
   },
   "Function: CDF.CHISQ": {
    "kind": "function",
@@ -1307,7 +1419,10 @@
     "spss_cdf_functions",
     "spss_cdf_normal"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_right_tail_ff"
+   ]
   },
   "Function: CDF.F": {
    "kind": "function",
@@ -1334,7 +1449,8 @@
     "spss_cdf_functions",
     "spss_cdf_normal"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: CDF.HYPER": {
    "kind": "function",
@@ -1359,7 +1475,8 @@
     "spss_cdf_functions",
     "spss_cdf_normal"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: CDF.NORMAL": {
    "kind": "function",
@@ -1465,7 +1582,11 @@
     "spss_cdf_functions",
     "spss_cdf_normal"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.2_area_between_z_ot",
+    "7.2_sample_mean_right"
+   ]
   },
   "Function: CDF.POISSON": {
    "kind": "function",
@@ -1499,7 +1620,12 @@
     "spss_cdf_functions",
     "spss_cdf_normal"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot"
+   ]
   },
   "Function: CDF.T": {
    "kind": "function",
@@ -1526,7 +1652,10 @@
     "spss_cdf_functions",
     "spss_cdf_normal"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.2_t_probability_ff"
+   ]
   },
   "Function: EXP": {
    "kind": "function",
@@ -1597,7 +1726,12 @@
    "tool_docs_keys": [
     "spss_arithmetic_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot"
+   ]
   },
   "Function: IDF.CHISQ": {
    "kind": "function",
@@ -1650,7 +1784,12 @@
     "spss_idf_t",
     "spss_idf_f"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "8.5_sd_interval",
+    "8.5_variance_interval"
+   ]
   },
   "Function: IDF.F": {
    "kind": "function",
@@ -1688,7 +1827,14 @@
     "spss_idf_t",
     "spss_idf_f"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.6_anova_ff",
+    "9.5_f_critical_ff",
+    "9.5_f_critical_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
+   ]
   },
   "Function: IDF.NORMAL": {
    "kind": "function",
@@ -1791,7 +1937,18 @@
     "spss_idf_t",
     "spss_idf_f"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "8.1_min_sample_size_mean_ot",
+    "8.1_z_interval_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.4_two_proportion_interval_ot"
+   ]
   },
   "Function: IDF.SRANGE": {
    "kind": "function",
@@ -1811,7 +1968,8 @@
     "spss_idf_t",
     "spss_idf_f"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: IDF.T": {
    "kind": "function",
@@ -1869,7 +2027,16 @@
     "spss_idf_t",
     "spss_idf_f"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot"
+   ]
   },
   "Function: LAG": {
    "kind": "function",
@@ -1886,7 +2053,8 @@
    "tool_docs_keys": [
     "spss_lag"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: LNGAMMA": {
    "kind": "function",
@@ -1957,7 +2125,12 @@
    "tool_docs_keys": [
     "spss_arithmetic_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot"
+   ]
   },
   "Function: MEAN": {
    "kind": "function",
@@ -1974,7 +2147,8 @@
    "tool_docs_keys": [
     "spss_statistical_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: PDF.BINOM": {
    "kind": "function",
@@ -2003,7 +2177,8 @@
    "tool_docs_keys": [
     "spss_pdf_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: PDF.HYPER": {
    "kind": "function",
@@ -2028,7 +2203,8 @@
    "tool_docs_keys": [
     "spss_pdf_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: PDF.POISSON": {
    "kind": "function",
@@ -2061,7 +2237,10 @@
    "tool_docs_keys": [
     "spss_pdf_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.3_poisson_equal_ot"
+   ]
   },
   "Function: RND": {
    "kind": "function",
@@ -2128,7 +2307,12 @@
    "tool_docs_keys": [
     "spss_arithmetic_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot"
+   ]
   },
   "Function: RV.UNIFORM": {
    "kind": "function",
@@ -2149,7 +2333,8 @@
    "tool_docs_keys": [
     "spss_rv_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Function: SIG.CHISQ": {
    "kind": "function",
@@ -2173,6 +2358,10 @@
    ],
    "wanted_keys": [
     "spss_sig_functions"
+   ],
+   "tpl": [
+    "10.5_chi_square_right_tail_ff",
+    "8.5_min_sample_sd"
    ]
   },
   "Function: SQRT": {
@@ -2283,7 +2472,26 @@
    "tool_docs_keys": [
     "spss_arithmetic_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.1_z_interval_ot",
+    "8.5_sd_interval",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.4_two_proportion_interval_ot",
+    "9.5_sd_ratio_interval_ot"
+   ]
   },
   "Function: TRUNC": {
    "kind": "function",
@@ -2306,7 +2514,8 @@
     "spss_trunc",
     "spss_arithmetic_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Bar > Clustered": {
    "kind": "graph",
@@ -2327,7 +2536,8 @@
    "tool_docs_keys": [
     "spss_bar_clustered"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Bar > Simple": {
    "kind": "graph",
@@ -2348,7 +2558,8 @@
    "tool_docs_keys": [
     "spss_bar_simple"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Bar > Stacked": {
    "kind": "graph",
@@ -2369,7 +2580,8 @@
    "tool_docs_keys": [
     "spss_bar_stacked"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Chart Builder": {
    "kind": "graph",
@@ -2399,7 +2611,8 @@
    "tool_docs_keys": [
     "spss_chartbuilder_percent"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Chart Builder > Boxplot": {
    "kind": "graph",
@@ -2420,7 +2633,8 @@
    "tool_docs_keys": [
     "spss_boxplot_raw"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Histogram": {
    "kind": "graph",
@@ -2441,7 +2655,8 @@
    "tool_docs_keys": [
     "spss_histogram"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Line > Simple": {
    "kind": "graph",
@@ -2463,7 +2678,8 @@
    "tool_docs_keys": [
     "spss_line_simple"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Pie": {
    "kind": "graph",
@@ -2484,7 +2700,8 @@
    "tool_docs_keys": [
     "spss_pie_groups"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Graphs > Scatter/Dot": {
    "kind": "graph",
@@ -2509,7 +2726,8 @@
    "tool_docs_keys": [
     "spss_dot_plot"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Pivot table > Cell Format decimals": {
    "kind": "output",
@@ -2568,7 +2786,10 @@
     "spss_cell_properties",
     "spss_format_value"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.1_variance_sd_ot"
+   ]
   },
   "Syntax: COMPUTE": {
    "kind": "syntax",
@@ -2589,7 +2810,10 @@
    "tool_docs_keys": [
     "spss_compute"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Syntax: DESCRIPTIVES": {
    "kind": "syntax",
@@ -2613,7 +2837,10 @@
    "tool_docs_keys": [
     "spss_sig_chisq"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Syntax: INPUT PROGRAM": {
    "kind": "syntax",
@@ -2634,7 +2861,10 @@
    "tool_docs_keys": [
     "spss_sig_chisq"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Syntax: LOOP": {
    "kind": "syntax",
@@ -2655,7 +2885,10 @@
    "tool_docs_keys": [
     "spss_sig_chisq"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Syntax: MATRIX DATA": {
    "kind": "syntax",
@@ -2676,7 +2909,8 @@
    "tool_docs_keys": [
     "spss_oneway_matrix_input"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Syntax: ONEWAY": {
    "kind": "syntax",
@@ -2697,7 +2931,8 @@
    "tool_docs_keys": [
     "spss_oneway_matrix_input"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Syntax: SELECT IF": {
    "kind": "syntax",
@@ -2718,7 +2953,10 @@
    "tool_docs_keys": [
     "spss_sig_chisq"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Transform > Compute Variable": {
    "kind": "transform",
@@ -3106,7 +3344,59 @@
    "tool_docs_keys": [
     "spss_compute"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "10.5_chi_square_right_tail_ff",
+    "11.3_paired_test_statistic",
+    "11.6_anova_ff",
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot",
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_equal_ot",
+    "5.2_binomial_more_than_ot",
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot",
+    "5.4_hypergeometric_ot",
+    "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.1_min_sample_size_mean_ot",
+    "8.1_z_interval_ot",
+    "8.2_critical_t",
+    "8.2_t_probability_ff",
+    "8.3_critical_t",
+    "8.4_min_sample_size_proportion_ot",
+    "8.5_sd_interval",
+    "8.5_variance_interval",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.4_two_proportion_interval_ot",
+    "9.5_f_critical_ff",
+    "9.5_f_critical_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
+   ]
   },
   "Transform > Create Dummy Variables": {
    "kind": "transform",
@@ -3123,7 +3413,8 @@
    "tool_docs_keys": [
     "spss_dummy_variables"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Transform > Create Time Series": {
    "kind": "transform",
@@ -3142,7 +3433,8 @@
    "tool_docs_keys": [
     "spss_create_time_series"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Transform > Random Number Generators": {
    "kind": "transform",
@@ -3163,7 +3455,8 @@
    "tool_docs_keys": [
     "spss_set_seed"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Transform > Visual Binning": {
    "kind": "transform",
@@ -3180,7 +3473,10 @@
    "tool_docs_keys": [
     "spss_visual_binning"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "2.1_frequency_distribution_ff"
+   ]
   }
  }
 }

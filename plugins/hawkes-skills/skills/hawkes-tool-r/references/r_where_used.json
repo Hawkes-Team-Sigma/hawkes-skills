@@ -180,6 +180,32 @@
    ],
    "tool_docs_keys": [
     "r_arithmetic"
+   ],
+   "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "6.5_normal_approximation_ot",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.1_min_sample_size_mean_ot",
+    "8.1_z_interval_ot",
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "8.4_min_sample_size_proportion_ot",
+    "8.4_proportion_interval",
+    "8.5_sd_interval",
+    "8.5_variance_interval",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
    ]
   },
   "HoltWinters": {
@@ -203,7 +229,8 @@
    ],
    "tool_docs_keys": [
     "r_help_HoltWinters"
-   ]
+   ],
+   "tpl": []
   },
   "IQR": {
    "package": "stats",
@@ -226,7 +253,8 @@
    ],
    "tool_docs_keys": [
     "r_help_IQR"
-   ]
+   ],
+   "tpl": []
   },
   "TukeyHSD": {
    "package": "stats",
@@ -243,7 +271,8 @@
    ],
    "tool_docs_keys": [
     "r_help_TukeyHSD"
-   ]
+   ],
+   "tpl": []
   },
   "abline": {
    "package": "graphics",
@@ -265,7 +294,8 @@
    ],
    "tool_docs_keys": [
     "r_abline"
-   ]
+   ],
+   "tpl": []
   },
   "abs": {
    "package": "base",
@@ -290,7 +320,11 @@
    "r_help": [
     "https://search.r-project.org/R/refmans/base/html/MathFun.html"
    ],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "8.2_t_probability_ff"
+   ]
   },
   "aov": {
    "package": "stats",
@@ -311,7 +345,10 @@
    "r_help": [
     "https://search.r-project.org/R/refmans/stats/html/aov.html"
    ],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "barplot": {
    "package": "graphics",
@@ -343,7 +380,8 @@
    ],
    "tool_docs_keys": [
     "r_barplot"
-   ]
+   ],
+   "tpl": []
   },
   "binom.test": {
    "package": "stats",
@@ -360,7 +398,8 @@
    ],
    "tool_docs_keys": [
     "r_help_binom_test"
-   ]
+   ],
+   "tpl": []
   },
   "boxplot": {
    "package": "graphics",
@@ -377,7 +416,8 @@
    ],
    "tool_docs_keys": [
     "r_boxplot_raw"
-   ]
+   ],
+   "tpl": []
   },
   "bxp": {
    "package": "graphics",
@@ -398,7 +438,8 @@
    ],
    "tool_docs_keys": [
     "r_bxp_from_summaries"
-   ]
+   ],
+   "tpl": []
   },
   "c": {
    "package": "base",
@@ -593,6 +634,39 @@
    ],
    "tool_docs_keys": [
     "r_c"
+   ],
+   "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.3_paired_test_statistic",
+    "11.4_two_proportion_z_test_ff",
+    "11.5_f_test_ff",
+    "11.6_anova_ff",
+    "12.2_regression_line_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff",
+    "2.1_frequency_distribution_ff",
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "3.3_quartiles_ot",
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot",
+    "8.3_t_interval_raw",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
    ]
   },
   "ceiling": {
@@ -621,6 +695,10 @@
    ],
    "tool_docs_keys": [
     "r_ceiling"
+   ],
+   "tpl": [
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot"
    ]
   },
   "chisq.test": {
@@ -652,6 +730,10 @@
    ],
    "tool_docs_keys": [
     "r_chisq_test"
+   ],
+   "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "10.7_association_ff"
    ]
   },
   "choose": {
@@ -693,6 +775,9 @@
    ],
    "tool_docs_keys": [
     "r_factorial_choose"
+   ],
+   "tpl": [
+    "4.5_combinations_ot"
    ]
   },
   "colSums": {
@@ -718,7 +803,8 @@
    ],
    "tool_docs_keys": [
     "r_help_colSums"
-   ]
+   ],
+   "tpl": []
   },
   "colnames": {
    "package": "base",
@@ -735,7 +821,8 @@
     "2.2.6": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "confint": {
    "package": "stats",
@@ -753,6 +840,9 @@
    ],
    "tool_docs_keys": [
     "r_help_confint"
+   ],
+   "tpl": [
+    "12.3_slope_interval_ff"
    ]
   },
   "cor": {
@@ -773,6 +863,9 @@
    ],
    "tool_docs_keys": [
     "r_help_cor"
+   ],
+   "tpl": [
+    "12.1_correlation_ff"
    ]
   },
   "cor.test": {
@@ -790,7 +883,8 @@
    ],
    "tool_docs_keys": [
     "r_help_cor_test"
-   ]
+   ],
+   "tpl": []
   },
   "choroplethr::county_choropleth": {
    "package": "choroplethr",
@@ -807,7 +901,8 @@
    ],
    "tool_docs_keys": [
     "r_help_county_choropleth"
-   ]
+   ],
+   "tpl": []
   },
   "cumsum": {
    "package": "base",
@@ -824,7 +919,8 @@
    ],
    "tool_docs_keys": [
     "r_help_cumsum"
-   ]
+   ],
+   "tpl": []
   },
   "cut": {
    "package": "base",
@@ -841,6 +937,9 @@
    ],
    "tool_docs_keys": [
     "r_help_cut"
+   ],
+   "tpl": [
+    "2.1_frequency_distribution_ff"
    ]
   },
   "data.frame": {
@@ -859,7 +958,10 @@
    ],
    "ot_walk": {},
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "dbinom": {
    "package": "stats",
@@ -888,6 +990,9 @@
    ],
    "tool_docs_keys": [
     "r_help_binomial"
+   ],
+   "tpl": [
+    "5.2_binomial_equal_ot"
    ]
   },
   "dhyper": {
@@ -913,6 +1018,9 @@
    ],
    "tool_docs_keys": [
     "r_help_hypergeometric"
+   ],
+   "tpl": [
+    "5.4_hypergeometric_ot"
    ]
   },
   "diff": {
@@ -934,6 +1042,9 @@
    ],
    "tool_docs_keys": [
     "r_help_diff"
+   ],
+   "tpl": [
+    "9.2_welch_interval_ff"
    ]
   },
   "dpois": {
@@ -967,6 +1078,9 @@
    ],
    "tool_docs_keys": [
     "r_help_poisson"
+   ],
+   "tpl": [
+    "5.3_poisson_equal_ot"
    ]
   },
   "ecdf": {
@@ -988,6 +1102,9 @@
    ],
    "tool_docs_keys": [
     "r_help_ecdf"
+   ],
+   "tpl": [
+    "3.3_percentile_rank_ot"
    ]
   },
   "factor": {
@@ -1018,7 +1135,8 @@
    "r_help": [
     "https://search.r-project.org/R/refmans/base/html/factor.html"
    ],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "factorial": {
    "package": "base",
@@ -1067,6 +1185,10 @@
    ],
    "tool_docs_keys": [
     "r_factorial_choose"
+   ],
+   "tpl": [
+    "4.5_factorial_ot",
+    "4.5_permutations_ot"
    ]
   },
   "mosaic::favstats": {
@@ -1084,7 +1206,8 @@
    ],
    "tool_docs_keys": [
     "r_help_favstats"
-   ]
+   ],
+   "tpl": []
   },
   "filter": {
    "package": "stats",
@@ -1106,7 +1229,8 @@
    ],
    "tool_docs_keys": [
     "r_help_filter"
-   ]
+   ],
+   "tpl": []
   },
   "fitted": {
    "package": "stats",
@@ -1129,6 +1253,9 @@
    ],
    "tool_docs_keys": [
     "r_help_fitted"
+   ],
+   "tpl": [
+    "12.2_regression_line_ff"
    ]
   },
   "fivenum": {
@@ -1156,6 +1283,9 @@
    ],
    "tool_docs_keys": [
     "r_fivenum_tukey"
+   ],
+   "tpl": [
+    "3.3_quartiles_ot"
    ]
   },
   "hist": {
@@ -1179,7 +1309,8 @@
    ],
    "tool_docs_keys": [
     "r_hist"
-   ]
+   ],
+   "tpl": []
   },
   "install.packages": {
    "package": "utils",
@@ -1216,7 +1347,8 @@
    ],
    "tool_docs_keys": [
     "r_install_packages"
-   ]
+   ],
+   "tpl": []
   },
   "kruskal.test": {
    "package": "stats",
@@ -1233,7 +1365,8 @@
    ],
    "tool_docs_keys": [
     "r_help_kruskal_test"
-   ]
+   ],
+   "tpl": []
   },
   "legend": {
    "package": "graphics",
@@ -1254,7 +1387,8 @@
    ],
    "tool_docs_keys": [
     "r_help_legend"
-   ]
+   ],
+   "tpl": []
   },
   "length": {
    "package": "base",
@@ -1295,6 +1429,9 @@
    ],
    "tool_docs_keys": [
     "r_length"
+   ],
+   "tpl": [
+    "9.2_welch_interval_ff"
    ]
   },
   "library": {
@@ -1309,7 +1446,8 @@
    ],
    "ot_walk": {},
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "lines": {
    "package": "graphics",
@@ -1328,6 +1466,9 @@
    ],
    "tool_docs_keys": [
     "r_help_lines"
+   ],
+   "tpl": [
+    "12.2_regression_line_ff"
    ]
   },
   "list": {
@@ -1346,7 +1487,8 @@
     "3.3.6": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "lm": {
    "package": "stats",
@@ -1374,6 +1516,13 @@
    ],
    "tool_docs_keys": [
     "r_help_lm"
+   ],
+   "tpl": [
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff"
    ]
   },
   "matlines": {
@@ -1392,7 +1541,8 @@
    ],
    "tool_docs_keys": [
     "r_help_matplot"
-   ]
+   ],
+   "tpl": []
   },
   "matrix": {
    "package": "base",
@@ -1424,7 +1574,8 @@
    ],
    "tool_docs_keys": [
     "r_matrix"
-   ]
+   ],
+   "tpl": []
   },
   "max": {
    "package": "base",
@@ -1439,7 +1590,8 @@
    ],
    "ot_walk": {},
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "mean": {
    "package": "base",
@@ -1492,6 +1644,13 @@
    ],
    "tool_docs_keys": [
     "r_mean"
+   ],
+   "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "9.2_welch_interval_ff",
+    "9.3_paired_interval_ot"
    ]
   },
   "median": {
@@ -1524,6 +1683,10 @@
    ],
    "tool_docs_keys": [
     "r_help_median"
+   ],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot"
    ]
   },
   "min": {
@@ -1545,7 +1708,10 @@
     "8.5.6": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "names": {
    "package": "base",
@@ -1562,7 +1728,8 @@
     "3.1.8b": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "options": {
    "package": "base",
@@ -1576,7 +1743,8 @@
    "ff": [],
    "ot_walk": {},
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "outer": {
    "package": "base",
@@ -1601,7 +1769,8 @@
    ],
    "tool_docs_keys": [
     "r_help_outer"
-   ]
+   ],
+   "tpl": []
   },
   "pairs": {
    "package": "graphics",
@@ -1618,7 +1787,8 @@
    ],
    "tool_docs_keys": [
     "r_help_pairs"
-   ]
+   ],
+   "tpl": []
   },
   "pairwise.t.test": {
    "package": "stats",
@@ -1635,7 +1805,8 @@
    ],
    "tool_docs_keys": [
     "r_help_pairwise_t_test"
-   ]
+   ],
+   "tpl": []
   },
   "paste0": {
    "package": "base",
@@ -1650,7 +1821,8 @@
     "2.2.2": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "pbinom": {
    "package": "stats",
@@ -1682,6 +1854,11 @@
    ],
    "tool_docs_keys": [
     "r_help_binomial"
+   ],
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_more_than_ot"
    ]
   },
   "pchisq": {
@@ -1715,6 +1892,10 @@
     "r_pchisq",
     "r_pchisq_lower_tail",
     "r_qchisq"
+   ],
+   "tpl": [
+    "10.5_chi_square_right_tail_ff",
+    "8.5_min_sample_sd"
    ]
   },
   "pf": {
@@ -1742,7 +1923,8 @@
    ],
    "tool_docs_keys": [
     "r_qf"
-   ]
+   ],
+   "tpl": []
   },
   "phyper": {
    "package": "stats",
@@ -1766,7 +1948,8 @@
    ],
    "tool_docs_keys": [
     "r_help_hypergeometric"
-   ]
+   ],
+   "tpl": []
   },
   "pie": {
    "package": "graphics",
@@ -1787,7 +1970,8 @@
    ],
    "tool_docs_keys": [
     "r_pie"
-   ]
+   ],
+   "tpl": []
   },
   "plot": {
    "package": "graphics",
@@ -1815,6 +1999,9 @@
    ],
    "tool_docs_keys": [
     "r_plot_type"
+   ],
+   "tpl": [
+    "12.2_regression_line_ff"
    ]
   },
   "pnorm": {
@@ -1918,6 +2105,16 @@
     "r_norm_defaults",
     "r_pnorm",
     "r_qnorm"
+   ],
+   "tpl": [
+    "10.2_z_test_ff",
+    "11.1_two_sample_z_test_ff",
+    "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right"
    ]
   },
   "ppois": {
@@ -1951,6 +2148,11 @@
    ],
    "tool_docs_keys": [
     "r_help_poisson"
+   ],
+   "tpl": [
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot"
    ]
   },
   "predict": {
@@ -1973,7 +2175,8 @@
    ],
    "tool_docs_keys": [
     "r_help_predict_lm"
-   ]
+   ],
+   "tpl": []
   },
   "prop.table": {
    "package": "base",
@@ -1991,6 +2194,9 @@
    ],
    "tool_docs_keys": [
     "r_help_proportions"
+   ],
+   "tpl": [
+    "2.1_frequency_distribution_ff"
    ]
   },
   "prop.test": {
@@ -2022,6 +2228,10 @@
    "tool_docs_keys": [
     "r_prop_test",
     "r_prop_test_usage"
+   ],
+   "tpl": [
+    "10.4_one_proportion_z_test_ff",
+    "11.4_two_proportion_z_test_ff"
    ]
   },
   "pt": {
@@ -2050,6 +2260,10 @@
    "tool_docs_keys": [
     "r_pt",
     "r_qt"
+   ],
+   "tpl": [
+    "10.3_t_test_ff",
+    "8.2_t_probability_ff"
    ]
   },
   "qchisq": {
@@ -2103,6 +2317,11 @@
     "r_pchisq",
     "r_pchisq_lower_tail",
     "r_qchisq"
+   ],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "8.5_sd_interval",
+    "8.5_variance_interval"
    ]
   },
   "qf": {
@@ -2139,6 +2358,12 @@
    ],
    "tool_docs_keys": [
     "r_qf"
+   ],
+   "tpl": [
+    "9.5_f_critical_ff",
+    "9.5_f_critical_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
    ]
   },
   "qnorm": {
@@ -2244,6 +2469,19 @@
     "r_norm_defaults",
     "r_pnorm",
     "r_qnorm"
+   ],
+   "tpl": [
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "8.1_min_sample_size_mean_ot",
+    "8.1_z_interval_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "8.4_proportion_interval",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
    ]
   },
   "qqline": {
@@ -2262,7 +2500,8 @@
    ],
    "tool_docs_keys": [
     "r_help_qqnorm"
-   ]
+   ],
+   "tpl": []
   },
   "qqnorm": {
    "package": "stats",
@@ -2281,7 +2520,8 @@
    ],
    "tool_docs_keys": [
     "r_help_qqnorm"
-   ]
+   ],
+   "tpl": []
   },
   "qt": {
    "package": "stats",
@@ -2348,6 +2588,15 @@
    "tool_docs_keys": [
     "r_pt",
     "r_qt"
+   ],
+   "tpl": [
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot"
    ]
   },
   "qtukey": {
@@ -2365,7 +2614,8 @@
    ],
    "tool_docs_keys": [
     "r_help_tukey"
-   ]
+   ],
+   "tpl": []
   },
   "quantile": {
    "package": "stats",
@@ -2399,6 +2649,9 @@
    ],
    "tool_docs_keys": [
     "r_quantile_types"
+   ],
+   "tpl": [
+    "3.3_percentile_value_ot"
    ]
   },
   "rbind": {
@@ -2418,7 +2671,8 @@
     "3.3.4b": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "read.csv": {
    "package": "utils",
@@ -2432,7 +2686,8 @@
    ],
    "ot_walk": {},
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "rep": {
    "package": "base",
@@ -2459,7 +2714,8 @@
    "r_help": [
     "https://search.r-project.org/R/refmans/base/html/rep.html"
    ],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "round": {
    "package": "base",
@@ -2478,7 +2734,8 @@
    ],
    "tool_docs_keys": [
     "r_ceiling"
-   ]
+   ],
+   "tpl": []
   },
   "rowSums": {
    "package": "base",
@@ -2503,7 +2760,8 @@
    ],
    "tool_docs_keys": [
     "r_help_colSums"
-   ]
+   ],
+   "tpl": []
   },
   "rownames": {
    "package": "base",
@@ -2520,7 +2778,8 @@
     "2.2.6": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": []
   },
   "randtests::runs.test": {
    "package": "randtests",
@@ -2537,7 +2796,8 @@
    ],
    "tool_docs_keys": [
     "r_help_runs_randtests"
-   ]
+   ],
+   "tpl": []
   },
   "sample": {
    "package": "base",
@@ -2563,7 +2823,8 @@
    ],
    "tool_docs_keys": [
     "r_sample"
-   ]
+   ],
+   "tpl": []
   },
   "scale": {
    "package": "base",
@@ -2580,7 +2841,8 @@
    ],
    "tool_docs_keys": [
     "r_help_scale"
-   ]
+   ],
+   "tpl": []
   },
   "sd": {
    "package": "stats",
@@ -2617,6 +2879,12 @@
    ],
    "tool_docs_keys": [
     "r_sd"
+   ],
+   "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "3.2_sample_sd_ot",
+    "9.2_welch_interval_ff",
+    "9.3_paired_interval_ot"
    ]
   },
   "seq": {
@@ -2638,7 +2906,10 @@
     "2.3.2": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "2.1_frequency_distribution_ff"
+   ]
   },
   "shapiro.test": {
    "package": "stats",
@@ -2655,7 +2926,8 @@
    ],
    "tool_docs_keys": [
     "r_help_shapiro_test"
-   ]
+   ],
+   "tpl": []
   },
   "sort": {
    "package": "base",
@@ -2677,7 +2949,10 @@
     "2.2.4": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "12.2_regression_line_ff"
+   ]
   },
   "sqrt": {
    "package": "base",
@@ -2812,7 +3087,32 @@
    "r_help": [
     "https://search.r-project.org/R/refmans/base/html/MathFun.html"
    ],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "11.1_two_sample_z_test_ff",
+    "5.1_variance_sd_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.1_z_interval_ot",
+    "8.4_proportion_interval",
+    "8.5_sd_interval",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot",
+    "9.5_sd_ratio_interval_ot"
+   ]
   },
   "stem": {
    "package": "graphics",
@@ -2837,7 +3137,8 @@
    ],
    "tool_docs_keys": [
     "r_stem"
-   ]
+   ],
+   "tpl": []
   },
   "stripchart": {
    "package": "graphics",
@@ -2858,7 +3159,8 @@
    ],
    "tool_docs_keys": [
     "r_stripchart"
-   ]
+   ],
+   "tpl": []
   },
   "subset": {
    "package": "base",
@@ -2875,7 +3177,8 @@
    ],
    "tool_docs_keys": [
     "r_help_subset"
-   ]
+   ],
+   "tpl": []
   },
   "sum": {
    "package": "base",
@@ -2915,7 +3218,11 @@
     "2.3.2": "not walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot"
+   ]
   },
   "summary": {
    "package": "base",
@@ -2941,7 +3248,14 @@
     "11.6.2": "walked"
    },
    "r_help": [],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "11.6_anova_ff",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff"
+   ]
   },
   "t.test": {
    "package": "stats",
@@ -2983,6 +3297,15 @@
    ],
    "tool_docs_keys": [
     "r_t_test"
+   ],
+   "tpl": [
+    "11.2_two_sample_t_test_ff",
+    "11.3_paired_test_statistic",
+    "8.3_t_interval_raw",
+    "9.2_pooled_raw_interval",
+    "9.2_welch_interval_ff",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
    ]
   },
   "table": {
@@ -3018,6 +3341,11 @@
    ],
    "tool_docs_keys": [
     "r_help_table"
+   ],
+   "tpl": [
+    "10.7_association_ff",
+    "2.1_frequency_distribution_ff",
+    "3.1_mean_median_mode_ot"
    ]
   },
   "tapply": {
@@ -3035,7 +3363,8 @@
    ],
    "tool_docs_keys": [
     "r_help_tapply"
-   ]
+   ],
+   "tpl": []
   },
   "ts": {
    "package": "stats",
@@ -3053,7 +3382,8 @@
    ],
    "tool_docs_keys": [
     "r_help_ts"
-   ]
+   ],
+   "tpl": []
   },
   "BSDA::tsum.test": {
    "package": "BSDA",
@@ -3076,7 +3406,8 @@
    ],
    "tool_docs_keys": [
     "r_bsda_tsum"
-   ]
+   ],
+   "tpl": []
   },
   "var": {
    "package": "stats",
@@ -3099,6 +3430,9 @@
    ],
    "tool_docs_keys": [
     "r_help_cor"
+   ],
+   "tpl": [
+    "3.2_sample_variance_ot"
    ]
   },
   "var.test": {
@@ -3114,7 +3448,10 @@
    "r_help": [
     "https://search.r-project.org/R/refmans/stats/html/var.test.html"
    ],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "11.5_f_test_ff"
+   ]
   },
   "weighted.mean": {
    "package": "stats",
@@ -3142,7 +3479,8 @@
    ],
    "tool_docs_keys": [
     "r_help_weighted_mean"
-   ]
+   ],
+   "tpl": []
   },
   "which.max": {
    "package": "base",
@@ -3161,7 +3499,8 @@
    ],
    "tool_docs_keys": [
     "r_help_which_min"
-   ]
+   ],
+   "tpl": []
   },
   "wilcox.test": {
    "package": "stats",
@@ -3179,7 +3518,8 @@
    ],
    "tool_docs_keys": [
     "r_help_wilcox_test"
-   ]
+   ],
+   "tpl": []
   },
   "BSDA::z.test": {
    "package": "BSDA",
@@ -3196,7 +3536,8 @@
    ],
    "tool_docs_keys": [
     "r_bsda_ztest"
-   ]
+   ],
+   "tpl": []
   },
   "BSDA::zsum.test": {
    "package": "BSDA",
@@ -3226,7 +3567,8 @@
    ],
    "tool_docs_keys": [
     "r_bsda_zsum"
-   ]
+   ],
+   "tpl": []
   }
  }
 }

@@ -27,6 +27,7 @@ web app (rguroo.com) that needs an account; the version in use is in `tool_manif
 |---|---|---|
 | `references/rguroo_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, `routes`, `key_routes` (data helpers left out), card sources, OT examples, QB files, `status` (walked / built, not walked / FF only / gap / not in Rguroo) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_rguroo_routes.py` |
 | `references/rguroo_where_used.json` | Route -> kind (analytics, probability, distribution, plot, data, applet, typed), every OT panel, QB file and FF card that uses it, the OT walk state of each panel, guide URLs, `tool_docs` keys, `wanted_keys` | same script |
+| `references/template_drift.json`, `references/TEMPLATE_DRIFT.md` | The Rguroo card of every QB tech-block template (QB-source `tools/tech_block_templates/`) checked against this route list and its source (checks A, B, C, D, R, E) | the builder, through hawkes-qb-method-blocks `scripts/template_drift.py` |
 | `references/RGUROO_ROUTES.md` | Both of the above, readable, plus routes with no source and names not in the catalog | same script |
 | `references/rguroo_quirks.md` | Hand-kept facts with their evidence | by hand, evidence first |
 | `scripts/rguroo_impact.py` | "This change touches these places": by route, by part of a route name ("Variance Inference", "Binomial"), by kind, or from release or news text; OT panels with their walk state, QB, FF and the guide rows | - |
@@ -134,6 +135,15 @@ which names every dialog, distribution or typed route the text mentions and ever
 FF card and guide row that uses it. It never edits content. A change that touches a route is logged
 with `tool_manifest.py release rg <version> <date> "<what>" --affects <route>` and reruns the Rguroo
 canary rows (`hawkes-ot-walk` canary set; one sign-in, one window).
+
+## Tech-block templates (Hala 2026-12-06)
+
+The builder ends by reading the Rguroo card of every QB tech-block template against this route list and
+a rebuild from the template's source (hawkes-qb-method-blocks, "Templates stay in step with the tool
+experts"): `references/TEMPLATE_DRIFT.md` lists cards with no route, routes the Finder card does not
+teach, cards that differ from a rebuild, and recipes that no longer build. `rguroo_impact.py <route>` lists
+the templates that teach the route. A template is fixed in its source and recipe, then rebuilt; the
+drift goes to Hala as one fix list first, and nothing in a template changes without her OK.
 
 ## Answering a Rguroo question
 

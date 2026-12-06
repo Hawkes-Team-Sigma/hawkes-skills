@@ -81,7 +81,8 @@ def report(names, w, r):
               'TI source: ' + (', '.join(v['tool_docs_keys']) or '**no source yet**'), '',
               '- Book screens (%d): %s' % (len(v['book']), ', '.join(v['book']) or '-'),
               '- QB files (%d): %s' % (len(v['qb']), ', '.join(v['qb']) or '-'),
-              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-')]
+              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-'),
+              '- Tech-block templates (%d): %s' % (len(v.get('tpl', [])), ', '.join(v.get('tpl', [])) or '-')]
         g_hits = [g['section'] for g in GUIDE_ROWS if guide_words and guide_words(n, g['tool'] + ' ' + g['diff'])]
         if g_hits:
             L.append('- TI-84 instructor guide, "Functions and differences by section": ' + ', '.join(g_hits))

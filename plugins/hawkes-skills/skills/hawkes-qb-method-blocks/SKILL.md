@@ -340,6 +340,38 @@ The refs contract is at the top of the OT section of `steps_cards.py`. A missing
 
 **The old normal keys `right`, `left`, `between` and `invnorm` are superseded.** They standardize first and show one value for every tool. They stay only so that questions already built from them can be regenerated.
 
+## Templates stay in step with the tool experts (Hala 2026-12-06)
+
+The templates in QB-source `tools/tech_block_templates/` (listed in `tools/tech_block_templates.json`,
+built by `tools/make_tech_block_templates.py`) are read by each tool expert (hawkes-tool-excel, -minitab,
+-r, -desmos, -rguroo, -spss, -ti84) every time its route builder runs, through the shared
+`scripts/template_drift.py` here (`python scripts/template_drift.py <tool>` runs it alone). It writes
+`references/template_drift.json` and `references/TEMPLATE_DRIFT.md` in that expert and adds `tpl` to
+the route's where-used entry, so `<tool>_impact.py <route>` lists the templates a change touches.
+Cards are read by panel (`qbx-p-<code>-<tool>`), up to the last `</ol>`; an Expression Builder slot is
+read as the code it becomes.
+
+| Check | Flags |
+|---|---|
+| A | a template with no card for the tool (a block has all nine tools or none) |
+| B | a card where no route is recognised (not flagged when the operation is "not in" the tool, or the card is a table or typed-formula read) |
+| C | a template built from a Finder card (`kind` ff) that teaches routes the card does not; any other template teaching a route no Finder card teaches |
+| D | a card that differs from a rebuild from its source today (whitespace and the trailing `&nbsp;` of a spoken twin ignored): the source moved on, or the template was edited by hand |
+| R | a recipe that no longer rebuilds (its source question or page changed) |
+| E | a QB question of the same section that shares a route but teaches others (advisory) |
+
+Rules:
+1. **Fix the source, then rebuild.** A template change goes in its source (the Finder card, the OT page
+   or the source question) and its recipe in `tech_block_templates.json`, then
+   `make_tech_block_templates.py --only <name>`. Never edit the template's .html alone: the next rebuild
+   undoes it, and the drift check reports it as D.
+2. **Locked chapters (5, 7, 8, 9) are signed off.** They are rebuilt only with `--unlock`, after Hala has
+   seen the card-by-card difference.
+3. **The drift report goes to Hala as one fix list** with a recommendation per item; no template is
+   rebuilt or edited without her OK.
+4. **Built questions keep their copy.** A template change lists, from the impact report, the QB files that
+   teach the same route; updating them is a separate writer-file batch, Hala's call.
+
 ## The Hawkes tab is labeled "Hawkes" (author, 2026-10-15)
 
 The ninth tab and its card are labeled **"Hawkes"**, never "Hawkes Tool". (The

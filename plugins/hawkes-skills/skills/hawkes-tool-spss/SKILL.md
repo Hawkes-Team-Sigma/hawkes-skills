@@ -24,6 +24,7 @@ program installed on the capture machine; the version in use is in `tool_manifes
 |---|---|---|
 | `references/spss_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, `routes`, `key_routes` (helpers left out), card sources, OT examples, QB files, `status` (walked / built, not walked / FF only / gap / not in SPSS) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_spss_routes.py` |
 | `references/spss_where_used.json` | Route -> kind (analyze, graph, transform, data, file, output, function, syntax), every OT panel, QB file and FF card that uses it, the OT walk state of each panel, IBM URLs (`ibm_help`), `tool_docs` keys, `wanted_keys` | same script |
+| `references/template_drift.json`, `references/TEMPLATE_DRIFT.md` | The SPSS card of every QB tech-block template (QB-source `tools/tech_block_templates/`) checked against this route list and its source (checks A, B, C, D, R, E) | the builder, through hawkes-qb-method-blocks `scripts/template_drift.py` |
 | `references/SPSS_ROUTES.md` | Both of the above, readable, plus routes with no source and names not in the catalog | same script |
 | `references/spss_quirks.md` | Hand-kept facts with their evidence | by hand, evidence first |
 | `scripts/spss_impact.py` | "This change touches these places": by route, by part of a route name or function ("Legacy Dialogs", "CDF.BINOM"), by kind, or from release-note text; OT panels with their walk state, QB, FF and the guide rows | - |
@@ -130,6 +131,15 @@ which names every dialog (by its last menu item), function or syntax command the
 every OT panel, QB file, FF card and guide row that uses it. It never edits content. A change that
 touches a route is logged with `tool_manifest.py release sp <version> <date> "<what>" --affects <route>`
 and reruns the SPSS canary rows (`hawkes-ot-walk` canary set) on the capture machine.
+
+## Tech-block templates (Hala 2026-12-06)
+
+The builder ends by reading the SPSS card of every QB tech-block template against this route list and
+a rebuild from the template's source (hawkes-qb-method-blocks, "Templates stay in step with the tool
+experts"): `references/TEMPLATE_DRIFT.md` lists cards with no route, routes the Finder card does not
+teach, cards that differ from a rebuild, and recipes that no longer build. `spss_impact.py <route>` lists
+the templates that teach the route. A template is fixed in its source and recipe, then rebuilt; the
+drift goes to Hala as one fix list first, and nothing in a template changes without her OK.
 
 ## Answering an SPSS question
 

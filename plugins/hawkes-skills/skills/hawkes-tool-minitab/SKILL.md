@@ -24,6 +24,7 @@ the old www2 pages (memory minitab-desktop-legacy); they are listed apart and ne
 |---|---|---|
 | `references/minitab_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, `routes` (web or single-version steps), `desktop_routes`, the routes that identify it (`key_routes`), sources, OT examples, QB files, OT Minitab version, `status` (walked / built, not walked / FF only / gap / not in Minitab: a sourced absence, `ABSENT` in the builder) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_minitab_routes.py` |
 | `references/minitab_where_used.json` | Route -> every OT panel, QB file and FF card (web and desktop) that uses it, the OT walk state of each panel, Minitab Support URLs, `tool_docs` keys | same script |
+| `references/template_drift.json`, `references/TEMPLATE_DRIFT.md` | The Minitab card of every QB tech-block template (QB-source `tools/tech_block_templates/`) checked against this route list and its source (checks A, B, C, D, R, E) | the builder, through hawkes-qb-method-blocks `scripts/template_drift.py` |
 | `references/MINITAB_ROUTES.md` | Both of the above, readable, plus "Web steps that use the desktop menu form" | same script |
 | `references/minitab_quirks.md` | Hand-kept facts with their evidence (Welch df decimals, web vs desktop menus, quartiles, TwoZTest.mac) | by hand, evidence first |
 | `scripts/minitab_impact.py` | "This change touches these places": by route or dialog name, or from release-note text; OT panels with their walk state, QB, FF and the instructor guide rows | - |
@@ -142,6 +143,15 @@ which names every dialog or Calculator function the notes mention and every OT p
 card and guide row that uses it. It never edits content. A release that touches a route is logged
 with `tool_manifest.py release mt <version> <date> "<what>" --affects <dialog>` and reruns the Minitab
 canary rows (`hawkes-ot-walk` canary set).
+
+## Tech-block templates (Hala 2026-12-06)
+
+The builder ends by reading the Minitab card of every QB tech-block template against this route list and
+a rebuild from the template's source (hawkes-qb-method-blocks, "Templates stay in step with the tool
+experts"): `references/TEMPLATE_DRIFT.md` lists cards with no route, routes the Finder card does not
+teach, cards that differ from a rebuild, and recipes that no longer build. `minitab_impact.py <route>` lists
+the templates that teach the route. A template is fixed in its source and recipe, then rebuilt; the
+drift goes to Hala as one fix list first, and nothing in a template changes without her OK.
 
 ## Answering a Minitab question
 

@@ -57,7 +57,8 @@ def report(names, w, r):
                   e + ('' if v.get('ot_walk', {}).get(e) == 'walked' else ' (%s)' % v.get('ot_walk', {}).get(e, 'not walked'))
                   for e in v['ot']) or '-'),
               '- QB files (%d): %s' % (len(v['qb']), ', '.join(v['qb']) or '-'),
-              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-')]
+              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-'),
+              '- Tech-block templates (%d): %s' % (len(v.get('tpl', [])), ', '.join(v.get('tpl', [])) or '-')]
         mo = v.get('mentioned_only', {})
         if mo:
             L.append('- Named in a note or another tool\'s panel, no formula: ' + '; '.join(

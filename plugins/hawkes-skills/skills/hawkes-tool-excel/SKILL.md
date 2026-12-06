@@ -21,6 +21,7 @@ Excel only** (Hala 2026-12-05). Never propose a form, note or test for Excel 202
 |---|---|---|
 | `references/excel_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, functions, ToolPak dialogs, charts and menus, the routes that identify it (`key_routes`), sources, OT examples, QB files, OT Excel version, `status` (walked / built, not walked / FF only / gap) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_excel_routes.py` |
 | `references/excel_where_used.json` | Route -> every OT panel, QB file and FF card that uses it in a formula or step, `mentioned_only` places that only name it (a note, another tool's panel), Microsoft URL, `tool_docs` key | same script |
+| `references/template_drift.json`, `references/TEMPLATE_DRIFT.md` | The Excel card of every QB tech-block template (QB-source `tools/tech_block_templates/`) checked against this route list and its source (checks A, B, C, D, R, E) | the builder, through hawkes-qb-method-blocks `scripts/template_drift.py` |
 | `references/EXCEL_ROUTES.md` | Both of the above, readable | same script |
 | `references/excel_quirks.md` | Hand-kept facts with their evidence (rounding, spills, ToolPak limits) | by hand, evidence first |
 | `scripts/excel_impact.py` | "This change touches these places": by route name or from release-note text; OT panels with their walk state, QB, FF and the instructor guide rows | - |
@@ -151,6 +152,15 @@ python scripts/excel_impact.py --notes <notes.txt> --out <report.md>
 which names every route the notes mention and every OT panel, QB file and FF card that uses or
 names it. The report goes in the monthly tool-watch file. It never edits content. A flagged
 release also reruns the Excel canary rows (`hawkes-ot-walk` canary set).
+
+## Tech-block templates (Hala 2026-12-06)
+
+The builder ends by reading the Excel card of every QB tech-block template against this route list and
+a rebuild from the template's source (hawkes-qb-method-blocks, "Templates stay in step with the tool
+experts"): `references/TEMPLATE_DRIFT.md` lists cards with no route, routes the Finder card does not
+teach, cards that differ from a rebuild, and recipes that no longer build. `excel_impact.py <route>` lists
+the templates that teach the route. A template is fixed in its source and recipe, then rebuilt; the
+drift goes to Hala as one fix list first, and nothing in a template changes without her OK.
 
 ## Answering an Excel question
 

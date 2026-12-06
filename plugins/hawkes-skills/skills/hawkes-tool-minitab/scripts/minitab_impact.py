@@ -74,7 +74,8 @@ def report(names, w, r):
                   e + ('' if v.get('ot_walk', {}).get(e) == 'walked' else ' (%s)' % v.get('ot_walk', {}).get(e, 'not walked'))
                   for e in v['ot']) or '-'),
               '- QB files (%d): %s' % (len(v['qb']), ', '.join(v['qb']) or '-'),
-              '- FF cards, web steps (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-')]
+              '- FF cards, web steps (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-'),
+              '- Tech-block templates (%d): %s' % (len(v.get('tpl', [])), ', '.join(v.get('tpl', [])) or '-')]
         if v.get('ff_desktop'):
             L.append('- FF cards, desktop steps (%d, legacy): %s' % (len(v['ff_desktop']), ', '.join(v['ff_desktop'])))
         name = leaf(n).replace('.mac', '')

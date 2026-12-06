@@ -150,6 +150,18 @@
     "minitab_factorial",
     "minitab_permutations",
     "minitab_weighted_mean"
+   ],
+   "tpl": [
+    "3.3_percentile_value_ot",
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot",
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.5_f_critical_ot"
    ]
   },
   "Calc > Make Patterned Data > Arbitrary Set of Numbers": {
@@ -178,7 +190,8 @@
    ],
    "tool_docs_keys": [
     "minitab_patterned_arbitrary"
-   ]
+   ],
+   "tpl": []
   },
   "Calc > Make Patterned Data > Simple Set of Numbers": {
    "ot": [
@@ -197,7 +210,8 @@
    ],
    "tool_docs_keys": [
     "minitab_patterned_simple"
-   ]
+   ],
+   "tpl": []
   },
   "Calc > Probability Distributions > <distribution> (desktop form)": {
    "ot": [],
@@ -216,7 +230,8 @@
    ],
    "tool_docs_keys": [
     "minitab_cdf"
-   ]
+   ],
+   "tpl": []
   },
   "Calc > Probability Distributions > Cumulative Distribution Function": {
    "ot": [
@@ -343,6 +358,25 @@
    "tool_docs_keys": [
     "minitab_cdf",
     "minitab_web_normal_dialog"
+   ],
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_more_than_ot",
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot",
+    "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right"
    ]
   },
   "Calc > Probability Distributions > Inverse Cumulative Distribution Function": {
@@ -473,6 +507,25 @@
    "tool_docs_keys": [
     "minitab_icdf",
     "minitab_web_normal_dialog"
+   ],
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
+    "10.5_chi_square_critical_ff",
+    "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "11.5_f_test_ff",
+    "11.6_anova_ff",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.5_f_critical_ot"
    ]
   },
   "Calc > Probability Distributions > Probability Density Function": {
@@ -520,6 +573,11 @@
    ],
    "tool_docs_keys": [
     "minitab_pdf"
+   ],
+   "tpl": [
+    "5.2_binomial_equal_ot",
+    "5.3_poisson_equal_ot",
+    "5.4_hypergeometric_ot"
    ]
   },
   "Calc > Random Data": {
@@ -541,7 +599,8 @@
    "tool_docs_keys": [
     "minitab_integer_dist",
     "minitab_sample_columns"
-   ]
+   ],
+   "tpl": []
   },
   "Calc > Sample From Columns": {
    "ot": [
@@ -560,7 +619,8 @@
    ],
    "tool_docs_keys": [
     "minitab_sample_columns"
-   ]
+   ],
+   "tpl": []
   },
   "Calc > Standardize": {
    "ot": [
@@ -579,7 +639,8 @@
    ],
    "tool_docs_keys": [
     "minitab_standardize"
-   ]
+   ],
+   "tpl": []
   },
   "Calc: CEIL": {
    "ot": [
@@ -600,6 +661,9 @@
    ],
    "tool_docs_keys": [
     "minitab_ceiling"
+   ],
+   "tpl": [
+    "8.4_min_sample_size_proportion_ot"
    ]
   },
   "Calc: COMBINATIONS": {
@@ -637,6 +701,9 @@
    ],
    "tool_docs_keys": [
     "minitab_combinations"
+   ],
+   "tpl": [
+    "4.5_combinations_ot"
    ]
   },
   "Calc: FACTORIAL": {
@@ -671,6 +738,9 @@
    ],
    "tool_docs_keys": [
     "minitab_factorial"
+   ],
+   "tpl": [
+    "4.5_factorial_ot"
    ]
   },
   "Calc: MEAN": {
@@ -687,7 +757,8 @@
    ],
    "tool_docs_keys": [
     "minitab_calc_mean"
-   ]
+   ],
+   "tpl": []
   },
   "Calc: N": {
    "ot": [
@@ -709,7 +780,8 @@
    ],
    "tool_docs_keys": [
     "minitab_calc_n"
-   ]
+   ],
+   "tpl": []
   },
   "Calc: PERCENTILE": {
    "ot": [
@@ -728,6 +800,9 @@
    ],
    "tool_docs_keys": [
     "minitab_calc_percentile"
+   ],
+   "tpl": [
+    "3.3_percentile_value_ot"
    ]
   },
   "Calc: PERMUTATIONS": {
@@ -757,6 +832,9 @@
    ],
    "tool_docs_keys": [
     "minitab_permutations"
+   ],
+   "tpl": [
+    "4.5_permutations_ot"
    ]
   },
   "Calc: SQRT": {
@@ -786,6 +864,11 @@
    ],
    "tool_docs_keys": [
     "minitab_calc_sqrt"
+   ],
+   "tpl": [
+    "5.1_variance_sd_ot",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot"
    ]
   },
   "Calc: STDEV": {
@@ -806,7 +889,8 @@
    "tool_docs_keys": [
     "minitab_calculator_formula",
     "minitab_weighted_mean"
-   ]
+   ],
+   "tpl": []
   },
   "Calc: SUM": {
    "ot": [
@@ -844,6 +928,10 @@
    ],
    "tool_docs_keys": [
     "minitab_calc_sum"
+   ],
+   "tpl": [
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot"
    ]
   },
   "Data > Recode > To Text": {
@@ -861,7 +949,8 @@
    "tool_docs_keys": [
     "minitab_recode_ranges_example",
     "minitab_recode_text"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Bar Chart": {
    "ot": [
@@ -890,7 +979,8 @@
     "minitab_bar_cluster",
     "minitab_bar_select",
     "minitab_bar_stack"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Boxplot": {
    "ot": [
@@ -909,7 +999,8 @@
    ],
    "tool_docs_keys": [
     "minitab_boxplot_raw"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Graph Builder": {
    "ot": [
@@ -940,7 +1031,8 @@
    ],
    "tool_docs_keys": [
     "minitab_graph_builder"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Graph Builder: Bar Chart": {
    "ot": [
@@ -962,7 +1054,8 @@
    ],
    "tool_docs_keys": [
     "minitab_graph_builder"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Graph Builder: Boxplot": {
    "ot": [
@@ -981,7 +1074,8 @@
    ],
    "tool_docs_keys": [
     "minitab_graph_builder"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Graph Builder: Pareto Chart": {
    "ot": [
@@ -1000,7 +1094,8 @@
    ],
    "tool_docs_keys": [
     "minitab_graph_builder"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Histogram": {
    "ot": [
@@ -1025,7 +1120,8 @@
    "tool_docs_keys": [
     "minitab_freq_columns",
     "minitab_yscale_type"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Pie Chart": {
    "ot": [
@@ -1046,7 +1142,8 @@
    ],
    "tool_docs_keys": [
     "minitab_pie"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Probability Distribution Plot": {
    "ot": [
@@ -1083,6 +1180,12 @@
    ],
    "tool_docs_keys": [
     "minitab_prob_dist_plot"
+   ],
+   "tpl": [
+    "8.2_critical_t",
+    "8.2_t_probability_ff",
+    "8.3_critical_t",
+    "9.2_pooled_summary_critical_value"
    ]
   },
   "Graph > Probability Plot": {
@@ -1098,7 +1201,8 @@
    ],
    "tool_docs_keys": [
     "minitab_probability_plot"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Scatterplot": {
    "ot": [],
@@ -1113,7 +1217,8 @@
    ],
    "tool_docs_keys": [
     "minitab_scatterplot"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Stem-and-Leaf": {
    "ot": [
@@ -1138,7 +1243,8 @@
    ],
    "tool_docs_keys": [
     "minitab_stemleaf"
-   ]
+   ],
+   "tpl": []
   },
   "Graph > Time Series Plot": {
    "ot": [
@@ -1161,7 +1267,8 @@
    ],
    "tool_docs_keys": [
     "minitab_timeseries"
-   ]
+   ],
+   "tpl": []
   },
   "Macro: TwoZTest.mac": {
    "ot": [
@@ -1191,7 +1298,8 @@
    "tool_docs_keys": [
     "minitab_twoztest_macro",
     "minitab_web_run_script"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > ANOVA > General Linear Model": {
    "ot": [],
@@ -1206,7 +1314,8 @@
    ],
    "tool_docs_keys": [
     "minitab_glm"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > ANOVA > One-Way": {
    "ot": [
@@ -1226,7 +1335,10 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/enter-your-data/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/select-the-analysis-options/"
    ],
-   "tool_docs_keys": []
+   "tool_docs_keys": [],
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "Stat > Basic Statistics > 1 Proportion": {
    "ot": [
@@ -1261,6 +1373,10 @@
    "tool_docs_keys": [
     "minitab_1prop",
     "minitab_1prop_options"
+   ],
+   "tpl": [
+    "10.4_one_proportion_z_test_ff",
+    "8.4_proportion_interval"
    ]
   },
   "Stat > Basic Statistics > 1 Variance": {
@@ -1304,6 +1420,10 @@
     "minitab_1var",
     "minitab_1var_formulas",
     "minitab_1var_options"
+   ],
+   "tpl": [
+    "8.5_sd_interval",
+    "8.5_variance_interval"
    ]
   },
   "Stat > Basic Statistics > 1-Sample Z": {
@@ -1337,6 +1457,10 @@
    "tool_docs_keys": [
     "minitab_1sample_z",
     "minitab_1sample_z_options"
+   ],
+   "tpl": [
+    "10.2_z_test_ff",
+    "8.1_z_interval_ot"
    ]
   },
   "Stat > Basic Statistics > 1-Sample t": {
@@ -1372,6 +1496,10 @@
    "tool_docs_keys": [
     "minitab_1sample_t",
     "minitab_1sample_t_options"
+   ],
+   "tpl": [
+    "10.3_t_test_ff",
+    "8.3_t_interval_raw"
    ]
   },
   "Stat > Basic Statistics > 2 Proportions": {
@@ -1408,6 +1536,11 @@
     "minitab_2prop_data",
     "minitab_2prop_event",
     "minitab_2prop_options"
+   ],
+   "tpl": [
+    "11.4_two_proportion_z_test_ff",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
    ]
   },
   "Stat > Basic Statistics > 2 Variances": {
@@ -1438,6 +1571,11 @@
    "tool_docs_keys": [
     "minitab_2var_data",
     "minitab_2var_options"
+   ],
+   "tpl": [
+    "11.5_f_test_ff",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
    ]
   },
   "Stat > Basic Statistics > 2-Sample t": {
@@ -1474,6 +1612,14 @@
    "tool_docs_keys": [
     "minitab_2sample_t_data",
     "minitab_2sample_t_df"
+   ],
+   "tpl": [
+    "11.2_two_sample_t_test_ff",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot"
    ]
   },
   "Stat > Basic Statistics > Correlation": {
@@ -1492,7 +1638,8 @@
    "tool_docs_keys": [
     "minitab_correlation_options",
     "minitab_correlation_results"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Basic Statistics > Display Descriptive Statistics": {
    "ot": [
@@ -1545,6 +1692,13 @@
    "tool_docs_keys": [
     "minitab_descriptives_formulas",
     "minitab_display_descriptives"
+   ],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "3.3_quartiles_ot"
    ]
   },
   "Stat > Basic Statistics > Normality Test": {
@@ -1560,7 +1714,8 @@
    ],
    "tool_docs_keys": [
     "minitab_normality_test"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Basic Statistics > Paired t": {
    "ot": [
@@ -1594,6 +1749,11 @@
    "tool_docs_keys": [
     "minitab_paired_t_data",
     "minitab_paired_t_formulas"
+   ],
+   "tpl": [
+    "11.3_paired_test_statistic",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
    ]
   },
   "Stat > Nonparametrics > 1-Sample Sign": {
@@ -1609,7 +1769,8 @@
    ],
    "tool_docs_keys": [
     "minitab_1sample_sign"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Nonparametrics > 1-Sample Wilcoxon": {
    "ot": [],
@@ -1624,7 +1785,8 @@
    ],
    "tool_docs_keys": [
     "minitab_1sample_wilcoxon"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Nonparametrics > Kruskal-Wallis": {
    "ot": [],
@@ -1639,7 +1801,8 @@
    ],
    "tool_docs_keys": [
     "minitab_kruskal_wallis"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Nonparametrics > Mann-Whitney": {
    "ot": [],
@@ -1654,7 +1817,8 @@
    ],
    "tool_docs_keys": [
     "minitab_mann_whitney"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Nonparametrics > Runs Test": {
    "ot": [],
@@ -1669,7 +1833,8 @@
    ],
    "tool_docs_keys": [
     "minitab_runs_test"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Power and Sample Size > Sample Size for Estimation": {
    "ot": [
@@ -1700,6 +1865,10 @@
    "tool_docs_keys": [
     "minitab_ss_estimation",
     "minitab_ss_methods"
+   ],
+   "tpl": [
+    "8.1_min_sample_size_mean_ot",
+    "8.5_min_sample_sd"
    ]
   },
   "Stat > Regression > Fit Regression Model": {
@@ -1726,6 +1895,10 @@
     "minitab_reg_coefficients",
     "minitab_reg_model_summary",
     "minitab_reg_results"
+   ],
+   "tpl": [
+    "12.2_regression_line_ff",
+    "12.4_multiple_regression_ff"
    ]
   },
   "Stat > Regression > Fitted Line Plot": {
@@ -1745,6 +1918,9 @@
    ],
    "tool_docs_keys": [
     "minitab_fitted_line_plot"
+   ],
+   "tpl": [
+    "12.2_regression_line_ff"
    ]
   },
   "Stat > Regression > Predict": {
@@ -1760,6 +1936,9 @@
    ],
    "tool_docs_keys": [
     "minitab_predict"
+   ],
+   "tpl": [
+    "12.3_prediction_interval_ff"
    ]
   },
   "Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable)": {
@@ -1781,6 +1960,9 @@
    ],
    "tool_docs_keys": [
     "minitab_chisq_gof"
+   ],
+   "tpl": [
+    "10.6_goodness_of_fit_ff"
    ]
   },
   "Stat > Tables > Chi-Square Test for Association": {
@@ -1806,6 +1988,9 @@
    "tool_docs_keys": [
     "minitab_chisq_assoc",
     "minitab_chisq_assoc_stats"
+   ],
+   "tpl": [
+    "10.7_association_ff"
    ]
   },
   "Stat > Tables > Descriptive Statistics": {
@@ -1821,7 +2006,8 @@
    ],
    "tool_docs_keys": [
     "minitab_tables_frequencies"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Tables > Tally Individual Variables": {
    "ot": [
@@ -1847,6 +2033,9 @@
    "tool_docs_keys": [
     "minitab_tally",
     "minitab_tally_statistics"
+   ],
+   "tpl": [
+    "3.3_percentile_rank_ot"
    ]
   },
   "Stat > Time Series > Moving Average": {
@@ -1862,7 +2051,8 @@
    ],
    "tool_docs_keys": [
     "minitab_moving_average"
-   ]
+   ],
+   "tpl": []
   },
   "Stat > Time Series > Single Exp Smoothing": {
    "ot": [],
@@ -1877,7 +2067,8 @@
    ],
    "tool_docs_keys": [
     "minitab_single_exp_smoothing"
-   ]
+   ],
+   "tpl": []
   }
  }
 }

@@ -22,6 +22,7 @@ R itself.
 |---|---|---|
 | `references/r_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, `routes` (functions), `key_routes` (the functions that identify it, helpers left out), sources, OT examples, QB files, `status` (walked / built, not walked / FF only / gap / not in R) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_r_routes.py` |
 | `references/r_where_used.json` | Function -> package, help topic, `generic` (helper), every OT panel, QB file and FF card that uses it, the OT walk state of each panel, R help URLs, `tool_docs` keys | same script |
+| `references/template_drift.json`, `references/TEMPLATE_DRIFT.md` | The R card of every QB tech-block template (QB-source `tools/tech_block_templates/`) checked against this route list and its source (checks A, B, C, D, R, E) | the builder, through hawkes-qb-method-blocks `scripts/template_drift.py` |
 | `references/R_ROUTES.md` | Both of the above, readable, plus "Functions not in the catalog" | same script |
 | `references/r_quirks.md` | Hand-kept facts with their evidence | by hand, evidence first |
 | `scripts/r_impact.py` | "This change touches these places": by function, by package (`BSDA`), or from release-note text; OT panels with their walk state, QB, FF and the instructor guide rows | - |
@@ -147,6 +148,15 @@ which names every function or package the notes mention (helpers only when writt
 every OT panel, QB file, FF card and guide row that uses it. It never edits content. A release that
 touches a function is logged with `tool_manifest.py release r <version> <date> "<what>" --affects
 <function>` and reruns the R canary rows (`hawkes-ot-walk` canary set).
+
+## Tech-block templates (Hala 2026-12-06)
+
+The builder ends by reading the R card of every QB tech-block template against this route list and
+a rebuild from the template's source (hawkes-qb-method-blocks, "Templates stay in step with the tool
+experts"): `references/TEMPLATE_DRIFT.md` lists cards with no route, routes the Finder card does not
+teach, cards that differ from a rebuild, and recipes that no longer build. `r_impact.py <route>` lists
+the templates that teach the route. A template is fixed in its source and recipe, then rebuilt; the
+drift goes to Hala as one fix list first, and nothing in a template changes without her OK.
 
 ## Answering an R question
 

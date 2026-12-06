@@ -23,6 +23,7 @@ TI-SmartView CE for the TI-84 Plus Family on the capture machine; the version in
 |---|---|---|
 | `references/ti84_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, `routes`, `key_routes` (helpers left out), card sources, book screens, QB files, `status` (built / FF only / gap / not in TI-84) + `why` | `scripts/build_ti84_routes.py` |
 | `references/ti84_where_used.json` | Route -> kind (distr, test, calc, prob, list, plot, mode, helper), every book screen, QB file and FF card that uses it, TI URLs (`ti_help`), `tool_docs` keys, `wanted_keys`; meta lists Finder cards that only point to another card | same script |
+| `references/template_drift.json`, `references/TEMPLATE_DRIFT.md` | The TI-84 card of every QB tech-block template (QB-source `tools/tech_block_templates/`) checked against this route list and its source (checks A, B, C, D, R, E) | the builder, through hawkes-qb-method-blocks `scripts/template_drift.py` |
 | `references/TI84_ROUTES.md` | Both of the above, readable, plus routes with no source and commands not in the catalog | same script |
 | `references/ti84_quirks.md` | Hand-kept facts with their evidence | by hand, evidence first |
 | `scripts/ti84_impact.py` | "This change touches these places": by route, by part of a command name ("invNorm", "2-SampTTest"), by kind, or from release-note text; book screens, QB, FF and guide rows | - |
@@ -125,6 +126,15 @@ which names every command the text mentions and every book screen, QB file, FF c
 uses it. It never edits content. A change that touches a route is logged with
 `tool_manifest.py release ti <version> <date> "<what>" --affects <route>` and reruns the TI canary rows
 (`hawkes-ot-walk` canary set) on the capture machine.
+
+## Tech-block templates (Hala 2026-12-06)
+
+The builder ends by reading the TI-84 card of every QB tech-block template against this route list and
+a rebuild from the template's source (hawkes-qb-method-blocks, "Templates stay in step with the tool
+experts"): `references/TEMPLATE_DRIFT.md` lists cards with no route, routes the Finder card does not
+teach, cards that differ from a rebuild, and recipes that no longer build. `ti84_impact.py <route>` lists
+the templates that teach the route. A template is fixed in its source and recipe, then rebuilt; the
+drift goes to Hala as one fix list first, and nothing in a template changes without her OK.
 
 ## Answering a TI-84 question
 

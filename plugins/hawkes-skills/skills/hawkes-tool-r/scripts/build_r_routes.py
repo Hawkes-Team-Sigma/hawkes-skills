@@ -389,3 +389,10 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import sys
+    # the tech-block templates, read against the route list just written (hawkes-qb-method-blocks)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                                    'hawkes-qb-method-blocks', 'scripts'))
+    import template_drift
+    books = sys.argv[sys.argv.index('--qb-books') + 1] if '--qb-books' in sys.argv else 'BEG4'
+    template_drift.run('r', books)

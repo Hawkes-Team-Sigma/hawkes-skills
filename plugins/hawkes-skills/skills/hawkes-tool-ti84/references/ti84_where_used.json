@@ -42,7 +42,11 @@
    "tool_docs_keys": [
     "ti_ref_diagnosticon"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.1_correlation_ff",
+    "12.1_r_squared_ff"
+   ]
   },
   "DISTR 0:Fcdf(": {
    "kind": "distr",
@@ -58,7 +62,8 @@
    "tool_docs_keys": [
     "ti_ref_f_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "DISTR 2:normalcdf(": {
    "kind": "distr",
@@ -126,7 +131,20 @@
    "tool_docs_keys": [
     "ti_ref_normalcdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right"
+   ]
   },
   "DISTR 3:invNorm(": {
    "kind": "distr",
@@ -169,7 +187,15 @@
    "tool_docs_keys": [
     "ti_ref_inverse_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot"
+   ]
   },
   "DISTR 4:invT(": {
    "kind": "distr",
@@ -202,7 +228,12 @@
    "tool_docs_keys": [
     "ti_ref_inverse_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "9.2_pooled_summary_critical_value"
+   ]
   },
   "DISTR 6:tcdf(": {
    "kind": "distr",
@@ -218,7 +249,10 @@
    "tool_docs_keys": [
     "ti_ref_tcdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.2_t_probability_ff"
+   ]
   },
   "DISTR 8:χ²cdf(": {
    "kind": "distr",
@@ -238,7 +272,10 @@
    "tool_docs_keys": [
     "ti_ref_chi2cdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_right_tail_ff"
+   ]
   },
   "DISTR A:binompdf(": {
    "kind": "distr",
@@ -260,7 +297,10 @@
    "tool_docs_keys": [
     "ti_ref_binompdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.2_binomial_equal_ot"
+   ]
   },
   "DISTR B:binomcdf(": {
    "kind": "distr",
@@ -287,7 +327,12 @@
    "tool_docs_keys": [
     "ti_ref_binomcdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_more_than_ot"
+   ]
   },
   "DISTR C:poissonpdf(": {
    "kind": "distr",
@@ -312,7 +357,10 @@
    "tool_docs_keys": [
     "ti_ref_poissonpdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.3_poisson_equal_ot"
+   ]
   },
   "DISTR D:poissoncdf(": {
    "kind": "distr",
@@ -340,7 +388,12 @@
    "tool_docs_keys": [
     "ti_ref_poissoncdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot"
+   ]
   },
   "DISTR DRAW 1:ShadeNorm(": {
    "kind": "distr",
@@ -356,7 +409,8 @@
    "tool_docs_keys": [
     "ti_ref_shadenorm"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "LIST MATH 5:sum(": {
    "kind": "list",
@@ -376,7 +430,10 @@
    "tool_docs_keys": [
     "ti_ref_sum"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_rank_ot"
+   ]
   },
   "LIST MATH 7:stdDev(": {
    "kind": "list",
@@ -392,7 +449,8 @@
    "tool_docs_keys": [
     "ti_ref_stddev"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "LIST OPS 1:SortA(": {
    "kind": "list",
@@ -414,7 +472,10 @@
    "tool_docs_keys": [
     "ti_ref_sort"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_value_ot"
+   ]
   },
   "LIST OPS 2:SortD(": {
    "kind": "list",
@@ -431,7 +492,8 @@
    "tool_docs_keys": [
     "ti_ref_sort"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "LIST OPS 3:dim(": {
    "kind": "list",
@@ -450,7 +512,10 @@
    "tool_docs_keys": [
     "ti_ref_dim"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_rank_ot"
+   ]
   },
   "MATH PRB 2:nPr": {
    "kind": "prob",
@@ -472,7 +537,10 @@
    "tool_docs_keys": [
     "ti_ref_ncr_npr"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_permutations_ot"
+   ]
   },
   "MATH PRB 3:nCr": {
    "kind": "prob",
@@ -500,7 +568,11 @@
    "tool_docs_keys": [
     "ti_ref_ncr_npr"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_combinations_ot",
+    "5.4_hypergeometric_ot"
+   ]
   },
   "MATH PRB 4:!": {
    "kind": "prob",
@@ -524,7 +596,10 @@
    "tool_docs_keys": [
     "ti_ref_factorial"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_factorial_ot"
+   ]
   },
   "MATH PRB 5:randInt(": {
    "kind": "prob",
@@ -542,7 +617,8 @@
    "tool_docs_keys": [
     "ti_ref_randint"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "MATH PRB 8:randIntNoRep(": {
    "kind": "prob",
@@ -560,7 +636,8 @@
    "tool_docs_keys": [
     "ti_ref_randint"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "MATRIX EDIT ([A], [B])": {
    "kind": "helper",
@@ -583,7 +660,10 @@
    "tool_docs_keys": [
     "ti_ref_chi2_test"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "MEMORY 4:ClrAllLists": {
    "kind": "helper",
@@ -623,7 +703,8 @@
    "tool_docs_keys": [
     "ti_ref_clralllists"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "STAT CALC 1:1-Var Stats": {
    "kind": "calc",
@@ -665,7 +746,16 @@
    "tool_docs_keys": [
     "ti_ref_1varstats"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "3.3_quartiles_ot",
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot"
+   ]
   },
   "STAT CALC 2:2-Var Stats": {
    "kind": "calc",
@@ -681,7 +771,8 @@
    "tool_docs_keys": [
     "ti_ref_1varstats"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "STAT CALC 4:LinReg(ax+b)": {
    "kind": "calc",
@@ -706,7 +797,10 @@
    "tool_docs_keys": [
     "ti_ref_linreg"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.2_regression_line_ff"
+   ]
   },
   "STAT CALC 8:LinReg(a+bx)": {
    "kind": "calc",
@@ -727,7 +821,12 @@
    "tool_docs_keys": [
     "ti_ref_linreg"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.1_correlation_ff",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff"
+   ]
   },
   "STAT EDIT 1:Edit (list editor)": {
    "kind": "helper",
@@ -803,7 +902,32 @@
    ],
    "ti_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.6_goodness_of_fit_ff",
+    "11.3_paired_test_statistic",
+    "11.6_anova_ff",
+    "12.1_correlation_ff",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_slope_interval_ff",
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "3.3_percentile_rank_ot",
+    "3.3_percentile_value_ot",
+    "3.3_quartiles_ot",
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot",
+    "8.1_z_interval_ot",
+    "8.3_t_interval_raw",
+    "9.2_pooled_raw_interval",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "STAT PLOT": {
    "kind": "plot",
@@ -828,7 +952,8 @@
    "tool_docs_keys": [
     "ti_ref_plot"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "STAT TESTS 0:2-SampTInt": {
    "kind": "test",
@@ -850,7 +975,14 @@
    "tool_docs_keys": [
     "ti_ref_2samp_t"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot"
+   ]
   },
   "STAT TESTS 1:Z-Test": {
    "kind": "test",
@@ -870,7 +1002,10 @@
    "tool_docs_keys": [
     "ti_ref_z_test"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.2_z_test_ff"
+   ]
   },
   "STAT TESTS 2:T-Test": {
    "kind": "test",
@@ -895,7 +1030,11 @@
    "tool_docs_keys": [
     "ti_ref_t_test"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.3_paired_test_statistic"
+   ]
   },
   "STAT TESTS 3:2-SampZTest": {
    "kind": "test",
@@ -914,7 +1053,10 @@
    "tool_docs_keys": [
     "ti_ref_2samp_z"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.1_two_sample_z_test_ff"
+   ]
   },
   "STAT TESTS 4:2-SampTTest": {
    "kind": "test",
@@ -935,7 +1077,10 @@
    "tool_docs_keys": [
     "ti_ref_2samp_t"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.2_two_sample_t_test_ff"
+   ]
   },
   "STAT TESTS 5:1-PropZTest": {
    "kind": "test",
@@ -955,7 +1100,10 @@
    "tool_docs_keys": [
     "ti_ref_prop_z"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.4_one_proportion_z_test_ff"
+   ]
   },
   "STAT TESTS 6:2-PropZTest": {
    "kind": "test",
@@ -977,7 +1125,10 @@
    "tool_docs_keys": [
     "ti_ref_prop_z"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.4_two_proportion_z_test_ff"
+   ]
   },
   "STAT TESTS 7:ZInterval": {
    "kind": "test",
@@ -998,7 +1149,10 @@
    "tool_docs_keys": [
     "ti_ref_zinterval"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.1_z_interval_ot"
+   ]
   },
   "STAT TESTS 8:TInterval": {
    "kind": "test",
@@ -1023,7 +1177,12 @@
    "tool_docs_keys": [
     "ti_ref_tinterval"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.3_t_interval_raw",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "STAT TESTS 9:2-SampZInt": {
    "kind": "test",
@@ -1041,7 +1200,10 @@
    "tool_docs_keys": [
     "ti_ref_2samp_z"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "9.1_two_z_interval_ot"
+   ]
   },
   "STAT TESTS A:1-PropZInt": {
    "kind": "test",
@@ -1063,7 +1225,10 @@
    "tool_docs_keys": [
     "ti_ref_prop_z"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.4_proportion_interval"
+   ]
   },
   "STAT TESTS B:2-PropZInt": {
    "kind": "test",
@@ -1083,7 +1248,11 @@
    "tool_docs_keys": [
     "ti_ref_prop_z"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
+   ]
   },
   "STAT TESTS C:χ²-Test": {
    "kind": "test",
@@ -1105,7 +1274,10 @@
    "tool_docs_keys": [
     "ti_ref_chi2_test"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "STAT TESTS D:χ²GOF-Test": {
    "kind": "test",
@@ -1123,7 +1295,10 @@
    "tool_docs_keys": [
     "ti_ref_chi2gof"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.6_goodness_of_fit_ff"
+   ]
   },
   "STAT TESTS E:2-SampFTest": {
    "kind": "test",
@@ -1143,7 +1318,10 @@
    "tool_docs_keys": [
     "ti_ref_2samp_f"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.5_f_test_ff"
+   ]
   },
   "STAT TESTS F:LinRegTTest": {
    "kind": "test",
@@ -1159,7 +1337,8 @@
    "tool_docs_keys": [
     "ti_ref_linreg_tests"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "STAT TESTS G:LinRegTInt": {
    "kind": "test",
@@ -1175,7 +1354,10 @@
    "tool_docs_keys": [
     "ti_ref_linreg_tests"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.3_slope_interval_ff"
+   ]
   },
   "STAT TESTS H:ANOVA(": {
    "kind": "test",
@@ -1191,7 +1373,10 @@
    "tool_docs_keys": [
     "ti_ref_anova"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "STO→": {
    "kind": "helper",
@@ -1247,7 +1432,8 @@
    "tool_docs_keys": [
     "ti_ref_store"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "VARS Statistics / Y-Vars": {
    "kind": "helper",
@@ -1261,7 +1447,12 @@
    ],
    "ti_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.2_regression_line_ff",
+    "12.3_slope_interval_ff",
+    "3.2_sample_variance_ot"
+   ]
   },
   "ZOOM 9:ZoomStat": {
    "kind": "plot",
@@ -1286,7 +1477,8 @@
    "tool_docs_keys": [
     "ti_ref_zoomstat"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   }
  }
 }

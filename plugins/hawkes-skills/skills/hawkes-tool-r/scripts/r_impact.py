@@ -69,7 +69,8 @@ def report(names, w, r):
                   e + ('' if v.get('ot_walk', {}).get(e) == 'walked' else ' (%s)' % v.get('ot_walk', {}).get(e, 'not walked'))
                   for e in v['ot']) or '-'),
               '- QB files (%d): %s' % (len(v['qb']), ', '.join(v['qb']) or '-'),
-              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-')]
+              '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-'),
+              '- Tech-block templates (%d): %s' % (len(v.get('tpl', [])), ', '.join(v.get('tpl', [])) or '-')]
         rx = r'(?<![\w.])' + re.escape(fname(n)) + r'(?![\w])'
         g_hits = [g['section'] for g in GUIDE_ROWS if re.search(rx, g['tool'] + ' ' + g['diff'])]
         if g_hits:

@@ -92,7 +92,10 @@
    "tool_docs_keys": [
     "desmos_counting"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_factorial_ot"
+   ]
   },
   ".cdf": {
    "kind": "method",
@@ -174,7 +177,18 @@
    "tool_docs_keys": [
     "desmos_cdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_right_tail_ff",
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_more_than_ot",
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot",
+    "8.2_t_probability_ff",
+    "8.5_min_sample_sd"
+   ]
   },
   ".inversecdf": {
    "kind": "method",
@@ -241,7 +255,15 @@
    "tool_docs_keys": [
     "desmos_inversecdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.3_prediction_interval_ff",
+    "8.1_min_sample_size_mean_ot",
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_critical_z_ot"
+   ]
   },
   ".pdf": {
    "kind": "method",
@@ -284,7 +306,11 @@
    "tool_docs_keys": [
     "desmos_pdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.2_binomial_equal_ot",
+    "5.3_poisson_equal_ot"
+   ]
   },
   ".random": {
    "kind": "method",
@@ -305,7 +331,8 @@
    "tool_docs_keys": [
     "desmos_random_help"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Arithmetic": {
    "kind": "language",
@@ -396,7 +423,19 @@
    "tool_docs_keys": [
     "desmos_evaluate"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.5_normal_approximation_ot",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_welch_interval_ff"
+   ]
   },
   "List": {
    "kind": "language",
@@ -533,7 +572,42 @@
    "tool_docs_keys": [
     "desmos_lists"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.3_paired_test_statistic",
+    "2.1_frequency_distribution_ff",
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "3.3_percentile_rank_ot",
+    "3.3_percentile_value_ot",
+    "3.3_quartiles_ot",
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot",
+    "5.1_variance_sd_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.3_poisson_more_than_ot",
+    "8.1_min_sample_size_mean_ot",
+    "8.1_z_interval_ot",
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "8.3_t_interval_raw",
+    "8.4_min_sample_size_proportion_ot",
+    "8.4_proportion_interval",
+    "8.5_min_sample_sd",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.2_pooled_interval_ot",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot",
+    "9.4_two_proportion_interval_ot",
+    "9.5_f_critical_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
+   ]
   },
   "List comprehension": {
    "kind": "language",
@@ -552,7 +626,8 @@
    "tool_docs_keys": [
     "desmos_list_comprehension"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "List filter": {
    "kind": "language",
@@ -578,7 +653,10 @@
    "tool_docs_keys": [
     "desmos_lists"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_rank_ot"
+   ]
   },
   "Menu: Confidence Interval": {
    "kind": "menu",
@@ -644,7 +722,21 @@
    "tool_docs_keys": [
     "desmos_inference_ci"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.3_slope_interval_ff",
+    "8.1_z_interval_ot",
+    "8.3_t_interval_raw",
+    "8.4_proportion_interval",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
+   ]
   },
   "Menu: Cumulative Probability": {
    "kind": "menu",
@@ -905,7 +997,43 @@
     "desmos_regions",
     "desmos_cdf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "10.5_chi_square_right_tail_ff",
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_equal_ot",
+    "5.2_binomial_more_than_ot",
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot",
+    "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.2_critical_t",
+    "8.2_t_probability_ff",
+    "8.3_critical_t",
+    "8.5_sd_interval",
+    "8.5_variance_interval",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff"
+   ]
   },
   "Menu: Cumulative Probability > Bounds": {
    "kind": "menu",
@@ -990,7 +1118,22 @@
     "desmos_bounds_equal_tails",
     "desmos_cumulative_bounds"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "8.5_sd_interval",
+    "8.5_variance_interval",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff"
+   ]
   },
   "Menu: Export Diagram": {
    "kind": "menu",
@@ -1063,7 +1206,8 @@
    "tool_docs_keys": [
     "desmos_export_diagram"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Menu: Export to the expression list": {
    "kind": "menu",
@@ -1136,7 +1280,18 @@
    "tool_docs_keys": [
     "desmos_export_expressions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
+    "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "12.3_slope_test_ff"
+   ]
   },
   "Menu: Hypothesis Test": {
    "kind": "menu",
@@ -1213,7 +1368,19 @@
    "tool_docs_keys": [
     "desmos_inference_hypothesis"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
+    "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.3_paired_test_statistic",
+    "11.4_two_proportion_z_test_ff",
+    "12.3_slope_test_ff"
+   ]
   },
   "Menu: Probability Distribution": {
    "kind": "menu",
@@ -1432,7 +1599,45 @@
     "desmos_distribution_menu",
     "desmos_live_inference_menu"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "10.5_chi_square_right_tail_ff",
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot",
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_equal_ot",
+    "5.2_binomial_more_than_ot",
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot",
+    "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.2_critical_t",
+    "8.2_t_probability_ff",
+    "8.3_critical_t",
+    "8.5_sd_interval",
+    "8.5_variance_interval",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff"
+   ]
   },
   "Menu: Table": {
    "kind": "menu",
@@ -1451,7 +1656,8 @@
    "tool_docs_keys": [
     "desmos_tables_lines"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Menu: inference > chi-square goodness of fit test": {
    "kind": "menu",
@@ -1474,7 +1680,10 @@
    "tool_docs_keys": [
     "desmos_inference_chisq_gof"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.6_goodness_of_fit_ff"
+   ]
   },
   "Menu: inference > chi-square test for independence": {
    "kind": "menu",
@@ -1491,7 +1700,10 @@
    "tool_docs_keys": [
     "desmos_inference_chisq_indep"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "Menu: inference > t-test": {
    "kind": "menu",
@@ -1548,7 +1760,18 @@
     "desmos_inference_ttest",
     "desmos_inference_tests"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.3_paired_test_statistic",
+    "8.3_t_interval_raw",
+    "9.2_pooled_raw_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "Menu: inference > z-test": {
    "kind": "menu",
@@ -1594,7 +1817,13 @@
     "desmos_inference_ztest",
     "desmos_inference_tests"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.2_z_test_ff",
+    "11.1_two_sample_z_test_ff",
+    "8.1_z_interval_ot",
+    "9.1_two_z_interval_ot"
+   ]
   },
   "Menu: inference > z-test for proportions": {
    "kind": "menu",
@@ -1641,7 +1870,14 @@
    "tool_docs_keys": [
     "desmos_inference_zprop"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.4_one_proportion_z_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "8.4_proportion_interval",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
+   ]
   },
   "Paste data (table)": {
    "kind": "menu",
@@ -1664,7 +1900,8 @@
    "tool_docs_keys": [
     "desmos_paste_table"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Regression (~)": {
    "kind": "language",
@@ -1694,7 +1931,15 @@
     "desmos_regressions",
     "desmos_live_r2"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.1_correlation_ff",
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff"
+   ]
   },
   "Template 5whlbposov": {
    "kind": "template",
@@ -1726,7 +1971,12 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "9.5_f_critical_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
+   ]
   },
   "Template 9sk69ria4t": {
    "kind": "template",
@@ -1743,7 +1993,8 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Template azlvkn2tzn": {
    "kind": "template",
@@ -1764,7 +2015,8 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Template dpkkifdtyf": {
    "kind": "template",
@@ -1781,7 +2033,8 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Template fsdgcqcbux": {
    "kind": "template",
@@ -1798,7 +2051,8 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Template hli7oyusug": {
    "kind": "template",
@@ -1819,7 +2073,8 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Template jhewb6grwq": {
    "kind": "template",
@@ -1840,7 +2095,8 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Template z1obo72rvx": {
    "kind": "template",
@@ -1857,7 +2113,8 @@
    },
    "desmos_help": [],
    "tool_docs_keys": [],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "abs": {
    "kind": "function",
@@ -1876,7 +2133,8 @@
    "tool_docs_keys": [
     "desmos_live_length_abs"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "binomialdist": {
    "kind": "function",
@@ -1914,7 +2172,12 @@
    "tool_docs_keys": [
     "desmos_distributions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_more_than_ot"
+   ]
   },
   "boxplot": {
    "kind": "function",
@@ -1939,7 +2202,8 @@
     "desmos_visualizations",
     "desmos_boxplot"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "ceil": {
    "kind": "function",
@@ -1970,7 +2234,12 @@
    "tool_docs_keys": [
     "desmos_ceil"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_value_ot",
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot"
+   ]
   },
   "chisqdist": {
    "kind": "function",
@@ -1996,7 +2265,11 @@
     "desmos_chisqdist",
     "desmos_distributions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_right_tail_ff",
+    "8.5_min_sample_sd"
+   ]
   },
   "chisqgof": {
    "kind": "function",
@@ -2013,7 +2286,10 @@
    "tool_docs_keys": [
     "desmos_typed_inference"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.6_goodness_of_fit_ff"
+   ]
   },
   "chisqtest": {
    "kind": "function",
@@ -2038,7 +2314,8 @@
    "tool_docs_keys": [
     "desmos_typed_inference"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "count": {
    "kind": "function",
@@ -2060,7 +2337,10 @@
    "tool_docs_keys": [
     "desmos_count"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_rank_ot"
+   ]
   },
   "discretedist": {
    "kind": "function",
@@ -2079,7 +2359,8 @@
    "tool_docs_keys": [
     "desmos_distributions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "dotplot": {
    "kind": "function",
@@ -2098,7 +2379,8 @@
     "desmos_visualizations",
     "desmos_dotplot"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "histogram": {
    "kind": "function",
@@ -2130,7 +2412,10 @@
     "desmos_visualizations",
     "desmos_histogram_scale"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "2.1_frequency_distribution_ff"
+   ]
   },
   "length": {
    "kind": "function",
@@ -2159,7 +2444,10 @@
    "tool_docs_keys": [
     "desmos_live_length_abs"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_percentile_value_ot"
+   ]
   },
   "max": {
    "kind": "function",
@@ -2180,7 +2468,8 @@
    "tool_docs_keys": [
     "desmos_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "mean": {
    "kind": "function",
@@ -2221,7 +2510,12 @@
    "tool_docs_keys": [
     "desmos_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "9.3_paired_interval_ot"
+   ]
   },
   "median": {
    "kind": "function",
@@ -2252,7 +2546,11 @@
    "tool_docs_keys": [
     "desmos_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot"
+   ]
   },
   "min": {
    "kind": "function",
@@ -2276,7 +2574,10 @@
    "tool_docs_keys": [
     "desmos_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "nCr": {
    "kind": "function",
@@ -2328,7 +2629,11 @@
    "tool_docs_keys": [
     "desmos_counting"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_combinations_ot",
+    "5.4_hypergeometric_ot"
+   ]
   },
   "nPr": {
    "kind": "function",
@@ -2360,7 +2665,10 @@
    "tool_docs_keys": [
     "desmos_counting"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_permutations_ot"
+   ]
   },
   "normaldist": {
    "kind": "function",
@@ -2436,7 +2744,12 @@
     "desmos_normaldist",
     "desmos_distributions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_critical_z_ot"
+   ]
   },
   "poissondist": {
    "kind": "function",
@@ -2481,7 +2794,13 @@
    "tool_docs_keys": [
     "desmos_distributions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot"
+   ]
   },
   "quantile": {
    "kind": "function",
@@ -2501,7 +2820,8 @@
     "desmos_functions",
     "desmos_quantile_method"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "quartile": {
    "kind": "function",
@@ -2534,7 +2854,10 @@
     "desmos_functions",
     "desmos_boxplot"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_quartiles_ot"
+   ]
   },
   "repeat": {
    "kind": "function",
@@ -2558,7 +2881,8 @@
    "tool_docs_keys": [
     "desmos_repeat"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "shuffle": {
    "kind": "function",
@@ -2579,7 +2903,8 @@
    "tool_docs_keys": [
     "desmos_shuffle"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "sort": {
    "kind": "function",
@@ -2615,7 +2940,11 @@
    "tool_docs_keys": [
     "desmos_sort"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.3_percentile_value_ot"
+   ]
   },
   "sqrt": {
    "kind": "function",
@@ -2680,7 +3009,20 @@
    "tool_docs_keys": [
     "desmos_sqrt_abs"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "9.1_margin_of_error_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_welch_interval_ff",
+    "9.5_sd_ratio_interval_ot"
+   ]
   },
   "stats": {
    "kind": "function",
@@ -2697,7 +3039,8 @@
    "tool_docs_keys": [
     "desmos_stats"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "stdev": {
    "kind": "function",
@@ -2728,7 +3071,12 @@
    "tool_docs_keys": [
     "desmos_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.2_sample_sd_ot",
+    "5.1_variance_sd_ot",
+    "9.3_paired_interval_ot"
+   ]
   },
   "stdevp": {
    "kind": "function",
@@ -2751,7 +3099,8 @@
    "tool_docs_keys": [
     "desmos_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "tdist": {
    "kind": "function",
@@ -2783,7 +3132,13 @@
     "desmos_distributions",
     "desmos_tdist_shift_scale"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.3_prediction_interval_ff",
+    "8.2_critical_t",
+    "8.2_t_probability_ff",
+    "8.3_critical_t"
+   ]
   },
   "total": {
    "kind": "function",
@@ -2817,7 +3172,8 @@
    "tool_docs_keys": [
     "desmos_total"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "ttest": {
    "kind": "function",
@@ -2847,7 +3203,15 @@
    "tool_docs_keys": [
     "desmos_typed_inference"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "8.3_t_interval_raw",
+    "9.2_welch_interval_ff"
+   ]
   },
   "var": {
    "kind": "function",
@@ -2873,7 +3237,11 @@
    "tool_docs_keys": [
     "desmos_functions"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.2_sample_variance_ot",
+    "5.1_variance_sd_ot"
+   ]
   },
   "zproptest": {
    "kind": "function",
@@ -2899,7 +3267,13 @@
    "tool_docs_keys": [
     "desmos_typed_inference"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.4_one_proportion_z_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "8.4_proportion_interval",
+    "9.4_two_proportion_interval_ff"
+   ]
   },
   "ztest": {
    "kind": "function",
@@ -2924,7 +3298,12 @@
    "tool_docs_keys": [
     "desmos_typed_inference"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.2_z_test_ff",
+    "11.1_two_sample_z_test_ff",
+    "8.1_z_interval_ot"
+   ]
   }
  }
 }

@@ -48,7 +48,8 @@
     "rguroo_applets",
     "desmos_counting"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "ANOVA": {
    "kind": "analytics",
@@ -72,7 +73,10 @@
    "tool_docs_keys": [
     "rguroo_anova"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "Art of Stat > Explore Quantitative Data": {
    "kind": "applet",
@@ -103,7 +107,10 @@
    "tool_docs_keys": [
     "rguroo_aos_explore"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.3_quartiles_ot"
+   ]
   },
   "Art of Stat > Find Sample Size": {
    "kind": "applet",
@@ -131,7 +138,11 @@
    "tool_docs_keys": [
     "rguroo_applets_samplesize"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot"
+   ]
   },
   "Barplot": {
    "kind": "plot",
@@ -161,7 +172,8 @@
    "tool_docs_keys": [
     "rguroo_qualitative"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Boxplot": {
    "kind": "plot",
@@ -182,7 +194,8 @@
    "tool_docs_keys": [
     "rguroo_boxplot_raw"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Contingency Table": {
    "kind": "analytics",
@@ -208,7 +221,10 @@
    "tool_docs_keys": [
     "rguroo_contingency"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "Continuous: Chi-Square": {
    "kind": "distribution",
@@ -227,7 +243,11 @@
    "tool_docs_keys": [
     "rguroo_prob_calc"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "10.5_chi_square_right_tail_ff"
+   ]
   },
   "Continuous: F": {
    "kind": "distribution",
@@ -252,7 +272,11 @@
    "tool_docs_keys": [
     "rguroo_prob_calc"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "9.5_f_critical_ff",
+    "9.5_f_critical_ot"
+   ]
   },
   "Continuous: Normal": {
    "kind": "distribution",
@@ -371,7 +395,22 @@
    "tool_docs_keys": [
     "rguroo_prob_calc"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "9.1_critical_z_ot"
+   ]
   },
   "Continuous: Student t": {
    "kind": "distribution",
@@ -410,7 +449,13 @@
    "tool_docs_keys": [
     "rguroo_prob_calc"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.2_critical_t",
+    "8.2_t_probability_ff",
+    "8.3_critical_t",
+    "9.2_pooled_summary_critical_value"
+   ]
   },
   "Create New Dataset": {
    "kind": "data",
@@ -485,7 +530,12 @@
     "rguroo_new_dataset",
     "rguroo_create_dataset"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot",
+    "9.3_paired_interval_ot"
+   ]
   },
   "Discrete: Binomial": {
    "kind": "distribution",
@@ -529,6 +579,12 @@
    ],
    "wanted_keys": [
     "rguroo_discrete_calc"
+   ],
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_equal_ot",
+    "5.2_binomial_more_than_ot"
    ]
   },
   "Discrete: Hypergeometric": {
@@ -562,6 +618,9 @@
    ],
    "wanted_keys": [
     "rguroo_discrete_calc"
+   ],
+   "tpl": [
+    "5.4_hypergeometric_ot"
    ]
   },
   "Discrete: Poisson": {
@@ -609,6 +668,12 @@
    ],
    "wanted_keys": [
     "rguroo_discrete_calc"
+   ],
+   "tpl": [
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot"
    ]
   },
   "Dotplot": {
@@ -630,7 +695,8 @@
    "tool_docs_keys": [
     "rguroo_dotplot"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Goodness of Fit": {
    "kind": "analytics",
@@ -653,7 +719,10 @@
    "tool_docs_keys": [
     "rguroo_gof"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.6_goodness_of_fit_ff"
+   ]
   },
   "Histogram": {
    "kind": "plot",
@@ -676,7 +745,8 @@
    "tool_docs_keys": [
     "rguroo_numerical_plots"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Import Dataset": {
    "kind": "data",
@@ -760,7 +830,18 @@
    "tool_docs_keys": [
     "rguroo_import"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot",
+    "8.3_t_interval_raw",
+    "9.2_welch_interval_ff",
+    "9.3_paired_interval_ot"
+   ]
   },
   "Level Editor": {
    "kind": "data",
@@ -802,7 +883,8 @@
    "tool_docs_keys": [
     "rguroo_level_editor"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Linear Regression > Simple & Multiple Regression": {
    "kind": "analytics",
@@ -826,7 +908,13 @@
    "tool_docs_keys": [
     "rguroo_linear_regression"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff"
+   ]
   },
   "Linear Regression > Simple Regression": {
    "kind": "analytics",
@@ -847,7 +935,11 @@
    "tool_docs_keys": [
     "rguroo_simple_regression"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff"
+   ]
   },
   "Mean Inference > One & Two Population": {
    "kind": "analytics",
@@ -917,7 +1009,21 @@
     "rguroo_two_mean_test_hyp_value",
     "rguroo_paired_needs_data"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.3_paired_test_statistic",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "Mean Inference > One Population": {
    "kind": "analytics",
@@ -966,7 +1072,13 @@
     "rguroo_mean_ci",
     "rguroo_mean_ht"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "8.1_z_interval_ot",
+    "8.3_t_interval_raw"
+   ]
   },
   "Median Inference > One Population": {
    "kind": "analytics",
@@ -983,7 +1095,8 @@
    "tool_docs_keys": [
     "rguroo_median"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Median Inference > Two Population": {
    "kind": "analytics",
@@ -1002,7 +1115,8 @@
    "tool_docs_keys": [
     "rguroo_median_two"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Non-Parametric ANOVA": {
    "kind": "analytics",
@@ -1019,7 +1133,8 @@
    "tool_docs_keys": [
     "rguroo_np_anova"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Numerical Summaries": {
    "kind": "analytics",
@@ -1094,7 +1209,16 @@
     "rguroo_numerical_summaries",
     "rguroo_summary_stat"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot",
+    "3.3_percentile_value_ot",
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot"
+   ]
   },
   "Pie Chart": {
    "kind": "plot",
@@ -1115,7 +1239,8 @@
    "tool_docs_keys": [
     "rguroo_pie"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Probability => Values (inverse)": {
    "kind": "probability",
@@ -1186,7 +1311,18 @@
    "tool_docs_keys": [
     "rguroo_inverse"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "9.1_critical_z_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.5_f_critical_ff",
+    "9.5_f_critical_ot"
+   ]
   },
   "Probability Calculator > Continuous": {
    "kind": "probability",
@@ -1336,7 +1472,30 @@
     "rguroo_prob_calc",
     "rguroo_probability_calculator"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "10.5_chi_square_right_tail_ff",
+    "6.2_area_one_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.4_value_for_area_ot",
+    "6.4_z_for_area_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right",
+    "8.2_critical_t",
+    "8.2_t_probability_ff",
+    "8.3_critical_t",
+    "9.1_critical_z_ot",
+    "9.2_pooled_summary_critical_value",
+    "9.5_f_critical_ff",
+    "9.5_f_critical_ot"
+   ]
   },
   "Probability Calculator > Discrete": {
    "kind": "probability",
@@ -1418,6 +1577,17 @@
    ],
    "wanted_keys": [
     "rguroo_discrete_calc"
+   ],
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_equal_ot",
+    "5.2_binomial_more_than_ot",
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot",
+    "5.4_hypergeometric_ot"
    ]
   },
   "Proportion Inference > One Population": {
@@ -1455,7 +1625,11 @@
     "rguroo_one_prop_ci",
     "rguroo_prop_ht"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "10.4_one_proportion_z_test_ff",
+    "8.4_proportion_interval"
+   ]
   },
   "Proportion Inference > Two Populations": {
    "kind": "analytics",
@@ -1488,7 +1662,12 @@
    "tool_docs_keys": [
     "rguroo_two_prop_ci"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.4_two_proportion_z_test_ff",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
+   ]
   },
   "R code (Transform)": {
    "kind": "typed",
@@ -1511,7 +1690,10 @@
    "tool_docs_keys": [
     "rguroo_transform"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Random Selection": {
    "kind": "probability",
@@ -1532,7 +1714,8 @@
    "tool_docs_keys": [
     "rguroo_random_selection"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Scatterplot": {
    "kind": "plot",
@@ -1560,6 +1743,9 @@
    ],
    "wanted_keys": [
     "rguroo_scatterplot"
+   ],
+   "tpl": [
+    "12.1_correlation_ff"
    ]
   },
   "Scientific Calculator (Desmos)": {
@@ -1631,7 +1817,12 @@
    "tool_docs_keys": [
     "rguroo_applets"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot"
+   ]
   },
   "Sort": {
    "kind": "data",
@@ -1651,7 +1842,8 @@
    "tool_docs_keys": [
     "rguroo_sort"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Stem-and-Leaf": {
    "kind": "plot",
@@ -1676,7 +1868,8 @@
    "tool_docs_keys": [
     "rguroo_stemleaf"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Subset": {
    "kind": "data",
@@ -1696,7 +1889,8 @@
    "tool_docs_keys": [
     "rguroo_subset"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Summary Statistic": {
    "kind": "data",
@@ -1714,7 +1908,8 @@
    "tool_docs_keys": [
     "rguroo_summary_stat"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Tabulation > Categorical": {
    "kind": "analytics",
@@ -1731,7 +1926,8 @@
    "tool_docs_keys": [
     "rguroo_tabulation"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Tabulation > Numerical (Binning)": {
    "kind": "analytics",
@@ -1753,7 +1949,11 @@
    "tool_docs_keys": [
     "rguroo_binning"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "2.1_frequency_distribution_ff",
+    "3.3_percentile_rank_ot"
+   ]
   },
   "Time Series": {
    "kind": "analytics",
@@ -1778,7 +1978,8 @@
    "tool_docs_keys": [
     "rguroo_time_series"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": []
   },
   "Transform": {
    "kind": "data",
@@ -1806,7 +2007,10 @@
    "tool_docs_keys": [
     "rguroo_transform"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Variance Inference > One Population": {
    "kind": "analytics",
@@ -1844,7 +2048,11 @@
    "tool_docs_keys": [
     "rguroo_one_var"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "8.5_sd_interval",
+    "8.5_variance_interval"
+   ]
   },
   "Variance Inference > Two Population": {
    "kind": "analytics",
@@ -1875,7 +2083,13 @@
    "tool_docs_keys": [
     "rguroo_two_var"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "11.5_f_test_ff",
+    "9.5_f_critical_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
+   ]
   },
   "nCr": {
    "kind": "typed",
@@ -1918,7 +2132,10 @@
     "rguroo_applets",
     "desmos_counting"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_combinations_ot"
+   ]
   },
   "nPr": {
    "kind": "typed",
@@ -1952,7 +2169,10 @@
     "rguroo_applets",
     "desmos_counting"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "4.5_permutations_ot"
+   ]
   },
   "sqrt": {
    "kind": "typed",
@@ -1997,7 +2217,16 @@
    "tool_docs_keys": [
     "rguroo_formula_field"
    ],
-   "wanted_keys": []
+   "wanted_keys": [],
+   "tpl": [
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right"
+   ]
   }
  }
 }

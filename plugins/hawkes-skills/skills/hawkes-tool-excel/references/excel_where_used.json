@@ -40,7 +40,14 @@
      "sp | t-Test (mean, sigma unknown)",
      "sp | z-Test (mean, sigma known)"
     ]
-   }
+   },
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff"
+   ]
   },
   "AVERAGE": {
    "ot": [
@@ -98,7 +105,16 @@
     "ff": [
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": [
+    "12.3_prediction_interval_ff",
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "8.3_t_interval_raw",
+    "9.2_pooled_raw_interval",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "BETA.DIST": {
    "ot": [
@@ -115,7 +131,8 @@
     "https://support.microsoft.com/en-us/excel/functions/beta-dist-function"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "BETA.INV": {
    "ot": [
@@ -134,7 +151,10 @@
     "https://support.microsoft.com/en-us/office/beta-inv-function-e84cb8aa-8df0-4cf6-9892-83a341d252eb"
    ],
    "tool_docs_key": "excel_beta_inv",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "9.2_welch_interval_ff"
+   ]
   },
   "BINOM.DIST": {
    "ot": [
@@ -175,7 +195,13 @@
      "BEG_4e_5_2_CQ8",
      "BEG_4e_5_2_CQ9"
     ]
-   }
+   },
+   "tpl": [
+    "5.2_binomial_at_least_ot",
+    "5.2_binomial_cumulative_ot",
+    "5.2_binomial_equal_ot",
+    "5.2_binomial_more_than_ot"
+   ]
   },
   "CHISQ.DIST": {
    "ot": [
@@ -196,7 +222,8 @@
     "https://support.microsoft.com/en-us/office/chisq-dist-function-8486b05e-5c05-4942-a9ea-f6b341518732"
    ],
    "tool_docs_key": "excel_chisq_dist",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "CHISQ.DIST.RT": {
    "ot": [
@@ -219,7 +246,11 @@
     "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2"
    ],
    "tool_docs_key": "excel_chisq_dist_rt",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "10.5_chi_square_right_tail_ff",
+    "8.5_min_sample_sd"
+   ]
   },
   "CHISQ.INV": {
    "ot": [
@@ -239,7 +270,10 @@
     "https://support.microsoft.com/en-us/excel/functions/chisq-inv-function"
    ],
    "tool_docs_key": "excel_chisq_inv",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "10.5_chi_square_critical_ff"
+   ]
   },
   "CHISQ.INV.RT": {
    "ot": [
@@ -288,7 +322,13 @@
      "BEG_4e_8_5_CQ5",
      "BEG_4e_8_5_RD1"
     ]
-   }
+   },
+   "tpl": [
+    "10.5_chi_square_critical_ff",
+    "10.6_goodness_of_fit_ff",
+    "8.5_sd_interval",
+    "8.5_variance_interval"
+   ]
   },
   "CHISQ.TEST": {
    "ot": [
@@ -318,7 +358,10 @@
     "qb": [
      "BEG_4e_10_7_TH10"
     ]
-   }
+   },
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "COLUMNS": {
    "ot": [
@@ -339,7 +382,8 @@
     "https://support.microsoft.com/en-us/excel/functions/columns-function"
    ],
    "tool_docs_key": "excel_columns",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "COMBIN": {
    "ot": [
@@ -376,7 +420,10 @@
     "https://support.microsoft.com/en-us/office/combin-function-12a3f276-0a21-423a-8de6-06990aaf638a"
    ],
    "tool_docs_key": "excel_combin",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "4.5_combinations_ot"
+   ]
   },
   "CONFIDENCE.NORM": {
    "ot": [
@@ -406,7 +453,11 @@
      "BEG_4e_8_4_TH4",
      "BEG_4e_8_4_TH9"
     ]
-   }
+   },
+   "tpl": [
+    "8.1_z_interval_ot",
+    "8.4_proportion_interval"
+   ]
   },
   "CONFIDENCE.T": {
    "ot": [
@@ -441,7 +492,12 @@
     "ff": [
      "mt | t-Interval (mean, sigma unknown)"
     ]
-   }
+   },
+   "tpl": [
+    "8.3_t_interval_raw",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "CORREL": {
    "ot": [],
@@ -456,7 +512,10 @@
     "https://support.microsoft.com/en-us/excel/functions/correl-function"
    ],
    "tool_docs_key": "excel_correl",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "12.1_correlation_ff"
+   ]
   },
   "COUNT": {
    "ot": [
@@ -501,7 +560,11 @@
      "xl | Percentile: Value at a Given Percentile",
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": [
+    "3.3_percentile_rank_ot",
+    "3.3_percentile_value_ot"
+   ]
   },
   "COUNTA": {
    "ot": [],
@@ -520,7 +583,8 @@
     "ff": [
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": []
   },
   "COUNTIF": {
    "ot": [
@@ -543,7 +607,10 @@
     "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
    ],
    "tool_docs_key": "excel_countif",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "3.3_percentile_rank_ot"
+   ]
   },
   "COUNTIFS": {
    "ot": [],
@@ -556,7 +623,8 @@
     "https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842"
    ],
    "tool_docs_key": "excel_countifs",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Box and Whisker": {
    "ot": [
@@ -573,7 +641,8 @@
     "https://support.microsoft.com/en-us/office/create-a-box-and-whisker-chart-62f4219f-db4b-4754-aca8-4743f6190f0d"
    ],
    "tool_docs_key": "excel_boxplot_raw_data",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Clustered Column": {
    "ot": [
@@ -598,7 +667,8 @@
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
    ],
    "tool_docs_key": "excel_column_bar",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Histogram": {
    "ot": [],
@@ -611,7 +681,8 @@
     "https://support.microsoft.com/en-us/excel/create-a-histogram"
    ],
    "tool_docs_key": "excel_histogram_bins",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Line": {
    "ot": [
@@ -630,7 +701,8 @@
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart"
    ],
    "tool_docs_key": "excel_line_chart",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Pareto": {
    "ot": [
@@ -647,7 +719,8 @@
     "https://support.microsoft.com/en-us/excel/create-a-pareto-chart"
    ],
    "tool_docs_key": "excel_pareto",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Pie": {
    "ot": [
@@ -664,7 +737,8 @@
     "https://support.microsoft.com/en-us/excel/add-a-pie-chart"
    ],
    "tool_docs_key": "excel_pie",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Scatter": {
    "ot": [
@@ -686,7 +760,8 @@
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart"
    ],
    "tool_docs_key": "excel_line_chart",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Chart: Stacked Column": {
    "ot": [
@@ -703,7 +778,8 @@
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
    ],
    "tool_docs_key": "excel_column_bar",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "DEVSQ": {
    "ot": [],
@@ -721,7 +797,10 @@
      "xl | Fitted Line Plot with Confidence Interval",
      "xl | Fitted Line Plot with Prediction Interval"
     ]
-   }
+   },
+   "tpl": [
+    "12.3_prediction_interval_ff"
+   ]
   },
   "F.DIST": {
    "ot": [
@@ -740,7 +819,10 @@
     "https://support.microsoft.com/en-us/office/f-dist-function-a887efdc-7c8e-46cb-a74a-f884cd29b25d"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "11.5_f_test_ff"
+   ]
   },
   "F.DIST.RT": {
    "ot": [
@@ -759,7 +841,10 @@
     "https://support.microsoft.com/en-us/office/f-dist-rt-function-d74cbb00-6017-4ac9-b7d7-6049badc0520"
    ],
    "tool_docs_key": "excel_f_dist_rt",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "11.5_f_test_ff"
+   ]
   },
   "F.INV": {
    "ot": [
@@ -778,7 +863,10 @@
     "https://support.microsoft.com/en-us/excel/functions/f-inv-function"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "11.5_f_test_ff"
+   ]
   },
   "F.INV.RT": {
    "ot": [
@@ -804,7 +892,14 @@
     "https://support.microsoft.com/en-us/office/f-inv-rt-function-d371aa8f-b0b1-40ef-9cc2-496f0693ac00"
    ],
    "tool_docs_key": "excel_f_inv_rt",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "11.5_f_test_ff",
+    "9.5_f_critical_ff",
+    "9.5_f_critical_ot",
+    "9.5_sd_ratio_interval_ot",
+    "9.5_variance_ratio_interval_ot"
+   ]
   },
   "FACT": {
    "ot": [
@@ -836,7 +931,10 @@
     "https://support.microsoft.com/en-us/office/fact-function-ca8588c2-15f2-41c0-8e8c-c11bd471a4f3"
    ],
    "tool_docs_key": "excel_fact",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "4.5_factorial_ot"
+   ]
   },
   "FILTER": {
    "ot": [
@@ -853,7 +951,10 @@
     "https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759"
    ],
    "tool_docs_key": "excel_filter",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "Formula: typed arithmetic": {
    "ot": [
@@ -873,7 +974,10 @@
     "https://support.microsoft.com/en-us/office/calculation-operators-and-precedence-in-excel-48be406d-4975-4d31-b2b8-7af9e0e2878a"
    ],
    "tool_docs_key": "excel_operators",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "12.3_slope_test_ff"
+   ]
   },
   "HYPGEOM.DIST": {
    "ot": [
@@ -902,7 +1006,10 @@
     "qb": [
      "BEG_4e_5_4_CQ7"
     ]
-   }
+   },
+   "tpl": [
+    "5.4_hypergeometric_ot"
+   ]
   },
   "IF": {
    "ot": [
@@ -922,7 +1029,8 @@
     "https://support.microsoft.com/en-us/excel/functions/if-function"
    ],
    "tool_docs_key": "excel_if",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "INT": {
    "ot": [
@@ -945,7 +1053,8 @@
     "ff": [
      "xl | Stem-and-Leaf Plot"
     ]
-   }
+   },
+   "tpl": []
   },
   "LET": {
    "ot": [
@@ -962,7 +1071,10 @@
     "https://support.microsoft.com/en-us/office/let-function-34842dd8-b92b-4d3f-b325-b8b8f9908999"
    ],
    "tool_docs_key": "excel_let",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "MAX": {
    "ot": [
@@ -983,7 +1095,8 @@
     "ff": [
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": []
   },
   "MEDIAN": {
    "ot": [
@@ -1015,7 +1128,11 @@
     "qb": [
      "BEG_4e_3_1_RD1"
     ]
-   }
+   },
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot"
+   ]
   },
   "MIN": {
    "ot": [
@@ -1042,7 +1159,10 @@
      "sp | Minimum Sample Size",
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "MOD": {
    "ot": [
@@ -1063,7 +1183,8 @@
     "https://support.microsoft.com/en-us/excel/functions/mod-function"
    ],
    "tool_docs_key": "excel_mod",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "MODE.MULT": {
    "ot": [
@@ -1084,7 +1205,10 @@
     "https://support.microsoft.com/en-us/excel/functions/mode-mult-function"
    ],
    "tool_docs_key": "excel_mode_mult",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "3.1_mean_median_mode_ot"
+   ]
   },
   "MODE.SNGL": {
    "ot": [
@@ -1107,7 +1231,8 @@
      "3.1.7",
      "3.1.8a"
     ]
-   }
+   },
+   "tpl": []
   },
   "MULTINOMIAL": {
    "ot": [
@@ -1126,7 +1251,8 @@
     "https://support.microsoft.com/en-us/office/multinomial-function-6fa6373c-6533-41a2-a45e-a56db1db1bf6"
    ],
    "tool_docs_key": "excel_multinomial",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Menu: Filter": {
    "ot": [],
@@ -1139,7 +1265,8 @@
     "https://support.microsoft.com/en-us/excel/get-started/filter-data-in-a-range-or-table-in-excel"
    ],
    "tool_docs_key": "excel_filter_menu",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Menu: Forecast Sheet": {
    "ot": [],
@@ -1152,7 +1279,8 @@
     "https://support.microsoft.com/en-us/excel/create-a-forecast-in-excel-for-windows"
    ],
    "tool_docs_key": "excel_forecast_sheet",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Menu: Map chart": {
    "ot": [],
@@ -1165,7 +1293,8 @@
     "https://support.microsoft.com/en-us/excel/create-a-map-chart-in-excel"
    ],
    "tool_docs_key": "excel_map_chart",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Menu: PivotTable": {
    "ot": [],
@@ -1179,7 +1308,10 @@
     "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
    ],
    "tool_docs_key": "excel_pivottable",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "2.1_frequency_distribution_ff"
+   ]
   },
   "Menu: Sort": {
    "ot": [
@@ -1209,7 +1341,8 @@
     "https://support.microsoft.com/en-us/excel/sort-data-in-a-range-or-table-in-excel"
    ],
    "tool_docs_key": "excel_sort_menu",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "Menu: Trendline": {
    "ot": [],
@@ -1226,7 +1359,8 @@
     "https://support.microsoft.com/en-us/office/excelexp/add-a-trend-or-moving-average-line-to-a-chart"
    ],
    "tool_docs_key": "excel_trendline",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "NORM.DIST": {
    "ot": [
@@ -1305,7 +1439,18 @@
      "BEG_4e_7_3_TB8",
      "BEG_4e_7_3_TB9"
     ]
-   }
+   },
+   "tpl": [
+    "6.2_area_between_z_ot",
+    "6.3_area_right_of_x_ot",
+    "6.5_normal_approximation_ot",
+    "7.2_sample_mean_left",
+    "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_outside",
+    "7.3_sample_proportion_right"
+   ]
   },
   "NORM.INV": {
    "ot": [
@@ -1333,7 +1478,10 @@
      "BEG_4e_6_4_RD1",
      "BEG_4e_6_4_RD2"
     ]
-   }
+   },
+   "tpl": [
+    "6.4_value_for_area_ot"
+   ]
   },
   "NORM.S.DIST": {
    "ot": [
@@ -1393,7 +1541,13 @@
     "qb": [
      "BEG_4e_11_4_TH10"
     ]
-   }
+   },
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.4_one_proportion_z_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "6.2_area_one_z_ot"
+   ]
   },
   "NORM.S.INV": {
    "ot": [
@@ -1483,7 +1637,17 @@
      "BEG_4e_8_1_TB5-8",
      "BEG_4e_9_4_TH9"
     ]
-   }
+   },
+   "tpl": [
+    "6.4_z_for_area_ot",
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot",
+    "9.1_critical_z_ot",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.4_two_proportion_interval_ff",
+    "9.4_two_proportion_interval_ot"
+   ]
   },
   "PERCENTILE.EXC": {
    "ot": [
@@ -1500,7 +1664,8 @@
     "https://support.microsoft.com/en-us/excel/functions/percentile-exc-function"
    ],
    "tool_docs_key": "excel_percentile_exc",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "PERCENTRANK.INC": {
    "ot": [
@@ -1522,7 +1687,8 @@
      "BEG_4e_3_3_TB5,7,9",
      "BEG_4e_3_3_TB8"
     ]
-   }
+   },
+   "tpl": []
   },
   "PERMUT": {
    "ot": [
@@ -1550,7 +1716,10 @@
     "https://support.microsoft.com/en-us/office/permut-function-3bd1cb9a-2880-41ab-a197-f246a7a602d3"
    ],
    "tool_docs_key": "excel_permut",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "4.5_permutations_ot"
+   ]
   },
   "POISSON.DIST": {
    "ot": [
@@ -1593,7 +1762,13 @@
      "BEG_4e_5_3_TB7-10",
      "BEG_4e_5_3_TH4"
     ]
-   }
+   },
+   "tpl": [
+    "5.3_poisson_cumulative_ot",
+    "5.3_poisson_equal_ot",
+    "5.3_poisson_fewer_than_ot",
+    "5.3_poisson_more_than_ot"
+   ]
   },
   "QUARTILE.EXC": {
    "ot": [
@@ -1627,7 +1802,10 @@
     "ff": [
      "xl | Box Plot"
     ]
-   }
+   },
+   "tpl": [
+    "3.3_quartiles_ot"
+   ]
   },
   "QUARTILE.INC": {
    "ot": [],
@@ -1655,7 +1833,8 @@
     "ff": [
      "xl | Box Plot"
     ]
-   }
+   },
+   "tpl": []
   },
   "RANDARRAY": {
    "ot": [
@@ -1672,7 +1851,8 @@
     "https://support.microsoft.com/en-us/office/randarray-function-21261e55-3bec-4885-86a6-8b0a47fd4d33"
    ],
    "tool_docs_key": "excel_randarray",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "RANDBETWEEN": {
    "ot": [
@@ -1689,7 +1869,8 @@
     "https://support.microsoft.com/en-us/office/randbetween-function-4cc7f0d1-87dc-4eb7-987f-a469ab381685"
    ],
    "tool_docs_key": "excel_randbetween",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "RANK.AVG": {
    "ot": [],
@@ -1703,7 +1884,8 @@
     "https://support.microsoft.com/en-us/excel/functions/rank-avg-function"
    ],
    "tool_docs_key": "excel_rank_avg",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "RANK.EQ": {
    "ot": [],
@@ -1716,7 +1898,8 @@
     "https://support.microsoft.com/en-us/excel/functions/rank-eq-function"
    ],
    "tool_docs_key": "excel_rank_eq",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ROUND": {
    "ot": [
@@ -1731,7 +1914,8 @@
     "https://support.microsoft.com/en-us/excel/functions/round-function"
    ],
    "tool_docs_key": "excel_round",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ROUNDUP": {
    "ot": [
@@ -1761,7 +1945,11 @@
     "ff": [
      "xl | Percentile: Value at a Given Percentile"
     ]
-   }
+   },
+   "tpl": [
+    "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot"
+   ]
   },
   "ROWS": {
    "ot": [
@@ -1782,7 +1970,8 @@
     "https://support.microsoft.com/en-us/excel/functions/rows-function"
    ],
    "tool_docs_key": "excel_rows",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "RSQ": {
    "ot": [],
@@ -1797,7 +1986,10 @@
     "https://support.microsoft.com/en-us/excel/functions/rsq-function"
    ],
    "tool_docs_key": "excel_rsq",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "12.1_r_squared_ff"
+   ]
   },
   "SEQUENCE": {
    "ot": [
@@ -1817,7 +2009,10 @@
     "https://support.microsoft.com/en-us/office/sequence-function-57467a98-57e0-4817-9f14-2eb78519ca90"
    ],
    "tool_docs_key": "excel_sequence",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "8.5_min_sample_sd"
+   ]
   },
   "SMALL": {
    "ot": [
@@ -1834,7 +2029,10 @@
     "https://support.microsoft.com/en-us/excel/functions/small-function"
    ],
    "tool_docs_key": "excel_small",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "3.3_percentile_value_ot"
+   ]
   },
   "SORTBY": {
    "ot": [
@@ -1851,7 +2049,8 @@
     "https://support.microsoft.com/en-us/office/sortby-function-cd2d7a62-1b93-435c-b561-d6a35134f28f"
    ],
    "tool_docs_key": "excel_sortby",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "SQRT": {
    "ot": [
@@ -2020,7 +2219,28 @@
      "xl | Fitted Line Plot with Confidence Interval",
      "xl | Fitted Line Plot with Prediction Interval"
     ]
-   }
+   },
+   "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "12.3_prediction_interval_ff",
+    "5.1_variance_sd_ot",
+    "7.2_sample_mean_right",
+    "8.4_proportion_interval",
+    "8.5_sd_interval",
+    "9.1_margin_of_error_ot",
+    "9.1_two_z_interval_ot",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot",
+    "9.4_two_proportion_interval_ot",
+    "9.5_sd_ratio_interval_ot"
+   ]
   },
   "STANDARDIZE": {
    "ot": [
@@ -2037,7 +2257,8 @@
     "https://support.microsoft.com/en-us/office/standardize-function-81d66554-2d54-40ec-ba83-6437108ee775"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "STDEV.P": {
    "ot": [
@@ -2061,7 +2282,8 @@
     "ff": [
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": []
   },
   "STDEV.S": {
    "ot": [
@@ -2097,7 +2319,14 @@
     "ff": [
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": [
+    "3.2_sample_sd_ot",
+    "8.3_t_interval_raw",
+    "9.2_welch_interval_ff",
+    "9.3_paired_interval",
+    "9.3_paired_interval_ot"
+   ]
   },
   "SUBTOTAL": {
    "ot": [],
@@ -2113,7 +2342,8 @@
     "https://support.microsoft.com/en-us/excel/functions/subtotal-function"
    ],
    "tool_docs_key": "excel_subtotal",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "SUM": {
    "ot": [
@@ -2179,7 +2409,10 @@
      "mt | Percentile: Rank of a Data Value",
      "mt | Weighted Mean"
     ]
-   }
+   },
+   "tpl": [
+    "10.6_goodness_of_fit_ff"
+   ]
   },
   "SUMPRODUCT": {
    "ot": [
@@ -2217,7 +2450,11 @@
      "BEG_4e_3_1_CQ7",
      "BEG_4e_5_1_CQ2_elite"
     ]
-   }
+   },
+   "tpl": [
+    "5.1_expected_value_ot",
+    "5.1_variance_sd_ot"
+   ]
   },
   "T.DIST": {
    "ot": [
@@ -2242,7 +2479,10 @@
     "ot": [
      "10.3.4"
     ]
-   }
+   },
+   "tpl": [
+    "8.2_t_probability_ff"
+   ]
   },
   "T.DIST.2T": {
    "ot": [
@@ -2260,7 +2500,11 @@
     "https://support.microsoft.com/en-us/excel/functions/t-dist-2t-function"
    ],
    "tool_docs_key": "excel_t_dist_2t",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.2_two_sample_t_test_ff"
+   ]
   },
   "T.DIST.RT": {
    "ot": [
@@ -2283,7 +2527,11 @@
     "ot": [
      "11.2.1"
     ]
-   }
+   },
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.2_two_sample_t_test_ff"
+   ]
   },
   "T.INV": {
    "ot": [
@@ -2339,7 +2587,11 @@
      "xl | Regression Prediction Intervals",
      "xl | Two-Sample t-Interval (independent)"
     ]
-   }
+   },
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.2_two_sample_t_test_ff"
+   ]
   },
   "T.INV.2T": {
    "ot": [
@@ -2387,7 +2639,20 @@
      "xl | Fitted Line Plot with Confidence Interval",
      "xl | Fitted Line Plot with Prediction Interval"
     ]
-   }
+   },
+   "tpl": [
+    "10.3_t_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "12.3_prediction_interval_ff",
+    "8.2_critical_t",
+    "8.3_critical_t",
+    "9.2_pooled_interval_ot",
+    "9.2_pooled_raw_interval",
+    "9.2_pooled_summary_critical_value",
+    "9.2_pooled_summary_interval",
+    "9.2_welch_interval_ff",
+    "9.2_welch_interval_ot"
+   ]
   },
   "TAKE": {
    "ot": [
@@ -2404,7 +2669,8 @@
     "https://support.microsoft.com/en-us/office/take-function-25382ff1-5da1-4f78-ab43-f33bd2e4e003"
    ],
    "tool_docs_key": "excel_take",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "TEXTJOIN": {
    "ot": [
@@ -2425,7 +2691,8 @@
     "https://support.microsoft.com/en-us/excel/functions/textjoin-function"
    ],
    "tool_docs_key": "excel_textjoin",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: Anova: Single Factor": {
    "ot": [
@@ -2442,7 +2709,10 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "ToolPak: Anova: Two-Factor Without Replication": {
    "ot": [],
@@ -2455,7 +2725,8 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: Descriptive Statistics": {
    "ot": [
@@ -2489,7 +2760,8 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: F-Test Two-Sample for Variances": {
    "ot": [],
@@ -2502,7 +2774,8 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: Histogram": {
    "ot": [],
@@ -2515,7 +2788,8 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: Moving Average": {
    "ot": [],
@@ -2528,7 +2802,8 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: Regression": {
    "ot": [],
@@ -2551,7 +2826,14 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff"
+   ]
   },
   "ToolPak: t-Test: Paired Two Sample for Means": {
    "ot": [
@@ -2572,7 +2854,10 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "11.3_paired_test_statistic"
+   ]
   },
   "ToolPak: t-Test: Two-Sample Assuming Equal Variances": {
    "ot": [],
@@ -2586,7 +2871,8 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: t-Test: Two-Sample Assuming Unequal Variances": {
    "ot": [
@@ -2604,7 +2890,8 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   },
   "ToolPak: z-Test: Two Sample for Means": {
    "ot": [],
@@ -2617,7 +2904,10 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": [
+    "11.1_two_sample_z_test_ff"
+   ]
   },
   "VAR.P": {
    "ot": [],
@@ -2637,7 +2927,8 @@
     "ff": [
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": []
   },
   "VAR.S": {
    "ot": [
@@ -2663,7 +2954,11 @@
     "ff": [
      "xl | Subset Calculations"
     ]
-   }
+   },
+   "tpl": [
+    "3.2_sample_variance_ot",
+    "9.2_pooled_raw_interval"
+   ]
   },
   "Z.TEST": {
    "ot": [],
@@ -2676,7 +2971,8 @@
     "https://support.microsoft.com/en-us/office/z-test-function-d633d5a3-2031-4614-a016-92180ad82bee"
    ],
    "tool_docs_key": "excel_z_test",
-   "mentioned_only": {}
+   "mentioned_only": {},
+   "tpl": []
   }
  }
 }
