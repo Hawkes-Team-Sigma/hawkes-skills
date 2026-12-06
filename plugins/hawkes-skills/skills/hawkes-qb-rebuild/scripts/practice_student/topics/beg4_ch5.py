@@ -2085,7 +2085,8 @@ def v_kickers(q, row, spec):
     lo, hi = sorted(K, key=lambda r: r[4])
     if 'Comparingthetwostandarddeviations:' in sol(q, row, 0).replace(' ', ''):
         # Ch5 walk A2 (2026-12-05): the sentence without the values, then the centred comparison
-        out += lines(q, row, 0, ['the same mean of %s made' % K[0][3], 'From the table, %s has the smaller standard deviation and %s the larger.' % (lo[0], hi[0])])
+        # the "From the table, ... the larger." sentence went in the fresh review (2026-12-05: result before the working)
+        out += lines(q, row, 0, ['the same mean of %s made' % K[0][3]])
         pat = r'Comparingthetwostandarddeviations:σ%s[=≈]%s<%s[=≈]σ%s' % tuple(re.escape(str(x).replace(' ', '')) for x in (lo[0], lo[4], hi[4], hi[0]))
         if not re.search(pat, sol(q, row, 0).replace(' ', '')):
             out.append(err('solution-line', 'Part 1 solution', 'the comparison of the two standard deviations is missing or wrong.',
@@ -2273,7 +2274,8 @@ def v_goals(q, row, spec):
     out += need(q, row, 0, [lam, R(P, 4)]) + need(q, row, 1, [m, R(P, dp), R(m * R(P, dp), 0)])
     out += card_numbers(q, row, 0, [lam, 0], [P]) + card_params(q, row, 0, ks={0}, lam=lam)
     c = R(m * R(P, dp), 0)
-    out += lines(q, row, 0, ['P(X=0)=(e-%s%s00!)=e-%s≈%s' % (lam, lam, lam, R(P, 4)), 'sox=0andthemeanis%s' % lam])
+    out += lines(q, row, 0, ['P(X=0)=(e-%s%s00!)=e-%s≈%s' % (lam, lam, lam, R(P, 4)), ('sox=0andthemeanis%s' % lam) if 'sox=0andthemeanis' in flat(q, row, 0) else
+                             ('resultisexactlyzerogoals.Here,λ=%sandx=0' % lam)])   # fresh review 2026-12-05: rule first
     out += lines(q, row, 1, ['FromPart1,P(X=0)≈%s' % R(P, 4) if new else 'P(X=0)isabout%s%%' % R(P * 100, 1), '%d⋅%s≈%s' % (m, R(P, dp), c),
                              '%s%s1' % (c, '>' if c > 1 else '<'), 'expectedabout%stimes' % c])
     return out
