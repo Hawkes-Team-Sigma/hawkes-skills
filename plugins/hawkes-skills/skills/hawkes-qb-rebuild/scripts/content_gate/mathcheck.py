@@ -63,6 +63,11 @@ def numbers_in_prose(q):
             if c in seen:
                 continue
             seen.add(c)
+            # a cell placed right after 'Source:'/'Sources:' in the text is the citation itself (one source line per
+            # version, BEG4 3.3.RD1, Ch3 walk 2026-12-05): its years and report titles are citation text, never a
+            # quantity, like a source line written inside a cell (exempt below)
+            if re.search(r'Sources?:\s*(?:<[^>]+>\s*)*$', prose[:m.start()]):
+                continue
             vals = [r[col(c)] for r in S if col(c) < len(r)]
             nums = [i + 1 for i, v in enumerate(vals) if NUM.match(str(v))]
             # years stay plain text (Hala 2026-11-24; validator 1.71.83): a column of years only is not math
