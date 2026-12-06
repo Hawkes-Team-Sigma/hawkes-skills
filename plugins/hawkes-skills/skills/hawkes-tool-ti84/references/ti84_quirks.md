@@ -1,0 +1,52 @@
+# TI-84 Plus CE quirks (hand-kept, evidence first)
+
+Each fact names its evidence: a `tool_docs.py` key (quoted TI page or capture record) or an approved
+capture. Add a fact only with its evidence.
+
+## No inverse chi-square, F or q function
+The inverse functions are invBinom(, invNorm( and invT( only (`ti_ref_inverse_functions`; live DISTR
+menu, ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png and _p2_ti.png). Chi-square and F critical values come
+from the tables; the cards and the guide say so. The P-value Method works on the calculator (χ²cdf(,
+Fcdf(, `ti_ref_chi2cdf`, `ti_ref_f_functions`). Intervals for a variance or standard deviation need the
+table values too (no TESTS item, `ti_ref_stat_menus`).
+
+## No hypergeometric, percentile or nonparametric command
+Appendix A lists no hypergeometric command (H page: Histogram, Horiz, Horizontal only,
+`ti_ref_h_commands`); the Hypergeometric card uses nCr. No entry in Appendix A is a percentile function:
+the percentile cards use SortA( and the book's locator. STAT TESTS has items 1 to H only
+(`ti_ref_stat_menus`): no nonparametric test, no two-way ANOVA, no multiple regression.
+
+## Plot types: no bar chart, pie chart or stem-and-leaf
+STAT PLOT types are Scatter, xyLine, Histogram, ModBoxplot, Boxplot and NormProbPlot (`ti_ref_plot`,
+Appendix A P and type entries). A bar chart is the Histogram type with the category numbers in L1 and the
+counts as Freq (Bar Charts card screenshot: the histogram icon highlighted).
+
+## Last-digit differences
+Measured on the approved book screens (`ti_capture_last_digits`): normalcdf(1.25,2.31) shows 0.0952057887
+(exact 0.0952056966), so normalcdf( can differ from the seventh decimal place; invNorm(0.7357)
+0.6301445679 (exact 0.6301445720) and 1-poissoncdf(30,35) 0.1573834736 (exact 0.1573834744) differ in
+the ninth or tenth digit. No TI page states the method; do not write that normalcdf( "uses an
+approximation". 2-SampZInt shows each endpoint in at most six characters (memory ti84-last-digit, BEG3
+9.1 sign-off).
+
+## Welch df keeps its decimals
+2-SampTInt / 2-SampTTest with Pooled: No use Welch's df and show its decimals: df 16.988 on ex_9_2_2
+(`ti_capture_welch_df`). The pooled argument is in `ti_ref_2samp_t`.
+
+## Quartiles
+1-Var Stats quartiles match the book's approximation method on Examples 3.3.4a/b (`ti_capture_quartiles`).
+
+## LinReg(a+bx) and LinReg(ax+b)
+STAT CALC 8 is LinReg(a+bx) (lower-case x, `ti_ref_linreg`); the Finder cards use it. The book screens
+use 4:LinReg(ax+b) (the capture driver's `[LinReg]`). Both fit the same line; r and r² show only after
+CATALOG DiagnosticOn (`ti_ref_diagnosticon`).
+
+## 2-SampFTest takes standard deviations
+The Stats form asks for Sx1, n1, Sx2, n2 (`ti_ref_2samp_f`): type the square root of a variance.
+
+## χ²-Test uses matrices
+Observed [A] and Expected [B] (`ti_ref_chi2_test`); the test stores the expected counts in [B].
+
+## Font glyphs in the Reference Guide
+The eGuide sets χ, F, the negative sign, x̄, 2nd and VARS in TI's own font: they read as c, Ü/Û, L, v,
+y and = in the page text. Quotes in tool_docs.py write them as the calculator shows them.

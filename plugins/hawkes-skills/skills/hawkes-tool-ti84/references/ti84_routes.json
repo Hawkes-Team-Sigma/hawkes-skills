@@ -1,0 +1,2832 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "ti_version_now": "6.0.4.688",
+  "book_screens_no_route": [],
+  "ff_see_also": {
+   "Time Series Plot": "Line Graph",
+   "Test for Normality": "Normal Probability Plot"
+  },
+  "ff_see_missing": {
+   "Hypothesis Test for Slope": "Calculating the P-value"
+  },
+  "qb_files_no_route": [
+   "BEG_4e_8_5_CQ5",
+   "BEG_4e_8_5_RD1"
+  ],
+  "commands_not_in_catalog": {
+   "ff": {},
+   "book": {},
+   "qb": {
+    "v": 7
+   }
+  },
+  "about": "Written by hawkes-tool-ti84/scripts/build_ti84_routes.py; do not hand-edit. Hand-kept facts go in references/ti84_quirks.md."
+ },
+ "operations": [
+  {
+   "operation": "Random Samples",
+   "topic": "Sampling",
+   "beg4_chapters": [
+    1
+   ],
+   "other_books": {
+    "DIS4": [
+     "9.1"
+    ],
+    "DBS2": [
+     "8.1"
+    ]
+   },
+   "ff_cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    "MATH PRB 5:randInt(",
+    "MATH PRB 8:randIntNoRep(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STO→"
+   ],
+   "key_routes": [
+    "MATH PRB 5:randInt(",
+    "MATH PRB 8:randIntNoRep("
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_1_3_3",
+    "ex_1_3_3_m1"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 2, QB cards 0"
+  },
+  {
+   "operation": "Qualitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.1",
+     "3.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Quantitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.3"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Bar Charts",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Choropleth Map (County)",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Dot Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "LIST OPS 1:SortA(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "LIST OPS 1:SortA(",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Histogram",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Line Graph",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Line Graph"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Pareto Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "LIST OPS 2:SortD(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "LIST OPS 2:SortD(",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Pie Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Stem-and-Leaf Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Descriptive Statistics: One Variable",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.1",
+     "4.2"
+    ],
+    "DBS2": [
+     "4.1",
+     "4.2"
+    ]
+   },
+   "ff_cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)",
+    "VARS Statistics / Y-Vars"
+   ],
+   "key_routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "sources": [
+    "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/34473"
+   ],
+   "book_screens": [
+    "ex_3_1_1",
+    "ex_3_1_3a",
+    "ex_3_1_3b",
+    "ex_3_1_5a",
+    "ex_3_1_5b",
+    "ex_3_2_3",
+    "ex_3_3_3",
+    "ex_3_3_4a",
+    "ex_3_3_4b"
+   ],
+   "qb_files": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TH6"
+   ],
+   "status": "built",
+   "why": "book screens 9, QB cards 9"
+  },
+  {
+   "operation": "Percentile",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [
+    "LIST MATH 5:sum(",
+    "LIST OPS 1:SortA(",
+    "LIST OPS 3:dim(",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "key_routes": [
+    "LIST MATH 5:sum(",
+    "LIST OPS 1:SortA(",
+    "LIST OPS 3:dim("
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TB8"
+   ],
+   "status": "built",
+   "why": "book screens 0, QB cards 3"
+  },
+  {
+   "operation": "Box Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Combination  (nCr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "key_routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_4_5_5b",
+    "ex_4_5_7",
+    "ex_4_5_9",
+    "ex_4_6_1a",
+    "ex_4_6_1b",
+    "ex_4_6_3",
+    "ex_4_6_4a",
+    "ex_4_6_4b"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 8, QB cards 0"
+  },
+  {
+   "operation": "Factorial  (n!)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "MATH PRB 4:!"
+   ],
+   "key_routes": [
+    "MATH PRB 4:!"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_4_5_10",
+    "ex_4_5_11",
+    "ex_4_5_4a",
+    "ex_4_5_4b",
+    "ex_4_5_4c",
+    "ex_4_5_4d",
+    "ex_4_5_4e"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 7, QB cards 0"
+  },
+  {
+   "operation": "Permutation  (nPr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "MATH PRB 2:nPr"
+   ],
+   "key_routes": [
+    "MATH PRB 2:nPr"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_4_5_5a",
+    "ex_4_5_6",
+    "ex_4_5_8",
+    "ex_4_6_2a",
+    "ex_4_6_2b"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 5, QB cards 0"
+  },
+  {
+   "operation": "Distinguishable Permutations",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {},
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Binomial Distribution",
+   "topic": "Binomial",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.4"
+    ],
+    "DBS2": [
+     "6.4"
+    ]
+   },
+   "ff_cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "DISTR A:binompdf(",
+    "DISTR B:binomcdf(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR A:binompdf(",
+    "DISTR B:binomcdf("
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_5_2_4",
+    "ex_5_2_5",
+    "ex_5_2_6",
+    "ex_5_2_7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5"
+   ],
+   "status": "built",
+   "why": "book screens 4, QB cards 7"
+  },
+  {
+   "operation": "Poisson Distribution",
+   "topic": "Poisson",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.5"
+    ],
+    "DBS2": [
+     "6.5"
+    ]
+   },
+   "ff_cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "DISTR C:poissonpdf(",
+    "DISTR D:poissoncdf(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR C:poissonpdf(",
+    "DISTR D:poissoncdf("
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_5_3_3",
+    "ex_5_3_4",
+    "ex_5_3_5",
+    "ex_5_3_6",
+    "ex_5_3_7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "status": "built",
+   "why": "book screens 5, QB cards 8"
+  },
+  {
+   "operation": "Hypergeometric Distribution",
+   "topic": "Hypergeometric",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.6"
+    ],
+    "DBS2": [
+     "6.6"
+    ]
+   },
+   "ff_cards": [
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "key_routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [
+    "BEG_4e_5_4_CQ7"
+   ],
+   "status": "built",
+   "why": "book screens 0, QB cards 1"
+  },
+  {
+   "operation": "Normal Probability",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6,
+    7,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.3",
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    "DISTR 2:normalcdf("
+   ],
+   "key_routes": [
+    "DISTR 2:normalcdf("
+   ],
+   "sources": [
+    "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/36295",
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_n.HTML"
+   ],
+   "book_screens": [
+    "ex_11_1_3",
+    "ex_6_2_10a",
+    "ex_6_2_10b",
+    "ex_6_2_10c",
+    "ex_6_2_10d",
+    "ex_6_2_10e",
+    "ex_6_2_10f",
+    "ex_6_3_1",
+    "ex_6_3_2",
+    "ex_6_3_3a",
+    "ex_6_3_3b",
+    "ex_6_3_3c",
+    "ex_6_5_3",
+    "ex_6_5_4",
+    "ex_6_5_5",
+    "ex_7_2_1a",
+    "ex_7_2_1b",
+    "ex_7_2_2",
+    "ex_7_2_3",
+    "ex_7_2_4",
+    "ex_7_3_1",
+    "ex_7_3_2",
+    "ex_7_3_3",
+    "ex_7_3_4"
+   ],
+   "qb_files": [
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "status": "built",
+   "why": "book screens 24, QB cards 23"
+  },
+  {
+   "operation": "Inverse Normal",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    "DISTR 3:invNorm("
+   ],
+   "key_routes": [
+    "DISTR 3:invNorm("
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_6_4_1",
+    "ex_6_4_2",
+    "ex_6_4_3",
+    "ex_6_4_4",
+    "ex_6_4_5",
+    "ex_6_4_6",
+    "ex_6_4_7"
+   ],
+   "qb_files": [
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6"
+   ],
+   "status": "built",
+   "why": "book screens 7, QB cards 9"
+  },
+  {
+   "operation": "Inverse t  (t critical value)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    "DISTR 4:invT("
+   ],
+   "key_routes": [
+    "DISTR 4:invT("
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_8_2_2",
+    "ex_8_2_3",
+    "ex_8_2_4",
+    "ex_8_2_5",
+    "ex_8_2_6"
+   ],
+   "qb_files": [
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5"
+   ],
+   "status": "built",
+   "why": "book screens 5, QB cards 5"
+  },
+  {
+   "operation": "z-Interval (mean, sigma known)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 7:ZInterval"
+   ],
+   "key_routes": [
+    "STAT TESTS 7:ZInterval"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_8_1_6"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24"
+   ],
+   "status": "built",
+   "why": "book screens 1, QB cards 2"
+  },
+  {
+   "operation": "t-Interval (mean, sigma unknown)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 8:TInterval"
+   ],
+   "key_routes": [
+    "STAT TESTS 8:TInterval"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_8_3_3",
+    "ex_8_3_4"
+   ],
+   "qb_files": [
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 2"
+  },
+  {
+   "operation": "Confidence Interval: Proportion",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.4"
+    ],
+    "DBS2": [
+     "9.3"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "STAT TESTS A:1-PropZInt"
+   ],
+   "key_routes": [
+    "STAT TESTS A:1-PropZInt"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_8_4_4",
+    "ex_8_4_6c"
+   ],
+   "qb_files": [
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 2"
+  },
+  {
+   "operation": "Confidence Interval: Standard Deviation",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Confidence Interval: Variance",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Two-Sample z-Interval (means)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "STAT TESTS 9:2-SampZInt"
+   ],
+   "key_routes": [
+    "STAT TESTS 9:2-SampZInt"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_9_1_3"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 1, QB cards 0"
+  },
+  {
+   "operation": "Two-Sample t-Interval (independent)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "STAT TESTS 0:2-SampTInt"
+   ],
+   "key_routes": [
+    "STAT TESTS 0:2-SampTInt"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_9_2_2",
+    "ex_9_2_3"
+   ],
+   "qb_files": [
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_TH1"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 2"
+  },
+  {
+   "operation": "Two-Sample t-Interval (paired)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 8:TInterval"
+   ],
+   "key_routes": [
+    "STAT TESTS 8:TInterval"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_9_3_4"
+   ],
+   "qb_files": [
+    "BEG_4e_9_3_TH1"
+   ],
+   "status": "built",
+   "why": "book screens 1, QB cards 1"
+  },
+  {
+   "operation": "Two-Sample Proportions z-Interval",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "STAT TESTS B:2-PropZInt"
+   ],
+   "key_routes": [
+    "STAT TESTS B:2-PropZInt"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_9_4_3"
+   ],
+   "qb_files": [
+    "BEG_4e_9_4_TH9"
+   ],
+   "status": "built",
+   "why": "book screens 1, QB cards 1"
+  },
+  {
+   "operation": "z-Test (mean, sigma known)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.2"
+    ],
+    "DBS2": [
+     "10.2"
+    ]
+   },
+   "ff_cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 1:Z-Test",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 1:Z-Test"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_10_2_1",
+    "ex_10_2_2",
+    "ex_10_2_3"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
+  },
+  {
+   "operation": "t-Test (mean, sigma unknown)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.3"
+    ],
+    "DBS2": [
+     "10.3"
+    ]
+   },
+   "ff_cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 2:T-Test",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 2:T-Test"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_10_3_2",
+    "ex_10_3_3",
+    "ex_10_3_4"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
+  },
+  {
+   "operation": "One-Proportion z-Test",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.5"
+    ],
+    "DBS2": [
+     "10.5"
+    ]
+   },
+   "ff_cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "LIST MATH 5:sum(",
+    "LIST OPS 3:dim(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 5:1-PropZTest",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR 3:invNorm(",
+    "LIST MATH 5:sum(",
+    "LIST OPS 3:dim(",
+    "STAT TESTS 5:1-PropZTest"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_10_4_2",
+    "ex_10_4_3",
+    "ex_10_4_4"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
+  },
+  {
+   "operation": "Chi-Square Test for a Variance / Standard Deviation",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {},
+   "ff_cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "DISTR 8:χ²cdf(",
+    "LIST MATH 7:stdDev(",
+    "LIST OPS 3:dim(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR 8:χ²cdf(",
+    "LIST MATH 7:stdDev(",
+    "LIST OPS 3:dim("
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_10_5_1"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 1, QB cards 0"
+  },
+  {
+   "operation": "Chi-Square Critical Value",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_inverse_functions); the card reads a table"
+  },
+  {
+   "operation": "Chi-Square Probability",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "routes": [
+    "DISTR 8:χ²cdf("
+   ],
+   "key_routes": [
+    "DISTR 8:χ²cdf("
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_10_5_1"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 1, QB cards 0"
+  },
+  {
+   "operation": "Chi-Square Test for Goodness of Fit",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.2"
+    ],
+    "DBS2": [
+     "16.2"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "LIST MATH 5:sum(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS D:χ²GOF-Test",
+    "STO→"
+   ],
+   "key_routes": [
+    "LIST MATH 5:sum(",
+    "STAT TESTS D:χ²GOF-Test"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_10_6_2"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 1, QB cards 0"
+  },
+  {
+   "operation": "Chi-Square Test for Association",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.3"
+    ],
+    "DBS2": [
+     "16.3"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "LIST MATH 5:sum(",
+    "MATRIX EDIT ([A], [B])",
+    "STAT TESTS C:χ²-Test"
+   ],
+   "key_routes": [
+    "LIST MATH 5:sum(",
+    "STAT TESTS C:χ²-Test"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_10_7_1",
+    "ex_10_7_2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 2"
+  },
+  {
+   "operation": "Two-Sample z-Test (means)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 3:2-SampZTest",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 3:2-SampZTest"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_11_1_1",
+    "ex_11_1_2"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 2, QB cards 0"
+  },
+  {
+   "operation": "Two-Sample t-Test (independent)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 4:2-SampTTest",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 4:2-SampTTest"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_11_2_1",
+    "ex_11_2_2"
+   ],
+   "qb_files": [
+    "BEG_4e_11_2_TH5"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 1"
+  },
+  {
+   "operation": "Two-Sample t-Test (paired)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 2:T-Test",
+    "STO→"
+   ],
+   "key_routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 2:T-Test"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_11_3_2",
+    "ex_11_3_3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_3_TH1"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 2"
+  },
+  {
+   "operation": "Two-Proportion z-Test",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "LIST MATH 5:sum(",
+    "LIST OPS 3:dim(",
+    "STAT TESTS 6:2-PropZTest"
+   ],
+   "key_routes": [
+    "DISTR 3:invNorm(",
+    "LIST MATH 5:sum(",
+    "LIST OPS 3:dim(",
+    "STAT TESTS 6:2-PropZTest"
+   ],
+   "sources": [
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
+   ],
+   "book_screens": [
+    "ex_11_4_1",
+    "ex_11_4_2"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 2"
+  },
+  {
+   "operation": "Two-Sample F-Test (variances)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "11.5"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS E:2-SampFTest",
+    "STO→"
+   ],
+   "key_routes": [
+    "STAT TESTS E:2-SampFTest"
+   ],
+   "sources": [
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_f.HTML",
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
+   ],
+   "book_screens": [
+    "ex_11_5_1",
+    "ex_11_5_2",
+    "ex_11_5_3"
+   ],
+   "qb_files": [],
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
+  },
+  {
+   "operation": "ANOVA (One-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "15.1"
+    ],
+    "DBS2": [
+     "12.1"
+    ]
+   },
+   "ff_cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS H:ANOVA(",
+    "STO→"
+   ],
+   "key_routes": [
+    "STAT TESTS H:ANOVA("
+   ],
+   "sources": [
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_f.HTML",
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
+   ],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Scatterplot",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Scatterplot"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Correlation Coefficient  r",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "key_routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "status": "built",
+   "why": "book screens 0, QB cards 2"
+  },
+  {
+   "operation": "Coefficient of Determination  r²",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.3"
+    ],
+    "DBS2": [
+     "13.3"
+    ]
+   },
+   "ff_cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "key_routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "status": "built",
+   "why": "book screens 0, QB cards 2"
+  },
+  {
+   "operation": "Simple Linear Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.2"
+    ],
+    "DBS2": [
+     "13.1"
+    ]
+   },
+   "ff_cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "STAT CALC 4:LinReg(ax+b)",
+    "STAT CALC 8:LinReg(a+bx)",
+    "STAT EDIT 1:Edit (list editor)",
+    "VARS Statistics / Y-Vars"
+   ],
+   "key_routes": [
+    "STAT CALC 4:LinReg(ax+b)",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_12_1_3",
+    "ex_12_1_4",
+    "ex_12_1_6",
+    "ex_12_2_1",
+    "ex_12_2_3",
+    "ex_12_2_5",
+    "ex_12_3_1",
+    "ex_12_3_5"
+   ],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "status": "built",
+   "why": "book screens 8, QB cards 2"
+  },
+  {
+   "operation": "Confidence Intervals for Slope & y-Intercept",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_linreg_tests)"
+  },
+  {
+   "operation": "Multiple Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "14.1"
+    ],
+    "DBS2": [
+     "14.1"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Fisher's LSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Tukey's HSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "ANOVA (Two-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.3",
+     "15.4"
+    ],
+    "DBS2": [
+     "12.5",
+     "12.6"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Minimum Sample Size",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    "DISTR 3:invNorm("
+   ],
+   "key_routes": [
+    "DISTR 3:invNorm("
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3"
+   ],
+   "status": "built",
+   "why": "book screens 0, QB cards 3"
+  },
+  {
+   "operation": "Filtering Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Sorting Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Sorting Data"
+   ],
+   "routes": [
+    "LIST OPS 1:SortA(",
+    "LIST OPS 2:SortD(",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "key_routes": [
+    "LIST OPS 1:SortA(",
+    "LIST OPS 2:SortD("
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Subset Calculations",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Discrete Random Variable",
+   "topic": "Probability",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.2"
+    ],
+    "DBS2": [
+     "6.2"
+    ]
+   },
+   "ff_cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "key_routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "sources": [],
+   "book_screens": [
+    "ex_5_1_3",
+    "ex_5_1_4"
+   ],
+   "qb_files": [
+    "BEG_4e_5_1_CQ2_elite"
+   ],
+   "status": "built",
+   "why": "book screens 2, QB cards 1"
+  },
+  {
+   "operation": "F Critical Value",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    9,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_inverse_functions)"
+  },
+  {
+   "operation": "F-Probability (cdf)",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [
+    "DISTR 0:Fcdf("
+   ],
+   "key_routes": [
+    "DISTR 0:Fcdf("
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Multivariate Graphs",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "5.5"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Normal Probability Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Plot"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Side-by-Side Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Stacked Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Time Series Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "2.5"
+    ],
+    "DBS2": [
+     "2.4"
+    ]
+   },
+   "ff_cards": [
+    "Time Series Plot"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Kruskal-Wallis Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.6"
+    ],
+    "DBS2": [
+     "17.6"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Runs Test for Randomness",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.5"
+    ],
+    "DBS2": [
+     "17.5"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Sign Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.1"
+    ],
+    "DBS2": [
+     "17.1"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Spearman Rank Correlation",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.4"
+    ],
+    "DBS2": [
+     "17.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Wilcoxon Rank-Sum Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.3"
+    ],
+    "DBS2": [
+     "17.3"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Wilcoxon Signed-Rank Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.2"
+    ],
+    "DBS2": [
+     "17.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Normal Probability Graph",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.2"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Graph"
+   ],
+   "routes": [
+    "DISTR DRAW 1:ShadeNorm("
+   ],
+   "key_routes": [
+    "DISTR DRAW 1:ShadeNorm("
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Test for Normality",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Test for Normality"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "key_routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "q Critical Value (Tukey)",
+   "topic": "q-distribution",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_inverse_functions)"
+  },
+  {
+   "operation": "Confidence Interval for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS G:LinRegTInt",
+    "VARS Statistics / Y-Vars"
+   ],
+   "key_routes": [
+    "STAT TESTS G:LinRegTInt"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Hypothesis Test for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no command in the card and no source"
+  },
+  {
+   "operation": "Fitted Line Plot with Confidence Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Fitted Line Plot with Prediction Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+  },
+  {
+   "operation": "Multiple Regression with Qualitative Variables",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "14.5"
+    ],
+    "DBS2": [
+     "14.5"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "Regression Prediction Intervals",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "not in TI-84",
+   "why": "the TI-84 has no command for it (source: ti_ref_stat_menus)"
+  },
+  {
+   "operation": "t-Probability (cdf)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    "DISTR 6:tcdf("
+   ],
+   "key_routes": [
+    "DISTR 6:tcdf("
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
+  },
+  {
+   "operation": "Holt-Winters Seasonal Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.5"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Adjusted Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Forecasting Errors",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Mean Absolute Percentage Error (MAPE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Mean Absolute Deviation (MAD)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Moving Average Plot",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Mean Squared Error (MSE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Simple Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Simple Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
+  },
+  {
+   "operation": "Weighted Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Weighted Mean"
+   ],
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "key_routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  }
+ ]
+}

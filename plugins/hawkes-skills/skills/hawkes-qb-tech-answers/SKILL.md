@@ -48,6 +48,10 @@ distribution, Mean / Proportion / Variance Inference, ...); quirks in `reference
 Compute Variable function the route list names for the operation (Analyze > Compare Means and
 Proportions > ..., CDF.NORMAL / IDF.T / PDF.BINOM ...); quirks in `references/spss_quirks.md`.
 
+**TI-84:** the same from `hawkes-tool-ti84` (`references/ti84_routes.json`): the command the route list
+names for the operation (DISTR 2:normalcdf(, STAT TESTS 4:2-SampTTest, STAT CALC 1:1-Var Stats ...);
+quirks in `references/ti84_quirks.md` (no inverse chi-square or F, last-digit differences, Welch df).
+
 ## The rule (non-negotiable)
 
 For EVERY question whose answer is produced by one of the 55 functions:
