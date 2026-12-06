@@ -110,8 +110,17 @@ checks (1) every Beginning Statistics operation with an Excel card has a row in 
 differences by section", (2) routes a card uses that its row does not name (advisory), (2b) guide
 functions no surface teaches, (3) cards the guide names that do not exist, (4) Microsoft links
 with no quoted source in `tool_docs.py`, (5) text naming an Excel version other than Microsoft 365
-(advisory), (6) the "Changes and updates" section exists, (7) route changes since the last
-approved update (`guide_snapshot.json`).
+(advisory), (6) the "Changes and updates" section exists, with no entries before release
+(`guide_release.json`), (7) route changes since the last approved update (`guide_snapshot.json`).
+
+**Changes and updates vs the production log (Hala 2026-12-06).** The guide always has a
+"Changes and updates" section (before Sources, in Contents). Its entries are only what an
+instructor needs after release: an Excel update that changes a result, an output or a step (the
+model: Minitab 22.6, October 2026, keeps the decimals of Welch's df, so 2-sample t intervals and
+p-values changed), or a change in Hawkes support that changes what students see or what is
+graded. One row each: month and year of the change, section, what changed for the instructor.
+Our own production edits (new rows, wording, sources, PDF reprints) never go there: they go in
+`references/guide_changes.md`, the internal log, every time.
 
 **When to run it:** after any OT walk close or FF change that touches an Excel route
 (`excel_impact.py` lists the guide rows that name it), after the monthly release watch flags
@@ -121,9 +130,11 @@ Excel, and before any guide edit.
 that Hala approves first (CLAUDE.md: show changes before applying). Apply only what she approves
 to the HTML, keep the guide house rules (memory instructor-guides: formal lookup tables, no
 working-doc wording, full book name, Technology Instructions, outside links in a new tab, name
-the textbook's method), add one line per change to **Changes and updates**, print the PDF (Edge
+the textbook's method), log the edit in `references/guide_changes.md`, print the PDF (Edge
 headless `--print-to-pdf --no-pdf-header-footer`), commit both, then `audit_excel_guide.py
---accept`.
+--accept`. When the monthly watch finds an Excel release that changes a route's result
+(`excel_impact.py`), the fix list for Hala includes the guide row fix and, after release, its
+"Changes and updates" entry.
 
 ## When Excel changes (monthly watch)
 

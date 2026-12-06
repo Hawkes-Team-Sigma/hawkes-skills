@@ -169,10 +169,24 @@ def main():
           'Excel 2024 or later, or Microsoft 365" stays unless Hala says otherwise.', '']
     L += ['- ' + v.strip() for v in vers] or ['- none']
 
-    # 6. changes section
+    # 6. changes section: only instructor-facing changes after the guide's release (Hala 2026-12-06)
     has = 'id="changes-and-updates"' in g
-    L += ['', '## 6. "Changes and updates" section', '', '- present' if has else '- **missing**']
-    n_find += 0 if has else 1
+    rel_p = os.path.join(REF, 'guide_release.json')
+    released = json.load(open(rel_p, encoding='utf-8')).get('released') if os.path.exists(rel_p) else None
+    i = g.find('id="changes-and-updates"')
+    j = g.find('</section>', i) if i > 0 else -1
+    entries = len(re.findall(r'<tr><td>', g[i:j])) if i > 0 else 0
+    L += ['', '## 6. "Changes and updates" section', '']
+    if not has:
+        L.append('- **missing** (the guide always has it; Hala 2026-12-06)')
+        n_find += 1
+    elif not released:
+        L.append('- present; guide not released yet (references/guide_release.json), so no entries%s' % (
+            '' if not entries else ' -- **%d entries: remove them; pre-release edits go only in '
+            'references/guide_changes.md**' % entries))
+        n_find += 1 if entries else 0
+    else:
+        L.append('- present, released %s, %d entries (instructor-facing changes since release only)' % (released, entries))
 
     # 7. since the last approved guide update
     L += ['', '## 7. Route changes since the last approved guide update', '']
@@ -190,9 +204,10 @@ def main():
         L.append('- no snapshot yet: run `audit_excel_guide.py --accept` after the next approved guide update.')
 
     L += ['', '**Findings: %d** (sections 1, 2b, 3, 4, 6, 7; sections 2 and 5 are advisory).' % n_find, '',
-          'Next: write the fix list (exact new rows and cells, a "Changes and updates" entry for each), show '
-          'it to Hala, apply only what she approves to the HTML, print the PDF (Edge headless '
-          '`--print-to-pdf --no-pdf-header-footer`), then `--accept`.']
+          'Next: write the fix list (exact new rows and cells), show it to Hala, apply only what she '
+          'approves to the HTML, print the PDF (Edge headless `--print-to-pdf --no-pdf-header-footer`), '
+          'log the edit in references/guide_changes.md (internal production log), then `--accept`. '
+          'After release only, an instructor-facing change also gets one "Changes and updates" line in the guide.']
     out = '\n'.join(L) + '\n'
     if a.out:
         open(a.out, 'w', encoding='utf-8').write(out)
