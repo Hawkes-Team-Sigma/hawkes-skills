@@ -169,10 +169,8 @@ def main():
           'Excel 2024 or later, or Microsoft 365" stays unless Hala says otherwise.', '']
     L += ['- ' + v.strip() for v in vers] or ['- none']
 
-    # 6. changes section: only instructor-facing changes after the guide's release (Hala 2026-12-06)
+    # 6. changes section: version row + one row per tool release that changed what we teach (Hala 2026-12-06)
     has = 'id="changes-and-updates"' in g
-    rel_p = os.path.join(REF, 'guide_release.json')
-    released = json.load(open(rel_p, encoding='utf-8')).get('released') if os.path.exists(rel_p) else None
     i = g.find('id="changes-and-updates"')
     j = g.find('</section>', i) if i > 0 else -1
     rows6 = [plain(x) for x in re.findall(r'<tr><td>(.*?)</tr>', g[i:j], re.S)] if i > 0 else []
@@ -181,25 +179,22 @@ def main():
     base = [x for x in rows6 if 'Microsoft 365 Excel, Version' in x]
     entries = len(rows6) - len(base)
     L += ['', '## 6. "Changes and updates" section', '']
-    man = json.load(open(os.path.join(G, 'beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/tool_manifest.json'),
-                         encoding='utf-8')).get('current', {}).get('xl')
-    if has and not base:
-        L.append('- **no version row**: the first row names the Excel version the guide is written for (%s)' % man)
-        n_find += 1
-    elif has and man and man not in base[-1]:
-        L.append('- **version row says "%s" but Excel on record is %s**: before release, update the row; '
-                 'after release, add an entry for what the update changed' % (base[-1], man))
-        n_find += 1
+    manifest = json.load(open(os.path.join(G, 'beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/tool_manifest.json'),
+                              encoding='utf-8'))
+    # logged Excel releases that touch a route ("(?!x)x" = touches nothing) need a row naming them
+    touching = [r for r in manifest.get('releases', {}).get('xl', []) if r.get('affects') not in (None, '', '(?!x)x')]
     if not has:
         L.append('- **missing** (the guide always has it; Hala 2026-12-06)')
         n_find += 1
-    elif not released:
-        L.append('- present; guide not released yet (references/guide_release.json), so no entries%s' % (
-            '' if not entries else ' -- **%d entries: remove them; pre-release edits go only in '
-            'references/guide_changes.md**' % entries))
-        n_find += 1 if entries else 0
+    elif not base:
+        L.append('- **no version row**: the oldest row names the Excel version the steps were first made with')
+        n_find += 1
     else:
-        L.append('- present, released %s, %d entries (instructor-facing changes since release only)' % (released, entries))
+        L.append('- present: version row "%s", %d update rows' % (base[-1][:90], entries))
+    for r in touching:
+        if not any(r['version'] in x for x in rows6):
+            L.append('- **no row for Excel %s (%s)**: %s' % (r['version'], r['date'], r['changes'][:120]))
+            n_find += 1
 
     # 7. since the last approved guide update
     L += ['', '## 7. Route changes since the last approved guide update', '']
@@ -220,7 +215,7 @@ def main():
           'Next: write the fix list (exact new rows and cells), show it to Hala, apply only what she '
           'approves to the HTML, print the PDF (Edge headless `--print-to-pdf --no-pdf-header-footer`), '
           'log the edit in references/guide_changes.md (internal production log), then `--accept`. '
-          'After release only, an instructor-facing change also gets one "Changes and updates" line in the guide.']
+          'An Excel release that changed steps, results or grading also gets one "Changes and updates" row.']
     out = '\n'.join(L) + '\n'
     if a.out:
         open(a.out, 'w', encoding='utf-8').write(out)

@@ -110,20 +110,20 @@ checks (1) every Beginning Statistics operation with an Excel card has a row in 
 differences by section", (2) routes a card uses that its row does not name (advisory), (2b) guide
 functions no surface teaches, (3) cards the guide names that do not exist, (4) Microsoft links
 with no quoted source in `tool_docs.py`, (5) text naming an Excel version other than Microsoft 365
-(advisory), (6) the "Changes and updates" section exists, with no entries before release
-(`guide_release.json`), (7) route changes since the last approved update (`guide_snapshot.json`).
+(advisory), (6) the "Changes and updates" section exists, has the version row, and has a row
+for every logged Excel release that touches our routes, (7) route changes since the last approved
+update (`guide_snapshot.json`).
 
 **Changes and updates vs the production log (Hala 2026-12-06).** The guide always has a
-"Changes and updates" section (before Sources, in Contents). Its first row names the Excel version
-the guide is written for, with its month and year ("Microsoft 365 Excel, Version 2611 (Build
-16.0.20625.20174)", December 2026); the audit checks it against `tool_manifest.json` current.
-Before release a newer Excel only updates that row. After it, the entries are only what an
-instructor needs after release: an Excel update that changes a result, an output or a step (the
-model: Minitab 22.6, October 2026, keeps the decimals of Welch's df, so 2-sample t intervals and
-p-values changed), or a change in Hawkes support that changes what students see or what is
-graded. One row each: month and year of the change, section, what changed for the instructor.
-Our own production edits (new rows, wording, sources, PDF reprints) never go there: they go in
-`references/guide_changes.md`, the internal log, every time.
+"Changes and updates" section (before Sources, in Contents), newest first. Its oldest row names
+the Excel version the steps and results were first made with, and the month ("December 2026 |
+All | Microsoft 365 Excel, Version 2611 (Build 16.0.20625.20174)"). Each later Excel release that
+made us change steps, results or grading gets one row: the month of the release, the sections,
+what changed for the instructor. The model is the Minitab guide: "July 2026 | All | Minitab 22.5"
+then "October 2026 | 9.2, 11.2 | Minitab 22.6 keeps the decimals of Welch's df ...". A release
+that changes nothing we teach gets no row. Our own production edits (new rows, wording, sources,
+PDF reprints) never go there: they go in `references/guide_changes.md`, the internal log, every
+time.
 
 **When to run it:** after any OT walk close or FF change that touches an Excel route
 (`excel_impact.py` lists the guide rows that name it), after the monthly release watch flags

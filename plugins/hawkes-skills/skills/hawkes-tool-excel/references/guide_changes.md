@@ -3,8 +3,8 @@
 Every edit to `beg-evaluation/stat-tools/instructor-guides/BEG4_Excel_Instructor_Guide.html` (+ PDF),
 newest first: date, commit, what changed, why, Hala's approval. This log never goes in the guide
 (Hala 2026-12-06: "production notes stays in the skill internal"). The guide's own "Changes and
-updates" section starts only after release (`guide_release.json`) and lists only changes an
-instructor needs to know.
+updates" section lists the Excel version the steps were first made with, then one row per Excel
+release that made us change steps, results or grading (model: Minitab 22.5 -> 22.6).
 
 ## 2026-12-06: version row
 - First Changes and updates row: "December 2026 | All | Microsoft 365 Excel, Version 2611 (Build
