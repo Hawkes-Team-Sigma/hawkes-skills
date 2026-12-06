@@ -672,3 +672,22 @@ area 1 - alpha for a right tail and 1 - alpha/2 for a two-tailed z or t. Runner:
 `minitab_ch10_capture.r_cdf` is `r_crit` on the CDF dialog (title "Cumulative Probability",
 same ids). The output heads its column P( X <= x ): cite that heading for "subtract from 1",
 never an absence claim. Map: `minitab_ch9_map.CDF_CHI` / `ICDF_CHI`.
+
+## Finish-up probe: Recode, Correlation, Fit Regression Model (2026-12-06)
+
+`_build/probe_minitab_finishup.py` walked seven Finder cards live (evidence `minitab_finishup_probe`).
+What it learned, for the next rig:
+
+- **Third-level menus:** Stat > Regression > Regression > Fit Regression Model. The second
+  "Regression" is NOT role=menuitem; find it by exact text too and hover the match furthest RIGHT
+  of the first (`open_path` in the probe). A role-only search finds one item and stops.
+- **Data > Recode > To Text:** `Recode values in the following columns` is a textarea; Method list
+  "Recode ranges of values"; the ranges table is a grid of unlabelled inputs, three per row (Lower
+  endpoint, Upper endpoint, Recoded value), many rows already drawn, so fill them in reading order;
+  `Endpoints to include` = Lower endpoint only; the new column goes to the end of the worksheet and
+  is named "Recoded C1". Tally lists its text labels in class order.
+- **Correlation:** Variables box `#variables`; Options sub-dialog has Method (Pearson correlation by
+  default) and Confidence level.
+- **Fit Regression Model:** Responses and Continuous predictors boxes by label; Results sub-dialog
+  `#display-of-results` list (Basic tables / Simple tables / Expanded tables); the default Coefficients table has no
+  95% CI column.

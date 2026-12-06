@@ -20,7 +20,7 @@ Entries before 2026-12-06 moved here from `hawkes-ot-walk/references/guide_chang
   Distributions > t form was wrong for the web app, capture `binom_cdf_s1_menu.png`); Sign Test and
   Wilcoxon differences now by Calc > Calculator instead of the LET command. No Choropleth row: Minitab
   has no map (`minitab_graphs_list`). No "Changes and updates" row (our production edit). PDF
-  reprinted; audit 0 findings; snapshot accepted. Capture run for the new cards still to do.
+  reprinted; audit 0 findings; snapshot accepted. Live check the same day (Hala "Capture run now"): every card's steps and numbers matched the web app, no text change (`minitab_finishup_probe`).
 
 ## 2026-12-06: first audit fix list (7 fixes)
 - Hala: "Yes, apply all" (fix list from `audit_minitab_guide.py`, 7 findings). "Functions and
