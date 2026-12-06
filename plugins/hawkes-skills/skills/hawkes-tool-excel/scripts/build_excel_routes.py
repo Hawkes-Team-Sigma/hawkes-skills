@@ -263,6 +263,11 @@ def main():
         if not cards:
             status = 'gap'
             why = 'no Excel card in the Function Finder'
+        elif not routes and card_srcs:
+            # no Excel function exists: the card reads a table, under a sourced
+            # "Excel provides no ... function" note (e.g. q Critical Value (Tukey))
+            status = 'FF only'
+            why = 'no Excel function; the card gives the table route (absence sourced)'
         elif unsourced or not routes:
             status = 'gap'
             why = 'no Microsoft source for ' + (', '.join(sorted(unsourced)) if unsourced else 'the route')

@@ -66,6 +66,18 @@ else.
    `excel_impact.py <route>` and list every other place that uses the route for Hala. Fix none
    of them without her OK (CLAUDE.md: show changes to student text first).
 
+6. **When Excel has no function for an operation** (Hala 2026-12-06), the card opens with the
+   house note in FF `INTRO["xl|<operation>"]`, the form used on 16 FF cards:
+   *"Excel provides no X function. [It provides Y, which ...] Follow the steps below to <the Excel
+   route: a formula, a built quantity, or the textbook table>, or choose a tool that has one: A, B
+   or C."* The absence needs a Microsoft source: the *Statistical functions (reference)* list
+   (`excel_stat_functions`) or the feature's own page. The tool list names **only tools with a
+   route today**, each backed by its own FF card or vendor page, in house order (TI-84, Excel,
+   Desmos, Minitab, R, Rguroo, SPSS, JMP, the Hawkes Tool). Hala's goal is that the Hawkes Tool
+   performs every operation. When a Hawkes feature ships, add "the Hawkes Tool" to every such note
+   for that operation (find them with `excel_impact.py` or by searching INTRO). Example: FF Excel
+   *q Critical Value (Tukey)*, "... or choose a tool that has one: R, SPSS or JMP."
+
 ## When Excel changes (monthly watch)
 
 The scheduled task `ot-tool-release-watch` reads Excel's release notes (Microsoft 365 Current

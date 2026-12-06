@@ -773,17 +773,30 @@
     4
    ],
    "other_books": {},
-   "ff_cards": [],
-   "functions": [],
+   "ff_cards": [
+    "Distinguishable Permutations"
+   ],
+   "functions": [
+    "MULTINOMIAL"
+   ],
    "toolpak": [],
    "charts": [],
-   "key_routes": [],
-   "sources": [],
-   "ot_examples": [],
+   "key_routes": [
+    "MULTINOMIAL"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/multinomial-function-6fa6373c-6533-41a2-a45e-a56db1db1bf6"
+   ],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "status": "gap",
-   "why": "no Excel card in the Function Finder"
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
   },
   {
    "operation": "Binomial Distribution",
@@ -4005,17 +4018,21 @@
      "12.4"
     ]
    },
-   "ff_cards": [],
+   "ff_cards": [
+    "q Critical Value (Tukey)"
+   ],
    "functions": [],
    "toolpak": [],
    "charts": [],
    "key_routes": [],
-   "sources": [],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
-   "status": "gap",
-   "why": "no Excel card in the Function Finder"
+   "status": "FF only",
+   "why": "no Excel function; the card gives the table route (absence sourced)"
   },
   {
    "operation": "Confidence Interval for Slope",

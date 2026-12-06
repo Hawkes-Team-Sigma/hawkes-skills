@@ -1,13 +1,11 @@
 # Excel routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). built 72, FF only 20, gap 2. QB books scanned: BEG4 (110 files with an Excel card). Excel now: 16.0.20625.20174.
+Operations: 94 (Function Finder). built 73, FF only 21, gap 0. QB books scanned: BEG4 (110 files with an Excel card). Excel now: 16.0.20625.20174.
 
 ## Operations
 
 | Operation | BEG4 ch | Routes | OT | QB | Status |
 |---|---|---|---|---|---|
-| Distinguishable Permutations | 4 | - | 0 | 0 | gap: no Excel card in the Function Finder |
-| q Critical Value (Tukey) | - | - | 0 | 0 | gap: no Excel card in the Function Finder |
 | Choropleth Map (County) | 2 | Menu: Map chart | 0 | 0 | FF only: not yet in an OT panel or QB question |
 | Qualitative Frequency Distribution | 2 | Menu: PivotTable | 0 | 0 | FF only: not yet in an OT panel or QB question |
 | Quantitative Frequency Distribution | 2 | Menu: PivotTable | 0 | 0 | FF only: not yet in an OT panel or QB question |
@@ -28,6 +26,7 @@ Operations: 94 (Function Finder). built 72, FF only 20, gap 2. QB books scanned:
 | Weighted Moving Average | - | SUMPRODUCT | 0 | 0 | FF only: only shared helper functions (SUMPRODUCT); OT/QB use not matched |
 | Wilcoxon Rank-Sum Test | - | COUNT, RANK.AVG, SUM | 0 | 0 | FF only: not yet in an OT panel or QB question |
 | Wilcoxon Signed-Rank Test | - | ABS, COUNT, IF, MIN, SUM | 0 | 0 | FF only: only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched |
+| q Critical Value (Tukey) | - | - | 0 | 0 | FF only: no Excel function; the card gives the table route (absence sourced) |
 | Random Samples | 1 | RANDARRAY, RANDBETWEEN, SEQUENCE, SORTBY, TAKE | 2 | 0 | built |
 | Bar Charts | 2 | Chart: Clustered Column | 4 | 0 | built |
 | Dot Plot | 2 | IF, Chart: Scatter, Menu: Sort | 4 | 2 | built |
@@ -43,6 +42,7 @@ Operations: 94 (Function Finder). built 72, FF only 20, gap 2. QB books scanned:
 | Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 17 | 8 | built |
 | Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 2 | 0 | built |
 | Combination  (nCr) | 4 | COMBIN | 8 | 5 | built |
+| Distinguishable Permutations | 4 | MULTINOMIAL | 2 | 0 | built |
 | Factorial  (n!) | 4 | FACT | 7 | 2 | built |
 | Permutation  (nPr) | 4 | PERMUT | 5 | 2 | built |
 | Binomial Distribution | 5 | BINOM.DIST | 6 | 1 | built |
@@ -153,7 +153,7 @@ Operations: 94 (Function Finder). built 72, FF only 20, gap 2. QB books scanned:
 | MOD | 3 | 0 | 1 | yes |
 | MODE.MULT | 3 | 0 | 1 | yes |
 | MODE.SNGL | 1 | 0 | 1 | yes |
-| MULTINOMIAL | 2 | 0 | 0 | yes |
+| MULTINOMIAL | 2 | 0 | 1 | yes |
 | Menu: Filter | 0 | 0 | 1 | yes |
 | Menu: Forecast Sheet | 0 | 0 | 1 | yes |
 | Menu: Map chart | 0 | 0 | 1 | yes |
