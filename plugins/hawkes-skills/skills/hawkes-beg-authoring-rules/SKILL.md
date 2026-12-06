@@ -4559,6 +4559,8 @@ Mixed (Iterated scenario); Sports.
 
 - Pick the single best academic field for the scenario's context.
 - Use **Mixed (Iterated scenario)** only when iterations span different fields.
+- An iterated question whose setting changes from version to version and whose versions share no field is
+  **General**, not Mixed (Hala 2026-12-05, BEG4 Ch5 walk CD2; 6.3's approved Mixed tag, 6.3-A25, stays).
 - Use **General** when no field clearly applies.
 - Common mappings: bottling / quality / process -> Engineering (or
   Agriculture / Food Science for food & beverage); clinical vitals, birth weight,

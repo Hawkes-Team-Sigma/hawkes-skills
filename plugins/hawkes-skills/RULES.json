@@ -25,9 +25,29 @@
  },
  {
   "id": "c10-length",
-  "statement": "A wrong choice's explanation, everything before the closer, is at most 120 rendered characters: one 'Remember that X, not Y.' sentence (TCR C10, clarified 2026-12-05)",
+  "statement": "A wrong choice's explanation, everything before the closer, is at most 120 rendered characters: one 'Remember that X, not Y.' sentence (TCR C10, clarified 2026-12-05). It covers every step and Step-By-Step sub-step, multiple-choice wrong choices and free-response wrong answers alike, and a centred formula after the sentence counts (W12) (Hala 2026-12-05, BEG4 Ch5 walk CT1)",
   "enforced": "ERROR",
   "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "bulk-upload-required-settings",
+  "statement": "Every free-response step sets DecimalAccuracy and ShowPreviousStepAnswer in its own metadata; make_bulk.js refuses a file without them (2026-11-06; checked by the validator, Hala 2026-12-05, BEG4 Ch5 walk CT2)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": []
+ },
+ {
+  "id": "wrong-choice-true-reason",
+  "statement": "A wrong choice with the right conclusion stays when its stated reason is false (24a1601a, the '..., and why?' ruling) and is replaced when its conclusion and reason are both true (Hala 2026-12-05, BEG4 Ch5 walk CD1; reviewer check, adversary lane)",
+  "enforced": "NONE",
+  "error_checks": 0,
   "warn_checks": 0,
   "note_checks": 0,
   "reviewer_items": [],
@@ -2221,8 +2241,8 @@
  {
   "id": "show-prev-step",
   "statement": "ShowPreviousStepAnswer true when a part reuses an earlier answer",
-  "enforced": "WARN",
-  "error_checks": 0,
+  "enforced": "ERROR",
+  "error_checks": 1,
   "warn_checks": 3,
   "note_checks": 0,
   "reviewer_items": [

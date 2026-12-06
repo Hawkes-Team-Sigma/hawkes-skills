@@ -3234,13 +3234,20 @@ def check_wrong_choice_length(q, errors):
     """C10 length (Hala 2026-12-05, BINDING): the "Remember that ..." sentence of a wrong-choice
     explanation is at most 120 rendered characters (the closer "You may want to check your work and
     try again." is not counted). Added after 8.1.CQ2_elite went live at 125: the merger counted it,
-    cited the limit and still recommended it, and nothing checked. Checked in every version."""
-    for si, st in enumerate(q.get("steps") or []):
-        if not isinstance(st, dict) or st.get("answerType") != "multipleChoice":
+    cited the limit and still recommended it, and nothing checked. Checked in every version.
+    Scope (BEG4 Ch5 walk CT1, Hala 2026-12-05 'Yes'): every step AND every Step-By-Step sub-step;
+    multiple-choice wrong choices and free-response wrong answers (credit 0). Everything before the
+    closer counts, a centred formula after the sentence included (W12). It looped over the main steps'
+    multiple choice only, so 5.1.RD3 SBS 5 (147, 206) and the free-response feedback were never measured."""
+    for label, st in _iter_steps(q):
+        atype = st.get("answerType") or ("freeResponse" if "stepByStep" in label else None)
+        if atype not in ("multipleChoice", "freeResponse"):
             continue
         for ai, a in enumerate(st.get("answers") or []):
             if not isinstance(a, dict) or a.get("isCorrect"):
                 continue
+            if atype == "freeResponse" and str(a.get("credit") or "0").strip() not in ("0", "0.0", ""):
+                continue                      # a second accepted route (credit 100), not a wrong answer
             ee = (a.get("explainError") or "").strip()
             if not ee:
                 continue
@@ -3254,8 +3261,25 @@ def check_wrong_choice_length(q, errors):
                 if len(t) > C10_MAX and (worst is None or len(t) > len(worst)):
                     worst = t
             if worst:
-                errors.append(f"steps[{si}].answers[{ai}].EE: the reminder is {len(worst)} rendered characters, over "
+                errors.append(f"{label}.answers[{ai}].EE: the reminder is {len(worst)} rendered characters, over "
                               f"{C10_MAX} (rule C10 length): {worst[:60]!r}...")
+
+
+def check_fr_required_settings(q, errors):
+    """Every free-response step SETS DecimalAccuracy and ShowPreviousStepAnswer in its own metadata.
+    make_bulk.js refuses a file without them (bulk upload does not apply QB's defaults: no DecimalAccuracy
+    grades by whole numbers, no ShowPreviousStepAnswer shows the previous answer; 2026-11-05/06), and the
+    validator and gate let them through (BEG4 Ch5 walk CT2, 5.2-T1 and 5.4-T1, Hala 2026-12-05 'Yes').
+    Same test as make_bulk.js missingSettings: main steps, value missing, null or empty."""
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict) or str(st.get("answerType") or "").lower() != "freeresponse":
+            continue
+        md = st.get("metadata") or {}
+        miss = [k for k in ("DecimalAccuracy", "ShowPreviousStepAnswer") if md.get(k) is None or md.get(k) == ""]
+        if miss:
+            errors.append(f"steps[{si}]: free-response step with {' and '.join(miss)} not set in its metadata -- "
+                          f"make_bulk.js refuses the file; set both (ShowPreviousStepAnswer as a boolean) "
+                          f"(bulk-upload-required-settings, 2026-11-06)")
 
 
 _FR_GEE_BANNED = ("It appears you", "The answer you submitted is incorrect")
@@ -8083,9 +8107,12 @@ _CARD_FIELD = (r'Value(?:\s*\d)?|Mean(?:\s*\(lambda\))?|Std\.\s*Dev\.|Standard d
                r'Sample Average|Pop\.\s*S\.d\.|Population Standard Deviation|x value|Lower x value|Upper x value|'
                r'Area in the left tail|Probability|Lambda|Trials|Successes|'
                # TI-84 fields whose keys are kbd twins (8.1 walk PLATFORM-4, 2026-12-05)
-               r'area(?<!the area)(?<!with area)|C[- ]Level|mu|sigma')   # 'type the area 0.95', 'the z-score with area 0.95' are not fields
+               r'area(?<!the area)(?<!with area)|C[- ]Level|mu|sigma|'
+               # BEG4 Ch5 walk CT6 (5.2-T3, Hala 2026-12-05 'Yes'): TI 'the probability of success 0.3', SPSS
+               # 'then the number of trials 8', Excel column-A labels 'x (successes) 1 in row 1'
+               r'probability of success|[A-Za-z]\s*\((?:successes|trials|success prob[^)]*)\)')   # 'type the area 0.95', 'the z-score with area 0.95' are not fields
 _CARD_LABEL_RUN = re.compile(
-    r'(?:(?:^|\b)(?:enter|set|input|type|fill in|and|with|choose|read)|[,;:])\s+(?:the\s+)?(?:%s)\s*$' % _CARD_FIELD,
+    r'(?:(?:(?:^|\b)(?:enter|set|input|type|fill in|and|with|choose|read|then)|[,;:])\s+|\u2014\s*)(?:the\s+)?(?:%s)\s*$' % _CARD_FIELD,
     re.I)
 
 
@@ -8260,6 +8287,7 @@ def run_checks(data):
     check_correct_option_longest(data, warnings)
     check_wrong_choice_opener(data, warnings)
     check_wrong_choice_length(data, errors)
+    check_fr_required_settings(data, errors)
     check_closing_line_both_answers(data, warnings)
     check_constant_column(data, warnings)
     check_bare_menu_arrow(data, warnings)

@@ -323,7 +323,8 @@ def check(path):
         if si == 0:
             continue
         txt = strip((s.get("questionStatement") or "") + " " + (s.get("solution") or ""))
-        if re.search(r'\b(you found|the probability you found|your answer|found (?:in|above))\b', txt, re.I):
+        # "From Part 1, ..." also reuses an earlier answer (BEG4 Ch5 walk 5.2-T2, Hala 2026-12-05)
+        if re.search(r'\b(you found|the probability you found|your answer|found (?:in|above)|from parts? \d)\b', txt, re.I):
             if str((s.get("metadata") or {}).get("ShowPreviousStepAnswer", "")).lower() != "true":
                 bad.append(f"steps[{si}] reuses step {si-1}'s answer, ShowPreviousStepAnswer not true")
     r.verdict("show-prev-step", bad)

@@ -67,6 +67,14 @@ from .gate_common import D, cell, render_safe
 from .beg4_poisson_normal import _judge, _part
 from .beg4_ch7 import _q, _choices, _rules, _clean
 
+
+def _deg(item, same):
+    """Mark a wrong quantity that equals the key by identity in this version (two equal values swapped,
+    n = 100 for a count and a percent): practice_student exempts exact equality only when it is marked
+    (BEG4 Ch5 walk 5.1-T1, Hala 2026-12-05). A coincidence on real data stays an ERROR."""
+    item[1]['degenerate'] = bool(same)
+    return item
+
 TOPIC_NAMES = ('ch3_skew_change', 'ch3_restore_symmetry', 'ch3_center_choice', 'ch3_weighted_mean',
                'ch3_grouped_mean', 'ch3_spread_rules', 'ch3_cv_compare', 'ch3_empirical_pct',
                'ch3_position_rules', 'ch3_z_pair', 'ch3_z_unusual',
@@ -267,15 +275,15 @@ def quantities(q, row, spec):
                 _q('cv6_inv', 'cv6', 'wrong', (ma, sa, ma / sa * 100, mb, sb, mb / sb * 100), 'the mean divided by sigma'),
                 _q('cv6_samp', 'cv6', 'wrong', (ma, xa, xa / ma * 100, mb, xb, xb / mb * 100), 'the sample sd (n - 1) for a population'),
                 _q('mean2', 'mean2', 'right', (ma, mb), 'the two population means'),
-                _q('mean2_swap', 'mean2', 'wrong', (mb, ma), 'the two means swapped'),
+                _deg(_q('mean2_swap', 'mean2', 'wrong', (mb, ma), 'the two means swapped'), ma == mb),
                 _q('sd2', 'sd2', 'right', (sa, sb), 'the two population standard deviations'),
                 _q('sd2_samp', 'sd2', 'wrong', (xa, xb), 'the sample sd (n - 1) for a population'),
                 _q('sd2_var', 'sd2', 'wrong', (va, vb), 'the variance in place of sigma'),
-                _q('sd2_swap', 'sd2', 'wrong', (sb, sa), 'the two standard deviations swapped'),
+                _deg(_q('sd2_swap', 'sd2', 'wrong', (sb, sa), 'the two standard deviations swapped'), sa == sb),
                 _q('cv2', 'cv2', 'right', (ca, cb), 'the two coefficients of variation'),
                 _q('cv2_x100', 'cv2', 'wrong', (ca / 100, cb / 100), 'the CV ratio not multiplied by 100'),
                 _q('cv2_inv', 'cv2', 'wrong', (ma / sa * 100, mb / sb * 100), 'the mean divided by sigma'),
-                _q('cv2_swap', 'cv2', 'wrong', (cb, ca), 'the two CVs swapped')]
+                _deg(_q('cv2_swap', 'cv2', 'wrong', (cb, ca), 'the two CVs swapped'), ca == cb)]
     elif t == 'ch3_two_sample_sd':
         a, b = _data_from(q, row, spec, 'a'), _data_from(q, row, spec, 'b')
         out += [_q('s2', 's2', 'right', (samp_sd(a), samp_sd(b)), 'the sample standard deviation of each city'),
@@ -335,7 +343,7 @@ def _z_report_vals(q, row, spec):
 def _rank_routes(c, p, cs, ps):
     return [_q('pr', 'pr', 'right', round_half_up(p, 0), 'P = (number of values <= x) / n * 100, rounded'),
             _q('pr_below', 'pr', 'wrong', round_half_up(ps, 0), 'only the values below x counted'),
-            _q('pr_count', 'pr', 'wrong', D(c), 'the count of values <= x, not a percent'),
+            _deg(_q('pr_count', 'pr', 'wrong', D(c), 'the count of values <= x, not a percent'), D(p) == D(c)),
             _q('pr_above', 'pr', 'wrong', 100 - round_half_up(p, 0), 'the percent above x (100 - P)')]
 
 
@@ -1020,7 +1028,8 @@ def _new_quantities(q, row, spec):
         sw = sum(w)
         tot = sum(a * b for a, b in zip(w, x))
         out += [_q('wm', 'wm', 'right', tot / sw, 'the weighted mean sum(w x) / sum(w)'),
-                _q('wm_plain', 'wm', 'wrong', sum(x) / len(x), 'the plain mean of the scores (weights ignored)'),
+                _deg(_q('wm_plain', 'wm', 'wrong', sum(x) / len(x), 'the plain mean of the scores (weights ignored)'),
+                     len(set(w)) == 1),
                 _q('wm_total', 'wm', 'wrong', tot, 'the total sum(w x), not divided by sum(w)')]
         from itertools import permutations
         seen = set()
@@ -1030,7 +1039,8 @@ def _new_quantities(q, row, spec):
             v = sum(w[p[k]] * x[k] for k in range(len(w))) / sw
             if v not in seen:
                 seen.add(v)
-                out.append(_q('wm_mix%d' % len(seen), 'wm', 'wrong', v, 'each score multiplied by another component\'s weight'))
+                out.append(_deg(_q('wm_mix%d' % len(seen), 'wm', 'wrong', v, 'each score multiplied by another component\'s weight'),
+                                all(w[p[k]] == w[k] for k in range(len(w)))))   # equal weights traded: the same sum
         for k in range(len(w)):
             out.append(_q('wm_drop%d' % k, 'wm', 'wrong', (tot - w[k] * x[k]) / sw, 'one component left out of the total'))
     elif t == 'ch3_grouped_mean':

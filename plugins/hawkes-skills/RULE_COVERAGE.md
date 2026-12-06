@@ -4,17 +4,20 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 200 |
-| **not enforced at all** (manual review only) | **28** |
-| enforced as a WARNING only (never blocks) | 98 |
+| tracked rules | 202 |
+| **not enforced at all** (manual review only) | **29** |
+| enforced as a WARNING only (never blocks) | 97 |
 | ADVISORY only — a NOTE, deliberately not enforced | 6 |
-| not in any authoring doc | 39 |
-| not on the reviewer checklist | 123 |
-| validator checks total | 127 ERROR / 207 WARN |
+| not in any authoring doc | 41 |
+| not on the reviewer checklist | 125 |
+| validator checks total | 128 ERROR / 207 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
 
+- **wrong-choice-true-reason** — A wrong choice with the right conclusion stays when its stated reason is false (24a1601a, the '..., and why?' ruling) and is replaced when its conclusion and reason are both true (Hala 2026-12-05, BEG4 Ch5 walk CD1; reviewer check, adversary lane)  
+  documented in: **nowhere**  
+  reviewer: **not checked**
 - **two-route-twins** — When the table and technology routes are both accepted, every listed mistake is stored from both routes with the same feedback, also when both routes give the same key (tech-answers, 2026-11-16; 9.2.RD1 v6/v8, 2026-12-05)  
   documented in: **nowhere**  
   reviewer: **not checked**
@@ -168,7 +171,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 - **source-small** — Source citation wrapped in <small>  (2 warn checks)
 - **tolerance-ladder** — Tolerance is 0 (every route rounds to the same value) or one ULP (a table route differs in the last place) — nothing wider  (1 warn checks)
 - **tolerance-answer-drift** — A correct answer's own tolerance matches the step's — QB grades on one of them and a round trip can swap which  (1 warn checks)
-- **show-prev-step** — ShowPreviousStepAnswer true when a part reuses an earlier answer  (3 warn checks)
 - **eqalign-variable-once** — Inside an \eqalign the left-hand side is written on the FIRST line only; later lines start at the relation. Repeating 'P=' reads as two assertions rather than one derivation. The chain ends ON the result, with \approx whenever ANY iteration does not divide evenly -- and the sentence that used to restate the result then goes  (1 warn checks)
 - **formula-then-case-separate** — A general formula and the same formula for the question's case (nCr, then nCn) are two expressions with a sentence between; &= continuation rows stay in one \eqalign. Paired statements (H0/Ha, np >= 10 / n(1-p) >= 10) are not covered by this ruling  (1 warn checks)
 - **sbs-header-matches-solution** — The SBS header opens with the Solution's 'You were asked to ...' sentence, word for word; a fix to one is a fix to both  (1 warn checks)
@@ -233,6 +235,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `table-highlight-single-lookup` | NONE | 0/0 | — | 2 |
 | `tech-command-twin-when-static` | NONE | 0/0 | 6 | 5 |
 | `two-route-twins` | NONE | 0/0 | — | 0 |
+| `wrong-choice-true-reason` | NONE | 0/0 | — | 0 |
 | `abbrev-minorm` | WARN | 0/1 | 19e | 1 |
 | `abbrev-unit-built` | WARN | 0/2 | 14c, 19t | 4 |
 | `acronym-spoken-letters` | WARN | 0/1 | 19k | 1 |
@@ -305,7 +308,6 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `select-all-one-gee` | WARN | 0/2 | 0, 3 | 3 |
 | `shaded-region-visible` | WARN | 0/1 | — | 1 |
 | `shading-clause-once` | WARN | 0/1 | — | 1 |
-| `show-prev-step` | WARN | 0/3 | 15 | 2 |
 | `signed-number-token` | WARN | 0/2 | 19h | 1 |
 | `software-name-html-twin` | WARN | 0/2 | — | 0 |
 | `solution-closer` | WARN | 0/1 | 19c | 0 |
@@ -337,6 +339,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
 | `aria-label-retired` | ERROR | 6/9 | 0, 7, 8, 13, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
+| `bulk-upload-required-settings` | ERROR | 1/0 | — | 0 |
 | `c10-length` | ERROR | 1/0 | — | 0 |
 | `card-label-not-into-value` | ERROR | 1/0 | — | 1 |
 | `cell-braced-comma` | ERROR | 2/0 | — | 0 |
@@ -381,6 +384,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `prose-mathml` | ERROR | 1/1 | 19h | 1 |
 | `runtogether-spoken` | ERROR | 1/2 | 19j | 1 |
 | `sep-para` | ERROR | 1/0 | — | 4 |
+| `show-prev-step` | ERROR | 1/3 | 15 | 2 |
 | `single-step-no-header` | ERROR | 1/0 | 8 | 1 |
 | `solution-arithmetic` | ERROR | 1/1 | — | 1 |
 | `split-function-one-arg-spoken` | ERROR | 1/0 | — | 1 |

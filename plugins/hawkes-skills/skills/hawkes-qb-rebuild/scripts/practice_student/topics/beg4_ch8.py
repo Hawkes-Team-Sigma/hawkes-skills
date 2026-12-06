@@ -218,11 +218,11 @@ def stem(q, row):
     return re.sub(r'\s+', ' ', render_safe(q, (q.d.get('questionHeader') or '') + ' ' + (q.d.get('questionStatement') or ''), row))
 
 
-def _q(name, fam, kind, value, label, tags=()):
+def _q(name, fam, kind, value, label, tags=(), degenerate=False):
     conv = lambda x: Decimal(x) if isinstance(x, int) else fd(x)
     value = tuple(conv(x) for x in value) if isinstance(value, tuple) else conv(value)
     return name, {'family': fam, 'kind': kind, 'value': value, 'label': label, 'tags': set(tags),
-                  'feedback_expected': False}
+                  'feedback_expected': False, 'degenerate': degenerate}
 
 
 def family_of_text(question, prefix):
@@ -298,8 +298,10 @@ def n_mean_routes(sigma, E, cl):
     out = []
     for nm, z, lab in z_crits(cl):
         v = (z * sigma / E) ** 2
+        # n_round is 'degenerate' where nearest and up give the same whole number: no other answer exists to
+        # tell them apart (practice_student exact-equality exemption, BEG4 Ch5 walk 5.1-T1, 2026-12-05)
         out += [_q('n_' + nm, 'n', 'right', ceil(v), 'n = (z sigma / E)^2 rounded up, ' + lab, (nm,)),
-                _q('n_round_' + nm, 'n', 'wrong', r(v, 0), 'rounded to the nearest whole number, not up (%s)' % lab),
+                _q('n_round_' + nm, 'n', 'wrong', r(v, 0), 'rounded to the nearest whole number, not up (%s)' % lab, degenerate=True),
                 _q('n_down_' + nm, 'n', 'wrong', Decimal(math.floor(v)), 'rounded down (%s)' % lab),
                 _q('n_nosq_' + nm, 'n', 'wrong', ceil(z * sigma / E), 'z sigma / E not squared (%s)' % lab),
                 _q('n_esq_' + nm, 'n', 'wrong', ceil(z ** 2 * sigma / E ** 2), 'sigma not squared (%s)' % lab)]
@@ -313,7 +315,7 @@ def n_prop_routes(cl, E, p=Decimal('0.5')):
     for nm, z, lab in z_crits(cl):
         v = p * (1 - p) * (z / E) ** 2
         out += [_q('n_' + nm, 'n', 'right', ceil(v), 'n = p(1 - p)(z / E)^2 rounded up, ' + lab, (nm,)),
-                _q('n_round_' + nm, 'n', 'wrong', r(v, 0), 'rounded to the nearest whole number, not up (%s)' % lab),
+                _q('n_round_' + nm, 'n', 'wrong', r(v, 0), 'rounded to the nearest whole number, not up (%s)' % lab, degenerate=True),
                 _q('n_down_' + nm, 'n', 'wrong', Decimal(math.floor(v)), 'rounded down (%s)' % lab),
                 _q('n_p_' + nm, 'n', 'wrong', ceil(p * (z / E) ** 2), 'p-hat in place of p-hat(1 - p-hat) (%s)' % lab),
                 _q('n_nosq_' + nm, 'n', 'wrong', ceil(p * (1 - p) * z / E), 'z / E not squared (%s)' % lab),

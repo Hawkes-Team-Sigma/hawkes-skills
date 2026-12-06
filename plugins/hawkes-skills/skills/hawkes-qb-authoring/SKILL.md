@@ -189,6 +189,7 @@ verbatim; the list there wins (aligned 2026-12-05, 9.2 walk): `Business / Manage
 (manufacturing and quality control go under `Engineering`).
 - An abstract concept question with no real-world scenario → `"field": "General"`.
 - A scenario that rotates disciplines per iteration → `"Mixed (Iterated scenario)"`.
+  When the versions share no field at all, use `"General"` (Hala 2026-12-05, BEG4 Ch5 walk CD2; §9).
 - Do **NOT** use `Statistics` — abstract items are `General`.
 ```
 "field": "Public Health",

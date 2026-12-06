@@ -77,6 +77,10 @@ def quantities(q, row, spec):
         Q = dict(_q('tech_' + k, 'p', 'right' if k == want else 'wrong', v,
                     (names[k] + ' by technology') if k == want else names[k] + ' in place of ' + names[want])
                  for k, v in ev.items())
+        # x = 0: P(X <= 0) is P(X = 0) by definition, not a mistake that happens to match (5.3.TB7-10 v2;
+        # practice_student exempts exact equality only when marked, BEG4 Ch5 walk 5.1-T1, Hala 2026-12-05)
+        for k in ev:
+            Q['tech_' + k]['degenerate'] = x == 0 and {k, want} == {'eq', 'le'}
         if want == 'le':
             Q.update([_q('table_le', 'p', 'right', sum(tb[:x + 1]), 'P(X <= x) as the 4-dp table values added')])
         if want == 'lt':

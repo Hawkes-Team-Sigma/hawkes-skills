@@ -12,7 +12,8 @@ NOT RUN counts as FAIL. Evidence lives in <folder>/_content_gate/ and is tied to
     signoff           a person's sign-off on every part whose grading changed  (signoffs.json)
     tool_check        the Solutions' technology values run in the real tools    (tool_check.json)
     review            a fresh independent review of these exact files           (review.json)
-    question_changes  a Question Changes row for every question with graded changes
+    question_changes  a Question Changes row for every question that changed (any change, not only grading;
+                      BEG4 Ch5 walk 5.3-T2, Hala 2026-12-05)
   stage "live" (replace the live questions only when all PASS):
     live_walk         every question walked in Learn as a student              (live_walk.json)
 
@@ -100,7 +101,7 @@ def question_changes(path, needed):
     missing = [n for n in needed if n not in have]
     empty = [n for n in needed if n in have and not have[n].get('changes')]
     if missing:
-        return 'FAIL', '%d question(s) with graded changes have no row, e.g. %s' % (len(missing), missing[0])
+        return 'FAIL', '%d changed question(s) have no row, e.g. %s' % (len(missing), missing[0])
     if empty:
         return 'FAIL', '%d row(s) list no changes, e.g. %s' % (len(empty), empty[0])
     return 'PASS', '%d row(s)' % len(needed)

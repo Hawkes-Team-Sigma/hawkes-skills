@@ -80,7 +80,23 @@ def vlist(vs):
 
 SPOUSE = re.compile(r"\b(wife|wife's|husband|husband's|boyfriend|girlfriend|fianc[eé]e?)\b", re.I)
 PRONOUN = re.compile(r'\b(he|she|him|her|his|hers|himself|herself)\b', re.I)
-DOUBLED = re.compile(r'\b(\w+)\s+\1\b', re.I)
+# Case-sensitive: "of X" followed by a header "x (travelers)" is not a repeat (BEG4 Ch5 walk 5.1-T3, Hala 2026-12-05).
+DOUBLED = re.compile(r'\b(\w+)\s+\1\b')
+# Left out of the repeated-word check (BEG4 Ch5 walk 5.3-T1, Hala 2026-12-05): math reads one token a line, so
+# e^(-lambda) lambda^x reads "lambda lambda"; the tech-block tab bar is followed by its own card heading
+# and each panel's tool-name label by the card heading ("Excel" then "Excel . POISSON.DIST"). 129 false WARNs in 5.3.
+_DOUBLED_SKIP = (re.compile(r'<math\b.*?</math>', re.S), re.compile(r'@Expression\[\d+\]'),
+                 re.compile(r'<div class="qbx-bar[^"]*">.*?</div>', re.S),
+                 re.compile(r'<span class="qbx-ph[^"]*">[^<]*</span>'),     # each panel's tool-name label
+                 re.compile(r'<(\w+)[^>]*\brole="tablist"[^>]*>.*?</\1>', re.S))
+
+
+def doubled_source(raw):
+    # the field without math and without the tech-block tab bar, for the repeated-word check
+    s = str(raw or '')
+    for rx in _DOUBLED_SKIP:
+        s = rx.sub(' # ', s)
+    return s
 NEGZERO = re.compile(r'(?<![\w.])[-−]\s?0(?:\.0+)?(?![\d.]*[1-9])(?!\d)')
 NUMWORD = re.compile(r'(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|'
                      r'thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|'
@@ -278,7 +294,7 @@ def check_text(q, rep):
             if m2:
                 rep.add('ERROR', 'double-sign', place, 'shows two signs in a row (a minus in front of a negative value).',
                         row, t[max(0, m2.start() - 30):m2.end() + 8].replace('\n', ' '))
-            for m in DOUBLED.finditer(re.sub(r'[\d.,]+', '#', t)):
+            for m in DOUBLED.finditer(re.sub(r'[\d.,]+', '#', q.render(doubled_source(raw), row))):
                 if m.group(1) not in ('#', 'that', 'had'):
                     rep.add('WARN', 'doubled-word', place, f'repeats the word "{m.group(1)}".', row)
             s = SPOUSE.search(t)
@@ -605,7 +621,11 @@ def check_grading(q, rep, topic, spec):
                         # dividing by n or n - 1 gives 0), is not a grading problem.
                         exact = any(abs(float(a) - float(b)) < 1e-12
                                     for n in legit for a, b in zip(val, Q[n]['value'] if isinstance(Q[n]['value'], tuple) else (Q[n]['value'],)))
-                        if not exact and 'precision' not in item.get('tags', ()):  # a rounding slip is not a wrong method
+                        # Exact equality is exempt only when the topic marks the quantity 'degenerate' (all values
+                        # equal, so dividing by n or n - 1 gives 0). Without the mark the exemption hid 5.1.CQ2's
+                        # plain mean = E(X) in 7 versions (BEG4 Ch5 walk 5.1-T1, Hala 2026-12-05).
+                        degenerate = item.get('degenerate', False)
+                        if (not exact or not degenerate) and 'precision' not in item.get('tags', ()):  # a rounding slip is not a wrong method
                             rep.add('ERROR', 'mistake-rounds-to-key', lab,
                                     f'{item["label"]} rounds to the correct answer, so a student who makes this mistake '
                                     f'is graded correct. Change this version\'s data.', row, f'{shown} gets {credit}%')

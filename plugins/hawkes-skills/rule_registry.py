@@ -133,8 +133,20 @@ TOPICS = [
     # --- Added 2026-12-05 (finish walk 7.2/9.2, R4): written rules with no registry entry.
     ("c10-length",
      "A wrong choice's explanation, everything before the closer, is at most 120 rendered characters: "
-     "one 'Remember that X, not Y.' sentence (TCR C10, clarified 2026-12-05)",
+     "one 'Remember that X, not Y.' sentence (TCR C10, clarified 2026-12-05). It covers every step and "
+     "Step-By-Step sub-step, multiple-choice wrong choices and free-response wrong answers alike, and a "
+     "centred formula after the sentence counts (W12) (Hala 2026-12-05, BEG4 Ch5 walk CT1)",
      ["rule C10 length"]),
+    ("bulk-upload-required-settings",
+     "Every free-response step sets DecimalAccuracy and ShowPreviousStepAnswer in its own metadata; "
+     "make_bulk.js refuses a file without them (2026-11-06; checked by the validator, Hala 2026-12-05, "
+     "BEG4 Ch5 walk CT2)",
+     ["make_bulk.js refuses the file"]),
+    ("wrong-choice-true-reason",
+     "A wrong choice with the right conclusion stays when its stated reason is false (24a1601a, the "
+     "'..., and why?' ruling) and is replaced when its conclusion and reason are both true (Hala "
+     "2026-12-05, BEG4 Ch5 walk CD1; reviewer check, adversary lane)",
+     ["conclusion and its reason are both true"]),
     ("two-route-twins",
      "When the table and technology routes are both accepted, every listed mistake is stored from both "
      "routes with the same feedback, also when both routes give the same key (tech-answers, 2026-11-16; "

@@ -115,13 +115,15 @@ names the answer; a part answerable by length, wording or odd-one-out; the corre
 that lets you pick without doing the step; feedback that hands over a number that leads to the answer; an earlier
 Solution or ShowPreviousStepAnswer revealing a later answer. Try answers that are wrong but graded right.
 Test each wrong choice against the data, not only against the misconception it stands for: a choice that describes the sample ("... of the 436 patients in the study ...") is checked against the sample value; if the sentence is literally true (TH9 8.4 P4: 184/436 = 42.2% lies in 37.6% to 46.8%), it is defensible and a MUST finding. Every review of TH9 missed this because the choice named a known mistake (Hala 2026-12-03).
+A wrong choice with the right conclusion: keep it when its stated reason is false (24a1601a, the "..., and why?" ruling); replace it when its conclusion and its reason are both true, even if that reason is not the deciding one (Hala 2026-12-05, BEG4 Ch5 walk CD1).
 Memories: no-giveaway-steps, step-prompts-ask-only, hint-level-rule, walk-includes-student-review. TCR D1-D3.
 
 ## tags
 Objective: says what EVERY part asks (verb, cognitive type, topic); not a duplicate in other words; the code comes
 from the bank (hawkes-qb-objectives; never hand-picked); the verb is allowed (objective rule 10: no "find").
 Field: the scenario's discipline from the hawkes-qb-authoring list; no scenario -> General, never Statistics;
-discipline changes across versions -> "Mixed (Iterated scenario)".
+discipline changes across versions -> "Mixed (Iterated scenario)"; versions that share no field -> General (Hala
+2026-12-05, BEG4 Ch5 walk CD2).
 LOD (difficulty): how it was set (memory lod-from-student-audit; QB-source tools/new_lod.py, tools/lod_analysis.json,
 beg4_toc.json), and whether it fits how the STUDENT reviewer actually did (its effort record is in your prompt). A
 mismatch is a finding for Hala with the stored level, its basis and number, the evidence and a proposed level. The
