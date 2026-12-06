@@ -119,7 +119,7 @@ update (`guide_snapshot.json`).
 the Excel version the steps and results were first made with, and the month ("December 2026 |
 All | Microsoft 365 Excel, Version 2611 (Build 16.0.20625.20174)"). Each later Excel release that
 made us change steps, results or grading gets one row: the month of the release, the sections,
-what changed for the instructor. The model is the Minitab guide: "July 2026 | All | Minitab 22.5"
+what changed for the instructor. The start version is the one current (vendor release history) on the date of the tool's first screenshots (first `<tool>_shots` commit); Excel: "June 2026 | All | Version 2606 (Build 16.0.20131.20090)". The model is the Minitab guide: "July 2026 | All | Minitab 22.5"
 then "October 2026 | 9.2, 11.2 | Minitab 22.6 keeps the decimals of Welch's df ...". A release
 that changes nothing we teach gets no row. Our own production edits (new rows, wording, sources,
 PDF reprints) never go there: they go in `references/guide_changes.md`, the internal log, every

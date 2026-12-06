@@ -7,10 +7,20 @@ updates" section lists the Excel version the steps were first made with, then on
 release that made us change steps, results or grading (model: Minitab 22.5 -> 22.6).
 
 
-## 2026-12-06: start rows keep today's version (decision)
-- Hala chose "Keep current version": the Excel guide's start row stays "December 2026 | All |
-  <version on record>". Their first screenshots (from June 2026) mostly have no recorded version, so
-  no older version is named. No guide edit.
+
+## 2026-12-06: start rows = version current at the first screenshots
+- Hala: "well its not hard to know", "the screenshot has date and the releases has dates too" (replaces
+  the "Keep current version" choice). First screenshots = first commit adding `<tool>_shots` in OT
+  `_build`: Excel 2026-06-26, Desmos 06-30, R 07-02, Minitab 07-04, Rguroo 07-06, SPSS 07-14,
+  JMP 08-04, TI 08-11, Hawkes 08-19. Versions from the vendors' release histories on those dates:
+  Excel Version 2606 (Build 16.0.20131.20090, released 2026-06-25, learn.microsoft.com update history);
+  R 4.6.1 (2026-06-24, r-announce) + BSDA 1.2.2 (2023-09-18, CRAN); Rguroo 3.0 (posted 2025-08-18,
+  rguroo.com/release-notes; next 3.6 on 2026-10-22); SPSS 32.0.0.0 (IBM pages dated 2026-04-23);
+  JMP 19.1 (19.1.4 bulletin 2026-07-21, 19.1.5 date unknown, so "19.1"); TI-SmartView CE 6.0.4
+  (TI "Last Update 06/30/2026"); Desmos and Hawkes have no public versions: "as of <month>".
+- Later releases with no known change to our steps get no row (Excel 2607-2611, R 4.6.2, Rguroo 3.6,
+  JMP 19.2.x). Minitab unchanged (22.5 July 2026, 22.6 October 2026). PDFs regenerated.
+
 ## 2026-12-06: version row
 - First Changes and updates row: "December 2026 | All | Microsoft 365 Excel, Version 2611 (Build
   16.0.20625.20174): the version the steps and results in this guide are written for." Hala: "the
