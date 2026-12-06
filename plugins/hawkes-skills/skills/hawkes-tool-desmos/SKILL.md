@@ -103,8 +103,7 @@ sweep. Each walk's close reruns the builder (hawkes-ot-walk step 16).
    other place that uses it for Hala. In an OT walk this is the step-11b reach: OT panels and FF
    cards in the same batch, QB files in "Logged for QB". Outside a walk, fix none without her OK.
 6. **Sources line on the Finder card.** A Function Finder Desmos card names the help article
-   behind its route in `SOURCES["ds|<card>"]` (40 of 88 cards had none on 2026-12-06: proposed to
-   Hala with the expert's first findings).
+   behind its route in `SOURCES["ds|<card>"]` (all 90 cards have one since 2026-12-06).
 
 ## The Desmos instructor guide (Hala 2026-12-06)
 

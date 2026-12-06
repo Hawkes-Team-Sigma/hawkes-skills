@@ -8,6 +8,15 @@ the version the steps and screenshots in this guide were first made with.", then
 change that made us change steps, results or grading. Earlier Desmos entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-06: function rows (Hala "Yes, all")
+- "Functions and differences by section": new 2.1 row Qualitative Frequency Distribution (count(L[L=c])
+  for c=[1...k], categories coded 1 to k); 4.5, 4.6 adds Distinguishable Permutations and
+  n!/(n1!n2!...); 10.5 adds Chi-Square Left-/Right-Tailed Probability (cdf) and Cumulative Probability
+  (Left or Right); 12.3 adds Confidence Intervals for Slope & y-Intercept and ttest(b). PDF reprinted.
+  Same batch: Function Finder r-squared card rewritten, Sources line on all Desmos cards, new Desmos
+  cards Distinguishable Permutations and Qualitative Frequency Distribution. Audit 0 findings;
+  snapshot accepted. No "Changes and updates" row: our own edit, not a Desmos change.
+
 ## 2026-12-06: audit baseline (no edit)
 - First `audit_desmos_guide.py` run: two operations with a Desmos card have no row in "Functions and
   differences by section" (Chi-Square Left-/Right-Tailed Probability, ch 10; Confidence Intervals for

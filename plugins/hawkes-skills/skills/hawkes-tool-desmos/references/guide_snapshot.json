@@ -1,0 +1,681 @@
+{
+ "accepted": "2026-12-06",
+ "operations": {
+  "Random Samples": {
+   "cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    ".random",
+    "shuffle"
+   ],
+   "status": "walked"
+  },
+  "Qualitative Frequency Distribution": {
+   "cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Quantitative Frequency Distribution": {
+   "cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "histogram"
+   ],
+   "status": "built, not walked"
+  },
+  "Bar Charts": {
+   "cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "histogram"
+   ],
+   "status": "built, not walked"
+  },
+  "Dot Plot": {
+   "cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "dotplot"
+   ],
+   "status": "FF only"
+  },
+  "Histogram": {
+   "cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "histogram"
+   ],
+   "status": "built, not walked"
+  },
+  "Line Graph": {
+   "cards": [
+    "Line Graph"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Pareto Chart": {
+   "cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "histogram"
+   ],
+   "status": "built, not walked"
+  },
+  "Pie Chart": {
+   "cards": [
+    "Pie Chart"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Stem-and-Leaf Plot": {
+   "cards": [
+    "Stem-and-Leaf Plot"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Descriptive Statistics: One Variable": {
+   "cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "mean",
+    "median",
+    "quartile",
+    "stats",
+    "stdev",
+    "stdevp",
+    "var"
+   ],
+   "status": "built, not walked"
+  },
+  "Percentile": {
+   "cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Box Plot": {
+   "cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "boxplot"
+   ],
+   "status": "built, not walked"
+  },
+  "Combination  (nCr)": {
+   "cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "nCr"
+   ],
+   "status": "built, not walked"
+  },
+  "Factorial  (n!)": {
+   "cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "!"
+   ],
+   "status": "built, not walked"
+  },
+  "Permutation  (nPr)": {
+   "cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "nPr"
+   ],
+   "status": "built, not walked"
+  },
+  "Distinguishable Permutations": {
+   "cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "!"
+   ],
+   "status": "built, not walked"
+  },
+  "Binomial Distribution": {
+   "cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    ".cdf",
+    ".pdf",
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution",
+    "binomialdist"
+   ],
+   "status": "built, not walked"
+  },
+  "Poisson Distribution": {
+   "cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    ".cdf",
+    ".pdf",
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution",
+    "poissondist"
+   ],
+   "status": "built, not walked"
+  },
+  "Hypergeometric Distribution": {
+   "cards": [
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "nCr"
+   ],
+   "status": "built, not walked"
+  },
+  "Normal Probability": {
+   "cards": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    ".cdf",
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution",
+    "normaldist"
+   ],
+   "status": "walked"
+  },
+  "Inverse Normal": {
+   "cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    ".inversecdf",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "normaldist"
+   ],
+   "status": "built, not walked"
+  },
+  "Inverse t  (t critical value)": {
+   "cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    ".inversecdf",
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution",
+    "tdist"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Interval (mean, sigma known)": {
+   "cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Menu: inference > z-test",
+    "ztest"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Interval (mean, sigma unknown)": {
+   "cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Menu: inference > t-test",
+    "ttest"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Proportion": {
+   "cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Menu: inference > z-test for proportions",
+    "zproptest"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Standard Deviation": {
+   "cards": [
+    "Confidence Interval: Standard Deviation"
+   ],
+   "routes": [
+    ".inversecdf",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "chisqdist"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Interval: Variance": {
+   "cards": [
+    "Confidence Interval: Variance"
+   ],
+   "routes": [
+    ".inversecdf",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "chisqdist"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Interval (means)": {
+   "cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "Menu: inference > z-test",
+    "ztest"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (independent)": {
+   "cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "Menu: inference > t-test",
+    "ttest"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample t-Interval (paired)": {
+   "cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "Menu: inference > t-test",
+    "ttest"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample Proportions z-Interval": {
+   "cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Menu: inference > z-test for proportions",
+    "zproptest"
+   ],
+   "status": "built, not walked"
+  },
+  "z-Test (mean, sigma known)": {
+   "cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Menu: inference > z-test",
+    "Paste data (table)"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Test (mean, sigma unknown)": {
+   "cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Menu: inference > t-test",
+    "Paste data (table)"
+   ],
+   "status": "built, not walked"
+  },
+  "One-Proportion z-Test": {
+   "cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Menu: inference > z-test for proportions"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for a Variance / Standard Deviation": {
+   "cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "stdev"
+   ],
+   "status": "FF only"
+  },
+  "Chi-Square Critical Value": {
+   "cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Probability": {
+   "cards": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "routes": [
+    ".cdf",
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution",
+    "chisqdist"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for Goodness of Fit": {
+   "cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: inference > chi-square goodness of fit test",
+    "chisqgof"
+   ],
+   "status": "built, not walked"
+  },
+  "Chi-Square Test for Association": {
+   "cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: inference > chi-square test for independence",
+    "chisqtest"
+   ],
+   "status": "built, not walked"
+  },
+  "Two-Sample z-Test (means)": {
+   "cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Menu: inference > z-test"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (independent)": {
+   "cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Menu: Probability Distribution",
+    "Menu: inference > t-test",
+    "mean",
+    "stdev"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample t-Test (paired)": {
+   "cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Menu: inference > t-test"
+   ],
+   "status": "walked"
+  },
+  "Two-Proportion z-Test": {
+   "cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Menu: inference > z-test for proportions"
+   ],
+   "status": "walked"
+  },
+  "Two-Sample F-Test (variances)": {
+   "cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "stdev"
+   ],
+   "status": "FF only"
+  },
+  "ANOVA (One-Way)": {
+   "cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Scatterplot": {
+   "cards": [
+    "Scatterplot"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Correlation Coefficient  r": {
+   "cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "Regression (~)"
+   ],
+   "status": "built, not walked"
+  },
+  "Coefficient of Determination  r²": {
+   "cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "Regression (~)"
+   ],
+   "status": "built, not walked"
+  },
+  "Simple Linear Regression": {
+   "cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "Regression (~)"
+   ],
+   "status": "built, not walked"
+  },
+  "Confidence Intervals for Slope & y-Intercept": {
+   "cards": [
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Regression (~)",
+    "ttest"
+   ],
+   "status": "built, not walked"
+  },
+  "Multiple Regression": {
+   "cards": [
+    "Multiple Regression"
+   ],
+   "routes": [
+    "Regression (~)"
+   ],
+   "status": "built, not walked"
+  },
+  "Minimum Sample Size": {
+   "cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    ".cdf",
+    ".inversecdf",
+    "chisqdist",
+    "normaldist"
+   ],
+   "status": "built, not walked"
+  },
+  "Discrete Random Variable": {
+   "cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [
+    "Menu: Probability Distribution",
+    "stdev",
+    "var"
+   ],
+   "status": "built, not walked"
+  },
+  "F Critical Value": {
+   "cards": [
+    "F Critical Value"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "F-Probability (cdf)": {
+   "cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Side-by-Side Bar Chart": {
+   "cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Stacked Bar Chart": {
+   "cards": [
+    "Stacked Bar Chart"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Time Series Plot": {
+   "cards": [
+    "Time Series Plot"
+   ],
+   "routes": [],
+   "status": "FF only"
+  },
+  "Confidence Interval for Slope": {
+   "cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "Menu: Confidence Interval",
+    "Regression (~)",
+    "ttest"
+   ],
+   "status": "built, not walked"
+  },
+  "Hypothesis Test for Slope": {
+   "cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "Regression (~)",
+    "ttest"
+   ],
+   "status": "built, not walked"
+  },
+  "Regression Prediction Intervals": {
+   "cards": [
+    "Regression Prediction Intervals"
+   ],
+   "routes": [
+    ".inversecdf",
+    "Regression (~)",
+    "tdist"
+   ],
+   "status": "built, not walked"
+  },
+  "t-Probability (cdf)": {
+   "cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    ".cdf",
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution",
+    "tdist"
+   ],
+   "status": "built, not walked"
+  }
+ }
+}

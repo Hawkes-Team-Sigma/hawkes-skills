@@ -117,18 +117,28 @@
      "3.2"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
+   "ff_cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "List",
+    "List comprehension",
+    "List filter",
+    "count"
+   ],
    "key_routes": [],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/4407889068557-Lists"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Desmos card in the Function Finder"
+   "status": "FF only",
+   "why": "only shared helpers or a template (List, List comprehension, List filter, count)"
   },
   {
    "operation": "Quantitative Frequency Distribution",
@@ -525,7 +535,11 @@
     "stdevp",
     "var"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations",
+    "https://help.desmos.com/hc/en-us/articles/4405017454477--What-s-New-at-Desmos-Studio"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "3.1.1",
@@ -596,7 +610,10 @@
     "sort"
    ],
    "key_routes": [],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/4407889068557-Lists"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -630,7 +647,10 @@
    "key_routes": [
     "boxplot"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "3.3.6",
@@ -824,18 +844,47 @@
     4
    ],
    "other_books": {},
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
+   "ff_cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "!"
+   ],
+   "key_routes": [
+    "!"
+   ],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
    "typed_inference": [],
-   "ot_examples": [],
-   "qb_files": [],
-   "ot_versions": [],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
    "ot_walked": [],
-   "ot_not_walked": [],
-   "status": "gap",
-   "why": "no Desmos card in the Function Finder"
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Binomial Distribution",
@@ -872,7 +921,9 @@
     "Menu: Probability Distribution",
     "binomialdist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "5.1.3",
@@ -969,7 +1020,9 @@
     "Menu: Probability Distribution",
     "poissondist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "5.1.3",
@@ -1056,7 +1109,9 @@
    "key_routes": [
     "nCr"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "5.4.2",
@@ -1278,7 +1333,9 @@
     "Menu: Probability Distribution",
     "normaldist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "6.2.10a",
@@ -1654,7 +1711,9 @@
     "Menu: Probability Distribution",
     "chisqdist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.1.8",
@@ -1736,7 +1795,9 @@
     "Menu: Probability Distribution",
     "chisqdist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.1.8",
@@ -3083,7 +3144,9 @@
     "Menu: Table"
    ],
    "key_routes": [],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3116,7 +3179,9 @@
    "key_routes": [
     "Regression (~)"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [
@@ -3146,17 +3211,26 @@
    "ff_cards": [
     "Coefficient of Determination  r²"
    ],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
+   "routes": [
+    "Regression (~)"
+   ],
+   "key_routes": [
+    "Regression (~)"
+   ],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
    "typed_inference": [],
    "ot_examples": [],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
    "ot_versions": [],
    "ot_walked": [],
    "ot_not_walked": [],
-   "status": "gap",
-   "why": "no catalog route in the card and no source"
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Simple Linear Regression",
@@ -3181,7 +3255,9 @@
    "key_routes": [
     "Regression (~)"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [
@@ -3262,7 +3338,9 @@
    "key_routes": [
     "Regression (~)"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [
@@ -3475,7 +3553,9 @@
    "key_routes": [
     "Paste data (table)"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -3538,7 +3618,10 @@
     "stdev",
     "var"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "5.1.3",
@@ -3721,7 +3804,9 @@
     ".inversecdf",
     "normaldist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4008,7 +4093,10 @@
     "Regression (~)",
     "normaldist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions",
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4041,7 +4129,9 @@
     ".inversecdf",
     "normaldist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4270,7 +4360,10 @@
     "Regression (~)",
     "tdist"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions",
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [
@@ -4418,7 +4511,9 @@
     "abs"
    ],
    "key_routes": [],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4407889068557-Lists"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4447,7 +4542,9 @@
    "key_routes": [
     "mean"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4477,7 +4574,9 @@
    "key_routes": [
     "mean"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4503,7 +4602,9 @@
     "Menu: Table"
    ],
    "key_routes": [],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4531,7 +4632,9 @@
    "key_routes": [
     "mean"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4583,7 +4686,9 @@
    "key_routes": [
     "mean"
    ],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],
@@ -4611,7 +4716,10 @@
     "total"
    ],
    "key_routes": [],
-   "sources": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/4407889068557-Lists"
+   ],
    "typed_inference": [],
    "ot_examples": [],
    "qb_files": [],

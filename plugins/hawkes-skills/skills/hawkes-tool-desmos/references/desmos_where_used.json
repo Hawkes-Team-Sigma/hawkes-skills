@@ -74,6 +74,7 @@
     "BEG_4e_4_5_TB58"
    ],
    "ff": [
+    "Distinguishable Permutations",
     "Factorial  (n!)"
    ],
    "ot_walk": {
@@ -476,6 +477,7 @@
     "Percentile: Rank of a Data Value",
     "Percentile: Value at a Given Percentile",
     "Poisson Probability Distribution (table)",
+    "Qualitative Frequency Distribution",
     "Quantitative Frequency Distribution",
     "Random Samples",
     "Side-by-Side Bar Chart",
@@ -539,6 +541,7 @@
    "ot": [],
    "qb": [],
    "ff": [
+    "Qualitative Frequency Distribution",
     "Simple Moving Average",
     "Weighted Moving Average"
    ],
@@ -562,7 +565,8 @@
    "ff": [
     "Chi-Square Test for Goodness of Fit",
     "Minimum Sample Size",
-    "Percentile: Rank of a Data Value"
+    "Percentile: Rank of a Data Value",
+    "Qualitative Frequency Distribution"
    ],
    "ot_walk": {
     "3.3.2": "not walked",
@@ -1671,6 +1675,7 @@
     "BEG_4e_12_2_TH6"
    ],
    "ff": [
+    "Coefficient of Determination  r²",
     "Confidence Interval for Slope",
     "Confidence Intervals for Slope & y-Intercept",
     "Correlation Coefficient  r",
@@ -1682,10 +1687,12 @@
    ],
    "ot_walk": {},
    "desmos_help": [
-    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+    "https://help.desmos.com/hc/en-us/articles/4406972958733",
+    "https://www.desmos.com/calculator"
    ],
    "tool_docs_keys": [
-    "desmos_regressions"
+    "desmos_regressions",
+    "desmos_live_r2"
    ],
    "wanted_keys": []
   },
@@ -2041,7 +2048,8 @@
    ],
    "qb": [],
    "ff": [
-    "Percentile: Rank of a Data Value"
+    "Percentile: Rank of a Data Value",
+    "Qualitative Frequency Distribution"
    ],
    "ot_walk": {
     "3.3.2": "not walked"

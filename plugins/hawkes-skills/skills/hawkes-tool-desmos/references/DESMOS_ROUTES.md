@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). walked 6, built, not walked 40, FF only 25, gap 22, not in Desmos 1. OT Desmos panels walked: 14 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 6, built, not walked 42, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 14 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -8,9 +8,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 
 | Operation | BEG4 ch | Routes | OT (walked) | QB | Status |
 |---|---|---|---|---|---|
-| Qualitative Frequency Distribution | 2 | - | 0 (0) | 0 | gap: no Desmos card in the Function Finder |
-| Distinguishable Permutations | 4 | - | 0 (0) | 0 | gap: no Desmos card in the Function Finder |
-| Coefficient of Determination  r² | 12 | - | 0 (0) | 0 | gap: no catalog route in the card and no source |
 | ANOVA (Two-Way) | - | - | 0 (0) | 0 | gap: no Desmos card in the Function Finder |
 | Adjusted Exponential Smoothing | - | - | 0 (0) | 0 | gap: no Desmos card in the Function Finder |
 | Filtering Data | - | - | 0 (0) | 0 | gap: no Desmos card in the Function Finder |
@@ -33,6 +30,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Dot Plot | 2 | List, dotplot | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Line Graph | 2 | - | 0 (0) | 0 | FF only: no catalog route in the card (sourced) |
 | Pie Chart | 2 | Template dpkkifdtyf | 0 (0) | 0 | FF only: only shared helpers or a template (Template dpkkifdtyf) |
+| Qualitative Frequency Distribution | 2 | List, List comprehension, List filter, count | 0 (0) | 0 | FF only: only shared helpers or a template (List, List comprehension, List filter, count) |
 | Side-by-Side Bar Chart | 2 | List, Template fsdgcqcbux | 0 (0) | 0 | FF only: only shared helpers or a template (List, Template fsdgcqcbux) |
 | Stacked Bar Chart | 2 | List, Template z1obo72rvx | 0 (0) | 0 | FF only: only shared helpers or a template (List, Template z1obo72rvx) |
 | Stem-and-Leaf Plot | 2 | Template jhewb6grwq | 0 (0) | 0 | FF only: only shared helpers or a template (Template jhewb6grwq) |
@@ -62,6 +60,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Box Plot | 3 | List, boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (0) | 3 | built, not walked: no OT panel walked yet |
 | Combination  (nCr) | 4 | nCr | 8 (0) | 5 | built, not walked: no OT panel walked yet |
+| Distinguishable Permutations | 4 | ! | 7 (0) | 2 | built, not walked: no OT panel walked yet |
 | Factorial  (n!) | 4 | ! | 7 (0) | 2 | built, not walked: no OT panel walked yet |
 | Permutation  (nPr) | 4 | nPr | 5 (0) | 2 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, binomialdist | 15 (0) | 17 | built, not walked: no OT panel walked yet |
@@ -88,6 +87,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | One-Proportion z-Test | 10 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions, length, total | 13 (0) | 2 | built, not walked: no OT panel walked yet |
 | t-Test (mean, sigma unknown) | 10 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > t-test, Paste data (table) | 13 (0) | 2 | built, not walked: no OT panel walked yet |
 | z-Test (mean, sigma known) | 10 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test, Paste data (table) | 13 (0) | 2 | built, not walked: no OT panel walked yet |
+| Coefficient of Determination  r² | 12 | Regression (~) | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Interval for Slope | 12 | List, Menu: Confidence Interval, Regression (~), ttest | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Intervals for Slope & y-Intercept | 12 | List, Menu: Confidence Interval, Regression (~), ttest | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Correlation Coefficient  r | 12 | Regression (~) | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
@@ -141,15 +141,15 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 
 | Route | Kind | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| ! | function | 7 | 2 | 1 | desmos_counting |
+| ! | function | 7 | 2 | 2 | desmos_counting |
 | .cdf | method | 22 | 10 | 9 | desmos_cdf |
 | .inversecdf | method | 16 | 7 | 9 | desmos_inversecdf |
 | .pdf | method | 7 | 6 | 4 | desmos_pdf |
 | .random | method | 1 | 0 | 1 | desmos_random_help |
 | Arithmetic | language | 32 | 5 | 3 | desmos_evaluate |
-| List | language | 39 | 11 | 28 | desmos_lists |
-| List comprehension | language | 0 | 0 | 2 | desmos_list_comprehension |
-| List filter | language | 2 | 0 | 3 | desmos_lists |
+| List | language | 39 | 11 | 29 | desmos_lists |
+| List comprehension | language | 0 | 0 | 3 | desmos_list_comprehension |
+| List filter | language | 2 | 0 | 4 | desmos_lists |
 | Menu: Confidence Interval | menu | 13 | 12 | 9 | desmos_inference_ci |
 | Menu: Cumulative Probability | menu | 76 | 59 | 30 | desmos_regions, desmos_cdf |
 | Menu: Cumulative Probability > Bounds | menu | 18 | 21 | 8 | desmos_bounds_equal_tails, desmos_cumulative_bounds |
@@ -164,7 +164,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | Menu: inference > z-test | menu | 9 | 4 | 4 | desmos_inference_ztest, desmos_inference_tests |
 | Menu: inference > z-test for proportions | menu | 9 | 6 | 4 | desmos_inference_zprop |
 | Paste data (table) | menu | 1 | 0 | 3 | desmos_paste_table |
-| Regression (~) | language | 0 | 2 | 8 | desmos_regressions |
+| Regression (~) | language | 0 | 2 | 9 | desmos_regressions, desmos_live_r2 |
 | Template 5whlbposov | template | 7 | 0 | 4 | ours |
 | Template 9sk69ria4t | template | 1 | 0 | 1 | ours |
 | Template azlvkn2tzn | template | 3 | 0 | 1 | ours |
@@ -180,7 +180,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | chisqdist | function | 1 | 0 | 5 | desmos_chisqdist, desmos_distributions |
 | chisqgof | function | 0 | 0 | 1 | desmos_typed_inference |
 | chisqtest | function | 2 | 1 | 1 | desmos_typed_inference |
-| count | function | 1 | 0 | 1 | desmos_count |
+| count | function | 1 | 0 | 2 | desmos_count |
 | discretedist | function | 1 | 0 | 0 | desmos_distributions |
 | dotplot | function | 0 | 0 | 1 | desmos_visualizations, desmos_dotplot |
 | histogram | function | 4 | 0 | 4 | desmos_visualizations, desmos_histogram_scale |

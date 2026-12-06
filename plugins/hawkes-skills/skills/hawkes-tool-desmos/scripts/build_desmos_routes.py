@@ -68,7 +68,7 @@ CATALOG = {
     'ztest': ('function', ['desmos_typed_inference']), 'zproptest': ('function', ['desmos_typed_inference']),
     'chisqtest': ('function', ['desmos_typed_inference']), 'chisqgof': ('function', ['desmos_typed_inference']),
     'int': ('function', ['desmos_integrals']),
-    'Regression (~)': ('language', ['desmos_regressions']),
+    'Regression (~)': ('language', ['desmos_regressions', 'desmos_live_r2']),
     # helpers
     'sqrt': ('function', ['desmos_sqrt_abs']), 'abs': ('function', ['desmos_live_length_abs']),
     'ceil': ('function', ['desmos_ceil']), 'floor': ('function', ['desmos_ceil']),
