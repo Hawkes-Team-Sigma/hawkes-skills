@@ -1,105 +1,105 @@
 # Excel routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). built 73, FF only 21, gap 0. QB books scanned: BEG4 (110 files with an Excel card). Excel now: 16.0.20625.20174.
+Operations: 94 (Function Finder). walked 10, built, not walked 48, FF only 36, gap 0. OT Excel panels walked: 14 of 172. QB books scanned: BEG4 (110 files with an Excel card). Excel now: 16.0.20625.20174.
 
 ## Operations
 
-| Operation | BEG4 ch | Routes | OT | QB | Status |
+| Operation | BEG4 ch | Routes | OT (walked) | QB | Status |
 |---|---|---|---|---|---|
-| Choropleth Map (County) | 2 | Menu: Map chart | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Qualitative Frequency Distribution | 2 | Menu: PivotTable | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Quantitative Frequency Distribution | 2 | Menu: PivotTable | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Discrete Random Variable | 5 | SQRT, SUMPRODUCT | 0 | 0 | FF only: only shared helper functions (SQRT, SUMPRODUCT); OT/QB use not matched |
-| ANOVA (Two-Way) | - | ToolPak: Anova: Two-Factor Without Replication | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Adjusted Exponential Smoothing | - | SUM | 0 | 0 | FF only: only shared helper functions (SUM); OT/QB use not matched |
-| Filtering Data | - | Menu: Filter | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Forecasting Errors | - | ABS, AVERAGE | 0 | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
-| Holt-Winters Seasonal Smoothing | - | Menu: Forecast Sheet | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Kruskal-Wallis Test | - | RANK.EQ, SUM | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Mean Absolute Deviation (MAD) | - | ABS, AVERAGE | 0 | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
-| Mean Absolute Percentage Error (MAPE) | - | ABS, AVERAGE | 0 | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
-| Mean Squared Error (MSE) | - | ABS, AVERAGE | 0 | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
-| Moving Average Plot | - | AVERAGE, ToolPak: Moving Average | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Simple Moving Average | - | AVERAGE | 0 | 0 | FF only: only shared helper functions (AVERAGE); OT/QB use not matched |
-| Spearman Rank Correlation | - | RANK.AVG, SUM | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Tukey's HSD | - | ABS, COUNT, SQRT | 0 | 0 | FF only: only shared helper functions (ABS, COUNT, SQRT); OT/QB use not matched |
-| Weighted Moving Average | - | SUMPRODUCT | 0 | 0 | FF only: only shared helper functions (SUMPRODUCT); OT/QB use not matched |
-| Wilcoxon Rank-Sum Test | - | COUNT, RANK.AVG, SUM | 0 | 0 | FF only: not yet in an OT panel or QB question |
-| Wilcoxon Signed-Rank Test | - | ABS, COUNT, IF, MIN, SUM | 0 | 0 | FF only: only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched |
-| q Critical Value (Tukey) | - | - | 0 | 0 | FF only: no Excel function; the card gives the table route (absence sourced) |
-| Random Samples | 1 | RANDARRAY, RANDBETWEEN, SEQUENCE, SORTBY, TAKE | 2 | 0 | built |
-| Bar Charts | 2 | Chart: Clustered Column | 4 | 0 | built |
-| Dot Plot | 2 | IF, Chart: Scatter, Menu: Sort | 4 | 2 | built |
-| Histogram | 2 | SUM, ToolPak: Histogram, Chart: Clustered Column, Chart: Histogram | 4 | 0 | built |
-| Line Graph | 2 | Chart: Line | 1 | 0 | built |
-| Pareto Chart | 2 | Chart: Pareto | 1 | 0 | built |
-| Pie Chart | 2 | SUM, Chart: Pie | 1 | 0 | built |
-| Side-by-Side Bar Chart | 2 | Chart: Clustered Column | 4 | 0 | built |
-| Stacked Bar Chart | 2 | Chart: Stacked Column | 1 | 0 | built |
-| Stem-and-Leaf Plot | 2 | MOD, TEXTJOIN, Menu: Sort | 4 | 2 | built |
-| Time Series Plot | 2 | Chart: Line | 1 | 0 | built |
-| Box Plot | 3 | Chart: Box and Whisker | 1 | 0 | built |
-| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 17 | 8 | built |
-| Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 2 | 0 | built |
-| Combination  (nCr) | 4 | COMBIN | 8 | 5 | built |
-| Distinguishable Permutations | 4 | MULTINOMIAL | 2 | 0 | built |
-| Factorial  (n!) | 4 | FACT | 7 | 2 | built |
-| Permutation  (nPr) | 4 | PERMUT | 5 | 2 | built |
-| Binomial Distribution | 5 | BINOM.DIST | 6 | 1 | built |
-| Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 | 0 | built |
-| Poisson Distribution | 5 | POISSON.DIST | 7 | 1 | built |
-| Inverse Normal | 6 | NORM.INV, NORM.S.INV | 26 | 7 | built |
-| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 54 | 11 | built |
-| Confidence Interval: Proportion | 8 | CONFIDENCE.NORM, SQRT | 3 | 2 | built |
-| Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 19 | 2 | built |
-| Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 19 | 2 | built |
-| Inverse t  (t critical value) | 8 | T.INV, T.INV.2T | 11 | 6 | built |
-| Minimum Sample Size | 8 | CHISQ.DIST.RT, FILTER, LET, MIN, NORM.S.INV, ROUNDUP, SEQUENCE | 27 | 6 | built |
-| t-Interval (mean, sigma unknown) | 8 | AVERAGE, CONFIDENCE.T, COUNT, STDEV.S, ToolPak: Descriptive Statistics | 12 | 6 | built |
-| t-Probability (cdf) | 8 | T.DIST, T.DIST.RT | 3 | 0 | built |
-| z-Interval (mean, sigma known) | 8 | CONFIDENCE.NORM | 3 | 2 | built |
-| Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 24 | 6 | built |
-| Two-Sample t-Interval (independent) | 9 | SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 7 | 6 | built |
-| Two-Sample t-Interval (paired) | 9 | AVERAGE, CONFIDENCE.T, STDEV.S | 4 | 6 | built |
-| Two-Sample z-Interval (means) | 9 | NORM.S.INV, SQRT | 24 | 6 | built |
-| F Critical Value | 9,11 | F.INV.RT | 5 | 0 | built |
-| Chi-Square Critical Value | 10 | CHISQ.INV, CHISQ.INV.RT | 19 | 2 | built |
-| Chi-Square Probability | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNT, COUNTA, COUNTIF, COUNTIFS, ROWS, STDEV.S, SUM, SUMPRODUCT | 23 | 6 | built |
-| Chi-Square Test for Association | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNTIFS, ROWS, SUM, SUMPRODUCT | 19 | 2 | built |
-| Chi-Square Test for Goodness of Fit | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COUNT, COUNTA, COUNTIF, SUM, SUMPRODUCT | 19 | 2 | built |
-| Chi-Square Test for a Variance / Standard Deviation | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, COUNT, STDEV.S | 23 | 6 | built |
-| One-Proportion z-Test | 10 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 30 | 8 | built |
-| t-Test (mean, sigma unknown) | 10 | ABS, AVERAGE, COUNT, SQRT, STDEV.S, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T | 14 | 9 | built |
-| z-Test (mean, sigma known) | 10 | ABS, AVERAGE, COUNT, MIN, NORM.S.DIST, NORM.S.INV, SQRT, Z.TEST | 30 | 8 | built |
-| ANOVA (One-Way) | 11 | ToolPak: Anova: Single Factor | 1 | 0 | built |
-| F-Probability (cdf) | 11 | F.DIST | 1 | 0 | built |
-| Two-Proportion z-Test | 11 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 30 | 8 | built |
-| Two-Sample F-Test (variances) | 11 | F.DIST, F.DIST.RT, F.INV, F.INV.RT, ToolPak: F-Test Two-Sample for Variances | 6 | 0 | built |
-| Two-Sample t-Test (independent) | 11 | ABS, BETA.DIST, BETA.INV, SQRT, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 13 | 7 | built |
-| Two-Sample t-Test (paired) | 11 | ToolPak: t-Test: Paired Two Sample for Means | 2 | 1 | built |
-| Two-Sample z-Test (means) | 11 | ABS, NORM.S.DIST, NORM.S.INV, SQRT, ToolPak: z-Test: Two Sample for Means | 30 | 8 | built |
-| Coefficient of Determination  r² | 12 | RSQ | 0 | 1 | built |
-| Confidence Interval for Slope | 12 | ToolPak: Regression | 0 | 1 | built |
-| Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 0 | 1 | built |
-| Correlation Coefficient  r | 12 | CORREL | 0 | 1 | built |
-| Hypothesis Test for Slope | 12 | ToolPak: Regression, Formula: typed arithmetic | 2 | 1 | built |
-| Multiple Regression | 12 | IF, ToolPak: Regression | 0 | 1 | built |
-| Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 6 | 7 | built |
-| Scatterplot | 12 | Chart: Scatter | 1 | 0 | built |
-| Simple Linear Regression | 12 | ToolPak: Regression | 0 | 1 | built |
-| Fisher's LSD | - | ABS, COUNT, SQRT, T.INV | 5 | 0 | built |
-| Fitted Line Plot with Confidence Interval | - | ToolPak: Regression, Chart: Scatter, Menu: Trendline | 1 | 1 | built |
-| Fitted Line Plot with Prediction Interval | - | ToolPak: Regression, Menu: Trendline | 0 | 1 | built |
-| Multiple Regression with Qualitative Variables | - | IF, ToolPak: Regression | 0 | 1 | built |
-| Multivariate Graphs | - | Chart: Scatter | 1 | 0 | built |
-| Normal Probability Graph | - | NORM.S.INV, Chart: Scatter, Menu: Sort, Menu: Trendline | 28 | 8 | built |
-| Normal Probability Plot | - | NORM.INV, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 7 | 3 | built |
-| Runs Test for Randomness | - | ABS, COUNTIF, IF, MEDIAN, NORM.S.DIST, SQRT, SUMPRODUCT | 22 | 3 | built |
-| Sign Test | - | NORM.S.DIST, SQRT | 17 | 2 | built |
-| Simple Exponential Smoothing | - | Formula: typed arithmetic | 2 | 0 | built |
-| Sorting Data | - | Menu: Sort | 4 | 2 | built |
-| Subset Calculations | - | SUBTOTAL, SUM | 0 | 2 | built |
-| Test for Normality | - | NORM.S.INV, Menu: Trendline | 24 | 6 | built |
+| Choropleth Map (County) | 2 | Menu: Map chart | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Qualitative Frequency Distribution | 2 | Menu: PivotTable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Quantitative Frequency Distribution | 2 | Menu: PivotTable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Discrete Random Variable | 5 | SQRT, SUMPRODUCT | 0 (0) | 0 | FF only: only shared helper functions (SQRT, SUMPRODUCT); OT/QB use not matched |
+| t-Probability (cdf) | 8 | T.DIST, T.DIST.RT | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| Scatterplot | 12 | Chart: Scatter | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
+| ANOVA (Two-Way) | - | ToolPak: Anova: Two-Factor Without Replication | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Adjusted Exponential Smoothing | - | SUM | 0 (0) | 0 | FF only: only shared helper functions (SUM); OT/QB use not matched |
+| Filtering Data | - | Menu: Filter | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Fisher's LSD | - | ABS, COUNT, SQRT, T.INV | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Fitted Line Plot with Confidence Interval | - | ToolPak: Regression, Chart: Scatter, Menu: Trendline | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Fitted Line Plot with Prediction Interval | - | ToolPak: Regression, Menu: Trendline | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Forecasting Errors | - | ABS, AVERAGE | 0 (0) | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
+| Holt-Winters Seasonal Smoothing | - | Menu: Forecast Sheet | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Kruskal-Wallis Test | - | RANK.EQ, SUM | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Mean Absolute Deviation (MAD) | - | ABS, AVERAGE | 0 (0) | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
+| Mean Absolute Percentage Error (MAPE) | - | ABS, AVERAGE | 0 (0) | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
+| Mean Squared Error (MSE) | - | ABS, AVERAGE | 0 (0) | 0 | FF only: only shared helper functions (ABS, AVERAGE); OT/QB use not matched |
+| Moving Average Plot | - | AVERAGE, ToolPak: Moving Average | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Multiple Regression with Qualitative Variables | - | IF, ToolPak: Regression | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Multivariate Graphs | - | Chart: Scatter | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Normal Probability Graph | - | NORM.S.INV, Chart: Scatter, Menu: Sort, Menu: Trendline | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Normal Probability Plot | - | NORM.INV, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Runs Test for Randomness | - | ABS, COUNTIF, IF, MEDIAN, NORM.S.DIST, SQRT, SUMPRODUCT | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Sign Test | - | NORM.S.DIST, SQRT | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Simple Exponential Smoothing | - | Formula: typed arithmetic | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Simple Moving Average | - | AVERAGE | 0 (0) | 0 | FF only: only shared helper functions (AVERAGE); OT/QB use not matched |
+| Sorting Data | - | Menu: Sort | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Spearman Rank Correlation | - | RANK.AVG, SUM | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Subset Calculations | - | SUBTOTAL, SUM | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Test for Normality | - | NORM.S.INV, Menu: Trendline | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Tukey's HSD | - | ABS, COUNT, SQRT | 0 (0) | 0 | FF only: only shared helper functions (ABS, COUNT, SQRT); OT/QB use not matched |
+| Weighted Moving Average | - | SUMPRODUCT | 0 (0) | 0 | FF only: only shared helper functions (SUMPRODUCT); OT/QB use not matched |
+| Wilcoxon Rank-Sum Test | - | COUNT, RANK.AVG, SUM | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
+| Wilcoxon Signed-Rank Test | - | ABS, COUNT, IF, MIN, SUM | 0 (0) | 0 | FF only: only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched |
+| q Critical Value (Tukey) | - | - | 0 (0) | 0 | FF only: no Excel function; the card gives the table route (absence sourced) |
+| Bar Charts | 2 | Chart: Clustered Column | 4 (0) | 0 | built, not walked: no OT panel walked yet |
+| Dot Plot | 2 | IF, Chart: Scatter, Menu: Sort | 3 (0) | 0 | built, not walked: no OT panel walked yet |
+| Histogram | 2 | SUM, ToolPak: Histogram, Chart: Clustered Column, Chart: Histogram | 4 (0) | 0 | built, not walked: no OT panel walked yet |
+| Line Graph | 2 | Chart: Line | 1 (0) | 0 | built, not walked: no OT panel walked yet |
+| Pareto Chart | 2 | Chart: Pareto | 1 (0) | 0 | built, not walked: no OT panel walked yet |
+| Pie Chart | 2 | SUM, Chart: Pie | 1 (0) | 0 | built, not walked: no OT panel walked yet |
+| Side-by-Side Bar Chart | 2 | Chart: Clustered Column | 4 (0) | 0 | built, not walked: no OT panel walked yet |
+| Stacked Bar Chart | 2 | Chart: Stacked Column | 1 (0) | 0 | built, not walked: no OT panel walked yet |
+| Stem-and-Leaf Plot | 2 | MOD, TEXTJOIN, Menu: Sort | 3 (0) | 0 | built, not walked: no OT panel walked yet |
+| Time Series Plot | 2 | Chart: Line | 1 (0) | 0 | built, not walked: no OT panel walked yet |
+| Box Plot | 3 | Chart: Box and Whisker | 1 (0) | 0 | built, not walked: no OT panel walked yet |
+| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (0) | 7 | built, not walked: no OT panel walked yet |
+| Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 2 (0) | 0 | built, not walked: no OT panel walked yet |
+| Combination  (nCr) | 4 | COMBIN | 8 (0) | 5 | built, not walked: no OT panel walked yet |
+| Distinguishable Permutations | 4 | MULTINOMIAL | 2 (0) | 0 | built, not walked: no OT panel walked yet |
+| Factorial  (n!) | 4 | FACT | 7 (0) | 2 | built, not walked: no OT panel walked yet |
+| Permutation  (nPr) | 4 | PERMUT | 5 (0) | 2 | built, not walked: no OT panel walked yet |
+| Binomial Distribution | 5 | BINOM.DIST | 6 (0) | 1 | built, not walked: no OT panel walked yet |
+| Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 (0) | 0 | built, not walked: no OT panel walked yet |
+| Poisson Distribution | 5 | POISSON.DIST | 7 (0) | 1 | built, not walked: no OT panel walked yet |
+| Inverse Normal | 6 | NORM.INV, NORM.S.INV | 7 (0) | 0 | built, not walked: no OT panel walked yet |
+| Confidence Interval: Proportion | 8 | CONFIDENCE.NORM, SQRT | 3 (0) | 2 | built, not walked: no OT panel walked yet |
+| Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 12 (0) | 0 | built, not walked: no OT panel walked yet |
+| Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 12 (0) | 0 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | T.INV, T.INV.2T | 5 (0) | 5 | built, not walked: no OT panel walked yet |
+| Minimum Sample Size | 8 | CHISQ.DIST.RT, FILTER, LET, MIN, NORM.S.INV, ROUNDUP, SEQUENCE | 4 (0) | 2 | built, not walked: no OT panel walked yet |
+| t-Interval (mean, sigma unknown) | 8 | AVERAGE, CONFIDENCE.T, COUNT, STDEV.S, ToolPak: Descriptive Statistics | 2 (0) | 3 | built, not walked: no OT panel walked yet |
+| z-Interval (mean, sigma known) | 8 | CONFIDENCE.NORM | 3 (0) | 2 | built, not walked: no OT panel walked yet |
+| Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 5 (0) | 3 | built, not walked: no OT panel walked yet |
+| Two-Sample t-Interval (independent) | 9 | SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 3 (0) | 1 | built, not walked: no OT panel walked yet |
+| Two-Sample t-Interval (paired) | 9 | AVERAGE, CONFIDENCE.T, STDEV.S | 2 (0) | 0 | built, not walked: no OT panel walked yet |
+| Two-Sample z-Interval (means) | 9 | NORM.S.INV, SQRT | 5 (0) | 3 | built, not walked: no OT panel walked yet |
+| Chi-Square Critical Value | 10 | CHISQ.INV, CHISQ.INV.RT | 7 (0) | 2 | built, not walked: no OT panel walked yet |
+| Chi-Square Probability | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNT, COUNTA, COUNTIF, COUNTIFS, ROWS, STDEV.S, SUM, SUMPRODUCT | 7 (0) | 2 | built, not walked: no OT panel walked yet |
+| Chi-Square Test for Association | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNTIFS, ROWS, SUM, SUMPRODUCT | 6 (0) | 2 | built, not walked: no OT panel walked yet |
+| Chi-Square Test for Goodness of Fit | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COUNT, COUNTA, COUNTIF, SUM, SUMPRODUCT | 6 (0) | 2 | built, not walked: no OT panel walked yet |
+| Chi-Square Test for a Variance / Standard Deviation | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, COUNT, STDEV.S | 7 (0) | 2 | built, not walked: no OT panel walked yet |
+| One-Proportion z-Test | 10 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 6 (0) | 1 | built, not walked: no OT panel walked yet |
+| t-Test (mean, sigma unknown) | 10 | ABS, AVERAGE, COUNT, SQRT, STDEV.S, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T | 3 (0) | 0 | built, not walked: no OT panel walked yet |
+| z-Test (mean, sigma known) | 10 | ABS, AVERAGE, COUNT, MIN, NORM.S.DIST, NORM.S.INV, SQRT, Z.TEST | 6 (0) | 1 | built, not walked: no OT panel walked yet |
+| Coefficient of Determination  r² | 12 | RSQ | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Confidence Interval for Slope | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Correlation Coefficient  r | 12 | CORREL | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Hypothesis Test for Slope | 12 | ToolPak: Regression, Formula: typed arithmetic | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Multiple Regression | 12 | IF, ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Simple Linear Regression | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
+| Random Samples | 1 | RANDARRAY, RANDBETWEEN, SEQUENCE, SORTBY, TAKE | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 35 (5) | 3 | walked: walked in 5 of 35 OT panels |
+| F Critical Value | 9,11 | F.INV.RT | 5 (2) | 0 | walked: walked in 2 of 5 OT panels |
+| ANOVA (One-Way) | 11 | ToolPak: Anova: Single Factor | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| F-Probability (cdf) | 11 | F.DIST | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Two-Proportion z-Test | 11 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 5 (5) | 1 | walked: walked in 5 of 5 OT panels |
+| Two-Sample F-Test (variances) | 11 | F.DIST, F.DIST.RT, F.INV, F.INV.RT, ToolPak: F-Test Two-Sample for Variances | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Two-Sample t-Test (independent) | 11 | ABS, BETA.DIST, BETA.INV, SQRT, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
+| Two-Sample t-Test (paired) | 11 | ToolPak: t-Test: Paired Two Sample for Means | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
+| Two-Sample z-Test (means) | 11 | ABS, NORM.S.DIST, NORM.S.INV, SQRT, ToolPak: z-Test: Two Sample for Means | 5 (5) | 1 | walked: walked in 5 of 5 OT panels |
 
 ## Routes with no Microsoft source (0)
 

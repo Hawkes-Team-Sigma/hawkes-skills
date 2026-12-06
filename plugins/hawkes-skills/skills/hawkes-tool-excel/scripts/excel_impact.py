@@ -47,7 +47,9 @@ def report(names, w, r):
         ot |= set(v['ot']); qb |= set(v['qb']); ff |= set(v['ff'])
         L += ['## %s' % n, '',
               'Microsoft: ' + (', '.join(v['microsoft']) or '**no source yet**'), '',
-              '- OT panels (%d): %s' % (len(v['ot']), ', '.join(v['ot']) or '-'),
+              '- OT panels (%d): %s' % (len(v['ot']), ', '.join(
+                  e + ('' if v.get('ot_walk', {}).get(e) == 'walked' else ' (%s)' % v.get('ot_walk', {}).get(e, 'not walked'))
+                  for e in v['ot']) or '-'),
               '- QB files (%d): %s' % (len(v['qb']), ', '.join(v['qb']) or '-'),
               '- FF cards (%d): %s' % (len(v['ff']), ', '.join(v['ff']) or '-')]
         mo = v.get('mentioned_only', {})
@@ -59,6 +61,9 @@ def report(names, w, r):
     ops = [o['operation'] for o in r['operations'] if set(names) & set(o['functions'] + o['toolpak'] + o['charts'])]
     L += ['## Total', '', 'OT panels %d, QB files %d, FF cards %d. Operations: %s.' % (
         len(ot), len(qb), len(ff), ', '.join(ops) or '-'), '',
+        'A panel marked "not walked" or "changed since walk" has had no OT walk check of its '
+        'current file. In an OT walk (hawkes-ot-walk step 11b) the OT panels and FF cards listed '
+        'here are the reach of the fix; QB files go in "Logged for QB".', '',
         'Next: check each place against the change (live in Excel 365 on Hala\'s OK), then log '
         'what needs fixing. Nothing has been edited.']
     return '\n'.join(L) + '\n', (len(ot), len(qb), len(ff))

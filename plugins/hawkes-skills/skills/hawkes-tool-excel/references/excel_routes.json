@@ -47,16 +47,18 @@
     "https://support.microsoft.com/en-us/office/take-function-25382ff1-5da1-4f78-ab43-f33bd2e4e003"
    ],
    "ot_examples": [
-    "1.3.3",
-    "8.5.6"
+    "1.3.3"
    ],
    "qb_files": [],
    "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
+    "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "1.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Qualitative Frequency Distribution",
@@ -88,8 +90,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Quantitative Frequency Distribution",
@@ -120,8 +124,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Bar Charts",
@@ -161,8 +167,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3",
+    "2.2.5",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -193,8 +206,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Dot Plot",
@@ -229,18 +244,20 @@
    "ot_examples": [
     "2.3.3",
     "2.3.4",
-    "2.3.5",
-    "3.1.8b"
+    "2.3.5"
    ],
-   "qb_files": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Histogram",
@@ -289,8 +306,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3",
+    "2.2.5",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Line Graph",
@@ -329,8 +353,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Pareto Chart",
@@ -367,8 +395,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Pie Chart",
@@ -407,8 +439,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Stem-and-Leaf Plot",
@@ -446,18 +482,20 @@
    "ot_examples": [
     "2.3.3",
     "2.3.4",
-    "2.3.5",
-    "3.1.8b"
+    "2.3.5"
    ],
-   "qb_files": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Descriptive Statistics: One Variable",
@@ -523,10 +561,7 @@
     "3.3.4a",
     "3.3.4b",
     "3.3.5",
-    "3.3.8",
-    "8.3.4",
-    "9.3.3",
-    "9.3.4"
+    "3.3.8"
    ],
    "qb_files": [
     "BEG_4e_3_1_TH6",
@@ -535,14 +570,30 @@
     "BEG_4e_3_2_TH4",
     "BEG_4e_3_2_TH4a",
     "BEG_4e_3_2_TH6",
-    "BEG_4e_3_3_TH6",
-    "BEG_4e_8_3_RD1"
+    "BEG_4e_3_3_TH6"
    ],
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.1.1",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.2",
+    "3.2.3",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Percentile",
@@ -584,8 +635,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.3.1",
+    "3.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Box Plot",
@@ -620,8 +676,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.3.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Combination  (nCr)",
@@ -671,8 +731,19 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Factorial  (n!)",
@@ -718,8 +789,18 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Permutation  (nPr)",
@@ -763,8 +844,16 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -795,8 +884,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Binomial Distribution",
@@ -844,8 +938,17 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Poisson Distribution",
@@ -894,8 +997,18 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Hypergeometric Distribution",
@@ -937,8 +1050,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Normal Probability",
@@ -995,22 +1115,11 @@
     "https://support.microsoft.com/en-us/office/sqrt-function-654975c2-05c4-4831-9a24-2c65e4040fdf"
    ],
    "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
     "11.1.1",
     "11.1.2",
     "11.1.3",
     "11.4.1",
     "11.4.2",
-    "2.3.3",
-    "2.3.4",
-    "2.3.5",
-    "2.3.8",
-    "3.1.8b",
     "6.2.10a",
     "6.2.10b",
     "6.2.10c",
@@ -1040,35 +1149,58 @@
     "7.3.1",
     "7.3.2",
     "7.3.3",
-    "7.3.4",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
+    "7.3.4"
    ],
    "qb_files": [
-    "BEG_4e_10_4_TH3",
     "BEG_4e_11_4_TH10",
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6",
     "BEG_4e_6_3_CQ2_superseded_by_RD2",
-    "BEG_4e_7_3_TB7_builder_reference",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_7_3_TB7_builder_reference"
    ],
    "ot_versions": [
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "ot_not_walked": [
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "status": "walked",
+   "why": "walked in 5 of 35 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1102,48 +1234,30 @@
     "https://support.microsoft.com/en-us/office/norm-s-inv-function-d6d556b4-ab7f-49cd-b526-5a20918452b1"
    ],
    "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
     "6.4.1",
     "6.4.2",
     "6.4.3",
     "6.4.4",
     "6.4.5",
     "6.4.6",
-    "6.4.7",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
+    "6.4.7"
    ],
-   "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
-   ],
+   "qb_files": [],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Inverse t  (t critical value)",
@@ -1178,32 +1292,32 @@
     "https://support.microsoft.com/en-us/office/t-inv-function-2908272b-4e61-4942-9df9-a25fec9b0e2e"
    ],
    "ot_examples": [
-    "10.3.2",
-    "10.3.3",
-    "10.3.4",
-    "11.2.2",
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
-    "9.2.2",
-    "9.2.3"
+    "8.2.6"
    ],
    "qb_files": [
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH5",
-    "BEG_4e_9_2_RD1"
+    "BEG_4e_8_3_TH5"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "z-Interval (mean, sigma known)",
@@ -1246,8 +1360,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.6",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1287,23 +1407,10 @@
     "https://support.microsoft.com/en-us/office/use-the-analysis-toolpak-to-perform-complex-data-analysis-6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "ot_examples": [
-    "3.1.1",
-    "3.1.5a",
-    "3.1.5b",
-    "3.1.6",
-    "3.1.7",
-    "3.1.8a",
-    "3.2.2",
-    "3.2.3",
     "8.3.3",
-    "8.3.4",
-    "9.3.3",
-    "9.3.4"
+    "8.3.4"
    ],
    "qb_files": [
-    "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
     "BEG_4e_8_1_TH4",
     "BEG_4e_8_1_TH4a",
     "BEG_4e_8_3_RD1"
@@ -1311,8 +1418,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.3.3",
+    "8.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Confidence Interval: Proportion",
@@ -1356,8 +1468,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.6",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",
@@ -1393,13 +1511,6 @@
     "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
    ],
    "ot_examples": [
-    "10.5.2",
-    "10.5.3",
-    "10.6.1",
-    "10.6.2",
-    "10.7.1",
-    "10.7.2",
-    "3.2.2",
     "8.5.2",
     "8.5.2a",
     "8.5.2b",
@@ -1413,16 +1524,27 @@
     "8.5.5a",
     "8.5.5b"
    ],
-   "qb_files": [
-    "BEG_4e_10_7_TH10",
-    "BEG_4e_10_7_TH5"
-   ],
+   "qb_files": [],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Confidence Interval: Variance",
@@ -1457,13 +1579,6 @@
     "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
    ],
    "ot_examples": [
-    "10.5.2",
-    "10.5.3",
-    "10.6.1",
-    "10.6.2",
-    "10.7.1",
-    "10.7.2",
-    "3.2.2",
     "8.5.2",
     "8.5.2a",
     "8.5.2b",
@@ -1477,16 +1592,27 @@
     "8.5.5a",
     "8.5.5b"
    ],
-   "qb_files": [
-    "BEG_4e_10_7_TH10",
-    "BEG_4e_10_7_TH5"
-   ],
+   "qb_files": [],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Two-Sample z-Interval (means)",
@@ -1519,25 +1645,6 @@
     "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function"
    ],
    "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
     "9.1.1",
     "9.1.2",
     "9.1.3",
@@ -1545,19 +1652,23 @@
     "9.4.3"
    ],
    "qb_files": [
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
     "BEG_4e_9_4_TH10"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Two-Sample t-Interval (independent)",
@@ -1596,28 +1707,24 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "ot_examples": [
-    "10.3.4",
-    "8.2.4",
-    "8.2.5",
-    "8.2.6",
     "9.2.1",
     "9.2.2",
     "9.2.3"
    ],
    "qb_files": [
-    "BEG_4e_8_2_RD1",
-    "BEG_4e_8_2_RD2",
-    "BEG_4e_8_3_RD1",
-    "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH5",
     "BEG_4e_9_2_RD1"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.2.1",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Two-Sample t-Interval (paired)",
@@ -1653,24 +1760,20 @@
     "https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23"
    ],
    "ot_examples": [
-    "8.3.3",
-    "8.3.4",
     "9.3.3",
     "9.3.4"
    ],
-   "qb_files": [
-    "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
-    "BEG_4e_8_1_TH4",
-    "BEG_4e_8_1_TH4a",
-    "BEG_4e_8_3_RD1"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.3.3",
+    "9.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Two-Sample Proportions z-Interval",
@@ -1703,25 +1806,6 @@
     "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function"
    ],
    "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
     "9.1.1",
     "9.1.2",
     "9.1.3",
@@ -1729,19 +1813,23 @@
     "9.4.3"
    ],
    "qb_files": [
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
     "BEG_4e_9_4_TH10"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "z-Test (mean, sigma known)",
@@ -1792,48 +1880,26 @@
     "10.2.3",
     "10.4.2",
     "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "6.2.10a",
-    "6.2.10b",
-    "6.2.10c",
-    "6.2.10d",
-    "6.2.10e",
-    "6.2.10f",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
+    "10.4.4"
    ],
    "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_10_4_TH3"
    ],
    "ot_versions": [
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "t-Test (mean, sigma unknown)",
@@ -1887,36 +1953,20 @@
    "ot_examples": [
     "10.3.2",
     "10.3.3",
-    "10.3.4",
-    "11.2.2",
-    "8.2.2",
-    "8.2.3",
-    "8.2.4",
-    "8.2.5",
-    "8.2.6",
-    "8.3.4",
-    "9.2.2",
-    "9.2.3",
-    "9.3.3",
-    "9.3.4"
+    "10.3.4"
    ],
-   "qb_files": [
-    "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
-    "BEG_4e_8_2_RD1",
-    "BEG_4e_8_2_RD2",
-    "BEG_4e_8_3_RD1",
-    "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH5",
-    "BEG_4e_9_2_RD1"
-   ],
+   "qb_files": [],
    "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
+    "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "One-Proportion z-Test",
@@ -1962,48 +2012,26 @@
     "10.2.3",
     "10.4.2",
     "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "6.2.10a",
-    "6.2.10b",
-    "6.2.10c",
-    "6.2.10d",
-    "6.2.10e",
-    "6.2.10f",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
+    "10.4.4"
    ],
    "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_10_4_TH3"
    ],
    "ot_versions": [
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Chi-Square Test for a Variance / Standard Deviation",
@@ -2047,38 +2075,28 @@
     "10.6.1",
     "10.6.2",
     "10.7.1",
-    "10.7.2",
-    "8.3.4",
-    "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
-    "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
-    "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b",
-    "8.5.6",
-    "9.3.3",
-    "9.3.4"
+    "10.7.2"
    ],
    "qb_files": [
     "BEG_4e_10_7_TH10",
-    "BEG_4e_10_7_TH5",
-    "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
-    "BEG_4e_8_3_RD1"
+    "BEG_4e_10_7_TH5"
    ],
    "ot_versions": [
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Chi-Square Critical Value",
@@ -2118,19 +2136,7 @@
     "10.6.1",
     "10.6.2",
     "10.7.1",
-    "10.7.2",
-    "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
-    "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
-    "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b"
+    "10.7.2"
    ],
    "qb_files": [
     "BEG_4e_10_7_TH10",
@@ -2140,8 +2146,18 @@
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Chi-Square Probability",
@@ -2213,38 +2229,28 @@
     "10.6.1",
     "10.6.2",
     "10.7.1",
-    "10.7.2",
-    "8.3.4",
-    "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
-    "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
-    "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b",
-    "8.5.6",
-    "9.3.3",
-    "9.3.4"
+    "10.7.2"
    ],
    "qb_files": [
     "BEG_4e_10_7_TH10",
-    "BEG_4e_10_7_TH5",
-    "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_2_TH4",
-    "BEG_4e_3_2_TH4a",
-    "BEG_4e_8_3_RD1"
+    "BEG_4e_10_7_TH5"
    ],
    "ot_versions": [
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Chi-Square Test for Goodness of Fit",
@@ -2293,20 +2299,7 @@
     "10.6.1",
     "10.6.2",
     "10.7.1",
-    "10.7.2",
-    "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
-    "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
-    "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b",
-    "8.5.6"
+    "10.7.2"
    ],
    "qb_files": [
     "BEG_4e_10_7_TH10",
@@ -2316,8 +2309,17 @@
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Chi-Square Test for Association",
@@ -2367,20 +2369,7 @@
     "10.6.1",
     "10.6.2",
     "10.7.1",
-    "10.7.2",
-    "8.5.2",
-    "8.5.2a",
-    "8.5.2b",
-    "8.5.3",
-    "8.5.3a",
-    "8.5.3b",
-    "8.5.4",
-    "8.5.4a",
-    "8.5.4b",
-    "8.5.5",
-    "8.5.5a",
-    "8.5.5b",
-    "8.5.6"
+    "10.7.2"
    ],
    "qb_files": [
     "BEG_4e_10_7_TH10",
@@ -2390,8 +2379,17 @@
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Two-Sample z-Test (means)",
@@ -2433,53 +2431,28 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
     "11.1.1",
     "11.1.2",
     "11.1.3",
     "11.4.1",
-    "11.4.2",
-    "6.2.10a",
-    "6.2.10b",
-    "6.2.10c",
-    "6.2.10d",
-    "6.2.10e",
-    "6.2.10f",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
+    "11.4.2"
    ],
    "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_11_4_TH10"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
+    "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "Two-Sample t-Test (independent)",
@@ -2536,35 +2509,22 @@
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "ot_examples": [
-    "10.3.2",
-    "10.3.3",
-    "10.3.4",
     "11.2.1",
-    "11.2.2",
-    "8.2.2",
-    "8.2.3",
-    "8.2.4",
-    "8.2.5",
-    "8.2.6",
-    "9.2.1",
-    "9.2.2",
-    "9.2.3"
+    "11.2.2"
    ],
    "qb_files": [
-    "BEG_4e_11_2_TH5",
-    "BEG_4e_8_2_RD1",
-    "BEG_4e_8_2_RD2",
-    "BEG_4e_8_3_RD1",
-    "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH5",
-    "BEG_4e_9_2_RD1"
+    "BEG_4e_11_2_TH5"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
+    "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.2.1",
+    "11.2.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Two-Sample t-Test (paired)",
@@ -2605,8 +2565,13 @@
    "ot_versions": [
     "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.3.2",
+    "11.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Two-Proportion z-Test",
@@ -2648,53 +2613,28 @@
     "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
    ],
    "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
     "11.1.1",
     "11.1.2",
     "11.1.3",
     "11.4.1",
-    "11.4.2",
-    "6.2.10a",
-    "6.2.10b",
-    "6.2.10c",
-    "6.2.10d",
-    "6.2.10e",
-    "6.2.10f",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
+    "11.4.2"
    ],
    "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_11_4_TH10"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
+    "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "Two-Sample F-Test (variances)",
@@ -2738,18 +2678,20 @@
    "ot_examples": [
     "11.5.1",
     "11.5.2",
-    "11.5.3",
-    "9.5.1",
-    "9.5.2",
-    "9.5.3"
+    "11.5.3"
    ],
    "qb_files": [],
    "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
+    "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "ANOVA (One-Way)",
@@ -2786,8 +2728,12 @@
    "ot_versions": [
     "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.6.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Scatterplot",
@@ -2815,15 +2761,13 @@
     "Chart: Scatter"
    ],
    "sources": [],
-   "ot_examples": [
-    "3.1.8b"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Correlation Coefficient  r",
@@ -2856,8 +2800,10 @@
     "BEG_4e_12_1_TH6"
    ],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Coefficient of Determination  r²",
@@ -2890,8 +2836,10 @@
     "BEG_4e_12_1_TH6"
    ],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Simple Linear Regression",
@@ -2924,8 +2872,10 @@
     "BEG_4e_12_2_TH6"
    ],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Confidence Intervals for Slope & y-Intercept",
@@ -2958,8 +2908,10 @@
     "BEG_4e_12_2_TH6"
    ],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Multiple Regression",
@@ -2995,8 +2947,10 @@
     "BEG_4e_12_2_TH6"
    ],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Fisher's LSD",
@@ -3025,20 +2979,13 @@
     "T.INV"
    ],
    "sources": [],
-   "ot_examples": [
-    "10.3.2",
-    "10.3.3",
-    "11.2.2",
-    "8.2.2",
-    "8.2.3"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Tukey's HSD",
@@ -3067,6 +3014,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (ABS, COUNT, SQRT); OT/QB use not matched"
   },
@@ -3099,8 +3048,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Minimum Sample Size",
@@ -3146,48 +3097,27 @@
     "https://support.microsoft.com/en-us/office/sequence-function-57467a98-57e0-4817-9f14-2eb78519ca90"
    ],
    "ot_examples": [
-    "1.3.3",
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "10.5.2",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
     "8.1.8",
     "8.4.5",
     "8.4.6a",
-    "8.5.6",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
+    "8.5.6"
    ],
    "qb_files": [
-    "BEG_4e_11_4_TH10",
     "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
-    "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Filtering Data",
@@ -3216,8 +3146,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Sorting Data",
@@ -3243,21 +3175,13 @@
     "Menu: Sort"
    ],
    "sources": [],
-   "ot_examples": [
-    "2.3.3",
-    "2.3.4",
-    "2.3.5",
-    "3.1.8b"
-   ],
-   "qb_files": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
-   ],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Subset Calculations",
@@ -3285,13 +3209,12 @@
    ],
    "sources": [],
    "ot_examples": [],
-   "qb_files": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB8"
-   ],
+   "qb_files": [],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Discrete Random Variable",
@@ -3321,6 +3244,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (SQRT, SUMPRODUCT); OT/QB use not matched"
   },
@@ -3365,8 +3290,17 @@
     "16.0.20625.20174",
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.5.2",
+    "11.5.3"
+   ],
+   "ot_not_walked": [
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "status": "walked",
+   "why": "walked in 2 of 5 OT panels"
   },
   {
    "operation": "F-Probability (cdf)",
@@ -3403,8 +3337,12 @@
    "ot_versions": [
     "16.0.20625.20174"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [
+    "11.5.1"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Multivariate Graphs",
@@ -3430,15 +3368,13 @@
     "Chart: Scatter"
    ],
    "sources": [],
-   "ot_examples": [
-    "3.1.8b"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Normal Probability Plot",
@@ -3473,25 +3409,13 @@
     "Menu: Trendline"
    ],
    "sources": [],
-   "ot_examples": [
-    "2.3.3",
-    "2.3.4",
-    "2.3.5",
-    "2.3.8",
-    "3.1.8b",
-    "6.4.6",
-    "6.4.7"
-   ],
-   "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
-   ],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Side-by-Side Bar Chart",
@@ -3531,8 +3455,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3",
+    "2.2.5",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -3569,8 +3500,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Time Series Plot",
@@ -3609,8 +3544,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
   },
   {
    "operation": "Kruskal-Wallis Test",
@@ -3640,8 +3579,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Runs Test for Randomness",
@@ -3674,41 +3615,13 @@
     "NORM.S.DIST"
    ],
    "sources": [],
-   "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "3.1.5a",
-    "3.1.5b",
-    "3.1.7",
-    "3.1.8a",
-    "3.1.8b",
-    "6.2.10a",
-    "6.2.10b",
-    "6.2.10c",
-    "6.2.10d",
-    "6.2.10e",
-    "6.2.10f"
-   ],
-   "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_3_1_TH6",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2"
-   ],
-   "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Sign Test",
@@ -3735,35 +3648,13 @@
     "NORM.S.DIST"
    ],
    "sources": [],
-   "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "6.2.10a",
-    "6.2.10b",
-    "6.2.10c",
-    "6.2.10d",
-    "6.2.10e",
-    "6.2.10f"
-   ],
-   "qb_files": [
-    "BEG_4e_10_4_TH3",
-    "BEG_4e_6_3_CQ2_superseded_by_RD2"
-   ],
-   "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Spearman Rank Correlation",
@@ -3793,8 +3684,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Wilcoxon Rank-Sum Test",
@@ -3825,8 +3718,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Wilcoxon Signed-Rank Test",
@@ -3857,6 +3752,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched"
   },
@@ -3891,52 +3788,13 @@
     "Menu: Trendline"
    ],
    "sources": [],
-   "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "2.3.3",
-    "2.3.4",
-    "2.3.5",
-    "3.1.8b",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
-   ],
-   "qb_files": [
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
-   ],
-   "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Test for Normality",
@@ -3965,46 +3823,13 @@
     "Menu: Trendline"
    ],
    "sources": [],
-   "ot_examples": [
-    "10.2.1",
-    "10.2.2",
-    "10.2.3",
-    "10.4.2",
-    "10.4.3",
-    "10.4.4",
-    "11.1.1",
-    "11.1.2",
-    "11.1.3",
-    "11.4.1",
-    "11.4.2",
-    "6.4.1",
-    "6.4.2",
-    "6.4.3",
-    "6.4.4",
-    "6.4.5",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a",
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
-    "9.4.2",
-    "9.4.3"
-   ],
-   "qb_files": [
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
-   ],
-   "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "q Critical Value (Tukey)",
@@ -4031,6 +3856,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "no Excel function; the card gives the table route (absence sourced)"
   },
@@ -4065,8 +3892,10 @@
     "BEG_4e_12_2_TH6"
    ],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Hypothesis Test for Slope",
@@ -4097,18 +3926,15 @@
     "Formula: typed arithmetic"
    ],
    "sources": [],
-   "ot_examples": [
-    "9.3.1",
-    "9.4.1"
-   ],
+   "ot_examples": [],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "Fitted Line Plot with Confidence Interval",
@@ -4139,17 +3965,13 @@
     "Menu: Trendline"
    ],
    "sources": [],
-   "ot_examples": [
-    "3.1.8b"
-   ],
-   "qb_files": [
-    "BEG_4e_12_2_TH6"
-   ],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Fitted Line Plot with Prediction Interval",
@@ -4179,12 +4001,12 @@
    ],
    "sources": [],
    "ot_examples": [],
-   "qb_files": [
-    "BEG_4e_12_2_TH6"
-   ],
+   "qb_files": [],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Multiple Regression with Qualitative Variables",
@@ -4213,12 +4035,12 @@
    ],
    "sources": [],
    "ot_examples": [],
-   "qb_files": [
-    "BEG_4e_12_2_TH6"
-   ],
+   "qb_files": [],
    "ot_versions": [],
-   "status": "built",
-   "why": ""
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Regression Prediction Intervals",
@@ -4253,29 +4075,15 @@
     "ToolPak: Regression"
    ],
    "sources": [],
-   "ot_examples": [
-    "10.3.4",
-    "8.2.4",
-    "8.2.5",
-    "8.2.6",
-    "9.2.2",
-    "9.2.3"
-   ],
+   "ot_examples": [],
    "qb_files": [
-    "BEG_4e_12_2_TH6",
-    "BEG_4e_8_2_RD1",
-    "BEG_4e_8_2_RD2",
-    "BEG_4e_8_3_RD1",
-    "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH5",
-    "BEG_4e_9_2_RD1"
+    "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [
-    "16.0.20625.20174",
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
   },
   {
    "operation": "t-Probability (cdf)",
@@ -4308,17 +4116,13 @@
     "https://support.microsoft.com/en-us/excel/functions/t-dist-function",
     "https://support.microsoft.com/en-us/excel/functions/t-dist-rt-function"
    ],
-   "ot_examples": [
-    "10.3.2",
-    "10.3.3",
-    "11.2.2"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "16.0.20625.20174"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
   },
   {
    "operation": "Holt-Winters Seasonal Smoothing",
@@ -4344,8 +4148,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Adjusted Exponential Smoothing",
@@ -4369,6 +4175,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (SUM); OT/QB use not matched"
   },
@@ -4395,6 +4203,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
   },
@@ -4421,6 +4231,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
   },
@@ -4447,6 +4259,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
   },
@@ -4476,8 +4290,10 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
-   "why": "not yet in an OT panel or QB question"
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Mean Squared Error (MSE)",
@@ -4502,6 +4318,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
   },
@@ -4526,16 +4344,13 @@
     "Formula: typed arithmetic"
    ],
    "sources": [],
-   "ot_examples": [
-    "9.3.1",
-    "9.4.1"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
-   "status": "built",
-   "why": ""
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
   },
   {
    "operation": "Simple Moving Average",
@@ -4559,6 +4374,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (AVERAGE); OT/QB use not matched"
   },
@@ -4584,6 +4401,8 @@
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
    "status": "FF only",
    "why": "only shared helper functions (SUMPRODUCT); OT/QB use not matched"
   }

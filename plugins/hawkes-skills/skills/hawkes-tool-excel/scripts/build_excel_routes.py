@@ -8,14 +8,17 @@ plus the OT evidence files in Other_Technologies/_build: tool_docs.py (quoted Mi
 sources) and tool_manifest.json (Excel version behind each OT panel's pictures).
 
 Writes:
-  references/excel_routes.json   one row per FF operation, with status built / FF only / gap
+  references/excel_routes.json   one row per FF operation, with status walked / built, not walked /
+                                 FF only / gap (walked = an OT panel using the route passed an OT
+                                 walk recorded in beg-evaluation tools/widget_walks.json and has not
+                                 changed since)
   references/excel_where_used.json  function or ToolPak tool -> every OT panel, QB file, FF card
   references/EXCEL_ROUTES.md     the same, readable
 
 Safe to rerun. Usage:
   python build_excel_routes.py [--github C:/Users/hassaf/GitHub] [--qb-books BEG4]
 """
-import argparse, collections, datetime, html, json, os, re, sys
+import argparse, collections, datetime, hashlib, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.normpath(os.path.join(HERE, '..', 'references'))
@@ -121,6 +124,12 @@ def ms_function_from_url(u):
     return m.group(1).upper().replace('-', '.') if m else None
 
 
+def chapter_of(name):
+    """BEG4 chapter of an OT example (11.2.1) or a QB writer file (BEG_4e_8_3_RD1)."""
+    m = re.match(r'(?:BEG_4e_)?(\d+)[._]', name)
+    return int(m.group(1)) if m else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--github', default=r'C:/Users/hassaf/GitHub')
@@ -185,6 +194,16 @@ def main():
 
     manifest = json.load(open(os.path.join(BUILD, 'tool_manifest.json'), encoding='utf-8'))
     ot_version = {}
+    # OT walks Hala recorded on the beg-evaluation tracker: file -> (walk id, hash at recording)
+    walks_p = os.path.join(G, 'beg-evaluation', 'tools', 'widget_walks.json')
+    recorded = {}
+    if os.path.exists(walks_p):
+        for w in json.load(open(walks_p, encoding='utf-8')).get('walks', []):
+            rec = w.get('recorded') or {}
+            for f, h in (rec.get('hashes') or {}).items():
+                if 'Other_Technologies' in f and (f not in recorded or rec.get('at', '') >= recorded[f][2]):
+                    recorded[f] = (w.get('id'), h, rec.get('at', ''))
+    ot_walk = {}  # example -> 'walked' / 'changed since walk' / 'not walked'
     for d, _, fs in os.walk(OT):
         if '_build' in d:
             continue
@@ -202,6 +221,12 @@ def main():
             m = re.match(r'Example_([0-9][0-9A-Za-z.]*?)_other', f)
             ex = m.group(1) if m else f[8:-5]
             ot_version[ex] = manifest['panels'].get(ex + '|xl', {}).get('tool_version', 'not in manifest')
+            rel = os.path.relpath(os.path.join(d, f), os.path.join(G, 'beg-evaluation')).replace(os.sep, '/')
+            if rel in recorded:
+                cur = hashlib.sha256(open(os.path.join(d, f), 'rb').read().replace(b'\r\n', b'\n')).hexdigest()
+                ot_walk[ex] = 'walked' if cur == recorded[rel][1] else 'changed since walk'
+            else:
+                ot_walk[ex] = 'not walked'
             add_routes(used, txt, 'ot', ex)
 
     qb_files = 0
@@ -255,8 +280,13 @@ def main():
         routes = sorted(fns) + sorted(tps) + sorted(chs)
         # status rests on the routes that identify this operation, not on shared helpers
         key_routes = [r for r in routes if r not in GENERIC]
-        ot = sorted(set().union(*[used[r]['ot'] for r in key_routes])) if key_routes else []
-        qb = sorted(set().union(*[used[r]['qb'] for r in key_routes])) if key_routes else []
+        # only the panels and questions of the operation's own BEG4 chapters count: NORM.S.INV in a
+        # ch11 test panel says nothing about the ch8 sample-size panels (no BEG4 chapter = FF only)
+        chs_op = set(op.get('ch') or [])
+        ot = sorted(e for e in set().union(*[used[r]['ot'] for r in key_routes])
+                    if chapter_of(e) in chs_op) if key_routes else []
+        qb = sorted(q for q in set().union(*[used[r]['qb'] for r in key_routes])
+                    if chapter_of(q) in chs_op) if key_routes else []
         unsourced = [r for r in routes if not src_of(r)]
         card_srcs = sorted({l['u'] for c in cards for l in xl_src.get(c, [])} |
                            {l['u'] for l in xl_src.get(op['n'], [])})
@@ -275,11 +305,20 @@ def main():
             status = 'FF only'
             why = 'only shared helper functions (%s); OT/QB use not matched' % ', '.join(routes)
         elif ot or qb:
-            status = 'built'
-            why = ''
+            walked = [e for e in ot if ot_walk.get(e) == 'walked']
+            if walked:
+                status = 'walked'
+                why = 'walked in %d of %d OT panels' % (len(walked), len(ot))
+            else:
+                status = 'built, not walked'
+                changed = [e for e in ot if ot_walk.get(e) == 'changed since walk']
+                why = ('no OT walk recorded' if not ot else 'no OT panel walked yet') + (
+                    '; changed since its walk: ' + ', '.join(changed) if changed else '') + (
+                    '' if ot else ' (QB card only)')
         else:
             status = 'FF only'
-            why = 'not yet in an OT panel or QB question'
+            why = ('not yet in an OT panel or QB question of its chapter' if chs_op
+                   else 'no BEG4 chapter (DIS/DBS only)')
         slug = re.sub(r'[^a-z0-9]+', '-', op['n'].lower()).strip('-')
         rows.append({
             'operation': op['n'], 'topic': op.get('topic'), 'beg4_chapters': op.get('ch', []),
@@ -287,9 +326,12 @@ def main():
             'ff_cards': cards, 'functions': sorted(fns), 'toolpak': sorted(tps), 'charts': sorted(chs),
             'key_routes': key_routes, 'sources': card_srcs, 'ot_examples': ot, 'qb_files': qb,
             'ot_versions': sorted({ot_version.get(e, '?') for e in ot}),
+            'ot_walked': [e for e in ot if ot_walk.get(e) == 'walked'],
+            'ot_not_walked': [e for e in ot if ot_walk.get(e) != 'walked'],
             'status': status, 'why': why})
 
     where = {k: {'ot': sorted(v['ot']), 'qb': sorted(v['qb']), 'ff': sorted(v['ff']),
+                 'ot_walk': {e: ot_walk.get(e, 'not walked') for e in sorted(v['ot'])},
                  'microsoft': sorted(src_of(k)),
                  'tool_docs_key': fn_dockey.get(k),
                  'mentioned_only': {wh: sorted(x) for wh, x in mentions.get(k, {}).items() if x}}
@@ -306,14 +348,17 @@ def main():
     # ---------- readable report ----------
     st = collections.Counter(r['status'] for r in rows)
     L = ['# Excel routes (built %s)' % meta['built'], '',
-         'Operations: %d (Function Finder). built %d, FF only %d, gap %d. QB books scanned: %s (%d files with an Excel card). Excel now: %s.' % (
-             len(rows), st['built'], st['FF only'], st['gap'], a.qb_books, qb_files, meta['excel_version_now']), '',
-         '## Operations', '', '| Operation | BEG4 ch | Routes | OT | QB | Status |', '|---|---|---|---|---|---|']
-    for r in sorted(rows, key=lambda r: ({'gap': 0, 'FF only': 1, 'built': 2}[r['status']], r['beg4_chapters'] or [99], r['operation'])):
-        L.append('| %s | %s | %s | %d | %d | %s%s |' % (
+         'Operations: %d (Function Finder). walked %d, built, not walked %d, FF only %d, gap %d. OT Excel panels walked: %d of %d. QB books scanned: %s (%d files with an Excel card). Excel now: %s.' % (
+             len(rows), st['walked'], st['built, not walked'], st['FF only'], st['gap'],
+             sum(1 for e in ot_version if ot_walk.get(e) == 'walked'), len(ot_version),
+             a.qb_books, qb_files, meta['excel_version_now']), '',
+         '## Operations', '', '| Operation | BEG4 ch | Routes | OT (walked) | QB | Status |', '|---|---|---|---|---|---|']
+    order = {'gap': 0, 'FF only': 1, 'built, not walked': 2, 'walked': 3}
+    for r in sorted(rows, key=lambda r: (order[r['status']], r['beg4_chapters'] or [99], r['operation'])):
+        L.append('| %s | %s | %s | %d (%d) | %d | %s%s |' % (
             r['operation'].replace('|', '/'), ','.join(map(str, r['beg4_chapters'])) or '-',
-            ', '.join(r['functions'] + r['toolpak'] + r['charts']) or '-', len(r['ot_examples']), len(r['qb_files']),
-            r['status'], (': ' + r['why']) if r['why'] else ''))
+            ', '.join(r['functions'] + r['toolpak'] + r['charts']) or '-', len(r['ot_examples']), len(r['ot_walked']),
+            len(r['qb_files']), r['status'], (': ' + r['why']) if r['why'] else ''))
     nosrc = [k for k, v in where.items() if not v['microsoft'] and not k.startswith(('Chart: ', 'Menu: ', 'Formula: '))]
     L += ['', '## Routes with no Microsoft source (%d)' % len(nosrc), '']
     L += ['- %s (OT %d, QB %d, FF %d)' % (k, len(where[k]['ot']), len(where[k]['qb']), len(where[k]['ff'])) for k in nosrc]

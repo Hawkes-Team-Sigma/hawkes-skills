@@ -1,6 +1,6 @@
 ---
 name: hawkes-tool-excel
-description: "The Excel expert for every Hawkes statistics surface that teaches Excel: OT learn-screen panels, QB Solution/SBS tech blocks and the Function Finder (BEG4, DIS4, DBS2). One route list keyed to the Function Finder's operations (each function, ToolPak dialog, chart or menu route with its Microsoft source, evidence, tested version and status), a where-used index, known quirks, and the change-impact report the monthly release watch uses. Load it BEFORE writing, checking or answering anything about an Excel step, formula, ToolPak output, chart or Excel's rounding. Triggers: Excel expert, which Excel function, is this Excel route right, Excel route list, where is NORM.S.INV used, what does an Excel update touch, Excel release notes, Excel changed, add an Excel route, Excel for chapter 12, Excel for DBS or DIS, Excel source missing. Pairs with hawkes-tech-capture-excel (screenshots), hawkes-qb-tech-answers (QB answers), hawkes-ot-walk (OT reviewer) and hawkes-other-technologies-widget."
+description: "The Excel expert for every Hawkes statistics surface that teaches Excel: OT learn-screen panels, QB Solution/SBS tech blocks and the Function Finder (BEG4, DIS4, DBS2). One route list keyed to the Function Finder's operations (each function, ToolPak dialog, chart or menu route with its Microsoft source, evidence, tested version and status), a where-used index with each OT panel's walk state, known quirks, and the change-impact report the monthly release watch uses. Load it BEFORE writing, checking or answering anything about an Excel step, formula, ToolPak output, chart or Excel's rounding. Triggers: Excel expert, which Excel function, is this Excel route right, Excel route list, where is NORM.S.INV used, what does an Excel update touch, Excel release notes, Excel changed, add an Excel route, Excel for chapter 12, Excel for DBS or DIS, Excel source missing. Pairs with hawkes-tech-capture-excel (screenshots), hawkes-qb-tech-answers (QB answers), hawkes-ot-walk (OT reviewer) and hawkes-other-technologies-widget."
 ---
 
 # Excel expert
@@ -19,7 +19,7 @@ Excel only** (Hala 2026-12-05). Never propose a form, note or test for Excel 202
 
 | File | What it is | Who writes it |
 |---|---|---|
-| `references/excel_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, functions, ToolPak dialogs, charts and menus, the routes that identify it (`key_routes`), sources, OT examples, QB files, OT Excel version, `status` (built / FF only / gap) + `why` | `scripts/build_excel_routes.py` |
+| `references/excel_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, functions, ToolPak dialogs, charts and menus, the routes that identify it (`key_routes`), sources, OT examples, QB files, OT Excel version, `status` (walked / built, not walked / FF only / gap) + `why`, `ot_walked`, `ot_not_walked` | `scripts/build_excel_routes.py` |
 | `references/excel_where_used.json` | Route -> every OT panel, QB file and FF card that uses it in a formula or step, `mentioned_only` places that only name it (a note, another tool's panel), Microsoft URL, `tool_docs` key | same script |
 | `references/EXCEL_ROUTES.md` | Both of the above, readable | same script |
 | `references/excel_quirks.md` | Hand-kept facts with their evidence (rounding, spills, ToolPak limits) | by hand, evidence first |
@@ -40,12 +40,25 @@ else.
 
 ## Status of a route row
 
-- **built**: an OT panel or QB card uses one of the operation's identifying routes. OT panels
-  carry captures, and their Excel version is in `ot_versions` ("unknown (before manifest)" for
-  pictures taken before the manifest). A QB card alone is not a test of the route.
-- **FF only**: Function Finder steps and a Microsoft source exist; no OT or QB build yet. Ch 12
-  and all DIS/DBS-only operations start here. Rows built only from shared helpers (ABS, AVERAGE,
-  SUM ...) are also FF only, because a helper cannot show which operation a panel teaches.
+Only the OT panels and QB files of the operation's own BEG4 chapters (FF `ch`) count for it:
+NORM.S.INV in a ch11 test panel says nothing about the ch8 sample-size panels.
+
+- **walked**: an OT panel of the operation's chapters that uses one of its identifying routes
+  passed an OT walk Hala recorded (beg-evaluation `tools/widget_walks.json`), and the file has
+  not changed since (sha256 with CRLF->LF equals the recorded hash). `why` says "walked in k of n
+  OT panels"; `ot_not_walked` lists the rest.
+- **built, not walked**: an OT panel or QB card of its chapters uses the route, but no OT walk
+  has checked any of those panels' current files (none walked, or changed since the walk). A QB
+  card alone is not a test of the route. OT Excel versions are in `ot_versions` ("unknown
+  (before manifest)" for pictures taken before the manifest).
+- **FF only**: Function Finder steps and a Microsoft source exist; no OT or QB build in its
+  chapters yet. Ch 12 and all DIS/DBS-only operations (no BEG4 chapter) start here. Rows built
+  only from shared helpers (ABS, AVERAGE, SUM ...) are also FF only, because a helper cannot show
+  which operation a panel teaches.
+
+The chapter OT walks are the check for the 172 Excel panels (Hala 2026-12-06): no separate Excel
+sweep. Each walk's close reruns the builder (hawkes-ot-walk step 16), so "walked" fills in chapter
+by chapter. Never present "built, not walked" as checked.
 - **gap**: no Excel card in the Function Finder, or a route in it has no Microsoft source.
 
 ## Rules for any build or check that touches Excel
@@ -60,11 +73,14 @@ else.
 3. **Evidence for a value.** A number Excel shows comes from a capture
    (`hawkes-tech-capture-excel`, student defaults) or an approved live test, never from a
    formula worked by hand.
-4. **After the build**, rerun the builder: the row moves to `built` and the where-used index picks
-   up the new place.
+4. **After the build**, rerun the builder: the row moves to `built, not walked` (to `walked` once
+   the panel's OT walk is recorded) and the where-used index picks up the new place.
 5. **A change in one place is a change in all.** When an Excel step is corrected anywhere, run
-   `excel_impact.py <route>` and list every other place that uses the route for Hala. Fix none
-   of them without her OK (CLAUDE.md: show changes to student text first).
+   `excel_impact.py <route>` and list every other place that uses the route for Hala, walked or
+   not; the report marks each OT panel "not walked" or "changed since walk". In an OT walk this is
+   the step-11b reach: the OT panels and FF cards go in the same fix list and batch, the QB files
+   in "Logged for QB". Outside a walk, fix none of them without her OK (CLAUDE.md: show changes to
+   student text first).
 
 6. **When Excel has no function for an operation** (Hala 2026-12-06), the card opens with the
    house note in FF `INTRO["xl|<operation>"]`, the form used on 16 FF cards:
