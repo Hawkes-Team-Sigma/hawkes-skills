@@ -1,5 +1,5 @@
 {
- "count": 844,
+ "count": 848,
  "objectives": [
   {
    "objective": "Calculate the best point estimate for a population standard deviation given a data set",
@@ -1410,6 +1410,17 @@
    "source": "seed"
   },
   {
+   "objective": "Assess whether the conditions for using the normal approximation to the binomial distribution are satisfied, and determine the consequence of using it when they are not",
+   "objectiveId": "CP-50-R-06",
+   "unit": "CP",
+   "topic": "Continuous Probability Distributions",
+   "subtopic": "Normal Approximations",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate a data value associated with a given percentile using the normal distribution",
    "objectiveId": "CP-30-A-04",
    "unit": "CP",
@@ -1657,6 +1668,17 @@
    "unit": "CP",
    "topic": "Continuous Probability Distributions",
    "subtopic": "Normal Probabilities and Percentiles",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Critique a probability for a single value of a continuous random variable and identify the error",
+   "objectiveId": "CP-10-R-10",
+   "unit": "CP",
+   "topic": "Continuous Probability Distributions",
+   "subtopic": "Normal Distribution Properties",
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
@@ -6118,6 +6140,17 @@
    "source": "seed"
   },
   {
+   "objective": "Assess the limitations of the range and distinguish it from the standard deviation",
+   "objectiveId": "ND-20-R-08",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Investigation",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate a percentile value or rank from a data set",
    "objectiveId": "ND-30-A-02",
    "unit": "ND",
@@ -6195,6 +6228,17 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the data value that represents a given percentile",
+   "objectiveId": "ND-30-A-07",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Percentiles, Quartiles, and z-Scores",
+   "cognitiveType": "Application",
+   "gaise": "Data Investigation",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the five-number summary of a set of data",
    "objectiveId": "ND-70-A-01",
    "unit": "ND",
@@ -6258,6 +6302,17 @@
    "cognitiveType": "Application",
    "gaise": "Data Investigation",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the percentile of a given data value",
+   "objectiveId": "ND-30-A-06",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Percentiles, Quartiles, and z-Scores",
+   "cognitiveType": "Application",
+   "gaise": "Data Investigation",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -6448,6 +6503,17 @@
    "source": "seed"
   },
   {
+   "objective": "Compare the variability of two data sets by calculating their sample standard deviations",
+   "objectiveId": "ND-20-R-13",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Variability",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Investigation",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Compare variability using standard deviation",
    "objectiveId": "ND-20-R-02",
    "unit": "ND",
@@ -6514,17 +6580,6 @@
    "source": "seed"
   },
   {
-   "objective": "Determine the percentile of a given data value",
-   "objectiveId": "ND-30-A-06",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Percentiles, Quartiles, and z-Scores",
-   "cognitiveType": "Application",
-   "gaise": "Data Investigation",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Determine whether a data set contains outliers",
    "objectiveId": "ND-70-R-01",
    "unit": "ND",
@@ -6558,17 +6613,6 @@
    "source": "seed"
   },
   {
-   "objective": "Determine which data value represents a given percentile",
-   "objectiveId": "ND-30-A-07",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Percentiles, Quartiles, and z-Scores",
-   "cognitiveType": "Application",
-   "gaise": "Data Investigation",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Distinguish between the mean and median based on their sensitivity to outliers",
    "objectiveId": "ND-10-U-06",
    "unit": "ND",
@@ -6577,17 +6621,6 @@
    "cognitiveType": "Understanding",
    "gaise": "Data Investigation",
    "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Distinguish the range from the standard deviation and assess the limitations of using the range",
-   "objectiveId": "ND-20-R-08",
-   "unit": "ND",
-   "topic": "Numerical Descriptions of Data",
-   "subtopic": "Measures of Variability",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Investigation",
-   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -6794,6 +6827,17 @@
    "unit": "ND",
    "topic": "Numerical Descriptions of Data",
    "subtopic": "Percentiles, Quartiles, and z-Scores",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Investigation",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret the mean and median to describe the shape of a distribution",
+   "objectiveId": "ND-10-U-07",
+   "unit": "ND",
+   "topic": "Numerical Descriptions of Data",
+   "subtopic": "Measures of Center",
    "cognitiveType": "Understanding",
    "gaise": "Data Investigation",
    "questionType": "Understanding",

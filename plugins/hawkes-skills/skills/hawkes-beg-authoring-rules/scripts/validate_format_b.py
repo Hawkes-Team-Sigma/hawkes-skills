@@ -3471,55 +3471,67 @@ def _col_index(col):
 
 
 def check_answer_decimals_stored(q, errors):
-    """'Round your answer to N decimal places' -> every answer and distractor is
+    """'Round your answer(s) to N decimal places' -> every answer and distractor is
     stored with exactly N places (10.00, 2.50, 0.40), 'if necessary' included
     (Elite, 5.2.CQ6, 2026-11-06). Covers variable columns in every version,
-    literal answers, and Step-By-Step sub-steps that carry their own rounding line.
+    literal answers, every box of a multi-box answer (textBoxes), and Step-By-Step
+    sub-steps that carry their own rounding line.
 
     ERROR since 2026-12-04 (Hala 'Yes, both'): as a NOTE it never blocked a
     commit, and 7.1.CQ7 shipped a distractor 0.4 that Elite flagged a second time.
     No exception for a given the stem prints with fewer places (sigma = 0.4): the
     answer gets its own N-place column (CQ7 column Y), the stem keeps its column.
     Grading is NOT affected (Learn matched 0.7 to a stored 0.70 and 2.50 to a stored
-    2.5, 2026-12-04); this is what Elite reads in the editor."""
+    2.5, 2026-12-04); this is what Elite reads in the editor.
+    2026-12-05 (BEG4 Ch3 walk T3, Hala 'Yes, all'): the plural stem 'Round your answers
+    to N decimal places', multi-box answers and braced thousands (104{,}166.667) are read
+    too; 3.2.CQ1_elite K/N ('54') and 3.2.RD1 Q/R (1.2381) were missed before."""
     sets = {}
     for v in q.get("variables") or []:
         if isinstance(v, dict) and v.get("name"):
             sets[v["name"]] = v.get("set") or []
     num = re.compile(r"-?\d+(?:\.\d+)?")
+
+    def places(s):
+        return len(s.split(".")[1]) if "." in s else 0
+
     for label, st in _iter_steps(q):
         if st.get("answerType", "freeResponse") != "freeResponse":
             continue
-        m = re.search(r"Round your answer to (\w+) decimal places?", st.get("questionStatement") or "")
+        m = re.search(r"Round your answers? to (\w+) decimal places?", st.get("questionStatement") or "")
         n = _PLACES.get(m.group(1).lower()) if m else None
         if not n:
             continue
         for ai, a in enumerate(st.get("answers") or []):
             if not isinstance(a, dict):
                 continue
-            val = (a.get("value") or "").strip()
-            mm = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z]+)\]", val)
-            bad = []
-            if mm and mm.group(1) in sets:
-                ci = _col_index(mm.group(2))
-                for vi, row in enumerate(sets[mm.group(1)]):
-                    cell = str(row[ci]).strip() if ci < len(row) else ""
-                    if num.fullmatch(cell) and (len(cell.split(".")[1]) if "." in cell else 0) != n:
-                        bad.append(f"v{vi + 1} {cell}")
-                where = f"column {mm.group(2)}"
-            elif num.fullmatch(val):
-                if (len(val.split(".")[1]) if "." in val else 0) != n:
-                    bad.append(val)
-                where = "literal"
-            else:
-                continue
-            if bad:
-                errors.append(
-                    f"{label}.answers[{ai}] ({where}): stored with other than the {n} decimal places "
-                    f"the stem asks, e.g. {', '.join(bad[:3])}{' ...' if len(bad) > 3 else ''} "
-                    f"({len(bad)} version(s)) -- write {n} places, trailing zeros included, distractors "
-                    f"too, 'if necessary' or not. If the column also feeds the stem or Solution, add "
-                    f"an N-place copy column for the answer (Elite, 5.2.CQ6; 7.1.CQ7 2026-12-04)")
+            tbs = a.get("textBoxes")
+            vals = [(tb.get("value") or "") for tb in tbs if isinstance(tb, dict)] if isinstance(tbs, list) and tbs else [a.get("value") or ""]
+            for bi, raw in enumerate(vals):
+                val = str(raw).strip()
+                box = f" box {bi + 1}" if len(vals) > 1 else ""
+                mm = re.fullmatch(r"\\variable\[(\w+)\]\[([A-Z]+)\]", val)
+                bad = []
+                if mm and mm.group(1) in sets:
+                    ci = _col_index(mm.group(2))
+                    for vi, row in enumerate(sets[mm.group(1)]):
+                        cell = str(row[ci]).strip().replace("{,}", "") if ci < len(row) else ""
+                        if num.fullmatch(cell) and places(cell) != n:
+                            bad.append(f"v{vi + 1} {cell}")
+                    where = f"column {mm.group(2)}"
+                elif num.fullmatch(val.replace("{,}", "")):
+                    if places(val) != n:
+                        bad.append(val)
+                    where = "literal"
+                else:
+                    continue
+                if bad:
+                    errors.append(
+                        f"{label}.answers[{ai}]{box} ({where}): stored with other than the {n} decimal places "
+                        f"the stem asks, e.g. {', '.join(bad[:3])}{' ...' if len(bad) > 3 else ''} "
+                        f"({len(bad)} version(s)) -- write {n} places, trailing zeros included, distractors "
+                        f"too, 'if necessary' or not. If the column also feeds the stem or Solution, add "
+                        f"an N-place copy column for the answer (Elite, 5.2.CQ6; 7.1.CQ7 2026-12-04)")
 
 
 def check_ee_formula_inline(q, warnings):

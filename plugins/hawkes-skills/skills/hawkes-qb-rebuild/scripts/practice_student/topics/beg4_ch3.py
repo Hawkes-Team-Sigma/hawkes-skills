@@ -42,6 +42,21 @@ Multiple choice
   ch3_rank_or_z     {"situation": "A"}                       3.3.CQ4
   ch3_pct_sign      {}                                       3.3.TB40
   ch3_pctl_state    {"table": "F", "P": "A", "loc": "B", "pos": "C", "value": "H"}   3.3.TB6
+Added for the 2026-12-05 Chapter 3 walk (CH-T): every judge reads the rendered stem, its table and the choice
+words, no column letters, so a spec entry is just {"topic": ...}
+  ch3_skew_change      3.1.CQ1_elite  Add/Remove values: the moment skewness after each change, the named side
+  ch3_restore_symmetry 3.1.CQ1b       the two values of the named (long) tail, the |skewness| left smallest
+  ch3_center_choice    3.1.CQ2-CQ5, TB38   the measure of center the stated facts call for (book 3.1 procedure)
+  ch3_weighted_mean    3.1.CQ6 (FR)   sum(w x) / sum(w); wrong: plain mean, the total, weights mixed up, one left out
+  ch3_grouped_mean     3.1.CQ7 (FR)   midpoints (lower + upper) / 2 weighted by f; wrong: plain mean of midpoints,
+                                      lower or upper limits, divided by the number of classes, the total
+  ch3_spread_rules     3.2.CQ3, CQ6, CQ7, TB39-TB42   variance / sd / range meanings judged from the stated facts
+  ch3_cv_compare       3.2.CQ5        larger spread relative to the mean = larger CV
+  ch3_empirical_pct    3.2.CQ8        mean +/- k sd -> 68 / 95 / 99.7 %
+  ch3_position_rules   3.3.CQ2, TB37-TB39   percentile rank, 50th percentile, quartiles, z = 0
+  ch3_z_pair           3.3.RD1        Part 1 both z-scores from the table; Part 2 the higher z
+  ch3_z_unusual        3.3.RD3        Part 1 z from the table; Part 2 z against the stated cutoff
+Self-test: python -m topics.beg4_ch3 (from practice_student/).
 """
 import math
 import re
@@ -52,7 +67,10 @@ from .gate_common import D, cell, render_safe
 from .beg4_poisson_normal import _judge, _part
 from .beg4_ch7 import _q, _choices, _rules, _clean
 
-TOPIC_NAMES = ('ch3_mean_median', 'ch3_pop_cv', 'ch3_two_sample_sd', 'ch3_z_report', 'ch3_pctl', 'ch3_rank_of_value',
+TOPIC_NAMES = ('ch3_skew_change', 'ch3_restore_symmetry', 'ch3_center_choice', 'ch3_weighted_mean',
+               'ch3_grouped_mean', 'ch3_spread_rules', 'ch3_cv_compare', 'ch3_empirical_pct',
+               'ch3_position_rules', 'ch3_z_pair', 'ch3_z_unusual',
+               'ch3_mean_median', 'ch3_pop_cv', 'ch3_two_sample_sd', 'ch3_z_report', 'ch3_pctl', 'ch3_rank_of_value',
                'ch3_grouped_flood', 'ch3_sd_meaning', 'ch3_sd_compare', 'ch3_box_match', 'ch3_box_compact',
                'ch3_rank_or_z', 'ch3_pct_sign', 'ch3_pctl_state')
 FAMILY = {'mm': 'mean and median', 'cv6': 'mean, sigma and CV of both sets', 'mean2': 'mean of each set',
@@ -92,7 +110,7 @@ def _plain(h):
 
 
 def _num(s):
-    s = s.replace(',', '').replace('{', '').replace('}', '').replace('−', '-').strip()
+    s = s.replace(',', '').replace('{', '').replace('}', '').replace('\u2212', '-').strip()
     try:
         return D(s)
     except Exception:
@@ -225,6 +243,8 @@ def _data_from(q, row, spec, key):
 def quantities(q, row, spec):
     t = spec['topic']
     out = []
+    if t in NEW_TOPICS:
+        return _new_quantities(q, row, spec)
     if t == 'ch3_mean_median':
         x = _data_from(q, row, spec, 'table')
         mn, md = mean(x), median(x)
@@ -263,7 +283,7 @@ def quantities(q, row, spec):
                 _q('s2_swap', 's2', 'wrong', (samp_sd(b), samp_sd(a)), 'the two cities swapped'),
                 _q('s2_var', 's2', 'wrong', (ss(a) / (len(a) - 1), ss(b) / (len(b) - 1)), 'the sample variance (no square root)')]
     elif t == 'ch3_z_report':
-        x, mu, sd = val(q, row, spec, 'x'), val(q, row, spec, 'mu'), val(q, row, spec, 'sd')
+        x, mu, sd, _ = _z_report_vals(q, row, spec)
         z = (x - mu) / sd
         out += [_q('z', 'z', 'right', z, 'z = (x - mu) / sigma'),
                 _q('z_raw', 'z', 'wrong', x / sd, 'x / sigma (the mean not subtracted)'),
@@ -291,6 +311,25 @@ def quantities(q, row, spec):
         cs, ps = pct_of(x, v, True)
         out += _rank_routes(c, p, cs, ps)
     return dict(out)
+
+
+def _z_report_vals(q, row, spec):
+    """(x, mu, sigma, percentile) from the stem table rows by label (score | mean | standard deviation | percentile);
+    a value the table does not give comes from the spec."""
+    got = {}
+    try:
+        cells = _row_cells(q, row)
+    except Exception:
+        cells = []
+    for lab, v in cells:
+        if not v:
+            continue
+        l = lab.lower()
+        k = ('pct' if 'percentile' in l else 'sd' if ('standard deviation' in l or '\u03c3' in l) else
+             'mu' if ('mean' in l or '\u03bc' in l) else 'x' if 'score' in l else None)
+        if k and k not in got:
+            got[k] = D(str(v[0]))
+    return tuple(got[k] if k in got else val(q, row, spec, k) for k in ('x', 'mu', 'sd', 'pct'))
 
 
 def _rank_routes(c, p, cs, ps):
@@ -401,6 +440,19 @@ def _svg_parts(svg):
     R = [(f(r, 'x'), f(r, 'y'), f(r, 'width'), f(r, 'height')) for r in rects if r.get('fill', '').lower() not in ('#ffffff', '#fff')]
     C = [(f(c, 'cx'), f(c, 'cy')) for c in circles]
     T = [(f(a, 'x'), f(a, 'y'), s) for a, s in texts]
+    # foreignObject MathML labels (svg_math_labels.py, 2026-12-03): undo its geometry
+    # left = x - w/2 | x | x - w by text-align; y_fo = y - 0.8 * font-size
+    for a, body in re.findall(r'<foreignObject\b([^>]*)>(.*?)</foreignObject>', g, re.S):
+        fa = _attrs('<x ' + a + '>')
+        st = re.search(r'style="([^"]*)"', body)
+        css = dict(kv.split(':', 1) for kv in (st.group(1).split(';') if st else []) if ':' in kv)
+        fs = float(re.sub(r'[^\d.]', '', css.get('font-size', '10')) or 10)
+        al = css.get('text-align', 'left').strip()
+        w = f(fa, 'width'); left = f(fa, 'x')
+        x = {'center': left + w / 2, 'left': left, 'right': left + w}.get(al, left)
+        y = f(fa, 'y') + 0.8 * fs
+        txt = re.sub(r'<[^>]+>', '', body).replace('&#x2212;', '-').replace('\u2212', '-').replace('&minus;', '-')
+        T.append((round(x, 3), round(y, 3), _clean(txt).replace(' ', '')))
     return L, R, C, T
 
 
@@ -614,6 +666,8 @@ def _grouped(q, row, spec):
 
 def check_choice(q, row, unit, spec, lab):
     t = spec['topic']
+    if t in NEW_TOPICS:
+        return _new_choice(q, row, unit, spec, lab)
     part = _part(unit, q)
     ch = _choices(q, row, unit)
     out = []
@@ -634,6 +688,8 @@ def check_choice(q, row, unit, spec, lab):
                 return shape == 'symmetric'
             if re.match(r'^The median, because it is not affected by the few high-priced', s):
                 return right
+            if re.match(r'^The median, because high .* pull the mean upward', s):
+                return right
             return _rules([(r'^The mean, because', F), (r'^Either measure', F)])(s)
         return _judge(ch, truth, 'mean %s, median %s: %s' % (round_half_up(mn, 2), md, shape))
 
@@ -652,7 +708,8 @@ def check_choice(q, row, unit, spec, lab):
                            (r'^The same SD can give different CV values when the means differ', same_sd_diff_cv),
                            (r'^A data set with a larger SD will always have a larger CV', F),
                            (r'^A change in SD always moves the CV in the same direction', F),
-                           (r'^The CV is unaffected by a change', F)])(s)
+                           (r'^The CV is unaffected by a change', F),
+                           (r'^The CV depends only on the SD', F)])(s)
         return _judge(ch, truth, 'sd %s / %s, CV %s / %s' % (round_half_up(sa, 3), round_half_up(sb, 3),
                                                               round_half_up(ca, 3), round_half_up(cb, 3)))
 
@@ -672,16 +729,23 @@ def check_choice(q, row, unit, spec, lab):
         return _judge(ch, truth, 's %s %s, %s %s' % (na, round_half_up(sa, 2), nb, round_half_up(sb, 2)))
 
     if t == 'ch3_z_report':
-        x, mu, sd, pct = (val(q, row, spec, k) for k in ('x', 'mu', 'sd', 'pct'))
+        x, mu, sd, pct = _z_report_vals(q, row, spec)
         z = (x - mu) / sd
         inconsistent = (z > 0 and pct <= 50) or (z < 0 and pct >= 50)
         side = 'above' if z > 0 else 'below'
 
         def truth(s):
-            m = re.match(r'^No, the values are inconsistent\. A score (above|below) the national mean must have a percentile rank (above|below) 50 ?%', s)
+            # 2026-12-05 wording: '<Yes, ... consistent | No, ... inconsistent>. In a roughly bell-shaped distribution,
+            # a score well <above|below> the mean has a percentile rank <above|below> 50%.'
+            m = re.match(r'^(Yes, the values are consistent|No, the values are inconsistent)\. In a roughly bell-shaped '
+                         r'distribution, a score well (above|below) the mean has a percentile rank (above|below) 50', s)
+            if m:
+                return (m.group(1).startswith('No')) == inconsistent and m.group(2) == side and m.group(3) == side
+            m = re.match(r'^No, the values are inconsistent\..*?\b[Aa] score (above|below) the (?:national )?mean (?:must have|has) a percentile rank (above|below) 50 ?%', s)
             if m:
                 return inconsistent and m.group(1) == side and m.group(2) == side
             return _rules([(r'^Yes, the values are consistent\. The z-score and the percentile rank are independent', F),
+                           (r'^No, the values are inconsistent\. A percentile rank describes the score.s distance from the mean', F),
                            (r'^We cannot determine consistency', F), (r'^We need to know the exact shape', F)])(s)
         return _judge(ch, truth, 'z = %s, reported %s%%' % (round_half_up(z, 2), pct))
 
@@ -733,8 +797,8 @@ def check_choice(q, row, unit, spec, lab):
         facts = _box_facts(box_h(svg))
         sc = txt(q, row, spec, 'scenario')
         cons = re.search(r'consisten|reliab|\brisk\b|unexpected|stays about the same|predict|plan around|suddenly|'
-                         r'not knowing|smoothly|far longer', sc, re.I)
-        speed = re.search(r'sooner|shorter wait|fast|quick|least time|early|rush|soon', sc, re.I)
+                         r'not knowing|without knowing|smoothly|far longer', sc, re.I)
+        speed = re.search(r'sooner|shorter wait|fast|quick|least time|early|rush|soon|typical wait', sc, re.I)
         goal = 'consistent' if cons else 'median' if speed else None
         if goal is None:
             return [('ERROR', 'cannot-read-scenario', 'the calculator could not tell what the scenario asks for.', sc)]
@@ -775,15 +839,20 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch3_rank_or_z':
         sc = txt(q, row, spec, 'situation')
         dist = re.search(r'how far|farther above|measured against|standard deviations', sc, re.I)
-        rank = re.search(r'\brank|relative to all|fraction of|what percent', sc, re.I)
+        rank = re.search(r'\brank|relative to all|fraction of|what percent|stands? among', sc, re.I)
         if bool(dist) == bool(rank):
             return [('ERROR', 'cannot-read-situation', 'the calculator could not tell whether the situation asks for a rank or a distance.', sc)]
         want = 'z' if dist else 'pr'
 
         def truth(s):
-            return _rules([(r"^Use the percentile rank, because it describes a value's rank within the group", want == 'pr'),
-                           (r"^Use the z-score, because it describes a value's distance from the mean in standard deviations", want == 'z'),
-                           (r'^Use either measure', F), (r'^Use the raw value alone', F)])(s)
+            # 'Use <measure>, because it describes <what>': true only for the measure the situation asks for AND its own
+            # description (3.3-B4 adds the swapped pair 'Use the z-score, because it describes a value's rank ...')
+            mm = re.match(r"^Use the (percentile rank|z-score), because it describes a value's (rank within the group|distance from the mean)", s)
+            if mm:
+                meas = 'pr' if mm.group(1) == 'percentile rank' else 'z'
+                desc = 'pr' if mm.group(2).startswith('rank') else 'z'
+                return meas == want and desc == want
+            return _rules([(r'^Use either measure', F), (r'^Use the raw value alone', F)])(s)
         return _judge(ch, truth, 'situation asks for %s' % want)
 
     if t == 'ch3_pct_sign':
@@ -824,3 +893,539 @@ def _city(q, row, which, spec):
     t = _plain(re.search(r'<p[^>]*>(.*?)</p>', h, re.S).group(1)) if re.search(r'<p[^>]*>(.*?)</p>', h, re.S) else ''
     m = re.search(r' in (.+?, [A-Z]{2})\b', t)
     return m.group(1) if m else t
+
+
+# =====================================================================================================
+# Chapter 3 walk tool item CH-T (Hala 2026-12-05 "Yes, all"): every Chapter 3 question has a calculator.
+# Every judge reads the version as the student sees it (the rendered stem, its table, the choice words),
+# never a key column, so it keeps working after the walk's fix batch rewords or renumbers cells.
+# =====================================================================================================
+
+NEW_TOPICS = ('ch3_skew_change', 'ch3_restore_symmetry', 'ch3_center_choice', 'ch3_weighted_mean',
+              'ch3_grouped_mean', 'ch3_spread_rules', 'ch3_cv_compare', 'ch3_empirical_pct',
+              'ch3_position_rules', 'ch3_z_pair', 'ch3_z_unusual')
+NUMRE = re.compile(r'-?\d[\d,]*(?:\.\d+)?')
+
+
+def _txt(s):
+    s = (s or '').replace('−', '-').replace('⁢', ' ').replace('\n', ' ').replace('’', "'")
+    return _clean(s)
+
+
+def _qtext(q, row, unit=None):
+    """What the student reads for one screen: the shared header (multi-part questions) and the part's own
+    question (a one-part question repeats its stem there; the statement is used when the part has none)."""
+    head = q.render(q.d.get('questionHeader') or '', row)
+    uq = (unit or {}).get('questionStatement') or q.d.get('questionStatement') or ''
+    return _txt(head + ' ' + q.render(uq, row))
+
+
+def _nums(s):
+    return [D(m.replace(',', '')) for m in NUMRE.findall(_txt(s))]
+
+
+def _stem_html(q, row, unit=None):
+    """The HTML of the stem with every value filled in (tables kept), header first."""
+    h = (q.d.get('questionHeader') or '') + ' ' + (q.d.get('questionStatement') or '')
+    if unit is not None:
+        h += ' ' + (unit.get('questionStatement') or '')
+    return fill(q, h, row)
+
+
+def _skew(x):
+    x = [float(v) for v in x]
+    n = len(x)
+    m = sum(x) / n
+    s = (sum((v - m) ** 2 for v in x) / n) ** 0.5
+    return sum((v - m) ** 3 for v in x) / n / s ** 3 if s else 0.0
+
+
+def _first_table_values(q, row, unit=None):
+    return td_values(_stem_html(q, row, unit))
+
+
+def _change(data, s):
+    """(new data, ok) after a choice 'Add values: a, b' / 'Remove values: a, b'; None when unreadable."""
+    m = re.match(r'^(Add|Remove) values?:\s*(.+?)\.?$', s)
+    if not m:
+        return None
+    vals = [D(v.replace(',', '')) for v in NUMRE.findall(m.group(2))]
+    x = list(data)
+    ok = True
+    if m.group(1) == 'Add':
+        x += vals
+    else:
+        for v in vals:
+            if v in x:
+                x.remove(v)
+            else:
+                ok = False
+    return x, ok, m.group(1), vals
+
+
+def _side(text, pat):
+    m = list(re.finditer(pat, text))
+    return m[-1].group(1) if m else None
+
+
+def _row_cells(q, row, unit=None):
+    """[(label, [numbers])] for every row of the first table in the stem (label = the first cell's words)."""
+    out = []
+    for r in table_rows(_stem_html(q, row, unit)):
+        if not r:
+            continue
+        lab = _txt(r[0][1])
+        vals = []
+        for t, c in r[1:]:
+            v = _nums(c.replace('{,}', ''))
+            if v:
+                vals.append(v[0])
+        out.append((lab, vals))
+    return out
+
+
+# --- 3.1 ----------------------------------------------------------------------------------------------
+
+def _wm_rows(q, row):
+    """3.1.CQ6: (weights, scores) from the stem table rows component | weight | score."""
+    w, x = [], []
+    for lab, vals in _row_cells(q, row):
+        if len(vals) >= 2:
+            w.append(vals[0])
+            x.append(vals[1])
+    return w, x
+
+
+def _gm_rows(q, row):
+    """3.1.CQ7: (lower limits, upper limits, frequencies) from rows 'a to b' | f."""
+    lo, hi, f = [], [], []
+    for r in table_rows(_stem_html(q, row)):
+        cells = [_txt(c) for t, c in r]
+        if len(cells) < 2:
+            continue
+        m = re.match(r'^(-?\d[\d,]*(?:\.\d+)?)\s*(?:to|-|–)\s*(-?\d[\d,]*(?:\.\d+)?)$', cells[0])
+        fv = _nums(cells[1])
+        if m and fv:
+            lo.append(D(m.group(1).replace(',', '')))
+            hi.append(D(m.group(2).replace(',', '')))
+            f.append(fv[0])
+    return lo, hi, f
+
+
+def _new_quantities(q, row, spec):
+    t = spec['topic']
+    out = []
+    if t == 'ch3_weighted_mean':
+        w, x = _wm_rows(q, row)
+        sw = sum(w)
+        tot = sum(a * b for a, b in zip(w, x))
+        out += [_q('wm', 'wm', 'right', tot / sw, 'the weighted mean sum(w x) / sum(w)'),
+                _q('wm_plain', 'wm', 'wrong', sum(x) / len(x), 'the plain mean of the scores (weights ignored)'),
+                _q('wm_total', 'wm', 'wrong', tot, 'the total sum(w x), not divided by sum(w)')]
+        from itertools import permutations
+        seen = set()
+        for p in permutations(range(len(w))):
+            if any(p[k] == k for k in range(len(w))):
+                continue
+            v = sum(w[p[k]] * x[k] for k in range(len(w))) / sw
+            if v not in seen:
+                seen.add(v)
+                out.append(_q('wm_mix%d' % len(seen), 'wm', 'wrong', v, 'each score multiplied by another component\'s weight'))
+        for k in range(len(w)):
+            out.append(_q('wm_drop%d' % k, 'wm', 'wrong', (tot - w[k] * x[k]) / sw, 'one component left out of the total'))
+    elif t == 'ch3_grouped_mean':
+        lo, hi, f = _gm_rows(q, row)
+        mid = [(a + b) / 2 for a, b in zip(lo, hi)]
+        n = sum(f)
+        sfx = sum(m * w for m, w in zip(mid, f))
+        out += [_q('gm', 'gm', 'right', sfx / n, 'sum(f x) / sum(f) with x the class midpoint (lower + upper) / 2'),
+                _q('gm_plain', 'gm', 'wrong', sum(mid) / len(mid), 'the plain mean of the midpoints (frequencies ignored)'),
+                _q('gm_lower', 'gm', 'wrong', sum(a * w for a, w in zip(lo, f)) / n, 'the lower class limits for the midpoints'),
+                _q('gm_upper', 'gm', 'wrong', sum(b * w for b, w in zip(hi, f)) / n, 'the upper class limits for the midpoints'),
+                _q('gm_classes', 'gm', 'wrong', sfx / len(f), 'sum(f x) divided by the number of classes'),
+                _q('gm_total', 'gm', 'wrong', sfx, 'sum(f x), not divided')]
+    elif t in ('ch3_z_pair', 'ch3_z_unusual'):
+        rows = _z_rows(q, row, t)
+        fam = 'z2' if t == 'ch3_z_pair' else 'z'
+
+        def pack(f):
+            v = tuple(f(x, mu, sd) for _, (x, mu, sd) in rows)
+            return v if t == 'ch3_z_pair' else v[0]
+        out += [_q(fam, fam, 'right', pack(lambda x, mu, sd: (x - mu) / sd), 'z = (x - mu) / sigma'),
+                _q(fam + '_raw', fam, 'wrong', pack(lambda x, mu, sd: x / sd), 'x / sigma (the mean not subtracted)'),
+                _q(fam + '_sign', fam, 'wrong', pack(lambda x, mu, sd: (mu - x) / sd), 'mu - x (the sign reversed)'),
+                _q(fam + '_mu', fam, 'wrong', pack(lambda x, mu, sd: (x - mu) / mu), 'the gap divided by the mean, not by sigma'),
+                _q(fam + '_var', fam, 'wrong', pack(lambda x, mu, sd: (x - mu) / sd ** 2), 'the gap divided by the variance'),
+                _q(fam + '_order', fam, 'wrong', pack(lambda x, mu, sd: x - mu / sd), 'x - mu / sigma (order of operations)')]
+        if t == 'ch3_z_pair' and len(rows) == 2:
+            z = [(x - mu) / sd for _, (x, mu, sd) in rows]
+            out.append(_q('z2_swap', 'z2', 'wrong', (z[1], z[0]), 'the two z-scores in the wrong boxes'))
+    return dict(out)
+
+
+def _z_rows(q, row, t):
+    """ch3_z_pair: [(test, (x, mu, sigma))] from the rows test | score | mean | sd.
+    ch3_z_unusual: one row from the label/value rows (value, mean (mu), standard deviation (sigma))."""
+    cells = _row_cells(q, row)
+    if t == 'ch3_z_pair':
+        return [(lab, tuple(v[:3])) for lab, v in cells if len(v) >= 3]
+    x = mu = sd = None
+    for lab, v in cells:
+        if not v:
+            continue
+        l = lab.lower()
+        if 'standard deviation' in l or 'σ' in l:
+            sd = v[0]
+        elif 'mean' in l or 'μ' in l:
+            mu = v[0]
+        elif x is None:
+            x = v[0]
+    return [('value', (x, mu, sd))]
+
+
+# --- choice judges --------------------------------------------------------------------------------------
+
+def _new_choice(q, row, unit, spec, lab):
+    t = spec['topic']
+    ch = _choices(q, row, unit)
+    ch = [(_txt(s), k) for s, k in ch]
+    text = _qtext(q, row, unit)
+    out = []
+
+    if t == 'ch3_skew_change':
+        data = _first_table_values(q, row)
+        side = _side(text, r'skewed to the (right|left)')
+        if not data or side is None:
+            return [('ERROR', 'cannot-read-question', 'the calculator could not read the data or the side named.', text[-120:])]
+        want = 1 if side == 'right' else -1
+        res = {}
+        for s, _ in ch:
+            c = _change(data, s)
+            if c is None:
+                continue
+            x, ok, how, vals = c
+            if not ok:
+                out.append(('ERROR', 'value-not-in-data', 'a "Remove values" choice names a value that is not in the data.', s))
+            res[s] = _skew(x) * want
+        best = max(res.values()) if res else 0
+
+        def truth(s):
+            if s not in res:
+                return None
+            # the change must skew the data to the named side (moment coefficient above 0.1) and be the one change
+            # that does: any other change within 60% of it is a second defensible choice
+            return res[s] > 0.1 and res[s] >= 0.6 * best
+        return out + _judge(ch, truth, 'skew to the %s after each change: %s' % (
+            side, ', '.join('%s %.2f' % (s.split(':')[-1].strip(), v) for s, v in res.items())))
+
+    if t == 'ch3_restore_symmetry':
+        data = _first_table_values(q, row)
+        side = _side(text, r'skewed to the (right|left)')
+        if not data or side is None:
+            return [('ERROR', 'cannot-read-question', 'the calculator could not read the data or the side named.', text[-120:])]
+        want = 1 if side == 'right' else -1
+        if _skew(data) * want <= 0.3:
+            out.append(('ERROR', 'shape-disagrees', 'the data are not clearly skewed to the side the question names.',
+                        'skew %.2f, %s' % (_skew(data), side)))
+        s_ = sorted(data)
+        tail = sorted(s_[-2:] if want == 1 else s_[:2])
+        left = {}
+        for s, _ in ch:
+            c = _change(data, s)
+            if c is not None:
+                left[s] = abs(_skew(c[0]))
+
+        def truth(s):
+            c = _change(data, s)
+            if c is None:
+                return None
+            if c[2] != 'Remove':
+                return left[s] < min([v for k, v in left.items() if _change(data, k)[2] == 'Remove'] or [float('inf')])
+            return sorted(c[3]) == tail and left[s] == min(left.values())
+        return out + _judge(ch, truth, 'the two values in the %s tail: %s' % (side, ', '.join(map(str, tail))))
+
+    if t == 'ch3_center_choice':
+        return _center_choice(q, row, unit, ch, text)
+
+    if t == 'ch3_cv_compare':
+        cats = [(m.group(1).strip(' •:'), D(m.group(2).replace(',', '')), D(m.group(3).replace(',', '')))
+                for m in re.finditer(r'(?:^|•|\n)\s*([^:•]+?):\s*mean\s*=\s*\$?\s*(-?\d[\d,]*(?:\.\d+)?),?\s*standard deviation\s*=\s*\$?\s*(-?\d[\d,]*(?:\.\d+)?)', text)]
+        if len(cats) != 2:
+            return [('ERROR', 'cannot-read-question', 'the calculator could not read two categories with a mean and a standard deviation.', text[:200])]
+        cv = {c: s / m for c, m, s in cats}
+        big = max(cv, key=cv.get)
+        if len(set(cv.values())) < 2:
+            return [('ERROR', 'cv-equal', 'the two coefficients of variation are equal.', str(cv))]
+
+        def truth(s):
+            m = re.match(r'^Prices for (.+?)\s*—\s*(.*)$', s)
+            if m:
+                who, why = m.group(1).strip(), m.group(2)
+                if re.search(r'standard deviation is larger relative to (?:their|its) mean', why):
+                    return who == big
+                if re.search(r'smaller ratio of standard deviation to mean indicates greater', why):
+                    return False
+                if re.search(r'standard deviation is the larger number', why):
+                    return False
+                return None
+            return _rules([(r'cannot compare variability', F)])(s)
+        return _judge(ch, truth, 'CV %s' % ', '.join('%s %.4f' % kv for kv in cv.items()))
+
+    if t == 'ch3_spread_rules':
+        return _spread_rules(q, row, unit, ch, text)
+
+    if t == 'ch3_empirical_pct':
+        m = re.search(r'mean of (-?\d[\d,]*(?:\.\d+)?)\D{0,40}?standard deviation of (-?\d[\d,]*(?:\.\d+)?)', text)
+        b = list(re.finditer(r'between (-?\d[\d,]*(?:\.\d+)?) and (-?\d[\d,]*(?:\.\d+)?)', text))
+        if not m or not b:
+            return [('ERROR', 'cannot-read-question', 'the calculator could not read the mean, the standard deviation and the interval.', text[:200])]
+        mu, sd = D(m.group(1).replace(',', '')), D(m.group(2).replace(',', ''))
+        lo, hi = D(b[-1].group(1).replace(',', '')), D(b[-1].group(2).replace(',', ''))
+        k1, k2 = (mu - lo) / sd, (hi - mu) / sd
+        rule = {1: D('68'), 2: D('95'), 3: D('99.7')}
+        if k1 != k2 or k1 not in rule:
+            return [('ERROR', 'not-empirical', 'the interval is not the mean plus and minus 1, 2 or 3 standard deviations.',
+                     '%s to %s, mean %s, sd %s' % (lo, hi, mu, sd))]
+        want = rule[int(k1)]
+        known = set(rule.values()) | {want / 2}
+        for s, keyed in ch:
+            v = _nums(s)
+            if not keyed and v and v[0] not in known:
+                out.append(('ERROR', 'distractor-unexplained', 'a distractor is not another Empirical Rule share or half of the right one.', s))
+
+        def truth(s):
+            mm = re.match(r'^Approximately (-?\d+(?:\.\d+)?) ?%', s)
+            return None if not mm else D(mm.group(1)) == want
+        return out + _judge(ch, truth, 'mean +/- %s sd: %s%%' % (int(k1), want))
+
+    if t == 'ch3_position_rules':
+        return _position_rules(q, row, unit, ch, text)
+
+    if t == 'ch3_z_pair':
+        rows = _z_rows(q, row, t)
+        if len(rows) != 2:
+            return [('ERROR', 'cannot-read-table', 'the calculator could not read two test rows (score, mean, sd).', str(rows))]
+        z = {n: (x - mu) / sd for n, (x, mu, sd) in rows}
+        hi_ = max(z, key=z.get)
+        if len(set(z.values())) < 2:
+            return [('ERROR', 'z-equal', 'the two z-scores are equal.', str(z))]
+        names = '|'.join(re.escape(n) for n in z)
+
+        def truth(s):
+            mm = re.search(r"'s (%s) score, because (.+)$" % names, s)
+            if mm:
+                who, why = mm.groups()
+                if re.search(r'has the higher z-score', why):
+                    return who == hi_
+                if re.search(r'smaller z-score is better', why):
+                    return False
+                if re.search(r'more points above', why):
+                    return False
+                return None
+            return _rules([(r'^Either test works', F)])(s)
+        return _judge(ch, truth, 'z %s' % ', '.join('%s %.2f' % (n, v) for n, v in z.items()))
+
+    if t == 'ch3_z_unusual':
+        (_, (x, mu, sd)), = _z_rows(q, row, t)
+        cut = re.search(r'more than (\d+(?:\.\d+)?) standard deviations', text)
+        if None in (x, mu, sd) or not cut:
+            return [('ERROR', 'cannot-read-question', 'the calculator could not read the value, mean, sd and the cutoff.', str((x, mu, sd)))]
+        z, k = (x - mu) / sd, D(cut.group(1))
+
+        def truth(s):
+            mm = re.search(r'much (?:bigger|greater|larger) than (\d+(?:\.\d+)?)', s)
+            if mm:
+                return D(mm.group(1)) == k and z > k
+            return _rules([(r'within the (?:normal )?range', z <= k), (r"(?:can't|cannot) tell anything", F),
+                           (r'did very well', F)])(s)
+        return _judge(ch, truth, 'z = %s against the cutoff %s' % (round_half_up(z, 2), k))
+    return None
+
+
+def _center_choice(q, row, unit, ch, text):
+    """3.1.CQ2-CQ5 and TB38: which measure of center, judged from the facts the stem states."""
+    out = []
+    if re.search(r'most affected by', text):
+        rng = re.search(r'between (-?\d[\d,]*(?:\.\d+)?)\s*(thousand|million)? and (-?\d[\d,]*(?:\.\d+)?)\s*(thousand|million)?', text)
+        big = re.search(r'(?:received|got|had|reached) (-?\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion)', text)
+        scale = {'thousand': D(1000), 'million': D(10) ** 6, 'billion': D(10) ** 9, None: D(1)}
+        if rng and big:
+            hi = D(rng.group(3).replace(',', '')) * scale[rng.group(4) or rng.group(2)]
+            v = D(big.group(1).replace(',', '')) * scale[big.group(2)]
+            if v <= 3 * hi:
+                out.append(('ERROR', 'no-outlier', 'the value the stem calls extreme is not far from the others.', '%s vs %s' % (v, hi)))
+        else:
+            out.append(('ERROR', 'cannot-read-question', 'the calculator could not read the range and the extreme value.', text[:200]))
+        rules = [(r'^Mean\b', True), (r'^Median\b', F), (r'^Mode\b', F), (r'^All three', F)]
+        what = 'one extreme value: the mean moves most'
+    elif re.search(r'best represents a typical', text):
+        side = _side(text, r'skewed to the (right|left)') or {'right-skewed': 'right', 'left-skewed': 'left'}.get(
+            (re.search(r'(right|left)-skewed', text) or [None, None])[0])
+        if side is None:
+            return [('ERROR', 'cannot-read-question', 'the stem does not say the data are skewed.', text[:200])]
+        rules = [(r'^Median\b', True), (r'^Mean\b', F), (r'^Mode\b', F), (r'^Weighted mean', F)]
+        what = 'skewed to the %s: the median' % side
+    elif re.search(r'Mean\s*=\s*-?\d+(?:\.\d+)?.*?Median\s*=\s*-?\d+(?:\.\d+)?', text):
+        m = re.search(r'Mean\s*=\s*(-?\d+(?:\.\d+)?).*?Median\s*=\s*(-?\d+(?:\.\d+)?)', text)
+        mn, md = D(m.group(1)), D(m.group(2))
+        gap = mn - md
+        # values reported to one place: a gap of up to two units of that place, or 2% of the median, is "nearly equal"
+        u = D(1).scaleb(min(mn.as_tuple().exponent, md.as_tuple().exponent))
+        if abs(gap) > 2 * u and abs(gap) > D('0.02') * abs(md):
+            return [('ERROR', 'not-near', 'the mean and the median are not nearly equal, so "approximately symmetric" is a judgement.', str(gap))]
+        rules = [(r'approximately symmetric', True), (r'skewed', F), (r'(right|left)-skewed', F),
+                 (r'must be the same value in every', F)]
+        what = 'mean - median = %s: approximately symmetric' % gap
+    elif re.search(r'category label', text):
+        m = re.search(r'from among the following:\s*(.+?)\.\s', text + ' ')
+        labels = [s.strip() for s in (m.group(1).split(',') if m else [])]
+        if not labels or any(NUMRE.fullmatch(s) for s in labels):
+            out.append(('ERROR', 'not-categories', 'the stem does not list category labels.', str(labels)))
+        rules = [(r'^Mode\b', True), (r'^Mean\b', F), (r'^Median\b', F), (r'^Weighted mean', F)]
+        what = 'category labels: the mode'
+    elif re.search(r'Based only on the mean', text):
+        rules = [(r'^No, the mean alone does not show', True), (r'^No, the mean cannot be interpreted until', F),
+                 (r'^Yes, half of', F), (r'^Yes, most of', F)]
+        what = 'the mean alone does not locate the middle'
+    elif re.search(r'Which additional information', text):
+        rules = [(r'^The median, because it gives the middle', True), (r'^The mode, because', F), (r'^The range, because', F),
+                 (r'^The largest', F), (r'^Nothing else is needed', F)]
+        what = 'the median splits the data in half'
+    else:
+        return [('ERROR', 'cannot-read-question', 'the calculator does not know this question.', text[:200])]
+    return out + _judge(ch, _rules(rules), what)
+
+
+def _spread_rules(q, row, unit, ch, text):
+    """3.2.CQ3, CQ6, CQ7 and TB39-TB42: spread judged from what the stem states."""
+    m = re.search(r'variance of (-?\d[\d,]*(?:\.\d+)?)', text)
+    if m and re.search(r'What does this variance tell', text):          # 3.2.CQ3
+        var = D(m.group(1).replace(',', ''))
+        sd = var.sqrt()
+
+        def typ(mm):
+            v = D(mm.group(1))
+            return abs(v - sd) <= D('0.15') * sd                  # "about V" is defensible when V is near the sd
+        rules = [(r'spread of .* about the mean, but in squared units', True),
+                 (r'differs from .*? by about (-?\d+(?:\.\d+)?) percentage points', typ),
+                 (r'answered .* of test questions incorrectly', F), (r'larger variance value means .* more accurate', F)]
+        return _judge(ch, _rules(rules), 'variance %s, sd %s' % (var, round_half_up(sd, 2)))
+
+    pl = [(mm.group(1), D(mm.group(3).replace(',', '')) - D(mm.group(2).replace(',', '')))
+          for mm in re.finditer(r"([A-Z][\w\-]*)'s scores were (?:[\w ]+?, )?typically between (-?\d[\d,]*(?:\.\d+)?) and (-?\d[\d,]*(?:\.\d+)?)", text)]
+    if pl:                                                                  # 3.2.CQ6
+        pl = list(dict(pl).items())
+        if len(pl) != 2 or pl[0][1] == pl[1][1]:
+            return [('ERROR', 'cannot-read-question', 'the calculator could not read two players with different ranges.', str(pl))]
+        wide = max(pl, key=lambda p: p[1])[0]
+
+        rules = [(r"^([A-Z][\w\-]*), because the scores are more spread out", lambda mm: mm.group(1) == wide),
+                 (r'because the scores are (tightly clustered|closer together), so they have a larger', F),
+                 (r'because the scores are higher', F), (r'^Both players', F), (r'^We cannot determine', F)]
+        return _judge(ch, _rules(rules), 'wider typical range: %s' % wide)
+
+    fac = re.findall(r'(Factory \d+): \w+ range from (-?\d[\d,]*(?:\.\d+)?)\s*\w*\s*to (-?\d[\d,]*(?:\.\d+)?)', text)
+    if fac:                                                                 # 3.2.CQ7
+        out = []
+        rng = {f: D(b.replace(',', '')) - D(a.replace(',', '')) for f, a, b in fac}
+        claim = re.search(r'(Factory \d+) has the smaller range', text)
+        if not claim or rng.get(claim.group(1)) != min(rng.values()):
+            out.append(('ERROR', 'claim-data', 'the factory the claim names does not have the smaller range.', str(rng)))
+        rules = [(r'^No, we cannot determine', True), (r'^Yes, a smaller range always', F), (r'maximum and the median', F),
+                 (r'^Yes, because the standard deviation is found from the minimum and maximum', F),
+                 (r'unrelated and cannot be compared', F)]
+        return out + _judge(ch, _rules(rules), 'a range alone does not order the standard deviations')
+
+    if re.search(r'standard deviation of the [\w ]+? is 0\b', text):         # 3.2.TB39
+        rules = [(r'cannot equal zero', F), (r'^Half of', F), (r'\bsame\b', True), (r'^Every\b', F)]
+        return _judge(ch, _rules(rules), 'sd 0: every value is the same (not necessarily the intended one)')
+
+    if re.search(r'variance of .*? squared', text) and re.search(r'report the standard deviation', text):   # 3.2.TB40
+        rules = [(r'original units', True), (r'percentage of the mean', F), (r'extreme values', F), (r'avoids squaring', F)]
+        return _judge(ch, _rules(rules), 'the sd is in the units of the data')
+
+    m = re.search(r'standard deviation formula .*? gets (-?\d[\d,]*(?:\.\d+)?)', text)
+    if m:                                                                   # 3.2.TB41
+        out = [] if D(m.group(1).replace(',', '')) < 0 else [('ERROR', 'not-negative', 'the value the stem reports is not negative.', m.group(1))]
+        rules = [(r'never negative, so the calculation contains an error', True), (r'fell below the mean, producing a negative', F),
+                 (r'negative deviations .* carried through', F), (r'subtracted each value from the mean', F)]
+        return out + _judge(ch, _rules(rules), 'a standard deviation is never negative')
+
+    sds = re.findall(r'\b(\w+) ([AB]) had a standard deviation of (-?\d[\d,]*(?:\.\d+)?)', text)
+    if len(sds) == 2:                                                       # 3.2.TB42
+        sd = {g: D(v.replace(',', '')) for _, g, v in sds}
+        more = max(sd, key=sd.get)
+        rules = [(r"^\w+ ([AB])'s .* vary more than \w+ ([AB])'s", lambda mm: mm.group(1) == more and mm.group(2) != more),
+                 (r"^\w+ ([AB])'s .* vary less than \w+ ([AB])'s", lambda mm: mm.group(1) != more and mm.group(2) == more),
+                 (r'performed better', F), (r'higher on average', F),
+                 (r"^More of \w+ ([AB])'s .* fell close to the mean", lambda mm: mm.group(1) != more)]
+        return _judge(ch, _rules(rules), 'sd %s' % sd)
+    return [('ERROR', 'cannot-read-question', 'the calculator does not know this question.', text[:200])]
+
+
+def _position_rules(q, row, unit, ch, text):
+    """3.3.CQ2 and TB37-TB39: percentile, quartile and z-score meanings."""
+    m = re.search(r'at the (\d+) ?(?:st|nd|rd|th) percentile', text)
+    if m:                                                                   # 3.3.CQ2
+        P = D(m.group(1))
+        rules = [(r'^About (\d+) ?% of \w+ scored at or below', lambda mm: D(mm.group(1)) == P),
+                 (r'answered \d+ ?% of the questions correctly', F), (r'scored higher than', F),
+                 (r'scored exactly \d+ points', F)]
+        return _judge(ch, _rules(rules), 'the %sth percentile: about %s%% at or below' % (P, P))
+    rules = [(r'^No, because the 50th percentile .* is the median, not the mean', True),   # TB37
+             (r'is the mode, not the mean', F), (r'always larger than the mean', F),
+             (r'^No, because quartiles split .* into four equal parts: the 25th, 50th, and 75th percentiles', True),  # TB38
+             (r'three equal parts', F), (r'no percentile equivalent', F),
+             (r'^No, because a z-score of 0 means .* (?:is )?equal to the mean', True),      # TB39
+             (r'equal to the median', F), (r'itself is 0', F),
+             (r'^Yes, because', F)]
+    if not re.search(r'50th percentile|quartile|z-score of 0', text):
+        return [('ERROR', 'cannot-read-question', 'the calculator does not know this question.', text[:200])]
+    return _judge(ch, _rules(rules), 'definition of the measure the claim names')
+
+
+# --- self-tests ----------------------------------------------------------------------------------------
+
+def _selftest():
+    # 1. _svg_parts reads foreignObject MathML tick labels (svg_math_labels.py, QB-source f06fc2a9, 2026-12-03):
+    #    left = x - w/2 (center) | x (left) | x - w (right); y_fo = y - 0.8 * font-size. Before the CH-T patch the
+    #    parser read only <text>, found no tick and box_h crashed (IndexError) on 3.3.CQ1/CQ3.
+    def fo(x, y, val, al='center', w=120, fs=6.2):
+        left = {'center': x - w / 2, 'left': x, 'right': x - w}[al]
+        return ('<foreignObject x="%.1f" y="%.1f" width="%d" height="22"><div xmlns="http://www.w3.org/1999/xhtml" '
+                'style="font-size:%spx;line-height:1;text-align:%s;width:%dpx;"><math xmlns="http://www.w3.org/1998/Math/MathML">'
+                '<mn>%s</mn></math></div></foreignObject>' % (left, y - 0.8 * fs, w, fs, al, w, val))
+    svg = '<svg viewBox="0 0 250 150"><title>t</title><g aria-hidden="true"><rect x="0" y="0" width="250" height="150" fill="#ffffff" />'
+    svg += '<line x1="30.0" y1="120.0" x2="240.0" y2="120.0" />'
+    for i, v in enumerate(range(0, 70, 10)):
+        x = 30 + 35 * i
+        svg += '<line x1="%.1f" y1="120.0" x2="%.1f" y2="124.0" />' % (x, x) + fo(x, 134.16, v)
+    # plot A: whiskers 12..29, box 20..27, median 25 (pixel = 30 + 3.5 * value)
+    px = lambda v: 30 + 3.5 * v
+    svg += '<text x="18.0" y="88.5">A</text>'
+    svg += '<line x1="%.1f" y1="79.0" x2="%.1f" y2="91.0" /><line x1="%.1f" y1="79.0" x2="%.1f" y2="91.0" />' % (px(12), px(12), px(29), px(29))
+    svg += '<rect x="%.1f" y="73.0" width="%.1f" height="24.0" fill="#dce8f6" />' % (px(20), px(27) - px(20))
+    svg += '<line x1="%.1f" y1="73.0" x2="%.1f" y2="97.0" /></g></svg>' % (px(25), px(25))
+    L, R, C, T = _svg_parts(svg)
+    labels = sorted(s for x, y, s in T if s.isdigit())
+    assert labels == sorted(str(v) for v in range(0, 70, 10)), labels
+    t10 = [(x, y) for x, y, s in T if s == '10'][0]
+    assert abs(t10[0] - 65.0) < 1e-6 and abs(t10[1] - 134.16) < 1e-6, t10
+    assert [(round(x, 3), s) for x, y, s in _svg_parts(fo(50, 20, 7, 'left'))[3]] == [(50.0, '7')]
+    assert [(round(x, 3), s) for x, y, s in _svg_parts(fo(50, 20, 7, 'right'))[3]] == [(50.0, '7')]
+    neg = _svg_parts(fo(50, 20, '&#x2212;3'))[3][0][2]
+    assert neg == '-3', neg
+    a = box_h(svg)['A']
+    assert [round(a[k], 6) for k in ('wlo', 'q1', 'med', 'q3', 'whi')] == [12, 20, 25, 27, 29], a
+    # 2. the new judges, on synthetic data
+    assert abs(_skew([1, 2, 3]) - 0) < 1e-12 and _skew([1, 2, 3, 10]) > 0
+    x, ok, how, vals = _change([D(1), D(2), D(3)], 'Remove values: 1, 3')
+    assert x == [D(2)] and ok and how == 'Remove'
+    assert _change([D(1)], 'Remove values: 5')[1] is False
+    j = _rules([(r'^Yes, because', F), (r'is the median, not the mean', True)])
+    assert j('No, because the 50th percentile of the times is the median, not the mean.') is True
+    print('beg4_ch3 self-tests: OK')
+
+
+if __name__ == '__main__':
+    _selftest()
