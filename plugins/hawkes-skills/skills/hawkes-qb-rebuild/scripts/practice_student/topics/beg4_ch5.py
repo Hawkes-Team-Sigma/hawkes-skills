@@ -795,7 +795,8 @@ def card_numbers(q, row, i, inputs, outputs):
 def flat(q, row, i):
     """Part i's Solution after its restated stem, as one string without spaces (cards cut off)."""
     s = txt(q, body(q.steps[i].get('solution')), row)
-    return re.sub(r'Technology Instructions:.*', '', s).replace(' ', '')
+    # cut the cards only: a Therefore line after the block (5.1.RD2, Ch5 walk 2026-12-05) is still read
+    return re.sub(r'Technology Instructions:.*?(?=Therefore|$)', '', s, flags=re.S).replace(' ', '')
 
 
 def lines(q, row, i, want):
@@ -2324,7 +2325,12 @@ def v_walleye(q, row, spec):
     out += lines(q, row, 1, ['%s⋅%s≈%s≈%s' % (s_(sh), R(Nh, 6), R(sh * Nh, 2), R(sh * Nh, 0)),
                              '%s⋅%s=%s≈%s' % (s_(sh), N0, s_(sh * Fraction(N0)), R(sh * Fraction(N0), 0))])
     if low is not None:
-        out += lines(q, row, 2, ['aslowas%d' % low, '%s⋅%d=%s' % (s_(sh), low, s_(sh * low))])
+        # "The low end of the range is 630 − 90 = 540" since the Ch5 walk open items (2026-12-05)
+        f2 = flat(q, row, 2).replace('−', '-')
+        if rng is not None and ('lowendoftherangeis%d-%d=%d' % (int(N0), rng, low)) in f2:
+            out += lines(q, row, 2, ['%s⋅%d=%s' % (s_(sh), low, s_(sh * low))])
+        else:
+            out += lines(q, row, 2, ['aslowas%d' % low, '%s⋅%d=%s' % (s_(sh), low, s_(sh * low))])
     out += lines(q, row, 1, ['is%susingtheunroundedestimate,or%susingtheroundedestimate' % (R(sh * Nh, 0), R(sh * Fraction(N0), 0))])
     return out
 
