@@ -36,6 +36,10 @@ form of input the Function Finder card and OT panels use, with Web App menu name
 that change the answer (`correct = FALSE`, `var.equal`, `lower.tail`), typed exactly (R is case
 sensitive: `sqrt`, never `SQRT`; quirks in `references/r_quirks.md`).
 
+**Desmos:** the same from `hawkes-tool-desmos` (`references/desmos_routes.json`): Desmos's own menu
+(+ > inference > Probability Distribution or the test, Cumulative Probability, Export Diagram), never
+a typed formula the menu can do (Hala 2026-12-03); quirks in `references/desmos_quirks.md`.
+
 ## The rule (non-negotiable)
 
 For EVERY question whose answer is produced by one of the 55 functions:

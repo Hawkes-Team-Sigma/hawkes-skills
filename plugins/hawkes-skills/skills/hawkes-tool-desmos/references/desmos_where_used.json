@@ -1,0 +1,2922 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "desmos_version_now": "bundle-094cea86/API-v1.12",
+  "ot_panels_no_route": [],
+  "qb_files_no_route": [],
+  "ot_panels_typed_inference": [
+   [
+    "8.1.6",
+    [
+     "ztest"
+    ]
+   ],
+   [
+    "8.3.3",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "8.3.4",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "8.4.4",
+    [
+     "zproptest"
+    ]
+   ],
+   [
+    "8.4.6c",
+    [
+     "zproptest"
+    ]
+   ],
+   [
+    "10.7.1",
+    [
+     "chisqtest"
+    ]
+   ],
+   [
+    "10.7.2",
+    [
+     "chisqtest"
+    ]
+   ]
+  ],
+  "functions_not_in_catalog": {
+   "ff": {},
+   "ot": {},
+   "qb": {}
+  },
+  "about": "Written by hawkes-tool-desmos/scripts/build_desmos_routes.py; do not hand-edit. Hand-kept facts go in references/desmos_quirks.md."
+ },
+ "routes": {
+  "!": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ff": [
+    "Factorial  (n!)"
+   ],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_counting"
+   ],
+   "wanted_keys": []
+  },
+  ".cdf": {
+   "kind": "method",
+   "generic": false,
+   "ot": [
+    "5.2.5",
+    "5.2.6",
+    "5.2.7",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "8.5.6"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Binomial Probability  P(X ≤ x)",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Minimum Sample Size",
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "t-Probability (cdf)"
+   ],
+   "ot_walk": {
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "8.5.6": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_cdf"
+   ],
+   "wanted_keys": []
+  },
+  ".inversecdf": {
+   "kind": "method",
+   "generic": false,
+   "ot": [
+    "3.3.1",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "8.1.8",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_2_RD1"
+   ],
+   "ff": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Inverse Normal",
+    "Inverse t  (t critical value)",
+    "Minimum Sample Size",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Regression Prediction Intervals",
+    "Test for Normality"
+   ],
+   "ot_walk": {
+    "3.3.1": "not walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "8.1.8": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_inversecdf"
+   ],
+   "wanted_keys": []
+  },
+  ".pdf": {
+   "kind": "method",
+   "generic": false,
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability Distribution (table)",
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_pdf"
+   ],
+   "wanted_keys": []
+  },
+  ".random": {
+   "kind": "method",
+   "generic": false,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/25261997911181-Random"
+   ],
+   "tool_docs_keys": [
+    "desmos_random_help"
+   ],
+   "wanted_keys": []
+  },
+  "Arithmetic": {
+   "kind": "language",
+   "generic": true,
+   "ot": [
+    "10.5.2",
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "3.3.10",
+    "3.3.8",
+    "4.5.4d",
+    "4.5.4e",
+    "5.1.3",
+    "5.1.4",
+    "6.2.10d",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.6",
+    "9.1.1",
+    "9.2.3",
+    "9.4.1",
+    "9.4.2",
+    "9.4.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ff": [
+    "Minimum Sample Size",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "10.5.2": "not walked",
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "3.3.10": "not walked",
+    "3.3.8": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
+    "6.2.10d": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.1.8": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "8.5.6": "not walked",
+    "9.1.1": "not walked",
+    "9.2.3": "not walked",
+    "9.4.1": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/202529279-Desmos-Graphing-Calculator-User-Guide"
+   ],
+   "tool_docs_keys": [
+    "desmos_evaluate"
+   ],
+   "wanted_keys": []
+  },
+  "List": {
+   "kind": "language",
+   "generic": true,
+   "ot": [
+    "1.3.3",
+    "10.7.1",
+    "10.7.2",
+    "11.3.2",
+    "11.3.3",
+    "11.6.2",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.1",
+    "2.3.2",
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.2",
+    "3.2.3",
+    "3.3.1",
+    "3.3.2",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.6",
+    "3.3.8",
+    "8.3.4",
+    "8.5.6",
+    "9.2.1",
+    "9.3.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TH6",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Bar Charts",
+    "Binomial Probability Distribution (table)",
+    "Box Plot",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Descriptive Statistics: One Variable",
+    "Dot Plot",
+    "Forecasting Errors",
+    "Histogram",
+    "Hypothesis Test for Slope",
+    "Mean Absolute Deviation (MAD)",
+    "Minimum Sample Size",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Pareto Chart",
+    "Percentile: Rank of a Data Value",
+    "Percentile: Value at a Given Percentile",
+    "Poisson Probability Distribution (table)",
+    "Quantitative Frequency Distribution",
+    "Random Samples",
+    "Side-by-Side Bar Chart",
+    "Simple Moving Average",
+    "Stacked Bar Chart",
+    "Weighted Moving Average",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.6.2": "walked",
+    "2.2.2": "not walked",
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked",
+    "3.1.1": "not walked",
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "3.1.5a": "not walked",
+    "3.1.5b": "not walked",
+    "3.1.6": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked",
+    "3.2.2": "not walked",
+    "3.2.3": "not walked",
+    "3.3.1": "not walked",
+    "3.3.2": "not walked",
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked",
+    "3.3.6": "not walked",
+    "3.3.8": "not walked",
+    "8.3.4": "not walked",
+    "8.5.6": "not walked",
+    "9.2.1": "not walked",
+    "9.3.1": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/4407889068557-Lists"
+   ],
+   "tool_docs_keys": [
+    "desmos_lists"
+   ],
+   "wanted_keys": []
+  },
+  "List comprehension": {
+   "kind": "language",
+   "generic": true,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Simple Moving Average",
+    "Weighted Moving Average"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_list_comprehension"
+   ],
+   "wanted_keys": []
+  },
+  "List filter": {
+   "kind": "language",
+   "generic": true,
+   "ot": [
+    "3.3.2",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit",
+    "Minimum Sample Size",
+    "Percentile: Rank of a Data Value"
+   ],
+   "ot_walk": {
+    "3.3.2": "not walked",
+    "8.5.6": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/4407889068557-Lists"
+   ],
+   "tool_docs_keys": [
+    "desmos_lists"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Confidence Interval": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "8.1.6",
+    "8.3.3",
+    "8.3.4",
+    "8.4.4",
+    "8.4.6c",
+    "9.1.2",
+    "9.1.3",
+    "9.2.1",
+    "9.2.2",
+    "9.3.3",
+    "9.3.4",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_TH1",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval for Slope",
+    "Confidence Interval: Proportion",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample z-Interval (means)",
+    "t-Interval (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "8.1.6": "not walked",
+    "8.3.3": "not walked",
+    "8.3.4": "not walked",
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_inference_ci"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Cumulative Probability": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
+    "9.1.1",
+    "9.2.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4",
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Inverse Normal",
+    "Inverse t  (t critical value)",
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "One-Proportion z-Test",
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Two-Proportion z-Test",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)",
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked",
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked",
+    "9.1.1": "not walked",
+    "9.2.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_regions",
+    "desmos_cdf"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Cumulative Probability > Bounds": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
+    "9.1.1",
+    "9.2.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "Chi-Square Critical Value",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Inverse Normal",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample z-Interval (means)"
+   ],
+   "ot_walk": {
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked",
+    "9.1.1": "not walked",
+    "9.2.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_bounds_equal_tails",
+    "desmos_cumulative_bounds"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Export Diagram": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH9"
+   ],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Test (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_export_diagram"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Export to the expression list": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_11_4_TH10"
+   ],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Hypothesis Test for Slope",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Test (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_export_expressions"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Hypothesis Test": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5",
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_3_TH1",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9"
+   ],
+   "ff": [
+    "Hypothesis Test for Slope",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Test (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_inference_hypothesis"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Probability Distribution": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "5.1.3",
+    "5.1.4",
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
+    "9.1.1",
+    "9.2.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5",
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4",
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Discrete Random Variable",
+    "Inverse Normal",
+    "Inverse t  (t critical value)",
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample z-Interval (means)",
+    "t-Probability (cdf)"
+   ],
+   "ot_walk": {
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked",
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked",
+    "9.1.1": "not walked",
+    "9.2.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions",
+    "https://www.desmos.com/calculator"
+   ],
+   "tool_docs_keys": [
+    "desmos_distribution_menu",
+    "desmos_live_inference_menu"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: Table": {
+   "kind": "menu",
+   "generic": true,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Moving Average Plot",
+    "Scatterplot"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
+   ],
+   "tool_docs_keys": [
+    "desmos_tables_lines"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: inference > chi-square goodness of fit test": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.6.1",
+    "10.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_inference_chisq_gof"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: inference > chi-square test for independence": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_inference_chisq_indep"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: inference > t-test": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "8.3.3",
+    "8.3.4",
+    "9.2.1",
+    "9.2.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_11_3_TH1",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1",
+    "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "8.3.3": "not walked",
+    "8.3.4": "not walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_inference_ttest",
+    "desmos_inference_tests"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: inference > z-test": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "8.1.6",
+    "9.1.2",
+    "9.1.3"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
+   "ff": [
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "8.1.6": "not walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_inference_ztest",
+    "desmos_inference_tests"
+   ],
+   "wanted_keys": []
+  },
+  "Menu: inference > z-test for proportions": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.4.1",
+    "11.4.2",
+    "8.4.4",
+    "8.4.6c",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_inference_zprop"
+   ],
+   "wanted_keys": []
+  },
+  "Paste data (table)": {
+   "kind": "menu",
+   "generic": false,
+   "ot": [
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Sorting Data",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "2.3.8": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
+   ],
+   "tool_docs_keys": [
+    "desmos_paste_table"
+   ],
+   "wanted_keys": []
+  },
+  "Regression (~)": {
+   "kind": "language",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ff": [
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Correlation Coefficient  r",
+    "Hypothesis Test for Slope",
+    "Multiple Regression",
+    "Normal Probability Graph",
+    "Regression Prediction Intervals",
+    "Simple Linear Regression"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
+   "tool_docs_keys": [
+    "desmos_regressions"
+   ],
+   "wanted_keys": []
+  },
+  "Template 5whlbposov": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "F Critical Value",
+    "F-Probability (cdf)",
+    "Two-Sample F-Test (variances)"
+   ],
+   "ot_walk": {
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "11.6.2": "walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Template 9sk69ria4t": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "11.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Template azlvkn2tzn": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Template dpkkifdtyf": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Pie Chart"
+   ],
+   "ot_walk": {
+    "2.2.2": "not walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Template fsdgcqcbux": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "2.2.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Side-by-Side Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.5": "not walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Template hli7oyusug": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Template jhewb6grwq": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Stem-and-Leaf Plot"
+   ],
+   "ot_walk": {
+    "2.3.3": "not walked",
+    "2.3.4": "not walked",
+    "2.3.5": "not walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "Template z1obo72rvx": {
+   "kind": "template",
+   "generic": false,
+   "ot": [
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Stacked Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.6": "not walked"
+   },
+   "desmos_help": [],
+   "tool_docs_keys": [],
+   "wanted_keys": []
+  },
+  "abs": {
+   "kind": "function",
+   "generic": true,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Forecasting Errors",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://www.desmos.com/calculator"
+   ],
+   "tool_docs_keys": [
+    "desmos_live_length_abs"
+   ],
+   "wanted_keys": []
+  },
+  "binomialdist": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked",
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_distributions"
+   ],
+   "wanted_keys": []
+  },
+  "boxplot": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.3.6",
+    "3.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "ot_walk": {
+    "3.3.6": "not walked",
+    "3.3.8": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations"
+   ],
+   "tool_docs_keys": [
+    "desmos_visualizations",
+    "desmos_boxplot"
+   ],
+   "wanted_keys": []
+  },
+  "ceil": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "3.3.1",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3"
+   ],
+   "ff": [
+    "Minimum Sample Size",
+    "Percentile: Value at a Given Percentile"
+   ],
+   "ot_walk": {
+    "3.3.1": "not walked",
+    "8.1.8": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_ceil"
+   ],
+   "wanted_keys": []
+  },
+  "chisqdist": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_chisqdist",
+    "desmos_distributions"
+   ],
+   "wanted_keys": []
+  },
+  "chisqgof": {
+   "kind": "function",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_typed_inference"
+   ],
+   "wanted_keys": []
+  },
+  "chisqtest": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_typed_inference"
+   ],
+   "wanted_keys": []
+  },
+  "count": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "3.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Rank of a Data Value"
+   ],
+   "ot_walk": {
+    "3.3.2": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_count"
+   ],
+   "wanted_keys": []
+  },
+  "discretedist": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.3.1"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "3.3.1": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_distributions"
+   ],
+   "wanted_keys": []
+  },
+  "dotplot": {
+   "kind": "function",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Dot Plot"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations"
+   ],
+   "tool_docs_keys": [
+    "desmos_visualizations",
+    "desmos_dotplot"
+   ],
+   "wanted_keys": []
+  },
+  "histogram": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "2.2.3",
+    "2.2.4",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Histogram",
+    "Pareto Chart",
+    "Quantitative Frequency Distribution"
+   ],
+   "ot_walk": {
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations"
+   ],
+   "tool_docs_keys": [
+    "desmos_visualizations",
+    "desmos_histogram_scale"
+   ],
+   "wanted_keys": []
+  },
+  "length": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "3.3.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "One-Proportion z-Test",
+    "Percentile: Value at a Given Percentile",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "3.3.1": "not walked"
+   },
+   "desmos_help": [
+    "https://www.desmos.com/calculator"
+   ],
+   "tool_docs_keys": [
+    "desmos_live_length_abs"
+   ],
+   "wanted_keys": []
+  },
+  "max": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "3.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.3.5": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions"
+   ],
+   "wanted_keys": []
+  },
+  "mean": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.1.1",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_2_CQ1_elite"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Simple Moving Average",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "3.1.1": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions"
+   ],
+   "wanted_keys": []
+  },
+  "median": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b"
+   ],
+   "qb": [
+    "BEG_4e_3_1_RD1"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.1.5a": "not walked",
+    "3.1.5b": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions"
+   ],
+   "wanted_keys": []
+  },
+  "min": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "3.3.5",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "3.3.5": "not walked",
+    "8.5.6": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions"
+   ],
+   "wanted_keys": []
+  },
+  "nCr": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b",
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6",
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ff": [
+    "Combination  (nCr)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "4.5.5b": "not walked",
+    "4.5.7": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked",
+    "5.4.2": "not walked",
+    "5.4.3": "not walked",
+    "5.4.4": "not walked",
+    "5.4.5": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_counting"
+   ],
+   "wanted_keys": []
+  },
+  "nPr": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2"
+   ],
+   "ff": [
+    "Permutation  (nPr)"
+   ],
+   "ot_walk": {
+    "4.5.5a": "not walked",
+    "4.5.6": "not walked",
+    "4.5.8": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_counting"
+   ],
+   "wanted_keys": []
+  },
+  "normaldist": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb": [],
+   "ff": [
+    "Inverse Normal",
+    "Minimum Sample Size",
+    "Normal Probability (cdf)",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Normal Probability: Binomial Approximation",
+    "Test for Normality"
+   ],
+   "ot_walk": {
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "8.1.8": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_normaldist",
+    "desmos_distributions"
+   ],
+   "wanted_keys": []
+  },
+  "poissondist": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked",
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_distributions"
+   ],
+   "wanted_keys": []
+  },
+  "quantile": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.3.1"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "3.3.1": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions",
+    "desmos_quantile_method"
+   ],
+   "wanted_keys": []
+  },
+  "quartile": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TH6"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked",
+    "3.3.8": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions",
+    "desmos_boxplot"
+   ],
+   "wanted_keys": []
+  },
+  "repeat": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "2.2.3",
+    "2.2.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Pareto Chart"
+   ],
+   "ot_walk": {
+    "2.2.3": "not walked",
+    "2.2.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_repeat"
+   ],
+   "wanted_keys": []
+  },
+  "shuffle": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_shuffle"
+   ],
+   "wanted_keys": []
+  },
+  "sort": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.3.1"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ff": [
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Percentile: Value at a Given Percentile",
+    "Sorting Data"
+   ],
+   "ot_walk": {
+    "3.1.6": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked",
+    "3.3.1": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_sort"
+   ],
+   "wanted_keys": []
+  },
+  "sqrt": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "9.1.1",
+    "9.2.3",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "ff": [
+    "Confidence Interval: Standard Deviation",
+    "Grouped Data",
+    "Normal Probability: Binomial Approximation",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample z-Interval (means)"
+   ],
+   "ot_walk": {
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "9.1.1": "not walked",
+    "9.2.3": "not walked",
+    "9.5.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_sqrt_abs"
+   ],
+   "wanted_keys": []
+  },
+  "stats": {
+   "kind": "function",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {},
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/4405017454477--What-s-New-at-Desmos-Studio"
+   ],
+   "tool_docs_keys": [
+    "desmos_stats"
+   ],
+   "wanted_keys": []
+  },
+  "stdev": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "5.1.4",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Descriptive Statistics: One Variable",
+    "Discrete Random Variable",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "5.1.4": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions"
+   ],
+   "wanted_keys": []
+  },
+  "stdevp": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.2.3"
+   ],
+   "qb": [
+    "BEG_4e_3_2_CQ1_elite"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.2.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions"
+   ],
+   "wanted_keys": []
+  },
+  "tdist": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Inverse t  (t critical value)",
+    "Regression Prediction Intervals",
+    "t-Probability (cdf)"
+   ],
+   "ot_walk": {
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
+   ],
+   "tool_docs_keys": [
+    "desmos_distributions",
+    "desmos_tdist_shift_scale"
+   ],
+   "wanted_keys": []
+  },
+  "total": {
+   "kind": "function",
+   "generic": true,
+   "ot": [
+    "3.1.3a",
+    "3.1.3b",
+    "5.1.3"
+   ],
+   "qb": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_TB26"
+   ],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Discrete Random Variable",
+    "Grouped Data",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test",
+    "Weighted Mean",
+    "Weighted Moving Average"
+   ],
+   "ot_walk": {
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "5.1.3": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_total"
+   ],
+   "wanted_keys": []
+  },
+  "ttest": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "8.3.3",
+    "8.3.4"
+   ],
+   "qb": [
+    "BEG_4e_8_3_RD1"
+   ],
+   "ff": [
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Hypothesis Test for Slope",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "8.3.3": "not walked",
+    "8.3.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_typed_inference"
+   ],
+   "wanted_keys": []
+  },
+  "var": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "3.2.2",
+    "5.1.4"
+   ],
+   "qb": [
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Discrete Random Variable"
+   ],
+   "ot_walk": {
+    "3.2.2": "not walked",
+    "5.1.4": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+   ],
+   "tool_docs_keys": [
+    "desmos_functions"
+   ],
+   "wanted_keys": []
+  },
+  "zproptest": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb": [
+    "BEG_4e_8_4_TH4"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "Two-Sample Proportions z-Interval"
+   ],
+   "ot_walk": {
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_typed_inference"
+   ],
+   "wanted_keys": []
+  },
+  "ztest": {
+   "kind": "function",
+   "generic": false,
+   "ot": [
+    "8.1.6"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24"
+   ],
+   "ff": [
+    "Two-Sample z-Interval (means)",
+    "z-Interval (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "8.1.6": "not walked"
+   },
+   "desmos_help": [
+    "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
+   ],
+   "tool_docs_keys": [
+    "desmos_typed_inference"
+   ],
+   "wanted_keys": []
+  }
+ }
+}
