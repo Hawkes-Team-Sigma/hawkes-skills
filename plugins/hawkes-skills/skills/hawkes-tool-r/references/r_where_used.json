@@ -1,0 +1,3231 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "r_version_now": "4.6.2",
+  "ot_panels_no_route": [],
+  "qb_files_no_route": [],
+  "functions_not_in_catalog": {
+   "ff": {},
+   "ot": {},
+   "qb": {
+    "SQRT": 2
+   }
+  },
+  "about": "Written by hawkes-tool-r/scripts/build_r_routes.py; do not hand-edit. Hand-kept facts go in references/r_quirks.md."
+ },
+ "routes": {
+  "Arithmetic": {
+   "package": "base",
+   "help_topic": "Arithmetic",
+   "generic": true,
+   "ot": [
+    "10.2.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "11.1.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "2.3.2",
+    "3.3.10",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.8",
+    "6.2.10d",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.1.6",
+    "8.1.8",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.3.3",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
+    "8.5.6",
+    "9.1.1",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3",
+    "9.4.1",
+    "9.4.2",
+    "9.4.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Binomial Probability Distribution (table)",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Proportion",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Inverse t  (t critical value)",
+    "Minimum Sample Size",
+    "Moving Average Plot",
+    "One-Proportion z-Test",
+    "Permutation  (nPr)",
+    "Runs Test for Randomness",
+    "Two-Proportion z-Test",
+    "Two-Sample F-Test (variances)",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample t-Interval (independent)",
+    "t-Interval (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "10.6.1": "not walked",
+    "11.1.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "2.3.2": "not walked",
+    "3.3.10": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.8": "not walked",
+    "6.2.10d": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.1.6": "not walked",
+    "8.1.8": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.3.3": "not walked",
+    "8.4.4": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "8.4.6c": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked",
+    "8.5.6": "not walked",
+    "9.1.1": "not walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked",
+    "9.4.1": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html"
+   ],
+   "tool_docs_keys": [
+    "r_arithmetic"
+   ]
+  },
+  "HoltWinters": {
+   "package": "stats",
+   "help_topic": "HoltWinters",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Adjusted Exponential Smoothing",
+    "Forecasting Errors",
+    "Holt-Winters Seasonal Smoothing",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Simple Exponential Smoothing"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/HoltWinters.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_HoltWinters"
+   ]
+  },
+  "IQR": {
+   "package": "stats",
+   "help_topic": "IQR",
+   "generic": false,
+   "ot": [
+    "3.3.8"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TH6"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.3.8": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/IQR.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_IQR"
+   ]
+  },
+  "TukeyHSD": {
+   "package": "stats",
+   "help_topic": "TukeyHSD",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Tukey's HSD"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TukeyHSD.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_TukeyHSD"
+   ]
+  },
+  "abline": {
+   "package": "graphics",
+   "help_topic": "abline",
+   "generic": false,
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval"
+   ],
+   "ot_walk": {
+    "3.1.8b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/abline.html"
+   ],
+   "tool_docs_keys": [
+    "r_abline"
+   ]
+  },
+  "abs": {
+   "package": "base",
+   "help_topic": "MathFun",
+   "generic": true,
+   "ot": [
+    "10.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Forecasting Errors",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Runs Test for Randomness",
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.3.4": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/base/html/MathFun.html"
+   ],
+   "tool_docs_keys": []
+  },
+  "aov": {
+   "package": "stats",
+   "help_topic": "aov",
+   "generic": false,
+   "ot": [
+    "11.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "ANOVA (Two-Way)",
+    "Tukey's HSD"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/aov.html"
+   ],
+   "tool_docs_keys": []
+  },
+  "barplot": {
+   "package": "graphics",
+   "help_topic": "barplot",
+   "generic": false,
+   "ot": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Pareto Chart",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "2.3.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/barplot.html"
+   ],
+   "tool_docs_keys": [
+    "r_barplot"
+   ]
+  },
+  "binom.test": {
+   "package": "stats",
+   "help_topic": "binom.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Sign Test"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_binom_test"
+   ]
+  },
+  "boxplot": {
+   "package": "graphics",
+   "help_topic": "boxplot",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/boxplot.html"
+   ],
+   "tool_docs_keys": [
+    "r_boxplot_raw"
+   ]
+  },
+  "bxp": {
+   "package": "graphics",
+   "help_topic": "bxp",
+   "generic": false,
+   "ot": [
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "ot_walk": {
+    "3.3.6": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/bxp.html"
+   ],
+   "tool_docs_keys": [
+    "r_bxp_from_summaries"
+   ]
+  },
+  "c": {
+   "package": "base",
+   "help_topic": "c",
+   "generic": true,
+   "ot": [
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "11.3.2",
+    "11.3.3",
+    "11.4.1",
+    "11.4.2",
+    "11.6.2",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.1",
+    "2.3.2",
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "2.3.8",
+    "3.1.1",
+    "3.1.3a",
+    "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.2",
+    "3.2.3",
+    "3.3.1",
+    "3.3.10",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.6",
+    "3.3.8",
+    "5.1.3",
+    "5.1.4",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3",
+    "9.3.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5",
+    "BEG_4e_11_3_TH1",
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TH6",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_TH1",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "ANOVA (Two-Way)",
+    "Adjusted Exponential Smoothing",
+    "Bar Charts",
+    "Box Plot",
+    "Chi-Square Test for Goodness of Fit",
+    "Confidence Interval for Slope",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Descriptive Statistics: One Variable",
+    "Dot Plot",
+    "Filtering Data",
+    "Fisher's LSD",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Histogram",
+    "Holt-Winters Seasonal Smoothing",
+    "Hypothesis Test for Slope",
+    "Kruskal-Wallis Test",
+    "Line Graph",
+    "Moving Average Plot",
+    "Multiple Regression",
+    "Multiple Regression with Qualitative Variables",
+    "Multivariate Graphs",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Pareto Chart",
+    "Percentile: Rank of a Data Value",
+    "Percentile: Value at a Given Percentile",
+    "Pie Chart",
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution",
+    "Runs Test for Randomness",
+    "Scatterplot",
+    "Side-by-Side Bar Chart",
+    "Sign Test",
+    "Simple Exponential Smoothing",
+    "Simple Linear Regression",
+    "Simple Moving Average",
+    "Sorting Data",
+    "Spearman Rank Correlation",
+    "Stacked Bar Chart",
+    "Stem-and-Leaf Plot",
+    "Subset Calculations",
+    "Test for Normality",
+    "Time Series Plot",
+    "Tukey's HSD",
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Weighted Moving Average",
+    "Wilcoxon Rank-Sum Test",
+    "Wilcoxon Signed-Rank Test",
+    "t-Interval (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "11.6.2": "walked",
+    "2.2.2": "not walked",
+    "2.2.3": "not walked",
+    "2.2.4": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked",
+    "2.3.3": "not walked",
+    "2.3.4": "not walked",
+    "2.3.5": "not walked",
+    "2.3.8": "not walked",
+    "3.1.1": "not walked",
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked",
+    "3.1.5a": "not walked",
+    "3.1.5b": "not walked",
+    "3.1.6": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked",
+    "3.2.2": "not walked",
+    "3.2.3": "not walked",
+    "3.3.1": "not walked",
+    "3.3.10": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.6": "not walked",
+    "3.3.8": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked",
+    "9.3.1": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/c.html"
+   ],
+   "tool_docs_keys": [
+    "r_c"
+   ]
+  },
+  "ceiling": {
+   "package": "base",
+   "help_topic": "Round",
+   "generic": true,
+   "ot": [
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3"
+   ],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.1.8": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html"
+   ],
+   "tool_docs_keys": [
+    "r_ceiling"
+   ]
+  },
+  "chisq.test": {
+   "package": "stats",
+   "help_topic": "chisq.test",
+   "generic": false,
+   "ot": [
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/chisq.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_chisq_test"
+   ]
+  },
+  "choose": {
+   "package": "base",
+   "help_topic": "Special",
+   "generic": false,
+   "ot": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ff": [
+    "Combination  (nCr)"
+   ],
+   "ot_walk": {
+    "4.5.5b": "not walked",
+    "4.5.7": "not walked",
+    "4.5.9": "not walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html"
+   ],
+   "tool_docs_keys": [
+    "r_factorial_choose"
+   ]
+  },
+  "colSums": {
+   "package": "base",
+   "help_topic": "colSums",
+   "generic": false,
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/colSums.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_colSums"
+   ]
+  },
+  "colnames": {
+   "package": "base",
+   "help_topic": "colnames",
+   "generic": true,
+   "ot": [
+    "2.2.5",
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "2.2.5": "not walked",
+    "2.2.6": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "confint": {
+   "package": "stats",
+   "help_topic": "confint",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/confint.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_confint"
+   ]
+  },
+  "cor": {
+   "package": "stats",
+   "help_topic": "cor",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_1_TH6"
+   ],
+   "ff": [
+    "Correlation Coefficient  r",
+    "Spearman Rank Correlation"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_cor"
+   ]
+  },
+  "cor.test": {
+   "package": "stats",
+   "help_topic": "cor.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Spearman Rank Correlation"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_cor_test"
+   ]
+  },
+  "choroplethr::county_choropleth": {
+   "package": "choroplethr",
+   "help_topic": "county_choropleth",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Choropleth Map (County)"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://search.r-project.org/CRAN/refmans/choroplethr/html/county_choropleth.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_county_choropleth"
+   ]
+  },
+  "cumsum": {
+   "package": "base",
+   "help_topic": "cumsum",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Pareto Chart"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/cumsum.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_cumsum"
+   ]
+  },
+  "cut": {
+   "package": "base",
+   "help_topic": "cut",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Quantitative Frequency Distribution"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/cut.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_cut"
+   ]
+  },
+  "data.frame": {
+   "package": "base",
+   "help_topic": "data.frame",
+   "generic": true,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Box Plot",
+    "Filtering Data",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Multivariate Graphs",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {},
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "dbinom": {
+   "package": "stats",
+   "help_topic": "Binomial",
+   "generic": false,
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ3"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.2.2": "not walked",
+    "5.2.3": "not walked",
+    "5.2.4": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_binomial"
+   ]
+  },
+  "dhyper": {
+   "package": "stats",
+   "help_topic": "Hypergeometric",
+   "generic": false,
+   "ot": [
+    "5.4.2",
+    "5.4.3"
+   ],
+   "qb": [
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ff": [
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "ot_walk": {
+    "5.4.2": "not walked",
+    "5.4.3": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_hypergeometric"
+   ]
+  },
+  "diff": {
+   "package": "base",
+   "help_topic": "diff",
+   "generic": false,
+   "ot": [
+    "9.2.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "ot_walk": {
+    "9.2.1": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/diff.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_diff"
+   ]
+  },
+  "dpois": {
+   "package": "stats",
+   "help_topic": "Poisson",
+   "generic": false,
+   "ot": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4"
+   ],
+   "qb": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "ot_walk": {
+    "5.3.1": "not walked",
+    "5.3.2": "not walked",
+    "5.3.3": "not walked",
+    "5.3.4": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_poisson"
+   ]
+  },
+  "ecdf": {
+   "package": "stats",
+   "help_topic": "ecdf",
+   "generic": false,
+   "ot": [
+    "3.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Rank of a Data Value"
+   ],
+   "ot_walk": {
+    "3.3.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/ecdf.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_ecdf"
+   ]
+  },
+  "factor": {
+   "package": "base",
+   "help_topic": "factor",
+   "generic": true,
+   "ot": [
+    "11.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "ANOVA (Two-Way)",
+    "Fisher's LSD",
+    "Kruskal-Wallis Test",
+    "Multiple Regression with Qualitative Variables",
+    "Multivariate Graphs",
+    "Pareto Chart",
+    "Pie Chart",
+    "Qualitative Frequency Distribution",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart",
+    "Tukey's HSD"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/base/html/factor.html"
+   ],
+   "tool_docs_keys": []
+  },
+  "factorial": {
+   "package": "base",
+   "help_topic": "Special",
+   "generic": false,
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ff": [
+    "Factorial  (n!)",
+    "Permutation  (nPr)"
+   ],
+   "ot_walk": {
+    "4.5.10": "not walked",
+    "4.5.11": "not walked",
+    "4.5.4a": "not walked",
+    "4.5.4b": "not walked",
+    "4.5.4c": "not walked",
+    "4.5.4d": "not walked",
+    "4.5.4e": "not walked",
+    "4.5.5a": "not walked",
+    "4.5.6": "not walked",
+    "4.5.8": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html"
+   ],
+   "tool_docs_keys": [
+    "r_factorial_choose"
+   ]
+  },
+  "mosaic::favstats": {
+   "package": "mosaic",
+   "help_topic": "fav_stats",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://search.r-project.org/CRAN/refmans/mosaic/html/fav_stats.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_favstats"
+   ]
+  },
+  "filter": {
+   "package": "stats",
+   "help_topic": "filter",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ff": [
+    "Moving Average Plot",
+    "Simple Moving Average",
+    "Weighted Moving Average"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/filter.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_filter"
+   ]
+  },
+  "fitted": {
+   "package": "stats",
+   "help_topic": "fitted.values",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Adjusted Exponential Smoothing",
+    "Forecasting Errors",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Simple Exponential Smoothing",
+    "Simple Linear Regression"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fitted.values.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_fitted"
+   ]
+  },
+  "fivenum": {
+   "package": "stats",
+   "help_topic": "fivenum",
+   "generic": false,
+   "ot": [
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fivenum.html"
+   ],
+   "tool_docs_keys": [
+    "r_fivenum_tukey"
+   ]
+  },
+  "hist": {
+   "package": "graphics",
+   "help_topic": "hist",
+   "generic": false,
+   "ot": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Histogram"
+   ],
+   "ot_walk": {
+    "2.3.1": "not walked",
+    "2.3.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/hist.html"
+   ],
+   "tool_docs_keys": [
+    "r_hist"
+   ]
+  },
+  "install.packages": {
+   "package": "utils",
+   "help_topic": "install.packages",
+   "generic": true,
+   "ot": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "9.1.2",
+    "9.1.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Choropleth Map (County)",
+    "Descriptive Statistics: One Variable",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)"
+   ],
+   "ot_walk": {
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html"
+   ],
+   "tool_docs_keys": [
+    "r_install_packages"
+   ]
+  },
+  "kruskal.test": {
+   "package": "stats",
+   "help_topic": "kruskal.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Kruskal-Wallis Test"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kruskal.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_kruskal_test"
+   ]
+  },
+  "legend": {
+   "package": "graphics",
+   "help_topic": "legend",
+   "generic": false,
+   "ot": [
+    "2.2.5",
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "2.2.5": "not walked",
+    "2.2.6": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/legend.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_legend"
+   ]
+  },
+  "length": {
+   "package": "base",
+   "help_topic": "length",
+   "generic": true,
+   "ot": [
+    "11.3.2",
+    "11.3.3",
+    "9.2.1"
+   ],
+   "qb": [
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Descriptive Statistics: One Variable",
+    "One-Proportion z-Test",
+    "Runs Test for Randomness",
+    "Two-Proportion z-Test",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (paired)",
+    "Two-Sample z-Interval (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "9.2.1": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/base/html/length.html"
+   ],
+   "tool_docs_keys": [
+    "r_length"
+   ]
+  },
+  "library": {
+   "package": "base",
+   "help_topic": "library",
+   "generic": true,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Choropleth Map (County)",
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {},
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "lines": {
+   "package": "graphics",
+   "help_topic": "lines",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Moving Average Plot",
+    "Pareto Chart",
+    "Simple Linear Regression"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/lines.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_lines"
+   ]
+  },
+  "list": {
+   "package": "base",
+   "help_topic": "list",
+   "generic": true,
+   "ot": [
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot",
+    "Regression Prediction Intervals"
+   ],
+   "ot_walk": {
+    "3.3.6": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "lm": {
+   "package": "stats",
+   "help_topic": "lm",
+   "generic": false,
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ff": [
+    "Coefficient of Determination  r²",
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Hypothesis Test for Slope",
+    "Multiple Regression",
+    "Multiple Regression with Qualitative Variables",
+    "Simple Linear Regression"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_lm"
+   ]
+  },
+  "matlines": {
+   "package": "graphics",
+   "help_topic": "matplot",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/matplot.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_matplot"
+   ]
+  },
+  "matrix": {
+   "package": "base",
+   "help_topic": "matrix",
+   "generic": true,
+   "ot": [
+    "10.7.1",
+    "10.7.2",
+    "2.2.5",
+    "2.2.6",
+    "3.3.6"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ff": [
+    "Box Plot"
+   ],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "2.2.5": "not walked",
+    "2.2.6": "not walked",
+    "3.3.6": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/base/html/matrix.html"
+   ],
+   "tool_docs_keys": [
+    "r_matrix"
+   ]
+  },
+  "max": {
+   "package": "base",
+   "help_topic": "Extremes",
+   "generic": true,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval"
+   ],
+   "ot_walk": {},
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "mean": {
+   "package": "base",
+   "help_topic": "mean",
+   "generic": false,
+   "ot": [
+    "11.3.2",
+    "11.3.3",
+    "3.1.1",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.3",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6"
+   ],
+   "ff": [
+    "Forecasting Errors",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample z-Interval (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "3.1.1": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked",
+    "3.2.3": "not walked",
+    "9.3.2": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+   ],
+   "tool_docs_keys": [
+    "r_mean"
+   ]
+  },
+  "median": {
+   "package": "stats",
+   "help_topic": "median",
+   "generic": false,
+   "ot": [
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b"
+   ],
+   "qb": [
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TH6"
+   ],
+   "ff": [
+    "Runs Test for Randomness"
+   ],
+   "ot_walk": {
+    "3.1.5a": "not walked",
+    "3.1.5b": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/median.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_median"
+   ]
+  },
+  "min": {
+   "package": "base",
+   "help_topic": "Extremes",
+   "generic": true,
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Descriptive Statistics: One Variable",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "8.5.6": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "names": {
+   "package": "base",
+   "help_topic": "names",
+   "generic": true,
+   "ot": [
+    "2.2.4",
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "2.2.4": "not walked",
+    "3.1.8b": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "options": {
+   "package": "base",
+   "help_topic": "options",
+   "generic": true,
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_2_CQ1_elite"
+   ],
+   "ff": [],
+   "ot_walk": {},
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "outer": {
+   "package": "base",
+   "help_topic": "outer",
+   "generic": false,
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/outer.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_outer"
+   ]
+  },
+  "pairs": {
+   "package": "graphics",
+   "help_topic": "pairs",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Multivariate Graphs"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/pairs.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_pairs"
+   ]
+  },
+  "pairwise.t.test": {
+   "package": "stats",
+   "help_topic": "pairwise.t.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Fisher's LSD"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/pairwise.t.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_pairwise_t_test"
+   ]
+  },
+  "paste0": {
+   "package": "base",
+   "help_topic": "paste",
+   "generic": true,
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "2.2.2": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "pbinom": {
+   "package": "stats",
+   "help_topic": "Binomial",
+   "generic": false,
+   "ot": [
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb": [
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5"
+   ],
+   "ff": [
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "5.2.5": "not walked",
+    "5.2.6": "not walked",
+    "5.2.7": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_binomial"
+   ]
+  },
+  "pchisq": {
+   "package": "stats",
+   "help_topic": "Chisquare",
+   "generic": false,
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Minimum Sample Size"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "8.5.6": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html"
+   ],
+   "tool_docs_keys": [
+    "r_pchisq",
+    "r_pchisq_lower_tail",
+    "r_qchisq"
+   ]
+  },
+  "pf": {
+   "package": "stats",
+   "help_topic": "Fdist",
+   "generic": false,
+   "ot": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "ot_walk": {
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/Fdist.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html"
+   ],
+   "tool_docs_keys": [
+    "r_qf"
+   ]
+  },
+  "phyper": {
+   "package": "stats",
+   "help_topic": "Hypergeometric",
+   "generic": false,
+   "ot": [
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "5.4.4": "not walked",
+    "5.4.5": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_hypergeometric"
+   ]
+  },
+  "pie": {
+   "package": "graphics",
+   "help_topic": "pie",
+   "generic": false,
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Pie Chart"
+   ],
+   "ot_walk": {
+    "2.2.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/pie.html"
+   ],
+   "tool_docs_keys": [
+    "r_pie"
+   ]
+  },
+  "plot": {
+   "package": "graphics",
+   "help_topic": "plot.default",
+   "generic": false,
+   "ot": [
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Holt-Winters Seasonal Smoothing",
+    "Line Graph",
+    "Moving Average Plot",
+    "Scatterplot",
+    "Simple Linear Regression",
+    "Time Series Plot"
+   ],
+   "ot_walk": {
+    "2.3.8": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/plot.default.html"
+   ],
+   "tool_docs_keys": [
+    "r_plot_type"
+   ]
+  },
+  "pnorm": {
+   "package": "stats",
+   "help_topic": "Normal",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb": [
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "ff": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Runs Test for Randomness",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "6.2.10a": "not walked",
+    "6.2.10b": "not walked",
+    "6.2.10c": "not walked",
+    "6.2.10d": "not walked",
+    "6.2.10e": "not walked",
+    "6.2.10f": "not walked",
+    "6.3.1": "not walked",
+    "6.3.2": "not walked",
+    "6.3.3a": "not walked",
+    "6.3.3b": "not walked",
+    "6.3.3c": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1a": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html"
+   ],
+   "tool_docs_keys": [
+    "r_norm_defaults",
+    "r_pnorm",
+    "r_qnorm"
+   ]
+  },
+  "ppois": {
+   "package": "stats",
+   "help_topic": "Poisson",
+   "generic": false,
+   "ot": [
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ff": [
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)"
+   ],
+   "ot_walk": {
+    "5.3.5": "not walked",
+    "5.3.6": "not walked",
+    "5.3.7": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_poisson"
+   ]
+  },
+  "predict": {
+   "package": "stats",
+   "help_topic": "predict.lm",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Adjusted Exponential Smoothing",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Holt-Winters Seasonal Smoothing",
+    "Regression Prediction Intervals",
+    "Simple Exponential Smoothing"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_predict_lm"
+   ]
+  },
+  "prop.table": {
+   "package": "base",
+   "help_topic": "proportions",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/proportions.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_proportions"
+   ]
+  },
+  "prop.test": {
+   "package": "stats",
+   "help_topic": "prop.test",
+   "generic": false,
+   "ot": [
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb": [],
+   "ff": [
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test"
+   ],
+   "ot_walk": {
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/prop.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_prop_test",
+    "r_prop_test_usage"
+   ]
+  },
+  "pt": {
+   "package": "stats",
+   "help_topic": "TDist",
+   "generic": false,
+   "ot": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/TDist.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html"
+   ],
+   "tool_docs_keys": [
+    "r_pt",
+    "r_qt"
+   ]
+  },
+  "qchisq": {
+   "package": "stats",
+   "help_topic": "Chisquare",
+   "generic": false,
+   "ot": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ff": [
+    "Chi-Square Critical Value",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "ot_walk": {
+    "10.5.1": "not walked",
+    "10.5.2": "not walked",
+    "10.5.3": "not walked",
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "8.5.2": "not walked",
+    "8.5.3": "not walked",
+    "8.5.4": "not walked",
+    "8.5.5": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html"
+   ],
+   "tool_docs_keys": [
+    "r_pchisq",
+    "r_pchisq_lower_tail",
+    "r_qchisq"
+   ]
+  },
+  "qf": {
+   "package": "stats",
+   "help_topic": "Fdist",
+   "generic": false,
+   "ot": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "F Critical Value",
+    "Two-Sample F-Test (variances)"
+   ],
+   "ot_walk": {
+    "11.5.1": "walked",
+    "11.5.2": "walked",
+    "11.5.3": "walked",
+    "11.6.2": "walked",
+    "9.5.1": "not walked",
+    "9.5.2": "not walked",
+    "9.5.3": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/Fdist.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html"
+   ],
+   "tool_docs_keys": [
+    "r_qf"
+   ]
+  },
+  "qnorm": {
+   "package": "stats",
+   "help_topic": "Normal",
+   "generic": false,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "8.1.6",
+    "8.1.8",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c",
+    "9.1.1",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "Inverse Normal",
+    "Minimum Sample Size",
+    "One-Proportion z-Test",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample z-Test (means)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "6.4.1": "not walked",
+    "6.4.2": "not walked",
+    "6.4.3": "not walked",
+    "6.4.4": "not walked",
+    "6.4.5": "not walked",
+    "6.4.6": "not walked",
+    "6.4.7": "not walked",
+    "8.1.6": "not walked",
+    "8.1.8": "not walked",
+    "8.4.4": "not walked",
+    "8.4.5": "not walked",
+    "8.4.6a": "not walked",
+    "8.4.6c": "not walked",
+    "9.1.1": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html"
+   ],
+   "tool_docs_keys": [
+    "r_norm_defaults",
+    "r_pnorm",
+    "r_qnorm"
+   ]
+  },
+  "qqline": {
+   "package": "stats",
+   "help_topic": "qqnorm",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Normal Probability Graph",
+    "Normal Probability Plot"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/qqnorm.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_qqnorm"
+   ]
+  },
+  "qqnorm": {
+   "package": "stats",
+   "help_topic": "qqnorm",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Test for Normality"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/qqnorm.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_qqnorm"
+   ]
+  },
+  "qt": {
+   "package": "stats",
+   "help_topic": "TDist",
+   "generic": false,
+   "ot": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.3.3",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
+   ],
+   "ff": [
+    "Inverse t  (t critical value)",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "11.2.1": "walked",
+    "11.2.2": "walked",
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "8.2.2": "not walked",
+    "8.2.3": "not walked",
+    "8.2.4": "not walked",
+    "8.2.5": "not walked",
+    "8.2.6": "not walked",
+    "8.3.3": "not walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/TDist.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html"
+   ],
+   "tool_docs_keys": [
+    "r_pt",
+    "r_qt"
+   ]
+  },
+  "qtukey": {
+   "package": "stats",
+   "help_topic": "Tukey",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "q Critical Value (Tukey)"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Tukey.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_tukey"
+   ]
+  },
+  "quantile": {
+   "package": "stats",
+   "help_topic": "quantile",
+   "generic": false,
+   "ot": [
+    "3.3.1",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.8"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TH6"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Percentile: Value at a Given Percentile"
+   ],
+   "ot_walk": {
+    "3.3.1": "not walked",
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.8": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html"
+   ],
+   "tool_docs_keys": [
+    "r_quantile_types"
+   ]
+  },
+  "rbind": {
+   "package": "base",
+   "help_topic": "cbind",
+   "generic": true,
+   "ot": [
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "read.csv": {
+   "package": "utils",
+   "help_topic": "read.table",
+   "generic": true,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Choropleth Map (County)",
+    "Scatterplot"
+   ],
+   "ot_walk": {},
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "rep": {
+   "package": "base",
+   "help_topic": "rep",
+   "generic": true,
+   "ot": [
+    "10.6.1",
+    "11.6.2",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)",
+    "Moving Average Plot",
+    "Simple Moving Average"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "11.6.2": "walked",
+    "2.3.1": "not walked",
+    "2.3.2": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/base/html/rep.html"
+   ],
+   "tool_docs_keys": []
+  },
+  "round": {
+   "package": "base",
+   "help_topic": "Round",
+   "generic": true,
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "2.2.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html"
+   ],
+   "tool_docs_keys": [
+    "r_ceiling"
+   ]
+  },
+  "rowSums": {
+   "package": "base",
+   "help_topic": "colSums",
+   "generic": false,
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "ot_walk": {
+    "10.7.1": "not walked",
+    "10.7.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/colSums.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_colSums"
+   ]
+  },
+  "rownames": {
+   "package": "base",
+   "help_topic": "colnames",
+   "generic": true,
+   "ot": [
+    "2.2.5",
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "2.2.5": "not walked",
+    "2.2.6": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "randtests::runs.test": {
+   "package": "randtests",
+   "help_topic": "runs.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Runs Test for Randomness"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://search.r-project.org/CRAN/refmans/randtests/html/runs.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_runs_randtests"
+   ]
+  },
+  "sample": {
+   "package": "base",
+   "help_topic": "sample",
+   "generic": false,
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ff": [
+    "Random Samples"
+   ],
+   "ot_walk": {
+    "1.3.3": "walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/sample.html"
+   ],
+   "tool_docs_keys": [
+    "r_sample"
+   ]
+  },
+  "scale": {
+   "package": "base",
+   "help_topic": "scale",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Standard Score (z-Score)"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_scale"
+   ]
+  },
+  "sd": {
+   "package": "stats",
+   "help_topic": "sd",
+   "generic": false,
+   "ot": [
+    "11.3.2",
+    "11.3.3",
+    "9.2.1",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6"
+   ],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Descriptive Statistics: One Variable",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "t-Test (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "9.2.1": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html"
+   ],
+   "tool_docs_keys": [
+    "r_sd"
+   ]
+  },
+  "seq": {
+   "package": "base",
+   "help_topic": "seq",
+   "generic": true,
+   "ot": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Quantitative Frequency Distribution"
+   ],
+   "ot_walk": {
+    "2.3.1": "not walked",
+    "2.3.2": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "shapiro.test": {
+   "package": "stats",
+   "help_topic": "shapiro.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Test for Normality"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/shapiro.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_shapiro_test"
+   ]
+  },
+  "sort": {
+   "package": "base",
+   "help_topic": "sort",
+   "generic": true,
+   "ot": [
+    "2.2.4"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ff": [
+    "Pareto Chart",
+    "Simple Linear Regression",
+    "Sorting Data"
+   ],
+   "ot_walk": {
+    "2.2.4": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "sqrt": {
+   "package": "base",
+   "help_topic": "MathFun",
+   "generic": true,
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.4.1",
+    "11.4.2",
+    "3.2.3",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.1.6",
+    "8.3.3",
+    "8.4.4",
+    "8.4.6c",
+    "8.5.3",
+    "8.5.5",
+    "9.1.1",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3",
+    "9.4.2",
+    "9.4.3",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "Confidence Interval: Standard Deviation",
+    "Descriptive Statistics: One Variable",
+    "Discrete Random Variable",
+    "Grouped Data",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "One-Proportion z-Test",
+    "Runs Test for Randomness",
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample t-Interval (independent)",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)",
+    "z-Interval (mean, sigma known)",
+    "z-Test (mean, sigma known)"
+   ],
+   "ot_walk": {
+    "10.2.1": "not walked",
+    "10.2.2": "not walked",
+    "10.2.3": "not walked",
+    "10.3.2": "not walked",
+    "10.3.3": "not walked",
+    "10.3.4": "not walked",
+    "10.4.2": "not walked",
+    "10.4.3": "not walked",
+    "10.4.4": "not walked",
+    "11.4.1": "walked",
+    "11.4.2": "walked",
+    "3.2.3": "not walked",
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
+    "7.2.1b": "not walked",
+    "7.2.2": "not walked",
+    "7.2.3": "not walked",
+    "7.2.4": "not walked",
+    "7.3.1": "not walked",
+    "7.3.2": "not walked",
+    "7.3.3": "not walked",
+    "7.3.4": "not walked",
+    "8.1.6": "not walked",
+    "8.3.3": "not walked",
+    "8.4.4": "not walked",
+    "8.4.6c": "not walked",
+    "8.5.3": "not walked",
+    "8.5.5": "not walked",
+    "9.1.1": "not walked",
+    "9.2.1": "not walked",
+    "9.2.2": "not walked",
+    "9.2.3": "not walked",
+    "9.4.2": "not walked",
+    "9.4.3": "not walked",
+    "9.5.3": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/R/refmans/base/html/MathFun.html"
+   ],
+   "tool_docs_keys": []
+  },
+  "stem": {
+   "package": "graphics",
+   "help_topic": "stem",
+   "generic": false,
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Stem-and-Leaf Plot"
+   ],
+   "ot_walk": {
+    "2.3.3": "not walked",
+    "2.3.4": "not walked",
+    "2.3.5": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/stem.html"
+   ],
+   "tool_docs_keys": [
+    "r_stem"
+   ]
+  },
+  "stripchart": {
+   "package": "graphics",
+   "help_topic": "stripchart",
+   "generic": false,
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Dot Plot"
+   ],
+   "ot_walk": {
+    "3.1.8b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/stripchart.html"
+   ],
+   "tool_docs_keys": [
+    "r_stripchart"
+   ]
+  },
+  "subset": {
+   "package": "base",
+   "help_topic": "subset",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Filtering Data"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/subset.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_subset"
+   ]
+  },
+  "sum": {
+   "package": "base",
+   "help_topic": "sum",
+   "generic": true,
+   "ot": [
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "2.2.2",
+    "2.3.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_5_1_CQ2_elite",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Descriptive Statistics: One Variable",
+    "Discrete Random Variable",
+    "Grouped Data",
+    "One-Proportion z-Test",
+    "Pareto Chart",
+    "Runs Test for Randomness",
+    "Sign Test",
+    "Two-Proportion z-Test"
+   ],
+   "ot_walk": {
+    "10.6.1": "not walked",
+    "10.6.2": "not walked",
+    "10.7.1": "not walked",
+    "10.7.2": "not walked",
+    "2.2.2": "not walked",
+    "2.3.2": "not walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "summary": {
+   "package": "base",
+   "help_topic": "summary",
+   "generic": true,
+   "ot": [
+    "11.6.2"
+   ],
+   "qb": [
+    "BEG_4e_12_1_TH6"
+   ],
+   "ff": [
+    "ANOVA (One-Way)",
+    "ANOVA (Two-Way)",
+    "Coefficient of Determination  r²",
+    "Descriptive Statistics: One Variable",
+    "Hypothesis Test for Slope",
+    "Multiple Regression",
+    "Multiple Regression with Qualitative Variables",
+    "Simple Linear Regression"
+   ],
+   "ot_walk": {
+    "11.6.2": "walked"
+   },
+   "r_help": [],
+   "tool_docs_keys": []
+  },
+  "t.test": {
+   "package": "stats",
+   "help_topic": "t.test",
+   "generic": false,
+   "ot": [
+    "11.3.2",
+    "11.3.3",
+    "8.3.4",
+    "9.2.1",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_11_3_TH1",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1",
+    "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "ot_walk": {
+    "11.3.2": "walked",
+    "11.3.3": "walked",
+    "8.3.4": "not walked",
+    "9.2.1": "not walked",
+    "9.3.3": "not walked",
+    "9.3.4": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_t_test"
+   ]
+  },
+  "table": {
+   "package": "base",
+   "help_topic": "table",
+   "generic": false,
+   "ot": [
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Descriptive Statistics: One Variable",
+    "Pareto Chart",
+    "Pie Chart",
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart"
+   ],
+   "ot_walk": {
+    "3.1.6": "not walked",
+    "3.1.7": "not walked",
+    "3.1.8a": "not walked",
+    "3.1.8b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/table.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_table"
+   ]
+  },
+  "tapply": {
+   "package": "base",
+   "help_topic": "tapply",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Subset Calculations"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/tapply.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_tapply"
+   ]
+  },
+  "ts": {
+   "package": "stats",
+   "help_topic": "ts",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Holt-Winters Seasonal Smoothing",
+    "Time Series Plot"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/ts.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_ts"
+   ]
+  },
+  "BSDA::tsum.test": {
+   "package": "BSDA",
+   "help_topic": "tsum.test",
+   "generic": false,
+   "ot": [
+    "11.2.1",
+    "11.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "ot_walk": {
+    "11.2.1": "walked",
+    "11.2.2": "walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/tsum.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_bsda_tsum"
+   ]
+  },
+  "var": {
+   "package": "stats",
+   "help_topic": "cor",
+   "generic": false,
+   "ot": [
+    "3.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Descriptive Statistics: One Variable"
+   ],
+   "ot_walk": {
+    "3.2.2": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_cor"
+   ]
+  },
+  "var.test": {
+   "package": "stats",
+   "help_topic": "var.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/var.test.html"
+   ],
+   "tool_docs_keys": []
+  },
+  "weighted.mean": {
+   "package": "stats",
+   "help_topic": "weighted.mean",
+   "generic": false,
+   "ot": [
+    "3.1.3a",
+    "3.1.3b"
+   ],
+   "qb": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
+    "BEG_4e_3_1_TB26"
+   ],
+   "ff": [
+    "Grouped Data",
+    "Weighted Mean"
+   ],
+   "ot_walk": {
+    "3.1.3a": "not walked",
+    "3.1.3b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/weighted.mean.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_weighted_mean"
+   ]
+  },
+  "which.max": {
+   "package": "base",
+   "help_topic": "which.min",
+   "generic": false,
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "3.1.8b": "not walked"
+   },
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/which.min.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_which_min"
+   ]
+  },
+  "wilcox.test": {
+   "package": "stats",
+   "help_topic": "wilcox.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Wilcoxon Rank-Sum Test",
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_help_wilcox_test"
+   ]
+  },
+  "BSDA::z.test": {
+   "package": "BSDA",
+   "help_topic": "z.test",
+   "generic": false,
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Two-Sample z-Test (means)"
+   ],
+   "ot_walk": {},
+   "r_help": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/z.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_bsda_ztest"
+   ]
+  },
+  "BSDA::zsum.test": {
+   "package": "BSDA",
+   "help_topic": "zsum.test",
+   "generic": false,
+   "ot": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "9.1.2",
+    "9.1.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)"
+   ],
+   "ot_walk": {
+    "11.1.1": "walked",
+    "11.1.2": "walked",
+    "11.1.3": "walked",
+    "9.1.2": "not walked",
+    "9.1.3": "not walked"
+   },
+   "r_help": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/zsum.test.html"
+   ],
+   "tool_docs_keys": [
+    "r_bsda_zsum"
+   ]
+  }
+ }
+}

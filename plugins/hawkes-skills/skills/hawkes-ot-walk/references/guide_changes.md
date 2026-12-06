@@ -1,9 +1,9 @@
 # Instructor guides: production log (internal)
 
 Every edit to `beg-evaluation/stat-tools/instructor-guides/BEG4_<Tool>_Instructor_Guide.html` (+ PDF)
-for Desmos, Hawkes, JMP, R, Rguroo, SPSS and TI-84, newest first: date, commit, what
+for Desmos, Hawkes, JMP, Rguroo, SPSS and TI-84, newest first: date, commit, what
 changed, why, Hala's approval. Excel and Minitab have their own logs (`hawkes-tool-excel/references/guide_changes.md`,
-`hawkes-tool-minitab/references/guide_changes.md`; the Minitab-only entry moved there 2026-12-06);
+`hawkes-tool-minitab/references/guide_changes.md`, R from 2026-12-06 `hawkes-tool-r/references/guide_changes.md`; the Minitab-only entry moved there 2026-12-06);
 a tool's entries move to its expert skill when one exists. This log never goes in a guide (Hala
 2026-12-06: "production notes stays in the skill internal"). A guide's own "Changes and updates"
 section is the tool's history: the version the steps were first made with, then one row per

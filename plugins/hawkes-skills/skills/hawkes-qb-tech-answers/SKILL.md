@@ -32,6 +32,10 @@ there first.
 form of input the Function Finder card and OT panels use, with Web App menu names (never the desktop
 "Calc > Probability Distributions > Normal" form).
 
+**R:** the same from `hawkes-tool-r` (`references/r_routes.json`): the function and the arguments
+that change the answer (`correct = FALSE`, `var.equal`, `lower.tail`), typed exactly (R is case
+sensitive: `sqrt`, never `SQRT`; quirks in `references/r_quirks.md`).
+
 ## The rule (non-negotiable)
 
 For EVERY question whose answer is produced by one of the 55 functions:

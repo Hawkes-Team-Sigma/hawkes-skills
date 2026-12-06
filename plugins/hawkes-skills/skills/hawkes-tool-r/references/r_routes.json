@@ -1,0 +1,4266 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "r_version_now": "4.6.2",
+  "ot_panels_no_route": [],
+  "qb_files_no_route": [],
+  "functions_not_in_catalog": {
+   "ff": {},
+   "ot": {},
+   "qb": {
+    "SQRT": 2
+   }
+  },
+  "about": "Written by hawkes-tool-r/scripts/build_r_routes.py; do not hand-edit. Hand-kept facts go in references/r_quirks.md."
+ },
+ "operations": [
+  {
+   "operation": "Random Samples",
+   "topic": "Sampling",
+   "beg4_chapters": [
+    1
+   ],
+   "other_books": {
+    "DIS4": [
+     "9.1"
+    ],
+    "DBS2": [
+     "8.1"
+    ]
+   },
+   "ff_cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    "sample"
+   ],
+   "key_routes": [
+    "sample"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/sample.html"
+   ],
+   "ot_examples": [
+    "1.3.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "4.6.2"
+   ],
+   "ot_walked": [
+    "1.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
+  },
+  {
+   "operation": "Qualitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.1",
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "c",
+    "factor",
+    "prop.table",
+    "table"
+   ],
+   "key_routes": [
+    "prop.table",
+    "table"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Quantitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.3"
+    ]
+   },
+   "ff_cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "c",
+    "cut",
+    "prop.table",
+    "seq",
+    "table"
+   ],
+   "key_routes": [
+    "cut",
+    "prop.table",
+    "table"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Bar Charts",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "barplot",
+    "c"
+   ],
+   "key_routes": [
+    "barplot"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Choropleth Map (County)",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Choropleth Map (County)"
+   ],
+   "routes": [
+    "choroplethr::county_choropleth",
+    "install.packages",
+    "library",
+    "read.csv"
+   ],
+   "key_routes": [
+    "choroplethr::county_choropleth"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Dot Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "c",
+    "stripchart"
+   ],
+   "key_routes": [
+    "stripchart"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Histogram",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "c",
+    "hist"
+   ],
+   "key_routes": [
+    "hist"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.1",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Line Graph",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Line Graph"
+   ],
+   "routes": [
+    "c",
+    "plot"
+   ],
+   "key_routes": [
+    "plot"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/plot.default.html"
+   ],
+   "ot_examples": [
+    "2.3.8"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Pareto Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "barplot",
+    "c",
+    "cumsum",
+    "factor",
+    "lines",
+    "sort",
+    "sum",
+    "table"
+   ],
+   "key_routes": [
+    "barplot",
+    "cumsum",
+    "lines",
+    "table"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/00Index.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/barplot.html"
+   ],
+   "ot_examples": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Pie Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Pie Chart"
+   ],
+   "routes": [
+    "c",
+    "factor",
+    "pie",
+    "table"
+   ],
+   "key_routes": [
+    "pie",
+    "table"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.2.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Stem-and-Leaf Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Stem-and-Leaf Plot"
+   ],
+   "routes": [
+    "c",
+    "stem"
+   ],
+   "key_routes": [
+    "stem"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Descriptive Statistics: One Variable",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.1",
+     "4.2"
+    ],
+    "DBS2": [
+     "4.1",
+     "4.2"
+    ]
+   },
+   "ff_cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "IQR",
+    "c",
+    "mosaic::favstats",
+    "fivenum",
+    "install.packages",
+    "length",
+    "library",
+    "max",
+    "min",
+    "quantile",
+    "sd",
+    "sqrt",
+    "sum",
+    "summary",
+    "table",
+    "var"
+   ],
+   "key_routes": [
+    "IQR",
+    "mosaic::favstats",
+    "fivenum",
+    "quantile",
+    "sd",
+    "table",
+    "var"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.2",
+    "3.3.1",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8"
+   ],
+   "qb_files": [
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TH6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.2",
+    "3.3.1",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Percentile",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [
+    "c",
+    "ecdf",
+    "quantile"
+   ],
+   "key_routes": [
+    "ecdf",
+    "quantile"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.3.1",
+    "3.3.2",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.8"
+   ],
+   "qb_files": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TH6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.3.1",
+    "3.3.2",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Box Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "boxplot",
+    "bxp",
+    "c",
+    "data.frame",
+    "list",
+    "matrix"
+   ],
+   "key_routes": [
+    "boxplot",
+    "bxp"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.3.6"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "3.3.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Combination  (nCr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "choose"
+   ],
+   "key_routes": [
+    "choose"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Factorial  (n!)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "factorial"
+   ],
+   "key_routes": [
+    "factorial"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Permutation  (nPr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "Arithmetic",
+    "factorial"
+   ],
+   "key_routes": [
+    "factorial"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Distinguishable Permutations",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {},
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "gap",
+   "why": "no R card in the Function Finder"
+  },
+  {
+   "operation": "Binomial Distribution",
+   "topic": "Binomial",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.4"
+    ],
+    "DBS2": [
+     "6.4"
+    ]
+   },
+   "ff_cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "Arithmetic",
+    "dbinom",
+    "pbinom"
+   ],
+   "key_routes": [
+    "dbinom",
+    "pbinom"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_2_CQ10",
+    "BEG_4e_5_2_CQ11",
+    "BEG_4e_5_2_CQ3",
+    "BEG_4e_5_2_CQ7",
+    "BEG_4e_5_2_CQ8",
+    "BEG_4e_5_2_CQ9",
+    "BEG_4e_5_2_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Poisson Distribution",
+   "topic": "Poisson",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.5"
+    ],
+    "DBS2": [
+     "6.5"
+    ]
+   },
+   "ff_cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "data.frame",
+    "dpois",
+    "ppois"
+   ],
+   "key_routes": [
+    "dpois",
+    "ppois"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_3_RD1",
+    "BEG_4e_5_3_RD2",
+    "BEG_4e_5_3_RD3",
+    "BEG_4e_5_3_TB11-12",
+    "BEG_4e_5_3_TB13-14",
+    "BEG_4e_5_3_TB15-16",
+    "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Hypergeometric Distribution",
+   "topic": "Hypergeometric",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.6"
+    ],
+    "DBS2": [
+     "6.6"
+    ]
+   },
+   "ff_cards": [
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "dhyper",
+    "phyper"
+   ],
+   "key_routes": [
+    "dhyper",
+    "phyper"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb_files": [
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Normal Probability",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6,
+    7,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.3",
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    "pnorm",
+    "sqrt"
+   ],
+   "key_routes": [
+    "pnorm"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/MathFun.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html"
+   ],
+   "ot_examples": [
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_6_2_CQ2",
+    "BEG_4e_6_2_RD1",
+    "BEG_4e_6_3_CQ3",
+    "BEG_4e_6_3_CQ4",
+    "BEG_4e_6_3_CQ5",
+    "BEG_4e_6_3_CQ6",
+    "BEG_4e_6_3_CQ7",
+    "BEG_4e_6_3_RD1",
+    "BEG_4e_6_3_RD2",
+    "BEG_4e_6_3_TB5",
+    "BEG_4e_6_5_CQ2_compare",
+    "BEG_4e_7_2_CQ3",
+    "BEG_4e_7_2_CQ5",
+    "BEG_4e_7_2_RD1",
+    "BEG_4e_7_2_RD2",
+    "BEG_4e_7_2_TB32",
+    "BEG_4e_7_3_RD1",
+    "BEG_4e_7_3_RD2",
+    "BEG_4e_7_3_TB10",
+    "BEG_4e_7_3_TB12",
+    "BEG_4e_7_3_TB7",
+    "BEG_4e_7_3_TB8",
+    "BEG_4e_7_3_TB9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Inverse Normal",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    "qnorm"
+   ],
+   "key_routes": [
+    "qnorm"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7"
+   ],
+   "qb_files": [
+    "BEG_4e_6_4_CQ2",
+    "BEG_4e_6_4_CQ3",
+    "BEG_4e_6_4_CQ6",
+    "BEG_4e_6_4_RD1",
+    "BEG_4e_6_4_RD2",
+    "BEG_4e_6_4_RD3",
+    "BEG_4e_6_4_RD4",
+    "BEG_4e_6_4_RD5",
+    "BEG_4e_6_4_RD6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Inverse t  (t critical value)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    "Arithmetic",
+    "qt"
+   ],
+   "key_routes": [
+    "qt"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.3.3"
+   ],
+   "qb_files": [
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.3.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "z-Interval (mean, sigma known)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "length",
+    "mean",
+    "qnorm",
+    "sd",
+    "sqrt"
+   ],
+   "key_routes": [
+    "mean",
+    "qnorm",
+    "sd"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "t-Interval (mean, sigma unknown)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "qt",
+    "sqrt",
+    "t.test"
+   ],
+   "key_routes": [
+    "qt",
+    "t.test"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.3.3",
+    "8.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
+    "BEG_4e_8_3_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.3.3",
+    "8.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Confidence Interval: Proportion",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.4"
+    ],
+    "DBS2": [
+     "9.3"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "Arithmetic",
+    "qnorm",
+    "sqrt"
+   ],
+   "key_routes": [
+    "qnorm"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Confidence Interval: Standard Deviation",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Standard Deviation"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "length",
+    "qchisq",
+    "sqrt",
+    "var"
+   ],
+   "key_routes": [
+    "qchisq",
+    "var"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb_files": [
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Confidence Interval: Variance",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Variance"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "length",
+    "qchisq",
+    "var"
+   ],
+   "key_routes": [
+    "qchisq",
+    "var"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "qb_files": [
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample z-Interval (means)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "install.packages",
+    "length",
+    "mean",
+    "BSDA::zsum.test"
+   ],
+   "key_routes": [
+    "mean",
+    "BSDA::zsum.test"
+   ],
+   "sources": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/zsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+   ],
+   "ot_examples": [
+    "9.1.2",
+    "9.1.3",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.1.2",
+    "9.1.3",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample t-Interval (independent)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "diff",
+    "length",
+    "mean",
+    "qt",
+    "sd",
+    "sqrt",
+    "t.test"
+   ],
+   "key_routes": [
+    "diff",
+    "mean",
+    "qt",
+    "sd",
+    "t.test"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
+   ],
+   "ot_examples": [
+    "9.2.1",
+    "9.2.2",
+    "9.2.3",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2",
+    "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_TH1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.2.1",
+    "9.2.2",
+    "9.2.3",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample t-Interval (paired)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "c",
+    "mean",
+    "sd",
+    "t.test"
+   ],
+   "key_routes": [
+    "mean",
+    "sd",
+    "t.test"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/c.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
+   ],
+   "ot_examples": [
+    "9.2.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_TH1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.2.1",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample Proportions z-Interval",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "qnorm",
+    "sqrt"
+   ],
+   "key_routes": [
+    "qnorm"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html"
+   ],
+   "ot_examples": [
+    "9.1.1",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "9.1.1",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "z-Test (mean, sigma known)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.2"
+    ],
+    "DBS2": [
+     "10.2"
+    ]
+   },
+   "ff_cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "abs",
+    "length",
+    "mean",
+    "pnorm",
+    "qnorm",
+    "sqrt"
+   ],
+   "key_routes": [
+    "mean",
+    "pnorm",
+    "qnorm"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "t-Test (mean, sigma unknown)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.3"
+    ],
+    "DBS2": [
+     "10.3"
+    ]
+   },
+   "ff_cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "abs",
+    "length",
+    "mean",
+    "pt",
+    "qt",
+    "sd",
+    "sqrt",
+    "t.test"
+   ],
+   "key_routes": [
+    "mean",
+    "pt",
+    "qt",
+    "sd",
+    "t.test"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/TDist.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
+   ],
+   "ot_examples": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "One-Proportion z-Test",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.5"
+    ],
+    "DBS2": [
+     "10.5"
+    ]
+   },
+   "ff_cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "Arithmetic",
+    "length",
+    "prop.test",
+    "qnorm",
+    "sqrt",
+    "sum"
+   ],
+   "key_routes": [
+    "prop.test",
+    "qnorm"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html",
+    "https://search.r-project.org/R/refmans/stats/html/prop.test.html"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Test for a Variance / Standard Deviation",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {},
+   "ff_cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "Arithmetic",
+    "length",
+    "min",
+    "pchisq",
+    "qchisq",
+    "sd"
+   ],
+   "key_routes": [
+    "pchisq",
+    "qchisq",
+    "sd"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html"
+   ],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Critical Value",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [
+    "qchisq"
+   ],
+   "key_routes": [
+    "qchisq"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html"
+   ],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Probability",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "routes": [
+    "pchisq"
+   ],
+   "key_routes": [
+    "pchisq"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Test for Goodness of Fit",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.2"
+    ],
+    "DBS2": [
+     "16.2"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "c",
+    "chisq.test",
+    "qchisq",
+    "table"
+   ],
+   "key_routes": [
+    "chisq.test",
+    "qchisq",
+    "table"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://search.r-project.org/R/refmans/stats/html/chisq.test.html"
+   ],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Chi-Square Test for Association",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.3"
+    ],
+    "DBS2": [
+     "16.3"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "chisq.test",
+    "colSums",
+    "outer",
+    "qchisq",
+    "rowSums",
+    "sum",
+    "table"
+   ],
+   "key_routes": [
+    "chisq.test",
+    "colSums",
+    "outer",
+    "qchisq",
+    "rowSums",
+    "table"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://search.r-project.org/R/refmans/stats/html/chisq.test.html"
+   ],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Two-Sample z-Test (means)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "install.packages",
+    "qnorm",
+    "BSDA::z.test",
+    "BSDA::zsum.test"
+   ],
+   "key_routes": [
+    "qnorm",
+    "BSDA::z.test",
+    "BSDA::zsum.test"
+   ],
+   "sources": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/z.test.html",
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/zsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html"
+   ],
+   "ot_examples": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
+  },
+  {
+   "operation": "Two-Sample t-Test (independent)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "install.packages",
+    "qt",
+    "t.test",
+    "BSDA::tsum.test"
+   ],
+   "key_routes": [
+    "qt",
+    "t.test",
+    "BSDA::tsum.test"
+   ],
+   "sources": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/tsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
+    "https://search.r-project.org/R/refmans/stats/html/TDist.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
+   ],
+   "ot_examples": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_3_TH1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "Two-Sample t-Test (paired)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "length",
+    "qt",
+    "t.test"
+   ],
+   "key_routes": [
+    "qt",
+    "t.test"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/stats/html/TDist.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
+   ],
+   "ot_examples": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_3_TH1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.2.1",
+    "11.2.2",
+    "11.3.2",
+    "11.3.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "Two-Proportion z-Test",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "length",
+    "prop.test",
+    "sqrt",
+    "sum"
+   ],
+   "key_routes": [
+    "prop.test"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/base/html/rep.html",
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html",
+    "https://search.r-project.org/R/refmans/stats/html/prop.test.html"
+   ],
+   "ot_examples": [
+    "11.4.1",
+    "11.4.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.4.1",
+    "11.4.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
+  },
+  {
+   "operation": "Two-Sample F-Test (variances)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "11.5"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "Arithmetic",
+    "pf",
+    "qf",
+    "var.test"
+   ],
+   "key_routes": [
+    "pf",
+    "qf",
+    "var.test"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/stats/html/Fdist.html",
+    "https://search.r-project.org/R/refmans/stats/html/var.test.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html"
+   ],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "ANOVA (One-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "15.1"
+    ],
+    "DBS2": [
+     "12.1"
+    ]
+   },
+   "ff_cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [
+    "aov",
+    "c",
+    "factor",
+    "qf",
+    "rep",
+    "summary"
+   ],
+   "key_routes": [
+    "aov",
+    "qf"
+   ],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/base/html/factor.html",
+    "https://search.r-project.org/R/refmans/base/html/rep.html",
+    "https://search.r-project.org/R/refmans/stats/html/aov.html",
+    "https://search.r-project.org/R/refmans/stats/html/summary.aov.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html"
+   ],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
+  },
+  {
+   "operation": "Scatterplot",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Scatterplot"
+   ],
+   "routes": [
+    "c",
+    "plot",
+    "read.csv"
+   ],
+   "key_routes": [
+    "plot"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Correlation Coefficient  r",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "cor"
+   ],
+   "key_routes": [
+    "cor"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Coefficient of Determination  r²",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.3"
+    ],
+    "DBS2": [
+     "13.3"
+    ]
+   },
+   "ff_cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "lm",
+    "summary"
+   ],
+   "key_routes": [
+    "lm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Simple Linear Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.2"
+    ],
+    "DBS2": [
+     "13.1"
+    ]
+   },
+   "ff_cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "c",
+    "fitted",
+    "lines",
+    "lm",
+    "plot",
+    "sort",
+    "summary"
+   ],
+   "key_routes": [
+    "fitted",
+    "lines",
+    "lm",
+    "plot"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Confidence Intervals for Slope & y-Intercept",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "routes": [
+    "confint",
+    "lm"
+   ],
+   "key_routes": [
+    "confint",
+    "lm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Multiple Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "14.1"
+    ],
+    "DBS2": [
+     "14.1"
+    ]
+   },
+   "ff_cards": [
+    "Multiple Regression"
+   ],
+   "routes": [
+    "c",
+    "lm",
+    "summary"
+   ],
+   "key_routes": [
+    "lm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Fisher's LSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "Fisher's LSD"
+   ],
+   "routes": [
+    "c",
+    "factor",
+    "pairwise.t.test"
+   ],
+   "key_routes": [
+    "pairwise.t.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Tukey's HSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "Tukey's HSD"
+   ],
+   "routes": [
+    "TukeyHSD",
+    "aov",
+    "c",
+    "factor"
+   ],
+   "key_routes": [
+    "TukeyHSD",
+    "aov"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "ANOVA (Two-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.3",
+     "15.4"
+    ],
+    "DBS2": [
+     "12.5",
+     "12.6"
+    ]
+   },
+   "ff_cards": [
+    "ANOVA (Two-Way)"
+   ],
+   "routes": [
+    "aov",
+    "c",
+    "factor",
+    "summary"
+   ],
+   "key_routes": [
+    "aov"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Minimum Sample Size",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    "Arithmetic",
+    "ceiling",
+    "min",
+    "pchisq",
+    "qnorm"
+   ],
+   "key_routes": [
+    "pchisq",
+    "qnorm"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/00Index.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html"
+   ],
+   "ot_examples": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c",
+    "8.5.6"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "8.1.6",
+    "8.1.8",
+    "8.4.4",
+    "8.4.5",
+    "8.4.6a",
+    "8.4.6c",
+    "8.5.6"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Filtering Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Filtering Data"
+   ],
+   "routes": [
+    "c",
+    "data.frame",
+    "subset"
+   ],
+   "key_routes": [
+    "subset"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Sorting Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Sorting Data"
+   ],
+   "routes": [
+    "c",
+    "sort"
+   ],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "only shared helpers (c, sort)"
+  },
+  {
+   "operation": "Subset Calculations",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Subset Calculations"
+   ],
+   "routes": [
+    "c",
+    "tapply"
+   ],
+   "key_routes": [
+    "tapply"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Discrete Random Variable",
+   "topic": "Probability",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.2"
+    ],
+    "DBS2": [
+     "6.2"
+    ]
+   },
+   "ff_cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [
+    "sqrt",
+    "sum"
+   ],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "only shared helpers (sqrt, sum)"
+  },
+  {
+   "operation": "F Critical Value",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    9,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [
+    "F Critical Value"
+   ],
+   "routes": [
+    "qf"
+   ],
+   "key_routes": [
+    "qf"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html"
+   ],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "11.6.2"
+   ],
+   "ot_not_walked": [
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "status": "walked",
+   "why": "walked in 4 of 7 OT panels"
+  },
+  {
+   "operation": "F-Probability (cdf)",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "gap",
+   "why": "no catalog function in the card's code and no source"
+  },
+  {
+   "operation": "Multivariate Graphs",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "5.5"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Multivariate Graphs"
+   ],
+   "routes": [
+    "c",
+    "data.frame",
+    "factor",
+    "pairs"
+   ],
+   "key_routes": [
+    "pairs"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Normal Probability Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Plot"
+   ],
+   "routes": [
+    "c",
+    "qqline",
+    "qqnorm"
+   ],
+   "key_routes": [
+    "qqline",
+    "qqnorm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Side-by-Side Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [
+    "barplot",
+    "c",
+    "factor",
+    "table"
+   ],
+   "key_routes": [
+    "barplot",
+    "table"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Stacked Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Stacked Bar Chart"
+   ],
+   "routes": [
+    "barplot",
+    "c",
+    "factor",
+    "table"
+   ],
+   "key_routes": [
+    "barplot",
+    "table"
+   ],
+   "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/barplot.html"
+   ],
+   "ot_examples": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.2.3",
+    "2.2.4",
+    "2.2.5",
+    "2.2.6",
+    "2.3.2"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Time Series Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "2.5"
+    ],
+    "DBS2": [
+     "2.4"
+    ]
+   },
+   "ff_cards": [
+    "Time Series Plot"
+   ],
+   "routes": [
+    "c",
+    "plot",
+    "ts"
+   ],
+   "key_routes": [
+    "plot",
+    "ts"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.3.8"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [],
+   "ot_not_walked": [
+    "2.3.8"
+   ],
+   "status": "built, not walked",
+   "why": "no OT panel walked yet"
+  },
+  {
+   "operation": "Kruskal-Wallis Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.6"
+    ],
+    "DBS2": [
+     "17.6"
+    ]
+   },
+   "ff_cards": [
+    "Kruskal-Wallis Test"
+   ],
+   "routes": [
+    "c",
+    "factor",
+    "kruskal.test"
+   ],
+   "key_routes": [
+    "kruskal.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Runs Test for Randomness",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.5"
+    ],
+    "DBS2": [
+     "17.5"
+    ]
+   },
+   "ff_cards": [
+    "Runs Test for Randomness"
+   ],
+   "routes": [
+    "Arithmetic",
+    "abs",
+    "c",
+    "length",
+    "median",
+    "pnorm",
+    "randtests::runs.test",
+    "sqrt",
+    "sum"
+   ],
+   "key_routes": [
+    "median",
+    "pnorm",
+    "randtests::runs.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Sign Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.1"
+    ],
+    "DBS2": [
+     "17.1"
+    ]
+   },
+   "ff_cards": [
+    "Sign Test"
+   ],
+   "routes": [
+    "binom.test",
+    "c",
+    "sum"
+   ],
+   "key_routes": [
+    "binom.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Spearman Rank Correlation",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.4"
+    ],
+    "DBS2": [
+     "17.4"
+    ]
+   },
+   "ff_cards": [
+    "Spearman Rank Correlation"
+   ],
+   "routes": [
+    "c",
+    "cor",
+    "cor.test"
+   ],
+   "key_routes": [
+    "cor",
+    "cor.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Wilcoxon Rank-Sum Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.3"
+    ],
+    "DBS2": [
+     "17.3"
+    ]
+   },
+   "ff_cards": [
+    "Wilcoxon Rank-Sum Test"
+   ],
+   "routes": [
+    "c",
+    "wilcox.test"
+   ],
+   "key_routes": [
+    "wilcox.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Wilcoxon Signed-Rank Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.2"
+    ],
+    "DBS2": [
+     "17.2"
+    ]
+   },
+   "ff_cards": [
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "routes": [
+    "c",
+    "wilcox.test"
+   ],
+   "key_routes": [
+    "wilcox.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Normal Probability Graph",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.2"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Graph"
+   ],
+   "routes": [
+    "c",
+    "qqline",
+    "qqnorm"
+   ],
+   "key_routes": [
+    "qqline",
+    "qqnorm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Test for Normality",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Test for Normality"
+   ],
+   "routes": [
+    "c",
+    "qqnorm",
+    "shapiro.test"
+   ],
+   "key_routes": [
+    "qqnorm",
+    "shapiro.test"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "q Critical Value (Tukey)",
+   "topic": "q-distribution",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "q Critical Value (Tukey)"
+   ],
+   "routes": [
+    "qtukey"
+   ],
+   "key_routes": [
+    "qtukey"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Confidence Interval for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "c",
+    "confint",
+    "lm"
+   ],
+   "key_routes": [
+    "confint",
+    "lm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Hypothesis Test for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "c",
+    "lm",
+    "summary"
+   ],
+   "key_routes": [
+    "lm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "built, not walked",
+   "why": "no OT walk recorded (QB card only)"
+  },
+  {
+   "operation": "Fitted Line Plot with Confidence Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Fitted Line Plot with Confidence Interval"
+   ],
+   "routes": [
+    "abline",
+    "c",
+    "data.frame",
+    "lm",
+    "matlines",
+    "max",
+    "min",
+    "plot",
+    "predict",
+    "seq"
+   ],
+   "key_routes": [
+    "abline",
+    "lm",
+    "matlines",
+    "plot",
+    "predict"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Fitted Line Plot with Prediction Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Fitted Line Plot with Prediction Interval"
+   ],
+   "routes": [
+    "abline",
+    "c",
+    "data.frame",
+    "lm",
+    "matlines",
+    "max",
+    "min",
+    "plot",
+    "predict",
+    "seq"
+   ],
+   "key_routes": [
+    "abline",
+    "lm",
+    "matlines",
+    "plot",
+    "predict"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Multiple Regression with Qualitative Variables",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "14.5"
+    ],
+    "DBS2": [
+     "14.5"
+    ]
+   },
+   "ff_cards": [
+    "Multiple Regression with Qualitative Variables"
+   ],
+   "routes": [
+    "c",
+    "factor",
+    "lm",
+    "summary"
+   ],
+   "key_routes": [
+    "lm"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Regression Prediction Intervals",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Regression Prediction Intervals"
+   ],
+   "routes": [
+    "list",
+    "predict"
+   ],
+   "key_routes": [
+    "predict"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "t-Probability (cdf)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    "abs",
+    "pt"
+   ],
+   "key_routes": [
+    "pt"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question of its chapter"
+  },
+  {
+   "operation": "Holt-Winters Seasonal Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.5"
+    ]
+   },
+   "ff_cards": [
+    "Holt-Winters Seasonal Smoothing"
+   ],
+   "routes": [
+    "HoltWinters",
+    "c",
+    "plot",
+    "predict",
+    "ts"
+   ],
+   "key_routes": [
+    "HoltWinters",
+    "plot",
+    "predict",
+    "ts"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Adjusted Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [
+    "Adjusted Exponential Smoothing"
+   ],
+   "routes": [
+    "HoltWinters",
+    "c",
+    "fitted",
+    "predict"
+   ],
+   "key_routes": [
+    "HoltWinters",
+    "fitted",
+    "predict"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Forecasting Errors",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Forecasting Errors"
+   ],
+   "routes": [
+    "HoltWinters",
+    "abs",
+    "fitted",
+    "mean"
+   ],
+   "key_routes": [
+    "HoltWinters",
+    "fitted",
+    "mean"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Mean Absolute Percentage Error (MAPE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Absolute Percentage Error (MAPE)"
+   ],
+   "routes": [
+    "HoltWinters",
+    "abs",
+    "fitted",
+    "mean"
+   ],
+   "key_routes": [
+    "HoltWinters",
+    "fitted",
+    "mean"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Mean Absolute Deviation (MAD)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Absolute Deviation (MAD)"
+   ],
+   "routes": [
+    "HoltWinters",
+    "abs",
+    "fitted",
+    "mean"
+   ],
+   "key_routes": [
+    "HoltWinters",
+    "fitted",
+    "mean"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Moving Average Plot",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Moving Average Plot"
+   ],
+   "routes": [
+    "Arithmetic",
+    "c",
+    "filter",
+    "lines",
+    "plot",
+    "rep"
+   ],
+   "key_routes": [
+    "filter",
+    "lines",
+    "plot"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Mean Squared Error (MSE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Squared Error (MSE)"
+   ],
+   "routes": [
+    "HoltWinters",
+    "fitted",
+    "mean"
+   ],
+   "key_routes": [
+    "HoltWinters",
+    "fitted",
+    "mean"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Simple Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [
+    "Simple Exponential Smoothing"
+   ],
+   "routes": [
+    "HoltWinters",
+    "c",
+    "fitted",
+    "predict"
+   ],
+   "key_routes": [
+    "HoltWinters",
+    "fitted",
+    "predict"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Simple Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Simple Moving Average"
+   ],
+   "routes": [
+    "c",
+    "filter",
+    "rep"
+   ],
+   "key_routes": [
+    "filter"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  },
+  {
+   "operation": "Weighted Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Weighted Moving Average"
+   ],
+   "routes": [
+    "c",
+    "filter"
+   ],
+   "key_routes": [
+    "filter"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no BEG4 chapter (DIS/DBS only)"
+  }
+ ]
+}
