@@ -1,0 +1,2242 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "excel_version_now": "16.0.20625.20174",
+  "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
+ },
+ "routes": {
+  "ABS": {
+   "ot": [
+    "10.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Fisher's LSD",
+    "Forecasting Errors",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "One-Proportion z-Test",
+    "Runs Test for Randomness",
+    "Tukey's HSD",
+    "Two-Proportion z-Test",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample z-Test (means)",
+    "Wilcoxon Signed-Rank Test",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/abs-function"
+   ],
+   "tool_docs_key": "excel_abs",
+   "mentioned_only": {
+    "ff": [
+     "sp | Two-Sample z-Test (means)",
+     "sp | t-Test (mean, sigma unknown)",
+     "sp | z-Test (mean, sigma known)"
+    ]
+   }
+  },
+  "AVERAGE": {
+   "ot": [
+    "3.1.1",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "8.3.4",
+    "9.3.2",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Forecasting Errors",
+    "Mean Absolute Deviation (MAD)",
+    "Mean Absolute Percentage Error (MAPE)",
+    "Mean Squared Error (MSE)",
+    "Moving Average Plot",
+    "Regression Prediction Intervals",
+    "Simple Moving Average",
+    "Two-Sample t-Interval (paired)",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/average-function"
+   ],
+   "tool_docs_key": "excel_average",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_2_4_TB21",
+     "BEG_4e_3_1_RD1",
+     "BEG_4e_8_3_TH1",
+     "BEG_4e_9_2_TH1",
+     "BEG_4e_9_3_TH1",
+     "th1_dataset_spec"
+    ],
+    "ff": [
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "BETA.DIST": {
+   "ot": [
+    "11.2.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/beta-dist-function"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "BETA.INV": {
+   "ot": [
+    "11.2.1"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5"
+   ],
+   "ff": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/beta-inv-function-e84cb8aa-8df0-4cf6-9892-83a341d252eb"
+   ],
+   "tool_docs_key": "excel_beta_inv",
+   "mentioned_only": {}
+  },
+  "BINOM.DIST": {
+   "ot": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb": [
+    "BEG_4e_5_2_TH5"
+   ],
+   "ff": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/binom-dist-function"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_5_2_CQ10",
+     "BEG_4e_5_2_CQ11",
+     "BEG_4e_5_2_CQ3",
+     "BEG_4e_5_2_CQ7",
+     "BEG_4e_5_2_CQ8",
+     "BEG_4e_5_2_CQ9"
+    ]
+   }
+  },
+  "CHISQ.DIST": {
+   "ot": [
+    "10.5.1",
+    "10.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-dist-function",
+    "https://support.microsoft.com/en-us/office/chisq-dist-function-8486b05e-5c05-4942-a9ea-f6b341518732"
+   ],
+   "tool_docs_key": "excel_chisq_dist",
+   "mentioned_only": {}
+  },
+  "CHISQ.DIST.RT": {
+   "ot": [
+    "10.5.2",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Minimum Sample Size"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2"
+   ],
+   "tool_docs_key": "excel_chisq_dist_rt",
+   "mentioned_only": {}
+  },
+  "CHISQ.INV": {
+   "ot": [
+    "10.5.1",
+    "10.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Critical Value",
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-function"
+   ],
+   "tool_docs_key": "excel_chisq_inv",
+   "mentioned_only": {}
+  },
+  "CHISQ.INV.RT": {
+   "ot": [
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ff": [
+    "Chi-Square Critical Value",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
+    "https://support.microsoft.com/en-us/office/chisq-inv-rt-function-435b5ed8-98d5-4da6-823f-293e2cbc94fe"
+   ],
+   "tool_docs_key": "excel_chisq_inv_rt",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_8_5_CQ5",
+     "BEG_4e_8_5_RD1"
+    ]
+   }
+  },
+  "CHISQ.TEST": {
+   "ot": [
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH5"
+   ],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/chisq-test-function-2e8a7861-b14a-4985-aa93-fb88de3f260f"
+   ],
+   "tool_docs_key": "excel_chisq_test",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_10_7_TH10"
+    ]
+   }
+  },
+  "COLUMNS": {
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/columns-function"
+   ],
+   "tool_docs_key": "excel_columns",
+   "mentioned_only": {}
+  },
+  "COMBIN": {
+   "ot": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ff": [
+    "Combination  (nCr)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/combin-function-12a3f276-0a21-423a-8de6-06990aaf638a"
+   ],
+   "tool_docs_key": "excel_combin",
+   "mentioned_only": {}
+  },
+  "CONFIDENCE.NORM": {
+   "ot": [
+    "8.1.6",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "z-Interval (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_8_4_TH4",
+     "BEG_4e_8_4_TH9"
+    ]
+   }
+  },
+  "CONFIDENCE.T": {
+   "ot": [
+    "8.3.3",
+    "8.3.4",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_8_1_TH4",
+    "BEG_4e_8_1_TH4a",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ff": [
+    "Two-Sample t-Interval (paired)",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-US/Excel/functions/confidence-t-function",
+    "https://support.microsoft.com/en-us/office/confidence-t-function-e8eca395-6c3a-4ba9-9003-79ccc61d3c53"
+   ],
+   "tool_docs_key": "excel_confidence_t",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_8_3_TH1",
+     "BEG_4e_9_3_TH1"
+    ],
+    "ff": [
+     "mt | t-Interval (mean, sigma unknown)"
+    ]
+   }
+  },
+  "CORREL": {
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_1_TH6"
+   ],
+   "ff": [
+    "Correlation Coefficient  r"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/correl-function"
+   ],
+   "tool_docs_key": "excel_correl",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_12_2_RD1_writer"
+    ]
+   }
+  },
+  "COUNT": {
+   "ot": [
+    "10.6.1",
+    "10.6.2",
+    "3.3.1",
+    "3.3.2",
+    "8.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Fisher's LSD",
+    "Tukey's HSD",
+    "Wilcoxon Rank-Sum Test",
+    "Wilcoxon Signed-Rank Test",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/count-function"
+   ],
+   "tool_docs_key": "excel_count",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_8_3_RD1",
+     "BEG_4e_8_3_TH1",
+     "TH3.dataset",
+     "th1_dataset_spec"
+    ],
+    "ff": [
+     "sp | Weighted Mean",
+     "xl | Percentile: Value at a Given Percentile",
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "COUNTA": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit",
+    "One-Proportion z-Test",
+    "Two-Proportion z-Test"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/counta-function-7dc98875-d5c1-46f1-9a82-53f3219e2509"
+   ],
+   "tool_docs_key": "excel_counta",
+   "mentioned_only": {
+    "ff": [
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "COUNTIF": {
+   "ot": [
+    "3.1.8b",
+    "3.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Goodness of Fit",
+    "One-Proportion z-Test",
+    "Percentile: Rank of a Data Value",
+    "Runs Test for Randomness",
+    "Two-Proportion z-Test"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
+   ],
+   "tool_docs_key": "excel_countif",
+   "mentioned_only": {}
+  },
+  "COUNTIFS": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842"
+   ],
+   "tool_docs_key": "excel_countifs",
+   "mentioned_only": {}
+  },
+  "Chart: Box and Whisker": {
+   "ot": [
+    "3.3.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Box Plot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/create-a-box-and-whisker-chart-62f4219f-db4b-4754-aca8-4743f6190f0d"
+   ],
+   "tool_docs_key": "excel_boxplot_raw_data",
+   "mentioned_only": {}
+  },
+  "Chart: Clustered Column": {
+   "ot": [
+    "2.2.3",
+    "2.2.5",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts",
+    "Histogram",
+    "Side-by-Side Bar Chart"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
+   ],
+   "tool_docs_key": "excel_column_bar",
+   "mentioned_only": {}
+  },
+  "Chart: Histogram": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Histogram"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/create-a-histogram"
+   ],
+   "tool_docs_key": "excel_histogram_bins",
+   "mentioned_only": {}
+  },
+  "Chart: Line": {
+   "ot": [
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Line Graph",
+    "Normal Probability Plot",
+    "Time Series Plot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart"
+   ],
+   "tool_docs_key": "excel_line_chart",
+   "mentioned_only": {}
+  },
+  "Chart: Pareto": {
+   "ot": [
+    "2.2.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Pareto Chart"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/create-a-pareto-chart"
+   ],
+   "tool_docs_key": "excel_pareto",
+   "mentioned_only": {}
+  },
+  "Chart: Pie": {
+   "ot": [
+    "2.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Pie Chart"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/add-a-pie-chart"
+   ],
+   "tool_docs_key": "excel_pie",
+   "mentioned_only": {}
+  },
+  "Chart: Scatter": {
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Dot Plot",
+    "Fitted Line Plot with Confidence Interval",
+    "Multivariate Graphs",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Scatterplot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart"
+   ],
+   "tool_docs_key": "excel_line_chart",
+   "mentioned_only": {}
+  },
+  "Chart: Stacked Column": {
+   "ot": [
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Stacked Bar Chart"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
+   ],
+   "tool_docs_key": "excel_column_bar",
+   "mentioned_only": {}
+  },
+  "DEVSQ": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Regression Prediction Intervals"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/devsq-function-8b739616-8376-4df5-8bd0-cfe0a6caf444"
+   ],
+   "tool_docs_key": "excel_devsq",
+   "mentioned_only": {
+    "ff": [
+     "xl | Fitted Line Plot with Confidence Interval",
+     "xl | Fitted Line Plot with Prediction Interval"
+    ]
+   }
+  },
+  "F.DIST": {
+   "ot": [
+    "11.5.1"
+   ],
+   "qb": [],
+   "ff": [
+    "F-Probability (cdf)",
+    "Two-Sample F-Test (variances)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/f-dist-function",
+    "https://support.microsoft.com/en-us/office/f-dist-function-a887efdc-7c8e-46cb-a74a-f884cd29b25d"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "F.DIST.RT": {
+   "ot": [
+    "11.5.2",
+    "11.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/f-dist-rt-function-d74cbb00-6017-4ac9-b7d7-6049badc0520"
+   ],
+   "tool_docs_key": "excel_f_dist_rt",
+   "mentioned_only": {}
+  },
+  "F.INV": {
+   "ot": [
+    "11.5.1",
+    "11.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/f-inv-function"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "F.INV.RT": {
+   "ot": [
+    "11.5.2",
+    "11.5.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb": [],
+   "ff": [
+    "F Critical Value",
+    "Two-Sample F-Test (variances)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/f-inv-rt-function-d371aa8f-b0b1-40ef-9cc2-496f0693ac00"
+   ],
+   "tool_docs_key": "excel_f_inv_rt",
+   "mentioned_only": {}
+  },
+  "FACT": {
+   "ot": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ff": [
+    "Factorial  (n!)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/fact-function-ca8588c2-15f2-41c0-8e8c-c11bd471a4f3"
+   ],
+   "tool_docs_key": "excel_fact",
+   "mentioned_only": {}
+  },
+  "FILTER": {
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759"
+   ],
+   "tool_docs_key": "excel_filter",
+   "mentioned_only": {}
+  },
+  "Formula: typed arithmetic": {
+   "ot": [
+    "9.3.1",
+    "9.4.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Hypothesis Test for Slope",
+    "Simple Exponential Smoothing"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/calculation-operators-and-precedence-in-excel-48be406d-4975-4d31-b2b8-7af9e0e2878a"
+   ],
+   "tool_docs_key": "excel_operators",
+   "mentioned_only": {}
+  },
+  "HYPGEOM.DIST": {
+   "ot": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Hypergeometric Probability  P(X = x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/hypgeom-dist-function-6dbd547f-1d12-4b1f-8ae5-b0d9e3d22fbf"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_5_4_CQ7"
+    ]
+   }
+  },
+  "IF": {
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Dot Plot",
+    "Multiple Regression with Qualitative Variables",
+    "Runs Test for Randomness",
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/if-function"
+   ],
+   "tool_docs_key": "excel_if",
+   "mentioned_only": {}
+  },
+  "INT": {
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/int-function"
+   ],
+   "tool_docs_key": "excel_int",
+   "mentioned_only": {
+    "ff": [
+     "xl | Stem-and-Leaf Plot"
+    ]
+   }
+  },
+  "LET": {
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/let-function-34842dd8-b92b-4d3f-b325-b8b8f9908999"
+   ],
+   "tool_docs_key": "excel_let",
+   "mentioned_only": {}
+  },
+  "MAX": {
+   "ot": [
+    "3.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/max-function"
+   ],
+   "tool_docs_key": "excel_max",
+   "mentioned_only": {
+    "qb": [
+     "th1_dataset_spec"
+    ],
+    "ff": [
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "MEDIAN": {
+   "ot": [
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b"
+   ],
+   "qb": [
+    "BEG_4e_3_1_TH6"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Runs Test for Randomness"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/median-function"
+   ],
+   "tool_docs_key": "excel_median",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_3_1_RD1"
+    ]
+   }
+  },
+  "MIN": {
+   "ot": [
+    "3.3.5",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "Minimum Sample Size",
+    "Wilcoxon Signed-Rank Test",
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/min-function"
+   ],
+   "tool_docs_key": "excel_min",
+   "mentioned_only": {
+    "qb": [
+     "th1_dataset_spec"
+    ],
+    "ff": [
+     "sp | Minimum Sample Size",
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "MOD": {
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Stem-and-Leaf Plot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/mod-function"
+   ],
+   "tool_docs_key": "excel_mod",
+   "mentioned_only": {}
+  },
+  "MODE.MULT": {
+   "ot": [
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/mode-mult-function"
+   ],
+   "tool_docs_key": "excel_mode_mult",
+   "mentioned_only": {}
+  },
+  "MODE.SNGL": {
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/mode-sngl-function"
+   ],
+   "tool_docs_key": "excel_mode_sngl",
+   "mentioned_only": {
+    "ot": [
+     "3.1.6",
+     "3.1.7",
+     "3.1.8a"
+    ]
+   }
+  },
+  "MULTINOMIAL": {
+   "ot": [
+    "4.5.10",
+    "4.5.11"
+   ],
+   "qb": [],
+   "ff": [],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/multinomial-function-6fa6373c-6533-41a2-a45e-a56db1db1bf6"
+   ],
+   "tool_docs_key": "excel_multinomial",
+   "mentioned_only": {}
+  },
+  "Menu: Filter": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Filtering Data"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/get-started/filter-data-in-a-range-or-table-in-excel"
+   ],
+   "tool_docs_key": "excel_filter_menu",
+   "mentioned_only": {}
+  },
+  "Menu: Forecast Sheet": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Holt-Winters Seasonal Smoothing"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/create-a-forecast-in-excel-for-windows"
+   ],
+   "tool_docs_key": "excel_forecast_sheet",
+   "mentioned_only": {}
+  },
+  "Menu: Map chart": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Choropleth Map (County)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/create-a-map-chart-in-excel"
+   ],
+   "tool_docs_key": "excel_map_chart",
+   "mentioned_only": {}
+  },
+  "Menu: PivotTable": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+   ],
+   "tool_docs_key": "excel_pivottable",
+   "mentioned_only": {}
+  },
+  "Menu: Sort": {
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "3.1.8b"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ff": [
+    "Dot Plot",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Sorting Data",
+    "Stem-and-Leaf Plot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/sort-data-in-a-range-or-table-in-excel"
+   ],
+   "tool_docs_key": "excel_sort_menu",
+   "mentioned_only": {}
+  },
+  "Menu: Trendline": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Test for Normality"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/excelexp/add-a-trend-or-moving-average-line-to-a-chart"
+   ],
+   "tool_docs_key": "excel_trendline",
+   "mentioned_only": {}
+  },
+  "NORM.DIST": {
+   "ot": [
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4"
+   ],
+   "qb": [
+    "BEG_4e_7_3_TB7_builder_reference"
+   ],
+   "ff": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/norm-dist-function",
+    "https://support.microsoft.com/en-us/office/norm-dist-function-edb1cc14-a21c-4e53-839d-8082074c9f8d"
+   ],
+   "tool_docs_key": "excel_norm_dist",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_6_2_CQ2",
+     "BEG_4e_6_2_RD1",
+     "BEG_4e_6_3_CQ3",
+     "BEG_4e_6_3_CQ4",
+     "BEG_4e_6_3_CQ5",
+     "BEG_4e_6_3_CQ6",
+     "BEG_4e_6_3_CQ7",
+     "BEG_4e_6_3_RD1",
+     "BEG_4e_6_3_RD2",
+     "BEG_4e_6_3_TB5",
+     "BEG_4e_6_5_CQ2_compare",
+     "BEG_4e_7_2_CQ3",
+     "BEG_4e_7_2_CQ5",
+     "BEG_4e_7_2_RD1",
+     "BEG_4e_7_2_RD2",
+     "BEG_4e_7_2_TB32",
+     "BEG_4e_7_3_RD1",
+     "BEG_4e_7_3_RD2",
+     "BEG_4e_7_3_TB10",
+     "BEG_4e_7_3_TB12",
+     "BEG_4e_7_3_TB7",
+     "BEG_4e_7_3_TB8",
+     "BEG_4e_7_3_TB9"
+    ]
+   }
+  },
+  "NORM.INV": {
+   "ot": [
+    "6.4.6",
+    "6.4.7"
+   ],
+   "qb": [
+    "BEG_4e_10_4_TH3"
+   ],
+   "ff": [
+    "Inverse Normal",
+    "Normal Probability Plot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/norm-inv-function",
+    "https://support.microsoft.com/en-us/office/norm-inv-function-54b30935-fee7-493c-bedb-2278a9db7e13"
+   ],
+   "tool_docs_key": "excel_norm_inv",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_6_4_CQ2",
+     "BEG_4e_6_4_CQ3",
+     "BEG_4e_6_4_RD1",
+     "BEG_4e_6_4_RD2"
+    ]
+   }
+  },
+  "NORM.S.DIST": {
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f"
+   ],
+   "qb": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2"
+   ],
+   "ff": [
+    "Normal Probability (cdf)",
+    "One-Proportion z-Test",
+    "Runs Test for Randomness",
+    "Sign Test",
+    "Two-Proportion z-Test",
+    "Two-Sample z-Test (means)",
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
+    "https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88"
+   ],
+   "tool_docs_key": "excel_norm_s_dist",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_11_4_TH10"
+    ]
+   }
+  },
+  "NORM.S.INV": {
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ff": [
+    "Inverse Normal",
+    "Minimum Sample Size",
+    "Normal Probability Graph",
+    "One-Proportion z-Test",
+    "Test for Normality",
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)",
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function",
+    "https://support.microsoft.com/en-us/office/norm-s-inv-function-d6d556b4-ab7f-49cd-b526-5a20918452b1"
+   ],
+   "tool_docs_key": "excel_norm_s_inv",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_6_4_CQ6",
+     "BEG_4e_6_4_RD3",
+     "BEG_4e_6_4_RD4",
+     "BEG_4e_6_4_RD5",
+     "BEG_4e_6_4_RD6",
+     "BEG_4e_8_1_TB5-8",
+     "BEG_4e_9_4_TH9"
+    ]
+   }
+  },
+  "PERCENTILE.EXC": {
+   "ot": [
+    "3.3.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Value at a Given Percentile"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/percentile-exc-function"
+   ],
+   "tool_docs_key": "excel_percentile_exc",
+   "mentioned_only": {}
+  },
+  "PERCENTRANK.INC": {
+   "ot": [
+    "3.3.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Rank of a Data Value"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/percentrank-inc-function"
+   ],
+   "tool_docs_key": "excel_percentrank_inc",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_3_3_TB5,7,9",
+     "BEG_4e_3_3_TB8"
+    ]
+   }
+  },
+  "PERMUT": {
+   "ot": [
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2"
+   ],
+   "ff": [
+    "Permutation  (nPr)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/permut-function-3bd1cb9a-2880-41ab-a197-f246a7a602d3"
+   ],
+   "tool_docs_key": "excel_permut",
+   "mentioned_only": {}
+  },
+  "POISSON.DIST": {
+   "ot": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb": [
+    "BEG_4e_5_3_TH4a"
+   ],
+   "ff": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/poisson-dist-function-8fe148ff-39a2-46cb-abf3-7772695d9636"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_5_3_RD1",
+     "BEG_4e_5_3_RD2",
+     "BEG_4e_5_3_RD3",
+     "BEG_4e_5_3_TB11-12",
+     "BEG_4e_5_3_TB13-14",
+     "BEG_4e_5_3_TB15-16",
+     "BEG_4e_5_3_TB7-10",
+     "BEG_4e_5_3_TH4",
+     "BEG_4e_5_3_TH4c"
+    ]
+   }
+  },
+  "QUARTILE.EXC": {
+   "ot": [
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8"
+   ],
+   "qb": [
+    "BEG_4e_3_3_TH6"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/quartile-exc-function-5a355b7a-840b-4a01-b0f1-f538c2864cad"
+   ],
+   "tool_docs_key": "excel_quartile_exc",
+   "mentioned_only": {
+    "ot": [
+     "3.3.6"
+    ],
+    "ff": [
+     "xl | Box Plot"
+    ]
+   }
+  },
+  "QUARTILE.INC": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/quartile-inc-function"
+   ],
+   "tool_docs_key": "excel_quartile_inc",
+   "mentioned_only": {
+    "ot": [
+     "3.3.3",
+     "3.3.4a",
+     "3.3.4b",
+     "3.3.5",
+     "3.3.6",
+     "3.3.8"
+    ],
+    "qb": [
+     "BEG_4e_3_3_TH6"
+    ],
+    "ff": [
+     "xl | Box Plot"
+    ]
+   }
+  },
+  "RANDARRAY": {
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/randarray-function-21261e55-3bec-4885-86a6-8b0a47fd4d33"
+   ],
+   "tool_docs_key": "excel_randarray",
+   "mentioned_only": {}
+  },
+  "RANDBETWEEN": {
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/randbetween-function-4cc7f0d1-87dc-4eb7-987f-a469ab381685"
+   ],
+   "tool_docs_key": "excel_randbetween",
+   "mentioned_only": {}
+  },
+  "RANK.AVG": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Spearman Rank Correlation",
+    "Wilcoxon Rank-Sum Test"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/rank-avg-function"
+   ],
+   "tool_docs_key": "excel_rank_avg",
+   "mentioned_only": {}
+  },
+  "RANK.EQ": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Kruskal-Wallis Test"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/rank-eq-function"
+   ],
+   "tool_docs_key": "excel_rank_eq",
+   "mentioned_only": {}
+  },
+  "ROUND": {
+   "ot": [
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/round-function"
+   ],
+   "tool_docs_key": "excel_round",
+   "mentioned_only": {}
+  },
+  "ROUNDUP": {
+   "ot": [
+    "3.3.1",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
+   "qb": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3"
+   ],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/roundup-function-f8bc9b23-e795-47db-8703-db171d0c42a7"
+   ],
+   "tool_docs_key": "excel_roundup",
+   "mentioned_only": {
+    "ff": [
+     "xl | Percentile: Value at a Given Percentile"
+    ]
+   }
+  },
+  "ROWS": {
+   "ot": [
+    "10.7.1",
+    "10.7.2"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10"
+   ],
+   "ff": [
+    "Chi-Square Test for Association"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/rows-function"
+   ],
+   "tool_docs_key": "excel_rows",
+   "mentioned_only": {}
+  },
+  "RSQ": {
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_1_TH6"
+   ],
+   "ff": [
+    "Coefficient of Determination  r²"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/rsq-function"
+   ],
+   "tool_docs_key": "excel_rsq",
+   "mentioned_only": {}
+  },
+  "SEQUENCE": {
+   "ot": [
+    "1.3.3",
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size",
+    "Random Samples"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/sequence-function-57467a98-57e0-4817-9f14-2eb78519ca90"
+   ],
+   "tool_docs_key": "excel_sequence",
+   "mentioned_only": {}
+  },
+  "SMALL": {
+   "ot": [
+    "3.3.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Percentile: Value at a Given Percentile"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/small-function"
+   ],
+   "tool_docs_key": "excel_small",
+   "mentioned_only": {}
+  },
+  "SORTBY": {
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/sortby-function-cd2d7a62-1b93-435c-b561-d6a35134f28f"
+   ],
+   "tool_docs_key": "excel_sortby",
+   "mentioned_only": {}
+  },
+  "SQRT": {
+   "ot": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.2.1",
+    "11.2.2",
+    "11.4.1",
+    "11.4.2",
+    "5.1.4",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.4.4",
+    "8.4.6c",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3",
+    "9.4.2",
+    "9.4.3",
+    "9.5.3"
+   ],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ff": [
+    "Confidence Interval: Proportion",
+    "Confidence Interval: Standard Deviation",
+    "Discrete Random Variable",
+    "Fisher's LSD",
+    "Grouped Data",
+    "Normal Probability: Binomial Approximation",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "One-Proportion z-Test",
+    "Regression Prediction Intervals",
+    "Runs Test for Randomness",
+    "Sign Test",
+    "Tukey's HSD",
+    "Two-Proportion z-Test",
+    "Two-Sample Proportions z-Interval",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)",
+    "Two-Sample z-Interval (means)",
+    "Two-Sample z-Test (means)",
+    "t-Test (mean, sigma unknown)",
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/sqrt-function-654975c2-05c4-4831-9a24-2c65e4040fdf"
+   ],
+   "tool_docs_key": "excel_sqrt",
+   "mentioned_only": {
+    "ot": [
+     "3.2.3",
+     "8.1.6"
+    ],
+    "qb": [
+     "BEG_4e_11_4_TH9",
+     "BEG_4e_3_2_CQ1_elite",
+     "BEG_4e_3_2_TH6",
+     "BEG_4e_6_5_CQ2_compare",
+     "BEG_4e_7_2_CQ3",
+     "BEG_4e_7_2_CQ5",
+     "BEG_4e_7_2_RD1",
+     "BEG_4e_7_2_RD2",
+     "BEG_4e_7_2_TB32",
+     "BEG_4e_7_3_RD1",
+     "BEG_4e_7_3_RD2",
+     "BEG_4e_7_3_TB10",
+     "BEG_4e_7_3_TB12",
+     "BEG_4e_7_3_TB7",
+     "BEG_4e_7_3_TB7_builder_reference",
+     "BEG_4e_7_3_TB8",
+     "BEG_4e_7_3_TB9",
+     "BEG_4e_8_1_RD2",
+     "BEG_4e_8_1_TB17-24",
+     "BEG_4e_8_4_TH4",
+     "BEG_4e_8_4_TH9",
+     "BEG_4e_8_5_CQ5",
+     "BEG_4e_8_5_RD1",
+     "BEG_4e_9_2_RD1",
+     "BEG_4e_9_2_TH1",
+     "BEG_4e_9_4_TH9",
+     "th1_dataset_spec"
+    ],
+    "ff": [
+     "mt | Discrete Random Variable",
+     "mt | Grouped Data",
+     "sp | Confidence Interval: Standard Deviation",
+     "sp | Normal Probability: Binomial Approximation",
+     "sp | Normal Probability: Sample Mean",
+     "sp | Normal Probability: Sample Proportion",
+     "sp | Two-Sample Proportions z-Interval",
+     "sp | Two-Sample z-Test (means)",
+     "sp | z-Interval (mean, sigma known)",
+     "xl | Fitted Line Plot with Confidence Interval",
+     "xl | Fitted Line Plot with Prediction Interval"
+    ]
+   }
+  },
+  "STANDARDIZE": {
+   "ot": [
+    "3.3.10"
+   ],
+   "qb": [],
+   "ff": [
+    "Standard Score (z-Score)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/standardize-function-81d66554-2d54-40ec-ba83-6437108ee775"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "STDEV.P": {
+   "ot": [
+    "3.2.3"
+   ],
+   "qb": [
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6"
+   ],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/stdev-p-function"
+   ],
+   "tool_docs_key": "excel_stdev_p",
+   "mentioned_only": {
+    "ff": [
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "STDEV.S": {
+   "ot": [
+    "8.3.4",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb": [
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
+    "Descriptive Statistics: One Variable",
+    "Two-Sample t-Interval (paired)",
+    "t-Interval (mean, sigma unknown)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23"
+   ],
+   "tool_docs_key": "excel_stdev_s",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_8_3_TH1",
+     "BEG_4e_9_3_TH1"
+    ],
+    "ff": [
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "SUBTOTAL": {
+   "ot": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ff": [
+    "Subset Calculations"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/subtotal-function"
+   ],
+   "tool_docs_key": "excel_subtotal",
+   "mentioned_only": {}
+  },
+  "SUM": {
+   "ot": [
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "2.2.2",
+    "2.3.2",
+    "3.1.3a",
+    "3.1.3b"
+   ],
+   "qb": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_TB26"
+   ],
+   "ff": [
+    "Adjusted Exponential Smoothing",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Grouped Data",
+    "Histogram",
+    "Kruskal-Wallis Test",
+    "Pie Chart",
+    "Spearman Rank Correlation",
+    "Subset Calculations",
+    "Weighted Mean",
+    "Wilcoxon Rank-Sum Test",
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/sum-function"
+   ],
+   "tool_docs_key": "excel_sum",
+   "mentioned_only": {
+    "ot": [
+     "3.3.2",
+     "5.1.3",
+     "5.1.4"
+    ],
+    "qb": [
+     "BEG_4e_3_1_CQ7",
+     "BEG_4e_3_2_CQ1_elite",
+     "BEG_4e_3_3_TB5,7,9",
+     "BEG_4e_3_3_TB8",
+     "BEG_4e_5_1_CQ2_elite",
+     "BEG_4e_5_1_RD2",
+     "TH3.dataset"
+    ],
+    "ff": [
+     "mt | Discrete Random Variable",
+     "mt | Grouped Data",
+     "mt | Percentile: Rank of a Data Value",
+     "mt | Weighted Mean"
+    ]
+   }
+  },
+  "SUMPRODUCT": {
+   "ot": [
+    "3.1.3a",
+    "3.1.3b",
+    "5.1.3",
+    "5.1.4"
+   ],
+   "qb": [
+    "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_TB26",
+    "BEG_4e_5_1_RD2"
+   ],
+   "ff": [
+    "Chi-Square Test for Association",
+    "Chi-Square Test for Goodness of Fit",
+    "Discrete Random Variable",
+    "Grouped Data",
+    "Runs Test for Randomness",
+    "Weighted Mean",
+    "Weighted Moving Average"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/sumproduct-function"
+   ],
+   "tool_docs_key": "excel_sumproduct",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_3_1_CQ7",
+     "BEG_4e_5_1_CQ2_elite"
+    ]
+   }
+  },
+  "T.DIST": {
+   "ot": [
+    "10.3.2",
+    "11.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Test (independent)",
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-function"
+   ],
+   "tool_docs_key": "excel_t_dist",
+   "mentioned_only": {
+    "ot": [
+     "10.3.4"
+    ]
+   }
+  },
+  "T.DIST.2T": {
+   "ot": [
+    "10.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Test (independent)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-2t-function"
+   ],
+   "tool_docs_key": "excel_t_dist_2t",
+   "mentioned_only": {}
+  },
+  "T.DIST.RT": {
+   "ot": [
+    "10.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Test (independent)",
+    "t-Probability (cdf)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-rt-function"
+   ],
+   "tool_docs_key": "excel_t_dist_rt",
+   "mentioned_only": {
+    "ot": [
+     "11.2.1"
+    ]
+   }
+  },
+  "T.INV": {
+   "ot": [
+    "10.3.2",
+    "10.3.3",
+    "11.2.2",
+    "8.2.2",
+    "8.2.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Fisher's LSD",
+    "Inverse t  (t critical value)",
+    "Two-Sample t-Test (independent)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/t-inv-function",
+    "https://support.microsoft.com/en-us/office/t-inv-function-2908272b-4e61-4942-9df9-a25fec9b0e2e"
+   ],
+   "tool_docs_key": "excel_t_inv",
+   "mentioned_only": {
+    "ot": [
+     "10.3.4",
+     "11.2.1",
+     "8.2.4",
+     "8.2.5",
+     "8.2.6",
+     "9.2.2",
+     "9.2.3"
+    ],
+    "qb": [
+     "BEG_4e_11_2_TH5",
+     "BEG_4e_8_2_RD1",
+     "BEG_4e_8_2_RD2",
+     "BEG_4e_8_3_RD1",
+     "BEG_4e_8_3_TB21-22",
+     "BEG_4e_8_3_TH5",
+     "BEG_4e_9_2_RD1",
+     "BEG_4e_9_2_RD2",
+     "BEG_4e_9_2_TH1"
+    ],
+    "ff": [
+     "xl | Fitted Line Plot with Confidence Interval",
+     "xl | Fitted Line Plot with Prediction Interval",
+     "xl | Regression Prediction Intervals",
+     "xl | Two-Sample t-Interval (independent)"
+    ]
+   }
+  },
+  "T.INV.2T": {
+   "ot": [
+    "10.3.4",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb": [
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
+   "ff": [
+    "Inverse t  (t critical value)",
+    "Regression Prediction Intervals",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)",
+    "t-Test (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/t-inv-2t-function-ce72ea19-ec6c-4be7-bed2-b9baf2264f17"
+   ],
+   "tool_docs_key": "excel_t_inv_2t",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_11_2_TH5",
+     "BEG_4e_9_2_RD2",
+     "BEG_4e_9_2_TH1"
+    ],
+    "ff": [
+     "xl | Fitted Line Plot with Confidence Interval",
+     "xl | Fitted Line Plot with Prediction Interval"
+    ]
+   }
+  },
+  "TAKE": {
+   "ot": [
+    "1.3.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Random Samples"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/take-function-25382ff1-5da1-4f78-ab43-f33bd2e4e003"
+   ],
+   "tool_docs_key": "excel_take",
+   "mentioned_only": {}
+  },
+  "TEXTJOIN": {
+   "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Stem-and-Leaf Plot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/textjoin-function"
+   ],
+   "tool_docs_key": "excel_textjoin",
+   "mentioned_only": {}
+  },
+  "ToolPak: Anova: Single Factor": {
+   "ot": [
+    "11.6.2"
+   ],
+   "qb": [],
+   "ff": [
+    "ANOVA (One-Way)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: Anova: Two-Factor Without Replication": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "ANOVA (Two-Way)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: Descriptive Statistics": {
+   "ot": [
+    "3.1.1",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.2.3",
+    "8.3.4"
+   ],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable",
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: F-Test Two-Sample for Variances": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: Histogram": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Histogram"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: Moving Average": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Moving Average Plot"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: Regression": {
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ff": [
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Fitted Line Plot with Confidence Interval",
+    "Fitted Line Plot with Prediction Interval",
+    "Hypothesis Test for Slope",
+    "Multiple Regression",
+    "Multiple Regression with Qualitative Variables",
+    "Regression Prediction Intervals",
+    "Simple Linear Regression"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: t-Test: Paired Two Sample for Means": {
+   "ot": [
+    "11.3.2",
+    "11.3.3"
+   ],
+   "qb": [
+    "BEG_4e_11_3_TH1"
+   ],
+   "ff": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: t-Test: Two-Sample Assuming Equal Variances": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: t-Test: Two-Sample Assuming Unequal Variances": {
+   "ot": [
+    "9.2.1"
+   ],
+   "qb": [],
+   "ff": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Test (independent)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "ToolPak: z-Test: Two Sample for Means": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Two-Sample z-Test (means)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {}
+  },
+  "VAR.P": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/var-p-function"
+   ],
+   "tool_docs_key": "excel_var_p",
+   "mentioned_only": {
+    "ot": [
+     "3.2.2"
+    ],
+    "ff": [
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "VAR.S": {
+   "ot": [
+    "3.2.2"
+   ],
+   "qb": [],
+   "ff": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
+    "Descriptive Statistics: One Variable"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/var-s-function"
+   ],
+   "tool_docs_key": "excel_var_s",
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_9_2_TH1"
+    ],
+    "ff": [
+     "xl | Subset Calculations"
+    ]
+   }
+  },
+  "Z.TEST": {
+   "ot": [],
+   "qb": [],
+   "ff": [
+    "z-Test (mean, sigma known)"
+   ],
+   "microsoft": [
+    "https://support.microsoft.com/en-us/office/z-test-function-d633d5a3-2031-4614-a016-92180ad82bee"
+   ],
+   "tool_docs_key": "excel_z_test",
+   "mentioned_only": {}
+  }
+ }
+}

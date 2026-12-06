@@ -1,0 +1,4574 @@
+{
+ "meta": {
+  "built": "2026-12-06",
+  "qb_books": "BEG4",
+  "excel_version_now": "16.0.20625.20174",
+  "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
+ },
+ "operations": [
+  {
+   "operation": "Random Samples",
+   "topic": "Sampling",
+   "beg4_chapters": [
+    1
+   ],
+   "other_books": {
+    "DIS4": [
+     "9.1"
+    ],
+    "DBS2": [
+     "8.1"
+    ]
+   },
+   "ff_cards": [
+    "Random Samples"
+   ],
+   "functions": [
+    "RANDARRAY",
+    "RANDBETWEEN",
+    "SEQUENCE",
+    "SORTBY",
+    "TAKE"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "RANDARRAY",
+    "RANDBETWEEN",
+    "SEQUENCE",
+    "SORTBY",
+    "TAKE"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/randarray-function-21261e55-3bec-4885-86a6-8b0a47fd4d33",
+    "https://support.microsoft.com/en-us/office/randbetween-function-4cc7f0d1-87dc-4eb7-987f-a469ab381685",
+    "https://support.microsoft.com/en-us/office/sequence-function-57467a98-57e0-4817-9f14-2eb78519ca90",
+    "https://support.microsoft.com/en-us/office/sortby-function-cd2d7a62-1b93-435c-b561-d6a35134f28f",
+    "https://support.microsoft.com/en-us/office/take-function-25382ff1-5da1-4f78-ab43-f33bd2e4e003"
+   ],
+   "ot_examples": [
+    "1.3.3",
+    "8.5.6"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Qualitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.1",
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Menu: PivotTable"
+   ],
+   "key_routes": [
+    "Menu: PivotTable"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Quantitative Frequency Distribution",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.1"
+    ],
+    "DBS2": [
+     "3.3"
+    ]
+   },
+   "ff_cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Menu: PivotTable"
+   ],
+   "key_routes": [
+    "Menu: PivotTable"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Bar Charts",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Bar Charts"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Clustered Column"
+   ],
+   "key_routes": [
+    "Chart: Clustered Column"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
+   ],
+   "ot_examples": [
+    "2.2.3",
+    "2.2.5",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Choropleth Map (County)",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Choropleth Map (County)"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Menu: Map chart"
+   ],
+   "key_routes": [
+    "Menu: Map chart"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Dot Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Dot Plot"
+   ],
+   "functions": [
+    "IF"
+   ],
+   "toolpak": [],
+   "charts": [
+    "Chart: Scatter",
+    "Menu: Sort"
+   ],
+   "key_routes": [
+    "Chart: Scatter",
+    "Menu: Sort"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "3.1.8b"
+   ],
+   "qb_files": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Histogram",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Histogram"
+   ],
+   "functions": [
+    "SUM"
+   ],
+   "toolpak": [
+    "ToolPak: Histogram"
+   ],
+   "charts": [
+    "Chart: Clustered Column",
+    "Chart: Histogram"
+   ],
+   "key_routes": [
+    "ToolPak: Histogram",
+    "Chart: Clustered Column",
+    "Chart: Histogram"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/create-a-histogram",
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart",
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "2.2.3",
+    "2.2.5",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Line Graph",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Line Graph"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Line"
+   ],
+   "key_routes": [
+    "Chart: Line"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart",
+    "https://support.microsoft.com/en-us/topic/change-axis-labels-in-a-chart-1c32436b-fb12-450b-aefa-cc7e4584456a",
+    "https://support.microsoft.com/en-us/topic/change-the-data-series-in-a-chart-30b55a30-1c2e-42d5-8ed1-3cc3ffb68036"
+   ],
+   "ot_examples": [
+    "2.3.8"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Pareto Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Pareto Chart"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Pareto"
+   ],
+   "key_routes": [
+    "Chart: Pareto"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/create-a-pareto-chart"
+   ],
+   "ot_examples": [
+    "2.2.4"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Pie Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Pie Chart"
+   ],
+   "functions": [
+    "SUM"
+   ],
+   "toolpak": [],
+   "charts": [
+    "Chart: Pie"
+   ],
+   "key_routes": [
+    "Chart: Pie"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/add-a-pie-chart"
+   ],
+   "ot_examples": [
+    "2.2.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Stem-and-Leaf Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.3"
+    ],
+    "DBS2": [
+     "3.4"
+    ]
+   },
+   "ff_cards": [
+    "Stem-and-Leaf Plot"
+   ],
+   "functions": [
+    "MOD",
+    "TEXTJOIN"
+   ],
+   "toolpak": [],
+   "charts": [
+    "Menu: Sort"
+   ],
+   "key_routes": [
+    "TEXTJOIN",
+    "Menu: Sort"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/available-chart-types-in-office",
+    "https://support.microsoft.com/en-us/excel/functions/textjoin-function"
+   ],
+   "ot_examples": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "3.1.8b"
+   ],
+   "qb_files": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Descriptive Statistics: One Variable",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.1",
+     "4.2"
+    ],
+    "DBS2": [
+     "4.1",
+     "4.2"
+    ]
+   },
+   "ff_cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "functions": [
+    "AVERAGE",
+    "MAX",
+    "MEDIAN",
+    "MIN",
+    "MODE.MULT",
+    "MODE.SNGL",
+    "QUARTILE.EXC",
+    "QUARTILE.INC",
+    "STDEV.P",
+    "STDEV.S",
+    "VAR.P",
+    "VAR.S"
+   ],
+   "toolpak": [
+    "ToolPak: Descriptive Statistics"
+   ],
+   "charts": [],
+   "key_routes": [
+    "MEDIAN",
+    "MODE.MULT",
+    "MODE.SNGL",
+    "QUARTILE.EXC",
+    "QUARTILE.INC",
+    "STDEV.P",
+    "STDEV.S",
+    "VAR.P",
+    "VAR.S",
+    "ToolPak: Descriptive Statistics"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.1.1",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.2",
+    "3.2.3",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.8",
+    "8.3.4",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TH6",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Percentile",
+   "topic": "Descriptive",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "functions": [
+    "COUNTIF",
+    "PERCENTILE.EXC",
+    "PERCENTRANK.INC",
+    "SMALL"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "PERCENTILE.EXC",
+    "PERCENTRANK.INC",
+    "SMALL"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.3.1",
+    "3.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Box Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    3
+   ],
+   "other_books": {
+    "DIS4": [
+     "4.3"
+    ],
+    "DBS2": [
+     "4.3"
+    ]
+   },
+   "ff_cards": [
+    "Box Plot"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Box and Whisker"
+   ],
+   "key_routes": [
+    "Chart: Box and Whisker"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.3.6"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Combination  (nCr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Combination  (nCr)"
+   ],
+   "functions": [
+    "COMBIN"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "COMBIN"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/combin-function-12a3f276-0a21-423a-8de6-06990aaf638a"
+   ],
+   "ot_examples": [
+    "4.5.5b",
+    "4.5.7",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Factorial  (n!)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Factorial  (n!)"
+   ],
+   "functions": [
+    "FACT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "FACT"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/fact-function-ca8588c2-15f2-41c0-8e8c-c11bd471a4f3"
+   ],
+   "ot_examples": [
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_TB58"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Permutation  (nPr)",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {
+    "DIS4": [
+     "6.4"
+    ],
+    "DBS2": [
+     "5.6"
+    ]
+   },
+   "ff_cards": [
+    "Permutation  (nPr)"
+   ],
+   "functions": [
+    "PERMUT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "PERMUT"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/permut-function-3bd1cb9a-2880-41ab-a197-f246a7a602d3"
+   ],
+   "ot_examples": [
+    "4.5.5a",
+    "4.5.6",
+    "4.5.8",
+    "4.6.2a",
+    "4.6.2b"
+   ],
+   "qb_files": [
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Distinguishable Permutations",
+   "topic": "Counting",
+   "beg4_chapters": [
+    4
+   ],
+   "other_books": {},
+   "ff_cards": [],
+   "functions": [],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "gap",
+   "why": "no Excel card in the Function Finder"
+  },
+  {
+   "operation": "Binomial Distribution",
+   "topic": "Binomial",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.4"
+    ],
+    "DBS2": [
+     "6.4"
+    ]
+   },
+   "ff_cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "functions": [
+    "BINOM.DIST"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "BINOM.DIST"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/binom-dist-function",
+    "https://support.microsoft.com/en-us/office/fill-data-automatically-in-worksheet-cells-74e31bdd-d993-45da-aa82-35a236c5b5db"
+   ],
+   "ot_examples": [
+    "5.2.2",
+    "5.2.3",
+    "5.2.4",
+    "5.2.5",
+    "5.2.6",
+    "5.2.7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_2_TH5"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Poisson Distribution",
+   "topic": "Poisson",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.5"
+    ],
+    "DBS2": [
+     "6.5"
+    ]
+   },
+   "ff_cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "functions": [
+    "POISSON.DIST"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "POISSON.DIST"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/fill-data-automatically-in-worksheet-cells-74e31bdd-d993-45da-aa82-35a236c5b5db",
+    "https://support.microsoft.com/en-us/office/poisson-dist-function-8fe148ff-39a2-46cb-abf3-7772695d9636"
+   ],
+   "ot_examples": [
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "5.3.4",
+    "5.3.5",
+    "5.3.6",
+    "5.3.7"
+   ],
+   "qb_files": [
+    "BEG_4e_5_3_TH4a"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Hypergeometric Distribution",
+   "topic": "Hypergeometric",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.6"
+    ],
+    "DBS2": [
+     "6.6"
+    ]
+   },
+   "ff_cards": [
+    "Hypergeometric Probability  P(X ≤ x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "functions": [
+    "HYPGEOM.DIST"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "HYPGEOM.DIST"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/hypgeom-dist-function-6dbd547f-1d12-4b1f-8ae5-b0d9e3d22fbf"
+   ],
+   "ot_examples": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Normal Probability",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6,
+    7,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.3",
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Graph",
+    "Normal Probability Plot",
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "functions": [
+    "NORM.DIST",
+    "NORM.INV",
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [
+    "Chart: Line",
+    "Chart: Scatter",
+    "Menu: Sort",
+    "Menu: Trendline"
+   ],
+   "key_routes": [
+    "NORM.DIST",
+    "NORM.INV",
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "Chart: Line",
+    "Chart: Scatter",
+    "Menu: Sort",
+    "Menu: Trendline"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/norm-dist-function-edb1cc14-a21c-4e53-839d-8082074c9f8d",
+    "https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88",
+    "https://support.microsoft.com/en-us/office/sqrt-function-654975c2-05c4-4831-9a24-2c65e4040fdf"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "2.3.8",
+    "3.1.8b",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.3.1",
+    "6.3.2",
+    "6.3.3a",
+    "6.3.3b",
+    "6.3.3c",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
+    "7.2.1a",
+    "7.2.1b",
+    "7.2.2",
+    "7.2.3",
+    "7.2.4",
+    "7.3.1",
+    "7.3.2",
+    "7.3.3",
+    "7.3.4",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2",
+    "BEG_4e_7_3_TB7_builder_reference",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Inverse Normal",
+   "topic": "Normal",
+   "beg4_chapters": [
+    6
+   ],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.4"
+    ]
+   },
+   "ff_cards": [
+    "Inverse Normal"
+   ],
+   "functions": [
+    "NORM.INV",
+    "NORM.S.INV"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "NORM.INV",
+    "NORM.S.INV"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/norm-inv-function-54b30935-fee7-493c-bedb-2278a9db7e13",
+    "https://support.microsoft.com/en-us/office/norm-s-inv-function-d6d556b4-ab7f-49cd-b526-5a20918452b1"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "6.4.6",
+    "6.4.7",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Inverse t  (t critical value)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "functions": [
+    "T.INV",
+    "T.INV.2T"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "T.INV",
+    "T.INV.2T"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd",
+    "https://support.microsoft.com/en-us/office/t-inv-2t-function-ce72ea19-ec6c-4be7-bed2-b9baf2264f17",
+    "https://support.microsoft.com/en-us/office/t-inv-function-2908272b-4e61-4942-9df9-a25fec9b0e2e"
+   ],
+   "ot_examples": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "11.2.2",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb_files": [
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "z-Interval (mean, sigma known)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "functions": [
+    "CONFIDENCE.NORM"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CONFIDENCE.NORM"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4",
+    "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
+   ],
+   "ot_examples": [
+    "8.1.6",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "t-Interval (mean, sigma unknown)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "functions": [
+    "AVERAGE",
+    "CONFIDENCE.T",
+    "COUNT",
+    "STDEV.S"
+   ],
+   "toolpak": [
+    "ToolPak: Descriptive Statistics"
+   ],
+   "charts": [],
+   "key_routes": [
+    "CONFIDENCE.T",
+    "STDEV.S",
+    "ToolPak: Descriptive Statistics"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/confidence-t-function-e8eca395-6c3a-4ba9-9003-79ccc61d3c53",
+    "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd",
+    "https://support.microsoft.com/en-us/office/use-the-analysis-toolpak-to-perform-complex-data-analysis-6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "3.1.1",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.2.2",
+    "3.2.3",
+    "8.3.3",
+    "8.3.4",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_8_1_TH4",
+    "BEG_4e_8_1_TH4a",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Confidence Interval: Proportion",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.4"
+    ],
+    "DBS2": [
+     "9.3"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "functions": [
+    "CONFIDENCE.NORM",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CONFIDENCE.NORM"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4",
+    "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
+   ],
+   "ot_examples": [
+    "8.1.6",
+    "8.4.4",
+    "8.4.6c"
+   ],
+   "qb_files": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Confidence Interval: Standard Deviation",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Standard Deviation"
+   ],
+   "functions": [
+    "CHISQ.INV.RT",
+    "COUNT",
+    "SQRT",
+    "VAR.S"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.INV.RT",
+    "VAR.S"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/chisq-inv-rt-function-435b5ed8-98d5-4da6-823f-293e2cbc94fe",
+    "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
+   ],
+   "ot_examples": [
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "3.2.2",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Confidence Interval: Variance",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.5"
+    ],
+    "DBS2": [
+     "9.4"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval: Variance"
+   ],
+   "functions": [
+    "CHISQ.INV.RT",
+    "COUNT",
+    "VAR.S"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.INV.RT",
+    "VAR.S"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/chisq-inv-rt-function-435b5ed8-98d5-4da6-823f-293e2cbc94fe",
+    "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
+   ],
+   "ot_examples": [
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "3.2.2",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample z-Interval (means)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "functions": [
+    "NORM.S.INV",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "NORM.S.INV"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample t-Interval (independent)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "functions": [
+    "SQRT",
+    "T.INV.2T"
+   ],
+   "toolpak": [
+    "ToolPak: t-Test: Two-Sample Assuming Equal Variances",
+    "ToolPak: t-Test: Two-Sample Assuming Unequal Variances"
+   ],
+   "charts": [],
+   "key_routes": [
+    "T.INV.2T",
+    "ToolPak: t-Test: Two-Sample Assuming Equal Variances",
+    "ToolPak: t-Test: Two-Sample Assuming Unequal Variances"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/office/t-inv-2t-function-ce72ea19-ec6c-4be7-bed2-b9baf2264f17",
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "10.3.4",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb_files": [
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample t-Interval (paired)",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "functions": [
+    "AVERAGE",
+    "CONFIDENCE.T",
+    "STDEV.S"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CONFIDENCE.T",
+    "STDEV.S"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/functions/confidence-t-function",
+    "https://support.microsoft.com/en-us/excel/functions/average-function",
+    "https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23"
+   ],
+   "ot_examples": [
+    "8.3.3",
+    "8.3.4",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_8_1_TH4",
+    "BEG_4e_8_1_TH4a",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample Proportions z-Interval",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "functions": [
+    "NORM.S.INV",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "NORM.S.INV"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "z-Test (mean, sigma known)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.2"
+    ],
+    "DBS2": [
+     "10.2"
+    ]
+   },
+   "ff_cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "functions": [
+    "ABS",
+    "AVERAGE",
+    "COUNT",
+    "MIN",
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "SQRT",
+    "Z.TEST"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "Z.TEST"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/excel/functions/abs-function",
+    "https://support.microsoft.com/en-us/excel/functions/average-function",
+    "https://support.microsoft.com/en-us/excel/functions/count-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function",
+    "https://support.microsoft.com/en-us/office/z-test-function-d633d5a3-2031-4614-a016-92180ad82bee"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "t-Test (mean, sigma unknown)",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.3"
+    ],
+    "DBS2": [
+     "10.3"
+    ]
+   },
+   "ff_cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "functions": [
+    "ABS",
+    "AVERAGE",
+    "COUNT",
+    "SQRT",
+    "STDEV.S",
+    "T.DIST",
+    "T.DIST.2T",
+    "T.DIST.RT",
+    "T.INV",
+    "T.INV.2T"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "STDEV.S",
+    "T.DIST",
+    "T.DIST.2T",
+    "T.DIST.RT",
+    "T.INV",
+    "T.INV.2T"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/average-function",
+    "https://support.microsoft.com/en-us/excel/functions/count-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-2t-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-rt-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-inv-function",
+    "https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23",
+    "https://support.microsoft.com/en-us/office/t-inv-2t-function-ce72ea19-ec6c-4be7-bed2-b9baf2264f17"
+   ],
+   "ot_examples": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "11.2.2",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "8.3.4",
+    "9.2.2",
+    "9.2.3",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "One-Proportion z-Test",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "11.5"
+    ],
+    "DBS2": [
+     "10.5"
+    ]
+   },
+   "ff_cards": [
+    "One-Proportion z-Test"
+   ],
+   "functions": [
+    "ABS",
+    "COUNTA",
+    "COUNTIF",
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function",
+    "https://support.microsoft.com/en-us/office/counta-function-7dc98875-d5c1-46f1-9a82-53f3219e2509",
+    "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Chi-Square Test for a Variance / Standard Deviation",
+   "topic": "Tests",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {},
+   "ff_cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "functions": [
+    "CHISQ.DIST",
+    "CHISQ.DIST.RT",
+    "CHISQ.INV",
+    "CHISQ.INV.RT",
+    "COUNT",
+    "STDEV.S"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.DIST",
+    "CHISQ.DIST.RT",
+    "CHISQ.INV",
+    "CHISQ.INV.RT",
+    "STDEV.S"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-function",
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
+    "https://support.microsoft.com/en-us/excel/functions/count-function",
+    "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2",
+    "https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23"
+   ],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.3.4",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b",
+    "8.5.6",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Chi-Square Critical Value",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Critical Value"
+   ],
+   "functions": [
+    "CHISQ.INV",
+    "CHISQ.INV.RT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.INV",
+    "CHISQ.INV.RT"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-function",
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function"
+   ],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Chi-Square Probability",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.1"
+    ],
+    "DBS2": [
+     "16.1"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Critical Value",
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)",
+    "Chi-Square Test for Goodness of Fit",
+    "Chi-Square Test for Association",
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "functions": [
+    "CHISQ.DIST",
+    "CHISQ.DIST.RT",
+    "CHISQ.INV",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COLUMNS",
+    "COUNT",
+    "COUNTA",
+    "COUNTIF",
+    "COUNTIFS",
+    "ROWS",
+    "STDEV.S",
+    "SUM",
+    "SUMPRODUCT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.DIST",
+    "CHISQ.DIST.RT",
+    "CHISQ.INV",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COLUMNS",
+    "ROWS",
+    "STDEV.S"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-function",
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
+    "https://support.microsoft.com/en-us/excel/functions/count-function",
+    "https://support.microsoft.com/en-us/office/chisq-dist-function-8486b05e-5c05-4942-a9ea-f6b341518732",
+    "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2",
+    "https://support.microsoft.com/en-us/office/chisq-test-function-2e8a7861-b14a-4985-aa93-fb88de3f260f",
+    "https://support.microsoft.com/en-us/office/counta-function-7dc98875-d5c1-46f1-9a82-53f3219e2509",
+    "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34",
+    "https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842",
+    "https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23"
+   ],
+   "ot_examples": [
+    "10.5.1",
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.3.4",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b",
+    "8.5.6",
+    "9.3.3",
+    "9.3.4"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5",
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH4",
+    "BEG_4e_3_2_TH4a",
+    "BEG_4e_8_3_RD1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Chi-Square Test for Goodness of Fit",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.2"
+    ],
+    "DBS2": [
+     "16.2"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "functions": [
+    "CHISQ.DIST.RT",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COUNT",
+    "COUNTA",
+    "COUNTIF",
+    "SUM",
+    "SUMPRODUCT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.DIST.RT",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
+    "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2",
+    "https://support.microsoft.com/en-us/office/chisq-test-function-2e8a7861-b14a-4985-aa93-fb88de3f260f",
+    "https://support.microsoft.com/en-us/office/counta-function-7dc98875-d5c1-46f1-9a82-53f3219e2509",
+    "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
+   ],
+   "ot_examples": [
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b",
+    "8.5.6"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Chi-Square Test for Association",
+   "topic": "Chi-square",
+   "beg4_chapters": [
+    10
+   ],
+   "other_books": {
+    "DIS4": [
+     "16.3"
+    ],
+    "DBS2": [
+     "16.3"
+    ]
+   },
+   "ff_cards": [
+    "Chi-Square Test for Association"
+   ],
+   "functions": [
+    "CHISQ.DIST.RT",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COLUMNS",
+    "COUNTIFS",
+    "ROWS",
+    "SUM",
+    "SUMPRODUCT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.DIST.RT",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COLUMNS",
+    "ROWS"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
+    "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2",
+    "https://support.microsoft.com/en-us/office/chisq-test-function-2e8a7861-b14a-4985-aa93-fb88de3f260f",
+    "https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842"
+   ],
+   "ot_examples": [
+    "10.5.2",
+    "10.5.3",
+    "10.6.1",
+    "10.6.2",
+    "10.7.1",
+    "10.7.2",
+    "8.5.2",
+    "8.5.2a",
+    "8.5.2b",
+    "8.5.3",
+    "8.5.3a",
+    "8.5.3b",
+    "8.5.4",
+    "8.5.4a",
+    "8.5.4b",
+    "8.5.5",
+    "8.5.5a",
+    "8.5.5b",
+    "8.5.6"
+   ],
+   "qb_files": [
+    "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample z-Test (means)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.1"
+    ],
+    "DBS2": [
+     "11.1"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "functions": [
+    "ABS",
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "SQRT"
+   ],
+   "toolpak": [
+    "ToolPak: z-Test: Two Sample for Means"
+   ],
+   "charts": [],
+   "key_routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "ToolPak: z-Test: Two Sample for Means"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/excel/functions/abs-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function",
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample t-Test (independent)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.2"
+    ],
+    "DBS2": [
+     "11.2"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "functions": [
+    "ABS",
+    "BETA.DIST",
+    "BETA.INV",
+    "SQRT",
+    "T.DIST",
+    "T.DIST.2T",
+    "T.DIST.RT",
+    "T.INV",
+    "T.INV.2T"
+   ],
+   "toolpak": [
+    "ToolPak: t-Test: Two-Sample Assuming Equal Variances",
+    "ToolPak: t-Test: Two-Sample Assuming Unequal Variances"
+   ],
+   "charts": [],
+   "key_routes": [
+    "BETA.DIST",
+    "BETA.INV",
+    "T.DIST",
+    "T.DIST.2T",
+    "T.DIST.RT",
+    "T.INV",
+    "T.INV.2T",
+    "ToolPak: t-Test: Two-Sample Assuming Equal Variances",
+    "ToolPak: t-Test: Two-Sample Assuming Unequal Variances"
+   ],
+   "sources": [
+    "",
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/excel/functions/beta-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-rt-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-inv-function",
+    "https://support.microsoft.com/en-us/office/beta-inv-function-e84cb8aa-8df0-4cf6-9892-83a341d252eb",
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "10.3.2",
+    "10.3.3",
+    "10.3.4",
+    "11.2.1",
+    "11.2.2",
+    "8.2.2",
+    "8.2.3",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "9.2.1",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample t-Test (paired)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.3"
+    ],
+    "DBS2": [
+     "11.3"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: t-Test: Paired Two Sample for Means"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: t-Test: Paired Two Sample for Means"
+   ],
+   "sources": [
+    "",
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "11.3.2",
+    "11.3.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_3_TH1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Proportion z-Test",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.4"
+    ],
+    "DBS2": [
+     "11.4"
+    ]
+   },
+   "ff_cards": [
+    "Two-Proportion z-Test"
+   ],
+   "functions": [
+    "ABS",
+    "COUNTA",
+    "COUNTIF",
+    "NORM.S.DIST",
+    "NORM.S.INV",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "NORM.S.DIST",
+    "NORM.S.INV"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
+    "https://support.microsoft.com/en-us/excel/functions/abs-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function",
+    "https://support.microsoft.com/en-us/office/counta-function-7dc98875-d5c1-46f1-9a82-53f3219e2509",
+    "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
+   ],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Two-Sample F-Test (variances)",
+   "topic": "Two-sample tests",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "11.5"
+    ]
+   },
+   "ff_cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "functions": [
+    "F.DIST",
+    "F.DIST.RT",
+    "F.INV",
+    "F.INV.RT"
+   ],
+   "toolpak": [
+    "ToolPak: F-Test Two-Sample for Variances"
+   ],
+   "charts": [],
+   "key_routes": [
+    "F.DIST",
+    "F.DIST.RT",
+    "F.INV",
+    "F.INV.RT",
+    "ToolPak: F-Test Two-Sample for Variances"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/f-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/f-inv-function",
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "11.5.1",
+    "11.5.2",
+    "11.5.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "ANOVA (One-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "15.1"
+    ],
+    "DBS2": [
+     "12.1"
+    ]
+   },
+   "ff_cards": [
+    "ANOVA (One-Way)"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Anova: Single Factor"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Anova: Single Factor"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "ot_examples": [
+    "11.6.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "16.0.20625.20174"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Scatterplot",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Scatterplot"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Scatter"
+   ],
+   "key_routes": [
+    "Chart: Scatter"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.1.8b"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Correlation Coefficient  r",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.1"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Correlation Coefficient  r"
+   ],
+   "functions": [
+    "CORREL"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CORREL"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Coefficient of Determination  r²",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.3"
+    ],
+    "DBS2": [
+     "13.3"
+    ]
+   },
+   "ff_cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "functions": [
+    "RSQ"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "RSQ"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_1_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Simple Linear Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "5.2"
+    ],
+    "DBS2": [
+     "13.1"
+    ]
+   },
+   "ff_cards": [
+    "Simple Linear Regression"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Regression"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Confidence Intervals for Slope & y-Intercept",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Intervals for Slope & y-Intercept"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Regression"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Multiple Regression",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "14.1"
+    ],
+    "DBS2": [
+     "14.1"
+    ]
+   },
+   "ff_cards": [
+    "Multiple Regression with Qualitative Variables",
+    "Multiple Regression"
+   ],
+   "functions": [
+    "IF"
+   ],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Regression"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Fisher's LSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "Fisher's LSD"
+   ],
+   "functions": [
+    "ABS",
+    "COUNT",
+    "SQRT",
+    "T.INV"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "T.INV"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "10.3.2",
+    "10.3.3",
+    "11.2.2",
+    "8.2.2",
+    "8.2.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Tukey's HSD",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [
+    "Tukey's HSD"
+   ],
+   "functions": [
+    "ABS",
+    "COUNT",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (ABS, COUNT, SQRT); OT/QB use not matched"
+  },
+  {
+   "operation": "ANOVA (Two-Way)",
+   "topic": "ANOVA",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.3",
+     "15.4"
+    ],
+    "DBS2": [
+     "12.5",
+     "12.6"
+    ]
+   },
+   "ff_cards": [
+    "ANOVA (Two-Way)"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Anova: Two-Factor Without Replication"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Anova: Two-Factor Without Replication"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Minimum Sample Size",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.2"
+    ],
+    "DBS2": [
+     "9.1"
+    ]
+   },
+   "ff_cards": [
+    "Minimum Sample Size"
+   ],
+   "functions": [
+    "CHISQ.DIST.RT",
+    "FILTER",
+    "LET",
+    "MIN",
+    "NORM.S.INV",
+    "ROUNDUP",
+    "SEQUENCE"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "CHISQ.DIST.RT",
+    "FILTER",
+    "LET",
+    "NORM.S.INV",
+    "SEQUENCE"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function",
+    "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2",
+    "https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759",
+    "https://support.microsoft.com/en-us/office/let-function-34842dd8-b92b-4d3f-b325-b8b8f9908999",
+    "https://support.microsoft.com/en-us/office/roundup-function-f8bc9b23-e795-47db-8703-db171d0c42a7",
+    "https://support.microsoft.com/en-us/office/sequence-function-57467a98-57e0-4817-9f14-2eb78519ca90"
+   ],
+   "ot_examples": [
+    "1.3.3",
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "10.5.2",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "8.5.6",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Filtering Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Filtering Data"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Menu: Filter"
+   ],
+   "key_routes": [
+    "Menu: Filter"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Sorting Data",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Sorting Data"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Menu: Sort"
+   ],
+   "key_routes": [
+    "Menu: Sort"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "3.1.8b"
+   ],
+   "qb_files": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Subset Calculations",
+   "topic": "Data",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "4.4"
+    ],
+    "DBS2": [
+     "4.4"
+    ]
+   },
+   "ff_cards": [
+    "Subset Calculations"
+   ],
+   "functions": [
+    "SUBTOTAL",
+    "SUM"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "SUBTOTAL"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Discrete Random Variable",
+   "topic": "Probability",
+   "beg4_chapters": [
+    5
+   ],
+   "other_books": {
+    "DIS4": [
+     "7.2"
+    ],
+    "DBS2": [
+     "6.2"
+    ]
+   },
+   "ff_cards": [
+    "Discrete Random Variable"
+   ],
+   "functions": [
+    "SQRT",
+    "SUMPRODUCT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (SQRT, SUMPRODUCT); OT/QB use not matched"
+  },
+  {
+   "operation": "F Critical Value",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    9,
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [
+    "F Critical Value"
+   ],
+   "functions": [
+    "F.INV.RT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "F.INV.RT"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/f-inv-rt-function-d371aa8f-b0b1-40ef-9cc2-496f0693ac00"
+   ],
+   "ot_examples": [
+    "11.5.2",
+    "11.5.3",
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "F-Probability (cdf)",
+   "topic": "F-distribution",
+   "beg4_chapters": [
+    11
+   ],
+   "other_books": {
+    "DIS4": [
+     "12.5"
+    ],
+    "DBS2": [
+     "12.3"
+    ]
+   },
+   "ff_cards": [
+    "F-Probability (cdf)"
+   ],
+   "functions": [
+    "F.DIST"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "F.DIST"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/office/f-dist-function-a887efdc-7c8e-46cb-a74a-f884cd29b25d"
+   ],
+   "ot_examples": [
+    "11.5.1"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "16.0.20625.20174"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Multivariate Graphs",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "5.5"
+    ],
+    "DBS2": [
+     "4.7"
+    ]
+   },
+   "ff_cards": [
+    "Multivariate Graphs"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Scatter"
+   ],
+   "key_routes": [
+    "Chart: Scatter"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.1.8b"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Normal Probability Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Plot"
+   ],
+   "functions": [
+    "NORM.INV"
+   ],
+   "toolpak": [],
+   "charts": [
+    "Chart: Line",
+    "Chart: Scatter",
+    "Menu: Sort",
+    "Menu: Trendline"
+   ],
+   "key_routes": [
+    "NORM.INV",
+    "Chart: Line",
+    "Chart: Scatter",
+    "Menu: Sort",
+    "Menu: Trendline"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "2.3.8",
+    "3.1.8b",
+    "6.4.6",
+    "6.4.7"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Side-by-Side Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Clustered Column"
+   ],
+   "key_routes": [
+    "Chart: Clustered Column"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
+   ],
+   "ot_examples": [
+    "2.2.3",
+    "2.2.5",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Stacked Bar Chart",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "3.2"
+    ],
+    "DBS2": [
+     "3.2"
+    ]
+   },
+   "ff_cards": [
+    "Stacked Bar Chart"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Stacked Column"
+   ],
+   "key_routes": [
+    "Chart: Stacked Column"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
+   ],
+   "ot_examples": [
+    "2.2.6"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Time Series Plot",
+   "topic": "Graphs",
+   "beg4_chapters": [
+    2
+   ],
+   "other_books": {
+    "DIS4": [
+     "2.5"
+    ],
+    "DBS2": [
+     "2.4"
+    ]
+   },
+   "ff_cards": [
+    "Time Series Plot"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Chart: Line"
+   ],
+   "key_routes": [
+    "Chart: Line"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart",
+    "https://support.microsoft.com/en-us/topic/change-axis-labels-in-a-chart-1c32436b-fb12-450b-aefa-cc7e4584456a",
+    "https://support.microsoft.com/en-us/topic/change-the-data-series-in-a-chart-30b55a30-1c2e-42d5-8ed1-3cc3ffb68036"
+   ],
+   "ot_examples": [
+    "2.3.8"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Kruskal-Wallis Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.6"
+    ],
+    "DBS2": [
+     "17.6"
+    ]
+   },
+   "ff_cards": [
+    "Kruskal-Wallis Test"
+   ],
+   "functions": [
+    "RANK.EQ",
+    "SUM"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "RANK.EQ"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Runs Test for Randomness",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.5"
+    ],
+    "DBS2": [
+     "17.5"
+    ]
+   },
+   "ff_cards": [
+    "Runs Test for Randomness"
+   ],
+   "functions": [
+    "ABS",
+    "COUNTIF",
+    "IF",
+    "MEDIAN",
+    "NORM.S.DIST",
+    "SQRT",
+    "SUMPRODUCT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "MEDIAN",
+    "NORM.S.DIST"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Sign Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.1"
+    ],
+    "DBS2": [
+     "17.1"
+    ]
+   },
+   "ff_cards": [
+    "Sign Test"
+   ],
+   "functions": [
+    "NORM.S.DIST",
+    "SQRT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "NORM.S.DIST"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.2.10a",
+    "6.2.10b",
+    "6.2.10c",
+    "6.2.10d",
+    "6.2.10e",
+    "6.2.10f"
+   ],
+   "qb_files": [
+    "BEG_4e_10_4_TH3",
+    "BEG_4e_6_3_CQ2_superseded_by_RD2"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Spearman Rank Correlation",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.4"
+    ],
+    "DBS2": [
+     "17.4"
+    ]
+   },
+   "ff_cards": [
+    "Spearman Rank Correlation"
+   ],
+   "functions": [
+    "RANK.AVG",
+    "SUM"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "RANK.AVG"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Wilcoxon Rank-Sum Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.3"
+    ],
+    "DBS2": [
+     "17.3"
+    ]
+   },
+   "ff_cards": [
+    "Wilcoxon Rank-Sum Test"
+   ],
+   "functions": [
+    "COUNT",
+    "RANK.AVG",
+    "SUM"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "RANK.AVG"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Wilcoxon Signed-Rank Test",
+   "topic": "Nonparametric",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "17.2"
+    ],
+    "DBS2": [
+     "17.2"
+    ]
+   },
+   "ff_cards": [
+    "Wilcoxon Signed-Rank Test"
+   ],
+   "functions": [
+    "ABS",
+    "COUNT",
+    "IF",
+    "MIN",
+    "SUM"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched"
+  },
+  {
+   "operation": "Normal Probability Graph",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.4"
+    ],
+    "DBS2": [
+     "7.2"
+    ]
+   },
+   "ff_cards": [
+    "Normal Probability Graph"
+   ],
+   "functions": [
+    "NORM.S.INV"
+   ],
+   "toolpak": [],
+   "charts": [
+    "Chart: Scatter",
+    "Menu: Sort",
+    "Menu: Trendline"
+   ],
+   "key_routes": [
+    "NORM.S.INV",
+    "Chart: Scatter",
+    "Menu: Sort",
+    "Menu: Trendline"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
+    "3.1.8b",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Test for Normality",
+   "topic": "Normal",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "8.5"
+    ],
+    "DBS2": [
+     "7.3"
+    ]
+   },
+   "ff_cards": [
+    "Test for Normality"
+   ],
+   "functions": [
+    "NORM.S.INV"
+   ],
+   "toolpak": [],
+   "charts": [
+    "Menu: Trendline"
+   ],
+   "key_routes": [
+    "NORM.S.INV",
+    "Menu: Trendline"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "10.2.1",
+    "10.2.2",
+    "10.2.3",
+    "10.4.2",
+    "10.4.3",
+    "10.4.4",
+    "11.1.1",
+    "11.1.2",
+    "11.1.3",
+    "11.4.1",
+    "11.4.2",
+    "6.4.1",
+    "6.4.2",
+    "6.4.3",
+    "6.4.4",
+    "6.4.5",
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
+    "9.1.1",
+    "9.1.2",
+    "9.1.3",
+    "9.4.2",
+    "9.4.3"
+   ],
+   "qb_files": [
+    "BEG_4e_11_4_TH10",
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_4_TH10"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "q Critical Value (Tukey)",
+   "topic": "q-distribution",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "15.2"
+    ],
+    "DBS2": [
+     "12.4"
+    ]
+   },
+   "ff_cards": [],
+   "functions": [],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "gap",
+   "why": "no Excel card in the Function Finder"
+  },
+  {
+   "operation": "Confidence Interval for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Confidence Interval for Slope"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Regression"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Hypothesis Test for Slope",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.2"
+    ],
+    "DBS2": [
+     "13.5"
+    ]
+   },
+   "ff_cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [
+    "Formula: typed arithmetic"
+   ],
+   "key_routes": [
+    "ToolPak: Regression",
+    "Formula: typed arithmetic"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "9.3.1",
+    "9.4.1"
+   ],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Fitted Line Plot with Confidence Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Fitted Line Plot with Confidence Interval"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [
+    "Chart: Scatter",
+    "Menu: Trendline"
+   ],
+   "key_routes": [
+    "ToolPak: Regression",
+    "Chart: Scatter",
+    "Menu: Trendline"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "3.1.8b"
+   ],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Fitted Line Plot with Prediction Interval",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Fitted Line Plot with Prediction Interval"
+   ],
+   "functions": [],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [
+    "Menu: Trendline"
+   ],
+   "key_routes": [
+    "ToolPak: Regression",
+    "Menu: Trendline"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Multiple Regression with Qualitative Variables",
+   "topic": "Regression",
+   "beg4_chapters": [],
+   "other_books": {
+    "DIS4": [
+     "14.5"
+    ],
+    "DBS2": [
+     "14.5"
+    ]
+   },
+   "ff_cards": [
+    "Multiple Regression with Qualitative Variables"
+   ],
+   "functions": [
+    "IF"
+   ],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Regression"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ot_versions": [],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Regression Prediction Intervals",
+   "topic": "Regression",
+   "beg4_chapters": [
+    12
+   ],
+   "other_books": {
+    "DIS4": [
+     "13.3"
+    ],
+    "DBS2": [
+     "13.6"
+    ]
+   },
+   "ff_cards": [
+    "Regression Prediction Intervals"
+   ],
+   "functions": [
+    "AVERAGE",
+    "DEVSQ",
+    "SQRT",
+    "T.INV.2T"
+   ],
+   "toolpak": [
+    "ToolPak: Regression"
+   ],
+   "charts": [],
+   "key_routes": [
+    "DEVSQ",
+    "T.INV.2T",
+    "ToolPak: Regression"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "10.3.4",
+    "8.2.4",
+    "8.2.5",
+    "8.2.6",
+    "9.2.2",
+    "9.2.3"
+   ],
+   "qb_files": [
+    "BEG_4e_12_2_TH6",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
+   "ot_versions": [
+    "16.0.20625.20174",
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "t-Probability (cdf)",
+   "topic": "Confidence",
+   "beg4_chapters": [
+    8
+   ],
+   "other_books": {
+    "DIS4": [
+     "10.3"
+    ],
+    "DBS2": [
+     "9.2"
+    ]
+   },
+   "ff_cards": [
+    "t-Probability (cdf)"
+   ],
+   "functions": [
+    "T.DIST",
+    "T.DIST.RT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [
+    "T.DIST",
+    "T.DIST.RT"
+   ],
+   "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-function",
+    "https://support.microsoft.com/en-us/excel/functions/t-dist-rt-function"
+   ],
+   "ot_examples": [
+    "10.3.2",
+    "10.3.3",
+    "11.2.2"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "16.0.20625.20174"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Holt-Winters Seasonal Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.5"
+    ]
+   },
+   "ff_cards": [
+    "Holt-Winters Seasonal Smoothing"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Menu: Forecast Sheet"
+   ],
+   "key_routes": [
+    "Menu: Forecast Sheet"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Adjusted Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [
+    "Adjusted Exponential Smoothing"
+   ],
+   "functions": [
+    "SUM"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (SUM); OT/QB use not matched"
+  },
+  {
+   "operation": "Forecasting Errors",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Forecasting Errors"
+   ],
+   "functions": [
+    "ABS",
+    "AVERAGE"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
+  },
+  {
+   "operation": "Mean Absolute Percentage Error (MAPE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Absolute Percentage Error (MAPE)"
+   ],
+   "functions": [
+    "ABS",
+    "AVERAGE"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
+  },
+  {
+   "operation": "Mean Absolute Deviation (MAD)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Absolute Deviation (MAD)"
+   ],
+   "functions": [
+    "ABS",
+    "AVERAGE"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
+  },
+  {
+   "operation": "Moving Average Plot",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Moving Average Plot"
+   ],
+   "functions": [
+    "AVERAGE"
+   ],
+   "toolpak": [
+    "ToolPak: Moving Average"
+   ],
+   "charts": [],
+   "key_routes": [
+    "ToolPak: Moving Average"
+   ],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "not yet in an OT panel or QB question"
+  },
+  {
+   "operation": "Mean Squared Error (MSE)",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.4"
+    ]
+   },
+   "ff_cards": [
+    "Mean Squared Error (MSE)"
+   ],
+   "functions": [
+    "ABS",
+    "AVERAGE"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (ABS, AVERAGE); OT/QB use not matched"
+  },
+  {
+   "operation": "Simple Exponential Smoothing",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.3"
+    ]
+   },
+   "ff_cards": [
+    "Simple Exponential Smoothing"
+   ],
+   "functions": [],
+   "toolpak": [],
+   "charts": [
+    "Formula: typed arithmetic"
+   ],
+   "key_routes": [
+    "Formula: typed arithmetic"
+   ],
+   "sources": [],
+   "ot_examples": [
+    "9.3.1",
+    "9.4.1"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "status": "built",
+   "why": ""
+  },
+  {
+   "operation": "Simple Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Simple Moving Average"
+   ],
+   "functions": [
+    "AVERAGE"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (AVERAGE); OT/QB use not matched"
+  },
+  {
+   "operation": "Weighted Moving Average",
+   "topic": "Time Series",
+   "beg4_chapters": [],
+   "other_books": {
+    "DBS2": [
+     "15.2"
+    ]
+   },
+   "ff_cards": [
+    "Weighted Moving Average"
+   ],
+   "functions": [
+    "SUMPRODUCT"
+   ],
+   "toolpak": [],
+   "charts": [],
+   "key_routes": [],
+   "sources": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "status": "FF only",
+   "why": "only shared helper functions (SUMPRODUCT); OT/QB use not matched"
+  }
+ ]
+}

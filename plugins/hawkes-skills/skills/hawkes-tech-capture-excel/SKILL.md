@@ -5,6 +5,11 @@ description: "Produce NEW Excel screenshots for Hawkes stats lessons - both the 
 
 # Excel screenshot production
 
+> **Route first:** which Excel route a capture shows comes from `hawkes-tool-excel` (the route
+> list keyed to the Function Finder's operations, with each route's Microsoft source and quirks).
+> After a capture run, rerun its `build_excel_routes.py` so the row and the where-used index
+> pick up the new panel.
+
 > **NO CLAIM WITHOUT EVIDENCE (binding, Hala, 2026-11-04).** Every statement about what a
 > tool does, cannot do, shows or rounds -- in a step, a "Be aware!" note, a Result line, an
 > alt text, a plan or a reply -- must have one of two kinds of evidence BEFORE it is written:

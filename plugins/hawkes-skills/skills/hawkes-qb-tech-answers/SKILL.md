@@ -23,6 +23,11 @@ There are **55 functions** mapped to topics in the BEG Function Finder
 Excel/R/Desmos syntax, and the operations where tools numerically diverge are in the
 bundled references -- read them, don't reconstruct from memory.
 
+**Excel:** the route for an Excel tech card comes from `hawkes-tool-excel`
+(`references/excel_routes.json`: the Function Finder operation's route, its Microsoft source and
+where else it is used). Use that route; if the operation has no row or is `gap`, stop and source it
+there first.
+
 ## The rule (non-negotiable)
 
 For EVERY question whose answer is produced by one of the 55 functions:

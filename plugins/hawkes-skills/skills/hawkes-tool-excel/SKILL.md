@@ -1,0 +1,86 @@
+---
+name: hawkes-tool-excel
+description: "The Excel expert for every Hawkes statistics surface that teaches Excel: OT learn-screen panels, QB Solution/SBS tech blocks and the Function Finder (BEG4, DIS4, DBS2). One route list keyed to the Function Finder's operations (each function, ToolPak dialog, chart or menu route with its Microsoft source, evidence, tested version and status), a where-used index, known quirks, and the change-impact report the monthly release watch uses. Load it BEFORE writing, checking or answering anything about an Excel step, formula, ToolPak output, chart or Excel's rounding. Triggers: Excel expert, which Excel function, is this Excel route right, Excel route list, where is NORM.S.INV used, what does an Excel update touch, Excel release notes, Excel changed, add an Excel route, Excel for chapter 12, Excel for DBS or DIS, Excel source missing. Pairs with hawkes-tech-capture-excel (screenshots), hawkes-qb-tech-answers (QB answers), hawkes-ot-walk (OT reviewer) and hawkes-other-technologies-widget."
+---
+
+# Excel expert
+
+One place that knows every Excel route Hawkes teaches, the Microsoft page behind each one, and
+where each one is used. The OT walk's Excel reviewer, the QB tech-answer step and Function Finder
+edits all load this skill, so all three surfaces teach the same route. Excel means **Microsoft 365
+Excel only** (Hala 2026-12-05). Never propose a form, note or test for Excel 2021 or older.
+
+> **NO CLAIM WITHOUT EVIDENCE (binding).** A statement about what Excel does, shows or rounds
+> needs (1) a Microsoft page, quoted in OT `_build/tool_docs.py`, or (2) a capture or live test
+> Hala has seen and approved. A route in the list with `status: gap` has neither yet: say
+> "unverified" and ask, never fill in from memory.
+
+## Files
+
+| File | What it is | Who writes it |
+|---|---|---|
+| `references/excel_routes.json` | One row per Function Finder operation (94 on 2026-12-06): FF cards, functions, ToolPak dialogs, charts and menus, the routes that identify it (`key_routes`), sources, OT examples, QB files, OT Excel version, `status` (built / FF only / gap) + `why` | `scripts/build_excel_routes.py` |
+| `references/excel_where_used.json` | Route -> every OT panel, QB file and FF card that uses it in a formula or step, `mentioned_only` places that only name it (a note, another tool's panel), Microsoft URL, `tool_docs` key | same script |
+| `references/EXCEL_ROUTES.md` | Both of the above, readable | same script |
+| `references/excel_quirks.md` | Hand-kept facts with their evidence (rounding, spills, ToolPak limits) | by hand, evidence first |
+| `scripts/excel_impact.py` | "This change touches these places": by route name or from release-note text | - |
+
+Never hand-edit the three generated files. Rerun the builder after any OT, QB or FF change that
+touches an Excel step:
+
+```
+python scripts/build_excel_routes.py              # BEG4 QB writer files
+python scripts/build_excel_routes.py --qb-books BEG4,BEG3   # add a book's writer folder
+```
+
+It reads `beg-evaluation/stat-tools/BEG_Function_Finder.html` (DATA, STEPS.xl, SOURCES),
+the OT panels (`otpan-xl` and every panel for mentions), `QB-source/<book>/json writer` (the green
+"Excel &middot;" card) and OT `_build/tool_docs.py` + `tool_manifest.json`. It writes nothing
+else.
+
+## Status of a route row
+
+- **built**: an OT panel or QB card uses one of the operation's identifying routes. OT panels
+  carry captures, and their Excel version is in `ot_versions` ("unknown (before manifest)" for
+  pictures taken before the manifest). A QB card alone is not a test of the route.
+- **FF only**: Function Finder steps and a Microsoft source exist; no OT or QB build yet. Ch 12
+  and all DIS/DBS-only operations start here. Rows built only from shared helpers (ABS, AVERAGE,
+  SUM ...) are also FF only, because a helper cannot show which operation a panel teaches.
+- **gap**: no Excel card in the Function Finder, or a route in it has no Microsoft source.
+
+## Rules for any build or check that touches Excel
+
+1. **Route row first.** Before an Excel step goes into an OT panel, a QB tech block or an FF card,
+   find its operation in `excel_routes.json`. Reuse that route (same function, same argument
+   form, same ToolPak dialog). A new route is added to the Function Finder card and sourced in
+   `tool_docs.py` first; then rerun the builder.
+2. **Source before claim.** `gap` routes get their Microsoft page found, opened and quoted into
+   `tool_docs.py` (label, url, checked date, quote, supports) before anything is written about
+   them.
+3. **Evidence for a value.** A number Excel shows comes from a capture
+   (`hawkes-tech-capture-excel`, student defaults) or an approved live test, never from a
+   formula worked by hand.
+4. **After the build**, rerun the builder: the row moves to `built` and the where-used index picks
+   up the new place.
+5. **A change in one place is a change in all.** When an Excel step is corrected anywhere, run
+   `excel_impact.py <route>` and list every other place that uses the route for Hala. Fix none
+   of them without her OK (CLAUDE.md: show changes to student text first).
+
+## When Excel changes (monthly watch)
+
+The scheduled task `ot-tool-release-watch` reads Excel's release notes (Microsoft 365 Current
+Channel). For Excel it saves the new notes to a text file and runs
+
+```
+python scripts/excel_impact.py --notes <notes.txt> --out <report.md>
+```
+
+which names every route the notes mention and every OT panel, QB file and FF card that uses or
+names it. The report goes in the monthly tool-watch file. It never edits content. A flagged
+release also reruns the Excel canary rows (`hawkes-ot-walk` canary set).
+
+## Answering an Excel question
+
+1. Look the route up in `excel_where_used.json` / `excel_routes.json`.
+2. Quote its Microsoft source and any quirk from `excel_quirks.md`.
+3. No row, or `gap`: say so, find the Microsoft page, and ask before a live test.

@@ -56,7 +56,7 @@ Use the vendor's own pages. Record the URL and quote the line. If a page below h
 
 | Tool | Vendor documentation | Capture skill |
 |---|---|---|
-| Excel | support.microsoft.com function pages (e.g. "T.DIST.RT function"); Analysis ToolPak help | hawkes-tech-capture-excel |
+| Excel | support.microsoft.com function pages (e.g. "T.DIST.RT function"); Analysis ToolPak help. Start from `hawkes-tool-excel` (route list with each route's Microsoft source, where it is used, quirks); a route there marked `gap` has no source yet | hawkes-tech-capture-excel, hawkes-tool-excel |
 | Desmos | help.desmos.com (Stats tab, distributions, tests); scripts read it through https://help.desmos.com/api/v2/help_center/en-us/articles/<id>.json. Playwright needs channel="msedge" to play the H.264 video | hawkes-tech-capture-desmos |
 | Minitab Web | support.minitab.com "Help and how-to" (methods and formulas pages per procedure); release notes: minitab.com/en-us/support/minitab/minitab-software-updates/ | hawkes-tech-capture-minitab |
 | R | R documentation of the function (`?t.test`, stat.ethz.ch / rdocumentation.org; CRAN refmans on search.r-project.org). Posit Cloud has no vendor page on package installs: check it live | hawkes-tech-capture-r |

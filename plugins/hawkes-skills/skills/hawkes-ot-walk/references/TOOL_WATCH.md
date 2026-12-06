@@ -29,6 +29,7 @@ On the 1st of each month, a scheduled task:
 2. keeps only changes to procedures our panels use (statistics output, distributions, tests, intervals, descriptive statistics, menus and dialogs those routes pass through)
 3. logs each with `tool_manifest.py release ... --affects ...`, then runs `tool_manifest.py stale`
 4. writes `QB-source/Claude outputs/tool_watch/<YYYY-MM>.md`: a short list (tool, version, what changed, panels at risk) and nothing more
+5. **Excel, all three surfaces (2026-12-06):** saves the Excel release-note text it read to `tool_watch/<YYYY-MM>_excel_notes.txt` and runs `hawkes-tool-excel/scripts/excel_impact.py --notes <that file> --out tool_watch/<YYYY-MM>_excel_impact.md`; the monthly report links it and gives its totals (OT panels, QB files, FF cards). The other tools get the same step when their expert skill exists.
 It changes no widget and runs no GUI tool.
 
 | Tool | Release notes |
