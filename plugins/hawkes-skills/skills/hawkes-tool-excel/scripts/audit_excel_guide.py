@@ -175,8 +175,21 @@ def main():
     released = json.load(open(rel_p, encoding='utf-8')).get('released') if os.path.exists(rel_p) else None
     i = g.find('id="changes-and-updates"')
     j = g.find('</section>', i) if i > 0 else -1
-    entries = len(re.findall(r'<tr><td>', g[i:j])) if i > 0 else 0
+    rows6 = [plain(x) for x in re.findall(r'<tr><td>(.*?)</tr>', g[i:j], re.S)] if i > 0 else []
+    # the first row (oldest, so last in a newest-first table) names the Excel version the guide is
+    # written for; it must match the version on record (tool_manifest current xl)
+    base = [x for x in rows6 if 'Microsoft 365 Excel, Version' in x]
+    entries = len(rows6) - len(base)
     L += ['', '## 6. "Changes and updates" section', '']
+    man = json.load(open(os.path.join(G, 'beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/tool_manifest.json'),
+                         encoding='utf-8')).get('current', {}).get('xl')
+    if has and not base:
+        L.append('- **no version row**: the first row names the Excel version the guide is written for (%s)' % man)
+        n_find += 1
+    elif has and man and man not in base[-1]:
+        L.append('- **version row says "%s" but Excel on record is %s**: before release, update the row; '
+                 'after release, add an entry for what the update changed' % (base[-1], man))
+        n_find += 1
     if not has:
         L.append('- **missing** (the guide always has it; Hala 2026-12-06)')
         n_find += 1

@@ -6,6 +6,12 @@ newest first: date, commit, what changed, why, Hala's approval. This log never g
 updates" section starts only after release (`guide_release.json`) and lists only changes an
 instructor needs to know.
 
+## 2026-12-06: version row
+- First Changes and updates row: "December 2026 | All | Microsoft 365 Excel, Version 2611 (Build
+  16.0.20625.20174): the version the steps and results in this guide are written for." Hala: "the
+  first row would be the edition that is used to make all those functions", "the initial edition or
+  version and the date". Version from tool_manifest.json current (logged 2026-12-01). PDF regenerated.
+
 ## 2026-12-06: Changes and updates entries removed
 - The two entries (our production notes) came out; the section stays, with the intro line
   "Excel updates and changes in Hawkes support that affect results, steps or grading, newest

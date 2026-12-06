@@ -114,7 +114,10 @@ with no quoted source in `tool_docs.py`, (5) text naming an Excel version other 
 (`guide_release.json`), (7) route changes since the last approved update (`guide_snapshot.json`).
 
 **Changes and updates vs the production log (Hala 2026-12-06).** The guide always has a
-"Changes and updates" section (before Sources, in Contents). Its entries are only what an
+"Changes and updates" section (before Sources, in Contents). Its first row names the Excel version
+the guide is written for, with its month and year ("Microsoft 365 Excel, Version 2611 (Build
+16.0.20625.20174)", December 2026); the audit checks it against `tool_manifest.json` current.
+Before release a newer Excel only updates that row. After it, the entries are only what an
 instructor needs after release: an Excel update that changes a result, an output or a step (the
 model: Minitab 22.6, October 2026, keeps the decimals of Welch's df, so 2-sample t intervals and
 p-values changed), or a change in Hawkes support that changes what students see or what is
