@@ -15,6 +15,7 @@ Things that must be the same in every tool's panel of these examples. Fill from 
 - Method headings: <Rejection Region Method / P-value Method / ...> with lettered sub-steps
 - Key box for typed text and finishing buttons; menu path one bold run; no comparison with other tools
 - Hawkes panel: the availability note (hawkes-tool-availability-note)
+- Excel is Excel 365 only (Hala 2026-12-05): the panels are written and checked for Microsoft 365. No finding or idea asks for a form, a note or a test for Excel 2021, 2019 or older; such an item is dropped (OT walk 1.3 idea I7).
 - <anything Hala named for this run>
 
 ## 2. The book example

@@ -348,6 +348,8 @@ automatically — but check the contact sheet anyway.
 
 ## Environment notes
 
+- **Excel 365 only** (Hala 2026-12-05). Hawkes writes and captures for Microsoft 365 Excel. Do not add
+  forms, notes or tests for Excel 2021, 2019 or older (OT walk 1.3 idea I7, dropped).
 - Windows + desktop Excel. No login, no browser.
 - Run on a local folder. OneDrive Files On-Demand placeholders read back empty and cause
   "image file is truncated" during base64 inlining.
