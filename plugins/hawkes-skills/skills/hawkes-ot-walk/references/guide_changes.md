@@ -5,8 +5,8 @@ for Desmos, Hawkes, JMP, Minitab, R, Rguroo, SPSS and TI-84, newest first: date,
 changed, why, Hala's approval. Excel has its own log in `hawkes-tool-excel/references/guide_changes.md`;
 a tool's entries move to its expert skill when one exists. This log never goes in a guide (Hala
 2026-12-06: "production notes stays in the skill internal"). A guide's own "Changes and updates"
-section lists only instructor-facing changes after release, below a first row naming the tool
-version the guide is written for (TOOL_WATCH layer 2 step 6).
+section is the tool's history: the version the steps were first made with, then one row per
+release that made us change steps, results or grading (TOOL_WATCH layer 2 step 6).
 
 ## 2026-12-06: Minitab guide rows = 22.5 start + 22.6 update
 - Hala: "for minitab the initial one was before 22.6 and after 22.5 we changes the df for welch's",
