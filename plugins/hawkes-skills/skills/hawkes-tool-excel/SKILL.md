@@ -23,7 +23,9 @@ Excel only** (Hala 2026-12-05). Never propose a form, note or test for Excel 202
 | `references/excel_where_used.json` | Route -> every OT panel, QB file and FF card that uses it in a formula or step, `mentioned_only` places that only name it (a note, another tool's panel), Microsoft URL, `tool_docs` key | same script |
 | `references/EXCEL_ROUTES.md` | Both of the above, readable | same script |
 | `references/excel_quirks.md` | Hand-kept facts with their evidence (rounding, spills, ToolPak limits) | by hand, evidence first |
-| `scripts/excel_impact.py` | "This change touches these places": by route name or from release-note text | - |
+| `scripts/excel_impact.py` | "This change touches these places": by route name or from release-note text; OT panels with their walk state, QB, FF and the instructor guide rows | - |
+| `scripts/audit_excel_guide.py` | Audit of the Excel instructor guide against the route list (7 checks); `--accept` saves the route state an approved guide update reflects | - |
+| `references/guide_snapshot.json` | Route state at the last approved guide update (the "since" check compares against it) | `audit_excel_guide.py --accept` |
 
 Never hand-edit the three generated files. Rerun the builder after any OT, QB or FF change that
 touches an Excel step:
@@ -93,6 +95,35 @@ by chapter. Never present "built, not walked" as checked.
    performs every operation. When a Hawkes feature ships, add "the Hawkes Tool" to every such note
    for that operation (find them with `excel_impact.py` or by searching INTRO). Example: FF Excel
    *q Critical Value (Tukey)*, "... or choose a tool that has one: R, SPSS or JMP."
+
+## The Excel instructor guide (Hala 2026-12-06)
+
+`beg-evaluation/stat-tools/instructor-guides/BEG4_Excel_Instructor_Guide.html` (+ PDF; live at
+`/stat-tools/instructor-guides/` on the Azure host) must stay current with the route list. The
+expert audits it and updates it:
+
+```
+python scripts/audit_excel_guide.py --out <report.md>
+```
+
+checks (1) every Beginning Statistics operation with an Excel card has a row in "Functions and
+differences by section", (2) routes a card uses that its row does not name (advisory), (2b) guide
+functions no surface teaches, (3) cards the guide names that do not exist, (4) Microsoft links
+with no quoted source in `tool_docs.py`, (5) text naming an Excel version other than Microsoft 365
+(advisory), (6) the "Changes and updates" section exists, (7) route changes since the last
+approved update (`guide_snapshot.json`).
+
+**When to run it:** after any OT walk close or FF change that touches an Excel route
+(`excel_impact.py` lists the guide rows that name it), after the monthly release watch flags
+Excel, and before any guide edit.
+
+**How the guide is updated:** the audit report becomes a fix list (the exact new rows and cells)
+that Hala approves first (CLAUDE.md: show changes before applying). Apply only what she approves
+to the HTML, keep the guide house rules (memory instructor-guides: formal lookup tables, no
+working-doc wording, full book name, Technology Instructions, outside links in a new tab, name
+the textbook's method), add one line per change to **Changes and updates**, print the PDF (Edge
+headless `--print-to-pdf --no-pdf-header-footer`), commit both, then `audit_excel_guide.py
+--accept`.
 
 ## When Excel changes (monthly watch)
 

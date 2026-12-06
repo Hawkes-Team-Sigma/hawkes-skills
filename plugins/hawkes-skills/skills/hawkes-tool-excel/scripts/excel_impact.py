@@ -10,6 +10,12 @@ Only reports; it never edits content.
 import argparse, json, os, re, sys
 
 REF = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references'))
+GUIDE = r'C:/Users/hassaf/GitHub/beg-evaluation/stat-tools/instructor-guides/BEG4_Excel_Instructor_Guide.html'
+try:
+    from audit_excel_guide import guide_rows
+    GUIDE_ROWS = guide_rows(open(GUIDE, encoding='utf-8').read()) if os.path.exists(GUIDE) else []
+except ImportError:
+    GUIDE_ROWS = []
 
 
 def load():
@@ -38,7 +44,7 @@ def routes_in_notes(text, routes):
 def report(names, w, r):
     routes = w['routes']
     L = ['# Excel change impact', '', 'Routes checked: ' + ', '.join(names), '']
-    ot, qb, ff = set(), set(), set()
+    ot, qb, ff, guide = set(), set(), set(), set()
     for n in names:
         if n not in routes:
             L.append('- **%s**: not a route we teach (no OT, QB or FF use found).' % n)
@@ -57,10 +63,18 @@ def report(names, w, r):
             L.append('- Named in a note or another tool\'s panel, no formula: ' + '; '.join(
                 '%s %s' % (wh.upper(), ', '.join(x)) for wh, x in mo.items()))
             ot |= set(mo.get('ot', [])); qb |= set(mo.get('qb', [])); ff |= set(mo.get('ff', []))
+        name = n.split(': ', 1)[1].split(':')[0] if n.startswith('ToolPak: ') else n
+        rx = r'(?<![A-Za-z0-9.])' + re.escape(name) + r'(?![A-Za-z0-9])(?!\.[A-Z])'
+        g_hits = [r['section'] for r in GUIDE_ROWS if re.search(rx, r['excel'] + ' ' + r['diff'])]
+        if g_hits:
+            L.append('- Excel instructor guide, "Functions and differences by section": ' + ', '.join(g_hits))
+            guide.update(g_hits)
         L.append('')
     ops = [o['operation'] for o in r['operations'] if set(names) & set(o['functions'] + o['toolpak'] + o['charts'])]
-    L += ['## Total', '', 'OT panels %d, QB files %d, FF cards %d. Operations: %s.' % (
-        len(ot), len(qb), len(ff), ', '.join(ops) or '-'), '',
+    L += ['## Total', '', 'OT panels %d, QB files %d, FF cards %d, instructor guide rows %d. Operations: %s.' % (
+        len(ot), len(qb), len(ff), len(guide), ', '.join(ops) or '-'), '',
+        'A guide row that names a changed route gets its fix and a "Changes and updates" entry '
+        '(audit_excel_guide.py).', '',
         'A panel marked "not walked" or "changed since walk" has had no OT walk check of its '
         'current file. In an OT walk (hawkes-ot-walk step 11b) the OT panels and FF cards listed '
         'here are the reach of the fix; QB files go in "Logged for QB".', '',
