@@ -16,10 +16,18 @@ Appendix A lists no hypergeometric command (H page: Histogram, Horiz, Horizontal
 the percentile cards use SortA( and the book's locator. STAT TESTS has items 1 to H only
 (`ti_ref_stat_menus`): no nonparametric test, no two-way ANOVA, no multiple regression.
 
-## Plot types: no bar chart, pie chart or stem-and-leaf
+## Plot types: bar chart = histogram type; pie and side-by-side = CellSheet; no stacked or stem-and-leaf
 STAT PLOT types are Scatter, xyLine, Histogram, ModBoxplot, Boxplot and NormProbPlot (`ti_ref_plot`,
 Appendix A P and type entries). A bar chart is the Histogram type with the category numbers in L1 and the
-counts as Freq (Bar Charts card screenshot: the histogram icon highlighted).
+counts as Freq (Bar Charts card screenshot: the histogram icon highlighted); the bars are numbered, not named.
+A Freq list may hold decimals, so a relative frequency histogram takes the relative frequencies as Freq
+(`ti_capture_ch02_charts`: TRACE n=.1666667). The route rule (Hala 2026-12-07): STAT PLOT first, because it
+is on every TI-83/84 Plus; the CellSheet app only where STAT PLOT cannot draw the chart. CellSheet Charts >
+7:Pie draws the pie chart and 5:Bar (up to three named series) the side-by-side bar chart
+(`ti_apps_guide_cellsheet_pie`, `ti_apps_guide_cellsheet_bar`); CellSheet is preloaded on the TI-84 Plus CE
+and Silver Edition and a download for the rest (`ti_kb_11307_silver_apps`, `ti_cellsheet_download`).
+CellSheet's Bar has no stacked option and neither STAT PLOT nor CellSheet draws a stem-and-leaf plot: no TI
+steps for those (a note only).
 
 ## Last-digit differences
 Measured on the approved book screens (`ti_capture_last_digits`): normalcdf(1.25,2.31) shows 0.0952057887

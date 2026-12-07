@@ -119,6 +119,11 @@ Tokens: `~` = (-); `E` = EE; `√(`; `{ }`; `normalcdf(` `invNorm(` `invT(` (DIS
 `binompdf(` `binomcdf(` `poissonpdf(` `poissoncdf(` (DISTR, found by reading); `nPr` `nCr` `!`
 (MATH > PROB); `[L1]`–`[L6]`; `[sto]` `[sq]` `[enter]` `[clear]` arrows; `[x*N]` repeats;
 `[edit]`; `[L1head]` (cursor to the L1 heading); `[1-VarStats]`; `[ZInterval]` `[TInterval]` `[1-PropZInt]`; `[ClrAllLists]`.
+Charts (2026-12-07, `ti_ch02_charts.csv`): `[Plot1]` `[window]` `[graph]` `[trace]` open a screen and wait for it;
+`[SortD]` (STAT > 3:SortD( on the home screen); `[CellSheet]` (APPS > CelSheet, past the title and help);
+`[csmenu:45]` (CellSheet MENU, then items in order: 4:Charts > 5:Bar); `[text:APT]` (a text cell: quote, then
+2nd ALPHA letters); `[range:A1:A4]` (a range in a chart box); `[name:FRESH]` (a chart name box after `[clear]`:
+CLEAR turns letters off there, so it presses 2nd ALPHA first; without it FRESH typed as "*^").
 An unknown token stops the run before any key is pressed — always `--selftest` a new spec.
 
 Which `expect` form:
@@ -188,6 +193,26 @@ ex_8_3_4_s1,"[ClrAllLists]{4.85,4.28,...}[sto][L1][enter][edit][L1head]",bottom:
 
 BEG4 ch3 12, ch4 20, ch5 13, ch6 21, ch7 9, ch8 13 (88) — all retaken with Screen Capture,
 1280x960 exact pixels, checked by eye against the OT, grey copies made.
+
+December 2026: BEG4 ch2 charts, 20 pictures (`ti_ch02_charts.csv`, 18: bar 2.2.3, Pareto 2.2.4, side-by-side
+2.2.5, histograms 2.3.1 and 2.3.2, line graph 2.3.8; plus the pie 2.2.2 s1, s3), in `ti_shots/ch02` and `ch02_grey`.
+Batch files: "Capture TI-84 Ch2 charts" and "Retake TI-84 2.2.5 side-by-side". No TI steps for the stacked bar
+graph (2.2.6) or the stem-and-leaf plots (2.3.3-2.3.5): neither STAT PLOT nor CellSheet draws them.
+
+## Chart route rule (Hala 2026-12-07)
+
+STAT PLOT first, because it is on every TI-83/84 Plus; the CellSheet app only where STAT PLOT cannot draw
+the chart (pie, side-by-side bar). Bar graph and Pareto = Histogram type over category numbers (SortD( first
+for Pareto); line graph = xyLine. The Plot1 Type cursor always starts on the first icon: Histogram is
+`[down][right][right][enter]`, xyLine `[down][right][enter]`.
+
+## SmartView: Large Display ON, maximized (2026-12-07)
+
+The runs that worked measured the Large Display screen (about 1255 x 941, scale 3.9). With Large Display
+off the screen is 364 px and the run stops ("too small"); the driver now maximizes the window and sends
+Ctrl+L once if the scale is too small. A run that logs "MODE did not change" had SmartView minimized or
+behind another window: the driver now stops with "SmartView did not come to the front". Never toggle
+Large Display or run a capture yourself to test: Hala runs the batch files.
 
 ## QB math sign-off specs (2026-11-01)
 

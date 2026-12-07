@@ -1,5 +1,5 @@
 {
- "accepted": "2026-12-06",
+ "accepted": "2026-12-07",
  "operations": {
   "Random Samples": {
    "cards": [
@@ -18,7 +18,7 @@
    "routes": [
     "STAT PLOT"
    ],
-   "status": "FF only"
+   "status": "built"
   },
   "Quantitative Frequency Distribution": {
    "cards": [
@@ -27,17 +27,16 @@
    "routes": [
     "STAT PLOT"
    ],
-   "status": "FF only"
+   "status": "built"
   },
   "Bar Charts": {
    "cards": [
     "Bar Charts"
    ],
    "routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
-   "status": "FF only"
+   "status": "built"
   },
   "Dot Plot": {
    "cards": [
@@ -48,27 +47,25 @@
     "STAT PLOT",
     "ZOOM 9:ZoomStat"
    ],
-   "status": "FF only"
+   "status": "built"
   },
   "Histogram": {
    "cards": [
     "Histogram"
    ],
    "routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
-   "status": "FF only"
+   "status": "built"
   },
   "Line Graph": {
    "cards": [
     "Line Graph"
    ],
    "routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
-   "status": "FF only"
+   "status": "built"
   },
   "Pareto Chart": {
    "cards": [
@@ -76,10 +73,18 @@
    ],
    "routes": [
     "LIST OPS 2:SortD(",
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
-   "status": "FF only"
+   "status": "built"
+  },
+  "Pie Chart": {
+   "cards": [
+    "Pie Chart"
+   ],
+   "routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "status": "built"
   },
   "Descriptive Statistics: One Variable": {
    "cards": [
@@ -483,15 +488,23 @@
    ],
    "status": "FF only"
   },
+  "Side-by-Side Bar Chart": {
+   "cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "status": "built"
+  },
   "Time Series Plot": {
    "cards": [
     "Time Series Plot"
    ],
    "routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
-   "status": "FF only"
+   "status": "built"
   },
   "Confidence Interval for Slope": {
    "cards": [
