@@ -121,6 +121,15 @@
    ],
    "status": "built"
   },
+  "Distinguishable Permutations": {
+   "cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "MATH PRB 4:!"
+   ],
+   "status": "built"
+  },
   "Binomial Distribution": {
    "cards": [
     "Binomial Probability  P(X = x)",

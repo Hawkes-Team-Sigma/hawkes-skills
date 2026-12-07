@@ -18,7 +18,8 @@ change that made us change steps, results or grading. Earlier TI entries are in
   ex_12_3_4 s1/s2; histogram icon on Bar Charts and Pareto Chart; LinReg(a+bx) on three cards; Sources on
   60 TI cards), TH6 12.1/12.2 writer files + th6_qb_tech.py, templates rebuilt. Fix 5 (Distinguishable
   Permutations card) built from the approved ex_4_5_10 screen + the MATH PROB menu screen, no new
-  capture (beg-evaluation 49f4ee135); its guide row waits for Hala. PDF regenerated; audit 0 findings, --accept.
+  capture (beg-evaluation 49f4ee135); guide row 4.5, 4.6 now names
+  Distinguishable Permutations (Hala 'Yes, add it' 2026-12-06); PDF reprinted, --accept. PDF regenerated; audit 0 findings, --accept.
 
 ## 2026-12-06: correction to the baseline (no edit)
 - "normalcdf( uses an approximation" (6.2) IS supported: the 2026-11-18 tool check (34 SmartView
