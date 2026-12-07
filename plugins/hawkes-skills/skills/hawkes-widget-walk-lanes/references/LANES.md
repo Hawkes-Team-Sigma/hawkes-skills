@@ -311,6 +311,7 @@ Report counts: "2,000 builds, 0 failures" or the failing seed.
 - The type fits the goal.
 - The goal sentence uses the type's verb and names what the student finds out.
 - Every step builds toward that goal from the example's method.
+- **The step order follows the book's method and the order a student thinks, even in an approved design** (Hala 2026-12-06, Explore 3.3 Standard Score: the walk missed that the steps counted standard deviations before asking the difference; the book subtracts first). Write out the formula's operations in order (for z: side of the mean, x - mu, then divide by sigma) and check each part's steps take them in that order. An approved part order is not a decision on step order; raise a mismatch as a finding.
 - Every control and figure is used by a step.
 - No step can be answered without understanding: no read-the-label, no pick-the-rule, and nothing on screen answers a question before it is asked.
 - The general case comes before the shortcut.
