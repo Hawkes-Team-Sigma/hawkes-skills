@@ -8,6 +8,12 @@ release that made us change steps, results or grading (model: Minitab 22.5 -> 22
 
 
 
+## 2026-12-06: every Requirements row Microsoft 365 only
+- Most functions (was Excel 2016 or later), TAKE (Excel 2024), TEXTJOIN (Excel 2019 or later) ->
+  "Microsoft 365 or Excel for the web"; 1.3 row drops "Method 2 needs Excel 2024 or later, or
+  Microsoft 365." (Hala "Yes, all rows"). PDF regenerated. Older-version notes still in the Finder,
+  Excel_Instructions and OT 1.3.3, 2.3.3-2.3.5 (not this edit).
+
 ## 2026-12-06: LET row says Microsoft 365 only
 - Requirements table, LET (8.5): "Excel 2021 or later, Microsoft 365 or Excel for the web" ->
   "Microsoft 365 or Excel for the web" (Hawkes uses Excel 365 only; Hala "Yes, remove them"). The
