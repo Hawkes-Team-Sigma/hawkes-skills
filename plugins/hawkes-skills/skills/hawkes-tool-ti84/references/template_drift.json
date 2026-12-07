@@ -9,7 +9,7 @@
    "A": 1,
    "D": 4,
    "C": 1,
-   "B": 2
+   "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -918,13 +918,15 @@
    "kind": "ff",
    "source": "Hypothesis Test for Slope",
    "card": true,
-   "routes": [],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS F:LinRegTTest"
+   ],
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": [
-    "B: no TI-84 route recognised in the card"
-   ]
+   "findings": []
   },
   {
    "template": "12.3_prediction_interval_ff",

@@ -8,9 +8,7 @@
    "Time Series Plot": "Line Graph",
    "Test for Normality": "Normal Probability Plot"
   },
-  "ff_see_missing": {
-   "Hypothesis Test for Slope": "Calculating the P-value"
-  },
+  "ff_see_missing": {},
   "qb_files_no_route": [
    "BEG_4e_8_5_CQ5",
    "BEG_4e_8_5_RD1"
@@ -221,6 +219,7 @@
     "BEG_4e_9_2_RD1"
    ],
    "ff": [
+    "Hypothesis Test for Slope",
     "Inverse t  (t critical value)",
     "Two-Sample t-Test (independent)",
     "Two-Sample t-Test (paired)",
@@ -235,6 +234,7 @@
    "wanted_keys": [],
    "tpl": [
     "11.2_two_sample_t_test_ff",
+    "12.3_slope_test_ff",
     "8.2_critical_t",
     "8.3_critical_t",
     "9.2_pooled_summary_critical_value"
@@ -885,6 +885,7 @@
     "Dot Plot",
     "Grouped Data",
     "Histogram",
+    "Hypothesis Test for Slope",
     "Line Graph",
     "Normal Probability Plot",
     "One-Proportion z-Test",
@@ -924,6 +925,7 @@
     "12.1_r_squared_ff",
     "12.2_regression_line_ff",
     "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
     "3.2_sample_sd_ot",
@@ -1341,7 +1343,9 @@
     "ex_12_3_4"
    ],
    "qb": [],
-   "ff": [],
+   "ff": [
+    "Hypothesis Test for Slope"
+   ],
    "ti_help": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_l.HTML"
    ],
@@ -1349,7 +1353,9 @@
     "ti_ref_linreg_tests"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "12.3_slope_test_ff"
+   ]
   },
   "STAT TESTS G:LinRegTInt": {
    "kind": "test",

@@ -1,6 +1,6 @@
 # TI-84 tech-block template drift (2026-12-06)
 
-83 templates in tech_block_templates.json; 82 have a TI-84 card. Findings: A 1, B 2, C 1, D 4, R 1.
+83 templates in tech_block_templates.json; 82 have a TI-84 card. Findings: A 1, B 1, C 1, D 4, R 1.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -8,10 +8,9 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - 2.1_frequency_distribution_ff: no TI-84 card (a block has all nine tools or none)
 
-## B. Cards with no route recognised (2)
+## B. Cards with no route recognised (1)
 
 - 9.5_f_critical_ot: no TI-84 route recognised in the card
-- 12.3_slope_test_ff: no TI-84 route recognised in the card
 
 ## C. Template routes the Finder card does not teach (1)
 

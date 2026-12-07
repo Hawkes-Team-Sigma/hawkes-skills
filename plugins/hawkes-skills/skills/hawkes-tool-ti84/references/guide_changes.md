@@ -8,6 +8,17 @@ section is the TI-84's history only: "August 2026 | All | TI-SmartView CE for th
 change that made us change steps, results or grading. Earlier TI entries are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-06: TI-84 expert fixes 6, 7, 8, 10 (Hala "Yes, all 10 TI fixes")
+- 10.5 row: adds the Chi-Square Critical Value card ("; chi-square table" in the tool cell).
+- 2.2 row: "STAT PLOT (histogram type, counts as Freq)"; difference cell "The TI-84 has no bar-chart
+  plot type; the histogram type draws the bars." (`ti_ref_plot`).
+- 12.1 and 12.1 to 12.4 rows: LinReg(a+bx) (`ti_ref_linreg`).
+- Sources: all 14 Reference Guide pages the rows rely on (A, B, C, D, F, I, L, N, P, S, T, V, Z, symbols).
+- Same batch, outside the guide: Finder cards (LinRegTTest card for Hypothesis Test for Slope from
+  ex_12_3_4 s1/s2; histogram icon on Bar Charts and Pareto Chart; LinReg(a+bx) on three cards; Sources on
+  60 TI cards), TH6 12.1/12.2 writer files + th6_qb_tech.py, templates rebuilt. Fix 5 (Distinguishable
+  Permutations card) waits for its 2-screen capture. PDF regenerated; audit 0 findings, --accept.
+
 ## 2026-12-06: correction to the baseline (no edit)
 - "normalcdf( uses an approximation" (6.2) IS supported: the 2026-11-18 tool check (34 SmartView
   screens, A&S 26.2.17 reproduces every digit; Hala's rule 7 in hawkes-qb-tech-answers), now quoted as

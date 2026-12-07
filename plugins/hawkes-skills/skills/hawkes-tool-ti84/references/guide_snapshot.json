@@ -1,0 +1,498 @@
+{
+ "accepted": "2026-12-06",
+ "operations": {
+  "Random Samples": {
+   "cards": [
+    "Random Samples"
+   ],
+   "routes": [
+    "MATH PRB 5:randInt(",
+    "MATH PRB 8:randIntNoRep("
+   ],
+   "status": "built"
+  },
+  "Bar Charts": {
+   "cards": [
+    "Bar Charts"
+   ],
+   "routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Dot Plot": {
+   "cards": [
+    "Dot Plot"
+   ],
+   "routes": [
+    "LIST OPS 1:SortA(",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Histogram": {
+   "cards": [
+    "Histogram"
+   ],
+   "routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Line Graph": {
+   "cards": [
+    "Line Graph"
+   ],
+   "routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Pareto Chart": {
+   "cards": [
+    "Pareto Chart"
+   ],
+   "routes": [
+    "LIST OPS 2:SortD(",
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Descriptive Statistics: One Variable": {
+   "cards": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "status": "built"
+  },
+  "Percentile": {
+   "cards": [
+    "Percentile: Value at a Given Percentile",
+    "Percentile: Rank of a Data Value"
+   ],
+   "routes": [
+    "LIST MATH 5:sum(",
+    "LIST OPS 1:SortA(",
+    "LIST OPS 3:dim("
+   ],
+   "status": "built"
+  },
+  "Box Plot": {
+   "cards": [
+    "Box Plot"
+   ],
+   "routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Combination  (nCr)": {
+   "cards": [
+    "Combination  (nCr)"
+   ],
+   "routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "status": "built"
+  },
+  "Factorial  (n!)": {
+   "cards": [
+    "Factorial  (n!)"
+   ],
+   "routes": [
+    "MATH PRB 4:!"
+   ],
+   "status": "built"
+  },
+  "Permutation  (nPr)": {
+   "cards": [
+    "Permutation  (nPr)"
+   ],
+   "routes": [
+    "MATH PRB 2:nPr"
+   ],
+   "status": "built"
+  },
+  "Binomial Distribution": {
+   "cards": [
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "DISTR A:binompdf(",
+    "DISTR B:binomcdf("
+   ],
+   "status": "built"
+  },
+  "Poisson Distribution": {
+   "cards": [
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)"
+   ],
+   "routes": [
+    "DISTR C:poissonpdf(",
+    "DISTR D:poissoncdf("
+   ],
+   "status": "built"
+  },
+  "Hypergeometric Distribution": {
+   "cards": [
+    "Hypergeometric Probability  P(X = x)"
+   ],
+   "routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "status": "built"
+  },
+  "Normal Probability": {
+   "cards": [
+    "Normal Probability (cdf)",
+    "Normal Probability: Sample Mean",
+    "Normal Probability: Sample Proportion",
+    "Normal Probability: Binomial Approximation"
+   ],
+   "routes": [
+    "DISTR 2:normalcdf("
+   ],
+   "status": "built"
+  },
+  "Inverse Normal": {
+   "cards": [
+    "Inverse Normal"
+   ],
+   "routes": [
+    "DISTR 3:invNorm("
+   ],
+   "status": "built"
+  },
+  "Inverse t  (t critical value)": {
+   "cards": [
+    "Inverse t  (t critical value)"
+   ],
+   "routes": [
+    "DISTR 4:invT("
+   ],
+   "status": "built"
+  },
+  "z-Interval (mean, sigma known)": {
+   "cards": [
+    "z-Interval (mean, sigma known)"
+   ],
+   "routes": [
+    "STAT TESTS 7:ZInterval"
+   ],
+   "status": "built"
+  },
+  "t-Interval (mean, sigma unknown)": {
+   "cards": [
+    "t-Interval (mean, sigma unknown)"
+   ],
+   "routes": [
+    "STAT TESTS 8:TInterval"
+   ],
+   "status": "built"
+  },
+  "Confidence Interval: Proportion": {
+   "cards": [
+    "Confidence Interval: Proportion"
+   ],
+   "routes": [
+    "STAT TESTS A:1-PropZInt"
+   ],
+   "status": "built"
+  },
+  "Two-Sample z-Interval (means)": {
+   "cards": [
+    "Two-Sample z-Interval (means)"
+   ],
+   "routes": [
+    "STAT TESTS 9:2-SampZInt"
+   ],
+   "status": "built"
+  },
+  "Two-Sample t-Interval (independent)": {
+   "cards": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "routes": [
+    "STAT TESTS 0:2-SampTInt"
+   ],
+   "status": "built"
+  },
+  "Two-Sample t-Interval (paired)": {
+   "cards": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "routes": [
+    "STAT TESTS 8:TInterval"
+   ],
+   "status": "built"
+  },
+  "Two-Sample Proportions z-Interval": {
+   "cards": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "routes": [
+    "STAT TESTS B:2-PropZInt"
+   ],
+   "status": "built"
+  },
+  "z-Test (mean, sigma known)": {
+   "cards": [
+    "z-Test (mean, sigma known)"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 1:Z-Test"
+   ],
+   "status": "built"
+  },
+  "t-Test (mean, sigma unknown)": {
+   "cards": [
+    "t-Test (mean, sigma unknown)"
+   ],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 2:T-Test"
+   ],
+   "status": "built"
+  },
+  "One-Proportion z-Test": {
+   "cards": [
+    "One-Proportion z-Test"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "LIST MATH 5:sum(",
+    "LIST OPS 3:dim(",
+    "STAT TESTS 5:1-PropZTest"
+   ],
+   "status": "built"
+  },
+  "Chi-Square Test for a Variance / Standard Deviation": {
+   "cards": [
+    "Chi-Square Test for a Variance / Standard Deviation"
+   ],
+   "routes": [
+    "DISTR 8:χ²cdf(",
+    "LIST MATH 7:stdDev(",
+    "LIST OPS 3:dim("
+   ],
+   "status": "built"
+  },
+  "Chi-Square Critical Value": {
+   "cards": [
+    "Chi-Square Critical Value"
+   ],
+   "routes": [],
+   "status": "not in TI-84"
+  },
+  "Chi-Square Probability": {
+   "cards": [
+    "Chi-Square Left-Tailed Probability (cdf)",
+    "Chi-Square Right-Tailed Probability (cdf)"
+   ],
+   "routes": [
+    "DISTR 8:χ²cdf("
+   ],
+   "status": "built"
+  },
+  "Chi-Square Test for Goodness of Fit": {
+   "cards": [
+    "Chi-Square Test for Goodness of Fit"
+   ],
+   "routes": [
+    "LIST MATH 5:sum(",
+    "STAT TESTS D:χ²GOF-Test"
+   ],
+   "status": "built"
+  },
+  "Chi-Square Test for Association": {
+   "cards": [
+    "Chi-Square Test for Association"
+   ],
+   "routes": [
+    "LIST MATH 5:sum(",
+    "STAT TESTS C:χ²-Test"
+   ],
+   "status": "built"
+  },
+  "Two-Sample z-Test (means)": {
+   "cards": [
+    "Two-Sample z-Test (means)"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 3:2-SampZTest"
+   ],
+   "status": "built"
+  },
+  "Two-Sample t-Test (independent)": {
+   "cards": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 4:2-SampTTest"
+   ],
+   "status": "built"
+  },
+  "Two-Sample t-Test (paired)": {
+   "cards": [
+    "Two-Sample t-Test (paired)"
+   ],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 2:T-Test"
+   ],
+   "status": "built"
+  },
+  "Two-Proportion z-Test": {
+   "cards": [
+    "Two-Proportion z-Test"
+   ],
+   "routes": [
+    "DISTR 3:invNorm(",
+    "LIST MATH 5:sum(",
+    "LIST OPS 3:dim(",
+    "STAT TESTS 6:2-PropZTest"
+   ],
+   "status": "built"
+  },
+  "Two-Sample F-Test (variances)": {
+   "cards": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "routes": [
+    "STAT TESTS E:2-SampFTest"
+   ],
+   "status": "built"
+  },
+  "ANOVA (One-Way)": {
+   "cards": [
+    "ANOVA (One-Way)"
+   ],
+   "routes": [
+    "STAT TESTS H:ANOVA("
+   ],
+   "status": "FF only"
+  },
+  "Scatterplot": {
+   "cards": [
+    "Scatterplot"
+   ],
+   "routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Correlation Coefficient  r": {
+   "cards": [
+    "Correlation Coefficient  r"
+   ],
+   "routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "status": "built"
+  },
+  "Coefficient of Determination  r²": {
+   "cards": [
+    "Coefficient of Determination  r²"
+   ],
+   "routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "status": "built"
+  },
+  "Simple Linear Regression": {
+   "cards": [
+    "Simple Linear Regression"
+   ],
+   "routes": [
+    "STAT CALC 4:LinReg(ax+b)",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "status": "built"
+  },
+  "Minimum Sample Size": {
+   "cards": [
+    "Minimum Sample Size"
+   ],
+   "routes": [
+    "DISTR 3:invNorm("
+   ],
+   "status": "built"
+  },
+  "Discrete Random Variable": {
+   "cards": [
+    "Discrete Random Variable"
+   ],
+   "routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "status": "built"
+  },
+  "F-Probability (cdf)": {
+   "cards": [
+    "F-Probability (cdf)"
+   ],
+   "routes": [
+    "DISTR 0:Fcdf("
+   ],
+   "status": "FF only"
+  },
+  "Time Series Plot": {
+   "cards": [
+    "Time Series Plot"
+   ],
+   "routes": [
+    "STAT PLOT",
+    "ZOOM 9:ZoomStat"
+   ],
+   "status": "FF only"
+  },
+  "Confidence Interval for Slope": {
+   "cards": [
+    "Confidence Interval for Slope"
+   ],
+   "routes": [
+    "STAT TESTS G:LinRegTInt"
+   ],
+   "status": "FF only"
+  },
+  "Hypothesis Test for Slope": {
+   "cards": [
+    "Hypothesis Test for Slope"
+   ],
+   "routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS F:LinRegTTest"
+   ],
+   "status": "built"
+  },
+  "t-Probability (cdf)": {
+   "cards": [
+    "t-Probability (cdf)"
+   ],
+   "routes": [
+    "DISTR 6:tcdf("
+   ],
+   "status": "FF only"
+  }
+ }
+}
