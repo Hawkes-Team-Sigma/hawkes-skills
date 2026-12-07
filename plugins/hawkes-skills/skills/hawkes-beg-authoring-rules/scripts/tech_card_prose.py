@@ -62,6 +62,9 @@ MASK = [
     # makes. Its last cell sits against the @Variable after </table>, which
     # read as "a number against maths" (6.3.CQ3-CQ7, RD1, RD2, 2026-10-14).
     (re.compile(r'<table class="(?:qbx-)?zt".*?</table>', re.S), ' '),
+    # the t-table excerpt (qbx-tt) is the same kind of lookup grid; residual_maths_audit.py already
+    # exempts it. Its last cell sat against the TI-84 card header (8.2.RD1/RD2, 2026-12-07)
+    (re.compile(r'<table class="qbx-tt".*?</table>', re.S), ' '),
     (re.compile(r'<style.*?</style>', re.S), ' '),
     (re.compile(r'<[^>]+>'), ' '),
 ]
