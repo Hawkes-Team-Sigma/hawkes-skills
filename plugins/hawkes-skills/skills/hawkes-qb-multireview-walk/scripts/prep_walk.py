@@ -136,6 +136,10 @@ chk, n_hist, n_gee = walk_history.report(files, a.qb_source)
 open(os.path.join(OUT, "prep_checks.md"), "w", encoding="utf-8").write("\n".join(chk) + "\n")
 print("prep checks: %d history line(s), %d GEE filler line(s) -> prep_checks.md" % (n_hist, n_gee))
 shutil.rmtree(os.path.join(OUT, "_tmp"), ignore_errors=True)
+# every Hint on its own row for the math reviewer's verdicts (Hala 2026-12-07)
+import subprocess  # noqa: E402
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hint_table.py"), OUT]
+               + files + ["--qb-source", a.qb_source], check=True)
 
 
 

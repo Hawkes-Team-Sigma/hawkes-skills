@@ -59,6 +59,8 @@ general error explanation), Learn-look previews, and a full-page screenshot of v
 open. decided_list writes DECIDED.md (commit messages of every file, settled rulings, earlier walk/gate folders,
 the approved findings of every earlier gate review.json, and an earlier Learn walk's findings marked LOGGED, NOT
 DECIDED; 9.2 walk, 2026-12-05). Pass `--notes-glob` so it finds them (e.g. "Claude outputs/BEG4_9*2*").
+prep_walk also writes HINTS.md (scripts/hint_table.py): every Hint on its own row (H01, H02, ...) with the
+Solution's formulas and the key; the math reviewer gives each one PASS or FAIL (Hala 2026-12-07).
 Then copy `references/COMMON_BRIEF.md` to the walk folder and fill every {{…}}.
 
 ## Step 2: run the review
@@ -78,7 +80,8 @@ Run `scripts/workflow.js` with the Workflow tool (scriptPath) and args
   "Remember ..." Explain Error text, whole quote, against the C10 limit (120); a Hint that starts "Recall" is not
   counted (Ch6 walk 2026-12-05). Label each feedback quote "EE" or put "Explain Error" in the item's screen. Exit 1 = the list is not ready: trim each failing text (the
   shortest change that keeps its meaning), update MERGED_FINDINGS.md and merged_findings.json, rerun until it passes.
-  Hala never sees a list it fails. Why: 8.1 item 6 was shown at "(125)", approved and applied; MERGER.md already
+  Hala never sees a list it fails. It also fails when any Hint in HINTS.md has no PASS/FAIL line in
+  findings_math.md (2026-12-07). Why: 8.1 item 6 was shown at "(125)", approved and applied; MERGER.md already
   said "check every fix against length limits".
 
 ## Step 3: one page, one approval
@@ -103,6 +106,13 @@ sign-offs come back with the fixes.
   refreshed, Question Changes rows written, fresh check run); every sign-off the batch cleared has its sheet
   prepared (method, one version worked, key) for Hala to confirm. Only steps that need a person (sign-off
   confirmation, Elite's concept reads, the Learn walk after upload) may be left, each named with what it needs.
+- **Re-test every Hint the batch changed (Hala 2026-12-07, BINDING).** Run
+  `python scripts/hint_table.py "<walk folder>/fixes" <fixed files> --before "<walk folder>/questions"`; it writes
+  HINTS_changed.md with each changed Hint. A fresh agent that has not seen the fix list gives each one PASS or FAIL
+  under the hint-level test (Step 2, math role) and writes the verdicts into that file. A FAIL is fixed before the
+  batch is reported, and the report says how many changed Hints were tested. Why: the 7.2 walk replaced the steps in
+  7.2.TB31 Part 1 with "Recall that a single value varies by the population standard deviation, and a sample mean
+  varies by the standard error of the mean.", which picks the answer; the check after the fixes did not test it.
 - Validator 0 errors on every file; the content gate on a copy (the grading reviewer's `grading/writer files`
   setup) compared with the same gate on the HEAD copies: no new FAIL except sign-offs the change itself needs.
   When a new choice text makes the practice student's calculator say "cannot-read-choice", teach the calculator the
@@ -128,6 +138,10 @@ sign-offs come back with the fixes.
 EVERY question in the section is walked, every approved fix is on screen in Learn, and nothing proposed is
 waiting; the only step left may be Elite's concept read. A question not reached, a fix not landed, or a question
 changed after its walk is not a leftover to report: walk it, fix it, recheck it, then close. Then:
+- **Commit the walk folder (Hala 2026-12-07).** The whole walk folder (checklists, findings, HINTS.md,
+  HINTS_changed.md, MERGED_FINDINGS.md, DECIDED.md, fixes) is committed to QB-source with the close, so a later
+  question about what the walk checked can be answered from the record. The 7.2 and 7.3 walk folders were never
+  committed and are lost.
 - Add an entry to QB-source `tools/walk_closures.json` (lesson, walk folder, closed date, the closing commit,
   a one-line summary, every question file walked) and commit it.
 - **Ask in the session, with a button (Hala 2026-12-05: "show here in the session the button I need to click";
@@ -191,6 +205,10 @@ one investigation told across lessons, so the review adds what a lesson walk can
   "never longest" vs "half the versions") go to Hala as rule-source conflicts, fixed in the skills.
 - A figure-format change (numbers as MathML) silently blinded a gate calculator; the grading lane catches that, so
   keep it even when it finds no wrong key.
+- Ch7 hints (2026-12-07): 11 Hints in 9 questions broke the hint rule after the 7.1 and 7.2 walks. Two had been
+  found by reviewers and dropped as "passed an earlier audit"; one was put in by the walk's own fix; the rest no
+  lane was made to read. Hence: no pass carries over (MERGER.md), every Hint gets a verdict (HINTS.md, blocking),
+  every changed Hint is re-tested (Step 4), and the walk folder is committed.
 - TH10: the four lanes were complementary and agreement across lanes was a strong signal; a merged sentence was
   wrong for its question (intervals named in a lesson with none), so the merger checks each fix against the
   question it lands in; the closer rule (7c) had been dropped as "no rule" in an earlier walk, so DECIDED.md is
