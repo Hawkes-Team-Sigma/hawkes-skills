@@ -25,8 +25,10 @@ counts as Freq (Bar Charts card screenshot: the histogram icon highlighted).
 Measured on the approved book screens (`ti_capture_last_digits`): normalcdf(1.25,2.31) shows 0.0952057887
 (exact 0.0952056966), so normalcdf( can differ from the seventh decimal place; invNorm(0.7357)
 0.6301445679 (exact 0.6301445720) and 1-poissoncdf(30,35) 0.1573834736 (exact 0.1573834744) differ in
-the ninth or tenth digit. No TI page states the method; do not write that normalcdf( "uses an
-approximation". 2-SampZInt shows each endpoint in at most six characters (memory ti84-last-digit, BEG3
+the ninth or tenth digit. No TI page states the method, but an approved test does: normalcdf( uses the
+approximation Abramowitz & Stegun 26.2.17, which reproduces every digit of 34 SmartView screens
+(`ti_capture_normalcdf_model`; Hala 2026-11-18, hawkes-qb-tech-answers rule 7), so "normalcdf( uses an
+approximation" is supported. 2-SampZInt shows each endpoint in at most six characters (memory ti84-last-digit, BEG3
 9.1 sign-off).
 
 ## Welch df keeps its decimals

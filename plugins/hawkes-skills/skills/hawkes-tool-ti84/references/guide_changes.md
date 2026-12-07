@@ -8,6 +8,12 @@ section is the TI-84's history only: "August 2026 | All | TI-SmartView CE for th
 change that made us change steps, results or grading. Earlier TI entries are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-06: correction to the baseline (no edit)
+- "normalcdf( uses an approximation" (6.2) IS supported: the 2026-11-18 tool check (34 SmartView
+  screens, A&S 26.2.17 reproduces every digit; Hala's rule 7 in hawkes-qb-tech-answers), now quoted as
+  `ti_capture_normalcdf_model` in tool_docs.py. The proposed fix 9 (drop the phrase) is withdrawn; the
+  row may cite the formula.
+
 ## 2026-12-06: audit baseline (no edit)
 - First `audit_ti84_guide.py` run: one operation with a TI card has no row in "Functions and differences
   by section" (Chi-Square Critical Value, ch 10). Sources: the 3 TI links are quoted in tool_docs.py.

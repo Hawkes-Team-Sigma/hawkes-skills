@@ -128,7 +128,7 @@ def norm(t):
 def plain(s):
     s = s.replace('\\"', '"').replace('\\n', ' ')
     s = re.sub(r'<span class="sr-only">.*?</span>', ' ', s, flags=re.S)
-    s = re.sub(r'</?(?:mi|mn|mo|mtext|mrow|msup|msub)[^>]*>', '', s)   # QB MathML splits names: inv</mi><mtext>Norm(
+    s = re.sub(r'</?(?:mi|mn|mo|mtext|mrow|msup|msub)\b[^>]*>', '', s)   # QB MathML splits names: inv</mi><mtext>Norm(
     s = re.sub(r'<kbd[^>]*>\s*(?:<span aria-hidden="true">)?(.*?)(?:</span>)?\s*</kbd>', r'\1', s, flags=re.S)
     return norm(html.unescape(re.sub(r'<[^>]+>', ' ', s)))
 

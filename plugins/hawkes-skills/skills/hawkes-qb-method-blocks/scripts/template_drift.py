@@ -61,6 +61,8 @@ def unslot(s):
     """A template writes typed code as a yellow Expression Builder slot; a built QB card has it in a code
     span. Give the slot's text to the recognizer as code, so a template reads the way its QB copy does."""
     s = SLOT_RX.sub(lambda m: '<code>%s</code>' % m.group(1), s)
+    # the QB form of a spoken twin carries an inline style: read it as the plain sr-only span the builders know
+    s = re.sub(r'<span class="sr-only" style="[^"]*">', '<span class="sr-only">', s)
     # a placeholder such as ‹sample mean (the boundary)› is a number in the QB copy, never a call to mean(
     return re.sub(r'‹[^›]*›', '1', s)
 
@@ -89,15 +91,17 @@ def _recognizer(tool, b):
     return f
 
 
-PANEL_RX = r'<div class="(?:qbx-)?pan-\w+ (?:qbx-)?p-\w+-%s"'
+# a panel's classes come in either order: "qbx-pan-X qbx-p-X-<key>" or "qbx-p-X-<key> qbx-pan-X"
+PANEL_RX = r'<div class="(?:(?:qbx-)?pan-\w+ (?:qbx-)?p-\w+-%(k)s|(?:qbx-)?p-\w+-%(k)s (?:qbx-)?pan-\w+)"'
+NEXT_RX = re.compile(r'<div class="(?:(?:qbx-)?pan-\w+ |(?:qbx-)?p-\w+-\w+ (?:qbx-)?pan-)')
 
 
 def panels_in(block, key):
     """Each panel of this tool (class qbx-p-<code>-<key>), up to the next panel. Cards are found by panel,
     never by header text: template headers read "TI-84 Plus" or "TI-84 Plus &middot; ..."."""
     out = []
-    for m in re.finditer(PANEL_RX % re.escape(key), block):
-        j = re.compile(r'<div class="(?:qbx-)?pan-').search(block, m.end())
+    for m in re.finditer(PANEL_RX % {'k': re.escape(key)}, block):
+        j = NEXT_RX.search(block, m.end())
         seg = block[m.start():j.start() if j else len(block)]
         k = seg.rfind('</ol>')
         out.append(seg[:k + 5] if k > 0 else seg)   # steps only: a note after the list names what a tool lacks
@@ -240,7 +244,7 @@ def run(tool, qb_books='BEG4'):
 
         if not rs:
             txt = re.sub(r'<[^>]+>', ' ', ' '.join(cards)).lower()
-            by_hand = re.search(r'table|home screen|on paper|by hand', txt)
+            by_hand = re.search(r'\btable\b|home screen|on paper|by hand', txt)
             if not (set(mine) & absent) and not by_hand:
                 flag('B', 'no %s route recognised in the card' % label)
             elif by_hand:

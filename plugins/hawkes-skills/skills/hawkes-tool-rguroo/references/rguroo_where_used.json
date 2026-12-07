@@ -397,6 +397,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "6.2_area_between_z_ot",
     "6.2_area_one_z_ot",
     "6.3_area_right_of_x_ot",
     "6.4_value_for_area_ot",
@@ -1476,6 +1477,7 @@
    "tpl": [
     "10.5_chi_square_critical_ff",
     "10.5_chi_square_right_tail_ff",
+    "6.2_area_between_z_ot",
     "6.2_area_one_z_ot",
     "6.3_area_right_of_x_ot",
     "6.4_value_for_area_ot",

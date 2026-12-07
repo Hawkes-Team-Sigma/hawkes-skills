@@ -5,9 +5,9 @@
   "templates": 83,
   "with_card": 83,
   "findings": {
-   "R": 23,
+   "D": 42,
    "B": 2,
-   "D": 28,
+   "R": 1,
    "C": 1,
    "E": 1
   },
@@ -55,9 +55,7 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): IndexError: list index out of range"
-   ]
+   "findings": []
   },
   {
    "template": "7.3_sample_proportion_left",
@@ -70,7 +68,7 @@
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column R"
+    "D: differs from a rebuild from its source (BEG 4e 7.3.TB7); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -86,7 +84,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column M"
+    "D: differs from a rebuild from its source (BEG 4e 7.2.TB32); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -102,7 +100,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ5): 7.2_sample_mean_left: no label for column U"
+    "D: differs from a rebuild from its source (BEG 4e 7.2.CQ5); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -114,7 +112,7 @@
    "operations": [],
    "findings": [
     "B: no R route recognised in the card",
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column Q"
+    "D: differs from a rebuild from its source (BEG 4e 7.2.CQ3); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -128,7 +126,7 @@
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column O"
+    "D: differs from a rebuild from its source (BEG 4e 7.3.TB10); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -142,7 +140,7 @@
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column R"
+    "D: differs from a rebuild from its source (BEG 4e 7.3.TB12); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -155,9 +153,7 @@
     "sqrt"
    ],
    "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_outside: widget tb12b not found"
-   ]
+   "findings": []
   },
   {
    "template": "8.2_critical_t",
@@ -239,7 +235,7 @@
     "Confidence Interval: Variance"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval: pattern not found: '<li>Click <b>OK</b>, then read the interval under'"
+    "D: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -256,7 +252,7 @@
     "Confidence Interval: Variance"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval: pattern not found: '<li>Click <b>OK</b>, then read the interval under'"
+    "D: differs from a rebuild from its source (ch08/Example_8.5.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -320,9 +316,7 @@
     "Two-Sample t-Test (independent)",
     "Two-Sample t-Test (paired)"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: pattern not found: '</var>,,'"
-   ]
+   "findings": []
   },
   {
    "template": "3.1_mean_median_mode_ot",
@@ -403,9 +397,7 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.2.5_other_technologies_inline.html): 5.2_binomial_cumulative_ot: pattern not found: '<b>(<span aria-hidden=\"true\">P\\\\(X [^<]*<span style=\"background:#fff3bf[^\"]*\">\\\\[[^\\\\]]*\\\\]</span>\\\\)</span><spa"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_more_than_ot",
@@ -418,9 +410,7 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column J"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_at_least_ot",
@@ -433,9 +423,7 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column I"
-   ]
+   "findings": []
   },
   {
    "template": "5.3_poisson_equal_ot",
@@ -474,9 +462,7 @@
    "operations": [
     "Poisson Distribution"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.3.6_other_technologies_inline.html): 5.3_poisson_more_than_ot: pattern not found: '<b>(<span aria-hidden=\"true\">P\\\\(X [^<]*<span style=\"background:#fff3bf[^\"]*\">\\\\[[^\\\\]]*\\\\]</span>\\\\)</span><span "
-   ]
+   "findings": []
   },
   {
    "template": "5.3_poisson_fewer_than_ot",
@@ -877,7 +863,7 @@
     "Two-Sample Proportions z-Interval"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.1.3_other_technologies_inline.html): Example_9.1.3_other_technologies_inline.html: no note after the Result line in the hk card"
+    "D: differs from a rebuild from its source (ch09/Example_9.1.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -1126,9 +1112,7 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column AG"
-   ]
+   "findings": []
   },
   {
    "template": "6.2_area_between_z_ot",
@@ -1142,7 +1126,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.CQ2): 6.2_area_between_z_ot: no label for column X"
+    "D: differs from a rebuild from its source (BEG 4e 6.2.CQ2); run make_tech_block_templates.py --only 6.2_area_between_z_ot"
    ]
   },
   {
@@ -1157,13 +1141,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ4): 6.3_area_right_of_x_ot: no label for column Q"
+    "D: differs from a rebuild from its source (BEG 4e 6.3.CQ4); run make_tech_block_templates.py --only 6.3_area_right_of_x_ot"
    ]
   },
   {
    "template": "6.4_z_for_area_ot",
    "kind": "question",
-   "source": "BEG 4e 6.4.CQ4",
+   "source": "BEG 4e 6.4.CQ6",
    "card": true,
    "routes": [
     "qnorm"
@@ -1172,7 +1156,7 @@
     "Inverse Normal"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.CQ4): 6.4_z_for_area_ot: widget cq4solm not found"
+    "D: differs from a rebuild from its source (BEG 4e 6.4.CQ6); run make_tech_block_templates.py --only 6.4_z_for_area_ot"
    ]
   },
   {
@@ -1187,7 +1171,7 @@
     "Inverse Normal"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.RD2): 6.4_value_for_area_ot: no label for column Q"
+    "D: differs from a rebuild from its source (BEG 4e 6.4.RD2); run make_tech_block_templates.py --only 6.4_value_for_area_ot"
    ]
   },
   {
@@ -1204,7 +1188,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.5.CQ2): 6.5_normal_approximation_ot: no label for column T"
+    "D: differs from a rebuild from its source (BEG 4e 6.5.CQ2); run make_tech_block_templates.py --only 6.5_normal_approximation_ot"
    ]
   },
   {
