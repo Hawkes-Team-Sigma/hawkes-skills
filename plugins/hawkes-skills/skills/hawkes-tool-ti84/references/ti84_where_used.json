@@ -257,7 +257,6 @@
     "11.2_two_sample_t_test_ff",
     "12.3_slope_test_ff",
     "8.2_critical_t",
-    "8.3_critical_t",
     "9.2_pooled_summary_critical_value"
    ]
   },
@@ -971,7 +970,6 @@
     "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
-    "8.1_z_interval_ot",
     "8.3_t_interval_raw",
     "9.2_pooled_raw_interval",
     "9.3_paired_interval",
