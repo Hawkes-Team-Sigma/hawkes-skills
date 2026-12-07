@@ -5,9 +5,9 @@
   "templates": 83,
   "with_card": 83,
   "findings": {
-   "D": 49,
    "R": 1,
    "C": 1,
+   "D": 4,
    "E": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -41,9 +41,7 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "3.2_sample_variance_ot",
@@ -51,16 +49,13 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Import Dataset",
     "Numerical Summaries"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_ot"
-   ]
+   "findings": []
   },
   {
    "template": "7.3_sample_proportion_left",
@@ -119,9 +114,7 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 7.2.CQ3); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "7.3_sample_proportion_right",
@@ -226,9 +219,7 @@
    "operations": [
     "Confidence Interval: Proportion"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.5_sd_interval",
@@ -242,9 +233,7 @@
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.5_variance_interval",
@@ -258,9 +247,7 @@
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.5.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.5_min_sample_sd",
@@ -274,9 +261,7 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.5.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.2_pooled_raw_interval",
@@ -329,6 +314,21 @@
    "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Numerical Summaries"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable",
+    "Percentile"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.3_quartiles_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.4a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Art of Stat > Explore Quantitative Data",
     "Import Dataset",
     "Numerical Summaries"
    ],
@@ -337,21 +337,7 @@
     "Percentile"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_mode_ot"
-   ]
-  },
-  {
-   "template": "3.3_quartiles_ot",
-   "kind": "ot",
-   "source": "ch03/Example_3.3.4a_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Art of Stat > Explore Quantitative Data"
-   ],
-   "operations": [],
-   "findings": [
-    "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches",
-    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_ot"
+    "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches"
    ]
   },
   {
@@ -378,9 +364,7 @@
     "Numerical Summaries"
    ],
    "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (ch05/Example_5.1.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_equal_ot",
@@ -408,9 +392,7 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch05/Example_5.2.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_more_than_ot",
@@ -480,9 +462,7 @@
    "operations": [
     "Poisson Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch05/Example_5.3.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.3_poisson_fewer_than_ot",
@@ -510,9 +490,7 @@
    "operations": [
     "Hypergeometric Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.4.CQ7); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.1_z_interval_ot",
@@ -526,9 +504,7 @@
     "z-Interval (mean, sigma known)",
     "t-Interval (mean, sigma unknown)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.1_min_sample_size_mean_ot",
@@ -541,9 +517,7 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.4_min_sample_size_proportion_ot",
@@ -570,9 +544,7 @@
    "operations": [
     "t-Probability (cdf)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (t-Probability (cdf)); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "2.1_frequency_distribution_ff",
@@ -585,9 +557,7 @@
    "operations": [
     "Quantitative Frequency Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Quantitative Frequency Distribution); run make_tech_block_templates.py --only 2.1_frequency_distribution_ff"
-   ]
+   "findings": []
   },
   {
    "template": "9.2_welch_interval_ff",
@@ -595,15 +565,13 @@
    "source": "Two-Sample t-Interval (independent)",
    "card": true,
    "routes": [
-    "Import Dataset",
+    "Create New Dataset",
     "Mean Inference > One & Two Population"
    ],
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample t-Interval (independent)); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.4_two_proportion_interval_ff",
@@ -616,9 +584,7 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "10.2_z_test_ff",
@@ -641,14 +607,14 @@
    "source": "Two-Sample z-Test (means)",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Mean Inference > One & Two Population"
    ],
    "operations": [
     "Two-Sample z-Test (means)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample z-Test (means)); run make_tech_block_templates.py --only 11.1_two_sample_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.3_t_test_ff",
@@ -686,14 +652,14 @@
    "source": "Two-Proportion z-Test",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Proportion Inference > Two Populations"
    ],
    "operations": [
     "Two-Proportion z-Test"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Proportion z-Test); run make_tech_block_templates.py --only 11.4_two_proportion_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.5_chi_square_critical_ff",
@@ -723,9 +689,7 @@
     "Chi-Square Critical Value",
     "Chi-Square Probability"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Right-Tailed Probability (cdf)); run make_tech_block_templates.py --only 10.5_chi_square_right_tail_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.6_goodness_of_fit_ff",
@@ -733,14 +697,13 @@
    "source": "Chi-Square Test for Goodness of Fit",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Goodness of Fit"
    ],
    "operations": [
     "Chi-Square Test for Goodness of Fit"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Test for Goodness of Fit); run make_tech_block_templates.py --only 10.6_goodness_of_fit_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.7_association_ff",
@@ -763,13 +726,14 @@
    "source": "Two-Sample t-Test (independent)",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Mean Inference > One & Two Population"
    ],
    "operations": [
     "Two-Sample t-Test (independent)"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (Two-Sample t-Test (independent)); run make_tech_block_templates.py --only 11.2_two_sample_t_test_ff",
     "E: BEG_4e_11_2_TH5 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)"
    ]
   },
@@ -779,14 +743,14 @@
    "source": "Two-Sample F-Test (variances)",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Variance Inference > Two Population"
    ],
    "operations": [
     "Two-Sample F-Test (variances)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample F-Test (variances)); run make_tech_block_templates.py --only 11.5_f_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "9.5_f_critical_ff",
@@ -801,9 +765,7 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (F Critical Value); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.1_critical_z_ot",
@@ -833,9 +795,7 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.1_two_z_interval_ot",
@@ -850,9 +810,7 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.1.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.2_welch_interval_ot",
@@ -867,9 +825,7 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.2.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.2_pooled_interval_ot",
@@ -884,9 +840,7 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.2.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.3_paired_interval_ot",
@@ -903,9 +857,7 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.4_two_proportion_interval_ot",
@@ -918,9 +870,7 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.5_f_critical_ot",
@@ -936,9 +886,7 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.5_variance_ratio_interval_ot",
@@ -949,9 +897,7 @@
     "Variance Inference > Two Population"
    ],
    "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.5_sd_ratio_interval_ot",
@@ -962,9 +908,7 @@
     "Variance Inference > Two Population"
    ],
    "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "11.6_anova_ff",
@@ -972,14 +916,17 @@
    "source": "ANOVA (One-Way)",
    "card": true,
    "routes": [
-    "ANOVA"
+    "ANOVA",
+    "Continuous: F",
+    "Create New Dataset",
+    "Import Dataset",
+    "Probability => Values (inverse)",
+    "Probability Calculator > Continuous"
    ],
    "operations": [
     "ANOVA (One-Way)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.1_correlation_ff",
@@ -1100,9 +1047,7 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.2.CQ2); run make_tech_block_templates.py --only 6.2_area_between_z_ot"
-   ]
+   "findings": []
   },
   {
    "template": "6.3_area_right_of_x_ot",
@@ -1117,9 +1062,7 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.3.CQ4); run make_tech_block_templates.py --only 6.3_area_right_of_x_ot"
-   ]
+   "findings": []
   },
   {
    "template": "6.4_z_for_area_ot",
@@ -1134,9 +1077,7 @@
    "operations": [
     "Inverse Normal"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.4.CQ6); run make_tech_block_templates.py --only 6.4_z_for_area_ot"
-   ]
+   "findings": []
   },
   {
    "template": "6.4_value_for_area_ot",
@@ -1151,9 +1092,7 @@
    "operations": [
     "Inverse Normal"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.4.RD2); run make_tech_block_templates.py --only 6.4_value_for_area_ot"
-   ]
+   "findings": []
   },
   {
    "template": "6.5_normal_approximation_ot",
@@ -1162,16 +1101,13 @@
    "card": true,
    "routes": [
     "Continuous: Normal",
-    "Probability Calculator > Continuous",
-    "sqrt"
+    "Probability Calculator > Continuous"
    ],
    "operations": [
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.5.CQ2); run make_tech_block_templates.py --only 6.5_normal_approximation_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.1_mean_median_ot",
@@ -1179,16 +1115,13 @@
    "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Import Dataset",
     "Numerical Summaries"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.2_sample_sd_ot",
@@ -1196,16 +1129,13 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Import Dataset",
     "Numerical Summaries"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_sd_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.3_percentile_value_ot",
@@ -1219,9 +1149,7 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_value_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.3_percentile_rank_ot",
@@ -1234,9 +1162,7 @@
    "operations": [
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.3.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_rank_ot"
-   ]
+   "findings": []
   },
   {
    "template": "4.5_combinations_ot",

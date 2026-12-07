@@ -45,6 +45,7 @@
     "10.2_z_test_ff",
     "10.3_t_test_ff",
     "10.4_one_proportion_z_test_ff",
+    "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
     "11.4_two_proportion_z_test_ff"
    ]
@@ -132,7 +133,9 @@
    ],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "11.2_two_sample_t_test_ff"
+   ]
   },
   "BETA.INV": {
    "ot": [
@@ -153,7 +156,7 @@
    "tool_docs_key": "excel_beta_inv",
    "mentioned_only": {},
    "tpl": [
-    "9.2_welch_interval_ff"
+    "11.2_two_sample_t_test_ff"
    ]
   },
   "BINOM.DIST": {
@@ -249,6 +252,7 @@
    "mentioned_only": {},
    "tpl": [
     "10.5_chi_square_right_tail_ff",
+    "10.6_goodness_of_fit_ff",
     "8.5_min_sample_sd"
    ]
   },
@@ -360,6 +364,7 @@
     ]
    },
    "tpl": [
+    "10.6_goodness_of_fit_ff",
     "10.7_association_ff"
    ]
   },
@@ -562,6 +567,7 @@
     ]
    },
    "tpl": [
+    "10.6_goodness_of_fit_ff",
     "3.3_percentile_rank_ot",
     "3.3_percentile_value_ot"
    ]
@@ -584,7 +590,10 @@
      "xl | Subset Calculations"
     ]
    },
-   "tpl": []
+   "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.4_two_proportion_z_test_ff"
+   ]
   },
   "COUNTIF": {
    "ot": [
@@ -609,6 +618,8 @@
    "tool_docs_key": "excel_countif",
    "mentioned_only": {},
    "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.4_two_proportion_z_test_ff",
     "3.3_percentile_rank_ot"
    ]
   },
@@ -1444,6 +1455,7 @@
     "6.2_area_between_z_ot",
     "6.3_area_right_of_x_ot",
     "6.5_normal_approximation_ot",
+    "7.2_sample_mean_between",
     "7.2_sample_mean_left",
     "7.2_sample_mean_right",
     "7.3_sample_proportion_between",
@@ -1545,6 +1557,7 @@
    "tpl": [
     "10.2_z_test_ff",
     "10.4_one_proportion_z_test_ff",
+    "11.1_two_sample_z_test_ff",
     "11.4_two_proportion_z_test_ff",
     "6.2_area_one_z_ot"
    ]
@@ -1639,6 +1652,8 @@
     ]
    },
    "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "11.4_two_proportion_z_test_ff",
     "6.4_z_for_area_ot",
     "8.1_min_sample_size_mean_ot",
     "8.4_min_sample_size_proportion_ot",
@@ -1665,7 +1680,9 @@
    ],
    "tool_docs_key": "excel_percentile_exc",
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "3.3_percentile_value_ot"
+   ]
   },
   "PERCENTRANK.INC": {
    "ot": [
@@ -1688,7 +1705,9 @@
      "BEG_4e_3_3_TB8"
     ]
    },
-   "tpl": []
+   "tpl": [
+    "3.3_percentile_rank_ot"
+   ]
   },
   "PERMUT": {
    "ot": [
@@ -2224,11 +2243,17 @@
     "10.2_z_test_ff",
     "10.3_t_test_ff",
     "10.4_one_proportion_z_test_ff",
+    "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
     "11.4_two_proportion_z_test_ff",
     "12.3_prediction_interval_ff",
     "5.1_variance_sd_ot",
+    "7.2_sample_mean_between",
+    "7.2_sample_mean_left",
     "7.2_sample_mean_right",
+    "7.3_sample_proportion_between",
+    "7.3_sample_proportion_left",
+    "7.3_sample_proportion_right",
     "8.4_proportion_interval",
     "8.5_sd_interval",
     "9.1_margin_of_error_ot",
@@ -2238,6 +2263,7 @@
     "9.2_pooled_summary_interval",
     "9.2_welch_interval_ff",
     "9.2_welch_interval_ot",
+    "9.4_two_proportion_interval_ff",
     "9.4_two_proportion_interval_ot",
     "9.5_sd_ratio_interval_ot"
    ]
@@ -2323,7 +2349,6 @@
    "tpl": [
     "3.2_sample_sd_ot",
     "8.3_t_interval_raw",
-    "9.2_welch_interval_ff",
     "9.3_paired_interval",
     "9.3_paired_interval_ot"
    ]
@@ -2452,6 +2477,7 @@
     ]
    },
    "tpl": [
+    "10.6_goodness_of_fit_ff",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot"
    ]
@@ -2481,6 +2507,7 @@
     ]
    },
    "tpl": [
+    "11.2_two_sample_t_test_ff",
     "8.2_t_probability_ff"
    ]
   },
@@ -2530,7 +2557,8 @@
    },
    "tpl": [
     "10.3_t_test_ff",
-    "11.2_two_sample_t_test_ff"
+    "11.2_two_sample_t_test_ff",
+    "8.2_t_probability_ff"
    ]
   },
   "T.INV": {
@@ -2761,7 +2789,12 @@
    ],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.2_sample_sd_ot",
+    "3.2_sample_variance_ot"
+   ]
   },
   "ToolPak: F-Test Two-Sample for Variances": {
    "ot": [],
@@ -2775,7 +2808,9 @@
    ],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "11.5_f_test_ff"
+   ]
   },
   "ToolPak: Histogram": {
    "ot": [],
@@ -2872,7 +2907,10 @@
    ],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "11.2_two_sample_t_test_ff",
+    "9.2_welch_interval_ff"
+   ]
   },
   "ToolPak: t-Test: Two-Sample Assuming Unequal Variances": {
    "ot": [
@@ -2891,7 +2929,10 @@
    ],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "11.2_two_sample_t_test_ff",
+    "9.2_welch_interval_ff"
+   ]
   },
   "ToolPak: z-Test: Two Sample for Means": {
    "ot": [],

@@ -63,7 +63,9 @@
     "ti_ref_f_functions"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "9.5_f_critical_ff"
+   ]
   },
   "DISTR 2:normalcdf(": {
    "kind": "distr",
@@ -189,6 +191,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "11.4_two_proportion_z_test_ff",
     "6.4_value_for_area_ot",
     "6.4_z_for_area_ot",
     "8.1_min_sample_size_mean_ot",
@@ -230,6 +234,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.2_two_sample_t_test_ff",
     "8.2_critical_t",
     "8.3_critical_t",
     "9.2_pooled_summary_critical_value"
@@ -432,6 +437,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.4_two_proportion_z_test_ff",
     "3.3_percentile_rank_ot"
    ]
   },
@@ -514,6 +521,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.4_two_proportion_z_test_ff",
     "3.3_percentile_rank_ot"
    ]
   },
@@ -907,7 +915,10 @@
     "10.2_z_test_ff",
     "10.3_t_test_ff",
     "10.6_goodness_of_fit_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
     "11.3_paired_test_statistic",
+    "11.5_f_test_ff",
     "11.6_anova_ff",
     "12.1_correlation_ff",
     "12.1_r_squared_ff",
@@ -1433,7 +1444,13 @@
     "ti_ref_store"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.5_f_test_ff",
+    "11.6_anova_ff"
+   ]
   },
   "VARS Statistics / Y-Vars": {
    "kind": "helper",
@@ -1451,7 +1468,8 @@
    "tpl": [
     "12.2_regression_line_ff",
     "12.3_slope_interval_ff",
-    "3.2_sample_variance_ot"
+    "3.2_sample_variance_ot",
+    "3.3_quartiles_ot"
    ]
   },
   "ZOOM 9:ZoomStat": {

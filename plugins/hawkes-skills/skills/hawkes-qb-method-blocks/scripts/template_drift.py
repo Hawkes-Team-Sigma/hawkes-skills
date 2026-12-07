@@ -253,12 +253,14 @@ def run(tool, qb_books='BEG4'):
             # built from a Finder card: it must teach that card's routes and no others. Other templates are
             # matched to an operation by shared routes only (a shared menu is enough), so they are held to
             # the rule below: every route they teach is on some Finder card.
-            extra = sorted(key_rs - ff_rs)
+            base = lambda r: r.split('::')[-1]   # R: z.test after library(BSDA) is BSDA::z.test
+            extra = sorted(r for r in key_rs - ff_rs if base(r) not in {base(x) for x in ff_rs})
             if extra:
                 flag('C', 'teaches %s; the Finder card (%s) teaches %s' % (
                     ', '.join(extra), '; '.join(mine), ', '.join(sorted(ff_rs)) or 'nothing recognised'))
         else:
-            nowhere = sorted(r for r in key_rs if not where['routes'].get(r, {}).get('ff'))
+            ffb = {k.split('::')[-1] for k, v in where['routes'].items() if v.get('ff')}
+            nowhere = sorted(r for r in key_rs if not where['routes'].get(r, {}).get('ff') and r.split('::')[-1] not in ffb)
             if nowhere:
                 flag('C', 'teaches %s, which no Finder card teaches' % ', '.join(nowhere))
 

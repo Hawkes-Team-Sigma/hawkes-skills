@@ -3,12 +3,11 @@
   "built": "2026-12-06",
   "tool": "SPSS",
   "templates": 83,
-  "with_card": 80,
+  "with_card": 82,
   "findings": {
-   "D": 63,
    "R": 1,
-   "C": 1,
-   "A": 3
+   "A": 1,
+   "D": 3
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -36,9 +35,7 @@
     "Transform > Compute Variable"
    ],
    "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "3.2_sample_variance_ot",
@@ -52,9 +49,7 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_ot"
-   ]
+   "findings": []
   },
   {
    "template": "7.3_sample_proportion_left",
@@ -62,13 +57,14 @@
    "source": "BEG 4e 7.3.TB7",
    "card": true,
    "routes": [
+    "Function: CDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 7.3.TB7); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": []
   },
   {
    "template": "7.2_sample_mean_right",
@@ -83,9 +79,7 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 7.2.TB32); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "7.2_sample_mean_left",
@@ -93,13 +87,14 @@
    "source": "BEG 4e 7.2.CQ5",
    "card": true,
    "routes": [
+    "Function: CDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 7.2.CQ5); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": []
   },
   {
    "template": "7.2_sample_mean_between",
@@ -110,9 +105,7 @@
     "Transform > Compute Variable"
    ],
    "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 7.2.CQ3); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "7.3_sample_proportion_right",
@@ -120,13 +113,14 @@
    "source": "BEG 4e 7.3.TB10",
    "card": true,
    "routes": [
+    "Function: CDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 7.3.TB10); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": []
   },
   {
    "template": "7.3_sample_proportion_between",
@@ -134,13 +128,14 @@
    "source": "BEG 4e 7.3.TB12",
    "card": true,
    "routes": [
+    "Function: CDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 7.3.TB12); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": []
   },
   {
    "template": "7.3_sample_proportion_outside",
@@ -160,15 +155,14 @@
    "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.T",
     "Transform > Compute Variable"
    ],
    "operations": [
     "Inverse t  (t critical value)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.2.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.3_critical_t",
@@ -176,15 +170,14 @@
    "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.T",
     "Transform > Compute Variable"
    ],
    "operations": [
     "Inverse t  (t critical value)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.2.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.3_t_interval_raw",
@@ -213,9 +206,7 @@
    "operations": [
     "Confidence Interval: Proportion"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.5_sd_interval",
@@ -223,6 +214,7 @@
    "source": "ch08/Example_8.5.5_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.CHISQ",
     "Function: SQRT",
     "Transform > Compute Variable"
@@ -231,9 +223,7 @@
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.5_variance_interval",
@@ -241,6 +231,7 @@
    "source": "ch08/Example_8.5.4_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.CHISQ",
     "Transform > Compute Variable"
    ],
@@ -248,9 +239,7 @@
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.5.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.5_min_sample_sd",
@@ -269,9 +258,7 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.5.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.2_pooled_raw_interval",
@@ -297,9 +284,7 @@
    "operations": [
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 9.3.TH1); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "11.3_paired_test_statistic",
@@ -307,16 +292,12 @@
    "source": "BEG 4e 11.3.TH1",
    "card": true,
    "routes": [
-    "Analyze > Compare Means and Proportions > One-Sample T Test",
-    "Analyze > Compare Means and Proportions > Paired-Samples T Test",
-    "Transform > Compute Variable"
+    "Analyze > Compare Means and Proportions > Paired-Samples T Test"
    ],
    "operations": [
     "Two-Sample t-Test (paired)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 11.3.TH1); run make_tech_block_templates.py --only 11.3_paired_test_statistic"
-   ]
+   "findings": []
   },
   {
    "template": "3.1_mean_median_mode_ot",
@@ -330,9 +311,7 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_mode_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.3_quartiles_ot",
@@ -345,9 +324,7 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_ot"
-   ]
+   "findings": []
   },
   {
    "template": "5.1_expected_value_ot",
@@ -376,9 +353,7 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch05/Example_5.1.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_equal_ot",
@@ -387,12 +362,13 @@
    "card": true,
    "routes": [
     "File > New > Data",
+    "Function: PDF.BINOM",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.2.CQ10); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "operations": [
+    "Binomial Distribution"
+   ],
+   "findings": []
   },
   {
    "template": "5.2_binomial_cumulative_ot",
@@ -407,9 +383,7 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch05/Example_5.2.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_more_than_ot",
@@ -424,9 +398,7 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.2.CQ7); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_at_least_ot",
@@ -441,9 +413,7 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.2.CQ11); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.3_poisson_equal_ot",
@@ -458,9 +428,7 @@
    "operations": [
     "Poisson Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.3.TB7-10); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.3_poisson_cumulative_ot",
@@ -475,9 +443,7 @@
    "operations": [
     "Poisson Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.3.TB11-12); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.3_poisson_more_than_ot",
@@ -507,9 +473,7 @@
    "operations": [
     "Poisson Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.3.TB13-14); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "5.4_hypergeometric_ot",
@@ -518,12 +482,13 @@
    "card": true,
    "routes": [
     "File > New > Data",
+    "Function: PDF.HYPER",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.4.CQ7); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "operations": [
+    "Hypergeometric Distribution"
+   ],
+   "findings": []
   },
   {
    "template": "8.1_z_interval_ot",
@@ -531,6 +496,7 @@
    "source": "ch08/Example_8.1.6_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
@@ -539,9 +505,7 @@
     "z-Interval (mean, sigma known)",
     "Minimum Sample Size"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.1_min_sample_size_mean_ot",
@@ -557,9 +521,7 @@
     "z-Interval (mean, sigma known)",
     "Minimum Sample Size"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.4_min_sample_size_proportion_ot",
@@ -575,9 +537,7 @@
     "z-Interval (mean, sigma known)",
     "Minimum Sample Size"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "8.2_t_probability_ff",
@@ -592,9 +552,7 @@
    "operations": [
     "t-Probability (cdf)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (t-Probability (cdf)); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "2.1_frequency_distribution_ff",
@@ -603,14 +561,13 @@
    "card": true,
    "routes": [
     "Analyze > Descriptive Statistics > Frequencies",
+    "Edit > Paste with Variable Names",
     "Transform > Visual Binning"
    ],
    "operations": [
     "Quantitative Frequency Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Quantitative Frequency Distribution); run make_tech_block_templates.py --only 2.1_frequency_distribution_ff"
-   ]
+   "findings": []
   },
   {
    "template": "9.2_welch_interval_ff",
@@ -619,17 +576,14 @@
    "card": true,
    "routes": [
     "Analyze > Compare Means and Proportions > Independent-Samples T Test",
-    "Function: IDF.T",
-    "Function: SQRT",
-    "Transform > Compute Variable"
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
+    "Extensions > Extension Hub",
+    "Pivot table > Cell Format decimals"
    ],
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": [
-    "C: teaches Function: IDF.T; the Finder card (Two-Sample t-Interval (independent)) teaches Analyze > Compare Means and Proportions > Independent-Samples T Test, Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
-    "D: differs from a rebuild from its source (Two-Sample t-Interval (independent)); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.4_two_proportion_interval_ff",
@@ -637,14 +591,16 @@
    "source": "Two-Sample Proportions z-Interval",
    "card": true,
    "routes": [
-    "Analyze > Compare Means and Proportions > Independent-Samples Proportions"
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
+    "File > New > Data",
+    "Function: IDF.NORMAL",
+    "Function: SQRT",
+    "Transform > Compute Variable"
    ],
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "10.2_z_test_ff",
@@ -661,12 +617,21 @@
    "template": "11.1_two_sample_z_test_ff",
    "kind": "ff",
    "source": "Two-Sample z-Test (means)",
-   "card": false,
-   "routes": [],
-   "operations": [],
-   "findings": [
-    "A: no SPSS card (a block has all nine tools or none)"
-   ]
+   "card": true,
+   "routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: ABS",
+    "Function: CDF.NORMAL",
+    "Function: IDF.NORMAL",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "operations": [
+    "Two-Sample z-Test (means)"
+   ],
+   "findings": []
   },
   {
    "template": "10.3_t_test_ff",
@@ -704,14 +669,17 @@
    "source": "Two-Proportion z-Test",
    "card": true,
    "routes": [
-    "Analyze > Compare Means and Proportions > Independent-Samples Proportions"
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: IDF.NORMAL",
+    "Transform > Compute Variable"
    ],
    "operations": [
     "Two-Proportion z-Test"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Proportion z-Test); run make_tech_block_templates.py --only 11.4_two_proportion_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.5_chi_square_critical_ff",
@@ -726,9 +694,7 @@
    "operations": [
     "Chi-Square Critical Value"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Critical Value); run make_tech_block_templates.py --only 10.5_chi_square_critical_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.5_chi_square_right_tail_ff",
@@ -744,9 +710,7 @@
    "operations": [
     "Chi-Square Probability"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Right-Tailed Probability (cdf)); run make_tech_block_templates.py --only 10.5_chi_square_right_tail_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.6_goodness_of_fit_ff",
@@ -754,14 +718,17 @@
    "source": "Chi-Square Test for Goodness of Fit",
    "card": true,
    "routes": [
-    "Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square"
+    "Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square",
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: IDF.CHISQ",
+    "Transform > Compute Variable"
    ],
    "operations": [
     "Chi-Square Test for Goodness of Fit"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Test for Goodness of Fit); run make_tech_block_templates.py --only 10.6_goodness_of_fit_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.7_association_ff",
@@ -784,25 +751,35 @@
    "source": "Two-Sample t-Test (independent)",
    "card": true,
    "routes": [
-    "Analyze > Compare Means and Proportions > Independent-Samples T Test"
+    "Analyze > Compare Means and Proportions > Independent-Samples T Test",
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
+    "Extensions > Extension Hub",
+    "File > New > Data",
+    "Function: IDF.T",
+    "Transform > Compute Variable"
    ],
    "operations": [
     "Two-Sample t-Test (independent)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample t-Test (independent)); run make_tech_block_templates.py --only 11.2_two_sample_t_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.5_f_test_ff",
    "kind": "ff",
    "source": "Two-Sample F-Test (variances)",
-   "card": false,
-   "routes": [],
-   "operations": [],
-   "findings": [
-    "A: no SPSS card (a block has all nine tools or none)"
-   ]
+   "card": true,
+   "routes": [
+    "Analyze > Descriptive Statistics > Descriptives",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
+    "Function: CDF.F",
+    "Function: IDF.F",
+    "Transform > Compute Variable"
+   ],
+   "operations": [
+    "Two-Sample F-Test (variances)"
+   ],
+   "findings": []
   },
   {
    "template": "9.5_f_critical_ff",
@@ -817,9 +794,7 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (F Critical Value); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.1_critical_z_ot",
@@ -841,6 +816,7 @@
    "source": "ch09/Example_9.1.1_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
@@ -848,14 +824,75 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.1_two_z_interval_ot",
    "kind": "ot",
    "source": "ch09/Example_9.1.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Analyze > Compare Means and Proportions > Independent-Samples T Test",
+    "File > New > Data",
+    "Function: IDF.NORMAL",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "operations": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample Proportions z-Interval"
+   ],
+   "findings": []
+  },
+  {
+   "template": "9.2_welch_interval_ot",
+   "kind": "ot",
+   "source": "ch09/Example_9.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
+    "Extensions > Extension Hub",
+    "Pivot table > Cell Format decimals"
+   ],
+   "operations": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "findings": []
+  },
+  {
+   "template": "9.2_pooled_interval_ot",
+   "kind": "ot",
+   "source": "ch09/Example_9.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
+    "Extensions > Extension Hub",
+    "Pivot table > Cell Format decimals"
+   ],
+   "operations": [
+    "Two-Sample t-Interval (independent)"
+   ],
+   "findings": []
+  },
+  {
+   "template": "9.3_paired_interval_ot",
+   "kind": "ot",
+   "source": "ch09/Example_9.3.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Analyze > Compare Means and Proportions > Paired-Samples T Test",
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
+   ],
+   "operations": [
+    "Two-Sample t-Interval (paired)"
+   ],
+   "findings": []
+  },
+  {
+   "template": "9.4_two_proportion_interval_ot",
+   "kind": "ot",
+   "source": "ch09/Example_9.4.2_other_technologies_inline.html",
    "card": true,
    "routes": [
     "File > New > Data",
@@ -866,71 +903,7 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.1.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
-  },
-  {
-   "template": "9.2_welch_interval_ot",
-   "kind": "ot",
-   "source": "ch09/Example_9.2.2_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Function: IDF.T",
-    "Function: SQRT",
-    "Transform > Compute Variable"
-   ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.2.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
-  },
-  {
-   "template": "9.2_pooled_interval_ot",
-   "kind": "ot",
-   "source": "ch09/Example_9.2.3_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Function: IDF.T",
-    "Function: SQRT",
-    "Transform > Compute Variable"
-   ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.2.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
-  },
-  {
-   "template": "9.3_paired_interval_ot",
-   "kind": "ot",
-   "source": "ch09/Example_9.3.3_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Analyze > Compare Means and Proportions > Paired-Samples T Test"
-   ],
-   "operations": [
-    "Two-Sample t-Interval (paired)"
-   ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
-  },
-  {
-   "template": "9.4_two_proportion_interval_ot",
-   "kind": "ot",
-   "source": "ch09/Example_9.4.2_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Function: IDF.NORMAL",
-    "Function: SQRT",
-    "Transform > Compute Variable"
-   ],
-   "operations": [
-    "Two-Sample Proportions z-Interval"
-   ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.5_f_critical_ot",
@@ -938,15 +911,14 @@
    "source": "ch09/Example_9.5.1_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.F",
     "Transform > Compute Variable"
    ],
    "operations": [
     "F Critical Value"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.5_variance_ratio_interval_ot",
@@ -954,15 +926,14 @@
    "source": "ch09/Example_9.5.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.F",
     "Transform > Compute Variable"
    ],
    "operations": [
     "F Critical Value"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.5_sd_ratio_interval_ot",
@@ -970,6 +941,7 @@
    "source": "ch09/Example_9.5.3_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "File > New > Data",
     "Function: IDF.F",
     "Function: SQRT",
     "Transform > Compute Variable"
@@ -977,9 +949,7 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "11.6_anova_ff",
@@ -995,9 +965,7 @@
    "operations": [
     "ANOVA (One-Way)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.1_correlation_ff",
@@ -1075,9 +1043,7 @@
    "operations": [
     "Regression Prediction Intervals"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.4_multiple_regression_ff",
@@ -1115,9 +1081,7 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.2.CQ2); run make_tech_block_templates.py --only 6.2_area_between_z_ot"
-   ]
+   "findings": []
   },
   {
    "template": "6.3_area_right_of_x_ot",
@@ -1125,12 +1089,13 @@
    "source": "BEG 4e 6.3.CQ4",
    "card": true,
    "routes": [
+    "Function: CDF.NORMAL",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.3.CQ4); run make_tech_block_templates.py --only 6.3_area_right_of_x_ot"
-   ]
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": []
   },
   {
    "template": "6.4_z_for_area_ot",
@@ -1144,9 +1109,7 @@
    "operations": [
     "Inverse Normal"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.4.CQ6); run make_tech_block_templates.py --only 6.4_z_for_area_ot"
-   ]
+   "findings": []
   },
   {
    "template": "6.4_value_for_area_ot",
@@ -1160,9 +1123,7 @@
    "operations": [
     "Inverse Normal"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.4.RD2); run make_tech_block_templates.py --only 6.4_value_for_area_ot"
-   ]
+   "findings": []
   },
   {
    "template": "6.5_normal_approximation_ot",
@@ -1170,13 +1131,14 @@
    "source": "BEG 4e 6.5.CQ2",
    "card": true,
    "routes": [
+    "Function: CDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
    ],
-   "operations": [],
-   "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.5.CQ2); run make_tech_block_templates.py --only 6.5_normal_approximation_ot"
-   ]
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": []
   },
   {
    "template": "3.1_mean_median_ot",
@@ -1190,9 +1152,7 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.2_sample_sd_ot",
@@ -1206,9 +1166,7 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_sd_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.3_percentile_value_ot",
@@ -1221,9 +1179,7 @@
    "operations": [
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_value_ot"
-   ]
+   "findings": []
   },
   {
    "template": "3.3_percentile_rank_ot",
@@ -1237,9 +1193,7 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch03/Example_3.3.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_rank_ot"
-   ]
+   "findings": []
   },
   {
    "template": "4.5_combinations_ot",

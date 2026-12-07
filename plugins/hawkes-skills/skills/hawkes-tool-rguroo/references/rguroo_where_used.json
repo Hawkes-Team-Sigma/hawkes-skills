@@ -274,6 +274,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.6_anova_ff",
     "9.5_f_critical_ff",
     "9.5_f_critical_ot"
    ]
@@ -533,8 +534,15 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "11.5_f_test_ff",
+    "11.6_anova_ff",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
+    "9.2_welch_interval_ff",
     "9.3_paired_interval_ot"
    ]
   },
@@ -833,14 +841,15 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "3.1_mean_median_mode_ot",
-    "3.1_mean_median_ot",
-    "3.2_sample_sd_ot",
-    "3.2_sample_variance_ot",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "11.5_f_test_ff",
+    "11.6_anova_ff",
+    "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
     "8.3_t_interval_raw",
-    "9.2_welch_interval_ff",
     "9.3_paired_interval_ot"
    ]
   },
@@ -1217,6 +1226,7 @@
     "3.2_sample_sd_ot",
     "3.2_sample_variance_ot",
     "3.3_percentile_value_ot",
+    "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot"
    ]
@@ -1315,6 +1325,7 @@
    "wanted_keys": [],
    "tpl": [
     "10.5_chi_square_critical_ff",
+    "11.6_anova_ff",
     "6.4_value_for_area_ot",
     "6.4_z_for_area_ot",
     "8.2_critical_t",
@@ -1477,6 +1488,7 @@
    "tpl": [
     "10.5_chi_square_critical_ff",
     "10.5_chi_square_right_tail_ff",
+    "11.6_anova_ff",
     "6.2_area_between_z_ot",
     "6.2_area_one_z_ot",
     "6.3_area_right_of_x_ot",
@@ -2221,7 +2233,6 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "6.5_normal_approximation_ot",
     "7.2_sample_mean_left",
     "7.2_sample_mean_right",
     "7.3_sample_proportion_between",

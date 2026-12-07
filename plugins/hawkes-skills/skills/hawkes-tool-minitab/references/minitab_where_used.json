@@ -152,6 +152,7 @@
     "minitab_weighted_mean"
    ],
    "tpl": [
+    "3.3_percentile_rank_ot",
     "3.3_percentile_value_ot",
     "4.5_combinations_ot",
     "4.5_factorial_ot",
@@ -160,7 +161,6 @@
     "5.1_variance_sd_ot",
     "8.4_min_sample_size_proportion_ot",
     "9.1_margin_of_error_ot",
-    "9.1_two_z_interval_ot",
     "9.5_f_critical_ot"
    ]
   },
@@ -191,7 +191,10 @@
    "tool_docs_keys": [
     "minitab_patterned_arbitrary"
    ],
-   "tpl": []
+   "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "9.1_two_z_interval_ot"
+   ]
   },
   "Calc > Make Patterned Data > Simple Set of Numbers": {
    "ot": [
@@ -360,6 +363,7 @@
     "minitab_web_normal_dialog"
    ],
    "tpl": [
+    "10.5_chi_square_right_tail_ff",
     "5.2_binomial_at_least_ot",
     "5.2_binomial_cumulative_ot",
     "5.2_binomial_more_than_ot",
@@ -515,6 +519,7 @@
     "10.5_chi_square_critical_ff",
     "10.6_goodness_of_fit_ff",
     "10.7_association_ff",
+    "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
@@ -524,7 +529,6 @@
     "8.4_min_sample_size_proportion_ot",
     "9.1_critical_z_ot",
     "9.1_margin_of_error_ot",
-    "9.1_two_z_interval_ot",
     "9.5_f_critical_ot"
    ]
   },
@@ -867,8 +871,7 @@
    ],
    "tpl": [
     "5.1_variance_sd_ot",
-    "9.1_margin_of_error_ot",
-    "9.1_two_z_interval_ot"
+    "9.1_margin_of_error_ot"
    ]
   },
   "Calc: STDEV": {
@@ -930,6 +933,7 @@
     "minitab_calc_sum"
    ],
    "tpl": [
+    "3.3_percentile_rank_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot"
    ]
@@ -950,7 +954,9 @@
     "minitab_recode_ranges_example",
     "minitab_recode_text"
    ],
-   "tpl": []
+   "tpl": [
+    "2.1_frequency_distribution_ff"
+   ]
   },
   "Graph > Bar Chart": {
    "ot": [
@@ -1299,7 +1305,10 @@
     "minitab_twoztest_macro",
     "minitab_web_run_script"
    ],
-   "tpl": []
+   "tpl": [
+    "11.1_two_sample_z_test_ff",
+    "9.1_two_z_interval_ot"
+   ]
   },
   "Stat > ANOVA > General Linear Model": {
    "ot": [],
@@ -1639,7 +1648,9 @@
     "minitab_correlation_options",
     "minitab_correlation_results"
    ],
-   "tpl": []
+   "tpl": [
+    "12.1_correlation_ff"
+   ]
   },
   "Stat > Basic Statistics > Display Descriptive Statistics": {
    "ot": [
@@ -1868,6 +1879,7 @@
    ],
    "tpl": [
     "8.1_min_sample_size_mean_ot",
+    "8.4_min_sample_size_proportion_ot",
     "8.5_min_sample_sd"
    ]
   },
@@ -1897,7 +1909,10 @@
     "minitab_reg_results"
    ],
    "tpl": [
+    "12.1_r_squared_ff",
     "12.2_regression_line_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
     "12.4_multiple_regression_ff"
    ]
   },
@@ -2035,6 +2050,7 @@
     "minitab_tally_statistics"
    ],
    "tpl": [
+    "2.1_frequency_distribution_ff",
     "3.3_percentile_rank_ot"
    ]
   },

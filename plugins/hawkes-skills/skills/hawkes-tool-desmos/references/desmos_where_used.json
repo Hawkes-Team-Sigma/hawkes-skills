@@ -425,6 +425,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.2_two_sample_t_test_ff",
     "6.5_normal_approximation_ot",
     "7.3_sample_proportion_between",
     "7.3_sample_proportion_left",
@@ -432,7 +433,6 @@
     "7.3_sample_proportion_right",
     "8.1_min_sample_size_mean_ot",
     "8.4_min_sample_size_proportion_ot",
-    "9.2_pooled_interval_ot",
     "9.2_pooled_raw_interval",
     "9.2_welch_interval_ff"
    ]
@@ -576,6 +576,7 @@
    "tpl": [
     "10.6_goodness_of_fit_ff",
     "11.3_paired_test_statistic",
+    "11.6_anova_ff",
     "2.1_frequency_distribution_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
@@ -655,7 +656,9 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "3.3_percentile_rank_ot"
+    "10.6_goodness_of_fit_ff",
+    "3.3_percentile_rank_ot",
+    "8.5_min_sample_sd"
    ]
   },
   "Menu: Confidence Interval": {
@@ -1001,6 +1004,10 @@
    "tpl": [
     "10.5_chi_square_critical_ff",
     "10.5_chi_square_right_tail_ff",
+    "10.6_goodness_of_fit_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff",
     "5.2_binomial_at_least_ot",
     "5.2_binomial_cumulative_ot",
     "5.2_binomial_equal_ot",
@@ -1121,6 +1128,7 @@
    "wanted_keys": [],
    "tpl": [
     "10.5_chi_square_critical_ff",
+    "11.2_two_sample_t_test_ff",
     "6.4_value_for_area_ot",
     "6.4_z_for_area_ot",
     "8.2_critical_t",
@@ -1207,7 +1215,12 @@
     "desmos_export_diagram"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.1_two_sample_z_test_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff"
+   ]
   },
   "Menu: Export to the expression list": {
    "kind": "menu",
@@ -1373,7 +1386,6 @@
     "10.2_z_test_ff",
     "10.3_t_test_ff",
     "10.4_one_proportion_z_test_ff",
-    "10.6_goodness_of_fit_ff",
     "10.7_association_ff",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
@@ -1603,6 +1615,7 @@
    "tpl": [
     "10.5_chi_square_critical_ff",
     "10.5_chi_square_right_tail_ff",
+    "11.2_two_sample_t_test_ff",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
     "5.2_binomial_at_least_ot",
@@ -1934,6 +1947,7 @@
    "wanted_keys": [],
    "tpl": [
     "12.1_correlation_ff",
+    "12.1_r_squared_ff",
     "12.2_regression_line_ff",
     "12.3_prediction_interval_ff",
     "12.3_slope_interval_ff",
@@ -1973,6 +1987,9 @@
    "tool_docs_keys": [],
    "wanted_keys": [],
    "tpl": [
+    "11.5_f_test_ff",
+    "11.6_anova_ff",
+    "9.5_f_critical_ff",
     "9.5_f_critical_ot",
     "9.5_sd_ratio_interval_ot",
     "9.5_variance_ratio_interval_ot"
@@ -1994,7 +2011,9 @@
    "desmos_help": [],
    "tool_docs_keys": [],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "11.6_anova_ff"
+   ]
   },
   "Template azlvkn2tzn": {
    "kind": "template",
@@ -2446,6 +2465,10 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.6_goodness_of_fit_ff",
+    "11.2_two_sample_t_test_ff",
+    "11.4_two_proportion_z_test_ff",
+    "11.5_f_test_ff",
     "3.3_percentile_value_ot"
    ]
   },
@@ -2512,6 +2535,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.2_two_sample_t_test_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
     "9.3_paired_interval_ot"
@@ -3011,6 +3035,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.2_two_sample_t_test_ff",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_left",
     "7.2_sample_mean_right",
@@ -3073,6 +3098,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.2_two_sample_t_test_ff",
+    "11.5_f_test_ff",
     "3.2_sample_sd_ot",
     "5.1_variance_sd_ot",
     "9.3_paired_interval_ot"
@@ -3173,7 +3200,9 @@
     "desmos_total"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "11.4_two_proportion_z_test_ff"
+   ]
   },
   "ttest": {
    "kind": "function",
@@ -3206,7 +3235,6 @@
    "wanted_keys": [],
    "tpl": [
     "10.3_t_test_ff",
-    "11.2_two_sample_t_test_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
     "8.3_t_interval_raw",
@@ -3270,7 +3298,6 @@
    "wanted_keys": [],
    "tpl": [
     "10.4_one_proportion_z_test_ff",
-    "11.4_two_proportion_z_test_ff",
     "8.4_proportion_interval",
     "9.4_two_proportion_interval_ff"
    ]
@@ -3301,7 +3328,6 @@
    "wanted_keys": [],
    "tpl": [
     "10.2_z_test_ff",
-    "11.1_two_sample_z_test_ff",
     "8.1_z_interval_ot"
    ]
   }
