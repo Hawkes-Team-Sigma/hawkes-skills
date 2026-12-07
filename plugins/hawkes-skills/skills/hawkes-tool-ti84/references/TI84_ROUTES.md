@@ -1,6 +1,6 @@
-# TI-84 routes (built 2026-12-06)
+# TI-84 routes (built 2026-12-07)
 
-Operations: 94 (Function Finder). built 38, FF only 19, gap 12, not in TI-84 25. Book screens: 121 examples. QB books scanned: BEG4 (89 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
+Operations: 94 (Function Finder). built 48, FF only 11, gap 12, not in TI-84 23. Book screens: 127 examples. QB books scanned: BEG4 (89 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
 
 Book screens and QB files with no catalog route: book none; QB BEG_4e_8_5_CQ5, BEG_4e_8_5_RD1.
 
@@ -22,14 +22,6 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Simple Moving Average | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Spearman Rank Correlation | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Subset Calculations | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
-| Bar Charts | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
-| Dot Plot | 2 | LIST OPS 1:SortA(, STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 3 | FF only: not yet on a book screen or QB question of its chapter |
-| Histogram | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
-| Line Graph | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
-| Pareto Chart | 2 | LIST OPS 2:SortD(, STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 3 | FF only: not yet on a book screen or QB question of its chapter |
-| Qualitative Frequency Distribution | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT | 0 | 0 | 1 | FF only: not yet on a book screen or QB question of its chapter |
-| Quantitative Frequency Distribution | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT | 0 | 0 | 1 | FF only: not yet on a book screen or QB question of its chapter |
-| Time Series Plot | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
 | Box Plot | 3 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
 | t-Probability (cdf) | 8 | DISTR 6:tcdf( | 0 | 0 | 1 | FF only: not yet on a book screen or QB question of its chapter |
 | ANOVA (One-Way) | 11 | STAT EDIT 1:Edit (list editor), STAT TESTS H:ANOVA(, STO→ | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
@@ -42,6 +34,16 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Test for Normality | - | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Weighted Moving Average | - | STAT CALC 1:1-Var Stats, STAT EDIT 1:Edit (list editor) | 0 | 0 | 1 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Random Samples | 1 | MATH PRB 5:randInt(, MATH PRB 8:randIntNoRep(, STAT EDIT 1:Edit (list editor), STO→ | 2 | 0 | 1 | built: book screens 2, QB cards 0 |
+| Bar Charts | 2 | STAT PLOT | 3 | 0 | 2 | built: book screens 3, QB cards 0 |
+| Dot Plot | 2 | LIST OPS 1:SortA(, STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 3 | 0 | 3 | built: book screens 3, QB cards 0 |
+| Histogram | 2 | STAT PLOT, STO→ | 3 | 0 | 2 | built: book screens 3, QB cards 0 |
+| Line Graph | 2 | STAT PLOT | 3 | 0 | 2 | built: book screens 3, QB cards 0 |
+| Pareto Chart | 2 | LIST OPS 2:SortD(, STAT PLOT | 4 | 0 | 3 | built: book screens 4, QB cards 0 |
+| Pie Chart | 2 | APPS CellSheet (Charts > Bar, Pie) | 1 | 0 | 5 | built: book screens 1, QB cards 0 |
+| Qualitative Frequency Distribution | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT | 3 | 0 | 1 | built: book screens 3, QB cards 0 |
+| Quantitative Frequency Distribution | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT | 3 | 0 | 1 | built: book screens 3, QB cards 0 |
+| Side-by-Side Bar Chart | 2 | APPS CellSheet (Charts > Bar, Pie) | 1 | 0 | 4 | built: book screens 1, QB cards 0 |
+| Time Series Plot | 2 | STAT PLOT | 3 | 0 | 2 | built: book screens 3, QB cards 0 |
 | Descriptive Statistics: One Variable | 3 | STAT CALC 1:1-Var Stats, STAT EDIT 1:Edit (list editor), VARS Statistics / Y-Vars | 9 | 9 | 1 | built: book screens 9, QB cards 9 |
 | Percentile | 3 | LIST MATH 5:sum(, LIST OPS 1:SortA(, LIST OPS 3:dim(, STAT EDIT 1:Edit (list editor) | 0 | 3 | 2 | built: book screens 0, QB cards 3 |
 | Combination  (nCr) | 4 | MATH PRB 3:nCr | 8 | 0 | 1 | built: book screens 8, QB cards 0 |
@@ -80,9 +82,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Hypothesis Test for Slope | 12 | DISTR 4:invT(, STAT EDIT 1:Edit (list editor), STAT TESTS F:LinRegTTest | 1 | 0 | 1 | built: book screens 1, QB cards 0 |
 | Simple Linear Regression | 12 | STAT CALC 4:LinReg(ax+b), STAT CALC 8:LinReg(a+bx), STAT EDIT 1:Edit (list editor), VARS Statistics / Y-Vars | 8 | 2 | 1 | built: book screens 8, QB cards 2 |
 | Choropleth Map (County) | 2 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_ref_plot) |
-| Pie Chart | 2 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_ref_plot) |
-| Side-by-Side Bar Chart | 2 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_ref_plot) |
-| Stacked Bar Chart | 2 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_ref_plot) |
+| Stacked Bar Chart | 2 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_apps_guide_cellsheet_bar) |
 | Stem-and-Leaf Plot | 2 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_ref_plot) |
 | Confidence Interval: Standard Deviation | 8 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_ref_stat_menus) |
 | Confidence Interval: Variance | 8 | - | 0 | 0 | 0 | not in TI-84: the TI-84 has no command for it (source: ti_ref_stat_menus) |
@@ -109,7 +109,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 
 Helpers are listed too; only non-helper routes make an operation a gap.
 
-- STAT EDIT 1:Edit (list editor) (helper) (book 11, QB 16, FF 39)
+- STAT EDIT 1:Edit (list editor) (helper) (book 16, QB 16, FF 34)
 - VARS Statistics / Y-Vars (helper) (book 0, QB 0, FF 3)
 
 ## Commands not in the catalog
@@ -122,6 +122,7 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 
 | Route | Kind | Book | QB | FF | Source |
 |---|---|---|---|---|---|
+| APPS CellSheet (Charts > Bar, Pie) | plot | 1 | 0 | 2 | ti_apps_guide_cellsheet_bar, ti_apps_guide_cellsheet_pie |
 | CATALOG DiagnosticOn | mode | 0 | 1 | 2 | ti_ref_diagnosticon |
 | DISTR 0:Fcdf( | distr | 0 | 0 | 1 | ti_ref_f_functions |
 | DISTR 2:normalcdf( | distr | 24 | 23 | 4 | ti_ref_normalcdf |
@@ -137,7 +138,7 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | LIST MATH 5:sum( | list | 0 | 0 | 5 | ti_ref_sum |
 | LIST MATH 7:stdDev( | list | 0 | 0 | 1 | ti_ref_stddev |
 | LIST OPS 1:SortA( | list | 0 | 3 | 3 | ti_ref_sort |
-| LIST OPS 2:SortD( | list | 0 | 0 | 2 | ti_ref_sort |
+| LIST OPS 2:SortD( | list | 1 | 0 | 2 | ti_ref_sort |
 | LIST OPS 3:dim( | list | 0 | 0 | 4 | ti_ref_dim |
 | MATH PRB 2:nPr | prob | 5 | 0 | 1 | ti_ref_ncr_npr |
 | MATH PRB 3:nCr | prob | 8 | 1 | 2 | ti_ref_ncr_npr |
@@ -145,13 +146,13 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | MATH PRB 5:randInt( | prob | 1 | 0 | 1 | ti_ref_randint |
 | MATH PRB 8:randIntNoRep( | prob | 1 | 0 | 1 | ti_ref_randint |
 | MATRIX EDIT ([A], [B]) | helper | 2 | 3 | 1 | ti_ref_chi2_test |
-| MEMORY 4:ClrAllLists | helper | 25 | 0 | 0 | ti_ref_clralllists |
+| MEMORY 4:ClrAllLists | helper | 30 | 0 | 0 | ti_ref_clralllists |
 | STAT CALC 1:1-Var Stats | calc | 11 | 10 | 4 | ti_ref_1varstats |
 | STAT CALC 2:2-Var Stats | calc | 1 | 0 | 0 | ti_ref_1varstats |
 | STAT CALC 4:LinReg(ax+b) | calc | 8 | 0 | 1 | ti_ref_linreg |
 | STAT CALC 8:LinReg(a+bx) | calc | 0 | 2 | 3 | ti_ref_linreg |
-| STAT EDIT 1:Edit (list editor) | helper | 11 | 16 | 39 | **no** |
-| STAT PLOT | plot | 0 | 0 | 12 | ti_ref_plot |
+| STAT EDIT 1:Edit (list editor) | helper | 16 | 16 | 34 | **no** |
+| STAT PLOT | plot | 3 | 0 | 12 | ti_ref_plot |
 | STAT TESTS 0:2-SampTInt | test | 2 | 2 | 1 | ti_ref_2samp_t |
 | STAT TESTS 1:Z-Test | test | 3 | 0 | 1 | ti_ref_z_test |
 | STAT TESTS 2:T-Test | test | 5 | 1 | 2 | ti_ref_t_test |
@@ -170,6 +171,6 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | STAT TESTS F:LinRegTTest | test | 1 | 0 | 1 | ti_ref_linreg_tests |
 | STAT TESTS G:LinRegTInt | test | 0 | 0 | 1 | ti_ref_linreg_tests |
 | STAT TESTS H:ANOVA( | test | 0 | 0 | 1 | ti_ref_anova |
-| STO→ | helper | 27 | 0 | 13 | ti_ref_store |
+| STO→ | helper | 32 | 0 | 14 | ti_ref_store |
 | VARS Statistics / Y-Vars | helper | 0 | 0 | 3 | **no** |
-| ZOOM 9:ZoomStat | plot | 0 | 0 | 10 | ti_ref_zoomstat |
+| ZOOM 9:ZoomStat | plot | 0 | 0 | 5 | ti_ref_zoomstat |

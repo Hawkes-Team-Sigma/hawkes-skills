@@ -1,6 +1,6 @@
-# Desmos tech-block template drift (2026-12-06)
+# Desmos tech-block template drift (2026-12-07)
 
-83 templates in tech_block_templates.json; 83 have a Desmos card. Findings: C 4, D 4, E 5, R 1.
+85 templates in tech_block_templates.json; 85 have a Desmos card. Findings: C 4, D 4, E 5, R 1.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 

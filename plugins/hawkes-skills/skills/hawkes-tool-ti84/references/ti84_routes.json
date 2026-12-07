@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-07",
   "qb_books": "BEG4",
   "ti_version_now": "6.0.4.688",
   "book_screens_no_route": [],
@@ -89,10 +89,14 @@
    "sources": [
     "https://education.ti.com/html/eguides/discontinued/graphing/EN/TI-84Plus-C-Guidebook_EN.pdf"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
   },
   {
    "operation": "Quantitative Frequency Distribution",
@@ -121,10 +125,14 @@
    "sources": [
     "https://education.ti.com/html/eguides/discontinued/graphing/EN/TI-84Plus-C-Guidebook_EN.pdf"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
   },
   {
    "operation": "Bar Charts",
@@ -144,22 +152,23 @@
     "Bar Charts"
    ],
    "routes": [
-    "STAT EDIT 1:Edit (list editor)",
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "key_routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "sources": [
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
+    "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -217,10 +226,14 @@
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
   },
   {
    "operation": "Histogram",
@@ -240,22 +253,24 @@
     "Histogram"
    ],
    "routes": [
-    "STAT EDIT 1:Edit (list editor)",
     "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STO→"
    ],
    "key_routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "sources": [
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
+    "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
   },
   {
    "operation": "Line Graph",
@@ -275,22 +290,23 @@
     "Line Graph"
    ],
    "routes": [
-    "STAT EDIT 1:Edit (list editor)",
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "key_routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "sources": [
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
+    "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
   },
   {
    "operation": "Pareto Chart",
@@ -311,24 +327,26 @@
    ],
    "routes": [
     "LIST OPS 2:SortD(",
-    "STAT EDIT 1:Edit (list editor)",
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "key_routes": [
     "LIST OPS 2:SortD(",
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "sources": [
+    "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML",
-    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_2_4",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 4, QB cards 0"
   },
   {
    "operation": "Pie Chart",
@@ -344,14 +362,28 @@
      "3.2"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
-   "book_screens": [],
+   "ff_cards": [
+    "Pie Chart"
+   ],
+   "routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "key_routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "sources": [
+    "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
+    "https://education.ti.com/-/media/86302FBA82C5451680812FC631DA3D7D",
+    "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/general-information/11307",
+    "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/11312",
+    "https://education.ti.com/en/software/details/en/139B977E62CB4BA282476B7AC9346408/83cellsheet"
+   ],
+   "book_screens": [
+    "ex_2_2_5"
+   ],
    "qb_files": [],
-   "status": "not in TI-84",
-   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+   "status": "built",
+   "why": "book screens 1, QB cards 0"
   },
   {
    "operation": "Stem-and-Leaf Plot",
@@ -2345,14 +2377,27 @@
      "3.2"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
-   "book_screens": [],
+   "ff_cards": [
+    "Side-by-Side Bar Chart"
+   ],
+   "routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "key_routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "sources": [
+    "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
+    "https://education.ti.com/-/media/86302FBA82C5451680812FC631DA3D7D",
+    "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/general-information/11307",
+    "https://education.ti.com/en/software/details/en/139B977E62CB4BA282476B7AC9346408/83cellsheet"
+   ],
+   "book_screens": [
+    "ex_2_2_5"
+   ],
    "qb_files": [],
-   "status": "not in TI-84",
-   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+   "status": "built",
+   "why": "book screens 1, QB cards 0"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -2375,7 +2420,7 @@
    "book_screens": [],
    "qb_files": [],
    "status": "not in TI-84",
-   "why": "the TI-84 has no command for it (source: ti_ref_plot)"
+   "why": "the TI-84 has no command for it (source: ti_apps_guide_cellsheet_bar)"
   },
   {
    "operation": "Time Series Plot",
@@ -2395,22 +2440,23 @@
     "Time Series Plot"
    ],
    "routes": [
-    "STAT EDIT 1:Edit (list editor)",
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "key_routes": [
-    "STAT PLOT",
-    "ZOOM 9:ZoomStat"
+    "STAT PLOT"
    ],
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
    ],
-   "book_screens": [],
+   "book_screens": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb_files": [],
-   "status": "FF only",
-   "why": "not yet on a book screen or QB question of its chapter"
+   "status": "built",
+   "why": "book screens 3, QB cards 0"
   },
   {
    "operation": "Kruskal-Wallis Test",

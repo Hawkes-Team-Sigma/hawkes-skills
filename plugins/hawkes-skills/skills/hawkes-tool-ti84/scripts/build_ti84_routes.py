@@ -81,6 +81,8 @@ ROUTES = [
     ('LIST MATH 7:stdDev(', 'list', ['ti_ref_stddev'], r'\bstdDev\('),
     ('STAT PLOT', 'plot', ['ti_ref_plot'], r'STAT PLOT|Plot1'),
     ('ZOOM 9:ZoomStat', 'plot', ['ti_ref_zoomstat'], r'ZoomStat'),
+    # pie and side-by-side bar charts: STAT PLOT has no such type, CellSheet Charts does (Hala 2026-12-07)
+    ('APPS CellSheet (Charts > Bar, Pie)', 'plot', ['ti_apps_guide_cellsheet_bar', 'ti_apps_guide_cellsheet_pie'], r'Cell?Sheet'),
     ('CATALOG DiagnosticOn', 'mode', ['ti_ref_diagnosticon'], r'DiagnosticOn'),
     # helpers
     ('STAT EDIT 1:Edit (list editor)', 'helper', [], r'STAT\W+(?:select |choose |→ )?(?:1:)?(?:Edit|EDIT)\b|\bedit\b'),
@@ -101,7 +103,8 @@ ABSENT = {'Chi-Square Critical Value': 'ti_ref_inverse_functions', 'F Critical V
           'Kruskal-Wallis Test': MENUS, 'Sign Test': MENUS, 'Wilcoxon Rank-Sum Test': MENUS,
           'Wilcoxon Signed-Rank Test': MENUS, 'Runs Test for Randomness': MENUS,
           # plot types are Scatter, xyLine, Histogram, ModBoxplot, Boxplot and NormProbPlot only
-          'Pie Chart': 'ti_ref_plot', 'Side-by-Side Bar Chart': 'ti_ref_plot', 'Stacked Bar Chart': 'ti_ref_plot',
+          # Pie Chart and Side-by-Side Bar Chart: CellSheet app (2026-12-07); its Bar chart has no stacked option
+          'Stacked Bar Chart': 'ti_apps_guide_cellsheet_bar',
           'Stem-and-Leaf Plot': 'ti_ref_plot', 'Choropleth Map (County)': 'ti_ref_plot', 'Multivariate Graphs': 'ti_ref_plot',
           'Fitted Line Plot with Confidence Interval': 'ti_ref_plot', 'Fitted Line Plot with Prediction Interval': 'ti_ref_plot',
           # LinRegTInt gives the interval for the slope only
@@ -178,9 +181,9 @@ def steps_html(steps):
 
 
 def book_screens(build, unknown):
-    """slug (ex_8_1_6) -> routes, from every ti_chNN_examples*.csv the driver ran."""
+    """slug (ex_8_1_6) -> routes, from every ti_chNN_examples*.csv / ti_chNN_charts*.csv the driver ran."""
     used = collections.defaultdict(set)
-    for p in sorted(glob.glob(os.path.join(build, 'ti_ch*_examples*.csv'))):
+    for p in sorted(glob.glob(os.path.join(build, 'ti_ch*_examples*.csv')) + glob.glob(os.path.join(build, 'ti_ch*_charts*.csv'))):
         with open(p, encoding='utf-8', newline='') as f:
             for row in csv.DictReader(f):
                 cmd = row.get('command') or ''

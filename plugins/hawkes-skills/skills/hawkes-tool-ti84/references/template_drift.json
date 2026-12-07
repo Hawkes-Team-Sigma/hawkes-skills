@@ -1,11 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-07",
   "tool": "TI-84",
-  "templates": 83,
-  "with_card": 83,
+  "templates": 84,
+  "with_card": 84,
   "findings": {
    "R": 1,
+   "E": 1,
    "D": 4,
    "C": 1,
    "B": 1
@@ -157,19 +158,6 @@
    "findings": []
   },
   {
-   "template": "8.3_critical_t",
-   "kind": "ot",
-   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "DISTR 4:invT("
-   ],
-   "operations": [
-    "Inverse t  (t critical value)"
-   ],
-   "findings": []
-  },
-  {
    "template": "8.3_t_interval_raw",
    "kind": "ot",
    "source": "ch08/Example_8.3.4_other_technologies_inline.html",
@@ -182,7 +170,8 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden=\"true\"><code>(<span style=\"background:#fff3bf[^>]*>\\\\[column name\\\\]</span>) &"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden=\"true\"><code>(<span style=\"background:#fff3bf[^>]*>\\\\[column name\\\\]</span>) &",
+    "E: BEG_4e_8_3_RD1 shares STAT TESTS 8:TInterval but also teaches DISTR 4:invT( (advisory)"
    ]
   },
   {
@@ -450,7 +439,6 @@
    "source": "ch08/Example_8.1.6_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "STAT EDIT 1:Edit (list editor)",
     "STAT TESTS 7:ZInterval"
    ],
    "operations": [
@@ -1048,6 +1036,34 @@
    "template": "3.2_sample_sd_ot",
    "kind": "ot",
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_sd_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_variance",
+   "kind": "question",
+   "source": "BEG 3e 3.2.PCN2",
    "card": true,
    "routes": [
     "STAT CALC 1:1-Var Stats",

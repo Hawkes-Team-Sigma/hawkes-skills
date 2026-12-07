@@ -846,7 +846,7 @@
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
     "11.6_anova_ff",
-    "3.3_quartiles_ot",
+    "3.2_population_variance",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
     "8.3_t_interval_raw",
@@ -1223,10 +1223,11 @@
    "tpl": [
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "3.2_sample_sd_ot",
     "3.2_sample_variance_ot",
     "3.3_percentile_value_ot",
-    "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot"
    ]

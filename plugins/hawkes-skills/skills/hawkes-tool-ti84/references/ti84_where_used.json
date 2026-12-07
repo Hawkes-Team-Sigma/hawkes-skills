@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-07",
   "qb_books": "BEG4",
   "ti_version_now": "6.0.4.688",
   "book_screens_no_route": [],
@@ -23,6 +23,27 @@
   "about": "Written by hawkes-tool-ti84/scripts/build_ti84_routes.py; do not hand-edit. Hand-kept facts go in references/ti84_quirks.md."
  },
  "routes": {
+  "APPS CellSheet (Charts > Bar, Pie)": {
+   "kind": "plot",
+   "generic": false,
+   "book": [
+    "ex_2_2_5"
+   ],
+   "qb": [],
+   "ff": [
+    "Pie Chart",
+    "Side-by-Side Bar Chart"
+   ],
+   "ti_help": [
+    "https://education.ti.com/-/media/86302FBA82C5451680812FC631DA3D7D"
+   ],
+   "tool_docs_keys": [
+    "ti_apps_guide_cellsheet_bar",
+    "ti_apps_guide_cellsheet_pie"
+   ],
+   "wanted_keys": [],
+   "tpl": []
+  },
   "CATALOG DiagnosticOn": {
    "kind": "mode",
    "generic": false,
@@ -236,7 +257,6 @@
     "11.2_two_sample_t_test_ff",
     "12.3_slope_test_ff",
     "8.2_critical_t",
-    "8.3_critical_t",
     "9.2_pooled_summary_critical_value"
    ]
   },
@@ -487,7 +507,9 @@
   "LIST OPS 2:SortD(": {
    "kind": "list",
    "generic": false,
-   "book": [],
+   "book": [
+    "ex_2_2_4"
+   ],
    "qb": [],
    "ff": [
     "Pareto Chart",
@@ -692,6 +714,11 @@
     "ex_12_3_5",
     "ex_1_3_3",
     "ex_1_3_3_m1",
+    "ex_2_2_3",
+    "ex_2_2_4",
+    "ex_2_3_1",
+    "ex_2_3_2",
+    "ex_2_3_8",
     "ex_3_1_1",
     "ex_3_1_3a",
     "ex_3_1_3b",
@@ -759,6 +786,8 @@
    "tpl": [
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "3.2_sample_sd_ot",
     "3.2_sample_variance_ot",
     "3.3_quartiles_ot",
@@ -845,6 +874,11 @@
     "ex_11_3_3",
     "ex_1_3_3",
     "ex_1_3_3_m1",
+    "ex_2_2_3",
+    "ex_2_2_4",
+    "ex_2_3_1",
+    "ex_2_3_2",
+    "ex_2_3_8",
     "ex_3_1_1",
     "ex_3_1_3a",
     "ex_3_1_3b",
@@ -873,7 +907,6 @@
    ],
    "ff": [
     "ANOVA (One-Way)",
-    "Bar Charts",
     "Binomial Probability Distribution (table)",
     "Box Plot",
     "Chi-Square Test for Goodness of Fit",
@@ -885,12 +918,9 @@
     "Discrete Random Variable",
     "Dot Plot",
     "Grouped Data",
-    "Histogram",
     "Hypothesis Test for Slope",
-    "Line Graph",
     "Normal Probability Plot",
     "One-Proportion z-Test",
-    "Pareto Chart",
     "Percentile: Rank of a Data Value",
     "Percentile: Value at a Given Percentile",
     "Poisson Probability Distribution (table)",
@@ -901,7 +931,6 @@
     "Simple Linear Regression",
     "Sorting Data",
     "Test for Normality",
-    "Time Series Plot",
     "Two-Sample F-Test (variances)",
     "Two-Sample t-Interval (paired)",
     "Two-Sample t-Test (independent)",
@@ -932,6 +961,8 @@
     "2.1_frequency_distribution_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "3.2_sample_sd_ot",
     "3.2_sample_variance_ot",
     "3.3_percentile_rank_ot",
@@ -939,7 +970,6 @@
     "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
-    "8.1_z_interval_ot",
     "8.3_t_interval_raw",
     "9.2_pooled_raw_interval",
     "9.3_paired_interval",
@@ -949,7 +979,11 @@
   "STAT PLOT": {
    "kind": "plot",
    "generic": false,
-   "book": [],
+   "book": [
+    "ex_2_2_3",
+    "ex_2_3_1",
+    "ex_2_3_8"
+   ],
    "qb": [],
    "ff": [
     "Bar Charts",
@@ -1421,6 +1455,11 @@
     "ex_12_3_5",
     "ex_1_3_3",
     "ex_1_3_3_m1",
+    "ex_2_2_3",
+    "ex_2_2_4",
+    "ex_2_3_1",
+    "ex_2_3_2",
+    "ex_2_3_8",
     "ex_3_1_1",
     "ex_3_1_3a",
     "ex_3_1_3b",
@@ -1441,6 +1480,7 @@
     "Binomial Probability Distribution (table)",
     "Chi-Square Test for Goodness of Fit",
     "Chi-Square Test for a Variance / Standard Deviation",
+    "Histogram",
     "One-Proportion z-Test",
     "Poisson Probability Distribution (table)",
     "Random Samples",
@@ -1492,16 +1532,11 @@
    "book": [],
    "qb": [],
    "ff": [
-    "Bar Charts",
     "Box Plot",
     "Dot Plot",
-    "Histogram",
-    "Line Graph",
     "Normal Probability Plot",
-    "Pareto Chart",
     "Scatterplot",
-    "Test for Normality",
-    "Time Series Plot"
+    "Test for Normality"
    ],
    "ti_help": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"

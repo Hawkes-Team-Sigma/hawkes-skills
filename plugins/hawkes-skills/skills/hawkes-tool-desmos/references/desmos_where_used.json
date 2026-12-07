@@ -580,6 +580,8 @@
     "2.1_frequency_distribution_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "3.2_sample_sd_ot",
     "3.2_sample_variance_ot",
     "3.3_percentile_rank_ot",
@@ -3127,7 +3129,9 @@
     "desmos_functions"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "3.2_population_sd_ot"
+   ]
   },
   "tdist": {
    "kind": "function",

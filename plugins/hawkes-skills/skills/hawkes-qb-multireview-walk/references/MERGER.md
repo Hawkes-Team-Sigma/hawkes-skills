@@ -10,6 +10,13 @@ to Hala as that conflict. The same check applies to walk 2: every new item from 
 1. **Verify every finding yourself** against questions/*.json and student_view/*.txt. Drop findings that are false,
    already decided (DECIDED.md), or have no written rule. Keep student/sme NO-RULE / JUDGMENT items, flagged as
    decisions for Hala. List every drop with its reason.
+   **No pass carries over (Hala 2026-12-07, BINDING).** "Already decided" means Hala (or Elite, for Elite's
+   concept) ruled on THIS text, quoted in DECIDED.md. An earlier audit or walk that left the text in place, a
+   fresh review that reported "no findings", or a ruling on a different sentence of the same Hint, Solution or
+   choice does not settle it: keep the finding. When you drop one as decided, quote the ruling and the text it
+   ruled on. Why: the 7.1 walk dropped ADV-7 (7.1.CQ8 Part 2 Hint "Find the difference ...") as "passed the
+   2026-11-20 hint audit" and the 7.1.RD2 Part 2 Hint as "decided by Elite", whose note only added the z formula;
+   both broke the hint rule and were found again on 2026-12-07.
 2. **Merge duplicates.** The same problem seen by several reviewers is one item listing every reviewer ID; agreement
    across lanes raises confidence.
 3. **Find conflicts:** two fixes touching the same text, or a fix for one rule that breaks another reviewer's rule.

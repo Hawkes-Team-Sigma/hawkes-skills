@@ -1,6 +1,6 @@
-# TI-84 tech-block template drift (2026-12-06)
+# TI-84 tech-block template drift (2026-12-07)
 
-83 templates in tech_block_templates.json; 83 have a TI-84 card. Findings: B 1, C 1, D 4, R 1.
+84 templates in tech_block_templates.json; 84 have a TI-84 card. Findings: B 1, C 1, D 4, E 1, R 1.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -27,6 +27,6 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - 8.3_t_interval_raw: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden="true"><code>(<span style="background:#fff3bf[^>]*>\\[column name\\]</span>) &
 
-## E. QB questions that differ from the template (advisory) (0)
+## E. QB questions that differ from the template (advisory) (1)
 
-- none
+- 8.3_t_interval_raw: BEG_4e_8_3_RD1 shares STAT TESTS 8:TInterval but also teaches DISTR 4:invT( (advisory)

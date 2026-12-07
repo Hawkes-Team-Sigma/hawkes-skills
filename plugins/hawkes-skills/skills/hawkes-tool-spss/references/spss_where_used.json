@@ -497,6 +497,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot"
    ]
@@ -2844,6 +2846,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "5.1_variance_sd_ot",
     "9.2_pooled_interval_ot",
     "9.2_welch_interval_ff",

@@ -152,7 +152,8 @@
     "minitab_weighted_mean"
    ],
    "tpl": [
-    "3.3_percentile_rank_ot",
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "3.3_percentile_value_ot",
     "4.5_combinations_ot",
     "4.5_factorial_ot",
@@ -785,7 +786,10 @@
    "tool_docs_keys": [
     "minitab_calc_n"
    ],
-   "tpl": []
+   "tpl": [
+    "3.2_population_sd_ot",
+    "3.2_population_variance"
+   ]
   },
   "Calc: PERCENTILE": {
    "ot": [
@@ -870,6 +874,8 @@
     "minitab_calc_sqrt"
    ],
    "tpl": [
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "5.1_variance_sd_ot",
     "9.1_margin_of_error_ot"
    ]
@@ -893,7 +899,10 @@
     "minitab_calculator_formula",
     "minitab_weighted_mean"
    ],
-   "tpl": []
+   "tpl": [
+    "3.2_population_sd_ot",
+    "3.2_population_variance"
+   ]
   },
   "Calc: SUM": {
    "ot": [
@@ -933,7 +942,6 @@
     "minitab_calc_sum"
    ],
    "tpl": [
-    "3.3_percentile_rank_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot"
    ]
@@ -1879,7 +1887,6 @@
    ],
    "tpl": [
     "8.1_min_sample_size_mean_ot",
-    "8.4_min_sample_size_proportion_ot",
     "8.5_min_sample_sd"
    ]
   },

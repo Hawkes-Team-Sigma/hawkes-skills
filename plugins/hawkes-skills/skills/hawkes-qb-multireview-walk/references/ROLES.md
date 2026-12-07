@@ -45,6 +45,15 @@ against the stem, DecimalAccuracy and Tolerance, second accepted routes (table v
 full-precision notes; Hints against the hint-level rule; Explain Error and the general error explanation against
 their rules; Step-By-Step; Solution structure (rule first, formula centred, givens named in notation, "Substituting
 the known values:", Therefore line).
+**Every Hint gets a verdict (Hala 2026-12-07, BINDING).** HINTS.md in the walk folder lists every Hint (H01,
+H02, ...) with the formulas its Solution uses and its key. In your findings write one line per id, "H07 PASS" or
+"H07 FAIL <rule> <exact fix>", none skipped; scripts/check_merged.py blocks the list when an id has no verdict.
+Apply the test to each: with only the question and the Hint, can a student type or pick the answer without doing
+the step? FAIL also for steps in order ("Decide ... Then ..."), an applied instruction ("Locate ...", "Find the
+difference ...", "Convert ... Then use the table ..."), a fact that decides between choices or repeats the key's
+wording, and a missing Solution formula (hint-gives-solution-formula). An earlier audit, an earlier walk or an Elite
+note about the same Hint is not a PASS: judge the text as it stands (BEG4 Ch7: 11 Hints that earlier checks had
+passed failed this test).
 Skills: hawkes-beg-authoring-rules, hawkes-qb-tech-answers, hawkes-qb-method-blocks, TEAM_CONTENT_RULES.
 Memories: hint-level-rule, solution-writing-rules, gee-one-structure, feedback-what-went-wrong-and-fix,
 table-stem-shows-table-value, bulk-upload-required-settings, years-plain-text, z99-accept-all-routes,

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-07",
   "tool": "Rguroo",
-  "templates": 83,
-  "with_card": 83,
+  "templates": 85,
+  "with_card": 85,
   "findings": {
    "R": 1,
    "C": 1,
@@ -328,14 +328,9 @@
    "source": "ch03/Example_3.3.4a_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Art of Stat > Explore Quantitative Data",
-    "Import Dataset",
-    "Numerical Summaries"
+    "Art of Stat > Explore Quantitative Data"
    ],
-   "operations": [
-    "Descriptive Statistics: One Variable",
-    "Percentile"
-   ],
+   "operations": [],
    "findings": [
     "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches"
    ]
@@ -1129,6 +1124,35 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Numerical Summaries"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable",
+    "Percentile"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_sd_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Numerical Summaries"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable",
+    "Percentile"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_variance",
+   "kind": "question",
+   "source": "BEG 3e 3.2.PCN2",
+   "card": true,
+   "routes": [
+    "Import Dataset",
     "Numerical Summaries"
    ],
    "operations": [

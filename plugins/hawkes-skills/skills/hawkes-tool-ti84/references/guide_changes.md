@@ -8,6 +8,22 @@ section is the TI-84's history only: "August 2026 | All | TI-SmartView CE for th
 change that made us change steps, results or grading. Earlier TI entries are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-07: Ch2 chart routes (Hala "Yes, apply all")
+- 2.2 row: cards Pie Chart; Bar Charts; Pareto Chart; Side-by-Side Bar Chart. Tool cell adds "CellSheet app
+  (Charts > Pie, Bar) for the pie chart and the side-by-side bar chart"; difference cell: bars numbered 1 to k,
+  STAT PLOT draws no pie or two-series bar chart (CellSheet), no stacked bar chart (`ti_ref_plot`,
+  `ti_apps_guide_cellsheet_bar`, `ti_apps_guide_cellsheet_pie`).
+- 2.3 row: "STAT PLOT (histogram type; xyLine type for the line graph)"; difference cell adds the relative
+  frequencies as Freq (`ti_capture_ch02_charts`) and no stem-and-leaf plot (`ti_ref_plot`).
+- Requirements: new row "Pie chart and side-by-side bar chart (2.2)": CellSheet preloaded on the TI-84 Plus CE and
+  Silver Edition, a free download for other TI-83/84 Plus (`ti_kb_11307_silver_apps`, `ti_cellsheet_download`).
+- Changes and updates: first update row, "December 2026 | 2.2, 2.3 | Technology Instructions: new TI-84 steps and
+  screens ..." (our support changed the steps).
+- Sources: Getting Started guide, Applications guide (CellSheet Charts), KB 11312, KB 11307, CellSheet download.
+- Same batch, outside the guide: Finder TI cards (Bar Charts, Pareto, Histogram in three methods, Line Graph, new
+  Side-by-Side Bar Chart; beg-evaluation 07b5ecb3d), captures ti_ch02_charts.csv (18 pictures). Routes builder: CellSheet
+  route added, Pie/Side-by-Side out of ABSENT, reads ti_ch*_charts*.csv. PDF reprinted; --accept.
+
 ## 2026-12-06: TI-84 expert fixes 6, 7, 8, 10 (Hala "Yes, all 10 TI fixes")
 - 10.5 row: adds the Chi-Square Critical Value card ("; chi-square table" in the tool cell).
 - 2.2 row: "STAT PLOT (histogram type, counts as Freq)"; difference cell "The TI-84 has no bar-chart
