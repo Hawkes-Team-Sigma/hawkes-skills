@@ -35,3 +35,5 @@ change that made us change steps, results or grading. Earlier TI entries are in
   "normalcdf( uses an approximation" (6.2) has no TI source (the seventh-decimal part is backed by
   `ti_capture_last_digits`). Proposed to Hala with the TI-84 expert findings; nothing applied. No
   snapshot yet: `--accept` after the first approved update.
+
+- 2026-12-06: Row 2.1 added (Qualitative and Quantitative Frequency Distribution: STAT PLOT histogram, WINDOW Xmin/Xscl, TRACE n; Finder cards beg-evaluation e2bbaf581, captures ccb70ff4f). Sources: TI-84 Plus C Silver Edition Guidebook ch. 12 (ti_guide_histogram_xscl, ti_guide_trace_histogram). Hala 'Yes, add both'. PDF reprinted, --accept.

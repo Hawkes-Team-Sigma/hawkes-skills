@@ -11,6 +11,24 @@
    ],
    "status": "built"
   },
+  "Qualitative Frequency Distribution": {
+   "cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "STAT PLOT"
+   ],
+   "status": "FF only"
+  },
+  "Quantitative Frequency Distribution": {
+   "cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "STAT PLOT"
+   ],
+   "status": "FF only"
+  },
   "Bar Charts": {
    "cards": [
     "Bar Charts"
