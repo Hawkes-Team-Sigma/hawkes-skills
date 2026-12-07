@@ -894,6 +894,8 @@
     "Percentile: Rank of a Data Value",
     "Percentile: Value at a Given Percentile",
     "Poisson Probability Distribution (table)",
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution",
     "Random Samples",
     "Scatterplot",
     "Simple Linear Regression",
@@ -927,6 +929,7 @@
     "12.2_regression_line_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
+    "2.1_frequency_distribution_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
     "3.2_sample_sd_ot",
@@ -956,6 +959,8 @@
     "Line Graph",
     "Normal Probability Plot",
     "Pareto Chart",
+    "Qualitative Frequency Distribution",
+    "Quantitative Frequency Distribution",
     "Scatterplot",
     "Test for Normality",
     "Time Series Plot"
@@ -967,7 +972,9 @@
     "ti_ref_plot"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "2.1_frequency_distribution_ff"
+   ]
   },
   "STAT TESTS 0:2-SampTInt": {
    "kind": "test",

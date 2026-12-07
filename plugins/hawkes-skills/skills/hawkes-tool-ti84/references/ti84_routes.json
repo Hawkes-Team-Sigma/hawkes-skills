@@ -76,14 +76,23 @@
      "3.2"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
+   "ff_cards": [
+    "Qualitative Frequency Distribution"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT"
+   ],
+   "key_routes": [
+    "STAT PLOT"
+   ],
+   "sources": [
+    "https://education.ti.com/html/eguides/discontinued/graphing/EN/TI-84Plus-C-Guidebook_EN.pdf"
+   ],
    "book_screens": [],
    "qb_files": [],
-   "status": "gap",
-   "why": "no TI-84 card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
   },
   {
    "operation": "Quantitative Frequency Distribution",
@@ -99,14 +108,23 @@
      "3.3"
     ]
    },
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
+   "ff_cards": [
+    "Quantitative Frequency Distribution"
+   ],
+   "routes": [
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT PLOT"
+   ],
+   "key_routes": [
+    "STAT PLOT"
+   ],
+   "sources": [
+    "https://education.ti.com/html/eguides/discontinued/graphing/EN/TI-84Plus-C-Guidebook_EN.pdf"
+   ],
    "book_screens": [],
    "qb_files": [],
-   "status": "gap",
-   "why": "no TI-84 card in the Function Finder"
+   "status": "FF only",
+   "why": "not yet on a book screen or QB question of its chapter"
   },
   {
    "operation": "Bar Charts",

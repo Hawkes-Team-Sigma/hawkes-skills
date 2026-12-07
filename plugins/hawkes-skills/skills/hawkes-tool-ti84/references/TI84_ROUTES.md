@@ -1,6 +1,6 @@
 # TI-84 routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). built 38, FF only 17, gap 14, not in TI-84 25. Book screens: 121 examples. QB books scanned: BEG4 (89 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
+Operations: 94 (Function Finder). built 38, FF only 19, gap 12, not in TI-84 25. Book screens: 121 examples. QB books scanned: BEG4 (89 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
 
 Book screens and QB files with no catalog route: book none; QB BEG_4e_8_5_CQ5, BEG_4e_8_5_RD1.
 
@@ -10,8 +10,6 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 
 | Operation | BEG4 ch | Routes | Book screens | QB | Sources | Status |
 |---|---|---|---|---|---|---|
-| Qualitative Frequency Distribution | 2 | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
-| Quantitative Frequency Distribution | 2 | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Adjusted Exponential Smoothing | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Filtering Data | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Forecasting Errors | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
@@ -29,6 +27,8 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Histogram | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
 | Line Graph | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
 | Pareto Chart | 2 | LIST OPS 2:SortD(, STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 3 | FF only: not yet on a book screen or QB question of its chapter |
+| Qualitative Frequency Distribution | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT | 0 | 0 | 1 | FF only: not yet on a book screen or QB question of its chapter |
+| Quantitative Frequency Distribution | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT | 0 | 0 | 1 | FF only: not yet on a book screen or QB question of its chapter |
 | Time Series Plot | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
 | Box Plot | 3 | STAT EDIT 1:Edit (list editor), STAT PLOT, ZOOM 9:ZoomStat | 0 | 0 | 2 | FF only: not yet on a book screen or QB question of its chapter |
 | t-Probability (cdf) | 8 | DISTR 6:tcdf( | 0 | 0 | 1 | FF only: not yet on a book screen or QB question of its chapter |
@@ -109,7 +109,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 
 Helpers are listed too; only non-helper routes make an operation a gap.
 
-- STAT EDIT 1:Edit (list editor) (helper) (book 11, QB 16, FF 37)
+- STAT EDIT 1:Edit (list editor) (helper) (book 11, QB 16, FF 39)
 - VARS Statistics / Y-Vars (helper) (book 0, QB 0, FF 3)
 
 ## Commands not in the catalog
@@ -150,8 +150,8 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | STAT CALC 2:2-Var Stats | calc | 1 | 0 | 0 | ti_ref_1varstats |
 | STAT CALC 4:LinReg(ax+b) | calc | 8 | 0 | 1 | ti_ref_linreg |
 | STAT CALC 8:LinReg(a+bx) | calc | 0 | 2 | 3 | ti_ref_linreg |
-| STAT EDIT 1:Edit (list editor) | helper | 11 | 16 | 37 | **no** |
-| STAT PLOT | plot | 0 | 0 | 10 | ti_ref_plot |
+| STAT EDIT 1:Edit (list editor) | helper | 11 | 16 | 39 | **no** |
+| STAT PLOT | plot | 0 | 0 | 12 | ti_ref_plot |
 | STAT TESTS 0:2-SampTInt | test | 2 | 2 | 1 | ti_ref_2samp_t |
 | STAT TESTS 1:Z-Test | test | 3 | 0 | 1 | ti_ref_z_test |
 | STAT TESTS 2:T-Test | test | 5 | 1 | 2 | ti_ref_t_test |
