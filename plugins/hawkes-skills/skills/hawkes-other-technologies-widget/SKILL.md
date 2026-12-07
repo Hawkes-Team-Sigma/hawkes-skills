@@ -349,8 +349,8 @@ Show the non-TI tools only — TI-83/84 and Tables have their own GT tabs:
   Stem-and-leaf, pie, clustered bars and stacked bars have no Desmos
   function, and those panels used to send the reader to another tab. Each
   is now a saved CONSTRUCTION template the panel links to, with a live
-  recording: mdemasecpk (stem-and-leaf), o04sijoaoi (pie), 9c6d8iz1bt
-  (clustered), c6hamzqv5u (stacked). Keep saying what the FUNCTION cannot
+  recording: jhewb6grwq (stem-and-leaf), dpkkifdtyf (pie), fsdgcqcbux
+  (clustered), z1obo72rvx (stacked). Keep saying what the FUNCTION cannot
   do -- a student who tries histogram() twice and gets an overlay needs to
   know that is expected -- then offer the construction. See
   hawkes-tech-capture-desmos, "Recording from a SAVED GRAPH".
@@ -1247,18 +1247,19 @@ that renaming ch7's `script='''` marker silently breaks three chapters.
      `.spss_sps/` and launches SPSS with it, so a bare filename resolves against SPSS's working
      directory and is ignored without complaint.
   Save the template with scale-axes only, so it forces the baseline and overrides nothing else.
-- **THE BOOK'S DEFINITION GOVERNS THE PICTURE, NOT THE TOOL'S DEFAULT (ch2 Pareto, 2026-08-21).**
+- **PARETO: KEEP EACH TOOL'S OWN CHART, NEVER ADD A CUMULATIVE LINE (decided 2026-12-07, OT walk
+  2.2 D1 = A, vertical; replaces the 2026-08-21 "no cumulative line in any tool" rule).**
   BEG defines a Pareto chart as "a type of bar graph with the bars in descending order" and prints
-  NO cumulative line - not in the worked example, not in the figure. But the Function Finder's R
-  syntax for the op carries `lines(bp, cumsum(counts), type="b")`, and Minitab's
-  `Stat > Quality Tools > Pareto Chart`, SPSS and JMP all draw a cumulative-percentage line by
-  DEFAULT. Ship those defaults and every tool teaches a chart the textbook does not define. The R
-  capture hid it: `cumsum` ran to 857 while `barplot` pinned the y-axis at the tallest bar, 200, so
-  the line was clipped off-plot and only a speck showed - a wrong spec that LOOKED almost right.
-  Before capturing any named chart type, read the book's definition and its printed figure, then
-  decide once for ALL NINE TOOLS - orientation included (BEG's worked Pareto is horizontal with
-  full category names; its figure is vertical). Deciding per tool is how a chapter ends up with
-  nine pictures of eight different charts.
+  no cumulative line. The panels follow what each tool does by default: Excel's Pareto, SPSS
+  (Display cumulative line is ticked by default), JMP's Pareto Plot and the Hawkes Tool draw a
+  cumulative-percentage line, and the panel does not tell a student to untick it. What a panel
+  must never do is ADD the line where a tool does not draw it: R's `barplot`, Rguroo's Barplot and
+  Minitab's bar chart with Decreasing Y have none, and none is added (the R
+  `lines(bp, cumsum(counts), type="b")` syntax is removed, F62). All nine tools draw the Pareto
+  VERTICAL. Decide a named chart type once for all nine tools, from the book's definition and its
+  printed figure; deciding per tool is how a chapter ends up with nine pictures of eight charts.
+  The R capture showed the cost of a wrong spec: `cumsum` ran to 857 while `barplot` pinned the
+  y-axis at the tallest bar, 200, so the added line was clipped off-plot and only a speck showed.
   A stem-and-leaf is a CONSOLE row (`r_ch<NN>.csv`, `r_capture.py`); every other chapter-2 graph -
   pie, bar, Pareto, histogram, line - is a PLOT row (`r_graph.csv`, `r_graph_capture.py`), because
   the console is empty for a plot call. Putting a plot example in the console spec captures a blank

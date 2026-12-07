@@ -34,7 +34,7 @@ First run opens a login page - sign in to Desmos once and the profile is kept in
 .minitab_profile).
 
 AFTER SAVING each one, put its URL hash in TEMPLATE_LINKS at the bottom of this
-file and in the panel text in build_ch02_otech.py, the way mdemasecpk is wired
+file and in the panel text in build_ch02_otech.py, the way jhewb6grwq is wired
 into the stem-and-leaf panels.
 """
 import json, os, sys
@@ -55,7 +55,7 @@ PROFILE = os.path.join(HERE, ".desmos_profile")
 # real data visibly changes the chart -- which is also what makes the recordings
 # worth watching.
 #
-# The stem-and-leaf template (mdemasecpk) was never affected: its sample data
+# The stem-and-leaf template (jhewb6grwq) was never affected: its sample data
 # belongs to no ch2 example.
 # Generic names too: "Freshmen"/"Sophomores" ARE the example's groups,
 # so a legend carrying them is as much of a giveaway as the counts were.
@@ -340,12 +340,14 @@ def main():
 
 
 # Fill these in as you save each template, then wire them into the panels in
-# build_ch02_otech.py exactly the way mdemasecpk is wired into the stem panels.
+# build_ch02_otech.py exactly the way jhewb6grwq is wired into the stem panels.
 TEMPLATE_LINKS = {
-    "stemleaf": "mdemasecpk",   # 2.3.3 / 2.3.4 / 2.3.5
-    "cluster":  "9c6d8iz1bt",   # 2.2.5   saved 2026-08-24
-    "stack":    "c6hamzqv5u",   # 2.2.6   saved 2026-08-24
-    "pie":      "o04sijoaoi",   # 2.2.2   saved 2026-08-24
+    # Company-account copies the panels link (OT walk 2.2, F68, 2026-12-07);
+    # the personal-account originals are retired.
+    "stemleaf": "jhewb6grwq",   # 2.3.3 / 2.3.4 / 2.3.5
+    "cluster":  "fsdgcqcbux",   # 2.2.5
+    "stack":    "z1obo72rvx",   # 2.2.6
+    "pie":      "dpkkifdtyf",   # 2.2.2
 }
 
 # THE SAVED VIEWPORT IS PART OF THE GRAPH. All three were first saved after

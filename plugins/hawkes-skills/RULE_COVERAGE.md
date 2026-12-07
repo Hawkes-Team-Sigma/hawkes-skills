@@ -336,7 +336,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-choice-count` | NOTE | 0/0 | — | 1 |
 | `answer-decimals-stored` | ERROR | 1/0 | — | 2 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
-| `answer-order-lock` | ERROR | 2/1 | 13 | 3 |
+| `answer-order-lock` | ERROR | 2/1 | 13 | 4 |
 | `aria-label-retired` | ERROR | 6/9 | 0, 7, 8, 13, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `bulk-upload-required-settings` | ERROR | 1/0 | — | 0 |

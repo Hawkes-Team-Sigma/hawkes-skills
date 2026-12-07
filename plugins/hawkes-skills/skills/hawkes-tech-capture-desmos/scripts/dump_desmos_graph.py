@@ -14,7 +14,7 @@ wall, driving desmos.com in a real page is not.
 
 USAGE
     python dump_desmos_graph.py 0a5cvt705b
-    python dump_desmos_graph.py mdemasecpk --json
+    python dump_desmos_graph.py jhewb6grwq --json
 
 Prints, in graph order: folders, every expression's id and latex, which are
 sliders, and anything that looks like a paste target (a literal list).

@@ -112,8 +112,8 @@ Some ops have no Desmos function at all — stem-and-leaf, pie, clustered bars,
 stacked bars. Each can still be BUILT, and ch2 ships four saved templates that a
 recording opens instead of starting from a blank calculator:
 
-    stem-and-leaf  mdemasecpk      pie      o04sijoaoi
-    clustered bar  9c6d8iz1bt      stacked  c6hamzqv5u
+    stem-and-leaf  jhewb6grwq      pie      dpkkifdtyf
+    clustered bar  fsdgcqcbux      stacked  z1obo72rvx
 
 `make_desmos_templates.py` builds them (emits a console snippet — nobody types
 thirty expressions by hand) and `dump_desmos_graph.py` prints any saved graph's
