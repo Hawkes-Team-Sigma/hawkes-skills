@@ -156,6 +156,8 @@ Each finding quotes the book's wording to use instead.
 
 **Job.** Compare each widget with the reference set the calling skill names, and with every widget of the same kind in the same chapter and the chapter before. Compare behaviour and structure, not content.
 
+**Shared frame parts are compared across ALL Explore types, not only within the widget's own type** (Hala 2026-12-06: the 3.3 walk let Outlier Showdown's How to Play box through without a Show/Hide button because the other Play games had none either). For the goal box (collapse button, heading), the scenario box, the part tabs, the step list, the end button and the source line, list what the Discover, Practice, Play, Think Statistically and Calculate widgets of this chapter and the chapter before do; a whole type that differs from the rest is a finding, not a match.
+
 **Load:**
 - hawkes-interactive-html: "Multi-part CYUs", "Controls", "Completion note", "Datum's goal", "Widget types and figures", "Title bar"
 - hawkes-widget-accessibility: the rule numbers for tabs, status messages and Reset
@@ -167,7 +169,7 @@ Each finding quotes the book's wording to use instead.
 - Same feedback structure: verdict first, then one line of work, then one line of meaning.
 - Same completion note text.
 - Same Datum rules.
-- Same goal box heading for the type.
+- Same goal box heading for the type, and the goal box collapses (Show/Hide) in every type.
 - Same end button.
 - Same typed-answer checking (decimals, tolerance, what a wrong typed value shows).
 - Same keyboard behaviour.
@@ -342,6 +344,7 @@ Report counts: "2,000 builds, 0 failures" or the failing seed.
 `Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`
 
 - With no person as author, the organization takes the author's place: `Source: Pew Research Center. "Title." ...`
+- **Short form for long data-file citations in a widget** (Hala 2026-12-06, Explore 3.3 Standard Score: "the source it too long"): when the full form would name several data files or long URLs, the widget shows one line, the agency, the survey and its years, with the survey name linked to its data page: `Source: National Center for Health Statistics, National Health and Nutrition Examination Survey, August 2021&ndash;August 2023.` Never flag this form as a finding.
 - Dates are written as the book writes them: `17 Sep. 2018`. The access date sits in brackets with no word in front: `(28 Jan. 2019)`.
 - Book models: `Source: Perrin, Andrew. "5 Facts About Americans and Video Games." 17 Sep. 2018. http://www.pewresearch.org/... (28 Jan. 2019).` and `Source: Pew Research Center. "Americans Still Prefer Watching to Reading the News - and Mostly Still Through Television." 29 Nov. 2018. http://www.journalism.org/... (9 Dec. 2018).`
 - Every part present in the source appears, in this order.

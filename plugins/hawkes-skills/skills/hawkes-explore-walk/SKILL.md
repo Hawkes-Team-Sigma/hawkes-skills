@@ -71,7 +71,8 @@ The distribution calculators (normal area, inverse normal, t) share one layout. 
 - Verdict words: "Correct." for a right answer, "Not quite." for a wrong one, as in the CYUs; never "Not a match." (lesson 2.2 walk H9, Hala 2026-12-04).
 
 **consistency:**
-- The same goal box heading for the type.
+- The same goal box heading for the type, with the Show/Hide collapse every type's goal box has.
+- Shared frame parts (goal box, scenario box, tabs, end button, source line) compared across every Explore type of this chapter and the chapter before, not only the widget's own type.
 - The same frame order: banner and tag, goal box, scenario, middle, ending, Datum's send-off, end button, data sources (skill "One frame for every type").
 - The same end button for the type.
 - The same Scenario menu behaviour.
