@@ -1,6 +1,6 @@
 # TI-84 routes (built 2026-12-06)
 
-Operations: 94 (Function Finder). built 37, FF only 17, gap 15, not in TI-84 25. Book screens: 121 examples. QB books scanned: BEG4 (89 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
+Operations: 94 (Function Finder). built 38, FF only 17, gap 14, not in TI-84 25. Book screens: 121 examples. QB books scanned: BEG4 (89 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
 
 Book screens and QB files with no catalog route: book none; QB BEG_4e_8_5_CQ5, BEG_4e_8_5_RD1.
 
@@ -12,7 +12,6 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 |---|---|---|---|---|---|---|
 | Qualitative Frequency Distribution | 2 | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Quantitative Frequency Distribution | 2 | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
-| Distinguishable Permutations | 4 | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Adjusted Exponential Smoothing | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Filtering Data | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
 | Forecasting Errors | - | - | 0 | 0 | 0 | gap: no TI-84 card in the Function Finder |
@@ -46,6 +45,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Descriptive Statistics: One Variable | 3 | STAT CALC 1:1-Var Stats, STAT EDIT 1:Edit (list editor), VARS Statistics / Y-Vars | 9 | 9 | 1 | built: book screens 9, QB cards 9 |
 | Percentile | 3 | LIST MATH 5:sum(, LIST OPS 1:SortA(, LIST OPS 3:dim(, STAT EDIT 1:Edit (list editor) | 0 | 3 | 2 | built: book screens 0, QB cards 3 |
 | Combination  (nCr) | 4 | MATH PRB 3:nCr | 8 | 0 | 1 | built: book screens 8, QB cards 0 |
+| Distinguishable Permutations | 4 | MATH PRB 4:! | 7 | 0 | 1 | built: book screens 7, QB cards 0 |
 | Factorial  (n!) | 4 | MATH PRB 4:! | 7 | 0 | 1 | built: book screens 7, QB cards 0 |
 | Permutation  (nPr) | 4 | MATH PRB 2:nPr | 5 | 0 | 1 | built: book screens 5, QB cards 0 |
 | Binomial Distribution | 5 | DISTR A:binompdf(, DISTR B:binomcdf(, STAT EDIT 1:Edit (list editor), STO→ | 4 | 7 | 1 | built: book screens 4, QB cards 7 |
@@ -141,7 +141,7 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | LIST OPS 3:dim( | list | 0 | 0 | 4 | ti_ref_dim |
 | MATH PRB 2:nPr | prob | 5 | 0 | 1 | ti_ref_ncr_npr |
 | MATH PRB 3:nCr | prob | 8 | 1 | 2 | ti_ref_ncr_npr |
-| MATH PRB 4:! | prob | 7 | 0 | 1 | ti_ref_factorial |
+| MATH PRB 4:! | prob | 7 | 0 | 2 | ti_ref_factorial |
 | MATH PRB 5:randInt( | prob | 1 | 0 | 1 | ti_ref_randint |
 | MATH PRB 8:randIntNoRep( | prob | 1 | 0 | 1 | ti_ref_randint |
 | MATRIX EDIT ([A], [B]) | helper | 2 | 3 | 1 | ti_ref_chi2_test |

@@ -613,14 +613,30 @@
     4
    ],
    "other_books": {},
-   "ff_cards": [],
-   "routes": [],
-   "key_routes": [],
-   "sources": [],
-   "book_screens": [],
+   "ff_cards": [
+    "Distinguishable Permutations"
+   ],
+   "routes": [
+    "MATH PRB 4:!"
+   ],
+   "key_routes": [
+    "MATH PRB 4:!"
+   ],
+   "sources": [
+    "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_symbols/sy_symbols.HTML"
+   ],
+   "book_screens": [
+    "ex_4_5_10",
+    "ex_4_5_11",
+    "ex_4_5_4a",
+    "ex_4_5_4b",
+    "ex_4_5_4c",
+    "ex_4_5_4d",
+    "ex_4_5_4e"
+   ],
    "qb_files": [],
-   "status": "gap",
-   "why": "no TI-84 card in the Function Finder"
+   "status": "built",
+   "why": "book screens 7, QB cards 0"
   },
   {
    "operation": "Binomial Distribution",

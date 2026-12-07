@@ -1120,7 +1120,8 @@
     "MATH PRB 4:!"
    ],
    "operations": [
-    "Factorial  (n!)"
+    "Factorial  (n!)",
+    "Distinguishable Permutations"
    ],
    "findings": []
   }
