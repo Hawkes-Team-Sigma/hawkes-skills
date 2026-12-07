@@ -8,6 +8,12 @@ release that made us change steps, results or grading (model: Minitab 22.5 -> 22
 
 
 
+## 2026-12-06: LET row says Microsoft 365 only
+- Requirements table, LET (8.5): "Excel 2021 or later, Microsoft 365 or Excel for the web" ->
+  "Microsoft 365 or Excel for the web" (Hawkes uses Excel 365 only; Hala "Yes, remove them"). The
+  same sentence left the Finder's 8.5 minimum-n card, Excel_Instructions, OT 8.5.6, the template and
+  the capture .bat. The other rows (2016, 2019, 2024) are unchanged. PDF regenerated.
+
 ## 2026-12-06: start rows = version current at the first screenshots
 - Hala: "well its not hard to know", "the screenshot has date and the releases has dates too" (replaces
   the "Keep current version" choice). First screenshots = first commit adding `<tool>_shots` in OT
