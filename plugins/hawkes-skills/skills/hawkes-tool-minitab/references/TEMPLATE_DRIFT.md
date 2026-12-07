@@ -1,6 +1,6 @@
-# Minitab tech-block template drift (2026-12-06)
+# Minitab tech-block template drift (2026-12-07)
 
-83 templates in tech_block_templates.json; 83 have a Minitab card. Findings: D 4, E 3, R 1.
+85 templates in tech_block_templates.json; 85 have a Minitab card. Findings: C 2, D 4, E 3, R 1.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -12,9 +12,10 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - none
 
-## C. Template routes the Finder card does not teach (0)
+## C. Template routes the Finder card does not teach (2)
 
-- none
+- 3.2_population_sd_ot: teaches Calc: STDEV, which no Finder card teaches
+- 3.2_population_variance: teaches Calc: STDEV, which no Finder card teaches
 
 ## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (4)
 

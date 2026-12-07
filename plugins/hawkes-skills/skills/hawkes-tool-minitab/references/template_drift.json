@@ -1,13 +1,14 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-07",
   "tool": "Minitab",
-  "templates": 83,
-  "with_card": 83,
+  "templates": 85,
+  "with_card": 85,
   "findings": {
    "E": 3,
    "R": 1,
-   "D": 4
+   "D": 4,
+   "C": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -498,8 +499,7 @@
    "routes": [
     "Calc > Calculator",
     "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
-    "Calc: CEIL",
-    "Stat > Power and Sample Size > Sample Size for Estimation"
+    "Calc: CEIL"
    ],
    "operations": [
     "Minimum Sample Size"
@@ -1077,6 +1077,38 @@
    ]
   },
   {
+   "template": "3.2_population_sd_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Calc > Calculator",
+    "Calc: N",
+    "Calc: SQRT",
+    "Calc: STDEV"
+   ],
+   "operations": [],
+   "findings": [
+    "C: teaches Calc: STDEV, which no Finder card teaches"
+   ]
+  },
+  {
+   "template": "3.2_population_variance",
+   "kind": "question",
+   "source": "BEG 3e 3.2.PCN2",
+   "card": true,
+   "routes": [
+    "Calc > Calculator",
+    "Calc: N",
+    "Calc: SQRT",
+    "Calc: STDEV"
+   ],
+   "operations": [],
+   "findings": [
+    "C: teaches Calc: STDEV, which no Finder card teaches"
+   ]
+  },
+  {
    "template": "3.3_percentile_value_ot",
    "kind": "ot",
    "source": "ch03/Example_3.3.1_other_technologies_inline.html",
@@ -1096,8 +1128,6 @@
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Calc > Calculator",
-    "Calc: SUM",
     "Stat > Tables > Tally Individual Variables"
    ],
    "operations": [

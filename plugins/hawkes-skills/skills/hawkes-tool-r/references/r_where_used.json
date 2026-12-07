@@ -647,6 +647,8 @@
     "2.1_frequency_distribution_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_ot",
+    "3.2_population_variance",
     "3.2_sample_sd_ot",
     "3.2_sample_variance_ot",
     "3.3_quartiles_ot",
@@ -1648,6 +1650,7 @@
    "tpl": [
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_ot",
     "9.2_welch_interval_ff",
     "9.3_paired_interval_ot"
    ]
@@ -3101,6 +3104,7 @@
     "10.2_z_test_ff",
     "10.3_t_test_ff",
     "11.4_two_proportion_z_test_ff",
+    "3.2_population_sd_ot",
     "5.1_variance_sd_ot",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_between",

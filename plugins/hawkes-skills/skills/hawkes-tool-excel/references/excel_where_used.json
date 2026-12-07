@@ -108,7 +108,6 @@
     ]
    },
    "tpl": [
-    "12.3_prediction_interval_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
     "8.3_t_interval_raw",
@@ -809,9 +808,7 @@
      "xl | Fitted Line Plot with Prediction Interval"
     ]
    },
-   "tpl": [
-    "12.3_prediction_interval_ff"
-   ]
+   "tpl": []
   },
   "F.DIST": {
    "ot": [
@@ -986,9 +983,7 @@
    ],
    "tool_docs_key": "excel_operators",
    "mentioned_only": {},
-   "tpl": [
-    "12.3_slope_test_ff"
-   ]
+   "tpl": []
   },
   "HYPGEOM.DIST": {
    "ot": [
@@ -1680,9 +1675,7 @@
    ],
    "tool_docs_key": "excel_percentile_exc",
    "mentioned_only": {},
-   "tpl": [
-    "3.3_percentile_value_ot"
-   ]
+   "tpl": []
   },
   "PERCENTRANK.INC": {
    "ot": [
@@ -1705,9 +1698,7 @@
      "BEG_4e_3_3_TB8"
     ]
    },
-   "tpl": [
-    "3.3_percentile_rank_ot"
-   ]
+   "tpl": []
   },
   "PERMUT": {
    "ot": [
@@ -2309,7 +2300,9 @@
      "xl | Subset Calculations"
     ]
    },
-   "tpl": []
+   "tpl": [
+    "3.2_population_sd_ot"
+   ]
   },
   "STDEV.S": {
    "ot": [
@@ -2789,12 +2782,7 @@
    ],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": [
-    "3.1_mean_median_mode_ot",
-    "3.1_mean_median_ot",
-    "3.2_sample_sd_ot",
-    "3.2_sample_variance_ot"
-   ]
+   "tpl": []
   },
   "ToolPak: F-Test Two-Sample for Variances": {
    "ot": [],
@@ -2969,7 +2957,9 @@
      "xl | Subset Calculations"
     ]
    },
-   "tpl": []
+   "tpl": [
+    "3.2_population_variance"
+   ]
   },
   "VAR.S": {
    "ot": [

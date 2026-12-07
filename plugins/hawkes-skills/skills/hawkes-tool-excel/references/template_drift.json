@@ -1,9 +1,9 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-07",
   "tool": "Excel",
-  "templates": 83,
-  "with_card": 83,
+  "templates": 85,
+  "with_card": 85,
   "findings": {
    "R": 1,
    "D": 4
@@ -44,7 +44,6 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "ToolPak: Descriptive Statistics",
     "VAR.S"
    ],
    "operations": [
@@ -305,8 +304,7 @@
    "routes": [
     "AVERAGE",
     "MEDIAN",
-    "MODE.MULT",
-    "ToolPak: Descriptive Statistics"
+    "MODE.MULT"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
@@ -985,7 +983,6 @@
    "source": "Hypothesis Test for Slope",
    "card": true,
    "routes": [
-    "Formula: typed arithmetic",
     "ToolPak: Regression"
    ],
    "operations": [
@@ -999,8 +996,6 @@
    "source": "Regression Prediction Intervals",
    "card": true,
    "routes": [
-    "AVERAGE",
-    "DEVSQ",
     "SQRT",
     "T.INV.2T",
     "ToolPak: Regression"
@@ -1110,8 +1105,7 @@
    "card": true,
    "routes": [
     "AVERAGE",
-    "MEDIAN",
-    "ToolPak: Descriptive Statistics"
+    "MEDIAN"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
@@ -1124,8 +1118,33 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "STDEV.S",
-    "ToolPak: Descriptive Statistics"
+    "STDEV.S"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_sd_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STDEV.P"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_variance",
+   "kind": "question",
+   "source": "BEG 3e 3.2.PCN2",
+   "card": true,
+   "routes": [
+    "VAR.P"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
@@ -1139,7 +1158,6 @@
    "card": true,
    "routes": [
     "COUNT",
-    "PERCENTILE.EXC",
     "SMALL"
    ],
    "operations": [
@@ -1154,12 +1172,9 @@
    "card": true,
    "routes": [
     "COUNT",
-    "COUNTIF",
-    "PERCENTRANK.INC"
+    "COUNTIF"
    ],
-   "operations": [
-    "Percentile"
-   ],
+   "operations": [],
    "findings": []
   },
   {

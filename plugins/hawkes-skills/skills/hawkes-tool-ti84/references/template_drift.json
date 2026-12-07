@@ -2,8 +2,8 @@
  "meta": {
   "built": "2026-12-07",
   "tool": "TI-84",
-  "templates": 83,
-  "with_card": 83,
+  "templates": 85,
+  "with_card": 85,
   "findings": {
    "R": 1,
    "D": 4,
@@ -1048,6 +1048,34 @@
    "template": "3.2_sample_sd_ot",
    "kind": "ot",
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_sd_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_variance",
+   "kind": "question",
+   "source": "BEG 3e 3.2.PCN2",
    "card": true,
    "routes": [
     "STAT CALC 1:1-Var Stats",
