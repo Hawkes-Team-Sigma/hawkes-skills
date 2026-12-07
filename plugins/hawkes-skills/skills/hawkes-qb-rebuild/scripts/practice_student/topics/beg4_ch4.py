@@ -100,7 +100,7 @@ def txt(q, s, row):
     """The words of a field as the student reads them: values filled in, figures, styles and comments removed.
     Letters written one tag at a time (the alleles c c) stay together."""
     h = re.sub(r'<svg.*?</svg>|<style.*?</style>|<!--.*?-->', ' ', fill(q, s or '', row), flags=re.S)
-    t = _clean(html_to_text(re.sub(r'<(?:br|/p|/div|/td|/th|/li)[^>]*>', r'\g<0> ', h)).replace('{,}', ''))
+    t = _clean(html_to_text(re.sub(r'<(?:br|/p|/div|/td|/th|/li)\b[^>]*>', r'\g<0> ', h)).replace('{,}', ''))
     t = re.sub(r'([(\[“]) ', r'\1', t)
     return re.sub(r' ([,.;:)\]”%])', r'\1', re.sub(r'(\d) -(?=[a-z])', r'\1-', t))
 

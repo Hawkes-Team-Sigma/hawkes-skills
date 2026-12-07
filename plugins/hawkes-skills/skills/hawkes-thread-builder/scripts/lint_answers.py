@@ -75,7 +75,7 @@ def lint_file(path, max_hint, parity_ratio, findings):
 
 PROMPT_WORDS = 40          # a part question longer than this is checked by hand (rule 5)
 REPEAT_RUN = 6             # this many words in a row shared with the stem = a restatement
-LEAD_IN = re.compile(r"^(recall that|remember that|note that|the type of data determines)", re.I)
+LEAD_IN = re.compile(r"^(recall that|remember that|note that|the type of data determines)\b", re.I)
 _TOK = re.compile(r"@Expression\[\d+\]|@Variable\S*|[A-Za-z’']+|\d+(?:\.\d+)?")
 _EXEMPT = re.compile(r"using your answer to the previous part|round (?:your answers?|the endpoints) to", re.I)
 
