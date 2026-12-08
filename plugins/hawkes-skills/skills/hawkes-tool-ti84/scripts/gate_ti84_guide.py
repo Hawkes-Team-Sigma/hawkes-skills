@@ -47,12 +47,24 @@ def names(route, text):
     if route.startswith('APPS '):
         app = route[5:].split(' (')[0]
         return re.search(r'(?<!\w)' + re.escape(app) + r'(?!\w)', text) is not None
+    w = A.route_words(route)
+    if w.endswith('('):
+        t = re.sub(r'\s*(?:>|›|&gt;)\s*', ' > ', text)
+        return re.search(r'(?<![\w])' + re.escape(w), t) is not None
     return A.guide_words(route, text)
 
 
 def doc_ok(key):
     d = T.DOCS.get(key) or {}
     return bool(d.get('url') and (d.get('quote') or '').strip())
+
+
+def resolves(e):
+    """Every evidence item must resolve: a tool_docs key with a TI quote and link, or a capture file on disk."""
+    items = e.get('evidence', [])
+    return bool(items) and all((x.get('tool_docs') and doc_ok(x['tool_docs'])) or
+                               (x.get('capture') and os.path.exists(os.path.join(G, x['capture'])))
+                               for x in items)
 
 
 def main():
@@ -75,7 +87,7 @@ def main():
         fails.append((row['section'] if row else '-', code, msg))
 
     for r in rows:
-        ops = []
+        ops = []   # (operation, card name the row uses or None when it names the operation)
         for c in A.card_names(r['card']):
             k = A.norm(c.split(': ', 1)[-1])
             if not ({k, A.norm(c)} & (ti_cards | set(by_card))):
@@ -83,11 +95,12 @@ def main():
             o = exact.get(c.strip().lower()) or exact.get(c.split(': ', 1)[-1].strip().lower()) \
                 or by_card.get(k) or by_card.get(A.norm(c))
             if o:
-                ops.append(o)
+                full = c.strip()
+                ops.append((o, full if full in o['ff_cards'] else None))
         # G1: every main route of the cards is named in the TI-84 cell
-        for o in ops:
-            for f in o['key_routes']:
-                if B.CATALOG.get(f, ('',))[0] == 'helper':
+        for o, card in ops:
+            for f in o['main_routes']:
+                if card and card not in (where.get(f) or {}).get('ff', []):
                     continue
                 if not names(f, r['tool'] + ' ' + r['diff']):
                     fail(r, 'G1', 'card "%s" teaches %s; the row ("%s") does not name it'
@@ -95,7 +108,15 @@ def main():
         # G2 / G3: every route named in the TI-84 cell has evidence
         named = [rt for rt in B.CATALOG if names(rt, r['tool'])]
         if not named:
-            fail(r, 'G3', 'the TI-84 cell ("%s") names no known route' % r['tool'])
+            cell = [e for e in evid if e.get('section') == r['section'] and e.get('cell') == 'tool'
+                    and e.get('text') == r['tool']]
+            if not cell:
+                fail(r, 'G3', 'the TI-84 cell ("%s") names no known route and has no evidence entry' % r['tool'])
+            for e in cell:
+                if not resolves(e):
+                    fail(r, 'G3', 'the TI-84 cell ("%s"): its evidence does not resolve' % r['tool'])
+                if not e.get('approved'):
+                    fail(r, 'G3', 'the TI-84 cell ("%s"): evidence not approved by Hala' % r['tool'])
         for rt in named:
             keys = B.CATALOG[rt][1]
             capt = (where.get(rt) or {}).get('book') or []
@@ -103,14 +124,12 @@ def main():
                 fail(r, 'G2', 'route %s has no TI source quote and no capture on file' % rt)
         # G4: a difference needs an approved evidence entry
         if r['diff'].strip():
-            hit = [e for e in evid if e.get('section') == r['section'] and e.get('text') == r['diff']]
+            hit = [e for e in evid if e.get('section') == r['section'] and e.get('cell', 'diff') == 'diff'
+                   and e.get('text') == r['diff']]
             if not hit:
                 fail(r, 'G4', 'difference "%s" has no evidence entry' % r['diff'])
             for e in hit:
-                good = [x for x in e.get('evidence', []) if
-                        (x.get('tool_docs') and doc_ok(x['tool_docs'])) or
-                        (x.get('capture') and os.path.exists(os.path.join(G, x['capture'])))]
-                if not good:
+                if not resolves(e):
                     fail(r, 'G4', 'difference "%s": its evidence does not resolve' % r['diff'])
                 if not e.get('approved'):
                     fail(r, 'G4', 'difference "%s": evidence not approved by Hala' % r['diff'])

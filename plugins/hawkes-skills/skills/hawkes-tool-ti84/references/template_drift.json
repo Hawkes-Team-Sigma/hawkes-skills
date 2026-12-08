@@ -2,12 +2,10 @@
  "meta": {
   "built": "2026-12-07",
   "tool": "TI-84",
-  "templates": 84,
-  "with_card": 84,
+  "templates": 90,
+  "with_card": 90,
   "findings": {
-   "R": 1,
    "E": 1,
-   "D": 4,
    "C": 1,
    "B": 1
   },
@@ -170,7 +168,6 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden=\"true\"><code>(<span style=\"background:#fff3bf[^>]*>\\\\[column name\\\\]</span>) &",
     "E: BEG_4e_8_3_RD1 shares STAT TESTS 8:TInterval but also teaches DISTR 4:invT( (advisory)"
    ]
   },
@@ -282,6 +279,20 @@
     "STAT CALC 1:1-Var Stats",
     "STAT EDIT 1:Edit (list editor)",
     "VARS Statistics / Y-Vars"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.3_quartiles_iqr_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.4a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
@@ -531,15 +542,15 @@
    "source": "z-Test (mean, sigma known)",
    "card": true,
    "routes": [
+    "DISTR 3:invNorm(",
     "STAT EDIT 1:Edit (list editor)",
-    "STAT TESTS 1:Z-Test"
+    "STAT TESTS 1:Z-Test",
+    "STO→"
    ],
    "operations": [
     "z-Test (mean, sigma known)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (z-Test (mean, sigma known)); run make_tech_block_templates.py --only 10.2_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.1_two_sample_z_test_ff",
@@ -563,15 +574,15 @@
    "source": "t-Test (mean, sigma unknown)",
    "card": true,
    "routes": [
+    "DISTR 4:invT(",
     "STAT EDIT 1:Edit (list editor)",
-    "STAT TESTS 2:T-Test"
+    "STAT TESTS 2:T-Test",
+    "STO→"
    ],
    "operations": [
     "t-Test (mean, sigma unknown)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (t-Test (mean, sigma unknown)); run make_tech_block_templates.py --only 10.3_t_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.4_one_proportion_z_test_ff",
@@ -579,14 +590,17 @@
    "source": "One-Proportion z-Test",
    "card": true,
    "routes": [
-    "STAT TESTS 5:1-PropZTest"
+    "DISTR 3:invNorm(",
+    "LIST MATH 5:sum(",
+    "LIST OPS 3:dim(",
+    "STAT EDIT 1:Edit (list editor)",
+    "STAT TESTS 5:1-PropZTest",
+    "STO→"
    ],
    "operations": [
     "One-Proportion z-Test"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (One-Proportion z-Test); run make_tech_block_templates.py --only 10.4_one_proportion_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.4_two_proportion_z_test_ff",
@@ -652,15 +666,14 @@
    "source": "Chi-Square Test for Association",
    "card": true,
    "routes": [
+    "LIST MATH 5:sum(",
     "MATRIX EDIT ([A], [B])",
     "STAT TESTS C:χ²-Test"
    ],
    "operations": [
     "Chi-Square Test for Association"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Test for Association); run make_tech_block_templates.py --only 10.7_association_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.2_two_sample_t_test_ff",
@@ -741,6 +754,17 @@
    "operations": [
     "Two-Sample z-Interval (means)"
    ],
+   "findings": []
+  },
+  {
+   "template": "9.2_welch_critical_t",
+   "kind": "ot",
+   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "DISTR 4:invT("
+   ],
+   "operations": [],
    "findings": []
   },
   {
@@ -1047,7 +1071,35 @@
    "findings": []
   },
   {
+   "template": "3.2_sample_sd_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
    "template": "3.2_population_sd_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STAT CALC 1:1-Var Stats",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_sd_cv_ot",
    "kind": "ot",
    "source": "ch03/Example_3.2.3_other_technologies_inline.html",
    "card": true,
@@ -1089,6 +1141,20 @@
    "findings": []
   },
   {
+   "template": "3.3_percentile_value_file_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "LIST OPS 1:SortA(",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Percentile"
+   ],
+   "findings": []
+  },
+  {
    "template": "3.3_percentile_rank_ot",
    "kind": "ot",
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
@@ -1096,6 +1162,20 @@
    "routes": [
     "LIST MATH 5:sum(",
     "LIST OPS 3:dim(",
+    "STAT EDIT 1:Edit (list editor)"
+   ],
+   "operations": [
+    "Percentile"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.3_percentile_rank_file_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "LIST OPS 1:SortA(",
     "STAT EDIT 1:Edit (list editor)"
    ],
    "operations": [

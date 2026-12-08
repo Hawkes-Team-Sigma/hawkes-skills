@@ -93,6 +93,26 @@ ROUTES = [
 ]
 CATALOG = {r: (k, keys) for r, k, keys, _ in ROUTES}
 GENERIC = {r for r, k, _, _ in ROUTES if k == 'helper'}
+# Guide rows (Hala 'Yes, all three' 2026-12-07): main_routes = key_routes minus these. A guide row must
+# name every main route its cards teach; it need not repeat a setup step or a route the card only
+# mentions. A route a row DOES name still needs evidence (gate_ti84_guide.py G2).
+# Setup steps, per operation (Percentile and Sorting Data keep sum(, dim(, SortA( as their method).
+_RAW_COUNT = 'counts successes or n from raw data for the main command'
+SETUP = {
+    ('Dot Plot', 'LIST OPS 1:SortA('): 'sorts the values before the dot plot is built',
+    ('One-Proportion z-Test', 'LIST MATH 5:sum('): _RAW_COUNT,
+    ('One-Proportion z-Test', 'LIST OPS 3:dim('): _RAW_COUNT,
+    ('Two-Proportion z-Test', 'LIST MATH 5:sum('): _RAW_COUNT,
+    ('Two-Proportion z-Test', 'LIST OPS 3:dim('): _RAW_COUNT,
+    ('Chi-Square Test for a Variance / Standard Deviation', 'LIST MATH 7:stdDev('): 'finds s from raw data for the test statistic',
+    ('Chi-Square Test for a Variance / Standard Deviation', 'LIST OPS 3:dim('): 'counts n from raw data for the test statistic',
+    ('Chi-Square Test for Goodness of Fit', 'LIST MATH 5:sum('): 'adds the observed counts for the expected counts',
+    ('Chi-Square Test for Association', 'LIST MATH 5:sum('): 'adds row or column totals',
+}
+SETUP_ANY = {'ZOOM 9:ZoomStat': 'fits the window to the plot'}
+MENTION_ONLY = {
+    ('Simple Linear Regression', 'STAT CALC 4:LinReg(ax+b)'): 'the card names it only as "an equivalent alternate"',
+}
 # Operations TI has no command for, with the tool_docs key whose quote shows it
 MENUS = 'ti_ref_stat_menus'
 ABSENT = {'Chi-Square Critical Value': 'ti_ref_inverse_functions', 'F Critical Value': 'ti_ref_inverse_functions',
@@ -273,6 +293,9 @@ def main():
             hits = [c for c in ti_steps if c.split(' ')[0] == stem and c.split(':')[0].strip() != stem]
         return hits
 
+    def _why_not_main(o, r):
+        return SETUP.get((o, r)) or SETUP_ANY.get(r) or MENTION_ONLY.get((o, r))
+
     owned = {c: op['n'] for op in DATA for c in ti_steps
              if c == op['n'] or c.startswith(op['n'] + ':') or c.startswith(op['n'] + ' ')}
     rows = []
@@ -309,7 +332,10 @@ def main():
         rows.append({
             'operation': op['n'], 'topic': op.get('topic'), 'beg4_chapters': op.get('ch', []),
             'other_books': {b: BOOK_SEC.get(b, {}).get(slug) for b in ('DIS4', 'DBS2') if BOOK_SEC.get(b, {}).get(slug)},
-            'ff_cards': cards, 'routes': routes, 'key_routes': key_routes, 'sources': card_srcs,
+            'ff_cards': cards, 'routes': routes, 'key_routes': key_routes,
+            'main_routes': [r for r in key_routes if not _why_not_main(op['n'], r)],
+            'not_main': {r: _why_not_main(op['n'], r) for r in key_routes if _why_not_main(op['n'], r)},
+            'sources': card_srcs,
             'book_screens': book, 'qb_files': qb, 'status': status, 'why': why})
 
     where = {}

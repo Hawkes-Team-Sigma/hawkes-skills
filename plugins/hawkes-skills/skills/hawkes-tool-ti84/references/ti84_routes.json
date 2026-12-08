@@ -50,6 +50,11 @@
     "MATH PRB 5:randInt(",
     "MATH PRB 8:randIntNoRep("
    ],
+   "main_routes": [
+    "MATH PRB 5:randInt(",
+    "MATH PRB 8:randIntNoRep("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_r.HTML"
    ],
@@ -86,6 +91,10 @@
    "key_routes": [
     "STAT PLOT"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/discontinued/graphing/EN/TI-84Plus-C-Guidebook_EN.pdf"
    ],
@@ -122,6 +131,10 @@
    "key_routes": [
     "STAT PLOT"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/discontinued/graphing/EN/TI-84Plus-C-Guidebook_EN.pdf"
    ],
@@ -157,6 +170,10 @@
    "key_routes": [
     "STAT PLOT"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
@@ -187,6 +204,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -221,6 +240,13 @@
     "STAT PLOT",
     "ZOOM 9:ZoomStat"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {
+    "LIST OPS 1:SortA(": "sorts the values before the dot plot is built",
+    "ZOOM 9:ZoomStat": "fits the window to the plot"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML",
@@ -259,6 +285,10 @@
    "key_routes": [
     "STAT PLOT"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
@@ -295,6 +325,10 @@
    "key_routes": [
     "STAT PLOT"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
@@ -333,6 +367,11 @@
     "LIST OPS 2:SortD(",
     "STAT PLOT"
    ],
+   "main_routes": [
+    "LIST OPS 2:SortD(",
+    "STAT PLOT"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
@@ -371,6 +410,10 @@
    "key_routes": [
     "APPS CellSheet (Charts > Bar, Pie)"
    ],
+   "main_routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
     "https://education.ti.com/-/media/86302FBA82C5451680812FC631DA3D7D",
@@ -402,6 +445,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -435,6 +480,10 @@
    "key_routes": [
     "STAT CALC 1:1-Var Stats"
    ],
+   "main_routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/34473"
    ],
@@ -492,6 +541,12 @@
     "LIST OPS 1:SortA(",
     "LIST OPS 3:dim("
    ],
+   "main_routes": [
+    "LIST MATH 5:sum(",
+    "LIST OPS 1:SortA(",
+    "LIST OPS 3:dim("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_d.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
@@ -531,6 +586,12 @@
     "STAT PLOT",
     "ZOOM 9:ZoomStat"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {
+    "ZOOM 9:ZoomStat": "fits the window to the plot"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
@@ -563,6 +624,10 @@
    "key_routes": [
     "MATH PRB 3:nCr"
    ],
+   "main_routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_n.HTML"
    ],
@@ -603,6 +668,10 @@
    "key_routes": [
     "MATH PRB 4:!"
    ],
+   "main_routes": [
+    "MATH PRB 4:!"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_symbols/sy_symbols.HTML"
    ],
@@ -642,6 +711,10 @@
    "key_routes": [
     "MATH PRB 2:nPr"
    ],
+   "main_routes": [
+    "MATH PRB 2:nPr"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_n.HTML"
    ],
@@ -672,6 +745,10 @@
    "key_routes": [
     "MATH PRB 4:!"
    ],
+   "main_routes": [
+    "MATH PRB 4:!"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_symbols/sy_symbols.HTML"
    ],
@@ -718,6 +795,11 @@
     "DISTR A:binompdf(",
     "DISTR B:binomcdf("
    ],
+   "main_routes": [
+    "DISTR A:binompdf(",
+    "DISTR B:binomcdf("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_b.HTML"
    ],
@@ -769,6 +851,11 @@
     "DISTR C:poissonpdf(",
     "DISTR D:poissoncdf("
    ],
+   "main_routes": [
+    "DISTR C:poissonpdf(",
+    "DISTR D:poissoncdf("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
    ],
@@ -815,6 +902,10 @@
    "key_routes": [
     "MATH PRB 3:nCr"
    ],
+   "main_routes": [
+    "MATH PRB 3:nCr"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_n.HTML"
    ],
@@ -854,6 +945,10 @@
    "key_routes": [
     "DISTR 2:normalcdf("
    ],
+   "main_routes": [
+    "DISTR 2:normalcdf("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/36295",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_n.HTML"
@@ -935,6 +1030,10 @@
    "key_routes": [
     "DISTR 3:invNorm("
    ],
+   "main_routes": [
+    "DISTR 3:invNorm("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
    ],
@@ -984,6 +1083,10 @@
    "key_routes": [
     "DISTR 4:invT("
    ],
+   "main_routes": [
+    "DISTR 4:invT("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
    ],
@@ -1028,6 +1131,10 @@
    "key_routes": [
     "STAT TESTS 7:ZInterval"
    ],
+   "main_routes": [
+    "STAT TESTS 7:ZInterval"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
    ],
@@ -1065,6 +1172,10 @@
    "key_routes": [
     "STAT TESTS 8:TInterval"
    ],
+   "main_routes": [
+    "STAT TESTS 8:TInterval"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_t.HTML"
    ],
@@ -1102,6 +1213,10 @@
    "key_routes": [
     "STAT TESTS A:1-PropZInt"
    ],
+   "main_routes": [
+    "STAT TESTS A:1-PropZInt"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
    ],
@@ -1133,6 +1248,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -1156,6 +1273,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -1185,15 +1304,22 @@
    "key_routes": [
     "STAT TESTS 9:2-SampZInt"
    ],
+   "main_routes": [
+    "STAT TESTS 9:2-SampZInt"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
    ],
    "book_screens": [
     "ex_9_1_3"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
    "status": "built",
-   "why": "book screens 1, QB cards 0"
+   "why": "book screens 1, QB cards 2"
   },
   {
    "operation": "Two-Sample t-Interval (independent)",
@@ -1218,6 +1344,10 @@
    "key_routes": [
     "STAT TESTS 0:2-SampTInt"
    ],
+   "main_routes": [
+    "STAT TESTS 0:2-SampTInt"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
    ],
@@ -1256,6 +1386,10 @@
    "key_routes": [
     "STAT TESTS 8:TInterval"
    ],
+   "main_routes": [
+    "STAT TESTS 8:TInterval"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_t.HTML"
    ],
@@ -1291,6 +1425,10 @@
    "key_routes": [
     "STAT TESTS B:2-PropZInt"
    ],
+   "main_routes": [
+    "STAT TESTS B:2-PropZInt"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML"
    ],
@@ -1298,10 +1436,11 @@
     "ex_9_4_3"
    ],
    "qb_files": [
+    "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
    "status": "built",
-   "why": "book screens 1, QB cards 1"
+   "why": "book screens 1, QB cards 2"
   },
   {
    "operation": "z-Test (mean, sigma known)",
@@ -1330,6 +1469,11 @@
     "DISTR 3:invNorm(",
     "STAT TESTS 1:Z-Test"
    ],
+   "main_routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 1:Z-Test"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
@@ -1370,6 +1514,11 @@
     "DISTR 4:invT(",
     "STAT TESTS 2:T-Test"
    ],
+   "main_routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 2:T-Test"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_t.HTML"
@@ -1414,6 +1563,14 @@
     "LIST OPS 3:dim(",
     "STAT TESTS 5:1-PropZTest"
    ],
+   "main_routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 5:1-PropZTest"
+   ],
+   "not_main": {
+    "LIST MATH 5:sum(": "counts successes or n from raw data for the main command",
+    "LIST OPS 3:dim(": "counts successes or n from raw data for the main command"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_d.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML",
@@ -1451,6 +1608,13 @@
     "LIST MATH 7:stdDev(",
     "LIST OPS 3:dim("
    ],
+   "main_routes": [
+    "DISTR 8:χ²cdf("
+   ],
+   "not_main": {
+    "LIST MATH 7:stdDev(": "finds s from raw data for the test statistic",
+    "LIST OPS 3:dim(": "counts n from raw data for the test statistic"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_c.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_d.HTML",
@@ -1482,6 +1646,8 @@
    ],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
    ],
@@ -1514,6 +1680,10 @@
    "key_routes": [
     "DISTR 8:χ²cdf("
    ],
+   "main_routes": [
+    "DISTR 8:χ²cdf("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_c.HTML"
    ],
@@ -1551,6 +1721,12 @@
     "LIST MATH 5:sum(",
     "STAT TESTS D:χ²GOF-Test"
    ],
+   "main_routes": [
+    "STAT TESTS D:χ²GOF-Test"
+   ],
+   "not_main": {
+    "LIST MATH 5:sum(": "adds the observed counts for the expected counts"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_c.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
@@ -1588,6 +1764,12 @@
     "LIST MATH 5:sum(",
     "STAT TESTS C:χ²-Test"
    ],
+   "main_routes": [
+    "STAT TESTS C:χ²-Test"
+   ],
+   "not_main": {
+    "LIST MATH 5:sum(": "adds row or column totals"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_c.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
@@ -1630,6 +1812,11 @@
     "DISTR 3:invNorm(",
     "STAT TESTS 3:2-SampZTest"
    ],
+   "main_routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 3:2-SampZTest"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
@@ -1669,6 +1856,11 @@
     "DISTR 4:invT(",
     "STAT TESTS 4:2-SampTTest"
    ],
+   "main_routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 4:2-SampTTest"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
@@ -1709,6 +1901,11 @@
     "DISTR 4:invT(",
     "STAT TESTS 2:T-Test"
    ],
+   "main_routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS 2:T-Test"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_t.HTML"
@@ -1753,6 +1950,14 @@
     "LIST OPS 3:dim(",
     "STAT TESTS 6:2-PropZTest"
    ],
+   "main_routes": [
+    "DISTR 3:invNorm(",
+    "STAT TESTS 6:2-PropZTest"
+   ],
+   "not_main": {
+    "LIST MATH 5:sum(": "counts successes or n from raw data for the main command",
+    "LIST OPS 3:dim(": "counts successes or n from raw data for the main command"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
    ],
@@ -1792,6 +1997,10 @@
    "key_routes": [
     "STAT TESTS E:2-SampFTest"
    ],
+   "main_routes": [
+    "STAT TESTS E:2-SampFTest"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_f.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
@@ -1830,6 +2039,10 @@
    "key_routes": [
     "STAT TESTS H:ANOVA("
    ],
+   "main_routes": [
+    "STAT TESTS H:ANOVA("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_f.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
@@ -1865,6 +2078,12 @@
     "STAT PLOT",
     "ZOOM 9:ZoomStat"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {
+    "ZOOM 9:ZoomStat": "fits the window to the plot"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
@@ -1900,6 +2119,11 @@
     "CATALOG DiagnosticOn",
     "STAT CALC 8:LinReg(a+bx)"
    ],
+   "main_routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_d.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_l.HTML"
@@ -1938,6 +2162,11 @@
     "CATALOG DiagnosticOn",
     "STAT CALC 8:LinReg(a+bx)"
    ],
+   "main_routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_d.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_l.HTML"
@@ -1977,6 +2206,12 @@
     "STAT CALC 4:LinReg(ax+b)",
     "STAT CALC 8:LinReg(a+bx)"
    ],
+   "main_routes": [
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "not_main": {
+    "STAT CALC 4:LinReg(ax+b)": "the card names it only as \"an equivalent alternate\""
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_l.HTML"
    ],
@@ -2014,6 +2249,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2037,6 +2274,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2058,6 +2297,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2079,6 +2320,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2102,6 +2345,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2131,6 +2376,10 @@
    "key_routes": [
     "DISTR 3:invNorm("
    ],
+   "main_routes": [
+    "DISTR 3:invNorm("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_i.HTML"
    ],
@@ -2158,6 +2407,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2188,6 +2439,11 @@
     "LIST OPS 1:SortA(",
     "LIST OPS 2:SortD("
    ],
+   "main_routes": [
+    "LIST OPS 1:SortA(",
+    "LIST OPS 2:SortD("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
    ],
@@ -2211,6 +2467,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2241,6 +2499,10 @@
    "key_routes": [
     "STAT CALC 1:1-Var Stats"
    ],
+   "main_routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_v.HTML"
    ],
@@ -2272,6 +2534,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2301,6 +2565,10 @@
    "key_routes": [
     "DISTR 0:Fcdf("
    ],
+   "main_routes": [
+    "DISTR 0:Fcdf("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_f.HTML"
    ],
@@ -2324,6 +2592,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2354,6 +2624,12 @@
     "STAT PLOT",
     "ZOOM 9:ZoomStat"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {
+    "ZOOM 9:ZoomStat": "fits the window to the plot"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
@@ -2386,6 +2662,10 @@
    "key_routes": [
     "APPS CellSheet (Charts > Bar, Pie)"
    ],
+   "main_routes": [
+    "APPS CellSheet (Charts > Bar, Pie)"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/-/media/55259962B0A04C48BCC8F614A4A9E1D9",
     "https://education.ti.com/-/media/86302FBA82C5451680812FC631DA3D7D",
@@ -2416,6 +2696,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2445,6 +2727,10 @@
    "key_routes": [
     "STAT PLOT"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
@@ -2473,6 +2759,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2494,6 +2782,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2515,6 +2805,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2536,6 +2828,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2557,6 +2851,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2578,6 +2874,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2605,6 +2903,10 @@
    "key_routes": [
     "DISTR DRAW 1:ShadeNorm("
    ],
+   "main_routes": [
+    "DISTR DRAW 1:ShadeNorm("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
    ],
@@ -2637,6 +2939,12 @@
     "STAT PLOT",
     "ZOOM 9:ZoomStat"
    ],
+   "main_routes": [
+    "STAT PLOT"
+   ],
+   "not_main": {
+    "ZOOM 9:ZoomStat": "fits the window to the plot"
+   },
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_p.HTML",
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_z.HTML"
@@ -2661,6 +2969,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2692,6 +3002,10 @@
    "key_routes": [
     "STAT TESTS G:LinRegTInt"
    ],
+   "main_routes": [
+    "STAT TESTS G:LinRegTInt"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_l.HTML"
    ],
@@ -2726,6 +3040,11 @@
     "DISTR 4:invT(",
     "STAT TESTS F:LinRegTTest"
    ],
+   "main_routes": [
+    "DISTR 4:invT(",
+    "STAT TESTS F:LinRegTTest"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_l.HTML"
    ],
@@ -2751,6 +3070,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2772,6 +3093,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2793,6 +3116,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2816,6 +3141,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2845,6 +3172,10 @@
    "key_routes": [
     "DISTR 6:tcdf("
    ],
+   "main_routes": [
+    "DISTR 6:tcdf("
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_t.HTML"
    ],
@@ -2865,6 +3196,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2883,6 +3216,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2901,6 +3236,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2919,6 +3256,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2937,6 +3276,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2955,6 +3296,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2973,6 +3316,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -2991,6 +3336,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -3009,6 +3356,8 @@
    "ff_cards": [],
    "routes": [],
    "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
    "sources": [],
    "book_screens": [],
    "qb_files": [],
@@ -3034,6 +3383,10 @@
    "key_routes": [
     "STAT CALC 1:1-Var Stats"
    ],
+   "main_routes": [
+    "STAT CALC 1:1-Var Stats"
+   ],
+   "not_main": {},
    "sources": [
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_v.HTML"
    ],

@@ -210,6 +210,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "11.1_two_sample_z_test_ff",
     "11.4_two_proportion_z_test_ff",
     "6.4_value_for_area_ot",
@@ -237,7 +239,8 @@
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
     "BEG_4e_8_3_TH5",
-    "BEG_4e_9_2_RD1"
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
    ],
    "ff": [
     "Hypothesis Test for Slope",
@@ -254,10 +257,12 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.3_t_test_ff",
     "11.2_two_sample_t_test_ff",
     "12.3_slope_test_ff",
     "8.2_critical_t",
-    "9.2_pooled_summary_critical_value"
+    "9.2_pooled_summary_critical_value",
+    "9.2_welch_critical_t"
    ]
   },
   "DISTR 6:tcdf(": {
@@ -457,7 +462,9 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.4_one_proportion_z_test_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
     "11.4_two_proportion_z_test_ff",
     "3.3_percentile_rank_ot"
    ]
@@ -501,6 +508,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.3_percentile_rank_file_ot",
+    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot"
    ]
   },
@@ -543,6 +552,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.4_one_proportion_z_test_ff",
     "11.4_two_proportion_z_test_ff",
     "3.3_percentile_rank_ot"
    ]
@@ -786,10 +796,13 @@
    "tpl": [
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
     "3.2_sample_sd_ot",
+    "3.2_sample_sd_two_lists_ot",
     "3.2_sample_variance_ot",
+    "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot"
@@ -947,6 +960,7 @@
    "tpl": [
     "10.2_z_test_ff",
     "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "10.6_goodness_of_fit_ff",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
@@ -961,12 +975,17 @@
     "2.1_frequency_distribution_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
     "3.2_sample_sd_ot",
+    "3.2_sample_sd_two_lists_ot",
     "3.2_sample_variance_ot",
+    "3.3_percentile_rank_file_ot",
     "3.3_percentile_rank_ot",
+    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot",
+    "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
@@ -1245,7 +1264,10 @@
    "book": [
     "ex_9_1_3"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
    "ff": [
     "Two-Sample z-Interval (means)"
    ],
@@ -1292,6 +1314,7 @@
     "ex_9_4_3"
    ],
    "qb": [
+    "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
    "ff": [
@@ -1499,6 +1522,9 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "10.6_goodness_of_fit_ff",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
