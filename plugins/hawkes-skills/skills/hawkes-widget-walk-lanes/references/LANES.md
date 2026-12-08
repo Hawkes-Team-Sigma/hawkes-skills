@@ -16,10 +16,12 @@ Where a skill line and a newer memory disagree, the memory wins: for example, cy
 
 ## 1. `student`: walk as a student
 
-**Job.** Do the widget the way a student who just read the section would:
-- read every screen before acting
-- pick a wrong answer first at least once per question, then the right one
-- use Reset or New values once
+**Job.** Do the widget the way a student who just read the section would: **in the browser, screen by screen, a screenshot of every step or part** (Hala 2026-11-17, hawkes-interactive-html "The student walk-through after every build"; the lane was doing a reading review of the code and wording instead, and passed Interactive 2.3 Part d, Hala 2026-12-07).
+- Drive the widget with Playwright by clicks and typing only. Do NOT open the HTML source, the test hook, the harness output, the data or the other lanes before every part is answered: a student has none of them.
+- Read every screen before acting.
+- For every question, BEFORE pressing Check: write the answer you would give, and the place on the screenshot that decided it (a bubble that moved, a bar's height, a readout's value). Then check the answer. Record both in `walk/<widget>/student/answers.md`: `Part | What the step told me to do and to watch | What changed on screen (screenshot before/after) | My answer | Where I saw it | Right? `
+- Pick a wrong answer at least once per question as well, and read the feedback.
+- Use Reset or New values once.
 
 **Load:**
 - hawkes-interactive-html "The student walk-through after every build" (items 1 to 19) and "Question integrity in generated CYUs" (which also covers Explore choice steps with generated values)
@@ -39,7 +41,9 @@ Where a skill line and a newer memory disagree, the memory wins: for example, cy
 - No vague words where the book is exact ("about", "big", "a lot", "the spread", "the line").
 - The method on screen is the book's method for the example, in the book's order and with its terms.
 - The student always knows what to do next and why.
-- Every question can be answered from what is on screen at that moment, and from nothing else.
+- **Every question can be answered from what is on screen at that moment, and from nothing else.** Proven by the answers table, not by reading: a part you answered wrong, or could only answer by comparing tick labels, reading the code or guessing, is a MUST finding, and the merger may not drop it as "no rule" (this rule is the rule).
+- **What the step says to watch can be seen.** After a switch or a slider move, the thing to watch visibly changes on screen: an axis that refits to the data after a switch, so the points land in the same places and only the tick labels change, fails (Interactive 2.3 Part d: PPP vs Unadjusted, Nigeria stayed at the left edge). A screenshot pair before/after is the evidence.
+- When another lane proposes removing something from the screen as a giveaway, the merger asks this lane to answer that part again without it before the fix is approved (2.3 walk item 69 removed "Nigeria: $1,084. India: $2,592.", the only visible sign of Part d's move).
 - Feedback tells a student who was wrong what to do next.
 
 **Not this lane:** whether a number is right (`math`, `sme`); layout (`display`); chatty tone (`voice`).

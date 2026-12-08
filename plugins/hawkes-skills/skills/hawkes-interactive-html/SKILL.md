@@ -315,7 +315,7 @@ After the gates pass and before the widget is committed or shown to Hala, walk i
 3. "What you found" answers the Objective and the scenario's question first (what it means for the person or group in the story), then explains why. A student who reads only that box knows what the activity was for.
 
 **Instructions and screen load**
-4. Every step's instruction says exactly what to do (the value to set, the button to choose) **and what to watch** ("Watch the two terms under the square root, and the test statistic.").
+4. Every step's instruction says exactly what to do (the value to set, the button to choose) **and what to watch** ("Watch the two terms under the square root, and the test statistic."). **What it says to watch visibly changes on screen**: after a switch, points that move must move on the screen, so an axis keeps one range across the settings it compares instead of refitting to each (Interactive 2.3 Part d, Hala 2026-12-07: the income axis refit for PPP and Unadjusted, the bubbles stayed put and only the tick labels changed). Answer each question from the screenshot before pressing Check; a question you could not answer from the screen fails this walk.
 5. **Each step shows only what that step needs.** List what is on screen at each step; anything the current question does not use is hidden until its step (11.4: step 1 the test, step 2 the number line without the test, steps 3-4 the 1/n terms and the test, the last step everything). Never reveal every panel at the first click.
 6. A question never names a number the student has not been shown yet, and the wait line says what opens the question.
 
