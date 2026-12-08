@@ -1,0 +1,132 @@
+"""EVIDENCE GATE for the TI-84 instructor guide. Exit 1 on any failure; nothing is advisory.
+
+  python gate_ti84_guide.py            # check the guide, print every failure, exit 1 if any
+
+Why (Hala 2026-12-07): the guide's 1.3 row said randInt( "samples with replacement" while the
+Function Finder card and the book's TI screens teach randIntNoRep(. The older audit listed that as
+"advisory" and reported Findings: 0. This gate is the opposite: a row passes only if every claim in
+it traces to evidence.
+
+A row of "Functions and differences by section" passes only if ALL hold:
+  G1 card routes   every main route of every card the row names is named in the row's TI-84 cell
+                   (the card's key_routes in references/ti84_routes.json)
+  G2 route proof   every route the TI-84 cell names has evidence: a tool_docs.py key with a TI
+                   source quote and link, or an approved capture (a book screen on file)
+  G3 traceable     the TI-84 cell names at least one known route (nothing untraceable)
+  G4 difference    a non-blank difference cell has an entry in references/guide_evidence.json with
+                   the exact cell text and at least one evidence item that resolves: a tool_docs.py
+                   key with a quote, or a capture file that exists. Hala approves each entry.
+  G5 cards exist   every card the row names is a TI-84 card in the Function Finder
+And the guide passes only if:
+  G6 coverage      every Beginning Statistics operation with a TI-84 card has a row
+"""
+import html, importlib.util, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REF = os.path.normpath(os.path.join(HERE, '..', 'references'))
+G = r'C:/Users/hassaf/GitHub'
+BUILD = os.path.join(G, 'beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build')
+GUIDE = os.path.join(G, 'beg-evaluation/stat-tools/instructor-guides/BEG4_TI-84_Instructor_Guide.html')
+FF = os.path.join(G, 'beg-evaluation/stat-tools/BEG_Function_Finder.html')
+EVID = os.path.join(REF, 'guide_evidence.json')
+
+
+def load(name, path):
+    sp = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+A = load('audit_ti84_guide', os.path.join(HERE, 'audit_ti84_guide.py'))   # row parsing, route words
+B = load('build_ti84_routes', os.path.join(HERE, 'build_ti84_routes.py'))  # CATALOG: route -> (kind, keys)
+T = load('tool_docs', os.path.join(BUILD, 'tool_docs.py'))
+
+
+def names(route, text):
+    if route.startswith('APPS '):
+        app = route[5:].split(' (')[0]
+        return re.search(r'(?<!\w)' + re.escape(app) + r'(?!\w)', text) is not None
+    return A.guide_words(route, text)
+
+
+def doc_ok(key):
+    d = T.DOCS.get(key) or {}
+    return bool(d.get('url') and (d.get('quote') or '').strip())
+
+
+def main():
+    g = open(GUIDE, encoding='utf-8').read()
+    routes = json.load(open(os.path.join(REF, 'ti84_routes.json'), encoding='utf-8'))['operations']
+    where = json.load(open(os.path.join(REF, 'ti84_where_used.json'), encoding='utf-8'))['routes']
+    evid = json.load(open(EVID, encoding='utf-8'))['rows'] if os.path.exists(EVID) else []
+    t = open(FF, encoding='utf-8').read()
+    m = re.search(r'(?:const|var|let)\s+STEPS\s*=\s*', t)
+    ti_cards = {A.norm(c) for c in json.JSONDecoder().raw_decode(t, m.end())[0].get('ti', {})}
+    exact, by_card = {}, {}
+    for o in routes:
+        for c in o['ff_cards'] + [o['operation']]:
+            exact.setdefault(c.strip().lower(), o)
+            by_card.setdefault(A.norm(c), o)
+    rows = A.guide_rows(g)
+    fails = []
+
+    def fail(row, code, msg):
+        fails.append((row['section'] if row else '-', code, msg))
+
+    for r in rows:
+        ops = []
+        for c in A.card_names(r['card']):
+            k = A.norm(c.split(': ', 1)[-1])
+            if not ({k, A.norm(c)} & (ti_cards | set(by_card))):
+                fail(r, 'G5', '"%s" is neither a TI-84 card in the Function Finder nor an operation in the route list' % c)
+            o = exact.get(c.strip().lower()) or exact.get(c.split(': ', 1)[-1].strip().lower()) \
+                or by_card.get(k) or by_card.get(A.norm(c))
+            if o:
+                ops.append(o)
+        # G1: every main route of the cards is named in the TI-84 cell
+        for o in ops:
+            for f in o['key_routes']:
+                if B.CATALOG.get(f, ('',))[0] == 'helper':
+                    continue
+                if not names(f, r['tool'] + ' ' + r['diff']):
+                    fail(r, 'G1', 'card "%s" teaches %s; the row ("%s") does not name it'
+                         % (o['operation'], f, r['tool']))
+        # G2 / G3: every route named in the TI-84 cell has evidence
+        named = [rt for rt in B.CATALOG if names(rt, r['tool'])]
+        if not named:
+            fail(r, 'G3', 'the TI-84 cell ("%s") names no known route' % r['tool'])
+        for rt in named:
+            keys = B.CATALOG[rt][1]
+            capt = (where.get(rt) or {}).get('book') or []
+            if not any(doc_ok(k) for k in keys) and not capt:
+                fail(r, 'G2', 'route %s has no TI source quote and no capture on file' % rt)
+        # G4: a difference needs an approved evidence entry
+        if r['diff'].strip():
+            hit = [e for e in evid if e.get('section') == r['section'] and e.get('text') == r['diff']]
+            if not hit:
+                fail(r, 'G4', 'difference "%s" has no evidence entry' % r['diff'])
+            for e in hit:
+                good = [x for x in e.get('evidence', []) if
+                        (x.get('tool_docs') and doc_ok(x['tool_docs'])) or
+                        (x.get('capture') and os.path.exists(os.path.join(G, x['capture'])))]
+                if not good:
+                    fail(r, 'G4', 'difference "%s": its evidence does not resolve' % r['diff'])
+                if not e.get('approved'):
+                    fail(r, 'G4', 'difference "%s": evidence not approved by Hala' % r['diff'])
+    # G6 coverage
+    covered = {x for r in rows for c in A.card_names(r['card']) for x in (A.norm(c), A.norm(c.split(': ', 1)[-1]))}
+    for o in routes:
+        if o['beg4_chapters'] and o['ff_cards'] and not (({A.norm(c) for c in o['ff_cards']} | {A.norm(o['operation'])}) & covered):
+            fail(None, 'G6', 'operation "%s" (ch %s) has a TI-84 card but no guide row'
+                 % (o['operation'], ','.join(map(str, o['beg4_chapters']))))
+
+    print('TI-84 instructor guide evidence gate: %d rows checked' % len(rows))
+    for sec, code, msg in fails:
+        print('FAIL %-4s %-8s %s' % (code, sec, msg))
+    print('RESULT: %s (%d failures)' % ('FAIL' if fails else 'PASS', len(fails)))
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == '__main__':
+    main()
