@@ -7489,6 +7489,51 @@ def check_card_field_is(q, warnings):
                                 f"(Elite, 5.3 technology notes, 2026-11-18)")
 
 
+# What a part asks, read from its prompt; what a card gives, read from its Result line and its method headings.
+_ASK_TS = re.compile(r'test statistic', re.I)
+_ASK_MORE = re.compile(r'p-value|<var>p</var>-value|critical value|rejection region|conclu|reject|decision|decide|'
+                       r'confidence interval|degrees of freedom', re.I)
+_CARD_GIVES = [
+    ('a critical value', re.compile(r'critical value', re.I)),
+    ('a p-value', re.compile(r'\bp-value\b|(?<![\w-])p\s*(?:=|&asymp;|≈|@Expression)', re.I)),
+    ('a P-value or Rejection Region method', re.compile(r'P-value Method|Rejection Region Method', re.I)),
+]
+
+
+def check_card_scope(q, errors):
+    """A technology card shows only what its part asks (Hala 2026-12-08, BEG4 Ch11: 'Ok then fix it'). A part
+    that asks for the test statistic alone shows the test statistic: no critical value, no p-value, no P-value or
+    Rejection Region method. Those belong to the part that asks for them, and in an earlier part they hand a
+    later part's answer over. 11.4.TH10 Parts 1 and 3 and 11.4.TH9 Part 1 gave 'z, p' and 'z, critical value'
+    in every card, and the walk passed them because it checked each card against its tool, not against the
+    part. Checked on the steps' Solutions; the prompt is the step's question (the stem for one step)."""
+    steps = q.get('steps') or []
+    for i, st in enumerate(steps):
+        if not isinstance(st, dict):
+            continue
+        ask = st.get('questionStatement') or (q.get('questionStatement', '') if len(steps) == 1 else '')
+        ask = _plain(_html.unescape(ask or ''))
+        if not _ASK_TS.search(ask) or _ASK_MORE.search(ask):
+            continue
+        sol = st.get('solution') or ''
+        if '&middot;' not in sol and '·' not in sol:
+            continue
+        t = re.sub(r'<span class="sr-only">.*?</span>', '', sol, flags=re.S)
+        heads = list(_CARD_HEAD.finditer(t))
+        for k, h in enumerate(heads):
+            seg = t[h.end():heads[k + 1].start() if k + 1 < len(heads) else len(t)]
+            plain = _html.unescape(_plain(seg))
+            res = ' '.join(re.findall(r'Result:(.{0,160})', plain))
+            for what, rx in _CARD_GIVES:
+                m = rx.search(res) if what != 'a P-value or Rejection Region method' else rx.search(plain)
+                if m:
+                    errors.append(f"steps[{i}].solution: the {h.group(1).strip()} card gives {what} "
+                                  f"({m.group(0)!r}) but the part asks only for the test statistic -- a card shows "
+                                  f"only what its part asks; the rest goes in the part that asks it "
+                                  f"(Hala 2026-12-08, BEG4 Ch11)")
+                    break
+
+
 def _svg_paths(svg):
     out = []
     for m in re.finditer(r'<path\b([^>]*)>', svg):
@@ -8407,6 +8452,7 @@ def run_checks(data):
     check_mtext_cell_latex(data, errors)
     check_one_before_plural(data, warnings)
     check_card_field_is(data, warnings)
+    check_card_scope(data, errors)                    # Hala 2026-12-08, BEG4 Ch11
     check_figure_shading_description(data, warnings)
 
     # --- BEG4 Elite notes, 2026-11-19 ---

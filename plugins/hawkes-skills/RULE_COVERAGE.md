@@ -4,13 +4,13 @@ A rule is only real if something fails when it is broken. This table is the answ
 
 | | count |
 |---|---|
-| tracked rules | 202 |
+| tracked rules | 203 |
 | **not enforced at all** (manual review only) | **29** |
 | enforced as a WARNING only (never blocks) | 97 |
 | ADVISORY only — a NOTE, deliberately not enforced | 6 |
 | not in any authoring doc | 41 |
-| not on the reviewer checklist | 125 |
-| validator checks total | 128 ERROR / 207 WARN |
+| not on the reviewer checklist | 126 |
+| validator checks total | 129 ERROR / 208 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -342,6 +342,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `bulk-upload-required-settings` | ERROR | 1/0 | — | 0 |
 | `c10-length` | ERROR | 1/0 | — | 0 |
 | `card-label-not-into-value` | ERROR | 1/0 | — | 1 |
+| `card-scope-part-asks` | ERROR | 1/0 | — | 1 |
 | `cell-braced-comma` | ERROR | 2/0 | — | 0 |
 | `chebyshev-minimum` | ERROR | 1/0 | 1 | 1 |
 | `copy-data` | ERROR | 5/0 | 17, 13, 19 | 6 |

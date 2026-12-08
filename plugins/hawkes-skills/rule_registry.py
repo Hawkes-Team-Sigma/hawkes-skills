@@ -245,6 +245,10 @@ TOPICS = [
      "notes, 2026-11-18)",
      # keyword moved with the message (2026-11-19): it now reads "does not link a field to its value"
      ["sets a field 'to' its value", "does not link a field to its value", "check_card_field_is"]),
+    ("card-scope-part-asks",
+     "A technology card shows only what its part asks: a test-statistic part gives no critical value, "
+     "p-value or P-value/Rejection Region method (Hala 2026-12-08, BEG4 Ch11)",
+     ["but the part asks only for the test statistic", "check_card_scope"]),
     ("figure-shading-described",
      "A figure's description says exactly what is shaded (left tail, right tail, or between the "
      "mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)",

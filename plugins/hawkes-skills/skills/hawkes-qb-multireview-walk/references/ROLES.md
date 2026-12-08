@@ -63,6 +63,14 @@ Technology block: every part where the student computes a value with technology 
 instructions, only the note) is for Elite's builds only, never for ours: a
 missing block on our question is a finding, not a rule conflict (Hala 2026-12-04, BEG4 9.2 RD1/RD2: "add tech block
 when the student need to use it of course").
+**Each block's scope against its part (Hala 2026-12-08, BINDING).** Read the part's prompt first, then every card's
+steps and Result line: the block gives what the part asks and nothing more. A part that asks for the test statistic
+shows only the statistic (no critical value, no p-value, no P-value or Rejection Region method); a part that asks for
+the critical value does not also run the test. Write one line per block, "P<n> scope PASS" or "P<n> scope FAIL
+<what the cards give beyond the ask>". A card that is right for its tool and wrong for its part is a FAIL: the Ch11
+walk passed 11.4.TH10 Parts 1 and 3 and 11.4.TH9 Part 1, whose cards gave "z, p" and "z, critical value", because it
+checked each card against the tool only. validate_format_b.py check_card_scope catches the test-statistic case; judge
+the rest by reading.
 
 ## platform
 How it displays and how a screen reader reads it: every number built through the Expression Builder, no math typed
@@ -122,7 +130,8 @@ Break each question as a clever student would. For every multiple-choice part, a
 a reasonable reading makes it defensible in ANY version, that is a finding. Look for giveaways: the stem or a part
 names the answer; a part answerable by length, wording or odd-one-out; the correct choice is the longest; a Hint
 that lets you pick without doing the step; feedback that hands over a number that leads to the answer; an earlier
-Solution or ShowPreviousStepAnswer revealing a later answer. Try answers that are wrong but graded right.
+Solution or ShowPreviousStepAnswer revealing a later answer, including a technology card in an earlier part whose
+Result gives a later part's critical value, p-value or decision. Try answers that are wrong but graded right.
 Test each wrong choice against the data, not only against the misconception it stands for: a choice that describes the sample ("... of the 436 patients in the study ...") is checked against the sample value; if the sentence is literally true (TH9 8.4 P4: 184/436 = 42.2% lies in 37.6% to 46.8%), it is defensible and a MUST finding. Every review of TH9 missed this because the choice named a known mistake (Hala 2026-12-03).
 A wrong choice with the right conclusion: keep it when its stated reason is false (24a1601a, the "..., and why?" ruling); replace it when its conclusion and its reason are both true, even if that reason is not the deciding one (Hala 2026-12-05, BEG4 Ch5 walk CD1).
 Memories: no-giveaway-steps, step-prompts-ask-only, hint-level-rule, walk-includes-student-review. TCR D1-D3.

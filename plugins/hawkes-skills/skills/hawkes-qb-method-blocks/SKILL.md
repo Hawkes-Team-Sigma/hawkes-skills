@@ -409,6 +409,20 @@ with some of them.
 - **No block** is right where there is nothing to compare: a point estimate from
   two given means, or from raw data (BEG3 9.1.PCN1, PCN2, 9.1.1-2, 3-4, 6).
 
+## A card shows only what its part asks (Hala 2026-12-08, BEG4 Ch11)
+
+Each part's block answers that part and nothing more. A part that asks for the test
+statistic shows the test statistic: its steps stop at the statistic and its Result
+line gives the statistic only. No critical value, no p-value, no P-value or
+Rejection Region method. Those go in the part that asks for them, and in an earlier
+part they hand over a later part's answer. A template cut from a full-test block
+(the walked OT example) is trimmed to the part's scope: build a "_statistic"
+template (`11.4_two_proportion_z_statistic`, `11.2_welch_t_statistic`,
+`10.7_association_statistic`), never reuse the full test. 11.4.TH10 Parts 1 and 3
+and 11.4.TH9 Part 1 gave "z, p" and "z, critical value" in every card until
+2026-12-08; the walk passed them because it checked each card against its tool, not
+against the part. Checked by `validate_format_b.py` `check_card_scope` (ERROR).
+
 ## Card wording: one expression per command, each field "is" its value (Elite, 2026-11-18)
 
 Elite's 5.3 technology notes, applied to every tool card in every chapter (they were missed on

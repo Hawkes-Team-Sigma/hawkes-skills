@@ -316,6 +316,18 @@
   ]
  },
  {
+  "id": "card-scope-part-asks",
+  "statement": "A technology card shows only what its part asks: a test-statistic part gives no critical value, p-value or P-value/Rejection Region method (Hala 2026-12-08, BEG4 Ch11)",
+  "enforced": "ERROR",
+  "error_checks": 1,
+  "warn_checks": 0,
+  "note_checks": 0,
+  "reviewer_items": [],
+  "documented_in": [
+   "hawkes-qb-method-blocks/SKILL.md"
+  ]
+ },
+ {
   "id": "figure-shading-described",
   "statement": "A figure's description says exactly what is shaded (left tail, right tail, or between the mean and the marker) (review 6.2.CQ4/CQ5/CQ7, 6.2.RD1, 2026-11-18)",
   "enforced": "WARN",
