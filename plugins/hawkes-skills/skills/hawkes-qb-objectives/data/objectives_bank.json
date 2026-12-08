@@ -1,105 +1,6 @@
 {
- "count": 862,
+ "count": 859,
  "objectives": [
-  {
-   "objective": "Calculate the best point estimate for a population standard deviation given a data set",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Application",
-   "gaise": null,
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the best point estimate for a population standard deviation given a sample variance",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Application",
-   "gaise": null,
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the best point estimate for a population variance given a data set",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Application",
-   "gaise": null,
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the best point estimate for a population variance given a sample standard deviation",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Application",
-   "gaise": null,
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the minimum sample size required to estimate a population standard deviation",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Application",
-   "gaise": null,
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the minimum sample size required to estimate a population variance",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Application",
-   "gaise": null,
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Construct a confidence interval for a population standard deviation given a data set",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Application",
-   "gaise": null,
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population standard deviation given a sample standard deviation",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Understanding",
-   "gaise": null,
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Identify the best point estimate for a population variance given a sample variance",
-   "objectiveId": null,
-   "unit": null,
-   "topic": null,
-   "subtopic": null,
-   "cognitiveType": "Understanding",
-   "gaise": null,
-   "questionType": "Understanding",
-   "source": "seed"
-  },
   {
    "objective": "Analyze how the confidence level and the sample sizes affect the width of a confidence interval for the difference between two population means",
    "objectiveId": "CM-20-R-07",
@@ -3731,6 +3632,50 @@
    "source": "seed"
   },
   {
+   "objective": "Calculate the best point estimate for a population standard deviation given a data set",
+   "objectiveId": "EP-10-A-03",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Point Estimation",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the best point estimate for a population standard deviation given a sample variance",
+   "objectiveId": "EP-10-A-01",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Point Estimation",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the best point estimate for a population variance given a data set",
+   "objectiveId": "EP-10-A-04",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Point Estimation",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the best point estimate for a population variance given a sample standard deviation",
+   "objectiveId": "EP-10-A-02",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Point Estimation",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
    "objective": "Calculate the critical t-value for a confidence interval in context, and decide how the sample size affects the width of the interval",
    "objectiveId": "EP-40-R-11",
    "unit": "EP",
@@ -4352,6 +4297,28 @@
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Variance or Standard Deviation",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the best point estimate for a population standard deviation given a sample standard deviation",
+   "objectiveId": "EP-10-U-12",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Point Estimation",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the best point estimate for a population variance given a sample variance",
+   "objectiveId": "EP-10-U-13",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Point Estimation",
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
