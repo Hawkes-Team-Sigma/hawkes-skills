@@ -4982,6 +4982,14 @@ def check_house_conventions(data, errors, warnings):
             if not f:
                 continue
             name = f.group(0)
+            # A command that carries its own spoken twin ('<code><span aria-hidden>invNorm(</span><span
+            # class="sr-only">inv Norm, open parenthesis</span></code>') already says the name in pieces: the
+            # twin is the house form that replaced the per-symbol aria-label (2026-08-13), so the student
+            # hears it (BEG4 8.1/8.4 TI-84 cards, 2026-12-07).
+            twin = " ".join(re.findall(r'class="[^"]*\bsr-only\b[^"]*"[^>]*>(.*?)</span>',
+                                       m.group(0), flags=re.S)).lower()
+            if twin and name.lower() in re.sub(r"[^a-z]", "", twin) and name.lower() not in twin:
+                continue
             stem = re.sub(r'(cdf|pdf)\Z', '', name, flags=re.I)
             kind = name[len(stem):].upper()          # CDF / PDF
             spoken = f"{stem.title()} {kind}".strip()

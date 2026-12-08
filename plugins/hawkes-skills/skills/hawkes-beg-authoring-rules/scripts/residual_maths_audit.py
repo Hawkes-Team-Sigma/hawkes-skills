@@ -131,6 +131,12 @@ EXEMPT=re.compile(r"""
                                   # this off real mathematics: "a value 1 more than"
                                   # and chapter 4-5's "values 0 and 1" stay audited,
                                   # and those 13 files were checked before and after.
+ | \b(?:Sample|Population|Probability)\s+[12]\b   # a tool's own numbered group or box
+                                  # name, the same class as Value 1: Rguroo's "Label is
+                                  # Population 1", Desmos's "+ SAMPLE 2 (optional)",
+                                  # Minitab's "Probability 2" box (BEG4 Ch8/Ch9 tech
+                                  # blocks, Hala 'Yes, fix all seven' 2026-12-07)
+ | \b[12]-Sample\s+[ZTzt]\b         # Minitab's 1-Sample Z / 2-Sample t menu items
  | \b\d+\s*(?:decimal\s+)?places?\b        # "to 5 decimal places"
  | \bround(?:ed|ing)?\b[^.]{0,40}?\b\d+\b   # any rounding instruction
  | \bcolumn\s*\.\d+\b
