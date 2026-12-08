@@ -84,6 +84,28 @@ flows in with its code; delete one and its orphan is pruned — JSONs stay the t
 
 Use `--json` for machine-readable output when chaining into the authoring step.
 
+5. **Every question file carries an `objectiveId`.** A file with an objective and
+   no code is unfinished: the library harvest copies its wording into the bank
+   with no code, and before 2026-12-08 the matcher then called that wording EXACT
+   with nothing to reuse (15 BEG3 8.5 split questions, built 2026-11-16, stayed
+   uncoded that way). The matcher now matches coded objectives only and prints
+   a NOTE when the wording sits in the bank without a code; settle it by the
+   verdict like any other candidate and write the code into the file.
+
+### Rewording an objective that already has a code (Hala 2026-12-08)
+
+A walk or review may approve new wording for the same skill (8.2.RD2, 2026-12-05:
+"... affects it" became "... affects the width of the interval", code stays
+EP-40-R-11). Keep the code and change the wording in the question file **and**,
+in the same commit, in QB-source `objectives_seed.json`, `tools/objective_crosswalk.json`
+and `question_tags.json`. Then `refresh_from_seed.py`. If only the file changes,
+the harvest saw new wording under a code another wording owns, added an uncoded
+copy and printed `CODE CLASH` on every build. The harvest now rewords the bank
+entry itself when every live question with that code uses the one new wording
+and no live question still uses the old one (it prints `REWORDED`); a code
+shared by questions with different wordings still clashes and needs a person.
+Rewording to a different skill is not a reword: run the matcher for a new code.
+
 ## ObjectiveID scheme (reference)
 
 `{UnitCode}-{SubNum}-{CognitiveType}-{seq}` — e.g. `ND-10-U-04`.

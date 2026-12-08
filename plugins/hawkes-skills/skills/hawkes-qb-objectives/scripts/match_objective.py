@@ -121,12 +121,24 @@ def check_stale():
                       file=sys.stderr)
             return
 
+UNCODED = []
+
 def load():
-    bank = json.loads((DATA / "objectives_bank.json").read_text(encoding="utf-8"))["objectives"]
+    allb = json.loads((DATA / "objectives_bank.json").read_text(encoding="utf-8"))["objectives"]
+    # An entry with no ObjectiveID is not an objective to reuse: it is one the library harvest copied
+    # from a question file that never got its code. Matching it said EXACT with nothing to reuse, so a
+    # question kept no code (BEG3 8.5 splits, found 2026-12-08). Match only coded entries; the uncoded
+    # ones are reported so the author gives the objective a code.
+    bank = [e for e in allb if str(e.get("objectiveId") or "").strip()]
+    UNCODED[:] = [e for e in allb if not str(e.get("objectiveId") or "").strip()]
     fw = json.loads((DATA / "framework.json").read_text(encoding="utf-8"))
     build_idf(bank)
     check_stale()
     return bank, fw
+
+def uncoded_twin(cand):
+    ck = key(cand)
+    return next((e for e in UNCODED if key(e["objective"]) == ck), None)
 
 def find_qb_source(explicit=None):
     """QB-source checkout: --qb-source, then $HAWKES_QB_SOURCE, then a QB-source folder
@@ -264,9 +276,14 @@ def main():
         if a.unit or a.sub or a.cog or v == "NONE":
             out["proposedId"] = next_id(bank, a.unit, a.sub, a.cog, a.qb_source)
             out["frameworkSlots"] = suggest_slot(a.objective, fw)
+        if uncoded_twin(a.objective):
+            out["uncodedInBank"] = True
         print(json.dumps(out, ensure_ascii=False, indent=2)); return
 
     print(f"\nCandidate: {a.objective}\nVerdict:   {v}\n")
+    if uncoded_twin(a.objective):
+        print("NOTE: this wording is already in the bank WITHOUT a code (harvested from a question file that\n"
+              "      has no objectiveId). That is not a match: settle it below, then put the code in the file.\n")
     print("Closest existing objectives:")
     for r, ex, e in hits:
         print(f"  [{verdict(r,ex):5} {r:.2f}] {e.get('objectiveId') or '(no id)':13} {e['objective']}")

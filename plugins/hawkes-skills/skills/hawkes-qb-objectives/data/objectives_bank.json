@@ -1,5 +1,5 @@
 {
- "count": 856,
+ "count": 862,
  "objectives": [
   {
    "objective": "Calculate the best point estimate for a population standard deviation given a data set",
@@ -3731,7 +3731,7 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate the critical t-value for a confidence interval in context, and decide how the sample size affects it",
+   "objective": "Calculate the critical t-value for a confidence interval in context, and decide how the sample size affects the width of the interval",
    "objectiveId": "EP-40-R-11",
    "unit": "EP",
    "topic": "Estimation: One Population",
@@ -3874,6 +3874,17 @@
    "source": "seed"
   },
   {
+   "objective": "Compare a critical t-value with the corresponding critical z-value, and determine the effect of using the critical z-value on the confidence interval",
+   "objectiveId": "EP-40-R-18",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Mean",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Compare confidence intervals for a population mean built from different sample sizes and levels of confidence, and judge their precision and reliability",
    "objectiveId": "EP-40-R-13",
    "unit": "EP",
@@ -3912,6 +3923,17 @@
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Variance or Standard Deviation",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Compare critical t-values across descriptions and degrees of freedom, and identify when a critical t-value equals the critical z-value",
+   "objectiveId": "EP-40-R-19",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Mean",
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
@@ -4294,6 +4316,17 @@
   {
    "objective": "Explain how the Central Limit Theorem gives the formula for the margin of error of a confidence interval for a population mean",
    "objectiveId": "EP-40-U-08",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Mean",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain what the heavier tails of the t-distribution mean for the probability of observing extreme values",
+   "objectiveId": "EP-40-U-09",
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Mean",
@@ -4732,6 +4765,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine an appropriate display for quantitative data observed over time",
+   "objectiveId": "GD-30-R-05",
+   "unit": "GD",
+   "topic": "Graphical Displays of Data",
+   "subtopic": "Graphs for Quantitative Data",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Investigation",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine an appropriate graphical display for qualitative data and decide where to act on the result",
    "objectiveId": "GD-10-R-05",
    "unit": "GD",
@@ -4750,6 +4794,17 @@
    "subtopic": "Frequency Distributions",
    "cognitiveType": "Reasoning",
    "gaise": "Data Investigation",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine the appropriate display for multiple-response data whose percentages exceed 100%",
+   "objectiveId": "GD-70-R-04",
+   "unit": "GD",
+   "topic": "Graphical Displays of Data",
+   "subtopic": "Choosing, Analyzing, and Presenting Graphs",
+   "cognitiveType": "Reasoning",
+   "gaise": "Communicating Results",
    "questionType": "Reasoning",
    "source": "seed"
   },
@@ -4876,11 +4931,11 @@
   },
   {
    "objective": "Determine which of a side-by-side and a stacked bar graph answers a given question about two groups",
-   "objectiveId": "GD-10-U-07",
+   "objectiveId": "GD-10-R-07",
    "unit": "GD",
    "topic": "Graphical Displays of Data",
    "subtopic": "Graphs for Categorical Data",
-   "cognitiveType": "Understanding",
+   "cognitiveType": "Reasoning",
    "gaise": "Data Investigation",
    "questionType": "Reasoning",
    "source": "seed"
@@ -8864,6 +8919,17 @@
    "subtopic": "Sampling Methods and Sources of Bias",
    "cognitiveType": "Reasoning",
    "gaise": "Data Gathering",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate the design of an infographic and calculate percentages from its values",
+   "objectiveId": "DS-40-R-04",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Investigation",
    "questionType": "Reasoning",
    "source": "seed"
   },
