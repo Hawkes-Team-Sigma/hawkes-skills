@@ -20,8 +20,9 @@ Where a skill line and a newer memory disagree, the memory wins: for example, cy
 - Drive the widget with Playwright by clicks and typing only. Do NOT open the HTML source, the test hook, the harness output, the data or the other lanes before every part is answered: a student has none of them.
 - Read every screen before acting.
 - For every question, BEFORE pressing Check: write the answer you would give, and the place on the screenshot that decided it (a bubble that moved, a bar's height, a readout's value). Then check the answer. Record both in `walk/<widget>/student/answers.md`: `Part | What the step told me to do and to watch | What changed on screen (screenshot before/after) | My answer | Where I saw it | Right? `
+- **Walk ALL iterations of each widget** (Hala 2026-12-07: "it's called a walk for a reason, a student walks all iterations of each widget"): every scenario, every version, every question kind and every setting a part compares (both measures, both scales, every tab). Where values are generated, press New values / Try another / Reset and walk each new iteration the same way, until every scenario and question kind has been walked and at least as many iterations as `builds.json` holds (30). One iteration walked is not a walk.
+- `answers.md` has one block per iteration, headed by what the screen showed (scenario, values), so each answer can be traced to its iteration.
 - Pick a wrong answer at least once per question as well, and read the feedback.
-- Use Reset or New values once.
 
 **Load:**
 - hawkes-interactive-html "The student walk-through after every build" (items 1 to 19) and "Question integrity in generated CYUs" (which also covers Explore choice steps with generated values)

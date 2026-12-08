@@ -19,7 +19,7 @@ Every lane is an independent agent. Lanes never read each other's files.
 
 | # | Lane key | Checks |
 |---|---|---|
-| 1 | `student` | Walks the widget as a student in the browser, screen by screen, and answers every part from the screenshots before Check (no code, data or key). Language is clear, nothing is vague or can be read two ways, there is enough on screen to solve each part, what it is told to watch visibly changes, and it follows the book's method and voice. |
+| 1 | `student` | Walks EVERY iteration of the widget (every scenario, version, question kind and setting; 30+ generated iterations) as a student in the browser, screen by screen, and answers every part from the screenshots before Check (no code, data or key). Language is clear, nothing is vague or can be read two ways, there is enough on screen to solve each part, what it is told to watch visibly changes, and it follows the book's method and voice. |
 | 2 | `display` | Text that overflows its box, small fonts, graphs that don't render, math that renders wrong, layout at every frame size. |
 | 3 | `load` | Each screen shows only what the student needs for that step. Instructions are simple and easy to follow. |
 | 4 | `sme` | Answers are right in every version. Wrong answers are real misconceptions. Feedback follows the rules. The statistics and method are appropriate, and conditions are met. |
