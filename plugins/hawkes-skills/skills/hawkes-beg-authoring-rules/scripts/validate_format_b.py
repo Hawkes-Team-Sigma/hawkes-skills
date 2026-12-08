@@ -1654,6 +1654,18 @@ SHADE_CLAUSE = re.compile(r'\b(?:the )?area[^.]{0,60}\bis shaded\b', re.I)
 # §2: currency is \unit{$}\invistimes INSIDE the expression, never a $ typed
 # in prose ahead of the reference. 32 occurrences in 6.4.CQ2.
 BARE_DOLLAR = re.compile(r'\$\s*@Expression\[\d+\]')
+# an Excel absolute row reference typed in code (=SUM(A$2:A$@Expression[n])) is not a currency sign
+EXCEL_ABS_ROW = re.compile(r'[A-Z]\$@Expression\[\d+\]')
+
+
+def bare_dollar(text):
+    for m in BARE_DOLLAR.finditer(text):
+        before = text[:m.start()]
+        in_code = before.rfind('<code') > before.rfind('</code>')
+        if in_code and EXCEL_ABS_ROW.match(text, m.start() - 1):
+            continue
+        return m
+    return None
 
 # §Units: an ABBREVIATED unit goes through \unitapplication\unit{}; typed after
 # a reference it is prose, spoken as a word and caught by the spellchecker.
@@ -1715,7 +1727,7 @@ def check_written_but_unenforced(q, warnings):
                 f"{where}: a figure description says what is shaded more than "
                 f"once — the listener hears the same fact twice and waits for a "
                 f"third. One shading clause per description (§7).")
-        m = BARE_DOLLAR.search(text)
+        m = bare_dollar(text)
         if m and ("dollar", where) not in seen:
             seen.add(("dollar", where))
             warnings.append(
