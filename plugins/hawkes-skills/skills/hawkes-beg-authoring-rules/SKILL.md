@@ -250,13 +250,22 @@ correct answer; Table 3 (p. 179) says avoid hints that always end in the correct
 | Teach, applied | **Step-By-Step** (a step has a Hint or a Step-By-Step, never both: B10) |
 | Bottom-out | **Solution** |
 
-**The Hint body teaches in general form, and nothing more.** It has at most these parts:
+**The Hint body teaches in general form, and nothing more.** It is made of these parts and no others:
 1. The idea, named in a few words: "Use the cumulative Poisson probability." The header already
    points, so the body never restates the question.
 2. The formula in general form, letters only, centred.
 3. What each letter means, in words (rule 9).
 4. The technology link when the Solution has a technology block (existing house rule: link in
    the Hint, block in the Solution).
+5. The condition the method needs, in general form, when the Solution checks it before a
+   calculation (Hala 2026-12-08, Elite's 7.2.RD1 note: "The Solution says ... n = 40 ≥ 30, a
+   normal approximation can be applied ... The Hint doesn't mention this condition"). It goes
+   before part 1: "Recall that when the population is not normal, the distribution of sample
+   means is approximately normal when *n* ≥ 30." The cut-off is a Builder expression, never this
+   question's n. Not for a multiple-choice step that asks whether the conditions hold: there
+   the Hint points to the conditions ("Recall the conditions for a confidence interval for a
+   population proportion.") and stating the cut-off would give the answer away. Validator:
+   `check_hint_names_condition` (free-response steps).
 
 For a decision step, the body is the comparison to make, with a cutoff that the question
 states: "Compare the probability from Part 1 with 0.05." For a find-the-error step, it is a

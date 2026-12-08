@@ -7730,6 +7730,46 @@ def check_hint_level(q, errors, warnings):
                                     f"the deciding fact (hint level rule, 2026-11-20)")
 
 
+_COND_SOL = [
+    # sample mean: n >= 30 (the Central Limit Theorem condition)
+    ("n >= 30", re.compile(r"n\s*(?:=\s*[^\s<>]{1,30}\s*)?(?:\\geq?|&ge;|≥)\s*\{?30\b")),
+    # sample proportion / normal approximation to the binomial: np >= 10 (or 5) and n(1-p) >= 10
+    ("np >= 10", re.compile(r"n\s*\\?(?:hat\{?p\}?|p)\s*(?:=\s*[^\s<>]{1,30}\s*)?(?:\\geq?|&ge;|≥)\s*\{?(?:10|5)\b")),
+]
+_COND_HINT = re.compile(r"(?:\\geq?|&ge;|≥)\s*\{?(?:30|10|5)\b|approximately normal when|Central Limit")
+
+
+def check_hint_names_condition(q, warnings):
+    """A Solution that checks a condition before it uses a method has a Hint that names the condition in
+    general form (hint level rule part 5, Hala 2026-12-08, from Elite's 7.2.RD1 note: 'The Solution says
+    ... n = 40 >= 30, a normal approximation can be applied ... The Hint doesn't mention this
+    condition'). WARN when the Solution states n >= 30 or np >= 10 and the Hint body has no
+    condition. Only free-response steps with a Hint body are checked: there the condition is a
+    precondition for the calculation. In a multiple-choice step that ASKS whether the conditions hold
+    (7.3.CQ2 P3, 8.4.TH4 P2, 10.4.CQ1-3_elite, 6.5.CQ6_compare), the Hint points to the conditions and
+    stating the cut-off would hand over the answer, so those are left to the walk."""
+    ev = {e.get("index"): (e.get("value") or "") for e in (q.get("expressions") or []) if isinstance(e, dict)}
+
+    def expand(t):
+        return re.sub(r"@Expression\[(\d+)\]", lambda m: " " + ev.get(int(m.group(1)), "") + " ", t or "")
+    for si, s in enumerate(q.get("steps") or []):
+        if not isinstance(s, dict):
+            continue
+        body = _hint_body(s.get("hint") or "")
+        if not body.strip() or (s.get("answerType") or q.get("answerType")) != "freeResponse":
+            continue
+        # strip tags BEFORE expanding: an expression such as P(x-bar < 3126) holds a '<' that would
+        # otherwise swallow the text up to the next '>' (it hid 7.2.RD2's condition sentence)
+        sol = re.sub(r"<style.*?</style>", " ", s.get("solution") or "", flags=re.S)
+        sol = expand(re.sub(r"<[^>]+>", " ", sol))
+        hit = next((name for name, pat in _COND_SOL if pat.search(sol)), None)
+        if hit and not _COND_HINT.search(expand(body)):
+            warnings.append(f"steps[{si}].hint: the Solution checks the condition {hit} but the Hint does not name "
+                            f"it -- add the condition in general form, e.g. 'Recall that when the population is "
+                            f"not normal, the distribution of sample means is approximately normal when n >= 30.' "
+                            f"(hint level rule part 5, 2026-12-08)")
+
+
 def check_header_paraphrase_repeats(q, warnings):
     """The tutor header's opening line paraphrases the QUESTION only and does not re-describe the
     scenario (TUTOR_HEADER_STANDARD 1a). 6.5.CQ4 opened 'You were asked to critique a student's
@@ -8363,6 +8403,7 @@ def run_checks(data):
     check_card_function_one_expression(data, warnings)
     check_learn_speech_forms(data, errors)
     check_hint_level(data, errors, warnings)
+    check_hint_names_condition(data, warnings)
     check_header_paraphrase_repeats(data, warnings)
     check_double_break_nbsp(data, warnings)
     check_sr_desc_in_nowrap(data, warnings)

@@ -138,6 +138,12 @@ sign-offs come back with the fixes.
 EVERY question in the section is walked, every approved fix is on screen in Learn, and nothing proposed is
 waiting; the only step left may be Elite's concept read. A question not reached, a fix not landed, or a question
 changed after its walk is not a leftover to report: walk it, fix it, recheck it, then close. Then:
+- **Whole section clean before it goes to Elite (Hala 2026-12-08: "our goal is to get questions pass Elite
+  reviews on its own").** Run `validate_format_b.py` and `tech_card_prose.py` on EVERY question file of the
+  section, not only the files the batch touched, and fix every finding to 0 errors and 0 prose findings. The
+  commit gate blocks only what a commit adds, so old findings stay unless this step clears them: on 2026-12-08
+  four Ch7 files still carried C10 feedback-length errors from before, and 7.2.RD1/RD2 reached Elite with a JMP
+  label and Excel cell text no check looked at. A finding is fixed, never listed as open (validator-flags rule).
 - **Commit the walk folder (Hala 2026-12-07).** The whole walk folder (checklists, findings, HINTS.md,
   HINTS_changed.md, MERGED_FINDINGS.md, DECIDED.md, fixes) is committed to QB-source with the close, so a later
   question about what the walk checked can be answered from the record. The 7.2 and 7.3 walk folders were never

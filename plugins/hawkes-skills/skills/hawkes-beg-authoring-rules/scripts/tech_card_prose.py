@@ -117,14 +117,50 @@ SUSPECT = [
 ]
 
 
-def visible(field: str) -> str:
+# Checked on the text BEFORE the ALLOW list runs, because ALLOW removes the cell names and screen
+# labels these two checks are about. A spoken twin (aria-hidden + sr-only) is masked first, so the
+# house forms pass.
+SCREEN = [
+    # A screen label with a relation sign and no spoken twin: JMP "X > q", "q1 < X <= q2",
+    # "Prob > |t|", "Prob>ChiSq". A reader says "X q" or "X greater q". Rule: the spoken twin for a
+    # menu or option label (authoring rules 7d), not math -- it is the name of a control. Elite
+    # 7.2.RD1, 2026-12-08. A menu path between two words ("Stat > Basic Statistics") is left alone.
+    ('a relation sign in a screen label with no spoken twin',
+     re.compile(r'(?<![A-Za-z])(?:[A-Za-z]|q[12]|Prob|\|[A-Za-z]\|)\s*(?:<=|>=|[<>≤≥])\s*'
+                r'(?:[A-Za-z]|q[12]|0|\|[A-Za-z]\||[A-Z][a-z]*Sq)(?![A-Za-z])')),
+    # Text the student types into a cell, written as plain prose: "In A2 type pop. mean (mu) and ...".
+    # It goes in code formatting with a spoken twin so it reads as what to type (Elite 7.2.RD1,
+    # 2026-12-08; Hala 'Yes, apply all'). A described entry ("type the data values") is not literal.
+    ('typed cell text that is not in code formatting',
+     re.compile(r'\b[Ii]n [A-L]\d{1,3},? type (?!the\b|a\b|each\b|your\b)([a-z][^\x01;]{0,40}?)'
+                r'(?= and in [A-L]\d|\s*;|\s*\.\s|$)')),
+]
+
+
+def masked(field: str) -> str:
     t = field[field.find('Technology Instructions'):]
     for pat, rep in MASK:
         t = pat.sub(rep, t)
-    t = html.unescape(t)
+    return re.sub(r'\s+', ' ', html.unescape(t))
+
+
+def visible(field: str) -> str:
+    t = masked(field)
     for pat in ALLOW:
         t = pat.sub(' ', t)
     return re.sub(r'\s+', ' ', t)
+
+
+def check_screen_labels(data, out):
+    """The SCREEN checks on a question dict; appends one line per finding (used by settled_rules.py)."""
+    for si, step in enumerate(data.get('steps') or []):
+        for key, val in step.items():
+            if not isinstance(val, str) or 'Technology Instructions' not in val:
+                continue
+            raw = masked(val)
+            for what, pat in SCREEN:
+                for m in pat.finditer(raw):
+                    out.append(f'steps[{si}].{key}: {what}: {m.group(0).strip()!r}')
 
 
 class NotAQuestion(Exception):
@@ -150,6 +186,11 @@ def check(path):
                 for m in pat.finditer(text):
                     found.append((f'steps[{si}].{key}', what, m.group(0).strip(),
                                   text[max(0, m.start() - 45):m.end() + 25].strip()))
+            raw = masked(val)
+            for what, pat in SCREEN:
+                for m in pat.finditer(raw):
+                    found.append((f'steps[{si}].{key}', what, m.group(0).strip(),
+                                  raw[max(0, m.start() - 45):m.end() + 25].strip()))
     return found
 
 

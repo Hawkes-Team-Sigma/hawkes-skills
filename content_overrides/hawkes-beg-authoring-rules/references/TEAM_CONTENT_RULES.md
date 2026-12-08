@@ -115,7 +115,7 @@ With two accepted answers, it gives both and says which is more accurate (techno
 
 **B9. The note about the table and technology difference.**
 
-No technology instructions are needed; the only technology content is this note, added when the table (or hand) answer and technology can differ. It goes last in the Solution, after the “Therefore” line. It never names a tool and never gives a tool’s value. Use the approved wording:
+Elite’s builds carry no technology instructions: there the only technology content is this note, added when the table (or hand) answer and technology can differ. Questions we build carry the nine-tool technology block wherever the student computes a value with technology (Hala, 2026-12-04). In that block each tool’s card shows the value exactly as that tool displays it, never rounded to the answer’s decimal places; the rounded answer is in the “Therefore” line (Hala, 2026-12-08, on Elite’s 7.2.RD1 note). In both, the note goes last in the Solution, after the “Therefore” line, and the note itself never names a tool or gives a tool’s value. Use the approved wording:
 
 | Case | Note |
 |---|---|

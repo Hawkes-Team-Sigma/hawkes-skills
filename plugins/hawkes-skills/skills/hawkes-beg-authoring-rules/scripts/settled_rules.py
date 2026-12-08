@@ -24,6 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import validate_format_b as V  # noqa: E402
+import tech_card_prose as TC  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 REPO = os.path.abspath(os.path.join(ROOT, "..", ".."))
@@ -36,6 +37,20 @@ def q(text="", exprs=(), sets=(), suffix=""):
     return {"questionStatement": text, "steps": [{"solution": "", "answers": [a]}],
             "expressions": [{"index": i, "value": v, "mathml": m} for i, (v, m) in enumerate(exprs)],
             "variables": [{"name": "VAR", "set": [list(r) for r in sets]}] if sets else []}
+
+
+def card(html):
+    """A question whose Solution holds one technology card with the given text."""
+    return {"steps": [{"solution": "Technology Instructions " + html, "answers": []}], "expressions": []}
+
+
+def hinted(hint_body, solution, exprs, answer_type="freeResponse"):
+    """A one-step question with a tutor header, the given Hint body and Solution."""
+    return {"steps": [{"answerType": answer_type,
+                       "hint": "You were asked to find the probability.<br /><br />" + hint_body,
+                       "solution": "You were asked to find the probability.<br /><br />" + solution,
+                       "answers": []}],
+            "expressions": [{"index": i, "value": v, "mathml": m} for i, (v, m) in enumerate(exprs)]}
 
 
 def errs(fn):
@@ -125,6 +140,52 @@ RULES = [
                   "17 Sep. 2018. http://www.pewresearch.org/ (28 Jan. 2019).</em></small>"),
                 q("<p>No source here.</p>")],
          banned=[]),
+    dict(id="screen-label-twin",
+         rule="A tool card's screen label with a relation sign (JMP X > q, Prob > |t|) keeps its on-screen text and "
+              "carries a spoken twin; it is the name of a control, not math. Literal text typed into a cell is in "
+              "code formatting with a spoken twin.",
+         source="Elite 7.2.RD1 2026-12-08; Hala 'Yes, apply all' 2026-12-08; authoring rules 7d",
+         check=errs(TC.check_screen_labels),
+         wrong=[card("under <b>Probability Options</b> choose <b>X &gt; q</b> and enter <b>Value</b>"),
+                card("under <b>Probability Options</b> choose <b>q1 &lt; X &le; q2</b> and enter"),
+                card("read <b>Prob &gt; |t|</b> in the report"),
+                card("In A1 type value and in B1 type @Expression[0]; in A2 type pop. mean (mu) and in B2 type "
+                     "@Expression[1];")],
+         right=[card('choose <b><span aria-hidden="true">X &gt; q</span><span class="sr-only">X greater than '
+                     'q&nbsp;</span></b> and enter <b>Value</b>'),
+                card("Choose <b>Stat &gt; Basic Statistics &gt; 1-Sample Z</b>"),
+                card('In A2 type <code style="font-family:Consolas,monospace"><span aria-hidden="true">pop. mean '
+                     '(mu)</span><span class="sr-only">pop dot mean, open parenthesis, mu, close parenthesis'
+                     '</span></code> and in B2 type @Expression[1];'),
+                card("In A1 type the data values and in B1 type @Expression[0];")],
+         banned=[]),
+    dict(id="hint-names-condition",
+         rule="When the Solution checks a condition (n >= 30, np >= 10) before a calculation, the Hint names the "
+              "condition in general form (hint rule part 5).",
+         source="Elite 7.2.RD1 2026-12-08; Hala 'Yes, apply all' 2026-12-08",
+         check=errs(V.check_hint_names_condition),
+         wrong=[hinted("Use the <var>z</var>-score for a sample mean.",
+                       "Because the sample size is large, @Expression[0], a normal approximation can be applied.",
+                       [(r"n=40\ge 30", "")]),
+                hinted("Use the <var>z</var>-score for a sample mean.",
+                       "the sample size is large, @Expression[0].<br />Find P @Expression[1] next.",
+                       [(r"n=100\ge 30", ""), (r"P\left(\bar{x}<3126\right)", "")])],
+         right=[hinted("Recall that when the population is not normal, the distribution of sample means is "
+                       "approximately normal when @Expression[1]. Use the <var>z</var>-score for a sample mean.",
+                       "Because the sample size is large, @Expression[0], a normal approximation can be applied.",
+                       [(r"n=40\ge 30", ""), (r"n\ge 30", "")]),
+                hinted("Recall the conditions for a confidence interval for a population proportion.",
+                       "the number of successes is @Expression[0]", [(r"n\hat{p}=138\ge 10", "")],
+                       answer_type="multipleChoice")],
+         banned=["It has at most these parts:"]),
+    dict(id="tool-card-own-value",
+         rule="A technology block carries all nine tools and each card shows the value exactly as that tool "
+              "displays it, never rounded to the answer's decimals; the rounded answer is in the Therefore line.",
+         source="hawkes-qb-tech-answers rule 6; Elite 7.2.RD1 2026-12-08 (asked for rounding); Hala 'Yes, apply all' "
+                "2026-12-08 (team rule B9 revised)",
+         check=errs(TC.check_screen_labels), wrong=[], right=[],
+         banned=["No technology instructions are needed; the only technology content is this note",
+                 "It never names a tool and never gives a tool's value"]),
 ]
 
 
@@ -151,7 +212,11 @@ def main():
             bad.append('%s does not compile: %s' % (os.path.relpath(p, REPO), ex))
     src = open(V.__file__, encoding="utf-8").read()
     for r in RULES:
-        name = r["check"].__closure__[0].cell_contents.__name__
+        fn = r["check"].__closure__[0].cell_contents
+        name = fn.__name__
+        if fn.__module__ != V.__name__:
+            # a check that lives outside the validator (tech_card_prose.py runs in the commit gate itself)
+            continue
         if src.count("    %s(data, " % name) < 1 and src.count("    %s(q, " % name) < 1:
             bad.append("%s: the validator no longer calls %s" % (r["id"], name))
     docs = [p for base in (ROOT, os.path.join(REPO, "content_overrides"))

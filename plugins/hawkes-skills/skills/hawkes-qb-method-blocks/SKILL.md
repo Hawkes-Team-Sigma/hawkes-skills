@@ -934,6 +934,21 @@ without it. Punctuation goes **outside** any trailing `<code>`, `<span>` or
 <li>R returns <span style="color:#1e7e34;font-weight:600">@Expression[15]</span>.</li>
 ```
 
+**Screen labels with a relation sign carry a spoken twin; typed cell text is code with a
+spoken twin** (Elite 7.2.RD1, Hala 2026-12-08). Two shapes Elite flagged that no check caught:
+- A control's label with `<`, `>`, `≤` or `≥` (JMP `X > q`, `q1 < X ≤ q2`, `Prob > |t|`,
+  `Prob>ChiSq`) keeps its on-screen text in bold and adds the spoken twin. It is the name of a
+  control, so it is not coded as math (authoring rules §7d):
+  `<b><span aria-hidden="true">X &gt; q</span><span class="sr-only">X greater than q&nbsp;</span></b>`.
+  A menu path between two words (`Stat > Basic Statistics`) is prose and stays as it is.
+- Literal text the student types into a cell ("In A2 type pop. mean (mu) and in B2 type …") is
+  in `<code>` with a spoken twin from `ot_spoken.say_code`, like a formula. Words the student
+  cannot easily type in the tool (μ, σ) stay as the letters they type (mu, sigma):
+  `<code …><span aria-hidden="true">pop. mean (mu)</span><span class="sr-only">pop dot mean, open parenthesis, mu, close parenthesis</span></code>`.
+
+Both are checked by `tech_card_prose.py` (`SCREEN`), which the commit gate runs; fix them in the
+template too, so the next build carries them.
+
 **Run-together function names split before the tail.** `poissoncdf` spoken whole
 loses the tail — the voice segments on the word it recognises, so `pdf` and `cdf`
 sound identical, which is the one distinction the step turns on. Split into two

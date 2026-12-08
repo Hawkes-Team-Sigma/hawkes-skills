@@ -148,7 +148,7 @@ and technology answer for every version and sets the settings below.
 6. **Choose versions so the routes agree where possible** (for example degrees of freedom that are rows of the t table). With fixed real data, keep the data and add the table value as the second answer.
 7. **The "Therefore" line**: with two accepted answers it gives both and says technology's is more accurate; with one, it gives that one.
 8. **99% critical z**: BEG4 and every BEG3 rebuild use **2.576** only, in every stem, answer, Solution and feedback. DBS and DIS books print 2.575. The BEG3 and DIS4 test banks accept 2.575, 2.576 and technology's value (2.5758...); 2.57 and 2.58 stay wrong.
-9. **The table vs technology note.** No technology instructions are written; this note is the only technology content. Add it when the table (or hand) answer and technology can differ. It is the last thing in the Solution, after the "Therefore" line. It never names a tool and never gives a tool's value. Use the wording for the case, exactly:
+9. **The table vs technology note.** Your builds carry no technology instructions; this note is their only technology content. Add it when the table (or hand) answer and technology can differ. It is the last thing in the Solution, after the "Therefore" line, and the note itself never names a tool or gives a tool's value. When you review a question that has a nine-tool technology block (Hawkes builds one wherever the student computes a value with technology), each tool's card shows the value exactly as that tool displays it, never rounded to the answer's decimal places; the rounded answer is in the "Therefore" line (Hala 2026-12-08). Use the wording for the case, exactly:
 
 | Case | Note |
 |---|---|
