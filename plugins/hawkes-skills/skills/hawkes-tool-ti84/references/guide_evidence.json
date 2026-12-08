@@ -153,11 +153,25 @@
    "card": "Standard Score (z-Score)",
    "cell": "tool",
    "text": "Home screen: (x − mean)/sd",
-   "action": "capture",
+   "action": "keep",
    "proposed_text": null,
-   "evidence": [],
-   "note": "Plain home-screen arithmetic; no TI function to quote and no capture on file. Add one screen to the next TI run.",
-   "approved": false
+   "evidence": [
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch03/ff03_ti_zscore_ti.png"
+    },
+    {
+     "tool_docs": "ti_guide_list_math_menu"
+    },
+    {
+     "tool_docs": "ti_ref_stat_menus"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    }
+   ],
+   "note": "Home-screen arithmetic; the TI-84 has no z-score function (full LIST MATH, STAT CALC and DISTR menus). Screen taken by Hala 2026-12-07: (84-75)/6 = 1.5.",
+   "approved": true,
+   "approved_by": "Hala 'keep it it fine' 2026-12-07 (her SmartView screen)"
   },
   {
    "section": "3.3",

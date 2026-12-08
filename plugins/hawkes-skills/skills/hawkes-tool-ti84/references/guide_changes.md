@@ -64,3 +64,5 @@ change that made us change steps, results or grading. Earlier TI entries are in
   MATH and STAT CALC menus and the guidebook index). New sources: TI-84 Plus C guidebook keys
   ti_guide_randintnorep, _stat_vars, _boxplot, _distr_menu, _pooled, _list_math_menu. Open: the 3.2 z-score
   cell has no evidence until a TI capture of the home-screen arithmetic (the gate fails on it until then).
+
+- 2026-12-07: 3.2 z-score cell backed by Hala's SmartView screen ff03_ti_zscore_ti.png and the full TI menus (no z-score function). Gate: PASS, 0 failures.
