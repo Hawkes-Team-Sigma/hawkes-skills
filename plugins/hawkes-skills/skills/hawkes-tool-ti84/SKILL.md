@@ -96,7 +96,27 @@ Only the book screens and QB files of the operation's own BEG4 chapters (FF `ch`
 
 ## The TI-84 instructor guide
 
-`beg-evaluation/stat-tools/instructor-guides/BEG4_TI-84_Instructor_Guide.html` (+ PDF):
+`beg-evaluation/stat-tools/instructor-guides/BEG4_TI-84_Instructor_Guide.html` (+ PDF).
+
+**The table "Functions and differences by section" is BUILT, never hand-edited** (Hala 2026-12-07). The guide
+shows only section, card, route and difference, as before; the evidence is internal and stays in the skill.
+
+```
+python scripts/build_ti84_guide_rows.py --check   # does the guide match what the skill builds?
+python scripts/build_ti84_guide_rows.py --write   # rebuild the table, run the gate, restore if it fails
+python scripts/gate_ti84_guide.py                 # BLOCKING evidence gate, exit 1 on any failure
+```
+
+- `references/guide_rows.json`: chapters, rows, cards and the TI-84 cell (HTML as printed).
+- `references/guide_evidence.json`: every difference cell and every TI-84 cell naming no route, each with
+  evidence that resolves (tool_docs quote and link, capture record, capture file, or book page with the
+  quoted sentence) and Hala's approval. Only approved entries print. To change a row: edit these two
+  files, show Hala, then `--write`.
+- Gate checks G1 card routes named, G2 named routes have a source, G3 untraceable TI-84 cells need an
+  approved entry, G4 every difference approved with evidence, G5 cards exist, G6 coverage, G7 the guide
+  table is byte-identical to the build. Nothing is advisory.
+
+Older audit (still useful for the Sources and Changes sections):
 
 ```
 python scripts/audit_ti84_guide.py --out <report.md>

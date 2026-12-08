@@ -46,7 +46,8 @@
    ],
    "note": "Correct as written: each randInt( draw is a separate integer from the whole range, which is sampling with replacement; the card says the same.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "randInt( samples with replacement, so a value can repeat."
   },
   {
    "section": "2.1",
@@ -71,7 +72,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "TRACE on the histogram reads each class&rsquo;s count, n. A qualitative variable is coded 1 to <var>k</var> first."
   },
   {
    "section": "2.2",
@@ -102,7 +104,8 @@
    ],
    "note": "No stacked bar: CellSheet Bar lists Series1-3, Vertical, Horiz, DrawFit, Draw and no stacked option; STAT PLOT has no bar type.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no bar-chart plot type; the histogram type draws the bars, numbered 1 to <var>k</var>. STAT PLOT draws no pie chart or two-series bar chart, so those use the CellSheet app. The TI-84 does not draw a stacked bar chart."
   },
   {
    "section": "2.3",
@@ -127,7 +130,8 @@
    ],
    "note": "Dot plot and stem-and-leaf: absent from TI's full list of plot types. Dot plot picture: our capture (function_capture_index ti_status ours).",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The dot plot is drawn as a scatter plot of stacked counts. A relative frequency histogram uses the relative frequencies as the Freq list. The TI-84 does not draw a stem-and-leaf plot."
   },
   {
    "section": "3.2",
@@ -146,7 +150,8 @@
    ],
    "note": "Capture: Sx 15.8886 / sigma x 15.2122 = sqrt(12/11), n 12.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Reports both Sx (sample) and &sigma;x (population); read the one the question asks for."
   },
   {
    "section": "3.2",
@@ -192,7 +197,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Quartiles match the textbook’s approximation method."
   },
   {
    "section": "3.3",
@@ -222,7 +228,8 @@
    ],
    "note": "No percentile function: TI’s complete LIST MATH and STAT CALC menus and the guidebook index list none (the same standard as no inverse F). Locator: the book formula and the card captures.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "No percentile function; the card applies the textbook’s locator method."
   },
   {
    "section": "3.3",
@@ -243,7 +250,8 @@
    ],
    "note": "Card: sum(L1 <= x)/dim(L1)*100 = l/n * 100.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Matches the textbook’s Percentile of a Data Value formula."
   },
   {
    "section": "3.3",
@@ -267,7 +275,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Uses the textbook’s approximation method."
   },
   {
    "section": "5.3",
@@ -286,7 +295,8 @@
    ],
    "note": "Capture 0.1573834736, exact 0.1573834744: the last two digits differ, not only the last.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The last two displayed digits can differ from other technologies."
   },
   {
    "section": "6.2, 6.3, 6.5",
@@ -308,7 +318,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "normalcdf( uses an approximation; results can differ from the exact area from about the seventh decimal place."
   },
   {
    "section": "6.4",
@@ -348,7 +359,8 @@
    ],
    "note": "Approved by Hala 2026-12-07. Seven captures are off by at most 0.000000004; 6.4.1 changes the eighth digit by a carry (…5679 vs …5720).",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "invNorm( can differ from the exact value by a few billionths (the ninth decimal place), so the eighth or ninth decimal can differ from other technologies. TI&rsquo;s guides do not give the method it uses."
   },
   {
    "section": "7.2, 7.3",
@@ -366,7 +378,8 @@
    ],
    "note": "Book fact (the table), not a TI behaviour.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The table uses z rounded to two decimal places; the last digit can differ."
   },
   {
    "section": "8.2",
@@ -387,7 +400,8 @@
    ],
    "note": "Book fact (the table).",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Table values are rounded; the last digit can differ."
   },
   {
    "section": "8.5",
@@ -428,7 +442,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table."
   },
   {
    "section": "9.2",
@@ -455,7 +470,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Pooled: No keeps the decimals of Welch’s df; the textbook uses the conservative degrees of freedom. Pooled: Yes for equal variances."
   },
   {
    "section": "9.5",
@@ -505,7 +521,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no inverse F function; use the P-value Method or read the critical value from the F table."
   },
   {
    "section": "10.2",
@@ -532,7 +549,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ."
   },
   {
    "section": "10.3",
@@ -554,7 +572,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The test screen shows no critical value; find it with invT(."
   },
   {
    "section": "10.4",
@@ -581,7 +600,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ."
   },
   {
    "section": "10.5",
@@ -606,7 +626,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table."
   },
   {
    "section": "10.6",
@@ -631,7 +652,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table."
   },
   {
    "section": "10.7",
@@ -656,7 +678,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table."
   },
   {
    "section": "11.1",
@@ -683,7 +706,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ."
   },
   {
    "section": "11.2",
@@ -716,7 +740,8 @@
    ],
    "note": "G1: the card teaches invT( for the critical value; the row did not name it.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Pooled: No keeps the decimals of Welch’s df; the textbook uses the conservative degrees of freedom. Pooled: Yes for equal variances. The test screen shows no critical value; find it with invT(."
   },
   {
    "section": "11.3",
@@ -738,7 +763,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The test screen shows no critical value; find it with invT(."
   },
   {
    "section": "11.4",
@@ -765,7 +791,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ."
   },
   {
    "section": "11.5",
@@ -790,7 +817,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no inverse F function; use the P-value Method or read the critical value from the F table."
   },
   {
    "section": "11.6",
@@ -815,7 +843,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The TI-84 has no inverse F function; use the P-value Method or read the critical value from the F table."
   },
   {
    "section": "12.1",
@@ -839,7 +868,8 @@
    ],
    "note": "",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "Turn on DiagnosticOn once (CATALOG) to show r and r&sup2;."
   },
   {
    "section": "12.3",
@@ -858,7 +888,8 @@
    ],
    "note": "G1: the card teaches invT( for the critical value; the row's difference cell is blank.",
    "approved": true,
-   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07",
+   "html": "The test screen shows no critical value; find it with invT(."
   }
  ]
 }

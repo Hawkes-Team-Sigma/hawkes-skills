@@ -20,6 +20,7 @@ A row of "Functions and differences by section" passes only if ALL hold:
   G5 cards exist   every card the row names is a TI-84 card in the Function Finder
 And the guide passes only if:
   G6 coverage      every Beginning Statistics operation with a TI-84 card has a row
+  G7 built         the guide's table is byte-identical to what build_ti84_guide_rows.py builds
 """
 import html, importlib.util, json, os, re, sys
 
@@ -152,6 +153,13 @@ def main():
             fail(None, 'G6', 'operation "%s" (ch %s) has a TI-84 card but no guide row'
                  % (o['operation'], ','.join(map(str, o['beg4_chapters']))))
 
+    # G7: the guide's table is the one the skill builds (no hand edits)
+    import subprocess
+    chk = subprocess.run([sys.executable, os.path.join(HERE, 'build_ti84_guide_rows.py'), '--check'],
+                         capture_output=True, text=True, encoding='utf-8')
+    if chk.returncode:
+        fail(None, 'G7', 'the guide table differs from build_ti84_guide_rows.py (edit guide_rows.json / '
+                         'guide_evidence.json and run --write, never the guide by hand)')
     print('TI-84 instructor guide evidence gate: %d rows checked' % len(rows))
     for sec, code, msg in fails:
         print('FAIL %-4s %-8s %s' % (code, sec, msg))

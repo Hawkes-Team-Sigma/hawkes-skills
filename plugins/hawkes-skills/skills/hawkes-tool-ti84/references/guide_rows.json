@@ -1,0 +1,306 @@
+{
+ "about": "Layout of the TI-84 guide table: chapter headings, rows, cards and the TI-84 cell, as HTML. Differences come from guide_evidence.json (approved entries only; html = the cell as printed). Seeded 2026-12-07 from the guide Hala approved that day.",
+ "chapters": [
+  {
+   "chapter_id": "chapter-1-sampling",
+   "chapter_html": "Chapter 1: Sampling",
+   "rows": [
+    {
+     "section_html": "1.3",
+     "cards_html": "Random Samples",
+     "tool_html": "MATH &gt; PROB &gt; randInt( (with replacement); randIntNoRep( (without replacement)"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-2-graphs",
+   "chapter_html": "Chapter 2: Graphs",
+   "rows": [
+    {
+     "section_html": "2.1",
+     "cards_html": "Qualitative Frequency Distribution; Quantitative Frequency Distribution",
+     "tool_html": "STAT PLOT (histogram type); WINDOW (Xmin, Xscl); TRACE"
+    },
+    {
+     "section_html": "2.2",
+     "cards_html": "Pie Chart; Bar Charts; Pareto Chart; Side-by-Side Bar Chart",
+     "tool_html": "STAT PLOT (histogram type, counts as Freq); STAT &gt; EDIT &gt; SortD( for the Pareto order; CellSheet app (Charts &gt; Pie, Bar) for the pie chart and the side-by-side bar chart"
+    },
+    {
+     "section_html": "2.3",
+     "cards_html": "Dot Plot; Histogram; Line Graph; Time Series Plot",
+     "tool_html": "STAT PLOT (histogram type; xyLine type for the line graph)"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-3-descriptive-statistics",
+   "chapter_html": "Chapter 3: Descriptive statistics",
+   "rows": [
+    {
+     "section_html": "3.1",
+     "cards_html": "Descriptive Statistics: One Variable",
+     "tool_html": "STAT &gt; CALC &gt; 1-Var Stats"
+    },
+    {
+     "section_html": "3.1",
+     "cards_html": "Weighted Mean; Grouped Data",
+     "tool_html": "1-Var Stats with a FreqList"
+    },
+    {
+     "section_html": "3.2",
+     "cards_html": "Descriptive Statistics: One Variable",
+     "tool_html": "1-Var Stats"
+    },
+    {
+     "section_html": "3.2",
+     "cards_html": "Standard Score (z-Score)",
+     "tool_html": "Home screen: (x &minus; mean)/sd"
+    },
+    {
+     "section_html": "3.3",
+     "cards_html": "Descriptive Statistics: One Variable",
+     "tool_html": "1-Var Stats"
+    },
+    {
+     "section_html": "3.3",
+     "cards_html": "Percentile: Value at a Given Percentile",
+     "tool_html": "STAT &gt; EDIT &gt; SortA(; list indexing L1(l)"
+    },
+    {
+     "section_html": "3.3",
+     "cards_html": "Percentile: Rank of a Data Value",
+     "tool_html": "sum(L1&le;x)/dim(L1)"
+    },
+    {
+     "section_html": "3.3",
+     "cards_html": "Box Plot",
+     "tool_html": "STAT PLOT (box plot)"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-4-counting",
+   "chapter_html": "Chapter 4: Counting",
+   "rows": [
+    {
+     "section_html": "4.5, 4.6",
+     "cards_html": "Factorial; Permutation; Distinguishable Permutations; Combination",
+     "tool_html": "MATH &gt; PROB: !, nPr, nCr"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-5-discrete-distributions",
+   "chapter_html": "Chapter 5: Discrete distributions",
+   "rows": [
+    {
+     "section_html": "5.1",
+     "cards_html": "Discrete Random Variable",
+     "tool_html": "1-Var Stats with P(x) as the FreqList"
+    },
+    {
+     "section_html": "5.2",
+     "cards_html": "Binomial Distribution",
+     "tool_html": "DISTR: binompdf(, binomcdf("
+    },
+    {
+     "section_html": "5.3",
+     "cards_html": "Poisson Distribution",
+     "tool_html": "DISTR: poissonpdf(, poissoncdf("
+    },
+    {
+     "section_html": "5.4",
+     "cards_html": "Hypergeometric Distribution",
+     "tool_html": "Home screen formula with nCr"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapters-6-and-7-normal-and-sampling-distributions",
+   "chapter_html": "Chapters 6 and 7: Normal and sampling distributions",
+   "rows": [
+    {
+     "section_html": "6.2, 6.3, 6.5",
+     "cards_html": "Normal Probability",
+     "tool_html": "DISTR: normalcdf("
+    },
+    {
+     "section_html": "6.4",
+     "cards_html": "Inverse Normal",
+     "tool_html": "DISTR: invNorm("
+    },
+    {
+     "section_html": "7.2, 7.3",
+     "cards_html": "Normal Probability: Sample Mean; Sample Proportion",
+     "tool_html": "normalcdf( with the standard error"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-8-confidence-intervals",
+   "chapter_html": "Chapter 8: Confidence intervals",
+   "rows": [
+    {
+     "section_html": "8.1",
+     "cards_html": "z-Interval (mean, sigma known)",
+     "tool_html": "STAT &gt; TESTS &gt; ZInterval"
+    },
+    {
+     "section_html": "8.2",
+     "cards_html": "Inverse t (t critical value); t-Probability (cdf)",
+     "tool_html": "DISTR: invT(, tcdf("
+    },
+    {
+     "section_html": "8.3",
+     "cards_html": "t-Interval (mean, sigma unknown)",
+     "tool_html": "STAT &gt; TESTS &gt; TInterval"
+    },
+    {
+     "section_html": "8.4",
+     "cards_html": "Confidence Interval: Proportion",
+     "tool_html": "STAT &gt; TESTS &gt; 1-PropZInt"
+    },
+    {
+     "section_html": "8.5",
+     "cards_html": "Confidence Interval: Variance; Standard Deviation",
+     "tool_html": "Home screen formula"
+    },
+    {
+     "section_html": "8.1, 8.4, 8.5",
+     "cards_html": "Minimum Sample Size",
+     "tool_html": "invNorm( and the formula on the home screen"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-9-two-sample-confidence-intervals",
+   "chapter_html": "Chapter 9: Two-sample confidence intervals",
+   "rows": [
+    {
+     "section_html": "9.1",
+     "cards_html": "Two-Sample z-Interval (means)",
+     "tool_html": "STAT &gt; TESTS &gt; 2-SampZInt"
+    },
+    {
+     "section_html": "9.2",
+     "cards_html": "Two-Sample t-Interval (independent)",
+     "tool_html": "STAT &gt; TESTS &gt; 2-SampTInt"
+    },
+    {
+     "section_html": "9.3",
+     "cards_html": "Two-Sample t-Interval (paired)",
+     "tool_html": "Differences in L3; STAT &gt; TESTS &gt; TInterval"
+    },
+    {
+     "section_html": "9.4",
+     "cards_html": "Two-Sample Proportions z-Interval",
+     "tool_html": "STAT &gt; TESTS &gt; 2-PropZInt"
+    },
+    {
+     "section_html": "9.5",
+     "cards_html": "F Critical Value",
+     "tool_html": "F table"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-10-hypothesis-tests-one-population",
+   "chapter_html": "Chapter 10: Hypothesis tests, one population",
+   "rows": [
+    {
+     "section_html": "10.2",
+     "cards_html": "z-Test (mean, sigma known)",
+     "tool_html": "STAT &gt; TESTS &gt; Z-Test"
+    },
+    {
+     "section_html": "10.3",
+     "cards_html": "t-Test (mean, sigma unknown)",
+     "tool_html": "STAT &gt; TESTS &gt; T-Test"
+    },
+    {
+     "section_html": "10.4",
+     "cards_html": "One-Proportion z-Test",
+     "tool_html": "STAT &gt; TESTS &gt; 1-PropZTest"
+    },
+    {
+     "section_html": "10.5",
+     "cards_html": "Chi-Square Test for a Variance / Standard Deviation; Chi-Square Probability; Chi-Square Critical Value",
+     "tool_html": "Test statistic on the home screen; DISTR: &chi;&sup2;cdf(; chi-square table"
+    },
+    {
+     "section_html": "10.6",
+     "cards_html": "Chi-Square Test for Goodness of Fit",
+     "tool_html": "STAT &gt; TESTS &gt; &chi;&sup2;GOF-Test"
+    },
+    {
+     "section_html": "10.7",
+     "cards_html": "Chi-Square Test for Association",
+     "tool_html": "Matrix [A]; STAT &gt; TESTS &gt; &chi;&sup2;-Test"
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-11-hypothesis-tests-two-or-more-populations",
+   "chapter_html": "Chapter 11: Hypothesis tests, two or more populations",
+   "rows": [
+    {
+     "section_html": "11.1",
+     "cards_html": "Two-Sample z-Test (means)",
+     "tool_html": "STAT &gt; TESTS &gt; 2-SampZTest"
+    },
+    {
+     "section_html": "11.2",
+     "cards_html": "Two-Sample t-Test (independent)",
+     "tool_html": "STAT &gt; TESTS &gt; 2-SampTTest"
+    },
+    {
+     "section_html": "11.3",
+     "cards_html": "Two-Sample t-Test (paired)",
+     "tool_html": "Differences in L3; STAT &gt; TESTS &gt; T-Test"
+    },
+    {
+     "section_html": "11.4",
+     "cards_html": "Two-Proportion z-Test",
+     "tool_html": "STAT &gt; TESTS &gt; 2-PropZTest"
+    },
+    {
+     "section_html": "11.5",
+     "cards_html": "Two-Sample F-Test (variances); F-Probability (cdf)",
+     "tool_html": "STAT &gt; TESTS &gt; 2-SampFTest; DISTR: Fcdf("
+    },
+    {
+     "section_html": "11.6",
+     "cards_html": "ANOVA (One-Way)",
+     "tool_html": "STAT &gt; TESTS &gt; ANOVA("
+    }
+   ]
+  },
+  {
+   "chapter_id": "chapter-12-correlation-and-regression",
+   "chapter_html": "Chapter 12: Correlation and regression",
+   "rows": [
+    {
+     "section_html": "12.1",
+     "cards_html": "Scatterplot",
+     "tool_html": "STAT PLOT (scatter plot); ZOOM &gt; ZoomStat"
+    },
+    {
+     "section_html": "12.1",
+     "cards_html": "Correlation Coefficient r; Coefficient of Determination r&sup2;",
+     "tool_html": "STAT &gt; CALC &gt; LinReg(a+bx)"
+    },
+    {
+     "section_html": "12.1 to 12.4",
+     "cards_html": "Simple Linear Regression",
+     "tool_html": "STAT &gt; CALC &gt; LinReg(a+bx)"
+    },
+    {
+     "section_html": "12.3",
+     "cards_html": "Confidence Interval for Slope; Hypothesis Test for Slope",
+     "tool_html": "STAT &gt; TESTS &gt; LinRegTInt; LinRegTTest"
+    }
+   ]
+  }
+ ]
+}
