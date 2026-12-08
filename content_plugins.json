@@ -32,7 +32,14 @@
       "hawkes-tech-capture-ti",
       "hawkes-other-technologies-widget",
       "beg4-widget-simplify",
-      "hawkes-qb-sync"
+      "hawkes-qb-sync",
+      "hawkes-tool-desmos",
+      "hawkes-tool-excel",
+      "hawkes-tool-minitab",
+      "hawkes-tool-r",
+      "hawkes-tool-rguroo",
+      "hawkes-tool-spss",
+      "hawkes-tool-ti84"
     ]
   },
   "not_published": [
@@ -40,6 +47,7 @@
     "hawkes-widget-walk-lanes",
     "hawkes-cyu-walk",
     "hawkes-explore-walk",
-    "hawkes-ot-walk", "hawkes-qb-multireview-walk"
+    "hawkes-ot-walk",
+    "hawkes-qb-multireview-walk"
   ]
 }
