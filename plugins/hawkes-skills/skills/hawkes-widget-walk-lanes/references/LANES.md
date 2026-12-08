@@ -173,7 +173,7 @@ Each finding quotes the book's wording to use instead.
 - Same end button.
 - Same typed-answer checking (decimals, tolerance, what a wrong typed value shows).
 - Same keyboard behaviour.
-- Same source line form: the book's citation pattern (`Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`), as lane 13 gives it.
+- Same source line form: one short line, `Source: <agency>, <linked title>, <year>.`, as lane 13 gives it (Hala 2026-12-07).
 
 Give a table: `Behaviour | This widget | Reference widgets (names) | Rule`. A difference with no written rule is a JUDGMENT item. Name the majority pattern as the proposed standard.
 
@@ -339,17 +339,19 @@ Report counts: "2,000 builds, 0 failures" or the failing seed.
   - years-plain-text
 - hawkes-interactive-html walk-through items 12 and 13
 
-**The source line (Hala, 2026-12-03). It replaces the older "data source and year only" line.** Real data carry one source line under the data or scenario, in the book's citation pattern:
+**The source line (Hala, 2026-12-07: "adjust the walk and skill to cut long sources"; replaces the 2026-12-03 book citation pattern on widgets).** Real data carry ONE short source line under the widget, never more than one line at 740 px:
 
-`Source: Last, First. "Title." Publisher. Day Mon. Year. URL (access date).`
+`Source: <agency or publisher>, <linked title of the data>, <data year or years>.`
 
-- With no person as author, the organization takes the author's place: `Source: Pew Research Center. "Title." ...`
-- **Short form for long data-file citations in a widget** (Hala 2026-12-06, Explore 3.3 Standard Score: "the source it too long"): when the full form would name several data files or long URLs, the widget shows one line, the agency, the survey and its years, with the survey name linked to its data page: `Source: National Center for Health Statistics, National Health and Nutrition Examination Survey, August 2021&ndash;August 2023.` Never flag this form as a finding.
-- Dates are written as the book writes them: `17 Sep. 2018`. The access date sits in brackets with no word in front: `(28 Jan. 2019)`.
-- Book models: `Source: Perrin, Andrew. "5 Facts About Americans and Video Games." 17 Sep. 2018. http://www.pewresearch.org/... (28 Jan. 2019).` and `Source: Pew Research Center. "Americans Still Prefer Watching to Reading the News - and Mostly Still Through Television." 29 Nov. 2018. http://www.journalism.org/... (9 Dec. 2018).`
-- Every part present in the source appears, in this order.
-- The URL opens and supports the numbers. Open it and check.
+- The title is a link to the data page (`target="_blank" rel="noopener"`, the arrow and "(opens in a new tab)" twin as on every outside link). No typed-out URL, no access date, no list of variables, no notes about how names are written.
+- A design or chart credit the licence requires goes in the same line, one short sentence: `Chart design based on <linked name>, CC BY.`
+- Models: `Source: World Bank, World Development Indicators, 2024. Chart design based on Gapminder, CC BY.` (Interactive 2.3, Hala 2026-12-07) and `Source: National Center for Health Statistics, National Health and Nutrition Examination Survey, August 2021&ndash;August 2023.` (Explore 3.3, Hala 2026-12-06).
+- With a person as author: `Source: Perrin, Andrew, <linked title>, Pew Research Center, 2018.`
+- What the full citation adds (URL, access date, variables, file names, sample notes) goes in the instructor guide, not on the widget.
+- The link opens and supports the numbers. Open it and check.
 - Invented data have no source line and no "made-up" label.
+
+**Finding (lane 13, SHOULD):** a source line that runs past one line at 740 px, types out a URL, carries an access date, lists variables or explains names. Fix: the short form above, with the cut parts moved to the instructor guide.
 
 **Check:**
 - The data are real where real data are available.

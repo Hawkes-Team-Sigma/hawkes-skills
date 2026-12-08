@@ -115,7 +115,7 @@ The distribution calculators (normal area, inverse normal, t) share one layout. 
 **data:**
 - Scenario menus list real situations named by the situation, not the result.
 - Each scenario says who is asking and what decision it informs (item 12).
-- Real data carry the book-style source line (LANES.md, lane 13).
+- Real data carry one short source line: agency, linked title, year; no typed URL, access date or variable list (LANES.md, lane 13; Hala 2026-12-07).
 
 **build:**
 - The file name after `Interactive_X.Y_` equals the title word for word (memory widget-file-name-matches-title).

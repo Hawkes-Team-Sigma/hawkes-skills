@@ -112,7 +112,7 @@ Give the `consistency` lane:
 
 **data:**
 - A real-world scenario appears only when the example uses one (skill "Setup line").
-- Real data carry the book-style source line (LANES.md, lane 13).
+- Real data carry one short source line: agency, linked title, year; no typed URL, access date or variable list (LANES.md, lane 13; Hala 2026-12-07).
 
 **build:**
 - The test hook `__hwTest` or `__cyuTest` is last in the script.
