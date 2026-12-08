@@ -53,3 +53,14 @@ change that made us change steps, results or grading. Earlier TI entries are in
   snapshot yet: `--accept` after the first approved update.
 
 - 2026-12-06: Row 2.1 added (Qualitative and Quantitative Frequency Distribution: STAT PLOT histogram, WINDOW Xmin/Xscl, TRACE n; Finder cards beg-evaluation e2bbaf581, captures ccb70ff4f). Sources: TI-84 Plus C Silver Edition Guidebook ch. 12 (ti_guide_histogram_xscl, ti_guide_trace_histogram). Hala 'Yes, add both'. PDF reprinted, --accept.
+
+- 2026-12-07: Evidence gate (gate_ti84_guide.py) and references/guide_evidence.json: 35 entries, every
+  difference cell and every TI-84 cell that names no route, each with a TI quote, a capture or a book page
+  (Hala 'Yes, approve all'). Rows changed: 1.3 TI-84 cell names randIntNoRep( (G1, the card teaches both);
+  5.3 "last two displayed digits" (capture ex_5_3_6); 6.4 rewritten: invNorm( is off by up to 0.000000004,
+  the eighth digit of 6.4.1 changes by a carry, TI publishes no method, and it is NOT the inverse of A&S
+  26.2.17 (ti_capture_invnorm; the old "tenth digit" was wrong; wording approved by Hala); 11.2 and 12.3
+  add the invT( critical-value sentence (G1). Kept after evidence: "No percentile function" (TI's full LIST
+  MATH and STAT CALC menus and the guidebook index). New sources: TI-84 Plus C guidebook keys
+  ti_guide_randintnorep, _stat_vars, _boxplot, _distr_menu, _pooled, _list_math_menu. Open: the 3.2 z-score
+  cell has no evidence until a TI capture of the home-screen arithmetic (the gate fails on it until then).

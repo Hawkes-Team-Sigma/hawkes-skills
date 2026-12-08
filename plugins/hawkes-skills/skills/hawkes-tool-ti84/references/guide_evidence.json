@@ -1,0 +1,850 @@
+{
+ "about": "Evidence for every claim in the TI-84 instructor guide that names no route (G3) and every difference cell (G4). Drafted and approved 2026-12-07 (Hala 'Yes, approve all'; 6.4 wording approved separately). action: keep = text stays; reword/add = the guide row changes to proposed_text first; capture = no evidence yet, needs a TI capture.",
+ "rows": [
+  {
+   "section": "1.3",
+   "card": "Random Samples",
+   "cell": "tool",
+   "text": "MATH > PROB > randInt( (with replacement); randIntNoRep( (without replacement)",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_ref_randint"
+    },
+    {
+     "tool_docs": "ti_guide_randintnorep"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch01/ex_1_3_3_m1_s1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch01/ex_1_3_3_s3_ti.png"
+    }
+   ],
+   "note": "G1: the card has both methods; the row named randInt( only.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "1.3",
+   "card": "Random Samples",
+   "cell": "diff",
+   "text": "randInt( samples with replacement, so a value can repeat.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_ref_randint"
+    },
+    {
+     "tool_docs": "ti_guide_randintnorep"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch01/ex_1_3_3_m1_s1_ti.png"
+    }
+   ],
+   "note": "Correct as written: each randInt( draw is a separate integer from the whole range, which is sampling with replacement; the card says the same.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "2.1",
+   "card": "Qualitative Frequency Distribution; Quantitative Frequency Distribution",
+   "cell": "diff",
+   "text": "TRACE on the histogram reads each class’s count, n. A qualitative variable is coded 1 to k first.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_trace_histogram"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch02/ff02_ti_quant_trace_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch02/ff02_ti_qual_trace_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch02/ff02_ti_qual_list_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "2.2",
+   "card": "Pie Chart; Bar Charts; Pareto Chart; Side-by-Side Bar Chart",
+   "cell": "diff",
+   "text": "The TI-84 has no bar-chart plot type; the histogram type draws the bars, numbered 1 to k . STAT PLOT draws no pie chart or two-series bar chart, so those use the CellSheet app. The TI-84 does not draw a stacked bar chart.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_ref_plot"
+    },
+    {
+     "tool_docs": "ti_ce_gs_stat_plots"
+    },
+    {
+     "tool_docs": "ti_capture_ch02_charts"
+    },
+    {
+     "tool_docs": "ti_apps_guide_cellsheet_pie"
+    },
+    {
+     "tool_docs": "ti_apps_guide_cellsheet_bar"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch02/ex_2_2_3_s3_ti.png"
+    }
+   ],
+   "note": "No stacked bar: CellSheet Bar lists Series1-3, Vertical, Horiz, DrawFit, Draw and no stacked option; STAT PLOT has no bar type.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "2.3",
+   "card": "Dot Plot; Histogram; Line Graph; Time Series Plot",
+   "cell": "diff",
+   "text": "The dot plot is drawn as a scatter plot of stacked counts. A relative frequency histogram uses the relative frequencies as the Freq list. The TI-84 does not draw a stem-and-leaf plot.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_ce_gs_stat_plots"
+    },
+    {
+     "tool_docs": "ti_ref_plot"
+    },
+    {
+     "tool_docs": "ti_capture_ch02_charts"
+    },
+    {
+     "capture": "beg-evaluation/stat-tools/img/ti/ti-dot-plot-step5.png"
+    }
+   ],
+   "note": "Dot plot and stem-and-leaf: absent from TI's full list of plot types. Dot plot picture: our capture (function_capture_index ti_status ours).",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "3.2",
+   "card": "Descriptive Statistics: One Variable",
+   "cell": "diff",
+   "text": "Reports both Sx (sample) and σx (population); read the one the question asks for.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_stat_vars"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch03/ex_3_2_3_ti.png"
+    }
+   ],
+   "note": "Capture: Sx 15.8886 / sigma x 15.2122 = sqrt(12/11), n 12.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "3.2",
+   "card": "Standard Score (z-Score)",
+   "cell": "tool",
+   "text": "Home screen: (x − mean)/sd",
+   "action": "capture",
+   "proposed_text": null,
+   "evidence": [],
+   "note": "Plain home-screen arithmetic; no TI function to quote and no capture on file. Add one screen to the next TI run.",
+   "approved": false
+  },
+  {
+   "section": "3.3",
+   "card": "Descriptive Statistics: One Variable",
+   "cell": "diff",
+   "text": "Quartiles match the textbook’s approximation method.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_capture_quartiles"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 3 Numerical Descriptions of Data.pdf",
+     "page": 36,
+     "quote": "This approximation method results in the values Q1, Med, and Q3 given on the TI-83/84 Plus calculator when calculating 1-Var Stats"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "3.3",
+   "card": "Percentile: Value at a Given Percentile",
+   "cell": "diff",
+   "text": "No percentile function; the card applies the textbook’s locator method.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_list_math_menu"
+    },
+    {
+     "tool_docs": "ti_ref_stat_menus"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 3 Numerical Descriptions of Data.pdf",
+     "page": 33,
+     "quote": "the location of the data value in the data set is given by l = n(P/100), where l is the location of the Pth percentile in the ordered array of data values"
+    },
+    {
+     "capture": "beg-evaluation/stat-tools/img/ti/ti-percentile-value-step4.png"
+    },
+    {
+     "capture": "beg-evaluation/stat-tools/img/ti/ti-percentile-value-step10.png"
+    }
+   ],
+   "note": "No percentile function: TI’s complete LIST MATH and STAT CALC menus and the guidebook index list none (the same standard as no inverse F). Locator: the book formula and the card captures.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "3.3",
+   "card": "Percentile: Rank of a Data Value",
+   "cell": "diff",
+   "text": "Matches the textbook’s Percentile of a Data Value formula.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 3 Numerical Descriptions of Data.pdf",
+     "page": 35,
+     "quote": "l is the number of values in the data set less than or equal to the given value, and n is the number of data values in the sample."
+    },
+    {
+     "capture": "beg-evaluation/stat-tools/img/ti/ti-percentile-rank-step10.png"
+    }
+   ],
+   "note": "Card: sum(L1 <= x)/dim(L1)*100 = l/n * 100.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "3.3",
+   "card": "Box Plot",
+   "cell": "diff",
+   "text": "Uses the textbook’s approximation method.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_boxplot"
+    },
+    {
+     "tool_docs": "ti_guide_stat_vars"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 3 Numerical Descriptions of Data.pdf",
+     "page": 36,
+     "quote": "This approximation method results in the values Q1, Med, and Q3 given on the TI-83/84 Plus calculator when calculating 1-Var Stats"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "5.3",
+   "card": "Poisson Distribution",
+   "cell": "diff",
+   "text": "The last two displayed digits can differ from other technologies.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_capture_last_digits"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch05/ex_5_3_6_ti.png"
+    }
+   ],
+   "note": "Capture 0.1573834736, exact 0.1573834744: the last two digits differ, not only the last.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "6.2, 6.3, 6.5",
+   "card": "Normal Probability",
+   "cell": "diff",
+   "text": "normalcdf( uses an approximation; results can differ from the exact area from about the seventh decimal place.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_capture_normalcdf_model"
+    },
+    {
+     "tool_docs": "ti_capture_last_digits"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_2_10c_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "6.4",
+   "card": "Inverse Normal",
+   "cell": "diff",
+   "text": "invNorm( can differ from the exact value by a few billionths (the ninth decimal place), so the eighth or ninth decimal can differ from other technologies. TI’s guides do not give the method it uses.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_capture_invnorm"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_4_1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_4_2_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_4_3_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_4_4_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_4_5_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_4_6_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch06/ex_6_4_7_ti.png"
+    }
+   ],
+   "note": "Approved by Hala 2026-12-07. Seven captures are off by at most 0.000000004; 6.4.1 changes the eighth digit by a carry (…5679 vs …5720).",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "7.2, 7.3",
+   "card": "Normal Probability: Sample Mean; Sample Proportion",
+   "cell": "diff",
+   "text": "The table uses z rounded to two decimal places; the last digit can differ.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 6 Normal Probability Distributions.pdf",
+     "page": 15,
+     "quote": "Notice that the z-values given in the table excerpt are rounded to two decimal places."
+    }
+   ],
+   "note": "Book fact (the table), not a TI behaviour.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "8.2",
+   "card": "Inverse t (t critical value); t-Probability (cdf)",
+   "cell": "diff",
+   "text": "Table values are rounded; the last digit can differ.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 8 Confidence Intervals.pdf",
+     "page": 19,
+     "quote": "Figure 8.2.2 Excerpt from Table C: Critical Values of t (entries to three decimal places, e.g. 1.415, 1.895, 2.365)"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch08/ex_8_2_2_ti.png"
+    }
+   ],
+   "note": "Book fact (the table).",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "8.5",
+   "card": "Confidence Interval: Variance; Standard Deviation",
+   "cell": "tool",
+   "text": "Home screen formula",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_ref_stat_menus"
+    }
+   ],
+   "note": "STAT TESTS has no interval for a variance, so the interval is the formula on the home screen.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "8.5",
+   "card": "Confidence Interval: Variance; Standard Deviation",
+   "cell": "diff",
+   "text": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "9.2",
+   "card": "Two-Sample t-Interval (independent)",
+   "cell": "diff",
+   "text": "Pooled: No keeps the decimals of Welch’s df; the textbook uses the conservative degrees of freedom. Pooled: Yes for equal variances.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_pooled"
+    },
+    {
+     "tool_docs": "ti_capture_welch_df"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch09/ex_9_2_2_ti.png"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 9 Confidence Intervals for Two Samples.pdf",
+     "page": 13,
+     "quote": "The number of degrees of freedom for the t-distribution is given by the smaller of the values n1 - 1 and n2 - 1."
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "9.5",
+   "card": "F Critical Value",
+   "cell": "tool",
+   "text": "F table",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "The F table is the route because the TI has no inverse F.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "9.5",
+   "card": "F Critical Value",
+   "cell": "diff",
+   "text": "The TI-84 has no inverse F function; use the P-value Method or read the critical value from the F table.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "10.2",
+   "card": "z-Test (mean, sigma known)",
+   "cell": "diff",
+   "text": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch10/ex_10_2_1_s2_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch10/ff10_z_ti_crit_ti.png"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 6 Normal Probability Distributions.pdf",
+     "page": 15,
+     "quote": "Notice that the z-values given in the table excerpt are rounded to two decimal places."
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "10.3",
+   "card": "t-Test (mean, sigma unknown)",
+   "cell": "diff",
+   "text": "The test screen shows no critical value; find it with invT(.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch10/ex_10_3_2_s2_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch10/ff10_t_ti_crit_ti.png"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "10.4",
+   "card": "One-Proportion z-Test",
+   "cell": "diff",
+   "text": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch10/ex_10_4_2_s2_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch10/ff10_p_ti_crit_ti.png"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 6 Normal Probability Distributions.pdf",
+     "page": 15,
+     "quote": "Notice that the z-values given in the table excerpt are rounded to two decimal places."
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "10.5",
+   "card": "Chi-Square Test for a Variance / Standard Deviation; Chi-Square Probability; Chi-Square Critical Value",
+   "cell": "diff",
+   "text": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "10.6",
+   "card": "Chi-Square Test for Goodness of Fit",
+   "cell": "diff",
+   "text": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "10.7",
+   "card": "Chi-Square Test for Association",
+   "cell": "diff",
+   "text": "The TI-84 has no inverse chi-square function; read the critical value from the chi-square table.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "11.1",
+   "card": "Two-Sample z-Test (means)",
+   "cell": "diff",
+   "text": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch11/ex_11_1_1_s3_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_a_ti_crit_ti.png"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 6 Normal Probability Distributions.pdf",
+     "page": 15,
+     "quote": "Notice that the z-values given in the table excerpt are rounded to two decimal places."
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "11.2",
+   "card": "Two-Sample t-Test (independent)",
+   "cell": "diff",
+   "text": "Pooled: No keeps the decimals of Welch’s df; the textbook uses the conservative degrees of freedom. Pooled: Yes for equal variances. The test screen shows no critical value; find it with invT(.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_pooled"
+    },
+    {
+     "tool_docs": "ti_capture_welch_df"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch09/ex_9_2_2_ti.png"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 9 Confidence Intervals for Two Samples.pdf",
+     "page": 13,
+     "quote": "The number of degrees of freedom for the t-distribution is given by the smaller of the values n1 - 1 and n2 - 1."
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch11/ex_11_2_1_s4_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_b_ti_welch_crit_ti.png"
+    }
+   ],
+   "note": "G1: the card teaches invT( for the critical value; the row did not name it.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "11.3",
+   "card": "Two-Sample t-Test (paired)",
+   "cell": "diff",
+   "text": "The test screen shows no critical value; find it with invT(.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch11/ex_11_3_2_s2_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_c_ti_crit_ti.png"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "11.4",
+   "card": "Two-Proportion z-Test",
+   "cell": "diff",
+   "text": "The test screen shows no critical value; find it with invNorm(. The table uses z rounded to two decimal places; the last digit can differ.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch11/ex_11_4_1_s2_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_d_ti_crit_ti.png"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 6 Normal Probability Distributions.pdf",
+     "page": 15,
+     "quote": "Notice that the z-values given in the table excerpt are rounded to two decimal places."
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "11.5",
+   "card": "Two-Sample F-Test (variances); F-Probability (cdf)",
+   "cell": "diff",
+   "text": "The TI-84 has no inverse F function; use the P-value Method or read the critical value from the F table.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "11.6",
+   "card": "ANOVA (One-Way)",
+   "cell": "diff",
+   "text": "The TI-84 has no inverse F function; use the P-value Method or read the critical value from the F table.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    },
+    {
+     "tool_docs": "ti_ref_inverse_functions"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p1_ti.png"
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ff/ch11/ff11_e_ti_distr_p2_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "12.1",
+   "card": "Correlation Coefficient r; Coefficient of Determination r²",
+   "cell": "diff",
+   "text": "Turn on DiagnosticOn once (CATALOG) to show r and r².",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "tool_docs": "ti_ref_diagnosticon"
+    },
+    {
+     "book": "C:/Users/hassaf/Desktop/Book chapters/BEG3/BEG3 Chapter 12 Regression, Inference, and Model Building.pdf",
+     "page": 8,
+     "quote": "CATALOG. Scroll down to DiagnosticOn. Press ENTER twice."
+    },
+    {
+     "capture": "beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build/ti_shots/ch12/ex_12_1_4_ti.png"
+    }
+   ],
+   "note": "",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  },
+  {
+   "section": "12.3",
+   "card": "Confidence Interval for Slope; Hypothesis Test for Slope",
+   "cell": "diff",
+   "text": "The test screen shows no critical value; find it with invT(.",
+   "action": "keep",
+   "proposed_text": null,
+   "evidence": [
+    {
+     "capture": "beg-evaluation/stat-tools/img/ti/ti-slope-test-result.png"
+    },
+    {
+     "tool_docs": "ti_guide_distr_menu"
+    }
+   ],
+   "note": "G1: the card teaches invT( for the critical value; the row's difference cell is blank.",
+   "approved": true,
+   "approved_by": "Hala 'Yes, approve all' 2026-12-07"
+  }
+ ]
+}

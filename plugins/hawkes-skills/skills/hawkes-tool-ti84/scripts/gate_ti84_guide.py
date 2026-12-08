@@ -14,8 +14,9 @@ A row of "Functions and differences by section" passes only if ALL hold:
                    source quote and link, or an approved capture (a book screen on file)
   G3 traceable     the TI-84 cell names at least one known route (nothing untraceable)
   G4 difference    a non-blank difference cell has an entry in references/guide_evidence.json with
-                   the exact cell text and at least one evidence item that resolves: a tool_docs.py
-                   key with a quote, or a capture file that exists. Hala approves each entry.
+                   the exact cell text, action keep, and evidence items that ALL resolve: a tool_docs.py
+                   key with a quote and link, a capture file that exists, or a book page (PDF, page,
+                   quoted sentence). Hala approves each entry (approved: true).
   G5 cards exist   every card the row names is a TI-84 card in the Function Finder
 And the guide passes only if:
   G6 coverage      every Beginning Statistics operation with a TI-84 card has a row
@@ -55,16 +56,27 @@ def names(route, text):
 
 
 def doc_ok(key):
+    """A vendor source (link and quote), or a capture record in tool_docs (label 'captured from ...', the values read)."""
     d = T.DOCS.get(key) or {}
-    return bool(d.get('url') and (d.get('quote') or '').strip())
+    src = d.get('url') or (d.get('label') or '').startswith('captured from')
+    return bool(src and (d.get('quote') or '').strip())
+
+
+def item_ok(x):
+    if x.get('tool_docs'):
+        return doc_ok(x['tool_docs'])
+    if x.get('capture'):
+        return os.path.exists(os.path.join(G, x['capture']))
+    if x.get('book'):   # a textbook page: the PDF on disk, its page and the quoted sentence
+        return os.path.exists(x['book']) and bool(x.get('page')) and bool((x.get('quote') or '').strip())
+    return False
 
 
 def resolves(e):
-    """Every evidence item must resolve: a tool_docs key with a TI quote and link, or a capture file on disk."""
+    """Every evidence item must resolve (tool_docs key with quote and link, capture on disk, or book page with quote),
+    and the entry must not be waiting on a change to the guide (action reword/add/capture)."""
     items = e.get('evidence', [])
-    return bool(items) and all((x.get('tool_docs') and doc_ok(x['tool_docs'])) or
-                               (x.get('capture') and os.path.exists(os.path.join(G, x['capture'])))
-                               for x in items)
+    return e.get('action', 'keep') == 'keep' and bool(items) and all(item_ok(x) for x in items)
 
 
 def main():
