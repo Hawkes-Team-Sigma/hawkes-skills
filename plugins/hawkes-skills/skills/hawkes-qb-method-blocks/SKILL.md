@@ -340,6 +340,21 @@ The refs contract is at the top of the OT section of `steps_cards.py`. A missing
 
 **The old normal keys `right`, `left`, `between` and `invnorm` are superseded.** They standardize first and show one value for every tool. They stay only so that questions already built from them can be regenerated.
 
+## Every static tech block comes from a template (Hala 2026-12-09, BINDING)
+
+Until every template is walked and approved (phase II, after BEG 4e Ch12), a template and the questions on it are
+always fixed together:
+
+- **A new question's tech block is never written by hand.** Pick its template on the QB site's Tech Block Template
+  Library (`tech_block_library/index.html`, built from QB-source `tools/tech_block_templates/`). Paste the template's
+  block into the Solution or SBS, then run `python tools/build_tech_block_map.py`, give any slot the map leaves open
+  a `SLOT_HAND` column, fill it with `python tools/align_tech_blocks.py <ch> --book "<book>" --apply --only <sec.q>`,
+  and run `python tools/check_tech_block_match.py "<question>"` (must pass). No template fits: propose a new
+  template to Hala first (its recipe in `tools/tech_block_templates.json`), never a one-off block.
+- **A fix to a block (walk finding, Elite note, house rule) goes into the template**, is re-applied to every question
+  on it after Hala's yes on one before/after page, and the library is rebuilt
+  (`python tools/build_tech_block_library.py`). Details: QB-source CLAUDE.md, "Tech blocks: the template is the source".
+
 ## Templates stay in step with the tool experts (Hala 2026-12-06)
 
 The templates in QB-source `tools/tech_block_templates/` (listed in `tools/tech_block_templates.json`,

@@ -96,6 +96,16 @@ math sign-off; any change to the stem, a part's question or a choice clears the 
 sign-offs come back with the fixes.
 
 ## Step 4: fix, check, commit
+- **A finding in a tech block (the 9-tool Technology Instructions) is fixed in its TEMPLATE, never in the one
+  question (Hala 2026-12-09, BINDING until the templates are walked in phase II).** Every static tech block is
+  mapped to a template (QB-source `tools/tech_block_map.json`; the templates are listed on the QB site's Tech Block
+  Template Library, `tech_block_library/index.html`). Put the item on the Step 3 page as a template change and list
+  every question on that template (the library's "Used by"), since all of them change. After Hala's yes: change
+  the recipe in `tools/tech_block_templates.json`, rebuild the template (`make_tech_block_templates.py --only <name>
+  --unlock`), re-apply it to every block on it (`align_tech_blocks.py ... --apply --only <sec.q>`), run
+  `tools/check_tech_block_match.py` (must pass), rebuild the library (`tools/build_tech_block_library.py`) and
+  commit them together. A wording that belongs to one question only goes in its slot (`SLOT_HAND`), never as
+  literal text. See QB-source CLAUDE.md, "Tech blocks: the template is the source".
 - Fix only what was approved, one script per question file that asserts each old text and keeps the file's JSON
   form (indent, ensure_ascii, no trailing newline). Parallel agents per file are fine; no two touch one file.
 - Approved wording that breaks a written rule on the way in (an excluded objective verb, feedback over 120
