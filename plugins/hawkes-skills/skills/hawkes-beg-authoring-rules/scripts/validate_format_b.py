@@ -3821,6 +3821,10 @@ def check_earlier_value_stated(q, warnings):
             # the inequality inside an event, P(p-hat < 0.69 or p-hat > 0.75), names what is asked; it
             # compares no earlier result (BEG4 7.3.TB12, 2026-11-18)
             val = _strip_events(ex.get(m.group(1), ""))
+            # JMP's Probability Options label (X\le q, q_{1}\lt X\le q_{2}, ...) is a screen label
+            # coded as math, not a comparison (BEG4 7.2.CQ3, 2026-12-09)
+            if not re.search(r'\\variable|[0-9.]\d*(?![^{]*\})', val.replace(" ", "")) and "q" in val:
+                continue
             if _CMP_VALUE.search(val) and (not earlier_cols or earlier_cols & set(
                     re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', val))):
                 cmp_pos = start + m.start()
@@ -3967,6 +3971,10 @@ _FIGURE_CELL = re.compile(r'(?:<(?:div|p)\b[^>]*>\s*)*(?:<svg\b|<(?:p|span) clas
 # (Hala, 2026-11-12); the title belongs to the table like a caption does.
 _TABLE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<p id="qbx-[^"]*-title"[^>]*>.*?</p>\s*)?'
                          r'(?:<div class="[^"]*\bqbx-tthl\b|<table\b)', re.S)
+# a cell that is only a <style> block (the z-table highlight rules, "qbx-zthl") holds CSS, not
+# words a student reads; when every version highlights the same column its selectors repeat
+# (BEG 4e 7.2.TB32 after version 1 was dropped, 2026-12-09)
+_STYLE_CELL = re.compile(r'\s*<style\b[^>]*>[^<]*</style>\s*$')
 
 
 def check_static_text_in_variables(q, errors):
@@ -3991,7 +3999,7 @@ def check_static_text_in_variables(q, errors):
             continue
         for i in range(max(len(r) for r in rows)):
             cells = [str(r[i]).strip() for r in rows if i < len(r) and str(r[i]).strip()]
-            if cells and all(_FIGURE_CELL.match(c) or _TABLE_CELL.match(c) for c in cells):
+            if cells and all(_FIGURE_CELL.match(c) or _TABLE_CELL.match(c) or _STYLE_CELL.match(c) for c in cells):
                 continue
             vals = [_html.unescape(re.sub(r"<[^>]+>", " ", str(r[i]))).split() if i < len(r) else [] for r in rows]
             if any(len(w) < 5 for w in vals):
@@ -7599,6 +7607,10 @@ def check_hint_formula_symbols(q, warnings):
         return
 
     def is_formula(v):
+        # a word formula (z = (value - mean)/standard deviation) names its parts in words: no letters
+        # to explain beyond the one the sentence defines (BEG4 7.2.TB31 Part 1, Elite 2026-12-09)
+        if "\\text{" in v and set(re.findall(r'[A-Za-z]', re.sub(r'\\text\{[^}]*\}|\\[A-Za-z]+', '', v))) <= {"z"}:
+            return False
         return "=" in v and "\\variable" not in v and not re.search(r'\d{2,}|\d\.\d', v) and \
             re.search(r'\\dfrac|\\sum|\\sqrt|C_\{|!|\\lambda|\\mu|\\sigma', v)
     for label, st in _iter_steps(q):

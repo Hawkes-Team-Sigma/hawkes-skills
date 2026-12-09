@@ -141,18 +141,22 @@ RULES = [
                 q("<p>No source here.</p>")],
          banned=[]),
     dict(id="screen-label-twin",
-         rule="A tool card's screen label with a relation sign (JMP X > q, Prob > |t|) keeps its on-screen text and "
-              "carries a spoken twin; it is the name of a control, not math. Literal text typed into a cell is in "
-              "code formatting with a spoken twin.",
-         source="Elite 7.2.RD1 2026-12-08; Hala 'Yes, apply all' 2026-12-08; authoring rules 7d",
+         rule="JMP's Probability Options label (X > q, X <= q, q1 < X <= q2) is ONE math expression. Any other "
+              "screen label with a relation sign (Prob > |t|) keeps its on-screen text and carries a spoken twin. "
+              "Literal text typed into a cell is in code formatting with a spoken twin.",
+         source="Elite 2026-11-20 and 7.2.RD1/RD2/TB32 2026-12-09 (JMP label as math); Elite 7.2.RD1 2026-12-08 "
+                "and Hala 'Yes, apply all' 2026-12-08 (spoken twin, typed cell text); authoring rules 7d",
          check=errs(TC.check_screen_labels),
          wrong=[card("under <b>Probability Options</b> choose <b>X &gt; q</b> and enter <b>Value</b>"),
                 card("under <b>Probability Options</b> choose <b>q1 &lt; X &le; q2</b> and enter"),
                 card("read <b>Prob &gt; |t|</b> in the report"),
+                card('under <b>Probability Options</b> choose <b><span aria-hidden="true">X &gt; q</span>'
+                     '<span class="sr-only">X greater than q&nbsp;</span></b> and enter <b>Value</b>'),
                 card("In A1 type value and in B1 type @Expression[0]; in A2 type pop. mean (mu) and in B2 type "
                      "@Expression[1];")],
-         right=[card('choose <b><span aria-hidden="true">X &gt; q</span><span class="sr-only">X greater than '
-                     'q&nbsp;</span></b> and enter <b>Value</b>'),
+         right=[card("under <b>Probability Options</b> choose @Expression[3] and enter <b>Value</b>"),
+                card('read <b><span aria-hidden="true">Prob &gt; |t|</span><span class="sr-only">Prob greater than '
+                     'absolute t&nbsp;</span></b> in the report'),
                 card("Choose <b>Stat &gt; Basic Statistics &gt; 1-Sample Z</b>"),
                 card('In A2 type <code style="font-family:Consolas,monospace"><span aria-hidden="true">pop. mean '
                      '(mu)</span><span class="sr-only">pop dot mean, open parenthesis, mu, close parenthesis'

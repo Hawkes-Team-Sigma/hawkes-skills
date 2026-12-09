@@ -122,9 +122,11 @@ SUSPECT = [
 # house forms pass.
 SCREEN = [
     # A screen label with a relation sign and no spoken twin: JMP "X > q", "q1 < X <= q2",
-    # "Prob > |t|", "Prob>ChiSq". A reader says "X q" or "X greater q". Rule: the spoken twin for a
-    # menu or option label (authoring rules 7d), not math -- it is the name of a control. Elite
-    # 7.2.RD1, 2026-12-08. A menu path between two words ("Stat > Basic Statistics") is left alone.
+    # "Prob > |t|", "Prob>ChiSq". A reader says "X q" or "X greater q". JMP's Probability Options
+    # (X > q, X <= q, q1 < X <= q2, X <= q1 OR X > q2) are ONE math expression (Elite 2026-11-20,
+    # restated 7.2.RD1/RD2/TB32 2026-12-09), so they never reach this text check; other labels
+    # (Prob > |t|) take the spoken twin (authoring rules 7d). A menu path between two words
+    # ("Stat > Basic Statistics") is left alone.
     ('a relation sign in a screen label with no spoken twin',
      re.compile(r'(?<![A-Za-z])(?:[A-Za-z]|q[12]|Prob|\|[A-Za-z]\|)\s*(?:<=|>=|[<>≤≥])\s*'
                 r'(?:[A-Za-z]|q[12]|0|\|[A-Za-z]\||[A-Z][a-z]*Sq)(?![A-Za-z])')),
@@ -134,6 +136,16 @@ SCREEN = [
     ('typed cell text that is not in code formatting',
      re.compile(r'\b[Ii]n [A-L]\d{1,3},? type (?!the\b|a\b|each\b|your\b)([a-z][^\x01;]{0,40}?)'
                 r'(?= and in [A-L]\d|\s*;|\s*\.\s|$)')),
+]
+
+
+# Checked on the RAW field (before the spoken twin is masked): JMP's Probability Options label is ONE
+# math expression (Elite 2026-11-20; restated 7.2.RD1/RD2/TB32 2026-12-09), so "Probability Options</b>
+# choose <b>..." in bold -- with or without a spoken twin -- is the 2026-12-08 form that split "X >" and "q"
+# onto two lines. Right: "under <b>Probability Options</b> choose @Expression[n]".
+RAW = [
+    ('JMP Probability Options label not coded as one math expression',
+     re.compile(r'Probability Options</b>\s*choose\s*<b>(?:<span aria-hidden="true">)?([^<]{1,30})')),
 ]
 
 
@@ -161,6 +173,9 @@ def check_screen_labels(data, out):
             for what, pat in SCREEN:
                 for m in pat.finditer(raw):
                     out.append(f'steps[{si}].{key}: {what}: {m.group(0).strip()!r}')
+            for what, pat in RAW:
+                for m in pat.finditer(val):
+                    out.append(f'steps[{si}].{key}: {what}: {m.group(1).strip()!r}')
 
 
 class NotAQuestion(Exception):
@@ -191,6 +206,10 @@ def check(path):
                 for m in pat.finditer(raw):
                     found.append((f'steps[{si}].{key}', what, m.group(0).strip(),
                                   raw[max(0, m.start() - 45):m.end() + 25].strip()))
+            for what, pat in RAW:
+                for m in pat.finditer(val):
+                    found.append((f'steps[{si}].{key}', what, m.group(1).strip(),
+                                  val[max(0, m.start() - 20):m.end() + 25].strip()))
     return found
 
 

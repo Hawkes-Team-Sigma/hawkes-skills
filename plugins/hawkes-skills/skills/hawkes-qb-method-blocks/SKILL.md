@@ -950,10 +950,16 @@ without it. Punctuation goes **outside** any trailing `<code>`, `<span>` or
 
 **Screen labels with a relation sign carry a spoken twin; typed cell text is code with a
 spoken twin** (Elite 7.2.RD1, Hala 2026-12-08). Two shapes Elite flagged that no check caught:
-- A control's label with `<`, `>`, `≤` or `≥` (JMP `X > q`, `q1 < X ≤ q2`, `Prob > |t|`,
-  `Prob>ChiSq`) keeps its on-screen text in bold and adds the spoken twin. It is the name of a
-  control, so it is not coded as math (authoring rules §7d):
-  `<b><span aria-hidden="true">X &gt; q</span><span class="sr-only">X greater than q&nbsp;</span></b>`.
+- **JMP's Distribution Calculator Probability Options are ONE math expression** (agreed with Elite
+  2026-11-20, restated by Elite 7.2.RD1/RD2/TB32 2026-12-09 after the 2026-12-08 bold-text form
+  split `X >` and `q` onto two lines): a Builder expression `X\le q`, `X\gt q`,
+  `q_{1}\lt X\le q_{2}`, `X\le q_{1}\text{ OR }X\gt q_{2}` (5.3.RD1's expressions 72-75), placed
+  as `choose @Expression[n]`; in a template the slot `[Expression Builder: X&gt; q]`. JMP has no
+  `X < q` option: the Normal calculator shows `X <= q` (Function Finder capture), so a left tail is
+  `X\le q`. Never the bold label with a spoken twin for these.
+- Any other control's label with `<`, `>`, `≤` or `≥` (`Prob > |t|`, `Prob>ChiSq`) keeps its
+  on-screen text in bold and adds the spoken twin (authoring rules §7d):
+  `<b><span aria-hidden="true">Prob &gt; |t|</span><span class="sr-only">Prob greater than absolute t&nbsp;</span></b>`.
   A menu path between two words (`Stat > Basic Statistics`) is prose and stays as it is.
 - Literal text the student types into a cell ("In A2 type pop. mean (mu) and in B2 type …") is
   in `<code>` with a spoken twin from `ot_spoken.say_code`, like a formula. Words the student
