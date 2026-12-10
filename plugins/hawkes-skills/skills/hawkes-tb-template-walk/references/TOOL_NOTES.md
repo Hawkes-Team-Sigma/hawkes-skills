@@ -1,0 +1,65 @@
+# How each tool behaves for a student (learned walking, 2026-12-10)
+
+Measured in the pilots unless marked. A note here is a fact to check in each walk, not a rule; a change to a
+panel still needs its vendor source (the tool expert's route list).
+
+## Copy Data in every tool (the stem's button)
+Learn copies the whole table: TAB between cells, CRLF between rows, the header row included, plus an HTML copy.
+`scripts/setclip.py clip_<q>.txt` puts exactly that on the clipboard. What each tool did with a 2-column table
+(Year | readings, header row), pasted where the 8.3 panel said:
+
+| Tool | Result |
+|---|---|
+| Minitab web | Offers "If your data include column names … Move paste up?"; Move puts the names in the name row. C1 = first table column |
+| SPSS | Paste under a named variable puts the FIRST table column there (years), the next in a new text variable; Explore then runs on the wrong column with no error. House rule: Edit › Paste with Variable Names |
+| JMP | Paste With Column Names makes one column per table column, named from the header (with units). The launch dialog preselects the first column |
+| Rguroo | The header lands as data row 1, so every column becomes text and the analysis Variable list is EMPTY |
+| Desmos (inference "list of data") | Joins everything ("YearMeanannualtemperature(°F)2010…"), error, Create Test stays grey; works with numbers only |
+| Hawkes stat tool | "Every entry in the Data box must be a number." Works with numbers only |
+| R | Panels type the values (`c(...)`); `read.delim(text = "…")` is the house route for a pasted table |
+| Excel, TI-84 | Panels type the values |
+
+## TI-84 (TI-SmartView CE, keypad by click; `ti_keys.py` in the 8.3 pilot folder has the keypad map)
+- A calculator keeps its lists: STAT › Edit shows whatever was there. Typing fewer values leaves the rest (P2-B).
+  ClrList (STAT 4, 2nd 1, ENTER) clears L1.
+- Wizards ON/OFF change the screens (wizard prompts vs typed `poissoncdf(`): walk both when the panel covers both.
+- DISTR item letters move between OS versions (poissoncdf( was E on the tested OS).
+- Display: 10 significant digits.
+
+## Excel (365, own instance by COM `DispatchEx`; never touch Hala's open workbooks)
+- Default column width shows about 8 characters in General format: 0.268897, 56.17535, 4502.641. The full
+  value appears only after AutoFit (F3).
+
+## Desmos (desmos.com, Playwright with clipboard permission)
+- Inference results: the box shows rounded values; the three-dot button shows 4 decimals (56.1753).
+- `list of data` takes numbers only.
+
+## R (webR or posit.cloud)
+- Default print: 7 significant digits (56.17535, `[1] 0.2688967`).
+
+## Minitab web (walk window tab 0; Hala signs in)
+- Output tables round by default (95% CI (56.175, 57.945)); Table Options › Column Options › Custom N sets
+  decimals. The browser pane blocks Minitab's clipboard and typing: use the walk window.
+
+## Rguroo (walk window tab 1; Hala signs in; team account: say what you created)
+- Toolboxes (Data, Analytics, Probability-Simulation) must be opened before their menus.
+- Probability calculator value updates only after Enter (F5b). One Population Mean Inference: picking a Variable
+  fills "μ = Mean of" with the variable name (P2-E). The Dataset drop-down is long; pick by name.
+- Display: Lower/Upper CL 6 significant digits (56.1753).
+
+## SPSS (desktop; needs the screen)
+- Explore and Compute follow the variable's Decimals; values under 1 lose the leading zero (.26890).
+- Variable View: the first row's Name cell; typing a name in row 2 makes an extra VAR00001.
+- Keystrokes go to the window in front: bring SPSS forward first (pywinauto `set_focus`).
+
+## JMP (Student 19; needs the screen)
+- Distribution Calculator shows the old probability until Tab (F6).
+- Distribution report: the Confidence Intervals table shows 7 significant digits (56.17535); Summary Statistics shows
+  6 decimals (56.175345). Read the table the panel names.
+
+## Hawkes stat tool (local build `beg-evaluation/stat-tools/stat-tool/dist`, http.server 8831)
+- "Decimal places" input, default 6 (56.175345). Data box takes numbers only.
+
+## NVDA runner
+- Needs 20 s of idle screen; aborts when another window comes to the front (rerun, don't fight for the screen).
+- After the last Tab stop focus leaves the page for Chrome's toolbar; give the Tab count (FOCUS_NOW lines show it).

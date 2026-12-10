@@ -48,6 +48,7 @@
     "hawkes-cyu-walk",
     "hawkes-explore-walk",
     "hawkes-ot-walk",
-    "hawkes-qb-multireview-walk"
+    "hawkes-qb-multireview-walk",
+    "hawkes-tb-template-walk"
   ]
 }
