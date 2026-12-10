@@ -18,7 +18,8 @@ def mp_widget(suf,title,cards,table_html=None):
     keys=([("tb","Table")] if table_html else [])+[(k,l) for k,l,_ in _TOOLS]
     css=["<style>",
       f".mp-{S}{{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:660px;}}",
-      f'.mp-{S} input[type="radio"]{{display:none !important;}}',
+      # F1 (Hala 2026-12-10): radios out of sight but focusable; ring on the focused pill (below)
+      f'.mp-{S} input[type="radio"]{{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;}}',
       f".mp-{S} .bar-{S}{{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}}",
       f".mp-{S} .bar-{S} label{{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}}",
       f".mp-{S} .bar-{S} label:hover{{background:#eef3f8;}}",
@@ -27,6 +28,7 @@ def mp_widget(suf,title,cards,table_html=None):
       f".mp-{S} .ph-{S}{{display:none;}}"]
     for k,_ in keys:
         css.append(f".mp-{S} input.r-{S}-{k}:checked ~ .bar-{S} label.l-{S}-{k}{{background:#1f6fb2;color:#fff;border-color:#1f6fb2;}}")
+        css.append(f".mp-{S} input.r-{S}-{k}:focus-visible ~ .bar-{S} label.l-{S}-{k}{{outline:3px solid #1f6fb2;outline-offset:2px;}}")
         css.append(f".mp-{S} input.r-{S}-{k}:checked ~ .pans-{S} .p-{S}-{k}{{display:block !important;}}")
     css.append(f"@media print{{.mp-{S} .pan-{S}{{display:block !important;border-top:1px solid #eef1f4;}}.mp-{S} .bar-{S}{{display:none !important;}}.mp-{S} .ph-{S}{{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}}}")
     css.append("</style>")

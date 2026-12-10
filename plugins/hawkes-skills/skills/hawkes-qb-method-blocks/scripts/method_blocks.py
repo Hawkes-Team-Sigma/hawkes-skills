@@ -19,6 +19,11 @@ from statistics import NormalDist
 from a11y_table import zcell_announcement, lookup_sentence, mark_cell, sr_only
 import a11y                  # say_dotted(): spoken twins for NORM.S.DIST etc.
 _N = NormalDist()
+# F1 (Hala 2026-12-10, tested in Learn on BEG 4e 5.3.TB11-12): the tab radios stay out of sight but
+# focusable, so Tab reaches the tabs and the arrow keys switch them; the focused pill gets a ring.
+# Names come from the visible <label for> pills (aria-label on HTML is retired, a11y standards section 0).
+RADIO_HIDE = "position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;"
+TAB_RING = "outline:3px solid #1f6fb2;outline-offset:2px;"
 
 # ---------------------------------------------------------------- technology
 _TOOLS = {
@@ -220,7 +225,8 @@ def _radio_tabs(S, table_inner, tech_inner):
     Table tab -- do NOT nest a collapsible here."""
     css = ("<style>"
      + '.qbx-mt-%s{display:block !important;float:none !important;clear:both !important;width:auto !important;position:static !important;margin:14px 0 !important;padding:0 !important;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;}' % S
-     + '.qbx-mt-%s input[type="radio"]{display:none !important;}' % S
+     + '.qbx-mt-%s input[type="radio"]{%s}' % (S, RADIO_HIDE)
+     + '.qbx-mt-%s input.qbx-rt-%s:focus-visible ~ .qbx-bar-%s label.qbx-lt-%s,.qbx-mt-%s input.qbx-rx-%s:focus-visible ~ .qbx-bar-%s label.qbx-lx-%s{%s}' % (S, S, S, S, S, S, S, S, TAB_RING)
      + '.qbx-mt-%s .qbx-bar-%s{display:flex;background:#f2f5f8;border-bottom:1px solid #d7dee6;}' % (S, S)
      + '.qbx-mt-%s .qbx-bar-%s label{flex:1;text-align:center;padding:10px 14px;font-weight:600;font-size:14px;color:#5b6b7b;cursor:pointer;user-select:none;border-bottom:3px solid transparent;}' % (S, S)
      + '.qbx-mt-%s input.qbx-rt-%s:checked ~ .qbx-bar-%s label.qbx-lt-%s,.qbx-mt-%s input.qbx-rx-%s:checked ~ .qbx-bar-%s label.qbx-lx-%s{color:#1f6fb2;background:#fff;border-bottom-color:#1f6fb2;}' % (S, S, S, S, S, S, S, S)
@@ -339,8 +345,10 @@ def _menucard(bg, header, chips, desc, footer):
 def _tabcss(S, keys):
     c = "<style>"
     c += ".qbx-w-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
-    c += '.qbx-w-%s input[type="radio"]{display:none !important;}' % S
+    c += '.qbx-w-%s input[type="radio"]{%s}' % (S, RADIO_HIDE)
     c += ".qbx-w-%s .qbx-bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
+    for k in keys:
+        c += ".qbx-w-%s input.qbx-r-%s-%s:focus-visible ~ .qbx-bar-%s label.qbx-l-%s-%s{%s}" % (S, S, k, S, S, k, TAB_RING)
     c += ".qbx-w-%s .qbx-bar-%s .qbx-lbl{font-weight:700;font-size:12px;color:#5b6b7b;margin-right:2px;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
     c += ".qbx-w-%s .qbx-bar-%s label{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}" % (S, S)
     c += ".qbx-w-%s .qbx-bar-%s label:hover{background:#eef3f8;}" % (S, S)

@@ -76,8 +76,11 @@ def scard(header, bg, setup, rows):
 def _solm_css(S, keys):
     c = "<style>"
     c += ".qbx-w-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
-    c += '.qbx-w-%s input[type="radio"]{display:none !important;}' % S
+    # F1 (Hala 2026-12-10): radios out of sight but focusable; ring on the focused pill
+    c += '.qbx-w-%s input[type="radio"]{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;}' % S
     c += ".qbx-w-%s .qbx-bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
+    for k in keys:
+        c += ".qbx-w-%s input.qbx-r-%s-%s:focus-visible ~ .qbx-bar-%s label.qbx-l-%s-%s{outline:3px solid #1f6fb2;outline-offset:2px;}" % (S, S, k, S, S, k)
     c += ".qbx-w-%s .qbx-bar-%s .qbx-lbl{font-weight:700;font-size:12px;color:#5b6b7b;margin-right:2px;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
     c += ".qbx-w-%s .qbx-bar-%s .qbx-grp{font-weight:700;font-size:12px;color:#5b6b7b;margin:0 2px 0 8px;padding-left:10px;border-left:1px solid #cdd6df;text-transform:uppercase;letter-spacing:.4px;}" % (S, S)
     c += ".qbx-w-%s .qbx-bar-%s label{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}" % (S, S)
