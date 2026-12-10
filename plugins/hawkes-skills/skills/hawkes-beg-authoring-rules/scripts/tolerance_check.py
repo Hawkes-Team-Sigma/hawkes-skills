@@ -349,6 +349,7 @@ def _find_full_precision_twin(varsets, clab, cvals, dp, one):
         return None
     want_col = clab.split("[", 1)[1].rstrip("]")
     ncols = len(rows[0])
+    best = None
     for ci in range(ncols):
         vals = [_num(r[ci]) for r in rows]
         if any(v is None for v in vals):
@@ -356,11 +357,14 @@ def _find_full_precision_twin(varsets, clab, cvals, dp, one):
         letter = _letter(ci)
         if letter == want_col:
             continue
-        if max(_decimals(r[ci]) for r in rows) <= dp:
+        nd = max(_decimals(r[ci]) for r in rows)
+        if nd <= dp:
             continue                      # not a full-precision column
-        if all(abs(v - s) < one for v, s in zip(vals, cvals)):
-            return f"{name}[{letter}]", vals
-    return None
+        # the most decimals wins: a tool's display one place longer than the answer (Excel's widened
+        # column, 341.5150285) is itself rounded and would round the answer wrongly (F3, 2026-12-10)
+        if all(abs(v - s) < one for v, s in zip(vals, cvals)) and (best is None or nd > best[0]):
+            best = (nd, f"{name}[{letter}]", vals)
+    return best[1:] if best else None
 
 
 def _letter(i):

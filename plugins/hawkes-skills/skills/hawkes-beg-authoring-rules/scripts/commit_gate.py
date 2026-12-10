@@ -55,6 +55,10 @@ def norm(line):
     # Column letters shift too when the variable manager is cleaned (empty/unused columns removed,
     # 2026-11-23): an old finding on var[N] reads var[L] afterwards and must not count as new.
     line = re.sub(r"\[[A-Z]{1,3}\]", "[#]", line)
+    # a cell label names its column in lower case (set[#][r]) and some findings list columns
+    # ("column(s) B, D, AE, AF hold ..."): both shift the same way (F3 column clean-up, 2026-12-10)
+    line = re.sub(r"(\.set\[#\])\[[a-z]{1,3}\]", r"\1[#]", line)
+    line = re.sub(r"\b[Cc]olumn\(s\) [A-Z]{1,3}(?:, [A-Z]{1,3})*", "column(s) #", line)
     line = re.sub(r"\b[Cc]olumns? [A-Z]{1,3}\b", "column #", line)
     return line.strip()
 
