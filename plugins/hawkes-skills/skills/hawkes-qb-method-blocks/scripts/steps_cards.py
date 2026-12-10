@@ -6,8 +6,8 @@ import re
 import method_blocks as mb   # sibling module in this scripts/ folder
 import a11y                  # screen-reader labelling (3.1.CQ6 review, Aug 2026)
 
-BG = {"ti": "#3a3a3c", "xl": "#217346", "ds": "#2f9e44", "r": "#276DC3",
-      "mt": "#4b2e83", "rg": "#6f42c1", "sp": "#1f5fa6", "jmp": "#e36c0a", "hk": "#b8121b"}
+BG = {"ti": "#3a3a3c", "xl": "#217346", "ds": "#26803a", "r": "#276DC3",
+      "mt": "#4b2e83", "rg": "#6f42c1", "sp": "#1f5fa6", "jmp": "#b35409", "hk": "#b8121b"}
 # normalcdf is RUN-TOGETHER: a reader announces "normal" and drops the tail,
 # and say_dotted() only handles DOTTED names. Same fix as HDR_INV's invNorm.
 _NORMALCDF = ('<span aria-hidden="true">normalcdf</span>'

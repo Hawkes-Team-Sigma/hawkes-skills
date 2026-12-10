@@ -33,17 +33,17 @@ Usage:
     # or, when the operation HAS a lookup table (6.2.28 layout):
     html = solm("cq3f", "Find the Area", table_inner, tools)
 
-House tool colors: ti #3a3a3c, xl #217346, ds #2f9e44, r #276DC3, mt #4b2e83,
-rg #6f42c1, sp #1f5fa6, jmp #e36c0a, hk #b8121b.
+House tool colors: ti #3a3a3c, xl #217346, ds #26803a, r #276DC3, mt #4b2e83,
+rg #6f42c1, sp #1f5fa6, jmp #b35409, hk #b8121b.
 """
 
 TOOL_LABEL = {"ti": "TI-84", "xl": "Excel", "ds": "Desmos", "r": "R",
               "mt": "Minitab", "rg": "Rguroo", "sp": "SPSS", "jmp": "JMP",
               "hk": "Hawkes"}
 
-TOOL_COLOR = {"ti": "#3a3a3c", "xl": "#217346", "ds": "#2f9e44", "r": "#276DC3",
+TOOL_COLOR = {"ti": "#3a3a3c", "xl": "#217346", "ds": "#26803a", "r": "#276DC3",
               "mt": "#4b2e83", "rg": "#6f42c1", "sp": "#1f5fa6",
-              "jmp": "#e36c0a", "hk": "#b8121b"}
+              "jmp": "#b35409", "hk": "#b8121b"}
 
 _CARD_OPEN = ('<span style="display:block;border:1px solid #d0d7de;border-radius:6px;overflow:hidden;'
               'font-family:Calibri,\'Segoe UI\',sans-serif;background:#fff;max-width:520px;margin:4px 0;">')

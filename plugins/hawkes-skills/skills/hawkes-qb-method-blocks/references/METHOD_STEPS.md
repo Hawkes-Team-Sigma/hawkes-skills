@@ -38,8 +38,8 @@
 >   Distribution Function;"*
 > - **The header names the tool and the function**, `Tool &middot; function`.
 > - **Card colours are per tool and fixed:** TI `#3a3a3c`, Excel `#217346`,
->   Desmos `#2f9e44`, R `#276DC3`, Minitab `#4b2e83`, Rguroo `#6f42c1`,
->   SPSS `#1f5fa6`, JMP `#e36c0a`, Hawkes `#b8121b`.
+>   Desmos `#26803a`, R `#276DC3`, Minitab `#4b2e83`, Rguroo `#6f42c1`,
+>   SPSS `#1f5fa6`, JMP `#b35409`, Hawkes `#b8121b`.
 > - **LaTeX in the card's expressions follows the sibling too** —
 >   `\text{inv}\text{Norm}\left(`, `\text{qnorm}\left({\variable[V][D]}\right)`,
 >   split function names, `\left( \right)`, braced refs.
