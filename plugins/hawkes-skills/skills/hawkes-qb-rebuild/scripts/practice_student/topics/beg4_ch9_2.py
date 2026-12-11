@@ -237,7 +237,8 @@ def check_choice(q, row, unit, spec, lab):
             big = v['n1'] >= 30 and v['n2'] >= 30
             rules = [(r'^Yes\. The samples are independent random samples, and each sample has at least 30', big),
                      (r'^No\. The population standard deviations are unknown', F),
-                     (r'^No\. Penguin measurements are not known to be normally distributed', not big)]
+                     (r'^No\. Penguin measurements are not known to be normally distributed', not big),
+                     (r'^Yes\. The sample standard deviations are used in place of', F)]  # 9.2 walk item 5
             return _judge(ch, _rules(rules), 'n %s, %s' % (v['n1'], v['n2']))
         above = all(lo > 0 for lo, _ in right)
         if pooled:
@@ -300,7 +301,7 @@ def check_choice(q, row, unit, spec, lab):
                   lambda m: (m.group(1) == 'decrease') == se_down and (m.group(2) == 'decreases') == se_down
                   and (m.group(3) == 'larger') == (df1 > df0) and (m.group(4) == 'smaller') == t_down),
                  (r'which partly offsets it', F), (r'^Only the standard error changes', F),
-                 (r'^The sample means change', F)]
+                 (r'^The sample means (change|depend on the sample sizes)', F)]  # 9.2 walk item 13
         return _judge(ch, _rules(rules), 'sizes %s,%s -> %s,%s' % (n1, n2, m1, m2))
     if t == 'ch92_claim':
         iv = _interval(s)
@@ -319,7 +320,7 @@ def check_choice(q, row, unit, spec, lab):
                 return [('ERROR', 'claim-direction', 'the calculator could not tell the direction of the claim.', m.group(1))]
             v = _num(amt.group(1)) * (-1 if neg else 1)
         lo, hi = iv
-        rules = [(r'^The data are consistent with the claim, because the claimed difference lies inside the interval', lo <= v <= hi),
+        rules = [(r'^The data are consistent with the claim, because the claimed (?:difference|value of .{1,25}?) lies inside the interval', lo <= v <= hi),
                  (r'is above the upper endpoint of the interval', v > hi),
                  (r'is below the lower endpoint of the interval', v < lo),
                  (r'^The data prove the claim', F)]
@@ -333,7 +334,7 @@ def check_choice(q, row, unit, spec, lab):
         if not g:
             return [('ERROR', 'no-groups', 'the calculator could not read the two groups.')]
         qty, g1, g2 = g.group(1), g.group(2), g.group(3)
-        if 'Which sentence' in pt:
+        if 'Which sentence' in pt and 'interprets the interval correctly' not in pt:   # the old blanks frame
             def frame(m):
                 if m.group(1).startswith('There is'):
                     return False
@@ -346,6 +347,35 @@ def check_choice(q, row, unit, spec, lab):
                     return None
                 return (case == 'A' and one.group(1) in POS) or (case == 'B' and one.group(1) in NEG)
             rules = [(r'^(There is a \d+ % probability|We are \d+ % confident) that the mean (.*)$', frame)]
+            return _judge(ch, _rules(rules), 'interval %s, case %s' % (iv, case))
+        if 'interprets the interval correctly' in pt:   # CQ3 rebuild, Hala 'Yes, use it' 2026-12-11
+            def filled(m):
+                if m.group(1).startswith('There is'):
+                    return False
+                txt = re.sub(r'\s+', ' ', m.group(2).replace('\u2009', ' ').replace('\u2212', '-'))
+                two = re.search(r'between (-?%s) (?:[a-z ]+ )?(\w+) than and (-?%s) (?:[a-z ]+ )?(\w+) than' % (NUM, NUM), txt)
+                if two:
+                    a1, w1, a2, w2 = _num(two.group(1)), two.group(2), _num(two.group(3)), two.group(4)
+                    return (case == 'C' and w1 in NEG and w2 in POS and a1 > 0 and a2 > 0
+                            and _eq(a1, b1) and _eq(a2, b2))
+                one = re.search(r'between (-?%s) and (-?%s) (?:[a-z ]+ )?(\w+) than the mean' % (NUM, NUM), txt)
+                if not one:
+                    return None
+                a1, a2, w = _num(one.group(1)), _num(one.group(2)), one.group(3)
+                if a1 < 0 or a2 < 0:
+                    return False
+                ok = _eq(a1, b1) and _eq(a2, b2)
+                return ok and ((case == 'A' and w in POS) or (case == 'B' and w in NEG))
+            rules = [(r'^(There is a \d+ ?% probability|We are \d+ ?% confident) that the mean (.*)$', filled)]
+            return _judge(ch, _rules(rules), 'interval %s, case %s' % (iv, case))
+        if 'What does the interval show' in pt:
+            def ev2(m):
+                if case == 'C':
+                    return False
+                return m.group(2) == g1 and m.group(4) == g2 and (m.group(3) == 'greater') == (case == 'A')
+            rules = [(r'^The data give evidence that the mean (.+?) for (.+?) is (greater|less) than the mean .+? for (.+?)\.$', ev2),
+                     (r'^The data do not give evidence of a difference', case == 'C'),
+                     (r'^The interval proves that the two population means are equal', F)]
             return _judge(ch, _rules(rules), 'interval %s, case %s' % (iv, case))
         if 'Select all' in pt:
             big = g1 if case == 'A' else g2 if case == 'B' else None
@@ -376,7 +406,7 @@ def check_choice(q, row, unit, spec, lab):
                  (r'^The populations differ only in', v['pool']),  # book terms (9.2 walk D2, 2026-12-04)
                  (r'^The populations may differ in more than', not v['pool']),
                  (r'^The sample standard deviations are', F),
-                 (r'^The samples of .* (are independent|have different sizes), so', F),
+                 (r'^The samples of .* (are independent|have different sizes), (so|and)', F),
                  (r'^The population standard deviations for .* are unknown, so', F)]
         return _judge(ch, _rules(rules), 'pool %s' % v['pool'])
     return None

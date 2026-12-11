@@ -1385,7 +1385,10 @@ PROSE_MATH = [
     # The paren must hold a VARIABLE, a reference or a number: "<var>x</var>
     # (travelers)" is a variable with an English gloss after it, which is
     # correct and must not fire -- 43 of those are in chapter 5 alone.
-    (re.compile(r'<var>[A-Za-z]</var>\s*\('
+    # A space and ONE reference alone in the brackets is the letter's value as a gloss, not a function: "the area to
+    # the left of <var>t</var> (@Expression[63])" (technology cards once their <i> letters became <var>, W1, 9.2
+    # walk 2026-12-11). E(X) has no space and a variable inside, and still fires.
+    (re.compile(r'<var>[A-Za-z]</var>(?!\s+\(\s*@\w[\w.\[\]]*\s*\))\s*\('
                 r'\s*(?:<var>[A-Za-z]+</var>|@\w[\w.\[\]]*|-?\d)[^)]{0,40}\)'),
      'a function of a variable, such as E(X),'),
     (re.compile(r'<var>[A-Za-z]+</var>\s*=\s*(?:<var>|@\w|-?\d)'), 'an equation'),
