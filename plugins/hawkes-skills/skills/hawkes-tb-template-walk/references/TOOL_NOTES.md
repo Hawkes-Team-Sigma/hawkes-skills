@@ -47,7 +47,8 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - Toolboxes (Data, Analytics, Probability-Simulation) must be opened before their menus.
 - Probability calculator value updates only after Enter (F5b). One Population Mean Inference: picking a Variable
   fills "μ = Mean of" with the variable name (P2-E). The Dataset drop-down is long; pick by name.
-- Display: Lower/Upper CL 6 significant digits (56.1753).
+- Display: Lower/Upper CL 6 significant digits, trailing zeros dropped, computed from what is typed (56.1753; 0.27329;
+  0.032162; two-population z (9.94869, 15.4513); One Population SD/variance and One & Two Population, 2026-12-11).
 
 ## SPSS (desktop; needs the screen)
 - Explore and Compute follow the variable's Decimals; values under 1 lose the leading zero (.26890).
