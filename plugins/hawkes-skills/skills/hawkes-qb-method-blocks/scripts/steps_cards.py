@@ -156,11 +156,12 @@ def build_tech_steps(suf, tail, table_inner, refs, title="Find the Area"):
     S = suf
     keys = ["table"] + TOOLKEYS
     css = mb._tabcss(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
+    # S6 (Hala 2026-12-10): one spoken line before the radios; the bar's captions are aria-hidden
+    inputs = mb.SAY_TABLE + "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
                      % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
-    bar = ('<div class="qbx-bar-%s"><span class="qbx-lbl">Show:</span>'
+    bar = ('<div class="qbx-bar-%s"><span class="qbx-lbl" aria-hidden="true">Show:</span>'
            '<label class="qbx-l-%s-table" for="qbx-%s-table">Table</label>'
-           '<span class="qbx-grp">Technology Instructions:</span>' % (S, S, S))
+           '<span class="qbx-grp" aria-hidden="true">Technology Instructions:</span>' % (S, S, S))
     for k in TOOLKEYS:
         bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, mb._LABELS[k])
     bar += "</div>"

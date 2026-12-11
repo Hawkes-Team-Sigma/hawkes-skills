@@ -5922,6 +5922,11 @@ def check_cross_field(data, errors, warnings):
                     "&#9432;", "ⓘ",
             ):
                 continue                     # decorative separator: silence is right
+            # the tech block's bar captions (S6, Hala 2026-12-10): their spoken
+            # half is the sr-only "Choose the ..." line before the first tool tab
+            if inner.strip() in ("Show:", "Technology Instructions:") and \
+                    re.search(r'class="sr-only">Choose (?:the|how)', text):
+                continue
             warnings.append(f"{label}: {inner[:40]!r} is aria-hidden with no "
                             f"sr-only twin — a screen reader hears nothing "
                             f"here. Add the spoken half, or leave the glyph "

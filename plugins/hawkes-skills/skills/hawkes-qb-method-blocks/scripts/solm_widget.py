@@ -109,9 +109,11 @@ def solm_tech_only(suf, title, tools):
     S = suf
     keys = [k for k, _ in tools]
     css = _solm_css(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
-                     % (S, S, k, S, k, " checked" if k == keys[0] else "") for k in keys)
-    bar = '<div class="qbx-bar-%s"><span class="qbx-lbl">Technology Instructions:</span>' % S
+    # S6 (Hala 2026-12-10): one spoken line before the radios; the bar's captions are aria-hidden
+    inputs = '<span class="sr-only">Choose the technology instructions for one tool:&nbsp;</span>' + "".join(
+        '<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
+        % (S, S, k, S, k, " checked" if k == keys[0] else "") for k in keys)
+    bar = '<div class="qbx-bar-%s"><span class="qbx-lbl" aria-hidden="true">Technology Instructions:</span>' % S
     for k, _ in tools:
         bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, TOOL_LABEL[k])
     bar += "</div>"
@@ -128,11 +130,12 @@ def solm(suf, title, table_inner, tools):
     S = suf
     keys = ["table"] + [k for k, _ in tools]
     css = _solm_css(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
-                     % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
-    bar = ('<div class="qbx-bar-%s"><span class="qbx-lbl">Show:</span>'
+    inputs = '<span class="sr-only">Choose the table or the technology instructions for one tool:&nbsp;</span>' + "".join(
+        '<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
+        % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
+    bar = ('<div class="qbx-bar-%s"><span class="qbx-lbl" aria-hidden="true">Show:</span>'
            '<label class="qbx-l-%s-table" for="qbx-%s-table">Table</label>'
-           '<span class="qbx-grp">Technology Instructions:</span>' % (S, S, S))
+           '<span class="qbx-grp" aria-hidden="true">Technology Instructions:</span>' % (S, S, S))
     for k, _ in tools:
         bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, TOOL_LABEL[k])
     bar += "</div>"

@@ -32,10 +32,12 @@ def mp_widget(suf,title,cards,table_html=None):
         css.append(f".mp-{S} input.r-{S}-{k}:checked ~ .pans-{S} .p-{S}-{k}{{display:block !important;}}")
     css.append(f"@media print{{.mp-{S} .pan-{S}{{display:block !important;border-top:1px solid #eef1f4;}}.mp-{S} .bar-{S}{{display:none !important;}}.mp-{S} .ph-{S}{{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}}}")
     css.append("</style>")
-    radios="".join(f'<input type="radio" name="mp{S}" class="r-{S}-{k}" id="mp-{S}-{k}"{" checked" if i==0 else ""}>' for i,(k,_) in enumerate(keys))
+    # S6 (Hala 2026-12-10): one spoken line before the radios; the caption is aria-hidden
+    say="Choose the table or the technology instructions for one tool:" if table_html else "Choose the technology instructions for one tool:"
+    radios=f'<span class="sr-only">{say}&nbsp;</span>'+"".join(f'<input type="radio" name="mp{S}" class="r-{S}-{k}" id="mp-{S}-{k}"{" checked" if i==0 else ""}>' for i,(k,_) in enumerate(keys))
     bar=[f'<div class="bar-{S}">']
     if table_html: bar.append(f'<label class="l-{S}-tb" for="mp-{S}-tb">Table</label>')
-    bar.append(f'<span class="grp">Technology Instructions:</span>')
+    bar.append(f'<span class="grp" aria-hidden="true">Technology Instructions:</span>')
     for k,l,_ in _TOOLS: bar.append(f'<label class="l-{S}-{k}" for="mp-{S}-{k}">{l}</label>')
     bar.append("</div>")
     pans=[f'<div class="pans-{S}">']

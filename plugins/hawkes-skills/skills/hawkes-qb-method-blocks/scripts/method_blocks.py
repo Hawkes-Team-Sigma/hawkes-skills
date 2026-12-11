@@ -342,6 +342,9 @@ def _menucard(bg, header, chips, desc, footer):
     dsc = '<span style="display:block;padding:4px 12px 8px;color:#57606a;font-size:12.5px;line-height:1.45;">%s</span>' % desc
     return _CARD + _hdr(bg, header) + body + dsc + "</span>" + _foot(footer)
 
+SAY_TABLE = '<span class="sr-only">Choose the table or the technology instructions for one tool:&nbsp;</span>'
+
+
 def _tabcss(S, keys):
     c = "<style>"
     c += ".qbx-w-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
@@ -384,9 +387,10 @@ def tech_tabs(suf, op, table_inner, vals, title=None):
     res = vals["res"]
     keys = ["table"] + [t[0] for t in spec["syntax"]] + [m[0] for m in spec["menus"]]
     css = _tabcss(S, keys)
-    inputs = "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
+    # S6 (Hala 2026-12-10): one spoken line before the radios; the bar's captions are aria-hidden
+    inputs = SAY_TABLE + "".join('<input type="radio" name="mp%s" class="qbx-r-%s-%s" id="qbx-%s-%s"%s>'
                      % (S, S, k, S, k, " checked" if k == "table" else "") for k in keys)
-    bar = '<div class="qbx-bar-%s"><span class="qbx-lbl">Show:</span><label class="qbx-l-%s-table" for="qbx-%s-table">Table</label><span class="qbx-grp">Technology Instructions:</span>' % (S, S, S)
+    bar = '<div class="qbx-bar-%s"><span class="qbx-lbl" aria-hidden="true">Show:</span><label class="qbx-l-%s-table" for="qbx-%s-table">Table</label><span class="qbx-grp" aria-hidden="true">Technology Instructions:</span>' % (S, S, S)
     for k in keys[1:]:
         bar += '<label class="qbx-l-%s-%s" for="qbx-%s-%s">%s</label>' % (S, k, S, k, _LABELS[k])
     bar += "</div>"
