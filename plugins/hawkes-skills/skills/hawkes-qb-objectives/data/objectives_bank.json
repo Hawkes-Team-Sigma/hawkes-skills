@@ -1,5 +1,5 @@
 {
- "count": 859,
+ "count": 861,
  "objectives": [
   {
    "objective": "Analyze how the confidence level and the sample sizes affect the width of a confidence interval for the difference between two population means",
@@ -497,6 +497,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine whether the conditions for a confidence interval for the difference between two population means are met",
+   "objectiveId": "CM-20-R-09",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine whether the equal-variance assumption for ANOVA is met using the rule of thumb for standard deviations",
    "objectiveId": "CM-70-R-04",
    "unit": "CM",
@@ -587,6 +598,17 @@
   {
    "objective": "Explain how ignoring pairing affects variability and statistical power in hypothesis tests for mean differences",
    "objectiveId": "CM-20-U-10",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Two Independent Means",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Explain how the sample sizes affect the pooled variance in a confidence interval for the difference between two population means",
+   "objectiveId": "CM-20-U-18",
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Independent Means",

@@ -100,6 +100,8 @@ def numbers_in_prose(q):
                 t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
                            r'<[^>]+>|&[a-z#0-9]+;', ' ', t, flags=re.S)
                 t = re.sub(r'\b\d+(\.\d+)?(st|nd|rd|th)\b', ' ', t)   # ordinals stay plain (house rule), 2.5th too
+                # a group label ('Layout 1', 'App 2', 'Drug A') is a name, not a quantity (9.2 walk item 43, 2026-12-11)
+                t = re.sub(r'\b(?:Layout|App|Setting|Font|Model|Method|Plan|Drug|Chair|Brand|Group)\s+\d\b', ' ', t)
                 # a whole number under 10 before a word stays plain, unless the word is a unit (house rule,
                 # residual_maths_audit 1.71.88)
                 t = re.sub(r'(?<![\w.,$&;−-])\b\d\b(?![.,]\d)(?=\s+(?!(?:seconds?|minutes?|hours?|days?|weeks?|months?|'

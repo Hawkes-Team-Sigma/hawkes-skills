@@ -2480,6 +2480,10 @@ def check_tutor_formula_inline(q, warnings):
         for fld in ("hint", "solution"):
             t = st.get(fld) or ""
             outside = _CENTERED.sub(" ", _NOT_PROSE.sub(" ", _TECH_WIDGET.sub(" ", t)))
+            # a labelled list item ('Point estimate: ...', 'Margin of error: ...') is the confidence-interval
+            # Solution's own form (hawkes-qb-tech-answers CI rule 3), not a formula in a sentence; the more
+            # specific rule wins (9.2 walk R2, Hala 2026-12-11)
+            outside = re.sub(r"<li>\s*[A-Z][^<:@]{0,40}:\s*@Expression\[\d+\][^<]*</li>", " ", outside)
             for k in re.findall(r"@Expression\[(\d+)\]", outside):
                 if _is_calc(exprs.get(int(k), "")):
                     warnings.append(

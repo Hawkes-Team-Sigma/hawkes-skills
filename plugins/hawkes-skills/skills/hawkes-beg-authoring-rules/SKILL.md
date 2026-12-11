@@ -360,7 +360,9 @@ Rulings on the conflicts no date settled (author, 2026-10-25):
 
 - **Whole numbers less than 10 in sentences are plain text** (0 to 9, "the 3
   classes"). Numbers 10 and above, decimals, negatives, values with units and
-  every equation go through the Expression Builder.
+  every equation go through the Expression Builder. **Exception** (Hala 2026-12-11, 9.2 walk R4): when a
+  version cell puts a one-digit count beside a built count of the same kind ("9 patients ... 13 patients"),
+  build both, so the sentence reads the same in every version.
 - **The multiple-choice general error explanation is never shown to a student**
   when every incorrect choice has its own explanation: a multiple-choice step does
   not trigger the GEE. Its body is a placeholder, so any short redirect is correct,
@@ -4573,8 +4575,10 @@ Mixed (Iterated scenario); Sports.
 
 - Pick the single best academic field for the scenario's context.
 - Use **Mixed (Iterated scenario)** only when iterations span different fields.
-- An iterated question whose setting changes from version to version and whose versions share no field is
-  **General**, not Mixed (Hala 2026-12-05, BEG4 Ch5 walk CD2; 6.3's approved Mixed tag, 6.3-A25, stays).
+- An iterated question whose versions rotate disciplines is **Mixed (Iterated scenario)**, also when some
+  versions share a field (9.2 walk R5, Hala 2026-12-11; CQ2-CQ4, TB17, TB28, TB29). **General** is for a
+  question where no field clearly applies, including one whose versions name no discipline at all (Hala
+  2026-12-05, BEG4 Ch5 walk CD2; 6.3's approved Mixed tag, 6.3-A25, stays).
 - Use **General** when no field clearly applies.
 - Common mappings: bottling / quality / process -> Engineering (or
   Agriculture / Food Science for food & beverage); clinical vitals, birth weight,

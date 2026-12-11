@@ -55,7 +55,7 @@
  },
  {
   "id": "two-route-twins",
-  "statement": "When the table and technology routes are both accepted, every listed mistake is stored from both routes with the same feedback, also when both routes give the same key (tech-answers, 2026-11-16; 9.2.RD1 v6/v8, 2026-12-05)",
+  "statement": "When the table and technology routes are both accepted, every listed mistake is stored from both routes with the same feedback, also when both routes give the same key (tech-answers, 2026-11-16; 9.2.RD1 v6/v8, 2026-12-05). SUPERSEDED IN PART (Hala 2026-12-09, confirmed 2026-12-11, 9.2 walk R3): when the routes' wrong-answer values differ in only a few versions, drop those versions and the copy; when many differ, remove the technology copy and name the mistake in the general error explanation",
   "enforced": "NONE",
   "error_checks": 0,
   "warn_checks": 0,
@@ -662,7 +662,7 @@
  },
  {
   "id": "mc-closer-quoted",
-  "statement": "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the student can match it against the choice on screen: Therefore, the correct answer is &ldquo;<option>&rdquo; -- WITH the colon after 'is' (settled 2026-10-14, matching Elite's 3.2.CQ8 and 4.1 notes; this retires the no-colon rulings of 2026-09-16 and 2026-09-28). ADVISORY (NOTE) like its parent solution-closer -- that one is about WHETHER to carry a closer, this is about its shape once there is one",
+  "statement": "Once a multiple-choice Solution carries a closer, the option is quoted VERBATIM so the student can match it against the choice on screen: Therefore, the correct answer is &ldquo;<option>&rdquo; -- WITH the colon after 'is' (settled 2026-10-14, matching Elite's 3.2.CQ8 and 4.1 notes; this retires the no-colon rulings of 2026-09-16 and 2026-09-28). ADVISORY (NOTE) like its parent solution-closer -- that one is about WHETHER to carry a closer, this is about its shape once there is one. A select-all step with several correct choices closes in the plural: Therefore, the correct answers are: &ldquo;A&rdquo; and &ldquo;B&rdquo; (9.2 walk R6, Hala 2026-12-11)",
   "enforced": "WARN",
   "error_checks": 0,
   "warn_checks": 1,
@@ -1219,7 +1219,7 @@
  },
  {
   "id": "gee-list-numbered-capitalized",
-  "statement": "A General Error Explanation list is numbered (<ol>), each point capitalized, under the house opener 'You may have made a mistake in one of the following:'. CORRECTED 2026-09-18: this entry used to quote 'It appears you made a mistake in one or more of the following areas:' -- the exact phrase ee-gee-wording bans at ERROR level and the review rubric has listed as out of standard since 2026-08-12. One rule prescribed what another blocked, which is failure mode (1) in this file's header, inside this file",
+  "statement": "A General Error Explanation list is numbered (<ol>), each point capitalized, under the house opener 'You may have made a mistake in one of the following:'. EXCEPTION (9.2 walk R1, Hala 2026-12-11): a select-all (Checkbox) step's one GEE opens with Elite's 'It appears you made a mistake in one or more of the following areas:' (EE_GEE_SBS_RULES, Select-all step; Elite 2.4.TB27). CORRECTED 2026-09-18: this entry used to quote 'It appears you made a mistake in one or more of the following areas:' -- the exact phrase ee-gee-wording bans at ERROR level and the review rubric has listed as out of standard since 2026-08-12. One rule prescribed what another blocked, which is failure mode (1) in this file's header, inside this file",
   "enforced": "NOTE",
   "error_checks": 0,
   "warn_checks": 0,
