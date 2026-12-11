@@ -32,7 +32,12 @@ Scratch work (scripts, copies) goes in `{{WALK}}\work_<role>\`.
 
 ## Decisions already made
 Read `DECIDED.md` before reviewing. A finding that re-raises a decided or declined item, or reverses a decision, is
-dropped. Hala's standing rules: memory folder `C:\Users\hassaf\.claude\projects\C--Users-hassaf-GitHub-QB-source\memory\`
+dropped. **A decision settles only what it ruled on (Hala 2026-12-11, BINDING).** "CQ3 blank order stated" approved
+WORDING; it did not rule that the part is worth asking. Never drop as decided: a giveaway, a part that can be
+answered without the skill (copied from the page, the question says which value goes where), or a problem that an
+earlier approved fix created. Report those as findings and quote the decision beside them, so Hala sees what changed.
+Why: the 9.2 walk of 2026-12-11 dropped CQ3 Parts 2-3 twice (student, adversary) as "decided in fab878b2", though
+the 12-04 fix had made them a copy-the-endpoint giveaway. Hala's standing rules: memory folder `C:\Users\hassaf\.claude\projects\C--Users-hassaf-GitHub-QB-source\memory\`
 (index MEMORY.md); read every memory your role names and any other the index shows applies.
 
 ## Rule sources (load what your role needs; list each in your checklist)

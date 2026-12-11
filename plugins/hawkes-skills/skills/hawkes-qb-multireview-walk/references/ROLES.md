@@ -132,12 +132,18 @@ names the answer; a part answerable by length, wording or odd-one-out; the corre
 that lets you pick without doing the step; feedback that hands over a number that leads to the answer; an earlier
 Solution or ShowPreviousStepAnswer revealing a later answer, including a technology card in an earlier part whose
 Result gives a later part's critical value, p-value or decision. Try answers that are wrong but graded right.
+Ask of every part: can a student get it right without the skill, by copying a value from the page, or because the
+question already says which value goes where (9.2.CQ3 Parts 2-3: "The first blank holds the smaller amount", then
+type the lower endpoint)? That is a giveaway (MUST) even when DECIDED.md approved the wording that caused it.
 Test each wrong choice against the data, not only against the misconception it stands for: a choice that describes the sample ("... of the 436 patients in the study ...") is checked against the sample value; if the sentence is literally true (TH9 8.4 P4: 184/436 = 42.2% lies in 37.6% to 46.8%), it is defensible and a MUST finding. Every review of TH9 missed this because the choice named a known mistake (Hala 2026-12-03).
 A wrong choice with the right conclusion: keep it when its stated reason is false (24a1601a, the "..., and why?" ruling); replace it when its conclusion and its reason are both true, even if that reason is not the deciding one (Hala 2026-12-05, BEG4 Ch5 walk CD1).
 Memories: no-giveaway-steps, step-prompts-ask-only, hint-level-rule, walk-includes-student-review. TCR D1-D3.
 
 ## tags
-Objective: says what EVERY part asks (verb, cognitive type, topic); not a duplicate in other words; the code comes
+Objective: says what EVERY part asks (verb, cognitive type, topic), AND every part REQUIRES the skill the objective
+names: for each part, say what a student must do to answer it; a part answered by copying from the page or by a rule
+the question states does not test the objective (a finding, even when it is "about" the topic; Hala 2026-12-11,
+9.2.CQ3 Parts 2-3 passed as "Interpret" though they only copy the endpoints); not a duplicate in other words; the code comes
 from the bank (hawkes-qb-objectives; never hand-picked); the verb is allowed (objective rule 10: no "find").
 Field: the scenario's discipline from the hawkes-qb-authoring list; no scenario -> General, never Statistics;
 discipline changes across versions -> "Mixed (Iterated scenario)"; versions that share no field -> General (Hala

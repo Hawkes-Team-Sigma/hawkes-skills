@@ -215,6 +215,10 @@ one investigation told across lessons, so the review adds what a lesson walk can
 
 ## What the pilot taught (keep)
 - Most dropped findings were decisions a reviewer had not seen -> DECIDED.md for every lane.
+- 9.2 (2026-12-11): DECIDED.md also over-drops. CQ3 Parts 2-3 were a copy-the-endpoint giveaway created by an
+  approved wording fix; two lanes dropped it as "decided" and tags passed them as "Interpret". Now: a decision
+  settles only what it ruled on (brief, merger), the adversary asks whether each part can be answered without the
+  skill, and tags checks that each part requires the objective's skill.
 - Voice and student overlapped most -> lane ownership table; wording rules belong to voice.
 - Several proposed feedback texts ran over the length limit -> every fix carries its character count.
 - Written rules that disagree (closer period inside vs outside the quote; GEE with or without values; correct option

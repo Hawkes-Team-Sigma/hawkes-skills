@@ -17,6 +17,12 @@ to Hala as that conflict. The same check applies to walk 2: every new item from 
    ruled on. Why: the 7.1 walk dropped ADV-7 (7.1.CQ8 Part 2 Hint "Find the difference ...") as "passed the
    2026-11-20 hint audit" and the 7.1.RD2 Part 2 Hint as "decided by Elite", whose note only added the z formula;
    both broke the hint rule and were found again on 2026-12-07.
+   **A decision settles only what it ruled on (Hala 2026-12-11, BINDING).** Approving a wording does not approve
+   the part. A giveaway, a part a student can answer without the skill, or a problem an earlier approved fix
+   created is never dropped as decided, even when a reviewer dropped it: read every reviewer's "Dropped" list for
+   such items and bring them back as findings, with the decision quoted beside them. Why: 9.2.CQ3 Parts 2-3
+   ("The first blank holds the smaller amount. What number belongs in the first blank?") were dropped by two
+   reviewers as "decided in fab878b2"; Hala found the giveaway in Learn.
 2. **Merge duplicates.** The same problem seen by several reviewers is one item listing every reviewer ID; agreement
    across lanes raises confidence.
 3. **Find conflicts:** two fixes touching the same text, or a fix for one rule that breaks another reviewer's rule.
