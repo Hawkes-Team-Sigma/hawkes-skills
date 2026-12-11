@@ -13,9 +13,9 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 | Minitab web | Offers "If your data include column names … Move paste up?"; Move puts the names in the name row. C1 = first table column |
 | SPSS | Paste under a named variable puts the FIRST table column there (years), the next in a new text variable; Explore then runs on the wrong column with no error. House rule: Edit › Paste with Variable Names |
 | JMP | Paste With Column Names makes one column per table column, named from the header (with units). The launch dialog preselects the first column |
-| Rguroo | The header lands as data row 1, so every column becomes text and the analysis Variable list is EMPTY |
-| Desmos (inference "list of data") | Joins everything ("YearMeanannualtemperature(°F)2010…"), error, Create Test stays grey; works with numbers only |
-| Hawkes stat tool | "Every entry in the Data box must be a number." Works with numbers only |
+| Rguroo | The header lands as data row 1, so every column becomes text and the analysis Variable list is EMPTY. After Delete Row the column is STILL Nominal; set Type to Numerical in Variable Properties, then it is listed (P2-A, 2026-12-10) |
+| Desmos (inference "list of data") | Joins everything ("YearMeanannualtemperature(°F)2010…"), error, Create Test stays grey. Pasted into an empty expression line instead, an all-number table becomes x₁ \| y₁ (names dropped) and `y_1` in "list of data" runs the test (P2-A) |
+| Hawkes stat tool | Before 2026-12-10: "Every entry in the Data box must be a number." Since P2-A a pasted table fills the box with one number column and a Column menu appears under it; U+2212 reads as minus; 36,200 in a pasted table is one value |
 | R | Panels type the values (`c(...)`); `read.delim(text = "…")` is the house route for a pasted table |
 | Excel, TI-84 | Panels type the values |
 

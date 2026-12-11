@@ -986,8 +986,13 @@ further down this section.
   6. Summary statistics stay a basic table with no Copy Data (rule above).
   Student instructions per tool: R `read.delim(text = "...")`; SPSS Edit > Paste with
   Variable Names; JMP Edit > Paste With Column Names; Minitab paste into the C1 name cell;
-  Rguroo pastes the names as a data row (delete it); Desmos only builds a table from
-  all-number columns.
+  Rguroo pastes the names as a data row: delete row 1, then set each value column's Type to
+  Numerical in Variable Properties (the column stays Nominal otherwise and no analysis lists
+  it; Rguroo's guide: a column with any non-number is Nominal); Desmos: paste into an empty
+  expression line (all-number columns only) and use y₁ in the inference list; Hawkes: paste
+  the whole table into a Data box and choose the column in its Column menu. Every tech-block
+  step that uses the table starts "Click **Copy Data** under the table in the question"
+  (P2-A, Hala 2026-12-10; measured in `QB-source/Claude outputs/tech_block_alignment/copydata_P2A/`).
 - **"Copy Data" NEVER appears in a tutor.** It belongs to the question statement /
   shared `questionHeader` only, where it already sits in the header the student
   sees. The tutor Header still repeats the `<table>` (§1) — repeat the table,

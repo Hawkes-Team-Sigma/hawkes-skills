@@ -4755,7 +4755,11 @@ def check_house_conventions(data, errors, warnings):
                           f"the citation belongs to the question statement / "
                           f"questionHeader only. Remove it (and the <br /> "
                           f"before it).")
-        if any(t in label for t in TUTOR_LABELS) and "Copy Data" in text:
+        # The BUTTON, not the words: a tech block's step names it ("Click <b>Copy Data</b> under the
+        # table in the question", P2-A 2026-12-10), and that is no button.
+        if any(t in label for t in TUTOR_LABELS) and (
+                "data-clipboard-target" in text
+                or re.search(r"<button\b[^>]*>\s*Copy Data\s*</button>", text)):
             errors.append(f"{label}: Copy Data button in a TUTOR field — the "
                           f"button belongs only to the question statement / "
                           f"questionHeader. Repeat the table, drop the button.")
