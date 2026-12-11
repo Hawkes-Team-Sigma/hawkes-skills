@@ -49,6 +49,7 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 
 ## SPSS (desktop; needs the screen)
 - Explore and Compute follow the variable's Decimals; values under 1 lose the leading zero (.26890).
+- Variable View Decimals: click the cell, Ctrl+A, type, Enter (typing over the cell alone did not take). Decimals may be at most Width - 1: Compute gives Width 8, so 7 at most; 8 shows "The number of decimal places is too large for the field width". Data View still shows the whole value when it is longer than the Width (1317.47531 at Width 8) (2026-12-10, F7).
 - Variable View: the first row's Name cell; typing a name in row 2 makes an extra VAR00001.
 - Keystrokes go to the window in front: bring SPSS forward first (pywinauto `set_focus`).
 
