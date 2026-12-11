@@ -24,7 +24,8 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
   ClrList (STAT 4, 2nd 1, ENTER) clears L1.
 - Wizards ON/OFF change the screens (wizard prompts vs typed `poissoncdf(`): walk both when the panel covers both.
 - DISTR item letters move between OS versions (poissoncdf( was E on the tested OS).
-- Display: 10 significant digits.
+- Display: 10 significant digits (Sx 8.774964387; Sx² 77).
+- A negative value is typed with (−); the subtraction key gives ERROR: SYNTAX (3.2 walk, T1).
 
 ## Excel (365, own instance by COM `DispatchEx`; never touch Hala's open workbooks)
 - Default column width shows about 8 characters in General format: 0.268897, 56.17535, 4502.641. The full
@@ -37,14 +38,19 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - `list of data` takes numbers only.
 
 ## R (webR or posit.cloud)
-- Default print: 7 significant digits (56.17535, `[1] 0.2688967`).
+- Default print: 7 significant digits (56.17535, `[1] 0.2688967`; var() 77, sd() 8.774964).
 
 ## Minitab web (walk window tab 0; Hala signs in)
 - Output tables round by default (95% CI (56.175, 57.945)); Table Options › Column Options › Custom N sets
   decimals. The browser pane blocks Minitab's clipboard and typing: use the walk window.
+- Display Descriptive Statistics: 6 significant digits; a value rounded to 6 keeps its trailing zero (2.81940, 0.448760),
+  an exact one shows plain (3.2, 77). Statistics…: Standard deviation is ticked by default (3.2 walk, M1).
 
 ## Rguroo (walk window tab 1; Hala signs in; team account: say what you created)
 - Toolboxes (Data, Analytics, Probability-Simulation) must be opened before their menus.
+- Typing data in the grid: Enter keeps the cursor in the same cell (the next value replaces it); press Enter, then
+  the down arrow (Rguroo Dataset Editor guide; 3.2 walk, G1).
+- Numerical Summaries: 7 significant digits (77, 8.774964); the box is "Sample Std. Dev.", the column "Sample Std.Dev." (G2).
 - Probability calculator value updates only after Enter (F5b). One Population Mean Inference: picking a Variable
   fills "μ = Mean of" with the variable name (P2-E). The Dataset drop-down is long; pick by name.
 - Display: Lower/Upper CL 6 significant digits, trailing zeros dropped, computed from what is typed (56.1753; 0.27329;
@@ -52,6 +58,10 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 
 ## SPSS (desktop; needs the screen)
 - Explore and Compute follow the variable's Decimals; values under 1 lose the leading zero (.26890).
+- Frequencies and Descriptives: Std. Deviation shows the variable's Decimals + 3 (5 at the default 2); Variance always 3
+  decimals (.001 for 0.00122). More digits: double-click the table, select the cell, Cell Format › Decimals (6 shows
+  .001220). Measured 2026-12-11 by SPSS's own Python (OMS text) and on screen (3.2 walk, S1).
+- Dialogs that stop appearing on screen: Window › Reset Dialog Sizes and Positions brings them back.
 - Variable View Decimals: click the cell, Ctrl+A, type, Enter (typing over the cell alone did not take). Decimals may be at most Width - 1: Compute gives Width 8, so 7 at most; 8 shows "The number of decimal places is too large for the field width". Data View still shows the whole value when it is longer than the Width (1317.47531 at Width 8) (2026-12-10, F7).
 - Variable View: the first row's Name cell; typing a name in row 2 makes an extra VAR00001.
 - Keystrokes go to the window in front: bring SPSS forward first (pywinauto `set_focus`).
@@ -60,9 +70,13 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - Distribution Calculator shows the old probability until Tab (F6).
 - Distribution report: the Confidence Intervals table shows 7 significant digits (56.17535); Summary Statistics shows
   6 decimals (56.175345). Read the table the panel names.
+- Summary Statistics fits each number in 9 characters, trailing zeros dropped (77, 8.7749644, 46.666667, 0.0449444).
+  Variance is not listed by default: red triangle › Customize Summary Statistics (3.2 walk, J1). After a data edit
+  the report is stale: red triangle › Redo › Redo Analysis.
 
 ## Hawkes stat tool (local build `beg-evaluation/stat-tools/stat-tool/dist`, http.server 8831)
 - "Decimal places" input, default 6 (56.175345). Data box takes numbers only.
+- One Variable Stats: 4 decimals, trailing zeros dropped (8.775, 77).
 
 ## NVDA runner
 - Needs 20 s of idle screen; aborts when another window comes to the front (rerun, don't fight for the screen).
