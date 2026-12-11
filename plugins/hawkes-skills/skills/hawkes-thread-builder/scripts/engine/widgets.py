@@ -19,7 +19,7 @@ def mp_widget(suf,title,cards,table_html=None):
     css=["<style>",
       f".mp-{S}{{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:660px;}}",
       # F1 (Hala 2026-12-10): radios out of sight but focusable; ring on the focused pill (below)
-      f'.mp-{S} input[type="radio"]{{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;}}',
+      f'.mp-{S}{{position:relative !important;}}.mp-{S} input[type="radio"]{{position:absolute !important;top:0 !important;left:0 !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;}}',
       f".mp-{S} .bar-{S}{{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}}",
       f".mp-{S} .bar-{S} label{{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#41506b;background:#fff;border:1px solid #d7dee6;cursor:pointer;user-select:none;}}",
       f".mp-{S} .bar-{S} label:hover{{background:#eef3f8;}}",

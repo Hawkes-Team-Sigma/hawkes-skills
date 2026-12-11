@@ -77,7 +77,7 @@ def _solm_css(S, keys):
     c = "<style>"
     c += ".qbx-w-%s{display:block;border:1px solid #d7dee6;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;max-width:640px;}" % S
     # F1 (Hala 2026-12-10): radios out of sight but focusable; ring on the focused pill
-    c += '.qbx-w-%s input[type="radio"]{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;}' % S
+    c += '.qbx-w-%s{position:relative !important;}.qbx-w-%s input[type="radio"]{position:absolute !important;top:0 !important;left:0 !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;}' % (S, S)
     c += ".qbx-w-%s .qbx-bar-%s{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5f8;border-bottom:1px solid #d7dee6;padding:8px 10px;align-items:center;}" % (S, S)
     for k in keys:
         c += ".qbx-w-%s input.qbx-r-%s-%s:focus-visible ~ .qbx-bar-%s label.qbx-l-%s-%s{outline:3px solid #1f6fb2;outline-offset:2px;}" % (S, S, k, S, S, k)
