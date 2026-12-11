@@ -60,3 +60,13 @@ Observed [A] and Expected [B] (`ti_ref_chi2_test`); the test stores the expected
 ## Font glyphs in the Reference Guide
 The eGuide sets χ, F, the negative sign, x̄, 2nd and VARS in TI's own font: they read as c, Ü/Û, L, v,
 y and = in the page text. Quotes in tool_docs.py write them as the calculator shows them.
+
+## The List Editor keeps old values: clear the list first
+Typing over a list that already holds values replaces only the rows typed; the rest stay (8.3 walk
+2026-12-10: 10 values over 11 left the 11th, TInterval n = 12). TI's route (support solution 34614,
+"Clearing the Values in a List", last updated 7/20/2023; archived at web.archive.org 2025-08-22): in the
+List Editor press up until the list name is highlighted, press CLEAR, then ENTER. Tested on SmartView CE
+2026-12-11: L1 empties, the cursor goes to L1(1), the other lists stay. Every QB card that types data in
+STAT › Edit says it (P2-B, Hala 2026-12-11): "If L1 already holds numbers, move up to the name L1, press
+CLEAR, then ENTER" (two lists: "If L1 or L2 already holds numbers, clear it: move up to its name, press
+CLEAR, then ENTER"). STO→ into a list replaces the whole list, so that route needs no clearing.
