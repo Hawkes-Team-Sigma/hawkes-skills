@@ -26,10 +26,14 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - DISTR item letters move between OS versions (poissoncdf( was E on the tested OS).
 - Display: 10 significant digits (Sx 8.774964387; Sx² 77).
 - A negative value is typed with (−); the subtraction key gives ERROR: SYNTAX (3.2 walk, T1).
+- 1-Var Stats lists statistics in this order: x̄, Σx, Σx², Sx, σx, n, minX, Q1, Med, Q3, maxX. It never lists the
+  data values; a card reads the statistic it needs by name (Ch3 walk, W4-1).
 
 ## Excel (365, own instance by COM `DispatchEx`; never touch Hala's open workbooks)
 - Default column width shows about 8 characters in General format: 0.268897, 56.17535, 4502.641. The full
   value appears only after AutoFit (F3).
+- After the widen step (double-click the column border) General shows up to 11 characters: 29107.14286,
+  378.7238032. A card that quotes those numbers must carry the widen step (Ch3 walk, W4-3).
 
 ## Desmos (desmos.com, Playwright with clipboard permission)
 - Inference results: the box shows rounded values; the three-dot table shows 6 significant digits, at most 5 decimals
@@ -39,6 +43,8 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 
 ## R (webR or posit.cloud)
 - Default print: 7 significant digits (56.17535, `[1] 0.2688967`; var() 77, sd() 8.774964).
+- A vector prints with one shared format: c(mean, median) gave `541284.1 494000.0` and `1611650 1282500` (webR
+  4.6.0, Ch3 walk); read each number from that line, not from a lone print.
 
 ## Minitab web (walk window tab 0; Hala signs in)
 - Output tables round by default (95% CI (56.175, 57.945)); Table Options › Column Options › Custom N sets
@@ -61,6 +67,8 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - Frequencies and Descriptives: Std. Deviation shows the variable's Decimals + 3 (5 at the default 2); Variance always 3
   decimals (.001 for 0.00122). More digits: double-click the table, select the cell, Cell Format › Decimals (6 shows
   .001220). Measured 2026-12-11 by SPSS's own Python (OMS text) and on screen (3.2 walk, S1).
+- Frequencies on typed data (F8.2): Mean and Median 4 decimals (82.7500, 1818830.0000), Std. Deviation 5
+  (1.11270). No thousands separator. Measured by SPSS's Python + OMS (Ch3 walk).
 - Dialogs that stop appearing on screen: Window › Reset Dialog Sizes and Positions brings them back.
 - Variable View Decimals: click the cell, Ctrl+A, type, Enter (typing over the cell alone did not take). Decimals may be at most Width - 1: Compute gives Width 8, so 7 at most; 8 shows "The number of decimal places is too large for the field width". Data View still shows the whole value when it is longer than the Width (1317.47531 at Width 8) (2026-12-10, F7).
 - Variable View: the first row's Name cell; typing a name in row 2 makes an extra VAR00001.
