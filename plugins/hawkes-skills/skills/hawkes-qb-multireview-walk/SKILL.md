@@ -131,6 +131,16 @@ sign-offs come back with the fixes.
   ("<QB folder> | <QB question name>", one per line) on the clipboard and save it in the walk folder as well.
 
 ## Step 5: walk 2, after Hala re-uploads
+- **Display agent (Hala 2026-12-11, BINDING).** One agent whose only job is display: it opens and reads EVERY
+  screen of EVERY question in the section in Learn, as a student does it, with the mouse: the stem, each part,
+  each choice's Explain Error, the general error explanation, the Hint and its link, every Step-By-Step step,
+  the Solution to its last line, every tool tab of every technology block (each one clicked), every route switch
+  (conservative/Welch), Copy Data, and the Correct Answer box. After each click it checks the page did not move
+  and nothing went blank, then reads what is shown for display defects (blanks, overlap, broken math, a table or
+  figure off its house form, text cut off). It judges nothing else. Its log lists every screen opened, so a
+  screen not opened is visible as a gap; the walk does not close with one. Why: the 9.2 walk switched RD2's tool
+  cards by script, never clicked a tab, and passed; a click scrolled the whole page to the footer (the F1
+  keyboard change of 2026-12-10 left the hidden tab radios far from their tabs, in 105 templates).
 - Fresh Learn practice (exit without saving, start again; a practice keeps the versions it served). Walk every
   question the batch changed: each fixed part, a wrong answer per changed feedback, the key credited, both routes
   where there are two, and a screenshot of every changed part compared with the book's form (display rules in

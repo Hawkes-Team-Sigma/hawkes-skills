@@ -139,6 +139,15 @@ Test each wrong choice against the data, not only against the misconception it s
 A wrong choice with the right conclusion: keep it when its stated reason is false (24a1601a, the "..., and why?" ruling); replace it when its conclusion and its reason are both true, even if that reason is not the deciding one (Hala 2026-12-05, BEG4 Ch5 walk CD1).
 Memories: no-giveaway-steps, step-prompts-ask-only, hint-level-rule, walk-includes-student-review. TCR D1-D3.
 
+## display (Learn walk, Step 5)
+Display only. Opens and reads every screen of every question in Learn with the mouse: stem, parts, each choice's
+Explain Error, the general error explanation, Hint and its link, every Step-By-Step step, the whole Solution, every
+tool tab of every technology block clicked one by one, every route switch, Copy Data, the Correct Answer box. After
+each click: the page did not jump, nothing went blank. Then reads the screen for display defects only (blank where a
+value belongs, overlap, a broken or yellow math error, a table or figure off its house form, cut-off text). Returns a
+list of every screen opened and what it showed; anything not opened is named as not opened. No wording, grading or
+content judgments: those belong to the other lanes.
+
 ## tags
 Objective: says what EVERY part asks (verb, cognitive type, topic), AND every part REQUIRES the skill the objective
 names: for each part, say what a student must do to answer it; a part answered by copying from the page or by a rule
