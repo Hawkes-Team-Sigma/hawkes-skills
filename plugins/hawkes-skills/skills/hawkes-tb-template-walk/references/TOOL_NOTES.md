@@ -31,7 +31,9 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
   value appears only after AutoFit (F3).
 
 ## Desmos (desmos.com, Playwright with clipboard permission)
-- Inference results: the box shows rounded values; the three-dot button shows 4 decimals (56.1753).
+- Inference results: the box shows rounded values; the three-dot table shows 6 significant digits, at most 5 decimals
+  (56.1753, 4539.14, 0.01115). The icon beside each value, Export to the expression list, adds a line that shows it in
+  full (T₁.conf(0.95).lower = 56.1753451733) (desmos.com, 2026-12-11, P2-C).
 - `list of data` takes numbers only.
 
 ## R (webR or posit.cloud)
