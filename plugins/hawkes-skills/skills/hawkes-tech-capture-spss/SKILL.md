@@ -349,11 +349,20 @@ chapter-4 counting work introduced the first expressions containing `+`, and
 syntax rather than from the dialog: SPSS computed 4896 correctly while the picture showed
 nonsense. `dialog_has_expression()` now guards that specific hole.
 
-## Counts need a wide format
+## Formats: only what a step names (OT walk 4.5, 2026-12-12)
 
-`FORMATS` was hard-coded to `F8.5` — eight characters, five decimals. Fine for a
-probability, but `4896` needs `4896.00000` and 9! is 362880, so an 8-wide field renders
-asterisks. The spec now carries `tgt_fmt`: `F12.0` for counts, `F10.8` for probabilities.
+`FORMATS` was hard-coded to `F8.5`, then the spec carried `tgt_fmt` `F12.0` for counts and
+`F10.8` for probabilities. Neither was a step, so the pictures showed `1.0000` and `5040`
+where a student sees `1.00` and `5040.00` (F15). Now a spec row carries `fmt_scope`:
+`"none"` = the picture shows SPSS's default F8.2 (the value is written to the verify CSV
+at F24.12 first, then the display goes back to F8.2, so a count wider than 8 characters
+cannot break the value check; what F8.2 shows for 134596 or 46695600 is unverified until
+the retake), `"tgt"` = only
+the target, with the format the panel step names (ch04 probabilities: Width 10, then
+Decimals 8, F7). Rows without `fmt_scope` (other chapters) keep the old line until their
+own walk retakes them. Every FORMATS set (or "no FORMATS") is written to
+`_build/capture_audit/spss_<date>.jsonl`, and `check_driver_actions.py` lists any a step
+does not name. Live facts: `hawkes-tool-spss/references/spss_quirks.md`.
 
 ## After the run — the traps that actually bite
 

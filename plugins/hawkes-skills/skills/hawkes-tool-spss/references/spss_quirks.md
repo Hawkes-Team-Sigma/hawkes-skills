@@ -34,6 +34,26 @@ only with its evidence; remove one the moment new evidence contradicts it.
 - **Percentiles dialog** opens on HAVERAGE; AEMPIRICAL matches the book's locator method (guide row 3.3;
   `spss_percentiles` sources the dialog).
 
+## Data Editor and Compute Variable
+
+Evidence for all four: live SPSS 32, by hand, OT walk 4.5 Phase B (2026-12-12), recorded in
+`QB-source/Claude outputs/OT_walk_4.5_2026-12-12/LIVE_RESULTS.md` (picture
+`live/spss/spss_after_fix_4.5.8_and_12600.jpg`).
+
+- **A new numeric variable is F8.2** (Width 8, Decimals 2): a typed 1 shows `1.00`, and Compute
+  Variable's `RND(EXP(LNGAMMA(7+1)))` shows `5040.00`. A card's Result quotes the value as shown
+  ("7! = 5040.00", OT walk 4.5 D3).
+- **A small value shows `.00` at F8.2** (1/362880; the cell bar holds `.00000275573192`). A card that
+  needs the digits has a step: in Variable View set **Width** first (10), then **Decimals** (8).
+- **Width before Decimals.** Decimals 8 while Width is 8 is refused: "The number of decimal places is
+  too large for the field width." Width 10, then Decimals 8, is accepted and shows `.00000276`.
+- **Compute Variable keeps its last entry.** The dialog reopens with the previous Target Variable and
+  Numeric Expression filled in (the live check replaced them with select-all and typing). Cards that
+  reopen it say "if the boxes are not empty, click **Reset**" (ch09-ch11 form; ch04 since OT walk 4.5 D2).
+
+Capture drivers set no format a step does not name; `spss_shots_capture.py` writes every FORMATS it
+sets (or "no FORMATS") to `_build/capture_audit/spss_<date>.jsonl` (OT walk 4.5 F7, F15, I4).
+
 ## Functions
 
 - Distribution functions are typed in Transform > Compute Variable: CDF.* (`spss_cdf_functions`),

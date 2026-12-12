@@ -300,12 +300,14 @@ natively and lacks the other two:
 **The editor does not echo what you typed**, so a panel that quotes the typed
 text next to the screenshot contradicts its own picture. Say what it RENDERS.
 
-**Counts come back fractionally short.** JMP's docs say NChooseK "is implemented
-by using LGamma functions. The result is not always an exact integer", and
-Factorial behaves the same way: `65!/63!` evaluates to `4159.999999997` where
-Excel and R both give exactly 4160. Set the column `Format` to `Fixed Dec` with
-`Dec` 0 and verify against an independent computation. **Tolerance is a relative
-1e-9, not an absolute one** — an absolute 0.5 hides the very drift it targets on
+**Stored counts can be fractionally short; the display is not.** JMP's docs say
+NChooseK "is implemented by using LGamma functions. The result is not always an
+exact integer". `65!/63!` is STORED as `4159.99999999997` (live 19.2.2, OT walk 4.5),
+but the column's default format, Best 12, shows `4160`. Live 19.2.2 (OT walk 4.5):
+the default Best 12 shows 4160, 2.7557319e-6 and 0.0021978022; no format is set,
+in the driver or in a step (the old Fixed Dec step and its note were removed,
+F10/F23). Verify the STORED value against an independent computation.
+**Tolerance is a relative 1e-9, not an absolute one** — an absolute 0.5 hides the very drift it targets on
 integer counts, and a flat 1e-6 RELATIVE gives ±46 on a 46-million count.
 
 **The calculator has no P(X = x).** Its four regions are `X <= q`, `X > q`,

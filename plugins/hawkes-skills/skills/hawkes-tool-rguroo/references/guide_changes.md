@@ -8,6 +8,14 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-12: 4.5, 4.6 route cell says double-click (OT walk 4.5 F2; Hala "Yes, all")
+- "Functions and differences by section", 4.5, 4.6 Rguroo cell: "... > Scientific Calculator" ->
+  "... > double-click Scientific Calculator" (live Rguroo 3.6: a single click only selects it).
+- "Changes and updates": new row "December 2026 | 4.5, 4.6 | Rguroo 3.6: a single click on Scientific
+  Calculator only selects it. The Factorial, Permutation, Combination, and Distinguishable Permutations
+  steps say to double-click it." PDF reprinted (Edge headless). Audit after: 0 findings (snapshot not
+  re-accepted; the main session accepts at commit). Commit: pending (main session).
+
 ## 2026-12-06: rows for the three missing operations (Hala "Yes, all")
 - "Functions and differences by section": new 8.2 row t-Probability (cdf) (Probability Calculator >
   Continuous, Student t, Values ⇒ Probability); 10.5 card cell adds Chi-Square Left-/Right-Tailed

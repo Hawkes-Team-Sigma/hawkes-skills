@@ -160,7 +160,14 @@ Two traps this generator exists to avoid, both of which cost a run:
 - **the output cell is tiny and the pane is not.** Crop to the used cells rather than
   shooting the grid — 1126x373 becomes 251x150. Widening a column will not do it:
   the menu item is **Format Column…** (the dialog that opens is titled *Column Format
-  for C1*, which is easy to confuse), then Format > Exponential.
+  for C1*, which is easy to confuse). Since OT walk 4.5 (F5, 2026-12-12) a small
+  probability uses Format **Decimal**, **Decimal Places** 10 (spec `format=decimal:10`,
+  4.5.8 and 4.6.2b), the panel's own step; the driver reads the cell back and stops if
+  it does not show the value at 10 places. Exponential is no longer used: no step named it.
+- **the Calculator dialog is taller than its viewport** in a short window: the Help / OK /
+  Cancel row was cut and a grey scrollbar band sat under it in 25 pictures (OT walk 4.5
+  F13). `dialog_shot_fit()` grows the viewport until the dialog's content fits and refuses
+  a frame that still has the band.
 
 ## Capture
 

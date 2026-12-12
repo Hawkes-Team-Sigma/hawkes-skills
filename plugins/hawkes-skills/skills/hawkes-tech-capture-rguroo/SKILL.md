@@ -184,8 +184,12 @@ guide contradicts it. The precise, defensible statement:
 *native* Rguroo procedure.
 
 `make_rguroo_csv.py` refuses `permutation`, `combination` and `special_permutation` with
-"unknown function", which is the right outcome — but the reason is duplication, not
-inability. BEG ch4 (7 of 7 rows) is instructions-only on those grounds.
+"unknown function": the Probability Calculator has no expression field. BEG ch4's Rguroo
+panels (all 20, 4.5 and 4.6) are captured instead in the Applets-Calculators Scientific
+Calculator by `rguroo_applet_shots.py` (`Capture Rguroo Ch04 Applet (double-click me).bat`):
+one picture per example, the toolbox tree with Calculators (Desmos) expanded. A single click
+on Scientific Calculator only selects it; a **double-click** opens it (live, Rguroo 3.6,
+OT walk 4.5, 2026-12-12).
 
 §28.4-28.5 confirm the sample-size finding below: those are ArtofStat applets, not Rguroo
 procedures.

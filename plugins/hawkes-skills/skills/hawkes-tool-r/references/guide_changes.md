@@ -8,6 +8,11 @@ section is R's history only: the version the steps and screenshots were first ma
 that made us change steps, results or grading. Earlier R entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-12: Changes and updates row for R 4.6.2 (OT walk 4.5 F34 reach; Hala "Yes, all")
+- New row "December 2026 | 4.5, 4.6 | R 4.6.2: the counting results are the same as in R 4.6.1, and the
+  screenshots for these sections show R 4.6.2." It goes live with the F34 ch04 R retake (capture run).
+  PDF reprinted (Edge headless). Audit after: 0 findings. Commit: pending (main session).
+
 ## 2026-12-06: rows for Chi-Square probability, Slope & y-Intercept, Distinguishable Permutations
 - Hala: "Yes, all four" (R expert findings). "Functions and differences by section": 10.5 card cell adds
   Chi-Square Left-Tailed Probability (cdf); Chi-Square Right-Tailed Probability (cdf), differences cell
