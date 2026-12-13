@@ -89,3 +89,12 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 ## NVDA runner
 - Needs 20 s of idle screen; aborts when another window comes to the front (rerun, don't fight for the screen).
 - After the last Tab stop focus leaves the page for Chrome's toolbar; give the Tab count (FOCUS_NOW lines show it).
+
+## Digits each tool shows (Ch5 walk, measured 2026-12-13)
+- TI-84 CE (SmartView): rounds to 10 decimal places, drops trailing zeros, shows the leading 0 (0.1215766546, 0.001288414, 0.998711586). Its last digit can differ from exact (poissoncdf); read the value on SmartView, never compute it.
+- Minitab web PDF/CDF: 6 significant digits, keeps trailing zeros (0.270610). Worksheet Calculator: 193.75, 13.9194.
+- Hawkes Discrete Distributions: 6 significant digits, drops trailing zeros (0.27061).
+- Rguroo Probability Calculator: 5 significant digits, drops trailing zeros (0.0025948, 0.3839). Numerical Summaries: 7 significant (13.91941); Frequency accepts decimal probabilities.
+- SPSS 32: Population Descriptives add-on exists (Analyze > Descriptive Statistics); Cell Format Decimals starts at 0. Means show 4 decimals (28.0000).
+- JMP 19: a decimal Freq column works (N 1, Corrected SS = population variance).
+- A column shared by two tools ("as Minitab and Hawkes show it") is wrong wherever their formats differ: check every shared label.

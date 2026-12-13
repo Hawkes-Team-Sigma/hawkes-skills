@@ -84,7 +84,7 @@ def normal_table():
                ) if R < 0 else ('%.1f' % R)
         rows += '<tr><th scope="row">%s</th>%s</tr>' % (lab, cells)
     return ('<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of <var>z</var></span>'
-            '<div class="qbx-ztwrap"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
+            '<div class="qbx-ztwrap" tabindex="0" role="region" aria-label="Standard normal distribution table"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
 def table_highlight(zstr, both_tails=True, announce=True, area=None, neg=False):
     """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .qbx-zthl.
     both_tails=True highlights -z and +z rows (area-between style); False = +z only.
@@ -365,6 +365,9 @@ def _tabcss(S, keys):
     c += "@media print{.qbx-w-%s .qbx-pan-%s{display:block !important;border-top:1px solid #eef1f4;}.qbx-w-%s .qbx-bar-%s{display:none !important;}.qbx-w-%s .qbx-ph-%s{display:block;font-weight:700;margin:6px 0 4px;color:#1f6fb2;}}" % (S, S, S, S, S, S)
     return c + "</style>"
 
+# A1/A2 (BEG4 Ch5 tech block walk, Hala 'Yes, apply all' 2026-12-13): a visible caption carries its own colour,
+# #595959 (Learn's CSS greys captions to #777, 4.48:1); the scroll box round a table is a named, focusable region
+# (tabindex="0" role="region") so a keyboard user can scroll it (axe scrollable-region-focusable).
 def build_table_tab(highlight_var, table_html, readoff):
     """Table-tab inner: per-iteration highlight <style> ref + scoped table + read-off.
     highlight_var: a variable ref whose column holds table_highlight(...) (Solution
@@ -372,7 +375,7 @@ def build_table_tab(highlight_var, table_html, readoff):
     readoff: the 'find the area ... read off z' sentence."""
     return (highlight_var + '<div class="qbx-zthl">'
             '<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of <var>z</var></span>'
-            '<div class="qbx-ztwrap">' + table_html + "</div></div><br />\n" + readoff)
+            '<div class="qbx-ztwrap" tabindex="0" role="region" aria-label="Standard normal distribution table">' + table_html + "</div></div><br />\n" + readoff)
 
 def tech_tabs(suf, op, table_inner, vals, title=None):
     """The 9-tool Table + Technology Instructions tab widget (BEG 4e 6.2.28 house
@@ -481,7 +484,7 @@ def cum_binom_table(n, p_used, x_look, pcols, caption):
         row_name="x", col_name="p", value_name="cumulative probability to use"))
     return ('<table class="data-table" summary="Cumulative binomial probabilities '
             'P(X at most x) for n=%d; rows x=0..%d, columns are p; highlighted cell is '
-            'the looked-up value."><caption>%s</caption><thead><tr>%s</tr></thead>'
+            'the looked-up value."><caption style="color:#595959">%s</caption><thead><tr>%s</tr></thead>'
             '<tbody>%s</tbody></table>' % (n, n, caption, th, body)) + tail
 
 # --- binomial ops for tech_tabs() (same 9-tool widget as the normal ops) -----

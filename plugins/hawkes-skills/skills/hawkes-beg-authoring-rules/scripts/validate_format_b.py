@@ -5120,6 +5120,10 @@ def check_house_conventions(data, errors, warnings):
         # a data list's role="presentation" is the author's ruling (2026-10-25, matching QB's own
         # DIS 3e 4.2.Bonus1): it tells a reader the one-row table is a list, so it is not this note
         _text_aria = re.sub(r'<table class="basic"[^>]*role="presentation"', '<table class="basic"', text)
+        # the scroll box round a tech block's table is a named, focusable region so a keyboard user can scroll it
+        # (A2, BEG4 Ch5 tech block walk, Hala 'Yes, apply all' 2026-12-13; axe scrollable-region-focusable). It
+        # announces no value, so it is not this note; without the role, aria-labelledby on a div is an axe error.
+        _text_aria = re.sub(r'(<div\b[^>]*) tabindex="0" role="region"( aria-labelledby="[^"]*">)(?=\s*<table\b)', r'\1\2', _text_aria)
         _aria = ARIA_ATTR.findall(_text_aria)
         if _aria:
             m = ARIA_ATTR.search(_text_aria)
