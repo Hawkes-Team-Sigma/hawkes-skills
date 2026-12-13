@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-06)
+# Rguroo routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 10, built, not walked 40, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 14 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 19, built, not walked 31, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 32 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -52,22 +52,13 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Weighted Moving Average | - | R code (Transform), Transform | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Rank-Sum Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Bar Charts | 2 | Barplot, Level Editor | 4 (0) | 0 | built, not walked: no OT panel walked yet |
 | Histogram | 2 | Histogram, Level Editor | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Line Graph | 2 | Level Editor, Scatterplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Pareto Chart | 2 | Barplot, Level Editor | 4 (0) | 0 | built, not walked: no OT panel walked yet |
-| Pie Chart | 2 | Level Editor, Pie Chart | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Side-by-Side Bar Chart | 2 | Barplot, Level Editor | 4 (0) | 0 | built, not walked: no OT panel walked yet |
-| Stacked Bar Chart | 2 | Barplot, Level Editor | 4 (0) | 0 | built, not walked: no OT panel walked yet |
 | Stem-and-Leaf Plot | 2 | Stem-and-Leaf | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Time Series Plot | 2 | Level Editor, Scatterplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Box Plot | 3 | Boxplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Descriptive Statistics: One Variable | 3 | Import Dataset, Numerical Summaries, Summary Statistic | 17 (0) | 9 | built, not walked: no OT panel walked yet |
-| Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (0) | 9 | built, not walked: no OT panel walked yet |
-| Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (0) | 8 | built, not walked: no OT panel walked yet |
-| Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (0) | 8 | built, not walked: no OT panel walked yet |
-| Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (0) | 8 | built, not walked: no OT panel walked yet |
-| Permutation  (nPr) | 4 | Scientific Calculator (Desmos), nPr | 20 (0) | 8 | built, not walked: no OT panel walked yet |
+| Descriptive Statistics: One Variable | 3 | Import Dataset, Numerical Summaries, Summary Statistic | 17 (0) | 10 | built, not walked: no OT panel walked yet |
+| Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (0) | 11 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Discrete: Binomial, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
@@ -93,6 +84,15 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Coefficient of Determination  r² | 12 | Linear Regression > Simple Regression | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Simple Linear Regression | 12 | Linear Regression > Simple Regression | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Create New Dataset, Random Selection | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Bar Charts | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Pareto Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Pie Chart | 2 | Level Editor, Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Side-by-Side Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Stacked Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
+| Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
+| Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
+| Permutation  (nPr) | 4 | Scientific Calculator (Desmos), nPr | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
 | Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (1) | 33 | walked: walked in 1 of 31 OT panels |
 | F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (1) | 4 | walked: walked in 1 of 2 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
@@ -112,13 +112,13 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 
 - FF: none
 - OT: none
-- QB: none
+- QB: icon (11), Mean (2)
 
 ## Where used
 
 | Route | Kind | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| ! | typed | 7 | 0 | 2 | rguroo_applets, desmos_counting |
+| ! | typed | 7 | 1 | 2 | rguroo_applets, desmos_counting |
 | ANOVA | analytics | 1 | 0 | 4 | rguroo_anova |
 | Art of Stat > Explore Quantitative Data | applet | 6 | 1 | 0 | rguroo_aos_explore |
 | Art of Stat > Find Sample Size | applet | 3 | 2 | 1 | rguroo_applets_samplesize |
@@ -129,14 +129,14 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
 | Continuous: Student t | distribution | 5 | 8 | 2 | rguroo_prob_calc |
-| Create New Dataset | data | 18 | 3 | 15 | rguroo_new_dataset, rguroo_create_dataset |
+| Create New Dataset | data | 29 | 9 | 15 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
 | Discrete: Poisson | distribution | 7 | 8 | 4 | rguroo_probability_calculator |
 | Dotplot | plot | 1 | 0 | 1 | rguroo_dotplot |
 | Goodness of Fit | analytics | 2 | 0 | 1 | rguroo_gof |
 | Histogram | plot | 2 | 0 | 1 | rguroo_numerical_plots |
-| Import Dataset | data | 21 | 14 | 9 | rguroo_import |
+| Import Dataset | data | 21 | 6 | 9 | rguroo_import |
 | Level Editor | data | 8 | 0 | 8 | rguroo_level_editor |
 | Linear Regression > Simple & Multiple Regression | analytics | 0 | 0 | 8 | rguroo_linear_regression |
 | Linear Regression > Simple Regression | analytics | 0 | 2 | 2 | rguroo_simple_regression |
@@ -145,7 +145,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Median Inference > One Population | analytics | 0 | 0 | 1 | rguroo_median |
 | Median Inference > Two Population | analytics | 0 | 0 | 3 | rguroo_median_two |
 | Non-Parametric ANOVA | analytics | 0 | 0 | 1 | rguroo_np_anova |
-| Numerical Summaries | analytics | 19 | 11 | 5 | rguroo_numerical_summaries, rguroo_summary_stat |
+| Numerical Summaries | analytics | 19 | 12 | 5 | rguroo_numerical_summaries, rguroo_summary_stat |
 | Pie Chart | plot | 1 | 0 | 1 | rguroo_pie |
 | Probability => Values (inverse) | probability | 14 | 19 | 5 | rguroo_inverse |
 | Probability Calculator > Continuous | probability | 37 | 42 | 14 | rguroo_prob_calc, rguroo_probability_calculator |
@@ -156,12 +156,12 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Random Selection | probability | 1 | 0 | 1 | rguroo_random_selection |
 | Scatterplot | plot | 1 | 0 | 6 | rguroo_numerical_plots |
 | Scientific Calculator (Desmos) | applet | 20 | 8 | 4 | rguroo_applets |
-| Sort | data | 0 | 2 | 1 | rguroo_sort |
+| Sort | data | 0 | 0 | 1 | rguroo_sort |
 | Stem-and-Leaf | plot | 3 | 0 | 1 | rguroo_stemleaf |
-| Subset | data | 0 | 2 | 1 | rguroo_subset |
+| Subset | data | 0 | 0 | 1 | rguroo_subset |
 | Summary Statistic | data | 0 | 0 | 2 | rguroo_summary_stat |
 | Tabulation > Categorical | analytics | 0 | 0 | 1 | rguroo_tabulation |
-| Tabulation > Numerical (Binning) | analytics | 1 | 0 | 2 | rguroo_binning |
+| Tabulation > Numerical (Binning) | analytics | 1 | 2 | 2 | rguroo_binning |
 | Time Series | analytics | 0 | 0 | 9 | rguroo_time_series |
 | Transform | data | 3 | 0 | 4 | rguroo_transform |
 | Variance Inference > One Population | analytics | 7 | 2 | 3 | rguroo_one_var |

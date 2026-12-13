@@ -1,12 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-07",
+  "built": "2026-12-13",
   "tool": "Excel",
-  "templates": 85,
-  "with_card": 85,
+  "templates": 105,
+  "with_card": 105,
   "findings": {
-   "R": 1,
-   "D": 4
+   "D": 7,
+   "R": 19,
+   "E": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -22,7 +23,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.2_pooled_summary_interval",
@@ -36,7 +39,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP"
+   ]
   },
   {
    "template": "3.2_sample_variance_ot",
@@ -63,7 +68,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY"
+   ]
   },
   {
    "template": "7.2_sample_mean_right",
@@ -77,7 +84,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF"
+   ]
   },
   {
    "template": "7.2_sample_mean_left",
@@ -91,7 +100,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ5): 7.2_sample_mean_left: no label for column AF"
+   ]
   },
   {
    "template": "7.2_sample_mean_between",
@@ -105,7 +116,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BD"
+   ]
   },
   {
    "template": "7.3_sample_proportion_right",
@@ -119,7 +132,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL"
+   ]
   },
   {
    "template": "7.3_sample_proportion_between",
@@ -133,7 +148,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BK"
+   ]
   },
   {
    "template": "7.3_sample_proportion_outside",
@@ -162,19 +179,6 @@
    "findings": []
   },
   {
-   "template": "8.3_critical_t",
-   "kind": "ot",
-   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "T.INV.2T"
-   ],
-   "operations": [
-    "Inverse t  (t critical value)"
-   ],
-   "findings": []
-  },
-  {
    "template": "8.3_t_interval_raw",
    "kind": "ot",
    "source": "ch08/Example_8.3.4_other_technologies_inline.html",
@@ -188,7 +192,7 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden=\"true\"><code>(<span style=\"background:#fff3bf[^>]*>\\\\[column name\\\\]</span>) &"
+    "E: BEG_4e_8_3_RD1 shares CONFIDENCE.T, STDEV.S but also teaches T.INV.2T (advisory)"
    ]
   },
   {
@@ -208,6 +212,21 @@
   },
   {
    "template": "8.5_sd_interval",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.5_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "CHISQ.INV.RT",
+    "SQRT"
+   ],
+   "operations": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "findings": []
+  },
+  {
+   "template": "8.5_sd_interval_typed",
    "kind": "ot",
    "source": "ch08/Example_8.5.5_other_technologies_inline.html",
    "card": true,
@@ -266,7 +285,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+   ]
   },
   {
    "template": "9.3_paired_interval",
@@ -281,7 +302,9 @@
    "operations": [
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+   ]
   },
   {
    "template": "11.3_paired_test_statistic",
@@ -294,7 +317,9 @@
    "operations": [
     "Two-Sample t-Test (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'"
+   ]
   },
   {
    "template": "3.1_mean_median_mode_ot",
@@ -325,6 +350,19 @@
    "findings": []
   },
   {
+   "template": "3.3_quartiles_iqr_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.4a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "QUARTILE.EXC"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
    "template": "5.1_expected_value_ot",
    "kind": "question",
    "source": "BEG 4e 5.1.CQ2",
@@ -333,10 +371,24 @@
     "SUMPRODUCT"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD"
+   ]
   },
   {
    "template": "5.1_variance_sd_ot",
+   "kind": "ot",
+   "source": "ch05/Example_5.1.4_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "SQRT",
+    "SUMPRODUCT"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
+   "template": "5.1_variance_sd_two_dists_ot",
    "kind": "ot",
    "source": "ch05/Example_5.1.4_other_technologies_inline.html",
    "card": true,
@@ -358,7 +410,9 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI"
+   ]
   },
   {
    "template": "5.2_binomial_cumulative_ot",
@@ -384,7 +438,9 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S"
+   ]
   },
   {
    "template": "5.2_binomial_at_least_ot",
@@ -397,7 +453,9 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column P"
+   ]
   },
   {
    "template": "5.3_poisson_equal_ot",
@@ -423,7 +481,9 @@
    "operations": [
     "Poisson Distribution"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 4e 5.3.TB11-12); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "5.3_poisson_more_than_ot",
@@ -452,6 +512,21 @@
    "findings": []
   },
   {
+   "template": "5.3_poisson_at_least_ot",
+   "kind": "question",
+   "source": "BEG 4e 5.3.TB15-16",
+   "card": true,
+   "routes": [
+    "POISSON.DIST"
+   ],
+   "operations": [
+    "Poisson Distribution"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 4e 5.3.TB15-16); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
    "template": "5.4_hypergeometric_ot",
    "kind": "question",
    "source": "BEG 4e 5.4.CQ7",
@@ -462,7 +537,9 @@
    "operations": [
     "Hypergeometric Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.4.CQ7): 5.4_hypergeometric_ot: no label for column U"
+   ]
   },
   {
    "template": "8.1_z_interval_ot",
@@ -570,15 +647,18 @@
    "card": true,
    "routes": [
     "ABS",
+    "AVERAGE",
+    "COUNT",
+    "MIN",
     "NORM.S.DIST",
-    "SQRT"
+    "NORM.S.INV",
+    "SQRT",
+    "Z.TEST"
    ],
    "operations": [
     "z-Test (mean, sigma known)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (z-Test (mean, sigma known)); run make_tech_block_templates.py --only 10.2_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.1_two_sample_z_test_ff",
@@ -604,7 +684,11 @@
    "card": true,
    "routes": [
     "ABS",
+    "AVERAGE",
+    "COUNT",
     "SQRT",
+    "STDEV.S",
+    "T.DIST",
     "T.DIST.2T",
     "T.DIST.RT",
     "T.INV",
@@ -613,9 +697,7 @@
    "operations": [
     "t-Test (mean, sigma unknown)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (t-Test (mean, sigma unknown)); run make_tech_block_templates.py --only 10.3_t_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.4_one_proportion_z_test_ff",
@@ -624,14 +706,28 @@
    "card": true,
    "routes": [
     "ABS",
+    "COUNTA",
+    "COUNTIF",
     "NORM.S.DIST",
+    "NORM.S.INV",
     "SQRT"
    ],
    "operations": [
     "One-Proportion z-Test"
    ],
+   "findings": []
+  },
+  {
+   "template": "11.4_two_proportion_z_statistic",
+   "kind": "question",
+   "source": "BEG 4e 11.4.TH10",
+   "card": true,
+   "routes": [
+    "SQRT"
+   ],
+   "operations": [],
    "findings": [
-    "D: differs from a rebuild from its source (One-Proportion z-Test); run make_tech_block_templates.py --only 10.4_one_proportion_z_test_ff"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 11.4.TH10): 11.4_two_proportion_z_statistic: pattern not found: 'Highlight\\\\ <span\\\\ aria\\\\-hidden=\"true\">\\\\&gt;p2</span><span\\\\ class=\"sr\\\\-only\">greater\\\\ than\\\\ p\\\\ 2</s"
    ]
   },
   {
@@ -654,6 +750,20 @@
   },
   {
    "template": "10.5_chi_square_critical_ff",
+   "kind": "ff",
+   "source": "Chi-Square Critical Value",
+   "card": true,
+   "routes": [
+    "CHISQ.INV",
+    "CHISQ.INV.RT"
+   ],
+   "operations": [
+    "Chi-Square Critical Value"
+   ],
+   "findings": []
+  },
+  {
+   "template": "8.5_chi_square_critical",
    "kind": "ff",
    "source": "Chi-Square Critical Value",
    "card": true,
@@ -703,19 +813,80 @@
    "findings": []
   },
   {
+   "template": "10.7_association",
+   "kind": "question",
+   "source": "BEG 4e 10.7.TH10",
+   "card": true,
+   "routes": [
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "ROWS",
+    "SUM"
+   ],
+   "operations": [
+    "Chi-Square Probability",
+    "Chi-Square Test for Association"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association: pattern not found: 'choose\\\\ <b>1:\\\\[A\\\\]</b>'"
+   ]
+  },
+  {
+   "template": "10.7_association_statistic",
+   "kind": "question",
+   "source": "BEG 4e 10.7.TH10",
+   "card": true,
+   "routes": [
+    "SUM"
+   ],
+   "operations": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association_statistic: pattern not found: 'choose\\\\ <b>1:\\\\[A\\\\]</b>'"
+   ]
+  },
+  {
    "template": "10.7_association_ff",
    "kind": "ff",
    "source": "Chi-Square Test for Association",
    "card": true,
    "routes": [
-    "CHISQ.TEST"
+    "CHISQ.DIST.RT",
+    "CHISQ.INV.RT",
+    "CHISQ.TEST",
+    "COLUMNS",
+    "COUNTIFS",
+    "ROWS",
+    "SUM",
+    "SUMPRODUCT"
    ],
    "operations": [
     "Chi-Square Test for Association"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Test for Association); run make_tech_block_templates.py --only 10.7_association_ff"
-   ]
+   "findings": []
+  },
+  {
+   "template": "11.2_welch_t_statistic",
+   "kind": "ot",
+   "source": "ch11/Example_11.2.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "SQRT"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
+   "template": "11.2_welch_test_critical_value",
+   "kind": "ot",
+   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "T.INV.2T"
+   ],
+   "operations": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "findings": []
   },
   {
    "template": "11.2_two_sample_t_test_ff",
@@ -811,6 +982,19 @@
    "operations": [
     "Two-Sample z-Interval (means)",
     "Two-Sample Proportions z-Interval"
+   ],
+   "findings": []
+  },
+  {
+   "template": "9.2_welch_critical_t",
+   "kind": "ot",
+   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "T.INV.2T"
+   ],
+   "operations": [
+    "Two-Sample t-Interval (independent)"
    ],
    "findings": []
   },
@@ -1024,12 +1208,14 @@
    "source": "BEG 4e 6.2.RD1",
    "card": true,
    "routes": [
-    "NORM.S.DIST"
+    "NORM.DIST"
    ],
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W"
+   ]
   },
   {
    "template": "6.2_area_between_z_ot",
@@ -1058,6 +1244,36 @@
    "findings": []
   },
   {
+   "template": "6.3_area_left_of_x_ot",
+   "kind": "question",
+   "source": "BEG 4e 6.3.CQ7",
+   "card": true,
+   "routes": [
+    "NORM.DIST"
+   ],
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 4e 6.3.CQ7); run make_tech_block_templates.py --only 6.3_area_left_of_x_ot"
+   ]
+  },
+  {
+   "template": "6.3_area_between_x_ot",
+   "kind": "question",
+   "source": "BEG 4e 6.3.CQ3",
+   "card": true,
+   "routes": [
+    "NORM.DIST"
+   ],
+   "operations": [
+    "Normal Probability"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 4e 6.3.CQ3); run make_tech_block_templates.py --only 6.3_area_between_x_ot"
+   ]
+  },
+  {
    "template": "6.4_z_for_area_ot",
    "kind": "question",
    "source": "BEG 4e 6.4.CQ6",
@@ -1083,7 +1299,9 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 4e 6.4.RD2); run make_tech_block_templates.py --only 6.4_value_for_area_ot"
+   ]
   },
   {
    "template": "6.5_normal_approximation_ot",
@@ -1096,7 +1314,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 4e 6.5.CQ2); run make_tech_block_templates.py --only 6.5_normal_approximation_ot"
+   ]
   },
   {
    "template": "3.1_mean_median_ot",
@@ -1113,11 +1333,74 @@
    "findings": []
   },
   {
+   "template": "3.1_mean_median_typed_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "AVERAGE",
+    "MEDIAN"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.1_weighted_mean_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.1.3a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "SUMPRODUCT"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
+   "template": "3.1_frequency_mean_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.1.3a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "SUMPRODUCT"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
    "template": "3.2_sample_sd_ot",
    "kind": "ot",
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "STDEV.S"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_sample_sd_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "STDEV.S"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_sample_cv_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "AVERAGE",
     "STDEV.S"
    ],
    "operations": [
@@ -1139,9 +1422,23 @@
    "findings": []
   },
   {
+   "template": "3.2_population_sd_cv_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "AVERAGE",
+    "STDEV.P"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
    "template": "3.2_population_variance",
-   "kind": "question",
-   "source": "BEG 3e 3.2.PCN2",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
    "card": true,
    "routes": [
     "VAR.P"
@@ -1166,7 +1463,33 @@
    "findings": []
   },
   {
+   "template": "3.3_percentile_value_file_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "COUNT",
+    "SMALL"
+   ],
+   "operations": [
+    "Percentile"
+   ],
+   "findings": []
+  },
+  {
    "template": "3.3_percentile_rank_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "COUNT",
+    "COUNTIF"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
+   "template": "3.3_percentile_rank_file_ot",
    "kind": "ot",
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
    "card": true,

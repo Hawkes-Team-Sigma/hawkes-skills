@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -9,7 +9,10 @@
   "functions_not_in_catalog": {
    "ff": {},
    "ot": {},
-   "qb": {}
+   "qb": {
+    "icon": 11,
+    "Mean": 2
+   }
   },
   "about": "Written by hawkes-tool-rguroo/scripts/build_rguroo_routes.py; do not hand-edit. Hand-kept facts go in references/rguroo_quirks.md."
  },
@@ -166,15 +169,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.3",
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -362,15 +365,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.3",
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Pie Chart",
@@ -405,14 +408,14 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Stem-and-Leaf Plot",
@@ -519,7 +522,8 @@
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_2_TH6",
-    "BEG_4e_3_3_TH6"
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -607,7 +611,9 @@
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_2_TH6",
-    "BEG_4e_3_3_TH6"
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TB8"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -703,7 +709,7 @@
     "nCr"
    ],
    "sources": [
-    "https://files.rguroo.com/guides/applets.html",
+    "http://files.rguroo.com/guides/applets.html#computing-a-combination",
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
    ],
    "typed_inference": [],
@@ -740,10 +746,9 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -756,7 +761,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -765,8 +772,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -794,7 +801,7 @@
     "Scientific Calculator (Desmos)"
    ],
    "sources": [
-    "https://files.rguroo.com/guides/applets.html",
+    "http://files.rguroo.com/guides/applets.html#computing-a-factorial",
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
    ],
    "typed_inference": [],
@@ -831,10 +838,9 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -847,7 +853,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -856,8 +864,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Permutation  (nPr)",
@@ -885,7 +893,7 @@
     "nPr"
    ],
    "sources": [
-    "https://files.rguroo.com/guides/applets.html",
+    "http://files.rguroo.com/guides/applets.html#computing-a-permutation",
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
    ],
    "typed_inference": [],
@@ -922,10 +930,9 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -938,7 +945,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -947,8 +956,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -969,7 +978,7 @@
     "Scientific Calculator (Desmos)"
    ],
    "sources": [
-    "https://files.rguroo.com/guides/applets.html",
+    "http://files.rguroo.com/guides/applets.html#computing-a-factorial",
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
    ],
    "typed_inference": [],
@@ -1006,10 +1015,9 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -1022,7 +1030,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -1031,8 +1041,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Binomial Distribution",
@@ -3155,8 +3165,8 @@
     "Transform"
    ],
    "sources": [
-    "https://files.rguroo.com/guides/applets.html",
-    "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
+    "http://files.rguroo.com/guides/applets.html",
+    "http://files.rguroo.com/guides/functions-for-data-manipulation.html"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -3519,15 +3529,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.3",
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -3567,15 +3577,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.3",
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Time Series Plot",
@@ -3737,8 +3747,8 @@
     "Transform"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/plots-for-numerical-data.html",
-    "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
+    "http://files.rguroo.com/guides/functions-for-data-manipulation.html",
+    "http://files.rguroo.com/guides/plots-for-numerical-data.html"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -4460,7 +4470,7 @@
     "Transform"
    ],
    "sources": [
-    "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
+    "http://files.rguroo.com/guides/functions-for-data-manipulation.html"
    ],
    "typed_inference": [],
    "ot_examples": [],

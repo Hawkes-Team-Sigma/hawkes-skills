@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
   "spss_version_now": "32.0.0.0.0",
   "ot_panels_no_route": [],
@@ -20,7 +20,9 @@
     "IN": 1
    },
    "qb": {
-    "Variable": 3
+    "Variable": 6,
+    "Row": 1,
+    "Column": 1
    }
   },
   "about": "Written by hawkes-tool-spss/scripts/build_spss_routes.py; do not hand-edit. Hand-kept facts go in references/spss_quirks.md."
@@ -172,30 +174,21 @@
    ],
    "routes": [
     "Data > Weight Cases",
-    "Edit > Paste with Variable Names",
-    "Graphs > Bar > Simple"
+    "Edit > Paste with Variable Names"
    ],
-   "key_routes": [
-    "Graphs > Bar > Simple"
-   ],
+   "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html",
     "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
-   "ot_examples": [
-    "2.2.3"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
+   "ot_versions": [],
    "ot_walked": [],
-   "ot_not_walked": [
-    "2.2.3"
-   ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "only shared helpers or a template (Data > Weight Cases, Edit > Paste with Variable Names)"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -333,29 +326,19 @@
    "ff_cards": [
     "Line Graph"
    ],
-   "routes": [
-    "Graphs > Line > Simple"
-   ],
-   "key_routes": [
-    "Graphs > Line > Simple"
-   ],
+   "routes": [],
+   "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/en/SSLVMB_24.0.0/spss/base/syn_graph.html"
    ],
    "typed_inference": [],
-   "ot_examples": [
-    "2.3.8"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
+   "ot_versions": [],
    "ot_walked": [],
-   "ot_not_walked": [
-    "2.3.8"
-   ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "no catalog route in the card (sourced)"
   },
   {
    "operation": "Pareto Chart",
@@ -390,14 +373,14 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Pie Chart",
@@ -434,14 +417,14 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Stem-and-Leaf Plot",
@@ -559,6 +542,8 @@
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8",
     "BEG_4e_3_3_TH6"
    ],
    "ot_versions": [
@@ -632,9 +617,14 @@
    ],
    "qb_files": [
     "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
     "BEG_4e_3_1_TH6",
-    "BEG_4e_3_2_RD1_v1"
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TB8"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -731,7 +721,8 @@
     "Function: LNGAMMA"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -769,8 +760,7 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -783,7 +773,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -792,8 +784,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -823,7 +815,8 @@
     "Function: LNGAMMA"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -861,8 +854,7 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -875,7 +867,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -884,8 +878,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Permutation  (nPr)",
@@ -915,7 +909,8 @@
     "Function: LNGAMMA"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -953,8 +948,7 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -967,7 +961,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -976,8 +972,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -1000,7 +996,8 @@
     "Function: LNGAMMA"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1038,8 +1035,7 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -1052,7 +1048,9 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -1061,8 +1059,8 @@
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 13 of 20 OT panels"
   },
   {
    "operation": "Binomial Distribution",
@@ -1535,7 +1533,7 @@
     "Function: IDF.NORMAL"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
@@ -1699,7 +1697,7 @@
     "Function: IDF.CHISQ"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
@@ -1858,6 +1856,9 @@
     "9.2.3"
    ],
    "qb_files": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_TH1"
    ],
    "ot_versions": [
@@ -2505,9 +2506,7 @@
     "11.4.1",
     "11.4.2"
    ],
-   "qb_files": [
-    "BEG_4e_11_4_TH10"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -2687,9 +2686,7 @@
     "11.4.1",
     "11.4.2"
    ],
-   "qb_files": [
-    "BEG_4e_11_4_TH10"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -3556,30 +3553,21 @@
     "Side-by-Side Bar Chart"
    ],
    "routes": [
-    "Data > Weight Cases",
-    "Graphs > Bar > Clustered"
+    "Data > Weight Cases"
    ],
-   "key_routes": [
-    "Graphs > Bar > Clustered"
-   ],
+   "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_clustered_vars.html",
     "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
-   "ot_examples": [
-    "2.2.5"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
+   "ot_versions": [],
    "ot_walked": [],
-   "ot_not_walked": [
-    "2.2.5"
-   ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "only shared helpers or a template (Data > Weight Cases)"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -3599,30 +3587,21 @@
     "Stacked Bar Chart"
    ],
    "routes": [
-    "Data > Weight Cases",
-    "Graphs > Bar > Stacked"
+    "Data > Weight Cases"
    ],
-   "key_routes": [
-    "Graphs > Bar > Stacked"
-   ],
+   "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_stacked_groups.html",
     "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
-   "ot_examples": [
-    "2.2.6"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
+   "ot_versions": [],
    "ot_walked": [],
-   "ot_not_walked": [
-    "2.2.6"
-   ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "only shared helpers or a template (Data > Weight Cases)"
   },
   {
    "operation": "Time Series Plot",
@@ -3642,29 +3621,20 @@
     "Time Series Plot"
    ],
    "routes": [
-    "Edit > Paste with Variable Names",
-    "Graphs > Line > Simple"
+    "Edit > Paste with Variable Names"
    ],
-   "key_routes": [
-    "Graphs > Line > Simple"
-   ],
+   "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
    ],
    "typed_inference": [],
-   "ot_examples": [
-    "2.3.8"
-   ],
+   "ot_examples": [],
    "qb_files": [],
-   "ot_versions": [
-    "unknown (before manifest)"
-   ],
+   "ot_versions": [],
    "ot_walked": [],
-   "ot_not_walked": [
-    "2.3.8"
-   ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "only shared helpers or a template (Edit > Paste with Variable Names)"
   },
   {
    "operation": "Kruskal-Wallis Test",

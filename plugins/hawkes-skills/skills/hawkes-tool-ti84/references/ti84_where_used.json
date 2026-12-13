@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-07",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
   "ti_version_now": "6.0.4.688",
   "book_screens_no_route": [],
@@ -156,6 +156,8 @@
    "tpl": [
     "6.2_area_between_z_ot",
     "6.2_area_one_z_ot",
+    "6.3_area_between_x_ot",
+    "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_between",
@@ -259,6 +261,7 @@
    "tpl": [
     "10.3_t_test_ff",
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_test_critical_value",
     "12.3_slope_test_ff",
     "8.2_critical_t",
     "9.2_pooled_summary_critical_value",
@@ -420,6 +423,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "5.3_poisson_at_least_ot",
     "5.3_poisson_cumulative_ot",
     "5.3_poisson_fewer_than_ot",
     "5.3_poisson_more_than_ot"
@@ -703,7 +707,9 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "10.7_association_ff"
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic"
    ]
   },
   "MEMORY 4:ClrAllLists": {
@@ -771,9 +777,7 @@
    "qb": [
     "BEG_4e_3_1_CQ6",
     "BEG_4e_3_1_CQ7",
-    "BEG_4e_3_1_RD1",
     "BEG_4e_3_1_TB26",
-    "BEG_4e_3_1_TH6",
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_2_TH6",
@@ -794,18 +798,23 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.1_frequency_mean_ot",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.1_mean_median_typed_ot",
+    "3.1_weighted_mean_ot",
     "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
+    "3.2_sample_cv_two_lists_ot",
     "3.2_sample_sd_ot",
     "3.2_sample_sd_two_lists_ot",
     "3.2_sample_variance_ot",
     "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot",
     "5.1_expected_value_ot",
-    "5.1_variance_sd_ot"
+    "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot"
    ]
   },
   "STAT CALC 2:2-Var Stats": {
@@ -901,22 +910,7 @@
     "ex_9_3_4"
    ],
    "qb": [
-    "BEG_4e_11_3_TH1",
-    "BEG_4e_3_1_CQ6",
-    "BEG_4e_3_1_CQ7",
-    "BEG_4e_3_1_RD1",
-    "BEG_4e_3_1_TB26",
-    "BEG_4e_3_1_TH6",
-    "BEG_4e_3_2_CQ1_elite",
-    "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6",
-    "BEG_4e_3_3_TB8",
-    "BEG_4e_5_1_CQ2_elite",
-    "BEG_4e_8_3_RD1",
-    "BEG_4e_8_3_TH1",
-    "BEG_4e_9_2_TH1",
-    "BEG_4e_9_3_TH1"
+    "BEG_4e_5_1_CQ2_elite"
    ],
    "ff": [
     "ANOVA (One-Way)",
@@ -964,35 +958,26 @@
     "10.6_goodness_of_fit_ff",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
-    "11.3_paired_test_statistic",
     "11.5_f_test_ff",
     "11.6_anova_ff",
-    "12.1_correlation_ff",
-    "12.1_r_squared_ff",
     "12.2_regression_line_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
-    "2.1_frequency_distribution_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
-    "3.2_population_sd_cv_ot",
+    "3.1_mean_median_typed_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
+    "3.2_sample_cv_two_lists_ot",
     "3.2_sample_sd_ot",
-    "3.2_sample_sd_two_lists_ot",
     "3.2_sample_variance_ot",
-    "3.3_percentile_rank_file_ot",
     "3.3_percentile_rank_ot",
-    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot",
-    "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
-    "8.3_t_interval_raw",
-    "9.2_pooled_raw_interval",
-    "9.3_paired_interval",
-    "9.3_paired_interval_ot"
+    "5.1_variance_sd_two_dists_ot",
+    "9.2_welch_interval_ff"
    ]
   },
   "STAT PLOT": {
@@ -1153,7 +1138,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "11.2_two_sample_t_test_ff"
+    "11.2_two_sample_t_test_ff",
+    "11.2_welch_t_statistic"
    ]
   },
   "STAT TESTS 5:1-PropZTest": {
@@ -1201,6 +1187,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "11.4_two_proportion_z_statistic",
     "11.4_two_proportion_z_test_ff"
    ]
   },
@@ -1354,7 +1341,9 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "10.7_association_ff"
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic"
    ]
   },
   "STAT TESTS D:χ²GOF-Test": {
@@ -1548,6 +1537,7 @@
    "tpl": [
     "12.2_regression_line_ff",
     "12.3_slope_interval_ff",
+    "3.2_population_variance",
     "3.2_sample_variance_ot",
     "3.3_quartiles_ot"
    ]

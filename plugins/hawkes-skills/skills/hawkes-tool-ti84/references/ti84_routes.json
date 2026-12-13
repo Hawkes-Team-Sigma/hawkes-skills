@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-07",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
   "ti_version_now": "6.0.4.688",
   "book_screens_no_route": [],
@@ -501,16 +501,14 @@
    "qb_files": [
     "BEG_4e_3_1_CQ6",
     "BEG_4e_3_1_CQ7",
-    "BEG_4e_3_1_RD1",
     "BEG_4e_3_1_TB26",
-    "BEG_4e_3_1_TH6",
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_2_TH6",
     "BEG_4e_3_3_TH6"
    ],
    "status": "built",
-   "why": "book screens 9, QB cards 9"
+   "why": "book screens 9, QB cards 7"
   },
   {
    "operation": "Percentile",

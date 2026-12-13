@@ -1,14 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-07",
+  "built": "2026-12-13",
   "tool": "Desmos",
-  "templates": 85,
-  "with_card": 85,
+  "templates": 105,
+  "with_card": 105,
   "findings": {
-   "E": 5,
-   "R": 1,
-   "C": 4,
-   "D": 4
+   "D": 2,
+   "R": 19,
+   "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -29,7 +28,7 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "E: BEG_4e_9_2_RD1 shares Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution but also teaches .inversecdf (advisory)"
+    "D: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -48,7 +47,7 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "E: BEG_4e_9_2_RD1 shares Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution but also teaches .inversecdf (advisory)"
+    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP"
    ]
   },
   {
@@ -79,7 +78,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY"
+   ]
   },
   {
    "template": "7.2_sample_mean_right",
@@ -94,7 +95,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF"
+   ]
   },
   {
    "template": "7.2_sample_mean_left",
@@ -109,7 +112,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ5): 7.2_sample_mean_left: no label for column AF"
+   ]
   },
   {
    "template": "7.2_sample_mean_between",
@@ -123,7 +128,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BD"
+   ]
   },
   {
    "template": "7.3_sample_proportion_right",
@@ -139,7 +146,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL"
+   ]
   },
   {
    "template": "7.3_sample_proportion_between",
@@ -155,7 +164,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BK"
+   ]
   },
   {
    "template": "7.3_sample_proportion_outside",
@@ -171,30 +182,12 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (BEG 4e 7.3.TB12); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.2_critical_t",
-   "kind": "ot",
-   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    ".inversecdf",
-    "List",
-    "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
-    "tdist"
-   ],
-   "operations": [
-    "Inverse t  (t critical value)",
-    "Confidence Interval: Standard Deviation",
-    "Confidence Interval: Variance"
-   ],
-   "findings": []
-  },
-  {
-   "template": "8.3_critical_t",
    "kind": "ot",
    "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
@@ -221,14 +214,16 @@
    "routes": [
     "List",
     "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
     "Menu: inference > t-test",
+    "Paste data (table)",
     "ttest"
    ],
    "operations": [
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden=\"true\"><code>(<span style=\"background:#fff3bf[^>]*>\\\\[column name\\\\]</span>) &"
+    "E: BEG_4e_8_3_RD1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)"
    ]
   },
   {
@@ -239,6 +234,7 @@
    "routes": [
     "List",
     "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
     "Menu: inference > z-test for proportions",
     "zproptest"
    ],
@@ -249,6 +245,22 @@
   },
   {
    "template": "8.5_sd_interval",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.5_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution"
+   ],
+   "operations": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "findings": []
+  },
+  {
+   "template": "8.5_sd_interval_typed",
    "kind": "ot",
    "source": "ch08/Example_8.5.5_other_technologies_inline.html",
    "card": true,
@@ -310,7 +322,9 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+   ]
   },
   {
    "template": "9.3_paired_interval",
@@ -326,7 +340,9 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+   ]
   },
   {
    "template": "11.3_paired_test_statistic",
@@ -342,7 +358,9 @@
     "Two-Sample t-Test (independent)",
     "Two-Sample t-Test (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'"
+   ]
   },
   {
    "template": "3.1_mean_median_mode_ot",
@@ -375,6 +393,20 @@
    "findings": []
   },
   {
+   "template": "3.3_quartiles_iqr_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.4a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "quartile"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
    "template": "5.1_expected_value_ot",
    "kind": "question",
    "source": "BEG 4e 5.1.CQ2",
@@ -387,7 +419,9 @@
     "Poisson Distribution",
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD"
+   ]
   },
   {
    "template": "5.1_variance_sd_ot",
@@ -395,7 +429,21 @@
    "source": "ch05/Example_5.1.4_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "List",
+    "Menu: Probability Distribution",
+    "stdev",
+    "var"
+   ],
+   "operations": [
+    "Discrete Random Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "5.1_variance_sd_two_dists_ot",
+   "kind": "ot",
+   "source": "ch05/Example_5.1.4_other_technologies_inline.html",
+   "card": true,
+   "routes": [
     "Menu: Probability Distribution",
     "stdev",
     "var"
@@ -413,13 +461,15 @@
    "routes": [
     ".pdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution"
+    "Menu: Probability Distribution",
+    "binomialdist"
    ],
    "operations": [
-    "Binomial Distribution",
-    "Poisson Distribution"
+    "Binomial Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI"
+   ]
   },
   {
    "template": "5.2_binomial_cumulative_ot",
@@ -452,7 +502,9 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S"
+   ]
   },
   {
    "template": "5.2_binomial_at_least_ot",
@@ -468,7 +520,9 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column P"
+   ]
   },
   {
    "template": "5.3_poisson_equal_ot",
@@ -536,6 +590,22 @@
    "findings": []
   },
   {
+   "template": "5.3_poisson_at_least_ot",
+   "kind": "question",
+   "source": "BEG 4e 5.3.TB15-16",
+   "card": true,
+   "routes": [
+    ".cdf",
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution",
+    "poissondist"
+   ],
+   "operations": [
+    "Poisson Distribution"
+   ],
+   "findings": []
+  },
+  {
    "template": "5.4_hypergeometric_ot",
    "kind": "question",
    "source": "BEG 4e 5.4.CQ7",
@@ -546,7 +616,9 @@
    "operations": [
     "Hypergeometric Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 5.4.CQ7): 5.4_hypergeometric_ot: no label for column U"
+   ]
   },
   {
    "template": "8.1_z_interval_ot",
@@ -556,6 +628,7 @@
    "routes": [
     "List",
     "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
     "Menu: inference > z-test",
     "ztest"
    ],
@@ -580,7 +653,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "E: BEG_4e_8_1_TB5-8 shares .inversecdf but also teaches Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution (advisory)"
+    "E: BEG_4e_8_1_TB5-8 shares .inversecdf, normaldist but also teaches Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution (advisory)"
    ]
   },
   {
@@ -648,9 +721,7 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": [
-    "E: BEG_4e_9_2_RD1 shares Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution but also teaches .inversecdf (advisory)"
-   ]
+   "findings": []
   },
   {
    "template": "9.4_two_proportion_interval_ff",
@@ -673,18 +744,17 @@
    "source": "z-Test (mean, sigma known)",
    "card": true,
    "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
     "Menu: Export to the expression list",
     "Menu: Hypothesis Test",
     "Menu: inference > z-test",
-    "ztest"
+    "Paste data (table)"
    ],
    "operations": [
     "z-Test (mean, sigma known)"
    ],
-   "findings": [
-    "C: teaches ztest; the Finder card (z-Test (mean, sigma known)) teaches Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test, Paste data (table)",
-    "D: differs from a rebuild from its source (z-Test (mean, sigma known)); run make_tech_block_templates.py --only 10.2_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.1_two_sample_z_test_ff",
@@ -709,18 +779,17 @@
    "source": "t-Test (mean, sigma unknown)",
    "card": true,
    "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
     "Menu: Export to the expression list",
     "Menu: Hypothesis Test",
     "Menu: inference > t-test",
-    "ttest"
+    "Paste data (table)"
    ],
    "operations": [
     "t-Test (mean, sigma unknown)"
    ],
-   "findings": [
-    "C: teaches ttest; the Finder card (t-Test (mean, sigma unknown)) teaches Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > t-test, Paste data (table)",
-    "D: differs from a rebuild from its source (t-Test (mean, sigma unknown)); run make_tech_block_templates.py --only 10.3_t_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.4_one_proportion_z_test_ff",
@@ -728,17 +797,34 @@
    "source": "One-Proportion z-Test",
    "card": true,
    "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
     "Menu: Export to the expression list",
     "Menu: Hypothesis Test",
     "Menu: inference > z-test for proportions",
-    "zproptest"
+    "length",
+    "total"
    ],
    "operations": [
     "One-Proportion z-Test"
    ],
+   "findings": []
+  },
+  {
+   "template": "11.4_two_proportion_z_statistic",
+   "kind": "question",
+   "source": "BEG 4e 11.4.TH10",
+   "card": true,
+   "routes": [
+    "Menu: Export Diagram",
+    "Menu: Hypothesis Test",
+    "Menu: inference > z-test for proportions"
+   ],
+   "operations": [
+    "Two-Proportion z-Test"
+   ],
    "findings": [
-    "C: teaches zproptest; the Finder card (One-Proportion z-Test) teaches Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions",
-    "D: differs from a rebuild from its source (One-Proportion z-Test); run make_tech_block_templates.py --only 10.4_one_proportion_z_test_ff"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 11.4.TH10): 11.4_two_proportion_z_statistic: pattern not found: 'Highlight\\\\ <span\\\\ aria\\\\-hidden=\"true\">\\\\&gt;p2</span><span\\\\ class=\"sr\\\\-only\">greater\\\\ than\\\\ p\\\\ 2</s"
    ]
   },
   {
@@ -762,6 +848,21 @@
   },
   {
    "template": "10.5_chi_square_critical_ff",
+   "kind": "ff",
+   "source": "Chi-Square Critical Value",
+   "card": true,
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution"
+   ],
+   "operations": [
+    "Chi-Square Critical Value"
+   ],
+   "findings": []
+  },
+  {
+   "template": "8.5_chi_square_critical",
    "kind": "ff",
    "source": "Chi-Square Critical Value",
    "card": true,
@@ -812,22 +913,102 @@
    "findings": []
   },
   {
+   "template": "10.7_association",
+   "kind": "question",
+   "source": "BEG 4e 10.7.TH10",
+   "card": true,
+   "routes": [
+    "List",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Export Diagram",
+    "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
+    "chisqtest"
+   ],
+   "operations": [
+    "z-Test (mean, sigma known)",
+    "t-Test (mean, sigma unknown)",
+    "One-Proportion z-Test",
+    "Chi-Square Test for Association"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association: pattern not found: 'choose\\\\ <b>1:\\\\[A\\\\]</b>'"
+   ]
+  },
+  {
+   "template": "10.7_association_statistic",
+   "kind": "question",
+   "source": "BEG 4e 10.7.TH10",
+   "card": true,
+   "routes": [
+    "List",
+    "Menu: Export Diagram",
+    "Menu: Hypothesis Test",
+    "chisqtest"
+   ],
+   "operations": [
+    "z-Test (mean, sigma known)",
+    "t-Test (mean, sigma unknown)",
+    "One-Proportion z-Test",
+    "Chi-Square Test for Association"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association_statistic: pattern not found: 'choose\\\\ <b>1:\\\\[A\\\\]</b>'"
+   ]
+  },
+  {
    "template": "10.7_association_ff",
    "kind": "ff",
    "source": "Chi-Square Test for Association",
    "card": true,
    "routes": [
+    "List",
+    "Menu: Cumulative Probability",
+    "Menu: Export Diagram",
     "Menu: Export to the expression list",
-    "Menu: Hypothesis Test",
-    "Menu: inference > chi-square test for independence"
+    "Menu: inference > chi-square test for independence",
+    "chisqtest",
+    "total"
    ],
    "operations": [
     "Chi-Square Test for Association"
    ],
-   "findings": [
-    "C: teaches Menu: Hypothesis Test; the Finder card (Chi-Square Test for Association) teaches Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: inference > chi-square test for independence, chisqtest",
-    "D: differs from a rebuild from its source (Chi-Square Test for Association); run make_tech_block_templates.py --only 10.7_association_ff"
-   ]
+   "findings": []
+  },
+  {
+   "template": "11.2_welch_t_statistic",
+   "kind": "ot",
+   "source": "ch11/Example_11.2.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Menu: Export Diagram",
+    "Menu: Hypothesis Test",
+    "Menu: inference > t-test"
+   ],
+   "operations": [
+    "Two-Sample t-Test (independent)",
+    "Two-Sample t-Test (paired)"
+   ],
+   "findings": []
+  },
+  {
+   "template": "11.2_welch_test_critical_value",
+   "kind": "ot",
+   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    ".inversecdf",
+    "List",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "tdist"
+   ],
+   "operations": [
+    "Two-Sample t-Test (independent)"
+   ],
+   "findings": []
   },
   {
    "template": "11.2_two_sample_t_test_ff",
@@ -927,10 +1108,31 @@
    "card": true,
    "routes": [
     "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
     "Menu: inference > z-test"
    ],
    "operations": [
     "Two-Sample z-Interval (means)"
+   ],
+   "findings": []
+  },
+  {
+   "template": "9.2_welch_critical_t",
+   "kind": "ot",
+   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    ".inversecdf",
+    "List",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Probability Distribution",
+    "tdist"
+   ],
+   "operations": [
+    "Two-Sample z-Interval (means)",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)"
    ],
    "findings": []
   },
@@ -966,9 +1168,7 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": [
-    "E: BEG_4e_9_2_RD1 shares Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution but also teaches .inversecdf (advisory)"
-   ]
+   "findings": []
   },
   {
    "template": "9.3_paired_interval_ot",
@@ -978,6 +1178,7 @@
    "routes": [
     "List",
     "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
     "Menu: inference > t-test",
     "mean",
     "stdev"
@@ -996,6 +1197,7 @@
    "routes": [
     "List",
     "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
     "Menu: inference > z-test for proportions"
    ],
    "operations": [
@@ -1166,7 +1368,9 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W"
+   ]
   },
   {
    "template": "6.2_area_between_z_ot",
@@ -1187,6 +1391,36 @@
    "template": "6.3_area_right_of_x_ot",
    "kind": "question",
    "source": "BEG 4e 6.3.CQ4",
+   "card": true,
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution"
+   ],
+   "operations": [
+    "Normal Probability",
+    "Inverse Normal"
+   ],
+   "findings": []
+  },
+  {
+   "template": "6.3_area_left_of_x_ot",
+   "kind": "question",
+   "source": "BEG 4e 6.3.CQ7",
+   "card": true,
+   "routes": [
+    "Menu: Cumulative Probability",
+    "Menu: Probability Distribution"
+   ],
+   "operations": [
+    "Normal Probability",
+    "Inverse Normal"
+   ],
+   "findings": []
+  },
+  {
+   "template": "6.3_area_between_x_ot",
+   "kind": "question",
+   "source": "BEG 4e 6.3.CQ3",
    "card": true,
    "routes": [
     "Menu: Cumulative Probability",
@@ -1261,12 +1495,80 @@
    "findings": []
   },
   {
+   "template": "3.1_mean_median_typed_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "mean",
+    "median"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.1_weighted_mean_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.1.3a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "total"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
+   "template": "3.1_frequency_mean_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.1.3a_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "total"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
    "template": "3.2_sample_sd_ot",
    "kind": "ot",
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
     "List",
+    "stdev"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_sample_sd_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "stdev"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_sample_cv_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "mean",
     "stdev"
    ],
    "operations": [
@@ -1289,14 +1591,32 @@
    "findings": []
   },
   {
-   "template": "3.2_population_variance",
-   "kind": "question",
-   "source": "BEG 3e 3.2.PCN2",
+   "template": "3.2_population_sd_cv_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "List"
+    "List",
+    "mean",
+    "stdevp"
    ],
-   "operations": [],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": []
+  },
+  {
+   "template": "3.2_population_variance",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "stdevp"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
    "findings": []
   },
   {
@@ -1314,6 +1634,21 @@
    "findings": []
   },
   {
+   "template": "3.3_percentile_value_file_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "Paste data (table)",
+    "ceil",
+    "length",
+    "sort"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
    "template": "3.3_percentile_rank_ot",
    "kind": "ot",
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
@@ -1321,6 +1656,20 @@
    "routes": [
     "List",
     "List filter",
+    "count"
+   ],
+   "operations": [],
+   "findings": []
+  },
+  {
+   "template": "3.3_percentile_rank_file_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.3.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "List filter",
+    "Paste data (table)",
     "count"
    ],
    "operations": [],
@@ -1360,13 +1709,9 @@
    "source": "ch04/Example_4.5.4a_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "!",
     "List"
    ],
-   "operations": [
-    "Factorial  (n!)",
-    "Distinguishable Permutations"
-   ],
+   "operations": [],
    "findings": []
   }
  ]

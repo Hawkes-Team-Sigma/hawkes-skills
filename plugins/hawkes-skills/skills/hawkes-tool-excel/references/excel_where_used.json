@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
-  "excel_version_now": "16.0.20625.20174",
+  "excel_version_now": "16.0.20625.20206",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
  },
  "routes": {
@@ -62,10 +62,12 @@
     "9.3.4"
    ],
    "qb": [
+    "BEG_4e_3_1_RD1",
     "BEG_4e_3_1_TH6",
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_TH6",
-    "BEG_4e_8_3_RD1"
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
    ],
    "ff": [
     "Descriptive Statistics: One Variable",
@@ -98,8 +100,6 @@
    "mentioned_only": {
     "qb": [
      "BEG_4e_2_4_TB21",
-     "BEG_4e_3_1_RD1",
-     "BEG_4e_8_3_TH1",
      "BEG_4e_9_2_TH1",
      "BEG_4e_9_3_TH1"
     ],
@@ -108,8 +108,13 @@
     ]
    },
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.1_mean_median_typed_ot",
+    "3.2_population_sd_cv_ot",
+    "3.2_sample_cv_two_lists_ot",
     "8.3_t_interval_raw",
     "9.2_pooled_raw_interval",
     "9.3_paired_interval",
@@ -140,9 +145,7 @@
    "ot": [
     "11.2.1"
    ],
-   "qb": [
-    "BEG_4e_11_2_TH5"
-   ],
+   "qb": [],
    "ff": [
     "Two-Sample t-Test (independent)"
    ],
@@ -167,9 +170,7 @@
     "5.2.6",
     "5.2.7"
    ],
-   "qb": [
-    "BEG_4e_5_2_TH5"
-   ],
+   "qb": [],
    "ff": [
     "Binomial Probability  P(X = x)",
     "Binomial Probability  P(X > x) and P(X ≥ x)",
@@ -195,7 +196,8 @@
      "BEG_4e_5_2_CQ3",
      "BEG_4e_5_2_CQ7",
      "BEG_4e_5_2_CQ8",
-     "BEG_4e_5_2_CQ9"
+     "BEG_4e_5_2_CQ9",
+     "BEG_4e_5_2_TH5"
     ]
    },
    "tpl": [
@@ -252,6 +254,7 @@
    "tpl": [
     "10.5_chi_square_right_tail_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
     "8.5_min_sample_sd"
    ]
   },
@@ -275,7 +278,8 @@
    "tool_docs_key": "excel_chisq_inv",
    "mentioned_only": {},
    "tpl": [
-    "10.5_chi_square_critical_ff"
+    "10.5_chi_square_critical_ff",
+    "8.5_chi_square_critical"
    ]
   },
   "CHISQ.INV.RT": {
@@ -293,7 +297,8 @@
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
-    "BEG_4e_10_7_TH5"
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
    ],
    "ff": [
     "Chi-Square Critical Value",
@@ -320,16 +325,15 @@
     "https://support.microsoft.com/en-us/office/chisq-inv-rt-function-435b5ed8-98d5-4da6-823f-293e2cbc94fe"
    ],
    "tool_docs_key": "excel_chisq_inv_rt",
-   "mentioned_only": {
-    "qb": [
-     "BEG_4e_8_5_CQ5",
-     "BEG_4e_8_5_RD1"
-    ]
-   },
+   "mentioned_only": {},
    "tpl": [
     "10.5_chi_square_critical_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association",
+    "10.7_association_ff",
+    "8.5_chi_square_critical",
     "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "8.5_variance_interval"
    ]
   },
@@ -340,9 +344,7 @@
     "10.7.1",
     "10.7.2"
    ],
-   "qb": [
-    "BEG_4e_10_7_TH5"
-   ],
+   "qb": [],
    "ff": [
     "Chi-Square Test for Association",
     "Chi-Square Test for Goodness of Fit"
@@ -364,6 +366,7 @@
    },
    "tpl": [
     "10.6_goodness_of_fit_ff",
+    "10.7_association",
     "10.7_association_ff"
    ]
   },
@@ -387,7 +390,9 @@
    ],
    "tool_docs_key": "excel_columns",
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "COMBIN": {
    "ot": [
@@ -411,9 +416,9 @@
     "Combination  (nCr)"
    ],
    "ot_walk": {
-    "4.5.5b": "not walked",
-    "4.5.7": "not walked",
-    "4.5.9": "not walked",
+    "4.5.5b": "walked",
+    "4.5.7": "walked",
+    "4.5.9": "walked",
     "4.6.1a": "not walked",
     "4.6.1b": "not walked",
     "4.6.3": "not walked",
@@ -437,7 +442,9 @@
    ],
    "qb": [
     "BEG_4e_8_1_RD2",
-    "BEG_4e_8_1_TB17-24"
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9"
    ],
    "ff": [
     "Confidence Interval: Proportion",
@@ -452,12 +459,7 @@
     "https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4"
    ],
    "tool_docs_key": null,
-   "mentioned_only": {
-    "qb": [
-     "BEG_4e_8_4_TH4",
-     "BEG_4e_8_4_TH9"
-    ]
-   },
+   "mentioned_only": {},
    "tpl": [
     "8.1_z_interval_ot",
     "8.4_proportion_interval"
@@ -471,7 +473,8 @@
     "9.3.4"
    ],
    "qb": [
-    "BEG_4e_8_3_RD1"
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
    ],
    "ff": [
     "Two-Sample t-Interval (paired)",
@@ -490,7 +493,6 @@
    "tool_docs_key": "excel_confidence_t",
    "mentioned_only": {
     "qb": [
-     "BEG_4e_8_3_TH1",
      "BEG_4e_9_3_TH1"
     ],
     "ff": [
@@ -529,7 +531,10 @@
     "3.3.2",
     "8.3.4"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
    "ff": [
     "Chi-Square Test for Goodness of Fit",
     "Chi-Square Test for a Variance / Standard Deviation",
@@ -556,8 +561,9 @@
    "tool_docs_key": "excel_count",
    "mentioned_only": {
     "qb": [
-     "BEG_4e_8_3_RD1",
-     "BEG_4e_8_3_TH1"
+     "BEG_4e_3_3_TB5,7,9",
+     "BEG_4e_3_3_TB6",
+     "BEG_4e_3_3_TB8"
     ],
     "ff": [
      "sp | Weighted Mean",
@@ -566,8 +572,12 @@
     ]
    },
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
     "10.6_goodness_of_fit_ff",
+    "3.3_percentile_rank_file_ot",
     "3.3_percentile_rank_ot",
+    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot"
    ]
   },
@@ -590,6 +600,7 @@
     ]
    },
    "tpl": [
+    "10.4_one_proportion_z_test_ff",
     "10.6_goodness_of_fit_ff",
     "11.4_two_proportion_z_test_ff"
    ]
@@ -615,10 +626,17 @@
     "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
    ],
    "tool_docs_key": "excel_countif",
-   "mentioned_only": {},
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_3_3_TB5,7,9",
+     "BEG_4e_3_3_TB8"
+    ]
+   },
    "tpl": [
+    "10.4_one_proportion_z_test_ff",
     "10.6_goodness_of_fit_ff",
     "11.4_two_proportion_z_test_ff",
+    "3.3_percentile_rank_file_ot",
     "3.3_percentile_rank_ot"
    ]
   },
@@ -634,7 +652,9 @@
    ],
    "tool_docs_key": "excel_countifs",
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "10.7_association_ff"
+   ]
   },
   "Chart: Box and Whisker": {
    "ot": [
@@ -668,8 +688,8 @@
     "Side-by-Side Bar Chart"
    ],
    "ot_walk": {
-    "2.2.3": "not walked",
-    "2.2.5": "not walked",
+    "2.2.3": "walked",
+    "2.2.5": "walked",
     "2.3.1": "not walked",
     "2.3.2": "not walked"
    },
@@ -681,12 +701,16 @@
    "tpl": []
   },
   "Chart: Histogram": {
-   "ot": [],
+   "ot": [
+    "2.2.4"
+   ],
    "qb": [],
    "ff": [
     "Histogram"
    ],
-   "ot_walk": {},
+   "ot_walk": {
+    "2.2.4": "walked"
+   },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/create-a-histogram"
    ],
@@ -723,7 +747,7 @@
     "Pareto Chart"
    ],
    "ot_walk": {
-    "2.2.4": "not walked"
+    "2.2.4": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/create-a-pareto-chart"
@@ -741,7 +765,7 @@
     "Pie Chart"
    ],
    "ot_walk": {
-    "2.2.2": "not walked"
+    "2.2.2": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/add-a-pie-chart"
@@ -782,7 +806,7 @@
     "Stacked Bar Chart"
    ],
    "ot_walk": {
-    "2.2.6": "not walked"
+    "2.2.6": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart"
@@ -927,13 +951,13 @@
     "Factorial  (n!)"
    ],
    "ot_walk": {
-    "4.5.10": "not walked",
-    "4.5.11": "not walked",
-    "4.5.4a": "not walked",
-    "4.5.4b": "not walked",
-    "4.5.4c": "not walked",
-    "4.5.4d": "not walked",
-    "4.5.4e": "not walked"
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/fact-function-ca8588c2-15f2-41c0-8e8c-c11bd471a4f3"
@@ -1113,6 +1137,7 @@
     "3.1.8b"
    ],
    "qb": [
+    "BEG_4e_3_1_RD1",
     "BEG_4e_3_1_TH6"
    ],
    "ff": [
@@ -1130,14 +1155,11 @@
     "https://support.microsoft.com/en-us/excel/functions/median-function"
    ],
    "tool_docs_key": "excel_median",
-   "mentioned_only": {
-    "qb": [
-     "BEG_4e_3_1_RD1"
-    ]
-   },
+   "mentioned_only": {},
    "tpl": [
     "3.1_mean_median_mode_ot",
-    "3.1_mean_median_ot"
+    "3.1_mean_median_ot",
+    "3.1_mean_median_typed_ot"
    ]
   },
   "MIN": {
@@ -1167,6 +1189,7 @@
     ]
    },
    "tpl": [
+    "10.2_z_test_ff",
     "8.5_min_sample_sd"
    ]
   },
@@ -1250,8 +1273,8 @@
     "Distinguishable Permutations"
    ],
    "ot_walk": {
-    "4.5.10": "not walked",
-    "4.5.11": "not walked"
+    "4.5.10": "walked",
+    "4.5.11": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/multinomial-function-6fa6373c-6533-41a2-a45e-a56db1db1bf6"
@@ -1326,10 +1349,7 @@
     "2.3.5",
     "3.1.8b"
    ],
-   "qb": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
-   ],
+   "qb": [],
    "ff": [
     "Dot Plot",
     "Normal Probability Graph",
@@ -1448,6 +1468,9 @@
    },
    "tpl": [
     "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_between_x_ot",
+    "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_between",
@@ -1544,17 +1567,12 @@
     "https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88"
    ],
    "tool_docs_key": "excel_norm_s_dist",
-   "mentioned_only": {
-    "qb": [
-     "BEG_4e_11_4_TH10"
-    ]
-   },
+   "mentioned_only": {},
    "tpl": [
     "10.2_z_test_ff",
     "10.4_one_proportion_z_test_ff",
     "11.1_two_sample_z_test_ff",
-    "11.4_two_proportion_z_test_ff",
-    "6.2_area_one_z_ot"
+    "11.4_two_proportion_z_test_ff"
    ]
   },
   "NORM.S.INV": {
@@ -1585,12 +1603,13 @@
     "9.4.3"
    ],
    "qb": [
-    "BEG_4e_11_4_TH10",
     "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_TB5-8",
     "BEG_4e_8_4_CQ3",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
    ],
    "ff": [
     "Inverse Normal",
@@ -1641,12 +1660,12 @@
      "BEG_4e_6_4_RD3",
      "BEG_4e_6_4_RD4",
      "BEG_4e_6_4_RD5",
-     "BEG_4e_6_4_RD6",
-     "BEG_4e_8_1_TB5-8",
-     "BEG_4e_9_4_TH9"
+     "BEG_4e_6_4_RD6"
     ]
    },
    "tpl": [
+    "10.2_z_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "11.1_two_sample_z_test_ff",
     "11.4_two_proportion_z_test_ff",
     "6.4_z_for_area_ot",
@@ -1716,9 +1735,9 @@
     "Permutation  (nPr)"
    ],
    "ot_walk": {
-    "4.5.5a": "not walked",
-    "4.5.6": "not walked",
-    "4.5.8": "not walked",
+    "4.5.5a": "walked",
+    "4.5.6": "walked",
+    "4.5.8": "walked",
     "4.6.2a": "not walked",
     "4.6.2b": "not walked"
    },
@@ -1774,6 +1793,7 @@
     ]
    },
    "tpl": [
+    "5.3_poisson_at_least_ot",
     "5.3_poisson_cumulative_ot",
     "5.3_poisson_equal_ot",
     "5.3_poisson_fewer_than_ot",
@@ -1814,6 +1834,7 @@
     ]
    },
    "tpl": [
+    "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot"
    ]
   },
@@ -1836,9 +1857,6 @@
      "3.3.5",
      "3.3.6",
      "3.3.8"
-    ],
-    "qb": [
-     "BEG_4e_3_3_TH6"
     ],
     "ff": [
      "xl | Box Plot"
@@ -1952,6 +1970,10 @@
    ],
    "tool_docs_key": "excel_roundup",
    "mentioned_only": {
+    "qb": [
+     "BEG_4e_3_3_TB5,7,9",
+     "BEG_4e_3_3_TB6"
+    ],
     "ff": [
      "xl | Percentile: Value at a Given Percentile"
     ]
@@ -1981,7 +2003,10 @@
    ],
    "tool_docs_key": "excel_rows",
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "10.7_association",
+    "10.7_association_ff"
+   ]
   },
   "RSQ": {
    "ot": [],
@@ -2039,8 +2064,14 @@
     "https://support.microsoft.com/en-us/excel/functions/small-function"
    ],
    "tool_docs_key": "excel_small",
-   "mentioned_only": {},
+   "mentioned_only": {
+    "qb": [
+     "BEG_4e_3_3_TB5,7,9",
+     "BEG_4e_3_3_TB6"
+    ]
+   },
    "tpl": [
+    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot"
    ]
   },
@@ -2109,10 +2140,17 @@
    "qb": [
     "BEG_4e_11_2_TH5",
     "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
     "BEG_4e_5_1_RD2",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
-    "BEG_4e_9_4_TH10"
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_4_TH10",
+    "BEG_4e_9_4_TH9"
    ],
    "ff": [
     "Confidence Interval: Proportion",
@@ -2190,7 +2228,6 @@
      "8.1.6"
     ],
     "qb": [
-     "BEG_4e_11_4_TH9",
      "BEG_4e_3_2_CQ1_elite",
      "BEG_4e_3_2_TH6",
      "BEG_4e_6_5_CQ2_compare",
@@ -2208,13 +2245,7 @@
      "BEG_4e_7_3_TB9",
      "BEG_4e_8_1_RD2",
      "BEG_4e_8_1_TB17-24",
-     "BEG_4e_8_4_TH4",
-     "BEG_4e_8_4_TH9",
-     "BEG_4e_8_5_CQ5",
-     "BEG_4e_8_5_RD1",
-     "BEG_4e_9_2_RD1",
-     "BEG_4e_9_2_TH1",
-     "BEG_4e_9_4_TH9"
+     "BEG_4e_9_2_TH1"
     ],
     "ff": [
      "mt | Discrete Random Variable",
@@ -2236,9 +2267,12 @@
     "10.4_one_proportion_z_test_ff",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_t_statistic",
+    "11.4_two_proportion_z_statistic",
     "11.4_two_proportion_z_test_ff",
     "12.3_prediction_interval_ff",
     "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot",
     "7.2_sample_mean_between",
     "7.2_sample_mean_left",
     "7.2_sample_mean_right",
@@ -2247,6 +2281,7 @@
     "7.3_sample_proportion_right",
     "8.4_proportion_interval",
     "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "9.1_margin_of_error_ot",
     "9.1_two_z_interval_ot",
     "9.2_pooled_interval_ot",
@@ -2301,6 +2336,7 @@
     ]
    },
    "tpl": [
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot"
    ]
   },
@@ -2312,7 +2348,8 @@
    ],
    "qb": [
     "BEG_4e_3_2_RD1_v1",
-    "BEG_4e_8_3_RD1"
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
    ],
    "ff": [
     "Chi-Square Test for a Variance / Standard Deviation",
@@ -2332,7 +2369,6 @@
    "tool_docs_key": "excel_stdev_s",
    "mentioned_only": {
     "qb": [
-     "BEG_4e_8_3_TH1",
      "BEG_4e_9_3_TH1"
     ],
     "ff": [
@@ -2340,7 +2376,10 @@
     ]
    },
    "tpl": [
+    "10.3_t_test_ff",
+    "3.2_sample_cv_two_lists_ot",
     "3.2_sample_sd_ot",
+    "3.2_sample_sd_two_lists_ot",
     "8.3_t_interval_raw",
     "9.3_paired_interval",
     "9.3_paired_interval_ot"
@@ -2348,10 +2387,7 @@
   },
   "SUBTOTAL": {
    "ot": [],
-   "qb": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB8"
-   ],
+   "qb": [],
    "ff": [
     "Subset Calculations"
    ],
@@ -2376,7 +2412,9 @@
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5",
     "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_TB26"
    ],
    "ff": [
@@ -2398,7 +2436,7 @@
     "10.6.2": "not walked",
     "10.7.1": "not walked",
     "10.7.2": "not walked",
-    "2.2.2": "not walked",
+    "2.2.2": "walked",
     "2.3.2": "not walked",
     "3.1.3a": "not walked",
     "3.1.3b": "not walked"
@@ -2414,8 +2452,6 @@
      "5.1.4"
     ],
     "qb": [
-     "BEG_4e_3_1_CQ7",
-     "BEG_4e_3_2_CQ1_elite",
      "BEG_4e_3_3_TB5,7,9",
      "BEG_4e_3_3_TB8",
      "BEG_4e_5_1_CQ2_elite",
@@ -2429,7 +2465,10 @@
     ]
    },
    "tpl": [
-    "10.6_goodness_of_fit_ff"
+    "10.6_goodness_of_fit_ff",
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic"
    ]
   },
   "SUMPRODUCT": {
@@ -2441,6 +2480,7 @@
    ],
    "qb": [
     "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_TB26",
     "BEG_4e_5_1_RD2"
    ],
@@ -2465,14 +2505,17 @@
    "tool_docs_key": "excel_sumproduct",
    "mentioned_only": {
     "qb": [
-     "BEG_4e_3_1_CQ7",
      "BEG_4e_5_1_CQ2_elite"
     ]
    },
    "tpl": [
     "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
+    "3.1_frequency_mean_ot",
+    "3.1_weighted_mean_ot",
     "5.1_expected_value_ot",
-    "5.1_variance_sd_ot"
+    "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot"
    ]
   },
   "T.DIST": {
@@ -2500,6 +2543,7 @@
     ]
    },
    "tpl": [
+    "10.3_t_test_ff",
     "11.2_two_sample_t_test_ff",
     "8.2_t_probability_ff"
    ]
@@ -2624,12 +2668,14 @@
     "9.2.3"
    ],
    "qb": [
+    "BEG_4e_11_2_TH5",
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
     "BEG_4e_8_3_TH5",
-    "BEG_4e_9_2_RD1"
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2"
    ],
    "ff": [
     "Inverse t  (t critical value)",
@@ -2652,8 +2698,6 @@
    "tool_docs_key": "excel_t_inv_2t",
    "mentioned_only": {
     "qb": [
-     "BEG_4e_11_2_TH5",
-     "BEG_4e_9_2_RD2",
      "BEG_4e_9_2_TH1"
     ],
     "ff": [
@@ -2664,13 +2708,14 @@
    "tpl": [
     "10.3_t_test_ff",
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_test_critical_value",
     "12.3_prediction_interval_ff",
     "8.2_critical_t",
-    "8.3_critical_t",
     "9.2_pooled_interval_ot",
     "9.2_pooled_raw_interval",
     "9.2_pooled_summary_critical_value",
     "9.2_pooled_summary_interval",
+    "9.2_welch_critical_t",
     "9.2_welch_interval_ff",
     "9.2_welch_interval_ot"
    ]
@@ -3003,7 +3048,9 @@
    ],
    "tool_docs_key": "excel_z_test",
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "10.2_z_test_ff"
+   ]
   }
  }
 }

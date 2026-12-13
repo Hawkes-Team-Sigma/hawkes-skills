@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
   "spss_version_now": "32.0.0.0.0",
   "ot_panels_no_route": [],
@@ -20,7 +20,9 @@
     "IN": 1
    },
    "qb": {
-    "Variable": 3
+    "Variable": 6,
+    "Row": 1,
+    "Column": 1
    }
   },
   "about": "Written by hawkes-tool-spss/scripts/build_spss_routes.py; do not hand-edit. Hand-kept facts go in references/spss_quirks.md."
@@ -63,6 +65,8 @@
     "9.2.1"
    ],
    "qb": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2",
     "BEG_4e_9_2_TH1"
    ],
    "ff": [
@@ -233,7 +237,10 @@
     "9.2.2",
     "9.2.3"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
    "ff": [
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Test (independent)"
@@ -254,6 +261,7 @@
    "wanted_keys": [],
    "tpl": [
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_t_statistic",
     "9.2_pooled_interval_ot",
     "9.2_welch_interval_ff",
     "9.2_welch_interval_ot"
@@ -302,17 +310,16 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "10.7_association_ff"
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic"
    ]
   },
   "Analyze > Descriptive Statistics > Descriptives": {
    "kind": "analyze",
    "generic": false,
    "ot": [],
-   "qb": [
-    "BEG_4e_3_1_CQ7",
-    "BEG_4e_3_1_TB26"
-   ],
+   "qb": [],
    "ff": [
     "Descriptive Statistics: One Variable",
     "Grouped Data",
@@ -382,6 +389,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot",
     "8.3_t_interval_raw"
    ]
@@ -403,9 +411,13 @@
    ],
    "qb": [
     "BEG_4e_3_1_CQ6",
+    "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TB26",
     "BEG_4e_3_1_TH6",
-    "BEG_4e_3_2_RD1_v1"
+    "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB8"
    ],
    "ff": [
     "Descriptive Statistics: One Variable",
@@ -435,10 +447,16 @@
    "wanted_keys": [],
    "tpl": [
     "2.1_frequency_distribution_ff",
+    "3.1_frequency_mean_ot",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.1_mean_median_typed_ot",
+    "3.1_weighted_mean_ot",
+    "3.2_sample_cv_two_lists_ot",
     "3.2_sample_sd_ot",
+    "3.2_sample_sd_two_lists_ot",
     "3.2_sample_variance_ot",
+    "3.3_percentile_rank_file_ot",
     "3.3_percentile_rank_ot"
    ]
   },
@@ -448,7 +466,10 @@
    "ot": [
     "3.3.1"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
    "ff": [
     "Percentile: Value at a Given Percentile"
    ],
@@ -463,6 +484,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot"
    ]
   },
@@ -497,10 +519,12 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
     "5.1_expected_value_ot",
-    "5.1_variance_sd_ot"
+    "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot"
    ]
   },
   "Analyze > Descriptive Statistics > Q-Q Plots": {
@@ -691,10 +715,10 @@
     "Pareto Chart"
    ],
    "ot_walk": {
-    "2.2.4": "not walked"
+    "2.2.4": "walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/saas?topic=charts-pareto"
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/map_pareto_simple_groups.html"
    ],
    "tool_docs_keys": [
     "spss_pareto"
@@ -756,7 +780,9 @@
     "spss_aggregate"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "10.2_z_test_ff"
+   ]
   },
   "Data > Define Date and Time": {
    "kind": "data",
@@ -786,10 +812,7 @@
    "kind": "data",
    "generic": false,
    "ot": [],
-   "qb": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB8"
-   ],
+   "qb": [],
    "ff": [
     "Filtering Data"
    ],
@@ -829,10 +852,7 @@
    "kind": "data",
    "generic": false,
    "ot": [],
-   "qb": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
-   ],
+   "qb": [],
    "ff": [
     "Sorting Data"
    ],
@@ -925,10 +945,10 @@
     "10.7.2": "not walked",
     "11.4.1": "walked",
     "11.4.2": "walked",
-    "2.2.2": "not walked",
-    "2.2.3": "not walked",
-    "2.2.5": "not walked",
-    "2.2.6": "not walked",
+    "2.2.2": "walked",
+    "2.2.3": "walked",
+    "2.2.5": "walked",
+    "2.2.6": "walked",
     "2.3.1": "not walked",
     "2.3.2": "not walked",
     "3.1.3a": "not walked",
@@ -946,10 +966,17 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.4_one_proportion_z_test_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic",
     "11.4_two_proportion_z_test_ff",
+    "3.1_frequency_mean_ot",
+    "3.1_weighted_mean_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot",
     "8.4_proportion_interval"
    ]
   },
@@ -983,7 +1010,12 @@
     "9.3.3",
     "9.3.4"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_3_TH6",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TH1"
+   ],
    "ff": [
     "Bar Charts",
     "Box Plot",
@@ -1028,11 +1060,11 @@
     "11.4.1": "walked",
     "11.4.2": "walked",
     "11.6.2": "walked",
-    "2.2.2": "not walked",
-    "2.2.3": "not walked",
-    "2.2.4": "not walked",
-    "2.2.5": "not walked",
-    "2.2.6": "not walked",
+    "2.2.2": "walked",
+    "2.2.3": "walked",
+    "2.2.4": "walked",
+    "2.2.5": "walked",
+    "2.2.6": "walked",
     "2.3.1": "not walked",
     "2.3.2": "not walked",
     "2.3.8": "not walked",
@@ -1046,11 +1078,18 @@
    "tool_docs_keys": [],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association_ff",
     "11.1_two_sample_z_test_ff",
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
     "2.1_frequency_distribution_ff",
+    "3.1_mean_median_ot",
+    "3.3_quartiles_iqr_ot",
+    "8.3_t_interval_raw",
     "9.3_paired_interval_ot"
    ]
   },
@@ -1063,7 +1102,10 @@
     "9.2.2",
     "9.2.3"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_11_2_TH5",
+    "BEG_4e_9_2_RD1"
+   ],
    "ff": [
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Test (independent)"
@@ -1083,6 +1125,7 @@
    "wanted_keys": [],
    "tpl": [
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_t_statistic",
     "9.2_pooled_interval_ot",
     "9.2_welch_interval_ff",
     "9.2_welch_interval_ot"
@@ -1129,6 +1172,26 @@
     "2.3.1",
     "2.3.2",
     "2.3.8",
+    "4.5.10",
+    "4.5.11",
+    "4.5.4a",
+    "4.5.4b",
+    "4.5.4c",
+    "4.5.4d",
+    "4.5.4e",
+    "4.5.5a",
+    "4.5.5b",
+    "4.5.6",
+    "4.5.7",
+    "4.5.8",
+    "4.5.9",
+    "4.6.1a",
+    "4.6.1b",
+    "4.6.2a",
+    "4.6.2b",
+    "4.6.3",
+    "4.6.4a",
+    "4.6.4b",
     "5.2.2",
     "5.2.3",
     "5.2.4",
@@ -1176,7 +1239,18 @@
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5",
+    "BEG_4e_11_2_TH5",
     "BEG_4e_11_4_TH10",
+    "BEG_4e_11_4_TH9",
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2",
+    "BEG_4e_4_5_RD3",
+    "BEG_4e_4_5_TB58",
+    "BEG_4e_4_6_RD1",
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6",
     "BEG_4e_5_2_CQ10",
     "BEG_4e_5_2_CQ11",
     "BEG_4e_5_2_CQ3",
@@ -1191,13 +1265,24 @@
     "BEG_4e_5_3_TB13-14",
     "BEG_4e_5_3_TB15-16",
     "BEG_4e_5_3_TB7-10",
+    "BEG_4e_5_3_TH4",
     "BEG_4e_5_4_CQ7",
     "BEG_4e_8_1_RD1",
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
+    "BEG_4e_9_2_RD1",
+    "BEG_4e_9_2_RD2",
+    "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
    "ff": [
@@ -1256,14 +1341,34 @@
     "11.5.2": "walked",
     "11.5.3": "walked",
     "11.6.2": "walked",
-    "2.2.2": "not walked",
-    "2.2.3": "not walked",
-    "2.2.4": "not walked",
-    "2.2.5": "not walked",
-    "2.2.6": "not walked",
+    "2.2.2": "walked",
+    "2.2.3": "walked",
+    "2.2.4": "walked",
+    "2.2.5": "walked",
+    "2.2.6": "walked",
     "2.3.1": "not walked",
     "2.3.2": "not walked",
     "2.3.8": "not walked",
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked",
+    "4.5.5a": "walked",
+    "4.5.5b": "walked",
+    "4.5.6": "walked",
+    "4.5.7": "walked",
+    "4.5.8": "walked",
+    "4.5.9": "walked",
+    "4.6.1a": "not walked",
+    "4.6.1b": "not walked",
+    "4.6.2a": "not walked",
+    "4.6.2b": "not walked",
+    "4.6.3": "not walked",
+    "4.6.4a": "not walked",
+    "4.6.4b": "not walked",
     "5.2.2": "not walked",
     "5.2.3": "not walked",
     "5.2.4": "not walked",
@@ -1313,18 +1418,30 @@
    "tool_docs_keys": [],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "10.5_chi_square_critical_ff",
     "10.5_chi_square_right_tail_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_test_critical_value",
+    "11.4_two_proportion_z_statistic",
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
     "11.6_anova_ff",
+    "4.5_combinations_ot",
+    "4.5_factorial_ot",
+    "4.5_permutations_ot",
     "5.2_binomial_at_least_ot",
     "5.2_binomial_cumulative_ot",
     "5.2_binomial_equal_ot",
     "5.2_binomial_more_than_ot",
+    "5.3_poisson_at_least_ot",
     "5.3_poisson_cumulative_ot",
     "5.3_poisson_equal_ot",
     "5.3_poisson_fewer_than_ot",
@@ -1334,12 +1451,14 @@
     "8.1_z_interval_ot",
     "8.2_critical_t",
     "8.2_t_probability_ff",
-    "8.3_critical_t",
     "8.4_min_sample_size_proportion_ot",
+    "8.5_chi_square_critical",
     "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "8.5_variance_interval",
     "9.1_margin_of_error_ot",
     "9.1_two_z_interval_ot",
+    "9.2_welch_critical_t",
     "9.3_paired_interval_ot",
     "9.4_two_proportion_interval_ff",
     "9.4_two_proportion_interval_ot",
@@ -1388,13 +1507,15 @@
     "10.3.4": "not walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
    ],
    "tool_docs_keys": [
     "spss_arithmetic_functions"
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
     "11.1_two_sample_z_test_ff"
    ]
   },
@@ -1629,8 +1750,12 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
     "11.1_two_sample_z_test_ff",
     "6.2_area_between_z_ot",
+    "6.2_area_one_z_ot",
+    "6.3_area_between_x_ot",
+    "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_left",
@@ -1674,6 +1799,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "5.3_poisson_at_least_ot",
     "5.3_poisson_cumulative_ot",
     "5.3_poisson_fewer_than_ot",
     "5.3_poisson_more_than_ot"
@@ -1706,6 +1832,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.3_t_test_ff",
     "8.2_t_probability_ff"
    ]
   },
@@ -1751,19 +1878,19 @@
     "Permutation  (nPr)"
    ],
    "ot_walk": {
-    "4.5.10": "not walked",
-    "4.5.11": "not walked",
-    "4.5.4a": "not walked",
-    "4.5.4b": "not walked",
-    "4.5.4c": "not walked",
-    "4.5.4d": "not walked",
-    "4.5.4e": "not walked",
-    "4.5.5a": "not walked",
-    "4.5.5b": "not walked",
-    "4.5.6": "not walked",
-    "4.5.7": "not walked",
-    "4.5.8": "not walked",
-    "4.5.9": "not walked",
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked",
+    "4.5.5a": "walked",
+    "4.5.5b": "walked",
+    "4.5.6": "walked",
+    "4.5.7": "walked",
+    "4.5.8": "walked",
+    "4.5.9": "walked",
     "4.6.1a": "not walked",
     "4.6.1b": "not walked",
     "4.6.2a": "not walked",
@@ -1773,7 +1900,7 @@
     "4.6.4b": "not walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
    ],
    "tool_docs_keys": [
     "spss_arithmetic_functions"
@@ -1840,7 +1967,11 @@
    "tpl": [
     "10.5_chi_square_critical_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association",
+    "10.7_association_ff",
+    "8.5_chi_square_critical",
     "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "8.5_variance_interval"
    ]
   },
@@ -1923,7 +2054,6 @@
     "9.4.3"
    ],
    "qb": [
-    "BEG_4e_11_4_TH10",
     "BEG_4e_6_4_CQ2",
     "BEG_4e_6_4_CQ3",
     "BEG_4e_6_4_CQ6",
@@ -1993,6 +2123,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "11.1_two_sample_z_test_ff",
     "11.4_two_proportion_z_test_ff",
     "6.4_value_for_area_ot",
@@ -2086,11 +2218,13 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.3_t_test_ff",
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_test_critical_value",
     "8.2_critical_t",
-    "8.3_critical_t",
     "9.2_pooled_summary_critical_value",
-    "9.2_pooled_summary_interval"
+    "9.2_pooled_summary_interval",
+    "9.2_welch_critical_t"
    ]
   },
   "Function: LAG": {
@@ -2153,19 +2287,19 @@
     "Permutation  (nPr)"
    ],
    "ot_walk": {
-    "4.5.10": "not walked",
-    "4.5.11": "not walked",
-    "4.5.4a": "not walked",
-    "4.5.4b": "not walked",
-    "4.5.4c": "not walked",
-    "4.5.4d": "not walked",
-    "4.5.4e": "not walked",
-    "4.5.5a": "not walked",
-    "4.5.5b": "not walked",
-    "4.5.6": "not walked",
-    "4.5.7": "not walked",
-    "4.5.8": "not walked",
-    "4.5.9": "not walked",
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked",
+    "4.5.5a": "walked",
+    "4.5.5b": "walked",
+    "4.5.6": "walked",
+    "4.5.7": "walked",
+    "4.5.8": "walked",
+    "4.5.9": "walked",
     "4.6.1a": "not walked",
     "4.6.1b": "not walked",
     "4.6.2a": "not walked",
@@ -2175,7 +2309,7 @@
     "4.6.4b": "not walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
    ],
    "tool_docs_keys": [
     "spss_arithmetic_functions"
@@ -2341,19 +2475,19 @@
     "Permutation  (nPr)"
    ],
    "ot_walk": {
-    "4.5.10": "not walked",
-    "4.5.11": "not walked",
-    "4.5.4a": "not walked",
-    "4.5.4b": "not walked",
-    "4.5.4c": "not walked",
-    "4.5.4d": "not walked",
-    "4.5.4e": "not walked",
-    "4.5.5a": "not walked",
-    "4.5.5b": "not walked",
-    "4.5.6": "not walked",
-    "4.5.7": "not walked",
-    "4.5.8": "not walked",
-    "4.5.9": "not walked",
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked",
+    "4.5.5a": "walked",
+    "4.5.5b": "walked",
+    "4.5.6": "walked",
+    "4.5.7": "walked",
+    "4.5.8": "walked",
+    "4.5.9": "walked",
     "4.6.1a": "not walked",
     "4.6.2a": "not walked",
     "4.6.3": "not walked",
@@ -2361,7 +2495,7 @@
     "4.6.4b": "not walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
    ],
    "tool_docs_keys": [
     "spss_arithmetic_functions"
@@ -2459,7 +2593,6 @@
     "9.5.3"
    ],
    "qb": [
-    "BEG_4e_11_2_TH5",
     "BEG_4e_11_4_TH10",
     "BEG_4e_11_4_TH9",
     "BEG_4e_6_5_CQ2_compare",
@@ -2480,7 +2613,6 @@
     "BEG_4e_8_5_RD1",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
-    "BEG_4e_9_2_RD1",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
@@ -2526,7 +2658,7 @@
     "9.5.3": "not walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
    ],
    "tool_docs_keys": [
     "spss_arithmetic_functions"
@@ -2534,6 +2666,7 @@
    "wanted_keys": [],
    "tpl": [
     "11.1_two_sample_z_test_ff",
+    "11.4_two_proportion_z_statistic",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_left",
     "7.2_sample_mean_right",
@@ -2543,6 +2676,7 @@
     "7.3_sample_proportion_right",
     "8.1_z_interval_ot",
     "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "9.1_margin_of_error_ot",
     "9.1_two_z_interval_ot",
     "9.2_pooled_summary_interval",
@@ -2566,77 +2700,11 @@
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/SSLVMB_sub/statistics_reference_project_ddita/spss/base/syn_transformation_expressions_arithmetic_functions.html",
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=expressions-arithmetic-functions"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions"
    ],
    "tool_docs_keys": [
     "spss_trunc",
     "spss_arithmetic_functions"
-   ],
-   "wanted_keys": [],
-   "tpl": []
-  },
-  "Graphs > Bar > Clustered": {
-   "kind": "graph",
-   "generic": false,
-   "ot": [
-    "2.2.5"
-   ],
-   "qb": [],
-   "ff": [
-    "Side-by-Side Bar Chart"
-   ],
-   "ot_walk": {
-    "2.2.5": "not walked"
-   },
-   "ibm_help": [
-    "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_clustered_vars.html"
-   ],
-   "tool_docs_keys": [
-    "spss_bar_clustered"
-   ],
-   "wanted_keys": [],
-   "tpl": []
-  },
-  "Graphs > Bar > Simple": {
-   "kind": "graph",
-   "generic": false,
-   "ot": [
-    "2.2.3"
-   ],
-   "qb": [],
-   "ff": [
-    "Bar Charts"
-   ],
-   "ot_walk": {
-    "2.2.3": "not walked"
-   },
-   "ibm_help": [
-    "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
-   ],
-   "tool_docs_keys": [
-    "spss_bar_simple"
-   ],
-   "wanted_keys": [],
-   "tpl": []
-  },
-  "Graphs > Bar > Stacked": {
-   "kind": "graph",
-   "generic": false,
-   "ot": [
-    "2.2.6"
-   ],
-   "qb": [],
-   "ff": [
-    "Stacked Bar Chart"
-   ],
-   "ot_walk": {
-    "2.2.6": "not walked"
-   },
-   "ibm_help": [
-    "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_stacked_groups.html"
-   ],
-   "tool_docs_keys": [
-    "spss_bar_stacked"
    ],
    "wanted_keys": [],
    "tpl": []
@@ -2716,29 +2784,6 @@
    "wanted_keys": [],
    "tpl": []
   },
-  "Graphs > Line > Simple": {
-   "kind": "graph",
-   "generic": false,
-   "ot": [
-    "2.3.8"
-   ],
-   "qb": [],
-   "ff": [
-    "Line Graph",
-    "Time Series Plot"
-   ],
-   "ot_walk": {
-    "2.3.8": "not walked"
-   },
-   "ibm_help": [
-    "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
-   ],
-   "tool_docs_keys": [
-    "spss_line_simple"
-   ],
-   "wanted_keys": [],
-   "tpl": []
-  },
   "Graphs > Pie": {
    "kind": "graph",
    "generic": false,
@@ -2750,10 +2795,10 @@
     "Pie Chart"
    ],
    "ot_walk": {
-    "2.2.2": "not walked"
+    "2.2.2": "walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_pie_groups.html"
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/map_pie_groups.html"
    ],
    "tool_docs_keys": [
     "spss_pie_groups"
@@ -2809,10 +2854,10 @@
     "9.2.3"
    ],
    "qb": [
-    "BEG_4e_11_4_TH10",
     "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_TH6",
-    "BEG_4e_5_1_RD2"
+    "BEG_4e_5_1_RD2",
+    "BEG_4e_9_2_RD1"
    ],
    "ff": [
     "Descriptive Statistics: One Variable",
@@ -2846,9 +2891,11 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
     "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot",
     "9.2_pooled_interval_ot",
     "9.2_welch_interval_ff",
     "9.2_welch_interval_ot"
@@ -3149,6 +3196,7 @@
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
+    "BEG_4e_10_7_TH5",
     "BEG_4e_11_2_TH5",
     "BEG_4e_11_4_TH10",
     "BEG_4e_11_4_TH9",
@@ -3310,19 +3358,19 @@
     "11.5.3": "walked",
     "11.6.2": "walked",
     "3.3.10": "not walked",
-    "4.5.10": "not walked",
-    "4.5.11": "not walked",
-    "4.5.4a": "not walked",
-    "4.5.4b": "not walked",
-    "4.5.4c": "not walked",
-    "4.5.4d": "not walked",
-    "4.5.4e": "not walked",
-    "4.5.5a": "not walked",
-    "4.5.5b": "not walked",
-    "4.5.6": "not walked",
-    "4.5.7": "not walked",
-    "4.5.8": "not walked",
-    "4.5.9": "not walked",
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked",
+    "4.5.5a": "walked",
+    "4.5.5b": "walked",
+    "4.5.6": "walked",
+    "4.5.7": "walked",
+    "4.5.8": "walked",
+    "4.5.9": "walked",
     "4.6.1a": "not walked",
     "4.6.1b": "not walked",
     "4.6.2a": "not walked",
@@ -3409,11 +3457,19 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
+    "10.4_one_proportion_z_test_ff",
     "10.5_chi_square_critical_ff",
     "10.5_chi_square_right_tail_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_test_critical_value",
+    "11.4_two_proportion_z_statistic",
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
     "11.6_anova_ff",
@@ -3424,6 +3480,7 @@
     "5.2_binomial_cumulative_ot",
     "5.2_binomial_equal_ot",
     "5.2_binomial_more_than_ot",
+    "5.3_poisson_at_least_ot",
     "5.3_poisson_cumulative_ot",
     "5.3_poisson_equal_ot",
     "5.3_poisson_fewer_than_ot",
@@ -3431,6 +3488,8 @@
     "5.4_hypergeometric_ot",
     "6.2_area_between_z_ot",
     "6.2_area_one_z_ot",
+    "6.3_area_between_x_ot",
+    "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",
     "6.4_value_for_area_ot",
     "6.4_z_for_area_ot",
@@ -3446,15 +3505,17 @@
     "8.1_z_interval_ot",
     "8.2_critical_t",
     "8.2_t_probability_ff",
-    "8.3_critical_t",
     "8.4_min_sample_size_proportion_ot",
+    "8.5_chi_square_critical",
     "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "8.5_variance_interval",
     "9.1_critical_z_ot",
     "9.1_margin_of_error_ot",
     "9.1_two_z_interval_ot",
     "9.2_pooled_summary_critical_value",
     "9.2_pooled_summary_interval",
+    "9.2_welch_critical_t",
     "9.4_two_proportion_interval_ff",
     "9.4_two_proportion_interval_ot",
     "9.5_f_critical_ff",

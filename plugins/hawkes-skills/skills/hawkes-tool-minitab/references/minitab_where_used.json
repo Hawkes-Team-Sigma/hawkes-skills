@@ -1,10 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-05",
+  "minitab_version_now": "web-2026-12-13",
   "ot_panels_no_route": [],
-  "qb_files_no_route": [],
+  "qb_files_no_route": [
+   "BEG_4e_3_3_TB8"
+  ],
   "about": "Written by hawkes-tool-minitab/scripts/build_minitab_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/minitab_quirks.md."
  },
  "routes": {
@@ -53,7 +55,6 @@
     "BEG_4e_3_2_TH6",
     "BEG_4e_3_3_TB5,7,9",
     "BEG_4e_3_3_TB6",
-    "BEG_4e_3_3_TB8",
     "BEG_4e_4_5_RD1",
     "BEG_4e_4_5_RD2",
     "BEG_4e_4_5_RD3",
@@ -64,9 +65,7 @@
     "BEG_4e_4_6_TB6",
     "BEG_4e_5_1_CQ2_elite",
     "BEG_4e_5_1_RD2",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2"
+    "BEG_4e_8_4_CQ3"
    ],
    "ff": [
     "Combination  (nCr)",
@@ -96,19 +95,19 @@
     "3.2.3": "not walked",
     "3.3.1": "not walked",
     "3.3.2": "not walked",
-    "4.5.10": "not walked",
-    "4.5.11": "not walked",
-    "4.5.4a": "not walked",
-    "4.5.4b": "not walked",
-    "4.5.4c": "not walked",
-    "4.5.4d": "not walked",
-    "4.5.4e": "not walked",
-    "4.5.5a": "not walked",
-    "4.5.5b": "not walked",
-    "4.5.6": "not walked",
-    "4.5.7": "not walked",
-    "4.5.8": "not walked",
-    "4.5.9": "not walked",
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked",
+    "4.5.5a": "walked",
+    "4.5.5b": "walked",
+    "4.5.6": "walked",
+    "4.5.7": "walked",
+    "4.5.8": "walked",
+    "4.5.9": "walked",
     "4.6.1a": "not walked",
     "4.6.1b": "not walked",
     "4.6.2a": "not walked",
@@ -152,14 +151,19 @@
     "minitab_weighted_mean"
    ],
    "tpl": [
+    "3.1_frequency_mean_ot",
+    "3.1_weighted_mean_ot",
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
+    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot",
     "4.5_combinations_ot",
     "4.5_factorial_ot",
     "4.5_permutations_ot",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot",
     "8.4_min_sample_size_proportion_ot",
     "9.1_margin_of_error_ot",
     "9.5_f_critical_ot"
@@ -173,7 +177,10 @@
     "9.1.2",
     "9.1.3"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
    "ff": [
     "Two-Sample z-Interval (means)",
     "Two-Sample z-Test (means)"
@@ -368,11 +375,14 @@
     "5.2_binomial_at_least_ot",
     "5.2_binomial_cumulative_ot",
     "5.2_binomial_more_than_ot",
+    "5.3_poisson_at_least_ot",
     "5.3_poisson_cumulative_ot",
     "5.3_poisson_fewer_than_ot",
     "5.3_poisson_more_than_ot",
     "6.2_area_between_z_ot",
     "6.2_area_one_z_ot",
+    "6.3_area_between_x_ot",
+    "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_between",
@@ -429,7 +439,6 @@
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
-    "BEG_4e_11_4_TH10",
     "BEG_4e_6_4_CQ2",
     "BEG_4e_6_4_CQ3",
     "BEG_4e_6_4_CQ6",
@@ -441,8 +450,7 @@
     "BEG_4e_6_4_RD6",
     "BEG_4e_8_1_TB5-8",
     "BEG_4e_8_4_CQ3",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2"
+    "BEG_4e_9_1_RD1"
    ],
    "ff": [
     "ANOVA (One-Way)",
@@ -519,6 +527,7 @@
     "10.4_one_proportion_z_test_ff",
     "10.5_chi_square_critical_ff",
     "10.6_goodness_of_fit_ff",
+    "10.7_association",
     "10.7_association_ff",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
@@ -528,6 +537,7 @@
     "6.4_value_for_area_ot",
     "6.4_z_for_area_ot",
     "8.4_min_sample_size_proportion_ot",
+    "8.5_chi_square_critical",
     "9.1_critical_z_ot",
     "9.1_margin_of_error_ot",
     "9.5_f_critical_ot"
@@ -652,7 +662,9 @@
     "8.4.5",
     "8.4.6a"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_8_4_CQ3"
+   ],
    "ff": [
     "Minimum Sample Size"
    ],
@@ -685,16 +697,18 @@
    "qb": [
     "BEG_4e_4_5_RD3",
     "BEG_4e_4_6_RD1",
-    "BEG_4e_4_6_RD2"
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
    ],
    "ff": [
     "Combination  (nCr)"
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "4.5.5b": "not walked",
-    "4.5.7": "not walked",
-    "4.5.9": "not walked",
+    "4.5.5b": "walked",
+    "4.5.7": "walked",
+    "4.5.9": "walked",
     "4.6.1a": "not walked",
     "4.6.1b": "not walked",
     "4.6.3": "not walked",
@@ -722,6 +736,7 @@
     "4.5.4e"
    ],
    "qb": [
+    "BEG_4e_4_5_RD2",
     "BEG_4e_4_5_TB58"
    ],
    "ff": [
@@ -730,13 +745,13 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "4.5.10": "not walked",
-    "4.5.11": "not walked",
-    "4.5.4a": "not walked",
-    "4.5.4b": "not walked",
-    "4.5.4c": "not walked",
-    "4.5.4d": "not walked",
-    "4.5.4e": "not walked"
+    "4.5.10": "walked",
+    "4.5.11": "walked",
+    "4.5.4a": "walked",
+    "4.5.4b": "walked",
+    "4.5.4c": "walked",
+    "4.5.4d": "walked",
+    "4.5.4e": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/factorial-function/"
@@ -763,7 +778,9 @@
    "tool_docs_keys": [
     "minitab_calc_mean"
    ],
-   "tpl": []
+   "tpl": [
+    "3.2_population_sd_cv_ot"
+   ]
   },
   "Calc: N": {
    "ot": [
@@ -787,6 +804,7 @@
     "minitab_calc_n"
    ],
    "tpl": [
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance"
    ]
@@ -795,7 +813,10 @@
    "ot": [
     "3.3.1"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_3_3_TB5,7,9",
+    "BEG_4e_3_3_TB6"
+   ],
    "ff": [
     "Percentile: Value at a Given Percentile"
    ],
@@ -810,6 +831,7 @@
     "minitab_calc_percentile"
    ],
    "tpl": [
+    "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot"
    ]
   },
@@ -822,16 +844,17 @@
     "4.6.2b"
    ],
    "qb": [
-    "BEG_4e_4_5_RD1"
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2"
    ],
    "ff": [
     "Permutation  (nPr)"
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "4.5.5a": "not walked",
-    "4.5.6": "not walked",
-    "4.5.8": "not walked",
+    "4.5.5a": "walked",
+    "4.5.6": "walked",
+    "4.5.8": "walked",
     "4.6.2a": "not walked",
     "4.6.2b": "not walked"
    },
@@ -874,9 +897,11 @@
     "minitab_calc_sqrt"
    ],
    "tpl": [
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",
     "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot",
     "9.1_margin_of_error_ot"
    ]
   },
@@ -885,6 +910,7 @@
     "3.2.3"
    ],
    "qb": [
+    "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_TH6"
    ],
    "ff": [],
@@ -900,6 +926,7 @@
     "minitab_weighted_mean"
    ],
    "tpl": [
+    "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance"
    ]
@@ -916,7 +943,6 @@
     "BEG_4e_3_1_CQ6",
     "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_TB26",
-    "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_5_1_RD2"
    ],
    "ff": [
@@ -942,8 +968,11 @@
     "minitab_calc_sum"
    ],
    "tpl": [
+    "3.1_frequency_mean_ot",
+    "3.1_weighted_mean_ot",
     "5.1_expected_value_ot",
-    "5.1_variance_sd_ot"
+    "5.1_variance_sd_ot",
+    "5.1_variance_sd_two_dists_ot"
    ]
   },
   "Data > Recode > To Text": {
@@ -981,8 +1010,8 @@
     "Pareto Chart"
    ],
    "ot_walk": {
-    "2.2.3": "not walked",
-    "2.2.4": "not walked"
+    "2.2.3": "walked",
+    "2.2.4": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/bar-chart/create-the-graph/bar-chart-of-a-two-way-table-cluster/",
@@ -1034,16 +1063,20 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "2.2.4": "not walked",
-    "2.2.5": "not walked",
-    "2.2.6": "not walked",
+    "2.2.4": "walked",
+    "2.2.5": "walked",
+    "2.2.6": "walked",
     "3.1.8b": "not walked",
     "3.3.6": "not walked"
    },
    "minitab_support": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
+    "minitab_gb_bar",
+    "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
    "tpl": []
@@ -1060,13 +1093,17 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "2.2.5": "not walked",
-    "2.2.6": "not walked"
+    "2.2.5": "walked",
+    "2.2.6": "walked"
    },
    "minitab_support": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
+    "minitab_gb_bar",
+    "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
    "tpl": []
@@ -1084,9 +1121,13 @@
     "3.3.6": "not walked"
    },
    "minitab_support": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
+    "minitab_gb_bar",
+    "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
    "tpl": []
@@ -1101,12 +1142,16 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "2.2.4": "not walked"
+    "2.2.4": "walked"
    },
    "minitab_support": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
+    "minitab_gb_bar",
+    "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
    "tpl": []
@@ -1149,7 +1194,7 @@
     "Pie Chart"
    ],
    "ot_walk": {
-    "2.2.2": "not walked"
+    "2.2.2": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/pie-chart/create-a-pie-chart/"
@@ -1196,10 +1241,11 @@
     "minitab_prob_dist_plot"
    ],
    "tpl": [
+    "11.2_welch_test_critical_value",
     "8.2_critical_t",
     "8.2_t_probability_ff",
-    "8.3_critical_t",
-    "9.2_pooled_summary_critical_value"
+    "9.2_pooled_summary_critical_value",
+    "9.2_welch_critical_t"
    ]
   },
   "Graph > Probability Plot": {
@@ -1292,7 +1338,10 @@
     "9.1.2",
     "9.1.3"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
    "ff": [
     "Two-Sample z-Interval (means)",
     "Two-Sample z-Test (means)"
@@ -1440,6 +1489,7 @@
    ],
    "tpl": [
     "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "8.5_variance_interval"
    ]
   },
@@ -1527,6 +1577,7 @@
     "9.4.3"
    ],
    "qb": [
+    "BEG_4e_11_4_TH10",
     "BEG_4e_11_4_TH9",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
@@ -1555,6 +1606,7 @@
     "minitab_2prop_options"
    ],
    "tpl": [
+    "11.4_two_proportion_z_statistic",
     "11.4_two_proportion_z_test_ff",
     "9.4_two_proportion_interval_ff",
     "9.4_two_proportion_interval_ot"
@@ -1632,6 +1684,7 @@
    ],
    "tpl": [
     "11.2_two_sample_t_test_ff",
+    "11.2_welch_t_statistic",
     "9.2_pooled_interval_ot",
     "9.2_pooled_raw_interval",
     "9.2_pooled_summary_interval",
@@ -1679,7 +1732,6 @@
    "qb": [
     "BEG_4e_3_1_RD1",
     "BEG_4e_3_1_TH6",
-    "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_3_TH6"
    ],
@@ -1715,8 +1767,12 @@
    "tpl": [
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
+    "3.1_mean_median_typed_ot",
+    "3.2_sample_cv_two_lists_ot",
     "3.2_sample_sd_ot",
+    "3.2_sample_sd_two_lists_ot",
     "3.2_sample_variance_ot",
+    "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot"
    ]
   },
@@ -1886,8 +1942,7 @@
     "minitab_ss_methods"
    ],
    "tpl": [
-    "8.1_min_sample_size_mean_ot",
-    "8.5_min_sample_sd"
+    "8.1_min_sample_size_mean_ot"
    ]
   },
   "Stat > Regression > Fit Regression Model": {
@@ -2012,7 +2067,9 @@
     "minitab_chisq_assoc_stats"
    ],
    "tpl": [
-    "10.7_association_ff"
+    "10.7_association",
+    "10.7_association_ff",
+    "10.7_association_statistic"
    ]
   },
   "Stat > Tables > Descriptive Statistics": {
@@ -2035,10 +2092,7 @@
    "ot": [
     "3.3.2"
    ],
-   "qb": [
-    "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB8"
-   ],
+   "qb": [],
    "ff": [
     "Percentile: Rank of a Data Value",
     "Qualitative Frequency Distribution",
@@ -2058,6 +2112,7 @@
    ],
    "tpl": [
     "2.1_frequency_distribution_ff",
+    "3.3_percentile_rank_file_ot",
     "3.3_percentile_rank_ot"
    ]
   },

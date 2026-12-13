@@ -1,6 +1,6 @@
-# TI-84 routes (built 2026-12-07)
+# TI-84 routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). built 48, FF only 11, gap 12, not in TI-84 23. Book screens: 127 examples. QB books scanned: BEG4 (92 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
+Operations: 94 (Function Finder). built 48, FF only 11, gap 12, not in TI-84 23. Book screens: 127 examples. QB books scanned: BEG4 (90 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
 
 Book screens and QB files with no catalog route: book none; QB BEG_4e_8_5_CQ5, BEG_4e_8_5_RD1.
 
@@ -44,7 +44,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Quantitative Frequency Distribution | 2 | STAT EDIT 1:Edit (list editor), STAT PLOT | 3 | 0 | 1 | built: book screens 3, QB cards 0 |
 | Side-by-Side Bar Chart | 2 | APPS CellSheet (Charts > Bar, Pie) | 1 | 0 | 4 | built: book screens 1, QB cards 0 |
 | Time Series Plot | 2 | STAT PLOT | 3 | 0 | 2 | built: book screens 3, QB cards 0 |
-| Descriptive Statistics: One Variable | 3 | STAT CALC 1:1-Var Stats, STAT EDIT 1:Edit (list editor), VARS Statistics / Y-Vars | 9 | 9 | 1 | built: book screens 9, QB cards 9 |
+| Descriptive Statistics: One Variable | 3 | STAT CALC 1:1-Var Stats, STAT EDIT 1:Edit (list editor), VARS Statistics / Y-Vars | 9 | 7 | 1 | built: book screens 9, QB cards 7 |
 | Percentile | 3 | LIST MATH 5:sum(, LIST OPS 1:SortA(, LIST OPS 3:dim(, STAT EDIT 1:Edit (list editor) | 0 | 3 | 2 | built: book screens 0, QB cards 3 |
 | Combination  (nCr) | 4 | MATH PRB 3:nCr | 8 | 0 | 1 | built: book screens 8, QB cards 0 |
 | Distinguishable Permutations | 4 | MATH PRB 4:! | 7 | 0 | 1 | built: book screens 7, QB cards 0 |
@@ -109,7 +109,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 
 Helpers are listed too; only non-helper routes make an operation a gap.
 
-- STAT EDIT 1:Edit (list editor) (helper) (book 16, QB 16, FF 34)
+- STAT EDIT 1:Edit (list editor) (helper) (book 16, QB 1, FF 34)
 - VARS Statistics / Y-Vars (helper) (book 0, QB 0, FF 3)
 
 ## Commands not in the catalog
@@ -147,11 +147,11 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | MATH PRB 8:randIntNoRep( | prob | 1 | 0 | 1 | ti_ref_randint |
 | MATRIX EDIT ([A], [B]) | helper | 2 | 3 | 1 | ti_ref_chi2_test |
 | MEMORY 4:ClrAllLists | helper | 30 | 0 | 0 | ti_ref_clralllists |
-| STAT CALC 1:1-Var Stats | calc | 11 | 10 | 4 | ti_ref_1varstats |
+| STAT CALC 1:1-Var Stats | calc | 11 | 8 | 4 | ti_ref_1varstats |
 | STAT CALC 2:2-Var Stats | calc | 1 | 0 | 0 | ti_ref_1varstats |
 | STAT CALC 4:LinReg(ax+b) | calc | 8 | 0 | 1 | ti_ref_linreg |
 | STAT CALC 8:LinReg(a+bx) | calc | 0 | 2 | 3 | ti_ref_linreg |
-| STAT EDIT 1:Edit (list editor) | helper | 16 | 16 | 34 | **no** |
+| STAT EDIT 1:Edit (list editor) | helper | 16 | 1 | 34 | **no** |
 | STAT PLOT | plot | 3 | 0 | 12 | ti_ref_plot |
 | STAT TESTS 0:2-SampTInt | test | 2 | 2 | 1 | ti_ref_2samp_t |
 | STAT TESTS 1:Z-Test | test | 3 | 0 | 1 | ti_ref_z_test |

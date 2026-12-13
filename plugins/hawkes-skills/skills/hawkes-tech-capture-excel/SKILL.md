@@ -353,6 +353,10 @@ automatically — but check the contact sheet anyway.
 
 ## Environment notes
 
+- **Picture size: `--zoom 120`** (Hala 2026-12-13, OT walk 4.5). `excel_func_shots.py` sets no zoom by
+  default, and the December runs came out with the grid 1.2x smaller than the August pictures (row height
+  24 px vs 29 px); Hala found the older ones clearer. The ch04 bats pass `--zoom 120`; give it to every new
+  bat. Sheet zoom does not change the ribbon, which follows the screen setting of the run.
 - **Excel 365 only** (Hala 2026-12-05). Hawkes writes and captures for Microsoft 365 Excel. Do not add
   forms, notes or tests for Excel 2021, 2019 or older (OT walk 1.3 idea I7, dropped).
 - Windows + desktop Excel. No login, no browser.

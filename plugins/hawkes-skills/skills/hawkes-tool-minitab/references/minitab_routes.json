@@ -1,10 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-06",
+  "built": "2026-12-13",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-05",
+  "minitab_version_now": "web-2026-12-13",
   "ot_panels_no_route": [],
-  "qb_files_no_route": [],
+  "qb_files_no_route": [
+   "BEG_4e_3_3_TB8"
+  ],
   "about": "Written by hawkes-tool-minitab/scripts/build_minitab_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/minitab_quirks.md."
  },
  "operations": [
@@ -166,13 +168,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.3",
     "2.2.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -235,14 +237,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Histogram",
@@ -365,7 +367,8 @@
    ],
    "sources": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/bar-chart/create-the-graph/select-a-bar-chart/",
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/quality-tools/how-to/pareto-chart/perform-the-analysis/enter-your-data/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/display-options/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "ot_examples": [
     "2.2.3",
@@ -377,15 +380,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.3",
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Pie Chart",
@@ -423,12 +426,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Stem-and-Leaf Plot",
@@ -523,7 +526,6 @@
    "qb_files": [
     "BEG_4e_3_1_RD1",
     "BEG_4e_3_1_TH6",
-    "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_3_TH6"
    ],
@@ -585,7 +587,7 @@
    ],
    "qb_files": [
     "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB8"
+    "BEG_4e_3_3_TB6"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -686,24 +688,27 @@
    "qb_files": [
     "BEG_4e_4_5_RD3",
     "BEG_4e_4_6_RD1",
-    "BEG_4e_4_6_RD2"
+    "BEG_4e_4_6_RD2",
+    "BEG_4e_4_6_TB13",
+    "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-13"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.5b",
     "4.5.7",
-    "4.5.9",
+    "4.5.9"
+   ],
+   "ot_not_walked": [
     "4.6.1a",
     "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 3 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -745,13 +750,13 @@
     "4.5.4e"
    ],
    "qb_files": [
+    "BEG_4e_4_5_RD2",
     "BEG_4e_4_5_TB58"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-13"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -760,8 +765,9 @@
     "4.5.4d",
     "4.5.4e"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Permutation  (nPr)",
@@ -801,21 +807,23 @@
     "4.6.2b"
    ],
    "qb_files": [
-    "BEG_4e_4_5_RD1"
+    "BEG_4e_4_5_RD1",
+    "BEG_4e_4_5_RD2"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-13"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.5a",
     "4.5.6",
-    "4.5.8",
+    "4.5.8"
+   ],
+   "ot_not_walked": [
     "4.6.2a",
     "4.6.2b"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 3 of 5 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -848,13 +856,13 @@
     "4.5.4e"
    ],
    "qb_files": [
+    "BEG_4e_4_5_RD2",
     "BEG_4e_4_5_TB58"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-13"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -863,8 +871,9 @@
     "4.5.4d",
     "4.5.4e"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Binomial Distribution",
@@ -1661,7 +1670,10 @@
     "9.1.2",
     "9.1.3"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_1_RD2"
+   ],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -2431,9 +2443,7 @@
     "11.5.3",
     "11.6.2"
    ],
-   "qb_files": [
-    "BEG_4e_11_4_TH10"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -2504,8 +2514,7 @@
     "11.6.2"
    ],
    "qb_files": [
-    "BEG_4e_11_2_TH5",
-    "BEG_4e_11_4_TH10"
+    "BEG_4e_11_2_TH5"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -2577,8 +2586,7 @@
     "11.6.2"
    ],
    "qb_files": [
-    "BEG_4e_11_3_TH1",
-    "BEG_4e_11_4_TH10"
+    "BEG_4e_11_3_TH1"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -2722,9 +2730,7 @@
     "11.5.3",
     "11.6.2"
    ],
-   "qb_files": [
-    "BEG_4e_11_4_TH10"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -2793,9 +2799,7 @@
     "11.5.3",
     "11.6.2"
    ],
-   "qb_files": [
-    "BEG_4e_11_4_TH10"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -3337,9 +3341,7 @@
     "9.5.1"
    ],
    "qb_files": [
-    "BEG_4e_11_4_TH10",
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2"
+    "BEG_4e_9_1_RD1"
    ],
    "ot_versions": [
     "unknown (before manifest)"
@@ -3484,7 +3486,7 @@
     "Graph > Graph Builder: Bar Chart"
    ],
    "sources": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/bar-chart/create-the-graph/bar-chart-of-a-two-way-table-cluster/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/"
    ],
    "ot_examples": [
     "2.2.4",
@@ -3495,14 +3497,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -3531,7 +3533,7 @@
     "Graph > Graph Builder: Bar Chart"
    ],
    "sources": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/bar-chart/create-the-graph/bar-chart-of-a-two-way-table-stack/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/"
    ],
    "ot_examples": [
     "2.2.4",
@@ -3542,14 +3544,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.2.4",
     "2.2.5",
     "2.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Time Series Plot",

@@ -1,8 +1,8 @@
-# Minitab routes (built 2026-12-06)
+# Minitab routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 8, built, not walked 42, FF only 29, gap 14, not in Minitab 1. OT Minitab panels walked: 14 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-05.
+Operations: 94 (Function Finder). walked 18, built, not walked 32, FF only 29, gap 14, not in Minitab 1. OT Minitab panels walked: 32 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-13.
 
-Panels and QB files where no route was recognised (check the catalog): OT none; QB none.
+Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
 ## Operations
 
@@ -51,23 +51,13 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Weighted Moving Average | - | Calc > Calculator; Calc: SUM | 0 (0) | 0 | FF only: only shared helper routes (Calc > Calculator, Calc: SUM); OT/QB use not matched |
 | Wilcoxon Rank-Sum Test | - | Stat > Nonparametrics > Mann-Whitney | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Calc > Calculator; Stat > Nonparametrics > 1-Sample Wilcoxon | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Bar Charts | 2 | Graph > Bar Chart | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Dot Plot | 2 | Graph > Graph Builder | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Histogram | 2 | Graph > Histogram | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Line Graph | 2 | Graph > Time Series Plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Pareto Chart | 2 | Graph > Bar Chart; Graph > Graph Builder; Graph > Graph Builder: Pareto Chart | 4 (0) | 0 | built, not walked: no OT panel walked yet |
-| Pie Chart | 2 | Graph > Pie Chart | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Side-by-Side Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| Stacked Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Stem-and-Leaf Plot | 2 | Graph > Stem-and-Leaf | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Time Series Plot | 2 | Graph > Time Series Plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (0) | 5 | built, not walked: no OT panel walked yet |
+| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (0) | 4 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Stat > Tables > Tally Individual Variables | 2 (0) | 2 | built, not walked: no OT panel walked yet |
-| Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (0) | 3 | built, not walked: no OT panel walked yet |
-| Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Permutation  (nPr) | 4 | Calc > Calculator; Calc: PERMUTATIONS | 5 (0) | 1 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (0) | 16 | built, not walked: no OT panel walked yet |
@@ -84,7 +74,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Stat > Basic Statistics > Paired t | 2 (0) | 1 | built, not walked: no OT panel walked yet |
-| Two-Sample z-Interval (means) | 9 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Macro: TwoZTest.mac | 2 (0) | 0 | built, not walked: no OT panel walked yet |
+| Two-Sample z-Interval (means) | 9 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Macro: TwoZTest.mac | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Critical Value | 10 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 16 (0) | 1 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Association | 10 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Tables > Chi-Square Test for Association | 16 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Goodness of Fit | 10 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable) | 16 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -94,13 +84,23 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | z-Test (mean, sigma known) | 10 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 1-Sample Z | 16 (0) | 1 | built, not walked: no OT panel walked yet |
 | Simple Linear Regression | 12 | Stat > Regression > Fit Regression Model; Stat > Regression > Fitted Line Plot | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Calc > Make Patterned Data > Simple Set of Numbers; Calc > Random Data; Calc > Sample From Columns | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (13) | 3 | walked: walked in 13 of 15 OT panels |
-| ANOVA (One-Way) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > ANOVA > One-Way | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
+| Bar Charts | 2 | Graph > Bar Chart | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Dot Plot | 2 | Graph > Graph Builder | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Pareto Chart | 2 | Graph > Bar Chart; Graph > Graph Builder; Graph > Graph Builder: Pareto Chart | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Pie Chart | 2 | Graph > Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Side-by-Side Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Stacked Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (3) | 5 | walked: walked in 3 of 8 OT panels |
+| Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
+| Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
+| Permutation  (nPr) | 4 | Calc > Calculator; Calc: PERMUTATIONS | 5 (3) | 2 | walked: walked in 3 of 5 OT panels |
+| F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (13) | 1 | walked: walked in 13 of 15 OT panels |
+| ANOVA (One-Way) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > ANOVA > One-Way | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
 | Two-Proportion z-Test | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2 Proportions | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
-| Two-Sample F-Test (variances) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2 Variances | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
-| Two-Sample t-Test (independent) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2-Sample t | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
-| Two-Sample t-Test (paired) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > Paired t | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
-| Two-Sample z-Test (means) | 11 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Macro: TwoZTest.mac | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
+| Two-Sample F-Test (variances) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2 Variances | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
+| Two-Sample t-Test (independent) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2-Sample t | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
+| Two-Sample t-Test (paired) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > Paired t | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
+| Two-Sample z-Test (means) | 11 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Macro: TwoZTest.mac | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
 | Choropleth Map (County) | 2 | - | 0 (0) | 0 | not in Minitab: Minitab has no route for it (source: minitab_graphs_list) |
 
 ## Routes with no Minitab source (0)
@@ -118,26 +118,26 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 
 | Route | OT | QB | FF (web) | FF desktop | Source |
 |---|---|---|---|---|---|
-| Calc > Calculator | 34 | 21 | 12 | 6 | yes |
-| Calc > Make Patterned Data > Arbitrary Set of Numbers | 5 | 0 | 2 | 0 | yes |
+| Calc > Calculator | 34 | 18 | 12 | 6 | yes |
+| Calc > Make Patterned Data > Arbitrary Set of Numbers | 5 | 2 | 2 | 0 | yes |
 | Calc > Make Patterned Data > Simple Set of Numbers | 1 | 0 | 1 | 0 | yes |
 | Calc > Probability Distributions > <distribution> (desktop form) | 0 | 0 | 0 | 5 | yes |
 | Calc > Probability Distributions > Cumulative Distribution Function | 31 | 34 | 13 | 0 | yes |
-| Calc > Probability Distributions > Inverse Cumulative Distribution Function | 40 | 15 | 17 | 0 | yes |
+| Calc > Probability Distributions > Inverse Cumulative Distribution Function | 40 | 13 | 17 | 0 | yes |
 | Calc > Probability Distributions > Probability Density Function | 9 | 7 | 5 | 0 | yes |
 | Calc > Random Data | 1 | 0 | 1 | 0 | yes |
 | Calc > Sample From Columns | 1 | 0 | 1 | 0 | yes |
 | Calc > Standardize | 1 | 0 | 1 | 0 | yes |
-| Calc: CEIL | 2 | 0 | 1 | 0 | yes |
-| Calc: COMBINATIONS | 8 | 3 | 1 | 0 | yes |
-| Calc: FACTORIAL | 7 | 1 | 2 | 0 | yes |
+| Calc: CEIL | 2 | 1 | 1 | 0 | yes |
+| Calc: COMBINATIONS | 8 | 5 | 1 | 0 | yes |
+| Calc: FACTORIAL | 7 | 2 | 2 | 0 | yes |
 | Calc: MEAN | 0 | 2 | 0 | 0 | yes |
 | Calc: N | 1 | 2 | 1 | 0 | yes |
-| Calc: PERCENTILE | 1 | 0 | 1 | 0 | yes |
-| Calc: PERMUTATIONS | 5 | 1 | 1 | 0 | yes |
+| Calc: PERCENTILE | 1 | 2 | 1 | 0 | yes |
+| Calc: PERMUTATIONS | 5 | 2 | 1 | 0 | yes |
 | Calc: SQRT | 3 | 3 | 1 | 1 | yes |
-| Calc: STDEV | 1 | 1 | 0 | 0 | yes |
-| Calc: SUM | 5 | 5 | 3 | 2 | yes |
+| Calc: STDEV | 1 | 2 | 0 | 0 | yes |
+| Calc: SUM | 5 | 4 | 3 | 2 | yes |
 | Data > Recode > To Text | 0 | 0 | 1 | 0 | yes |
 | Graph > Bar Chart | 2 | 0 | 2 | 2 | yes |
 | Graph > Boxplot | 1 | 0 | 1 | 0 | yes |
@@ -152,18 +152,18 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Graph > Scatterplot | 0 | 0 | 1 | 0 | yes |
 | Graph > Stem-and-Leaf | 3 | 0 | 1 | 1 | yes |
 | Graph > Time Series Plot | 1 | 0 | 2 | 2 | yes |
-| Macro: TwoZTest.mac | 5 | 0 | 2 | 0 | yes |
+| Macro: TwoZTest.mac | 5 | 2 | 2 | 0 | yes |
 | Stat > ANOVA > General Linear Model | 0 | 0 | 1 | 0 | yes |
 | Stat > ANOVA > One-Way | 1 | 0 | 3 | 0 | yes |
 | Stat > Basic Statistics > 1 Proportion | 5 | 2 | 2 | 1 | yes |
 | Stat > Basic Statistics > 1 Variance | 7 | 2 | 3 | 2 | yes |
 | Stat > Basic Statistics > 1-Sample Z | 4 | 2 | 2 | 1 | yes |
 | Stat > Basic Statistics > 1-Sample t | 5 | 2 | 2 | 1 | yes |
-| Stat > Basic Statistics > 2 Proportions | 4 | 3 | 2 | 1 | yes |
+| Stat > Basic Statistics > 2 Proportions | 4 | 4 | 2 | 1 | yes |
 | Stat > Basic Statistics > 2 Variances | 5 | 0 | 1 | 0 | yes |
 | Stat > Basic Statistics > 2-Sample t | 5 | 3 | 2 | 0 | yes |
 | Stat > Basic Statistics > Correlation | 0 | 0 | 2 | 0 | yes |
-| Stat > Basic Statistics > Display Descriptive Statistics | 13 | 5 | 1 | 1 | yes |
+| Stat > Basic Statistics > Display Descriptive Statistics | 13 | 4 | 1 | 1 | yes |
 | Stat > Basic Statistics > Normality Test | 0 | 0 | 1 | 0 | yes |
 | Stat > Basic Statistics > Paired t | 4 | 2 | 2 | 1 | yes |
 | Stat > Nonparametrics > 1-Sample Sign | 0 | 0 | 1 | 0 | yes |
@@ -178,6 +178,6 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable) | 2 | 0 | 1 | 0 | yes |
 | Stat > Tables > Chi-Square Test for Association | 2 | 1 | 1 | 0 | yes |
 | Stat > Tables > Descriptive Statistics | 0 | 0 | 1 | 0 | yes |
-| Stat > Tables > Tally Individual Variables | 1 | 2 | 3 | 0 | yes |
+| Stat > Tables > Tally Individual Variables | 1 | 0 | 3 | 0 | yes |
 | Stat > Time Series > Moving Average | 0 | 0 | 1 | 0 | yes |
 | Stat > Time Series > Single Exp Smoothing | 0 | 0 | 1 | 0 | yes |
