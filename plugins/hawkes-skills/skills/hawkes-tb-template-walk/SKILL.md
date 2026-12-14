@@ -87,6 +87,15 @@ waits. Record each template's walk state on the library page with the fix pages 
    text + sr-only) against fixed word rules; V1 axe; V2 200%; V3 320 px reflow; V4 text spacing; V5 forced
    colours; V6 24 px targets. A FAIL line is a finding; never pass one by judgement. Then confirm the keyboard
    results in Learn on one block (real keys in Hala's Learn tab; answer the step before opening the Solution).
+3b. **Check 5: look at every panel (Hala 2026-12-14, binding).** "The walk need to open all panels and check": reading
+   panel text by script is not a check. The Ch7 walk did only that and missed 7.3.TB12's Excel formula, 755 px in
+   Learn's 604 px panel, cut off with no scrollbar (the panel body is `overflow:hidden`); Hala found it in Learn.
+   `python scripts/panel_look.py <QB-source>/tech_block_library/q/<template>.html <run folder>/look` clicks every
+   tool of every question block at Learn's width (640 px), saves a picture of each panel (`look/shots/`) and prints
+   FAIL (a box or math line cut off), WARN (one math line over 90% of the panel: it cannot wrap, so check the
+   versions with the longest numbers) and INFO (a table that scrolls sideways). Look at every picture; a FAIL is a
+   finding, and so is anything in a picture that looks wrong (Hala: every visual oddity is a problem). In Learn,
+   open each tool's panel of one block and look at it too (a screenshot of each), not only its text.
 4. **Check 2: NVDA, every panel, keyboard only.** When the screen is idle, from the run folder:
    `python scripts/nvda_panels.py <template>.html <question index> [downs]` (for each tool: arrow to it, Tab through
    its panel in focus mode, Escape and read down in browse mode), then
@@ -107,7 +116,9 @@ waits. Record each template's walk state on the library page with the fix pages 
 7. **After her yes, per fix page** (QB-source CLAUDE.md): change the spec in `tools/tech_block_templates.json`,
    `python tools/make_tech_block_templates.py --only <name> --unlock`, re-apply to every block on it
    (`python tools/align_tech_blocks.py <ch> --book "<book>" --apply --only <sec.q>`), move any `SLOT_HAND` that
-   moved, `python tools/check_tech_block_match.py`, rebuild the library, show the before/after page, commit together.
+   moved, `python tools/check_tech_block_match.py`, rebuild the library, run Check 5 on EVERY template
+   (`python scripts/panel_look.py <QB-source>/tech_block_library/q --all <folder>`: 0 FAIL; a fix can make a line
+   longer, as X1 did), show the before/after page with the panels rendered at 640 px (pictures, not text), commit together.
 8. **Clean up.** Stop the walk window and the library server, close the tools without saving, update
    `references/KNOWN_FINDINGS.md` and `references/TOOL_NOTES.md` with anything new (in this repo, memory
    skill-edits-in-repo).
