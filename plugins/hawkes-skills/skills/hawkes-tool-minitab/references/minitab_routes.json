@@ -916,7 +916,11 @@
     "Calc > Probability Distributions > Cumulative Distribution Function",
     "Calc > Probability Distributions > Probability Density Function"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-cumulative-distribution-function-cdf/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-probability-density-function-pdf/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/distributions/binomial-distribution/"
+   ],
    "ot_examples": [
     "5.2.2",
     "5.2.3",
@@ -964,23 +968,23 @@
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7"
-   ],
-   "ot_not_walked": [
+    "5.2.7",
     "5.3.1",
     "5.3.2",
     "5.3.3",
     "5.3.4",
     "5.3.5",
     "5.3.6",
-    "5.3.7",
+    "5.3.7"
+   ],
+   "ot_not_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
    "status": "walked",
-   "why": "walked in 6 of 17 OT panels"
+   "why": "walked in 13 of 17 OT panels"
   },
   {
    "operation": "Poisson Distribution",
@@ -1013,7 +1017,11 @@
     "Calc > Probability Distributions > Cumulative Distribution Function",
     "Calc > Probability Distributions > Probability Density Function"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-cumulative-distribution-function-cdf/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-probability-density-function-pdf/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/distributions/poisson-distribution/"
+   ],
    "ot_examples": [
     "5.2.2",
     "5.2.3",
@@ -1061,23 +1069,23 @@
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7"
-   ],
-   "ot_not_walked": [
+    "5.2.7",
     "5.3.1",
     "5.3.2",
     "5.3.3",
     "5.3.4",
     "5.3.5",
     "5.3.6",
-    "5.3.7",
+    "5.3.7"
+   ],
+   "ot_not_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
    "status": "walked",
-   "why": "walked in 6 of 17 OT panels"
+   "why": "walked in 13 of 17 OT panels"
   },
   {
    "operation": "Hypergeometric Distribution",
@@ -1107,7 +1115,10 @@
     "Calc > Probability Distributions > Cumulative Distribution Function",
     "Calc > Probability Distributions > Probability Density Function"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-cumulative-distribution-function-cdf/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-probability-density-function-pdf/"
+   ],
    "ot_examples": [
     "5.2.2",
     "5.2.3",
@@ -1155,23 +1166,23 @@
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7"
-   ],
-   "ot_not_walked": [
+    "5.2.7",
     "5.3.1",
     "5.3.2",
     "5.3.3",
     "5.3.4",
     "5.3.5",
     "5.3.6",
-    "5.3.7",
+    "5.3.7"
+   ],
+   "ot_not_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
    "status": "walked",
-   "why": "walked in 6 of 17 OT panels"
+   "why": "walked in 13 of 17 OT panels"
   },
   {
    "operation": "Normal Probability",

@@ -1288,6 +1288,9 @@
    ],
    "ff": [
     "ANOVA (One-Way)",
+    "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
+    "Binomial Probability  P(X ≤ x)",
     "Chi-Square Critical Value",
     "Chi-Square Left-Tailed Probability (cdf)",
     "Chi-Square Right-Tailed Probability (cdf)",
@@ -1296,10 +1299,16 @@
     "Chi-Square Test for a Variance / Standard Deviation",
     "F Critical Value",
     "F-Probability (cdf)",
+    "Hypergeometric Probability  P(X = x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)",
     "Inverse Normal",
     "Minimum Sample Size",
     "Normal Probability (cdf)",
     "One-Proportion z-Test",
+    "Poisson Probability  P(X = x)",
+    "Poisson Probability  P(X > x) and P(X ≥ x)",
+    "Poisson Probability  P(X ≤ x)",
     "Two-Proportion z-Test",
     "Two-Sample F-Test (variances)",
     "Two-Sample Proportions z-Interval",
@@ -1376,13 +1385,13 @@
     "5.2.5": "walked",
     "5.2.6": "walked",
     "5.2.7": "walked",
-    "5.3.1": "not walked",
-    "5.3.2": "not walked",
-    "5.3.3": "not walked",
-    "5.3.4": "not walked",
-    "5.3.5": "not walked",
-    "5.3.6": "not walked",
-    "5.3.7": "not walked",
+    "5.3.1": "walked",
+    "5.3.2": "walked",
+    "5.3.3": "walked",
+    "5.3.4": "walked",
+    "5.3.5": "walked",
+    "5.3.6": "walked",
+    "5.3.7": "walked",
     "5.4.2": "not walked",
     "5.4.3": "not walked",
     "5.4.4": "not walked",
@@ -1787,9 +1796,9 @@
     "Poisson Probability  P(X ≤ x)"
    ],
    "ot_walk": {
-    "5.3.5": "not walked",
-    "5.3.6": "not walked",
-    "5.3.7": "not walked"
+    "5.3.5": "walked",
+    "5.3.6": "walked",
+    "5.3.7": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
@@ -2421,10 +2430,10 @@
     "Poisson Probability Distribution (table)"
    ],
    "ot_walk": {
-    "5.3.1": "not walked",
-    "5.3.2": "not walked",
-    "5.3.3": "not walked",
-    "5.3.4": "not walked"
+    "5.3.1": "walked",
+    "5.3.2": "walked",
+    "5.3.3": "walked",
+    "5.3.4": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-probability-density"
@@ -3388,13 +3397,13 @@
     "5.2.5": "walked",
     "5.2.6": "walked",
     "5.2.7": "walked",
-    "5.3.1": "not walked",
-    "5.3.2": "not walked",
-    "5.3.3": "not walked",
-    "5.3.4": "not walked",
-    "5.3.5": "not walked",
-    "5.3.6": "not walked",
-    "5.3.7": "not walked",
+    "5.3.1": "walked",
+    "5.3.2": "walked",
+    "5.3.3": "walked",
+    "5.3.4": "walked",
+    "5.3.5": "walked",
+    "5.3.6": "walked",
+    "5.3.7": "walked",
     "5.4.2": "not walked",
     "5.4.3": "not walked",
     "5.4.4": "not walked",

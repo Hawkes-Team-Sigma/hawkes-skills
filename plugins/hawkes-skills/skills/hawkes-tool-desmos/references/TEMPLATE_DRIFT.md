@@ -29,7 +29,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 7.2_sample_mean_left: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ5): 7.2_sample_mean_left: no label for column AF
 - 7.2_sample_mean_between: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BD
 - 7.3_sample_proportion_right: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL
-- 7.3_sample_proportion_between: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BK
+- 7.3_sample_proportion_between: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BE
 - 9.2_pooled_raw_interval: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 9.3_paired_interval: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 11.3_paired_test_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'

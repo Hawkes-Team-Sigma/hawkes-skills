@@ -1082,6 +1082,7 @@
     "Binomial Probability  P(X > x) and P(X ≥ x)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: CDF.BINOM",
     "Function: PDF.BINOM",
     "Transform > Compute Variable"
@@ -1149,6 +1150,7 @@
     "Poisson Probability  P(X > x) and P(X ≥ x)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: CDF.POISSON",
     "Function: MEAN",
     "Function: PDF.POISSON",
@@ -1186,10 +1188,9 @@
     "BEG_4e_5_3_TH4"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0 (134)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -1198,8 +1199,9 @@
     "5.3.6",
     "5.3.7"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Hypergeometric Distribution",
@@ -1221,6 +1223,7 @@
     "Hypergeometric Probability  P(X = x)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: CDF.HYPER",
     "Function: PDF.HYPER",
     "Transform > Compute Variable"

@@ -996,10 +996,9 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "16.0.20625.20206"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -1008,8 +1007,9 @@
     "5.3.6",
     "5.3.7"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Hypergeometric Distribution",

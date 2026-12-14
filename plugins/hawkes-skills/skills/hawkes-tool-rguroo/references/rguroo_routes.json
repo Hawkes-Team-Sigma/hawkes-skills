@@ -1124,23 +1124,23 @@
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7"
-   ],
-   "ot_not_walked": [
+    "5.2.7",
     "5.3.1",
     "5.3.2",
     "5.3.3",
     "5.3.4",
     "5.3.5",
     "5.3.6",
-    "5.3.7",
+    "5.3.7"
+   ],
+   "ot_not_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
    "status": "walked",
-   "why": "walked in 6 of 17 OT panels"
+   "why": "walked in 13 of 17 OT panels"
   },
   {
    "operation": "Poisson Distribution",
@@ -1222,23 +1222,23 @@
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7"
-   ],
-   "ot_not_walked": [
+    "5.2.7",
     "5.3.1",
     "5.3.2",
     "5.3.3",
     "5.3.4",
     "5.3.5",
     "5.3.6",
-    "5.3.7",
+    "5.3.7"
+   ],
+   "ot_not_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
    "status": "walked",
-   "why": "walked in 6 of 17 OT panels"
+   "why": "walked in 13 of 17 OT panels"
   },
   {
    "operation": "Hypergeometric Distribution",
@@ -1318,23 +1318,23 @@
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7"
-   ],
-   "ot_not_walked": [
+    "5.2.7",
     "5.3.1",
     "5.3.2",
     "5.3.3",
     "5.3.4",
     "5.3.5",
     "5.3.6",
-    "5.3.7",
+    "5.3.7"
+   ],
+   "ot_not_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
    "status": "walked",
-   "why": "walked in 6 of 17 OT panels"
+   "why": "walked in 13 of 17 OT panels"
   },
   {
    "operation": "Normal Probability",
