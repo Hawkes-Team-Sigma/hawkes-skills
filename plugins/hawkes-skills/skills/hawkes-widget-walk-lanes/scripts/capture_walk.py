@@ -24,6 +24,13 @@ For each .html widget it saves, under <walk>/<widget stem>/:
                               preview) and each choice answered; "under_12" lists the
                               states under 12 px (lesson 2.2 walk L2: 2.2a was 10 px at
                               320 px only once answered, the Explore 8.6 px in previews)
+    math_scripts.json         MathML script text (lesson 4.5 walk T6): per width, the sub-
+                              and superscripts of msub / msup / msubsup / mmultiscripts
+                              under 12 px ("under_12"; CF152: the 71% script size under the
+                              12 px floor), and scripts forced to their base's full size
+                              ("forced_full_size", the base over 12 px); "css_forced" lists
+                              the <style> rules that set font-size 1em / 100% / inherit on
+                              those elements (4.5c: mmultiscripts > * { font-size: 1em })
     builds.json               N builds from the test hook (__hwTest or __cyuTest), if present
 
 Screenshots and text are of the loaded state; lanes walk the steps themselves.
@@ -35,6 +42,7 @@ Screenshots and text are of the loaded state; lanes walk the steps themselves.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -114,9 +122,80 @@ OVERFLOW_JS = r"""
       }
     }
   }
+  // MathML scripts (lesson 4.5 walk T6): the sub- and superscripts of
+  // msub / msup / msubsup / mmultiscripts, shown or hidden at load (a payoff
+  // formula), under the 12 px floor (CF152: the browser draws scripts at 71%,
+  // so 14 px text gives 9.9 px scripts and 15.2 px gives 10.81 px), or forced
+  // to their base's full size (font-size:1em on the scripts: 4.5c's nCr read
+  // as "14 C" with a full-size 4). sr-only math is left out.
+  out.math_scripts = [];
+  const mseen = new Set();
+  const mtext = e => (e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+  for (const m of document.querySelectorAll('msub, msup, msubsup, mmultiscripts')) {
+    if (m.closest('.sr-only, .visually-hidden, script, template')) continue;
+    const kids = [...m.children];
+    if (kids.length < 2) continue;
+    const base = kids[0];
+    const scripts = kids.slice(1).filter(k => !/^(mprescripts|none)$/i.test(k.localName));
+    const bpx = parseFloat(getComputedStyle(base).fontSize);
+    const mr = m.getBoundingClientRect(), mcs = getComputedStyle(m);
+    const hidden = mr.width === 0 || mr.height === 0 || mcs.display === 'none' || mcs.visibility === 'hidden';
+    const holder = m.closest('math');
+    const where = holder && holder.parentElement ? desc(holder.parentElement) : desc(m);
+    for (const sc of scripts) {
+      const t = mtext(sc);
+      if (!t) continue;
+      const px = parseFloat(getComputedStyle(sc).fontSize);
+      const under = px < 12, forced = bpx > 12.01 && px >= bpx - 0.01;
+      if (!under && !forced) continue;
+      const key = m.localName + t + px + bpx + hidden;
+      if (mseen.has(key)) continue;
+      mseen.add(key);
+      out.math_scripts.push({el: where, element: m.localName, base: mtext(base), script: t,
+        font_px: Math.round(px * 100) / 100, base_px: Math.round(bpx * 100) / 100,
+        kind: under ? 'under_12' : 'forced_full_size', hidden});
+    }
+  }
   return out;
 }
 """
+
+# Lesson 4.5 walk T6: <style> rules that force a full-size font on MathML
+# scripts (font-size 1em / 100% / inherit / initial / unset on a selector that
+# names msub, msup, msubsup or mmultiscripts and reaches into it).
+SCRIPT_CSS_RE = re.compile(r"([^{}]*\b(?:msub|msup|msubsup|mmultiscripts)\b[^{}]*)\{([^{}]*)\}", re.I)
+FULL_SIZE_RE = re.compile(r"font-size\s*:\s*(?:1em|100%|inherit|initial|unset)\s*(?:!important)?\s*(?:;|$)", re.I)
+
+
+def css_forced_scripts(html_text):
+    out = []
+    for style in re.findall(r"<style[^>]*>([\s\S]*?)</style>", html_text, re.I):
+        style = re.sub(r"/\*[\s\S]*?\*/", " ", style)
+        for sel, body in SCRIPT_CSS_RE.findall(style):
+            sel = " ".join(sel.split())
+            if FULL_SIZE_RE.search(body) and re.search(r"(?:msub|msup|msubsup|mmultiscripts)\b[^,]*(?:>|\s)\s*\S", sel, re.I):
+                out.append(f"{sel} {{{' '.join(body.split())}}}")
+    return out
+
+
+def math_scripts_report(overflow_by_width, html_text, script_states=None):
+    """{css_forced, per_width: {w: {under_12, forced_full_size}}} from the
+    OVERFLOW_JS scans at load and the interacted states (lesson 4.5 walk
+    T6); an item found only after interaction carries its "state"."""
+    per = {}
+    for w, o in overflow_by_width.items():
+        items = list(o.get("math_scripts", []))
+        keys = {(x["element"], x["script"], x["font_px"], x["base_px"]) for x in items}
+        for st, got in (script_states or {}).get(w, {}).items():
+            for x in got:
+                k = (x["element"], x["script"], x["font_px"], x["base_px"])
+                if k not in keys:
+                    keys.add(k)
+                    items.append({**x, "state": st})
+        per[w] = {"under_12": [x for x in items if x["kind"] == "under_12"],
+                  "forced_full_size": [x for x in items if x["kind"] == "forced_full_size"]}
+    return {"css_forced": css_forced_scripts(html_text), "per_width": per}
+
 
 BUILDS_JS = r"""
 (n) => {
@@ -152,12 +231,13 @@ SVG_TEXT_JS = r"""
 # The states the graphs show in: load, each <select> option, each choice
 # answered (the page is reloaded before each choice by the caller).
 SVG_STATES_JS = r"""
-async ([MEASURE, CHOICE, SMALL]) => { const measure = eval(MEASURE), small = eval(SMALL), res = {}, html = {};
+async ([MEASURE, CHOICE, SMALL]) => { const measure = eval(MEASURE), small = eval(SMALL), res = {}, html = {}, scripts = {};
   const pause = () => new Promise(r => setTimeout(r, 400));
   // graph text, and (lesson 6.1 walk T5) HTML text under 14 px in the same state
   const take = (state) => { const a = measure(); if (a.length) res[state] = { min_px: Math.min(...a.map(x => x.px)),
     small: a.filter(x => x.px < 14).slice(0, 12) };
-    const h = small().small_text; if (h.length) html[state] = h; };
+    const o = small(), h = o.small_text; if (h.length) html[state] = h;
+    if (o.math_scripts && o.math_scripts.length) scripts[state] = o.math_scripts; };
   if (CHOICE < 0) {
     take('load');
     for (const sel of [...document.querySelectorAll('select')].slice(0, 4)) {
@@ -167,13 +247,13 @@ async ([MEASURE, CHOICE, SMALL]) => { const measure = eval(MEASURE), small = eva
         await pause(); take('preview ' + (sel.id ? '#' + sel.id : 'select') + ' = ' + o.textContent.trim().slice(0, 30));
       }
     }
-    return { states: res, html, choices: [...document.querySelectorAll('[role=radio],button.choice')].filter(e => !e.closest('[hidden]')).length };
+    return { states: res, html, scripts, choices: [...document.querySelectorAll('[role=radio],button.choice')].filter(e => !e.closest('[hidden]')).length };
   }
   const c = [...document.querySelectorAll('[role=radio],button.choice')].filter(e => !e.closest('[hidden]'))[CHOICE];
   if (c && !c.disabled && c.getAttribute('aria-disabled') !== 'true') {
     c.click(); await pause(); take('answered: ' + (c.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30));
   }
-  return { states: res, html }; }
+  return { states: res, html, scripts }; }
 """
 
 # Lesson 6.1 walk T5: walk forward through a widget the way a student who
@@ -183,7 +263,7 @@ async ([MEASURE, CHOICE, SMALL]) => { const measure = eval(MEASURE), small = eva
 # or else the first unanswered choice; never Start over or Reset. At most
 # ROUNDS clicks; the scan runs after each.
 FORWARD_JS = r"""
-async ([SMALL, ROUNDS]) => { const small = eval(SMALL), html = {};
+async ([SMALL, ROUNDS]) => { const small = eval(SMALL), html = {}, scripts = {};
   const pause = () => new Promise(r => setTimeout(r, 350));
   const vis = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && !e.closest('[hidden]'); };
@@ -204,17 +284,19 @@ async ([SMALL, ROUNDS]) => { const small = eval(SMALL), html = {};
       for (const e of boxes) { tried.add(e); e.value = '1';
         for (const ev of ['input', 'change']) e.dispatchEvent(new Event(ev, { bubbles: true })); }
       await pause();
-      const h = small().small_text;
-      if (h.length) html['forward ' + (k + 1) + ': typed 1 in ' + boxes.length + ' box(es)'] = h;
+      const o = small(), h = o.small_text, st = 'forward ' + (k + 1) + ': typed 1 in ' + boxes.length + ' box(es)';
+      if (h.length) html[st] = h;
+      if (o.math_scripts && o.math_scripts.length) scripts[st] = o.math_scripts;
       continue;
     }
     tried.add(t);
     try { t.click(); } catch (e) { break; }
     await pause();
-    const h = small().small_text;
-    if (h.length) html['forward ' + (k + 1) + ': ' + label(t).slice(0, 30)] = h;
+    const o = small(), h = o.small_text, st = 'forward ' + (k + 1) + ': ' + label(t).slice(0, 30);
+    if (h.length) html[st] = h;
+    if (o.math_scripts && o.math_scripts.length) scripts[st] = o.math_scripts;
   }
-  return html; }
+  return { html, scripts }; }
 """
 
 INNER_TEXT_JS = r"""
@@ -239,23 +321,38 @@ def _merge_html(into, got, load_keys):
         into.setdefault(st, []).extend(x for x in new if (x["el"], x["font_px"]) not in have)
 
 
+def _merge_scripts(into, got):
+    """Keep each MathML script finding once (lesson 4.5 walk T6), under the
+    first state it shows in."""
+    have = {(x["element"], x["script"], x["font_px"], x["base_px"]) for v in into.values() for x in v}
+    for st, items in got.items():
+        new = [x for x in items if (x["element"], x["script"], x["font_px"], x["base_px"]) not in have]
+        if new:
+            into.setdefault(st, []).extend(new)
+            have |= {(x["element"], x["script"], x["font_px"], x["base_px"]) for x in new}
+
+
 def svg_states(page, url, max_choices=6, loads=3, rounds=25):
     """Graph text in every state at this width: load and the <select>
     previews on this page, then each choice answered on a fresh load (an
     answer can lock the question), on `loads` loads, since a randomized
     widget draws another scenario each time (2.2a was under 12 px in 2 of 4).
-    Returns ({state: {min_px, small}}, {state: [HTML text under 14 px]}): the
+    Returns ({state: {min_px, small}}, {state: [HTML text under 14 px]},
+    {state: [MathML scripts under 12 px or forced to full size]}): the
     graph states keep the smallest per state; the HTML states (lesson 6.1
     walk T5) list only text under 14 px that the load scan did not already
-    list, including a forward walk on one more fresh load (FORWARD_JS)."""
+    list, including a forward walk on one more fresh load (FORWARD_JS); the
+    MathML script states (lesson 4.5 walk T6) list each script once, at the
+    first state it shows in."""
     try:
         load_items = page.evaluate(OVERFLOW_JS)["small_text"]
         first = page.evaluate(SVG_STATES_JS, [SVG_TEXT_JS, -1, OVERFLOW_JS])
     except Exception as e:  # noqa: BLE001
-        return {"error": {"min_px": 99, "small": [str(e)[:120]]}}, {}
+        return {"error": {"min_px": 99, "small": [str(e)[:120]]}}, {}, {}
     load_keys = {(x["el"], x["font_px"]) for x in load_items}
-    states, html = dict(first["states"]), {}
+    states, html, scripts = dict(first["states"]), {}, {}
     _merge_html(html, first.get("html", {}), load_keys)
+    _merge_scripts(scripts, first.get("scripts", {}))
     for _ in range(loads):
         for i in range(min(first.get("choices", 0), max_choices)):
             try:
@@ -263,18 +360,21 @@ def svg_states(page, url, max_choices=6, loads=3, rounds=25):
                 page.wait_for_timeout(800)
                 got = page.evaluate(SVG_STATES_JS, [SVG_TEXT_JS, i, OVERFLOW_JS])
             except Exception:  # noqa: BLE001
-                return states, html
+                return states, html, scripts
             for k, v in got["states"].items():
                 if k not in states or v["min_px"] < states[k]["min_px"]:
                     states[k] = v
             _merge_html(html, got.get("html", {}), load_keys)
+            _merge_scripts(scripts, got.get("scripts", {}))
     try:
         page.goto(url, wait_until="load")
         page.wait_for_timeout(800)
-        _merge_html(html, page.evaluate(FORWARD_JS, [OVERFLOW_JS, rounds]), load_keys)
+        fw = page.evaluate(FORWARD_JS, [OVERFLOW_JS, rounds])
+        _merge_html(html, fw.get("html", {}), load_keys)
+        _merge_scripts(scripts, fw.get("scripts", {}))
     except Exception:  # noqa: BLE001
         pass
-    return states, html
+    return states, html, scripts
 
 
 def capture_small_text(page_factory, html: Path, out_dir: Path, widths=(780, 320)):
@@ -290,24 +390,31 @@ def capture_small_text(page_factory, html: Path, out_dir: Path, widths=(780, 320
             page.goto(url, wait_until="load")
             page.wait_for_timeout(1500)
             o = page.evaluate(OVERFLOW_JS)
-            load, hidden = o["small_text"], o["hidden_small_text"]
-            _, st = svg_states(page, url, loads=1)
+            load, hidden, scripts = o["small_text"], o["hidden_small_text"], list(o.get("math_scripts", []))
+            _, st, sst = svg_states(page, url, loads=1)
+            for v in sst.values():
+                scripts.extend(x for x in v if x not in scripts)
         except Exception as e:  # noqa: BLE001
-            load, hidden, st = [], [], {"error": [{"el": "-", "font_px": 0, "text": str(e)[:120]}]}
+            load, hidden, scripts, st = [], [], [], {"error": [{"el": "-", "font_px": 0, "text": str(e)[:120]}]}
         ctx.close()
-        res[str(w)] = {"load": load, "states": st, "hidden_at_load": hidden}
+        res[str(w)] = {"load": load, "states": st, "hidden_at_load": hidden, "math_scripts": scripts}
+    res["css_forced_math_scripts"] = css_forced_scripts(html.read_text(encoding="utf-8", errors="replace"))
     (out_dir / "small_text_states.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
-    n_load = sum(len(v["load"]) for v in res.values())
-    n_states = sum(len(x) for v in res.values() for x in v["states"].values())
-    n_hidden = sum(len(v["hidden_at_load"]) for v in res.values())
+    widths_res = [v for k, v in res.items() if k != "css_forced_math_scripts"]
+    n_load = sum(len(v["load"]) for v in widths_res)
+    n_states = sum(len(x) for v in widths_res for x in v["states"].values())
+    n_hidden = sum(len(v["hidden_at_load"]) for v in widths_res)
+    n_under = sum(1 for v in widths_res for x in v["math_scripts"] if x["kind"] == "under_12")
+    n_forced = sum(1 for v in widths_res for x in v["math_scripts"] if x["kind"] == "forced_full_size")
     return (f"{html.name}: {n_load} small-text items at load, {n_states} more after interaction, "
-            f"{n_hidden} in parts hidden at load")
+            f"{n_hidden} in parts hidden at load, {n_under} MathML script(s) under 12 px, "
+            f"{n_forced} forced to full size, {len(res['css_forced_math_scripts'])} CSS rule(s) forcing it")
 
 
 def capture(page_factory, html: Path, out_dir: Path, n_builds: int):
     out_dir.mkdir(parents=True, exist_ok=True)
     url = html.resolve().as_uri()
-    console, overflow, svg_text, html_states = [], {}, {}, {}
+    console, overflow, svg_text, html_states, script_states = [], {}, {}, {}, {}
     for w in WIDTHS + ["780z200"]:
         zoom = w == "780z200"
         width = 390 if zoom else w  # 780 px at 200% zoom = 390 CSS px viewport, scale 2
@@ -331,7 +438,7 @@ def capture(page_factory, html: Path, out_dir: Path, n_builds: int):
                 json.dumps(builds if builds is not None else {"hook": "none (fixed content or no test hook)"}, indent=1),
                 encoding="utf-8")
         if not zoom:  # last: it reloads the page and answers choices
-            svg_text[str(w)], html_states[str(w)] = svg_states(page, url)
+            svg_text[str(w)], html_states[str(w)], script_states[str(w)] = svg_states(page, url)
         ctx.close()
     (out_dir / "console.txt").write_text("\n".join(console) or "no errors, warnings or failed requests", encoding="utf-8")
     (out_dir / "overflow.json").write_text(json.dumps(overflow, indent=1), encoding="utf-8")
@@ -340,13 +447,19 @@ def capture(page_factory, html: Path, out_dir: Path, n_builds: int):
                                            encoding="utf-8")
     (out_dir / "small_text_states.json").write_text(json.dumps(html_states, indent=1, ensure_ascii=False),
                                                     encoding="utf-8")
+    ms = math_scripts_report(overflow, html.read_text(encoding="utf-8", errors="replace"), script_states)
+    (out_dir / "math_scripts.json").write_text(json.dumps(ms, indent=1, ensure_ascii=False), encoding="utf-8")
+    n_ms_under = sum(len(v["under_12"]) for v in ms["per_width"].values())
+    n_ms_forced = sum(len(v["forced_full_size"]) for v in ms["per_width"].values())
     n_over = sum(len(v["overflow"]) for v in overflow.values())
     n_small = sum(len(v["small_text"]) for v in overflow.values())
     n_after = sum(len(x) for st in html_states.values() for x in st.values())
     n_hidden = sum(len(v.get("hidden_small_text", [])) for v in overflow.values())
     return (f"{html.name}: {len(console)} console lines, {n_over} overflow boxes, {n_small} small-text items, "
             f"{n_after} more small-text items after interaction, {n_hidden} in parts hidden at load, "
-            f"graph text under 12 px at 320 px in {len(under.get('320', []))} state(s)")
+            f"graph text under 12 px at 320 px in {len(under.get('320', []))} state(s), "
+            f"{n_ms_under} MathML script(s) under 12 px, {n_ms_forced} forced to full size, "
+            f"{len(ms['css_forced'])} CSS rule(s) forcing it")
 
 
 def main():
