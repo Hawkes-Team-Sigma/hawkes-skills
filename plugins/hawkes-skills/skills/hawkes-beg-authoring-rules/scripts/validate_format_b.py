@@ -6003,6 +6003,8 @@ def check_cross_field(data, errors, warnings):
         # command as the student types it: its arguments are not prose (2026-11-17)
         bare = re.sub(r'<math.*?</math>|<style.*?</style>|<table.*?</table>|<samp\b.*?</samp>',
                       ' ', text, flags=re.S)
+        # a command typed in aria-hidden <code> (tech blocks; its sr-only twin holds the math): H, Hala 2026-12-14
+        bare = _HIDDEN_CODE.sub(' ', bare)
         for m in re.finditer(r'@Variable\.(\w+)\[(\w+)\]', bare):
             if (m.group(1), m.group(2)) not in numeric_cols:
                 continue
@@ -8202,6 +8204,16 @@ def _set_columns(data):
     return cols
 
 
+_HIDDEN_CODE = re.compile(r'<span aria-hidden="true">(?:(?!</span>).)*?<code>(?:(?!</span>).)*?</span>', re.S)
+
+
+def _in_hidden_code(text, pos):
+    """Is pos inside an aria-hidden span holding a typed <code> command (a tech block's visible command, whose
+    spoken twin is the sr-only line)? There a value is plain typed text: math would be a Tab stop NVDA cannot
+    read (axe aria-hidden-focus). Hala 'Yes, allow both' 2026-12-14 (H)."""
+    return any(m.start() < pos < m.end() for m in _HIDDEN_CODE.finditer(text))
+
+
 def check_text_variable_number(data, errors):
     """A plain-text @Variable whose cells are all numbers. House rule: every number goes in the Expression
     Builder. 6.3's Table-tab caption ('the row z = @Variable.V[S] in column @Variable.V[T] ...') held
@@ -8223,6 +8235,8 @@ def check_text_variable_number(data, errors):
             pre = text[:m.start()]
             if max(pre.rfind('<td'), pre.rfind('<th')) > max(pre.rfind('</td>'), pre.rfind('</th>')):
                 continue   # lookup-table cells stay plain, like the static z-table (open question to Hala)
+            if _in_hidden_code(text, m.start()):
+                continue   # a value typed in an aria-hidden command: its spoken twin carries the math (H, Hala 2026-12-14)
             key = (m.group(1), m.group(2))
             cells = [str(c) for c in cols.get(key, []) if str(c).strip() != ""]
             if cells and all(re.fullmatch(r"\s*(1[89]|20)\d\d\s*", c) for c in cells):
