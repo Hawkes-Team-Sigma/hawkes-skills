@@ -264,6 +264,12 @@ This skill cannot run the capture.
   The stale `0` comes from the driver setting the app's form objects directly (no keyboard
   event reaches the calculator), not from Enter vs Preview: whether a student's Enter alone
   refreshes the box was not measured (OT walk 5.2), so the steps say Preview.
+  **Measured in OT walk 5.3 (Rguroo 3.6, D2 = A, Hala 2026-12-14):** pressing Enter in a parameter
+  box of the Discrete calculator (typed in **Mean**) runs the calculation; a Preview afterwards warns
+  "Nothing has been changed. Do you want to continue?" with **Preview anyway** / **Cancel**
+  (`phaseB/rguroo/enter_test_crops.png`). Enter in the **Value** box, and which warning button keeps
+  the result, were not measured. The steps keep Preview and never name Enter or the warning
+  (`hawkes-tool-rguroo/references/rguroo_quirks.md`).
 - The driver sets values through the app's own form objects by stable internal field name
   (`IValProp`, `IDist`, `IParam1`–`3`, `IType`, `IValue1`/`2`, `Include1`/`2`, `BGraph`).
   Rguroo's element ids are regenerated per load, so clicking fields or coordinates is hopeless
