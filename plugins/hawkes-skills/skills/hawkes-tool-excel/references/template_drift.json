@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "tool": "Excel",
   "templates": 105,
   "with_card": 105,
   "findings": {
-   "D": 10,
-   "R": 19,
-   "E": 2
+   "R": 23,
+   "E": 2,
+   "D": 9
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -24,7 +24,7 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for variable reference @Variable.VAR[R]"
    ]
   },
   {
@@ -428,7 +428,9 @@
    "operations": [
     "Binomial Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.2.5_other_technologies_inline.html): 5.2_binomial_cumulative_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C"
+   ]
   },
   {
    "template": "5.2_binomial_more_than_ot",
@@ -499,7 +501,9 @@
    "operations": [
     "Poisson Distribution"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.3.6_other_technologies_inline.html): 5.3_poisson_more_than_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C"
+   ]
   },
   {
    "template": "5.3_poisson_fewer_than_ot",
@@ -942,7 +946,9 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (F Critical Value): 9.5_f_critical_ff: post_re pattern not found: in\\ <b>Probability</b>\\.\\ Read\\ <b>Value</b>\\."
+   ]
   },
   {
    "template": "9.1_critical_z_ot",

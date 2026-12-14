@@ -1,6 +1,6 @@
-# R routes (built 2026-12-13)
+# R routes (built 2026-12-14)
 
-Operations: 94 (Function Finder). walked 18, built, not walked 38, FF only 38, gap 0, not in R 0. OT R panels walked: 41 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 19, built, not walked 37, FF only 38, gap 0, not in R 0. OT R panels walked: 46 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -53,7 +53,6 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Box Plot | 3 | boxplot, bxp, c, data.frame, list, matrix | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, min, quantile, sd, sqrt, sum, summary, table, var | 11 (0) | 4 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | c, ecdf, quantile | 6 (0) | 3 | built, not walked: no OT panel walked yet |
-| Binomial Distribution | 5 | Arithmetic, dbinom, pbinom | 6 (0) | 7 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | dhyper, phyper | 4 (0) | 1 | built, not walked: no OT panel walked yet |
 | Poisson Distribution | 5 | data.frame, dpois, ppois | 7 (0) | 8 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | qnorm | 7 (0) | 9 | built, not walked: no OT panel walked yet |
@@ -90,10 +89,11 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Pie Chart | 2 | c, factor, pie, table | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
 | Stacked Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
-| Combination  (nCr) | 4 | choose | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
+| Combination  (nCr) | 4 | choose | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
 | Factorial  (n!) | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
 | Permutation  (nPr) | 4 | Arithmetic, factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
+| Binomial Distribution | 5 | Arithmetic, dbinom, pbinom | 6 (6) | 7 | walked: walked in 6 of 6 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | aov, c, factor, qf, rep, summary | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | pf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |

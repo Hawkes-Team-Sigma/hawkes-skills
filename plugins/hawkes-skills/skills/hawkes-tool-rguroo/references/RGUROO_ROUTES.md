@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-13)
+# Rguroo routes (built 2026-12-14)
 
-Operations: 94 (Function Finder). walked 20, built, not walked 31, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 41 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 23, built, not walked 28, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 46 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -58,9 +58,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Box Plot | 3 | Boxplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Import Dataset, Numerical Summaries, Summary Statistic | 17 (0) | 10 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (0) | 11 | built, not walked: no OT panel walked yet |
-| Binomial Distribution | 5 | Discrete: Binomial, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
-| Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
-| Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (0) | 20 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | Proportion Inference > One Population | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -88,11 +85,14 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Pie Chart | 2 | Level Editor, Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Stacked Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
-| Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
-| Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
-| Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
-| Permutation  (nPr) | 4 | Scientific Calculator (Desmos), nPr | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Permutation  (nPr) | 4 | Scientific Calculator (Desmos), nPr | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Binomial Distribution | 5 | Discrete: Binomial, Probability Calculator > Discrete | 17 (6) | 16 | walked: walked in 6 of 17 OT panels |
 | Discrete Random Variable | 5 | Numerical Summaries | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (6) | 16 | walked: walked in 6 of 17 OT panels |
+| Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (6) | 16 | walked: walked in 6 of 17 OT panels |
 | Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (1) | 33 | walked: walked in 1 of 31 OT panels |
 | F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (1) | 4 | walked: walked in 1 of 2 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |

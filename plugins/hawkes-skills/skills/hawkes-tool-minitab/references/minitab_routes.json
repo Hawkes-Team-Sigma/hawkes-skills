@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-13",
+  "minitab_version_now": "web-2026-12-14",
   "ot_panels_no_route": [],
   "qb_files_no_route": [
    "BEG_4e_3_3_TB8"
@@ -711,14 +711,15 @@
     "4.5.7",
     "4.5.9",
     "4.6.1a",
-    "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [],
+   "ot_not_walked": [
+    "4.6.1b"
+   ],
    "status": "walked",
-   "why": "walked in 8 of 8 OT panels"
+   "why": "walked in 7 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -954,16 +955,18 @@
     "BEG_4e_5_4_CQ7"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-14"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.2.2",
     "5.2.3",
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7",
+    "5.2.7"
+   ],
+   "ot_not_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -976,8 +979,8 @@
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 17 OT panels"
   },
   {
    "operation": "Poisson Distribution",
@@ -1049,16 +1052,18 @@
     "BEG_4e_5_4_CQ7"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-14"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.2.2",
     "5.2.3",
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7",
+    "5.2.7"
+   ],
+   "ot_not_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -1071,8 +1076,8 @@
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 17 OT panels"
   },
   {
    "operation": "Hypergeometric Distribution",
@@ -1141,16 +1146,18 @@
     "BEG_4e_5_4_CQ7"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-14"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.2.2",
     "5.2.3",
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7",
+    "5.2.7"
+   ],
+   "ot_not_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -1163,8 +1170,8 @@
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 17 OT panels"
   },
   {
    "operation": "Normal Probability",

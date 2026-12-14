@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -704,14 +704,15 @@
     "4.5.7",
     "4.5.9",
     "4.6.1a",
-    "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [],
+   "ot_not_walked": [
+    "4.6.1b"
+   ],
    "status": "walked",
-   "why": "walked in 8 of 8 OT panels"
+   "why": "walked in 7 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -949,10 +950,9 @@
     "BEG_4e_5_2_TH5"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.2.2",
     "5.2.3",
     "5.2.4",
@@ -960,8 +960,9 @@
     "5.2.6",
     "5.2.7"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "Poisson Distribution",

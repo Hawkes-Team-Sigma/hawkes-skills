@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
   "excel_version_now": "16.0.20625.20206",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
@@ -178,17 +178,17 @@
     "Binomial Probability Distribution (table)"
    ],
    "ot_walk": {
-    "5.2.2": "not walked",
-    "5.2.3": "not walked",
-    "5.2.4": "not walked",
-    "5.2.5": "not walked",
-    "5.2.6": "not walked",
-    "5.2.7": "not walked"
+    "5.2.2": "walked",
+    "5.2.3": "walked",
+    "5.2.4": "walked",
+    "5.2.5": "walked",
+    "5.2.6": "walked",
+    "5.2.7": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/binom-dist-function"
    ],
-   "tool_docs_key": null,
+   "tool_docs_key": "excel_binom_dist",
    "mentioned_only": {
     "qb": [
      "BEG_4e_5_2_CQ10",
@@ -422,7 +422,7 @@
     "4.5.7": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "walked",
+    "4.6.1b": "changed since walk",
     "4.6.3": "walked",
     "4.6.4a": "walked",
     "4.6.4b": "walked"

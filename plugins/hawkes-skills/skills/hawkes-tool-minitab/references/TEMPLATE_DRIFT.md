@@ -1,6 +1,6 @@
-# Minitab tech-block template drift (2026-12-13)
+# Minitab tech-block template drift (2026-12-14)
 
-105 templates in tech_block_templates.json; 105 have a Minitab card. Findings: C 3, D 10, E 2, R 19.
+105 templates in tech_block_templates.json; 105 have a Minitab card. Findings: C 3, D 9, E 2, R 23.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -18,9 +18,8 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.2_population_sd_cv_ot: teaches Calc: MEAN, Calc: STDEV, which no Finder card teaches
 - 3.2_population_variance: teaches Calc: STDEV, which no Finder card teaches
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (10)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (9)
 
-- 9.2_pooled_summary_critical_value: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock
 - 8.4_min_sample_size_proportion_ot: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.1_margin_of_error_ot: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_f_critical_ot: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
@@ -31,8 +30,9 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.3_percentile_value_ot: differs from a rebuild from its source (ch03/Example_3.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_value_ot
 - 3.3_percentile_value_file_ot: differs from a rebuild from its source (ch03/Example_3.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_value_file_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (19)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (23)
 
+- 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for variable reference @Variable.VAR[R]
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
 - 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY
 - 7.2_sample_mean_right: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF
@@ -45,12 +45,15 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 11.3_paired_test_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'
 - 5.1_expected_value_ot: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD
 - 5.2_binomial_equal_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI
+- 5.2_binomial_cumulative_ot: its recipe no longer rebuilds from the source (ch05/Example_5.2.5_other_technologies_inline.html): 5.2_binomial_cumulative_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C
 - 5.2_binomial_more_than_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S
 - 5.2_binomial_at_least_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column P
+- 5.3_poisson_more_than_ot: its recipe no longer rebuilds from the source (ch05/Example_5.3.6_other_technologies_inline.html): 5.3_poisson_more_than_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C
 - 5.4_hypergeometric_ot: its recipe no longer rebuilds from the source (BEG 4e 5.4.CQ7): 5.4_hypergeometric_ot: no label for column U
 - 11.4_two_proportion_z_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.4.TH10): 11.4_two_proportion_z_statistic: pattern not found: 'Highlight\\ <span\\ aria\\-hidden="true">\\&gt;p2</span><span\\ class="sr\\-only">greater\\ than\\ p\\ 2</s
 - 10.7_association: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association: pattern not found: 'choose\\ <b>1:\\[A\\]</b>'
 - 10.7_association_statistic: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association_statistic: pattern not found: 'choose\\ <b>1:\\[A\\]</b>'
+- 9.5_f_critical_ff: its recipe no longer rebuilds from the source (F Critical Value): 9.5_f_critical_ff: post_re pattern not found: in\ <b>Probability</b>\.\ Read\ <b>Value</b>\.
 - 6.2_area_one_z_ot: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W
 
 ## E. QB questions that differ from the template (advisory) (2)

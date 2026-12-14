@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -763,16 +763,17 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
-    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [],
+   "ot_not_walked": [
+    "4.6.1b"
+   ],
    "status": "walked",
-   "why": "walked in 20 of 20 OT panels"
+   "why": "walked in 19 of 20 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -854,16 +855,17 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
-    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [],
+   "ot_not_walked": [
+    "4.6.1b"
+   ],
    "status": "walked",
-   "why": "walked in 20 of 20 OT panels"
+   "why": "walked in 19 of 20 OT panels"
   },
   {
    "operation": "Permutation  (nPr)",
@@ -945,16 +947,17 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
-    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [],
+   "ot_not_walked": [
+    "4.6.1b"
+   ],
    "status": "walked",
-   "why": "walked in 20 of 20 OT panels"
+   "why": "walked in 19 of 20 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -1029,16 +1032,17 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
-    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [],
+   "ot_not_walked": [
+    "4.6.1b"
+   ],
    "status": "walked",
-   "why": "walked in 20 of 20 OT panels"
+   "why": "walked in 19 of 20 OT panels"
   },
   {
    "operation": "Binomial Distribution",
@@ -1069,7 +1073,8 @@
     "Probability Calculator > Discrete"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html",
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-discrete-binomial-poisson-hypergeometric-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1110,16 +1115,18 @@
     "BEG_4e_5_4_CQ7"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.2.2",
     "5.2.3",
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7",
+    "5.2.7"
+   ],
+   "ot_not_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -1132,8 +1139,8 @@
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 17 OT panels"
   },
   {
    "operation": "Poisson Distribution",
@@ -1164,7 +1171,8 @@
     "Probability Calculator > Discrete"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html",
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-discrete-binomial-poisson-hypergeometric-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1205,16 +1213,18 @@
     "BEG_4e_5_4_CQ7"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.2.2",
     "5.2.3",
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7",
+    "5.2.7"
+   ],
+   "ot_not_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -1227,8 +1237,8 @@
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 17 OT panels"
   },
   {
    "operation": "Hypergeometric Distribution",
@@ -1258,7 +1268,7 @@
     "Probability Calculator > Discrete"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-discrete-binomial-poisson-hypergeometric-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1299,16 +1309,18 @@
     "BEG_4e_5_4_CQ7"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.2.2",
     "5.2.3",
     "5.2.4",
     "5.2.5",
     "5.2.6",
-    "5.2.7",
+    "5.2.7"
+   ],
+   "ot_not_walked": [
     "5.3.1",
     "5.3.2",
     "5.3.3",
@@ -1321,8 +1333,8 @@
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 17 OT panels"
   },
   {
    "operation": "Normal Probability",

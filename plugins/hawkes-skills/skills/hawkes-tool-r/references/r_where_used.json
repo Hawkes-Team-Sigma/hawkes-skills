@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -785,7 +785,7 @@
     "4.5.7": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "walked",
+    "4.6.1b": "changed since walk",
     "4.6.3": "walked",
     "4.6.4a": "walked",
     "4.6.4b": "walked"
@@ -990,15 +990,17 @@
     "Binomial Probability Distribution (table)"
    ],
    "ot_walk": {
-    "5.2.2": "not walked",
-    "5.2.3": "not walked",
-    "5.2.4": "not walked"
+    "5.2.2": "walked",
+    "5.2.3": "walked",
+    "5.2.4": "walked"
    },
    "r_help": [
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html"
+    "https://search.r-project.org/R/refmans/stats/html/Binomial.html"
    ],
    "tool_docs_keys": [
-    "r_help_binomial"
+    "r_dbinom",
+    "r_help_binomial",
+    "r_pbinom"
    ],
    "tpl": [
     "5.2_binomial_equal_ot"
@@ -1888,15 +1890,17 @@
     "Binomial Probability  P(X ≤ x)"
    ],
    "ot_walk": {
-    "5.2.5": "not walked",
-    "5.2.6": "not walked",
-    "5.2.7": "not walked"
+    "5.2.5": "walked",
+    "5.2.6": "walked",
+    "5.2.7": "walked"
    },
    "r_help": [
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html"
+    "https://search.r-project.org/R/refmans/stats/html/Binomial.html"
    ],
    "tool_docs_keys": [
-    "r_help_binomial"
+    "r_dbinom",
+    "r_help_binomial",
+    "r_pbinom"
    ],
    "tpl": [
     "5.2_binomial_at_least_ot",

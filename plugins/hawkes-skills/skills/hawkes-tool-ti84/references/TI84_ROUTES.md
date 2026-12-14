@@ -1,4 +1,4 @@
-# TI-84 routes (built 2026-12-13)
+# TI-84 routes (built 2026-12-14)
 
 Operations: 94 (Function Finder). built 48, FF only 11, gap 12, not in TI-84 23. Book screens: 127 examples. QB books scanned: BEG4 (90 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
 

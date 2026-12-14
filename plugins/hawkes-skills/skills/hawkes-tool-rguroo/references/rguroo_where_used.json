@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -624,12 +624,12 @@
     "Binomial Probability Distribution (table)"
    ],
    "ot_walk": {
-    "5.2.2": "not walked",
-    "5.2.3": "not walked",
-    "5.2.4": "not walked",
-    "5.2.5": "not walked",
-    "5.2.6": "not walked",
-    "5.2.7": "not walked"
+    "5.2.2": "walked",
+    "5.2.3": "walked",
+    "5.2.4": "walked",
+    "5.2.5": "walked",
+    "5.2.6": "walked",
+    "5.2.7": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/probability-calculator.html"
@@ -1627,12 +1627,12 @@
     "Poisson Probability Distribution (table)"
    ],
    "ot_walk": {
-    "5.2.2": "not walked",
-    "5.2.3": "not walked",
-    "5.2.4": "not walked",
-    "5.2.5": "not walked",
-    "5.2.6": "not walked",
-    "5.2.7": "not walked",
+    "5.2.2": "walked",
+    "5.2.3": "walked",
+    "5.2.4": "walked",
+    "5.2.5": "walked",
+    "5.2.6": "walked",
+    "5.2.7": "walked",
     "5.3.1": "not walked",
     "5.3.2": "not walked",
     "5.3.3": "not walked",
@@ -1882,7 +1882,7 @@
     "4.5.8": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "walked",
+    "4.6.1b": "changed since walk",
     "4.6.2a": "walked",
     "4.6.2b": "walked",
     "4.6.3": "walked",
@@ -2195,7 +2195,7 @@
     "4.5.7": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "walked",
+    "4.6.1b": "changed since walk",
     "4.6.3": "walked",
     "4.6.4a": "walked",
     "4.6.4b": "walked"

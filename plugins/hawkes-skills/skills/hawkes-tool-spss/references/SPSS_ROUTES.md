@@ -1,6 +1,6 @@
-# SPSS routes (built 2026-12-13)
+# SPSS routes (built 2026-12-14)
 
-Operations: 94 (Function Finder). walked 17, built, not walked 36, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 41 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 18, built, not walked 35, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 46 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -55,7 +55,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Box Plot | 3 | Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Chart Builder > Boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (0) | 11 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (0) | 9 | built, not walked: no OT panel walked yet |
-| Binomial Distribution | 5 | Function: CDF.BINOM, Function: PDF.BINOM, Transform > Compute Variable | 6 (0) | 7 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | Function: CDF.HYPER, Function: PDF.HYPER, Transform > Compute Variable | 4 (0) | 1 | built, not walked: no OT panel walked yet |
 | Poisson Distribution | 5 | Function: CDF.POISSON, Function: MEAN, Function: PDF.POISSON, Transform > Compute Variable | 7 (0) | 8 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 7 (0) | 9 | built, not walked: no OT panel walked yet |
@@ -88,10 +87,11 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Random Samples | 1 | Data > Select Cases > Random sample, Function: RV.UNIFORM, Function: TRUNC, Transform > Compute Variable, Transform > Random Number Generators | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pareto Chart | 2 | Analyze > Quality Control > Pareto Charts, Edit > Paste with Variable Names | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pie Chart | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
-| Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
-| Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
-| Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Binomial Distribution | 5 | Function: CDF.BINOM, Function: PDF.BINOM, Transform > Compute Variable | 6 (6) | 7 | walked: walked in 6 of 6 OT panels |
 | Discrete Random Variable | 5 | Analyze > Descriptive Statistics > Population Descriptives, Data > Weight Cases, Pivot table > Cell Format decimals | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (3) | 22 | walked: walked in 3 of 26 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
