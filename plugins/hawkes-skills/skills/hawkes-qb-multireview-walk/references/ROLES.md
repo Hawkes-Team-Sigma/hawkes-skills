@@ -48,7 +48,14 @@ the known values:", Therefore line).
 **Every Hint gets a verdict (Hala 2026-12-07, BINDING).** HINTS.md in the walk folder lists every Hint (H01,
 H02, ...) with the formulas its Solution uses and its key. In your findings write one line per id, "H07 PASS" or
 "H07 FAIL <rule> <exact fix>", none skipped; scripts/check_merged.py blocks the list when an id has no verdict.
-Apply the test to each: with only the question and the Hint, can a student type or pick the answer without doing
+**Test 1, the whole Hint against the whole Solution (Hala 2026-12-14, BINDING).** HINTS.md gives each part's whole
+Solution (tech block cut). Under SOLUTION USES list every piece of knowledge that Solution uses: the rule or
+definition, each condition it checks before the method (np ≥ 10 and n(1 − p) ≥ 10, n ≥ 30), the distribution, each
+formula with what its letters mean, the technology link when the Solution has a tech block. Each piece must be in the
+Hint in general form; one missing piece is "FAIL missing <piece>" with the sentence to add. Reading the Hint's words
+alone is not this test: 7.3.RD1 Part 2 and 8 more Hints (7.3.RD2, TB7-TB10, TB12, 10.4.TH4) checked the condition in
+the Solution, passed every walk and check, and Elite found the Hint never named it (2026-12-14).
+**Test 2, level.** Apply the test to each: with only the question and the Hint, can a student type or pick the answer without doing
 the step? FAIL also for steps in order ("Decide ... Then ..."), an applied instruction ("Locate ...", "Find the
 difference ...", "Convert ... Then use the table ..."), a fact that decides between choices or repeats the key's
 wording, and a missing Solution formula (hint-gives-solution-formula). An earlier audit, an earlier walk or an Elite

@@ -239,6 +239,10 @@ one investigation told across lessons, so the review adds what a lesson walk can
   found by reviewers and dropped as "passed an earlier audit"; one was put in by the walk's own fix; the rest no
   lane was made to read. Hence: no pass carries over (MERGER.md), every Hint gets a verdict (HINTS.md, blocking),
   every changed Hint is re-tested (Step 4), and the walk folder is committed.
+- Hint completeness (2026-12-14): the hint test read the Hint's words (giveaways, level) and only the Solution's
+  formulas, so a Hint that left out the condition the Solution checks (np >= 10, n(1 - p) >= 10) passed. Elite found
+  it on 7.3.RD1; 8 more Hints had the same gap. Hence: HINTS.md shows the whole Solution and the math reviewer lists
+  what it uses and checks each piece is in the Hint (ROLES.md math, Test 1).
 - TH10: the four lanes were complementary and agreement across lanes was a strong signal; a merged sentence was
   wrong for its question (intervals named in a lesson with none), so the merger checks each fix against the
   question it lands in; the closer rule (7c) had been dropped as "no rule" in an earlier walk, so DECIDED.md is
