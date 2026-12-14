@@ -131,3 +131,20 @@ Desmos values come from the browser pane (`tdist(df[, shift, scale]).inversecdf(
 saved as [[job index, [values]], ...] and read with `desmos <file>`. For a critical t the key check multiplies the
 value the tool SHOWS (the card's places) by the standard error column, since that is what the student types.
 
+
+## Data-driven t cards (BEG4 thread TH1, 2026-12-13)
+
+`data_t_cards.py` reads the cards ci_cards SKIPs because the Result label holds a token ("critical t for a [0.95]
+confidence interval ~ [2.262157]"), the commands stand on the data table ("x <- c(...) with the 1990s values"), or
+the procedure has no ci_cards runner: critical t, one-sample t interval from data, pooled two-sample t interval,
+paired t interval, paired t statistic. Questions with no versions only. The card's value is the token after `~` on
+the Result line or the value(s) read before "Rounding to N decimal places gives" / "The value of the test statistic
+is"; which series goes where (and so the sign of a difference) is read from the card (columns, R assignments, SPSS
+Variable1/Variable2 and group codes, JMP Column 1/2). `jobs <files>`, `excel` (card formulas; the ToolPak paired
+t-test by ATPVBAEN Pttestm, hidden), `r`, `statisticspython3.bat data_t_cards.py spss` (EXAMINE, T-TEST GROUPS,
+T-TEST PAIRS via OMS), `jmp` (the real Distribution, Oneway Pooled t and Matched Pairs platforms by automation,
+columns cast in the card's order, report text read back), `compare`. TI-84 / Minitab / Rguroo / Hawkes / Desmos go
+to `data_t_manual.json` with the card's value and the keys.
+Learned on the first run: JMP Matched Pairs reports the SECOND Y column minus the first ("Difference: C2-C1"), and
+shows the interval at 4-5 places (Best format), not 6; SPSS 31 puts Levene's test in its own table, so the
+Independent Samples Test table holds two rows of 8 number cells.
