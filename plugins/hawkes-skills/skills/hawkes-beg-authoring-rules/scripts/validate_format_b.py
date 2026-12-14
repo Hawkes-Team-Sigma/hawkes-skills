@@ -7505,6 +7505,10 @@ def check_card_field_is(q, warnings):
                 # style); on the Hawkes card the region is chosen: "Choose <b>R</b> from <b>Region</b>"
                 hits.append(_CARD_SET_TO_CHOICE.search(seg))
                 for x in _HK_FIELD_NO_IS.finditer(seg):
+                    if re.match(r'\s*<b>', seg[x.end():]):
+                        # "<b>Sample</b> @Expression[3] <b>data</b>": one box name with its number kept out of
+                        # the bold (§11f), not a field and its value (TH1 walk 2026-12-13)
+                        continue
                     li = seg.rfind('<li>', 0, x.start())
                     if 'read' not in seg[li if li >= 0 else 0:x.start()].lower():   # "read <b>Mean</b> 28" is output
                         hits.append(x)
