@@ -6,8 +6,8 @@
   "with_card": 105,
   "findings": {
    "D": 2,
-   "R": 20,
-   "E": 2
+   "R": 21,
+   "E": 3
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -223,7 +223,8 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "E: BEG_4e_8_3_RD1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)"
+    "E: BEG_4e_8_3_RD1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)",
+    "E: BEG_4e_8_3_TH1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)"
    ]
   },
   {
@@ -350,7 +351,6 @@
    "source": "BEG 4e 11.3.TH1",
    "card": true,
    "routes": [
-    "List",
     "Menu: Hypothesis Test",
     "Menu: inference > t-test"
    ],
@@ -436,7 +436,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
+   ]
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -452,7 +454,7 @@
     "Discrete Random Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
    ]
   },
   {

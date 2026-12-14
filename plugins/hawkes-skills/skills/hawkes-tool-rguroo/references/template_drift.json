@@ -5,9 +5,9 @@
   "templates": 105,
   "with_card": 105,
   "findings": {
-   "D": 2,
-   "R": 20,
-   "E": 3,
+   "D": 4,
+   "R": 21,
+   "E": 4,
    "C": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -209,7 +209,8 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "E: BEG_4e_8_3_RD1 shares Mean Inference > One Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)"
+    "E: BEG_4e_8_3_RD1 shares Mean Inference > One Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)",
+    "E: BEG_4e_8_3_TH1 shares Mean Inference > One Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)"
    ]
   },
   {
@@ -382,7 +383,9 @@
     "Import Dataset",
     "Numerical Summaries"
    ],
-   "operations": [],
+   "operations": [
+    "Discrete Random Variable"
+   ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD"
    ]
@@ -397,8 +400,12 @@
     "Import Dataset",
     "Numerical Summaries"
    ],
-   "operations": [],
-   "findings": []
+   "operations": [
+    "Discrete Random Variable"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
+   ]
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -410,9 +417,11 @@
     "Import Dataset",
     "Numerical Summaries"
    ],
-   "operations": [],
+   "operations": [
+    "Discrete Random Variable"
+   ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
    ]
   },
   {
@@ -1357,7 +1366,9 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_weighted_mean_ot"
+   ]
   },
   {
    "template": "3.1_frequency_mean_ot",
@@ -1372,7 +1383,9 @@
     "Descriptive Statistics: One Variable",
     "Percentile"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_frequency_mean_ot"
+   ]
   },
   {
    "template": "3.2_sample_sd_ot",

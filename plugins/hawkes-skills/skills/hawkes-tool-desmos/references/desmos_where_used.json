@@ -218,6 +218,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
     "BEG_4e_9_1_RD1",
@@ -479,6 +480,8 @@
     "3.3.5",
     "3.3.6",
     "3.3.8",
+    "5.1.3",
+    "5.1.4",
     "8.3.4",
     "8.5.6",
     "9.2.1",
@@ -529,6 +532,7 @@
     "Confidence Interval for Slope",
     "Confidence Intervals for Slope & y-Intercept",
     "Descriptive Statistics: One Variable",
+    "Discrete Random Variable",
     "Dot Plot",
     "Forecasting Errors",
     "Histogram",
@@ -583,6 +587,8 @@
     "3.3.5": "not walked",
     "3.3.6": "not walked",
     "3.3.8": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked",
     "8.3.4": "not walked",
     "8.5.6": "not walked",
     "9.2.1": "not walked",
@@ -604,7 +610,6 @@
     "10.7_association_ff",
     "10.7_association_statistic",
     "11.2_welch_test_critical_value",
-    "11.3_paired_test_statistic",
     "11.6_anova_ff",
     "2.1_frequency_distribution_ff",
     "3.1_frequency_mean_ot",
@@ -919,6 +924,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1",
@@ -1135,6 +1141,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1",
@@ -1315,7 +1322,8 @@
     "11.3.2",
     "11.3.3",
     "11.4.1",
-    "11.4.2"
+    "11.4.2",
+    "5.1.4"
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
@@ -1333,6 +1341,7 @@
    "ff": [
     "Chi-Square Test for Association",
     "Chi-Square Test for Goodness of Fit",
+    "Discrete Random Variable",
     "Hypothesis Test for Slope",
     "One-Proportion z-Test",
     "Two-Proportion z-Test",
@@ -1363,7 +1372,8 @@
     "11.3.2": "walked",
     "11.3.3": "walked",
     "11.4.1": "walked",
-    "11.4.2": "walked"
+    "11.4.2": "walked",
+    "5.1.4": "not walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
@@ -1599,6 +1609,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1",
@@ -2491,12 +2502,18 @@
    "kind": "function",
    "generic": false,
    "ot": [
-    "3.3.1"
+    "3.3.1",
+    "5.1.3",
+    "5.1.4"
    ],
    "qb": [],
-   "ff": [],
+   "ff": [
+    "Discrete Random Variable"
+   ],
    "ot_walk": {
-    "3.3.1": "not walked"
+    "3.3.1": "not walked",
+    "5.1.3": "not walked",
+    "5.1.4": "not walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions"
@@ -2510,12 +2527,16 @@
   "dotplot": {
    "kind": "function",
    "generic": false,
-   "ot": [],
+   "ot": [
+    "3.1.8b"
+   ],
    "qb": [],
    "ff": [
     "Dot Plot"
    ],
-   "ot_walk": {},
+   "ot_walk": {
+    "3.1.8b": "not walked"
+   },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
     "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations"
@@ -2566,6 +2587,9 @@
    "kind": "function",
    "generic": true,
    "ot": [
+    "2.3.3",
+    "2.3.4",
+    "2.3.5",
     "3.3.1"
    ],
    "qb": [
@@ -2584,6 +2608,9 @@
     "Two-Sample t-Test (independent)"
    ],
    "ot_walk": {
+    "2.3.3": "not walked",
+    "2.3.4": "not walked",
+    "2.3.5": "not walked",
     "3.3.1": "not walked"
    },
    "desmos_help": [
@@ -2633,6 +2660,7 @@
     "3.1.7",
     "3.1.8a",
     "3.1.8b",
+    "5.1.3",
     "9.3.2",
     "9.3.3",
     "9.3.4"
@@ -2656,6 +2684,7 @@
     "3.1.7": "not walked",
     "3.1.8a": "not walked",
     "3.1.8b": "not walked",
+    "5.1.3": "not walked",
     "9.3.2": "not walked",
     "9.3.3": "not walked",
     "9.3.4": "not walked"
@@ -3300,6 +3329,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_RD2"
@@ -3336,9 +3366,9 @@
    "kind": "function",
    "generic": true,
    "ot": [
+    "2.2.2",
     "3.1.3a",
-    "3.1.3b",
-    "5.1.3"
+    "3.1.3b"
    ],
    "qb": [
     "BEG_4e_3_1_CQ6",
@@ -3347,7 +3377,6 @@
    ],
    "ff": [
     "Chi-Square Test for Association",
-    "Discrete Random Variable",
     "Grouped Data",
     "One-Proportion z-Test",
     "Two-Proportion z-Test",
@@ -3355,9 +3384,9 @@
     "Weighted Moving Average"
    ],
    "ot_walk": {
+    "2.2.2": "walked",
     "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
-    "5.1.3": "not walked"
+    "3.1.3b": "not walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"

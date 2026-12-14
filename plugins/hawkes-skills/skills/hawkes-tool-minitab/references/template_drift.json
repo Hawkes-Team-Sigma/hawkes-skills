@@ -5,9 +5,9 @@
   "templates": 105,
   "with_card": 105,
   "findings": {
-   "D": 11,
-   "R": 20,
-   "E": 1,
+   "D": 10,
+   "R": 21,
+   "E": 2,
    "C": 3
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -183,7 +183,8 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "E: BEG_4e_8_3_RD1 shares Stat > Basic Statistics > 1-Sample t but also teaches Graph > Probability Distribution Plot (advisory)"
+    "E: BEG_4e_8_3_RD1 shares Stat > Basic Statistics > 1-Sample t but also teaches Graph > Probability Distribution Plot (advisory)",
+    "E: BEG_4e_8_3_TH1 shares Stat > Basic Statistics > 1-Sample t but also teaches Graph > Probability Distribution Plot (advisory)"
    ]
   },
   {
@@ -361,7 +362,7 @@
    ],
    "operations": [],
    "findings": [
-    "D: differs from a rebuild from its source (ch05/Example_5.1.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
    ]
   },
   {
@@ -376,7 +377,7 @@
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
    ]
   },
   {

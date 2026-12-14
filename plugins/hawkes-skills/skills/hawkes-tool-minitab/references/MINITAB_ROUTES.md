@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 18, built, not walked 32, FF only 29, gap 14, not in Minitab 1. OT Minitab panels walked: 39 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-13.
+Operations: 94 (Function Finder). walked 18, built, not walked 33, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 39 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-13.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -24,7 +24,6 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | q Critical Value (Tukey) | - | - | 0 (0) | 0 | gap: no Minitab card in the Function Finder |
 | Qualitative Frequency Distribution | 2 | Stat > Tables > Tally Individual Variables | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Quantitative Frequency Distribution | 2 | Data > Recode > To Text; Stat > Tables > Tally Individual Variables | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Discrete Random Variable | 5 | Calc > Calculator; Calc: SQRT; Calc: SUM | 0 (0) | 0 | FF only: only shared helper routes (Calc > Calculator, Calc: SQRT, Calc: SUM); OT/QB use not matched |
 | Chi-Square Probability | 10 | Calc > Probability Distributions > Cumulative Distribution Function | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | F-Probability (cdf) | 11 | Calc > Probability Distributions > Cumulative Distribution Function | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Coefficient of Determination  r² | 12 | Stat > Regression > Fit Regression Model | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
@@ -48,7 +47,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Spearman Rank Correlation | - | Stat > Basic Statistics > Correlation | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Test for Normality | - | Stat > Basic Statistics > Normality Test | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Tukey's HSD | - | Stat > ANOVA > One-Way | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Weighted Moving Average | - | Calc > Calculator; Calc: SUM | 0 (0) | 0 | FF only: only shared helper routes (Calc > Calculator, Calc: SUM); OT/QB use not matched |
+| Weighted Moving Average | - | Calc > Calculator; Calc: SUM; Format Column | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Rank-Sum Test | - | Stat > Nonparametrics > Mann-Whitney | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Calc > Calculator; Stat > Nonparametrics > 1-Sample Wilcoxon | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Histogram | 2 | Graph > Histogram | 2 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -57,8 +56,9 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Time Series Plot | 2 | Graph > Time Series Plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (0) | 4 | built, not walked: no OT panel walked yet |
-| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Stat > Tables > Tally Individual Variables | 2 (0) | 2 | built, not walked: no OT panel walked yet |
+| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (0) | 2 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (0) | 16 | built, not walked: no OT panel walked yet |
+| Discrete Random Variable | 5 | Calc > Calculator; Calc: SQRT; Calc: SUM; Format Column | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 7 (0) | 9 | built, not walked: no OT panel walked yet |
@@ -66,10 +66,10 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Confidence Interval: Proportion | 8 | Stat > Basic Statistics > 1 Proportion | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (0) | 7 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (0) | 8 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | Calc > Calculator; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Calc: CEIL; Stat > Power and Sample Size > Sample Size for Estimation | 4 (0) | 3 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | Stat > Basic Statistics > 1-Sample t | 2 (0) | 2 | built, not walked: no OT panel walked yet |
-| t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (0) | 5 | built, not walked: no OT panel walked yet |
+| t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (0) | 6 | built, not walked: no OT panel walked yet |
 | z-Interval (mean, sigma known) | 8 | Stat > Basic Statistics > 1-Sample Z | 1 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -139,6 +139,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Calc: STDEV | 1 | 2 | 0 | 0 | yes |
 | Calc: SUM | 5 | 4 | 3 | 2 | yes |
 | Data > Recode > To Text | 0 | 0 | 1 | 0 | yes |
+| Format Column | 15 | 0 | 5 | 0 | yes |
 | Graph > Bar Chart | 2 | 0 | 2 | 2 | yes |
 | Graph > Boxplot | 1 | 0 | 1 | 0 | yes |
 | Graph > Graph Builder | 5 | 0 | 5 | 0 | yes |
@@ -147,7 +148,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Graph > Graph Builder: Pareto Chart | 1 | 0 | 1 | 0 | yes |
 | Graph > Histogram | 2 | 0 | 1 | 1 | yes |
 | Graph > Pie Chart | 1 | 0 | 1 | 1 | yes |
-| Graph > Probability Distribution Plot | 5 | 8 | 2 | 0 | yes |
+| Graph > Probability Distribution Plot | 5 | 9 | 2 | 0 | yes |
 | Graph > Probability Plot | 0 | 0 | 1 | 0 | yes |
 | Graph > Scatterplot | 0 | 0 | 1 | 0 | yes |
 | Graph > Stem-and-Leaf | 3 | 0 | 1 | 1 | yes |

@@ -1,6 +1,6 @@
 # Rguroo routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 19, built, not walked 31, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 39 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 19, built, not walked 32, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 39 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -14,7 +14,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Dot Plot | 2 | Dotplot | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Qualitative Frequency Distribution | 2 | Tabulation > Categorical | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Quantitative Frequency Distribution | 2 | Tabulation > Numerical (Binning) | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Discrete Random Variable | 5 | Summary Statistic | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Chi-Square Critical Value | 10 | Continuous: Chi-Square, Probability => Values (inverse), Probability Calculator > Continuous | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Chi-Square Probability | 10 | Continuous: Chi-Square, Probability Calculator > Continuous | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Confidence Interval for Slope | 12 | Linear Regression > Simple & Multiple Regression | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
@@ -60,16 +59,17 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Descriptive Statistics: One Variable | 3 | Import Dataset, Numerical Summaries, Summary Statistic | 17 (0) | 10 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (0) | 11 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Discrete: Binomial, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
+| Discrete Random Variable | 5 | Numerical Summaries | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (0) | 16 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (0) | 20 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | Proportion Inference > One Population | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous | 5 (0) | 6 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous | 5 (0) | 7 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | Art of Stat > Find Sample Size, R code (Transform), Transform | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | Import Dataset, Mean Inference > One Population | 3 (0) | 4 | built, not walked: no OT panel walked yet |
-| t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (0) | 6 | built, not walked: no OT panel walked yet |
+| t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (0) | 7 | built, not walked: no OT panel walked yet |
 | z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
@@ -128,7 +128,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: Chi-Square | distribution | 0 | 0 | 3 | rguroo_prob_calc |
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
-| Continuous: Student t | distribution | 5 | 8 | 2 | rguroo_prob_calc |
+| Continuous: Student t | distribution | 5 | 9 | 2 | rguroo_prob_calc |
 | Create New Dataset | data | 29 | 9 | 15 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
@@ -136,7 +136,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Dotplot | plot | 1 | 0 | 1 | rguroo_dotplot |
 | Goodness of Fit | analytics | 2 | 0 | 1 | rguroo_gof |
 | Histogram | plot | 2 | 0 | 1 | rguroo_numerical_plots |
-| Import Dataset | data | 21 | 6 | 9 | rguroo_import |
+| Import Dataset | data | 19 | 6 | 9 | rguroo_import |
 | Level Editor | data | 8 | 0 | 8 | rguroo_level_editor |
 | Linear Regression > Simple & Multiple Regression | analytics | 0 | 0 | 8 | rguroo_linear_regression |
 | Linear Regression > Simple Regression | analytics | 0 | 2 | 2 | rguroo_simple_regression |
@@ -145,10 +145,10 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Median Inference > One Population | analytics | 0 | 0 | 1 | rguroo_median |
 | Median Inference > Two Population | analytics | 0 | 0 | 3 | rguroo_median_two |
 | Non-Parametric ANOVA | analytics | 0 | 0 | 1 | rguroo_np_anova |
-| Numerical Summaries | analytics | 19 | 12 | 5 | rguroo_numerical_summaries, rguroo_summary_stat |
+| Numerical Summaries | analytics | 19 | 12 | 6 | rguroo_numerical_summaries, rguroo_summary_stat |
 | Pie Chart | plot | 1 | 0 | 1 | rguroo_pie |
-| Probability => Values (inverse) | probability | 14 | 19 | 5 | rguroo_inverse |
-| Probability Calculator > Continuous | probability | 37 | 42 | 14 | rguroo_prob_calc, rguroo_probability_calculator |
+| Probability => Values (inverse) | probability | 14 | 20 | 5 | rguroo_inverse |
+| Probability Calculator > Continuous | probability | 37 | 43 | 14 | rguroo_prob_calc, rguroo_probability_calculator |
 | Probability Calculator > Discrete | probability | 17 | 16 | 11 | rguroo_probability_calculator |
 | Proportion Inference > One Population | analytics | 6 | 2 | 2 | rguroo_one_prop_ci, rguroo_prop_ht |
 | Proportion Inference > Two Populations | analytics | 4 | 4 | 2 | rguroo_two_prop_ci |
@@ -159,7 +159,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Sort | data | 0 | 0 | 1 | rguroo_sort |
 | Stem-and-Leaf | plot | 3 | 0 | 1 | rguroo_stemleaf |
 | Subset | data | 0 | 0 | 1 | rguroo_subset |
-| Summary Statistic | data | 0 | 0 | 2 | rguroo_summary_stat |
+| Summary Statistic | data | 0 | 0 | 1 | rguroo_summary_stat |
 | Tabulation > Categorical | analytics | 0 | 0 | 1 | rguroo_tabulation |
 | Tabulation > Numerical (Binning) | analytics | 1 | 2 | 2 | rguroo_binning |
 | Time Series | analytics | 0 | 0 | 9 | rguroo_time_series |

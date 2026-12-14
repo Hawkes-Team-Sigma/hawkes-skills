@@ -106,6 +106,9 @@ def code_of(s, twins=False):
     out = []
     for m in CODE_RX.finditer(s):
         out.append(html.unescape(re.sub(r'<[^>]+>', '', m.group(2))))
+    # OT walk 5.1 T3 (2026-12-13): OT panels also write commands in <span class="mono">.
+    for m in re.finditer(r'<span class="mono">(.*?)</span>', s, flags=re.S):
+        out.append(html.unescape(re.sub(r'<[^>]+>', '', m.group(1))))
     # QB tech blocks write code as the visible twin: <span aria-hidden="true">pnorm(...)</span>
     for m in (TWIN_RX.finditer(s) if twins else ()):
         out.append(html.unescape(re.sub(r'<[^>]+>', '', m.group(1))))

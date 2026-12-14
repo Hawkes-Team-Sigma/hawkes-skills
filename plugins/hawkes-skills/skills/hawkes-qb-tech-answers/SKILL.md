@@ -546,7 +546,9 @@ the card, never in the key:
   build asserts it rounds to the key in EVERY version (6 was needed for the BEG3 8.5 intervals
   at three places). In OT and the Function Finder, OK stays in the step that filled the dialog
   ("click **OK** in both dialogs"), never its own step. Cards that read Calc > Probability
-  Distributions or the Calculator (about 6 significant figures) do not need it. Where it is:
+  Distributions or the Calculator (about 6 significant figures) do not need it, unless the
+  integer part leaves fewer than key + 2 decimals (5.1.4: 863.155; there a Format Column step
+  sets the decimals; check: OT `_build/mt1_reach.py`). Where it is:
   OT 8.3.4, 8.5.4, 8.5.5, 9.2.1, 9.3.3, 9.3.4, 9.5.2, 9.5.3 and all Ch 10-11 tests; the Function
   Finder's t-Interval, CI for a standard deviation and variance, two-sample t-intervals and
   every test card; QB 7.2.CQ5, 8.5.CQ5, 8.5.RD1, 9.2.TH1, 9.3.TH1, 11.3.TH1 and the BEG3 8.5 and

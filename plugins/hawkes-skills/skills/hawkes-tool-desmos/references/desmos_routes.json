@@ -1471,6 +1471,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
     "BEG_4e_8_5_CQ5",
@@ -1742,6 +1743,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
     "BEG_4e_8_5_CQ5",
@@ -1826,6 +1828,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
     "BEG_4e_8_5_CQ5",
@@ -3495,6 +3498,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3"
    ],
@@ -3618,13 +3622,17 @@
     "Discrete Random Variable"
    ],
    "routes": [
+    "List",
+    "Menu: Export to the expression list",
     "Menu: Probability Distribution",
+    "discretedist",
     "stdev",
-    "total",
     "var"
    ],
    "key_routes": [
+    "Menu: Export to the expression list",
     "Menu: Probability Distribution",
+    "discretedist",
     "stdev",
     "var"
    ],
@@ -4437,6 +4445,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1"

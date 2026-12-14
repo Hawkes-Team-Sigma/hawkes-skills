@@ -280,6 +280,11 @@ def main():
             else:
                 ot_walk[ex] = 'not walked'
             rs = routes_in(s[i:j if j > 0 else len(s)], unknown['ot'])
+            # OT walk 5.1 T1 (2026-12-13): a panel can name a function only in a picture's alt or
+            # the video's aria-label (5.1.4 named discretedist only there), so read those too.
+            alts = ' ; '.join(html.unescape(x) for x in re.findall(r'\b(?:alt|aria-label)="([^"]*)"',
+                                                                   s[i:j if j > 0 else len(s)]))
+            rs |= {nm for nm in FN_RX.findall(alts) if nm in CATALOG}
             if not rs:
                 ot_noroute.append(ex)
             if rs & TYPED_INFERENCE:

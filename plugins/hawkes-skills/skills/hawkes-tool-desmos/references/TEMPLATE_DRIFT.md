@@ -1,6 +1,6 @@
 # Desmos tech-block template drift (2026-12-13)
 
-105 templates in tech_block_templates.json; 105 have a Desmos card. Findings: D 2, E 2, R 20.
+105 templates in tech_block_templates.json; 105 have a Desmos card. Findings: D 2, E 3, R 21.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -21,7 +21,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 9.2_pooled_summary_critical_value: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock
 - 7.3_sample_proportion_outside: differs from a rebuild from its source (BEG 4e 7.3.TB12); chapter locked (audited): review, then rebuild with --unlock
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (20)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (21)
 
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
 - 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY
@@ -34,7 +34,8 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 9.3_paired_interval: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 11.3_paired_test_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'
 - 5.1_expected_value_ot: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD
-- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b
+- 5.1_variance_sd_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int
+- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int
 - 5.2_binomial_equal_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI
 - 5.2_binomial_more_than_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S
 - 5.2_binomial_at_least_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column P
@@ -44,7 +45,8 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 10.7_association_statistic: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association_statistic: pattern not found: 'choose\\ <b>1:\\[A\\]</b>'
 - 6.2_area_one_z_ot: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W
 
-## E. QB questions that differ from the template (advisory) (2)
+## E. QB questions that differ from the template (advisory) (3)
 
 - 8.3_t_interval_raw: BEG_4e_8_3_RD1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)
+- 8.3_t_interval_raw: BEG_4e_8_3_TH1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)
 - 8.1_min_sample_size_mean_ot: BEG_4e_8_1_TB5-8 shares .inversecdf, normaldist but also teaches Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution (advisory)

@@ -441,6 +441,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_RD2"
@@ -825,8 +826,6 @@
     "3.3.5",
     "3.3.6",
     "3.3.8",
-    "5.1.3",
-    "5.1.4",
     "8.3.4",
     "9.2.1",
     "9.3.1",
@@ -867,8 +866,6 @@
     "3.3.5": "not walked",
     "3.3.6": "not walked",
     "3.3.8": "not walked",
-    "5.1.3": "not walked",
-    "5.1.4": "not walked",
     "8.3.4": "not walked",
     "9.2.1": "not walked",
     "9.3.1": "not walked",
@@ -1232,6 +1229,7 @@
    ],
    "ff": [
     "Descriptive Statistics: One Variable",
+    "Discrete Random Variable",
     "Grouped Data",
     "Percentile: Value at a Given Percentile",
     "Subset Calculations",
@@ -1344,6 +1342,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_2_RD1",
@@ -1475,6 +1474,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_2_RD1",
@@ -1970,8 +1970,7 @@
    "ot": [],
    "qb": [],
    "ff": [
-    "Descriptive Statistics: One Variable",
-    "Discrete Random Variable"
+    "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {},
    "rguroo_help": [

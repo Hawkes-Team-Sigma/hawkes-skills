@@ -110,6 +110,10 @@ CATALOG = {
         (['Graph', 'Probability Distribution Plot'], ['probability-distribution-plot']),
     # Macros
     'Macro: TwoZTest.mac': (['TwoZTest'], ['educational-macros/twoztest', 'run-script-in-web-app']),
+    # Worksheet display: the column-header menu (OT walk 5.1 T2, 2026-12-13). No Minitab help page
+    # was found; the evidence is the walk's live capture (tool_docs minitab_format_column, CAPTURE).
+    # Mouse only: Shift+F10 on a cell shows Format Column greyed (minitab_quirks.md).
+    'Format Column': (['Format Column'], ['#no-help-page']),
 }
 # Graph Builder sub-graphs (the strip pick) as their own route: Pareto/Bar through Graph Builder
 GRAPH_BUILDER_PICKS = ['Bar Chart', 'Pareto Chart', 'Histogram', 'Boxplot', 'Scatterplot', 'Pie Chart']
@@ -125,11 +129,15 @@ CALC_FUNCS = {'FACTORIAL': 'factorial-function', 'COMBINATIONS': 'combinations-f
 GENERIC = {'Calc > Calculator', 'Calc > Make Patterned Data > Arbitrary Set of Numbers',
            'Calc > Make Patterned Data > Simple Set of Numbers', 'Calc: SQRT', 'Calc: SUM', 'Calc: ROUND',
            'Calc: COUNT', 'Calc: N', 'Calc: ABSOLUTE'}
+# OT examples that teach an operation through shared helper routes only (Calculator, SUM, SQRT), so
+# no key route can link them: named here so they count for it (OT walk 5.1 T5, 2026-12-13).
+OT_LINK = {'Discrete Random Variable': ['5.1.3', '5.1.4']}
 # Operations Minitab has no route for, with the tool_docs key that sources the absence. They get
 # status 'not in Minitab' (no card is right), never 'gap'.
 ABSENT = {'Choropleth Map (County)': 'minitab_graphs_list'}
 # tool_docs entries with no URL whose evidence is our own capture driver: route -> key
-CAPTURE = {'Calc > Probability Distributions > Cumulative Distribution Function': 'minitab_web_normal_dialog',
+CAPTURE = {'Format Column': 'minitab_format_column',
+           'Calc > Probability Distributions > Cumulative Distribution Function': 'minitab_web_normal_dialog',
            'Calc > Probability Distributions > Inverse Cumulative Distribution Function': 'minitab_web_normal_dialog'}
 
 SEP = r'(?:\s|›|&rsaquo;|>|,|\bthen\b|\band\b|\bchoose\b|\bselect\b|\bclick\b)*'
@@ -358,6 +366,7 @@ def main():
                     if chapter_of(e) in chs_op) if key_routes else []
         qb = sorted(q for q in set().union(*[used[r]['qb'] for r in key_routes])
                     if chapter_of(q) in chs_op) if key_routes else []
+        ot = sorted(set(ot) | {e for e in OT_LINK.get(op['n'], []) if e in ot_walk})
         unsourced = [r for r in routes if not src_of(r)[0] and not src_of(r)[1]]
         card_srcs = sorted({l.get('u') or l.get('l') for c in cards for l in mt_src.get(c, [])} |
                            {l.get('u') or l.get('l') for l in mt_src.get(op['n'], [])})
@@ -370,7 +379,7 @@ def main():
         elif unsourced or not routes:
             status = 'gap'
             why = 'no Minitab source for ' + (', '.join(sorted(unsourced)) if unsourced else 'the route (no dialog matched)')
-        elif not key_routes:
+        elif not key_routes and not ot:
             status = 'FF only'
             why = 'only shared helper routes (%s); OT/QB use not matched' % ', '.join(routes)
         elif ot or qb:

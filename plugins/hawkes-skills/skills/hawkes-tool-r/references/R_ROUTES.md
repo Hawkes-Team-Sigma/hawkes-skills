@@ -61,7 +61,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Confidence Interval: Proportion | 8 | Arithmetic, qnorm, sqrt | 6 (0) | 7 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Arithmetic, c, length, qchisq, sqrt, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Arithmetic, c, length, qchisq, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Arithmetic, qt | 6 (0) | 5 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | Arithmetic, qt | 6 (0) | 6 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | Arithmetic, ceiling, min, pchisq, qnorm | 7 (0) | 7 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | Arithmetic, c, qt, sqrt, t.test | 7 (0) | 6 | built, not walked: no OT panel walked yet |
 | z-Interval (mean, sigma known) | 8 | Arithmetic, c, length, mean, qnorm, sd, sqrt | 6 (0) | 7 | built, not walked: no OT panel walked yet |
@@ -103,7 +103,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Two-Sample t-Test (paired) | 11 | length, qt, t.test | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Two-Sample z-Test (means) | 11 | install.packages, qnorm, BSDA::z.test, BSDA::zsum.test | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
 
-## Functions with no quoted R help page (10)
+## Functions with no quoted R help page (9)
 
 Helpers (generic) are listed too; only non-helper functions make an operation a gap.
 
@@ -115,7 +115,6 @@ Helpers (generic) are listed too; only non-helper functions make an operation a 
 - names (helper) (base help topic names; OT 2, QB 0, FF 0)
 - read.csv (helper) (utils help topic read.table; OT 0, QB 0, FF 2)
 - seq (helper) (base help topic seq; OT 2, QB 0, FF 3)
-- sum (helper) (base help topic sum; OT 6, QB 4, FF 8)
 - summary (helper) (base help topic summary; OT 1, QB 1, FF 8)
 
 ## Functions not in the catalog
@@ -130,7 +129,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 
 | Function | Help page | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| Arithmetic | base/Arithmetic | 55 | 20 | 17 | yes |
+| Arithmetic | base/Arithmetic | 55 | 21 | 17 | yes |
 | HoltWinters | stats/HoltWinters | 0 | 0 | 7 | yes |
 | IQR | stats/IQR | 1 | 0 | 1 | yes |
 | TukeyHSD | stats/TukeyHSD | 0 | 0 | 1 | yes |
@@ -139,9 +138,9 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | aov | stats/aov | 1 | 0 | 3 | yes |
 | barplot | graphics/barplot | 5 | 0 | 4 | yes |
 | binom.test | stats/binom.test | 0 | 0 | 1 | yes |
-| boxplot | graphics/boxplot | 0 | 0 | 1 | yes |
+| boxplot | graphics/boxplot | 1 | 0 | 1 | yes |
 | bxp | graphics/bxp | 1 | 0 | 1 | yes |
-| c | base/c | 48 | 22 | 56 | yes |
+| c | base/c | 49 | 22 | 56 | yes |
 | ceiling | base/Round | 3 | 2 | 1 | yes |
 | chisq.test | stats/chisq.test | 4 | 2 | 2 | yes |
 | choose | base/Special | 8 | 5 | 1 | yes |
@@ -179,6 +178,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | mean | base/mean | 10 | 4 | 10 | yes |
 | median | stats/median | 5 | 2 | 1 | yes |
 | min | base/Extremes | 1 | 0 | 5 | **no** |
+| mode | base/mode | 1 | 0 | 0 | yes |
 | names | base/names | 2 | 0 | 0 | **no** |
 | outer | base/outer | 2 | 2 | 1 | yes |
 | pairs | graphics/pairs | 0 | 0 | 1 | yes |
@@ -201,7 +201,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | qnorm | stats/Normal | 27 | 19 | 8 | yes |
 | qqline | stats/qqnorm | 0 | 0 | 2 | yes |
 | qqnorm | stats/qqnorm | 0 | 0 | 3 | yes |
-| qt | stats/TDist | 16 | 8 | 6 | yes |
+| qt | stats/TDist | 16 | 9 | 6 | yes |
 | qtukey | stats/Tukey | 0 | 0 | 1 | yes |
 | quantile | stats/quantile | 5 | 2 | 2 | yes |
 | rbind | base/cbind | 5 | 0 | 0 | yes |
@@ -217,11 +217,11 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | seq | base/seq | 2 | 0 | 3 | **no** |
 | shapiro.test | stats/shapiro.test | 0 | 0 | 1 | yes |
 | sort | base/sort | 1 | 0 | 3 | yes |
-| sqrt | base/MathFun | 36 | 26 | 17 | yes |
+| sqrt | base/MathFun | 37 | 26 | 17 | yes |
 | stem | graphics/stem | 3 | 0 | 1 | yes |
 | stripchart | graphics/stripchart | 1 | 0 | 1 | yes |
 | subset | base/subset | 0 | 0 | 1 | yes |
-| sum | base/sum | 6 | 4 | 8 | **no** |
+| sum | base/sum | 8 | 4 | 8 | yes |
 | summary | base/summary | 1 | 1 | 8 | **no** |
 | t.test | stats/t.test | 6 | 5 | 6 | yes |
 | table | base/table | 4 | 0 | 9 | yes |

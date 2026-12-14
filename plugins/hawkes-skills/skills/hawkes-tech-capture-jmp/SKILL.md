@@ -352,11 +352,21 @@ ch5.1 asks for E(X) and sigma of a discrete random variable. Put the outcomes in
 Then:
 
 * `Mean` is E(X), because Freq weights each outcome by its probability;
-* `N` reads **1**, so `Std Dev`, `Std Err Mean` and the confidence limits come
-  back **blank** — correct, since those divide by N−1 = 0. Say so; do not
+* `N` reads **1**, so `Std Dev`, `Std Err Mean` and the confidence limits show
+  a **dot** (missing) — correct, since those divide by N−1 = 0. Say so; do not
   engineer around it;
 * `Corrected SS` = Σf(x−μ)², which with N = 1 **IS sigma-squared**.
   Investment Plan B: 745036, so sigma = 863.1547.
+* **Freq values below 1 are used, although the Help says otherwise** (OT walk 5.1,
+  JMP-1, 2026-12-13). JMP 19.1 Help (assign a preselected analysis role to a column)
+  says of a Freq value: "If it is less than 1 or is missing, then JMP does not use it
+  to calculate any analyses." Live in JMP 19.2.2 with Freq 0.3, 0.1, 0.2, 0.2, 0.2 the
+  report gives Mean 322, N 1 and Corrected SS 745036: every row was used, and N is the
+  sum of Freq, as the Distribution launch page says ("The sum of this variable is
+  included in the overall count appearing in the Summary Statistics report"). Cite
+  `tool_docs` `jmp_distribution_freq_fraction` (the live test) with the launch page,
+  never the role-assignment line alone. Evidence: QB-source
+  `Claude outputs/OT_walk_5.1_2026-12-13/phaseB/jmp/`.
 
 Two earlier versions of that panel were worse and both shipped: multiplying s²
 by **99/100**, and scaling the probabilities by 100 to force `Std Dev` to
