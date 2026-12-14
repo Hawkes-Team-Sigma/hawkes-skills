@@ -5940,13 +5940,33 @@ def check_cross_field(data, errors, warnings):
             # the tech block's bar captions (S6, Hala 2026-12-10): their spoken
             # half is the sr-only "Choose the ..." line before the first tool tab
             if inner.strip() in ("Show:", "Technology Instructions:") and \
-                    re.search(r'class="sr-only">Choose (?:the|how)', text):
+                    re.search(r'class="sr-only"(?: id="[^"]+")?>Choose (?:the|how)', text):   # id: fix B, 2026-12-14
                 continue
             warnings.append(f"{label}: {inner[:40]!r} is aria-hidden with no "
                             f"sr-only twin — a screen reader hears nothing "
                             f"here. Add the spoken half, or leave the glyph "
                             f"unhidden.")
             break
+
+    # -- tech block keyboard + speech (Elite 7.3.RD1, Hala 'Yes, test then apply' 2026-12-14) --------------
+    # A: Tab after choosing a tool must land on its instructions, so every tool panel is a Tab stop.
+    # B: each tool radio is described by the block's hidden 'Choose ...' line.
+    # F: a typed '*' is read 'asterisk' by MathJax 4; wrap it: <mrow aria-label="times"><mo>*</mo></mrow>.
+    # Fix: python tools/align_tech_blocks.py (templates carry it), or tools/tb_ot.py a11y_1214 / times_mathml.
+    for label, text in _iter_text_fields(data):
+        for code in set(re.findall(r'class="qbx-bar-([A-Za-z0-9]+)"', text)):
+            pans = re.findall(r'<div [^>]*class="[^"]*qbx-pan-%s\b[^"]*"[^>]*>' % code, text)
+            if any("tabindex" not in d for d in pans):
+                errors.append(f"{label}: tech block {code}: a tool panel is not a Tab stop (tabindex=\"0\"); Tab "
+                              f"after choosing a tool skips its steps (Elite 7.3.RD1). Re-apply the template.")
+            radios = re.findall(r'<input\b[^>]*class="qbx-r-%s-[a-z]+"[^>]*>' % code, text)
+            if radios and any("aria-describedby" not in r for r in radios):
+                errors.append(f"{label}: tech block {code}: tool radios lack aria-describedby to the 'Choose ...' "
+                              f"line. Re-apply the template.")
+    for e in data.get("expressions", []) or []:
+        if re.search(r'(?<!aria-label="times">)<mo>\*</mo>', e.get("mathml") or ""):
+            errors.append(f"@Expression[{e.get('index')}]: '*' is read 'asterisk'; wrap it "
+                          f"<mrow aria-label=\"times\"><mo>*</mo></mrow> (tb_ot.times_mathml).")
 
     # -- punctuation captured inside a numeric element ----------------------
     # <mn>2,</mn> -- the comma is sentence punctuation, so a reader announces it

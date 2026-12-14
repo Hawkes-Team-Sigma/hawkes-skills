@@ -84,7 +84,7 @@ def normal_table():
                ) if R < 0 else ('%.1f' % R)
         rows += '<tr><th scope="row">%s</th>%s</tr>' % (lab, cells)
     return ('<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of <var>z</var></span>'
-            '<div class="qbx-ztwrap" tabindex="0" role="region" aria-label="Standard normal distribution table"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
+            '<div class="qbx-ztwrap" tabindex="0"><table class="qbx-zt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (head, rows)
 def table_highlight(zstr, both_tails=True, announce=True, area=None, neg=False):
     """Per-iteration solution highlight <style>. zstr like '2.09'. Scope = .qbx-zthl.
     both_tails=True highlights -z and +z rows (area-between style); False = +z only.
@@ -375,7 +375,7 @@ def build_table_tab(highlight_var, table_html, readoff):
     readoff: the 'find the area ... read off z' sentence."""
     return (highlight_var + '<div class="qbx-zthl">'
             '<span class="qbx-ztcap">Standard normal distribution table &mdash; cumulative area to the left of <var>z</var></span>'
-            '<div class="qbx-ztwrap" tabindex="0" role="region" aria-label="Standard normal distribution table">' + table_html + "</div></div><br />\n" + readoff)
+            '<div class="qbx-ztwrap" tabindex="0">' + table_html + "</div></div><br />\n" + readoff)
 
 def tech_tabs(suf, op, table_inner, vals, title=None):
     """The 9-tool Table + Technology Instructions tab widget (BEG 4e 6.2.28 house

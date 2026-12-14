@@ -66,14 +66,27 @@ waits. Record each template's walk state on the library page with the fix pages 
      (Minitab tab 0, Rguroo tab 1) or a Playwright script; Excel by COM in its own instance (`DispatchEx`, close
      without saving); R in webR or the R expert's route.
    - Fill the row in `walk.md`: steps pass/fail with what happened, shown vs panel, Copy Data paste, notes.
-3. **Check 3: keyboard + axe.** `python scripts/keyboard_walk.py <QB-source>/tech_block_library/q/<template>.html keyboard.json`:
-   Tab from the question picker, arrow through the tools, record focus, ring and panel; axe on every panel.
-4. **Check 2: NVDA.** From the run folder, when the screen is idle:
-   `python scripts/nvda_walk.py <template>.html <question index> <Tab count>`, then
-   `python scripts/nvda_merge.py marks_q<N>.txt nvda_q<N>.log heard_q<N>.txt` (in `nvda/`). Read `heard_q<N>.txt`:
-   are the tool names spoken as choices with "selected"; are the steps and the math spoken right (numbers, signs,
-   function names, typed text); does anything read twice or as "times". The run aborts if another window comes to
-   the front: say so and rerun when the screen is free.
+3. **Check 3: keyboard, axe, zoom, forced colours (strict; rebuilt 2026-12-14).** The old check recorded where
+   focus went and left the call to the walker; it passed the Tab gap Elite found on 7.3.RD1 (Tab after choosing a
+   tool skipped the start of the steps on every template, Ch3 to Ch7). Now:
+   `python scripts/a11y_walk.py <QB-source>/tech_block_library/q/<template>.html a11y_<template>.json`.
+   Every check has a written PASS rule (`references/A11Y_CHECKLIST.md`, built from all of Elite's accessibility
+   notes, `hawkes-widget-accessibility` rules 1-87 and the QB rules): K1 Tab after EACH tool, by arrow and by click,
+   lands where no panel text comes before it; K2 chooser one Tab stop, arrows wrap, one panel shown; K3 ring;
+   K4 no Tab stop outside the shown panel, nothing focusable aria-hidden; K5 Shift+Tab back; K8 table box named
+   once (rule 51); T2 no math in a lookup table or its highlight sentence; S2-S16 speech proxy (MathJax speech +
+   text + sr-only) against fixed word rules; V1 axe; V2 200%; V3 320 px reflow; V4 text spacing; V5 forced
+   colours; V6 24 px targets. A FAIL line is a finding; never pass one by judgement. Then confirm the keyboard
+   results in Learn on one block (real keys in Hala's Learn tab; answer the step before opening the Solution).
+4. **Check 2: NVDA, every panel, keyboard only.** When the screen is idle, from the run folder:
+   `python scripts/nvda_panels.py <template>.html <question index> [downs]` (for each tool: arrow to it, Tab through
+   its panel in focus mode, Escape and read down in browse mode), then
+   `python scripts/nvda_merge.py <template>_marks_q<N>.txt <template>_q<N>.log heard_<template>_q<N>.txt` (in `nvda/`)
+   and `python scripts/nvda_judge.py nvda/heard_<template>_q<N>.txt a11y_<template>.json`. The judge's fixed rules
+   (first thing heard after Tab, chooser purpose, "period", "asterisk"/"star", "times" after a name, "minus" before a
+   number, joined words, doubled reading, bar captions) decide; the log is never judged by ear. Rule 77 asks for
+   Firefox as well as Chrome: run both when Firefox is installed, and say so when it is not.
+   (`nvda_walk.py` is the older single-panel run: browse read-down of the default panel and Excel only. Not enough.)
 5. **Findings.** For each problem: what the student did and got, the rule quoted, the reach
    (`python scripts/reach.py "<regex>" [--tool x] [--not "<regex>"]`, plus the questions on each template), and the
    recommended fix, saying which part is template wording and which part is a per-question slot or column. A problem
