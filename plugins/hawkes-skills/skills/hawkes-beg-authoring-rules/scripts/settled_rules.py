@@ -236,6 +236,11 @@ def main():
                                % (r["id"], os.path.relpath(p, REPO), b, r["source"]))
     for b in bad:
         print("SETTLED RULE DRIFTED:", b)
+    # Elite-approved accessibility fixes (elite_a11y_guard.py, Hala 2026-12-14): its checks must still catch each undo.
+    import elite_a11y_guard as G
+    for b in G.selftest():
+        bad.append("elite-a11y-guard: " + b)
+        print("SETTLED RULE DRIFTED: elite-a11y-guard:", b)
     print("settled rules: %d, %s" % (len(RULES), "%d problem(s)" % len(bad) if bad else "all hold"))
     return 1 if bad else 0
 
