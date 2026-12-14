@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 16, built, not walked 37, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 32 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 16, built, not walked 37, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 39 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -89,10 +89,10 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Random Samples | 1 | Data > Select Cases > Random sample, Function: RV.UNIFORM, Function: TRUNC, Transform > Compute Variable, Transform > Random Number Generators | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pareto Chart | 2 | Analyze > Quality Control > Pareto Charts, Edit > Paste with Variable Names | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pie Chart | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
-| Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
-| Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
-| Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (13) | 8 | walked: walked in 13 of 20 OT panels |
+| Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
 | Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (3) | 22 | walked: walked in 3 of 26 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |

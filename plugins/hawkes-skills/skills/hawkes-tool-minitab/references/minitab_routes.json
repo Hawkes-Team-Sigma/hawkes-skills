@@ -698,17 +698,16 @@
    "ot_walked": [
     "4.5.5b",
     "4.5.7",
-    "4.5.9"
-   ],
-   "ot_not_walked": [
+    "4.5.9",
     "4.6.1a",
     "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 8 OT panels"
+   "why": "walked in 8 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -816,14 +815,13 @@
    "ot_walked": [
     "4.5.5a",
     "4.5.6",
-    "4.5.8"
-   ],
-   "ot_not_walked": [
+    "4.5.8",
     "4.6.2a",
     "4.6.2b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 5 OT panels"
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",

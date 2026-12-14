@@ -1,6 +1,6 @@
 # R routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 18, built, not walked 38, FF only 38, gap 0, not in R 0. OT R panels walked: 32 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 18, built, not walked 38, FF only 38, gap 0, not in R 0. OT R panels walked: 39 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -90,10 +90,10 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Pie Chart | 2 | c, factor, pie, table | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
 | Stacked Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
-| Combination  (nCr) | 4 | choose | 8 (3) | 5 | walked: walked in 3 of 8 OT panels |
-| Distinguishable Permutations | 4 | factorial | 12 (10) | 3 | walked: walked in 10 of 12 OT panels |
-| Factorial  (n!) | 4 | factorial | 12 (10) | 3 | walked: walked in 10 of 12 OT panels |
-| Permutation  (nPr) | 4 | Arithmetic, factorial | 12 (10) | 3 | walked: walked in 10 of 12 OT panels |
+| Combination  (nCr) | 4 | choose | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
+| Distinguishable Permutations | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
+| Factorial  (n!) | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
+| Permutation  (nPr) | 4 | Arithmetic, factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | aov, c, factor, qf, rep, summary | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | pf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |

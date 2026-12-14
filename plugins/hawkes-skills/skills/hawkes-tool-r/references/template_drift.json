@@ -5,8 +5,8 @@
   "templates": 105,
   "with_card": 105,
   "findings": {
-   "D": 3,
-   "R": 19,
+   "D": 5,
+   "R": 20,
    "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -356,7 +356,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_ot"
+   ]
   },
   {
    "template": "3.3_quartiles_iqr_ot",
@@ -370,7 +372,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_iqr_ot"
+   ]
   },
   {
    "template": "5.1_expected_value_ot",
@@ -410,7 +414,9 @@
     "sum"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",

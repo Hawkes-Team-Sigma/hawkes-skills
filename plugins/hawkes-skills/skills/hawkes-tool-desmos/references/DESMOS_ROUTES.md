@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 14, built, not walked 34, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 32 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 14, built, not walked 34, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 39 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -92,10 +92,10 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Histogram | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Pareto Chart | 2 | List, histogram, repeat | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Quantitative Frequency Distribution | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Combination  (nCr) | 4 | nCr | 8 (3) | 5 | walked: walked in 3 of 8 OT panels |
+| Combination  (nCr) | 4 | nCr | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
 | Distinguishable Permutations | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
-| Permutation  (nPr) | 4 | nPr | 5 (3) | 2 | walked: walked in 3 of 5 OT panels |
+| Permutation  (nPr) | 4 | nPr | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
 | Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (9) | 33 | walked: walked in 9 of 39 OT panels |
 | Two-Proportion z-Test | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions, length, total | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (independent) | 11 | Arithmetic, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: Probability Distribution, Menu: inference > t-test, length, mean, sqrt, stdev | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |

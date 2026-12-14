@@ -6,7 +6,7 @@
   "with_card": 105,
   "findings": {
    "D": 11,
-   "R": 19,
+   "R": 20,
    "E": 1,
    "C": 3
   },
@@ -375,7 +375,9 @@
     "Calc: SUM"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",

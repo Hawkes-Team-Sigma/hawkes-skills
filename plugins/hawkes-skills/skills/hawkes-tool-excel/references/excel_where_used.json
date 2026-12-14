@@ -231,8 +231,7 @@
   },
   "CHISQ.DIST.RT": {
    "ot": [
-    "10.5.2",
-    "8.5.6"
+    "10.5.2"
    ],
    "qb": [],
    "ff": [
@@ -243,14 +242,17 @@
     "Minimum Sample Size"
    ],
    "ot_walk": {
-    "10.5.2": "not walked",
-    "8.5.6": "not walked"
+    "10.5.2": "not walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2"
    ],
    "tool_docs_key": "excel_chisq_dist_rt",
-   "mentioned_only": {},
+   "mentioned_only": {
+    "ot": [
+     "8.5.6"
+    ]
+   },
    "tpl": [
     "10.5_chi_square_right_tail_ff",
     "10.6_goodness_of_fit_ff",
@@ -419,11 +421,11 @@
     "4.5.5b": "walked",
     "4.5.7": "walked",
     "4.5.9": "walked",
-    "4.6.1a": "not walked",
-    "4.6.1b": "not walked",
-    "4.6.3": "not walked",
-    "4.6.4a": "not walked",
-    "4.6.4b": "not walked"
+    "4.6.1a": "walked",
+    "4.6.1b": "walked",
+    "4.6.3": "walked",
+    "4.6.4a": "walked",
+    "4.6.4b": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/combin-function-12a3f276-0a21-423a-8de6-06990aaf638a"
@@ -969,27 +971,28 @@
    ]
   },
   "FILTER": {
-   "ot": [
-    "8.5.6"
-   ],
+   "ot": [],
    "qb": [],
    "ff": [
     "Minimum Sample Size"
    ],
-   "ot_walk": {
-    "8.5.6": "not walked"
-   },
+   "ot_walk": {},
    "microsoft": [
     "https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759"
    ],
    "tool_docs_key": "excel_filter",
-   "mentioned_only": {},
+   "mentioned_only": {
+    "ot": [
+     "8.5.6"
+    ]
+   },
    "tpl": [
     "8.5_min_sample_sd"
    ]
   },
   "Formula: typed arithmetic": {
    "ot": [
+    "7.2.4",
     "9.3.1",
     "9.4.1"
    ],
@@ -999,6 +1002,7 @@
     "Simple Exponential Smoothing"
    ],
    "ot_walk": {
+    "7.2.4": "not walked",
     "9.3.1": "not walked",
     "9.4.1": "not walked"
    },
@@ -1164,8 +1168,7 @@
   },
   "MIN": {
    "ot": [
-    "3.3.5",
-    "8.5.6"
+    "3.3.5"
    ],
    "qb": [],
    "ff": [
@@ -1175,14 +1178,16 @@
     "z-Test (mean, sigma known)"
    ],
    "ot_walk": {
-    "3.3.5": "not walked",
-    "8.5.6": "not walked"
+    "3.3.5": "not walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/min-function"
    ],
    "tool_docs_key": "excel_min",
    "mentioned_only": {
+    "ot": [
+     "8.5.6"
+    ],
     "ff": [
      "sp | Minimum Sample Size",
      "xl | Subset Calculations"
@@ -1402,7 +1407,6 @@
     "7.2.1b",
     "7.2.2",
     "7.2.3",
-    "7.2.4",
     "7.3.1",
     "7.3.2",
     "7.3.3",
@@ -1428,7 +1432,6 @@
     "7.2.1b": "not walked",
     "7.2.2": "not walked",
     "7.2.3": "not walked",
-    "7.2.4": "not walked",
     "7.3.1": "not walked",
     "7.3.2": "not walked",
     "7.3.3": "not walked",
@@ -1440,6 +1443,9 @@
    ],
    "tool_docs_key": "excel_norm_dist",
    "mentioned_only": {
+    "ot": [
+     "7.2.4"
+    ],
     "qb": [
      "BEG_4e_6_2_CQ2",
      "BEG_4e_6_2_RD1",
@@ -1738,8 +1744,8 @@
     "4.5.5a": "walked",
     "4.5.6": "walked",
     "4.5.8": "walked",
-    "4.6.2a": "not walked",
-    "4.6.2b": "not walked"
+    "4.6.2a": "walked",
+    "4.6.2b": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/permut-function-3bd1cb9a-2880-41ab-a197-f246a7a602d3"
@@ -1865,21 +1871,21 @@
    "tpl": []
   },
   "RANDARRAY": {
-   "ot": [
-    "1.3.3"
-   ],
+   "ot": [],
    "qb": [],
    "ff": [
     "Random Samples"
    ],
-   "ot_walk": {
-    "1.3.3": "walked"
-   },
+   "ot_walk": {},
    "microsoft": [
     "https://support.microsoft.com/en-us/office/randarray-function-21261e55-3bec-4885-86a6-8b0a47fd4d33"
    ],
    "tool_docs_key": "excel_randarray",
-   "mentioned_only": {},
+   "mentioned_only": {
+    "ot": [
+     "1.3.3"
+    ]
+   },
    "tpl": []
   },
   "RANDBETWEEN": {
@@ -2028,8 +2034,7 @@
   },
   "SEQUENCE": {
    "ot": [
-    "1.3.3",
-    "8.5.6"
+    "1.3.3"
    ],
    "qb": [],
    "ff": [
@@ -2037,14 +2042,17 @@
     "Random Samples"
    ],
    "ot_walk": {
-    "1.3.3": "walked",
-    "8.5.6": "not walked"
+    "1.3.3": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/sequence-function-57467a98-57e0-4817-9f14-2eb78519ca90"
    ],
    "tool_docs_key": "excel_sequence",
-   "mentioned_only": {},
+   "mentioned_only": {
+    "ot": [
+     "8.5.6"
+    ]
+   },
    "tpl": [
     "8.5_min_sample_sd"
    ]
@@ -2118,7 +2126,6 @@
     "7.2.1b",
     "7.2.2",
     "7.2.3",
-    "7.2.4",
     "7.3.1",
     "7.3.2",
     "7.3.3",
@@ -2199,7 +2206,6 @@
     "7.2.1b": "not walked",
     "7.2.2": "not walked",
     "7.2.3": "not walked",
-    "7.2.4": "not walked",
     "7.3.1": "not walked",
     "7.3.2": "not walked",
     "7.3.3": "not walked",
@@ -2225,6 +2231,7 @@
    "mentioned_only": {
     "ot": [
      "3.2.3",
+     "7.2.4",
      "8.1.6"
     ],
     "qb": [
@@ -2406,9 +2413,7 @@
     "10.7.1",
     "10.7.2",
     "2.2.2",
-    "2.3.2",
-    "3.1.3a",
-    "3.1.3b"
+    "2.3.2"
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
@@ -2437,9 +2442,7 @@
     "10.7.1": "not walked",
     "10.7.2": "not walked",
     "2.2.2": "walked",
-    "2.3.2": "not walked",
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked"
+    "2.3.2": "not walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/sum-function"
@@ -2447,6 +2450,8 @@
    "tool_docs_key": "excel_sum",
    "mentioned_only": {
     "ot": [
+     "3.1.3a",
+     "3.1.3b",
      "3.3.2",
      "5.1.3",
      "5.1.4"

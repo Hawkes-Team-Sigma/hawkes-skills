@@ -1,6 +1,6 @@
 # Excel tech-block template drift (2026-12-13)
 
-105 templates in tech_block_templates.json; 105 have a Excel card. Findings: D 7, E 1, R 19.
+105 templates in tech_block_templates.json; 105 have a Excel card. Findings: D 11, E 1, R 20.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -16,17 +16,21 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - none
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (7)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (11)
 
 - 9.2_pooled_summary_critical_value: differs from a rebuild from its source (BEG 3e 9.2.PCN1); chapter locked (audited): review, then rebuild with --unlock
+- 8.3_t_interval_raw: differs from a rebuild from its source (ch08/Example_8.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 8.5_min_sample_sd: differs from a rebuild from its source (ch08/Example_8.5.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_cumulative_ot: differs from a rebuild from its source (BEG 4e 5.3.TB11-12); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_at_least_ot: differs from a rebuild from its source (BEG 4e 5.3.TB15-16); chapter locked (audited): review, then rebuild with --unlock
 - 6.3_area_left_of_x_ot: differs from a rebuild from its source (BEG 4e 6.3.CQ7); run make_tech_block_templates.py --only 6.3_area_left_of_x_ot
 - 6.3_area_between_x_ot: differs from a rebuild from its source (BEG 4e 6.3.CQ3); run make_tech_block_templates.py --only 6.3_area_between_x_ot
 - 6.4_value_for_area_ot: differs from a rebuild from its source (BEG 4e 6.4.RD2); run make_tech_block_templates.py --only 6.4_value_for_area_ot
 - 6.5_normal_approximation_ot: differs from a rebuild from its source (BEG 4e 6.5.CQ2); run make_tech_block_templates.py --only 6.5_normal_approximation_ot
+- 3.1_weighted_mean_ot: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_weighted_mean_ot
+- 3.1_frequency_mean_ot: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_frequency_mean_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (19)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (20)
 
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
 - 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY
@@ -39,6 +43,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 9.3_paired_interval: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 11.3_paired_test_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'
 - 5.1_expected_value_ot: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD
+- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b
 - 5.2_binomial_equal_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI
 - 5.2_binomial_more_than_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S
 - 5.2_binomial_at_least_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column P

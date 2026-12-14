@@ -758,7 +758,7 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
    "ot_walked": [
     "4.5.10",
@@ -773,9 +773,7 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9"
-   ],
-   "ot_not_walked": [
+    "4.5.9",
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -784,8 +782,9 @@
     "4.6.4a",
     "4.6.4b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 13 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -852,7 +851,7 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
    "ot_walked": [
     "4.5.10",
@@ -867,9 +866,7 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9"
-   ],
-   "ot_not_walked": [
+    "4.5.9",
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -878,8 +875,9 @@
     "4.6.4a",
     "4.6.4b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 13 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Permutation  (nPr)",
@@ -946,7 +944,7 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
    "ot_walked": [
     "4.5.10",
@@ -961,9 +959,7 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9"
-   ],
-   "ot_not_walked": [
+    "4.5.9",
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -972,8 +968,9 @@
     "4.6.4a",
     "4.6.4b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 13 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -1033,7 +1030,7 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
    "ot_walked": [
     "4.5.10",
@@ -1048,9 +1045,7 @@
     "4.5.6",
     "4.5.7",
     "4.5.8",
-    "4.5.9"
-   ],
-   "ot_not_walked": [
+    "4.5.9",
     "4.6.1a",
     "4.6.1b",
     "4.6.2a",
@@ -1059,8 +1054,9 @@
     "4.6.4a",
     "4.6.4b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 13 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Binomial Distribution",

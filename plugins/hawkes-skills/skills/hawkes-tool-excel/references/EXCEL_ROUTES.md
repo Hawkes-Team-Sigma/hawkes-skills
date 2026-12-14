@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, gap 0. OT Excel panels walked: 32 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
+Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, gap 0. OT Excel panels walked: 39 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
 
 ## Operations
 
@@ -87,11 +87,11 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | Pie Chart | 2 | SUM, Chart: Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Chart: Clustered Column | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Stacked Bar Chart | 2 | Chart: Stacked Column | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Combination  (nCr) | 4 | COMBIN | 8 (3) | 5 | walked: walked in 3 of 8 OT panels |
+| Combination  (nCr) | 4 | COMBIN | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
 | Distinguishable Permutations | 4 | MULTINOMIAL | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Factorial  (n!) | 4 | FACT | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
-| Permutation  (nPr) | 4 | PERMUT | 5 (3) | 2 | walked: walked in 3 of 5 OT panels |
-| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 35 (5) | 0 | walked: walked in 5 of 35 OT panels |
+| Permutation  (nPr) | 4 | PERMUT | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
+| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (5) | 0 | walked: walked in 5 of 34 OT panels |
 | F Critical Value | 9,11 | F.INV.RT | 5 (2) | 0 | walked: walked in 2 of 5 OT panels |
 | ANOVA (One-Way) | 11 | ToolPak: Anova: Single Factor | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | F.DIST | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
@@ -114,7 +114,7 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | BETA.INV | 1 | 0 | 1 | yes |
 | BINOM.DIST | 6 | 0 | 4 | yes |
 | CHISQ.DIST | 2 | 0 | 2 | yes |
-| CHISQ.DIST.RT | 2 | 0 | 5 | yes |
+| CHISQ.DIST.RT | 1 | 0 | 5 | yes |
 | CHISQ.INV | 2 | 0 | 2 | yes |
 | CHISQ.INV.RT | 10 | 3 | 6 | yes |
 | CHISQ.TEST | 4 | 0 | 2 | yes |
@@ -141,15 +141,15 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | F.INV | 2 | 0 | 1 | yes |
 | F.INV.RT | 5 | 0 | 2 | yes |
 | FACT | 7 | 2 | 1 | yes |
-| FILTER | 1 | 0 | 1 | yes |
-| Formula: typed arithmetic | 2 | 0 | 2 | yes |
+| FILTER | 0 | 0 | 1 | yes |
+| Formula: typed arithmetic | 3 | 0 | 2 | yes |
 | HYPGEOM.DIST | 4 | 0 | 3 | yes |
 | IF | 1 | 0 | 4 | yes |
 | INT | 3 | 0 | 0 | yes |
 | LET | 1 | 0 | 1 | yes |
 | MAX | 1 | 0 | 1 | yes |
 | MEDIAN | 5 | 2 | 2 | yes |
-| MIN | 2 | 0 | 4 | yes |
+| MIN | 1 | 0 | 4 | yes |
 | MOD | 3 | 0 | 1 | yes |
 | MODE.MULT | 3 | 0 | 1 | yes |
 | MODE.SNGL | 1 | 0 | 1 | yes |
@@ -160,7 +160,7 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | Menu: PivotTable | 0 | 0 | 2 | yes |
 | Menu: Sort | 4 | 0 | 5 | yes |
 | Menu: Trendline | 0 | 0 | 5 | yes |
-| NORM.DIST | 17 | 0 | 4 | yes |
+| NORM.DIST | 16 | 0 | 4 | yes |
 | NORM.INV | 2 | 0 | 2 | yes |
 | NORM.S.DIST | 17 | 0 | 7 | yes |
 | NORM.S.INV | 24 | 7 | 10 | yes |
@@ -170,7 +170,7 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | POISSON.DIST | 7 | 0 | 4 | yes |
 | QUARTILE.EXC | 5 | 1 | 1 | yes |
 | QUARTILE.INC | 0 | 0 | 1 | yes |
-| RANDARRAY | 1 | 0 | 1 | yes |
+| RANDARRAY | 0 | 0 | 1 | yes |
 | RANDBETWEEN | 1 | 0 | 1 | yes |
 | RANK.AVG | 0 | 0 | 2 | yes |
 | RANK.EQ | 0 | 0 | 1 | yes |
@@ -178,15 +178,15 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | ROUNDUP | 4 | 2 | 1 | yes |
 | ROWS | 2 | 1 | 1 | yes |
 | RSQ | 0 | 1 | 1 | yes |
-| SEQUENCE | 2 | 0 | 2 | yes |
+| SEQUENCE | 1 | 0 | 2 | yes |
 | SMALL | 1 | 0 | 1 | yes |
 | SORTBY | 1 | 0 | 1 | yes |
-| SQRT | 41 | 13 | 21 | yes |
+| SQRT | 40 | 13 | 21 | yes |
 | STANDARDIZE | 1 | 0 | 1 | yes |
 | STDEV.P | 1 | 2 | 1 | yes |
 | STDEV.S | 3 | 3 | 5 | yes |
 | SUBTOTAL | 0 | 0 | 1 | yes |
-| SUM | 8 | 5 | 12 | yes |
+| SUM | 6 | 5 | 12 | yes |
 | SUMPRODUCT | 4 | 4 | 7 | yes |
 | T.DIST | 2 | 0 | 3 | yes |
 | T.DIST.2T | 1 | 0 | 2 | yes |

@@ -108,13 +108,13 @@
     "4.5.7": "walked",
     "4.5.8": "walked",
     "4.5.9": "walked",
-    "4.6.1a": "not walked",
-    "4.6.1b": "not walked",
-    "4.6.2a": "not walked",
-    "4.6.2b": "not walked",
-    "4.6.3": "not walked",
-    "4.6.4a": "not walked",
-    "4.6.4b": "not walked",
+    "4.6.1a": "walked",
+    "4.6.1b": "walked",
+    "4.6.2a": "walked",
+    "4.6.2b": "walked",
+    "4.6.3": "walked",
+    "4.6.4a": "walked",
+    "4.6.4b": "walked",
     "5.1.3": "not walked",
     "5.1.4": "not walked",
     "8.4.5": "not walked",
@@ -709,11 +709,11 @@
     "4.5.5b": "walked",
     "4.5.7": "walked",
     "4.5.9": "walked",
-    "4.6.1a": "not walked",
-    "4.6.1b": "not walked",
-    "4.6.3": "not walked",
-    "4.6.4a": "not walked",
-    "4.6.4b": "not walked"
+    "4.6.1a": "walked",
+    "4.6.1b": "walked",
+    "4.6.3": "walked",
+    "4.6.4a": "walked",
+    "4.6.4b": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/combinations-function/"
@@ -855,8 +855,8 @@
     "4.5.5a": "walked",
     "4.5.6": "walked",
     "4.5.8": "walked",
-    "4.6.2a": "not walked",
-    "4.6.2b": "not walked"
+    "4.6.2a": "walked",
+    "4.6.2b": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/permutations-function/"

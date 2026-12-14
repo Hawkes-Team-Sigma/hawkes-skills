@@ -6,7 +6,7 @@
   "with_card": 105,
   "findings": {
    "D": 2,
-   "R": 19,
+   "R": 20,
    "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -451,7 +451,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",

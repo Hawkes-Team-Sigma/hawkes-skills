@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-13",
   "qb_books": "BEG4",
-  "desmos_version_now": "bundle-094cea86/API-v1.12",
+  "desmos_version_now": "bundle-6abb92c4",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [
@@ -720,22 +720,21 @@
     "BEG_4e_4_6_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "bundle-6abb92c4"
    ],
    "ot_walked": [
     "4.5.5b",
     "4.5.7",
-    "4.5.9"
-   ],
-   "ot_not_walked": [
+    "4.5.9",
     "4.6.1a",
     "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 8 OT panels"
+   "why": "walked in 8 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -777,7 +776,7 @@
     "BEG_4e_4_5_TB58"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "bundle-6abb92c4"
    ],
    "ot_walked": [
     "4.5.10",
@@ -831,19 +830,18 @@
     "BEG_4e_4_5_RD2"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "bundle-6abb92c4"
    ],
    "ot_walked": [
     "4.5.5a",
     "4.5.6",
-    "4.5.8"
-   ],
-   "ot_not_walked": [
+    "4.5.8",
     "4.6.2a",
     "4.6.2b"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 5 OT panels"
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -878,7 +876,7 @@
     "BEG_4e_4_5_TB58"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "bundle-6abb92c4"
    ],
    "ot_walked": [
     "4.5.10",
