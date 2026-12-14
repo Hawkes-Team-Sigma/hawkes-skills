@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-6abb92c4",
   "ot_panels_no_route": [],
@@ -135,6 +135,7 @@
     "BEG_4e_5_3_TH4"
    ],
    "ff": [
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
     "Binomial Probability  P(X ≤ x)",
     "Chi-Square Left-Tailed Probability (cdf)",
     "Chi-Square Right-Tailed Probability (cdf)",
@@ -2304,6 +2305,7 @@
    ],
    "ff": [
     "Binomial Probability  P(X = x)",
+    "Binomial Probability  P(X > x) and P(X ≥ x)",
     "Binomial Probability  P(X ≤ x)",
     "Binomial Probability Distribution (table)"
    ],
@@ -2808,6 +2810,7 @@
    ],
    "ff": [
     "Combination  (nCr)",
+    "Hypergeometric Probability  P(X = x)",
     "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
     "Hypergeometric Probability  P(X ≤ x)"
    ],
@@ -2816,7 +2819,7 @@
     "4.5.7": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "walked",
+    "4.6.1b": "changed since walk",
     "4.6.3": "walked",
     "4.6.4a": "walked",
     "4.6.4b": "walked",

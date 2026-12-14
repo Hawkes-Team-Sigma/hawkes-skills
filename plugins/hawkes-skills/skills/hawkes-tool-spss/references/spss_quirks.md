@@ -47,6 +47,10 @@ Evidence for all four: live SPSS 32, by hand, OT walk 4.5 Phase B (2026-12-12), 
   needs the digits has a step: in Variable View set **Width** first (10), then **Decimals** (8).
 - **Width before Decimals.** Decimals 8 while Width is 8 is refused: "The number of decimal places is
   too large for the field width." Width 10, then Decimals 8, is accepted and shows `.00000276`.
+- **The Variable View Decimals cell is a spin box; select its value before typing.** Clicking the cell
+  and typing 5 gave "52" (the 2 stayed); select its value, type 5, then press Enter (OT walk 5.2 SP-10,
+  live: `QB-source/Claude outputs/OT_walk_5.2_2026-12-14/phaseB/spss/spss_live.md`). A card that sets
+  Decimals says "click the **Decimals** cell for `p`, select its value, type 5 and press Enter".
 - **Compute Variable keeps its last entry.** The dialog reopens with the previous Target Variable and
   Numeric Expression filled in (the live check replaced them with select-all and typing). Cards that
   reopen it say "if the boxes are not empty, click **Reset**" (ch09-ch11 form; ch04 since OT walk 4.5 D2).

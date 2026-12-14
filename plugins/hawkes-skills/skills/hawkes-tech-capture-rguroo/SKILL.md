@@ -261,6 +261,9 @@ This skill cannot run the capture.
 - **Look at the contact sheets.**
 - The dialog shot is taken **after** Preview, so the result box shows this example's answer
   rather than a stale `0`. The driver retries if the first dialog frame comes back blank.
+  The stale `0` comes from the driver setting the app's form objects directly (no keyboard
+  event reaches the calculator), not from Enter vs Preview: whether a student's Enter alone
+  refreshes the box was not measured (OT walk 5.2), so the steps say Preview.
 - The driver sets values through the app's own form objects by stable internal field name
   (`IValProp`, `IDist`, `IParam1`–`3`, `IType`, `IValue1`/`2`, `Include1`/`2`, `BGraph`).
   Rguroo's element ids are regenerated per load, so clicking fields or coordinates is hopeless

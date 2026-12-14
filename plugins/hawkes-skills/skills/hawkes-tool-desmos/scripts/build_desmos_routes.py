@@ -120,6 +120,10 @@ TWIN_RX = re.compile(r'<span aria-hidden="true">(.*?)</span>', re.S)
 FN_RX = re.compile(r'(?<![\w.])([A-Za-z][\w]*)\s*\(')
 METHOD_RX = re.compile(r'\.(cdf|inversecdf|pdf|random)\b')
 TEMPLATE_RX = re.compile(r'desmos\.com/calculator/([a-z0-9]{6,})')
+# OT walk 5.2 Desmos I1 (Hala 'Yes, all as recommended' 2026-12-14): a Finder card can show a typed
+# expression in <b> (the Binomial >= card's "1-binomialdist(n, p).cdf(x)" row), which code_of missed.
+# For FF cards a bold run that looks like a call (a name and parentheses) is read as code too.
+BOLD_CALL_RX = re.compile(r'<b>((?:(?!</b>).)*?[a-z]\w*\((?:(?!</b>).)*?\))</b>', re.S)
 
 
 def read(p):
@@ -131,9 +135,11 @@ def strip_twins(s):
     return re.sub(r'<span class="sr-only">.*?</span>', ' ', s, flags=re.S)
 
 
-def code_of(s, twins=False):
+def code_of(s, twins=False, bold=False):
     s = strip_twins(s)
     out = [html.unescape(re.sub(r'<[^>]+>', '', m.group(2))) for m in CODE_RX.finditer(s)]
+    if bold:
+        out += [html.unescape(re.sub(r'<[^>]+>', '', m.group(1))) for m in BOLD_CALL_RX.finditer(s)]
     out += [html.unescape(re.sub(r'<[^>]+>', '', m.group(1))) for m in MONO_RX.finditer(s)]
     if twins:
         out += [html.unescape(re.sub(r'<[^>]+>', '', m.group(1))) for m in TWIN_RX.finditer(s)]
@@ -145,9 +151,9 @@ def plain(s):
     return re.sub(r'\s+', ' ', html.unescape(t)).replace('&rsaquo;', '>').replace('\u203a', '>')
 
 
-def routes_in(s, unknown=None, twins=False):
+def routes_in(s, unknown=None, twins=False, bold=False):
     out = set()
-    code = code_of(s, twins)
+    code = code_of(s, twins, bold)
     for name in FN_RX.findall(code):
         if name in CATALOG:
             out.add(name)
@@ -246,7 +252,7 @@ def main():
     used = collections.defaultdict(lambda: {'ot': set(), 'qb': set(), 'ff': set()})
     for card, v in ds_steps.items():
         steps = v if isinstance(v, list) else [s for part in v.values() for s in part]
-        for r in routes_in(steps_html(steps), unknown['ff']):
+        for r in routes_in(steps_html(steps), unknown['ff'], bold=True):
             used[r]['ff'].add(card)
 
     manifest = json.load(open(os.path.join(BUILD, 'tool_manifest.json'), encoding='utf-8'))

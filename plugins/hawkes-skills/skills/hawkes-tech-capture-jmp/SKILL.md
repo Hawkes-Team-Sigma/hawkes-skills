@@ -378,10 +378,12 @@ rather than inventing a conversion.**
 ## Rounding ties
 
 BEG's `build_ch5_otech.py` carries a ROUNDING GUARD requiring half-UP. JMP
-rounds **half-to-even** at the displayed precision. They differ only on an exact
-tie: 5.2.6 is P(X>2) for Binomial(6, 0.5) = **0.65625** exactly, which JMP shows
-as 0.6562 and the textbook as 0.6563. Same number. Report the difference in the
-panel — do not adjust either side to hide it.
+computes a value a tiny bit below the tie, then rounds it for display (JMP rounds a
+true tie up). 5.2.6 is P(X>2) for Binomial(6, 0.5) = **0.65625** exactly; JMP's
+Distribution Calculator computes 0.65624999999999956 and so shows 0.6562, while the
+textbook shows 0.6563 (OT walk 5.2, live: `jmp_live_5_2.txt`; the earlier
+"half-to-even" claim was disproved there). Report the difference in the panel — do
+not adjust either side to hide it.
 
 ## Capturing a DATA TABLE, and who runs the captures
 
@@ -414,9 +416,10 @@ half the pipeline was unproven while being described as done.
 Doing it revealed something the panels needed: on **5.2.6** the two methods
 disagree in the last digit. P(X>2) for Binomial(6, 0.5) is exactly **0.65625**.
 The formula column keeps full precision (0.656250, matching the textbook's
-0.6563 under half-up); the calculator rounds its DISPLAY to four places
-half-to-even and shows 0.6562. Not a different answer — a different display
-convention — and a real reason a student might prefer one route on tie cases.
+0.6563 under half-up); the calculator computes a value a tiny bit below the tie
+(0.65624999999999956) and, at four places, shows 0.6562. Not a different
+answer — a value just under the tie — and a real reason a student might prefer
+one route on tie cases.
 
 ## Per-step images for the Function Finder
 

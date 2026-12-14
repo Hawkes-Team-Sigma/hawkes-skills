@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-14",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-6abb92c4",
   "ot_panels_no_route": [],
@@ -727,14 +727,15 @@
     "4.5.7",
     "4.5.9",
     "4.6.1a",
-    "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [],
+   "ot_not_walked": [
+    "4.6.1b"
+   ],
    "status": "walked",
-   "why": "walked in 8 of 8 OT panels"
+   "why": "walked in 7 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",

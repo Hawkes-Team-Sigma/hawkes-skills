@@ -1,6 +1,6 @@
-# Desmos routes (built 2026-12-13)
+# Desmos routes (built 2026-12-14)
 
-Operations: 94 (Function Finder). walked 17, built, not walked 31, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 41 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 17, built, not walked 31, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 40 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -89,7 +89,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Histogram | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Pareto Chart | 2 | List, histogram, repeat | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Quantitative Frequency Distribution | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Combination  (nCr) | 4 | nCr | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
+| Combination  (nCr) | 4 | nCr | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
 | Permutation  (nPr) | 4 | nPr | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
@@ -142,7 +142,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | Route | Kind | OT | QB | FF | Source |
 |---|---|---|---|---|---|
 | ! | function | 7 | 1 | 2 | desmos_counting |
-| .cdf | method | 22 | 11 | 9 | desmos_cdf |
+| .cdf | method | 22 | 11 | 10 | desmos_cdf |
 | .inversecdf | method | 16 | 13 | 9 | desmos_inversecdf |
 | .pdf | method | 7 | 6 | 4 | desmos_pdf |
 | .random | method | 1 | 0 | 1 | desmos_random_help |
@@ -174,7 +174,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | Template jhewb6grwq | template | 3 | 0 | 1 | ours |
 | Template z1obo72rvx | template | 1 | 0 | 1 | ours |
 | abs | function | 0 | 0 | 3 | desmos_live_length_abs |
-| binomialdist | function | 6 | 7 | 3 | desmos_distributions |
+| binomialdist | function | 6 | 7 | 4 | desmos_distributions |
 | boxplot | function | 2 | 0 | 1 | desmos_visualizations, desmos_boxplot |
 | ceil | function | 4 | 4 | 2 | desmos_ceil |
 | chisqdist | function | 1 | 0 | 5 | desmos_chisqdist, desmos_distributions |
@@ -189,7 +189,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | mean | function | 8 | 4 | 6 | desmos_functions |
 | median | function | 5 | 2 | 1 | desmos_functions |
 | min | function | 2 | 0 | 2 | desmos_functions |
-| nCr | function | 12 | 6 | 3 | desmos_counting |
+| nCr | function | 12 | 6 | 4 | desmos_counting |
 | nPr | function | 5 | 2 | 1 | desmos_counting |
 | normaldist | function | 25 | 4 | 7 | desmos_normaldist, desmos_distributions |
 | poissondist | function | 7 | 8 | 4 | desmos_distributions |
