@@ -57,7 +57,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Inverse Normal | 6 | DISTR 3:invNorm( | 7 | 9 | 1 | built: book screens 7, QB cards 9 |
 | Normal Probability | 6,7,11 | DISTR 2:normalcdf( | 24 | 23 | 2 | built: book screens 24, QB cards 23 |
 | Confidence Interval: Proportion | 8 | STAT TESTS A:1-PropZInt | 2 | 2 | 1 | built: book screens 2, QB cards 2 |
-| Inverse t  (t critical value) | 8 | DISTR 4:invT( | 5 | 5 | 1 | built: book screens 5, QB cards 5 |
+| Inverse t  (t critical value) | 8 | DISTR 4:invT( | 5 | 6 | 1 | built: book screens 5, QB cards 6 |
 | Minimum Sample Size | 8 | DISTR 3:invNorm( | 0 | 3 | 1 | built: book screens 0, QB cards 3 |
 | t-Interval (mean, sigma unknown) | 8 | STAT EDIT 1:Edit (list editor), STAT TESTS 8:TInterval | 2 | 2 | 1 | built: book screens 2, QB cards 2 |
 | z-Interval (mean, sigma known) | 8 | STAT EDIT 1:Edit (list editor), STAT TESTS 7:ZInterval | 1 | 2 | 1 | built: book screens 1, QB cards 2 |
@@ -127,7 +127,7 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | DISTR 0:Fcdf( | distr | 0 | 0 | 1 | ti_ref_f_functions |
 | DISTR 2:normalcdf( | distr | 24 | 23 | 4 | ti_ref_normalcdf |
 | DISTR 3:invNorm( | distr | 7 | 13 | 6 | ti_ref_inverse_functions |
-| DISTR 4:invT( | distr | 5 | 8 | 5 | ti_ref_inverse_functions |
+| DISTR 4:invT( | distr | 5 | 9 | 5 | ti_ref_inverse_functions |
 | DISTR 6:tcdf( | distr | 0 | 0 | 1 | ti_ref_tcdf |
 | DISTR 8:χ²cdf( | distr | 1 | 0 | 3 | ti_ref_chi2cdf |
 | DISTR A:binompdf( | distr | 1 | 2 | 2 | ti_ref_binompdf |

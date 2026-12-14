@@ -1,6 +1,6 @@
 # R routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 18, built, not walked 38, FF only 38, gap 0, not in R 0. OT R panels walked: 39 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 18, built, not walked 38, FF only 38, gap 0, not in R 0. OT R panels walked: 41 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 

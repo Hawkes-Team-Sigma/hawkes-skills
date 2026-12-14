@@ -6,8 +6,8 @@
   "with_card": 105,
   "findings": {
    "D": 1,
-   "R": 20,
-   "E": 1,
+   "R": 19,
+   "E": 2,
    "C": 1,
    "B": 1
   },
@@ -185,7 +185,8 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "E: BEG_4e_8_3_RD1 shares STAT TESTS 8:TInterval but also teaches DISTR 4:invT( (advisory)"
+    "E: BEG_4e_8_3_RD1 shares STAT TESTS 8:TInterval but also teaches DISTR 4:invT( (advisory)",
+    "E: BEG_4e_8_3_TH1 shares STAT TESTS 8:TInterval but also teaches DISTR 4:invT( (advisory)"
    ]
   },
   {
@@ -370,9 +371,7 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_equal_ot",

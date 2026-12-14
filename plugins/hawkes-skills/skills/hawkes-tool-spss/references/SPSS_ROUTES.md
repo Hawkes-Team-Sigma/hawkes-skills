@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 16, built, not walked 37, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 39 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 17, built, not walked 36, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 41 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -56,14 +56,13 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (0) | 11 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (0) | 9 | built, not walked: no OT panel walked yet |
 | Binomial Distribution | 5 | Function: CDF.BINOM, Function: PDF.BINOM, Transform > Compute Variable | 6 (0) | 7 | built, not walked: no OT panel walked yet |
-| Discrete Random Variable | 5 | Analyze > Descriptive Statistics > Population Descriptives, Data > Weight Cases | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Hypergeometric Distribution | 5 | Function: CDF.HYPER, Function: PDF.HYPER, Transform > Compute Variable | 4 (0) | 1 | built, not walked: no OT panel walked yet |
 | Poisson Distribution | 5 | Function: CDF.POISSON, Function: MEAN, Function: PDF.POISSON, Transform > Compute Variable | 7 (0) | 8 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 7 (0) | 9 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | Analyze > Compare Means and Proportions > One-Sample Proportions, Data > Weight Cases | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Function: IDF.CHISQ, Function: SQRT, Transform > Compute Variable | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Function: IDF.CHISQ, Transform > Compute Variable | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Function: IDF.T, Transform > Compute Variable | 5 (0) | 5 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | Function: IDF.T, Transform > Compute Variable | 5 (0) | 6 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | File > New > Data, File > New > Syntax, Function: IDF.NORMAL, Function: SIG.CHISQ, Syntax: COMPUTE, Syntax: DESCRIPTIVES, Syntax: INPUT PROGRAM, Syntax: LOOP, Syntax: SELECT IF, Transform > Compute Variable | 6 (0) | 5 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | Analyze > Descriptive Statistics > Explore, File > New > Syntax, Syntax: DESCRIPTIVES, Syntax: MATRIX DATA, Syntax: ONEWAY | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | z-Interval (mean, sigma known) | 8 | Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 4 (0) | 5 | built, not walked: no OT panel walked yet |
@@ -93,6 +92,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
 | Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
 | Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Discrete Random Variable | 5 | Analyze > Descriptive Statistics > Population Descriptives, Data > Weight Cases, Pivot table > Cell Format decimals | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (3) | 22 | walked: walked in 3 of 26 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
@@ -108,7 +108,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
 - Edit > Paste with Variable Names (helper) (wanted -; OT 25, QB 4, FF 29)
-- File > New > Data (helper) (wanted -; OT 101, QB 46, FF 24)
+- File > New > Data (helper) (wanted -; OT 101, QB 47, FF 24)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
@@ -155,7 +155,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Weight Cases | data | 21 | 8 | 13 | spss_weight_cases |
 | Edit > Paste with Variable Names | file | 25 | 4 | 29 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 101 | 46 | 24 | **no** |
+| File > New > Data | file | 101 | 47 | 24 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |
@@ -170,7 +170,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: IDF.F | function | 7 | 0 | 3 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.NORMAL | function | 27 | 18 | 8 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.SRANGE | function | 0 | 0 | 1 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
-| Function: IDF.T | function | 12 | 8 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
+| Function: IDF.T | function | 12 | 9 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: LAG | function | 0 | 0 | 1 | spss_lag |
 | Function: LNGAMMA | function | 20 | 8 | 4 | spss_arithmetic_functions |
 | Function: MEAN | function | 0 | 0 | 1 | spss_statistical_functions |
@@ -187,7 +187,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Graphs > Histogram | graph | 1 | 0 | 1 | spss_histogram |
 | Graphs > Pie | graph | 1 | 0 | 1 | spss_pie_groups |
 | Graphs > Scatter/Dot | graph | 1 | 0 | 5 | spss_dot_plot |
-| Pivot table > Cell Format decimals | output | 16 | 4 | 2 | spss_cell_properties, spss_format_value |
+| Pivot table > Cell Format decimals | output | 16 | 4 | 3 | spss_cell_properties, spss_format_value |
 | Syntax: COMPUTE | syntax | 1 | 0 | 1 | spss_compute |
 | Syntax: DESCRIPTIVES | syntax | 2 | 0 | 2 | spss_sig_chisq |
 | Syntax: INPUT PROGRAM | syntax | 1 | 0 | 1 | spss_sig_chisq |
@@ -195,7 +195,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Syntax: MATRIX DATA | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: ONEWAY | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: SELECT IF | syntax | 1 | 0 | 1 | spss_sig_chisq |
-| Transform > Compute Variable | transform | 121 | 79 | 49 | spss_compute |
+| Transform > Compute Variable | transform | 121 | 80 | 49 | spss_compute |
 | Transform > Create Dummy Variables | transform | 0 | 0 | 1 | spss_dummy_variables |
 | Transform > Create Time Series | transform | 0 | 0 | 3 | spss_create_time_series |
 | Transform > Random Number Generators | transform | 1 | 0 | 1 | spss_set_seed |

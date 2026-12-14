@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-13)
 
-Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, gap 0. OT Excel panels walked: 39 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
+Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, gap 0. OT Excel panels walked: 41 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
 
 ## Operations
 
@@ -56,7 +56,7 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | Confidence Interval: Proportion | 8 | CONFIDENCE.NORM, SQRT | 3 (0) | 4 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | T.INV, T.INV.2T | 5 (0) | 5 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | T.INV, T.INV.2T | 5 (0) | 6 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | CHISQ.DIST.RT, FILTER, LET, MIN, NORM.S.INV, ROUNDUP, SEQUENCE | 4 (0) | 3 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | AVERAGE, CONFIDENCE.T, COUNT, STDEV.S, ToolPak: Descriptive Statistics | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | z-Interval (mean, sigma known) | 8 | CONFIDENCE.NORM | 3 (0) | 4 | built, not walked: no OT panel walked yet |
@@ -192,7 +192,7 @@ Operations: 94 (Function Finder). walked 20, built, not walked 38, FF only 36, g
 | T.DIST.2T | 1 | 0 | 2 | yes |
 | T.DIST.RT | 1 | 0 | 3 | yes |
 | T.INV | 5 | 0 | 4 | yes |
-| T.INV.2T | 6 | 8 | 5 | yes |
+| T.INV.2T | 6 | 9 | 5 | yes |
 | TAKE | 1 | 0 | 1 | yes |
 | TEXTJOIN | 3 | 0 | 1 | yes |
 | ToolPak: Anova: Single Factor | 1 | 0 | 1 | yes |

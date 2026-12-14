@@ -509,7 +509,6 @@
     "https://www.ibm.com/docs/en/SSLVMB_25.0.0/pdf/en/IBM_SPSS_Statistics_Base.pdf",
     "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=properties-cell-format-value",
     "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=reference-examine",
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=statistics-base-features",
     "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=tables-cell-properties",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=frequencies-statistics",
     "https://www.ibm.com/docs/en/spss-statistics/cd?topic=descriptives-options"
@@ -1487,6 +1486,7 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5"
    ],
    "ot_versions": [
@@ -3326,13 +3326,13 @@
    ],
    "routes": [
     "Analyze > Descriptive Statistics > Population Descriptives",
-    "Data > Weight Cases"
+    "Data > Weight Cases",
+    "Pivot table > Cell Format decimals"
    ],
    "key_routes": [
     "Analyze > Descriptive Statistics > Population Descriptives"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=statistics-base-features",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
@@ -3345,15 +3345,15 @@
     "BEG_4e_5_1_RD2"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.1.3",
     "5.1.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "F Critical Value",

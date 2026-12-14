@@ -6,7 +6,7 @@
   "with_card": 105,
   "findings": {
    "D": 5,
-   "R": 21,
+   "R": 19,
    "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -401,9 +401,7 @@
     "sum"
    ],
    "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
-   ]
+   "findings": []
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -416,9 +414,7 @@
     "sum"
    ],
    "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_equal_ot",

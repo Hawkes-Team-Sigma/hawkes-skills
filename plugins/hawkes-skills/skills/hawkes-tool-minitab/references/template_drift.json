@@ -6,7 +6,7 @@
   "with_card": 105,
   "findings": {
    "D": 10,
-   "R": 21,
+   "R": 19,
    "E": 2,
    "C": 3
   },
@@ -358,12 +358,13 @@
    "routes": [
     "Calc > Calculator",
     "Calc: SQRT",
-    "Calc: SUM"
+    "Calc: SUM",
+    "Format Column"
    ],
-   "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
-   ]
+   "operations": [
+    "Discrete Random Variable"
+   ],
+   "findings": []
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -373,12 +374,13 @@
    "routes": [
     "Calc > Calculator",
     "Calc: SQRT",
-    "Calc: SUM"
+    "Calc: SUM",
+    "Format Column"
    ],
-   "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: Type each outcome into <b>Values</b> and its probability int"
-   ]
+   "operations": [
+    "Discrete Random Variable"
+   ],
+   "findings": []
   },
   {
    "template": "5.2_binomial_equal_ot",

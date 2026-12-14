@@ -1100,10 +1100,11 @@
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5"
    ],
    "status": "built",
-   "why": "book screens 5, QB cards 5"
+   "why": "book screens 5, QB cards 6"
   },
   {
    "operation": "z-Interval (mean, sigma known)",

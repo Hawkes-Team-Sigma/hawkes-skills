@@ -5,9 +5,9 @@
   "templates": 105,
   "with_card": 105,
   "findings": {
-   "D": 11,
-   "R": 20,
-   "E": 1
+   "D": 10,
+   "R": 19,
+   "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -192,8 +192,8 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
-    "E: BEG_4e_8_3_RD1 shares CONFIDENCE.T, STDEV.S but also teaches T.INV.2T (advisory)"
+    "E: BEG_4e_8_3_RD1 shares CONFIDENCE.T, STDEV.S but also teaches T.INV.2T (advisory)",
+    "E: BEG_4e_8_3_TH1 shares CONFIDENCE.T, STDEV.S but also teaches T.INV.2T (advisory)"
    ]
   },
   {
@@ -400,9 +400,7 @@
     "SUMPRODUCT"
    ],
    "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: final_replace text not found: </b>; for the variance, make sure <b>Store result in variable</b> holds <b>C3</b"
-   ]
+   "findings": []
   },
   {
    "template": "5.2_binomial_equal_ot",
