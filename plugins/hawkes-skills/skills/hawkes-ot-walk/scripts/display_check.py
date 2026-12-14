@@ -8,7 +8,8 @@ Run by the main session after prep_ot_walk.py and before Phase A (OT walk 11.2.1
 Reads the frozen copies under <run folder>/widgets/ when they exist, else the live files.
 For each widget and width it opens every panel (#ottab-<k>) and records:
   - horizontal overflow (page scrollWidth > clientWidth, and the first elements past the edge)
-  - notes (.warn) that are not at the top of the panel
+  - notes (div.warn) that are not at the top of the panel (an Important! note is a p.warn
+    and is placed by check_ot_drift.py enotepos, so it is not counted here; walk 4.6 T1)
   - method toggles (.mttab) shown, which one is selected, which view (.mtview) is shown
   - Desmos video size and its control buttons
   - console errors on load
@@ -29,7 +30,7 @@ JS = r"""(k)=>{const p=document.getElementById('otpan-'+k); if(!p) return null;
  const d=document.documentElement;
  const over=[...p.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();
    return r.width&&(r.right>d.clientWidth+1||r.left<-1)}).map(e=>e.tagName.toLowerCase()+(e.className?'.'+String(e.className).split(' ')[0]:'')).slice(0,5);
- const warnsBelow=[...p.querySelectorAll('.warn')].filter(w=>!w.classList.contains('top')).length;
+ const warnsBelow=[...p.querySelectorAll('div.warn')].filter(w=>!w.classList.contains('top')).length;
  const tabs=[...p.querySelectorAll('.mttab')].map(t=>t.textContent.trim()+(t.getAttribute('aria-selected')==='true'?'*':''));
  const shown=[...p.querySelectorAll('.mtview')].filter(v=>getComputedStyle(v).display!=='none').map(v=>v.getAttribute('data-mtview'));
  const v=p.querySelector('video');
