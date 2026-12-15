@@ -4795,8 +4795,10 @@ def check_house_conventions(data, errors, warnings):
         # Deliberately narrow: only a lone letter bound to a statistics suffix
         # (z-score, x-value, p-hat). A general "single letter in prose" check
         # would fire on every "a", "I" and "n" in ordinary English.
+        # typed text in an aria-hidden command ("sample proportion (p-hat)" typed in an Excel cell) cannot carry
+        # a tag; its sr-only twin says "p hat" (H, Hala 2026-12-14; A5/A7, Ch8 tech block walk, 2026-12-15)
         bare_var = re.sub(r'<math.*?</math>|<style.*?</style>|<svg.*?</svg>'
-                          r'|<var>.*?</var>|="[^"]*"', ' ', text, flags=re.S)
+                          r'|<var>.*?</var>|="[^"]*"', ' ', _HIDDEN_CODE.sub(' ', text), flags=re.S)
         m = BARE_STAT_LETTER.search(bare_var)
         if m:
             key = re.sub(r'\[\d+\]\[(\w+)\]\Z', r'[*][\1]', label)
@@ -8204,7 +8206,9 @@ def _set_columns(data):
     return cols
 
 
-_HIDDEN_CODE = re.compile(r'<span aria-hidden="true">(?:(?!</span>).)*?<code>(?:(?!</span>).)*?</span>', re.S)
+_HIDDEN_CODE = re.compile(r'<span aria-hidden="true">(?:(?!</span>).)*?<code>(?:(?!</span>).)*?</span>'
+                          # the other tag order, <code><span aria-hidden>..</span> (A7, Ch8 tech block walk, Hala 2026-12-15)
+                          r'|<code[^>]*>\s*<span aria-hidden="true">(?:(?!</span>).)*?</span>', re.S)
 
 
 def _in_hidden_code(text, pos):

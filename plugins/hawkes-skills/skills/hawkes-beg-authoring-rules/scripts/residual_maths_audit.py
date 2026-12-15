@@ -65,6 +65,10 @@ def strip(t):
     # literal "102" the ruling put there.
     t=re.sub(r'<span[^>]*aria-hidden="true"[^>]*>\s*<code\b.*?</code>\s*</span>\s*'
              r'<span[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>.*?</span>',' ',t,flags=re.S|re.I)
+    # the other tag order, <code><span aria-hidden>typed</span><span sr-only>twin</span></code>, the same
+    # command (A7, Ch8 tech block walk, Hala 2026-12-15)
+    t=re.sub(r'<code\b[^>]*>\s*<span[^>]*aria-hidden="true"[^>]*>.*?</span>\s*'
+             r'<span[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>.*?</span>',' ',t,flags=re.S|re.I)
     # §11 Group B: a figure's DESCRIPTION lives in a <div class="sr-only"
     # id="..."> placed straight after the graphic, and the id is what the
     # <svg>/<img> points at with aria-describedby. Its numbers ARE the drawing

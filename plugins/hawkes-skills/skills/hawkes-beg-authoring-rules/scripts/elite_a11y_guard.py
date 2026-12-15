@@ -192,10 +192,13 @@ def r_bar_captions(doc):
 HIDDEN_CODE = re.compile(r'<span aria-hidden="true">((?:(?!</span>).)*?<code>(?:(?!</span>).)*?)</span>', re.S)
 
 
+HIDDEN_IN_CODE = re.compile(r'<code[^>]*>\s*<span aria-hidden="true">((?:(?!</span>).)*?)</span>', re.S)   # A7, Ch8 walk 2026-12-15
+
+
 def r_hidden_code_no_math(doc):
     f = []
     for s in doc["html"]:
-        for m in HIDDEN_CODE.finditer(s):
+        for m in list(HIDDEN_CODE.finditer(s)) + list(HIDDEN_IN_CODE.finditer(s)):
             if "@Expression[" in m.group(1) or "<math" in m.group(1) or 'class="qbx-math"' in m.group(1):
                 f.append("math inside a hidden typed command: %s" % re.sub(r"<[^>]+>", "", m.group(1))[:70])
     return f
@@ -217,6 +220,8 @@ def r_dot_names(doc):
         for tw in re.findall(r'<span class="sr-only"[^>]*>([^<]*)</span>', s):
             for n in re.findall(r"\b[A-Z][A-Z0-9]*\.[A-Z][A-Z0-9.]*\b", tw):
                 f.append("spoken twin says '%s' (read 'period')" % n)
+            if re.search(r"\binversecdf\b", tw):      # C6, Ch8 walk 2026-12-15: Elite 6.4 note, 'inverse C D F'
+                f.append("spoken twin says 'inversecdf' (say 'inverse C D F')")
     return f
 
 
@@ -330,7 +335,8 @@ RULES = [
          source="axe aria-hidden-focus, team rule 67; A3 (5.1.RD2, Hala 2026-12-13); H, Hala 'Yes, allow both' 2026-12-14",
          check=r_hidden_code_no_math,
          right=[T('<span aria-hidden="true"><code>=SUM(A1:A@Variable.V[B])</code></span><span class="sr-only">equals SUM of A1 to A @Expression[3]&nbsp;</span>')],
-         wrong=[T('<span aria-hidden="true"><code>=SUM(A1:A@Expression[3])</code></span>')]),
+         wrong=[T('<span aria-hidden="true"><code>=SUM(A1:A@Expression[3])</code></span>'),
+                T('<code style="font-family:Consolas,monospace"><span aria-hidden="true">(@Expression[5]*@Expression[2])^2</span><span class="sr-only">open parenthesis, @Expression[5] times @Expression[2], close parenthesis, squared</span></code>')]),
     dict(id="star-is-times", kind="C symbols",
          rule="A typed '*' is read 'times': <mrow aria-label=\"times\"><mo>*</mo></mrow>.",
          source="Elite 3.1.CQ6 2026-08-03 ('the multiplication symbol is read as \"star\" instead of \"times\"'), Elite 5.3.RD2; "
@@ -339,11 +345,14 @@ RULES = [
          wrong=[M('<math><mn>2</mn><mo>*</mo><mn>3</mn></math>'), M('<math><mn>9</mn><mo>&#x0002A;</mo><mn>2</mn></math>')]),
     dict(id="dot-is-dot", kind="B period",
          rule="A '.' in a function name is spoken 'dot': <mrow aria-label=\"NORM dot S dot DIST\"> round the name; twins say 'dot'.",
-         source="Elite 6.2.RD1 2026-08-19 ('should be read ... as \"Norm dot S dot dist\" rather than \"Norm period S period dist\"'), 19 notes; Hala 2026-12-14 (G)",
+         source="Elite 6.2.RD1 2026-08-19 ('should be read ... as \"Norm dot S dot dist\" rather than \"Norm period S period dist\"'), 19 notes; Hala 2026-12-14 (G); "
+                "Desmos 'inversecdf' spoken 'inverse C D F' (Elite 6.4 note, C6 Ch8 walk, Hala 'Yes, apply all' 2026-12-15)",
          check=r_dot_names,
          right=[M('<math><mrow aria-label="T dot INV dot 2T"><mtext>T.INV.2T</mtext></mrow></math>'),
-                T('<span class="sr-only">equals NORM dot DIST&nbsp;</span>')],
-         wrong=[M('<math><mtext>T.INV.2T</mtext></math>'), T('<span class="sr-only">equals NORM.DIST&nbsp;</span>')]),
+                T('<span class="sr-only">equals NORM dot DIST&nbsp;</span>'),
+                T('<span class="sr-only">normaldist, open parenthesis, 0, comma, 1, close parenthesis, dot inverse C D F&nbsp;</span>')],
+         wrong=[M('<math><mtext>T.INV.2T</mtext></math>'), T('<span class="sr-only">equals NORM.DIST&nbsp;</span>'),
+                T('<span class="sr-only">normaldist, open parenthesis, 0, comma, 1, close parenthesis, dot inversecdf&nbsp;</span>')]),
     dict(id="list-endings", kind="M list dots",
          rule="In a card's step list every item but the last ends with ';' and the last with '.'.",
          source="Elite 5.3.TB11-12 2026-08-13 ('each line should end with punctuation according to our standard'), 21 notes",
