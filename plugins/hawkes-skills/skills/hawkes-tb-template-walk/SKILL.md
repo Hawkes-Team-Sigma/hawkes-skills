@@ -107,7 +107,12 @@ waits. Record each template's walk state on the library page with the fix pages 
    number, joined words, doubled reading, bar captions) decide; the log is never judged by ear. Rule 77 asks for
    Firefox as well as Chrome: run both when Firefox is installed, and say so when it is not.
    (`nvda_walk.py` is the older single-panel run: browse read-down of the default panel and Excel only. Not enough.)
-5. **Findings.** For each problem: what the student did and got, the rule quoted, the reach
+5. **Findings.** Before a template change is proposed, make it in the working copy and run
+   `python tools/check_tech_block_text.py --base HEAD <every question on the template>` (QB-source; Hala 2026-12-15:
+   "we need to make sure all iterations are checked before the template is decided"): every slot filled in every
+   version, each changed step with every different sentence. Fix its defects, then put that list on the fix page.
+   5a3d3ad8 pointed a Rguroo slot at JMP's column ("tab, Replace the value ...") and every other check passed.
+   For each problem: what the student did and got, the rule quoted, the reach
    (`python scripts/reach.py "<regex>" [--tool x] [--not "<regex>"]`, plus the questions on each template), and the
    recommended fix, saying which part is template wording and which part is a per-question slot or column. A problem
    already in `references/KNOWN_FINDINGS.md` is confirmed there with this template and its questions added, not
@@ -119,7 +124,9 @@ waits. Record each template's walk state on the library page with the fix pages 
    `python tools/make_tech_block_templates.py --only <name> --unlock`, re-apply to every block on it
    (`python tools/align_tech_blocks.py <ch> --book "<book>" --apply --only <sec.q>`), move any `SLOT_HAND` that
    moved, `python tools/check_tech_block_match.py`, `python tools/check_tech_block_numbers.py` (every changed number
-   goes on the before/after page with its reason; Hala 2026-12-14, after 7.2.CQ3), rebuild the library, run Check 5 on EVERY template
+   goes on the before/after page with its reason; Hala 2026-12-14, after 7.2.CQ3),
+   `python tools/check_tech_block_text.py --base HEAD <sec.q ...>` (0 defects; its every-version list matches the
+   one Hala approved), rebuild the library, run Check 5 on EVERY template
    (`python scripts/panel_look.py <QB-source>/tech_block_library/q --all <folder>`: 0 FAIL; a fix can make a line
    longer, as X1 did), show the before/after page with the panels rendered at 640 px (pictures, not text) for one
    version of each kind (each different value in a per-version column, not only version 1), commit together. Never

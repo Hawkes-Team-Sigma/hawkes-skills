@@ -100,7 +100,11 @@ sign-offs come back with the fixes.
   question (Hala 2026-12-09, BINDING until the templates are walked in phase II).** Every static tech block is
   mapped to a template (QB-source `tools/tech_block_map.json`; the templates are listed on the QB site's Tech Block
   Template Library, `tech_block_library/index.html`). Put the item on the Step 3 page as a template change and list
-  every question on that template (the library's "Used by"), since all of them change. After Hala's yes: change
+  every question on that template (the library's "Used by"), since all of them change. **Every version is read
+  before the change is decided (Hala 2026-12-15):** make the change in the working copy, run QB-source
+  `python tools/check_tech_block_text.py --base HEAD <every question on the template>`, fix its defects, and show
+  its list (every different filled sentence per changed step) with the item. 5a3d3ad8 pointed a Rguroo slot at
+  JMP's column and Learn showed "tab, Replace the value ..." in 8.1.RD2 and 8.1.TB17-24. After Hala's yes: change
   the recipe in `tools/tech_block_templates.json`, rebuild the template (`make_tech_block_templates.py --only <name>
   --unlock`), re-apply it to every block on it (`align_tech_blocks.py ... --apply --only <sec.q>`), run
   `tools/check_tech_block_match.py` (must pass), rebuild the library (`tools/build_tech_block_library.py`) and
