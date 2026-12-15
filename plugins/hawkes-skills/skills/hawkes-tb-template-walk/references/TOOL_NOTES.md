@@ -28,6 +28,10 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - A negative value is typed with (−); the subtraction key gives ERROR: SYNTAX (3.2 walk, T1).
 - 1-Var Stats lists statistics in this order: x̄, Σx, Σx², Sx, σx, n, minX, Q1, Med, Q3, maxX. It never lists the
   data values; a card reads the statistic it needs by name (Ch3 walk, W4-1).
+- invNorm (Ch6 walk 2026-12-14): the last digit often differs from the exact value (62 of 80 6.4 versions;
+  1.644853626, 55.86600765). Read every value on SmartView (`ti_fill.py` in the Ch6 run folder), never compute it.
+- SmartView has the stat wizards off, so invNorm( takes typed arguments; a card written in the wizard's form
+  (area=, μ=, σ=, tail: LEFT; on by default on a TI-84 CE) is not a finding.
 
 ## Excel (365, own instance by COM `DispatchEx`; never touch Hala's open workbooks)
 - Default column width shows about 8 characters in General format: 0.268897, 56.17535, 4502.641. The full
@@ -61,6 +65,9 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
   fills "μ = Mean of" with the variable name (P2-E). The Dataset drop-down is long; pick by name.
 - Display: Lower/Upper CL 6 significant digits, trailing zeros dropped, computed from what is typed (56.1753; 0.27329;
   0.032162; two-population z (9.94869, 15.4513); One Population SD/variance and One & Two Population, 2026-12-11).
+- Path to the calculator (Rguroo 3.6): Probability-Simulation toolbox, then Probability (drop-down), then Probability
+  Calculator, then Continuous (Ch6 C8). The inverse (area to value) keeps the old value until the preview icon is
+  clicked (6.4.CQ2: 55.866). Shows 5 significant digits (0.040059).
 
 ## SPSS (desktop; needs the screen)
 - Explore and Compute follow the variable's Decimals; values under 1 lose the leading zero (.26890).
@@ -73,6 +80,8 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - Variable View Decimals: click the cell, Ctrl+A, type, Enter (typing over the cell alone did not take). Decimals may be at most Width - 1: Compute gives Width 8, so 7 at most; 8 shows "The number of decimal places is too large for the field width". Data View still shows the whole value when it is longer than the Width (1317.47531 at Width 8) (2026-12-10, F7).
 - Variable View: the first row's Name cell; typing a name in row 2 makes an extra VAR00001.
 - Keystrokes go to the window in front: bring SPSS forward first (pywinauto `set_focus`).
+- NVDA at its default symbol level (some) says no ( ) ? , in typed text: a typed command like IDF.NORMAL(?,?,?)
+  needs the whole text hidden and a full spoken copy (NVDA `locale/en/symbols.dic`; configSpec symbolLevel 100; Ch6 S8).
 
 ## JMP (Student 19; needs the screen)
 - Distribution Calculator shows the old probability until Tab (F6).
@@ -81,6 +90,7 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - Summary Statistics fits each number in 9 characters, trailing zeros dropped (77, 8.7749644, 46.666667, 0.0449444).
   Variance is not listed by default: red triangle › Customize Summary Statistics (3.2 walk, J1). After a data edit
   the report is stale: red triangle › Redo › Redo Analysis.
+- Normal Quantile formula column: 10 significant digits (1.644853627; 55.866007691), not R's 7 (Ch6 C4).
 
 ## Hawkes stat tool (local build `beg-evaluation/stat-tools/stat-tool/dist`, http.server 8831)
 - "Decimal places" input, default 6 (56.175345). Data box takes numbers only.
@@ -89,6 +99,9 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 ## NVDA runner
 - Needs 20 s of idle screen; aborts when another window comes to the front (rerun, don't fight for the screen).
 - After the last Tab stop focus leaves the page for Chrome's toolbar; give the Tab count (FOCUS_NOW lines show it).
+- The script reads down from the block start, then clicks TI-84, SPSS and Excel and reads each panel (hawkes-skills
+  2352ada). An open Table panel's rows use the read-down; the clicked panels are where tool steps are heard.
+- Entering a table NVDA repeats the caption as its name with the math dropped (accepted, KNOWN_FINDINGS T2c).
 
 ## Digits each tool shows (Ch5 walk, measured 2026-12-13)
 - TI-84 CE (SmartView): rounds to 10 decimal places, drops trailing zeros, shows the leading 0 (0.1215766546, 0.001288414, 0.998711586). Its last digit can differ from exact (poissoncdf); read the value on SmartView, never compute it.
@@ -98,3 +111,5 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - SPSS 32: Population Descriptives add-on exists (Analyze > Descriptive Statistics); Cell Format Decimals starts at 0. Means show 4 decimals (28.0000).
 - JMP 19: a decimal Freq column works (N 1, Corrected SS = population variance).
 - A column shared by two tools ("as Minitab and Hawkes show it") is wrong wherever their formats differ: check every shared label.
+- Minitab web normal CDF: 6 significant digits (0.959941); a right tail by hand is 1 - 0.959941 = 0.040059 (Ch6 C1).
+- Desmos normal area: 0.055 until the caret is clicked, then 12 digits (0.0547992916996) (Ch6 C3).
