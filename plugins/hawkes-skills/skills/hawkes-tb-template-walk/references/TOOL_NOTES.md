@@ -32,6 +32,11 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
   1.644853626, 55.86600765). Read every value on SmartView (`ti_fill.py` in the Ch6 run folder), never compute it.
 - SmartView has the stat wizards off, so invNorm( takes typed arguments; a card written in the wizard's form
   (area=, μ=, σ=, tail: LEFT; on by default on a TI-84 CE) is not a finding.
+- invT (Ch8 walk 2026-12-15): agrees with the exact value only to about 8 significant digits; the last one or two of
+  its 10 differ in most versions (190 of 233 8.2 versions; invT(0.95,9) = 1.833112923). Its error follows a pattern
+  (grows with df inside each area, then falls), so it is TI's own routine: Newton-style reproductions in Python matched
+  15 of 70 SmartView readings, only where TI equals the exact value. Read every value on SmartView, never compute it.
+  invNorm(0.9) = 1.281551567, invNorm(0.925) = 1.439531471 (read 2026-12-15).
 
 ## Excel (365, own instance by COM `DispatchEx`; never touch Hala's open workbooks)
 - Default column width shows about 8 characters in General format: 0.268897, 56.17535, 4502.641. The full
@@ -68,6 +73,9 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - Path to the calculator (Rguroo 3.6): Probability-Simulation toolbox, then Probability (drop-down), then Probability
   Calculator, then Continuous (Ch6 C8). The inverse (area to value) keeps the old value until the preview icon is
   clicked (6.4.CQ2: 55.866). Shows 5 significant digits (0.040059).
+- Sliders open at their own values, not the question's: Desired Margin of Error starts at 5, confidence at 0.95.
+  A card says to set them ("use the slider (drag it, or click it and use the arrow keys) so that <b>Field</b> is v"),
+  never "make sure" (Ch8 C1, 8.4.CQ3). The conservative approach (p = 0.5) is ticked by default.
 
 ## SPSS (desktop; needs the screen)
 - Explore and Compute follow the variable's Decimals; values under 1 lose the leading zero (.26890).
@@ -113,3 +121,13 @@ Learn copies the whole table: TAB between cells, CRLF between rows, the header r
 - A column shared by two tools ("as Minitab and Hawkes show it") is wrong wherever their formats differ: check every shared label.
 - Minitab web normal CDF: 6 significant digits (0.959941); a right tail by hand is 1 - 0.959941 = 0.040059 (Ch6 C1).
 - Desmos normal area: 0.055 until the caret is clicked, then 12 digits (0.0547992916996) (Ch6 C3).
+
+## Checks after a fix (Ch8 walk, 2026-12-15)
+- `check_tech_block_numbers.py` reads the Result line and its note (it used to stop at the last step), keeps 1 and
+  1.5 apart (it used to call a half-unit difference the same), and reads a TeX command next to a number
+  (`\approx1.97`) as separate from it. A Result rewritten into one expression ("≈ value") still shows its number.
+- A change that is only a font (a one-letter name x put in `<code>`) shows no row on the before/after page, because
+  the words seen and heard are the same; say so in the page's notes.
+- A data step that writes a new per-tool value must not write into a column another tool also reads: give the tool
+  its own column (the Ch8 A4 TI values briefly changed Excel's Result in the BEG 2e/3e 8.5 questions).
+

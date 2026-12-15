@@ -22,7 +22,9 @@ Read `references/TOOL_NOTES.md` (how each tool behaves for a student, learned in
 - **A walk changes nothing.** Every finding becomes a template change on its page, naming every question on the
   template, and waits for Hala's yes. Then template + all its blocks + the library change and commit together.
 - **One fix, one page, one yes**: before a finding's page, search every template for the same problem
-  (`scripts/reach.py`) and put them all on the same page.
+  (`scripts/reach.py`) and put them all on the same page. Search by the problem's shape, not one template's words:
+  Ch8 C9 (typed names not in code) searched 3 templates' phrasing and missed the same problem on 16 more, found
+  only after the commit by another session's walk (2026-12-15).
 - **A difference that belongs to one question** (its numbers, its column name, its decimals) is a slot
   (`SLOT_HAND` or a column), never literal text in the template. Template wording stays the same for every question.
 - **Digits are judged per problem** (Hala 2026-12-10): as the student in THIS problem, does what the tool shows give
