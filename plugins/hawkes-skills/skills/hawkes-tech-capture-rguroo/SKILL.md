@@ -270,6 +270,11 @@ This skill cannot run the capture.
   (`phaseB/rguroo/enter_test_crops.png`). Enter in the **Value** box, and which warning button keeps
   the result, were not measured. The steps keep Preview and never name Enter or the warning
   (`hawkes-tool-rguroo/references/rguroo_quirks.md`).
+  **Measured in the OT walk 6.2 retake (Rguroo 3.6, 2026-12-15):** on the **Continuous** calculator
+  the Preview button's tooltip reads "Preview [Alt+P]" and Alt+P ran a new report
+  (`OT_walk_6.2_2026-12-15/batch/retake/rguroo_altp.json`), so continuous-calculator steps say
+  "Click Preview (the eye, Alt+P)", the Discrete form (OT walk 6.3 F10). The ch10/ch11 test dialogs
+  were not tested and keep "(the eye)".
 - The driver sets values through the app's own form objects by stable internal field name
   (`IValProp`, `IDist`, `IParam1`–`3`, `IType`, `IValue1`/`2`, `Include1`/`2`, `BGraph`).
   Rguroo's element ids are regenerated per load, so clicking fields or coordinates is hopeless

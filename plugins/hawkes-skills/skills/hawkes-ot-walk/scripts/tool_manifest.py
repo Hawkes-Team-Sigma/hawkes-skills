@@ -199,6 +199,13 @@ def panel_text(rec, k):
     return ""
 
 
+def _norm_ver(v):
+    """A version as compared by stale (OT walk 6.3 T3, N7): a trailing build in parentheses and
+    trailing ".0" groups dropped, so "32.0.0.0 (134)" and "32.0.0.0.0" are one SPSS build."""
+    v = re.sub(r"\s*\([^)]*\)\s*$", "", (v or "").strip())
+    return re.sub(r"(\.0)+$", "", v)
+
+
 def cmd_stale(m, args):
     only = args[0] if args else None
     rows = []
@@ -215,7 +222,7 @@ def cmd_stale(m, args):
             why.append("pictures %s, older than %s %s (%s: %s)" % (rec.get("pictures_changed"), NAMES[k],
                        r["version"], r["date"], r.get("affects") or "any procedure"))
         tv, cv = rec.get("tool_version", ""), m["current"].get(k)
-        if cv and not tv.startswith("unknown") and tv != cv:
+        if cv and not tv.startswith("unknown") and _norm_ver(tv) != _norm_ver(cv):
             why.append("captured on %s, current %s" % (tv, cv))
         if why:
             rows.append("%-8s %-12s %s" % (ex, NAMES[k], "; ".join(why)))

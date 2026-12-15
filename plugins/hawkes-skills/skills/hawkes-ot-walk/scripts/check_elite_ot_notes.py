@@ -11,12 +11,22 @@ Rule ids match references/ELITE_OT_NOTES.md.
     python check_elite_ot_notes.py ch06 ch07       # some chapters
     python check_elite_ot_notes.py --live          # + keyboard / focus rules in headless Chromium
     python check_elite_ot_notes.py --out walk/checks/elite_notes.txt
+    python check_elite_ot_notes.py --ff            # E5, E10, E18 on the Function Finder and INSTR pages
 
 Exit code 1 when any rule fails.
 """
-import argparse, glob, os, re, sys, collections
+import argparse, glob, json, os, re, sys, collections
 
 OT = r"C:\Users\hassaf\GitHub\beg-evaluation\BEG\BEG4\learn-screen\Other_Technologies"
+STAT = os.path.normpath(os.path.join(OT, "..", "..", "..", "..", "stat-tools"))
+FINDER = os.path.join(STAT, "BEG_Function_Finder.html")
+INSTR_TOOL = {"Excel": "xl", "Desmos": "ds", "Minitab": "mt", "R": "r", "Rguroo": "rg", "SPSS": "sp",
+              "JMP": "jmp", "Hawkes": "hk", "TI84": "ti"}
+
+# E5 (OT walk 6.3 T4): only a finishing button the step clicks or presses. "the dialog's <b>Preview</b>"
+# (a JMP pane name) and "Before Preview, click Details" are not hits.
+E5_RX = re.compile(r'\b(?:[Cc]lick|[Pp]ress)\s+(?:the\s+)?<b>(OK|Calculate|Create Distribution|Preview)</b>')
+GREEK = re.compile(r'&(mu|sigma);|[\u03bc\u03c3]')
 
 GENERIC_ALTS = {"excel screenshot", "minitab dialog", "minitab output", "r console", "spss data editor output",
                 "jmp formula column", "screenshot", "picture", "image", "rguroo output", "rguroo dialog",
@@ -41,6 +51,55 @@ def panels(html):
     return re.findall(r'id="otpan-([a-z]+)"(.*?)(?=id="otpan-|<details|$)', html, flags=re.S)
 
 
+def panels_full(html):
+    """(tool, chunk) for every tool panel, each running to the next panel or the Sources block.
+    panels() stops at the first <details>, so a panel with a data block lost every step and Result
+    after it: E14 saw 9 of the 18 plain-text sigma Results (OT walk 6.3 T4)."""
+    starts = [(m.start(), m.group(1)) for m in re.finditer(r'id="otpan-([a-z]+)"', html)]
+    q = html.find('<details class="qsrc"')
+    out = []
+    for i, (s, k) in enumerate(starts):
+        e = starts[i + 1][0] if i + 1 < len(starts) else (q if q > s else len(html))
+        out.append((k, html[s:e]))
+    return out
+
+
+def screen_label(m, t, tool):
+    """E10: "Labels copied from a tool's screen and typed text stay as shown" (OT walk 6.3 T4,
+    the 44 hits the 6.3 merger dropped)."""
+    s = m.group(0)
+    if tool == 'hk' and re.fullmatch(r'P\(\d[\d,]*, ?\d[\d,]*\)', s):
+        return True          # Hawkes Permutations: the tool's own P(n, r) read, toggle and caption
+    if s == 'P(Success)':
+        return True          # JMP Distribution Calculator field
+    if s == 'P(x)' and (t[:m.start()].endswith('into ') or t[m.end():].startswith(' in the Frequency')):
+        return True          # the Hawkes P(x) list box and the Rguroo Frequency dropdown
+    if tool == 'ds' and re.fullmatch(r'P \( [a-z] \)', s):
+        return True          # Desmos F distribution template names, P(x) and P(c)
+    return False
+
+
+def e10_hits(chunk, tool):
+    """Plain-text P(...) in a lead or step (chunk: visible() html of one panel or step)."""
+    body = re.sub(r'<kbd\b.*?</kbd>', ' ', chunk, flags=re.S)
+    body = re.sub(r'<b><span aria-hidden="true">.*?</b>', ' ', body, flags=re.S)  # UI labels with a twin
+    body = re.sub(r'(alt|aria-label|title|data-[a-z-]+)="[^"]*"', '', body)
+    t = text_of(body)
+    return ['plain-text math: %s' % m.group(0) for m in re.finditer(r'\bP\s*\(\s*[^)]{0,40}\)', t)
+            if not screen_label(m, t, tool)]
+
+
+def generic_alt(alt):
+    a = alt.strip().lower().rstrip('.')
+    return a in GENERIC_ALTS or (a and not re.search(r'\d', a) and len(a) < 40)
+
+
+def ff_generic_alt(alt):
+    """E18 on the Finder and INSTR: a short alt naming a small control picture ("Sort A to Z icon",
+    "Details menu button") says what it shows; only the house generic list and other short alts count."""
+    return generic_alt(alt) and not re.search(r'\b(icon|button|arrow|menu|window|tab)\b', alt, flags=re.I)
+
+
 def text_of(chunk):
     t = re.sub(r'<[^>]+>', ' ', chunk)
     return re.sub(r'\s+', ' ', t)
@@ -54,16 +113,18 @@ def static_rules(f):
         before = raw[max(0, m.start() - 30):m.start()]
         if 'aria-hidden="true">' not in before:
             out.append(('E2a', '', 'decorative dashes not aria-hidden'))
-    # E2b method titles must be headings
-    n = len(re.findall(r'<p class="mhdr"', raw))
-    if n:
-        out.append(('E2b', 'jmp', '%d method title(s) are <p class="mhdr">, not headings' % n))
+    # E2b method titles must be headings. OT walk 6.3 T4: the tool is the panel the title sits in
+    # (every row said jmp; 40 of the 144 titles are Excel, Rguroo, Minitab or R).
+    for tool, chunk in panels_full(raw):
+        n = len(re.findall(r'<p class="mhdr"', chunk))
+        if n:
+            out.append(('E2b', tool, '%d method title(s) are <p class="mhdr">, not headings' % n))
     # E11 panel title is a heading
     for m in re.finditer(r'<(\w+) class="badge"', raw):
         if not re.match(r'h[1-6]$', m.group(1)):
             out.append(('E11', '', 'panel title is <%s>, not a heading' % m.group(1)))
-    # E5 OK / finishing buttons in key boxes
-    for m in re.finditer(r'<b>(OK|Calculate|Create Distribution|Preview)</b>', raw):
+    # E5 OK / finishing buttons in key boxes (only where the step clicks or presses it)
+    for m in E5_RX.finditer(raw):
         out.append(('E5', '', '<b>%s</b> should be a key box' % m.group(1)))
     vis = visible(raw)
     vtext = text_of(vis)
@@ -93,12 +154,22 @@ def static_rules(f):
             out.append(('E12', 'ds', 'video has no description'))
         if "'Pause'" not in raw and '"Pause"' not in raw:
             out.append(('E12', 'ds', 'video has no Pause button'))
-    # E14 Greek letters marked as math
-    for pid, pan in panels(vis):
-        body = re.sub(r'<var\b.*?</var>', ' ', pan, flags=re.S)
+    # E14 Greek letters marked as math. OT walk 6.3 T4: typed text in a key box stays as typed
+    # (9.1.1-9.1.3 type sigma1 in a formula, with a spoken twin); the whole panel is read (a Result
+    # after a data block was missed); a Result line is one hit however many letters it has.
+    for pid, pan in panels_full(vis):
+        body = re.sub(r'<kbd\b.*?</kbd>', ' ', pan, flags=re.S)
+        body = re.sub(r'<var\b.*?</var>', ' ', body, flags=re.S)
         body = re.sub(r'(alt|aria-label|title|data-[a-z-]+)="[^"]*"', '', body)
+        res = list(re.finditer(r'<(?:span|p|div) class="result">.*?</span>', body, flags=re.S))
+        for m in res:
+            rt = text_of(m.group(0)).strip()
+            if GREEK.search(rt):
+                out.append(('E14', pid, 'Greek letter not in <var> in the Result: %s' % rt[:70]))
+        for m in reversed(res):
+            body = body[:m.start()] + ' ' + body[m.end():]
         t = text_of(body)
-        for m in re.finditer(r'&(mu|sigma);|[μσ]', t):
+        for m in GREEK.finditer(t):
             out.append(('E14', pid, 'Greek letter not in <var>: ...%s...' % t[max(0, m.start() - 25):m.end() + 10]))
     # E1b SD abbreviation explained
     for pid, pan in panels(raw):
@@ -115,22 +186,90 @@ def static_rules(f):
         out.append(('E17', '', 'file name on screen: %s' % m.group(0)))
     # E18 generic alts
     for m in re.finditer(r'<img\b[^>]*\balt="([^"]*)"', raw):
-        a = m.group(1).strip().lower().rstrip('.')
-        if a in GENERIC_ALTS or (a and not re.search(r'\d', a) and len(a) < 40):
+        if generic_alt(m.group(1)):
             out.append(('E18', '', 'generic alt: "%s"' % m.group(1)[:60]))
-    # E10 math in sentences: P(...) written as plain text in a lead or step
+    # E10 math in sentences: P(...) written as plain text in a lead or step; screen labels stay
     for pid, pan in panels(vis):
-        body = re.sub(r'<kbd\b.*?</kbd>', ' ', pan, flags=re.S)
-        body = re.sub(r'<b><span aria-hidden="true">.*?</b>', ' ', body, flags=re.S)  # UI labels with a twin
-        body = re.sub(r'(alt|aria-label|title|data-[a-z-]+)="[^"]*"', '', body)
-        t = text_of(body)
-        for m in re.finditer(r'\bP\s*\(\s*[^)]{0,40}\)', t):
-            out.append(('E10', pid, 'plain-text math: %s' % m.group(0)))
-    # E10b hidden page title: symbols a screen reader may not say
+        for d in e10_hits(pan, pid):
+            out.append(('E10', pid, d))
+    # E10b hidden page title: symbols a screen reader may not say. OT walk 6.3 T4: what is SAID is
+    # read -- MathML or a span hidden with aria-hidden beside its sr-only twin is not said, and the
+    # tags themselves ("<sub>", "<i>") are not symbols (9 false hits).
     h = re.search(r'<h4 class="sr-only"[^>]*>(.*?)</h4>', raw, flags=re.S)
-    if h and re.search(r'&lt;|&gt;|&le;|&ge;|&asymp;|[<>≤≥≈]|\bP\(', h.group(1)):
-        out.append(('E10b', '', 'hidden title has symbols, not words: %s' % text_of(h.group(1))[-60:]))
+    if h:
+        said = re.sub(r'<math\b[^>]*aria-hidden=["\']true["\'][^>]*>.*?</math>(?=\s*<span class=["\']sr-only)',
+                      ' ', h.group(1), flags=re.S)
+        said = re.sub(r'<span aria-hidden=["\']true["\']>.*?</span>(?=\s*<span class=["\']sr-only)', ' ', said,
+                      flags=re.S)
+        said = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', said))
+        if re.search(r'&lt;|&gt;|&le;|&ge;|&asymp;|[<>≤≥≈]|\bP\(', said):
+            out.append(('E10b', '', 'hidden title has symbols, not words: %s' % said.strip()[-60:]))
     return out
+
+
+def step_rules(h, tool):
+    """E5 and E10 on one step's html (Finder card step or INSTR <li>)."""
+    out = [('E5', '<b>%s</b> should be a key box' % m.group(1)) for m in E5_RX.finditer(h)]
+    out += [('E10', d) for d in e10_hits(visible(re.sub(r'<img[^>]*>', ' ', h)), tool)]
+    return out
+
+
+def ff_rules():
+    """OT walk 6.3 T4 (P6): E5, E10 and E18 on the Function Finder cards (STEPS: step text and alts)
+    and the INSTR pages, whose copies of the steps lag the walked OT forms.
+    Rows: (rule, where, detail)."""
+    rows = []
+    src = open(FINDER, encoding='utf-8').read()
+    k = src.index('var STEPS = ') + len('var STEPS = ')
+    steps, _ = json.JSONDecoder().raw_decode(src[k:])
+    for tool, cards in steps.items():
+        for card, v in cards.items():
+            routes = [('', v)] if isinstance(v, list) else [(r, x) for r, x in v.items() if isinstance(x, list)]
+            for route, lst in routes:
+                for n, st in enumerate(lst, 1):
+                    if not isinstance(st, dict):
+                        continue
+                    where = 'Finder %s [%s]%s step %d' % (tool, card, (' ' + route) if route else '', n)
+                    rows += [(r, where, d) for r, d in step_rules(st.get('t') or '', tool)]
+                    if st.get('img') and ff_generic_alt(st.get('alt') or ''):
+                        rows.append(('E18', where, 'generic alt: "%s"' % (st.get('alt') or '')[:60]))
+    for f in sorted(glob.glob(os.path.join(STAT, 'instructions', '*_Instructions.html'))):
+        name = os.path.basename(f)[:-len('_Instructions.html')]
+        tool = INSTR_TOOL.get(name, name.lower())
+        s = strip_b64(open(f, encoding='utf-8').read())
+        heads = [(m.start(), text_of(m.group(1)).strip()) for m in re.finditer(r'<h2\b[^>]*>(.*?)</h2>', s, flags=re.S)]
+        for i, m in enumerate(re.finditer(r'<li\b[^>]*>(.*?)</li>', s, flags=re.S), 1):
+            op = [h for at, h in heads if at < m.start()]
+            where = 'INSTR %s [%s]' % (name, op[-1] if op else '?')
+            rows += [(r, where, d) for r, d in step_rules(m.group(1), tool)]
+            for a in re.findall(r'<img\b[^>]*\balt="([^"]*)"', m.group(1)):
+                if ff_generic_alt(a):
+                    rows.append(('E18', where, 'generic alt: "%s"' % a[:60]))
+    return rows
+
+
+def ff_main(a):
+    rows = ff_rules()
+    by_rule = collections.defaultdict(list)
+    for rule, where, d in rows:
+        by_rule[rule].append((where, d))
+    lines = ['Elite OT notes check, --ff: Function Finder cards + %d INSTR pages (E5, E10, E18)'
+             % len(glob.glob(os.path.join(STAT, 'instructions', '*_Instructions.html')))]
+    for rule in sorted(by_rule, key=lambda r: (len(r), r)):
+        rr = by_rule[rule]
+        lines.append('\n%s: %d hit(s) (Finder %d, INSTR %d)' % (rule, len(rr), sum(1 for w, _ in rr if w.startswith('Finder')),
+                                                           sum(1 for w, _ in rr if w.startswith('INSTR'))))
+        for where, d in rr[:40]:
+            lines.append('  %s %s' % (where, d))
+        if len(rr) > 40:
+            lines.append('  ... %d more' % (len(rr) - 40))
+    if not by_rule:
+        lines.append('all rules pass')
+    txt = '\n'.join(lines)
+    if a.out:
+        open(a.out, 'w', encoding='utf-8').write(txt + '\n')
+    print(txt)
+    sys.exit(1 if by_rule else 0)
 
 
 LIVE_JS = r"""async () => {
@@ -197,8 +336,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('chapters', nargs='*')
     ap.add_argument('--live', action='store_true')
+    ap.add_argument('--ff', action='store_true', help='E5, E10, E18 on the Function Finder and INSTR pages')
     ap.add_argument('--out')
     a = ap.parse_args()
+    if a.ff:
+        return ff_main(a)
     chs = a.chapters or sorted(os.path.basename(d) for d in glob.glob(os.path.join(OT, 'ch*')))
     files = sorted(f for c in chs for f in glob.glob(os.path.join(OT, c, 'Example_*_other_technologies_inline.html')))
     found = {f: static_rules(f) for f in files}
