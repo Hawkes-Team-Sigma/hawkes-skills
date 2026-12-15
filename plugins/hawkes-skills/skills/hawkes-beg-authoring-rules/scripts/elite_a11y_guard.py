@@ -204,6 +204,20 @@ def r_hidden_code_no_math(doc):
     return f
 
 
+HIDDEN_RESULT = re.compile(r'Result:\s*<span aria-hidden="true">((?:(?!</span><span class="sr-only">).)*)</span>', re.S)
+
+
+def r_result_no_hidden_math(doc):
+    """Learn walk 2 item 3 (Hala 'Yes, apply all three' 2026-12-15): math inside an aria-hidden Result is a Tab stop
+    NVDA does not read (team rule 67); the words stay text and each relation with its values is one expression."""
+    f = []
+    for s in doc["html"]:
+        for m in HIDDEN_RESULT.finditer(s):
+            if "@Expression[" in m.group(1) or "<math" in m.group(1) or 'class="qbx-math"' in m.group(1):
+                f.append("math inside a hidden Result: %s" % re.sub(r"<[^>]+>", "", m.group(1))[:70])
+    return f
+
+
 STAR = re.compile(r'(?<!aria-label="times">)<mo>(?:\*|&#x0*2[aA];|&#0*42;|&ast;)</mo>')
 
 
@@ -337,6 +351,12 @@ RULES = [
          right=[T('<span aria-hidden="true"><code>=SUM(A1:A@Variable.V[B])</code></span><span class="sr-only">equals SUM of A1 to A @Expression[3]&nbsp;</span>')],
          wrong=[T('<span aria-hidden="true"><code>=SUM(A1:A@Expression[3])</code></span>'),
                 T('<code style="font-family:Consolas,monospace"><span aria-hidden="true">(@Expression[5]*@Expression[2])^2</span><span class="sr-only">open parenthesis, @Expression[5] times @Expression[2], close parenthesis, squared</span></code>')]),
+    dict(id="result-no-hidden-math", kind="O keyboard / K math",
+         rule="A Result line has no math inside aria-hidden: its words are text and each relation with its values is one expression (an interval is spoken 'the interval from L to U').",
+         source="team rule 67; Learn walk 2 (8.1.RD2, 8.3.RD1) item 3, Hala 'Yes, apply all three' 2026-12-15",
+         check=r_result_no_hidden_math,
+         right=[T('<p><span style="color:#1e7e34;font-weight:600">Result: confidence interval (mean) @Expression[4]</span></p>')],
+         wrong=[T('<p><span style="color:#1e7e34;font-weight:600">Result: <span aria-hidden="true">confidence interval (mean) &asymp; (@Expression[4], @Expression[5])</span><span class="sr-only">confidence interval approximately from @Expression[4] to @Expression[5]</span></span></p>')]),
     dict(id="star-is-times", kind="C symbols",
          rule="A typed '*' is read 'times': <mrow aria-label=\"times\"><mo>*</mo></mrow>.",
          source="Elite 3.1.CQ6 2026-08-03 ('the multiplication symbol is read as \"star\" instead of \"times\"'), Elite 5.3.RD2; "
@@ -394,7 +414,7 @@ RULES = [
 REQUIRED = {"kbd-panel-tabstop", "kbd-choose-described", "kbd-radio-focus", "forced-colours", "table-named-once",
             "table-scrollbox-tabstop", "table-caption-colour", "link-underline", "bar-captions-silent",
             "hidden-command-no-math", "star-is-times", "dot-is-dot", "list-endings", "sronly-class-only",
-            "function-one-expression", "label-value", "ncr-choose", "negatives", "caption-values-math"}
+            "function-one-expression", "label-value", "ncr-choose", "negatives", "caption-values-math", "result-no-hidden-math"}
 
 # Elite's note kinds (Claude outputs/TB_walk_ch7_2026-12-14/a11y_checklist.md, 244 notes) and what covers each.
 COVERAGE = {
@@ -412,7 +432,7 @@ COVERAGE = {
     "L letters in <var> (64)": "commit gate (validator <var> checks)",
     "M list endings (21)": "list-endings",
     "N links (29)": "link-underline; validator new-tab checks",
-    "O keyboard focus (2)": "kbd-panel-tabstop, kbd-radio-focus, table-scrollbox-tabstop; walk a11y_walk K1-K8",
+    "O keyboard focus (2)": "kbd-panel-tabstop, kbd-radio-focus, table-scrollbox-tabstop, result-no-hidden-math; walk a11y_walk K1-K8",
     "P display (31)": "walk a11y_walk V2-V4 (reflow, zoom), Learn walk",
     "Q sr-only form (2)": "sronly-class-only",
     "R contrast, colour (0 Elite; team rule)": "table-caption-colour, forced-colours, link-underline; walk axe",

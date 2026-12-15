@@ -14,7 +14,8 @@ committed copy did is blocked. To change one: quote its source to Hala, get her 
 | `table-caption-colour` | A block table's caption carries its own colour (#595959, 7:1); Learn greys captions to 4.48:1. | A1, Ch5 walk, Hala 'Yes, apply all' 2026-12-13; WCAG 1.4.3 |
 | `link-underline` | A link in a card is underlined, not told by colour alone. | WCAG 1.4.1, axe link-in-text-block (9.1 Minitab); Hala 2026-12-14 (J) |
 | `bar-captions-silent` | The bar captions ('Show:', 'Technology Instructions:') are aria-hidden; one spoken 'Choose ...' line goes before the tools. | S6, NVDA read 'SHOW:TECHNOLOGY INSTRUCTIONS:' (Learn 2026-12-10); Hala 'Yes, apply S6' 2026-12-10 |
-| `hidden-command-no-math` | A value inside an aria-hidden typed command is plain text; its spoken twin carries the math. Both tag orders: `<span aria-hidden><code>` and `<code><span aria-hidden>` (A7, Ch8 walk, 2026-12-15). | axe aria-hidden-focus, team rule 67; A3 (5.1.RD2, Hala 2026-12-13); H, Hala 'Yes, allow both' 2026-12-14 |
+| `hidden-command-no-math` | A value inside an aria-hidden typed command is plain text; its spoken twin carries the math. | axe aria-hidden-focus, team rule 67; A3 (5.1.RD2, Hala 2026-12-13); H, Hala 'Yes, allow both' 2026-12-14 |
+| `result-no-hidden-math` | A Result line has no math inside aria-hidden: its words are text and each relation with its values is one expression (an interval is spoken 'the interval from L to U'). | team rule 67; Learn walk 2 (8.1.RD2, 8.3.RD1) item 3, Hala 'Yes, apply all three' 2026-12-15 |
 | `star-is-times` | A typed '*' is read 'times': <mrow aria-label="times"><mo>*</mo></mrow>. | Elite 3.1.CQ6 2026-08-03 ('the multiplication symbol is read as "star" instead of "times"'), Elite 5.3.RD2; markup standards: '* is read times, never star or asterisk'; Hala 2026-12-14 (F) |
 | `dot-is-dot` | A '.' in a function name is spoken 'dot': <mrow aria-label="NORM dot S dot DIST"> round the name; twins say 'dot'. | Elite 6.2.RD1 2026-08-19 ('should be read ... as "Norm dot S dot dist" rather than "Norm period S period dist"'), 19 notes; Hala 2026-12-14 (G); Desmos 'inversecdf' spoken 'inverse C D F' (Elite 6.4 note, C6 Ch8 walk, Hala 'Yes, apply all' 2026-12-15) |
 | `list-endings` | In a card's step list every item but the last ends with ';' and the last with '.'. | Elite 5.3.TB11-12 2026-08-13 ('each line should end with punctuation according to our standard'), 21 notes |
@@ -43,7 +44,7 @@ committed copy did is blocked. To change one: quote its source to Hala, get her 
 | L letters in <var> (64) | commit gate (validator <var> checks) |
 | M list endings (21) | list-endings |
 | N links (29) | link-underline; validator new-tab checks |
-| O keyboard focus (2) | kbd-panel-tabstop, kbd-radio-focus, table-scrollbox-tabstop; walk a11y_walk K1-K8 |
+| O keyboard focus (2) | kbd-panel-tabstop, kbd-radio-focus, table-scrollbox-tabstop, result-no-hidden-math; walk a11y_walk K1-K8 |
 | P display (31) | walk a11y_walk V2-V4 (reflow, zoom), Learn walk |
 | Q sr-only form (2) | sronly-class-only |
 | R contrast, colour (0 Elite; team rule) | table-caption-colour, forced-colours, link-underline; walk axe |
