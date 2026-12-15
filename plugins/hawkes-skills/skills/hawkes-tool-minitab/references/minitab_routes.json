@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "minitab_version_now": "web-2026-12-14",
   "ot_panels_no_route": [],
@@ -1214,7 +1214,8 @@
     "Calc > Probability Distributions > Cumulative Distribution Function"
    ],
    "sources": [
-    "Minitab web &mdash; Calc &rsaquo; Probability Distributions &rsaquo; Cumulative Distribution Function (read off the tool)"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-cumulative-distribution-function-cdf/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/distributions/normal-distribution/"
    ],
    "ot_examples": [
     "6.2.10a",
@@ -1267,16 +1268,18 @@
     "BEG_4e_7_3_TB9"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-14"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "6.2.10a",
     "6.2.10b",
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f",
+    "6.2.10f"
+   ],
+   "ot_not_walked": [
     "6.3.1",
     "6.3.2",
     "6.3.3a",
@@ -1295,8 +1298,8 @@
     "7.3.3",
     "7.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 23 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1324,7 +1327,10 @@
    "key_routes": [
     "Calc > Probability Distributions > Inverse Cumulative Distribution Function"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-inverse-cumulative-distribution-function-icdf/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/distributions/normal-distribution/"
+   ],
    "ot_examples": [
     "6.4.1",
     "6.4.2",

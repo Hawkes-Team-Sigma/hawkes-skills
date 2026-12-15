@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -1073,7 +1073,6 @@
     "Probability Calculator > Discrete"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html",
     "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-discrete-binomial-poisson-hypergeometric-and-more"
    ],
    "typed_inference": [],
@@ -1169,7 +1168,6 @@
     "Probability Calculator > Discrete"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html",
     "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-discrete-binomial-poisson-hypergeometric-and-more"
    ],
    "typed_inference": [],
@@ -1362,7 +1360,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1437,15 +1435,15 @@
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "11.6.2"
-   ],
-   "ot_not_walked": [
+    "11.6.2",
     "6.2.10a",
     "6.2.10b",
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f",
+    "6.2.10f"
+   ],
+   "ot_not_walked": [
     "6.3.1",
     "6.3.2",
     "6.3.3a",
@@ -1472,7 +1470,7 @@
     "7.3.4"
    ],
    "status": "walked",
-   "why": "walked in 1 of 31 OT panels"
+   "why": "walked in 7 of 31 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1502,7 +1500,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#inverse-probabilities-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1553,14 +1551,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "6.2.10a",
     "6.2.10b",
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f",
+    "6.2.10f"
+   ],
+   "ot_not_walked": [
     "6.3.1",
     "6.3.2",
     "6.3.3a",
@@ -1577,8 +1576,8 @@
     "6.5.4",
     "6.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 21 OT panels"
   },
   {
    "operation": "Inverse t  (t critical value)",
@@ -1608,7 +1607,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#inverse-probabilities-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -2347,7 +2346,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -2385,7 +2384,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -2804,7 +2803,7 @@
    ],
    "sources": [
     "http://files.rguroo.com/guides/analysis-of-variance-anova.html#one-way-anova",
-    "http://files.rguroo.com/guides/probability-calculator.html",
+    "http://files.rguroo.com/guides/probability-calculator.html#inverse-probabilities-continuous-normal-student-t-chi-square-f-and-more",
     "http://files.rguroo.com/guides/rguroo-dataset-editor.html#creatingNewDatasets"
    ],
    "typed_inference": [],
@@ -3369,7 +3368,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#inverse-probabilities-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -3420,7 +3419,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -3863,7 +3862,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -4162,7 +4161,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [

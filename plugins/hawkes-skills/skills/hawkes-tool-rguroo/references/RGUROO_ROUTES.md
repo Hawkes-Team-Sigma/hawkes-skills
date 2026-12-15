@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-14)
+# Rguroo routes (built 2026-12-15)
 
-Operations: 94 (Function Finder). walked 23, built, not walked 28, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 57 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 24, built, not walked 27, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 63 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -58,7 +58,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Box Plot | 3 | Boxplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Import Dataset, Numerical Summaries, Summary Statistic | 17 (0) | 10 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (0) | 11 | built, not walked: no OT panel walked yet |
-| Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (0) | 20 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | Proportion Inference > One Population | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -93,7 +92,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Discrete Random Variable | 5 | Numerical Summaries | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
-| Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (1) | 33 | walked: walked in 1 of 31 OT panels |
+| Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (6) | 20 | walked: walked in 6 of 21 OT panels |
+| Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (7) | 33 | walked: walked in 7 of 31 OT panels |
 | F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (1) | 4 | walked: walked in 1 of 2 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | Continuous: F, Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
@@ -168,4 +168,4 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Variance Inference > Two Population | analytics | 6 | 0 | 1 | rguroo_two_var |
 | nCr | typed | 8 | 5 | 1 | rguroo_applets, desmos_counting |
 | nPr | typed | 5 | 2 | 1 | rguroo_applets, desmos_counting |
-| sqrt | typed | 8 | 11 | 0 | rguroo_formula_field |
+| sqrt | typed | 11 | 11 | 0 | rguroo_formula_field |

@@ -1,6 +1,6 @@
-# Rguroo tech-block template drift (2026-12-14)
+# Rguroo tech-block template drift (2026-12-15)
 
-105 templates in tech_block_templates.json; 105 have a Rguroo card. Findings: C 2, D 3, E 4, R 29.
+106 templates in tech_block_templates.json; 106 have a Rguroo card. Findings: C 2, D 15, E 4, R 34.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -17,15 +17,27 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.3_quartiles_ot: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches
 - 3.3_quartiles_iqr_ot: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (3)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (15)
 
 - 7.3_sample_proportion_outside: differs from a rebuild from its source (BEG 4e 7.3.TB12); chapter locked (audited): review, then rebuild with --unlock
+- 8.1_min_sample_size_mean_ot: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 8.4_min_sample_size_proportion_ot: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 8.2_t_probability_ff: differs from a rebuild from its source (t-Probability (cdf)); chapter locked (audited): review, then rebuild with --unlock
+- 2.1_frequency_distribution_ff: differs from a rebuild from its source (Quantitative Frequency Distribution); run make_tech_block_templates.py --only 2.1_frequency_distribution_ff
+- 10.5_chi_square_right_tail_ff: differs from a rebuild from its source (Chi-Square Right-Tailed Probability (cdf)); run make_tech_block_templates.py --only 10.5_chi_square_right_tail_ff
+- 12.1_correlation_ff: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff
+- 12.1_r_squared_ff: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff
+- 12.2_regression_line_ff: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff
+- 12.3_slope_interval_ff: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff
+- 12.3_slope_test_ff: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff
+- 12.3_prediction_interval_ff: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff
+- 12.4_multiple_regression_ff: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff
 - 3.1_weighted_mean_ot: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_weighted_mean_ot
 - 3.1_frequency_mean_ot: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_frequency_mean_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (29)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (34)
 
-- 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for variable reference @Variable.VAR[R]
+- 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
 - 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY
 - 7.2_sample_mean_right: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF
@@ -33,6 +45,8 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 7.2_sample_mean_between: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BB
 - 7.3_sample_proportion_right: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL
 - 7.3_sample_proportion_between: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BE
+- 8.2_critical_t: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \); check <b>Graph</b> to shade the region\. The value appea
+- 8.5_min_sample_variance: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_variance: post_re pattern not found: (<div class="qbx-pan-tmss qbx-p-tmss-mt"><span class="qbx-ph
 - 9.2_pooled_raw_interval: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 9.3_paired_interval: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 11.3_paired_test_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'
@@ -46,7 +60,10 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 11.4_two_proportion_z_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.4.TH10): 11.4_two_proportion_z_statistic: pattern not found: 'Highlight\\ <span\\ aria\\-hidden="true">\\&gt;p2</span><span\\ class="sr\\-only">greater\\ than\\ p\\ 2</s
 - 10.7_association: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association: pattern not found: 'choose\\ <b>1:\\[A\\]</b>'
 - 10.7_association_statistic: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association_statistic: pattern not found: 'choose\\ <b>1:\\[A\\]</b>'
+- 11.2_welch_test_critical_value: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: \); check <b>Graph</b> to shade the region\. The value appea
 - 9.5_f_critical_ff: its recipe no longer rebuilds from the source (F Critical Value): 9.5_f_critical_ff: post_re pattern not found: in\ <b>Probability</b>\.\ Read\ <b>Value</b>\.
+- 9.1_critical_z_ot: its recipe no longer rebuilds from the source (ch06/Example_6.4.1_other_technologies_inline.html): 9.1_critical_z_ot: post_re pattern not found: (fill in|enter) (<b>(?:(?!</b>).)*</b>) 0 and (<b>(?:(?!</b>
+- 9.2_welch_critical_t: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: \); check <b>Graph</b> to shade the region\. The value appea
 - 6.2_area_one_z_ot: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W
 - 6.2_area_between_z_ot: its recipe no longer rebuilds from the source (BEG 4e 6.2.CQ2): 6.2_area_between_z_ot: no label for column AF
 - 6.3_area_right_of_x_ot: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ4): 6.3_area_right_of_x_ot: no label for column X

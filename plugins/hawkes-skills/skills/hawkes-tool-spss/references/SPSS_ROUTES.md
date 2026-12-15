@@ -1,6 +1,6 @@
-# SPSS routes (built 2026-12-14)
+# SPSS routes (built 2026-12-15)
 
-Operations: 94 (Function Finder). walked 20, built, not walked 33, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 57 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 20, built, not walked 33, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 63 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -70,7 +70,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Chi-Square Probability | 10 | File > New > Data, Function: CDF.CHISQ, Function: SIG.CHISQ, Transform > Compute Variable | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Association | 10 | Analyze > Descriptive Statistics > Crosstabs, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Goodness of Fit | 10 | Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for a Variance / Standard Deviation | 10 | Data > Aggregate, Edit > Paste with Variable Names, File > New > Data, Function: CDF.CHISQ, Function: IDF.CHISQ, Transform > Compute Variable | 7 (0) | 1 | built, not walked: no OT panel walked yet |
+| Chi-Square Test for a Variance / Standard Deviation | 10 | Data > Aggregate, Edit > Paste with Variable Names, File > New > Data, Function: CDF.CHISQ, Function: IDF.CHISQ, Function: MIN, Transform > Compute Variable | 7 (0) | 1 | built, not walked: no OT panel walked yet |
 | One-Proportion z-Test | 10 | Analyze > Compare Means and Proportions > One-Sample Proportions, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | t-Test (mean, sigma unknown) | 10 | Analyze > Compare Means and Proportions > One-Sample T Test, Edit > Paste with Variable Names, File > New > Data, Function: ABS, Function: CDF.T, Function: IDF.T, Transform > Compute Variable | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | z-Test (mean, sigma known) | 10 | Data > Aggregate, Edit > Paste with Variable Names, File > New > Data, Function: ABS, Function: CDF.NORMAL, Function: IDF.NORMAL, Transform > Compute Variable | 6 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -93,7 +93,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Discrete Random Variable | 5 | Analyze > Descriptive Statistics > Population Descriptives, Data > Weight Cases, Pivot table > Cell Format decimals | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | File > New > Data, Function: CDF.HYPER, Function: PDF.HYPER, Transform > Compute Variable | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | File > New > Data, Function: CDF.POISSON, Function: PDF.POISSON, Transform > Compute Variable | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (3) | 21 | walked: walked in 3 of 26 OT panels |
+| Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (9) | 21 | walked: walked in 9 of 26 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | File > New > Data, Function: CDF.F, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
@@ -108,7 +108,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
 - Edit > Paste with Variable Names (helper) (wanted -; OT 25, QB 4, FF 29)
-- File > New > Data (helper) (wanted -; OT 101, QB 47, FF 35)
+- File > New > Data (helper) (wanted -; OT 131, QB 47, FF 38)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
@@ -155,7 +155,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Weight Cases | data | 21 | 8 | 13 | spss_weight_cases |
 | Edit > Paste with Variable Names | file | 25 | 4 | 29 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 101 | 47 | 35 | **no** |
+| File > New > Data | file | 131 | 47 | 38 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |
@@ -173,13 +173,14 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: IDF.T | function | 12 | 9 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: LAG | function | 0 | 0 | 1 | spss_lag |
 | Function: LNGAMMA | function | 20 | 8 | 4 | spss_arithmetic_functions |
+| Function: MIN | function | 1 | 0 | 1 | spss_statistical_functions |
 | Function: PDF.BINOM | function | 3 | 2 | 2 | spss_pdf_functions |
 | Function: PDF.HYPER | function | 2 | 1 | 1 | spss_pdf_functions |
 | Function: PDF.POISSON | function | 4 | 4 | 2 | spss_pdf_functions |
 | Function: RND | function | 18 | 8 | 4 | spss_arithmetic_functions |
 | Function: RV.UNIFORM | function | 1 | 0 | 1 | spss_rv_functions |
 | Function: SIG.CHISQ | function | 1 | 0 | 2 | spss_sig_chisq |
-| Function: SQRT | function | 30 | 22 | 7 | spss_arithmetic_functions |
+| Function: SQRT | function | 32 | 22 | 7 | spss_arithmetic_functions |
 | Function: TRUNC | function | 1 | 0 | 1 | spss_trunc, spss_arithmetic_functions |
 | Graphs > Chart Builder | graph | 3 | 0 | 6 | spss_chartbuilder_percent |
 | Graphs > Chart Builder > Boxplot | graph | 1 | 0 | 1 | spss_boxplot_raw |

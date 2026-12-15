@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "excel_version_now": "16.0.20625.20206",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
@@ -231,7 +231,8 @@
   },
   "CHISQ.DIST.RT": {
    "ot": [
-    "10.5.2"
+    "10.5.2",
+    "10.5.3"
    ],
    "qb": [],
    "ff": [
@@ -242,7 +243,8 @@
     "Minimum Sample Size"
    ],
    "ot_walk": {
-    "10.5.2": "not walked"
+    "10.5.2": "not walked",
+    "10.5.3": "not walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2"
@@ -257,7 +259,8 @@
     "10.5_chi_square_right_tail_ff",
     "10.6_goodness_of_fit_ff",
     "10.7_association_ff",
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "CHISQ.INV": {
@@ -987,7 +990,8 @@
     ]
    },
    "tpl": [
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "Formula: typed arithmetic": {
@@ -1108,7 +1112,8 @@
    "tool_docs_key": "excel_let",
    "mentioned_only": {},
    "tpl": [
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "MAX": {
@@ -1169,16 +1174,19 @@
   },
   "MIN": {
    "ot": [
+    "10.5.3",
     "3.3.5"
    ],
    "qb": [],
    "ff": [
+    "Chi-Square Test for a Variance / Standard Deviation",
     "Descriptive Statistics: One Variable",
     "Minimum Sample Size",
     "Wilcoxon Signed-Rank Test",
     "z-Test (mean, sigma known)"
    ],
    "ot_walk": {
+    "10.5.3": "not walked",
     "3.3.5": "not walked"
    },
    "microsoft": [
@@ -1190,13 +1198,15 @@
      "8.5.6"
     ],
     "ff": [
+     "sp | Chi-Square Test for a Variance / Standard Deviation",
      "sp | Minimum Sample Size",
      "xl | Subset Calculations"
     ]
    },
    "tpl": [
     "10.2_z_test_ff",
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "MOD": {
@@ -1561,12 +1571,12 @@
     "11.1.3": "walked",
     "11.4.1": "walked",
     "11.4.2": "walked",
-    "6.2.10a": "not walked",
-    "6.2.10b": "not walked",
-    "6.2.10c": "not walked",
-    "6.2.10d": "not walked",
-    "6.2.10e": "not walked",
-    "6.2.10f": "not walked"
+    "6.2.10a": "walked",
+    "6.2.10b": "walked",
+    "6.2.10c": "walked",
+    "6.2.10d": "walked",
+    "6.2.10e": "walked",
+    "6.2.10f": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
@@ -2055,7 +2065,8 @@
     ]
    },
    "tpl": [
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "SMALL": {

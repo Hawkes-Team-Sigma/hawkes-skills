@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "tool": "Excel",
-  "templates": 105,
-  "with_card": 105,
+  "templates": 106,
+  "with_card": 106,
   "findings": {
-   "R": 29,
+   "R": 34,
    "E": 2,
-   "D": 6,
+   "D": 11,
    "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -25,7 +25,7 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for variable reference @Variable.VAR[R]"
+    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP"
    ]
   },
   {
@@ -177,7 +177,9 @@
    "operations": [
     "Inverse t  (t critical value)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "8.3_t_interval_raw",
@@ -210,7 +212,9 @@
     "z-Interval (mean, sigma known)",
     "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_sd_interval",
@@ -225,7 +229,9 @@
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_sd_interval_typed",
@@ -273,6 +279,25 @@
    ],
    "findings": [
     "D: differs from a rebuild from its source (ch08/Example_8.5.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
+   "template": "8.5_min_sample_variance",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "CHISQ.DIST.RT",
+    "FILTER",
+    "LET",
+    "MIN",
+    "SEQUENCE"
+   ],
+   "operations": [
+    "Minimum Sample Size"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_variance: post_re pattern not found: (<div class=\"qbx-pan-tmss qbx-p-tmss-mt\"><span class=\"qbx-ph"
    ]
   },
   {
@@ -561,7 +586,9 @@
     "z-Interval (mean, sigma known)",
     "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.1_min_sample_size_mean_ot",
@@ -575,7 +602,9 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.4_min_sample_size_proportion_ot",
@@ -589,7 +618,9 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.2_t_probability_ff",
@@ -894,7 +925,9 @@
    "operations": [
     "Two-Sample t-Test (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "11.2_two_sample_t_test_ff",
@@ -963,7 +996,9 @@
     "Two-Sample z-Interval (means)",
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.4.1_other_technologies_inline.html): 9.1_critical_z_ot: post_re pattern not found: (fill in|enter) (<b>(?:(?!</b>).)*</b>) 0 and (<b>(?:(?!</b>"
+   ]
   },
   {
    "template": "9.1_margin_of_error_ot",
@@ -1006,7 +1041,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "9.2_welch_interval_ot",

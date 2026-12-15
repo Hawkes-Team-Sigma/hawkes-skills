@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "tool": "Desmos",
-  "templates": 105,
-  "with_card": 105,
+  "templates": 106,
+  "with_card": 106,
   "findings": {
-   "R": 29,
-   "D": 1,
-   "E": 3
+   "R": 34,
+   "D": 11,
+   "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -28,7 +28,7 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for variable reference @Variable.VAR[R]"
+    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP"
    ]
   },
   {
@@ -192,19 +192,18 @@
    "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".inversecdf",
     "List",
     "Menu: Cumulative Probability",
     "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
-    "tdist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
-    "Inverse t  (t critical value)",
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "8.3_t_interval_raw",
@@ -212,19 +211,18 @@
    "source": "ch08/Example_8.3.4_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "List",
     "Menu: Confidence Interval",
     "Menu: Export to the expression list",
     "Menu: inference > t-test",
-    "Paste data (table)",
-    "ttest"
+    "Paste data (table)"
    ],
    "operations": [
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
-    "E: BEG_4e_8_3_RD1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)",
-    "E: BEG_4e_8_3_TH1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table), ttest but also teaches .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, tdist (advisory)"
+    "D: differs from a rebuild from its source (ch08/Example_8.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
+    "E: BEG_4e_8_3_RD1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table) but also teaches Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution (advisory)",
+    "E: BEG_4e_8_3_TH1 shares Menu: Confidence Interval, Menu: Export to the expression list, Menu: inference > t-test, Paste data (table) but also teaches Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution (advisory)"
    ]
   },
   {
@@ -233,16 +231,16 @@
    "source": "ch08/Example_8.4.4_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "List",
     "Menu: Confidence Interval",
     "Menu: Export to the expression list",
-    "Menu: inference > z-test for proportions",
-    "zproptest"
+    "Menu: inference > z-test for proportions"
    ],
    "operations": [
     "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_sd_interval",
@@ -308,6 +306,25 @@
     "Minimum Sample Size"
    ],
    "findings": []
+  },
+  {
+   "template": "8.5_min_sample_variance",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    ".cdf",
+    "List",
+    "List filter",
+    "chisqdist",
+    "min"
+   ],
+   "operations": [
+    "Minimum Sample Size"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_variance: post_re pattern not found: (<div class=\"qbx-pan-tmss qbx-p-tmss-mt\"><span class=\"qbx-ph"
+   ]
   },
   {
    "template": "9.2_pooled_raw_interval",
@@ -429,17 +446,17 @@
    "source": "ch05/Example_5.1.4_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "List",
     "Menu: Export to the expression list",
     "Menu: Probability Distribution",
-    "discretedist",
     "stdev",
     "var"
    ],
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch05/Example_5.1.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -447,17 +464,17 @@
    "source": "ch05/Example_5.1.4_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "List",
     "Menu: Export to the expression list",
     "Menu: Probability Distribution",
-    "discretedist",
     "stdev",
     "var"
    ],
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch05/Example_5.1.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",
@@ -465,13 +482,12 @@
    "source": "BEG 4e 5.2.CQ10",
    "card": true,
    "routes": [
-    ".pdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "binomialdist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
-    "Binomial Distribution"
+    "Binomial Distribution",
+    "Poisson Distribution"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI"
@@ -483,14 +499,12 @@
    "source": "ch05/Example_5.2.5_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".cdf",
-    "List",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "binomialdist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
-    "Binomial Distribution"
+    "Binomial Distribution",
+    "Poisson Distribution"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch05/Example_5.2.5_other_technologies_inline.html): 5.2_binomial_cumulative_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C"
@@ -502,13 +516,12 @@
    "source": "BEG 4e 5.2.CQ7",
    "card": true,
    "routes": [
-    ".cdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "binomialdist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
-    "Binomial Distribution"
+    "Binomial Distribution",
+    "Poisson Distribution"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S"
@@ -520,13 +533,12 @@
    "source": "BEG 4e 5.2.CQ11",
    "card": true,
    "routes": [
-    ".cdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "binomialdist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
-    "Binomial Distribution"
+    "Binomial Distribution",
+    "Poisson Distribution"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column P"
@@ -538,12 +550,11 @@
    "source": "BEG 4e 5.3.TB7-10",
    "card": true,
    "routes": [
-    ".pdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "poissondist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
+    "Binomial Distribution",
     "Poisson Distribution"
    ],
    "findings": []
@@ -554,12 +565,11 @@
    "source": "BEG 4e 5.3.TB11-12",
    "card": true,
    "routes": [
-    ".cdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "poissondist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
+    "Binomial Distribution",
     "Poisson Distribution"
    ],
    "findings": []
@@ -570,13 +580,11 @@
    "source": "ch05/Example_5.3.6_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".cdf",
-    "List",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "poissondist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
+    "Binomial Distribution",
     "Poisson Distribution"
    ],
    "findings": [
@@ -589,12 +597,11 @@
    "source": "BEG 4e 5.3.TB13-14",
    "card": true,
    "routes": [
-    ".cdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "poissondist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
+    "Binomial Distribution",
     "Poisson Distribution"
    ],
    "findings": []
@@ -605,12 +612,11 @@
    "source": "BEG 4e 5.3.TB15-16",
    "card": true,
    "routes": [
-    ".cdf",
     "Menu: Cumulative Probability",
-    "Menu: Probability Distribution",
-    "poissondist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
+    "Binomial Distribution",
     "Poisson Distribution"
    ],
    "findings": []
@@ -636,16 +642,16 @@
    "source": "ch08/Example_8.1.6_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "List",
     "Menu: Confidence Interval",
     "Menu: Export to the expression list",
-    "Menu: inference > z-test",
-    "ztest"
+    "Menu: inference > z-test"
    ],
    "operations": [
     "z-Interval (mean, sigma known)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.1_min_sample_size_mean_ot",
@@ -663,7 +669,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "E: BEG_4e_8_1_TB5-8 shares .inversecdf, normaldist but also teaches Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution (advisory)"
+    "D: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -681,7 +687,9 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.2_t_probability_ff",
@@ -1008,17 +1016,17 @@
    "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".inversecdf",
     "List",
     "Menu: Cumulative Probability",
     "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
-    "tdist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
     "Two-Sample t-Test (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "11.2_two_sample_t_test_ff",
@@ -1080,19 +1088,18 @@
    "source": "ch06/Example_6.4.1_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".inversecdf",
-    "List",
     "Menu: Cumulative Probability",
     "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
-    "normaldist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
     "Two-Sample z-Interval (means)",
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.4.1_other_technologies_inline.html): 9.1_critical_z_ot: post_re pattern not found: (fill in|enter) (<b>(?:(?!</b>).)*</b>) 0 and (<b>(?:(?!</b>"
+   ]
   },
   {
    "template": "9.1_margin_of_error_ot",
@@ -1126,7 +1133,9 @@
    "operations": [
     "Two-Sample z-Interval (means)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.1.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.2_welch_critical_t",
@@ -1134,19 +1143,19 @@
    "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".inversecdf",
     "List",
     "Menu: Cumulative Probability",
     "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
-    "tdist"
+    "Menu: Probability Distribution"
    ],
    "operations": [
     "Two-Sample z-Interval (means)",
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "9.2_welch_interval_ot",
@@ -1161,7 +1170,9 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.2.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.2_pooled_interval_ot",
@@ -1352,7 +1363,9 @@
    "operations": [
     "Regression Prediction Intervals"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
+   ]
   },
   {
    "template": "12.4_multiple_regression_ff",

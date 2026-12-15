@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -109,6 +109,7 @@
     "Inverse t  (t critical value)",
     "Minimum Sample Size",
     "Moving Average Plot",
+    "Normal Probability (cdf)",
     "One-Proportion z-Test",
     "Permutation  (nPr)",
     "Runs Test for Randomness",
@@ -140,7 +141,7 @@
     "4.5.4d": "walked",
     "4.5.4e": "walked",
     "4.5.8": "walked",
-    "6.2.10d": "not walked",
+    "6.2.10d": "walked",
     "6.3.3b": "not walked",
     "6.3.3c": "not walked",
     "6.5.3": "not walked",
@@ -1746,7 +1747,8 @@
    "r_help": [],
    "tool_docs_keys": [],
    "tpl": [
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "mode": {
@@ -1947,7 +1949,8 @@
    ],
    "tpl": [
     "10.5_chi_square_right_tail_ff",
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "pf": {
@@ -2129,12 +2132,12 @@
     "10.2.1": "not walked",
     "10.2.2": "not walked",
     "10.2.3": "not walked",
-    "6.2.10a": "not walked",
-    "6.2.10b": "not walked",
-    "6.2.10c": "not walked",
-    "6.2.10d": "not walked",
-    "6.2.10e": "not walked",
-    "6.2.10f": "not walked",
+    "6.2.10a": "walked",
+    "6.2.10b": "walked",
+    "6.2.10c": "walked",
+    "6.2.10d": "walked",
+    "6.2.10e": "walked",
+    "6.2.10f": "walked",
     "6.3.1": "not walked",
     "6.3.2": "not walked",
     "6.3.3a": "not walked",

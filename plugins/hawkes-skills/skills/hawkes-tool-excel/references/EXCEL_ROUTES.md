@@ -1,6 +1,6 @@
-# Excel routes (built 2026-12-14)
+# Excel routes (built 2026-12-15)
 
-Operations: 94 (Function Finder). walked 23, built, not walked 35, FF only 36, gap 0. OT Excel panels walked: 57 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
+Operations: 94 (Function Finder). walked 23, built, not walked 35, FF only 36, gap 0. OT Excel panels walked: 63 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
 
 ## Operations
 
@@ -62,10 +62,10 @@ Operations: 94 (Function Finder). walked 23, built, not walked 35, FF only 36, g
 | Two-Sample t-Interval (paired) | 9 | AVERAGE, CONFIDENCE.T, STDEV.S | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Two-Sample z-Interval (means) | 9 | NORM.S.INV, SQRT | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Chi-Square Critical Value | 10 | CHISQ.INV, CHISQ.INV.RT | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Probability | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNT, COUNTA, COUNTIF, COUNTIFS, ROWS, STDEV.S, SUM, SUMPRODUCT | 7 (0) | 1 | built, not walked: no OT panel walked yet |
+| Chi-Square Probability | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNT, COUNTA, COUNTIF, COUNTIFS, MIN, ROWS, STDEV.S, SUM, SUMPRODUCT | 7 (0) | 1 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Association | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNTIFS, ROWS, SUM, SUMPRODUCT | 6 (0) | 1 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Goodness of Fit | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COUNT, COUNTA, COUNTIF, SUM, SUMPRODUCT | 6 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for a Variance / Standard Deviation | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, COUNT, STDEV.S | 7 (0) | 1 | built, not walked: no OT panel walked yet |
+| Chi-Square Test for a Variance / Standard Deviation | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, COUNT, MIN, STDEV.S | 7 (0) | 1 | built, not walked: no OT panel walked yet |
 | One-Proportion z-Test | 10 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | t-Test (mean, sigma unknown) | 10 | ABS, AVERAGE, COUNT, SQRT, STDEV.S, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | z-Test (mean, sigma known) | 10 | ABS, AVERAGE, COUNT, MIN, NORM.S.DIST, NORM.S.INV, SQRT, Z.TEST | 6 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -91,7 +91,7 @@ Operations: 94 (Function Finder). walked 23, built, not walked 35, FF only 36, g
 | Binomial Distribution | 5 | BINOM.DIST | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
 | Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | POISSON.DIST | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (5) | 0 | walked: walked in 5 of 34 OT panels |
+| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (11) | 0 | walked: walked in 11 of 34 OT panels |
 | F Critical Value | 9,11 | F.INV.RT | 5 (2) | 0 | walked: walked in 2 of 5 OT panels |
 | ANOVA (One-Way) | 11 | ToolPak: Anova: Single Factor | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | F.DIST | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
@@ -114,7 +114,7 @@ Operations: 94 (Function Finder). walked 23, built, not walked 35, FF only 36, g
 | BETA.INV | 1 | 0 | 1 | yes |
 | BINOM.DIST | 6 | 0 | 4 | yes |
 | CHISQ.DIST | 2 | 0 | 2 | yes |
-| CHISQ.DIST.RT | 1 | 0 | 5 | yes |
+| CHISQ.DIST.RT | 2 | 0 | 5 | yes |
 | CHISQ.INV | 2 | 0 | 2 | yes |
 | CHISQ.INV.RT | 10 | 3 | 6 | yes |
 | CHISQ.TEST | 4 | 0 | 2 | yes |
@@ -149,7 +149,7 @@ Operations: 94 (Function Finder). walked 23, built, not walked 35, FF only 36, g
 | LET | 1 | 0 | 1 | yes |
 | MAX | 1 | 0 | 1 | yes |
 | MEDIAN | 5 | 2 | 2 | yes |
-| MIN | 1 | 0 | 4 | yes |
+| MIN | 2 | 0 | 5 | yes |
 | MOD | 3 | 0 | 1 | yes |
 | MODE.MULT | 3 | 0 | 1 | yes |
 | MODE.SNGL | 1 | 0 | 1 | yes |

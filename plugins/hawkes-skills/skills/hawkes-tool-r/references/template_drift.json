@@ -1,11 +1,11 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "tool": "R",
-  "templates": 105,
-  "with_card": 105,
+  "templates": 106,
+  "with_card": 106,
   "findings": {
-   "R": 29,
+   "R": 34,
    "D": 4,
    "B": 2
   },
@@ -24,7 +24,7 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for variable reference @Variable.VAR[R]"
+    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP"
    ]
   },
   {
@@ -183,7 +183,9 @@
     "Inverse t  (t critical value)",
     "t-Interval (mean, sigma unknown)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "8.3_t_interval_raw",
@@ -276,6 +278,22 @@
     "Minimum Sample Size"
    ],
    "findings": []
+  },
+  {
+   "template": "8.5_min_sample_variance",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.6_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "min",
+    "pchisq"
+   ],
+   "operations": [
+    "Minimum Sample Size"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_variance: post_re pattern not found: (<div class=\"qbx-pan-tmss qbx-p-tmss-mt\"><span class=\"qbx-ph"
+   ]
   },
   {
    "template": "9.2_pooled_raw_interval",
@@ -924,7 +942,9 @@
     "Two-Sample t-Test (independent)",
     "Two-Sample t-Test (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "11.2_two_sample_t_test_ff",
@@ -984,7 +1004,9 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.4.1_other_technologies_inline.html): 9.1_critical_z_ot: post_re pattern not found: (fill in|enter) (<b>(?:(?!</b>).)*</b>) 0 and (<b>(?:(?!</b>"
+   ]
   },
   {
    "template": "9.1_margin_of_error_ot",
@@ -1025,7 +1047,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+   ]
   },
   {
    "template": "9.2_welch_interval_ot",

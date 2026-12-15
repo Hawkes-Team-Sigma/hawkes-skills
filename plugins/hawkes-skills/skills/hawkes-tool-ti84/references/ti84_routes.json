@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "ti_version_now": "6.0.4.688",
   "book_screens_no_route": [],
@@ -1620,11 +1620,12 @@
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_s.HTML"
    ],
    "book_screens": [
-    "ex_10_5_1"
+    "ex_10_5_1",
+    "ex_10_5_3"
    ],
    "qb_files": [],
    "status": "built",
-   "why": "book screens 1, QB cards 0"
+   "why": "book screens 2, QB cards 0"
   },
   {
    "operation": "Chi-Square Critical Value",
@@ -1687,11 +1688,12 @@
     "https://education.ti.com/html/eguides/graphing/84PlusCE/EN/content/eg_84ref/m_appxa/aa_appxa_c.HTML"
    ],
    "book_screens": [
-    "ex_10_5_1"
+    "ex_10_5_1",
+    "ex_10_5_3"
    ],
    "qb_files": [],
    "status": "built",
-   "why": "book screens 1, QB cards 0"
+   "why": "book screens 2, QB cards 0"
   },
   {
    "operation": "Chi-Square Test for Goodness of Fit",

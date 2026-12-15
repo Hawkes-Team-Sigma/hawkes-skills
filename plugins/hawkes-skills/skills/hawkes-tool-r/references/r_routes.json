@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -1111,6 +1111,7 @@
     "Normal Probability: Binomial Approximation"
    ],
    "routes": [
+    "Arithmetic",
     "pnorm",
     "sqrt"
    ],
@@ -1119,7 +1120,7 @@
    ],
    "sources": [
     "https://search.r-project.org/R/refmans/base/html/MathFun.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html"
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html"
    ],
    "ot_examples": [
     "6.2.10a",
@@ -1174,14 +1175,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "6.2.10a",
     "6.2.10b",
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f",
+    "6.2.10f"
+   ],
+   "ot_not_walked": [
     "6.3.1",
     "6.3.2",
     "6.3.3a",
@@ -1200,8 +1202,8 @@
     "7.3.3",
     "7.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 23 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1226,7 +1228,9 @@
    "key_routes": [
     "qnorm"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html"
+   ],
    "ot_examples": [
     "6.4.1",
     "6.4.2",

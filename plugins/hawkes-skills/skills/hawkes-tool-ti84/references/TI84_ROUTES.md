@@ -1,6 +1,6 @@
-# TI-84 routes (built 2026-12-14)
+# TI-84 routes (built 2026-12-15)
 
-Operations: 94 (Function Finder). built 48, FF only 11, gap 12, not in TI-84 23. Book screens: 127 examples. QB books scanned: BEG4 (90 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
+Operations: 94 (Function Finder). built 48, FF only 11, gap 12, not in TI-84 23. Book screens: 128 examples. QB books scanned: BEG4 (90 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
 
 Book screens and QB files with no catalog route: book none; QB BEG_4e_8_5_CQ5, BEG_4e_8_5_RD1.
 
@@ -65,10 +65,10 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Two-Sample t-Interval (independent) | 9 | STAT TESTS 0:2-SampTInt | 2 | 2 | 1 | built: book screens 2, QB cards 2 |
 | Two-Sample t-Interval (paired) | 9 | STAT EDIT 1:Edit (list editor), STAT TESTS 8:TInterval | 1 | 1 | 1 | built: book screens 1, QB cards 1 |
 | Two-Sample z-Interval (means) | 9 | STAT TESTS 9:2-SampZInt | 1 | 2 | 1 | built: book screens 1, QB cards 2 |
-| Chi-Square Probability | 10 | DISTR 8:χ²cdf( | 1 | 0 | 1 | built: book screens 1, QB cards 0 |
+| Chi-Square Probability | 10 | DISTR 8:χ²cdf( | 2 | 0 | 1 | built: book screens 2, QB cards 0 |
 | Chi-Square Test for Association | 10 | LIST MATH 5:sum(, MATRIX EDIT ([A], [B]), STAT TESTS C:χ²-Test | 2 | 2 | 2 | built: book screens 2, QB cards 2 |
 | Chi-Square Test for Goodness of Fit | 10 | LIST MATH 5:sum(, STAT EDIT 1:Edit (list editor), STAT TESTS D:χ²GOF-Test, STO→ | 1 | 0 | 2 | built: book screens 1, QB cards 0 |
-| Chi-Square Test for a Variance / Standard Deviation | 10 | DISTR 8:χ²cdf(, LIST MATH 7:stdDev(, LIST OPS 3:dim(, STAT EDIT 1:Edit (list editor), STO→ | 1 | 0 | 3 | built: book screens 1, QB cards 0 |
+| Chi-Square Test for a Variance / Standard Deviation | 10 | DISTR 8:χ²cdf(, LIST MATH 7:stdDev(, LIST OPS 3:dim(, STAT EDIT 1:Edit (list editor), STO→ | 2 | 0 | 3 | built: book screens 2, QB cards 0 |
 | One-Proportion z-Test | 10 | DISTR 3:invNorm(, LIST MATH 5:sum(, LIST OPS 3:dim(, STAT EDIT 1:Edit (list editor), STAT TESTS 5:1-PropZTest, STO→ | 3 | 0 | 4 | built: book screens 3, QB cards 0 |
 | t-Test (mean, sigma unknown) | 10 | DISTR 4:invT(, STAT EDIT 1:Edit (list editor), STAT TESTS 2:T-Test, STO→ | 3 | 0 | 2 | built: book screens 3, QB cards 0 |
 | z-Test (mean, sigma known) | 10 | DISTR 3:invNorm(, STAT EDIT 1:Edit (list editor), STAT TESTS 1:Z-Test, STO→ | 3 | 0 | 2 | built: book screens 3, QB cards 0 |
@@ -129,7 +129,7 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | DISTR 3:invNorm( | distr | 7 | 13 | 6 | ti_ref_inverse_functions |
 | DISTR 4:invT( | distr | 5 | 9 | 5 | ti_ref_inverse_functions |
 | DISTR 6:tcdf( | distr | 0 | 0 | 1 | ti_ref_tcdf |
-| DISTR 8:χ²cdf( | distr | 1 | 0 | 3 | ti_ref_chi2cdf |
+| DISTR 8:χ²cdf( | distr | 2 | 0 | 3 | ti_ref_chi2cdf |
 | DISTR A:binompdf( | distr | 1 | 2 | 2 | ti_ref_binompdf |
 | DISTR B:binomcdf( | distr | 3 | 5 | 2 | ti_ref_binomcdf |
 | DISTR C:poissonpdf( | distr | 2 | 4 | 2 | ti_ref_poissonpdf |

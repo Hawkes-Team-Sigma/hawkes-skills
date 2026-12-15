@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-663aba59",
   "ot_panels_no_route": [],
@@ -1273,15 +1273,15 @@
     "11.3.2",
     "11.3.3",
     "11.4.1",
-    "11.4.2"
-   ],
-   "ot_not_walked": [
+    "11.4.2",
     "6.2.10a",
     "6.2.10b",
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f",
+    "6.2.10f"
+   ],
+   "ot_not_walked": [
     "6.3.1",
     "6.3.2",
     "6.3.3a",
@@ -1308,7 +1308,7 @@
     "7.3.4"
    ],
    "status": "walked",
-   "why": "walked in 9 of 39 OT panels"
+   "why": "walked in 15 of 39 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1393,14 +1393,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "6.2.10a",
     "6.2.10b",
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f",
+    "6.2.10f"
+   ],
+   "ot_not_walked": [
     "6.3.1",
     "6.3.2",
     "6.3.3a",
@@ -1417,8 +1418,8 @@
     "6.5.4",
     "6.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 21 OT panels"
   },
   {
    "operation": "Inverse t  (t critical value)",
@@ -1605,8 +1606,6 @@
     "8.4.6c"
    ],
    "qb_files": [
-    "BEG_4e_8_1_RD2",
-    "BEG_4e_8_1_TB17-24",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_4_TH4",
@@ -1667,8 +1666,6 @@
     "8.4.6c"
    ],
    "qb_files": [
-    "BEG_4e_8_1_RD2",
-    "BEG_4e_8_1_TB17-24",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_4_TH4",
@@ -1997,7 +1994,6 @@
    ],
    "qb_files": [
     "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_RD2",
     "BEG_4e_9_2_TH1",
@@ -2079,7 +2075,6 @@
    ],
    "qb_files": [
     "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_RD2",
     "BEG_4e_9_2_TH1",
@@ -2150,8 +2145,6 @@
     "9.4.3"
    ],
    "qb_files": [
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
     "BEG_4e_9_2_TH1",
     "BEG_4e_9_3_TH1",
     "BEG_4e_9_4_TH10",
@@ -3496,13 +3489,6 @@
    ],
    "qb_files": [
     "BEG_4e_8_1_RD1",
-    "BEG_4e_8_1_TB5-8",
-    "BEG_4e_8_2_RD1",
-    "BEG_4e_8_2_RD2",
-    "BEG_4e_8_3_RD1",
-    "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH1",
-    "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [

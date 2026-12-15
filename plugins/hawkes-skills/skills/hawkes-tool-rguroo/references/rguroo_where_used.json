@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-14",
+  "built": "2026-12-15",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -246,7 +246,7 @@
    ],
    "ot_walk": {},
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables"
    ],
    "tool_docs_keys": [
     "rguroo_prob_calc"
@@ -276,7 +276,7 @@
     "9.5.1": "not walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables"
    ],
    "tool_docs_keys": [
     "rguroo_prob_calc"
@@ -368,12 +368,12 @@
     "Normal Probability: Sample Proportion"
    ],
    "ot_walk": {
-    "6.2.10a": "not walked",
-    "6.2.10b": "not walked",
-    "6.2.10c": "not walked",
-    "6.2.10d": "not walked",
-    "6.2.10e": "not walked",
-    "6.2.10f": "not walked",
+    "6.2.10a": "walked",
+    "6.2.10b": "walked",
+    "6.2.10c": "walked",
+    "6.2.10d": "walked",
+    "6.2.10e": "walked",
+    "6.2.10f": "walked",
     "6.3.1": "not walked",
     "6.3.2": "not walked",
     "6.3.3a": "not walked",
@@ -400,7 +400,7 @@
     "7.3.4": "not walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables"
    ],
    "tool_docs_keys": [
     "rguroo_prob_calc"
@@ -458,7 +458,7 @@
     "8.2.6": "not walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables"
    ],
    "tool_docs_keys": [
     "rguroo_prob_calc"
@@ -632,7 +632,7 @@
     "5.2.7": "walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "tool_docs_keys": [
     "rguroo_probability_calculator"
@@ -671,7 +671,7 @@
     "5.4.5": "walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "tool_docs_keys": [
     "rguroo_probability_calculator"
@@ -721,7 +721,7 @@
     "5.3.7": "walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "tool_docs_keys": [
     "rguroo_probability_calculator"
@@ -1372,7 +1372,7 @@
     "9.5.1": "not walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#inverse-probabilities-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "tool_docs_keys": [
     "rguroo_inverse"
@@ -1498,12 +1498,12 @@
    ],
    "ot_walk": {
     "11.6.2": "walked",
-    "6.2.10a": "not walked",
-    "6.2.10b": "not walked",
-    "6.2.10c": "not walked",
-    "6.2.10d": "not walked",
-    "6.2.10e": "not walked",
-    "6.2.10f": "not walked",
+    "6.2.10a": "walked",
+    "6.2.10b": "walked",
+    "6.2.10c": "walked",
+    "6.2.10d": "walked",
+    "6.2.10e": "walked",
+    "6.2.10f": "walked",
     "6.3.1": "not walked",
     "6.3.2": "not walked",
     "6.3.3a": "not walked",
@@ -1536,7 +1536,8 @@
     "9.5.1": "not walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables",
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "tool_docs_keys": [
     "rguroo_prob_calc",
@@ -1646,7 +1647,7 @@
     "5.4.5": "walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/probability-calculator.html"
+    "http://files.rguroo.com/guides/probability-calculator.html#probability-distributions-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "tool_docs_keys": [
     "rguroo_probability_calculator"
@@ -1770,7 +1771,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "Random Selection": {
@@ -2084,7 +2086,8 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "8.5_min_sample_sd"
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "Variance Inference > One Population": {
@@ -2254,6 +2257,9 @@
    "kind": "typed",
    "generic": true,
    "ot": [
+    "6.5.3",
+    "6.5.4",
+    "6.5.5",
     "7.2.1b",
     "7.2.2",
     "7.2.3",
@@ -2278,6 +2284,9 @@
    ],
    "ff": [],
    "ot_walk": {
+    "6.5.3": "not walked",
+    "6.5.4": "not walked",
+    "6.5.5": "not walked",
     "7.2.1b": "not walked",
     "7.2.2": "not walked",
     "7.2.3": "not walked",
