@@ -8,6 +8,12 @@ section is R's history only: the version the steps and screenshots were first ma
 that made us change steps, results or grading. Earlier R entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-15: Sources link pinned to the release refman (OT walk 6.2 F23; Hala "Yes, all as recommended")
+- Sources: the Normal distribution link moves from the R-devel page (stat.ethz.ch/R-manual/R-devel) to the
+  release refman (search.r-project.org/R/refmans/stats/html/Normal.html), the `r_norm_defaults` key. Same
+  page text, a version students use. PDF reprinted (Edge headless). No "Changes and updates" row: our own
+  edit, not an R release. No `--accept`: the audit's one route change (Pareto Chart) is from other work.
+
 ## 2026-12-12: Changes and updates row for R 4.6.2 (OT walk 4.5 F34 reach; Hala "Yes, all")
 - New row "December 2026 | 4.5, 4.6 | R 4.6.2: the counting results are the same as in R 4.6.1, and the
   screenshots for these sections show R 4.6.2." It goes live with the F34 ch04 R retake (capture run).

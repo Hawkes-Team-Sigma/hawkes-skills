@@ -11,6 +11,11 @@ release that made us change steps, results or grading (TOOL_WATCH layer 2 step 6
 
 
 
+## 2026-12-15: JMP guide drops the dead Sample Index link (OT walk 6.2 F21; Hala "Yes, all as recommended")
+- JMP guide Sources: the JMP 19.0 "Sample Index" link (sample-data-index.shtml) returned HTTP 404 and is
+  removed; the calculator and probability-function pages already listed stay. PDF reprinted (Edge headless).
+  No "Changes and updates" row: not a JMP release.
+
 ## 2026-12-06: start rows = version current at the first screenshots
 - Hala: "well its not hard to know", "the screenshot has date and the releases has dates too" (replaces
   the "Keep current version" choice). First screenshots = first commit adding `<tool>_shots` in OT

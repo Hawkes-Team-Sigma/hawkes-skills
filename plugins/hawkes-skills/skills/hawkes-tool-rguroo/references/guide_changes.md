@@ -8,6 +8,13 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-15: Probability Calculator link split by section (OT walk 6.2 F24; Hala "Yes, all as recommended")
+- Sources: "Rguroo User's Guide — Probability Calculator" becomes two links with anchors, "(continuous)"
+  to #probability-distributions-continuous-normal-student-t-chi-square-f-and-more and "(discrete)" to
+  #probability-distributions-discrete-binomial-poisson-hypergeometric-and-more. PDF reprinted (Edge headless).
+  No "Changes and updates" row. No `--accept`: the audit's one route change (Discrete Random Variable) is
+  from other work.
+
 ## 2026-12-12: 4.5, 4.6 route cell says double-click (OT walk 4.5 F2; Hala "Yes, all")
 - "Functions and differences by section", 4.5, 4.6 Rguroo cell: "... > Scientific Calculator" ->
   "... > double-click Scientific Calculator" (live Rguroo 3.6: a single click only selects it).
