@@ -49,6 +49,11 @@ CATALOG = {
     'Calc > Probability Distributions > <distribution> (desktop form)':
         (['Probability Distributions', '(?:Normal|Binomial|Poisson|Hypergeometric|Chi-Square|t|F)\\b'],
          ['using-the-cumulative-distribution-function-cdf']),
+    # OT walk 5.4 T7 (Hala 'Yes, all as recommended' 2026-12-14): the distribution chosen in the web PDF /
+    # CDF dialog, so minitab_impact.py "Hypergeometric" finds the panels, cards and QB files that use it
+    # (added in routes_in when a PDF/CDF route and the distribution name are both there).
+    'Calc > Probability Distributions > Hypergeometric':
+        (['Probability Distributions', 'Hypergeometric'], ['/distributions/hypergeometric-distribution/']),
     'Calc > Random Data': (['Calc', 'Random Data'], ['random-data-and-set-base', 'integer-distribution']),
     'Calc > Standardize': (['Calc', 'Standardize'], ['/standardize/']),
     'Calc > Make Patterned Data > Simple Set of Numbers':
@@ -175,6 +180,9 @@ def routes_in(text):
               'Calc > Probability Distributions > Inverse Cumulative Distribution Function',
               'Calc > Probability Distributions > Probability Density Function'}:
         out.discard('Calc > Probability Distributions > <distribution> (desktop form)')
+    if out & {'Calc > Probability Distributions > Cumulative Distribution Function',
+              'Calc > Probability Distributions > Probability Density Function'} and re.search(r'\bHypergeometric\b', text):
+        out.add('Calc > Probability Distributions > Hypergeometric')   # OT walk 5.4 T7
     if 'Graph > Graph Builder' in out:
         for g in GRAPH_BUILDER_PICKS:
             if re.search(r'Graph Builder.{0,80}?\b' + re.escape(g), text):

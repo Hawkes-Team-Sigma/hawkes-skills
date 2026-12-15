@@ -9,7 +9,8 @@
    "ff": {},
    "ot": {},
    "qb": {
-    "scan": 8
+    "scan": 8,
+    "vvpnorm": 1
    }
   },
   "about": "Written by hawkes-tool-r/scripts/build_r_routes.py; do not hand-edit. Hand-kept facts go in references/r_quirks.md."
@@ -990,9 +991,9 @@
     "Binomial Probability Distribution (table)"
    ],
    "ot_walk": {
-    "5.2.2": "walked",
-    "5.2.3": "walked",
-    "5.2.4": "walked"
+    "5.2.2": "changed since walk",
+    "5.2.3": "changed since walk",
+    "5.2.4": "changed since walk"
    },
    "r_help": [
     "https://search.r-project.org/R/refmans/stats/html/Binomial.html"
@@ -1025,10 +1026,12 @@
     "5.4.3": "not walked"
    },
    "r_help": [
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html"
+    "https://search.r-project.org/R/refmans/stats/html/Hypergeometric.html"
    ],
    "tool_docs_keys": [
-    "r_help_hypergeometric"
+    "r_dhyper",
+    "r_help_hypergeometric",
+    "r_phyper"
    ],
    "tpl": [
     "5.4_hypergeometric_ot"
@@ -1079,10 +1082,10 @@
     "Poisson Probability Distribution (table)"
    ],
    "ot_walk": {
-    "5.3.1": "walked",
-    "5.3.2": "walked",
-    "5.3.3": "walked",
-    "5.3.4": "walked"
+    "5.3.1": "changed since walk",
+    "5.3.2": "changed since walk",
+    "5.3.3": "changed since walk",
+    "5.3.4": "changed since walk"
    },
    "r_help": [
     "https://search.r-project.org/R/refmans/stats/html/Poisson.html"
@@ -1892,8 +1895,8 @@
     "Binomial Probability  P(X ≤ x)"
    ],
    "ot_walk": {
-    "5.2.5": "walked",
-    "5.2.6": "walked",
+    "5.2.5": "changed since walk",
+    "5.2.6": "changed since walk",
     "5.2.7": "walked"
    },
    "r_help": [
@@ -1995,10 +1998,12 @@
     "5.4.5": "not walked"
    },
    "r_help": [
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html"
+    "https://search.r-project.org/R/refmans/stats/html/Hypergeometric.html"
    ],
    "tool_docs_keys": [
-    "r_help_hypergeometric"
+    "r_dhyper",
+    "r_help_hypergeometric",
+    "r_phyper"
    ],
    "tpl": []
   },
@@ -2160,7 +2165,6 @@
    "tpl": [
     "10.2_z_test_ff",
     "6.2_area_between_z_ot",
-    "6.2_area_one_z_ot",
     "6.3_area_between_x_ot",
     "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",

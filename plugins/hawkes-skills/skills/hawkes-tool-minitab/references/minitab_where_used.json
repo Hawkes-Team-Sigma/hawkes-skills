@@ -394,6 +394,38 @@
     "7.3_sample_proportion_right"
    ]
   },
+  "Calc > Probability Distributions > Hypergeometric": {
+   "ot": [
+    "5.4.2",
+    "5.4.3",
+    "5.4.4",
+    "5.4.5"
+   ],
+   "qb": [
+    "BEG_4e_5_4_CQ7"
+   ],
+   "ff": [
+    "Hypergeometric Probability  P(X = x)",
+    "Hypergeometric Probability  P(X > x) and P(X ≥ x)",
+    "Hypergeometric Probability  P(X ≤ x)"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "5.4.2": "not walked",
+    "5.4.3": "not walked",
+    "5.4.4": "not walked",
+    "5.4.5": "not walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/distributions/hypergeometric-distribution/"
+   ],
+   "tool_docs_keys": [
+    "minitab_hypergeometric_dist"
+   ],
+   "tpl": [
+    "5.4_hypergeometric_ot"
+   ]
+  },
   "Calc > Probability Distributions > Inverse Cumulative Distribution Function": {
    "ot": [
     "10.2.1",
@@ -573,13 +605,13 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "5.2.2": "walked",
-    "5.2.3": "walked",
-    "5.2.4": "walked",
-    "5.3.1": "walked",
-    "5.3.2": "walked",
-    "5.3.3": "walked",
-    "5.3.4": "walked",
+    "5.2.2": "changed since walk",
+    "5.2.3": "changed since walk",
+    "5.2.4": "changed since walk",
+    "5.3.1": "changed since walk",
+    "5.3.2": "changed since walk",
+    "5.3.3": "changed since walk",
+    "5.3.4": "changed since walk",
     "5.4.2": "not walked",
     "5.4.3": "not walked"
    },

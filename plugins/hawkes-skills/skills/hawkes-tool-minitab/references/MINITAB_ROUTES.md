@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-14)
 
-Operations: 94 (Function Finder). walked 22, built, not walked 29, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 53 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-14.
+Operations: 94 (Function Finder). walked 22, built, not walked 29, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 46 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-14.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -90,10 +90,10 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Permutation  (nPr) | 4 | Calc > Calculator; Calc: PERMUTATIONS | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
-| Binomial Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (13) | 16 | walked: walked in 13 of 17 OT panels |
+| Binomial Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (6) | 16 | walked: walked in 6 of 17 OT panels |
 | Discrete Random Variable | 5 | Calc > Calculator; Calc: SQRT; Calc: SUM; Format Column | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
-| Hypergeometric Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (13) | 16 | walked: walked in 13 of 17 OT panels |
-| Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (13) | 16 | walked: walked in 13 of 17 OT panels |
+| Hypergeometric Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Hypergeometric; Calc > Probability Distributions > Probability Density Function | 17 (6) | 16 | walked: walked in 6 of 17 OT panels |
+| Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (6) | 16 | walked: walked in 6 of 17 OT panels |
 | F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (13) | 1 | walked: walked in 13 of 15 OT panels |
 | ANOVA (One-Way) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > ANOVA > One-Way | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
 | Two-Proportion z-Test | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2 Proportions | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
@@ -123,6 +123,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Calc > Make Patterned Data > Simple Set of Numbers | 1 | 0 | 1 | 0 | yes |
 | Calc > Probability Distributions > <distribution> (desktop form) | 0 | 0 | 0 | 5 | yes |
 | Calc > Probability Distributions > Cumulative Distribution Function | 31 | 34 | 13 | 0 | yes |
+| Calc > Probability Distributions > Hypergeometric | 4 | 1 | 3 | 0 | yes |
 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 40 | 13 | 17 | 0 | yes |
 | Calc > Probability Distributions > Probability Density Function | 9 | 7 | 5 | 0 | yes |
 | Calc > Random Data | 1 | 0 | 1 | 0 | yes |

@@ -8,6 +8,20 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-14: 5.4 difference cell, SPSS argument order (OT walk 5.4 I1, Hala "Yes, all as recommended")
+- "Functions and differences by section" 5.4 Hypergeometric Probability: difference cell, empty before, now
+  "The arguments go in SPSS's order (x, N, n, k), not the textbook's order." Same words as the OT 5.4.2-5.4.5
+  SPSS step ("Complete the expression in SPSS's order (x, N, n, k) so it reads ..."). PDF reprinted.
+- Audit after: 6 findings, all from before this edit (section 4 Pareto source, section 7 five chart routes
+  changed by other walks); snapshot not accepted over them, logged in OT walk 5.4 NEW_FINDINGS (N7).
+
+## 2026-12-14: 5.4 difference cell, SPSS argument order (OT walk 5.4 I1, Hala "Yes, all as recommended")
+- "Functions and differences by section" 5.4 Hypergeometric Probability: difference cell, empty before, now
+  "The arguments go in SPSS's order (x, N, n, k), not the textbook's order." Same words as the OT 5.4.2-5.4.5
+  SPSS step ("Complete the expression in SPSS's order (x, N, n, k) so it reads ..."). PDF reprinted.
+- Audit after: 6 findings, all from before this edit (section 4 Pareto source, section 7 five chart routes
+  changed by other walks); snapshot not accepted over them, logged in OT walk 5.4 NEW_FINDINGS.
+
 ## 2026-12-06: rows for the three missing operations (Hala "Yes, all")
 - "Functions and differences by section": new 8.2 row t-Probability (cdf) (Transform > Compute Variable,
   CDF.T); 10.5 card cell adds Chi-Square Left-/Right-Tailed Probability (cdf) and the tool cell adds
