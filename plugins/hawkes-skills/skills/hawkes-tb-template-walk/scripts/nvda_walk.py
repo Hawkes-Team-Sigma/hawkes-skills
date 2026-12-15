@@ -88,11 +88,14 @@ try:
         time.sleep(3)
         for i in range(45):
             key("{DOWN}"); time.sleep(2.6)
-        mark("SWITCH click the Excel tab label (mouse user), read down x25 from the block start")
-        pg.evaluate("() => { var l = document.querySelector('#ex label[class*=-l-][class$=-xl], #ex label[class*=\"-xl\"]'); if (l) l.click(); var e = document.querySelector('#ex [class^=qbx-w-]'); e.focus(); }")
-        time.sleep(3)
-        for i in range(25):
-            key("{DOWN}"); time.sleep(2.6)
+        # Each tool panel in turn (Hala 2026-12-14: the read-down above spends itself on the Table panel's rows, so the
+        # TI-84 and SPSS steps were never heard): click the tool's label as a mouse user, read down from the block start.
+        for tool, name in (("ti", "TI-84"), ("sp", "SPSS"), ("xl", "Excel")):
+            mark("SWITCH click the %s tab label (mouse user), read down x25 from the block start" % name)
+            pg.evaluate("(t) => { var l = document.querySelector('#ex label[class$=\"-' + t + '\"]'); if (l) l.click(); var e = document.querySelector('#ex [class^=qbx-w-]'); e.focus(); }", tool)
+            time.sleep(3)
+            for i in range(25):
+                key("{DOWN}"); time.sleep(2.6)
         mark("END")
         b.close()
 finally:
