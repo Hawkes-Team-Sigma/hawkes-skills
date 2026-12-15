@@ -5,7 +5,7 @@ description: Multi-agent walk of the BEG4 Other Technologies (OT) learn-screen p
 
 # Hawkes OT walk: one reviewer per tool, one merger
 
-Built 2026-12-03 at Hala's request. It copies the process of the two multi-agent pilots of that day (TH10 thread review, BEG4 7.1 QB walk) and the widget walk engine (`hawkes-widget-walk-lanes`). Read this file, then `references/REVIEWER.md`, `references/MERGER.md` and `references/TOOL_WATCH.md`.
+Built 2026-12-03 at Hala's request. It copies the process of the two multi-agent pilots of that day (TH10 thread review, BEG4 7.1 QB walk) and the widget walk engine (`hawkes-widget-walk-lanes`). Read this file, then `references/REVIEWER.md`, `references/MERGER.md`, `references/TOOL_WATCH.md` and `references/ELITE_OT_NOTES.md`.
 
 Load with it:
 - `hawkes-other-technologies-widget` (how the panels are built)
@@ -38,7 +38,7 @@ Hala's checks (2026-12-03):
 4. **Walk it as a student.** Follow the steps in the real tool from a fresh start. Flag a missing step, a menu path that is hard to find, a confusing or wrong instruction, or an output that differs.
 5. **The note at the top.** When this tool does something a student must know (it differs from the book, it needs a conversion, it rounds or truncates, it reports a one-sided bound), a "Be aware!" note sits at the top and is worded like the other panels' notes. The brief's consistency list (top of `COMMON_BRIEF.md`) is checked item by item.
 6. **The route is the right one.** The vendor's documentation shows this procedure computes what the example asks, and it is the tool's own procedure for the method (no formula detour while the tool has the procedure; memory no-claim-without-evidence).
-7. **Accessible and keyboard-friendly.** Alt text says what the picture shows, including the values. The spoken text reads in order with no "times" or doubled words. The panel is reachable and usable by keyboard. Contrast and 200% zoom pass.
+7. **Accessible and keyboard-friendly.** Alt text says what the picture shows, including the values. The spoken text reads in order with no "times" or doubled words. The panel is reachable and usable by keyboard. Contrast and 200% zoom pass. Elite's own OT notes (`references/ELITE_OT_NOTES.md`, rules E1-E19) are checked every walk by `check_elite_ot_notes.py --live` over every widget; their fixes reach every widget it lists, not only the lesson (Hala 2026-12-15).
 
 Added (approved 2026-12-03):
 
@@ -79,7 +79,7 @@ Added (approved 2026-12-03):
    - `check_ot_drift.py chNN` (also checks notes at the top, toggle wrap, spoken minus/negative, JMP Tab, Minitab trigger, key-box forms, Welch "smaller of")
    - `check_ot_ff_sync.py` and `check_ot_ff_sync.py --sc` (each Finder row's route summary against its Steps card)
    - `check_same_tool_look.py chNN` (check 15: same tool, same chapter, same look)
-   - `ot_old_forms.py` (every approved old form, over OT, Finder, QB templates, INSTR pages and writer JSONs), `check_driver_actions.py chNN` (a driver sets what no step names), `check_alt_numbers.py --ocr chNN` (each picture's printed numbers against its alt), `check_instr_age.py` (INSTR pages that lag the Finder), `check_kbd_wrap.py chNN` (headless Edge at 320 px: no key box splits inside a name or number, and Copy gives the typed text; walk 4.6 T2)
+   - `ot_old_forms.py` (every approved old form, over OT, Finder, QB templates, INSTR pages and writer JSONs), `check_driver_actions.py chNN` (a driver sets what no step names), `check_alt_numbers.py --ocr chNN` (each picture's printed numbers against its alt), `check_instr_age.py` (INSTR pages that lag the Finder), `check_kbd_wrap.py chNN` (headless Edge at 320 px: no key box splits inside a name or number, and Copy gives the typed text; walk 4.6 T2), `python "<skill>\scripts\check_elite_ot_notes.py" --live --out walk/checks/elite_notes.txt` (Elite's 2026-09 OT accessibility notes E1-E19 over EVERY widget, static and keyboard; `references/ELITE_OT_NOTES.md`)
 7. **Write `COMMON_BRIEF.md`** from `references/COMMON_BRIEF_TEMPLATE.md`: consistency list at the top, the book example text, the decision sources, the stale list.
 8. **Phase A: all eight reviewers at once** (one message, Agent tool). Each gets the brief, its section of `REVIEWER.md`, its capture skill and the output format. Phase A covers everything that needs no screen or sign-in: checks 1-3, 5-14 from the material and sources, plus the live walk for Desmos and Hawkes (headless). Each reviewer ends Phase A with its **live-walk script**: the exact steps it wants run in the tool and what to read off the screen.
 9. **Phase B: the live walks that need the screen or a sign-in**, one tool at a time. Tell Hala first in plain words: which tools, that the screen is busy, roughly how long, and where she must sign in (memory gui-captures-need-the-screen). Run each reviewer's live-walk script (prefer the existing driver in `_build`; walk by hand in the browser pane or desktop only when no driver exists; memory no-guessing-tool-steps). Send each reviewer its results by SendMessage; it finishes check 4 and 11.

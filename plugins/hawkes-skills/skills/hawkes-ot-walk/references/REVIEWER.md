@@ -80,3 +80,7 @@ ID | Example | Step / picture | What the student sees (quote) | Check # | Rule (
 ## Not checked, and why
 ## Live-walk script (Phase A only)
 ```
+
+## Elite's OT notes (check 7)
+
+Read your tool's rows (and the rows with no tool) in `walk/checks/elite_notes.txt` against `references/ELITE_OT_NOTES.md`. A rule that passed before and now fails is a MUST. A rule never met is a SHOULD whose reach is every widget the check lists; quote the rule id (E1-E19) and Elite's note.
