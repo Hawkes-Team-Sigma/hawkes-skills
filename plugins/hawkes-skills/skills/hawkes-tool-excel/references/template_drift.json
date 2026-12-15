@@ -5,9 +5,10 @@
   "templates": 105,
   "with_card": 105,
   "findings": {
-   "R": 23,
+   "R": 29,
    "E": 2,
-   "D": 9
+   "D": 6,
+   "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -117,7 +118,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BD"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BB"
    ]
   },
   {
@@ -1216,13 +1217,10 @@
    "kind": "question",
    "source": "BEG 4e 6.2.RD1",
    "card": true,
-   "routes": [
-    "NORM.DIST"
-   ],
-   "operations": [
-    "Normal Probability"
-   ],
+   "routes": [],
+   "operations": [],
    "findings": [
+    "B: no Excel route recognised in the card",
     "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W"
    ]
   },
@@ -1237,7 +1235,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.CQ2): 6.2_area_between_z_ot: no label for column AF"
+   ]
   },
   {
    "template": "6.3_area_right_of_x_ot",
@@ -1250,7 +1250,9 @@
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ4): 6.3_area_right_of_x_ot: no label for column X"
+   ]
   },
   {
    "template": "6.3_area_left_of_x_ot",
@@ -1279,7 +1281,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.3.CQ3); run make_tech_block_templates.py --only 6.3_area_between_x_ot"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ3): 6.3_area_between_x_ot: no label for column AB"
    ]
   },
   {
@@ -1294,7 +1296,9 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.CQ6): 6.4_z_for_area_ot: no label for column AU"
+   ]
   },
   {
    "template": "6.4_value_for_area_ot",
@@ -1309,7 +1313,7 @@
     "Inverse Normal"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.4.RD2); run make_tech_block_templates.py --only 6.4_value_for_area_ot"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.RD2): 6.4_value_for_area_ot: no label for column AB"
    ]
   },
   {
@@ -1324,7 +1328,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.5.CQ2); run make_tech_block_templates.py --only 6.5_normal_approximation_ot"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.5.CQ2): 6.5_normal_approximation_ot: no label for column AB"
    ]
   },
   {

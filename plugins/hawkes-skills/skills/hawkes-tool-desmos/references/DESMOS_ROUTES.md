@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-14)
 
-Operations: 94 (Function Finder). walked 17, built, not walked 31, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 53 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 18, built, not walked 30, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 57 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -55,7 +55,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Weighted Moving Average | - | List, List comprehension, total | 0 (0) | 0 | FF only: only shared helpers or a template (List, List comprehension, total) |
 | Box Plot | 3 | List, boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (0) | 6 | built, not walked: no OT panel walked yet |
-| Hypergeometric Distribution | 5 | nCr | 4 (0) | 1 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, normaldist | 21 (0) | 20 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 5 (0) | 6 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, chisqdist, sqrt | 13 (0) | 11 | built, not walked: no OT panel walked yet |
@@ -95,6 +94,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Permutation  (nPr) | 4 | nPr | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
 | Binomial Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, binomialdist | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
 | Discrete Random Variable | 5 | List, Menu: Export to the expression list, Menu: Probability Distribution, discretedist, stdev, var | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
+| Hypergeometric Distribution | 5 | nCr | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, poissondist | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
 | Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (9) | 33 | walked: walked in 9 of 39 OT panels |
 | Two-Proportion z-Test | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions, length, total | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |

@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-14)
 
-Operations: 94 (Function Finder). walked 22, built, not walked 36, FF only 36, gap 0. OT Excel panels walked: 53 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
+Operations: 94 (Function Finder). walked 23, built, not walked 35, FF only 36, gap 0. OT Excel panels walked: 57 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
 
 ## Operations
 
@@ -49,7 +49,6 @@ Operations: 94 (Function Finder). walked 22, built, not walked 36, FF only 36, g
 | Box Plot | 3 | Chart: Box and Whisker | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (0) | 6 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 (0) | 0 | built, not walked: no OT panel walked yet |
 | Inverse Normal | 6 | NORM.INV, NORM.S.INV | 7 (0) | 0 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | CONFIDENCE.NORM, SQRT | 3 (0) | 4 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -90,6 +89,7 @@ Operations: 94 (Function Finder). walked 22, built, not walked 36, FF only 36, g
 | Factorial  (n!) | 4 | FACT | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Permutation  (nPr) | 4 | PERMUT | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
 | Binomial Distribution | 5 | BINOM.DIST | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
+| Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | POISSON.DIST | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (5) | 0 | walked: walked in 5 of 34 OT panels |
 | F Critical Value | 9,11 | F.INV.RT | 5 (2) | 0 | walked: walked in 2 of 5 OT panels |

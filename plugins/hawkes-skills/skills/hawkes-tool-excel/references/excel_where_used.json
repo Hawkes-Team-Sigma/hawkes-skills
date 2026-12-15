@@ -1027,15 +1027,16 @@
     "Hypergeometric Probability  P(X ≤ x)"
    ],
    "ot_walk": {
-    "5.4.2": "not walked",
-    "5.4.3": "not walked",
-    "5.4.4": "not walked",
-    "5.4.5": "not walked"
+    "5.4.2": "walked",
+    "5.4.3": "walked",
+    "5.4.4": "walked",
+    "5.4.5": "walked"
    },
    "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/hypgeom-dist-function",
     "https://support.microsoft.com/en-us/office/hypgeom-dist-function-6dbd547f-1d12-4b1f-8ae5-b0d9e3d22fbf"
    ],
-   "tool_docs_key": null,
+   "tool_docs_key": "excel_hypgeom_dist",
    "mentioned_only": {
     "qb": [
      "BEG_4e_5_4_CQ7"
@@ -1474,7 +1475,6 @@
    },
    "tpl": [
     "6.2_area_between_z_ot",
-    "6.2_area_one_z_ot",
     "6.3_area_between_x_ot",
     "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",

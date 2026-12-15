@@ -11,9 +11,7 @@
     "Independent": 7,
     "Variable": 2,
     "CILEVEL": 1,
-    "IN": 1,
-    "trials": 1,
-    "success": 1
+    "IN": 1
    },
    "ot": {
     "CILEVEL": 1,
@@ -21,6 +19,7 @@
    },
    "qb": {
     "Variable": 6,
+    "vvCDF.NORMAL": 1,
     "Row": 1,
     "Column": 1
    }
@@ -1291,6 +1290,7 @@
     "Binomial Probability  P(X = x)",
     "Binomial Probability  P(X > x) and P(X ≥ x)",
     "Binomial Probability  P(X ≤ x)",
+    "Binomial Probability Distribution (table)",
     "Chi-Square Critical Value",
     "Chi-Square Left-Tailed Probability (cdf)",
     "Chi-Square Right-Tailed Probability (cdf)",
@@ -1309,6 +1309,7 @@
     "Poisson Probability  P(X = x)",
     "Poisson Probability  P(X > x) and P(X ≥ x)",
     "Poisson Probability  P(X ≤ x)",
+    "Poisson Probability Distribution (table)",
     "Two-Proportion z-Test",
     "Two-Sample F-Test (variances)",
     "Two-Sample Proportions z-Interval",
@@ -1392,10 +1393,10 @@
     "5.3.5": "walked",
     "5.3.6": "walked",
     "5.3.7": "walked",
-    "5.4.2": "not walked",
-    "5.4.3": "not walked",
-    "5.4.4": "not walked",
-    "5.4.5": "not walked",
+    "5.4.2": "walked",
+    "5.4.3": "walked",
+    "5.4.4": "walked",
+    "5.4.5": "walked",
     "8.1.6": "not walked",
     "8.1.8": "not walked",
     "8.2.2": "not walked",
@@ -1641,8 +1642,8 @@
     "Hypergeometric Probability  P(X ≤ x)"
    ],
    "ot_walk": {
-    "5.4.4": "not walked",
-    "5.4.5": "not walked"
+    "5.4.4": "walked",
+    "5.4.5": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution"
@@ -1690,7 +1691,6 @@
    ],
    "qb": [
     "BEG_4e_6_2_CQ2",
-    "BEG_4e_6_2_RD1",
     "BEG_4e_6_3_CQ3",
     "BEG_4e_6_3_CQ4",
     "BEG_4e_6_3_CQ5",
@@ -1763,7 +1763,6 @@
     "10.2_z_test_ff",
     "11.1_two_sample_z_test_ff",
     "6.2_area_between_z_ot",
-    "6.2_area_one_z_ot",
     "6.3_area_between_x_ot",
     "6.3_area_left_of_x_ot",
     "6.3_area_right_of_x_ot",
@@ -2332,24 +2331,6 @@
     "4.5_permutations_ot"
    ]
   },
-  "Function: MEAN": {
-   "kind": "function",
-   "generic": false,
-   "ot": [],
-   "qb": [],
-   "ff": [
-    "Poisson Probability Distribution (table)"
-   ],
-   "ot_walk": {},
-   "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-statistical-functions"
-   ],
-   "tool_docs_keys": [
-    "spss_statistical_functions"
-   ],
-   "wanted_keys": [],
-   "tpl": []
-  },
   "Function: PDF.BINOM": {
    "kind": "function",
    "generic": false,
@@ -2396,8 +2377,8 @@
     "Hypergeometric Probability  P(X = x)"
    ],
    "ot_walk": {
-    "5.4.2": "not walked",
-    "5.4.3": "not walked"
+    "5.4.2": "walked",
+    "5.4.3": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-probability-density"
@@ -3404,10 +3385,10 @@
     "5.3.5": "walked",
     "5.3.6": "walked",
     "5.3.7": "walked",
-    "5.4.2": "not walked",
-    "5.4.3": "not walked",
-    "5.4.4": "not walked",
-    "5.4.5": "not walked",
+    "5.4.2": "walked",
+    "5.4.3": "walked",
+    "5.4.4": "walked",
+    "5.4.5": "walked",
     "6.2.10a": "not walked",
     "6.2.10b": "not walked",
     "6.2.10c": "not walked",

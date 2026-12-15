@@ -1049,17 +1049,17 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "16.0.20625.20206"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Normal Probability",

@@ -5,7 +5,7 @@
   "templates": 105,
   "with_card": 105,
   "findings": {
-   "R": 23,
+   "R": 29,
    "D": 3,
    "E": 4,
    "C": 2
@@ -125,7 +125,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BD"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BB"
    ]
   },
   {
@@ -1235,7 +1235,9 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.CQ2): 6.2_area_between_z_ot: no label for column AF"
+   ]
   },
   {
    "template": "6.3_area_right_of_x_ot",
@@ -1250,7 +1252,9 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ4): 6.3_area_right_of_x_ot: no label for column X"
+   ]
   },
   {
    "template": "6.3_area_left_of_x_ot",
@@ -1280,7 +1284,9 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ3): 6.3_area_between_x_ot: no label for column AB"
+   ]
   },
   {
    "template": "6.4_z_for_area_ot",
@@ -1295,7 +1301,9 @@
    "operations": [
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.CQ6): 6.4_z_for_area_ot: no label for column AU"
+   ]
   },
   {
    "template": "6.4_value_for_area_ot",
@@ -1310,7 +1318,9 @@
    "operations": [
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.RD2): 6.4_value_for_area_ot: no label for column AB"
+   ]
   },
   {
    "template": "6.5_normal_approximation_ot",
@@ -1325,7 +1335,9 @@
     "Normal Probability",
     "Inverse Normal"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (BEG 4e 6.5.CQ2): 6.5_normal_approximation_ot: no label for column AB"
+   ]
   },
   {
    "template": "3.1_mean_median_ot",

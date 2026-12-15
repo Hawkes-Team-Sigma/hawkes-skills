@@ -11,9 +11,7 @@
     "Independent": 7,
     "Variable": 2,
     "CILEVEL": 1,
-    "IN": 1,
-    "trials": 1,
-    "success": 1
+    "IN": 1
    },
    "ot": {
     "CILEVEL": 1,
@@ -21,6 +19,7 @@
    },
    "qb": {
     "Variable": 6,
+    "vvCDF.NORMAL": 1,
     "Row": 1,
     "Column": 1
    }
@@ -1152,13 +1151,11 @@
    "routes": [
     "File > New > Data",
     "Function: CDF.POISSON",
-    "Function: MEAN",
     "Function: PDF.POISSON",
     "Transform > Compute Variable"
    ],
    "key_routes": [
     "Function: CDF.POISSON",
-    "Function: MEAN",
     "Function: PDF.POISSON"
    ],
    "sources": [
@@ -1248,17 +1245,17 @@
     "BEG_4e_5_4_CQ7"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0 (134)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "5.4.2",
     "5.4.3",
     "5.4.4",
     "5.4.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Normal Probability",
@@ -1328,7 +1325,6 @@
    ],
    "qb_files": [
     "BEG_4e_6_2_CQ2",
-    "BEG_4e_6_2_RD1",
     "BEG_4e_6_3_CQ3",
     "BEG_4e_6_3_CQ4",
     "BEG_4e_6_3_CQ5",

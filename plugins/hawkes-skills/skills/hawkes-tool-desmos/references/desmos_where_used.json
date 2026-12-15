@@ -2823,10 +2823,10 @@
     "4.6.3": "walked",
     "4.6.4a": "walked",
     "4.6.4b": "walked",
-    "5.4.2": "not walked",
-    "5.4.3": "not walked",
-    "5.4.4": "not walked",
-    "5.4.5": "not walked"
+    "5.4.2": "walked",
+    "5.4.3": "walked",
+    "5.4.4": "walked",
+    "5.4.5": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
