@@ -647,6 +647,10 @@ def check_choice(q, row, unit, spec, lab):
         rules = [(r'^Accept a margin of error of ([\d.]+) points? and keep the ([\d.]+) % level of confidence',
                   lambda m: D(m.group(1)) == E2 and level(m.group(2)) == cl and ok2 and short),
                  (r'^Keep the margin of error and raise the level of confidence', F),
+                 # 8.1.RD1 choice 2 since the 8.1/8.2 finish walk (item 17, Hala 2026-12-15): a lower level is right only
+                 # when, by every z route, the sample it needs at the original E fits the reports available
+                 (r'^Keep the margin of error and lower the level of confidence to ([\d.]+) ?%',
+                  lambda m: level(m.group(1)) < cl and all(ceil((z * sigma / E) ** 2) <= n2 for _, z, _ in z_crits(level(m.group(1))))),
                  (r'use a smaller standard deviation than', F),
                  (r'^Keep the plan and report the estimate as within ([\d.]+) points? of the true mean',
                   lambda m: not short and D(m.group(1)) == E)]
