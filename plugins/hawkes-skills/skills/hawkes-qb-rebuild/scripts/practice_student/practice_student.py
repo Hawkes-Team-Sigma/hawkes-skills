@@ -234,7 +234,8 @@ def sign_column(q, name):
     memory mixed-sign-z-sign-column): its cells are only a sign or empty, it is
     never empty in every version, and the question uses it only as the <mo> before
     a magnitude, <mo>@Variable.var[M]</mo><mn>@Variable.var[L]</mn>, where an
-    empty <mo> is silent. 4.2.CQ2 var[M] was reported as a gap (2026-12-03)."""
+    empty <mo> is silent. 4.2.CQ2 var[M] was reported as a gap (2026-12-03).
+    Also the '1' of a right tail's '1-' next to such a sign (6.2.RD1, 2026-12-14)."""
     m = re.fullmatch(r'(\w+)\[([A-Z]+)\]', name)
     if not m:
         return False
@@ -249,6 +250,19 @@ def sign_column(q, name):
     if all(v in SIGN_WORD or v == '' for v in vals) and any(vals) and not all(vals):
         uses = re.findall(ref + r'(\s*@Expression\[\d+\])?', blob)
         return bool(uses) and all(u for u in uses)
+    # the '1' of a '1-' that only a right tail has (6.2.RD1 AK, Ch6 walk C1, Hala 'Yes, fix the gate' 2026-12-14):
+    # '=<mn>@Variable.VAR[AK]</mn><mo>@Variable.VAR[AL]</mo>NORM.DIST(...)' is '=1-NORM.DIST' for a right tail and
+    # '=NORM.DIST' for a left tail. Silent when empty, like the sign: only '1' or empty, never every version empty,
+    # used only as the <mn> right before a sign column's <mo>, and empty in exactly the versions the sign is empty.
+    if all(v in ('1', '') for v in vals) and any(vals) and not all(vals):
+        uses = re.findall(r'<mn[^>]*>\s*' + ref + r'\s*</mn>\s*<mo[^>]*>\s*@Variable\.%s\[([A-Z]+)\]' % re.escape(vname), blob)
+        if not uses or len(uses) != len(re.findall(ref, blob)):
+            return False
+        for sc in set(uses):
+            sv = [('' if v is None else str(v).strip()) for v in (q.cell(vname, sc, r) for r in range(q.nver))]
+            if not sign_column(q, '%s[%s]' % (vname, sc)) or [v == '' for v in sv] != [v == '' for v in vals]:
+                return False
+        return True
     if not all(v in SIGN_CELL or v == '' for v in vals) or all(v == '' for v in vals):
         return False
     uses = re.findall(r'(<mo[^>]*>\s*)?' + ref, blob)
