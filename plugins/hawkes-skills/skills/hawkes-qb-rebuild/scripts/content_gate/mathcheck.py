@@ -54,8 +54,10 @@ def numbers_in_prose(q):
     S = rows(q)
     out = []
     for where, s in _fields(q):
-        # math, tables, code, scripts (the QML graph settings) and SVG drawings are not prose
-        prose = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>',
+        # math, tables, code, scripts (the QML graph settings) and SVG drawings are not prose; nor is a hidden typed
+        # command (Fix H, Hala 2026-12-14: a value in it is plain typed text, its spoken twin carries the math)
+        prose = re.sub(r'<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|'
+                       r'<span aria-hidden="true"><code\b[^>]*>.*?</code></span>|<code\b[^>]*><span aria-hidden="true">.*?</span>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>',
                        ' ', s, flags=re.S)
         seen = set()
         for m in VAR.finditer(prose):
@@ -97,7 +99,8 @@ def numbers_in_prose(q):
                 t = re.sub(r'Sources?:.*?(?=</small>|</em>|</p>|$)', ' ', t, flags=re.S)
                 # a <style> block is CSS (nth-child(10)), never shown as text
                 t = re.sub(r'(\d)<sup>(st|nd|rd|th)</sup>', r'\1\2', t)   # 5<sup>th</sup> is an ordinal too
-                t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
+                t = re.sub(r'<style.*?</style>|<math.*?</math>|<table.*?</table>|<samp>.*?</samp>|'
+                           r'<span aria-hidden="true"><code\b[^>]*>.*?</code></span>|<code\b[^>]*><span aria-hidden="true">.*?</span>|<script.*?</script>|<svg.*?</svg>|<graph.*?</graph>|'
                            r'<[^>]+>|&[a-z#0-9]+;', ' ', t, flags=re.S)
                 t = re.sub(r'\b\d+(\.\d+)?(st|nd|rd|th)\b', ' ', t)   # ordinals stay plain (house rule), 2.5th too
                 # a group label ('Layout 1', 'App 2', 'Drug A') is a name, not a quantity (9.2 walk item 43, 2026-12-11)
