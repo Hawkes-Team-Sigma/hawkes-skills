@@ -116,9 +116,12 @@ waits. Record each template's walk state on the library page with the fix pages 
 7. **After her yes, per fix page** (QB-source CLAUDE.md): change the spec in `tools/tech_block_templates.json`,
    `python tools/make_tech_block_templates.py --only <name> --unlock`, re-apply to every block on it
    (`python tools/align_tech_blocks.py <ch> --book "<book>" --apply --only <sec.q>`), move any `SLOT_HAND` that
-   moved, `python tools/check_tech_block_match.py`, rebuild the library, run Check 5 on EVERY template
+   moved, `python tools/check_tech_block_match.py`, `python tools/check_tech_block_numbers.py` (every changed number
+   goes on the before/after page with its reason; Hala 2026-12-14, after 7.2.CQ3), rebuild the library, run Check 5 on EVERY template
    (`python scripts/panel_look.py <QB-source>/tech_block_library/q --all <folder>`: 0 FAIL; a fix can make a line
-   longer, as X1 did), show the before/after page with the panels rendered at 640 px (pictures, not text), commit together.
+   longer, as X1 did), show the before/after page with the panels rendered at 640 px (pictures, not text) for one
+   version of each kind (each different value in a per-version column, not only version 1), commit together. Never
+   drop or replace a per-version column before reading it in every version.
 8. **Clean up.** Stop the walk window and the library server, close the tools without saving, update
    `references/KNOWN_FINDINGS.md` and `references/TOOL_NOTES.md` with anything new (in this repo, memory
    skill-edits-in-repo).
