@@ -2702,6 +2702,31 @@ def check_one_calculation_split(q, warnings):
                                 f"(Elite, 5.4.RD2, 2026-11-09)")
 
 
+_SD_VALUE_LINE = re.compile(r'\\sigma_\{\\(?:hat\{p\}|bar\{x\})\}.*(?:\\approx|=|\\variable\[V\]\[[A-Z]+\])\s*'
+                            r'(?:[\d.]+|\\variable\[V\]\[[A-Z]+\])\s*\}?\s*$', re.S)
+_STAT_RESUBSTITUTED = re.compile(r'(?:^|\{|&|\\\\)\s*(?:<br\s*/>\s*)?[zt]\s*&?=\s*\\dfrac\{(?:[^{}]|\{[^{}]*\})*\}'
+                                 r'\{[^$]*?\\sqrt\{(?:\\dfrac\{)?\s*\{?(?:\d|\\variable)', re.S)
+
+
+def check_sd_value_then_resubstituted(q, errors):
+    """A Solution that finds sigma_p-hat (or sigma_x-bar) as a value then uses that value in the z-score:
+    the substitution is shown where sigma is found, and the z (or t) substitution divides by sigma's value, not
+    by sqrt(...) worked out again (Elite 7.3.RD1, 2026-12-16: 'sigma p-hat is first shown as a value only ...
+    then the substitution is done inside the z-score'; fixed in 7.3 RD1, RD2, TB1-6, TB7-TB10, TB12).
+    Flagged when one Solution shows a sigma line ending in a value and a z/t substitution whose denominator
+    still holds a square root of numbers."""
+    E = _expr_map(q)
+    for label, st in _iter_steps(q):
+        sol = (st.get("solution") or "").split("<style")[0]
+        vals = [(E.get(int(i)) or {}).get("value") or "" for i in re.findall(r'@Expression\[(\d+)\]', sol)]
+        sd = [v for v in vals if _SD_VALUE_LINE.search(v.replace("<br />", ""))]
+        resub = [v for v in vals if _STAT_RESUBSTITUTED.search(v.replace("<br />", ""))]
+        if sd and resub:
+            errors.append(f"{label}.solution: sigma is shown as a value, then worked out again inside the z/t "
+                          f"substitution -- show the substitution where sigma is found and divide by its value "
+                          f"in the z-score (Elite 7.3.RD1, 2026-12-16)")
+
+
 def check_fr_wrong_answers(q, warnings):
     """A free-response step carries incorrect answers with feedback, as a
     multiple-choice step does (house practice: three, from real mistakes). A
@@ -8453,6 +8478,7 @@ def run_checks(data):
     check_times_between_factors(data, warnings)
     check_dfrac_display_size(data, warnings)
     check_one_calculation_split(data, warnings)
+    check_sd_value_then_resubstituted(data, errors)  # Elite 7.3.RD1, 2026-12-16
     check_fr_wrong_answers(data, warnings)
     check_result_before_calculation(data, warnings)
     check_comparison_in_prose(data, warnings)
