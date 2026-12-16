@@ -4406,6 +4406,8 @@ Seven questions: 2.2.TB5, TB7, TB9-10, 2.3.RD1 and three that were filed under
   (locator, PERCENTILE.EXC, PERCENTILE.INC), only the book-method answer has
   `isCorrect: true`; every alternate is `isCorrect: false, credit: 100`. See
   `hawkes-qb-tech-answers` Dual-CA, which said "both true" until this ruling.
+  Validator: `check_one_correct_shown` (ERROR for BEG 4e, WARN elsewhere; added after QB
+  showed two correct answers in BEG 4e 10.4.TH4, 2026-12-16).
 - **A technology command that carries a per-iteration value is ONE built
   expression, never HTML with only the value built** (Elite, 3.3.TB5,7,9 and
   TB6, 2026-09-25: *"only 0.40 is formatted as math, which does not look

@@ -43,7 +43,8 @@ student-read-after-each-build.
 Recompute every computed value and key in every version (script it over the iteration tables). Check rounding
 against the stem, DecimalAccuracy and Tolerance, second accepted routes (table vs technology), ShowPreviousStepAnswer,
 full-precision notes; every value worked out once (authoring rules 19, Elite 7.3.RD1/TB9 2026-12-16: the line where a
-value is found shows the numbers substituted; later lines and later parts use the value, "From Part 1, ..."); Hints
+value is found shows the numbers substituted and, when it is rounded, the full-precision value first: σx̄ = 0.134/√36 =
+0.022333… ≈ 0.022; later lines and later parts use the value, "Using the unrounded … from Part 1, σx̄ = 0.022333… ppm", with the symbol in the later formula (z = (x̄ − μ)/σx̄), never the earlier formula again inside it; a later part never uses a value its earlier part did not show; Hala 7.1.RD2 2026-12-16); Hints
 against the hint-level rule; Explain Error and the general error explanation against
 their rules; Step-By-Step; Solution structure (rule first, formula centred, givens named in notation, "Substituting
 the known values:", Therefore line).

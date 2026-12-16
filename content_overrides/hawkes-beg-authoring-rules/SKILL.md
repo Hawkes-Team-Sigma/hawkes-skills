@@ -212,6 +212,20 @@ steps as the Hint and derives the answer; it never starts from the answer.
 with a capital P, and state the earlier value before using it: "From Part 1,
 P(E or F) = 0.45."
 
+**Work a value out once.** Where a value is found, the line goes formula, numbers
+substituted, value: σp̂ = √(p(1 − p)/n) = √(0.83(1 − 0.83)/75) ≈ 0.043374, never the
+formula straight to the value. When the value is rounded, show the full-precision value
+first: σx̄ = 0.134/√36 = 0.022333… ≈ 0.022. After that, use the value: later in the same
+Solution and in later parts, never the calculation again.
+- A later part says where the value comes from and uses the unrounded one when its
+  calculation needs it: "Using the unrounded standard error of the mean from Part 1,
+  σx̄ = 0.022333… ppm, substitute the known values:". An exact value needs no
+  "unrounded": "From Part 1, σx̄ = 0.20 minutes."
+- The later formula writes the symbol, not the earlier formula: z = (x̄ − μ)/σx̄, never
+  z = (x̄ − μ)/(σ/√n) again. The Hint keeps the general formula.
+- A later part never uses a value the earlier part did not show.
+- Givens listed before a formula and then substituted into it are not a repeat.
+
 **General Error Explanation (GEE)**: the full tutor header, then `<br />&nbsp;`, then the divider, then the body:
 
 ```
