@@ -1432,6 +1432,7 @@
     "BEG_4e_7_3_TB9"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
    "ot_walked": [
@@ -1441,14 +1442,14 @@
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f"
-   ],
-   "ot_not_walked": [
+    "6.2.10f",
     "6.3.1",
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c",
+    "6.3.3c"
+   ],
+   "ot_not_walked": [
     "6.4.1",
     "6.4.2",
     "6.4.3",
@@ -1470,7 +1471,7 @@
     "7.3.4"
    ],
    "status": "walked",
-   "why": "walked in 7 of 31 OT panels"
+   "why": "walked in 12 of 31 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1549,6 +1550,7 @@
     "BEG_4e_6_5_CQ2_compare"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
    "ot_walked": [
@@ -1557,14 +1559,14 @@
     "6.2.10c",
     "6.2.10d",
     "6.2.10e",
-    "6.2.10f"
-   ],
-   "ot_not_walked": [
+    "6.2.10f",
     "6.3.1",
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c",
+    "6.3.3c"
+   ],
+   "ot_not_walked": [
     "6.4.1",
     "6.4.2",
     "6.4.3",
@@ -1577,7 +1579,7 @@
     "6.5.5"
    ],
    "status": "walked",
-   "why": "walked in 6 of 21 OT panels"
+   "why": "walked in 11 of 21 OT panels"
   },
   {
    "operation": "Inverse t  (t critical value)",

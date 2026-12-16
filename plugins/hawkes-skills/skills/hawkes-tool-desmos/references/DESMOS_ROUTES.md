@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-15)
 
-Operations: 94 (Function Finder). walked 19, built, not walked 29, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 63 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 19, built, not walked 29, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 68 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -95,8 +95,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Discrete Random Variable | 5 | List, Menu: Export to the expression list, Menu: Probability Distribution, discretedist, stdev, var | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
 | Hypergeometric Distribution | 5 | nCr | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, poissondist | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
-| Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, normaldist | 21 (6) | 20 | walked: walked in 6 of 21 OT panels |
-| Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (15) | 33 | walked: walked in 15 of 39 OT panels |
+| Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, normaldist | 21 (11) | 20 | walked: walked in 11 of 21 OT panels |
+| Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (20) | 33 | walked: walked in 20 of 39 OT panels |
 | Two-Proportion z-Test | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions, length, total | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (independent) | 11 | Arithmetic, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: Probability Distribution, Menu: inference > t-test, length, mean, sqrt, stdev | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (paired) | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > t-test | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |

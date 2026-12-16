@@ -5,9 +5,9 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 34,
-   "E": 2,
-   "D": 11
+   "R": 37,
+   "D": 18,
+   "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -195,6 +195,7 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
     "E: BEG_4e_8_3_RD1 shares Analyze > Descriptive Statistics > Explore but also teaches Function: IDF.T (advisory)",
     "E: BEG_4e_8_3_TH1 shares Analyze > Descriptive Statistics > Explore but also teaches Function: IDF.T (advisory)"
    ]
@@ -211,7 +212,9 @@
    "operations": [
     "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_sd_interval",
@@ -286,7 +289,9 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\\(.*?&nbsp;squared</span>\\)"
+   ]
   },
   {
    "template": "8.5_min_sample_variance",
@@ -424,7 +429,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -439,7 +446,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",
@@ -1070,7 +1079,9 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.1_two_z_interval_ot",
@@ -1166,7 +1177,9 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.5_f_critical_ot",
@@ -1181,7 +1194,9 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.5_variance_ratio_interval_ot",
@@ -1196,7 +1211,9 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.5_sd_ratio_interval_ot",
@@ -1212,7 +1229,9 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "11.6_anova_ff",

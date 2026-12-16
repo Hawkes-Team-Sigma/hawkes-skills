@@ -5,8 +5,8 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 34,
-   "D": 15,
+   "R": 37,
+   "D": 25,
    "E": 4,
    "C": 2
   },
@@ -226,7 +226,9 @@
    "operations": [
     "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_sd_interval",
@@ -282,7 +284,9 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\\(.*?&nbsp;squared</span>\\)"
+   ]
   },
   {
    "template": "8.5_min_sample_variance",
@@ -375,7 +379,8 @@
    ],
    "operations": [],
    "findings": [
-    "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches"
+    "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches",
+    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_ot"
    ]
   },
   {
@@ -388,7 +393,8 @@
    ],
    "operations": [],
    "findings": [
-    "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches"
+    "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches",
+    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_iqr_ot"
    ]
   },
   {
@@ -421,7 +427,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -436,7 +444,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",
@@ -602,7 +612,9 @@
     "z-Interval (mean, sigma known)",
     "t-Interval (mean, sigma unknown)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.1_min_sample_size_mean_ot",
@@ -792,7 +804,9 @@
    "operations": [
     "Chi-Square Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Chi-Square Critical Value); run make_tech_block_templates.py --only 10.5_chi_square_critical_ff"
+   ]
   },
   {
    "template": "8.5_chi_square_critical",
@@ -807,7 +821,9 @@
    "operations": [
     "Chi-Square Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Chi-Square Critical Value); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "10.5_chi_square_right_tail_ff",
@@ -1077,7 +1093,9 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.4_two_proportion_interval_ot",
@@ -1106,7 +1124,9 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.5_variance_ratio_interval_ot",
@@ -1128,7 +1148,9 @@
     "Variance Inference > Two Population"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "11.6_anova_ff",
@@ -1146,7 +1168,9 @@
    "operations": [
     "ANOVA (One-Way)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff"
+   ]
   },
   {
    "template": "12.1_correlation_ff",

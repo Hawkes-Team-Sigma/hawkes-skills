@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-15)
 
-Operations: 94 (Function Finder). walked 20, built, not walked 33, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 63 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 20, built, not walked 33, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 68 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -93,7 +93,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Discrete Random Variable | 5 | Analyze > Descriptive Statistics > Population Descriptives, Data > Weight Cases, Pivot table > Cell Format decimals | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | File > New > Data, Function: CDF.HYPER, Function: PDF.HYPER, Transform > Compute Variable | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | File > New > Data, Function: CDF.POISSON, Function: PDF.POISSON, Transform > Compute Variable | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (9) | 21 | walked: walked in 9 of 26 OT panels |
+| Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (14) | 21 | walked: walked in 14 of 26 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | File > New > Data, Function: CDF.F, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |

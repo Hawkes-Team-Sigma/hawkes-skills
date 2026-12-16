@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-15)
 
-Operations: 94 (Function Finder). walked 23, built, not walked 28, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 63 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-14.
+Operations: 94 (Function Finder). walked 23, built, not walked 28, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 68 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-14.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -93,7 +93,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Discrete Random Variable | 5 | Calc > Calculator; Calc: SQRT; Calc: SUM; Format Column | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Hypergeometric; Calc > Probability Distributions > Probability Density Function | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
-| Normal Probability | 6,7,11 | Calc > Probability Distributions > Cumulative Distribution Function | 23 (6) | 23 | walked: walked in 6 of 23 OT panels |
+| Normal Probability | 6,7,11 | Calc > Probability Distributions > Cumulative Distribution Function | 23 (11) | 23 | walked: walked in 11 of 23 OT panels |
 | F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (13) | 1 | walked: walked in 13 of 15 OT panels |
 | ANOVA (One-Way) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > ANOVA > One-Way | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
 | Two-Proportion z-Test | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2 Proportions | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |

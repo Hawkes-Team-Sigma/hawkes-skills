@@ -1,6 +1,6 @@
 # R tech-block template drift (2026-12-15)
 
-106 templates in tech_block_templates.json; 106 have a R card. Findings: B 2, D 4, R 34.
+106 templates in tech_block_templates.json; 106 have a R card. Findings: B 2, D 4, R 37.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -24,7 +24,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.2_population_sd_ot: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_ot
 - 3.2_population_sd_cv_ot: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_cv_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (34)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (37)
 
 - 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
@@ -35,11 +35,14 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 7.3_sample_proportion_right: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL
 - 7.3_sample_proportion_between: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BE
 - 8.2_critical_t: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \); check <b>Graph</b> to shade the region\. The value appea
+- 8.5_min_sample_sd: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\(.*?&nbsp;squared</span>\)
 - 8.5_min_sample_variance: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_variance: post_re pattern not found: (<div class="qbx-pan-tmss qbx-p-tmss-mt"><span class="qbx-ph
 - 9.2_pooled_raw_interval: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 9.3_paired_interval: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 11.3_paired_test_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.3.TH1): 11.3_paired_test_statistic: text to replace not found: 'the 1990s averages'
 - 5.1_expected_value_ot: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD
+- 5.1_variance_sd_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: math pattern not found: &sigma;&sup2; &asymp; <span\ style="background:\#fff3bf;border:1px\ dashed\ \#c9
+- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\ style="background:\#fff3bf;border:1px\ dashed\ \#c9
 - 5.2_binomial_equal_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI
 - 5.2_binomial_cumulative_ot: its recipe no longer rebuilds from the source (ch05/Example_5.2.5_other_technologies_inline.html): 5.2_binomial_cumulative_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C
 - 5.2_binomial_more_than_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S

@@ -5,7 +5,7 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 34,
+   "R": 37,
    "E": 2,
    "D": 2,
    "C": 1,
@@ -241,7 +241,9 @@
    "card": true,
    "routes": [],
    "operations": [],
-   "findings": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\\(.*?&nbsp;squared</span>\\)"
+   ],
    "by_hand": true
   },
   {
@@ -371,7 +373,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -385,7 +389,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",

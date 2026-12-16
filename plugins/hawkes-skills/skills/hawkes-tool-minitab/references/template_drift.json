@@ -5,9 +5,9 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 34,
+   "R": 37,
    "E": 2,
-   "D": 11,
+   "D": 14,
    "C": 3
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -251,7 +251,9 @@
    "card": true,
    "routes": [],
    "operations": [],
-   "findings": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\\(.*?&nbsp;squared</span>\\)"
+   ],
    "by_hand": true
   },
   {
@@ -378,7 +380,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.1_variance_sd_two_dists_ot",
@@ -394,7 +398,9 @@
    "operations": [
     "Discrete Random Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+   ]
   },
   {
    "template": "5.2_binomial_equal_ot",
@@ -1005,7 +1011,9 @@
    "operations": [
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.4_two_proportion_interval_ot",
@@ -1469,7 +1477,9 @@
    "operations": [
     "Percentile"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.3.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_rank_ot"
+   ]
   },
   {
    "template": "3.3_percentile_rank_file_ot",
@@ -1482,7 +1492,9 @@
    "operations": [
     "Percentile"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.3.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_rank_file_ot"
+   ]
   },
   {
    "template": "4.5_combinations_ot",
