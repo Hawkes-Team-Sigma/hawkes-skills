@@ -42,7 +42,9 @@ student-read-after-each-build.
 ## math
 Recompute every computed value and key in every version (script it over the iteration tables). Check rounding
 against the stem, DecimalAccuracy and Tolerance, second accepted routes (table vs technology), ShowPreviousStepAnswer,
-full-precision notes; Hints against the hint-level rule; Explain Error and the general error explanation against
+full-precision notes; every value worked out once (authoring rules 19, Elite 7.3.RD1/TB9 2026-12-16: the line where a
+value is found shows the numbers substituted; later lines and later parts use the value, "From Part 1, ..."); Hints
+against the hint-level rule; Explain Error and the general error explanation against
 their rules; Step-By-Step; Solution structure (rule first, formula centred, givens named in notation, "Substituting
 the known values:", Therefore line).
 **Every Hint gets a verdict (Hala 2026-12-07, BINDING).** HINTS.md in the walk folder lists every Hint (H01,

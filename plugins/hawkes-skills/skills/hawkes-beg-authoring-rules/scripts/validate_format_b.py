@@ -2702,30 +2702,130 @@ def check_one_calculation_split(q, warnings):
                                 f"(Elite, 5.4.RD2, 2026-11-09)")
 
 
-_SD_VALUE_LINE = re.compile(r'\\sigma_\{\\(?:hat\{p\}|bar\{x\})\}.*(?:\\approx|=|\\variable\[V\]\[[A-Z]+\])\s*'
-                            r'(?:[\d.]+|\\variable\[V\]\[[A-Z]+\])\s*\}?\s*$', re.S)
-_STAT_RESUBSTITUTED = re.compile(r'(?:^|\{|&|\\\\)\s*(?:<br\s*/>\s*)?[zt]\s*&?=\s*\\dfrac\{(?:[^{}]|\{[^{}]*\})*\}'
-                                 r'\{[^$]*?\\sqrt\{(?:\\dfrac\{)?\s*\{?(?:\d|\\variable)', re.S)
+# --- Work a value out once (Elite 7.3.RD1 and 7.3.TB9, 2026-12-16; Hala 'yes' to the rule) ---------------------
+# A Solution shows a result as formula -> numbers substituted -> value, where the value is found; everything after
+# uses the value: a later display in the same Solution, or a later part ("From Part 1, sigma_p-hat ~ 0.058583").
+_WO_NUM = r'(?:\d+\.\d+|\d+\{,\}\d+|\d{2,}|\\variable\[[A-Z]+\]\[[A-Z]+\])'
+_WO_VALUE = re.compile(r'^\{?\s*(?:-|\\variable\[[A-Z]+\]\[[A-Z]+\])?\s*\{?\s*(?:\d+(?:\{,\}\d+)*(?:\.\d+)?|'
+                       r'\\variable\[[A-Z]+\]\[[A-Z]+\])\s*\}?\s*(?:\\ldots)?\s*\}?$')
 
 
-def check_sd_value_then_resubstituted(q, errors):
-    """A Solution that finds sigma_p-hat (or sigma_x-bar) as a value then uses that value in the z-score:
-    the substitution is shown where sigma is found, and the z (or t) substitution divides by sigma's value, not
-    by sqrt(...) worked out again (Elite 7.3.RD1, 2026-12-16: 'sigma p-hat is first shown as a value only ...
-    then the substitution is done inside the z-score'; fixed in 7.3 RD1, RD2, TB1-6, TB7-TB10, TB12).
-    Flagged when one Solution shows a sigma line ending in a value and a z/t substitution whose denominator
-    still holds a square root of numbers."""
+def _wo_norm(t):
+    t = (t or "").replace("<br />", "")
+    return re.sub(r'\\left|\\right|\s+|\\,|\\!|\\displaystyle', '', t)
+
+
+def _wo_split_top(t, seps=('=', r'\approx')):
+    """Split at = and \\approx outside braces."""
+    out, depth, cur, i = [], 0, '', 0
+    while i < len(t):
+        c = t[i]
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+        if depth == 0:
+            hit = next((s for s in seps if t.startswith(s, i)), None)
+            if hit:
+                out.append(cur); cur = ''; i += len(hit); continue
+        cur += c
+        i += 1
+    out.append(cur)
+    return out
+
+
+def _wo_chains(v):
+    """Each calculation in an expression as its list of segments; \\eqalign rows that start with = or \\approx
+    continue the row above."""
+    v = _wo_norm(v)
+    m = re.match(r'^\\eqalign\{(.*)\}$', v)
+    rows = (m.group(1) if m else v).split('\\\\')
+    chains = []
+    for r in rows:
+        r = r.replace('&', '')
+        r = re.sub(r'^\\text\{[^{}]*:\s*\}', '', r)      # a row label ('Boomers, high: ')
+        if not r:
+            continue
+        segs = _wo_split_top(r)
+        # a sign column then the value (TB8 '\variable[V][AH]\variable[V][O]', = or ~ by version) ends a segment
+        m2 = re.match(r'^(.+?)(\\variable\[[A-Z]+\]\[[A-Z]+\]\\variable\[[A-Z]+\]\[[A-Z]+\])$', segs[-1])
+        if m2 and re.search(r'\\(?:sqrt|dfrac|frac)|[-+]', m2.group(1)):
+            segs[-1:] = [m2.group(1), m2.group(2)[m2.group(2).index('\\variable', 1):]]
+        if chains and segs[0] == '':
+            chains[-1].extend(segs[1:])
+        else:
+            chains.append(segs)
+    return chains
+
+
+def _wo_symbolic(seg):
+    s = re.sub(r'\\(?:text|mbox|mathrm|miitalic)\{[^{}]*\}', '', seg)
+    s = re.sub(r'\\[A-Za-z]+', '', s)
+    return bool(re.search(r'[A-Za-z]', s)) and not re.search(_WO_NUM, seg)
+
+
+def _wo_computed(v):
+    """Calculations of two or more numbers that this expression works out to a value: a whole segment that is
+    followed by = or \\approx and a value."""
+    out = set()
+    for ch in _wo_chains(v):
+        for i in range(len(ch) - 1):
+            seg = ch[i].strip()
+            if len(re.findall(_WO_NUM, seg)) >= 2 and re.search(r'\\(?:sqrt|dfrac|frac)|[-+]|\\times|\\cdot', seg) \
+                    and any(_WO_VALUE.match(x.strip()) for x in ch[i + 1:]):
+                out.add(seg)
+    return out
+
+
+def _wo_contains(v, seg):
+    return seg in _wo_norm(v)
+
+
+def check_work_once(q, errors):
+    """Work a value out once (Elite 7.3.RD1 and 7.3.TB9, 2026-12-16).
+    1 A result line shows the numbers substituted before its value: 'sigma = sqrt(p(1-p)/n) ~ 0.013257' with
+      nothing substituted is flagged (a formula with symbols and operators, then the value).
+    2 A calculation worked out to a value is not worked out again later: in a later display of the same Solution
+      (sigma's square root again inside the z-score) or in a later part's Solution (TB9 Part 3 working out both
+      sigmas again; 7.1.RD2 Part 2 dividing by 0.134/sqrt(36) again). The later place uses the value, with
+      'From Part N, ...' across parts, at full precision when the calculation needs it.
+    Only the Solution text before the tech block counts; Step-By-Step solutions are checked for 1 only (the main
+    Solution repeats the Step-By-Step on purpose)."""
     E = _expr_map(q)
-    for label, st in _iter_steps(q):
-        sol = (st.get("solution") or "").split("<style")[0]
-        vals = [(E.get(int(i)) or {}).get("value") or "" for i in re.findall(r'@Expression\[(\d+)\]', sol)]
-        sd = [v for v in vals if _SD_VALUE_LINE.search(v.replace("<br />", ""))]
-        resub = [v for v in vals if _STAT_RESUBSTITUTED.search(v.replace("<br />", ""))]
-        if sd and resub:
-            errors.append(f"{label}.solution: sigma is shown as a value, then worked out again inside the z/t "
-                          f"substitution -- show the substitution where sigma is found and divide by its value "
-                          f"in the z-score (Elite 7.3.RD1, 2026-12-16)")
 
+    def refs(text):
+        return list(dict.fromkeys(int(i) for i in re.findall(r'@Expression\[(\d+)\]', (text or "").split("<style")[0])))
+
+    for label, st in _iter_steps(q):
+        for r in refs(st.get("solution")):
+            for ch in _wo_chains((E.get(r) or {}).get("value")):
+                if not re.search(_WO_NUM, "".join(ch)) and re.fullmatch(r'[01]', ch[-1].strip()):
+                    continue                  # an identity worked in symbols (nCn = n!/n! = 1): nothing to substitute
+                if len(ch) >= 3 and _WO_VALUE.match(ch[-1].strip()) and _wo_symbolic(ch[-2]) \
+                        and re.search(r'\\(?:sqrt|dfrac|frac)|[-+]|\\times|\\cdot', ch[-2]):
+                    errors.append(f"{label}.solution: @Expression[{r}] goes from the formula straight to the value "
+                                  f"with nothing substituted -- show the numbers substituted where the value is "
+                                  f"found (Elite 7.3.RD1, 2026-12-16)")
+                    break
+    found = []                      # (part, expr index, calculation)
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict):
+            continue
+        rs = refs(st.get("solution"))
+        flagged = set()
+        for r in rs:
+            v = (E.get(r) or {}).get("value") or ""
+            for part, r0, seg in found:
+                if (r0 != r or part != si + 1) and _wo_contains(v, seg) and (part, r0, r) not in flagged:
+                    flagged.add((part, r0, r))
+                    where = "earlier in this Solution" if part == si + 1 else f"in Part {part}"
+                    errors.append(f"steps[{si}].solution: @Expression[{r}] works out again a calculation already "
+                                  f"worked out {where} (@Expression[{r0}]) -- use its value"
+                                  + ("" if part == si + 1 else f", 'From Part {part}, ...'")
+                                  + " (Elite 7.3.RD1, 7.3.TB9, 2026-12-16)")
+            for seg in _wo_computed(v):
+                if not any(s == seg for _, _, s in found):
+                    found.append((si + 1, r, seg))
 
 def check_fr_wrong_answers(q, warnings):
     """A free-response step carries incorrect answers with feedback, as a
@@ -8478,7 +8578,7 @@ def run_checks(data):
     check_times_between_factors(data, warnings)
     check_dfrac_display_size(data, warnings)
     check_one_calculation_split(data, warnings)
-    check_sd_value_then_resubstituted(data, errors)  # Elite 7.3.RD1, 2026-12-16
+    check_work_once(data, errors)                    # Elite 7.3.RD1/TB9, 2026-12-16
     check_fr_wrong_answers(data, warnings)
     check_result_before_calculation(data, warnings)
     check_comparison_in_prose(data, warnings)

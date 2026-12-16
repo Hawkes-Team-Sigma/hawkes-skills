@@ -196,6 +196,23 @@ New rules:
     (the platform sets captions left) (6.5.RD2/RD3). Screen-reader-only captions are exempt.
     Validator: `check_caption_centered`.
 
+### Elite notes of 2026-12-16: work a value out once (BINDING)
+
+19. **A value is worked out once, where it is found, and used by value after that** (Elite 7.3.RD1
+    and 7.3.TB9; Hala 2026-12-16).
+    - Where it is found, the line goes formula, numbers substituted, value:
+      σp̂ = √(p(1 − p)/n) = √(0.83(1 − 0.83)/75) ≈ 0.043374, never σp̂ = √(p(1 − p)/n) ≈ 0.043374.
+      Same for df: df = 10 + 10 − 2 = 18, not df = n₁ + n₂ − 2 = 18.
+    - Later in the same Solution, use the value: z = (p̂ − p)/σp̂ = (0.78 − 0.83)/0.043374 ≈ −1.15,
+      not the square root worked out again inside the z-score. "Here, ... and σp̂ ≈ 0.043374."
+    - A later part takes what an earlier part found: "From Part 1, σp̂ ≈ 0.058583. From Part 2,
+      σp̂ ≈ 0.029292." Never the calculation again, and never the whole earlier display repeated.
+      Use the full-precision value when the later calculation needs it (7.1.RD2: σx̄ ≈ 0.022 would
+      move z from 14.96 to 15.18; write the six-place value).
+    - Givens listed before a formula and then substituted into it are not a repeat (4.4.TH3).
+    Validator: `check_work_once` (ERROR). The main Solution repeating its Step-By-Step is by design
+    and is not checked.
+
 ## Build for the QB editor and the screen reader, not only for Learn (Hala, 2026-11-23, BINDING)
 
 Elite reviews in the QB editor and with a screen reader. Learn reads the stored MathML, so a walk
@@ -2818,7 +2835,7 @@ could not know them. Each one is the author's own ruling, dated.
      keeps "technology" as plain text (§7b);
    - **A later part restates what it reuses:** "From Part 1, we know that the mean,
      np, is 10." before the substitution, and Part 3 states μ and σ before building
-     μ ± 2σ (5.2.CQ6) — *review*;
+     μ ± 2σ (5.2.CQ6) — *review* now BINDING with a check: rule 19 (work a value out once);
    - **A hint never hands over the values or the answer's wording:** say what n and
      p are, not which numbers to multiply; say to find μ − 2σ and μ + 2σ, not the
      endpoints (5.2.CQ6); no hint sentence that matches the correct choice
