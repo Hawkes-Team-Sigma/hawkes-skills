@@ -239,9 +239,13 @@ def parse_sp(t, data):
     # and since Hala's option 2 (2026-11-21): "Read n in Data View, X (widen Decimals in Variable View to see the
     # full value), and round it up"
     m = re.search('Read n in Data View ?(?:\\( ⟦(%s)⟧ \\)|\\(widen Decimals in Variable View to see the full value\\) ?, ⟦(%s)⟧ ,'
-                  '|, ⟦(%s)⟧ \\(widen Decimals in Variable View to see the full value\\) ?,) ?and round it up' % (NUM, NUM, NUM), t)
+                  '|, ⟦(%s)⟧ \\(widen Decimals in Variable View to see the full value\\) ?,'
+                  # since 2026-12-15 (finish review 1): ", X (to see the full value, in Variable View for n enter the
+                  # value: Decimals is 6), and round it up"
+                  '|, ⟦(%s)⟧ \\(to see the full value, in Variable View for n enter the value: Decimals is ⟦\\d+⟧ ?\\) ?,'
+                  ') ?and round it up' % (NUM, NUM, NUM, NUM), t)
     if m:
-        p.update(op='CEIL', shown_card=m.group(1) or m.group(2) or m.group(3))
+        p.update(op='CEIL', shown_card=m.group(1) or m.group(2) or m.group(3) or m.group(4))
     elif 'round it up' in t:
         return 'SPSS card rounds up but its Data View read step was not understood'
     return p
@@ -352,10 +356,10 @@ def parse_jmp(t, data):
         return dict(jsl=f, cmd=[f])
     if 'DistributionCalculator' in t:
         # "Set Distribution to t and DF to 9" or, since 2026-11-21, "Distribution is t and DF is 9"
-        dist = re.search(r'(?:Set Distribution to|Distribution is) (t|Chi Square) and DF (?:to|is) ⟦(\d+)⟧', t)
+        dist = re.search(r'(?:Set Distribution to|Distribution is) (t|Chi Square) and (?:enter the value: )?DF (?:to|is) ⟦(\d+)⟧', t)
         # "... Central probability and type 0.98 in Probability" or, since the 8.2 walk (2026-12-05),
         # "choose Central probability ; Probability is 0.98"
-        p = re.search('Central probability (?:and type ⟦(%s)⟧ in Probability|; Probability is ⟦(%s)⟧)' % (NUM, NUM), t)
+        p = re.search('Central probability (?:and type ⟦(%s)⟧ in Probability|; (?:enter the value: )?Probability is ⟦(%s)⟧)' % (NUM, NUM), t)
         if not dist or not p:
             return 'JMP Distribution Calculator: distribution, DF or probability not found'
         pv = p.group(1) or p.group(2)
