@@ -2996,6 +2996,7 @@ def check_solution_technology_once(q, warnings):
         for m in re.finditer(r'<div class="[^"]*(?:qbx|mp-|pans|pan-)[^"]*"[^>]*>', t):
             if m.start() < i:
                 continue                     # inside a card already dropped
+            cards[0] += 1
             depth, j = 0, len(t)
             for tag in re.finditer(r'<(/?)div\b[^>]*>', t[m.start():]):
                 depth += -1 if tag.group(1) else 1
@@ -3008,6 +3009,7 @@ def check_solution_technology_once(q, warnings):
         return " ".join(out)
 
     for label, st in _iter_steps(q):
+        cards = [0]
         t = _strip_tags(drop_cards(st.get("solution") or ""))
         # house-standard sentences that name technology and are not a repeat: the Hawkes
         # availability note inside the card, and the closing "Note: ... table and technology ..."
@@ -3015,7 +3017,9 @@ def check_solution_technology_once(q, warnings):
         t = re.sub(r'Note:[^.]*\.', ' ', t)
         # B8's closing line names technology on purpose ("... using technology, which is more accurate, or ...")
         t = re.sub(r'Therefore,(?:(?!Therefore,).)*?which is more accurate(?:(?!Therefore,).)*', ' ', t, flags=re.S)
-        if len(re.findall(r'\btechnology\b', t, re.I)) >= 2:
+        # one line per card: a Solution with two cards (critical value, then the interval) introduces
+        # each with its own "You may also use technology ..." (8.3.RD1, 2026-12-16)
+        if len(re.findall(r'\btechnology\b', t, re.I)) > max(1, cards[0]):
             warnings.append(f"{label}.solution: 'technology' appears more than once outside the "
                             f"technology card -- say it once (Elite, 6.4.CQ2, 2026-11-09)")
 
@@ -8528,6 +8532,10 @@ def run_checks(data):
         if field not in data:
             errors.append(f"missing required field: {field}")
 
+    # Elite kept raising these after the check existed, as a WARN nobody had to act on (tracker notes
+    # read 2026-12-16: 533 notes, 157 kinds). For BEG 4e they are ERRORs; other books keep them as WARNs
+    # until their own rebuild walks (Hala 'Yes, the 13 now', 2026-12-16).
+    elite_promoted = errors if str(data.get("name") or "").startswith("BEG 4e") else warnings
     check_textbox_size(data, errors)
     check_answer_order_lock(data, errors, warnings, NOTES)
     check_decimal_accuracy(data, errors)
@@ -8542,8 +8550,8 @@ def run_checks(data):
     check_solution_full_stop(data, warnings)
     check_ask_not_repeated(data, warnings)
     check_dash_spacing(data, warnings)
-    check_list_break_spacing(data, warnings)
-    check_operator_in_prose(data, warnings)
+    check_list_break_spacing(data, elite_promoted)
+    check_operator_in_prose(data, elite_promoted)
     check_value_mathml_refs_agree(data, errors)
     check_sbs_metadata_textboxsize(data, errors)
     check_expression_mathml(data, errors, warnings)
@@ -8569,25 +8577,25 @@ def run_checks(data):
     check_portal_spacing(data, errors)
     check_tutor_formula_inline(data, warnings)
     check_var_equals_plain(data, warnings)
-    check_article_before_vowel(data, warnings)
+    check_article_before_vowel(data, elite_promoted)
     check_factor_dots(data, warnings)
     check_equals_on_rounded(data, warnings)
     check_math_in_card_title(data, errors)
     check_sbs_fr_settings(data, warnings)
     check_table_spacing(data, warnings)
     check_times_between_factors(data, warnings)
-    check_dfrac_display_size(data, warnings)
+    check_dfrac_display_size(data, elite_promoted)
     check_one_calculation_split(data, warnings)
     check_work_once(data, errors)                    # Elite 7.3.RD1/TB9, 2026-12-16
-    check_fr_wrong_answers(data, warnings)
+    check_fr_wrong_answers(data, elite_promoted)
     check_result_before_calculation(data, warnings)
     check_comparison_in_prose(data, warnings)
     check_hint_technology_once(data, warnings)
     check_partly_iterative_table(data, warnings)
     check_table_above_in_header(data, warnings)
-    check_function_names_in_html(data, warnings)
+    check_function_names_in_html(data, elite_promoted)
     check_single_letter_in_table(data, warnings)
-    check_solution_technology_once(data, warnings)
+    check_solution_technology_once(data, elite_promoted)
     check_doubled_spacing(data, warnings)
     check_calculator_name_spoken(data, warnings)
     check_units_form(data, errors)
@@ -8605,19 +8613,19 @@ def run_checks(data):
     check_fr_required_settings(data, errors)
     check_closing_line_both_answers(data, warnings)
     check_constant_column(data, warnings)
-    check_bare_menu_arrow(data, warnings)
+    check_bare_menu_arrow(data, elite_promoted)
     check_fr_answer_mathml(data, errors)
     check_part_capitalized(data, warnings)
     check_earlier_value_stated(data, warnings)
     check_negative_columns_lifted(data, warnings)
-    check_elite_2026_11_12(data, warnings)
+    check_elite_2026_11_12(data, elite_promoted)
     check_dotted_function_names(data, warnings)
     check_answer_choice_count(data, warnings)
 
     # --- lesson 3.2 review, 2026-09-18 ---
-    check_question_trailing_spacing(data, warnings)
+    check_question_trailing_spacing(data, elite_promoted)
     check_tutor_header_connector(data, warnings)
-    check_list_lead_spacer(data, warnings)
+    check_list_lead_spacer(data, elite_promoted)
     check_mc_closer_shape(data, warnings)
     check_mc_gee_short_fallback(data, warnings)
     check_abbrev_minorm(data, warnings)
@@ -8636,11 +8644,11 @@ def run_checks(data):
     check_fr_single_variable_plain(data, errors)
     check_counting_notation(data, errors)
     check_formula_then_case(data, warnings)
-    check_sbs_header_matches_solution(data, warnings)
+    check_sbs_header_matches_solution(data, elite_promoted)
     check_display_expression_in_div(data, warnings)
 
     # --- lesson 5.2 review, 2026-11-06 ---
-    check_r_header_spoken(data, warnings)
+    check_r_header_spoken(data, elite_promoted)
     check_one_minus_split(data, warnings)
     check_fr_closer_names_quantity(data, warnings)
     check_gee_one_structure(data, warnings)
