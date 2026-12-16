@@ -153,11 +153,22 @@ def chain_problems(latex, row):
         except Exception:
             return []
     segs, rels = [], []
+    breaks = set()          # segment positions where a new calculation starts (no comparison across them)
     for line in re.split(r'\\\\(?:\[[^\]]*\])?', v):
-        for p in _split0(line):
+        parts = [p for p in _split0(line) if p in ('=', '\\approx') or p.strip()]
+        # a row with its own left side ("1.17/3.28 approx 0.36 \\ 1.17/3.56 approx 0.33") is a new
+        # calculation, unless it restates an earlier left side ("p-hat approx 0.200" under
+        # "p-hat = 569/2845"), which continues the chain (3.2.TH5, 2026-12-16)
+        if segs and parts and parts[0] not in ('=', '\\approx'):
+            if any(parts[0].strip() == s.strip() for s in segs) and _value(parts[0]) is None:
+                parts = parts[1:]
+            else:
+                breaks.add(len(segs))
+                rels.append('|')      # keeps rels[i] in step with the pair (i, i+1)
+        for p in parts:
             if p in ('=', '\\approx'):
                 rels.append(p)
-            elif p.strip():
+            else:
                 segs.append(p)
     vals = [_value(s) for s in segs]
     # A minimum sample size rounds UP: "n = ... \approx 1067.111111 \approx 1068"
@@ -170,7 +181,7 @@ def chain_problems(latex, row):
     bad = []
     for i in range(len(vals) - 1):
         a, b = vals[i], vals[i + 1]
-        if not a or not b:
+        if not a or not b or (i + 1) in breaks:
             continue
         x, y = a[1], b[1]
         if (n_line and b[0] == 'num' and y == int(y) and x > 0
