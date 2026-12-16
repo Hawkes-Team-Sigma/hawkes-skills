@@ -207,11 +207,20 @@ New rules:
       not the square root worked out again inside the z-score. "Here, ... and σp̂ ≈ 0.043374."
     - A later part takes what an earlier part found: "From Part 1, σp̂ ≈ 0.058583. From Part 2,
       σp̂ ≈ 0.029292." Never the calculation again, and never the whole earlier display repeated.
-      Use the full-precision value when the later calculation needs it (7.1.RD2: σx̄ ≈ 0.022 would
-      move z from 14.96 to 15.18; write the six-place value).
+    - **Full precision first, then rounded; the later part says it uses the unrounded value** (Hala
+      2026-12-16, 7.1.RD2). The earlier part shows both: σx̄ = 0.134/√36 = 0.022333… ≈ 0.022. The
+      later part names its source: "Using the unrounded standard error of the mean from Part 1,
+      σx̄ = 0.022333… ppm, substitute the known values:" (σx̄ ≈ 0.022 would move z from 14.96 to
+      15.18). A later part never uses a value its earlier part did not show: 7.2.TB32 Part 3 divided
+      by 0.125 where Part 1 showed only ≈ 0.13 (those versions were dropped). An exact value needs
+      no "unrounded": "From Part 1, σx̄ = 0.20 minutes."
+    - **The later formula uses the symbol, not the earlier formula**: z = (x̄ − μ)/σx̄ once Part 1
+      found σx̄ = σ/√n; never z = (x̄ − μ)/(σ/√n) again in the Solution. The hint keeps the general
+      formula (the hint teaches the general method).
     - Givens listed before a formula and then substituted into it are not a repeat (4.4.TH3).
-    Validator: `check_work_once` (ERROR). The main Solution repeating its Step-By-Step is by design
-    and is not checked.
+    Validator: `check_work_once` (ERROR), which also flags a later part's Solution that writes an
+    earlier part's formula again inside its own (σ/√n inside z). The main Solution repeating its
+    Step-By-Step is by design and is not checked.
 
 ## Build for the QB editor and the screen reader, not only for Learn (Hala, 2026-11-23, BINDING)
 

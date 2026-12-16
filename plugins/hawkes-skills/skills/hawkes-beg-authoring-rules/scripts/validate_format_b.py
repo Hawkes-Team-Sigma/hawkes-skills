@@ -2847,6 +2847,35 @@ def check_work_once(q, errors):
             for seg in _wo_computed(v):
                 if not any(s == seg for _, _, s in found):
                     found.append((si + 1, r, seg))
+    # 3 A later part does not write an earlier part's formula again inside its own: once Part 1 found
+    #   sigma_x-bar = sigma/sqrt(n), Part 2's z divides by sigma_x-bar, not by sigma/sqrt(n) (Hala, 7.1.RD2 and
+    #   7.2.TB32, 2026-12-16). Only a formula nested inside a larger one counts; a later part may use the same
+    #   formula on its own for a new calculation.
+    defs = []                       # (part, expr index, symbol, formula)
+    for si, st in enumerate(q.get("steps") or []):
+        if not isinstance(st, dict):
+            continue
+        rs = [r for r in refs(st.get("solution")) if r not in setup]
+        for r in rs:
+            v = (E.get(r) or {}).get("value") or ""
+            for part, r0, sym, f in defs:
+                if part >= si + 1:
+                    continue
+                segs = [x for ch in _wo_chains(v) for x in [_wo_norm(y) for y in ch]
+                        if not (ch and _wo_norm(ch[0]) == sym)]      # a row finding the same symbol again is new work
+                for seg in segs:
+                    if f in seg and seg != f:
+                        errors.append(f"steps[{si}].solution: @Expression[{r}] writes again the formula Part {part} "
+                                      f"used to find a value (@Expression[{r0}]) -- write its symbol and take the "
+                                      f"value from Part {part}: 'Using the unrounded ... from Part {part}, ...' "
+                                      f"(rule 19; Hala 7.1.RD2, 2026-12-16)")
+                        break
+        for r in rs:
+            for ch in _wo_chains((E.get(r) or {}).get("value")):
+                ch = [_wo_norm(x) for x in ch]
+                if len(ch) >= 3 and _wo_symbolic(ch[1]) and re.search(r'\\(?:sqrt|dfrac|frac)', ch[1]) \
+                        and len(ch[0]) < 30 and re.search(_WO_NUM, "".join(ch[2:])):
+                    defs.append((si + 1, r, ch[0], ch[1]))
 
 def check_fr_wrong_answers(q, warnings):
     """A free-response step carries incorrect answers with feedback, as a
