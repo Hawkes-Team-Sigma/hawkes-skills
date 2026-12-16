@@ -112,6 +112,9 @@ def quantity(t):
         return 'ci'
     if 'critical value' in s and 'z_' in s:
         return 'z'
+    # the Result line since the C5/C7 one-expression form (2026-12-15): "Result: z -value ~1.959964"
+    if re.search(r'\bz ?-value', s):
+        return 'z'
     if 'critical t' in s:
         return 't'
     return '?'
@@ -222,7 +225,9 @@ def parse_sp(t, data):
         a = re.search('row 1, type the area ⟦(%s)⟧' % NUM, t)
         # "the mean 0, and the standard deviation 1" or, since the 2026-12 voice pass, "the mean is 0, and the
         # standard deviation is 1"
-        ms = re.search('the mean (?:is )?⟦(%s)⟧ , and the standard deviation (?:is )?⟦(%s)⟧' % (NUM, NUM), t)
+        ms = (re.search('the mean (?:is )?⟦(%s)⟧ , and the standard deviation (?:is )?⟦(%s)⟧' % (NUM, NUM), t)
+              # since 2026-12-15: "the column a, 0 for the mean, and 1 for the standard deviation"
+              or re.search('⟦(%s)⟧ for the mean, and ⟦(%s)⟧ for the standard deviation' % (NUM, NUM), t))
         if not a or not ms:
             return 'SPSS ?-template: area, mean or standard deviation not found'
         exprs = [exprs[0].replace('(?,?,?)', '(%s,%s,%s)' % (a.group(1), ms.group(1), ms.group(2)))]
@@ -258,13 +263,34 @@ def parse_ds(t, data):
         return dict(lines=lines, read=['q_{1}', 'q_{2}', '\\sqrt{%s/q_{2}}' % k.group(1), '\\sqrt{%s/q_{1}}' % k.group(1)],
                     parts_card=list(reads[0]) if reads else [], cmd=lines + ['sqrt(%s/q2)' % k.group(1), 'sqrt(%s/q1)' % k.group(1)])
     # several lines typed one after another (z=..., then ceil(...))
+    # every "On the next line" in order, the last one read (8.1 minimum sample size since 2026-12-15: z=..., then
+    # n=(z*s)*(z*s)/(E*E), then ceil(n); reading the middle line gave the unrounded n and a false KEY WRONG)
     first = re.search(r'Click an empty expression line and type ⟦([^⟧]+)⟧', t)
-    nxt = re.search(r'On the next line type ⟦([^⟧]+)⟧', t)
-    if first and nxt:
-        a, b = typeable(first.group(1)), typeable(nxt.group(1))
-        if not a or not b:
+    nxts = re.findall(r'On the next line type ⟦([^⟧]+)⟧', t)
+    if first and nxts:
+        a = typeable(first.group(1)); bs = [typeable(x) for x in nxts]
+        if not a or not all(bs):
             return 'Desmos line not typeable'
-        return dict(lines=[latex(a), latex(b)], read=[latex(a).split('=')[0], latex(b)], cmd=[a, b], parts_from=0)
+        return dict(lines=[latex(a)] + [latex(b) for b in bs], read=[latex(a).split('=')[0], latex(bs[-1])],
+                    cmd=[a] + bs, parts_from=0)
+    # menu routes since 2026-12-15 (item 7 dropped the typed line): the reader rebuilds what the menu computes
+    if 'Probability Distribution' in t and 'Normal distribution' in t and 'Bounds' in t:
+        ms = re.search('mean is ⟦(%s)⟧ and stdev is ⟦(%s)⟧' % (NUM, NUM), t)
+        a = re.search('Type the area ⟦(%s)⟧' % NUM, t)
+        if not ms or not a:
+            return 'Desmos normal Bounds card: mean, stdev or area not found'
+        e = '\\operatorname{normaldist}(%s,%s).\\operatorname{inversecdf}(%s)' % (ms.group(1), ms.group(2), a.group(1))
+        return dict(lines=[], read=[e], cmd=['normaldist(%s,%s).inversecdf(%s)' % (ms.group(1), ms.group(2), a.group(1))])
+    if 'z-test' in t and 'Stats tab' in t and 'Confidence Interval' in t:
+        v = re.search('sample size is ⟦(\\d+)⟧ , mean is ⟦(%s)⟧ and pop stdev is ⟦(%s)⟧' % (NUM, NUM), t)
+        cl = re.search('(?:make sure Confidence level is|replace the value in Confidence level with|set Confidence level to) ⟦(%s)⟧'
+                       % NUM, t, re.I)
+        if not v or not cl:
+            return 'Desmos z-test Stats card: inputs or confidence level not found'
+        n_, m_, s_ = v.groups(); c_ = cl.group(1)
+        z = '\\operatorname{normaldist}(0,1).\\operatorname{inversecdf}(1-(1-%s)/2)' % c_
+        return dict(lines=[], read=['%s-%s\\cdot%s/\\sqrt{%s}' % (m_, z, s_, n_), '%s+%s\\cdot%s/\\sqrt{%s}' % (m_, z, s_, n_)],
+                    cmd=['z interval (Desmos z-test Stats) mean %s sd %s n %s c %s' % (m_, s_, n_, c_)])
     d = re.search(r'To enter the expression directly, type ⟦([^⟧]+)⟧', t)
     if d:
         e = typeable(d.group(1))
@@ -316,6 +342,14 @@ def parse_jmp(t, data):
         if not f:
             return 'JMP formula not typeable'
         return dict(jsl=f, cmd=[f])
+    if 'DistributionCalculator' in t and 'Leave Distribution on Normal' in t:
+        # 8.1 critical z since 2026-12-15: Normal, Mean is 0 and Std. Dev. is 1, Left tail probability p
+        ms = re.search('Mean is ⟦(%s)⟧ and Std\\. Dev\\. is ⟦(%s)⟧' % (NUM, NUM), t)
+        p = re.search('Left tail probability and type ⟦(%s)⟧ in Probability' % NUM, t)
+        if not ms or not p:
+            return 'JMP normal Distribution Calculator: mean, std. dev. or probability not found'
+        f = 'Normal Quantile(%s, %s, %s)' % (p.group(1), ms.group(1), ms.group(2))
+        return dict(jsl=f, cmd=[f])
     if 'DistributionCalculator' in t:
         # "Set Distribution to t and DF to 9" or, since 2026-11-21, "Distribution is t and DF is 9"
         dist = re.search(r'(?:Set Distribution to|Distribution is) (t|Chi Square) and DF (?:to|is) ⟦(\d+)⟧', t)
@@ -342,13 +376,16 @@ def parse_jmp(t, data):
         xb = re.search('Sample Average (?:is )?⟦(%s)⟧ , Population Standard Deviation (?:is )?⟦(%s)⟧ and Sample Size (?:is )?⟦(\\d+)⟧'
                        % (NUM, NUM), t)
         # "Set Confidence Level to 0.95" or, since 2026-11-21 ("**Field** is value"), "Confidence Level is 0.95"
-        c = re.search('(?:Set Confidence Level to|Confidence Level is) ⟦(%s)⟧' % NUM, t)
+        # and since 2026-12-15 (item 1): "Replace the value in Confidence Level with 0.90"
+        c = re.search('(?:Set Confidence Level to|Confidence Level is|Replace the value in Confidence Level with) ⟦(%s)⟧'
+                      % NUM, t, re.I)
         if not xb or not c:
             return 'JMP CI calculator: inputs not found'
         return dict(zci=[xb.group(1), xb.group(2), xb.group(3), c.group(1)],
                     cmd=['z interval xbar %s sigma %s n %s c %s' % (xb.group(1), xb.group(2), xb.group(3), c.group(1))])
     if 'Sample Size Explorers' in t:
-        c = re.search('type ⟦(%s)⟧ in Confidence Level' % NUM, t)
+        c = (re.search('type ⟦(%s)⟧ in Confidence Level' % NUM, t)
+             or re.search('(?:make sure Confidence Level is|replace the value in Confidence Level with) ⟦(%s)⟧' % NUM, t, re.I))
         sd = re.search('Std Dev value under its plot and type ⟦(%s)⟧' % NUM, t)
         e = re.search('type ⟦(%s)⟧ in Margin of Error' % NUM, t)
         if not (c and sd and e):

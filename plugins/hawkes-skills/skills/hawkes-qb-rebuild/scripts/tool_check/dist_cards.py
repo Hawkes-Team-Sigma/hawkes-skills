@@ -54,7 +54,10 @@ def plain(latex):
 
 
 def fill(t, row):
-    return re.sub(r'\{([A-Z]+)\}', lambda m: str(row[colidx(m.group(1))]).replace('\u2212', '-'), t)
+    # a brace that names no column of this row stays as it is: the typed-name forms \text{SQRT}, \minorm{SD}
+    # (C9, 2026-12-15) are tool words, not the columns SQRT and SD
+    return re.sub(r'\{([A-Z]+)\}', lambda m: (str(row[colidx(m.group(1))]).replace('\u2212', '-')
+                                              if colidx(m.group(1)) < len(row) else m.group(0)), t)
 
 
 def result_col(seg, E):
@@ -95,7 +98,13 @@ def render(seg, E, row, unbraced=False, lt_safe=False):
     unbraced: a braced number in a token ({-14}, {0.7000}) becomes the number typed (the program reader;
     ci_cards reads the braces itself, so its default render is unchanged)."""
     seg = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: str(row[colidx(m.group(1))]) if row else '', seg)
+    # C9 typed names (2026-12-15): a command the student types sits in <code> (hidden from screen readers) with a
+    # spoken copy beside it. Read the <code> as the typed token and drop the spoken copy; without this every R and
+    # SPSS command on the C9 templates read as 'no command found' and the tool check went blind.
+    seg = re.sub(r'<span aria-hidden="true">\s*<code[^>]*>(.*?)</code>\s*</span>\s*<span class="sr-only">.*?</span>',
+                 lambda m: ' @@CODE%s@@ ' % html.unescape(re.sub(r'<[^>]+>', '', m.group(1))), seg, flags=re.S)
     t = html_text(seg, lt_safe) if lt_safe else html_text(seg)
+    t = re.sub(r'@@CODE(.*?)@@', lambda m: ' ⟦%s⟧ ' % m.group(1), t, flags=re.S)
     t = re.sub(r'@Expression\[(\d+)\]', lambda m: ' ⟦%s⟧ ' % html.unescape(fill(plain(E[int(m.group(1))]), row)) if row
                else ' ⟦%s⟧ ' % html.unescape(plain(E[int(m.group(1))])), t)
     t = t.replace('−', '-').replace('≈', '~')
