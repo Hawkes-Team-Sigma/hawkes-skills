@@ -2771,6 +2771,10 @@ def _wo_computed(v):
     for ch in _wo_chains(v):
         for i in range(len(ch) - 1):
             seg = ch[i].strip()
+            # an exact fraction of two whole numbers is a value, not work (4.3.TH4 P(miss) = 56/77 used by
+            # Part 2 as the exact probability, 2026-12-16)
+            if re.fullmatch(r'\\d?frac\{\d+\}\{\d+\}', _wo_norm(seg)):
+                continue
             if len(re.findall(_WO_NUM, seg)) >= 2 and re.search(r'\\(?:sqrt|dfrac|frac)|[-+]|\\times|\\cdot', seg) \
                     and any(_WO_VALUE.match(x.strip()) for x in ch[i + 1:]):
                 out.add(seg)
@@ -2808,10 +2812,13 @@ def check_work_once(q, errors):
                                   f"found (Elite 7.3.RD1, 2026-12-16)")
                     break
     found = []                      # (part, expr index, calculation)
+    # The setup every tutor copies from the question header (tutor-header standard) repeats the given
+    # displays on purpose: 5.4.CQ7's p = B/A and 6.2.CQ7's reported z-score are givens, not work (2026-12-16).
+    setup = set(refs(q.get("questionHeader")))
     for si, st in enumerate(q.get("steps") or []):
         if not isinstance(st, dict):
             continue
-        rs = refs(st.get("solution"))
+        rs = [r for r in refs(st.get("solution")) if r not in setup]
         flagged = set()
         for r in rs:
             v = (E.get(r) or {}).get("value") or ""
@@ -3960,6 +3967,9 @@ def check_earlier_value_stated(q, warnings):
             # JMP's Probability Options label (X\le q, q_{1}\lt X\le q_{2}, ...) is a screen label
             # coded as math, not a comparison (BEG4 7.2.CQ3, 2026-12-09)
             if not re.search(r'\\variable|[0-9.]\d*(?![^{]*\})', val.replace(" ", "")) and "q" in val:
+                continue
+            # a condition check (n >= 30, np >= 10) compares no earlier result (BEG4 7.2.TB32, 2026-12-16)
+            if re.search(r'\\geq?\s*(?:30|10|5)\s*$', val.strip()):
                 continue
             if _CMP_VALUE.search(val) and (not earlier_cols or earlier_cols & set(
                     re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', val))):
