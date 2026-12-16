@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -1253,10 +1253,9 @@
     "BEG_4e_6_4_RD6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "6.4.1",
     "6.4.2",
     "6.4.3",
@@ -1265,8 +1264,9 @@
     "6.4.6",
     "6.4.7"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Inverse t  (t critical value)",

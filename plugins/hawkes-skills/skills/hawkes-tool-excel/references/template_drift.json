@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "tool": "Excel",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 37,
-   "D": 21,
+   "D": 23,
    "E": 2,
    "B": 1
   },
@@ -72,7 +72,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AX"
    ]
   },
   {
@@ -136,7 +136,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AK"
    ]
   },
   {
@@ -249,7 +249,9 @@
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_variance_interval",
@@ -263,7 +265,9 @@
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.5.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_min_sample_sd",

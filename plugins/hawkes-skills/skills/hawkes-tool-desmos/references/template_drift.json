@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "tool": "Desmos",
   "templates": 106,
   "with_card": 106,
@@ -79,7 +79,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AX"
    ]
   },
   {
@@ -147,7 +147,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AK"
    ]
   },
   {
@@ -1478,6 +1478,7 @@
     "Menu: Probability Distribution"
    ],
    "operations": [
+    "Normal Probability",
     "Inverse Normal"
    ],
    "findings": [
@@ -1495,6 +1496,7 @@
     "Menu: Probability Distribution"
    ],
    "operations": [
+    "Normal Probability",
     "Inverse Normal"
    ],
    "findings": [

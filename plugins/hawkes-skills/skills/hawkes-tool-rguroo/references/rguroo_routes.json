@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -1447,16 +1447,16 @@
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c"
-   ],
-   "ot_not_walked": [
+    "6.3.3c",
     "6.4.1",
     "6.4.2",
     "6.4.3",
     "6.4.4",
     "6.4.5",
     "6.4.6",
-    "6.4.7",
+    "6.4.7"
+   ],
+   "ot_not_walked": [
     "6.5.3",
     "6.5.4",
     "6.5.5",
@@ -1471,7 +1471,7 @@
     "7.3.4"
    ],
    "status": "walked",
-   "why": "walked in 12 of 31 OT panels"
+   "why": "walked in 19 of 31 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1564,22 +1564,22 @@
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c"
-   ],
-   "ot_not_walked": [
+    "6.3.3c",
     "6.4.1",
     "6.4.2",
     "6.4.3",
     "6.4.4",
     "6.4.5",
     "6.4.6",
-    "6.4.7",
+    "6.4.7"
+   ],
+   "ot_not_walked": [
     "6.5.3",
     "6.5.4",
     "6.5.5"
    ],
    "status": "walked",
-   "why": "walked in 11 of 21 OT panels"
+   "why": "walked in 18 of 21 OT panels"
   },
   {
    "operation": "Inverse t  (t critical value)",

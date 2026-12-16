@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-15)
+# Rguroo routes (built 2026-12-16)
 
-Operations: 94 (Function Finder). walked 24, built, not walked 27, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 68 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 24, built, not walked 27, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 75 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -92,8 +92,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Discrete Random Variable | 5 | Numerical Summaries | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
-| Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (11) | 20 | walked: walked in 11 of 21 OT panels |
-| Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (12) | 33 | walked: walked in 12 of 31 OT panels |
+| Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (18) | 20 | walked: walked in 18 of 21 OT panels |
+| Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (19) | 33 | walked: walked in 19 of 31 OT panels |
 | F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (1) | 4 | walked: walked in 1 of 2 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | Continuous: F, Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |

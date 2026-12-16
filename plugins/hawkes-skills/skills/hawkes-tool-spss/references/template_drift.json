@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "tool": "SPSS",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 37,
-   "D": 18,
+   "D": 22,
    "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -69,7 +69,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AX"
    ]
   },
   {
@@ -133,7 +133,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AK"
    ]
   },
   {
@@ -671,7 +671,9 @@
     "z-Interval (mean, sigma known)",
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.2_t_probability_ff",
@@ -873,7 +875,9 @@
    "operations": [
     "Chi-Square Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Chi-Square Critical Value); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "10.5_chi_square_right_tail_ff",
@@ -1579,7 +1583,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_ot"
+   ]
   },
   {
    "template": "3.2_population_sd_cv_ot",
@@ -1593,7 +1599,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_cv_ot"
+   ]
   },
   {
    "template": "3.2_population_variance",

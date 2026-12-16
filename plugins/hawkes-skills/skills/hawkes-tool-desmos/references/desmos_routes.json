@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-663aba59",
   "ot_panels_no_route": [],
@@ -1262,6 +1262,7 @@
    ],
    "ot_versions": [
     "API v1.12",
+    "bundle-663aba59",
     "unknown (before manifest)"
    ],
    "ot_walked": [
@@ -1284,16 +1285,16 @@
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c"
-   ],
-   "ot_not_walked": [
+    "6.3.3c",
     "6.4.1",
     "6.4.2",
     "6.4.3",
     "6.4.4",
     "6.4.5",
     "6.4.6",
-    "6.4.7",
+    "6.4.7"
+   ],
+   "ot_not_walked": [
     "6.5.3",
     "6.5.4",
     "6.5.5",
@@ -1308,7 +1309,7 @@
     "7.3.4"
    ],
    "status": "walked",
-   "why": "walked in 20 of 39 OT panels"
+   "why": "walked in 27 of 39 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1330,14 +1331,12 @@
    "routes": [
     ".inversecdf",
     "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
     "Menu: Probability Distribution",
     "normaldist"
    ],
    "key_routes": [
     ".inversecdf",
     "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
     "Menu: Probability Distribution",
     "normaldist"
    ],
@@ -1391,6 +1390,7 @@
     "BEG_4e_6_5_CQ2_compare"
    ],
    "ot_versions": [
+    "bundle-663aba59",
     "unknown (before manifest)"
    ],
    "ot_walked": [
@@ -1404,22 +1404,22 @@
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c"
-   ],
-   "ot_not_walked": [
+    "6.3.3c",
     "6.4.1",
     "6.4.2",
     "6.4.3",
     "6.4.4",
     "6.4.5",
     "6.4.6",
-    "6.4.7",
+    "6.4.7"
+   ],
+   "ot_not_walked": [
     "6.5.3",
     "6.5.4",
     "6.5.5"
    ],
    "status": "walked",
-   "why": "walked in 11 of 21 OT panels"
+   "why": "walked in 18 of 21 OT panels"
   },
   {
    "operation": "Inverse t  (t critical value)",

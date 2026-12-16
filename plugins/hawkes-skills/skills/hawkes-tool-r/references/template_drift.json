@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "tool": "R",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 37,
-   "D": 4,
+   "D": 6,
    "B": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -73,7 +73,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AX"
    ]
   },
   {
@@ -138,7 +138,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AK"
    ]
   },
   {
@@ -216,7 +216,9 @@
     "Confidence Interval: Proportion",
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.5_sd_interval",
@@ -597,7 +599,9 @@
     "Confidence Interval: Proportion",
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.1_min_sample_size_mean_ot",

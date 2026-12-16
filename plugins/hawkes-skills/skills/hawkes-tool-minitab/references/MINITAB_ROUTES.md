@@ -1,6 +1,6 @@
-# Minitab routes (built 2026-12-15)
+# Minitab routes (built 2026-12-16)
 
-Operations: 94 (Function Finder). walked 23, built, not walked 28, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 68 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-14.
+Operations: 94 (Function Finder). walked 24, built, not walked 27, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 75 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-14.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -57,7 +57,6 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (0) | 4 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse Normal | 6 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 7 (0) | 9 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Proportion | 8 | Stat > Basic Statistics > 1 Proportion | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -93,6 +92,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Discrete Random Variable | 5 | Calc > Calculator; Calc: SQRT; Calc: SUM; Format Column | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Hypergeometric; Calc > Probability Distributions > Probability Density Function | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
+| Inverse Normal | 6 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | Calc > Probability Distributions > Cumulative Distribution Function | 23 (11) | 23 | walked: walked in 11 of 23 OT panels |
 | F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (13) | 1 | walked: walked in 13 of 15 OT panels |
 | ANOVA (One-Way) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > ANOVA > One-Way | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |

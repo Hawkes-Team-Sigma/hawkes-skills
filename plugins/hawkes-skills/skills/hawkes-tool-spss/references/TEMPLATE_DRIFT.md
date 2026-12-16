@@ -1,6 +1,6 @@
-# SPSS tech-block template drift (2026-12-15)
+# SPSS tech-block template drift (2026-12-16)
 
-106 templates in tech_block_templates.json; 106 have a SPSS card. Findings: D 18, E 2, R 37.
+106 templates in tech_block_templates.json; 106 have a SPSS card. Findings: D 22, E 2, R 37.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -16,7 +16,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - none
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (18)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (22)
 
 - 8.3_t_interval_raw: differs from a rebuild from its source (ch08/Example_8.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 8.4_proportion_interval: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
@@ -29,6 +29,8 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 5.3_poisson_at_least_ot: differs from a rebuild from its source (BEG 4e 5.3.TB15-16); chapter locked (audited): review, then rebuild with --unlock
 - 8.1_z_interval_ot: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 8.1_min_sample_size_mean_ot: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 8.4_min_sample_size_proportion_ot: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 8.5_chi_square_critical: differs from a rebuild from its source (Chi-Square Critical Value); chapter locked (audited): review, then rebuild with --unlock
 - 9.1_margin_of_error_ot: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.1_two_z_interval_ot: differs from a rebuild from its source (ch09/Example_9.1.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.4_two_proportion_interval_ot: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
@@ -36,16 +38,18 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 9.5_variance_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_sd_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 6.3_area_left_of_x_ot: differs from a rebuild from its source (BEG 4e 6.3.CQ7); run make_tech_block_templates.py --only 6.3_area_left_of_x_ot
+- 3.2_population_sd_ot: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_ot
+- 3.2_population_sd_cv_ot: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_cv_ot
 
 ## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (37)
 
 - 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
-- 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AY
+- 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AX
 - 7.2_sample_mean_right: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF
 - 7.2_sample_mean_left: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ5): 7.2_sample_mean_left: no label for column AF
 - 7.2_sample_mean_between: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BB
-- 7.3_sample_proportion_right: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AL
+- 7.3_sample_proportion_right: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AK
 - 7.3_sample_proportion_between: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BE
 - 8.2_critical_t: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \); check <b>Graph</b> to shade the region\. The value appea
 - 8.5_min_sample_sd: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\(.*?&nbsp;squared</span>\)

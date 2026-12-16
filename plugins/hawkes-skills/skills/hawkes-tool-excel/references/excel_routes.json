@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-15",
+  "built": "2026-12-16",
   "qb_books": "BEG4",
   "excel_version_now": "16.0.20625.20206",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
@@ -1173,16 +1173,16 @@
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c"
-   ],
-   "ot_not_walked": [
+    "6.3.3c",
     "6.4.1",
     "6.4.2",
     "6.4.3",
     "6.4.4",
     "6.4.5",
     "6.4.6",
-    "6.4.7",
+    "6.4.7"
+   ],
+   "ot_not_walked": [
     "6.5.3",
     "6.5.4",
     "6.5.5",
@@ -1196,7 +1196,7 @@
     "7.3.4"
    ],
    "status": "walked",
-   "why": "walked in 16 of 34 OT panels"
+   "why": "walked in 23 of 34 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -1242,8 +1242,7 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "6.4.1",
     "6.4.2",
     "6.4.3",
@@ -1252,8 +1251,9 @@
     "6.4.6",
     "6.4.7"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Inverse t  (t critical value)",
