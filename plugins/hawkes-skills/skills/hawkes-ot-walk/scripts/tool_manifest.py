@@ -16,6 +16,8 @@ The manifest lives beside the widgets:
                                              # --affects = the procedures it changed, matched against
                                              # the panel text (e.g. "2-Sample t"); without it every
                                              # older panel of that tool counts as at risk
+    python tool_manifest.py fixkeys          # one-time: move keys written with a tool name (6.5.3|Excel)
+                                             # to the code (6.5.3|xl); build runs it first (OT walk 6.5 F35)
     python tool_manifest.py stale [TOOL]     # panels whose pictures are older than the tool's
                                              # latest logged release, or whose recorded version
                                              # differs from the current one
@@ -51,6 +53,53 @@ DESKTOP = {
 }
 PANEL = re.compile(r'<div[^>]*role="tabpanel"[^>]*data-k="(\w+)"')
 MEDIA = re.compile(r'data:(?:image|video)/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+')
+
+
+# OT walk 6.5 F35 (6.4 N12): a panel key is "<example>|<tool code>". record took any word, and 43 keys were
+# written with tool names (11.4.1|Hawkes, 6.5.3|Excel, 9.2.1|excel ...), which build and stale never read.
+TOOL_CODES = {"excel": "xl", "desmos": "ds", "minitab": "mt", "minitab web": "mt", "r": "r",
+              "rguroo": "rg", "spss": "sp", "jmp": "jmp", "jmp student": "jmp", "hawkes": "hk",
+              "ti": "ti", "ti-84": "ti", "ti-smartview ce": "ti"}
+
+
+def tool_code(t):
+    """The tool code for a code or a tool name; anything else is refused."""
+    if t in NAMES:
+        return t
+    c = TOOL_CODES.get(t.strip().lower())
+    if not c:
+        sys.exit("unknown tool %r: use one of %s" % (t, ", ".join(NAMES)))
+    return c
+
+
+def fix_keys(m):
+    """Move each panel key written with a tool name to its code. The version record is kept only when the
+    code key has no version of its own and the record is not older than the pictures it would describe
+    (pictures_changed); otherwise it described pictures that are gone, and it is dropped."""
+    moved, dropped = [], []
+    for key in sorted(k for k in m["panels"] if k.split("|", 1)[1] not in NAMES):
+        ex, name = key.split("|", 1)
+        code = TOOL_CODES.get(name.strip().lower())
+        if not code:
+            print("fixkeys: %s left as it is (no tool of that name)" % key)
+            continue
+        rec = m["panels"].pop(key)
+        ck = "%s|%s" % (ex, code)
+        tgt = m["panels"].get(ck)
+        if tgt is None:
+            m["panels"][ck] = rec
+            moved.append(key)
+        elif (tgt.get("tool_version", "").startswith("unknown")
+              and rec.get("recorded", "") >= (tgt.get("pictures_changed") or "~")):
+            tgt.update({k: rec[k] for k in ("tool_version", "recorded") if k in rec})
+            tgt["source"] = "%s (key %s renamed, OT walk 6.5 F35)" % (rec.get("source", ""), key)
+            moved.append(key)
+        else:
+            dropped.append(key)
+    if moved or dropped:
+        print("fixkeys: %d record(s) moved to the tool code, %d dropped (older than the pictures, or the code "
+              "key has its own version): %s" % (len(moved), len(dropped), ", ".join(dropped) or "none"))
+    return moved, dropped
 
 
 def load():
@@ -98,6 +147,7 @@ def cmd_build(m):
         cat.stdout.read(1)
         return data.decode("utf-8", "replace")
 
+    fix_keys(m)
     n = 0
     for f in files:
         ex = ex_of(f)
@@ -158,7 +208,7 @@ def cmd_record(m, args):
         i = args.index("--source")
         src = args[i + 1]
         args = args[:i] + args[i + 2:]
-    tool, ver, exs = args[0], args[1], args[2:]
+    tool, ver, exs = tool_code(args[0]), args[1], args[2:]
     m["current"][tool] = ver
     for ex in exs:
         key = "%s|%s" % (ex, tool)
@@ -237,7 +287,7 @@ def main():
     c, a = sys.argv[1], sys.argv[2:]
     {"build": lambda: cmd_build(m), "current": lambda: cmd_current(m),
      "record": lambda: cmd_record(m, a), "release": lambda: cmd_release(m, a),
-     "stale": lambda: cmd_stale(m, a)}[c]()
+     "stale": lambda: cmd_stale(m, a), "fixkeys": lambda: (fix_keys(m), save(m))}[c]()
 
 
 if __name__ == "__main__":

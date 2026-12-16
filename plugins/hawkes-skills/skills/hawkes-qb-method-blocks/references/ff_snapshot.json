@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-16",
- "source": "C:/Users/hassaf/GitHub/beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "e444d3815964acfab586d353e736aa743c7a8e52170fd217d67574e1bd25e5d6",
+ "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
+ "sha256": "9f2a68080b3273e2c14fe4cb6f2b71aa4f9288be7ccade1dab46684465242f83",
  "operation_count": 94,
  "operations": {
   "Random Samples": {
@@ -10743,7 +10743,7 @@
      ],
      "jmp": [
       {
-       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Distribution calculator</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Help <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Index</b>.</p>",
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Distribution Calculator</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Help <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Index</b>.</p>",
        "img": null
       },
       {
@@ -10783,7 +10783,7 @@
        "cap": "JMP Column Info dialog"
       },
       {
-       "t": "<p class=\"sact\">Read the value in the new column. For a very small area, widen <b>Format <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Fixed Dec</b> to see it.</p>",
+       "t": "<p class=\"sact\">Read the value in the new column.</p>",
        "img": "img/jmp/ch07_7_2_2_formula.png",
        "alt": "JMP data table. Column p shows 0.30023.",
        "cap": "JMP data table"
@@ -11059,7 +11059,7 @@
      ],
      "jmp": [
       {
-       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Distribution calculator</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Help <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Index</b>.</p>",
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Distribution Calculator</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Help <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Index</b>.</p>",
        "img": null
       },
       {
@@ -11099,7 +11099,7 @@
        "cap": "JMP Column Info dialog"
       },
       {
-       "t": "<p class=\"sact\">Read the value in the new column. For a very small area, widen <b>Format <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Fixed Dec</b> to see it.</p>",
+       "t": "<p class=\"sact\">Read the value in the new column.</p>",
        "img": "img/jmp/ch07_7_3_1_formula.png",
        "alt": "JMP data table. Column p shows 0.99654.",
        "cap": "JMP data table"
@@ -11167,19 +11167,19 @@
       {
        "t": "<p class=\"sact\">Click <b>B5</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=1-NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE)</span><span class=\"sr-only\">equals 1 minus NORM dot DIST open parenthesis B1 comma B2 comma the square root of open parenthesis B3 times B4 times open parenthesis 1 minus B4 close parenthesis close parenthesis comma TRUE close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd> for the area to the right.</p><p class=\"stail\">SQRT(B3*B4*(1-B4)) is the standard deviation <span aria-hidden=\"true\">&radic;(<var>np</var>(1&minus;<var>p</var>))</span><span class=\"sr-only\">the square root of, open parenthesis, n p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis</span>.</p>",
        "img": "img/xl/ch06_6_5_3.png",
-       "alt": "Excel worksheet. Cell A1 holds x, continuity corrected and cell B1 holds 100.5. Cell A2 holds mean and cell B2 holds 100.8. Cell A3 holds n and cell B3 holds 112. Cell A4 holds p and cell B4 holds 0.90. Cell A5 holds P of X greater than 100.5. Cell B5 holds the formula equals 1 minus NORM dot DIST, open parenthesis, B1, comma, B2, comma, the square root of open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.537640.",
+       "alt": "Excel worksheet. Cell A1 holds x and cell B1 holds 100.5. Cell A2 holds mean and cell B2 holds 100.8. Cell A3 holds n and cell B3 holds 112. Cell A4 holds p and cell B4 holds 0.9. Cell A5 holds P of X greater than 100.5. Cell B5 holds the formula equals 1 minus NORM dot DIST, open parenthesis, B1, comma, B2, comma, the square root of, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.53764.",
        "cap": "Excel worksheet, the area to the right"
       },
       {
-       "t": "<p class=\"sact\">For the area to the left, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE)</span><span class=\"sr-only\">equals NORM dot DIST open parenthesis B1 comma B2 comma the square root of open parenthesis B3 times B4 times open parenthesis 1 minus B4 close parenthesis close parenthesis comma TRUE close parenthesis&nbsp;</span></kbd> in <b>B5</b>.</p>",
+       "t": "<p class=\"sact\">For the area to the left, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE)</span><span class=\"sr-only\">equals NORM dot DIST open parenthesis B1 comma B2 comma the square root of open parenthesis B3 times B4 times open parenthesis 1 minus B4 close parenthesis close parenthesis comma TRUE close parenthesis&nbsp;</span></kbd> in <b>B5</b>. For a very small area, click <b>B5</b>, press <kbd class=\"kbd\">Ctrl</kbd>+<kbd class=\"kbd\">1</kbd>, click <b>Number</b>, set <b>Decimal places</b> to <kbd class=\"kbd\">9</kbd> and click <kbd class=\"kbd\">OK</kbd>.</p>",
        "img": "img/xl/ch06_6_5_4.png",
-       "alt": "Excel worksheet. Cell A1 holds x, continuity corrected and cell B1 holds 25.5. Cell A2 holds mean and cell B2 holds 37.5. Cell A3 holds n and cell B3 holds 50. Cell A4 holds p and cell B4 holds 0.75. Cell A5 holds P of X less than 25.5. Cell B5 holds the formula equals NORM dot DIST, open parenthesis, B1, comma, B2, comma, the square root of open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.000044425.",
+       "alt": "Excel worksheet. Cell A1 holds x and cell B1 holds 25.5. Cell A2 holds mean and cell B2 holds 37.5. Cell A3 holds n and cell B3 holds 50. Cell A4 holds p and cell B4 holds 0.75. Cell A5 holds P of X less than 25.5. Cell B5 holds the formula equals NORM dot DIST, open parenthesis, B1, comma, B2, comma, the square root of, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.000044425.",
        "cap": "Excel worksheet, the area to the left"
       },
       {
        "t": "<p class=\"sact\">For the area between two values, type the lower corrected bound in <b>B1</b>, the upper in <b>B2</b>, <var>np</var> in <b>B3</b>, <var>n</var> in <b>B4</b> and <var>p</var> in <b>B5</b>, then in <b>B6</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">=NORM.DIST(B2,B3,SQRT(B4*B5*(1-B5)),TRUE)-NORM.DIST(B1,B3,SQRT(B4*B5*(1-B5)),TRUE)</span><span class=\"sr-only\">equals NORM dot DIST open parenthesis B2 comma B3 comma the square root of open parenthesis B4 times B5 times open parenthesis 1 minus B5 close parenthesis close parenthesis comma TRUE close parenthesis minus NORM dot DIST open parenthesis B1 comma B3 comma the square root of open parenthesis B4 times B5 times open parenthesis 1 minus B5 close parenthesis close parenthesis comma TRUE close parenthesis</span></kbd>.</p>",
        "img": "img/xl/ch06_6_5_5.png",
-       "alt": "Excel worksheet. Cell A1 holds lower, continuity corrected and cell B1 holds 299.5. Cell A2 holds upper, continuity corrected and cell B2 holds 300.5. Cell A3 holds mean and cell B3 holds 300. Cell A4 holds n and cell B4 holds 400. Cell A5 holds p and cell B5 holds 0.75. Cell A6 holds P of 299.5 less than X less than 300.5. Cell B6 holds the formula equals NORM dot DIST, open parenthesis, B2, comma, B3, comma, the square root of open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, minus NORM dot DIST, open parenthesis, B1, comma, B3, comma, the square root of open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.046040.",
+       "alt": "Excel worksheet. Cell A1 holds lower, x 1 and cell B1 holds 299.5. Cell A2 holds upper, x 2 and cell B2 holds 300.5. Cell A3 holds mean and cell B3 holds 300. Cell A4 holds n and cell B4 holds 400. Cell A5 holds p and cell B5 holds 0.75. Cell A6 holds P of 299.5 less than X less than 300.5. Cell B6 holds the formula equals NORM dot DIST, open parenthesis, B2, comma, B3, comma, the square root of, open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, minus NORM dot DIST, open parenthesis, B1, comma, B3, comma, the square root of, open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis, comma, TRUE, close parenthesis, and shows 0.04604.",
        "cap": "Excel worksheet, the area between two values"
       },
       {
@@ -11189,7 +11189,7 @@
      ],
      "ds": [
       {
-       "t": "<p class=\"sact\"><b>Using the Distribution builder.</b><ol class=\"dsteps\"><li>Click <b><span aria-hidden=\"true\">+ &rsaquo; inference &rsaquo; Probability Distribution</span><span class=\"sr-only\">Add Item then inference then Probability Distribution&nbsp;</span></b> above the expression list.</li><li>Choose <b>Normal distribution</b>. Enter the mean <var>np</var> as the <b>mean</b> and the standard deviation <span aria-hidden=\"true\">&radic;(<var>np</var>(1&minus;<var>p</var>))</span><span class=\"sr-only\">the square root of, open parenthesis, n p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis&nbsp;</span> as the <b><span aria-hidden=\"true\">stdev</span><span class=\"sr-only\">stdev, the standard deviation</span></b>, typed as an expression. Then click <kbd class=\"kbd\">Create Distribution</kbd>.</li><li>Expand <b>Cumulative Probability</b> and click the region the question asks for: <b>Left</b>, <b>Right</b> or <b>Inner</b> for between. Then type the corrected bound, or both bounds.</li><li>Read the probability beside <b><span aria-hidden=\"true\">P( … ) =</span><span class=\"sr-only\">P, open parenthesis, close parenthesis, equals</span></b>, then click the caret at the end of that field to show the full value.</li></ol><p>To type the command instead, use the <b>Copy</b> button on this row for <kbd class=\"kbd\"><span aria-hidden=\"true\">normaldist(np, sqrt(np(1-p))).cdf(lower, upper)</span><span class=\"sr-only\">normaldist, open parenthesis, np, comma, the square root of open parenthesis, np, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis, dot cdf, open parenthesis, lower, comma, upper, close parenthesis</span></kbd>.</p></p>",
+       "t": "<p class=\"sact\"><b>Using the Distribution builder.</b><ol class=\"dsteps\"><li>Click <b><span aria-hidden=\"true\">+ &rsaquo; inference &rsaquo; Probability Distribution</span><span class=\"sr-only\">Add Item then inference then Probability Distribution&nbsp;</span></b> above the expression list.</li><li>Choose <b>Normal distribution</b>. Enter the mean <var>np</var> as the <b>mean</b> and the standard deviation <span aria-hidden=\"true\">&radic;(<var>np</var>(1&minus;<var>p</var>))</span><span class=\"sr-only\">the square root of, open parenthesis, n p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis&nbsp;</span> as the <b><span aria-hidden=\"true\">stdev</span><span class=\"sr-only\">stdev, the standard deviation</span></b>, typed as an expression. Then click <kbd class=\"kbd\">Create Distribution</kbd>.</li><li>Expand <b>Cumulative Probability</b> and click the region the question asks for: <b>Left</b>, <b>Right</b> or <b>Inner</b> for between. Then type the corrected bound, or both bounds.</li><li>Read the probability beside <b><span aria-hidden=\"true\">P( … ) =</span><span class=\"sr-only\">P, open parenthesis, close parenthesis, equals</span></b>, then click the caret at the end of that field to show the full value.</li></ol><p>To type the command instead, store the standard deviation on its own line as <kbd class=\"kbd\"><span aria-hidden=\"true\">s=sqrt(np(1-p))</span><span class=\"sr-only\">s equals the square root of, open parenthesis, n p, open parenthesis, 1 minus p, close parenthesis, close parenthesis&nbsp;</span></kbd>, then type <kbd class=\"kbd\"><span aria-hidden=\"true\">normaldist(np, s).cdf(lower, upper)</span><span class=\"sr-only\">normaldist, open parenthesis, n p, comma, s, close parenthesis, dot cdf, open parenthesis, lower, comma, upper, close parenthesis&nbsp;</span></kbd> on the next line.</p></p>",
        "img": "img/desmos/ch06_6_5_3_dist.mp4",
        "alt": "Desmos screen recording. The Probability Distribution builder creates normaldist with mean 100.8 and standard deviation the square root of 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis. Under Cumulative Probability, with the Right region and Area, P of x greater than or equal to 100.5 shows 0.538, and the opened value reads 0.537640481257. The curve is shaded to the right of 100.5.",
        "cap": "Desmos screen recording"
@@ -11197,16 +11197,16 @@
      ],
      "r": [
       {
-       "t": "<p class=\"sact\">At the console, type <kbd class=\"kbd\"><span aria-hidden=\"true\">1 - pnorm(x, n*p, sqrt(n*p*(1-p)))</span><span class=\"sr-only\">1 minus pnorm, open parenthesis, x, comma, n times p, comma, the square root of open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd> for the area to the right. <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt(n*p*(1-p))</span><span class=\"sr-only\">the square root of open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis&nbsp;</span></kbd> is the standard deviation <span aria-hidden=\"true\">&radic;(<var>np</var>(1&minus;<var>p</var>))</span><span class=\"sr-only\">the square root of, open parenthesis, n p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis</span>.</p>",
-       "img": "img/r/ch06_6_5_3.png",
-       "alt": "RStudio console. The command 1 minus pnorm, open parenthesis, 100.5, comma, 100.8, comma, the square root of open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis returns 0.5376405.",
-       "cap": "RStudio console, the area to the right"
-      },
-      {
-       "t": "<p class=\"sact\">For the area to the left, type <kbd class=\"kbd\"><span aria-hidden=\"true\">pnorm(x, n*p, sqrt(n*p*(1-p)))</span><span class=\"sr-only\">pnorm, open parenthesis, x, comma, n times p, comma, the square root of open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></kbd>.</p>",
+       "t": "<p class=\"sact\">At the console, type <kbd class=\"kbd\"><span aria-hidden=\"true\">pnorm(x, n*p, sqrt(n*p*(1-p)))</span><span class=\"sr-only\">pnorm, open parenthesis, x, comma, n times p, comma, the square root of, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd> for the area to the left of <var>x</var>, where <var>x</var> is the bound with the continuity correction. <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt(n*p*(1-p))</span><span class=\"sr-only\">the square root of, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis&nbsp;</span></kbd> is the standard deviation <span aria-hidden=\"true\">&radic;(<var>np</var>(1&minus;<var>p</var>))</span><span class=\"sr-only\">the square root of, open parenthesis, n p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis</span>.</p>",
        "img": "img/r/ch06_6_5_4.png",
        "alt": "RStudio console. The command pnorm, open parenthesis, 25.5, comma, 37.5, comma, the square root of open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis returns 4.442471e-05, which is 4.442471 times 10 to the power of negative 5.",
        "cap": "RStudio console, the area to the left"
+      },
+      {
+       "t": "<p class=\"sact\">For the area to the right, type <kbd class=\"kbd\"><span aria-hidden=\"true\">1 - pnorm(x, n*p, sqrt(n*p*(1-p)))</span><span class=\"sr-only\">1 minus pnorm, open parenthesis, x, comma, n times p, comma, the square root of, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis&nbsp;</span></kbd>. <span class=\"mono\">pnorm</span> gives the area to the left, so 1 minus it is the area to the right.</p>",
+       "img": "img/r/ch06_6_5_3.png",
+       "alt": "RStudio console. The command 1 minus pnorm, open parenthesis, 100.5, comma, 100.8, comma, the square root of open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis returns 0.5376405.",
+       "cap": "RStudio console, the area to the right"
       },
       {
        "t": "<p class=\"sact\">For the area between two values, type <kbd class=\"kbd\"><span aria-hidden=\"true\">pnorm(upper, n*p, sqrt(n*p*(1-p))) - pnorm(lower, n*p, sqrt(n*p*(1-p)))</span><span class=\"sr-only\">pnorm, open parenthesis, upper, comma, n times p, comma, the square root of open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis, minus pnorm, open parenthesis, lower, comma, n times p, comma, the square root of open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></kbd>.</p>",
@@ -11250,7 +11250,7 @@
         "img": null
        },
        {
-        "t": "<p class=\"sact\">Read <b><span aria-hidden=\"true\">P(<var>X</var> &le; <var>x</var>)</span><span class=\"sr-only\">P of X less than or equal to x</span></b>, the area to the left. For the area to the right, subtract it from 1.</p>",
+        "t": "<p class=\"sact\">Read <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>P</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo>&#8804;</mo><mi>x</mi><mo stretchy=\"false\">)</mo></math></span><span class=\"sr-only\">P of X less than or equal to x</span>, the area to the left. For the area to the right, subtract it from 1.</p>",
         "img": "img/minitab/ch06_6_5_3_output.png",
         "alt": "Minitab output for Normal with mean 100.8 and standard deviation 3.17490. For x equal to 100.5, P of X less than or equal to x is 0.462360.",
         "cap": "Minitab output, the area to the left of 100.5"
@@ -11339,25 +11339,25 @@
       {
        "t": "<p class=\"sact\">Replace the question marks in order with the bound with the continuity correction, the mean <var>np</var> and the standard deviation <span aria-hidden=\"true\">&radic;(<var>np</var>(1&minus;<var>p</var>))</span><span class=\"sr-only\">the square root of, open parenthesis, n p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis</span>, typed as an expression. Then click <kbd class=\"kbd\">OK</kbd>. Area to the left: <kbd class=\"kbd\"><span aria-hidden=\"true\">CDF.NORMAL(x, n*p, SQRT(n*p*(1-p)))</span><span class=\"sr-only\">CDF dot NORMAL, open parenthesis, x, comma, n times p, comma, the square root of, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></kbd>. Area to the right: <kbd class=\"kbd\"><span aria-hidden=\"true\">1 - CDF.NORMAL(x, n*p, SQRT(n*p*(1-p)))</span><span class=\"sr-only\">1 minus CDF dot NORMAL, open parenthesis, x, comma, n times p, comma, the square root of, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></kbd>.</p>",
        "img": "img/spss/ch06_6_5_3_dialog.png",
-       "alt": "SPSS Compute Variable dialog. Target Variable is p. Numeric Expression is 1 minus CDF dot NORMAL, open parenthesis, z, comma, 100.8, comma, the square root of open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis.",
+       "alt": "SPSS Compute Variable dialog. Target Variable is p. Numeric Expression is 1 minus CDF dot NORMAL, open parenthesis, 100.5, comma, 100.8, comma, the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis. Function group is CDF & Noncentral CDF and Cdf.Normal is highlighted.",
        "cap": "SPSS Compute Variable dialog"
       },
       {
        "t": "<p class=\"sact\">In <b>Variable View</b>, click the <b>Decimals</b> cell for <span class=\"mono\">p</span>, select its value, type <kbd class=\"kbd\">5</kbd> and press <kbd class=\"kbd\">Enter</kbd>; then read the value in column <span class=\"mono\">p</span> in <b>Data View</b>.</p>",
        "img": "img/spss/ch06_6_5_3_output.png",
-       "alt": "SPSS Data Editor. Column z holds 100.5000 and column p holds .53764.",
+       "alt": "SPSS Data Editor in Data View. Column v holds 1.00 and the computed variable p holds .53764.",
        "cap": "SPSS Data Editor, one value"
       },
       {
        "t": "<p class=\"sact\">For the area between two values, complete the expression so it reads <kbd class=\"kbd\"><span aria-hidden=\"true\">CDF.NORMAL(b, n*p, SQRT(n*p*(1-p))) - CDF.NORMAL(a, n*p, SQRT(n*p*(1-p)))</span><span class=\"sr-only\">CDF dot NORMAL, open parenthesis, b, comma, n times p, comma, the square root of, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis, minus CDF dot NORMAL, open parenthesis, a, comma, n times p, comma, the square root of, open parenthesis, n times p times, open parenthesis, 1 minus p, close parenthesis, close parenthesis, close parenthesis</span></kbd>, where <var>a</var> is the corrected lower bound and <var>b</var> the corrected upper bound.</p>",
        "img": "img/spss/ch06_6_5_5_output.png",
-       "alt": "SPSS Data Editor. In row 1, column z holds 299.5000 and column p holds .47698. In row 2, column z holds 300.5000 and column p holds .52302.",
-       "cap": "SPSS Data Editor, two values"
+       "alt": "SPSS Data Editor in Data View. Column v holds 1.00 and the computed variable p holds .04604.",
+       "cap": "SPSS Data Editor, the area between"
       }
      ],
      "jmp": [
       {
-       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Distribution calculator</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Help <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Index</b>.</p>",
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Distribution Calculator</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Help <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Index</b>.</p>",
        "img": null
       },
       {
@@ -11397,9 +11397,9 @@
        "cap": "JMP Column Info dialog"
       },
       {
-       "t": "<p class=\"sact\">Read the value in the new column. For a very small area, widen <b>Format <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Fixed Dec</b> to see it.</p>",
+       "t": "<p class=\"sact\">Read the value in the new column.</p>",
        "img": "img/jmp/ch06_6_5_3_formula.png",
-       "alt": "JMP data table. Column p shows 0.53764.",
+       "alt": "JMP data table. Column p shows 0.5376404813.",
        "cap": "JMP data table"
       }
      ],
@@ -11568,7 +11568,7 @@
        "t": "<p class=\"sact\">Set <b>Form of input</b> to <b>A single value</b>.</p>",
        "img": "img/minitab/inverse_normal_s2_dialog.png",
        "alt": "Minitab Inverse Cumulative Probability dialog with Form of input set to A single value, Distribution Normal, Mean 0.0 and Standard deviation 1.0.",
-       "cap": "Minitab Inverse Cumulative Distribution Function dialog"
+       "cap": "Minitab Inverse Cumulative Probability dialog"
       },
       {
        "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>Normal</b>.</p>",

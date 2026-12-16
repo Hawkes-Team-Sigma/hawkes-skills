@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-16",
- "build_dir": "C:/Users/hassaf/GitHub/beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
+ "build_dir": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
  "builders": {
   "build_ch01_otech.py": {
    "chapter": "1",
@@ -21602,7 +21602,7 @@
       "ex_6_2_10a",
       "ex_6_2_10a_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 0 and stdev 1 , and click Create Distribution .",
@@ -21882,7 +21882,7 @@
       "ex_6_2_10b",
       "ex_6_2_10b_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 0 and stdev 1 , and click Create Distribution .",
@@ -22169,7 +22169,7 @@
       "ex_6_2_10c",
       "ex_6_2_10c_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 0 and stdev 1 , and click Create Distribution .",
@@ -22463,7 +22463,7 @@
       "ex_6_2_10d",
       "ex_6_2_10d_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 0 and stdev 1 , and click Create Distribution .",
@@ -22747,7 +22747,7 @@
       "ex_6_2_10e",
       "ex_6_2_10e_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 0 and stdev 1 , and click Create Distribution .",
@@ -23026,7 +23026,7 @@
       "ex_6_2_10f",
       "ex_6_2_10f_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 0 and stdev 1 , and click Create Distribution .",
@@ -23311,7 +23311,7 @@
       "ex_6_3_1",
       "ex_6_3_1_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 250 and stdev 60 , and click Create Distribution .",
@@ -23600,7 +23600,7 @@
       "ex_6_3_2",
       "ex_6_3_2_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 45 and stdev 2 , and click Create Distribution .",
@@ -23896,7 +23896,7 @@
       "ex_6_3_3a",
       "ex_6_3_3a_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 98.6 and stdev 0.73 , and click Create Distribution .",
@@ -24199,7 +24199,7 @@
       "ex_6_3_3b",
       "ex_6_3_3b_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 98.6 and stdev 0.73 , and click Create Distribution .",
@@ -24497,7 +24497,7 @@
       "ex_6_3_3c",
       "ex_6_3_3c_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 98.6 and stdev 0.73 , and click Create Distribution .",
@@ -25033,7 +25033,7 @@
      "steps": [
       "In A1 type area to the left and in B1 type 0.9 . In A2 type z (90th percentile) . Double-click the border between the A and B column headings to show the full labels.",
       "Click B2 , type =NORM.S.INV(B1) and press Enter .",
-      "To enter the formula directly, type =NORM.S.INV(0.9000) in an empty cell. Copy"
+      "To enter the formula directly, type =NORM.S.INV(0.9) in an empty cell. Copy"
      ],
      "syntax": [
       "area to the left",
@@ -25041,7 +25041,7 @@
       "z (90th percentile)",
       "=NORM.S.INV(B1)",
       "Enter",
-      "=NORM.S.INV(0.9000)",
+      "=NORM.S.INV(0.9)",
       "NORM.S.INV"
      ],
      "result": "Result: z ( 90th ninetieth percentile) ≈ 1.281552",
@@ -26173,7 +26173,7 @@
      "steps": [
       "In A1 type area to the left and in B1 type 0.6 ; in A2 type mean and in B2 type 189.1 ; in A3 type standard deviation and in B3 type 37.8 . In A4 type x (60th percentile) x, open parenthesis, sixtieth percentile, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B4 , type =NORM.INV(B1,B2,B3) and press Enter .",
-      "To enter the formula directly, type =NORM.INV(0.6000,189.1,37.8) in an empty cell. Copy"
+      "To enter the formula directly, type =NORM.INV(0.6,189.1,37.8) in an empty cell. Copy"
      ],
      "syntax": [
       "area to the left",
@@ -26184,7 +26184,7 @@
       "37.8",
       "=NORM.INV(B1,B2,B3)",
       "Enter",
-      "=NORM.INV(0.6000,189.1,37.8)",
+      "=NORM.INV(0.6,189.1,37.8)",
       "NORM.INV"
      ],
      "result": "Result: x ( 60th sixtieth percentile) ≈ 198.6765",
@@ -26468,7 +26468,7 @@
      "steps": [
       "In A1 type area to the left and in B1 type 0.75 , the area to the left of x ( 1 − 0.25 = 0.75 1 minus 0.25 equals 0.75 ); in A2 type mean and in B2 type 20 ; in A3 type standard deviation and in B3 type 1.2 . In A4 type x (75th percentile) x, open parenthesis, seventy-fifth percentile, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B4 , type =NORM.INV(B1,B2,B3) and press Enter .",
-      "To enter the formula directly, type =NORM.INV(0.7500,20,1.2) in an empty cell. Copy"
+      "To enter the formula directly, type =NORM.INV(0.75,20,1.2) in an empty cell. Copy"
      ],
      "syntax": [
       "area to the left",
@@ -26479,7 +26479,7 @@
       "1.2",
       "=NORM.INV(B1,B2,B3)",
       "Enter",
-      "=NORM.INV(0.7500,20,1.2)",
+      "=NORM.INV(0.75,20,1.2)",
       "NORM.INV"
      ],
      "result": "Result: x ( 75th seventy-fifth percentile) ≈ 20.80939",
@@ -26747,6 +26747,9 @@
     "m": "100.8",
     "s": "3.174902",
     "cc": true,
+    "book": "0.5377",
+    "cc_why": "The bound with the continuity correction for more than 100 is <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>100</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>100.5</mn></math></span><span class=\"sr-only\">100 plus 0.5 equals 100.5</span>.",
+    "cc_why_c": ", the bound with the continuity correction for more than 100 (<span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>100</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>100.5</mn></math></span><span class=\"sr-only\">100 plus 0.5 equals 100.5</span>)",
     "n": 112,
     "p": "0.90"
    },
@@ -26761,23 +26764,24 @@
      ],
      "lead": "1 minus NORM.DIST with TRUE gives the area to the right of x .",
      "steps": [
-      "In A1 type x (cc) and in B1 type 100.5 ; in A2 type mean and in B2 type 100.8 ; in A3 type n and in B3 type 112 ; in A4 type p and in B4 type 0.90 . In A5 type P(X > 100.5) P, open parenthesis, X, greater than, 100.5, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
-      "Click B5 , type =1-NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE) and press Enter . NORM.DIST gives P ( X ≤ 100.5 ) P open parenthesis X less than or equal to 100.5 close parenthesis , so 1 minus it is P ( X > 100.5 ) P open parenthesis X greater than 100.5 close parenthesis .",
-      "To enter the formula directly, type =1-NORM.DIST(100.5,100.8,3.174902,TRUE) in an empty cell. Copy"
+      "In A1 type x and in B1 type 100.5 , the bound with the continuity correction for more than 100 ( 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 ); in A2 type mean and in B2 type 100.8 ; in A3 type n and in B3 type 112 ; in A4 type p and in B4 type 0.9 . In A5 type P(X > 100.5) P, open parenthesis, X, greater than, 100.5, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
+      "Click B5 , type =1-NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE) and press Enter . An argument may itself be a formula, so the standard deviation, SQRT(B3*B4*(1-B4)) the square root of, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis , is computed inside the formula and is not rounded first. NORM.DIST gives P ( X ≤ 100.5 ) P open parenthesis X less than or equal to 100.5 close parenthesis , so 1 minus it is P ( X > 100.5 ) P open parenthesis X greater than 100.5 close parenthesis .",
+      "To enter the formula directly, type =1-NORM.DIST(100.5,100.8,SQRT(112*0.9*(1-0.9)),TRUE) in an empty cell. Copy"
      ],
      "syntax": [
-      "x (cc)",
+      "x",
       "100.5",
       "mean",
       "100.8",
       "n",
       "112",
       "p",
-      "0.90",
+      "0.9",
       "=1-NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE)",
       "Enter",
+      "SQRT(B3*B4*(1-B4))",
       "NORM.DIST",
-      "=1-NORM.DIST(100.5,100.8,3.174902,TRUE)",
+      "=1-NORM.DIST(100.5,100.8,SQRT(112*0.9*(1-0.9)),TRUE)",
       "NORM.DIST",
       "TRUE"
      ],
@@ -26801,21 +26805,18 @@
       "ex_6_5_3",
       "ex_6_5_3_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 100.8 and stdev sqrt(112(0.90)(1-0.90)) , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Right region, and enter 100.5 as the bound.",
-      "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value.",
-      "To enter the expression directly, type 1-normaldist(100.8,sqrt(112(0.90)(1-0.90))).cdf(100.5) Copy in an expression line. normaldist(100.8, sqrt(112(0.90)(1-0.90))). cdf normaldist, open parenthesis, 100.8, comma, the square root of, open parenthesis, 112, open parenthesis, 0.90, close parenthesis, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis, dot cdf gives P ( X ≤ 100.5 ) P open parenthesis X less than or equal to 100.5 close parenthesis , so 1 minus it is P ( X > 100.5 ) P open parenthesis X greater than 100.5 close parenthesis ."
+      "Expand Cumulative Probability , click the Right region, and enter 100.5 as the bound with the continuity correction for more than 100 ( 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 ).",
+      "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
      "syntax": [
       "100.8",
       "sqrt(112(0.90)(1-0.90))",
       "Create Distribution",
-      "100.5",
-      "1-normaldist(100.8,sqrt(112(0.90)(1-0.90))).cdf(100.5)",
-      "normaldist(100.8, sqrt(112(0.90)(1-0.90))). cdf"
+      "100.5"
      ],
      "result": "Result: P ( X > 100.5 ) ≈ 0.537640481257",
      "values": [
@@ -26842,10 +26843,10 @@
      "steps": [
       "Choose Calc › Probability Distributions › Cumulative Distribution Function… The Cumulative Probability window opens.",
       "Set Form of input to A single value .",
-      "Replace Value with 100.5 .",
+      "Replace Value with 100.5 , the bound with the continuity correction for more than 100 ( 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 ).",
       "Set Distribution to Normal .",
       "Replace Mean with 100.8 .",
-      "Replace Standard deviation with 3.174902 (this field takes a number only, so type the decimal in full).",
+      "Replace Standard deviation with 3.174902 ( 10.08 the square root of 10.08 , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "Subtract the cumulative result from 1: P(X > 100.5) = 1 − P(X ≤ 100.5) = 1 − 0.462360 = 0.537640 equals 1 minus 0.462360 equals 0.537640 ."
      ],
@@ -26875,7 +26876,7 @@
      ],
      "lead": "Use pnorm for a cumulative probability.",
      "steps": [
-      "At the console, type 1 - pnorm(100.5, 100.8, sqrt(112*0.90*(1-0.90))) and press Enter . pnorm gives P ( X ≤ 100.5 ) P open parenthesis X less than or equal to 100.5 close parenthesis , so 1 minus it is P ( X > 100.5 ) P open parenthesis X greater than 100.5 close parenthesis ."
+      "At the console, type 1 - pnorm(100.5, 100.8, sqrt(112*0.90*(1-0.90))) and press Enter . The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 . pnorm gives P ( X ≤ 100.5 ) P open parenthesis X less than or equal to 100.5 close parenthesis , so 1 minus it is P ( X > 100.5 ) P open parenthesis X greater than 100.5 close parenthesis ."
      ],
      "syntax": [
       "1 - pnorm(100.5, 100.8, sqrt(112*0.90*(1-0.90)))",
@@ -26909,7 +26910,7 @@
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
       "Replace the 0 in Mean (μ) with 100.8 and the 1 in SD (σ) with sqrt(112*0.90*(1-0.90)) the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis . Type sqrt in lower case.",
-      "From the region dropdown choose Above and enter 100.5 .",
+      "From the region dropdown choose Above and enter 100.5 , the bound with the continuity correction for more than 100 ( 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 ).",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
      ],
@@ -26946,7 +26947,7 @@
       "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
       "In Target Variable , type p .",
       "In Function group , choose CDF & Noncentral CDF , then double-click Cdf.Normal in Functions and Special Variables ; CDF.NORMAL(?,?,?) appears in Numeric Expression .",
-      "P ( X > 100.5 ) = 1 − P ( X ≤ 100.5 ) P open parenthesis X greater than 100.5 close parenthesis equals 1 minus P open parenthesis X less than or equal to 100.5 close parenthesis , so complete the expression so it reads 1 - CDF.NORMAL(100.5,100.8,SQRT(112*0.90*(1-0.90))) , then click OK .",
+      "The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 . P ( X > 100.5 ) = 1 − P ( X ≤ 100.5 ) P open parenthesis X greater than 100.5 close parenthesis equals 1 minus P open parenthesis X less than or equal to 100.5 close parenthesis , so complete the expression so it reads 1 - CDF.NORMAL(100.5,100.8,SQRT(112*0.90*(1-0.90))) , then click OK . An argument may itself be an expression, so nothing is rounded before the area is computed.",
       "In Variable View , click the Decimals cell for p , select its value, type 5 and press Enter ; then read the value in column p in Data View ."
      ],
      "syntax": [
@@ -26981,26 +26982,25 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 100.8 and Std. Dev. 3.174902.",
-      "This field takes a number only, so type the decimal in full.",
+      "Leave Distribution on Normal and enter Mean 100.8 and Std. Dev. 3.174902 ( 10.08 the square root of 10.08 , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
-      "Under Probability Options choose X > q and enter Value 100.5, then press Tab .",
+      "Under Probability Options choose X > q and enter Value 100.5, then press Tab . The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 .",
       "Read Probability beneath the options: 0.5376.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter 1 - Normal Distribution(100.5, 100.8, Sqrt(112*0.90*(1-0.90))) 1 minus Normal Distribution, open parenthesis, 100.5, comma, 100.8, comma, the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. Normal Distribution returns P(X < 100.5), so 1 minus it is P(X > 100.5).",
-      "Read the value in the new column: 0.53764."
+      "Enter 1 - Normal Distribution(100.5, 100.8, Sqrt(112*0.90*(1-0.90))) 1 minus Normal Distribution, open parenthesis, 100.5, comma, 100.8, comma, the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 . Normal Distribution returns P(X < 100.5), so 1 minus it is P(X > 100.5).",
+      "Read the value in the new column: 0.5376404813."
      ],
      "syntax": [
       "1 - Normal Distribution(100.5, 100.8, Sqrt(112*0.90*(1-0.90)))",
       "Normal Distribution",
       "Normal Distribution"
      ],
-     "result": "Result: P ( X > 100.5 ) ≈ 0.53764",
+     "result": "Result: P ( X > 100.5 ) ≈ 0.5376404813",
      "values": [
       "100.5",
-      "0.53764"
+      "0.5376404813"
      ],
      "verified": false,
      "media": [
@@ -27017,7 +27017,7 @@
      "lead": "Use the Normal page with the standard deviation of the binomial distribution.",
      "steps": [
       "Choose Continuous Distributions › Normal .",
-      "Choose Right tail from Region , type 100.8 in Mean (μ) , sqrt(112*0.90*(1-0.90)) in Standard deviation (σ) and 100.5 in x value , and click Calculate ."
+      "Choose Right tail from Region , type 100.8 in Mean (μ) , sqrt(112*0.90*(1-0.90)) in Standard deviation (σ) and 100.5 in x value , and click Calculate . The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 ."
      ],
      "syntax": [
       "sqrt(112*0.90*(1-0.90))"
@@ -27050,6 +27050,9 @@
     "m": "37.5",
     "s": "3.061862",
     "cc": true,
+    "book": "0.0000",
+    "cc_why": "The bound with the continuity correction for no more than 25 is <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>25</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>25.5</mn></math></span><span class=\"sr-only\">25 plus 0.5 equals 25.5</span>.",
+    "cc_why_c": ", the bound with the continuity correction for no more than 25 (<span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>25</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>25.5</mn></math></span><span class=\"sr-only\">25 plus 0.5 equals 25.5</span>)",
     "n": 50,
     "p": "0.75"
    },
@@ -27064,11 +27067,11 @@
      ],
      "lead": "The function NORM.DIST with TRUE returns the area to the left of x .",
      "steps": [
-      "In A1 type x (cc) and in B1 type 25.5 ; in A2 type mean and in B2 type 37.5 ; in A3 type n and in B3 type 50 ; in A4 type p and in B4 type 0.75 . In A5 type P(X < 25.5) P, open parenthesis, X, less than, 25.5, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
-      "Click B5 , type =NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE) and press Enter ."
+      "In A1 type x and in B1 type 25.5 , the bound with the continuity correction for no more than 25 ( 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ); in A2 type mean and in B2 type 37.5 ; in A3 type n and in B3 type 50 ; in A4 type p and in B4 type 0.75 . In A5 type P(X < 25.5) P, open parenthesis, X, less than, 25.5, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
+      "Click B5 , type =NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE) and press Enter . An argument may itself be a formula, so the standard deviation, SQRT(B3*B4*(1-B4)) the square root of, open parenthesis, B3 times B4 times, open parenthesis, 1 minus B4, close parenthesis, close parenthesis , is computed inside the formula and is not rounded first."
      ],
      "syntax": [
-      "x (cc)",
+      "x",
       "25.5",
       "mean",
       "37.5",
@@ -27078,6 +27081,7 @@
       "0.75",
       "=NORM.DIST(B1,B2,SQRT(B3*B4*(1-B4)),TRUE)",
       "Enter",
+      "SQRT(B3*B4*(1-B4))",
       "NORM.DIST",
       "TRUE"
      ],
@@ -27101,20 +27105,18 @@
       "ex_6_5_4",
       "ex_6_5_4_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 37.5 and stdev sqrt(50(0.75)(1-0.75)) , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Left region, and enter 25.5 as the bound.",
-      "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value.",
-      "To enter the expression directly, type normaldist(37.5,sqrt(50(0.75)(1-0.75))).cdf(25.5) Copy in an expression line."
+      "Expand Cumulative Probability , click the Left region, and enter 25.5 as the bound with the continuity correction for no more than 25 ( 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ).",
+      "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
      "syntax": [
       "37.5",
       "sqrt(50(0.75)(1-0.75))",
       "Create Distribution",
-      "25.5",
-      "normaldist(37.5,sqrt(50(0.75)(1-0.75))).cdf(25.5)"
+      "25.5"
      ],
      "result": "Result: P ( X < 25.5 ) ≈ 0.0000444247095573",
      "values": [
@@ -27141,10 +27143,10 @@
      "steps": [
       "Choose Calc › Probability Distributions › Cumulative Distribution Function… The Cumulative Probability window opens.",
       "Set Form of input to A single value .",
-      "Replace Value with 25.5 .",
+      "Replace Value with 25.5 , the bound with the continuity correction for no more than 25 ( 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ).",
       "Set Distribution to Normal .",
       "Replace Mean with 37.5 .",
-      "Replace Standard deviation with 3.061862 (this field takes a number only, so type the decimal in full).",
+      "Replace Standard deviation with 3.061862 ( 9.375 the square root of 9.375 , typed to six decimal places because this field takes a number only).",
       "Click OK ."
      ],
      "syntax": [
@@ -27173,7 +27175,7 @@
      ],
      "lead": "Use pnorm for a cumulative probability.",
      "steps": [
-      "At the console, type pnorm(25.5, 37.5, sqrt(50*0.75*(1-0.75))) and press Enter ."
+      "At the console, type pnorm(25.5, 37.5, sqrt(50*0.75*(1-0.75))) and press Enter . The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ."
      ],
      "syntax": [
       "pnorm(25.5, 37.5, sqrt(50*0.75*(1-0.75)))",
@@ -27206,7 +27208,7 @@
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
       "Replace the 0 in Mean (μ) with 37.5 and the 1 in SD (σ) with sqrt(50*0.75*(1-0.75)) the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis . Type sqrt in lower case.",
-      "From the region dropdown choose Below and enter 25.5 .",
+      "From the region dropdown choose Below and enter 25.5 , the bound with the continuity correction for no more than 25 ( 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ).",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
      ],
@@ -27243,7 +27245,7 @@
       "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
       "In Target Variable , type p .",
       "In Function group , choose CDF & Noncentral CDF , then double-click Cdf.Normal in Functions and Special Variables ; CDF.NORMAL(?,?,?) appears in Numeric Expression .",
-      "Complete the expression so it reads CDF.NORMAL(25.5,37.5,SQRT(50*0.75*(1-0.75))) , then click OK .",
+      "The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 , so complete the expression so it reads CDF.NORMAL(25.5,37.5,SQRT(50*0.75*(1-0.75))) , then click OK . An argument may itself be an expression, so nothing is rounded before the area is computed.",
       "In Variable View , click the Decimals cell for p , select its value, type 5 and press Enter ; then read the value in column p in Data View ."
      ],
      "syntax": [
@@ -27278,25 +27280,24 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 37.5 and Std. Dev. 3.061862.",
-      "This field takes a number only, so type the decimal in full.",
+      "Leave Distribution on Normal and enter Mean 37.5 and Std. Dev. 3.061862 ( 9.375 the square root of 9.375 , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
-      "Under Probability Options choose X <= q and enter Value 25.5, then press Tab .",
+      "Under Probability Options choose X <= q and enter Value 25.5, then press Tab . The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 .",
       "Read Probability : it prints <.0001, and 25.5 falls outside the auto-scaled axis, so no region is shaded. Take the value from the formula column below.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(25.5, 37.5, Sqrt(50*0.75*(1-0.75))) Normal Distribution, open parenthesis, 25.5, comma, 37.5, comma, the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice.",
-      "Read the value in the new column: 0.00004."
+      "Enter Normal Distribution(25.5, 37.5, Sqrt(50*0.75*(1-0.75))) Normal Distribution, open parenthesis, 25.5, comma, 37.5, comma, the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 .",
+      "Read the value in the new column: 0.0000444247."
      ],
      "syntax": [
       "Normal Distribution(25.5, 37.5, Sqrt(50*0.75*(1-0.75)))",
       "Normal Distribution"
      ],
-     "result": "Result: P ( X < 25.5 ) ≈ 0.00004",
+     "result": "Result: P ( X < 25.5 ) ≈ 0.0000444247",
      "values": [
       "25.5",
-      "0.00004"
+      "0.0000444247"
      ],
      "verified": false,
      "media": [
@@ -27313,7 +27314,7 @@
      "lead": "Use the Normal page with the standard deviation of the binomial distribution.",
      "steps": [
       "Choose Continuous Distributions › Normal .",
-      "Choose Left tail from Region , type 37.5 in Mean (μ) , sqrt(50*0.75*(1-0.75)) in Standard deviation (σ) and 25.5 in x value , and click Calculate ."
+      "Choose Left tail from Region , type 37.5 in Mean (μ) , sqrt(50*0.75*(1-0.75)) in Standard deviation (σ) and 25.5 in x value , and click Calculate . The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ."
      ],
      "syntax": [
       "sqrt(50*0.75*(1-0.75))"
@@ -27347,6 +27348,8 @@
     "m": "300",
     "s": "8.660254",
     "cc": true,
+    "cc_why": "The bounds with the continuity correction for exactly 300 are <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>300</mn><mo>&#8722;</mo><mn>0.5</mn><mo>=</mo><mn>299.5</mn></math></span><span class=\"sr-only\">300 minus 0.5 equals 299.5</span> and <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>300</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>300.5</mn></math></span><span class=\"sr-only\">300 plus 0.5 equals 300.5</span>.",
+    "cc_why_c": ", the bounds with the continuity correction for exactly 300 (<span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>300</mn><mo>&#8722;</mo><mn>0.5</mn><mo>=</mo><mn>299.5</mn></math></span><span class=\"sr-only\">300 minus 0.5 equals 299.5</span> and <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>300</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>300.5</mn></math></span><span class=\"sr-only\">300 plus 0.5 equals 300.5</span>)",
     "n": 400,
     "p": "0.75"
    },
@@ -27361,14 +27364,14 @@
      ],
      "lead": "The difference of two NORM.DIST values, each with TRUE , gives the area between the lower and upper values.",
      "steps": [
-      "In A1 type lower (cc) and in B1 type 299.5 ; in A2 type upper (cc) and in B2 type 300.5 ; in A3 type mean and in B3 type 300 ; in A4 type n and in B4 type 400 ; in A5 type p and in B5 type 0.75 . In A6 type P(299.5 < X < 300.5) P, open parenthesis, 299.5, less than, X, less than, 300.5, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
-      "Click B6 , type =NORM.DIST(B2,B3,SQRT(B4*B5*(1-B5)),TRUE)-NORM.DIST(B1,B3,SQRT(B4*B5*(1-B5)),TRUE) and press Enter .",
-      "To enter the formula directly, type =NORM.DIST(300.5,300,8.660254,TRUE)-NORM.DIST(299.5,300,8.660254,TRUE) in an empty cell. Copy"
+      "In A1 type lower (x1) and in B1 type 299.5 ; in A2 type upper (x2) and in B2 type 300.5 , the bounds with the continuity correction for exactly 300 ( 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ); in A3 type mean and in B3 type 300 ; in A4 type n and in B4 type 400 ; in A5 type p and in B5 type 0.75 . In A6 type P(299.5 < X < 300.5) P, open parenthesis, 299.5, less than, X, less than, 300.5, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
+      "Click B6 , type =NORM.DIST(B2,B3,SQRT(B4*B5*(1-B5)),TRUE)-NORM.DIST(B1,B3,SQRT(B4*B5*(1-B5)),TRUE) and press Enter . An argument may itself be a formula, so the standard deviation, SQRT(B4*B5*(1-B5)) the square root of, open parenthesis, B4 times B5 times, open parenthesis, 1 minus B5, close parenthesis, close parenthesis , is computed inside the formula and is not rounded first.",
+      "To enter the formula directly, type =NORM.DIST(300.5,300,SQRT(400*0.75*(1-0.75)),TRUE)-NORM.DIST(299.5,300,SQRT(400*0.75*(1-0.75)),TRUE) in an empty cell. Copy"
      ],
      "syntax": [
-      "lower (cc)",
+      "lower (x1)",
       "299.5",
-      "upper (cc)",
+      "upper (x2)",
       "300.5",
       "mean",
       "300",
@@ -27378,7 +27381,8 @@
       "0.75",
       "=NORM.DIST(B2,B3,SQRT(B4*B5*(1-B5)),TRUE)-NORM.DIST(B1,B3,SQRT(B4*B5*(1-B5)),TRUE)",
       "Enter",
-      "=NORM.DIST(300.5,300,8.660254,TRUE)-NORM.DIST(299.5,300,8.660254,TRUE)",
+      "SQRT(B4*B5*(1-B5))",
+      "=NORM.DIST(300.5,300,SQRT(400*0.75*(1-0.75)),TRUE)-NORM.DIST(299.5,300,SQRT(400*0.75*(1-0.75)),TRUE)",
       "NORM.DIST",
       "TRUE"
      ],
@@ -27403,21 +27407,19 @@
       "ex_6_5_5",
       "ex_6_5_5_dist"
      ],
-     "lead": "The inference menu builds the normal distribution, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
       "Choose Normal distribution from the drop-down, fill in mean 300 and stdev sqrt(400(0.75)(1-0.75)) , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Inner region, and enter 299.5 and 300.5 as the bounds.",
-      "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value.",
-      "To enter the expression directly, type normaldist(300,sqrt(400(0.75)(1-0.75))).cdf(300.5)-normaldist(300,sqrt(400(0.75)(1-0.75))).cdf(299.5) Copy in an expression line."
+      "Expand Cumulative Probability , click the Inner region, and enter 299.5 and 300.5 as the bounds with the continuity correction for exactly 300 ( 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ).",
+      "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
      "syntax": [
       "300",
       "sqrt(400(0.75)(1-0.75))",
       "Create Distribution",
       "299.5",
-      "300.5",
-      "normaldist(300,sqrt(400(0.75)(1-0.75))).cdf(300.5)-normaldist(300,sqrt(400(0.75)(1-0.75))).cdf(299.5)"
+      "300.5"
      ],
      "result": "Result: P ( 299.5 < X < 300.5 ) ≈ 0.046040307228",
      "values": [
@@ -27444,13 +27446,13 @@
      "lead": "Use Cumulative Distribution Function for P ( X ≤ x ) P of X less than or equal to x , with Distribution set to Normal.",
      "steps": [
       "Click + ( Add a worksheet ) beside the worksheet tab to add an empty worksheet.",
-      "In column C1 , type 299.5 in row 1 and 300.5 in row 2.",
+      "In column C1 , type 299.5 in row 1 and 300.5 in row 2, the bounds with the continuity correction for exactly 300 ( 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ).",
       "Choose Calc › Probability Distributions › Cumulative Distribution Function… The Cumulative Probability window opens.",
       "Set Form of input to A column of values .",
       "Set Values in to C1 .",
       "Set Distribution to Normal .",
       "Replace Mean with 300 .",
-      "Replace Standard deviation with 8.660254 (this field takes a number only, so type the decimal in full).",
+      "Replace Standard deviation with 8.660254 ( 75 the square root of 75 , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "The table shows P(X≤299.5) and P(X≤300.5). Subtract: P ( upper ) − P ( lower ) P open parenthesis upper close parenthesis minus P open parenthesis lower close parenthesis = 0.523020 − 0.476980 = 0.046040 equals 0.523020 minus 0.476980 equals 0.046040 ."
      ],
@@ -27482,7 +27484,7 @@
      ],
      "lead": "Use pnorm for a cumulative probability.",
      "steps": [
-      "At the console, type pnorm(300.5, 300, sqrt(400*0.75*(1-0.75))) - pnorm(299.5, 300, sqrt(400*0.75*(1-0.75))) Copy and press Enter ."
+      "At the console, type pnorm(300.5, 300, sqrt(400*0.75*(1-0.75))) - pnorm(299.5, 300, sqrt(400*0.75*(1-0.75))) Copy and press Enter . The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ."
      ],
      "syntax": [
       "pnorm(300.5, 300, sqrt(400*0.75*(1-0.75))) - pnorm(299.5, 300, sqrt(400*0.75*(1-0.75)))",
@@ -27516,7 +27518,7 @@
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
       "Replace the 0 in Mean (μ) with 300 and the 1 in SD (σ) with sqrt(400*0.75*(1-0.75)) the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis . Type sqrt in lower case.",
-      "From the region dropdown choose Between and enter 299.5 in the first box and 300.5 in the box after and .",
+      "From the region dropdown choose Between and enter 299.5 in the first box and 300.5 in the box after and , the bounds with the continuity correction for exactly 300 ( 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ).",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
      ],
@@ -27554,7 +27556,7 @@
       "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
       "In Target Variable , type p .",
       "In Function group , choose CDF & Noncentral CDF , then double-click Cdf.Normal in Functions and Special Variables ; CDF.NORMAL(?,?,?) appears in Numeric Expression .",
-      "P ( 299.5 < X < 300.5 ) = P ( X < 300.5 ) − P ( X < 299.5 ) P open parenthesis 299.5 less than X less than 300.5 close parenthesis equals P open parenthesis X less than 300.5 close parenthesis minus P open parenthesis X less than 299.5 close parenthesis , so complete the expression so it reads CDF.NORMAL(300.5,300,SQRT(400*0.75*(1-0.75))) - CDF.NORMAL(299.5,300,SQRT(400*0.75*(1-0.75))) , then click OK .",
+      "The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 . P ( 299.5 < X < 300.5 ) = P ( X < 300.5 ) − P ( X < 299.5 ) P open parenthesis 299.5 less than X less than 300.5 close parenthesis equals P open parenthesis X less than 300.5 close parenthesis minus P open parenthesis X less than 299.5 close parenthesis , so complete the expression so it reads CDF.NORMAL(300.5,300,SQRT(400*0.75*(1-0.75))) - CDF.NORMAL(299.5,300,SQRT(400*0.75*(1-0.75))) , then click OK . An argument may itself be an expression, so nothing is rounded before the area is computed.",
       "In Variable View , click the Decimals cell for p , select its value, type 5 and press Enter ; then read the value in column p in Data View ."
      ],
      "syntax": [
@@ -27590,26 +27592,25 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 300 and Std. Dev. 8.660254.",
-      "This field takes a number only, so type the decimal in full.",
+      "Leave Distribution on Normal and enter Mean 300 and Std. Dev. 8.660254 ( 75 the square root of 75 , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
-      "Under Probability Options choose q1 < X <= q2 , type 300.5 in Value 2 and press Tab , then type 299.5 in Value 1 and press Tab . JMP does not accept a Value 1 larger than the Value 2 shown.",
+      "Under Probability Options choose q1 < X <= q2 , type 300.5 in Value 2 and press Tab , then type 299.5 in Value 1 and press Tab . JMP does not accept a Value 1 larger than the Value 2 shown. The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 .",
       "Read Probability beneath the options: 0.0460.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(300.5, 300, Sqrt(400*0.75*(1-0.75))) - Normal Distribution(299.5, 300, Sqrt(400*0.75*(1-0.75))) Normal Distribution, open parenthesis, 300.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 299.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice.",
-      "Read the value in the new column: 0.04604."
+      "Enter Normal Distribution(300.5, 300, Sqrt(400*0.75*(1-0.75))) - Normal Distribution(299.5, 300, Sqrt(400*0.75*(1-0.75))) Normal Distribution, open parenthesis, 300.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 299.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 .",
+      "Read the value in the new column: 0.0460403072."
      ],
      "syntax": [
       "Normal Distribution(300.5, 300, Sqrt(400*0.75*(1-0.75))) - Normal Distribution(299.5, 300, Sqrt(400*0.75*(1-0.75)))",
       "Normal Distribution"
      ],
-     "result": "Result: P ( 299.5 < X < 300.5 ) ≈ 0.04604",
+     "result": "Result: P ( 299.5 < X < 300.5 ) ≈ 0.0460403072",
      "values": [
       "299.5",
       "300.5",
-      "0.04604"
+      "0.0460403072"
      ],
      "verified": false,
      "media": [
@@ -27626,7 +27627,7 @@
      "lead": "Use the Normal page with the standard deviation of the binomial distribution.",
      "steps": [
       "Choose Continuous Distributions › Normal .",
-      "Choose Between two values from Region , type 300 in Mean (μ) , sqrt(400*0.75*(1-0.75)) in Standard deviation (σ) , 299.5 in Lower x value and 300.5 in Upper x value , and click Calculate ."
+      "Choose Between two values from Region , type 300 in Mean (μ) , sqrt(400*0.75*(1-0.75)) in Standard deviation (σ) , 299.5 in Lower x value and 300.5 in Upper x value , and click Calculate . The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ."
      ],
      "syntax": [
       "sqrt(400*0.75*(1-0.75))"
