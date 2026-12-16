@@ -2785,6 +2785,20 @@ def _wo_contains(v, seg):
     return seg in _wo_norm(v)
 
 
+def check_one_correct_shown(q, out):
+    """A free-response step marks ONE answer correct: the technology answer, first. Another accepted route keeps
+    credit 100 with isCorrect false, or QB shows every one as 'the correct answer' (CLAUDE.md dual correct answers;
+    BEG 4e 10.4.TH4 deploy read-back, 2026-12-16)."""
+    for si, st in enumerate(q.get("steps") or []):
+        if str(st.get("answerType", "")).lower() != "freeresponse":
+            continue
+        marked = [k for k, a in enumerate(st.get("answers") or []) if str(a.get("isCorrect")).lower() == "true"]
+        if len(marked) > 1:
+            out.append(f"steps[{si}]: {len(marked)} answers are marked correct (answers {marked}) -- keep isCorrect "
+                       f"true on the technology answer only (first); every other accepted route stays at credit 100 with "
+                       f"isCorrect false, or QB shows each one as the correct answer (dual correct answers rule, 2026-12-16)")
+
+
 def check_work_once(q, errors):
     """Work a value out once (Elite 7.3.RD1 and 7.3.TB9, 2026-12-16).
     1 A result line shows the numbers substituted before its value: 'sigma = sqrt(p(1-p)/n) ~ 0.013257' with
@@ -8611,6 +8625,7 @@ def run_checks(data):
     check_dfrac_display_size(data, elite_promoted)
     check_one_calculation_split(data, warnings)
     check_work_once(data, errors)                    # Elite 7.3.RD1/TB9, 2026-12-16
+    check_one_correct_shown(data, elite_promoted)    # dual correct answers, 2026-12-16
     check_fr_wrong_answers(data, elite_promoted)
     check_result_before_calculation(data, warnings)
     check_comparison_in_prose(data, warnings)
