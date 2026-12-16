@@ -1368,12 +1368,12 @@
     "6.3.2",
     "6.3.3a",
     "6.3.3b",
-    "6.3.3c"
-   ],
-   "ot_not_walked": [
+    "6.3.3c",
     "6.5.3",
     "6.5.4",
-    "6.5.5",
+    "6.5.5"
+   ],
+   "ot_not_walked": [
     "7.2.1a",
     "7.2.1b",
     "7.2.2",
@@ -1385,7 +1385,7 @@
     "7.3.4"
    ],
    "status": "walked",
-   "why": "walked in 14 of 26 OT panels"
+   "why": "walked in 17 of 26 OT panels"
   },
   {
    "operation": "Inverse Normal",
@@ -2515,6 +2515,7 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "32.0.0.0.0",
     "unknown (before manifest)"
    ],
    "ot_walked": [
@@ -2695,6 +2696,7 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "32.0.0.0.0",
     "unknown (before manifest)"
    ],
    "ot_walked": [

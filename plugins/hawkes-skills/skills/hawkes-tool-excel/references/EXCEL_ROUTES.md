@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-16)
 
-Operations: 94 (Function Finder). walked 24, built, not walked 34, FF only 36, gap 0. OT Excel panels walked: 75 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
+Operations: 94 (Function Finder). walked 24, built, not walked 34, FF only 36, gap 0. OT Excel panels walked: 78 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20206.
 
 ## Operations
 
@@ -91,7 +91,7 @@ Operations: 94 (Function Finder). walked 24, built, not walked 34, FF only 36, g
 | Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | POISSON.DIST | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | NORM.INV, NORM.S.INV | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (23) | 0 | walked: walked in 23 of 34 OT panels |
+| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (26) | 0 | walked: walked in 26 of 34 OT panels |
 | F Critical Value | 9,11 | F.INV.RT | 5 (2) | 0 | walked: walked in 2 of 5 OT panels |
 | ANOVA (One-Way) | 11 | ToolPak: Anova: Single Factor | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | F.DIST | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |

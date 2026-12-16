@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-16)
 
-Operations: 94 (Function Finder). walked 19, built, not walked 29, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 75 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 19, built, not walked 29, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 78 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -95,8 +95,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Discrete Random Variable | 5 | List, Menu: Export to the expression list, Menu: Probability Distribution, discretedist, stdev, var | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
 | Hypergeometric Distribution | 5 | nCr | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, poissondist | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
-| Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist | 21 (18) | 20 | walked: walked in 18 of 21 OT panels |
-| Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (27) | 33 | walked: walked in 27 of 39 OT panels |
+| Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist | 21 (21) | 20 | walked: walked in 21 of 21 OT panels |
+| Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (30) | 33 | walked: walked in 30 of 39 OT panels |
 | Two-Proportion z-Test | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions, length, total | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (independent) | 11 | Arithmetic, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: Probability Distribution, Menu: inference > t-test, length, mean, sqrt, stdev | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (paired) | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > t-test | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
@@ -142,7 +142,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | Route | Kind | OT | QB | FF | Source |
 |---|---|---|---|---|---|
 | ! | function | 7 | 1 | 2 | desmos_counting |
-| .cdf | method | 22 | 0 | 10 | desmos_cdf |
+| .cdf | method | 19 | 0 | 10 | desmos_cdf |
 | .inversecdf | method | 16 | 2 | 9 | desmos_inversecdf |
 | .pdf | method | 7 | 0 | 4 | desmos_pdf |
 | .random | method | 1 | 0 | 1 | desmos_random_help |
@@ -191,7 +191,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | min | function | 2 | 0 | 2 | desmos_functions |
 | nCr | function | 12 | 6 | 4 | desmos_counting |
 | nPr | function | 5 | 2 | 1 | desmos_counting |
-| normaldist | function | 25 | 2 | 7 | desmos_normaldist, desmos_distributions |
+| normaldist | function | 22 | 2 | 7 | desmos_normaldist, desmos_distributions |
 | poissondist | function | 7 | 0 | 4 | desmos_distributions |
 | quantile | function | 1 | 0 | 0 | desmos_functions, desmos_quantile_method |
 | quartile | function | 5 | 1 | 1 | desmos_functions, desmos_boxplot |

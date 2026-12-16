@@ -1,6 +1,6 @@
 # R routes (built 2026-12-16)
 
-Operations: 94 (Function Finder). walked 23, built, not walked 33, FF only 38, gap 0, not in R 0. OT R panels walked: 75 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 23, built, not walked 33, FF only 38, gap 0, not in R 0. OT R panels walked: 78 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -93,7 +93,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Hypergeometric Distribution | 5 | dhyper, phyper | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | data.frame, dpois, ppois | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | qnorm | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (11) | 23 | walked: walked in 11 of 23 OT panels |
+| Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | aov, c, factor, qf, rep, summary | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | pf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |

@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-16",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-14",
+  "minitab_version_now": "web-2026-12-16",
   "ot_panels_no_route": [],
   "qb_files_no_route": [
    "BEG_4e_3_3_TB8"
@@ -350,9 +350,9 @@
     "6.3.3a": "walked",
     "6.3.3b": "walked",
     "6.3.3c": "walked",
-    "6.5.3": "not walked",
-    "6.5.4": "not walked",
-    "6.5.5": "not walked",
+    "6.5.3": "walked",
+    "6.5.4": "walked",
+    "6.5.5": "walked",
     "7.2.1a": "not walked",
     "7.2.1b": "not walked",
     "7.2.2": "not walked",
