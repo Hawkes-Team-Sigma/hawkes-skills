@@ -85,7 +85,8 @@ def e10_hits(chunk, tool):
     body = re.sub(r'<b><span aria-hidden="true">.*?</b>', ' ', body, flags=re.S)  # UI labels with a twin
     body = re.sub(r'(alt|aria-label|title|data-[a-z-]+)="[^"]*"', '', body)
     t = text_of(body)
-    return ['plain-text math: %s' % m.group(0) for m in re.finditer(r'\bP\s*\(\s*[^)]{0,40}\)', t)
+    # OT walk 6.4 T4: up to 200 characters inside (the 40 cap missed 4.6.2b's 46-character event).
+    return ['plain-text math: %s' % m.group(0) for m in re.finditer(r'\bP\s*\(\s*[^)]{0,200}\)', t)
             if not screen_label(m, t, tool)]
 
 
@@ -248,6 +249,18 @@ def ff_rules():
     return rows
 
 
+# OT walk 6.4 F39: the console shows 40 hits per rule; --out gets every hit (the 6.3 --ff list stopped
+# at '... 120 more', so the Finder and INSTR hits could not be read in full).
+CAP, MORE = '\x00', '\x01'
+
+
+def _emit(lines, out):
+    if out:
+        full = [l[1:] if l.startswith(CAP) else l for l in lines if not l.startswith(MORE)]
+        open(out, 'w', encoding='utf-8').write('\n'.join(full) + '\n')
+    print('\n'.join(l[1:] if l.startswith(MORE) else l for l in lines if not l.startswith(CAP)))
+
+
 def ff_main(a):
     rows = ff_rules()
     by_rule = collections.defaultdict(list)
@@ -259,16 +272,13 @@ def ff_main(a):
         rr = by_rule[rule]
         lines.append('\n%s: %d hit(s) (Finder %d, INSTR %d)' % (rule, len(rr), sum(1 for w, _ in rr if w.startswith('Finder')),
                                                            sum(1 for w, _ in rr if w.startswith('INSTR'))))
-        for where, d in rr[:40]:
-            lines.append('  %s %s' % (where, d))
+        for k, (where, d) in enumerate(rr):
+            lines.append((CAP if k >= 40 else '') + '  %s %s' % (where, d))
         if len(rr) > 40:
-            lines.append('  ... %d more' % (len(rr) - 40))
+            lines.append(MORE + '  ... %d more (every hit is in --out)' % (len(rr) - 40))
     if not by_rule:
         lines.append('all rules pass')
-    txt = '\n'.join(lines)
-    if a.out:
-        open(a.out, 'w', encoding='utf-8').write(txt + '\n')
-    print(txt)
+    _emit(lines, a.out)
     sys.exit(1 if by_rule else 0)
 
 
@@ -356,16 +366,13 @@ def main():
         rows = by_rule[rule]
         wid = len({r[0] for r in rows})
         lines.append('\n%s: %d hit(s) in %d widget(s)' % (rule, len(rows), wid))
-        for ex, tool, d in rows[:40]:
-            lines.append('  %s %s %s' % (ex, tool, d))
+        for k, (ex, tool, d) in enumerate(rows):
+            lines.append((CAP if k >= 40 else '') + '  %s %s %s' % (ex, tool, d))
         if len(rows) > 40:
-            lines.append('  ... %d more' % (len(rows) - 40))
+            lines.append(MORE + '  ... %d more (every hit is in --out)' % (len(rows) - 40))
     if not by_rule:
         lines.append('all rules pass')
-    txt = '\n'.join(lines)
-    if a.out:
-        open(a.out, 'w', encoding='utf-8').write(txt + '\n')
-    print(txt)
+    _emit(lines, a.out)
     sys.exit(1 if by_rule else 0)
 
 
