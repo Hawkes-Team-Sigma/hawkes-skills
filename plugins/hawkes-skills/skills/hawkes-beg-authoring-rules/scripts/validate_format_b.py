@@ -7516,10 +7516,24 @@ def check_sbs_header_matches_solution(q, warnings):
             continue
         mh, ms = _OPENER.match(h), _OPENER.match(s)
         if mh and ms and mh.group(1) != ms.group(1):
+            # Say which one is right, so the fix goes the right way: the tutor-header standard is
+            # 'You were asked to ..., for the following ...' (Elite, lesson 3.2). 3.2.CQ1, 2026-12-16:
+            # the SBS lacked the comma and a fix that copied the SBS into the Solution broke the standard.
+            std = re.compile(r",\s+for the following\b")
+            h_ok, s_ok = bool(std.search(mh.group(1))), bool(std.search(ms.group(1)))
+            if s_ok and not h_ok:
+                fix = (f"the Solution's opener is the standard; copy it, and the setup after it, into the SBS "
+                       f"header: '{ms.group(1)}'")
+            elif h_ok and not s_ok:
+                fix = (f"the SBS header's opener is the standard; copy it into the Solution and every other "
+                       f"tutor: '{mh.group(1)}'")
+            else:
+                fix = ("write every tutor's opener in the standard form 'You were asked to ..., for the "
+                       "following ...' (TUTOR_HEADER_STANDARD), the same in each")
             warnings.append(
                 f"{label}.stepByStepHeader: SBS header opener differs from the "
-                f"Solution's — '{mh.group(1)}' vs '{ms.group(1)}'; all the headers "
-                f"should be the same (Elite, 4.5.TB35, 2026-10-29)")
+                f"Solution's — '{mh.group(1)}' vs '{ms.group(1)}'; {fix} "
+                f"(Elite, 4.5.TB35, 2026-10-29)")
 
 
 _LONE_EXPR = re.compile(r"(?:^|<br\s*/?>)\s*(@Expression\[\d+\])\s*<br\s*/?>")
