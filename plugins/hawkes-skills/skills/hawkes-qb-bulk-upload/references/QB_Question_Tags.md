@@ -83,3 +83,13 @@ QB Collector 4.39.5 and later write a question's tags into the writer file by na
 becomes its number from the table, and `_testOnly: true` adds 1. A name that isn't in the table stops the build,
 and no file is written. Write the names exactly as the table gives them. A writer file with no `qbTags` and no
 `_testOnly` uploads with no tags, as before.
+
+## HQ Writer (updating a question already in QB)
+
+HQ Writer 2.11.60 and later set the tags when they paste a writer file into a question:
+
+- `qbTags` replaces the question's tags (2–21) with the names listed. `"qbTags": []` removes them all.
+- `_testOnly` set to true or false turns Test Only on or off.
+- A file with neither leaves the question's tags as they are.
+- A name that isn't in the table is left out, and the Writer shows a warning.
+- `bulkReplace` mode still keeps the question's own tags.
