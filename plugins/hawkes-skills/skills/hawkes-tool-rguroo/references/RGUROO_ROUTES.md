@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-16)
+# Rguroo routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 24, built, not walked 27, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 78 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 27, built, not walked 24, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 80 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -62,10 +62,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Confidence Interval: Standard Deviation | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Inverse t  (t critical value) | 8 | Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous | 5 (0) | 7 | built, not walked: no OT panel walked yet |
-| Minimum Sample Size | 8 | Art of Stat > Find Sample Size, R code (Transform), Transform | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| t-Interval (mean, sigma unknown) | 8 | Import Dataset, Mean Inference > One Population | 3 (0) | 4 | built, not walked: no OT panel walked yet |
 | t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (0) | 7 | built, not walked: no OT panel walked yet |
-| z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
@@ -94,6 +91,9 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (21) | 20 | walked: walked in 21 of 21 OT panels |
 | Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (22) | 33 | walked: walked in 22 of 31 OT panels |
+| Minimum Sample Size | 8 | Art of Stat > Find Sample Size, R code (Transform), Transform | 4 (1) | 2 | walked: walked in 1 of 4 OT panels |
+| t-Interval (mean, sigma unknown) | 8 | Import Dataset, Mean Inference > One Population | 3 (1) | 4 | walked: walked in 1 of 3 OT panels |
+| z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (1) | 4 | walked: walked in 1 of 3 OT panels |
 | F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (1) | 4 | walked: walked in 1 of 2 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | Continuous: F, Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
@@ -168,4 +168,4 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Variance Inference > Two Population | analytics | 6 | 0 | 1 | rguroo_two_var |
 | nCr | typed | 8 | 5 | 1 | rguroo_applets, desmos_counting |
 | nPr | typed | 5 | 2 | 1 | rguroo_applets, desmos_counting |
-| sqrt | typed | 11 | 11 | 0 | rguroo_formula_field |
+| sqrt | typed | 11 | 12 | 0 | rguroo_formula_field |

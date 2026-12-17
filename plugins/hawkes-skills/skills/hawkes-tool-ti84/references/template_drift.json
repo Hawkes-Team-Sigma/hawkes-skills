@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "tool": "TI-84",
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 37,
+   "R": 41,
    "E": 2,
-   "D": 2,
+   "D": 1,
    "C": 1,
    "B": 1
   },
@@ -84,7 +84,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AD"
    ]
   },
   {
@@ -202,7 +202,9 @@
    "operations": [
     "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: math pattern not found: <span aria-hidden=\"true\"><var>p&#770;</var></span><span class=\"sr-only\">p hat(?:"
+   ]
   },
   {
    "template": "8.5_sd_interval",
@@ -546,7 +548,9 @@
    "operations": [
     "z-Interval (mean, sigma known)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.6_other_technologies_inline.html): 8.1_z_interval_ot: post_re pattern not found: replace <b>Confidence level</b> with (<span style=\"backgroun"
+   ]
   },
   {
    "template": "8.1_min_sample_size_mean_ot",
@@ -560,7 +564,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.8_other_technologies_inline.html): 8.1_min_sample_size_mean_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
    ]
   },
   {
@@ -574,7 +578,9 @@
    "operations": [
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.5_other_technologies_inline.html): 8.4_min_sample_size_proportion_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
+   ]
   },
   {
    "template": "8.2_t_probability_ff",

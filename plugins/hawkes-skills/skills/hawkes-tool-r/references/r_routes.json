@@ -1,13 +1,17 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "functions_not_in_catalog": {
-   "ff": {},
-   "ot": {},
+   "ff": {
+    "BSDA::nsize": 2
+   },
+   "ot": {
+    "BSDA::nsize": 3
+   },
    "qb": {
     "scan": 8,
     "vvpnorm": 1
@@ -1298,8 +1302,7 @@
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
-    "8.3.3"
+    "8.2.6"
    ],
    "qb_files": [
     "BEG_4e_8_2_RD1",
@@ -1318,8 +1321,7 @@
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
-    "8.3.3"
+    "8.2.6"
    ],
    "status": "built, not walked",
    "why": "no OT panel walked yet"
@@ -1342,51 +1344,35 @@
     "z-Interval (mean, sigma known)"
    ],
    "routes": [
-    "Arithmetic",
-    "c",
+    "install.packages",
     "length",
     "mean",
-    "qnorm",
-    "sd",
-    "sqrt"
+    "BSDA::zsum.test"
    ],
    "key_routes": [
     "mean",
-    "qnorm",
-    "sd"
+    "BSDA::zsum.test"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/zsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+   ],
    "ot_examples": [
-    "8.1.6",
-    "8.1.8",
-    "8.4.4",
-    "8.4.5",
-    "8.4.6a",
-    "8.4.6c"
+    "8.1.6"
    ],
-   "qb_files": [
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_1_RD2",
-    "BEG_4e_8_1_TB17-24",
-    "BEG_4e_8_1_TB5-8",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_8_4_TH4",
-    "BEG_4e_8_4_TH9"
-   ],
+   "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
-    "8.1.6",
-    "8.1.8",
-    "8.4.4",
-    "8.4.5",
-    "8.4.6a",
-    "8.4.6c"
+   "ot_walked": [
+    "8.1.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1423,7 +1409,6 @@
     "8.2.4",
     "8.2.5",
     "8.2.6",
-    "8.3.3",
     "8.3.4"
    ],
    "qb_files": [
@@ -1444,7 +1429,6 @@
     "8.2.4",
     "8.2.5",
     "8.2.6",
-    "8.3.3",
     "8.3.4"
    ],
    "status": "built, not walked",
@@ -1477,11 +1461,7 @@
    ],
    "sources": [],
    "ot_examples": [
-    "8.1.6",
-    "8.1.8",
     "8.4.4",
-    "8.4.5",
-    "8.4.6a",
     "8.4.6c"
    ],
    "qb_files": [
@@ -1498,11 +1478,7 @@
    ],
    "ot_walked": [],
    "ot_not_walked": [
-    "8.1.6",
-    "8.1.8",
     "8.4.4",
-    "8.4.5",
-    "8.4.6a",
     "8.4.6c"
    ],
    "status": "built, not walked",
@@ -1869,21 +1845,23 @@
     "z-Test (mean, sigma known)"
    ],
    "routes": [
-    "abs",
-    "length",
-    "mean",
-    "pnorm",
+    "install.packages",
     "qnorm",
-    "sqrt"
+    "BSDA::z.test",
+    "BSDA::zsum.test"
    ],
    "key_routes": [
-    "mean",
-    "pnorm",
-    "qnorm"
+    "qnorm",
+    "BSDA::z.test",
+    "BSDA::zsum.test"
    ],
    "sources": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/z.test.html",
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/zsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
     "https://search.r-project.org/R/refmans/stats/html/Normal.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html"
    ],
    "ot_examples": [
     "10.2.1",
@@ -1895,6 +1873,7 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "4.6.2",
     "unknown (before manifest)"
    ],
    "ot_walked": [],
@@ -1927,24 +1906,27 @@
     "t-Test (mean, sigma unknown)"
    ],
    "routes": [
-    "abs",
+    "install.packages",
     "length",
     "mean",
-    "pt",
     "qt",
     "sd",
     "sqrt",
-    "t.test"
+    "t.test",
+    "BSDA::tsum.test"
    ],
    "key_routes": [
     "mean",
-    "pt",
     "qt",
     "sd",
-    "t.test"
+    "t.test",
+    "BSDA::tsum.test"
    ],
    "sources": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/tsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
     "https://search.r-project.org/R/refmans/stats/html/TDist.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
@@ -1956,7 +1938,7 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
    "ot_walked": [],
    "ot_not_walked": [
@@ -2010,6 +1992,7 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "4.6.2",
     "unknown (before manifest)"
    ],
    "ot_walked": [],
@@ -2981,51 +2964,29 @@
     "Minimum Sample Size"
    ],
    "routes": [
-    "Arithmetic",
-    "ceiling",
+    "install.packages",
     "min",
-    "pchisq",
-    "qnorm"
+    "pchisq"
    ],
    "key_routes": [
-    "pchisq",
-    "qnorm"
+    "pchisq"
    ],
    "sources": [
-    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html",
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/nsize.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/00Index.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html"
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html"
    ],
    "ot_examples": [
-    "8.1.6",
-    "8.1.8",
-    "8.4.4",
-    "8.4.5",
-    "8.4.6a",
-    "8.4.6c",
     "8.5.6"
    ],
-   "qb_files": [
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_1_RD2",
-    "BEG_4e_8_1_TB17-24",
-    "BEG_4e_8_1_TB5-8",
-    "BEG_4e_8_4_CQ3",
-    "BEG_4e_8_4_TH4",
-    "BEG_4e_8_4_TH9"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
    "ot_walked": [],
    "ot_not_walked": [
-    "8.1.6",
-    "8.1.8",
-    "8.4.4",
-    "8.4.5",
-    "8.4.6a",
-    "8.4.6c",
     "8.5.6"
    ],
    "status": "built, not walked",

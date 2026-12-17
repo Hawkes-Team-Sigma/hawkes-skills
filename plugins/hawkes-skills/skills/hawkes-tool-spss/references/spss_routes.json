@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "qb_books": "BEG4",
-  "spss_version_now": "32.0.0.0 (134)",
+  "spss_version_now": "32.0.0.0",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [],
@@ -1556,17 +1556,19 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
+    "32.0.0.0",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.1.6",
-    "8.1.8",
+    "8.1.8"
+   ],
+   "ot_not_walked": [
     "8.4.5",
     "8.4.6a"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 2 of 4 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -3207,19 +3209,21 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
+    "32.0.0.0",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.1.6",
-    "8.1.8",
+    "8.1.8"
+   ],
+   "ot_not_walked": [
     "8.3.3",
     "8.4.5",
     "8.4.6a",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 2 of 6 OT panels"
   },
   {
    "operation": "Filtering Data",

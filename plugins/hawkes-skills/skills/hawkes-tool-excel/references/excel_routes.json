@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "qb_books": "BEG4",
-  "excel_version_now": "16.0.20625.20206",
+  "excel_version_now": "16.0.20625.20232",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
  },
  "operations": [
@@ -1359,16 +1359,18 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
-    "16.0.20625.20142"
+    "16.0.20625.20142",
+    "16.0.20625.20232"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.6"
+   ],
    "ot_not_walked": [
-    "8.1.6",
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 3 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1468,16 +1470,18 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
-    "16.0.20625.20142"
+    "16.0.20625.20142",
+    "16.0.20625.20232"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.6"
+   ],
    "ot_not_walked": [
-    "8.1.6",
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 3 OT panels"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",
@@ -3082,17 +3086,19 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
+    "16.0.20625.20232",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
-    "8.1.8",
     "8.4.5",
     "8.4.6a",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

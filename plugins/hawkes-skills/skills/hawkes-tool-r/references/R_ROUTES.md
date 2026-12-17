@@ -1,6 +1,6 @@
-# R routes (built 2026-12-16)
+# R routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 23, built, not walked 33, FF only 38, gap 0, not in R 0. OT R panels walked: 78 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 24, built, not walked 32, FF only 38, gap 0, not in R 0. OT R panels walked: 80 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -53,13 +53,12 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Box Plot | 3 | boxplot, bxp, c, data.frame, list, matrix | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, min, quantile, sd, sqrt, sum, summary, table, var | 11 (0) | 4 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | c, ecdf, quantile | 6 (0) | 3 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Proportion | 8 | Arithmetic, qnorm, sqrt | 6 (0) | 7 | built, not walked: no OT panel walked yet |
+| Confidence Interval: Proportion | 8 | Arithmetic, qnorm, sqrt | 2 (0) | 7 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Arithmetic, c, length, qchisq, sqrt, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Arithmetic, c, length, qchisq, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Arithmetic, qt | 6 (0) | 6 | built, not walked: no OT panel walked yet |
-| Minimum Sample Size | 8 | Arithmetic, ceiling, min, pchisq, qnorm | 7 (0) | 7 | built, not walked: no OT panel walked yet |
-| t-Interval (mean, sigma unknown) | 8 | Arithmetic, c, qt, sqrt, t.test | 7 (0) | 6 | built, not walked: no OT panel walked yet |
-| z-Interval (mean, sigma known) | 8 | Arithmetic, c, length, mean, qnorm, sd, sqrt | 6 (0) | 7 | built, not walked: no OT panel walked yet |
+| Inverse t  (t critical value) | 8 | Arithmetic, qt | 5 (0) | 6 | built, not walked: no OT panel walked yet |
+| Minimum Sample Size | 8 | install.packages, min, pchisq | 1 (0) | 0 | built, not walked: no OT panel walked yet |
+| t-Interval (mean, sigma unknown) | 8 | Arithmetic, c, qt, sqrt, t.test | 6 (0) | 6 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Arithmetic, c, qnorm, sqrt | 3 (0) | 3 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Arithmetic, c, diff, length, mean, qt, sd, sqrt, t.test | 6 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | c, mean, sd, t.test | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -70,8 +69,8 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Chi-Square Test for Goodness of Fit | 10 | c, chisq.test, qchisq, table | 7 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for a Variance / Standard Deviation | 10 | Arithmetic, length, min, pchisq, qchisq, sd | 7 (0) | 1 | built, not walked: no OT panel walked yet |
 | One-Proportion z-Test | 10 | Arithmetic, length, prop.test, qnorm, sqrt, sum | 6 (0) | 0 | built, not walked: no OT panel walked yet |
-| t-Test (mean, sigma unknown) | 10 | abs, length, mean, pt, qt, sd, sqrt, t.test | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| z-Test (mean, sigma known) | 10 | abs, length, mean, pnorm, qnorm, sqrt | 6 (0) | 0 | built, not walked: no OT panel walked yet |
+| t-Test (mean, sigma unknown) | 10 | install.packages, length, mean, qt, sd, sqrt, t.test, BSDA::tsum.test | 3 (0) | 0 | built, not walked: no OT panel walked yet |
+| z-Test (mean, sigma known) | 10 | install.packages, qnorm, BSDA::z.test, BSDA::zsum.test | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | Coefficient of Determination  r² | 12 | lm, summary | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Interval for Slope | 12 | c, confint, lm | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Intervals for Slope & y-Intercept | 12 | confint, lm | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
@@ -94,6 +93,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Poisson Distribution | 5 | data.frame, dpois, ppois | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | qnorm | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
+| z-Interval (mean, sigma known) | 8 | install.packages, length, mean, BSDA::zsum.test | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | aov, c, factor, qf, rep, summary | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | pf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
@@ -121,27 +121,27 @@ Helpers (generic) are listed too; only non-helper functions make an operation a 
 
 Names typed in code that the catalog does not know (user variables such as `x(` are rare; most are real functions to add):
 
-- FF: none
-- OT: none
+- FF: BSDA::nsize (2)
+- OT: BSDA::nsize (3)
 - QB: scan (8), vvpnorm (1)
 
 ## Where used
 
 | Function | Help page | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| Arithmetic | base/Arithmetic | 55 | 21 | 18 | yes |
+| Arithmetic | base/Arithmetic | 50 | 21 | 16 | yes |
 | HoltWinters | stats/HoltWinters | 0 | 0 | 7 | yes |
 | IQR | stats/IQR | 1 | 0 | 1 | yes |
 | TukeyHSD | stats/TukeyHSD | 0 | 0 | 1 | yes |
 | abline | graphics/abline | 1 | 0 | 2 | yes |
-| abs | base/MathFun | 1 | 0 | 7 | yes |
+| abs | base/MathFun | 0 | 0 | 5 | yes |
 | aov | stats/aov | 1 | 0 | 3 | yes |
 | barplot | graphics/barplot | 5 | 0 | 4 | yes |
 | binom.test | stats/binom.test | 0 | 0 | 1 | yes |
 | boxplot | graphics/boxplot | 1 | 0 | 1 | yes |
 | bxp | graphics/bxp | 1 | 0 | 1 | yes |
-| c | base/c | 49 | 22 | 56 | yes |
-| ceiling | base/Round | 3 | 2 | 1 | yes |
+| c | base/c | 49 | 22 | 55 | yes |
+| ceiling | base/Round | 0 | 2 | 0 | yes |
 | chisq.test | stats/chisq.test | 4 | 2 | 2 | yes |
 | choose | base/Special | 8 | 5 | 1 | yes |
 | colSums | base/colSums | 2 | 2 | 1 | yes |
@@ -164,10 +164,10 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | fitted | stats/fitted.values | 0 | 0 | 7 | yes |
 | fivenum | stats/fivenum | 4 | 1 | 1 | yes |
 | hist | graphics/hist | 2 | 0 | 1 | yes |
-| install.packages | utils/install.packages | 7 | 3 | 5 | yes |
+| install.packages | utils/install.packages | 18 | 3 | 9 | yes |
 | kruskal.test | stats/kruskal.test | 0 | 0 | 1 | yes |
 | legend | graphics/legend | 2 | 0 | 0 | yes |
-| length | base/length | 3 | 0 | 13 | yes |
+| length | base/length | 3 | 0 | 12 | yes |
 | library | base/library | 0 | 0 | 2 | **no** |
 | lines | graphics/lines | 0 | 0 | 2 | yes |
 | list | base/list | 1 | 0 | 2 | **no** |
@@ -175,7 +175,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | matlines | graphics/matplot | 0 | 0 | 2 | yes |
 | matrix | base/matrix | 3 | 2 | 1 | yes |
 | max | base/Extremes | 0 | 0 | 3 | **no** |
-| mean | base/mean | 10 | 4 | 10 | yes |
+| mean | base/mean | 10 | 4 | 9 | yes |
 | median | stats/median | 5 | 2 | 1 | yes |
 | min | base/Extremes | 1 | 0 | 5 | **no** |
 | mode | base/mode | 1 | 0 | 0 | yes |
@@ -190,18 +190,18 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | phyper | stats/Hypergeometric | 2 | 0 | 2 | yes |
 | pie | graphics/pie | 1 | 0 | 1 | yes |
 | plot | graphics/plot.default | 1 | 0 | 8 | yes |
-| pnorm | stats/Normal | 26 | 23 | 6 | yes |
+| pnorm | stats/Normal | 23 | 23 | 5 | yes |
 | ppois | stats/Poisson | 3 | 6 | 2 | yes |
 | predict | stats/predict.lm | 0 | 0 | 6 | yes |
 | prop.table | base/proportions | 0 | 0 | 2 | yes |
 | prop.test | stats/prop.test | 5 | 0 | 2 | yes |
-| pt | stats/TDist | 3 | 0 | 2 | yes |
+| pt | stats/TDist | 0 | 0 | 1 | yes |
 | qchisq | stats/Chisquare | 11 | 3 | 6 | yes |
 | qf | stats/Fdist | 7 | 0 | 3 | yes |
-| qnorm | stats/Normal | 27 | 19 | 8 | yes |
+| qnorm | stats/Normal | 23 | 19 | 6 | yes |
 | qqline | stats/qqnorm | 0 | 0 | 2 | yes |
 | qqnorm | stats/qqnorm | 0 | 0 | 3 | yes |
-| qt | stats/TDist | 16 | 9 | 6 | yes |
+| qt | stats/TDist | 15 | 9 | 6 | yes |
 | qtukey | stats/Tukey | 0 | 0 | 1 | yes |
 | quantile | stats/quantile | 5 | 2 | 2 | yes |
 | rbind | base/cbind | 5 | 0 | 0 | yes |
@@ -213,11 +213,11 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | randtests::runs.test | randtests/runs.test | 0 | 0 | 1 | yes |
 | sample | base/sample | 1 | 5 | 1 | yes |
 | scale | base/scale | 0 | 0 | 1 | yes |
-| sd | stats/sd | 5 | 1 | 6 | yes |
+| sd | stats/sd | 5 | 1 | 5 | yes |
 | seq | base/seq | 2 | 0 | 3 | **no** |
 | shapiro.test | stats/shapiro.test | 0 | 0 | 1 | yes |
 | sort | base/sort | 1 | 0 | 3 | yes |
-| sqrt | base/MathFun | 37 | 26 | 17 | yes |
+| sqrt | base/MathFun | 29 | 26 | 15 | yes |
 | stem | graphics/stem | 3 | 0 | 1 | yes |
 | stripchart | graphics/stripchart | 1 | 0 | 1 | yes |
 | subset | base/subset | 0 | 0 | 1 | yes |
@@ -227,11 +227,11 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | table | base/table | 4 | 0 | 9 | yes |
 | tapply | base/tapply | 0 | 0 | 1 | yes |
 | ts | stats/ts | 0 | 0 | 2 | yes |
-| BSDA::tsum.test | BSDA/tsum.test | 2 | 1 | 1 | yes |
+| BSDA::tsum.test | BSDA/tsum.test | 6 | 1 | 2 | yes |
 | var | stats/cor | 1 | 0 | 3 | yes |
 | var.test | stats/var.test | 0 | 0 | 1 | yes |
 | weighted.mean | stats/weighted.mean | 2 | 3 | 2 | yes |
 | which.max | base/which.min | 1 | 0 | 0 | yes |
 | wilcox.test | stats/wilcox.test | 0 | 0 | 2 | yes |
-| BSDA::z.test | BSDA/z.test | 0 | 0 | 1 | yes |
-| BSDA::zsum.test | BSDA/zsum.test | 5 | 2 | 2 | yes |
+| BSDA::z.test | BSDA/z.test | 0 | 0 | 2 | yes |
+| BSDA::zsum.test | BSDA/zsum.test | 9 | 2 | 4 | yes |

@@ -39,7 +39,9 @@ DIALOGS = [
     ('Analyze > Descriptive Statistics > Q-Q Plots', 'analyze', ['spss_qq_plots'], DS + 'Q-Q Plots'),
     ('Analyze > Descriptive Statistics > Population Descriptives', 'analyze', ['spss_population_descriptives'],
      r'Population Descriptives'),
-    ('Analyze > Compare Means and Proportions > One-Sample T Test', 'analyze', ['spss_one_sample_t'], r'One-Sample T Test'),
+    ('Analyze > Compare Means and Proportions > One-Sample T Test', 'analyze', ['spss_one_sample_t'], r'(?<!Power Analysis›Means›)One-Sample T Test'),
+    # OT walk 8.1 T10 (SP-2): SPSS's own sample-size-for-precision procedure (t-based)
+    ('Analyze > Power Analysis > Means > One-Sample T Test > Precision', 'analyze', ['spss_power_precision'], r'Power Analysis›Means›One-Sample T Test'),
     ('Analyze > Compare Means and Proportions > Independent-Samples T Test', 'analyze', ['spss_independent_samples_t'],
      r'(?<!Summary )Independent-Samples T Test'),
     ('Analyze > Compare Means and Proportions > Summary Independent-Samples T Test', 'analyze',

@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "tool": "Excel",
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 37,
-   "D": 23,
+   "R": 41,
+   "D": 19,
    "E": 2,
    "B": 1
   },
@@ -88,7 +88,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AD"
    ]
   },
   {
@@ -216,7 +216,7 @@
     "Confidence Interval: Proportion"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: math pattern not found: <span aria-hidden=\"true\"><var>p&#770;</var></span><span class=\"sr-only\">p hat(?:"
    ]
   },
   {
@@ -600,7 +600,7 @@
     "Confidence Interval: Proportion"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.6_other_technologies_inline.html): 8.1_z_interval_ot: post_re pattern not found: replace <b>Confidence level</b> with (<span style=\"backgroun"
    ]
   },
   {
@@ -616,7 +616,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.8_other_technologies_inline.html): 8.1_min_sample_size_mean_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
    ]
   },
   {
@@ -632,7 +632,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.5_other_technologies_inline.html): 8.4_min_sample_size_proportion_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
    ]
   },
   {

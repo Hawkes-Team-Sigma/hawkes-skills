@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "qb_books": "BEG4",
-  "excel_version_now": "16.0.20625.20206",
+  "excel_version_now": "16.0.20625.20232",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
  },
  "routes": {
@@ -456,14 +456,14 @@
     "z-Interval (mean, sigma known)"
    ],
    "ot_walk": {
-    "8.1.6": "not walked",
+    "8.1.6": "walked",
     "8.4.4": "not walked",
     "8.4.6c": "not walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4"
    ],
-   "tool_docs_key": null,
+   "tool_docs_key": "excel_confidence_norm",
    "mentioned_only": {},
    "tpl": [
     "8.1_z_interval_ot",
@@ -1656,7 +1656,7 @@
     "6.4.3": "walked",
     "6.4.4": "walked",
     "6.4.5": "walked",
-    "8.1.8": "not walked",
+    "8.1.8": "walked",
     "8.4.5": "not walked",
     "8.4.6a": "not walked",
     "9.1.1": "not walked",
@@ -1978,7 +1978,7 @@
    ],
    "ot_walk": {
     "3.3.1": "not walked",
-    "8.1.8": "not walked",
+    "8.1.8": "walked",
     "8.4.5": "not walked",
     "8.4.6a": "not walked"
    },

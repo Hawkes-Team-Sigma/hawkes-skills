@@ -1,6 +1,6 @@
-# Desmos routes (built 2026-12-16)
+# Desmos routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 19, built, not walked 29, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 78 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 27, built, not walked 21, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 80 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -55,14 +55,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Weighted Moving Average | - | List, List comprehension, total | 0 (0) | 0 | FF only: only shared helpers or a template (List, List comprehension, total) |
 | Box Plot | 3 | List, boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (0) | 6 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Proportion | 8 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 5 (0) | 4 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Standard Deviation | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, chisqdist, sqrt | 13 (0) | 11 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Variance | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, chisqdist | 13 (0) | 11 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, tdist | 12 (0) | 11 | built, not walked: no OT panel walked yet |
-| Minimum Sample Size | 8 | .cdf, .inversecdf, Arithmetic, List, List filter, ceil, chisqdist, min, normaldist | 9 (0) | 2 | built, not walked: no OT panel walked yet |
-| t-Interval (mean, sigma unknown) | 8 | List, Menu: Confidence Interval, Menu: inference > t-test, ttest | 5 (0) | 4 | built, not walked: no OT panel walked yet |
-| t-Probability (cdf) | 8 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, tdist | 10 (0) | 9 | built, not walked: no OT panel walked yet |
-| z-Interval (mean, sigma known) | 8 | Menu: Confidence Interval, Menu: inference > z-test, ztest | 5 (0) | 6 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 8 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Arithmetic, Menu: Confidence Interval, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, Menu: inference > t-test, sqrt, ttest | 10 (0) | 7 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Menu: Confidence Interval, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, Menu: inference > t-test, sqrt, ttest | 10 (0) | 7 | built, not walked: no OT panel walked yet |
@@ -97,6 +89,14 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Poisson Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, poissondist | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
 | Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist | 21 (21) | 20 | walked: walked in 21 of 21 OT panels |
 | Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (30) | 33 | walked: walked in 30 of 39 OT panels |
+| Confidence Interval: Proportion | 8 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 5 (1) | 4 | walked: walked in 1 of 5 OT panels |
+| Confidence Interval: Standard Deviation | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, chisqdist, sqrt | 13 (1) | 11 | walked: walked in 1 of 13 OT panels |
+| Confidence Interval: Variance | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, chisqdist | 13 (1) | 11 | walked: walked in 1 of 13 OT panels |
+| Inverse t  (t critical value) | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, tdist | 12 (1) | 11 | walked: walked in 1 of 12 OT panels |
+| Minimum Sample Size | 8 | .cdf, .inversecdf, Arithmetic, List, List filter, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export to the expression list, Menu: Probability Distribution, ceil, chisqdist, min, normaldist | 13 (1) | 15 | walked: walked in 1 of 13 OT panels |
+| t-Interval (mean, sigma unknown) | 8 | List, Menu: Confidence Interval, Menu: inference > t-test, ttest | 5 (1) | 4 | walked: walked in 1 of 5 OT panels |
+| t-Probability (cdf) | 8 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, tdist | 13 (1) | 9 | walked: walked in 1 of 13 OT panels |
+| z-Interval (mean, sigma known) | 8 | Menu: Confidence Interval, Menu: inference > z-test, ztest | 5 (1) | 6 | walked: walked in 1 of 5 OT panels |
 | Two-Proportion z-Test | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions, length, total | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (independent) | 11 | Arithmetic, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: Probability Distribution, Menu: inference > t-test, length, mean, sqrt, stdev | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (paired) | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > t-test | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
@@ -151,12 +151,12 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | List comprehension | language | 0 | 0 | 3 | desmos_list_comprehension |
 | List filter | language | 2 | 2 | 4 | desmos_lists |
 | Menu: Confidence Interval | menu | 13 | 8 | 9 | desmos_inference_ci |
-| Menu: Cumulative Probability | menu | 76 | 60 | 30 | desmos_regions, desmos_cdf |
-| Menu: Cumulative Probability > Bounds | menu | 18 | 22 | 7 | desmos_bounds_equal_tails, desmos_cumulative_bounds |
+| Menu: Cumulative Probability | menu | 79 | 60 | 31 | desmos_regions, desmos_cdf |
+| Menu: Cumulative Probability > Bounds | menu | 21 | 22 | 8 | desmos_bounds_equal_tails, desmos_cumulative_bounds |
 | Menu: Export Diagram | menu | 22 | 4 | 9 | desmos_export_diagram |
-| Menu: Export to the expression list | menu | 22 | 12 | 11 | desmos_export_expressions |
+| Menu: Export to the expression list | menu | 25 | 12 | 12 | desmos_export_expressions |
 | Menu: Hypothesis Test | menu | 22 | 6 | 8 | desmos_inference_hypothesis |
-| Menu: Probability Distribution | menu | 56 | 62 | 25 | desmos_distribution_menu, desmos_live_inference_menu |
+| Menu: Probability Distribution | menu | 59 | 62 | 26 | desmos_distribution_menu, desmos_live_inference_menu |
 | Menu: Table | menu | 0 | 0 | 3 | desmos_tables_lines |
 | Menu: inference > chi-square goodness of fit test | menu | 2 | 0 | 1 | desmos_inference_chisq_gof |
 | Menu: inference > chi-square test for independence | menu | 0 | 0 | 1 | desmos_inference_chisq_indep |

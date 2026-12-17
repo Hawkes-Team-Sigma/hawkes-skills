@@ -1,12 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "tool": "R",
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 37,
+   "R": 41,
    "D": 6,
+   "C": 2,
    "B": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -89,7 +90,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AD"
    ]
   },
   {
@@ -212,12 +213,10 @@
     "sqrt"
    ],
    "operations": [
-    "z-Interval (mean, sigma known)",
-    "Confidence Interval: Proportion",
-    "Minimum Sample Size"
+    "Confidence Interval: Proportion"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: math pattern not found: <span aria-hidden=\"true\"><var>p&#770;</var></span><span class=\"sr-only\">p hat(?:"
    ]
   },
   {
@@ -595,12 +594,10 @@
     "sqrt"
    ],
    "operations": [
-    "z-Interval (mean, sigma known)",
-    "Confidence Interval: Proportion",
-    "Minimum Sample Size"
+    "Confidence Interval: Proportion"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.6_other_technologies_inline.html): 8.1_z_interval_ot: post_re pattern not found: replace <b>Confidence level</b> with (<span style=\"backgroun"
    ]
   },
   {
@@ -614,11 +611,11 @@
     "qnorm"
    ],
    "operations": [
-    "z-Interval (mean, sigma known)",
-    "Confidence Interval: Proportion",
-    "Minimum Sample Size"
+    "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.8_other_technologies_inline.html): 8.1_min_sample_size_mean_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
+   ]
   },
   {
    "template": "8.4_min_sample_size_proportion_ot",
@@ -631,11 +628,11 @@
     "qnorm"
    ],
    "operations": [
-    "z-Interval (mean, sigma known)",
-    "Confidence Interval: Proportion",
-    "Minimum Sample Size"
+    "Confidence Interval: Proportion"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.5_other_technologies_inline.html): 8.4_min_sample_size_proportion_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
+   ]
   },
   {
    "template": "8.2_t_probability_ff",
@@ -721,7 +718,10 @@
    "operations": [
     "z-Test (mean, sigma known)"
    ],
-   "findings": []
+   "findings": [
+    "C: teaches mean, pnorm; the Finder card (z-Test (mean, sigma known)) teaches BSDA::z.test, BSDA::zsum.test, qnorm",
+    "D: differs from a rebuild from its source (z-Test (mean, sigma known)); run make_tech_block_templates.py --only 10.2_z_test_ff"
+   ]
   },
   {
    "template": "11.1_two_sample_z_test_ff",
@@ -757,7 +757,10 @@
    "operations": [
     "t-Test (mean, sigma unknown)"
    ],
-   "findings": []
+   "findings": [
+    "C: teaches pt; the Finder card (t-Test (mean, sigma unknown)) teaches BSDA::tsum.test, mean, qt, sd, t.test",
+    "D: differs from a rebuild from its source (t-Test (mean, sigma unknown)); run make_tech_block_templates.py --only 10.3_t_test_ff"
+   ]
   },
   {
    "template": "10.4_one_proportion_z_test_ff",

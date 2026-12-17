@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -1682,14 +1682,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.6"
+   ],
    "ot_not_walked": [
-    "8.1.6",
     "8.3.3",
     "8.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 3 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1733,14 +1734,15 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.6"
+   ],
    "ot_not_walked": [
-    "8.1.6",
     "8.3.3",
     "8.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 3 OT panels"
   },
   {
    "operation": "Confidence Interval: Proportion",
@@ -3183,17 +3185,19 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
-    "8.1.8",
     "8.4.5",
     "8.4.6a",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

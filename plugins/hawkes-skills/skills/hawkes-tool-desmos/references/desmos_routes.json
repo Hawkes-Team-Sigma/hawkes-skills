@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "qb_books": "BEG4",
-  "desmos_version_now": "bundle-663aba59",
+  "desmos_version_now": "bundle-c630f622",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [
@@ -1481,11 +1481,13 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
-    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
@@ -1498,8 +1500,8 @@
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 12 OT panels"
   },
   {
    "operation": "z-Interval (mean, sigma known)",
@@ -1550,18 +1552,20 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.6"
+   ],
    "ot_not_walked": [
-    "8.1.6",
     "8.3.3",
     "8.3.4",
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 5 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1611,18 +1615,20 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.6"
+   ],
    "ot_not_walked": [
-    "8.1.6",
     "8.3.3",
     "8.3.4",
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 5 OT panels"
   },
   {
    "operation": "Confidence Interval: Proportion",
@@ -1671,18 +1677,20 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.6"
+   ],
    "ot_not_walked": [
-    "8.1.6",
     "8.3.3",
     "8.3.4",
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 5 OT panels"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",
@@ -1749,11 +1757,13 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
-    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
@@ -1767,8 +1777,8 @@
     "8.5.5",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 13 OT panels"
   },
   {
    "operation": "Confidence Interval: Variance",
@@ -1834,11 +1844,13 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
-    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
@@ -1852,8 +1864,8 @@
     "8.5.5",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 13 OT panels"
   },
   {
    "operation": "Two-Sample z-Interval (means)",
@@ -3458,6 +3470,10 @@
     "Arithmetic",
     "List",
     "List filter",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Export to the expression list",
+    "Menu: Probability Distribution",
     "ceil",
     "chisqdist",
     "min",
@@ -3466,6 +3482,10 @@
    "key_routes": [
     ".cdf",
     ".inversecdf",
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Export to the expression list",
+    "Menu: Probability Distribution",
     "chisqdist",
     "normaldist"
    ],
@@ -3484,18 +3504,37 @@
     "8.2.6",
     "8.4.5",
     "8.4.6a",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
     "8.5.6"
    ],
    "qb_files": [
     "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3"
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24",
+    "BEG_4e_8_1_TB5-8",
+    "BEG_4e_8_2_RD1",
+    "BEG_4e_8_2_RD2",
+    "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TH1",
+    "BEG_4e_8_3_TH5",
+    "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_4_TH4",
+    "BEG_4e_8_4_TH9",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
-    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
@@ -3503,10 +3542,14 @@
     "8.2.6",
     "8.4.5",
     "8.4.6a",
+    "8.5.2",
+    "8.5.3",
+    "8.5.4",
+    "8.5.5",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 13 OT panels"
   },
   {
    "operation": "Filtering Data",
@@ -4417,11 +4460,14 @@
    ],
    "typed_inference": [],
    "ot_examples": [
+    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
     "8.2.6",
+    "8.4.5",
+    "8.4.6a",
     "8.5.2",
     "8.5.3",
     "8.5.4",
@@ -4440,23 +4486,28 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-c630f622",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
     "8.2.6",
+    "8.4.5",
+    "8.4.6a",
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 13 OT panels"
   },
   {
    "operation": "Holt-Winters Seasonal Smoothing",

@@ -1,6 +1,6 @@
-# SPSS routes (built 2026-12-16)
+# SPSS routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 21, built, not walked 32, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 78 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 23, built, not walked 30, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 80 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -59,9 +59,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Confidence Interval: Standard Deviation | 8 | Function: IDF.CHISQ, Function: SQRT, Transform > Compute Variable | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Function: IDF.CHISQ, Transform > Compute Variable | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Inverse t  (t critical value) | 8 | Function: IDF.T, Transform > Compute Variable | 5 (0) | 6 | built, not walked: no OT panel walked yet |
-| Minimum Sample Size | 8 | File > New > Data, File > New > Syntax, Function: IDF.NORMAL, Function: SIG.CHISQ, Syntax: COMPUTE, Syntax: DESCRIPTIVES, Syntax: INPUT PROGRAM, Syntax: LOOP, Syntax: SELECT IF, Transform > Compute Variable | 6 (0) | 5 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | Analyze > Descriptive Statistics > Explore, File > New > Syntax, Syntax: DESCRIPTIVES, Syntax: MATRIX DATA, Syntax: ONEWAY | 3 (0) | 2 | built, not walked: no OT panel walked yet |
-| z-Interval (mean, sigma known) | 8 | Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 4 (0) | 5 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Analyze > Compare Means and Proportions > Independent-Samples Proportions, File > New > Data, Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Analyze > Compare Means and Proportions > Independent-Samples T Test, Analyze > Compare Means and Proportions > Summary Independent-Samples T Test, Extensions > Extension Hub, Pivot table > Cell Format decimals | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Analyze > Compare Means and Proportions > Paired-Samples T Test | 3 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -94,6 +92,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Poisson Distribution | 5 | File > New > Data, Function: CDF.POISSON, Function: PDF.POISSON, Transform > Compute Variable | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (17) | 21 | walked: walked in 17 of 26 OT panels |
+| Minimum Sample Size | 8 | File > New > Data, File > New > Syntax, Function: IDF.NORMAL, Function: SIG.CHISQ, Syntax: COMPUTE, Syntax: DESCRIPTIVES, Syntax: INPUT PROGRAM, Syntax: LOOP, Syntax: SELECT IF, Transform > Compute Variable | 6 (2) | 5 | walked: walked in 2 of 6 OT panels |
+| z-Interval (mean, sigma known) | 8 | Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 4 (2) | 5 | walked: walked in 2 of 4 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | File > New > Data, Function: CDF.F, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
@@ -144,6 +144,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square | analyze | 2 | 0 | 1 | spss_chisquare_legacy |
 | Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples | analyze | 0 | 0 | 1 | spss_k_independent_np |
 | Analyze > Nonparametric Tests > Legacy Dialogs > Runs | analyze | 0 | 0 | 1 | spss_runs |
+| Analyze > Power Analysis > Means > One-Sample T Test > Precision | analyze | 1 | 0 | 0 | spss_power_precision |
 | Analyze > Quality Control > Pareto Charts | analyze | 1 | 0 | 1 | spss_pareto |
 | Analyze > Regression > Linear | analyze | 0 | 2 | 9 | spss_linear_regression |
 | Data > Aggregate | data | 0 | 0 | 2 | spss_aggregate |

@@ -1,11 +1,11 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "tool": "Desmos",
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 37,
+   "R": 41,
    "D": 10,
    "E": 2
   },
@@ -96,7 +96,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AF"
+    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AD"
    ]
   },
   {
@@ -199,7 +199,8 @@
    ],
    "operations": [
     "Confidence Interval: Standard Deviation",
-    "Confidence Interval: Variance"
+    "Confidence Interval: Variance",
+    "Minimum Sample Size"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
@@ -239,7 +240,7 @@
     "Confidence Interval: Proportion"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: math pattern not found: <span aria-hidden=\"true\"><var>p&#770;</var></span><span class=\"sr-only\">p hat(?:"
    ]
   },
   {
@@ -254,7 +255,8 @@
    ],
    "operations": [
     "Confidence Interval: Standard Deviation",
-    "Confidence Interval: Variance"
+    "Confidence Interval: Variance",
+    "Minimum Sample Size"
    ],
    "findings": []
   },
@@ -270,7 +272,8 @@
    ],
    "operations": [
     "Confidence Interval: Standard Deviation",
-    "Confidence Interval: Variance"
+    "Confidence Interval: Variance",
+    "Minimum Sample Size"
    ],
    "findings": []
   },
@@ -286,7 +289,8 @@
    ],
    "operations": [
     "Confidence Interval: Standard Deviation",
-    "Confidence Interval: Variance"
+    "Confidence Interval: Variance",
+    "Minimum Sample Size"
    ],
    "findings": []
   },
@@ -652,7 +656,7 @@
     "z-Interval (mean, sigma known)"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.6_other_technologies_inline.html): 8.1_z_interval_ot: post_re pattern not found: replace <b>Confidence level</b> with (<span style=\"backgroun"
    ]
   },
   {
@@ -671,7 +675,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.1.8_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.1.8_other_technologies_inline.html): 8.1_min_sample_size_mean_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
    ]
   },
   {
@@ -690,7 +694,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch08/Example_8.4.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.5_other_technologies_inline.html): 8.4_min_sample_size_proportion_ot: post_re pattern not found: <b>normaldist\\(0,1\\)\\.inversecdf</b>"
    ]
   },
   {
@@ -707,7 +711,9 @@
    "operations": [
     "t-Probability (cdf)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (t-Probability (cdf)); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "2.1_frequency_distribution_ff",
@@ -741,7 +747,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample t-Interval (independent)); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.4_two_proportion_interval_ff",
@@ -756,7 +764,9 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "10.2_z_test_ff",
@@ -910,7 +920,9 @@
    "operations": [
     "Chi-Square Probability"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Chi-Square Right-Tailed Probability (cdf)); run make_tech_block_templates.py --only 10.5_chi_square_right_tail_ff"
+   ]
   },
   {
    "template": "10.6_goodness_of_fit_ff",
@@ -1474,7 +1486,6 @@
    "card": true,
    "routes": [
     "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
     "Menu: Probability Distribution"
    ],
    "operations": [

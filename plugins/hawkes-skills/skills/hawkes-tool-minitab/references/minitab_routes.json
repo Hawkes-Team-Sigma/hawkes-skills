@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-16",
+  "minitab_version_now": "web-2026-12-17",
   "ot_panels_no_route": [],
   "qb_files_no_route": [
    "BEG_4e_3_3_TB8"
@@ -1466,14 +1466,14 @@
     "BEG_4e_8_1_TB17-24"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-17"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.1.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -3206,17 +3206,19 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-17"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8"
+   ],
    "ot_not_walked": [
-    "8.1.8",
     "8.4.5",
     "8.4.6a",
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",
