@@ -170,6 +170,25 @@ function fillSetMathML(p) {
 const cellMathMLErrors = [];
 
 const DMAP = { low: 'Low', easy: 'Low', medium: 'Medium', high: 'High', hard: 'High' };
+// QB Question Tags (released 2026-12-17; tools/bulk_upload/QB_Question_Tags.md). A writer file names its tags in
+// qbTags (QB Collector 4.39.5+) and Test Only in _testOnly; the bulk file sends them as Tags [{Tag: N}]. Tested
+// 2026-12-17: an upload with all 21 kept every one. A name not in this list stops the build (tagErrors).
+const QB_TAGS = { 'Applications': 2, 'Agriculture and Horticulture': 3, 'Allied Health': 4, 'Automotive': 5, 'Aviation': 6,
+  'Business': 7, 'CAD/Drafting': 8, 'Construction': 9, 'Culinary Arts': 10, 'Electronics': 11, 'Fire Fighting': 12, 'HVAC': 13,
+  'Industrial Trades': 14, 'Interactive Graphing': 15, 'Lifestyle': 16, 'Landscaping': 17, 'Manufacturing': 18,
+  'Online Only': 19, 'Personal Finance': 20, 'Welding': 21 };
+const tagErrors = [];
+function tagsFor(q, f) {
+  const keys = [];
+  if (q._testOnly === true || q.testOnly === true) keys.push(1);
+  if (q.qbTags != null && !Array.isArray(q.qbTags)) { tagErrors.push(`${path.basename(f)} | ${q.name}: qbTags is not a list`); return []; }
+  for (const name of q.qbTags || []) {
+    const k = QB_TAGS[String(name).trim()];
+    if (!k) tagErrors.push(`${path.basename(f)} | ${q.name}: "${name}" is not a QB tag (see QB_Question_Tags.md)`);
+    else if (!keys.includes(k)) keys.push(k);
+  }
+  return keys.sort((a, b) => a - b).map(k => ({ Tag: k }));
+}
 const args = process.argv.slice(2); let out = null; const inputs = []; let gateOverride = null; let newQuestions = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '-o') out = args[++i];
@@ -313,6 +332,7 @@ for (const f of files) {
     if (pm.length) { errors.push([path.basename(f), q.name, pm]); continue; }
     const dl = String(q.difficulty || '').trim().toLowerCase();
     if (DMAP[dl]) p.Difficulty = DMAP[dl];
+    p.Tags = tagsFor(q, f);
     result.push(finish(p));
     console.log('ok   ', path.basename(f), '|', q.name, '|', p.Steps.length, 'step(s) |', p.Difficulty);
   }
@@ -332,6 +352,11 @@ if (cellMathMLErrors.length) {
 if (inherited.length) {
   console.log(`\nNOTE  ${inherited.length} free-response Step-By-Step sub-step(s) take the main step's Decimal Accuracy (none of their own); check that is the right number of places:`);
   for (const s of inherited) console.log('      ' + s);
+}
+if (tagErrors.length) {
+  console.error(`\nERROR  ${tagErrors.length} QB tag problem(s). Use the tag names exactly as QB_Question_Tags.md lists them. No file was written.\n`);
+  for (const e of tagErrors) console.error('ERROR  ' + e);
+  process.exit(1);
 }
 if (!result.length) { console.error('No questions converted.'); process.exit(1); }
 // QB's Bulk Upload refuses a file over 5 MB (seen 2026-10-24 on BEG 3e 9.2:

@@ -48,6 +48,10 @@ Every build gives the person two kinds of files. Hand back both, and say how to 
   - **`CheckUnsimplifiedCoefficientInFractions` (plural) is rejected** ("Metadata key ... is not recognised"). Some questions store this old misspelling next to the right key, `CheckUnsimplifiedCoefficientInFraction`, and a scrape carries it into the writer JSON (BEG 3e 2.R.1-2, 2.R.9-15). The converter drops it.
 - **Copying questions that are already in QB, unchanged or with small edits?** The QB Collector (4.38+) makes the Bulk Upload file itself at the end of a list or folder crawl, from QB's own copy of each question, and its **Check bulk file** button prepares an edited file. This skill is for writer JSONs.
 - **Difficulty** is read as `Low`, `Medium` or `High`.
+- **QB Question Tags** (released 2026-12-17; tested that day: an upload with all 21 tags kept every one). In a writer file, put the
+  tags in `qbTags` as names (`["Applications", "Business"]`) and Test Only in `_testOnly`. QB Collector 4.39.5+ scrapes them that
+  way. The converter writes them as `Tags: [{"Tag": N}]`. A name it doesn't know stops the build. The names and numbers are in
+  `references/QB_Question_Tags.md`. The installation must have the tags option turned on.
 - **A file may be at most 5 MB.** The converter writes compact JSON and, when a batch is still too big, splits it into `_part1`, `_part2`, ... each under 4.8 MB (BEG 3e 9.2: 18 questions came to 7 MB pretty-printed). Upload every part once, into the same folder.
 - **The objective is not carried.** Bulk upload has no field for it; set each question's objective in QB after uploading (it is in the question's file).
 
@@ -85,6 +89,7 @@ The converter below handles all of that, using the same engine the Writer uses, 
 
 - `scripts/make_bulk.js`: the converter (`node make_bulk.js <folder or file> [...] [-o output.json] [--new-questions]`; without `-o` it writes `<folder>_bulk_upload.json` next to the input).
 - `scripts/seed_step.json`: the blank step template the engine fills.
+- `references/QB_Question_Tags.md`: QB's 21 tags (number and name), the `Tags` format and how `qbTags` maps to it.
 - `scripts/Hawkes_QB_Writer_v2.11.59.user.js`: the Writer whose save logic is the engine, so a bulk-uploaded question matches what the Writer would save.
 
 The canonical copies live in the QB-source repo (`tools/bulk_upload/` and `tools/Hawkes_QB_Writer_v*.user.js`). **When the Writer gets a new version, or the converter changes, copy them here** (replace the old Writer file, do not keep two), rebuild the shared skill file with `python make_skill_zips.py hawkes-qb-bulk-upload`, and hand out the new file: a copy already shared keeps the old engine.
