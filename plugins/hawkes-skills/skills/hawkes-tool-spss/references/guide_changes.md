@@ -8,6 +8,13 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-17: 8.3 row names the summary-statistics route (OT walk 8.3 T14, Hala "Yes, all as recommended")
+- "Functions and differences by section" 8.3 t-Interval (mean, sigma unknown): the tool cell adds "(raw data); from summary
+  statistics, syntax MATRIX DATA then ONEWAY /STATISTICS DESCRIPTIVES /CRITERIA CILEVEL /MATRIX = IN(*)"; the difference cell,
+  empty before, says SPSS has no interval procedure that takes summary statistics, so the example enters them as a matrix for
+  One-Way ANOVA (two copies of the group) and reads group 1. PDF reprinted. Audit after: the 8.3 advisory row is gone; the 8
+  findings left are route changes from other walks, not accepted here.
+
 ## 2026-12-14: 5.4 difference cell, SPSS argument order (OT walk 5.4 I1, Hala "Yes, all as recommended")
 - "Functions and differences by section" 5.4 Hypergeometric Probability: difference cell, empty before, now
   "The arguments go in SPSS's order (x, N, n, k), not the textbook's order." Same words as the OT 5.4.2-5.4.5
