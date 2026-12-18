@@ -3775,7 +3775,7 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate the minimum sample size for estimating a population proportion when no prior estimate is available, and explain why 0.5 is used",
+   "objective": "Calculate the minimum sample size for estimating a population proportion, and determine how the proportion estimate used (0.5 or a previous estimate) affects it",
    "objectiveId": "EP-50-R-03",
    "unit": "EP",
    "topic": "Estimation: One Population",
@@ -3863,8 +3863,8 @@
    "source": "seed"
   },
   {
-   "objective": "Compare confidence intervals for a population proportion from different sample sizes, and decide which one answers a question in context",
-   "objectiveId": "EP-30-R-04",
+   "objective": "Compare confidence intervals for population proportions built from survey results, and decide on a course of action in context",
+   "objectiveId": "EP-30-R-05",
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Proportion",
@@ -3890,17 +3890,6 @@
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Mean",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
-   "objective": "Compare overlapping confidence intervals for population proportions, and use the intervals to make a decision in context",
-   "objectiveId": "EP-30-R-05",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Proportion",
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
@@ -3981,6 +3970,17 @@
    "cognitiveType": "Application",
    "gaise": "Data Analysis",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Construct a confidence interval for a population proportion from a reported margin of error, and decide on a course of action in context",
+   "objectiveId": "EP-30-R-04",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Proportion",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -4105,17 +4105,6 @@
    "source": "seed"
   },
   {
-   "objective": "Derive the minimum sample size formula for a population proportion from the margin of error formula, and explain how the sample size affects the margin of error",
-   "objectiveId": "EP-30-R-03",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Proportion",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
    "objective": "Describe the properties of a good estimator of a population parameter",
    "objectiveId": "EP-10-U-10",
    "unit": "EP",
@@ -4171,6 +4160,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine the minimum sample size formula for a population proportion from the margin of error formula, and explain how the sample size affects the margin of error",
+   "objectiveId": "EP-50-R-05",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Sample Size",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Determine the point estimate, the margin of error and a plausible sample size from a confidence interval for a population mean",
    "objectiveId": "EP-40-R-14",
    "unit": "EP",
@@ -4193,7 +4193,7 @@
    "source": "seed"
   },
   {
-   "objective": "Determine whether the conditions for a confidence interval for a population proportion are met, and decide what to do when they are not",
+   "objective": "Determine whether the conditions for a confidence interval for a population proportion are met, and decide what to do next",
    "objectiveId": "EP-30-R-02",
    "unit": "EP",
    "topic": "Estimation: One Population",
