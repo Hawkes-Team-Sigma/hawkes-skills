@@ -54,7 +54,10 @@ H02, ...) with the formulas its Solution uses and its key. In your findings writ
 **Test 1, the whole Hint against the whole Solution (Hala 2026-12-14, BINDING).** HINTS.md gives each part's whole
 Solution (tech block cut). Under SOLUTION USES list every piece of knowledge that Solution uses: the rule or
 definition, each condition it checks before the method (np ≥ 10 and n(1 − p) ≥ 10, n ≥ 30), the distribution, each
-formula with what its letters mean, the technology link when the Solution has a tech block. Each piece must be in the
+formula with what its letters mean, the technology link when the Solution has a tech block, and each step that turns the
+question's words into the event the Solution finds ("differs from p by less than d" is p − d < p̂ < p + d; "at least k"
+is a complement). Elite 2026-12-17 on 7.3.TB12: the Solution found the two boundaries and the Hint never said how
+(Hala 'Yes, apply all' 2026-12-18). Each piece must be in the
 Hint in general form; one missing piece is "FAIL missing <piece>" with the sentence to add. Reading the Hint's words
 alone is not this test: 7.3.RD1 Part 2 and 8 more Hints (7.3.RD2, TB7-TB10, TB12, 10.4.TH4) checked the condition in
 the Solution, passed every walk and check, and Elite found the Hint never named it (2026-12-14).

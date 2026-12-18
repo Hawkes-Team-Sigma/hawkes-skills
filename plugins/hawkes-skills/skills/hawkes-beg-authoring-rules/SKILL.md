@@ -298,7 +298,10 @@ states: "Compare the probability from Part 1 with 0.05." For a find-the-error st
 method reminder plus "Work the problem yourself and compare each step with the student's."
 
 A Hint body **never** contains:
-- this question's event rewritten (P(X < 4) = P(X ≤ 3); P(X ≥ 5) = 1 − P(X ≤ 4));
+- this question's event rewritten (P(X < 4) = P(X ≤ 3); P(X ≥ 5) = 1 − P(X ≤ 4)). The same rewrite in
+  letters only is part 2, a formula in general form, and belongs in the Hint when the Solution uses it
+  (P(X ≥ k) = 1 − P(X ≤ k − 1) in 5.2.CQ9; p − d < p̂ < p + d for "differs from the population proportion by
+  less than d", Elite 2026-12-17 on 7.3.TB12, Hala 'Yes, apply all' 2026-12-18);
 - this question's numbers in a formula, or a value from an earlier part (λ = 1.16);
 - a result or simplified form ("is e raised to the negative mean");
 - steps in order ("add those probabilities, then subtract from 1");
