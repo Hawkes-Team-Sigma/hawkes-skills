@@ -38,7 +38,9 @@ def graded(q, st, row):
             # expression renumbers the later ones, which changes no choice (7.1.CQ5/CQ8 looked "graded").
             ex = {e.get('index'): str(e.get('value', '')) for e in q.get('expressions') or []}
             t = re.sub(r'@Expression\[(\d+)\]', lambda m: '@E{%s}' % ex.get(int(m.group(1)), '?'), t)
-            t = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: row[col(m.group(1))] if col(m.group(1)) < len(row) else '?', t)
+            # \variable[VAR][X] inside an expression is read as its value too (BEG4 8.3 walk T4, 2026-12-18): a moved
+            # column (8.3.TB23-24 P3, b9fb97b9) read as a key change and asked for a false sign-off.
+            t = re.sub(r'(?:@Variable\.|\\variable\[)\w+\]?\[([A-Z]+)\]', lambda m: row[col(m.group(1))] if col(m.group(1)) < len(row) else '?', t)
             out[('raw', int(a.get('credit') or 0))].append(re.sub(r'<[^>]+>|&nbsp;|\s+', '', t)[:60])
         return {k: sorted(v) for k, v in out.items()}
     for a in st.get('answers') or []:

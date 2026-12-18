@@ -928,6 +928,13 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^The sample is small, so the Student.s t-distribution cannot be used', F),
                      (r'^The sample was chosen for convenience', conv),
                      (r'^The people in the sample chose to respond', self_sel),
+                     # 8.3.CQ4 Part 2 wording of 2026-12-18 (8.3 walk fix batch): the self-selected sample is the
+                     # key only where the stem says those sampled chose to respond; a random sample alone does not
+                     # meet the conditions (the data must also show no strong skewness or outliers, or n >= 30), and
+                     # an unknown sigma is exactly when the t-distribution is used
+                     (r'^Those surveyed chose to respond, so the sample may not be representative', self_sel),
+                     (r'^A simple random sample is the only condition that must be checked', F),
+                     (r'^The population standard deviation is unknown, so the Student.s t-distribution cannot be used', F),
                      (r'^The sample is large enough, so the way it was collected does not matter', F),
                      (r'^The data show no strong skewness or outliers, so the conditions are met', F)]
         return _judge(ch, _rules(rules), how[:70])
@@ -949,9 +956,16 @@ def check_choice(q, row, unit, spec, lab):
         if part == 0:
             rules = [(r'^No, the summary is not correct', kind != 'none'), (r'^Yes, the summary is correct', kind == 'none')]
         elif part == 1:
-            rules = [(r'^The summary describes the values of individuals', kind == 'indiv'),
-                     (r'^The summary gives a probability for one interval', kind == 'prob'),
+            # 'individual values': 8.3.CQ5 Part 2 wording of 2026-12-18 (8.3 walk round 2)
+            rules = [(r'^The summary describes (?:the values of individuals|individual values)', kind == 'indiv'),
+                     # 'calculated': 8.3.CQ5 Part 2 wording of 2026-12-18 (8.3 walk fix batch)
+                     (r'^The summary gives a probability for one (?:calculated )?interval', kind == 'prob'),
                      (r'^The summary describes sample means', kind == 'samples'),
+                     # 8.3.CQ5 v4/v8 choice of 2026-12-18: 'There is no error' holds only for a correct summary,
+                     # and the reason after it must hold too: a summary that gives a probability for the
+                     # interval is the 'prob' kind, so both halves never hold together
+                     (r'^There is no error; the summary gives (?:the|a) probability', kind == 'none' and kind == 'prob'),
+                     (r'^There is no error; the summary is a correct interpretation', kind == 'none'),
                      (r'^There is no error', kind == 'none')]
         else:
             rules = [(r'^We are ([\d.]+) % confident that the mean .* is between ([\d.]+) and ([\d.]+)',
@@ -1000,11 +1014,18 @@ def check_choice(q, row, unit, spec, lab):
                       lambda m: D(m.group(1)) == pct and D(m.group(2)) == hi2 and pct > 10),
                      # 8.3.RD2 Part 4 wording of 2026-11-21 (the share of long waits is not shown to the student)
                      (r'^No; the interval estimates the mean wait, and individual waits vary far more than the interval', pct > 10),
-                     (r'^Yes; the company is [\d.]+ % confident', F), (r'^Yes; the interval comes from all', F)]
+                     (r'^Yes; the company is [\d.]+ % confident', F), (r'^Yes; the interval comes from all', F),
+                     # 8.3.RD2 Part 4 choice 4 of 2026-12-18 (8.3 walk fix batch): the level of confidence is the
+                     # share of intervals from the method that contain the mean; it says nothing about the share
+                     # of single waits beyond the upper endpoint
+                     (r'^No; the company is only [\d.]+ % confident, so about [\d.]+ % of groups would wait longer', F)]
         return _judge(ch, _rules(rules), '(%s, %s) from %s vs (%s, %s) from %s' % (lo1, hi1, n1, lo2, hi2, N))
     if t == 'ch8_ci_parts':
         if part == 2:
-            rules = [(r'^No, because the margin of error also depends on the sample standard deviation', True), (r'^Yes, because', F)]
+            rules = [(r'^No, because the margin of error also depends on the sample standard deviation', True), (r'^Yes, because', F),
+                     # 8.3.TB21-22 Part 3 choice 4 of 2026-12-18 (8.3 walk fix batch): with s known, n follows from
+                     # E = t s / sqrt(n) (Part 4 does exactly that), so 'never' is false
+                     (r'^No, because a sample size can never be found from a margin of error', F)]
             return _judge(ch, _rules(rules), 'n cannot be found without s')
         if part == 3:
             s, cl, E = v('s'), level(v('cl')), (v('hi') - v('lo')) / 2
@@ -1025,18 +1046,26 @@ def check_choice(q, row, unit, spec, lab):
         if part == 0:
             rules = [(r'^Report (i+), because its interval is narrower', lambda m: m.group(1) == narrow),
                      (r'^Report i+, because it uses the higher level of confidence', F),
-                     (r'^Report i+, because its wider interval is more likely', F)]
+                     (r'^Report i+, because its wider interval is more likely', F),
+                     # 8.3.TB23-24 Parts 1 and 2 choices of 2026-12-18 (8.3 walk fix batch): the level of confidence
+                     # is chosen, not set by the sample size, and a smaller sample gives a wider interval, not a
+                     # narrower one
+                     (r'^Report i+, because its larger sample gives it a higher level of confidence', F)]
         elif part == 1:
             rules = [(r'^Report (i+), because its method uses the higher level of confidence', lambda m: m.group(1) == higher),
                      (r'^Report i+, because its interval is narrower', F),
-                     (r'^Report i+, because its larger sample gives it a higher level of confidence', F)]
+                     (r'^Report i+, because its larger sample gives it a higher level of confidence', F),
+                     (r'^Report i+, because its smaller sample makes its interval narrower', F)]
         elif part == 2:
             up = {'i': hii, 'ii': hiii}[narrow]
             rules = [(r'^\$ ([\d.,]+)$', lambda m: D(m.group(1).replace(',', '')) == up)]
         else:
             moe = v('moe')
             rules = [(r'^No, because it is far larger than the monthly increases themselves', moe > 10 * max(hii, hiii)),
-                     (r'^Yes, because', F)]
+                     (r'^Yes, because', F),
+                     # 8.3.TB23-24 Part 4 choice 4 of 2026-12-18: a margin of error is in the units of the mean
+                     # (dollars here), not a percentage
+                     (r'^No, because a margin of error is always given as a percentage', F)]
         return _judge(ch, _rules(rules), 'i: %s%% (%s, %s); ii: %s%% (%s, %s)' % (cli, loi, hii, clii, loii, hiii))
 
     # ---------------- 8.4 ----------------

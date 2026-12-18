@@ -1,5 +1,5 @@
 {
- "count": 861,
+ "count": 856,
  "objectives": [
   {
    "objective": "Analyze how the confidence level and the sample sizes affect the width of a confidence interval for the difference between two population means",
@@ -3830,17 +3830,6 @@
    "source": "seed"
   },
   {
-   "objective": "Compare a critical t-value with the corresponding critical z-value and justify the difference",
-   "objectiveId": "EP-40-R-09",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Mean",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Compare a critical t-value with the corresponding critical z-value, and determine the effect of using the critical z-value on the confidence interval",
    "objectiveId": "EP-40-R-18",
    "unit": "EP",
@@ -3852,7 +3841,7 @@
    "source": "seed"
   },
   {
-   "objective": "Compare confidence intervals for a population mean built from different sample sizes and levels of confidence, and judge their precision and reliability",
+   "objective": "Compare confidence intervals for a population mean built from different sample sizes and levels of confidence, and evaluate their precision, reliability and margin of error for a decision in context",
    "objectiveId": "EP-40-R-13",
    "unit": "EP",
    "topic": "Estimation: One Population",
@@ -3863,7 +3852,7 @@
    "source": "seed"
   },
   {
-   "objective": "Compare confidence intervals for a population mean from different sample sizes, distinguish the mean from individual values, and use the interval to plan in context",
+   "objective": "Compare confidence intervals for a population mean from different sample sizes, and decide on a plan in context that relies on the mean, not on individual values",
    "objectiveId": "EP-40-R-16",
    "unit": "EP",
    "topic": "Estimation: One Population",
@@ -3898,17 +3887,6 @@
   {
    "objective": "Compare critical t-values across descriptions and degrees of freedom, and identify when a critical t-value equals the critical z-value",
    "objectiveId": "EP-40-R-19",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Mean",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
-   "objective": "Compare critical t-values across descriptions and degrees of freedom, and relate them to critical z-values",
-   "objectiveId": "EP-40-R-07",
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Mean",
@@ -4061,7 +4039,7 @@
    "source": "seed"
   },
   {
-   "objective": "Construct a t-interval for a population mean from real data after checking the conditions, and use it to make a decision in context",
+   "objective": "Construct a t-interval for a population mean from real data after checking the conditions, and decide on a course of action in context",
    "objectiveId": "EP-40-R-15",
    "unit": "EP",
    "topic": "Estimation: One Population",
@@ -4190,6 +4168,17 @@
    "cognitiveType": "Reasoning",
    "gaise": "Data Gathering",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine the point estimate, the margin of error and a plausible sample size from a confidence interval for a population mean",
+   "objectiveId": "EP-40-R-14",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Mean",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
    "source": "seed"
   },
   {
@@ -4454,17 +4443,6 @@
    "cognitiveType": "Understanding",
    "gaise": "Data Analysis",
    "questionType": "Understanding",
-   "source": "seed"
-  },
-  {
-   "objective": "Work backward from a confidence interval for a population mean to its point estimate, margin of error, and a plausible sample size",
-   "objectiveId": "EP-40-R-14",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Mean",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
    "source": "seed"
   },
   {
@@ -4921,17 +4899,6 @@
   {
    "objective": "Determine which of a side-by-side and a stacked bar graph answers a given question about two groups",
    "objectiveId": "GD-10-R-07",
-   "unit": "GD",
-   "topic": "Graphical Displays of Data",
-   "subtopic": "Graphs for Categorical Data",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Investigation",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
-   "objective": "Determine which questions a bar graph can answer directly and which need extra work",
-   "objectiveId": "GD-10-R-06",
    "unit": "GD",
    "topic": "Graphical Displays of Data",
    "subtopic": "Graphs for Categorical Data",
@@ -7383,17 +7350,6 @@
    "source": "seed"
   },
   {
-   "objective": "Calculate the number of ordered arrangements formed after selecting items from distinct groups",
-   "objectiveId": "PR-55-A-05",
-   "unit": "PR",
-   "topic": "Probability",
-   "subtopic": "Combining Probability and Counting",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
    "objective": "Calculate the number of ordered arrangements formed after selecting items from distinct groups, and the probability that a random selection meets a condition",
    "objectiveId": "PR-55-A-07",
    "unit": "PR",
@@ -7451,17 +7407,6 @@
   {
    "objective": "Calculate the number of possible selections when the selection size varies over a stated range, and the probability that a random selection has a given size",
    "objectiveId": "PR-55-A-08",
-   "unit": "PR",
-   "topic": "Probability",
-   "subtopic": "Combining Probability and Counting",
-   "cognitiveType": "Application",
-   "gaise": "Data Analysis",
-   "questionType": "Application",
-   "source": "seed"
-  },
-  {
-   "objective": "Calculate the number of possible selections when the selection size varies over a stated range, by summing the admissible cases",
-   "objectiveId": "PR-55-A-06",
    "unit": "PR",
    "topic": "Probability",
    "subtopic": "Combining Probability and Counting",
