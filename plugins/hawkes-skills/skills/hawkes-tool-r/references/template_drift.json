@@ -5,7 +5,8 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 41,
+   "R": 46,
+   "E": 2,
    "D": 6,
    "C": 2,
    "B": 2
@@ -181,8 +182,7 @@
     "qt"
    ],
    "operations": [
-    "Inverse t  (t critical value)",
-    "t-Interval (mean, sigma unknown)"
+    "Inverse t  (t critical value)"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: Read\\ <b>Value</b>\\ beneath\\ the\\ options"
@@ -200,7 +200,11 @@
    "operations": [
     "t-Interval (mean, sigma unknown)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden=\"true\"><code>(<span style=\"background:#fff3bf[^>]*>\\\\[column name\\\\]</span>) &",
+    "E: BEG_4e_8_3_RD1 shares t.test but also teaches qt (advisory)",
+    "E: BEG_4e_8_3_TH1 shares t.test but also teaches qt (advisory)"
+   ]
   },
   {
    "template": "8.4_proportion_interval",
@@ -216,7 +220,7 @@
     "Confidence Interval: Proportion"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: math pattern not found: <span aria-hidden=\"true\"><var>p&#770;</var></span><span class=\"sr-only\">p hat(?:"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
    ]
   },
   {
@@ -279,7 +283,7 @@
     "Minimum Sample Size"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\\(.*?&nbsp;squared</span>\\)"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: post_re pattern not found: Type these lines in the Syntax Editor:<pre style=\"margin:\\.4"
    ]
   },
   {
@@ -1046,7 +1050,9 @@
     "zsum.test"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.1.3_other_technologies_inline.html): 9.1_two_z_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+   ]
   },
   {
    "template": "9.2_welch_critical_t",
@@ -1078,7 +1084,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.2_other_technologies_inline.html): 9.2_welch_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+   ]
   },
   {
    "template": "9.2_pooled_interval_ot",
@@ -1111,7 +1119,9 @@
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Interval (paired)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+   ]
   },
   {
    "template": "9.4_two_proportion_interval_ot",
@@ -1127,7 +1137,9 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.4.2_other_technologies_inline.html): 9.4_two_proportion_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+   ]
   },
   {
    "template": "9.5_f_critical_ot",

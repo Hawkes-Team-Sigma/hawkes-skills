@@ -1665,7 +1665,8 @@
     "Mean Inference > One Population"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/mean-inference.html"
+    "http://files.rguroo.com/guides/mean-inference.html#using-raw-data-2",
+    "http://files.rguroo.com/guides/mean-inference.html#using-summary-statistics-2"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1680,17 +1681,17 @@
     "BEG_4e_8_3_TH1"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.6"
-   ],
-   "ot_not_walked": [
+    "8.1.6",
     "8.3.3",
     "8.3.4"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 1 of 3 OT panels"
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1710,14 +1711,15 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "routes": [
-    "Import Dataset",
+    "Create New Dataset",
     "Mean Inference > One Population"
    ],
    "key_routes": [
     "Mean Inference > One Population"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/mean-inference.html"
+    "http://files.rguroo.com/guides/mean-inference.html#using-raw-data-2",
+    "http://files.rguroo.com/guides/mean-inference.html#using-summary-statistics-2"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1732,17 +1734,17 @@
     "BEG_4e_8_3_TH1"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.6"
-   ],
-   "ot_not_walked": [
+    "8.1.6",
     "8.3.3",
     "8.3.4"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 1 of 3 OT panels"
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Confidence Interval: Proportion",

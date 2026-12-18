@@ -1602,10 +1602,10 @@
     "Syntax: ONEWAY"
    ],
    "sources": [
-    "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf",
-    "https://www.ibm.com/docs/en/SSLVMB_25.0.0/pdf/en/IBM_SPSS_Statistics_Base.pdf",
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=reference-examine",
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=explore-statistics",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=oneway-criteria-subcommand-command",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=oneway-statistics-subcommand-command"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1618,16 +1618,18 @@
     "BEG_4e_8_3_TH1"
    ],
    "ot_versions": [
+    "32.0.0.0",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.3.3",
-    "8.3.4",
+    "8.3.4"
+   ],
+   "ot_not_walked": [
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 2 of 3 OT panels"
   },
   {
    "operation": "Confidence Interval: Proportion",
@@ -3215,16 +3217,16 @@
    ],
    "ot_walked": [
     "8.1.6",
-    "8.1.8"
+    "8.1.8",
+    "8.3.3"
    ],
    "ot_not_walked": [
-    "8.3.3",
     "8.4.5",
     "8.4.6a",
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 2 of 6 OT panels"
+   "why": "walked in 3 of 6 OT panels"
   },
   {
    "operation": "Filtering Data",

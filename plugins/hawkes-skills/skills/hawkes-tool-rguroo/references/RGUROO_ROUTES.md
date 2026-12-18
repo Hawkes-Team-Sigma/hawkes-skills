@@ -1,6 +1,6 @@
 # Rguroo routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 29, built, not walked 22, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 85 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 29, built, not walked 22, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 87 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -91,9 +91,9 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (22) | 33 | walked: walked in 22 of 31 OT panels |
 | Inverse t  (t critical value) | 8 | Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous | 5 (5) | 7 | walked: walked in 5 of 5 OT panels |
 | Minimum Sample Size | 8 | Art of Stat > Find Sample Size, R code (Transform), Transform | 4 (1) | 2 | walked: walked in 1 of 4 OT panels |
-| t-Interval (mean, sigma unknown) | 8 | Import Dataset, Mean Inference > One Population | 3 (1) | 4 | walked: walked in 1 of 3 OT panels |
+| t-Interval (mean, sigma unknown) | 8 | Create New Dataset, Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
 | t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (5) | 7 | walked: walked in 5 of 5 OT panels |
-| z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (1) | 4 | walked: walked in 1 of 3 OT panels |
+| z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
 | F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (1) | 4 | walked: walked in 1 of 2 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | Continuous: F, Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
@@ -129,14 +129,14 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
 | Continuous: Student t | distribution | 5 | 9 | 2 | rguroo_prob_calc |
-| Create New Dataset | data | 29 | 9 | 15 | rguroo_new_dataset, rguroo_create_dataset |
+| Create New Dataset | data | 29 | 9 | 16 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
 | Discrete: Poisson | distribution | 7 | 8 | 4 | rguroo_probability_calculator |
 | Dotplot | plot | 1 | 0 | 1 | rguroo_dotplot |
 | Goodness of Fit | analytics | 2 | 0 | 1 | rguroo_gof |
 | Histogram | plot | 2 | 0 | 1 | rguroo_numerical_plots |
-| Import Dataset | data | 19 | 6 | 9 | rguroo_import |
+| Import Dataset | data | 18 | 6 | 8 | rguroo_import |
 | Level Editor | data | 8 | 0 | 8 | rguroo_level_editor |
 | Linear Regression > Simple & Multiple Regression | analytics | 0 | 0 | 8 | rguroo_linear_regression |
 | Linear Regression > Simple Regression | analytics | 0 | 2 | 2 | rguroo_simple_regression |

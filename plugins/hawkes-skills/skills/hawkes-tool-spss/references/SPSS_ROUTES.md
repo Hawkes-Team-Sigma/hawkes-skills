@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 24, built, not walked 29, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 85 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 25, built, not walked 28, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 87 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -58,7 +58,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Confidence Interval: Proportion | 8 | Analyze > Compare Means and Proportions > One-Sample Proportions, Data > Weight Cases | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Function: IDF.CHISQ, Function: SQRT, Transform > Compute Variable | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Function: IDF.CHISQ, Transform > Compute Variable | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| t-Interval (mean, sigma unknown) | 8 | Analyze > Descriptive Statistics > Explore, File > New > Syntax, Syntax: DESCRIPTIVES, Syntax: MATRIX DATA, Syntax: ONEWAY | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Analyze > Compare Means and Proportions > Independent-Samples Proportions, File > New > Data, Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Analyze > Compare Means and Proportions > Independent-Samples T Test, Analyze > Compare Means and Proportions > Summary Independent-Samples T Test, Extensions > Extension Hub, Pivot table > Cell Format decimals | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Analyze > Compare Means and Proportions > Paired-Samples T Test | 3 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -92,7 +91,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Inverse Normal | 6 | File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (17) | 21 | walked: walked in 17 of 26 OT panels |
 | Inverse t  (t critical value) | 8 | File > New > Data, Function: IDF.T, Transform > Compute Variable | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
-| Minimum Sample Size | 8 | File > New > Data, File > New > Syntax, Function: IDF.NORMAL, Function: SIG.CHISQ, Syntax: COMPUTE, Syntax: DESCRIPTIVES, Syntax: INPUT PROGRAM, Syntax: LOOP, Syntax: SELECT IF, Transform > Compute Variable | 6 (2) | 5 | walked: walked in 2 of 6 OT panels |
+| Minimum Sample Size | 8 | File > New > Data, File > New > Syntax, Function: IDF.NORMAL, Function: SIG.CHISQ, Syntax: COMPUTE, Syntax: DESCRIPTIVES, Syntax: INPUT PROGRAM, Syntax: LOOP, Syntax: SELECT IF, Transform > Compute Variable | 6 (3) | 5 | walked: walked in 3 of 6 OT panels |
+| t-Interval (mean, sigma unknown) | 8 | Analyze > Descriptive Statistics > Explore, File > New > Syntax, Syntax: DESCRIPTIVES, Syntax: MATRIX DATA, Syntax: ONEWAY | 3 (2) | 2 | walked: walked in 2 of 3 OT panels |
 | z-Interval (mean, sigma known) | 8 | Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 4 (2) | 5 | walked: walked in 2 of 4 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
@@ -108,7 +108,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
 - Edit > Paste with Variable Names (helper) (wanted -; OT 25, QB 4, FF 29)
-- File > New > Data (helper) (wanted -; OT 131, QB 47, FF 39)
+- File > New > Data (helper) (wanted -; OT 132, QB 47, FF 39)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
@@ -156,7 +156,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Weight Cases | data | 21 | 8 | 13 | spss_weight_cases |
 | Edit > Paste with Variable Names | file | 25 | 4 | 29 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 131 | 47 | 39 | **no** |
+| File > New > Data | file | 132 | 47 | 39 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |

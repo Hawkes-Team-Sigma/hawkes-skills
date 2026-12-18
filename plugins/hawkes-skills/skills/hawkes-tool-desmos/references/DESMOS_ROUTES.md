@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 27, built, not walked 21, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 85 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 27, built, not walked 21, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 87 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -89,14 +89,14 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Poisson Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, poissondist | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
 | Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist | 21 (21) | 20 | walked: walked in 21 of 21 OT panels |
 | Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (30) | 33 | walked: walked in 30 of 39 OT panels |
-| Confidence Interval: Proportion | 8 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 5 (1) | 4 | walked: walked in 1 of 5 OT panels |
+| Confidence Interval: Proportion | 8 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 5 (3) | 4 | walked: walked in 3 of 5 OT panels |
 | Confidence Interval: Standard Deviation | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, chisqdist, sqrt | 13 (6) | 11 | walked: walked in 6 of 13 OT panels |
 | Confidence Interval: Variance | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, chisqdist | 13 (6) | 11 | walked: walked in 6 of 13 OT panels |
 | Inverse t  (t critical value) | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, tdist | 12 (6) | 11 | walked: walked in 6 of 12 OT panels |
 | Minimum Sample Size | 8 | .cdf, .inversecdf, Arithmetic, List, List filter, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export to the expression list, Menu: Probability Distribution, ceil, chisqdist, min, normaldist | 13 (6) | 15 | walked: walked in 6 of 13 OT panels |
-| t-Interval (mean, sigma unknown) | 8 | List, Menu: Confidence Interval, Menu: inference > t-test, ttest | 5 (1) | 4 | walked: walked in 1 of 5 OT panels |
+| t-Interval (mean, sigma unknown) | 8 | List, Menu: Confidence Interval, Menu: inference > t-test, ttest | 5 (3) | 4 | walked: walked in 3 of 5 OT panels |
 | t-Probability (cdf) | 8 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, tdist | 13 (6) | 9 | walked: walked in 6 of 13 OT panels |
-| z-Interval (mean, sigma known) | 8 | Menu: Confidence Interval, Menu: inference > z-test, ztest | 5 (1) | 6 | walked: walked in 1 of 5 OT panels |
+| z-Interval (mean, sigma known) | 8 | Menu: Confidence Interval, Menu: inference > z-test, ztest | 5 (3) | 6 | walked: walked in 3 of 5 OT panels |
 | Two-Proportion z-Test | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test for proportions, length, total | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (independent) | 11 | Arithmetic, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: Probability Distribution, Menu: inference > t-test, length, mean, sqrt, stdev | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (paired) | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > t-test | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
@@ -147,7 +147,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | .pdf | method | 7 | 0 | 4 | desmos_pdf |
 | .random | method | 1 | 0 | 1 | desmos_random_help |
 | Arithmetic | language | 36 | 6 | 3 | desmos_evaluate |
-| List | language | 41 | 25 | 30 | desmos_lists |
+| List | language | 40 | 25 | 30 | desmos_lists |
 | List comprehension | language | 0 | 0 | 3 | desmos_list_comprehension |
 | List filter | language | 2 | 2 | 4 | desmos_lists |
 | Menu: Confidence Interval | menu | 13 | 8 | 9 | desmos_inference_ci |

@@ -1,6 +1,6 @@
 # R routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 26, built, not walked 30, FF only 38, gap 0, not in R 0. OT R panels walked: 85 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 26, built, not walked 30, FF only 38, gap 0, not in R 0. OT R panels walked: 87 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -92,7 +92,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Inverse Normal | 6 | qnorm | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
 | Inverse t  (t critical value) | 8 | Arithmetic, qt | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
-| t-Interval (mean, sigma unknown) | 8 | Arithmetic, c, qt, sqrt, t.test | 6 (5) | 6 | walked: walked in 5 of 6 OT panels |
+| t-Interval (mean, sigma unknown) | 8 | c, install.packages, t.test, BSDA::tsum.test | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | z-Interval (mean, sigma known) | 8 | install.packages, length, mean, BSDA::zsum.test | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | aov, c, factor, qf, rep, summary | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
@@ -129,7 +129,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 
 | Function | Help page | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| Arithmetic | base/Arithmetic | 50 | 21 | 16 | yes |
+| Arithmetic | base/Arithmetic | 50 | 21 | 15 | yes |
 | HoltWinters | stats/HoltWinters | 0 | 0 | 7 | yes |
 | IQR | stats/IQR | 1 | 0 | 1 | yes |
 | TukeyHSD | stats/TukeyHSD | 0 | 0 | 1 | yes |
@@ -164,7 +164,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | fitted | stats/fitted.values | 0 | 0 | 7 | yes |
 | fivenum | stats/fivenum | 4 | 1 | 1 | yes |
 | hist | graphics/hist | 2 | 0 | 1 | yes |
-| install.packages | utils/install.packages | 18 | 3 | 9 | yes |
+| install.packages | utils/install.packages | 18 | 3 | 10 | yes |
 | kruskal.test | stats/kruskal.test | 0 | 0 | 1 | yes |
 | legend | graphics/legend | 2 | 0 | 0 | yes |
 | length | base/length | 3 | 0 | 12 | yes |
@@ -201,7 +201,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | qnorm | stats/Normal | 23 | 19 | 6 | yes |
 | qqline | stats/qqnorm | 0 | 0 | 2 | yes |
 | qqnorm | stats/qqnorm | 0 | 0 | 3 | yes |
-| qt | stats/TDist | 15 | 9 | 6 | yes |
+| qt | stats/TDist | 15 | 9 | 5 | yes |
 | qtukey | stats/Tukey | 0 | 0 | 1 | yes |
 | quantile | stats/quantile | 5 | 2 | 2 | yes |
 | rbind | base/cbind | 5 | 0 | 0 | yes |
@@ -217,7 +217,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | seq | base/seq | 2 | 0 | 3 | **no** |
 | shapiro.test | stats/shapiro.test | 0 | 0 | 1 | yes |
 | sort | base/sort | 1 | 0 | 3 | yes |
-| sqrt | base/MathFun | 29 | 26 | 15 | yes |
+| sqrt | base/MathFun | 29 | 26 | 14 | yes |
 | stem | graphics/stem | 3 | 0 | 1 | yes |
 | stripchart | graphics/stripchart | 1 | 0 | 1 | yes |
 | subset | base/subset | 0 | 0 | 1 | yes |
@@ -227,7 +227,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | table | base/table | 4 | 0 | 9 | yes |
 | tapply | base/tapply | 0 | 0 | 1 | yes |
 | ts | stats/ts | 0 | 0 | 2 | yes |
-| BSDA::tsum.test | BSDA/tsum.test | 6 | 1 | 2 | yes |
+| BSDA::tsum.test | BSDA/tsum.test | 6 | 1 | 3 | yes |
 | var | stats/cor | 1 | 0 | 3 | yes |
 | var.test | stats/var.test | 0 | 0 | 1 | yes |
 | weighted.mean | stats/weighted.mean | 2 | 3 | 2 | yes |

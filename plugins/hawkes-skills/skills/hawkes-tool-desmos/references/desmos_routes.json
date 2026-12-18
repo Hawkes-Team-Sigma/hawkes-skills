@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-17",
   "qb_books": "BEG4",
-  "desmos_version_now": "bundle-0f975d71",
+  "desmos_version_now": "bundle-616e34d3",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [
@@ -1553,20 +1553,21 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
+    "bundle-616e34d3",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.6"
+    "8.1.6",
+    "8.3.3",
+    "8.3.4"
    ],
    "ot_not_walked": [
-    "8.3.3",
-    "8.3.4",
     "8.4.4",
     "8.4.6c"
    ],
    "status": "walked",
-   "why": "walked in 1 of 5 OT panels"
+   "why": "walked in 3 of 5 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1616,20 +1617,21 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
+    "bundle-616e34d3",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.6"
+    "8.1.6",
+    "8.3.3",
+    "8.3.4"
    ],
    "ot_not_walked": [
-    "8.3.3",
-    "8.3.4",
     "8.4.4",
     "8.4.6c"
    ],
    "status": "walked",
-   "why": "walked in 1 of 5 OT panels"
+   "why": "walked in 3 of 5 OT panels"
   },
   {
    "operation": "Confidence Interval: Proportion",
@@ -1678,20 +1680,21 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
+    "bundle-616e34d3",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.6"
+    "8.1.6",
+    "8.3.3",
+    "8.3.4"
    ],
    "ot_not_walked": [
-    "8.3.3",
-    "8.3.4",
     "8.4.4",
     "8.4.6c"
    ],
    "status": "walked",
-   "why": "walked in 1 of 5 OT panels"
+   "why": "walked in 3 of 5 OT panels"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",

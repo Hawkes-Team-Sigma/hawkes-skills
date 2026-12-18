@@ -1394,49 +1394,40 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "routes": [
-    "Arithmetic",
     "c",
-    "qt",
-    "sqrt",
-    "t.test"
+    "install.packages",
+    "t.test",
+    "BSDA::tsum.test"
    ],
    "key_routes": [
-    "qt",
-    "t.test"
+    "t.test",
+    "BSDA::tsum.test"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/CRAN/refmans/BSDA/html/tsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
+   ],
    "ot_examples": [
-    "8.2.2",
-    "8.2.3",
-    "8.2.4",
-    "8.2.5",
-    "8.2.6",
+    "8.3.3",
     "8.3.4"
    ],
    "qb_files": [
-    "BEG_4e_8_2_RD1",
-    "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
-    "BEG_4e_8_3_TB21-22",
-    "BEG_4e_8_3_TH1",
-    "BEG_4e_8_3_TH5"
+    "BEG_4e_8_3_TH1"
    ],
    "ot_versions": [
     "4.6.2",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.2.2",
-    "8.2.3",
-    "8.2.4",
-    "8.2.5",
-    "8.2.6"
-   ],
-   "ot_not_walked": [
+    "8.3.3",
     "8.3.4"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 5 of 6 OT panels"
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Confidence Interval: Proportion",

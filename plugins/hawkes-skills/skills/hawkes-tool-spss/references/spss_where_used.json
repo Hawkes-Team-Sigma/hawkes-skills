@@ -170,7 +170,7 @@
    ],
    "ot_walk": {
     "11.6.2": "walked",
-    "8.3.3": "not walked"
+    "8.3.3": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway",
@@ -374,7 +374,7 @@
     "3.3.4b": "not walked",
     "3.3.5": "not walked",
     "3.3.8": "not walked",
-    "8.3.4": "not walked"
+    "8.3.4": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/SSLVMB_25.0.0/pdf/en/IBM_SPSS_Statistics_Base.pdf",
@@ -1265,6 +1265,7 @@
     "8.2.4",
     "8.2.5",
     "8.2.6",
+    "8.3.4",
     "8.4.5",
     "8.4.6a",
     "8.5.2",
@@ -1488,6 +1489,7 @@
     "8.2.4": "walked",
     "8.2.5": "walked",
     "8.2.6": "walked",
+    "8.3.4": "walked",
     "8.4.5": "not walked",
     "8.4.6a": "not walked",
     "8.5.2": "not walked",
@@ -1576,7 +1578,7 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "ot_walk": {
-    "8.3.3": "not walked",
+    "8.3.3": "walked",
     "8.5.6": "not walked"
    },
    "ibm_help": [],
@@ -3044,7 +3046,7 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "ot_walk": {
-    "8.3.3": "not walked",
+    "8.3.3": "walked",
     "8.5.6": "not walked"
    },
    "ibm_help": [
@@ -3120,7 +3122,7 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "ot_walk": {
-    "8.3.3": "not walked"
+    "8.3.3": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway"
@@ -3142,7 +3144,7 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "ot_walk": {
-    "8.3.3": "not walked"
+    "8.3.3": "walked"
    },
    "ibm_help": [
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=command-format-matrix-data-file-oneway"

@@ -1,6 +1,6 @@
 # Rguroo tech-block template drift (2026-12-17)
 
-106 templates in tech_block_templates.json; 106 have a Rguroo card. Findings: C 2, D 25, E 4, R 41.
+106 templates in tech_block_templates.json; 106 have a Rguroo card. Findings: C 2, D 23, E 4, R 46.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -17,10 +17,9 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.3_quartiles_ot: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches
 - 3.3_quartiles_iqr_ot: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (25)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (23)
 
 - 7.3_sample_proportion_outside: differs from a rebuild from its source (BEG 4e 7.3.TB12); chapter locked (audited): review, then rebuild with --unlock
-- 8.3_t_interval_raw: differs from a rebuild from its source (ch08/Example_8.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 8.5_sd_interval: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 8.5_sd_interval_typed: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 8.5_variance_interval: differs from a rebuild from its source (ch08/Example_8.5.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
@@ -31,7 +30,6 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 10.5_chi_square_critical_ff: differs from a rebuild from its source (Chi-Square Critical Value); run make_tech_block_templates.py --only 10.5_chi_square_critical_ff
 - 8.5_chi_square_critical: differs from a rebuild from its source (Chi-Square Critical Value); chapter locked (audited): review, then rebuild with --unlock
 - 10.5_chi_square_right_tail_ff: differs from a rebuild from its source (Chi-Square Right-Tailed Probability (cdf)); run make_tech_block_templates.py --only 10.5_chi_square_right_tail_ff
-- 9.3_paired_interval_ot: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_f_critical_ot: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_sd_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 11.6_anova_ff: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff
@@ -45,7 +43,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.1_weighted_mean_ot: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_weighted_mean_ot
 - 3.1_frequency_mean_ot: differs from a rebuild from its source (ch03/Example_3.1.3a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_frequency_mean_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (41)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (46)
 
 - 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
@@ -56,8 +54,9 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 7.3_sample_proportion_right: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AK
 - 7.3_sample_proportion_between: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BE
 - 8.2_critical_t: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: Read\ <b>Value</b>\ beneath\ the\ options
-- 8.4_proportion_interval: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: math pattern not found: <span aria-hidden="true"><var>p&#770;</var></span><span class="sr-only">p hat(?:
-- 8.5_min_sample_sd: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: math pattern not found: (?<=for which )P\(.*?&nbsp;squared</span>\)
+- 8.3_t_interval_raw: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden="true"><code>(<span style="background:#fff3bf[^>]*>\\[column name\\]</span>) &
+- 8.4_proportion_interval: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo
+- 8.5_min_sample_sd: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: post_re pattern not found: Type these lines in the Syntax Editor:<pre style="margin:\.4
 - 8.5_min_sample_variance: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_variance: post_re pattern not found: (<div class="qbx-pan-tmss qbx-p-tmss-mt"><span class="qbx-ph
 - 9.2_pooled_raw_interval: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
 - 9.3_paired_interval: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'
@@ -80,7 +79,11 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 11.2_welch_test_critical_value: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: Read\ <b>Value</b>\ beneath\ the\ options
 - 9.5_f_critical_ff: its recipe no longer rebuilds from the source (F Critical Value): 9.5_f_critical_ff: post_re pattern not found: in\ <b>Probability</b>\.\ Read\ <b>Value</b>\.
 - 9.1_critical_z_ot: its recipe no longer rebuilds from the source (ch06/Example_6.4.1_other_technologies_inline.html): 9.1_critical_z_ot: post_re pattern not found: (fill in|enter) (<b>(?:(?!</b>).)*</b>) 0 and (<b>(?:(?!</b>
+- 9.1_two_z_interval_ot: its recipe no longer rebuilds from the source (ch09/Example_9.1.3_other_technologies_inline.html): 9.1_two_z_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo
 - 9.2_welch_critical_t: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: Read\ <b>Value</b>\ beneath\ the\ options
+- 9.2_welch_interval_ot: its recipe no longer rebuilds from the source (ch09/Example_9.2.2_other_technologies_inline.html): 9.2_welch_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo
+- 9.3_paired_interval_ot: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo
+- 9.4_two_proportion_interval_ot: its recipe no longer rebuilds from the source (ch09/Example_9.4.2_other_technologies_inline.html): 9.4_two_proportion_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo
 - 6.2_area_one_z_ot: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W
 - 6.2_area_between_z_ot: its recipe no longer rebuilds from the source (BEG 4e 6.2.CQ2): 6.2_area_between_z_ot: no label for column AF
 - 6.3_area_right_of_x_ot: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ4): 6.3_area_right_of_x_ot: no label for column X
